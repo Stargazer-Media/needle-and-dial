@@ -3,8 +3,8 @@
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 32,
-  "creative commons": 409,
-  "items": 5556,
+  "creative commons": 406,
+  "items": 5553,
   "no licence stated": 2505,
   "public domain dedication": 193,
   "public domain mark": 2417
@@ -1619,19 +1619,7 @@
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
-  "tihpodcastThuJan202022": [
-   "by-nc-sa/4.0",
-   "Matt Greene"
-  ],
   "tihpodcastTueJan212020": [
-   "by-nc-sa/4.0",
-   "Matt Greene"
-  ],
-  "tihpodcastWedJan122022": [
-   "by-nc-sa/4.0",
-   "Matt Greene"
-  ],
-  "tihpodcastWedJan222020": [
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
