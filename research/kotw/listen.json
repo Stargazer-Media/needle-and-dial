@@ -8668,5 +8668,11 @@
 ["bugs", "letstalkaboutbugsamy-072821", {"file": "LETSTALKABOUTBUGSAMY072821.mp3", "around": [[0, 14], [304, 338.3]]}],
 ["science", "sciam60s", {"file": "sciam_0882.mp3", "around": [[0, 14], [62, 100]]}],
 ["science", "sciam60s", {"file": "sciam_0885.mp3", "around": [[0, 19], [60, 97.7]]}]
+],
+[
+["gmc", "wjzm020514gmc", {"file": "wjzm020514gmc.mp3", "around": [[6808, 6878]]}],
+["gmc", "wjzm020614gmc", {"file": "wjzm020614gmc.mp3", "around": [[7130, 7188]]}],
+["standard", "WdwsStandardTimeFebruary7th2010", {"file": "02-07-10WDWS1400AMChampaignIllinois0559CST.MP3", "around": [[6660, 6698]]}],
+["jamboree", "radio4all-97239", {"file": "4461-2-Country_Jamboree_April_26_2018_part_2.mp3", "around": [[448, 478]]}]
 ]
 ]
