@@ -124,21 +124,21 @@ def utc(text):
 
 for when, status, want in [('2026-12-14T05:07', 'undrafted', 'none'),      # the run that drafted 21 Dec's
                            ('2026-12-14T05:07', 'unpublished', 'none'),
-                           ('2026-12-12T14:17', 'undrafted', 'all'),       # Saturday's first backstop, on time
-                           ('2026-12-12T14:17', 'unpublished', 'publish'),
-                           ('2026-12-12T14:17', 'unreadable', 'publish'),
-                           ('2026-12-12T14:17', 'ok', 'none'),
-                           ('2026-12-13T13:17', 'undrafted', 'all'),       # Saturday's second, 17 hours late
+                           ('2026-12-12T20:17', 'undrafted', 'all'),       # the first backstop, Saturday's, on time
+                           ('2026-12-12T20:17', 'unpublished', 'publish'),
+                           ('2026-12-12T20:17', 'unreadable', 'publish'),
+                           ('2026-12-12T20:17', 'ok', 'none'),
+                           ('2026-12-13T23:17', 'undrafted', 'all'),       # the last, Sunday's at 06:17, 17 hours late
                            ('2026-12-14T04:59', 'undrafted', 'all'),       # a minute before the week turns
                            ('2026-12-12T05:00', 'undrafted', 'all'),       # 48 hours before it, to the minute
                            ('2026-12-12T04:59', 'undrafted', 'none'),      # a minute more
                            ('2026-12-10T12:00', 'undrafted', 'none'),     # a Thursday
-                           ('2026-12-12T14:17', 'silent', 'none')]:       # for someone to look at: another run would draft the same
+                           ('2026-12-12T20:17', 'silent', 'none')]:       # for someone to look at: another run would draft the same
     if backstop(utc(when), status) != want:
         fails.append(f'backstop at {when} UTC, {status}: {backstop(utc(when), status)}, not {want}')
 for name, got, want in [('--plan, Monday 05:07 UTC, next week undrafted', run(ALL + ['2026-12-14'], page(['2026-12-14']), '2026-12-14T05:07:00+00:00', plan=True), (0, 'none')),
-                        ('--plan, Saturday, next week undrafted', run(ALL[:2], page(['2026-11-30']), '2026-12-05T14:17:00+00:00', plan=True), (0, 'all')),
-                        ('--plan, Saturday, drafted, not republished', run(ALL, page(['2026-11-30']), '2026-12-05T14:17:00+00:00', plan=True), (0, 'publish'))]:
+                        ('--plan, Saturday, next week undrafted', run(ALL[:2], page(['2026-11-30']), '2026-12-05T20:17:00+00:00', plan=True), (0, 'all')),
+                        ('--plan, Saturday, drafted, not republished', run(ALL, page(['2026-11-30']), '2026-12-05T20:17:00+00:00', plan=True), (0, 'publish'))]:
     if got != want:
         fails.append(f'{name}: {got}, not {want}')
 
