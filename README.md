@@ -66,6 +66,7 @@ a change. How each part works, and what to do when it goes wrong, are in `docs/`
 | `research/prototype/` | How the first stations' catalogs were made on 25 Nov, in the browser, and which were screened |
 | `requirements/` | The Python packages GitHub's runners install, each `.txt` a lock compiled from its `.in` with every file pinned by hash |
 | `tools/hashcheck.py` | Prints a size and hash for each station catalog |
+| `credits/`, `tools/credits.py` | How much of the project each Claude model has written, day by day and part by part, and what each did in every thread of work (see [Who wrote what](#who-wrote-what)); the command that counts it, which GitHub runs every night (`tools/test_credits.py` tests it) |
 | `research/ia-survey/` | The survey of Internet Archive audio that future stations draw on |
 | `research/library/` | The library survey (4 Dec): what the Archive holds to add to the original ten stations, from the sources each plays now, for Matt to pick from: `survey.py`, run on GitHub's servers (`library-survey.yml`), writes a summary (`<part>.md`) and the data (`<part>.json.gz`) for each part; `candidates.py` sorts it into what could go on each station (`candidates.md`, `candidates.json.gz`), and `build.py` makes Matt's picks of 5 Dec into catalogs: the Christmas programming's additions (`christmas`), the Gramophone's records, Free Form's albums, the Taper's Section's concerts and Nocturne's Chopin (`gramophone freeform tapers nocturne`), every episode of the old-time radio series he picked (`otr`), with series from other uploads where `more.json` names them (Rocket's science fiction and its hour of science), each added to its station's catalog as it stands, and Story Hour's every category, one reading of each story by the measuring (`storytime`), with the word list or, as CI runs it, `--no-screen` and the holds recorded |
 | `research/spots/` | The commercials and public service announcements for WEMP's breaks (audit A16): `picks.json`, the ones picked from the library survey, each with its title, its year and, where it opens with a slate, the second it starts at; `build.py`, which writes them into `catalog/wemp.json`; `page.py`, a page to hear them on and mark any to leave out, in a branch preview's build at `listen/spots.html`; and `listen.py`, which has a speech recognizer write down what each one says, in the run's log and nowhere else (`library-survey.yml`'s `spotwords_` parts) |
@@ -106,6 +107,7 @@ python3 tools/test_voice_model.py # the voice model's commit and kokoro's releas
 python3 tools/test_builders.py    # the catalog builders make what is committed; 6925's name parser, its rules, one name a station, no show twice
 python3 tools/test_site_check.py  # the live-site check, against saved pages
 python3 tools/test_pages.py       # branch previews: their folders' names, and which a publish keeps
+python3 tools/test_credits.py     # the count of who wrote what: its rules, on small histories made for it, and the threads' table
 python3 tools/site_check.py       # is next week's schedule on the live site?
 python3 tools/screen.py           # the screened catalogs against their private word lists (needs the lists)
 ND_ONLY='lock time' node tools/test_playback.js  # just the checks whose names match
@@ -128,6 +130,10 @@ Where each part stands, as of 25 December 2026.
 7. **Live and local** (after the launch): the listener's city in station IDs, weather, DJ segments written ahead, and archival news from this date.
 8. **Apps** (after the launch): a progressive web app first, then one app for both Google Play and Apple's App Store, with what a page can't do: CarPlay and Android Auto, a clock radio, widgets, voice assistants, program reminders and casting to a speaker.
 9. **Later:** AM and FM pirates on a station (or two) of their own. 6925 keeps to shortwave, so the AM and FM pirates its survey found wait for them: WSQT (Direct Action Radio, 90.5 FM) and the Yonkers pirates WKOV and WSEX (AM 1615 and FM, 1970–71).
+
+## Who wrote what
+
+Matt makes the site with Claude, and several of its models have worked on it. [`credits/share.csv`](credits/share.csv) says what share of the project's lines each of them has written, and what share people have, for every day on which it changed; [`credits/parts.csv`](credits/parts.csv) has the newest count part by part, and [`credits/threads.csv`](credits/threads.csv) says which model did what. How it's counted, and what a count of lines can't show, is in [`credits/README.md`](credits/README.md). GitHub brings it up to date every night.
 
 ## Credits
 
