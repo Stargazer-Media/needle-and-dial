@@ -641,9 +641,11 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
 - **What else is settled in reading them.** A morning show's local news, forecasts and commercials go with its breaks, and
   so does an old tape's own newscast (Matt, 25 Dec 2026): it was that week's news in that town, and some of it names private
   people in trouble with the police, in an accident or lately dead. So does a host giving out a home phone number.
-  Whatever else is part of the show stays in it: a quarrel, a joke, a guest's appeal, a coach's funeral in the sports. A show its station posted without its breaks isn't cut; but some of Your Town's have KBND's left in, so
-  whatever reads like one there is marked (`ask`), and a week that plays it doesn't pass the test until someone has read
-  it and settled it in `heard.json`.
+  Whatever else is part of the show stays in it: a quarrel, a joke, a guest's appeal, a coach's funeral in the sports,
+  the show's own appeal for gifts, and the Christmas songs a show of late November plays (Matt, 26 Dec 2026: listeners
+  know the site plays old radio). A show its station posted without its breaks isn't cut; but some of Your Town's have
+  KBND's left in, so whatever reads like one there is marked (`ask`), and a week that plays it doesn't pass the test until
+  someone has read it and settled it in `heard.json`.
 - **How an hour is laid out** (`tools/kotw_layout.py`). Matt's rule: the news, a minute of commercials and the weather,
   "then adding commercials and fillers as necessary so the programming fits within hour-long blocks". Every stretch of a
   show gets the second it's due (`due`, above), with the hour's news, KOTW News' own times and the breaks between them:
