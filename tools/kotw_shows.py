@@ -58,6 +58,7 @@ SHOWS = {
                     'wjzm110715gmc.mp3': '2015-01-07', 'wjzm010615gmc_201601/wjzm010615gmc.mp3': '2016-01-06'}),
     'dial': dict(n='Dial a Deal', of=WKAC, src=[('wkac', ['Classifieds'])], f=r'^Classifieds', len=(50, 63), days=range(5), af='dial'),
     'yourtown': dict(n='Your Town', of=KBND, src=[('kbnd', ['Your Town'])], f=r'.', up='yymmdd', len=(4, 32), days=range(5), join=True, yrs=(2010, 2014)),
+    'takefive': dict(n='Take Five', of=KBND, src=[('kbnd', ['Take Five'])], f=r'.', len=(3, 8), days=range(5)),
     'horses': dict(n='All About Horses', of=WKAC, src=[('wkac', None)], f=r'Horses|Swanner', len=(24, 34), days=[0]),
     'thrifty': dict(n='Two Thrifty Sisters', of=WKAC, src=[('wkac', ['Two Thrifty Sisters'])], f=r'Thrifty|^MorningShow', len=(20, 34)),
     'playaction': dict(n='The PlayAction Sports Report', of=WKAC, src=[('wkac', ['PlayAction Sports Report'])], f=r'Report', len=(20, 38)),

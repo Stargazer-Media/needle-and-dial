@@ -1244,5 +1244,35 @@
 {"sh": "clay", "dt": "2014-02-12", "i": "clay-county-country-bluegrass-09-20-17", "f": "2014/WNOI Bluegrass 02-12-14.mp3", "d": 3632},
 {"sh": "jamboree", "dt": "2018-05-10", "i": "radio4all-97452", "f": "4461-1-Country_Jamboree_May_10_2018_pt._1.mp3", "d": 1853},
 {"sh": "jamboree", "dt": "2018-05-10", "i": "radio4all-97452", "f": "4461-2-Country_Jamboree_May_10_2018_pt._2.mp3", "d": 1744}
+]},
+{"name":"KBND in Bend, Oregon","hours":1.1,"files":[
+{"sh": "takefive", "dt": "2011-01-04", "i": "TakeFive01-04-11", "f": "TakeFive_Daily24.mp3", "d": 304},
+{"sh": "takefive", "dt": "2011-01-06", "i": "TakeFive01-06-11", "f": "TakeFive_Daily26.mp3", "d": 304},
+{"sh": "takefive", "dt": "2011-01-10", "i": "TakeFive01-10-11", "f": "TakeFive_Daily28.mp3", "d": 310},
+{"sh": "takefive", "dt": "2011-01-13", "i": "TakeFive01-13-11", "f": "TakeFive_Daily31.mp3", "d": 298},
+{"sh": "takefive", "dt": "2011-01-17", "i": "TakeFive01-17-11", "f": "TakeFive_Daily33.mp3", "d": 299},
+{"sh": "takefive", "dt": "2011-01-19", "i": "TakeFive01-19-11", "f": "TakeFive_Daily011911.mp3", "d": 300},
+{"sh": "takefive", "dt": "2011-01-21", "i": "TakeFive01-21-11", "f": "TakeFive_Daily35.mp3", "d": 306},
+{"sh": "takefive", "dt": "2011-01-26", "i": "TakeFive01-26-11", "f": "TakeFive_Daily36.mp3", "d": 303},
+{"sh": "takefive", "dt": "2011-01-28", "i": "TakeFive01-28-11", "f": "TakeFive_Daily3.mp3", "d": 300},
+{"sh": "takefive", "dt": "2011-02-01", "i": "TakeFive02-01-11", "f": "TakeFive_Daily.mp3", "d": 300},
+{"sh": "takefive", "dt": "2011-02-04", "i": "TakeFive02-04-11", "f": "TakeFive_Daily2.mp3", "d": 306},
+{"sh": "takefive", "dt": "2011-02-08", "i": "KbndTakeFive02-08-11", "f": "TakeFive_Daily4.mp3", "d": 306},
+{"sh": "takefive", "dt": "2011-02-10", "i": "TakeFive02-10-11", "f": "TakeFive_Daily39.mp3", "d": 301}
+]},
+{"name":"KBND in Bend, Oregon","hours":1.1,"files":[
+{"sh": "takefive", "dt": "2011-01-05", "i": "TakeFive01-05-11", "f": "TakeFive_Daily25.mp3", "d": 310},
+{"sh": "takefive", "dt": "2011-01-07", "i": "TakeFive01-07-11", "f": "TakeFive_Daily27.mp3", "d": 303},
+{"sh": "takefive", "dt": "2011-01-12", "i": "TakeFive01-12-11", "f": "TakeFive_Daily30.mp3", "d": 300},
+{"sh": "takefive", "dt": "2011-01-14", "i": "TakeFive01-14-11", "f": "TakeFive_Daily32.mp3", "d": 266},
+{"sh": "takefive", "dt": "2011-01-18", "i": "TakeFive01-18-11", "f": "TakeFive_Daily2.mp3", "d": 303},
+{"sh": "takefive", "dt": "2011-01-20", "i": "TakeFive01-20-11", "f": "TakeFive_Daily34.mp3", "d": 290},
+{"sh": "takefive", "dt": "2011-01-25", "i": "TakeFive01-25-11", "f": "TakeFive_Daily01-25-11.mp3", "d": 290},
+{"sh": "takefive", "dt": "2011-01-27", "i": "TakeFive01-27-11", "f": "TakeFive_Daily.mp3", "d": 298},
+{"sh": "takefive", "dt": "2011-01-31", "i": "TakeFive01-31-11", "f": "TakeFive_Daily37.mp3", "d": 303},
+{"sh": "takefive", "dt": "2011-02-02", "i": "TakeFive02-02-11", "f": "TakeFive_Daily1.mp3", "d": 307},
+{"sh": "takefive", "dt": "2011-02-07", "i": "KbndTakeFive02-07-11", "f": "TakeFive_Daily3.mp3", "d": 296},
+{"sh": "takefive", "dt": "2011-02-09", "i": "KbndTakeFive02-09-11", "f": "TakeFive_Daily5.mp3", "d": 303},
+{"sh": "takefive", "dt": "2011-02-11", "i": "KbndTakeFive02-11-11", "f": "TakeFive_Daily6.mp3", "d": 297}
 ]}
 ]}
