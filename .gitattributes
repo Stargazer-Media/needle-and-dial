@@ -1,0 +1,4 @@
+# The count of who wrote what (credits/README.md). When two branches have both changed one of its tables, a merge keeps
+# the lines of both. The next count then writes its own two afresh; in the threads' table, a model that has two rows for
+# one thread needs them made one by hand, and tools/test_credits.py says so.
+credits/*.csv text eol=lf merge=union
