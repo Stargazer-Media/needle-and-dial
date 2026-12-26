@@ -1,0 +1,24 @@
+Thread,Model,What it did,Tokens,As of
+"Skywave Radio, the project's first chat",Opus 5.5,"The site as it stood on 19 December: the schedule, the page, thirteen stations with their announcers and jingles, most of WEMP, the checks, and the fixes from the first three audits",22132176,2026-12-19
+"Skywave Radio, the project's first chat",Fable 5.2,The first code audit (2 December),171948,2026-12-19
+"Skywave Radio, the project's first chat",Haiku 5.5,Look-ups on the web for the others,256485,2026-12-19
+"Weekly code audit, 8 December",Fable 5.2,"The second audit: read all of the code, reported 17 findings and changed nothing",255749,2026-12-08
+"Weekly code audit, 14 December",Fable 5.2,"The third audit: 15 findings",293780,2026-12-14
+"Weekly code audit, 14 December",Haiku 5.5,Look-ups on the web for the others,7776,2026-12-14
+"Weekly code audit, 21 December",Opus 5.5,"A first run of the fourth audit, on the wrong model by mistake",60180,2026-12-21
+"Weekly code audit, 21 December",Fable 5.2,"The fourth audit, run again: 15 findings",581718,2026-12-22
+"Weekly code audit, 21 December",Opus 5.6,The fixes for all 15,770738,2026-12-22
+"Weekly code audit, 21 December",Haiku 5.5,Look-ups on the web for the others,7435,2026-12-22
+Move code audit to 5 PM Mondays,Opus 5.5,The audit's new hour,1161,2026-12-21
+Saturday Archive Check,Opus 5.5,"The weekly check of every Archive file, started and read on 12, 19 and 26 December, and a fix to its report",277243,2026-12-26
+Saturday Archive Check,Haiku 5.5,Look-ups on the web for the others,167,2026-12-26
+Move Saturday archive check to 2 PM,Opus 5.6,"The check's new hour, with GitHub's own timers after it",69869,2026-12-26
+Write WEMP's weekly news,Opus 5.5,"The newscasts in WEMP's breaks: how they're written, recorded and put on the air, and the news from 11 January to 14 February",1381699,2026-12-21
+Write WEMP's weekly news,Haiku 5.5,Look-ups on the web for the others,424156,2026-12-21
+WEMP weekly measuring run,Opus 5.5,"The Sunday run that measures WEMP's recordings, on 20 December",4716,2026-12-20
+Update WEMP and KOTW weekly measuring,Opus 5.6,"That run moved to Opus 5.6, with KOTW in its report",28474,2026-12-26
+Build KOTW's daytime lineup,Opus 5.6,"KOTW: its lineup, its first weeks, its news and weather; and where its shows and WEMP's stop for a break",16565719,2026-12-26
+Build KOTW's daytime lineup,Haiku 5.5,Look-ups on the web for the others,405817,2026-12-26
+Make the code open source,Opus 5.6,"The license, the guide for contributors, and workflows that are safe with strangers' pull requests",158671,2026-12-24
+Make the code open source,Haiku 5.5,Look-ups on the web for the others,8702,2026-12-24
+Track which models built the site,Opus 5.6,"This count, and the command and the workflow that keep it",198531,2026-12-26
