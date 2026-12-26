@@ -6,7 +6,7 @@ name: Live site check
 
 on:
   schedule:
-    # Sundays 02:37 UTC: Saturday 8:37 PM Central, 13 hours after the Archive check starts by hand. GitHub starts this
+    # Sundays 02:37 UTC: Saturday 8:37 PM Central, 6½ hours after the Archive check starts by hand. GitHub starts this
     # repository's timed runs up to 17 hours late (archive-check.yml), and even that lands before the new week starts
     # (Monday 05:00 UTC; 04:00 UTC in summer, audit C4).
     - cron: '37 2 * * 0'
