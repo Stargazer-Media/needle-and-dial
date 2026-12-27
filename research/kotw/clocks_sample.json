@@ -1278,5 +1278,18 @@
 {"name": "WKAC in Athens, Alabama", "hours": 2.0, "files": [
 {"sh": "dial", "dt": "2011-02-21", "i": "Classifieds02-21-11", "f": "Classifieds.mp3", "d": 3643},
 {"sh": "dial", "dt": "2011-03-07", "i": "Classifieds03-07-11", "f": "Classifieds.mp3", "d": 3528}
+]},
+{"name":"KBND in Bend, Oregon","hours":0.9,"files":[
+{"sh": "takefive", "dt": "2010-01-11", "i": "TakeFive01-11-10", "f": "TakeFive_Daily29.mp3", "d": 300},
+{"sh": "takefive", "dt": "2010-03-15", "i": "1110KbndRadioNewsTakeFive03-15-10OregonCongressmanGregWaldenOn", "f": "TakeFive0315WaldenEarmarks.mp3", "d": 300},
+{"sh": "takefive", "dt": "2010-03-16", "i": "1110KbndRadioNewsTakeFive03-16-10CougarHunting", "f": "TakeFive0316CougarReform.mp3", "d": 299},
+{"sh": "takefive", "dt": "2011-02-14", "i": "TakeFive02-14-11", "f": "TakeFive_Daily7.mp3", "d": 274},
+{"sh": "takefive", "dt": "2011-02-15", "i": "TakeFive02-15-11", "f": "TakeFive_Daily8.mp3", "d": 302},
+{"sh": "takefive", "dt": "2011-02-16", "i": "KbndTakeFive02-16-11", "f": "KbndTakeFive02-16-11.mp3", "d": 324},
+{"sh": "takefive", "dt": "2011-02-17", "i": "KbndTakeFive02-17-11", "f": "TakeFive_Daily40.mp3", "d": 287},
+{"sh": "takefive", "dt": "2011-02-18", "i": "TakeFive02-18-11", "f": "TakeFive_Daily9.mp3", "d": 304},
+{"sh": "takefive", "dt": "2011-02-21", "i": "KbndTakeFive02-21-11", "f": "TakeFive_Daily.mp3", "d": 307},
+{"sh": "takefive", "dt": "2011-02-22", "i": "TakeFive02-22-11", "f": "TakeFive_Daily41.mp3", "d": 270},
+{"sh": "takefive", "dt": "2011-02-23", "i": "KbndTakeFive02-23-11", "f": "TakeFive_Daily1.mp3", "d": 296}
 ]}
 ]}
