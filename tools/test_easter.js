@@ -7,7 +7,8 @@
 //   - the Gramophone's records for Palm Sunday and Easter in the hours of its sacred records those mornings, each once;
 //     the Jukebox's, from every year, on Easter Sunday, each once
 //   - a poem or a record of Easter's opening the gaps on Easter Sunday, and no other day
-//   - the regular evenings and marathons as they'd be, but those Easter's programs run into
+//   - the regular evenings and marathons as they'd be: an evening goes round Easter's programs, whole but for what they
+//     leave no room for, and a marathon one runs into gives way
 //   - every station's weeks whole: segments end to end from Monday 00:00 Eastern to the next
 //     node tools/test_easter.js
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -29,7 +30,8 @@ for k in range(first, last + 2):
     out.append({'from': ndlib.week_date(k), 'exclude': ndlib.held(), 'gap': ndlib.GAP, 'brk': ndlib.break_for(k), 'catalog': cat, 'levels': ndlib.catalog_levels(cat)})
     pb = ndlib.break_for(k) or blocks.ID
     libs = {key: json.loads((ndlib.ROOT / 'catalog' / (key + '.json')).read_text(encoding='utf-8')) for key in ndlib.OTR}
-    plain[ndlib.week_date(k)] = {key: [[nt['a'], nt['x']] for nt in blocks.nights(key, lib, k, pb) + blocks.marathons(key, lib, k, pb)] for key, lib in libs.items()}
+    row = lambda nt, m: {'a': nt['a'], 'x': nt['x'], 'm': m, 'p': [p['i'] + '/' + p['e'].split('|')[0] for p in nt['p']]}
+    plain[ndlib.week_date(k)] = {key: [row(nt, 0) for nt in blocks.nights(key, lib, k, pb)] + [row(nt, 1) for nt in blocks.marathons(key, lib, k, pb)] for key, lib in libs.items()}
 json.dump({'raw': out, 'plain': plain}, sys.stdout)`], { cwd: ROOT, maxBuffer: 1 << 28 }).toString());
 const snaps = api.loadSnapshots(drafted.raw), SCH = api.schedulerFor(snaps), W = drafted.raw.map((s) => api.weekOf(s.from));
 let fail = 0;
@@ -90,16 +92,20 @@ for (const [key, kind] of [['storytime', 'poem'], ['laugh', 'music']]) {
   else ok(`${S(key).call}: ${own.length} Easter ${kind === 'poem' ? 'poems' : 'records'} between its programs on Easter Sunday`);
 }
 
-// The evenings and marathons: those of the week, but the ones an Easter program at a set time falls in.
+// The evenings and marathons: those of the week, but round Easter's programs at set times.
+let round = 0, shed = 0;
 for (const s of drafted.raw) for (const [key, windows] of Object.entries(drafted.plain[s.from])) {
-  const w = api.weekOf(s.from), mine = new Set((s.catalog[key].n || []).map((nt) => nt.a));
-  const spans = all[key].filter((g) => set.has(keyOf(g)) && g.at >= api.weekStart(w) && g.at < api.weekStart(w + 1)).map((g) => [g.at - api.weekStart(w), g.at + g.d - api.weekStart(w)]);
-  for (const [a, x] of windows) {
-    const hit = spans.some(([from, to]) => a < to && x > from);
-    if (hit === mine.has(a)) bad(`${key}, week of ${s.from}: the evening at ${clock(api.weekStart(w) + a)} on ${day(api.weekStart(w) + a)} ${hit ? 'plays into' : 'is gone without'} an Easter program`);
+  const w = api.weekOf(s.from), start = api.weekStart(w), segs = all[key].filter((g) => g.at >= start && g.at < api.weekStart(w + 1));
+  const mine = new Map((s.catalog[key].n || []).map((nt) => [nt.a, nt.p.map((q) => q.i + '/' + q.e.split('|')[0])]));
+  const spans = segs.filter((g) => set.has(keyOf(g))).map((g) => [g.at - start, g.at + g.d - start]);
+  for (const { a, x, m, p } of windows) {
+    const hit = spans.some(([from, to]) => a < to && x > from), got = mine.get(a) || [], here = `${key}, week of ${s.from}: the ${m ? 'marathon' : 'evening'} at ${clock(start + a)} on ${day(start + a)}`;
+    if (!hit ? got.join() !== p.join() : m ? got.length : got.some((q) => !p.includes(q))) bad(`${here} ${hit ? 'plays into an Easter program' : 'isn\'t as it would be without Easter'}`);
+    for (const q of got) if (segs.filter((g) => g.gr && keyOf(g) === q && g.at - start >= a - 60 && g.at - start < x).length !== 1) bad(`${here}: ${q} isn't heard in it`);
+    if (hit && !m) { round++; shed += p.length - got.length; }
   }
 }
-ok('the regular evenings and marathons play but where Easter\'s programs take their place');
+ok(`the regular evenings and marathons, ${round} evenings going round Easter's programs, which leave no room for ${shed} of theirs`);
 
 console.log(fail ? `${fail} EASTER CHECK${fail > 1 ? 'S' : ''} FAILED` : 'ALL EASTER CHECKS PASSED');
 process.exit(fail ? 1 : 0);

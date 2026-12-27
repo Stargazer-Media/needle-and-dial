@@ -149,16 +149,28 @@ function blockWindows(S, week, P) {
   }
   return out;
 }
+// When a season's programs at set times (P.holWin.set, Easter's) play on a station in a week: [[start, end]], each with
+// its station break, which opens at the hour for one on the hour and just before its minute for another.
+function setSpans(S, week, P) {
+  if (!P.holWin || !P.holWin.set) return [];
+  const PB = P.brk || ID, set = holSet(S, P), out = [];
+  for (let d = 0; d < 7; d++) for (const s of set) {
+    if (s.md !== dayOf(week, d).slice(5)) continue;
+    const items = s.x.items || [s.x], span = items.reduce((a, x) => a + x.d, 0) - (items[0].lead || 0), pb = breakFor(S, span, PB), at = d * DAY + s.at, B = at % HOUR ? at - pb : at;
+    out.push([B, B + pb + span]);
+  }
+  return out;
+}
 // A station's nights and weekend marathons (program blocks, tools/blocks.py), each episode a program at an exact time.
 // A night's known original slots go on their marks first; after one of a quarter hour (Johnny Dollar's serial), the
 // night's first other quarter-hour show in the quarter hour after it; then its other episodes in order, each in the
 // first slot from the night's start in which it fits before the night's latest end (x), clear of the station's block
-// hours (Rocket's hour of science), of what's placed and of a gap no fill can take. tools/blocks.py placed them the same
-// way and left out what wouldn't fit. A night's empty slots are the rotation's.
+// hours (Rocket's hour of science), of a season's programs at set times, of what's placed and of a gap no fill can take.
+// tools/blocks.py placed them the same way and left out what wouldn't fit. A night's empty slots are the rotation's.
 function nightTargets(S, week, P) {
   const nights = P['night_' + S.key];
   if (!nights || !nights.length) return [];
-  const out = [], PB = P.brk || ID, wins = blockWindows(S, week, P), L = weekLen(week);
+  const out = [], PB = P.brk || ID, wins = blockWindows(S, week, P).concat(setSpans(S, week, P)), L = weekLen(week);
   // What fills a gap: the station's fill, or Story Hour's poems.
   const pools = S.fill ? S.fill.map(([name]) => P[name] || []) : S.key === 'storytime' ? [P.poems || []] : [];
   const least = Math.min(...pools.map((pool) => { const a = pool.map((x) => x.d).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 5)] : Infinity; }));

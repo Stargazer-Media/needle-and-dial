@@ -149,12 +149,13 @@ def _turn(n, j):
 
 
 # ---- placing a night as the engine will ------------------------------------------------------------------------------
-def _place(items, a, x, pb0):
+def _place(items, a, x, pb0, held=()):
     """Places a night's items (dicts with d, and at for a fixed one) as the engine's nightTargets does: the fixed ones
     on their marks; after a fixed one of a quarter hour, the night's first other quarter-hour show in the quarter hour
     after it; then the rest in order, each at the first mark from the night's start at which it fits before x, clear
-    of what's placed. Returns the items' starts (None for one that doesn't fit)."""
-    taken, starts = [], [None] * len(items)
+    of what's placed and of a season's programs at set times (held: set_spans). Returns the items' starts (None for one
+    that doesn't fit)."""
+    taken, starts = list(held), [None] * len(items)
     clear = lambda B, E: not any(B < e and E > s for s, e in taken)  # noqa: E731
     for n, it in enumerate(items):
         pb = break_for(it['d'], pb0)
@@ -183,13 +184,13 @@ def _place(items, a, x, pb0):
     return starts
 
 
-def _fit(items, a, x, pb0, keep):
+def _fit(items, a, x, pb0, keep, held=()):
     """The night's items that fit before x: while one doesn't, the last-ranked item the rotation plays anyway (not in
     keep) leaves the night, and the rest are placed again. An item in keep that still doesn't fit is dropped too:
-    the check (tools/test_blocks.py) shows none does."""
-    items = list(items)
+    the check (tools/test_blocks.py) shows none does. A fixed one whose mark a season's program has (held) gives it up."""
+    items = [it for it in items if it.get('at') is None or not any(it['at'] < e and it['at'] + break_for(it['d'], pb0) + it['d'] > s for s, e in held)]
     while True:
-        starts = _place(items, a, x, pb0)
+        starts = _place(items, a, x, pb0, held)
         if all(s is not None for s in starts):
             return items
         out = [n for n in range(len(items)) if items[n]['name'] not in keep and items[n].get('at') is None]
@@ -238,9 +239,10 @@ def tonight(key, lib, k, S=None, runs=None):
     return out
 
 
-def nights(key, lib, k, pb0):
+def nights(key, lib, k, pb0, held=()):
     """Week k's prime time on a station: [{'a': start, 'e': end, 'x': how late it may run (seconds into the week),
-    'p': [{'i': item, 'n': series as the card shows it, 'e': line, 'at': a fixed mark}], in order]}, a window a night."""
+    'p': [{'i': item, 'n': series as the card shows it, 'e': line, 'at': a fixed mark}], in order]}, a window a night.
+    held: when a season's programs at set times play (set_spans), which a night goes round."""
     wins = CFG.get('prime', {}).get(key)
     due = tonight(key, lib, k)
     if not wins or not due:
@@ -264,7 +266,9 @@ def nights(key, lib, k, pb0):
                 items.append({'name': name, 'show': S[name]['show'], 'i': i, 'e': line, 'd': length(i, line), 'at': mark, 'run': len(S[name]['eps'])})
             # fixed first, then by length of run, longest first (a series' own episodes keep their order)
             items.sort(key=lambda it: (it['at'] is None, -it['run'], it['name']))
-            items = _fit(items, a, x, pb0, keep)
+            items = _fit(items, a, x, pb0, keep, held)
+            if held and not items:
+                continue  # the season's have the whole evening
             out.append({'a': a, 'e': e, 'x': x, 'p': [{'i': it['i'], 'n': it['show'], 'e': it['e'], **({'at': it['at']} if it['at'] is not None else {})} for it in items]})
     return out
 
@@ -580,22 +584,25 @@ def sacred_hours(k, season=None):
 
 def set_spans(key, k, season):
     """When a season's programs at set times (its catalog's set: ndlib.season) play on a station in week k: [(start,
-    end)], seconds into the week, each to the minute after it."""
+    end)], seconds into the week, each with its station break, as the engine's setSpans has them: the break opens at the
+    hour for one on the hour, and just before its minute for another."""
     rows, by, out = (season or {}).get('set', {}).get(key, []), ndlib.season_programs(season, key), []
     monday = datetime.date.fromisoformat(week_date(k))
     for md, hhmm, name in rows:
         d = next((d for d in range(7) if (monday + datetime.timedelta(days=d)).isoformat()[5:] == md), None)
         if d is not None and name in by:
-            a = at(k, d, hhmm)
-            out.append((a, a + story_break(k) + sum(length(i, e) + ndlib.GAP for i, e in by[name]) + 60))
+            a, span = at(k, d, hhmm), sum(length(i, e) for i, e in by[name]) + ndlib.GAP * (len(by[name]) - 1)
+            pb = break_for(span, story_break(k))
+            out.append((a, a + pb + span) if a % HOUR == 0 else (a - pb, a + span))
     return out
 
 
 def clear_of(windows, key, k, season):
-    """A station's evenings, marathons or genre hours (windows, as nights gives them) without those that would run into
-    its season's programs at set times: a season's evening takes the regular one's place, whole."""
+    """A station's marathons or genre hours (windows, as marathons and story_nights give them) without those that would run
+    into its season's programs at set times: one of a single series or kind gives way whole. An evening goes round them
+    (nights: held)."""
     spans = set_spans(key, k, season)
-    return [nt for nt in windows if not any(nt['a'] < e and max(nt['e'], nt['x']) > a for a, e in spans)]
+    return [nt for nt in windows if not any(nt['a'] < e + 60 and max(nt['e'], nt['x']) > a for a, e in spans)]
 
 
 def story_lib(lib, k, sn):

@@ -96,14 +96,14 @@ def head_catalog(week=None, left_off=True):
         # the evenings and the weekend marathons ('n'), and a crate without the series that play only in their slots
         # or the episodes the blocks play that week.
         import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
-        # An evening or a marathon that would run into a season's programs at set times (Easter's) gives way to them, and
-        # the crate leaves out what they play, as it does the evenings', that week and in the two on either side.
+        # An evening goes round a season's programs at set times (Easter's), a marathon that would run into one gives way,
+        # and the crate leaves out what they play, as it does the evenings', that week and in the two on either side.
         nights, near = blocks.blocks_week(k), next((h for d in range(blocks.NEAR + 1) for h in (season(k - d), season(k + d)) if h), None)
         for key in OTR:
             if key in out:
                 lib = out[key]
-                n = blocks.nights(key, lib, k, break_for(k) or blocks.ID) + blocks.marathons(key, lib, k, break_for(k) or blocks.ID) if nights else []
-                n = blocks.clear_of(n, key, k, mine)
+                pb = break_for(k) or blocks.ID
+                n = blocks.nights(key, lib, k, pb, blocks.set_spans(key, k, mine)) + blocks.clear_of(blocks.marathons(key, lib, k, pb), key, k, mine) if nights else []
                 aired = {(p['i'], p['e']) for nt in n for p in nt['p']} | season_lines(near, key, lib)
                 out[key] = otr_crate(blocks.crate_lib(key, lib, aired) if nights else lib, k, left.get(key))
                 if n:
