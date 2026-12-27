@@ -42,9 +42,9 @@ JUKEBOX = "the Jukebox's"
 CITY = {'jukebox': 'Camden'}  # the others' is the city in their file's first line
 # About how long a report runs, before it's recorded, as the voices read the first of them (27 Dec 2026): a start, its
 # letters at its announcer's pace, letters a second, and a rest at each stop and comma. Two in three come within 0.4 s.
-PACE = {'am_adam': 20.0, 'af_nicole': 9.8, 'af_heart': 18.1, 'bf_isabella': 21.0, 'bf_emma': 20.6, 'bm_george': 17.9, 'bm_daniel': 24.0, 'am_michael': 16.0,
-        'af_bella': 17.1, 'bf_lily': 21.4, 'am_eric': 25.1, 'af_aoede': 18.9}
-START, STOP, COMMA = 3.92, 0.09, 0.07
+PACE = {'am_adam': 18.6, 'af_nicole': 9.4, 'af_heart': 16.5, 'bf_isabella': 19.3, 'bf_emma': 19.0, 'bm_george': 16.5, 'bm_daniel': 21.8, 'am_michael': 14.9,
+        'af_bella': 15.9, 'bf_lily': 19.6, 'am_eric': 22.7, 'af_aoede': 17.3}
+START, STOP, COMMA = 2.48, 0.13, 0.08
 MOST = 25  # the longest a report may run, in seconds, where its station's file has no "most:" of its own
 DAYS = 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split()
 MONTHS = 'January February March April May June July August September October November December'.split()
