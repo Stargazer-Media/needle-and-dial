@@ -329,7 +329,7 @@ The colophon, on the key ink: the fine print and, on the radio's page, the way t
 About, Updates, Credits and What doesn't air (`tools/site_pages.py`): each opens on a poster in four inks of its own ("print", "pages"), a transmitter hut and its mast standing on the text below, with the title on the same ground and the mast's waves crossing all of it. The mast on What doesn't air is silent ("silent"): no waves. Then comes each part's heading beside what it heads, on stock. Credits' parts carry their stations' posters, and About's stations their stamps' pictures.
 
 ### Pictures Off the Site
-Drawn by `tools/icons.js`. The **icon** is the needle on its strip, on WHOX's petrol. A **shared link** shows the name over the dial and five posters, whole. A station's **lock-screen picture** is its poster, square, with its call letters, its frequency and name, and the needle on its spot on its band's dial.
+Drawn by `tools/icons.js`. The **icon** is the needle on its strip, on WHOX's petrol; the **app's** is the same, and the one Android cuts to a phone's own shape has more ground around it. The pictures an **install window** shows are the page itself (`tools/app_pictures.js`). A **shared link** shows the name over the dial and five posters, whole. A station's **lock-screen picture** is its poster, square, with its call letters, its frequency and name, and the needle on its spot on its band's dial.
 
 ## Do's and Don'ts
 

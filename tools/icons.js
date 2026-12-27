@@ -4,6 +4,9 @@
 //
 //   favicon.ico            32 px, for browsers that ask for an .ico (the others take icon.svg itself)
 //   apple-touch-icon.png   180 px, square: a phone rounds its corners
+//   app-192.png, app-512.png   the icon of the site put on a device as an app (docs/app.md)
+//   app-mask.png           the same for Android, 512 px, which cuts an icon to a shape of its own: drawn smaller, so that nothing
+//                          is lost but the ends of the strip
 //   og.png                 1200 × 630, the picture a shared link shows: the site's name over the dial, and five stations' posters
 //                          under it, whole
 //   stations/KEY.jpg       512 px, square (a JPEG, a third a PNG's weight): a station's picture for the phone's lock screen and the media controls
@@ -103,6 +106,16 @@ function ico(png, px) {
   const square = svg.replace('<rect width="64" height="64" rx="14"', '<rect width="64" height="64" rx="0"');
   if (square === svg) throw new Error("icon.svg's background isn't the rect this expects");
   fs.writeFileSync(path.join(OUT, 'apple-touch-icon.png'), await shot(icon(square, 180), 180, 180));
+  for (const px of [192, 512]) fs.writeFileSync(path.join(OUT, `app-${px}.png`), await shot(icon(svg, px), px, px, true));
+  // Whatever shape a phone cuts keeps the middle circle of 80% across: the needle's ring goes inside it, and the ground,
+  // the strip and its marks go on to the edges.
+  let wide = svg;
+  for (const [was, is] of [['viewBox="0 0 64 64"', 'viewBox="-6 -6 76 76"'], ['<rect width="64" height="64" rx="14"', '<rect x="-6" y="-6" width="76" height="76"'],
+    ['M0 33h64v18H0z', 'M-6 33h76v18H-6z'], ['M7 33v9', 'M-3 33v6M7 33v9'], ['M57 33v6', 'M57 33v6M67 33v9'], ['M37 26v38', 'M37 26v44']]) {
+    if (wide.split(was).length !== 2) throw new Error(`icon.svg doesn't hold ${was} once, as this expects`);
+    wide = wide.replace(was, is);
+  }
+  fs.writeFileSync(path.join(OUT, 'app-mask.png'), await shot(icon(wide, 512), 512, 512));
   const og = path.join(OUT, 'og.png');
   fs.writeFileSync(og, await shot(card(), 1200, 630));
   // in 128 colours, all its few inks need: a quarter the weight, and some apps show no picture over 300 KB
@@ -117,5 +130,5 @@ function ico(png, px) {
   }
   await browser.close();
   fs.rmSync(SHEETS, { recursive: true });
-  for (const f of ['favicon.ico', 'apple-touch-icon.png', 'og.png', ...STATIONS.map((S) => `stations/${S.key}.jpg`)]) console.log(`icons/${f}: ${fs.statSync(path.join(OUT, f)).size} bytes`);
+  for (const f of ['favicon.ico', 'apple-touch-icon.png', 'app-192.png', 'app-512.png', 'app-mask.png', 'og.png', ...STATIONS.map((S) => `stations/${S.key}.jpg`)]) console.log(`icons/${f}: ${fs.statSync(path.join(OUT, f)).size} bytes`);
 })().catch((e) => { console.error(e); process.exit(1); });

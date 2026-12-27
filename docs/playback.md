@@ -11,6 +11,8 @@
 - A page left open asks for `version.json` every hour and whenever it comes back to the front. With a newer build out,
   a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when switched off
   (audit A2).
+- The site put on a device as an app takes the weeks and their records from its own copy of the site, and everything
+  it plays from the network, as a browser does: [docs/app.md](app.md) says how, and why.
 
 ## The dial and the presets
 

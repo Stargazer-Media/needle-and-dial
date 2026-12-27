@@ -85,5 +85,6 @@ A branch can be heard on the site before it's merged, at `preview/<branch>/` bes
   branches whose previews are done with.
 - A preview is on the live site's address, so in a browser it shares the live page's saved settings: one that saves
   them differently can reset them.
+- It can be put on a phone as an app of its own, beside the site's ([docs/app.md](app.md#branch-previews)).
 - Its build job reads; the one that writes touches only `preview/<branch>/` on `gh-pages` and the pull request's
   comment. Pull requests from forks get no preview.
