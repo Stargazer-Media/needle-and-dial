@@ -5,8 +5,8 @@
   "listedNote": "true from the launch on 1 February 2027: search engines may list the live page and the site's pages (About, Updates, Credits, What doesn't air), while a branch preview and a debug copy keep their noindex tag (tools/build.py, tools/site_pages.py). Until then it was false, so every page carried one. No robots.txt: a crawler a robots.txt turns away never reads a page's noindex tag.",
   "social": [
     {"name": "Facebook", "url": "https://www.facebook.com/"},
-    {"name": "Instagram", "url": "https://www.instagram.com/"},
+    {"name": "Instagram", "url": "https://www.instagram.com/needleanddial/"},
     {"name": "X", "url": "https://x.com/"}
   ],
-  "socialNote": "The site's accounts on other networks, which every page's footer links in this order (tools/ndlib.py, follow). Stand-ins until Matt makes the accounts (27 Dec 2026): each address is its network's front page. Put an account's own address in its place, https://x.com/NAME say, and nothing else has to change."
+  "socialNote": "The site's accounts on other networks, which every page's footer links in this order (tools/ndlib.py, follow). Instagram's is the site's own account (27 Dec 2026). Facebook's and X's are stand-ins until Matt makes theirs: each address is its network's front page. Put an account's own address in its place, https://x.com/NAME say, and nothing else has to change."
 }
