@@ -41,7 +41,7 @@ SAID = {k: re.compile(v, re.I) for k, v in WORDS.items()}
 STRONG = ('easter', 'friday', 'risen', 'cross', 'lent', 'eggs', 'service')  # what a passage is printed for
 MOST, OPENS, CLOSES, HOURS = 14, 45, 30, 4.6  # passages printed of one, the words of its opening and its end, and how long a share may run
 READS = 17  # the first share that reads hear.json's picked stretches whole
-WHOLE = ('numbers', 'jukebox')  # printed whole, a minute to a line: no list or book says what a pirate said, or what a comic song of 1917 sings
+WHOLE = ('numbers', 'jukebox', 'storytime')  # printed whole, a minute to a line: what a pirate said, what a comic song of 1917 sings, a story's every word
 
 
 def share(rows, part, parts):
