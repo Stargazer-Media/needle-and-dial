@@ -1274,5 +1274,9 @@
 {"sh": "takefive", "dt": "2011-02-07", "i": "KbndTakeFive02-07-11", "f": "TakeFive_Daily3.mp3", "d": 296},
 {"sh": "takefive", "dt": "2011-02-09", "i": "KbndTakeFive02-09-11", "f": "TakeFive_Daily5.mp3", "d": 303},
 {"sh": "takefive", "dt": "2011-02-11", "i": "KbndTakeFive02-11-11", "f": "TakeFive_Daily6.mp3", "d": 297}
+]},
+{"name": "WKAC in Athens, Alabama", "hours": 2.0, "files": [
+{"sh": "dial", "dt": "2011-02-21", "i": "Classifieds02-21-11", "f": "Classifieds.mp3", "d": 3643},
+{"sh": "dial", "dt": "2011-03-07", "i": "Classifieds03-07-11", "f": "Classifieds.mp3", "d": 3528}
 ]}
 ]}
