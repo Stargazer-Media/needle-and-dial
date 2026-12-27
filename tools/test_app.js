@@ -98,8 +98,11 @@ const log = async (page) => { const l = await page.evaluate(() => window.SKY.log
 const buildOn = (page) => page.evaluate(() => document.documentElement.dataset.build || 'first');
 const shown = (page) => page.evaluate(() => ['.app-out', '.app-in'].filter((s) => [...document.querySelectorAll(s)].some((e) => e.getClientRects().length)).join(' and '));
 const workers = (page) => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).map((r) => new URL(r.scope).pathname + ' ' + (r.active ? r.active.state : 'waiting')).sort());
-const copies = (page) => page.evaluate(async () => { const out = {}; for (const n of (await caches.keys()).sort()) out[n] = (await (await caches.open(n)).keys()).map((r) => r.url); return out; });
-const taken = (page, name) => until(`the copy ${name}`, async () => (await workers(page)).some((w) => / activated$/.test(w)) && Object.keys(await copies(page)).includes(name) && !(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).installing)));
+// The names of the copies on the device, and what one holds. Opening a copy that has just been taken off puts it back, empty,
+// so while the workers are at it, only their names are asked for.
+const copies = (page) => page.evaluate(async () => (await caches.keys()).sort());
+const holds = (page, name) => page.evaluate(async (n) => (await (await caches.open(n)).keys()).map((r) => r.url), name);
+const taken = (page, name) => until(`the copy ${name}`, async () => (await workers(page)).some((w) => / activated$/.test(w)) && (await copies(page)).includes(name) && !(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).installing)));
 const forget = async (ctx, page) => { const c = await ctx.newCDPSession(page); await c.send('Network.clearBrowserCache'); await c.detach(); }; // the browser's own cache
 
 // ---- A visitor in a browser, and the app installed from there.
@@ -118,7 +121,7 @@ async function installing() {
   const without = pages.filter((f) => { const h = fs.readFileSync(path.join(DIST, f), 'utf8'); return !h.includes('<link rel="manifest" href="app.webmanifest">') || !/Content-Security-Policy" content="[^"]*manifest-src 'self'/.test(h); });
   check(`each of the site's ${pages.length} pages names it, and may load it`, pages.length === 5 && !without.length, without);
   await sleep(1200);
-  check('someone listening in a browser gets no worker and no copy, and is told how to install the app', !(await workers(tab)).length && !Object.keys(await copies(tab)).length && await shown(tab) === '.app-out', [await workers(tab), await copies(tab), await shown(tab)]);
+  check('someone listening in a browser gets no worker and no copy, and is told how to install the app', !(await workers(tab)).length && !(await copies(tab)).length && await shown(tab) === '.app-out', [await workers(tab), await copies(tab), await shown(tab)]);
 
   await until("the browser's offer to install it", () => tab.evaluate(() => !document.querySelector('#appGet').hidden));
   const press = await tab.evaluate(async () => {
@@ -156,7 +159,7 @@ async function tabs() {
   await go(tab, site.url);
   const say = await installed();
   await until('the log to say so', async () => /the app keeps no copy of the site here/.test(await log(tab))).catch(() => {});
-  check('a browser with no static routes gets no worker and keeps no copy, and the log says so', /the app keeps no copy of the site here/.test(await log(tab)) && !(await workers(tab)).length && !Object.keys(await copies(tab)).length, [await workers(tab), await copies(tab)]);
+  check('a browser with no static routes gets no worker and keeps no copy, and the log says so', /the app keeps no copy of the site here/.test(await log(tab)) && !(await workers(tab)).length && !(await copies(tab)).length, [await workers(tab), await copies(tab)]);
   delete site.put['/sw.js'];
   await go(tab, site.url); await installed(); await taken(tab, copyOf(DIST).name);
   check('once the app is installed, the tab says so, and has the copy taken for it', /is installed/.test(say), say);
@@ -173,7 +176,7 @@ self.addEventListener('message', (e) => { if (e.data) for (const t = Date.now();
   site.put['/sw.js'] = witness(DIST);
   let ctx = await chrome('app', '--app=' + base), app = ctx.pages()[0];
   await ready(app); await taken(app, COPY.name);
-  const has = (await copies(app))[COPY.name].map((u) => u.slice(base.length) || './').sort();
+  const has = (await holds(app, COPY.name)).map((u) => u.slice(base.length) || './').sort();
   check(`the app keeps a copy of the site, whole: ${COPY.files.length} files`, has.join() === COPY.files.map(([f]) => f).sort().join(), has.length);
 
   // Listening, with the worker there: two stations, the second tuned in with the worker asleep, and then by hand each kind
@@ -239,17 +242,19 @@ self.addEventListener('message', (e) => { if (e.data) for (const t = Date.now();
 // ---- From one build to the next: a new one, one half up, a preview's beside it, and the switch turned off.
 async function renewing() {
   const site = await serve(DIST), base = site.url, ctx = await chrome('renewed', '--app=' + base), app = ctx.pages()[0], FIRST = copyOf(DIST);
-  await ready(app); await taken(app, FIRST.name);
+  const told = async () => (await log(app)).split('\n').flatMap((l) => /the app [^:]*copy.*/.exec(l) || []); // what the log says of the copy
+  await ready(app); await taken(app, FIRST.name); await until('the log to say so', async () => (await told()).some((l) => /has its new copy/.test(l))).catch(() => {});
+  const first = await told();
   // A new build, with a page, a poster and the page beside it changed: opened, the app shows it at once, and takes those.
   const two = build('two', { ...signed('two'), 'about.html': (b) => Buffer.concat([b, Buffer.from('\n')]), 'posters/whodunit.webp': (b) => Buffer.concat([b, Buffer.from('\0')]) }), TWO = copyOf(two);
   const open = async () => { await forget(ctx, app); await go(app, base); return buildOn(app); };
   Object.assign(site, { root: two, log: [] });
   const shows = await open();
-  await taken(app, TWO.name); await until('the old copy to go', async () => Object.keys(await copies(app)).length === 1).catch(() => {});
-  const fetched = site.log.filter((x) => x.copying && x.status === 200).map((x) => x.path).sort(), left = Object.keys(await copies(app));
-  const said = (await log(app)).split('\n').flatMap((l) => /the app [^:]*copy.*/.exec(l) || []).slice(-3);
+  await taken(app, TWO.name); await until('the old copy to go', async () => (await copies(app)).length === 1).catch(() => {});
+  const fetched = site.log.filter((x) => x.copying && x.status === 200).map((x) => x.path).sort(), left = await copies(app);
+  const said = (await told()).slice(-3);
   check('a new build is shown as the app opens, and its copy fetches only what changed', shows === 'two' && fetched.every((p) => ['/', '/about.html', '/posters/whodunit.webp'].includes(p)) && fetched.includes('/about.html') && left.join() === TWO.name, { shows, fetched, left });
-  check('and the log says so', said.join() === 'the app has its copy of the site,the app is taking a copy of the site,the app has its new copy of the site', said);
+  check('and the log says so, as it did of the first, each thing once', first.join() === 'the app is taking a copy of the site,the app has its new copy of the site' && said.join() === `the app has its copy of the site,${first.join()}`, [first, said]);
   site.down = true;
   check('with the site down after it, the app opens as the new build', await open() === 'two');
   site.down = false;
@@ -262,30 +267,32 @@ async function renewing() {
   site.down = true;
   const kept = await open();
   Object.assign(site, { down: false, put: {} });
-  check('a build only half up is left for later, and the copy before it stays whole', half === 'two' && kept === 'two' && Object.keys(await copies(app)).includes(TWO.name), [half, kept, Object.keys(await copies(app))]);
+  check('a build only half up is left for later, and the copy before it stays whole', half === 'two' && kept === 'two' && (await copies(app)).includes(TWO.name), [half, kept, await copies(app)]);
   const then = await open();
-  await taken(app, THREE.name); await until('the old copy to go', async () => Object.keys(await copies(app)).length === 1).catch(() => {});
-  check('once it is all up, the app takes it', then === 'three' && Object.keys(await copies(app)).join() === THREE.name, [then, Object.keys(await copies(app))]);
+  await taken(app, THREE.name); await until('the old copy to go', async () => (await copies(app)).length === 1).catch(() => {});
+  check('once it is all up, the app takes it', then === 'three' && (await copies(app)).join() === THREE.name, [then, await copies(app)]);
 
   // A branch's preview, under the site: an app of its own, that keeps a copy of its own and leaves the site's be.
   const four = build('four', signed('four')), other = build('other', signed('other'), { slug: 'a-branch' }), FOUR = copyOf(four), OTHER = copyOf(other), its = JSON.parse(fs.readFileSync(path.join(other, 'app.webmanifest'), 'utf8'));
   fs.mkdirSync(path.join(four, 'preview')); fs.symlinkSync(other, path.join(four, 'preview', 'a-branch'));
   Object.assign(site, { root: four });
   await go(app, base + 'preview/a-branch/'); await taken(app, OTHER.name);
-  const both = Object.keys(await copies(app)), who = await buildOn(app);
-  await open(); await taken(app, FOUR.name); await until('the old copy to go', async () => !Object.keys(await copies(app)).includes(THREE.name)).catch(() => {});
-  const after = Object.keys(await copies(app)), w = await workers(app);
+  const both = await copies(app), who = await buildOn(app);
+  await open(); await taken(app, FOUR.name); await until('the old copy to go', async () => !(await copies(app)).includes(THREE.name)).catch(() => {});
+  const after = await copies(app), w = await workers(app);
   check("a branch's preview is an app of its own, with a copy of its own, and neither touches the other's", its.id === '/preview/a-branch/' && /preview/.test(its.name) && who === 'other' && both.join() === [OTHER.name, THREE.name].sort().join() && after.join() === [FOUR.name, OTHER.name].sort().join() && w.length === 2, [its.id, its.name, who, both, after, w]);
 
   // offline: false in src/site.json; and then the build before's page, from a browser's cache say, still asking for a copy.
-  const five = build('five', signed('five'), { offline: false }), gone = async () => Object.keys(await copies(app)).join() === OTHER.name && (await workers(app)).join() === '/preview/a-branch/ activated';
+  const five = build('five', signed('five'), { offline: false }), gone = async () => (await copies(app)).join() === OTHER.name && (await workers(app)).join() === '/preview/a-branch/ activated';
   fs.mkdirSync(path.join(five, 'preview')); fs.symlinkSync(other, path.join(five, 'preview', 'a-branch'));
   Object.assign(site, { root: five });
   const off = [await open()];
   await until('the copy and its worker to go', gone).catch(() => {});
-  off.push(await gone(), Object.keys(await copies(app)), await workers(app));
+  off.push(await gone(), await copies(app), await workers(app));
   site.put['/'] = fs.readFileSync(path.join(four, 'index.html'));
-  off.push(await open()); await sleep(1500); off.push(await gone(), Object.keys(await copies(app)), await workers(app));
+  off.push(await open());
+  await until('the worker it asks for to come and go', async () => /has its new copy|didn’t come whole/.test(await log(app))).catch(() => {}); await until('nothing to be left of it', gone).catch(() => {});
+  off.push(await gone(), await copies(app), await workers(app));
   check("the switch in src/site.json takes the site's copy and its worker off again, and leaves a preview's", off[0] === 'five' && off[1] && off[4] === 'four' && off[5], off);
   await ctx.close(); site.close();
 }
