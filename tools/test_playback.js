@@ -2041,7 +2041,7 @@ async function markupTitle(browser) {
   let hits = 0;
   for (const s of snaps) for (const st of lists(s.catalog)) st.e = st.e.map((x) => { const p = typeof x === 'string' ? x.split('|') : null; if (!p || p[0] !== id || p[1] !== file) return x; hits++; p[4] = TITLE; return p.join('|'); });
   if (!hits) return { name, ok: false, problems: [`no catalog entry for ${id}|${file}`], log: '' };
-  const t = await open(browser, { at: end(a.c), first: a.c, html: inlined(snaps) }, { strict: false, timers: 'slow' });
+  const t = await open(browser, { at: end(a.c), first: a.c, lead: 40, html: inlined(snaps) }, { strict: false, timers: 'slow' }); // GitHub's Mac can take 12 s to start the page: the record has to be on still
   const { page } = t, problems = [];
   let st; // the card is drawn a few times a second: it may not show the record yet
   for (let i = 0; i < 25 && !(st && st.card.includes('Argyle')); i++) { if (st) await sleep(200); st = await page.evaluate(() => ({ card: document.querySelector('#card').textContent, ran: window.__ran, el: !!document.querySelector('.nd-test') })); }
