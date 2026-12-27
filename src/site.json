@@ -7,8 +7,8 @@
   "offlineNote": "Whether the site put on a phone or computer as an app keeps a copy of itself there, to open with no connection (docs/app.md). false is the way to take that back everywhere: each app then drops its copy, and the worker that kept it, the next time it's opened.",
   "social": [
     {"name": "Facebook", "url": "https://www.facebook.com/"},
-    {"name": "Instagram", "url": "https://www.instagram.com/"},
+    {"name": "Instagram", "url": "https://www.instagram.com/needleanddial/"},
     {"name": "X", "url": "https://x.com/"}
   ],
-  "socialNote": "The site's accounts on other networks, which every page's footer links in this order (tools/ndlib.py, follow). Stand-ins until Matt makes the accounts (27 Dec 2026): each address is its network's front page. Put an account's own address in its place, https://x.com/NAME say, and nothing else has to change."
+  "socialNote": "The site's accounts on other networks, which every page's footer links in this order (tools/ndlib.py, follow). Instagram's is the site's own account (27 Dec 2026). Facebook's and X's are stand-ins until Matt makes theirs: each address is its network's front page. Put an account's own address in its place, https://x.com/NAME say, and nothing else has to change."
 }
