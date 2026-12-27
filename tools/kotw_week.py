@@ -74,12 +74,12 @@ COUNTRY = ('wxxq', 'wow', 'krcs', 'kbcw', 'wolt', 'kkow', 'kclc')  # and every o
 NOON = ('bugs', 'pets', 'chamber', 'pets', 'bugs')  # the noon half hour's local feature, by weekday
 RECORDS = ('mostly', 'rhythm', 'swing', 'frank', 'dusty')  # Sunday's old records, an hour at a time
 KIN = {k: want for want in (*MUSIC, TOWNS, COUNTRY, RECORDS) if isinstance(want, tuple) for k in want}  # the shows one day's records are from, where they're several
-FEATURES = ('yourtown', 'newsmakers', 'chamber', 'pets', 'bugs')  # what fills a stretch a show left by ending early
+FEATURES = ('yourtown', 'takefive', 'newsmakers', 'chamber', 'pets', 'bugs')  # what fills a stretch a show left by ending early
 ANYTIME = ('pets',)  # and, where none of those is near enough its own time of year, one that needn't be
 LAST = ('pets', 'bugs')  # and one of these before minutes of nothing, heard in the last half hour or not
 TUNES = ('cmt',)  # and first, among the records, a quarter hour of more
 CLOCKED = ('gmc', 'standard', 'wpxn')  # the shows on their own clock, which a feature may come in the middle of
-SPACED = ('chamber', 'pets', 'bugs')  # the shortest of them, the same voice every time: not twice in half an hour
+SPACED = ('takefive', 'chamber', 'pets', 'bugs')  # the shortest of them, the same voice every time: not twice in half an hour
 MOST = 4  # times a day, at most, that one of those airs, unless there'd be minutes of nothing
 GAMES = {5: (((8, 25), (11, 10), 'football'), ((12, 1), (3, 8), 'basketball'), ((4, 1), (8, 15), 'legion')),  # Saturday's and Sunday's game, by season
          6: (((4, 1), (10, 7), 'sox'), ((10, 8), (11, 25), 'volleyball'), ((12, 1), (3, 8), 'basketball'))}
@@ -159,7 +159,7 @@ def blocks(day, on, off):
         b.append((T(13), T(17), 'game', [game, *after]) if game else (T(13), T(15), 'hour', ['cir']))
         if not game:
             b.append((T(15), T(17), 'music', ['edge']))
-        b.append((T(17), T(18), 'hour', ['genmills']) if within(day, (2, 13), (11, 10)) else (T(17), T(18), 'music', ['edge']))
+        b.append((T(17), T(18), 'hour', ['genmills']) if within(day, (2, 20), (11, 10)) else (T(17), T(18), 'music', ['edge']))
         b += [(T(18), T(18, 35), 'hour', ['riders']), (T(18, 35), T(21), 'music', ['clay'])] if within(day, (3, 1), (11, 10)) else [(T(18), T(21), 'music', ['clay'])]
     else:
         game = next((g for a, e, g in GAMES[6] if within(day, a, e)), None)

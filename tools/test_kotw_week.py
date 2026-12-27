@@ -301,6 +301,11 @@ for text, pause in (("We'll be right back. Right after this, it's Mr. Jones with
 got = [(text, over) for _, _, text, _, over in listen.sentences(said)]
 check(got == [("We'll be right back.", True), ("Right after this, it's Mr. Jones with the farm report.", True), ('And he said that', False), ('corn was up', False)], f'sentences from words: {got}')
 
+# ---- A stretch to hear with everything at once: whole, or in pieces a runner has the memory for, each running into the next
+got = listen.pieces(8, 252)
+check(listen.pieces(424, 456) == [(424, 456)] and got[0][0] == 8 and got[-1][1] == 252, f'the pieces of a stretch: {got}')
+check(all(b - a <= listen.ONCE for a, b in got) and all(abs(b - c - listen.OVER) < 1e-6 for (_, b), (c, _) in zip(got, got[1:], strict=False)), f'the pieces of a stretch: {got}')
+
 # ---- What's spelled out at an edge: a letter that lasts is one letter, two with nothing between them are two, | parts words
 letters = {0: '<pad>', 4: '|', 5: 'E', 6: 'T', 10: 'I', 11: 'H', 12: 'S'}
 got = [[round(a, 2), round(b, 2), w, round(p, 1)] for a, b, w, p in listen.spelled([0, 6, 6, 11, 0, 10, 12, 12, 0, 4, 4, 0, 6, 0, 5, 0, 5, 4], [0.9] * 10 + [0.4] + [0.8] * 7, letters)]

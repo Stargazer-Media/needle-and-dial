@@ -74,6 +74,7 @@ EDGE = 10  # seconds heard on either side of a stop
 SIDE, BESIDE, LOOK, ALONE = 12, 0.8, 4, 9  # and of one a drafted week has; how near it the sound's level is written down; and how much of what plays is heard alone
 SPELLED, FADE, QUICK = 8, 0.06, 0.015  # seconds spelled out either side of an edge; how long before a stop the radio starts to turn it down, and how fast (src/page/08-carrier.js)
 PARTED, HIFI, PIECE = (12, 6), 44100, 343980  # seconds taken apart before an edge and after it; and the samples a second, and how many at a time, that Demucs takes
+ONCE, OVER = 75, 2  # the seconds of a stretch heard at once, since the speller's memory grows with their square (244 took all of a runner's, 26 Dec 2026); and how far each piece of a longer one runs into the next
 KINDS, NAMED, EACH = ('Speech', 'Singing', 'Music'), (5.76, 3.84), 0.24  # what a second may sound like; the seconds before an edge and after it that are named, 0.96 at a time; and how far apart those start
 DRAWN, BANDS, SHADES = 15, 32, '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-'  # seconds of a picture either side, its bands of pitch, and how loud each is: -92 dB below full scale and less, then 1.2 dB a step
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
@@ -117,6 +118,13 @@ def stretches(secs, every=0):
         end = int(secs) - MINUTE
         return out + [(t, MINUTE) for t in range(every, end - MINUTE, every)] + ([(end, MINUTE)] if end > OPENING else [])
     return out + [(round(secs * at), STRETCH) for at in LATER if secs * at > OPENING and secs * at + STRETCH < secs]
+
+
+def pieces(start, end):
+    """A stretch as it's heard, whole or in equal pieces short enough for a runner: (start, end) of each."""
+    n = max(1, -(-(end - start - OVER) // (ONCE - OVER)))
+    each = (end - start - OVER) / n
+    return [(start + k * each, start + (k + 1) * each + OVER) for k in range(int(n))]
 
 
 def audio(ident, name, start, secs):
@@ -456,8 +464,7 @@ def main(k, of):
                 fine, speller, parter = fine or Listener(FINE, FINE_REVISION).model, speller or Speller(), parter or Parter()
                 kept = MM.known()[f"{ident}/{f['name']}"]
                 with tempfile.TemporaryDirectory() as folder:
-                    for start, end in ask['around']:
-                        start = max(0, start)
+                    for start, end in (p for a, b in ask['around'] for p in pieces(max(0, a), b)):
                         x = nearby(ident, f['name'], kept, start, end, folder, HIFI, 2)
                         got, *drawn = heard_apart(fine, speller, parter, x, start)
                         end = start + x.shape[1] / HIFI
