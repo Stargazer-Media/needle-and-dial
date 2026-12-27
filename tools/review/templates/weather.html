@@ -100,9 +100,10 @@ __NOTES__
   const mk = (x) => { const m = marks[x.k]; return m && m.rec === x.rec ? m : {}; };
   const put = (k, v) => { marks[k] = Object.assign({}, mk(BY[k]), v, { rec: BY[k].rec }); };
   const date = (x) => new Date(x + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-  function paint() {
-    for (const x of ALL) {
-      const m = mk(x), t = document.querySelector(`[data-t="${x.k}"]`), n = t.querySelector('textarea');
+  const T = Object.fromEntries([...document.querySelectorAll('.t')].map((t) => [t.dataset.t, t]));
+  function paint(k) { // one ticket's marks, or everyone's, and the line at the bottom
+    for (const x of k ? [BY[k]] : ALL) {
+      const m = mk(x), t = T[x.k], n = t.querySelector('textarea');
       t.querySelectorAll('input').forEach((i) => { i.checked = i.value === m.mark; });
       if (n.value !== (m.note || '')) n.value = m.note || '';
       t.classList.toggle('change', m.mark === 'change');
@@ -132,8 +133,8 @@ __NOTES__
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($('sum').textContent).then(() => done('Copied'), pick); else pick();
     }
   });
-  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.k) { put(t.dataset.k, { mark: t.value }); save(); paint(); } });
-  document.addEventListener('input', (e) => { const t = e.target; if (t.dataset.note) { put(t.dataset.note, { note: t.value }); save(); paint(); } });
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.k) { put(t.dataset.k, { mark: t.value }); save(); paint(t.dataset.k); } });
+  document.addEventListener('input', (e) => { const t = e.target; if (t.dataset.note) { put(t.dataset.note, { note: t.value }); save(); paint(t.dataset.note); } });
   // One station alone: its reports day by day, every day open.
   $('who').addEventListener('change', () => {
     stop();

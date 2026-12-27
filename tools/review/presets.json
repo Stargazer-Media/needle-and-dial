@@ -233,7 +233,7 @@
   "batch": {
    "title": "The stations' weather",
    "key": "nd-weather-{first}",
-   "intro": "<p>Twelve stations give the weather of their own city, on the same date in the year one of their shows comes from, each read by its own announcer. The first day is open below; press a day to open it, or pick one station to hear it day after day.</p>\n<p>Mark each report Good or Change, with a note if it helps, and send me the line at the bottom.</p>",
+   "intro": "<p>Twelve stations give the weather of their own city, on the same date in the year one of their shows comes from, each read by its own announcer. The first day is open below; press a day to open it, or pick one station to hear it day after day.</p>\n<p>There's no need to hear them all. Mark any that should change, with a note if it helps, and send me the line at the bottom.</p>",
    "notes": "<p>A station gives the day's report about once an hour, in the gap after a show, where there's room for it. No show moves to make way.</p>\n<p>Every figure is what NOAA recorded in that city on that date, and the line under each report says what that was. New York before 1954 has no hourly record, so those reports say nothing of the sky or the wind.</p>\n<p>A report marked Change is written or said another way and recorded again, alone, and comes back on this page unmarked. The rest keep their recordings and your marks.</p>"
   }
  }
