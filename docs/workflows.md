@@ -41,6 +41,15 @@ workflow, it also runs on a branch that changes its script. A
 push to a branch named after one no longer starts it, so a stale branch can't set off a whole measuring run (audit
 O4).
 
+## The count of who wrote what
+
+Who wrote what (`.github/workflows/credits.yml`) counts every night, at 08:23 UTC, how much of the project each Claude
+model has written and how much people have ([credits/README.md](../credits/README.md)), and commits `credits/share.csv`
+and `credits/parts.csv` to `main` if they've changed. The site doesn't use them, and the commit starts no other run. A
+night that GitHub skips loses nothing, because the next run counts every day that's missing. To have it sooner: Actions,
+Who wrote what, Run workflow. It also runs on a pull request that changes the count, and saves nothing there. The third
+table, `credits/threads.csv`, is kept by hand, and CI checks that the count can read it (`tools/test_credits.py`).
+
 ## Checks in other browsers
 
 CI runs the playback checks in Chrome on every push. Playback in other browsers (`.github/workflows/playback-browsers.yml`,
