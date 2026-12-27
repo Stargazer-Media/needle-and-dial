@@ -1,0 +1,1094 @@
+{
+ "from": "2027-03-21",
+ "to": "2027-03-28",
+ "k": "ea",
+ "note": "What the stations play for Easter (research/easter/build.py, from picks.json): from and to are its first and last day; k its kind; days, only, set, fill and sacred its tables (src/engine/04-holidays-blocks.js, tools/blocks.py).",
+ "days": [
+  [
+   "03-21",
+   "03-28",
+   "ea",
+   0,
+   0,
+   24
+  ]
+ ],
+ "only": {
+  "gramophone": [
+   [
+    "03-21",
+    "03-21",
+    "pa",
+    0,
+    8.0,
+    9.0
+   ],
+   [
+    "03-26",
+    "03-26",
+    "gf",
+    0,
+    15.0,
+    16.0
+   ],
+   [
+    "03-28",
+    "03-28",
+    "ea",
+    0,
+    8.0,
+    10.0
+   ]
+  ],
+  "jukebox": [
+   [
+    "03-21",
+    "03-21",
+    "pa",
+    0,
+    8.0,
+    20.0
+   ],
+   [
+    "03-26",
+    "03-26",
+    "gf",
+    0,
+    12.0,
+    15.0
+   ],
+   [
+    "03-28",
+    "03-28",
+    "ea",
+    0,
+    8.0,
+    20.0
+   ]
+  ]
+ },
+ "set": {
+  "laugh": [
+   [
+    "03-28",
+    "13:00",
+    "OTRR_Jack_Benny_Singles_1935-1936/JB 1936-04-12 From Cleveland - Ah, Wilderness.mp3"
+   ],
+   [
+    "03-28",
+    "13:30",
+    "OTRR_Jack_Benny_Singles_1936-1937/JB 1937-03-28 The Train Ride To Hollywood.mp3"
+   ],
+   [
+    "03-28",
+    "14:00",
+    "OTRR_Jack_Benny_Singles_1937-1938/JB 1938-04-17 Easter Show.mp3"
+   ],
+   [
+    "03-28",
+    "14:30",
+    "OTRR_Jack_Benny_Singles_1938-1939/JB 1939-04-09 Easter Show - 'Four Girls In White'.mp3"
+   ],
+   [
+    "03-28",
+    "15:00",
+    "OTRR_Jack_Benny_Singles_1939-1940/JB 1940-03-24 Trailer Of Pinocchio.mp3"
+   ],
+   [
+    "03-28",
+    "15:30",
+    "OTRR_Jack_Benny_Singles_1940-1941/JB 1941-04-13 Jack Prepares For Appearance On The Quiz Kids.mp3"
+   ],
+   [
+    "03-28",
+    "16:00",
+    "OTRR_Jack_Benny_Singles_1941-1942/JB 1942-04-05 Don Won't Read Jack's Jell-O Commercial.mp3"
+   ],
+   [
+    "03-28",
+    "16:30",
+    "OTRR_Jack_Benny_Singles_1942-1943/JB 1943-04-25 Jack's swimming pool - Rochester's horse is in the Kentucky Derby.mp3"
+   ],
+   [
+    "03-28",
+    "17:00",
+    "OTRR_Jack_Benny_Singles_1943-1944/JB 1944-04-09 Repairing Jack's sidewalk.mp3"
+   ],
+   [
+    "03-28",
+    "17:30",
+    "OTRR_Jack_Benny_Singles_1944-1945/JB 1945-04-01 How Jack Met Phil Harris (AFRS).mp3"
+   ],
+   [
+    "03-28",
+    "18:00",
+    "OTRR_Jack_Benny_Singles_1945-1946/JB 1946-04-21 Aboard the Saratoga (4 days before it sank).mp3"
+   ],
+   [
+    "03-28",
+    "18:30",
+    "OTRR_Jack_Benny_Singles_1946-1947/JB 1947-04-06 Jack Asks Goldwyn To Do Jack's Life.mp3"
+   ],
+   [
+    "03-28",
+    "19:00",
+    "OTRR_Jack_Benny_Singles_1947-1948/JB 1948-03-28 Your money or your life - Ronald Colman's Oscar is stolen.mp3"
+   ],
+   [
+    "03-28",
+    "19:31",
+    "OTRR_Our_Miss_Brooks_Singles/Our Miss Brooks 1949-04-17 (037) Easter Outfit.mp3"
+   ],
+   [
+    "03-28",
+    "20:00",
+    "OTRR_Our_Miss_Brooks_Singles/Our Miss Brooks 1950-04-09 (087) Easter Egg Dye.mp3"
+   ],
+   [
+    "03-28",
+    "20:30",
+    "Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 43-04-25 (079) Rabbits.mp3"
+   ],
+   [
+    "03-28",
+    "21:00",
+    "OTRR_Jack_Benny_Singles_1948-1949/JB 1949-04-17 A Walk Through The Easter Parade.mp3"
+   ],
+   [
+    "03-28",
+    "21:30",
+    "OTRR_Harris_Faye_Singles/PhilHarris50-04-09139TheEasterBunny.mp3"
+   ]
+  ],
+  "whodunit": [
+   [
+    "03-28",
+    "18:30",
+    "OTRR_Nick_Carter_Master_Detective_Singles/Nick Carter 48-03-28 (333) The Case of the Martyred Rat.mp3"
+   ],
+   [
+    "03-28",
+    "20:30",
+    "OTRR_Man_Called_X_Singles/Man Called X 48-03-28 (52) A Ruby for Pearl.mp3"
+   ]
+  ],
+  "midnight": [
+   [
+    "03-28",
+    "16:00",
+    "OTRR_CBS_Radio_Workshop_Singles/CBS_Radio_Workshop_57-04-21_ep64_The_Son_of_Man.mp3"
+   ],
+   [
+    "03-28",
+    "22:00",
+    "OTRR_Escape_Singles/Escape_48-03-28_-034-_A_Shipment_of_Mute_Fate_-Harry_Bartell-.mp3"
+   ]
+  ],
+  "saddle": [
+   [
+    "03-28",
+    "20:00",
+    "OTRR_Tales_of_the_Texas_Rangers_Single/Tales of the Texas Rangers 1951-03-25 (36) Breakdown.mp3"
+   ]
+  ],
+  "nocturne": [
+   [
+    "03-21",
+    "10:00",
+    "BachOrganWorksByJamesKibbie/BWV0735.mp3"
+   ],
+   [
+    "03-26",
+    "15:00",
+    "BachOrganWorksByJamesKibbie/BWV0618.mp3"
+   ],
+   [
+    "03-26",
+    "20:00",
+    "uso20100529/uso20100529-005-brahms-ein-deutsches-requiem-mvtI.mp3"
+   ],
+   [
+    "03-28",
+    "00:00",
+    "Rimsky-Korsakov_RussianOverture/NikolaiRimsky-korsakov-RussianEasterFestivalOvertureOp.36.mp3"
+   ],
+   [
+    "03-28",
+    "07:00",
+    "BachOrganWorksByJamesKibbie/BWV0625.mp3"
+   ],
+   [
+    "03-28",
+    "20:00",
+    "uso20080601/uso20080601-01-mahler-symphony2-mvtI.mp3"
+   ]
+  ],
+  "tapers": [
+   [
+    "03-28",
+    "20:00",
+    "gd1969-04-06.142124.fm.ordon.smith.miller.clugston.flac1648/Gd69-04-06T01GoodMorningLittleSchoolgirl.mp3"
+   ]
+  ],
+  "storytime": [
+   [
+    "03-22",
+    "18:00",
+    "story_candy_rabbit_cs_librivox/candyrabbit_01_hope_64kb.mp3"
+   ],
+   [
+    "03-22",
+    "18:11",
+    "story_candy_rabbit_cs_librivox/candyrabbit_02_hope_64kb.mp3"
+   ],
+   [
+    "03-22",
+    "19:00",
+    "waifsandstrays_1303_librivox/waifsandstrays_01_henry_64kb.mp3"
+   ],
+   [
+    "03-23",
+    "18:00",
+    "story_candy_rabbit_cs_librivox/candyrabbit_03_hope_64kb.mp3"
+   ],
+   [
+    "03-23",
+    "18:09",
+    "story_candy_rabbit_cs_librivox/candyrabbit_04_hope_64kb.mp3"
+   ],
+   [
+    "03-23",
+    "19:00",
+    "short_story_053_1212_librivox/shortstory053_12_peasantmarey_js_64kb.mp3"
+   ],
+   [
+    "03-24",
+    "18:00",
+    "story_candy_rabbit_cs_librivox/candyrabbit_05_hope_64kb.mp3"
+   ],
+   [
+    "03-24",
+    "18:12",
+    "story_candy_rabbit_cs_librivox/candyrabbit_06_hope_64kb.mp3"
+   ],
+   [
+    "03-24",
+    "19:00",
+    "childrensshortworks050_2208_librivox/csw050_selfishgiant_jbm_64kb.mp3"
+   ],
+   [
+    "03-25",
+    "18:00",
+    "story_candy_rabbit_cs_librivox/candyrabbit_07_hope_64kb.mp3"
+   ],
+   [
+    "03-25",
+    "18:09",
+    "story_candy_rabbit_cs_librivox/candyrabbit_08_hope_64kb.mp3"
+   ],
+   [
+    "03-25",
+    "19:00",
+    "shortstorycollection062_1512_librivox/shortstory062_15_bishop_64kb.mp3"
+   ],
+   [
+    "03-26",
+    "15:00",
+    "short_story_010_librivox/student_chekov_arc_64kb.mp3"
+   ],
+   [
+    "03-26",
+    "15:11",
+    "spc154_1604_librivox/spc154_goodfriday_ta_64kb.mp3"
+   ],
+   [
+    "03-26",
+    "18:00",
+    "story_candy_rabbit_cs_librivox/candyrabbit_09_hope_64kb.mp3"
+   ],
+   [
+    "03-26",
+    "18:11",
+    "story_candy_rabbit_cs_librivox/candyrabbit_10_hope_64kb.mp3"
+   ],
+   [
+    "03-26",
+    "19:00",
+    "christlegends_1607_librivox/christ_legends_11_lagerlof_64kb.mp3"
+   ],
+   [
+    "03-27",
+    "19:00",
+    "short_story_056_1307_librivox/shortstory056_03_candle_cs_64kb.mp3"
+   ],
+   [
+    "03-28",
+    "18:00",
+    "childrensshortworks048_2202_librivox/csw048_taleofpeterrabbit_rj_64kb.mp3"
+   ],
+   [
+    "03-28",
+    "18:10",
+    "childrensshortworks049_2206_librivox/csw049_benjaminbunny_ar_64kb.mp3"
+   ],
+   [
+    "03-28",
+    "18:20",
+    "collectionofbeatrixpotterstories_1409_librivox/collectionofbeatrixpotterstories_06_potter_64kb.mp3"
+   ],
+   [
+    "03-28",
+    "18:30",
+    "childrensshortworks06_1005_librivox/kidsshortworks006_01thevelveteenrabbit_jp_64kb.mp3"
+   ],
+   [
+    "03-28",
+    "19:00",
+    "strictlybusiness_2002_librivox/strictlybusiness_04_henry_64kb.mp3"
+   ]
+  ],
+  "numbers": [
+   [
+    "03-26",
+    "20:00",
+    "WBNY2010/BADFRIDAY.mp3"
+   ],
+   [
+    "03-28",
+    "11:00",
+    "car-109-a-easter-sunday-1979/CAR 109A  EASTER SUNDAY 1979.MP3"
+   ],
+   [
+    "03-28",
+    "13:00",
+    "WBNY2009/WBNYEASTEREXPLAINED09.mp3"
+   ],
+   [
+    "03-28",
+    "14:00",
+    "WBNY2010/WBNYEASTER2010.mp3"
+   ],
+   [
+    "03-28",
+    "14:30",
+    "WBNY2010/WBNYEASTER2012.mp3"
+   ],
+   [
+    "03-28",
+    "15:30",
+    "kracker-radio/2009-0411 rji club 32 easter show.mp3"
+   ],
+   [
+    "03-28",
+    "16:30",
+    "53-1964-03-29-sun-1630-1800-r-caroline-199m-chris-moore-simon-dee-some-edits/#53 1964 03 29 Sun 1630-1800 R Caroline (199m) - Chris Moore & Simon Dee (some edits).mp3"
+   ]
+  ]
+ },
+ "fill": [
+  [
+   "03-28",
+   0,
+   1
+  ]
+ ],
+ "sacred": {
+  "03-21": [
+   "08:00",
+   "09:00"
+  ],
+  "03-26": [
+   "15:00",
+   "16:00"
+  ],
+  "03-28": [
+   "08:00",
+   "10:00"
+  ]
+ },
+ "laugh": {
+  "s": [
+   {
+    "i": "OTRR_Jack_Benny_Singles_1935-1936",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1936-04-12 From Cleveland - Ah, Wilderness.mp3|1560|From Cleveland - Ah, Wilderness|1936-04-12"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1936-1937",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1937-03-28 The Train Ride To Hollywood.mp3|1770|The Train Ride To Hollywood|1937-03-28"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1937-1938",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1938-04-17 Easter Show.mp3|1770|Easter Show|1938-04-17"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1938-1939",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1939-04-09 Easter Show - 'Four Girls In White'.mp3|1770|Easter Show - 'Four Girls In White'|1939-04-09"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1939-1940",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1940-03-24 Trailer Of Pinocchio.mp3|1740|Trailer Of Pinocchio|1940-03-24"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1940-1941",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1941-04-13 Jack Prepares For Appearance On The Quiz Kids.mp3|1770|Jack Prepares For Appearance On The Quiz Kids|1941-04-13"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1941-1942",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1942-04-05 Don Won't Read Jack's Jell-O Commercial.mp3|1710|Don Won't Read Jack's Jell-O Commercial|1942-04-05"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1942-1943",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1943-04-25 Jack's swimming pool - Rochester's horse is in the Kentucky Derby.mp3|1770|Jack's swimming pool - Rochester's horse is in the Kentucky Derby|1943-04-25"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1943-1944",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1944-04-09 Repairing Jack's sidewalk.mp3|1605|Repairing Jack's sidewalk|1944-04-09"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1944-1945",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1945-04-01 How Jack Met Phil Harris (AFRS).mp3|1770|How Jack Met Phil Harris|1945-04-01"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1945-1946",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1946-04-21 Aboard the Saratoga (4 days before it sank).mp3|1770|Aboard the USS Saratoga|1946-04-21"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1946-1947",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1947-04-06 Jack Asks Goldwyn To Do Jack's Life.mp3|1770|Jack Asks Goldwyn To Do Jack's Life|1947-04-06"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1947-1948",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1948-03-28 Your money or your life - Ronald Colman's Oscar is stolen.mp3|1800|Your money or your life - Ronald Colman's Oscar is stolen|1948-03-28"
+    ]
+   },
+   {
+    "i": "OTRR_Our_Miss_Brooks_Singles",
+    "n": "Our Miss Brooks",
+    "e": [
+     "Our Miss Brooks 1949-04-17 (037) Easter Outfit.mp3|1710|Easter Outfit|1949-04-17",
+     "Our Miss Brooks 1950-04-09 (087) Easter Egg Dye.mp3|1769|Easter Egg Dye|1950-04-09"
+    ]
+   },
+   {
+    "i": "Otrr_The_Great_Gildersleeve_Singles",
+    "n": "The Great Gildersleeve",
+    "e": [
+     "The Great Gildersleeve 43-04-25 (079) Rabbits.mp3|1789|Rabbits|1943-04-25"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1948-1949",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1949-04-17 A Walk Through The Easter Parade.mp3|1770|A Walk Through The Easter Parade|1949-04-17"
+    ]
+   },
+   {
+    "i": "OTRR_Harris_Faye_Singles",
+    "n": "The Phil Harris–Alice Faye Show",
+    "e": [
+     "PhilHarris50-04-09139TheEasterBunny.mp3|1798|The Easter Bunny|1950-04-09"
+    ]
+   }
+  ]
+ },
+ "whodunit": {
+  "s": [
+   {
+    "i": "OTRR_Nick_Carter_Master_Detective_Singles",
+    "n": "Nick Carter, Master Detective",
+    "e": [
+     "Nick Carter 48-03-28 (333) The Case of the Martyred Rat.mp3|1608|The Case of the Martyred Rat|1948-03-28"
+    ]
+   },
+   {
+    "i": "OTRR_Man_Called_X_Singles",
+    "n": "The Man Called X",
+    "e": [
+     "Man Called X 48-03-28 (52) A Ruby for Pearl.mp3|1324|A Ruby for Pearl|1948-03-28"
+    ]
+   }
+  ]
+ },
+ "midnight": {
+  "s": [
+   {
+    "i": "OTRR_CBS_Radio_Workshop_Singles",
+    "n": "CBS Radio Workshop",
+    "e": [
+     "CBS_Radio_Workshop_57-04-21_ep64_The_Son_of_Man.mp3|1471|The Son of Man|1957-04-21"
+    ]
+   },
+   {
+    "i": "OTRR_Escape_Singles",
+    "n": "Escape",
+    "e": [
+     "Escape_48-03-28_-034-_A_Shipment_of_Mute_Fate_-Harry_Bartell-.mp3|1754|A Shipment of Mute Fate (Harry Bartell)|1948-03-28"
+    ]
+   }
+  ]
+ },
+ "saddle": {
+  "s": [
+   {
+    "i": "OTRR_Tales_of_the_Texas_Rangers_Single",
+    "n": "Tales of the Texas Rangers",
+    "e": [
+     "Tales of the Texas Rangers 1951-03-25 (36) Breakdown.mp3|1770|Breakdown|1951-03-25"
+    ]
+   }
+  ]
+ },
+ "nocturne": {
+  "w": [
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Valet will ich dir geben, BWV 735 and 736",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0735.mp3|240|Valet will ich dir geben, BWV 735",
+     "BWV0736.mp3|330|Valet will ich dir geben, BWV 736"
+    ]
+   },
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Chorales for Good Friday, from the Orgelbüchlein, BWV 618–624, and BWV 727",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0618.mp3|249|O Lamm Gottes, unschuldig, BWV 618",
+     "BWV0619.mp3|62|Christe, du Lamm Gottes, BWV 619",
+     "BWV0620.mp3|119|Christus, der uns selig macht, BWV 620",
+     "BWV0621.mp3|89|Da Jesus an dem Kreuze stund, BWV 621",
+     "BWV0622.mp3|415|O Mensch, bewein dein Sünde groß, BWV 622",
+     "BWV0623.mp3|51|Wir danken dir, Herr Jesu Christ, daß du für uns gestorben bist, BWV 623",
+     "BWV0624.mp3|87|Hilf Gott, daß mir's gelinge, BWV 624",
+     "BWV0727.mp3|138|Herzlich tut mich verlangen, BWV 727"
+    ]
+   },
+   {
+    "i": "uso20100529",
+    "c": "Johannes Brahms",
+    "n": "Ein deutsches Requiem, Op. 45",
+    "p": "University of Chicago Symphony Orchestra",
+    "t": [
+     "uso20100529-005-brahms-ein-deutsches-requiem-mvtI.mp3|572|I. Selig sind, die da Leid tragen",
+     "uso20100529-006-brahms-ein-deutsches-requiem-mvtII.mp3|852|II. Denn alles Fleisch",
+     "uso20100529-007-brahms-ein-deutsches-requiem-mvtIII.mp3|566|III. Herr, lehre doch mich",
+     "uso20100529-008-brahms-ein-deutsches-requiem-mvtIV.mp3|306|IV. Wie lieblich sind deine Wohnungen",
+     "uso20100529-009-brahms-ein-deutsches-requiem-mvtV.mp3|389|V. Ihr habt nun Traurigkeit",
+     "uso20100529-010-brahms-ein-deutsches-requiem-mvtVI.mp3|712|VI. Denn wir haben hie",
+     "uso20100529-011-brahms-ein-deutsches-requiem-mvtVII.mp3|571|VII. Selig sind die Toten"
+    ]
+   },
+   {
+    "i": "Rimsky-Korsakov_RussianOverture",
+    "c": "Nikolai Rimsky-Korsakov",
+    "n": "Russian Easter Festival Overture, Op. 36",
+    "p": "Czech National Symphony Orchestra",
+    "t": [
+     "NikolaiRimsky-korsakov-RussianEasterFestivalOvertureOp.36.mp3|936|"
+    ]
+   },
+   {
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Chorales for Easter, from the Orgelbüchlein, BWV 625–630, and BWV 718 and 695",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0625.mp3|69|Christ lag in Todesbanden, BWV 625",
+     "BWV0626.mp3|43|Jesus Christus, unser Heiland, der den Tod überwand, BWV 626",
+     "BWV0627.mp3|211|Christ ist erstanden, BWV 627",
+     "BWV0628.mp3|43|Erstanden ist der heil'ge Christ, BWV 628",
+     "BWV0629.mp3|51|Erschienen ist der herrliche Tag, BWV 629",
+     "BWV0630.mp3|74|Heut triumphieret Gottes Sohn, BWV 630",
+     "BWV0718.mp3|280|Christ lag in Todesbanden, BWV 718",
+     "BWV0695.mp3|241|Fantasia super Christ lag in Todesbanden, BWV 695"
+    ]
+   },
+   {
+    "i": "uso20080601",
+    "c": "Gustav Mahler",
+    "n": "Symphony No. 2 in C minor 'Resurrection'",
+    "p": "University of Chicago Symphony Orchestra",
+    "t": [
+     "uso20080601-01-mahler-symphony2-mvtI.mp3|1315|I. Allegro maestoso",
+     "uso20080601-02-mahler-symphony2-mvtII.mp3|604|II. Andante moderato",
+     "uso20080601-03-mahler-symphony2-mvtIII.mp3|697|III. In ruhig fliessender Bewegung",
+     "uso20080601-04-mahler-symphony2-mvtIV.mp3|266|IV. Urlicht",
+     "uso20080601-05-mahler-symphony2-mvtV.mp3|2016|V. Im Tempo des Scherzos"
+    ]
+   }
+  ]
+ },
+ "tapers": {
+  "s": [
+   {
+    "i": "gd1969-04-06.142124.fm.ordon.smith.miller.clugston.flac1648",
+    "a": "Grateful Dead",
+    "d": "1969-04-06",
+    "v": "Avalon Ballroom",
+    "c": "San Francisco, CA",
+    "t": [
+     "Gd69-04-06T01GoodMorningLittleSchoolgirl.mp3|473|Good Morning Little Schoolgirl",
+     "Gd69-04-06T02BeatItOnDownTheLine.mp3|210|Beat It On Down The Line",
+     "Gd69-04-06T03ItsAllOverBabyBlue.mp3|475|It's All Over Now, Baby Blue",
+     "Gd69-04-06T04ImAKingBee.mp3|466|I'm A King Bee",
+     "Gd69-04-06T05Cryptical-drums.mp3|131|Cryptical Envelopment > Drums >",
+     "Gd69-04-06T06TheOtherOne.mp3|652|The Other One >",
+     "Gd69-04-06T07CrypticalEnvelopment.mp3|614|Cryptical Envelopment >",
+     "Gd69-04-06T08DeathDontHaveNoMercy.mp3|712|Death Don't Have No Mercy",
+     "Gd69-04-06T09TurnOnYourLovelight.mp3|1506|Turn On Your Lovelight",
+     "Gd69-04-06T10ViolaLeeBlues.mp3|772|Viola Lee Blues"
+    ]
+   }
+  ]
+ },
+ "storytime": {
+  "s": [
+   {
+    "i": "story_candy_rabbit_cs_librivox",
+    "e": [
+     "candyrabbit_01_hope_64kb.mp3|591|The Story of a Candy Rabbit, chapter 1: Is He in Fairyland?|Laura Lee Hope",
+     "candyrabbit_02_hope_64kb.mp3|676|The Story of a Candy Rabbit, chapter 2: The Rabbit's New Home|Laura Lee Hope",
+     "candyrabbit_03_hope_64kb.mp3|499|The Story of a Candy Rabbit, chapter 3: The Bad Cat|Laura Lee Hope",
+     "candyrabbit_04_hope_64kb.mp3|538|The Story of a Candy Rabbit, chapter 4: Up in the Air|Laura Lee Hope",
+     "candyrabbit_05_hope_64kb.mp3|692|The Story of a Candy Rabbit, chapter 5: The Organ Grinder|Laura Lee Hope",
+     "candyrabbit_06_hope_64kb.mp3|415|The Story of a Candy Rabbit, chapter 6: The Peddler's Basket|Laura Lee Hope",
+     "candyrabbit_07_hope_64kb.mp3|457|The Story of a Candy Rabbit, chapter 7: In the Bathtub|Laura Lee Hope",
+     "candyrabbit_08_hope_64kb.mp3|464|The Story of a Candy Rabbit, chapter 8: In a Wheelbarrow|Laura Lee Hope",
+     "candyrabbit_09_hope_64kb.mp3|580|The Story of a Candy Rabbit, chapter 9: At the Party|Laura Lee Hope",
+     "candyrabbit_10_hope_64kb.mp3|658|The Story of a Candy Rabbit, chapter 10: In a Boy's Pocket|Laura Lee Hope"
+    ]
+   },
+   {
+    "i": "waifsandstrays_1303_librivox",
+    "e": [
+     "waifsandstrays_01_henry_64kb.mp3|1379|The Red Roses of Tonia|O. Henry"
+    ]
+   },
+   {
+    "i": "short_story_053_1212_librivox",
+    "e": [
+     "shortstory053_12_peasantmarey_js_64kb.mp3|827|The Peasant Marey|Fyodor Dostoevsky"
+    ]
+   },
+   {
+    "i": "childrensshortworks050_2208_librivox",
+    "e": [
+     "csw050_selfishgiant_jbm_64kb.mp3|704|The Selfish Giant|Oscar Wilde"
+    ]
+   },
+   {
+    "i": "shortstorycollection062_1512_librivox",
+    "e": [
+     "shortstory062_15_bishop_64kb.mp3|1922|The Bishop|Anton Chekhov"
+    ]
+   },
+   {
+    "i": "short_story_010_librivox",
+    "e": [
+     "student_chekov_arc_64kb.mp3|596|The Student|Anton Chekhov"
+    ]
+   },
+   {
+    "i": "spc154_1604_librivox",
+    "e": [
+     "spc154_goodfriday_ta_64kb.mp3|228|Good Friday, 1613. Riding Westward|John Donne"
+    ]
+   },
+   {
+    "i": "christlegends_1607_librivox",
+    "e": [
+     "christ_legends_11_lagerlof_64kb.mp3|884|Robin Redbreast|Selma Lagerlöf"
+    ]
+   },
+   {
+    "i": "short_story_056_1307_librivox",
+    "e": [
+     "shortstory056_03_candle_cs_64kb.mp3|1770|The Candle|Leo Tolstoy"
+    ]
+   },
+   {
+    "i": "childrensshortworks048_2202_librivox",
+    "e": [
+     "csw048_taleofpeterrabbit_rj_64kb.mp3|410|The Tale of Peter Rabbit|Beatrix Potter"
+    ]
+   },
+   {
+    "i": "childrensshortworks049_2206_librivox",
+    "e": [
+     "csw049_benjaminbunny_ar_64kb.mp3|572|The Tale of Benjamin Bunny|Beatrix Potter"
+    ]
+   },
+   {
+    "i": "collectionofbeatrixpotterstories_1409_librivox",
+    "e": [
+     "collectionofbeatrixpotterstories_06_potter_64kb.mp3|468|The Tale of the Flopsy Bunnies|Beatrix Potter"
+    ]
+   },
+   {
+    "i": "childrensshortworks06_1005_librivox",
+    "e": [
+     "kidsshortworks006_01thevelveteenrabbit_jp_64kb.mp3|1525|The Velveteen Rabbit|Margery Williams"
+    ]
+   },
+   {
+    "i": "strictlybusiness_2002_librivox",
+    "e": [
+     "strictlybusiness_04_henry_64kb.mp3|1043|The Day Resurgent|O. Henry"
+    ]
+   }
+  ],
+  "p": [
+   {
+    "i": "spc190_1904_librivox",
+    "e": [
+     "spc190_easter_lcw_64kb.mp3|62|Easter|Edmund Spenser"
+    ]
+   },
+   {
+    "i": "spc191_1905_librivox",
+    "e": [
+     "spc191_easterwings_ks_64kb.mp3|68|Easter Wings|George Herbert"
+    ]
+   },
+   {
+    "i": "spc200_2002_librivox",
+    "e": [
+     "spc200_resurrectionpossible_cc_64kb.mp3|50|The Resurrection Possible and Probable|Robert Herrick"
+    ]
+   },
+   {
+    "i": "spc263_2505_librivox",
+    "e": [
+     "spc263_uponeasterday_pds_64kb.mp3|74|Upon Easter Day|Richard Crashaw"
+    ]
+   },
+   {
+    "i": "spc250_2404_librivox",
+    "e": [
+     "spc250_eastercarol_lcw_64kb.mp3|69|An Easter Carol|Christina Rossetti"
+    ]
+   },
+   {
+    "i": "short_poetry_collection_104_librivox",
+    "e": [
+     "spc104_considerliliesfield_rossetti_hp_64kb.mp3|83|Consider the Lilies of the Field|Christina Rossetti"
+    ]
+   },
+   {
+    "i": "spc249_2403_librivox",
+    "e": [
+     "spc249_easterday_rs_64kb.mp3|54|Easter Day|Oscar Wilde"
+    ]
+   },
+   {
+    "i": "spc142_1504_librivox",
+    "e": [
+     "spc142_easterdaytwo_el_64kb.mp3|127|Easter Day II|Arthur Hugh Clough"
+    ]
+   },
+   {
+    "i": "spc266_2508_librivox",
+    "e": [
+     "spc266_easter_plm_64kb.mp3|27|Easter|Joyce Kilmer"
+    ]
+   },
+   {
+    "i": "short_poetry_085_1002_librivox",
+    "e": [
+     "easter1916_yeats_lkp_64kb.mp3|172|Easter, 1916|William Butler Yeats"
+    ]
+   },
+   {
+    "i": "easter_flower_2204.poem_librivox",
+    "e": [
+     "easterflower_mckay_bk_64kb.mp3|67|The Easter Flower|Claude McKay"
+    ]
+   },
+   {
+    "i": "easternight_2504.poem_librivox",
+    "e": [
+     "easternight_meynell_sah_64kb.mp3|59|Easter Night|Alice Meynell"
+    ]
+   },
+   {
+    "i": "spc276_2606_librivox",
+    "e": [
+     "spc276_oneasterday_lcw_64kb.mp3|84|On Easter Day|Celia Thaxter"
+    ]
+   },
+   {
+    "i": "shortpoetry123_1309_librivox",
+    "e": [
+     "spc123_easterangels_dw_64kb.mp3|108|Easter Angels|Phillips Brooks",
+     "spc123_eastercarol_dw_64kb.mp3|92|An Easter Carol|Phillips Brooks",
+     "spc123_easterflower_dw_64kb.mp3|105|The Easter Flower|Phillips Brooks"
+    ]
+   },
+   {
+    "i": "spc178_1804_librivox",
+    "e": [
+     "spc178_easterroad_bm_64kb.mp3|139|Easter Road|Henry van Dyke",
+     "spc178_splendoroflilies_tp_64kb.mp3|102|The Splendor of Lilies|Margaret E. Sangster"
+    ]
+   },
+   {
+    "i": "spc202_2004_librivox",
+    "e": [
+     "spc202_aftertheresurrection_bk_64kb.mp3|173|After the Resurrection|Lucy Larcom"
+    ]
+   },
+   {
+    "i": "easter_gleams_1704_librivox",
+    "e": [
+     "eastergleams_01_larcom_64kb.mp3|79|Ring, Happy Bells!|Lucy Larcom",
+     "eastergleams_05_larcom_64kb.mp3|136|Sunrise|Lucy Larcom"
+    ]
+   },
+   {
+    "i": "easter_carols_1704_librivox",
+    "e": [
+     "eastercarols_13_hopkins_64kb.mp3|68|Ring, Easter Carols|Louisa Parsons Hopkins",
+     "eastercarols_09_hopkins_64kb.mp3|84|An Easter Angel|Louisa Parsons Hopkins",
+     "eastercarols_16_hopkins_64kb.mp3|51|Easter Lilies|Louisa Parsons Hopkins",
+     "eastercarols_11_hopkins_64kb.mp3|110|The Bluebird|Louisa Parsons Hopkins"
+    ]
+   },
+   {
+    "i": "spc192_1906_librivox",
+    "e": [
+     "spc192_resurrection_lcw_64kb.mp3|65|The Resurrection|Benjamin Copeland"
+    ]
+   },
+   {
+    "i": "spc275_2605_librivox",
+    "e": [
+     "spc275_easter_lcw_64kb.mp3|134|Easter|Margaret E. Sangster"
+    ]
+   },
+   {
+    "i": "spc262_2504_librivox",
+    "e": [
+     "spc262_easterchords_lcw_64kb.mp3|170|Easter Chords|Margaret E. Sangster"
+    ]
+   },
+   {
+    "i": "spc251_2405_librivox",
+    "e": [
+     "spc251_eastermorn_mlm_64kb.mp3|63|Easter Morn|Elizabeth H. Connor"
+    ]
+   },
+   {
+    "i": "emeraldstorybook_2106_librivox",
+    "e": [
+     "emeraldstorybook_60_various_64kb.mp3|116|The Legend of the Easter Lily|Ada M. Skinner",
+     "emeraldstorybook_65_various_64kb.mp3|116|The Spirit of Easter|Helen Keller",
+     "emeraldstorybook_64_various_64kb.mp3|150|A Child's Easter|Annie Trumbull Slosson",
+     "emeraldstorybook_62_various_64kb.mp3|223|In the Garden: An Easter Prelude|W. M. L. Jay"
+    ]
+   },
+   {
+    "i": "hymnsofearlychurch_1406_librivox",
+    "e": [
+     "hymnsofearlychurch_39_brownlie_64kb.mp3|124|Finita jam sunt prælia|John Brownlie, from the Latin"
+    ]
+   }
+  ]
+ },
+ "numbers": {
+  "p": [
+   {
+    "i": "WBNY2010",
+    "g": "o",
+    "e": [
+     "BADFRIDAY.mp3|1037.0|WBNY|Bad Friday",
+     "WBNYEASTER2010.mp3|1647.0|WBNY|Easter · 2010",
+     "WBNYEASTER2012.mp3|1944.0|WBNY|Easter · 2012"
+    ]
+   },
+   {
+    "i": "car-109-a-easter-sunday-1979",
+    "g": "u",
+    "e": [
+     "CAR 109A  EASTER SUNDAY 1979.MP3|2658.5|Radio Caroline|15 Apr 1979 · Easter Sunday, back on the air"
+    ]
+   },
+   {
+    "i": "WBNY2009",
+    "g": "o",
+    "e": [
+     "WBNYEASTEREXPLAINED09.mp3|2586.8|WBNY|Easter Explained · 2009"
+    ]
+   },
+   {
+    "i": "kracker-radio",
+    "g": "o",
+    "e": [
+     "2009-0411 rji club 32 easter show.mp3|1908.0|Radio Jamba International|Club 32 Easter Show · 11 Apr 2009"
+    ]
+   },
+   {
+    "i": "53-1964-03-29-sun-1630-1800-r-caroline-199m-chris-moore-simon-dee-some-edits",
+    "g": "u",
+    "e": [
+     "#53 1964 03 29 Sun 1630-1800 R Caroline (199m) - Chris Moore & Simon Dee (some edits).mp3|4755.0|Radio Caroline|29 Mar 1964 · Chris Moore & Simon Dee"
+    ]
+   }
+  ]
+ },
+ "gramophone": {
+  "e": [
+   "palms1897|palms1897.mp3|87|1897|The Palms|Arthur Pryor, trombone||pa",
+   "78_hosanna-in-the-highest_haydn-quartette_gbia0362657a|Hosanna In The Highest - Haydn Quartette.mp3|108|1898|Hosanna in the Highest|Haydn Quartet||pa",
+   "78_the-palms_harry-macdonough_gbia0072976a|The Palms - Harry Macdonough.mp3|157|1903|The Palms|Harry Macdonough||pa",
+   "HosannaColumbiaAffre|Hosanna Columbia Affre.mp3|145|1904|Hosanna|Agustarello Affre||pa",
+   "78_les-rameaux-the-palms_pol-planon-victor-orchestra-j-faure_gbia0243410a|Les Rameaux (The Palms) - Pol Plançon - Victor Orchestra.mp3|242|1906|Les Rameaux (The Palms)|Pol Plançon||pa",
+   "78_hosanna_george-alexander-jules-granier_gbia3029382a|HOSANNA - GEORGE ALEXANDER - Jules Granier.mp3|167|1910|Hosanna|George Alexander||pa",
+   "78_the-palms_j-faure_gbia0423887b|The Palms - J. Faure.mp3|211|1914|The Palms|Thomas Chalmers||pa",
+   "78_hosanna_arthur-middleton-jules-granier_gbia0300547a|HOSANNA! - ARTHUR MIDDLETON - Jules Granier.mp3|280|1916|Hosanna!|Arthur Middleton||pa",
+   "78_les-rameaux-the-palms_marcel-journet-faure_gbia0253441a|Les Rameaux (The Palms) - Marcel Journet.mp3|189|1925|Les Rameaux (The Palms)|Marcel Journet||pa",
+   "edison-80854_01_10448|cusb_ed_80854_01_10448_0a.mp3|268|1925|The Palms|Frederick Kinsley, organ||pa",
+   "78_hosanna_giovanni-martinelli-jules-granier_gbia0520751b|Hosanna - Giovanni Martinelli - Jules Granier.mp3|260|1926|Hosanna|Giovanni Martinelli||pa",
+   "78_the-palms-les-rameaux_john-mccormack-j-faure_gbia0281844b|The Palms (Les Rameaux) - John McCormack.mp3|186|1926|The Palms (Les Rameaux)|John McCormack||pa",
+   "78_crucifixus_320_08|Crucifixus - Alessandro Moreschi - Gioacchino Rossini.mp3|184|1902|Crucifixus|Alessandro Moreschi||gf",
+   "78_crucifix_emma-eames-emilio-de-gogorza-victor-orchestra-j-faure_gbia7028329a|Crucifix - Emma Eames - Emilio de Gogorza.mp3|171|1907|Crucifix|Emma Eames and Emilio de Gogorza||gf",
+   "78_st-luke-2333-to-38-and-calvary_sweeney_gbia0023250b|St. Luke 23:33 to 38 and Calvary - Sweeney.mp3|297|1914|St. Luke 23:33 to 38 and Calvary|Rev. J. Wilbur Chapman and Quartet||gf",
+   "78_crucifix_john-young-and-frederick-wheeler-j-faure_gbia0197271a|CRUCIFIX - JOHN YOUNG and FREDERICK WHEELER.mp3|211|1915|Crucifix|John Young and Frederick Wheeler||gf",
+   "78_crucifix_john-mccormack-reinald-werrenrath-f-w-rosier-j-faure_gbia0017802a|Crucifix - John McCormack - Reinald Werrenrath.mp3|189|1917|Crucifix|John McCormack and Reinald Werrenrath||gf",
+   "78_cujus-animam_jacques-urlus-rossini_gbia3008886b|CUJUS ANIMAM - JACQUES URLUS - Rossini.mp3|267|1917|Cujus Animam|Jacques Urlus||gf",
+   "78_gethsemane_robert-e-clark-b-d-ackley_gbia0197111a|Gethsemane - ROBERT E. CLARK - B. D. Ackley.mp3|205|1917|Gethsemane|Robert E. Clark||gf",
+   "78_all-the-way-to-calvary_homer-rodeheaver-ackley_gbia0401636b|ALL THE WAY TO CALVARY - HOMER RODEHEAVER.mp3|189|1922|All the Way to Calvary|Homer Rodeheaver||gf",
+   "78_calvary_edward-merrick_gbia3041512b|CALVARY - Edward Merrick.mp3|211|1922|Calvary|Edward Merrick||gf",
+   "78_on-calvary_wiseman-sextet-wiseman_gbia0011061a|On Calvary - Wiseman Sextet - Wiseman.mp3|194|1923|On Calvary|Wiseman Sextet||gf",
+   "6498-9b-parsifal-prelude|6499b-500 Parsifal Good Friday Spell.mp3|661|1925|Parsifal: Good Friday Spell|San Francisco Symphony, Alfred Hertz||gf",
+   "78_open-the-gates-of-the-temple_evan-williams-knapp-crosby_gbia0115178a|Open the Gates of the Temple - Evan Williams.mp3|246|1910|Open the Gates of the Temple|Evan Williams||ea",
+   "78_christ-arose_madame-deering-miss-amy-augarde-messrs-ernest-pike-peter-dawson-willi_gbia0038846b|Christ Arose - Madame Deering - Miss Amy Augarde.mp3|163|1911|Christ Arose|Madame Deering, Amy Augarde, Ernest Pike and Peter Dawson||ea",
+   "78_jesus-christ-is-risen-to-day_besses-o-th-barn-band_gbia3036775b|Jesus Christ is risen to-day - Besses o' th' Barn Band.mp3|206|1912|Jesus Christ Is Risen To-Day|Besses o' th' Barn Band||ea",
+   "78_jesus-christ-is-risen-to-day_gbia0087535a|Jesus Christ is Risen To-Day.mp3|273|1915|Jesus Christ Is Risen To-Day|Metropolitan Quartet||ea",
+   "78_the-day-of-resurrection_gbia0078117b|The Day of Resurrection.mp3|201|1915|The Day of Resurrection|Metropolitan Quartet||ea",
+   "78_i-know-that-my-redeemer-liveth_julia-heinrich-handel_gbia0087524a|I Know That My Redeemer Liveth - Julia Heinrich.mp3|272|1915|I Know That My Redeemer Liveth|Julia Heinrich||ea",
+   "78_open-the-gates-of-the-temple_harry-williamson-crosby-knapp_gbia0023227a|Open The Gates Of The Temple - Harry Williamson.mp3|245|1915|Open the Gates of the Temple|Hardy Williamson||ea",
+   "78_ye-happy-bells-of-easter-day_the-carol-singers_gbia0527197a|YE HAPPY BELLS OF EASTER DAY - THE CAROL SINGERS.mp3|239|1916|Ye Happy Bells of Easter Day|The Carol Singers||ea",
+   "78_gloria-easter-hymn_arthur-middleton-a-buzzi-peccia_gbia0176809b|Gloria (Easter Hymn) - ARTHUR MIDDLETON - A. Buzzi.mp3|233|1916|Gloria (Easter Hymn)|Arthur Middleton||ea",
+   "78_bells-of-joy-easter-carol_the-carol-singers-john-shepherd_gbia0083496a|Bells of Joy - Easter Carol - The Carol Singers.mp3|227|1917|Bells of Joy (Easter Carol)|The Carol Singers||ea",
+   "78_victory-easter-carol_the-carol-singers-r-m-neal_gbia0083496b|Victory - Easter Carol - The Carol Singers.mp3|205|1917|Victory (Easter Carol)|The Carol Singers||ea",
+   "78_easter-chimes_creatore-and-his-band-charles-kunkel_gbia0083299a|Easter Chimes - Creatore and His Band - Charles Kunkel.mp3|266|1918|Easter Chimes|Creatore's Band||ea",
+   "78_easter-fantasia_peerless-orchestra-m-l-lake_gbia0083299b|Easter Fantasia - Peerless Orchestra - M. L. Lake.mp3|248|1918|Easter Fantasia|Peerless Orchestra||ea",
+   "edison-50877_01_7888|cusb_ed_50877_01_7888_0b.mp3|224|1921|Easter Carols|William B. Murray, the bells of Old Trinity, New York||ea",
+   "78_the-lord-is-risen_robert-c-dyrenforth-robert-gayler-arthur-sullivan_gbia0264787b|The Lord Is Risen - ROBERT C. DYRENFORTH.mp3|247|1921|The Lord Is Risen|Robert C. Dyrenforth||ea",
+   "edison-80675_01_8156|cusb_ed_80675_01_8156_0a.mp3|253|1921|Consider the Lilies|Robert C. Dyrenforth||ea",
+   "78_christ-the-lord-is-risen-to-day_louise-homer-charles-wesley_gbia0051823a|Christ the Lord is Risen To-day - Louise Homer.mp3|202|1922|Christ the Lord Is Risen To-Day|Louise Homer||ea",
+   "78_alleluja-jezus-yje_karol-dembek-wincenty-czerwiski_gbia0377329a|ALLELUJA! JEZUS ŹYJE! - Karol Dembek - Wincenty Czerwiński.mp3|198|1922|Alleluja! Jezus żyje!|Karol Dembek||ea",
+   "78_wstal-pan-chrystus_karol-dembek-wincenty-czerwiski_gbia0377329b|WSTAL PAN CHRYSTUS - Karol Dembek - Wincenty Czerwiński.mp3|193|1922|Wstał Pan Chrystus|Karol Dembek||ea",
+   "sigrid-onegin-alleluja-brunswick-15070-1923|Sigrid Onégin - Alleluja (Brunswick15070) (1923).mp3|182|1923|Alleluja|Sigrid Onégin||ea",
+   "78_the-resurrection_charles-harrison-harry-rowe-shelley_gbia3018191b|THE RESURRECTION - CHARLES HARRISON - HARRY ROWE SHELLEY.mp3|207|1924|The Resurrection|Charles Harrison||ea",
+   "alleluiada676|Alleluia DA 676.mp3|154|1924|Alleluia: A Joyous Easter Hymn|Frieda Hempel||ea",
+   "nonconformist-choir-sing-alleluia-forth|Nonconformist Choir - Sing Alleluia Forth.mp3|163|1926|Sing Alleluia Forth|Nonconformist Choir Union||ea",
+   "78_a-alleluia-the-strive-is-oer-b-alleluia-c-all-people-that-on-earth-d_gbia7000310a|(a) \"ALLELUIA\"-The Strive is o'er; (b) \"A - HERBERT DAWSON.mp3|186|1926|Alleluia! The Strife Is O'er; Old Easter Hymn; All People That on Earth Do Dwell|Herbert Dawson, organ||ea",
+   "78_a-christ-the-lord-is-risen-to-day-b-jesus-lives-no-longer-now-c-jesus-chr_gbia7000310b|(a) Christ, the Lord is risen to-day; (b) - HERBERT DAWSON.mp3|202|1926|Christ, the Lord, Is Risen To-Day; Jesus Lives! No Longer Now; Jesus Christ Is Risen To-Day|Herbert Dawson, organ||ea"
+  ]
+ },
+ "jukebox": {
+  "e": [
+   "loc-jukebox-1177-the-palms|jukebox-1177_the-palms.mp3|119|1901|The palms|Harry Macdonough|||pa",
+   "loc-jukebox-193592-the-palms|jukebox-193592_the-palms.mp3|106|1903|The palms|Harry Macdonough|||pa",
+   "loc-jukebox-766549-hosanna|jukebox-766549_hosanna.mp3|138|1904|Hosanna|Emilio de Gogorza, Jules Granier, J. W. Myers, Edward Franklin, Bernard Bégué and Nathan Haskell Dole|||pa",
+   "loc-jukebox-719642-the-palms|jukebox-719642_the-palms.mp3|188|1904|The palms|J. W. Myers|||pa",
+   "loc-jukebox-422078-les-rameaux|jukebox-422078_les-rameaux.mp3|225|1905|Les rameaux|Pol Plançon|||pa",
+   "loc-jukebox-247242-the-palms|jukebox-247242_the-palms.mp3|152|1905|The palms|Francisco, Carlos, Sig|||pa",
+   "loc-jukebox-761793-the-palms|jukebox-761793_the-palms.mp3|219|1910|The palms|David Scull Bispham|||pa",
+   "loc-jukebox-132447-hosanna|jukebox-132447_hosanna.mp3|249|1912|Hosanna|Enrico Caruso|||pa",
+   "loc-jukebox-646605-hosanna|jukebox-646605_hosanna.mp3|179|1912|Hosanna|Frank Croxton|||pa",
+   "loc-jukebox-124094-the-palms|jukebox-124094_the-palms.mp3|182|1913|The palms|Harry Macdonough|||pa",
+   "loc-jukebox-134151-les-rameaux|jukebox-134151_les-rameaux.mp3|242|1914|Les rameaux|Enrico Caruso|||pa",
+   "loc-jukebox-124346-hosanna|jukebox-124346_hosanna.mp3|157|1916|Hosanna|Harry Macdonough|||pa",
+   "loc-jukebox-124096-the-palms|jukebox-124096_the-palms.mp3|265|1916|The palms|Harry Macdonough|||pa",
+   "loc-jukebox-16715-the-palms|jukebox-16715_the-palms.mp3|199|1916|The palms|Reinald Werrenrath|||pa",
+   "loc-jukebox-655000-the-palms|jukebox-655000_the-palms.mp3|213|1916|The palms|Herbert L. Clarke|||pa",
+   "loc-jukebox-191856-hosanna|jukebox-191856_hosanna.mp3|184|1917|Hosanna|Rojas, Mercedario, Padre|||pa",
+   "loc-jukebox-37929-the-palms|jukebox-37929_the-palms.mp3|190|1920|The palms|William Robyn|||pa",
+   "loc-jukebox-714675-calvary|jukebox-714675_calvary.mp3|179|1901|Calvary|Paul Rodney, Henry Vaughn and J. W. Myers|||gf",
+   "loc-jukebox-121547-crucifix|jukebox-121547_crucifix.mp3|232|1905|Crucifix|Harry Macdonough|||gf",
+   "loc-jukebox-132052-calvary|jukebox-132052_calvary.mp3|169|1912|Calvary|Elsie Baker|||gf",
+   "loc-jukebox-131338-crucifix|jukebox-131338_crucifix.mp3|220|1912|Crucifix|Enrico Caruso|||gf",
+   "loc-jukebox-134146-cujus-animam|jukebox-134146_cujus-animam.mp3|272|1913|Cujus animam|Enrico Caruso|||gf",
+   "loc-jukebox-122812-there-is-a-green-hill-far-away|jukebox-122812_there-is-a-green-hill-far-away.mp3|240|1913|There is a green hill far away|Alan Turner|||gf",
+   "loc-jukebox-134508-inflammatus|jukebox-134508_inflammatus.mp3|218|1914|Inflammatus|Michele Rinaldi|||gf",
+   "loc-jukebox-650938-there-is-a-green-hill-far-away|jukebox-650938_there-is-a-green-hill-far-away.mp3|208|1915|There is a green hill far away|Harry McClaskey|||gf",
+   "loc-jukebox-18022-the-seven-last-words-of-christ|jukebox-18022_the-seven-last-words-of-christ.mp3|190|1916|The seven last words of Christ|Victor Oratorio Chorus|||gf",
+   "loc-jukebox-19537-crucifix|jukebox-19537_crucifix.mp3|178|1917|Crucifix|Reinald Werrenrath|||gf",
+   "loc-jukebox-38012-crucifixus|jukebox-38012_crucifixus.mp3|182|1920|Crucifixus|Enrico Caruso|||gf",
+   "loc-jukebox-37477-old-rugged-cross|jukebox-37477_old-rugged-cross.mp3|155|1920|Old rugged cross|Homer A. Rodeheaver|||gf",
+   "loc-jukebox-665185-were-you-there|jukebox-665185_were-you-there.mp3|153|1920|Were you there?|Fisk University Jubilee Singers|||gf",
+   "loc-jukebox-72459-the-appeal-of-the-crucified|jukebox-72459_the-appeal-of-the-crucified.mp3|248|1925|The appeal of the crucified|Trinity Choir|||gf",
+   "loc-jukebox-4291-the-resurrection|jukebox-4291_the-resurrection.mp3|164|1902|The resurrection|Herbert Goddard|||ea",
+   "loc-jukebox-724540-easter-lilies|jukebox-724540_easter-lilies.mp3|170|1904|Easter lilies|Edward F. Rubsam|||ea",
+   "loc-jukebox-422553-jesus-christ-is-risen-today|jukebox-422553_jesus-christ-is-risen-today.mp3|162|1907|Jesus Christ is risen today|Haydn Quartet|||ea",
+   "loc-jukebox-249984-resurrection|jukebox-249984_resurrection.mp3|221|1907|Resurrection|Frederic Freemantel|||ea",
+   "loc-jukebox-251063-christ-arose|jukebox-251063_christ-arose.mp3|142|1908|Christ arose|Haydn Quartet|||ea",
+   "loc-jukebox-763061-hallelujah-chorus|jukebox-763061_hallelujah-chorus.mp3|212|1911|Hallelujah chorus|Creatore's Band|||ea",
+   "loc-jukebox-337398-cavalleria-rusticana-intermezzo|jukebox-337398_cavalleria-rusticana-intermezzo.mp3|175|1912|Cavalleria rusticana : Intermezzo|Victor Concert Orchestra|||ea",
+   "loc-jukebox-131545-i-know-that-my-redeemer-liveth|jukebox-131545_i-know-that-my-redeemer-liveth.mp3|223|1912|I know that my Redeemer liveth|Lucy Isabelle Marsh|||ea",
+   "loc-jukebox-750553-inneggiamo-il-signor|jukebox-750553_inneggiamo-il-signor.mp3|204|1912|Inneggiamo il signor|Luisa Villani|||ea",
+   "loc-jukebox-266961-easter-hymn-part-2|jukebox-266961_easter-hymn-part-2.mp3|254|1915|Easter hymn, part 2|Giorgina Ermolli|2/2|loc-jukebox-185931-easter-hymn-part-1|ea",
+   "loc-jukebox-751387-the-holy-city|jukebox-751387_the-holy-city.mp3|252|1915|The Holy City|Columbia Mixed Quintette|||ea",
+   "loc-jukebox-653037-easter-chimes|jukebox-653037_easter-chimes.mp3|199|1916|Easter chimes|Prince's Orchestra|||ea",
+   "loc-jukebox-751572-hallelujah-chorus|jukebox-751572_hallelujah-chorus.mp3|219|1916|Hallelujah chorus|Columbia Oratorio Chorus|||ea",
+   "loc-jukebox-817636-down-in-lily-land-at-easter-time|jukebox-817636_down-in-lily-land-at-easter-time.mp3|197|1917|Down in lily land at Easter time|Billy Burton|||ea",
+   "loc-jukebox-817450-smile-and-show-your-dimple|jukebox-817450_smile-and-show-your-dimple.mp3|178|1917|Smile and show your dimple|Samuel Ash|||ea",
+   "loc-jukebox-655890-the-bunnies-at-bunnyville-center|jukebox-655890_the-bunnies-at-bunnyville-center.mp3|202|1917|The bunnies at Bunnyville Center|Adeline Francis|||ea",
+   "loc-jukebox-185931-easter-hymn-part-1|jukebox-185931_easter-hymn-part-1.mp3|218|1919|Easter hymn, part 1|Opera chorus [i.e., Victor Light Opera Company]|1/2|loc-jukebox-185931-easter-hymn-part-1|ea",
+   "loc-jukebox-660452-memories-of-easter|jukebox-660452_memories-of-easter.mp3|212|1919|Memories of Easter|Marie Morrisey|||ea",
+   "loc-jukebox-660455-memories-of-easter|jukebox-660455_memories-of-easter.mp3|210|1919|Memories of Easter|Columbia Stellar Quartette|||ea",
+   "loc-jukebox-42567-april-showers|jukebox-42567_april-showers.mp3|198|1921|April showers|Paul Whiteman Orchestra|||ea",
+   "loc-jukebox-65553-christ-arose|jukebox-65553_christ-arose.mp3|169|1922|Christ arose|Shannon Quartet|||ea",
+   "loc-jukebox-43557-christ-the-lord-is-risen-to-day|jukebox-43557_christ-the-lord-is-risen-to-day.mp3|166|1922|Christ the Lord is risen to-day|Trinity Quartet|||ea",
+   "loc-jukebox-59716-christ-the-lord-is-risen-today|jukebox-59716_christ-the-lord-is-risen-today.mp3|188|1922|Christ the Lord is risen today|Louise Homer|||ea",
+   "loc-jukebox-43549-our-lord-is-risen-from-the-dead|jukebox-43549_our-lord-is-risen-from-the-dead.mp3|172|1922|Our Lord is risen from the dead|Trinity Quartet|||ea",
+   "loc-jukebox-43553-the-strife-is-o-er-the-battle-done|jukebox-43553_the-strife-is-o-er-the-battle-done.mp3|150|1922|The strife is o'er, the battle done|Trinity Quartet|||ea",
+   "loc-jukebox-65362-christo-resuscitou-alleluia|jukebox-65362_christo-resuscitou-alleluia.mp3|159|1923|Christo, resuscitou, alleluia!|Manuel Carvalho|||ea",
+   "loc-jukebox-69401-pasqua-in-famiglia|jukebox-69401_pasqua-in-famiglia.mp3|177|1924|Pasqua in famiglia|Flores e Compagnia|||ea"
+  ]
+ }
+}

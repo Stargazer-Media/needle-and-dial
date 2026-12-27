@@ -147,6 +147,10 @@ def surveyed():
         if os.path.exists(p):
             with gzip.open(p, 'rt', encoding='utf-8') as f:
                 walk(json.load(f), None)
+    # The Easter survey keeps a LibriVox reading's larger copies; Story Hour plays the 64 kb/s one every reading also has.
+    for (item, name), secs in list(have.items()):
+        if str(item).endswith('librivox') and not name.endswith('_64kb.mp3'):
+            have.setdefault((item, re.sub(r'(_128kb)?\.mp3$', '_64kb.mp3', name)), secs)
     return have
 
 

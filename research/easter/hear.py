@@ -14,8 +14,10 @@ names the day, the sentences that do with the one either side, and how it opens 
 
 The words go to the run's log and nowhere else, as KOTW's and the commercials' do (research/kotw/listen.py). What is
 saved, research/library/easterheard_N.json.gz, is counts alone: how often each of WORDS is said, and when the first is.
+A recording heard before isn't heard again, so a second run hears what hear.json has gained since.
 Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
 """
+import glob
 import gzip
 import json
 import os
@@ -25,6 +27,7 @@ import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+LIBRARY = os.path.join(os.path.dirname(HERE), 'library')
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'kotw'))
 import listen  # noqa: E402  (the recognizer, a recording's samples, and telephone numbers blotted)
 
@@ -42,6 +45,15 @@ def share(rows, part, parts):
     return sorted(rows, key=lambda r: (-(r[5][1] - r[5][0] if len(r) > 5 else r[2]), r[0], r[1]))[part - 1::parts]
 
 
+def before():
+    """What earlier runs heard, as each share saved it: {share: its rows}."""
+    out = {}
+    for p in glob.glob(os.path.join(LIBRARY, 'easterheard_*.json.gz')):
+        with gzip.open(p, 'rt', encoding='utf-8') as f:
+            out[int(re.search(r'_(\d+)\.', os.path.basename(p))[1])] = json.load(f)['heard']
+    return out
+
+
 def heard(said):
     """What was heard, [[seconds, text], ...], as counts of WORDS, when the first of STRONG is said, and the passages."""
     counts = {k: sum(len(rx.findall(t)) for _, t in said) for k, rx in SAID.items()}
@@ -57,8 +69,10 @@ def heard(said):
 
 def main():
     part, parts = int(sys.argv[1]), int(sys.argv[2])
+    old = before()
+    known = {(ident, name) for rows in old.values() for ident, name, secs, *_ in rows if secs}
     with open(os.path.join(HERE, 'hear.json'), encoding='utf-8') as f:
-        mine = share(json.load(f), part, parts)
+        mine = share([r for r in json.load(f) if (r[0], r[1]) not in known], part, parts)
     ears, t0, done = listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} recordings, {sum(r[2] for r in mine) / 3600:.1f} hours', flush=True)
     for ident, name, _secs, what, station, *some in mine:
@@ -87,8 +101,9 @@ def main():
         if len(passages) > MOST:
             print(f'... and {len(passages) - MOST} more')
         print('CLOSES ' + ' '.join(words[-CLOSES:]), flush=True)
-    with gzip.open(os.path.join(os.path.dirname(HERE), 'library', f'easterheard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
-        json.dump({'heard': done}, f, separators=(',', ':'), ensure_ascii=False)
+    again = {(r[0], r[1]) for r in done}
+    with gzip.open(os.path.join(LIBRARY, f'easterheard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
+        json.dump({'heard': [r for r in old.get(part, []) if (r[0], r[1]) not in again] + done}, f, separators=(',', ':'), ensure_ascii=False)
     print(f'\n{len(done)} heard in {(time.time() - t0) / 60:.0f} minutes', flush=True)
 
 
