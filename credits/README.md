@@ -24,7 +24,7 @@ A line is by whoever wrote it last. Moving a line, or setting it further in, doe
   the logs the tests read, the lists of exact package versions, the Impeccable plugin's copy of the design, and the
   research's data, with the reports its scripts make of it. A few of the research's tables are kept by hand. They're
   left out with the rest, because they hold times and file names.
-- The recordings, the typefaces, the licenses and this folder are left out too.
+- The recordings, the typefaces, other networks' logos, the licenses and this folder are left out too.
 
 These are the parts:
 

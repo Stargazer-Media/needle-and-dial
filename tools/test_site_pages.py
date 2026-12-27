@@ -16,6 +16,8 @@
    and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
    shows that has a host, by the host or by name; one without has where it's from in the station's list.
 5. What doesn't air adds up, and no page names a recording that's held: neither its identifier nor its file.
+6. Every page's footer, the radio's too, links the Archive's donate page and the site's accounts on other networks, each
+   at an address on the network it names and in a tab of its own.
 """
 import base64
 import hashlib
@@ -138,10 +140,16 @@ for path in sorted(DIST.rglob('*.html')):
 for f, _ in PAGES:
     check(f in index.links, f'index.html: no link to {f}')
 
-# Every page asks for the Archive, in its footer: a link to its donate page.
+# Every page asks for the Archive, in its footer: a link to its donate page. And it links the site's accounts on other
+# networks (social, in src/site.json), each on the network it names: the addresses are put in by hand.
+HOSTS = {'Facebook': 'www.facebook.com', 'Instagram': 'www.instagram.com', 'X': 'x.com'}
+for s in SITE['social']:
+    check(s['url'].startswith(f'https://{HOSTS.get(s["name"])}/'), f'site.json: {s["name"]}\'s address, {s["url"]}, isn\'t on {HOSTS.get(s["name"], "a network this test knows")}')
 for name, text in [('index.html', (DIST / 'index.html').read_text(encoding='utf-8')), *texts.items()]:
     footer = re.search(r'<footer.*?</footer>', text, re.S)
     check(footer and 'href="https://archive.org/donate"' in footer.group(0), f'{name}: no link in its footer to the Archive\'s donate page')
+    follow = re.findall(r'<a href="([^"]+)" target="_blank" rel="noopener" aria-label="([^"]+)"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg></a>', footer.group(0).partition('<nav class="follow"')[2]) if footer else []
+    check(follow == [(s['url'], s['name']) for s in SITE['social']], f'{name}: its footer links {follow}, not the accounts in src/site.json')
 
 # 3. About and Updates
 about, week = texts.get('about.html', ''), week_index(now())
