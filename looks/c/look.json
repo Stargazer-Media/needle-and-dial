@@ -1,0 +1,9 @@
+{
+  "letter": "C",
+  "name": "The posters",
+  "theme": "#f4a58a",
+  "preload": [
+    "href=\"looks/fonts/archivo-latin.woff2\" as=\"font\" type=\"font/woff2\" crossorigin",
+    "href=\"looks/c/whodunit.webp\" as=\"image\""
+  ]
+}

@@ -215,7 +215,7 @@ assert engine.count(REQUIRE) == 1 and not any(x in engine.lower() for x in ('</s
 ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// ==/ENGINE=='
 
 
-def page_html(weeks, build, debug=False, preview=None):
+def page_html(weeks, build, debug=False, preview=None, template=None):
     """The page: the template with the engine, its weeks (inline_for: each written in, or its file's name, which the
     head asks for as it is read), the announcements, the credits, the build's name, whether the debug log is on, and a preview's
     note (or none) written in. Search engines may list only the live page, and that only once src/site.json says so
@@ -225,7 +225,7 @@ def page_html(weeks, build, debug=False, preview=None):
     listed = SITE['listed'] and preview is None and not debug
     files = [w['src'] for w in weeks if 'src' in w]
     assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # the head asks for each as it is
-    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights,
+    return with_policy(fill_page(template or tpl, {'__HEAD__': head_tags(listed), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights,
                                        '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__PREVIEW__': script_json(preview)}))
 
 
@@ -399,6 +399,11 @@ if not HOST.endswith('.github.io'):
 # Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Credits and What doesn't air.
 from site_pages import write_pages  # noqa: E402
 PAGE_BYTES = write_pages(ROOT / 'dist')
+# The redesign's looks to choose from (looks/looks.py), on its branch alone
+if (ROOT / 'looks' / 'looks.py').exists():
+    sys.path.insert(0, str(ROOT / 'looks'))
+    from looks import write_looks  # noqa: E402
+    write_looks(ROOT / 'dist', lambda t: page_html(catalog, BUILD, preview=LABEL, template=t))
 if '--debug' in sys.argv[1:]:
     (ROOT / 'dist' / 'index-debug.html').write_text(page_html(catalog, BUILD, debug=True, preview=LABEL), encoding='utf-8')
 if '--preview' in sys.argv[1:]:

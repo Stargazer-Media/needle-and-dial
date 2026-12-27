@@ -1,0 +1,10 @@
+{
+  "letter": "A",
+  "name": "The plastic set",
+  "theme": "#f0988a",
+  "preload": [
+    "href=\"looks/a/wide-off.webp\" as=\"image\" media=\"(min-width:900px)\"",
+    "href=\"looks/a/tall-off.webp\" as=\"image\" media=\"(max-width:899px)\"",
+    "href=\"looks/fonts/jost-latin.woff2\" as=\"font\" type=\"font/woff2\" crossorigin"
+  ]
+}

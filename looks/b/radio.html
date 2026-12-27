@@ -1,0 +1,33 @@
+<section class="radio" id="radio" data-on="false" aria-label="Radio">
+  <div class="scene" id="scene" aria-hidden="true">
+    <div class="sky"></div><div class="stars"></div>
+    <div class="eyebox"><svg id="eye" viewBox="0 0 100 100"></svg></div>
+    <div class="clouds" id="clouds"></div>
+    <img class="far" id="far" src="looks/b/far.webp" alt="" width="3000" height="200">
+    <div class="world" id="world"></div>
+    <div class="night"></div>
+    <div class="world lights" id="lights"></div>
+    <div class="fog" id="fog"></div>
+    <div class="car" id="car"><div class="turn"><img src="looks/b/car.webp" alt="" width="648" height="368"><i class="w1"></i><i class="w2"></i><img class="beam" src="looks/b/beam.webp" alt="" width="1364" height="420"></div></div>
+    <div class="near" id="near"></div>
+    <div class="mark" id="mark"><img src="looks/b/mark.webp" alt="" width="860" height="273"><img class="on" src="looks/b/mark-on.webp" alt="" width="860" height="273"></div>
+  </div>
+  <div class="deck">
+    <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Tuning dial" aria-valuemin="530" aria-valuemax="1700" aria-valuenow="640">
+      <svg id="dialSvg" aria-hidden="true"></svg>
+      <div class="needle" id="needle"></div>
+      <div class="flag" id="flag" aria-hidden="true"></div>
+    </div>
+    <div class="card" id="card"></div>
+    <div class="c-pow"><button class="power" id="power" aria-pressed="false" aria-label="Power">Power</button>
+      <div class="knob gauge" id="volKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-valuetext="75 percent"><svg viewBox="0 0 100 100" aria-hidden="true" id="volFace"></svg><div class="ind"></div></div><div class="lbl">Volume</div></div>
+    <div class="signs">
+      <div class="sw" role="group" aria-label="Band"><button id="bAM">AM</button><button id="bFM">FM</button><button id="bSW" aria-label="SW, shortwave">SW</button></div>
+      <div class="fine"><button id="seekDn" aria-label="Seek down"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M15 0v6h28v8H15v6L1 10z"/></svg></button><button id="seekUp" aria-label="Seek up"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M29 0v6H1v8h28v6l14-10z"/></svg></button></div>
+      <div class="sw" role="group" aria-label="Tone"><button id="tHi">Hi-Fi</button><button id="tAm">Vintage</button></div>
+    </div>
+    <div class="presets" id="presets" role="group" aria-label="Station presets" aria-describedby="presetHelp"></div>
+    <div class="c-tune"><div class="knob wheel" id="tuneKnob" role="slider" tabindex="0" aria-label="Tuning knob" aria-valuemin="530" aria-valuemax="1700" aria-valuenow="640"><div class="ind"></div></div><div class="lbl" aria-hidden="true">Tuning</div></div>
+    <p class="engrave"><span id="presetHelp"><span aria-hidden="true">Press a plate to drive there. Hold one to save this station.</span><span class="sr">Press a preset key to tune its station; hold one to save the station you’re on.</span></span><span id="bankTools" hidden><span class="bt-sep"> </span><button type="button" class="eng-btn" id="presetReset">Reset</button> <button type="button" class="eng-btn" id="presetShare">Share</button></span><span class="undo-box" hidden><span id="undoSay"></span> <button type="button" class="undo" id="undo">Undo</button></span><span class="link-box" hidden><span id="linkSay"></span> <button type="button" class="undo" id="linkUse">Use</button> <button type="button" class="undo" id="linkKeep">Keep mine</button></span></p>
+  </div>
+</section>
