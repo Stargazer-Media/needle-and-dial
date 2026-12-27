@@ -17,6 +17,7 @@
 <link rel="icon" href="icons/favicon.ico" sizes="32x32">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="app.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Needle &amp; Dial">
 <meta property="og:title" content="Needle &amp; Dial — radio from the Internet Archive">
@@ -205,11 +206,16 @@ h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:
 .about h3{font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:28px 0 6px}.about div>h3:first-child{margin-top:0}
 .about p{margin:0 0 14px;text-wrap:pretty;max-width:68ch}.about .fine{display:block;margin-bottom:6px}
 .sleepset{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}.sleepset button{background:color-mix(in srgb,var(--key) 12%,var(--paper))}
+.getapp button{min-height:48px;padding:5px 18px;border:0;background:var(--key);color:var(--paper);font-weight:800;cursor:pointer;touch-action:manipulation}.getapp button[hidden]{display:none}.about .app-out,.about .app-in{margin-top:28px}.app-out>ul+p{margin-top:12px}
 .credits{list-style:none;margin:0;padding:0}.credits li{padding:9px 0;border-top:1px solid color-mix(in srgb,var(--key) 35%,var(--paper));font-size:16px;line-height:1.42}.credits li:first-child{border-top:0}
 .legal{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);gap:20px 64px;margin-top:48px;padding-top:32px;border-top:4px solid var(--key)}.legal p{font-size:15px;margin-bottom:11px}.legal-date{grid-column:1/-1}.legal-date+div{grid-row:2/4} /* the longest, beside the other two */.legal code{white-space:nowrap;font-size:14px}
 footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background:var(--grain) var(--key);color:var(--paper);padding:34px max(var(--gut),(100% - 1240px)/2) 52px;font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}footer .pages{display:flex;flex-wrap:wrap;gap:0 26px;margin-bottom:10px}footer .pages a{padding:10px 0;font-weight:800;font-size:18px}
 .follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 -6px} /* the site's accounts on other networks, by their logos, spread as wide as the line over them: beside the rest, or under it where there's no room. White is the one colour all three networks allow */
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:36px;height:36px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
+
+/* The site as an app (src/page/02-app.js): what's said of it in a browser, and what in the app, where a pull down at the
+   top of the page doesn't load it again, which would turn the radio off */
+.app-in{display:none}@media(display-mode:standalone){.app-in{display:block}.app-out{display:none}html{overscroll-behavior-y:contain}}
 
 /* Lines at the top (an update, the schedule on its way, a preview), the checks' panel, the event log */
 .pv,.selftest{position:relative;z-index:6;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px var(--gut);background:var(--key);color:var(--paper);font-size:15px}.pv.low{position:static}.pv[hidden],.pv-sw[hidden],.dbg[hidden],.row .later[hidden]{display:none}.pv-note{flex:1 1 320px}.pv button{min-height:36px;border:0;padding:4px 14px;background:var(--paper);color:var(--key);cursor:pointer}
@@ -312,7 +318,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
     <p class="engrave"><span id="presetHelp"><span aria-hidden="true">Press a preset to tune. Hold one to save this station.</span><span class="sr">Press a preset to tune its station; hold one to save the station you’re on.</span></span><span id="bankTools" hidden> <button type="button" class="eng-btn" id="presetReset">Reset</button> <button type="button" class="eng-btn" id="presetShare">Share</button></span><span class="undo-box" hidden><span id="undoSay"></span> <button type="button" class="undo" id="undo">Undo</button></span><span class="link-box" hidden><span id="linkSay"></span> <button type="button" class="undo" id="linkUse">Use</button> <button type="button" class="undo" id="linkKeep">Keep mine</button></span></p>
   </div>
 </section>
-<p class="hint">Drag the dial or the poster, or turn the tuning knob, to move between stations.<span class="keys"> On a keyboard: <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Left arrow"><path d="M5.5 0v3.4H12v3.2H5.5V10L0 5z"/></svg></kbd> <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Right arrow"><path d="M6.5 0v3.4H0v3.2h6.5V10L12 5z"/></svg></kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span></p>
+<p class="hint">Drag the dial or the poster, or turn the tuning knob, to move between stations.<span class="keys"> On a keyboard: <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Left arrow"><path d="M5.5 0v3.4H12v3.2H5.5V10L0 5z"/></svg></kbd> <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Right arrow"><path d="M6.5 0v3.4H0v3.2h6.5V10L12 5z"/></svg></kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span><span class="app-out"> The radio can be an app, too: <a href="#apph">put it on your phone or computer</a>.</span></p>
 
 <section class="log" aria-labelledby="logh">
   <h2 id="logh">On the dial</h2>
@@ -336,6 +342,24 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
     <p>Every station runs on a fixed weekly schedule that your browser computes from the same starting moment, so anyone tuned to a station hears the same program at the same second. Dramas start on the hour or half hour; station IDs, vintage commercials and musical interludes fill the gaps, the way a real station hit its marks.</p>
     <p>The programs aren't hosted here: every one streams straight from the Internet Archive's servers, which is why the dial goes quiet if archive.org is down. Only the stations' announcements, jingles and newscasts, made for this site, come from here. If you use this, <a href="https://archive.org/donate" target="_blank" rel="noopener">donate to the Archive</a>.</p>
     <p>If something sounds wrong (a broken recording, a wrong title, a long silence), press Report by email on the radio's card. It writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what's playing already filled in: say what's wrong, and send it. Without a mail app, write to that address with the station, the title and when it aired.</p>
+    <div class="app-out">
+      <h3 id="apph">Put it on your phone or computer</h3>
+      <p>Needle &amp; Dial can be an app on your home screen, dock or taskbar: the same radio, in a window of its own, without the browser's bars. It comes straight from this page, not from an app store.</p>
+      <p class="getapp"><button type="button" id="appGet" hidden>Install the app</button></p>
+      <p id="appSay" hidden></p>
+      <ul class="credits" aria-labelledby="apph">
+        <li><strong>Android:</strong> open the browser's menu and press Install app, or Add to home screen.</li>
+        <li><strong>iPhone and iPad:</strong> in Safari, press Share, then View More, then Add to Home Screen. Where there's no Share button, it's in the menu beside the address.</li>
+        <li><strong>Windows, or any computer with Chrome or Edge:</strong> press the install button at the right end of the address bar.</li>
+        <li><strong>Mac with Safari:</strong> in the File menu, choose Add to Dock.</li>
+      </ul>
+      <p>On an iPhone or iPad, and in Safari on a Mac, the app starts with the presets the radio came with, not the ones you've saved in the browser.</p>
+    </div>
+    <div class="app-in">
+      <h3>The app</h3>
+      <p>This is the same radio as the one at needleanddial.com, and it takes each new version by itself. On most phones and computers it also keeps a copy of the site, so it opens with no connection, but the programs always come over the internet.</p>
+      <p>If the sound stops when it shouldn't, <a href="./?debug=1">turn on the event log</a> and listen until it happens again. Then press Share or Copy on the log, at the foot of the page, and send it to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a>. The log is off again the next time the app starts.</p>
+    </div>
     <h3 id="sleeph">Sleep timer</h3>
     <p>At night, from 10 PM to 6 AM by your device's clock, the radio turns itself off once nobody has touched it for an hour, counting from 10 PM at the earliest. The sound fades for half a minute (an iPhone just stops it), then the power goes off. Press power, or play on your lock screen, to bring it back. A press, a key or a scroll anywhere on the page counts as a touch, and so does a media key. Always turns the radio off after an untouched hour at any time of day; Off never does.</p>
     <div class="sleepset" id="sleepSet" role="group" aria-labelledby="sleeph"><button type="button" data-sleep="night" aria-pressed="true">Night only</button><button type="button" data-sleep="always" aria-pressed="false">Always</button><button type="button" data-sleep="off" aria-pressed="false">Off</button></div>
@@ -350,11 +374,11 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
     <ul class="credits" id="rightsList" aria-labelledby="rightsh"></ul>
   </div>
   <div class="legal" id="legal">
-    <p class="legal-date">Privacy, terms and takedowns, as of 22 December 2026.</p>
+    <p class="legal-date">Privacy, terms and takedowns, as of 27 December 2026.</p>
     <div>
       <h3 id="privacyh">Privacy</h3>
       <p>Needle &amp; Dial has no accounts, no analytics, no advertising and no cookies, and it runs no server of its own. Nothing you do on the site is sent to us.</p>
-      <p><strong>What stays on your device.</strong> Your browser keeps a few settings in its local storage, so the radio comes back as you left it: the band and frequency you were tuned to, the volume and tone, the sleep timer's setting, your presets, and how long your last five tune-ins took to load (the radio uses that to land on the schedule). With the event log turned on (<code>?debug=1</code> in the address), it keeps the log too. None of this leaves your device unless you share it yourself: the log, or your presets as a link (Share, under the presets), which carries their frequencies and nothing else, after a # that browsers don’t send to the site. Clearing the site's data in your browser removes all of it.</p>
+      <p><strong>What stays on your device.</strong> Your browser keeps a few settings in its local storage, so the radio comes back as you left it: the band and frequency you were tuned to, the volume and tone, the sleep timer's setting, your presets, and how long your last five tune-ins took to load (the radio uses that to land on the schedule). With the event log turned on (<code>?debug=1</code> in the address), it keeps the log too. If you've installed the site as an app, the app also keeps a copy of the site's pages, pictures and schedule, so that it opens without a connection. None of this leaves your device unless you share it yourself: the log, or your presets as a link (Share, under the presets), which carries their frequencies and nothing else, after a # that browsers don’t send to the site. Clearing the site's data in your browser removes all of it.</p>
       <p><strong>Who sees your address.</strong> Like any website's host, two services see your IP address. GitHub serves the site, and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>). The Internet Archive serves every recording you hear, and the radio checks with it from time to time that it is reachable. If you are signed in to the Archive in the same browser, it may tie these requests to your account (<a href="https://archive.org/about/terms.php" target="_blank" rel="noopener">the Archive's terms and privacy policy</a>).</p>
       <p><strong>Reports.</strong> The Report link on the radio writes an email to reports@needleanddial.com in your mail app, with what was playing filled in: the station, the recording and the time into it, when it aired, and the site's version. Nothing is sent until you send it, and it's treated like any mail to the site's addresses, below.</p>
       <p><strong>Email.</strong> Mail to the site's three addresses, <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>, <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> and <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, is forwarded to the person who runs the site. They see your address and what you write, use them only to answer you and to act on what you report, and don't share them.</p>

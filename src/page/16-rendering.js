@@ -1,13 +1,13 @@
 // src/page/16-rendering.js, part of the page's own script (audit M9): the tab's title, the card and the dial's rows.
 // SPDX-License-Identifier: MPL-2.0
 /* ---------- Rendering ---------- */
-// The tab's title: what's playing and where, or the site's name with the radio off.
+// The tab's title: what's playing and where, or the site's name with the radio off. The app's window has the name on it already.
 const BASE_TITLE = document.title;
-function setTitle(t) { const full = (PREVIEW ? 'Preview · ' : '') + (t ? t + ' — Needle & Dial' : BASE_TITLE); if (document.title !== full) document.title = full; }
+function setTitle(t) { const full = (PREVIEW ? 'Preview · ' : '') + (t ? t + (APP.matches ? '' : ' — Needle & Dial') : BASE_TITLE); if (document.title !== full) document.title = full; }
 function render() {
   const now = nowS(); $('#clock').textContent = new Date(now * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   if (markRow.k !== TUNED) { markRow(); markPresets(); } const card = $('#card');
-  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${((n) => COUNT[n] || n)(STATIONS.filter((S) => holds(S, nowS())).length)} stations are on the air right now.</span></div>${SLEEP.offAt ? `<div class="ptitle">The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.</div><div class="pline">Press power to listen again. <a href="#sleeph">The sleep timer</a> is under How it works.</div>` : '<div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>'}`; return; }
+  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${((n) => COUNT[n] || n)(STATIONS.filter((S) => holds(S, nowS())).length)} stations are on the air right now.</span></div>${SLEEP.offAt ? `<div class="ptitle">The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.</div><div class="pline">Press power to listen again. <a href="#sleeph">The sleep timer</a> is under How it works.</div>` : navigator.onLine === false ? '<div class="ptitle">This device is offline.</div><div class="pline">The programs come over the internet, so they’ll be back when it is.</div>' : '<div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>'}`; return; }
   const dialAt = R.band + ' ' + fqOf(R.band, R.f[R.band]);
   if (nowS() - warmT < 1.2) { setTitle(dialAt); card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
   const { S, s } = strongest();
