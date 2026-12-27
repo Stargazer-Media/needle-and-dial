@@ -566,13 +566,36 @@ def story_nights(lib, k, past=None):
 NEAR = 2  # weeks either side of a writer's author hour in which the rest of the day plays none of their stories
 
 
-def sacred_hours(k):
+def sacred_hours(k, season=None):
     """The Gramophone's Sunday-morning hour of sacred records in week k (schedule.blocks.sacred, Matt's call of 6 Dec
-    2026): [(start, end)], seconds into the week, Eastern time; none before the first block week."""
+    2026): [(start, end)], seconds into the week, Eastern time; none before the first block week. A season's catalog
+    (ndlib.season) may give a day of its own hours in its place (sacred: {MM-DD: [from, to]}, Easter Sunday's)."""
     S = CFG.get('sacred')
     if not S or not on(k):
         return []
-    return [_span(k, d, S['from'], S['to']) for d in range(7) if DAYS[d] in S.get('days', DAYS)]
+    own = (season or {}).get('sacred', {})
+    md = lambda d: (datetime.date.fromisoformat(week_date(k)) + datetime.timedelta(days=d)).isoformat()[5:]  # noqa: E731
+    return [_span(k, d, *(own.get(md(d)) or (S['from'], S['to']))) for d in range(7) if DAYS[d] in S.get('days', DAYS) or md(d) in own]
+
+
+def set_spans(key, k, season):
+    """When a season's programs at set times (its catalog's set: ndlib.season) play on a station in week k: [(start,
+    end)], seconds into the week, each to the minute after it."""
+    rows, by, out = (season or {}).get('set', {}).get(key, []), ndlib.season_programs(season, key), []
+    monday = datetime.date.fromisoformat(week_date(k))
+    for md, hhmm, name in rows:
+        d = next((d for d in range(7) if (monday + datetime.timedelta(days=d)).isoformat()[5:] == md), None)
+        if d is not None and name in by:
+            a = at(k, d, hhmm)
+            out.append((a, a + story_break(k) + sum(length(i, e) + ndlib.GAP for i, e in by[name]) + 60))
+    return out
+
+
+def clear_of(windows, key, k, season):
+    """A station's evenings, marathons or genre hours (windows, as nights gives them) without those that would run into
+    its season's programs at set times: a season's evening takes the regular one's place, whole."""
+    spans = set_spans(key, k, season)
+    return [nt for nt in windows if not any(nt['a'] < e and max(nt['e'], nt['x']) > a for a, e in spans)]
 
 
 def story_lib(lib, k, sn):

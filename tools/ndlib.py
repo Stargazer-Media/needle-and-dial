@@ -16,6 +16,7 @@ import os
 import pathlib
 import re
 import subprocess
+from functools import lru_cache
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
@@ -72,6 +73,9 @@ def head_catalog(week=None, left_off=True):
     (blocks.story_nights, picking up from the snapshots of the weeks before: story_past)."""
     out = {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER if (ROOT / 'catalog' / f'{k}.json').exists()}
     k = week_index(now()) + 1 if week is None else week
+    mine = season(k)
+    if mine:
+        out['holiday'] = mine  # Easter's week carries its programs where Christmas's carry theirs
     if 'jukebox' in out:
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
     crates = any(key in out for key in (*OTR, 'storytime')) or bool(out.get('gramophone', {}).get('s'))
@@ -82,7 +86,7 @@ def head_catalog(week=None, left_off=True):
         # and in a week of program blocks their hours (w), as blocks.py works them out.
         if out['gramophone'].get('s'):
             import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
-            w = blocks.sacred_hours(k) if blocks.blocks_week(k) else []
+            w = blocks.sacred_hours(k, mine) if blocks.blocks_week(k) else []
             out['gramophone'] = sacred_crate(out['gramophone'], k, left.get('gramophone'), sacred_versions_before(k) if left_off else None,
                                              sum(e - a for a, e in w) / 3600 if w else 1.0)
             if w:
@@ -92,19 +96,25 @@ def head_catalog(week=None, left_off=True):
         # the evenings and the weekend marathons ('n'), and a crate without the series that play only in their slots
         # or the episodes the blocks play that week.
         import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
-        nights = blocks.on(k) and not ('holiday' in out and holiday_in(out['holiday'], k, countdown=False))
+        # An evening or a marathon that would run into a season's programs at set times (Easter's) gives way to them, and
+        # the crate leaves out what they play, as it does the evenings', that week and in the two on either side.
+        nights, near = blocks.blocks_week(k), next((h for d in range(blocks.NEAR + 1) for h in (season(k - d), season(k + d)) if h), None)
         for key in OTR:
             if key in out:
                 lib = out[key]
                 n = blocks.nights(key, lib, k, break_for(k) or blocks.ID) + blocks.marathons(key, lib, k, break_for(k) or blocks.ID) if nights else []
-                aired = {(p['i'], p['e']) for nt in n for p in nt['p']}
+                n = blocks.clear_of(n, key, k, mine)
+                aired = {(p['i'], p['e']) for nt in n for p in nt['p']} | season_lines(near, key, lib)
                 out[key] = otr_crate(blocks.crate_lib(key, lib, aired) if nights else lib, k, left.get(key))
                 if n:
                     out[key]['n'] = n
         if 'storytime' in out:
             # Story Hour's genre hours and author hour ('n'), and a crate without the stories they play.
             lib = out['storytime']
-            sn = blocks.story_nights(lib, k, story_past(k) if left_off else None) if nights else []
+            sn = blocks.clear_of(blocks.story_nights(lib, k, story_past(k) if left_off else None), 'storytime', k, mine) if nights else []
+            theirs = season_lines(near, 'storytime', lib)
+            if theirs:
+                lib = dict(lib, s=[dict(c, e=[e for e in c['e'] if (c['i'], e) not in theirs]) for c in lib['s']])
             out['storytime'] = story_crate(blocks.story_lib(lib, k, sn) if nights else lib, k, left.get('storytime'))
             if sn:
                 out['storytime']['n'] = sn
@@ -135,7 +145,7 @@ def head_catalog(week=None, left_off=True):
     if 'numbers' in out:
         lib = out['numbers']
         out['numbers'] = numbers_crate(lib, k)
-        if 'holiday' in out and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
+        if 'holiday' in out and not mine and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
             out['numbers']['h'] = lib['h']  # its Christmas and New Year's shows, with the other stations' holiday programs
     return out
 
@@ -210,6 +220,41 @@ def holiday_in(h, k, countdown=True):
     a countdown serial's, from its own first day (a station's c)."""
     start = min([h['from']] + ([c['from'] for v in h.values() if isinstance(v, dict) for c in v.get('c', [])] if countdown else []))
     return week_date(k) <= h['to'] and week_date(k + 1) > start
+
+
+SEASONS = ('easter',)  # the seasons' catalogs beside Christmas and New Year's (catalog/holiday.json), each with its own days
+
+
+@lru_cache(maxsize=None)
+def _season(name):
+    p = ROOT / 'catalog' / f'{name}.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
+
+
+def season(k):
+    """The catalog of the season whose days schedule week k meets, or None: Easter's (catalog/easter.json, which
+    research/easter/build.py writes), in the form of Christmas's with the tables the engine takes from it (its days, its
+    programs at set times, its kind: src/engine/04-holidays-blocks.js). No week meets two, nor one and Christmas."""
+    return next((h for h in map(_season, SEASONS) if h and holiday_in(h, k)), None)
+
+
+def season_programs(h, key):
+    """A station's programs in a season's catalog, by the name its set times give each (set: its first recording's
+    item/file, the engine's holKey), each its recordings in order: {name: [(item, line)]}. A work's or a concert's are
+    its movements or tracks."""
+    c, out = (h or {}).get(key) or {}, {}
+    for x in c.get('w', []) + (c.get('s', []) if key == 'tapers' else []):
+        out[x['i'] + '/' + x['t'][0].split('|')[0]] = [(x['i'], e) for e in x['t']]
+    for x in ([] if key == 'tapers' else c.get('s', [])) + c.get('p', []):
+        out.update({x['i'] + '/' + e.split('|')[0]: [(x['i'], e)] for e in x['e']})
+    return out
+
+
+def season_lines(h, key, lib):
+    """The lines of a station's library that a season's programs play, {(item, line)}: they leave its crates of the weeks
+    around it, so none plays again within days."""
+    names = set(season_programs(h, key))
+    return {(s['i'], e) for s in lib['s'] for e in s['e'] if s['i'] + '/' + e.split('|')[0] in names} if names else set()
 
 
 def countdown_only(h):

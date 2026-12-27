@@ -11,12 +11,19 @@
 const HOL_DAYS = [['12-14', '12-20', 'xm', 2, 17, 23], ['12-21', '12-23', 'xm', 3, 16, 23], ['12-24', '12-24', 'xm', 0, 12, 24], ['12-25', '12-25', 'xm', 0, 6, 24],
   ['12-26', '12-30', 'xm', 2, 17, 23], ['12-31', '12-31', 'ny', 0, 18, 24], ['01-01', '01-01', 'ny', 0, 9, 24]];
 const HOL_ONLY = { jukebox: [['12-24', '12-25', 'xm', 0, 0, 24]] };
+// A season of another kind carries its own tables in its catalog (Easter's, catalog/easter.json, whose dates move from
+// year to year; P.holWin): its days' rows, in HOL_DAYS' form (days) and a station's own (only); its programs at set
+// times (set, HOL_SET's form); and the days its records and poems open the gaps between programs (fill, HOL_FILL's).
+// The days, and the hour each starts, the season's records and poems fill the gaps between programs: from noon on
+// Christmas Eve to the end of Christmas Day, alone. A season with its own (fill) has too few to go round, so there a
+// gap opens with as many as its row's third number says, and the station's own fill takes the rest.
+const HOL_FILL = [['12-24', 12], ['12-25', 0]];
 const holPoolOf = (S, P) => (S.key === 'storytime' ? P.hol_stories : S.key === 'gramophone' ? P.hol_g78 : S.key === 'jukebox' ? P.hol_juke : S.key === 'tapers' ? P.hol_shows : P['hol_' + S.key]);
 const dayOf = (week, d) => new Date((weekStart(week) + d * DAY) * 1000).toISOString().slice(0, 10); // a schedule day starts at midnight Eastern (Central before 7 Dec 2026), 04:00 to 06:00 UTC: its UTC date is its date
 function holDay(S, P, ymd) {
   const W = P.holWin;
   if (!W || ymd < W.from || ymd > W.to) return null;
-  const md = ymd.slice(5), row = (HOL_ONLY[S.key] || HOL_DAYS).find(([a, b]) => md >= a && md <= b);
+  const md = ymd.slice(5), row = (W.days ? (W.only || {})[S.key] || W.days : HOL_ONLY[S.key] || HOL_DAYS).find(([a, b]) => md >= a && md <= b);
   return row ? { k: row[2], n: row[3], h0: row[4], h1: row[5] } : null;
 }
 // One order for the season (Matt's call of 15 Dec 2026). A day drew its holiday programs afresh, so in the season's
@@ -49,7 +56,7 @@ const HOL_SET = {
 // A station's classics at set times that its week's catalog has: each one's month and day, its time (seconds into the
 // day) and its item, from the station's holiday programs or its Christmas poems.
 function holSet(S, P) {
-  const rows = HOL_SET[S.key];
+  const W = P.holWin, rows = (W && W.set ? W.set : HOL_SET)[S.key];
   if (!rows) return [];
   const by = new Map((holPoolOf(S, P) || []).concat(P.hol_poems || []).map((x) => [holKey(x), x]));
   return rows.map(([md, hm, key]) => { const [h, m] = hm.split(':').map(Number); return { md, at: h * HOUR + m * 60, x: by.get(key) }; }).filter((s) => s.x);
@@ -225,7 +232,9 @@ function holTargets(S, week, P) {
   for (let d = 0; d < 7; d++) {
     const ymd = dayOf(week, d), day = holDay(S, P, ymd);
     if (!day) continue;
-    const D = d * 86400, md = ymd.slice(5);
+    const D = d * 86400, md = ymd.slice(5), end = D + day.h1 * HOUR; // a program that can't start by the end of its day's hours waits for another day
+    // The day's classics at set times (HOL_SET), each on its minute; set: the rotation fits what it can before them.
+    for (const s of set) if (s.md === md) out.push(Object.assign({ at: D + s.at, pg: s.x.items ? { meta: s.x.meta, items: s.x.items } : { items: [s.x], meta: null }, exact: true, set: true, end: Math.max(end, D + s.at + 60) }, s.at % HOUR ? {} : { top: true }));
     if (S.key === 'tapers') { // a New Year's Eve concert: on the 31st, timed so the track with midnight in it starts a minute before
       const show = (lists.get(ymd) || [])[0];
       if (!show) continue;
@@ -238,13 +247,10 @@ function holTargets(S, week, P) {
       out.push(Object.assign({ at: t0, pg: Object.assign({ meta: show.meta, items: show.items }, md === '12-31' && show.nye != null ? { clear: show.nye } : {}), exact: true, end: D + 30 * HOUR }, t0 % HOUR === 0 ? { top: true } : {}));
       continue;
     }
-    const end = D + day.h1 * HOUR; // a program that can't start by the end of its day's hours waits for another day
     if (md === '12-24') { // a story read in parts: one program, its parts in order, from 6 PM on the dot
       const parts = pool.filter((x) => x.ser).sort((a, b) => (a.ser < b.ser ? -1 : a.ser > b.ser ? 1 : a.n - b.n));
       if (parts.length) out.push({ at: D + 18 * HOUR, pg: { items: parts, meta: null }, exact: true, top: true, end }); // its legal ID at 6 PM
     }
-    // The day's classics at set times (HOL_SET), each on its minute; set: the rotation fits what it can before them.
-    for (const s of set) if (s.md === md) out.push(Object.assign({ at: D + s.at, pg: { items: [s.x], meta: null }, exact: true, set: true, end: Math.max(end, D + s.at + 60) }, s.at % HOUR ? {} : { top: true }));
     // As many as fit in the day's hours (holCount), spread over them, in the day's order (holLists).
     const list = lists.get(ymd) || [], span = (day.h1 - day.h0) * HOUR, n = list.length ? holCount(day, list, music) : 0;
     for (let i = 0; i < n && i < list.length; i++) {
