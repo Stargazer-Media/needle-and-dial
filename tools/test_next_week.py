@@ -14,11 +14,14 @@ after them, a station's first week, a setting of src/stations.json's schedule th
 every week up to it that has no snapshot yet, since each week's draft picks up from the one before. A week of WEMP's or
 KOTW's that isn't in its catalog yet is drafted first (tools/wemp_week.py and tools/kotw_week.py --missing), as the
 Sunday run will have drafted it by then (.github/workflows/library-survey.yml) or, failing that, the weekend job will; a
-week drafted with a station on the air and no lineup for it fails here (audit O15, 21 Dec 2026). Then it builds the page
-with those weeks on it and runs the schedule and page-data checks. Nothing in the repository changes. A draft here leaves
-out only the files catalog/review/held.json holds, not those the Archive check would; that changes a draft's details, not
-its faults. Drafting ahead found, on 8 Dec, faults that would have turned the drafts of 21 and 28 Dec and 4 Jan red on
-their Saturdays.
+week drafted with a station on the air and no lineup for it fails here (audit O15, 21 Dec 2026). A week past next week
+that has its draft, as a preview's week drawn ahead has, keeps it, but what comes into it is worked out again from the
+week before it as drawn here, as after any redraw (docs/runbook.md, Redraw a week): with what the old draft had, on 27
+Dec 2026, a show from the end of one week came around again three hours into the next, and the spacing check failed.
+Then it builds the page with those weeks on it and runs the schedule and page-data checks. Nothing in the repository
+changes. A draft here leaves out only the files catalog/review/held.json holds, not those the Archive check would; that
+changes a draft's details, not its faults. Drafting ahead found, on 8 Dec, faults that would have turned the drafts of
+21 and 28 Dec and 4 Jan red on their Saturdays.
 
 It builds and checks them again for each of those first weeks after next week, with the clock (ND_NOW) at noon Eastern on
 the Monday before it, so that it is next week to every check (audit T15, 21 Dec 2026). The checks read next week's
@@ -101,6 +104,11 @@ def draft(k, root):
     return all(run(['python3', f'tools/{station}_week.py', week_date(k), '--missing'], root) for station in ('wemp', 'kotw')) and run(['python3', 'tools/snapshot.py', '--week', week_date(k)], root)
 
 
+def tail(k, root):
+    """What comes into week k, drafted before this, worked out again from the week before it as drawn here."""
+    return run(['python3', 'tools/snapshot.py', '--tail', week_date(k)], root)
+
+
 def silent(k, root):
     """The stations a drafted week has on the air with no lineup (ndlib.no_lineup)."""
     p = root / 'snapshots' / f'{week_date(k)}.json'
@@ -115,13 +123,14 @@ def main(argv):
         if not in_place:
             copy_tree(root)
             starts = firsts(root)
-            weeks, at = weeks_to_draft(k, {w for w, _s in load_snapshots()}, starts), clocks(k, starts)
+            drafted = {w for w, _s in load_snapshots()}
+            weeks, at = weeks_to_draft(k, drafted, starts), clocks(k, starts)
             # Next week from scratch: without its draft, the week in effect before it is what tools/snapshot.py
             # compares with, so it writes the draft Saturday would.
             (root / 'snapshots' / f'{week_date(k + 1)}.json').unlink(missing_ok=True)
             print(f'drafting, in a scratch copy: {", ".join(week_date(w) for w in weeks)}', flush=True)
-            for w in weeks:
-                if not draft(w, root):
+            for w in sorted({*weeks, *(d for d in drafted if d > k + 1)}):
+                if not (draft if w in weeks else tail)(w, root):
                     print(f'FAIL the week of {week_date(w)} would not draft')
                     return 1
                 if silent(w, root):
