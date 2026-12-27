@@ -3,14 +3,14 @@
 /* ---------- The press ---------- */
 // What each station is printed in: the poster's ground, its two colours, its key ink, and its call letters' width over their height.
 const INKS = {
-  whodunit: ['#f4a58a', '#d8322f', '#7a6fc0', '#241a3e', 4.484], midnight: ['#a5dcae', '#7d52c9', '#4fa56b', '#1c1438', 2.591], wemp: ['#a9c7ea', '#e2483d', '#5c7fb8', '#16203d', 2.793], kotw: ['#cbe09a', '#dc4a2b', '#f0b429', '#12382a', 5.376],
-  rocket: ['#b3a6f2', '#ee3f35', '#6f9fd0', '#1b1747', 4.975], saddle: ['#7ccfc4', '#e0641f', '#1fa39a', '#3a1714', 3.257], jukebox: ['#f7a9c0', '#c9264f', '#34a58c', '#38102f', 3.906], mission: ['#e3dccb', '#f0532d', '#7f9cc0', '#1a2247', 5.076],
-  laugh: ['#93cdf2', '#ee3b33', '#2aa58f', '#4a1030', 6.289], gramophone: ['#eeb3a6', '#d4552f', '#2f9584', '#3a1418', 4.219], storytime: ['#b5d6a0', '#dd4528', '#2c8f60', '#16243f', 4.405], nocturne: ['#93a6ea', '#ef7d57', '#4f6fd0', '#11153f', 4.545],
-  freeform: ['#fb9d62', '#ee5a3a', '#7a55c4', '#32104a', 4.31], tapers: ['#a9cbc4', '#d9542f', '#8fa6ab', '#1d2a30', 3.106], numbers: ['#79c6b4', '#e03c2e', '#8fb3c2', '#12222c', 3.509] };
+  whodunit: ['#7da394', '#a93424', '#4a5f63', '#2a191c', 4.484], midnight: ['#9a9f5f', '#5f3148', '#41573c', '#241627', 2.591], wemp: ['#9fb0ab', '#b23f2b', '#456372', '#152536', 2.793], kotw: ['#a9b078', '#a83b28', '#cf9630', '#1e2d1b', 5.376],
+  rocket: ['#d07c50', '#8f2b24', '#3f6d74', '#1c1f3a', 4.975], saddle: ['#d9ad78', '#ab4b22', '#2f6e66', '#152e2e', 3.257], jukebox: ['#c98f7f', '#862a34', '#40705f', '#2c1520', 3.906], mission: ['#cbbb93', '#c04a27', '#55727c', '#17263a', 5.076],
+  laugh: ['#d6a751', '#bd3a26', '#377670', '#3b1719', 6.289], gramophone: ['#a9b39a', '#9c4227', '#356a5e', '#331a1a', 4.219], storytime: ['#a3bfb3', '#ab3b29', '#33614a', '#172b33', 4.405], nocturne: ['#7a8fa0', '#ce744a', '#3d5874', '#161c33', 4.545],
+  freeform: ['#d5853f', '#ad3a26', '#643e57', '#311526', 4.31], tapers: ['#a7ac93', '#a9462a', '#677f81', '#1f2a2c', 3.106], numbers: ['#6b9682', '#aa3425', '#648385', '#10232b', 3.509] };
 const NIGHT = matchMedia('(prefers-color-scheme: dark)'); // a device in its dark setting gets the night print: the key ink as the ground, and the poster's ground as the lettering
 const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), hexOf = (c) => '#' + c.map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
 // The radio off is a first proof: the key plate alone, on a pale stock of the poster's colour (by night, a dark one).
-const stockOf = ([F, , , K], dark) => (dark ? blend(rgbOf(K), rgbOf('#1d1c22'), .55) : blend(rgbOf(F), rgbOf('#fff7ea'), .5)), proofInk = ([F, , , K], dark) => (dark ? blend(rgbOf(F), rgbOf('#d9d6cc'), .45) : rgbOf(K));
+const stockOf = ([F, , , K], dark) => (dark ? blend(rgbOf(K), rgbOf('#1e1a18'), .55) : blend(rgbOf(F), rgbOf('#f2e5ca'), .5)), proofInk = ([F, , , K], dark) => (dark ? blend(rgbOf(F), rgbOf('#d8cdb8'), .45) : rgbOf(K));
 const PRESS = { gl: null, u: {}, key: '', q: 1, seen: null, ink: 0, t: 0, raf: 0, later: 0, tex: new Map(), let: {}, dirty: true, inView: true, seed: 0, d: 1 };
 const PRESS_FS = `precision highp float;
 uniform vec2 R,oA,oB,cen;uniform float D,cell,noise,seed,lam,fade,reach;uniform vec4 box,lb,q1,q2;uniform vec3 roll,P,F,G,Gp,A,B,K,Kg,L;uniform float night;uniform sampler2D obj,txt;
@@ -61,7 +61,7 @@ function pressStart() {
 // The page's own ink follows the poster's.
 function pressInk(key) {
   if (!INKS[key]) return;
-  const dark = NIGHT.matches, r = document.documentElement.style, [F, A, B, K] = INKS[key], id = [key, R.on, dark].join(' '), ground = R.on ? (dark ? K : F) : hexOf(stockOf(INKS[key], dark)), ink = R.on ? (dark ? F : K) : hexOf(proofInk(INKS[key], dark));
+  const dark = NIGHT.matches, r = document.documentElement.style, [F, A, B, K] = INKS[key], id = [key, R.on, dark].join(' '), ground = R.on ? (dark ? K : F) : hexOf(stockOf(INKS[key], dark)), ink = R.on ? (dark ? hexOf(blend(rgbOf(F), rgbOf('#e8dabb'), .42)) : K) : hexOf(proofInk(INKS[key], dark));
   if (PRESS.said === id) return; PRESS.said = id;
   r.setProperty('--flood', ground); r.setProperty('--key', ink); r.setProperty('--ia', R.on ? A : ink); r.setProperty('--ib', R.on ? B : ink); document.querySelector('meta[name="theme-color"]').content = ground; // the browser's own bars, where they take a colour
 }
@@ -101,7 +101,7 @@ function pressDraw(k, off, f) {
   gl.uniform1f(u.D, d); gl.uniform1f(u.cell, base * (1 + off * 1.7)); gl.uniform1f(u.noise, Math.pow(off, .8) * .92); gl.uniform1f(u.seed, X.seed); gl.uniform1f(u.lam, kh); gl.uniform1f(u.fade, X.fade); gl.uniform1f(u.reach, X.w * .8);
   gl.uniform4f(u.box, T ? bx : -9999, by, s, 0); gl.uniform4f(u.lb, T ? lx : -9999, ly, lw, lh); gl.uniform4f(u.q1, ...X.words[0]); gl.uniform4f(u.q2, ...X.words[1]); gl.uniform3f(u.roll, ez(slot(0, .5)), ez(slot(.28, .75)), ez(slot(.5, .95)));
   const dark = NIGHT.matches, stock = stockOf(INKS[k], dark); gl.uniform1f(u.night, dark ? 1 : 0);
-  for (const [n, c] of [['P', rgbOf(dark ? '#efe4d3' : '#fff7ea')], ['F', dark ? K : F], ['L', F], ['G', stock], ['Gp', dark ? blend(proofInk(INKS[k], true), rgbOf('#26262b'), .22) : blend(stock, rgbOf('#fff7ea'), .45)], ['A', A], ['B', B], ['K', K], ['Kg', rgbOf(INKS[k][3])]]) gl.uniform3f(u[n], ...c);
+  for (const [n, c] of [['P', rgbOf(dark ? '#e8dabb' : '#f2e5ca')], ['F', dark ? K : F], ['L', F], ['G', stock], ['Gp', dark ? blend(proofInk(INKS[k], true), rgbOf('#26211f'), .22) : blend(stock, rgbOf('#f2e5ca'), .45)], ['A', A], ['B', B], ['K', K], ['Kg', rgbOf(INKS[k][3])]]) gl.uniform3f(u[n], ...c);
   gl.drawArrays(gl.TRIANGLES, 0, 3); X.dirty = false;
 }
 // The poster itself can be dragged along to tune, as the dial can.

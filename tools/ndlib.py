@@ -774,7 +774,18 @@ def page_template():
     return tpl.replace('__PAGE__', page_source())
 
 
-PLACEHOLDERS = ('__HEAD__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
+PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
+
+
+def poster_css():
+    """The stations' posters for the page's style: on whatever carries a station's key (a preset, a row of the list), its
+    ground and its key ink (inks, in src/stations.json) and its pictures (posters/, printed by tools/posters.py): the
+    small poster and the preset's by day and by night, and the call letters. The template says which are shown when."""
+    pics = {'day': '', 'night': '-night', 'sday': '-stamp', 'snight': '-stamp-night'}
+    return '\n'.join(
+        f'[data-key="{s["key"]}"]{{--g:{s["inks"][0]};--k:{s["inks"][3]};'
+        + ''.join(f'--{v}:url(posters/{s["key"]}{end}.webp);' for v, end in pics.items())
+        + f'--cal:url(posters/{s["key"]}-call.svg)}}' for s in TABLE['stations'])
 
 
 def head_tags(listed):

@@ -4,27 +4,28 @@ page, its engine, its schedule and its controls as they are, in other clothes. A
 
 style.css, pos.css  its styles, in place of the template's (pos.css, where there is one, is made with its pictures)
 radio.html          its radio, in place of the template's
-dial.js             its dial, in place of src/page/12-dial.js
-extra.js            what it adds, run just before the page's last part (src/page/20-start.js)
+dial.js             its dial, in place of the page's
+extra.js            what it adds, run just before the page's last part (20-start.js)
 img/                its pictures, copied to dist/looks/<name>/
 look.json           its name, its theme colour, what it preloads
+
+base/ is the page as it was when they were drawn (its template, and src/page), which they are all made from, so that
+building the one recommended into the site itself leaves the three as they were shown.
 
 tools/build.py calls write_looks with its own page_html, so a look carries the same weeks, stations and policy."""
 import json
 import re
 import shutil
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-sys.path.insert(0, str(ROOT / 'tools'))
+BASE = HERE / 'base'
 
 
 def page_script(look):
     """The page's script as ndlib.page_source joins it, with the look's own dial, and its additions before the start."""
     out = ''
-    for p in sorted((ROOT / 'src' / 'page').glob('[0-9][0-9]-*.js')):
+    for p in sorted((BASE / 'page').glob('[0-9][0-9]-*.js')):
         use = look / 'dial.js' if p.name == '12-dial.js' and (look / 'dial.js').exists() else p
         if p.name == '20-start.js' and (look / 'extra.js').exists():
             out += (look / 'extra.js').read_text(encoding='utf-8').partition('\n')[2]
@@ -39,9 +40,9 @@ def once(text, pattern, new):
 
 
 def template(look, info, others):
-    t = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
+    t = (BASE / 'index.template.html').read_text(encoding='utf-8')
     css = ''.join((look / f).read_text(encoding='utf-8') for f in ('style.css', 'pos.css') if (look / f).exists())
-    t = once(t, r'<style>.*?</style>', f'<style>{css}</style>')
+    t = once(t, r'<style>.*?</style>', f'<style>__POSTERS__\n{css}</style>')
     t = re.sub(r'<link rel="preload"[^>]*>\n', '', t)
     t = once(t, r'<script id="catalog"', ''.join(f'<link rel="preload" {p}>\n' for p in info['preload']) + '<script id="catalog"')
     t = once(t, r'<meta name="theme-color" content="[^"]*">', f'<meta name="theme-color" content="{info["theme"]}">')
