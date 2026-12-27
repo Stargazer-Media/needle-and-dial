@@ -66,7 +66,16 @@ OURS = 'wemp'  # the station whose recordings these are (--kotw: kotw)
 SHOWS = ['c2c', 'deal', 'hendrie', 'imus', 'laporte', 'leykis', 'limbaugh', 'maxa', 'mitd', 'mitdbell', 'nye']
 SPANS = ((-30, -12), (-12, -5), (-5, -1), (0, 2), (1, 5), (5, 12), (12, 30))  # seconds from a second: what's before it and after it
 KINDS = 'brghanwcoq'  # the kinds of line the listening-through marks (research/kotw/measure.py)
-LEAST = {'limbaugh': .1, 'deal': .1, 'imus': .15, 'laporte': .05, 'mitd': .02, 'mitdbell': .02, 'nye': .02}  # how likely a place has to be to be heard; .03 for the rest
+# How likely a place has to be to be heard, .03 where a show isn't named. Judged on the recordings of 25 January to 14 February's
+# weeks by what the ones before them taught (27 Dec 2026): these hear as many of their breaks as .03 does, or within one in fifty
+# of them, in half the time. KOTW's below; one of its shows that plays whole (1) is heard at its start and its end alone.
+LEAST = {'c2c': .12, 'limbaugh': .15, 'deal': .15, 'hendrie': .12, 'imus': .15, 'mitdbell': .05, 'nye': .02,
+         **dict.fromkeys(('basketball', 'harvey', 'history', 'science', 'bugs', 'chamber', 'pets'), 1),
+         **dict.fromkeys(('kornsports', 'votts', 'unshackled', 'haysmill', 'moll', 'gospel'), .3),
+         **dict.fromkeys(('gmc', 'danw', 'drjazz', 'father', 'horses', 'julia', 'markw', 'maxhealth', 'playaction', 'takefive', 'thrifty', 'turner', 'bps', 'edge',
+                          'mostly', 'rhythm', 'frank', 'appalachian'), .15),
+         **dict.fromkeys(('dial', 'dialsat', 'campbell', 'genmills', 'myb', 'sportstalk', 'tailgate', 'wpxn', 'yourtown'), .1),
+         **dict.fromkeys(('coaches', 'garden', 'swing'), .05)}
 SAME = ('maxa',)  # the same show clock every week, to a second or two: its earlier recordings' breaks say where to listen
 BEFORE, AFTER, ENDS, LONGEST, LAP = 9, 10, 14, 38, 2  # seconds heard either side of a place, and at a recording's own start and end; the longest stretch, and what two of one place share
 COST, LOAD = 1.85, 25  # seconds a second of `around` takes to hear, and an entry to begin
