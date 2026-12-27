@@ -36,23 +36,46 @@ $('#rlBody').addEventListener('click', (e) => { const f = e.target.closest('.rl-
 // The Report link reports what's playing when it's pressed, not when the card was drawn.
 for (const ev of ['pointerdown', 'focusin', 'click']) $('#card').addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest('a.report'); if (a) a.href = reportURL(); }, true);
 $('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; const S = STATIONS.find(x => x.key === b.dataset.key); if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: CALM.matches ? 'auto' : 'smooth', block: 'start' }); });
-// The dial: a mouse or pen tunes from the press. A finger tunes once it moves sideways, or where it taps, so a
-// swipe up or down that starts on the glass scrolls the page (touch-action: pan-y) without retuning the radio.
-(() => { const dial = $('#dial'); let drag = 0, x0 = 0; const set = (e) => { const r = dial.getBoundingClientRect(); cancelAnimationFrame(SWEEP); R.f[R.band] = clampF(R.band, xf(R.band, e.clientX - r.left, r.width)); drawNeedle(); };
-  dial.addEventListener('pointerdown', e => { x0 = e.clientX; if (e.pointerType === 'touch') { drag = 1; return; } drag = 2; dial.setPointerCapture(e.pointerId); set(e); });
-  dial.addEventListener('pointermove', e => { if (drag === 1 && Math.abs(e.clientX - x0) > 6) { drag = 2; try { dial.setPointerCapture(e.pointerId); } catch (err) {} } if (drag === 2) set(e); });
-  dial.addEventListener('pointerup', e => { if (drag === 1) set(e); if (drag) { drag = 0; afc(); renderPresets(); } });
-  const lost = () => { if (drag === 2) { afc(); renderPresets(); } drag = 0; };
-  dial.addEventListener('pointercancel', lost); dial.addEventListener('lostpointercapture', lost); window.addEventListener('blur', lost); dial.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { nudge(tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { nudge(-tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } }); })();
-knobDrag($('#tuneKnob'), (d, done) => { if (done) { afc(); return; } nudge(d * tuneStep()); });
-$('#tuneKnob').addEventListener('wheel', e => { e.preventDefault(); nudge(Math.sign(e.deltaY) * -tuneStep() * (e.shiftKey ? 10 : 2)); clearTimeout(afc.t); afc.t = setTimeout(afc, 350); }, { passive: false });
-knobDrag($('#volKnob'), (d) => setVol(R.vol + d / 200));
-$('#volKnob').addEventListener('wheel', e => { e.preventDefault(); setVol(R.vol - Math.sign(e.deltaY) * 0.05); }, { passive: false });
-$('#volKnob').addEventListener('keydown', e => { if (/Arrow(Up|Right)/.test(e.key)) { setVol(R.vol + 0.05); e.preventDefault(); } if (/Arrow(Down|Left)/.test(e.key)) { setVol(R.vol - 0.05); e.preventDefault(); } });
-$('#tuneKnob').addEventListener('keydown', e => { if (/Arrow(Up|Right)/.test(e.key)) { nudge(tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } if (/Arrow(Down|Left)/.test(e.key)) { nudge(-tuneStep() * (e.shiftKey ? 10 : 1)); e.preventDefault(); } });
+// The dial: a mouse or a pen tunes from the press, a finger once it moves sideways or where it taps (slide). A press on
+// what's written there goes to it: a station's call letters, which may stand to the side of its mark, or another band's
+// name. The needle's ring, above the dial, is a handle on it, held where it's taken.
+{
+  const dial = $('#dial'), at = (e) => { const r = dial.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r.width]; };
+  let f = 0, b = '', off = null; // the frequency it's taken from; how far from the needle, by its ring
+  const move = (e) => { if (b !== R.band) return; const [x, , w] = at(e); cancelAnimationFrame(SWEEP); R.f[b] = clampF(b, xf(b, x + (off || 0), w)); drawNeedle(); };
+  slide(dial, {
+    hold: (e) => { const [x, , w] = at(e); b = R.band; f = R.f[b]; off = e.target === $('#needle') ? fx(b, f, w) - x : null; },
+    waits: (e) => { const [x, y] = at(e); return off !== null || !!writtenAt(x, y); },
+    move,
+    tap: (e) => {
+      const [x, y] = at(e), on = off === null && writtenAt(x, y); if (off !== null) return;
+      if (on && on.S) sweepTo(on.S.band, on.S.f, 400); else if (on) switchBand(on.band); else { move(e); settle(reachOf(e)); }
+    },
+    drop: (e) => settle(reachOf(e)), back: () => { if (b === R.band) { R.f[b] = f; drawNeedle(); } },
+  });
+}
+turnKnob($('#tuneKnob'));
+wheeled($('#tuneKnob'), (px) => { nudge(px / 10 * tuneStep()); clearTimeout(afc.t); afc.t = setTimeout(afc, 350); });
+// By the keyboard the dial and the knob are one control: an arrow tunes, and with Shift it seeks, as it does anywhere on
+// the page, and so do Page Up and Page Down; Home and End are the scale's.
+for (const el of [$('#dial'), $('#tuneKnob')]) el.addEventListener('keydown', (e) => {
+  const dir = /^(Arrow(Right|Up)|PageUp)$/.test(e.key) ? 1 : /^(Arrow(Left|Down)|PageDown)$/.test(e.key) ? -1 : 0, end = ['Home', 'End'].indexOf(e.key);
+  if (dir && (e.shiftKey || /^Page/.test(e.key))) seek(dir); else if (dir) nudge(dir * tuneStep()); else if (end >= 0) { nudge(RANGE[R.band][end] - R.f[R.band]); save(); } else return;
+  e.preventDefault();
+});
+// The volume goes to the dot that's pressed, and along with the pointer from there.
+{
+  const vol = $('#volKnob'), level = (e) => setVol([...vol.querySelectorAll('circle')].filter((c) => c.getBoundingClientRect().left <= e.clientX).length / 10); let was = 0;
+  slide(vol, { hold: () => { was = R.vol; }, waits: () => false, move: level, tap: level, drop: () => {}, back: () => setVol(was) });
+  wheeled(vol, (px) => setVol(R.vol + px / 1000));
+  vol.addEventListener('keydown', (e) => {
+    const by = { ArrowUp: .05, ArrowRight: .05, ArrowDown: -.05, ArrowLeft: -.05, PageUp: .2, PageDown: -.2, Home: -1, End: 1 }[e.key];
+    if (by) { setVol(R.vol + by); e.preventDefault(); }
+  });
+}
 document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'z' && UNDO.k >= 0 && !e.target.closest('input,textarea,select')) { undoPreset(); e.preventDefault(); return; }
-  if (e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
   const onCtl = e.target.closest('.knob,#dial');
   if (e.key === ' ' && !e.target.closest('button')) { power(); e.preventDefault(); }
   else if (!onCtl && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const dir = e.key === 'ArrowRight' ? 1 : -1; if (e.shiftKey) seek(dir); else nudge(dir * tuneStep()); e.preventDefault(); }
@@ -87,7 +110,7 @@ if (FIXED_VOL) {
 }
 takeSharedBank();
 // The app, open already and asked to open again (launch_handler, in tools/app.py), by a press on its icon or on a link to
-// the site: it comes to the front as it is, the radio playing on. A link to a bank of presets is offered under the keys,
+// the site: it comes to the front as it is, the radio playing on. A link to a bank of presets is offered at its top,
 // as on a page just opened, and one to another of the site's pages is followed.
 if (window.launchQueue) launchQueue.setConsumer(({ targetURL }) => {
   const to = targetURL && new URL(targetURL);
@@ -96,6 +119,15 @@ if (window.launchQueue) launchQueue.setConsumer(({ targetURL }) => {
 setBand(R.band, true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === R.sleep); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
 renderRadioLog();
+// A link to a place on this page (About's to the app, every page's to the privacy note) lands once the wall and the log have
+// filled in above it: the browser had aimed before that, and with the page's glide (the style's landed) it stopped
+// thousands of pixels short. A page loaded again goes back to where it was.
+{
+  const nav = performance.getEntriesByType('navigation')[0], at = location.hash.length > 1 && (!nav || nav.type === 'navigate') && document.getElementById(location.hash.slice(1));
+  if (at) at.scrollIntoView();
+  if (location.hash === '#radio') history.replaceState(null, '', location.pathname + location.search);
+  requestAnimationFrame(() => document.documentElement.classList.add('landed'));
+}
 setInterval(render, 500); setInterval(updateRadioLog, 30000);
 setInterval(() => { if (LATER.length && weekStart(weekOf(LATER[0].from)) - WEEK_LEAD <= nowS()) fetchLater(); renderLog(); if (LATE.size) stationsBack(); }, 15000);
 if (SNAPS.some((s) => s.juke)) loadCrates();

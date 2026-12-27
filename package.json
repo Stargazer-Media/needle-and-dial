@@ -13,6 +13,7 @@
     "test:playback": "node tools/test_playback.js",
     "test:form": "node tools/test_report_form.js",
     "test:app": "node tools/test_app.js",
+    "test:controls": "node tools/test_controls.js",
     "gate-c": "node tools/gate_c.js",
     "check-log": "node tools/check_log.js",
     "archive-check": "node tools/archive_check.js",
