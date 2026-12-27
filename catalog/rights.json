@@ -1,13 +1,13 @@
 {
- "made": "2026-12-26",
+ "made": "2026-12-27",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 32,
-  "creative commons": 406,
-  "items": 5553,
-  "no licence stated": 2505,
-  "public domain dedication": 193,
-  "public domain mark": 2417
+  "creative commons": 443,
+  "items": 5896,
+  "no licence stated": 2799,
+  "public domain dedication": 204,
+  "public domain mark": 2418
  },
  "other licences": {},
  "licences": {
@@ -119,6 +119,10 @@
    "CC BY-ND 3.0 DE",
    "https://creativecommons.org/licenses/by-nd/3.0/de/"
   ],
+  "by-nd/3.0/us": [
+   "CC BY-ND 3.0 US",
+   "https://creativecommons.org/licenses/by-nd/3.0/us/"
+  ],
   "by-nd/4.0": [
    "CC BY-ND 4.0",
    "https://creativecommons.org/licenses/by-nd/4.0/"
@@ -160,6 +164,10 @@
   "001netlabel-jazz-01-recorcholis": [
    "by-nc-nd/3.0",
    "Claudio Perez P. 001 Records Netlabel"
+  ],
+  "1110KbndRadioNewsTakeFive03-15-10OregonCongressmanGregWaldenOn": [
+   "by-nd/3.0/us",
+   "1110 KBND Radio News"
   ],
   "12rec.024": [
    "by-nc-sa/2.5",
@@ -289,6 +297,9 @@
   "AOC7Cs-twin_904": [
    "by-sa/3.0",
    "Gianluca Luisi / onclassical.com"
+  ],
+  "Allied_Radio_Artists_radio_jingles": [
+   "by-nc-nd/3.0"
   ],
   "BLUnderwood_The_Maze_of_Shadows": [
    "by-nc/2.5",
@@ -942,11 +953,31 @@
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
+  "TodayInHistoryMonFeb082016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
   "TodayInHistoryMonJan112016": [
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
+  "TodayInHistoryThuFeb112016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryThuJan282016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryTueFeb022016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
   "TodayInHistoryTueJan122016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryWedJan272016": [
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
@@ -1021,6 +1052,10 @@
   "badpanda096": [
    "by-nc-sa/3.0",
    "memotone"
+  ],
+  "banquetcanningspotaculars": [
+   "by-nc-nd/4.0",
+   "D\"arcy Advertising, St Louis, MO USA"
   ],
   "basket-case-02": [
    "by-nc-nd/4.0",
@@ -1457,6 +1492,18 @@
   "qd4235": [
    "by-nc/2.5"
   ],
+  "radio4all-100077": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-100277": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101422": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
   "radio4all-101426": [
    "by-nc-nd/3.0",
    "Out of the Woods Radio"
@@ -1476,6 +1523,14 @@
   "radio4all-101444": [
    "by-nc-nd/3.0",
    "Out of the Woods Radio"
+  ],
+  "radio4all-101452": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-107773": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
   ],
   "radio4all-113517": [
    "by-nc-nd/3.0",
@@ -1497,6 +1552,42 @@
    "by-nc-nd/3.0",
    "KCHW FM"
   ],
+  "radio4all-113522": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113523": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113524": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113525": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113526": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113527": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113528": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113529": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113530": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
   "radio4all-113561": [
    "by-nc-nd/3.0",
    "KCHW FM"
@@ -1508,6 +1599,34 @@
   "radio4all-121623": [
    "by-nc-sa/3.0",
    "Danny Hensley"
+  ],
+  "radio4all-121698": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
+  "radio4all-96073": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
+  "radio4all-97012": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97127": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97239": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97346": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97452": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
   ],
   "rain014": [
    "by-nc-nd/2.5",
@@ -1607,7 +1726,19 @@
    "by-nd/4.0",
    "Captain Ganja"
   ],
+  "tihpodcastFriFeb052021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
   "tihpodcastFriJan152021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastFriJan292021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastMonFeb012021": [
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
@@ -1619,7 +1750,23 @@
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
+  "tihpodcastSatJan262019": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastSunFeb032019": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastSunFeb092020": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
   "tihpodcastTueJan212020": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastWedFeb102021": [
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
@@ -1741,6 +1888,10 @@
   "waag_rel149": [
    "by-nc-nd/4.0",
    "Cousin Silas"
+  ],
+  "wrigleysspearmintgumradiospots": [
+   "by-nc-nd/4.0",
+   "Wm Wrigley Jr Company"
   ]
  }
 }

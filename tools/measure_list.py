@@ -19,7 +19,7 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   more      every copy of the series Matt asked to have, or have more of (research/library/more.json): those on the air
             and those in the uploads named, with the voice and floor that choose one of each episode (vo)
   spots     the commercials and announcements for WEMP's and KOTW's breaks (their catalogs' fl, from research/spots),
-            which their weeks carry only once they're drafted
+            which their weeks carry only once they're drafted, and the old-time radio stations' (catalog/ads.json's)
   kotw      the recordings of the weeks being drafted for KOTW (research/kotw/clocks_sample.json, tools/kotw_week.py's
             --sample); a ball game's with its pauses, where the legal ID stops it on the hour
 
@@ -96,15 +96,16 @@ def write(library):
             json.dump({'made': 'more', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in more}, 'files': files}, f)
     elif library == 'spots':
         files, seen = [], set()  # KOTW shares some of WEMP's announcements: each file once
-        for key in ('wemp', 'kotw'):
+        pools = {'talkfill_wemp': 'wemp', 'talkfill_kotw': 'kotw', 'otrads': 'ads'}
+        for pool, key in pools.items():
             lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
             for g in lib['fl']:
                 for f, secs, title, *_ in (e.split('|') for e in g['e']):
                     if (g['i'], f) not in seen:
                         seen.add((g['i'], f))
-                        files.append({'pool': f'talkfill_{key}', 'id': g['i'], 'f': f, 'd': int(secs), 't': title})
+                        files.append({'pool': pool, 'id': g['i'], 'f': f, 'd': int(secs), 't': title})
         with open(OUT, 'w', encoding='utf-8') as f:
-            json.dump({'made': 'spots', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in ('talkfill_wemp', 'talkfill_kotw')}, 'files': files}, f)
+            json.dump({'made': 'spots', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in pools}, 'files': files}, f)
     elif library == 'kotw':
         groups = json.load(open(os.path.join(ROOT, 'research', 'kotw', 'clocks_sample.json'), encoding='utf-8'))['groups']
         sys.path.insert(0, os.path.join(ROOT, 'tools'))

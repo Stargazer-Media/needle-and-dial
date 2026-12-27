@@ -10,7 +10,20 @@ const OTR = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']; // the old-ti
 function parseCatalog(C) {
   const P = { pw: C.pw || null }; // the week's promo windows (tools/promos.py; promoPass)
   const sp = (e) => e.split('|');
-  P.ads = C.ads.e.map(e => { const [f, d] = sp(e); return { k: 'ad', id: C.ads.i, f, d: +d, t: adName(f) }; });
+  // Commercials and announcements for a station's breaks (fl), in runs from an item i: commercials, ad, and public service
+  // announcements, psa, by their kind k, each "file|seconds|title|year", or "file|seconds|title|year|from|to" for a stretch of
+  // its file (past the slate it opens with, say); its title opens with whose it is, then a colon, and g keeps two of one
+  // sponsor's out of a stretch of them; a run's w is the days it airs, its first and last, "MM-DD": Christmas commercials.
+  const spotsOf = (fl) => (fl || []).flatMap((g) => g.e.map((e) => {
+    const [f, d, t, y, r0, r1] = sp(e), n = t || adName(f), o = { k: g.k || 'ad', id: g.i, f, d: +d, t: n, y: y || '', g: n.split(': ')[0], ...(Array.isArray(g.w) && { days: g.w }) };
+    return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1, d: Math.ceil(r1 - r0) }) : o;
+  }));
+  // The old-time commercials (catalog/ads.json). Its first ones (e), "file|seconds|title", or "file|seconds" in a week drafted
+  // before they had titles, play in WEMP's breaks too. The 1940s to 60s ones the survey found (fl, research/spots/picks_otr.json;
+  // Matt's call of 10 Dec 2026) are for the old-time radio stations' alone, which draw on them all (otrads): a week drafted before
+  // those came has the first ones by themselves, and plays as it did.
+  P.ads = C.ads.e.map((e) => { const [f, d, t] = sp(e); return Object.assign({ k: 'ad', id: C.ads.i, f, d: +d, t: t || adName(f) }, t ? { g: t.split(': ')[0] } : {}); });
+  P.otrads = P.ads.concat(spotsOf(C.ads.fl));
   // A record in parts ends its line with its place in the set ("1/2", "2/2"): see joinParts.
   P.g78 = C.gramophone.e.map(e => { const [id, f, d, y, t, a, pt] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}); });
   // The Gramophone's sacred records (s: its hymns, sacred songs and spirituals, Matt's call of 6 Dec 2026), which play
@@ -96,11 +109,8 @@ function parseCatalog(C) {
   // (sh: each one's name n, host a and clock c, and the lines that introduce another town's, fr and af, 02-breaks.js), its grid's slots (sl: each a show sh from a to e, seconds into the week,
   // the night's episode p, its recordings in order, "file|seconds|title" from item i, or "file|seconds|title|from|to" for a
   // stretch of one, each due seconds after the slot's start where the show takes its own breaks, and the date it aired,
-  // dt), and its fill for the breaks (fl: commercials, ad, and public service announcements, psa, by their kind k, each
-  // "file|seconds|title|year" from item i, or "file|seconds|title|year|from|to" past the slate it opens with; its title
-  // opens with whose it is, then a colon, and g keeps two of one sponsor's out of a stretch of them; a run's w is the
-  // days it airs, its first and last, "MM-DD": Christmas commercials). A slot's recordings
-  // go under items, so its levels apply to them; one held out takes the night's episode with it (whole).
+  // dt), and its fill for the breaks (fl, as spotsOf reads it). A slot's recordings go under items, so its levels apply to
+  // them; one held out takes the night's episode with it (whole).
   for (const [key, T] of Object.entries(C)) {
     if (!T || !Array.isArray(T.sl)) continue;
     const shows = T.sh || {};
@@ -115,10 +125,7 @@ function parseCatalog(C) {
       });
       return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length };
     });
-    P['talkfill_' + key] = (T.fl || []).flatMap((g) => g.e.map((e) => {
-      const [f, d, t, y, r0, r1] = sp(e), n = t || adName(f), o = { k: g.k || 'ad', id: g.i, f, d: +d, t: n, y: y || '', g: n.split(': ')[0], ...(Array.isArray(g.w) && { days: g.w }) };
-      return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1, d: Math.ceil(r1 - r0) }) : o;
-    }));
+    P['talkfill_' + key] = spotsOf(T.fl);
     // A daytimer's sign-on and sign-off (so, sf: its announcement, then the anthem), each "file|seconds|title" from item
     // i, n naming who reads or plays it.
     for (const [k, list] of [['signon_', T.so], ['signoff_', T.sf]]) if (Array.isArray(list)) P[k + key] = list.flatMap((g) => g.e.map((e) => { const [f, d, t] = sp(e); return { k: 'prog', id: g.i, f, d: +d, t: t || '', a: g.n || '' }; }));

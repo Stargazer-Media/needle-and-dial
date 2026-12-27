@@ -24,7 +24,9 @@ ones.
   and stop without their list unless run with `--no-screen`, and so do the library build's `gramophone`, `freeform`
   and `tapers` parts (`research/library/build.py`, with the Gramophone's list); its `christmas` and `otr` parts have
   none.
-- The Gramophone and the commercials were made once, in the browser (`research/prototype/`).
+- The Gramophone and the first commercials were made once, in the browser (`research/prototype/`). The commercials added on
+  27 December 2026 (`research/spots/picks_otr.json`) were picked by what each one says, all of it read; the check below
+  reads their file names and titles with the rest.
 - A record Matt has heard and wants on the air goes under `cleared`, with his reason, in its station's `held.json`
   (`research/numbers/`, `research/jukebox/`, `research/gramophone/`, and `research/library/` for Free Form and the
   Taper's Section), and one he holds stays listed there.
