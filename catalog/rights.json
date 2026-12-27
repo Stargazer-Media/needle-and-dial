@@ -3,12 +3,12 @@
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 34,
-  "creative commons": 441,
-  "items": 6029,
-  "no licence stated": 2845,
-  "not found": 5,
-  "public domain dedication": 206,
-  "public domain mark": 2498
+  "creative commons": 443,
+  "items": 6040,
+  "no licence stated": 2849,
+  "not found": 1,
+  "public domain dedication": 209,
+  "public domain mark": 2504
  },
  "other licences": {},
  "licences": {
@@ -365,6 +365,10 @@
    "by-nc-nd/2.5",
    "V.A."
   ],
+  "COMPLETE_MOZART_PIANO_SONATAS": [
+   "by-nc-nd/2.5",
+   "Mr. S D Rodrian"
+  ],
   "ChannelZ6.925MHz29NOV130940Z": [
    "by-nc-sa/3.0",
    "SWLing.com"
@@ -511,6 +515,9 @@
   "Hfr022-zakWhitefield-DormRoomEp": [
    "by-nd/2.0/uk",
    "Zak whitefield"
+  ],
+  "HungarianRhapsodyNo.2": [
+   "by-sa/2.0/uk"
   ],
   "JAM-008": [
    "by-nc-sa/2.5"
