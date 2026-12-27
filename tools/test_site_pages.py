@@ -155,7 +155,7 @@ for s in TABLE['stations']:
     for n in (2, 1, 0) if s.get('start') else ():  # weeks before its first
         k = date_week(s['start']) - n
         a, c = about_page(k, 1926, 1926), credits_page(k, 1926)
-        row = re.search(rf'<tr><td class="call">{re.escape(s["call"])} · .*?</tr>', a)
+        row = re.search(rf'<tr data-key="{s["key"]}"><td class="call">{re.escape(s["call"])} · .*?</tr>', a)
         check(bool(row) == (f'<h2 id="{s["key"]}"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: on About or Credits too soon, or not in time")
         check(bool(row and '(from ' in row[0]) == ('On the air from ' in c) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
         if s.get('news'):

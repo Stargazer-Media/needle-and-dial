@@ -220,6 +220,7 @@ footer{background:var(--key);color:var(--paper);padding:34px max(var(--gut),(100
   :root{color-scheme:dark;--paper:color-mix(in srgb,var(--flood) 90%,var(--key));--flood:#241919;--key:#bac2aa;--stop:#e0654a;--edge:var(--stock-n);--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}
   [data-key]{--fl:var(--k);--tx:var(--n);--pic:var(--night);--small:var(--snight)}
   .power{color:#1d110d}.power[aria-pressed="true"]{color:var(--flood)}.trouble{color:#f2a48e}.presets button{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}#eye g{mix-blend-mode:screen}
+  footer{background:var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}
 }
 
 /* A narrower window: everything beside the ticket drawn in, to leave its words room */
@@ -256,7 +257,7 @@ footer{background:var(--key);color:var(--paper);padding:34px max(var(--gut),(100
   .engrave{font-size:14px}.hint{margin-top:20px}
   .log{padding:48px 0 44px}.radiolog,.about{padding-block:48px 40px}
   .rows{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:30px}.band[data-band]{--n:1;gap:20px}.band h3{margin-bottom:-4px}
-  .row,[data-band="SW"] .row{grid-column:auto;display:grid;grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:0 14px;align-items:start}.row::before,[data-band="SW"] .row::before{grid-row:1/-1}.row>*{grid-column:2}.row .rc{margin-top:0}.row .rc b{height:32px}.row .rn{font-size:16px;margin-top:6px}.slot{margin-top:4px}.slot small{display:inline;margin-right:6px}.slot .t{display:inline}
+  .row,[data-band="SW"] .row{grid-column:auto;display:grid;grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:0 14px;align-items:start}.row::before,[data-band="SW"] .row::before{grid-row:1/-1}.row>*{grid-column:2}.row .rc{margin-top:0}.row .rc b{height:32px}.row .rn{font-size:16px;margin-top:6px}.slot{margin-top:4px}.slot small{display:inline;margin-right:2px}.slot .t{display:inline}.slot .t::before{content:" "}
   .about,.legal{grid-template-columns:minmax(0,1fr)}.about{gap:28px 0}.about h2{margin-bottom:0}.legal{margin-top:20px}.legal-date+div{grid-row:auto}
 }
 /* A taller phone: the call letters across the sheet, the building under them */

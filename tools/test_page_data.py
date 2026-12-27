@@ -130,12 +130,12 @@ def contrast(a, b):
 
 bad = [s['key'] for s in STATIONS if len(s.get('inks', [])) != 4 or not all(re.fullmatch(r'#[0-9a-f]{6}', c) for c in s['inks'])]
 check(not bad, f'stations without four inks (src/stations.json): {bad}')
-want = {s['key'] + end for s in STATIONS for end in FILES} | {'plain-plates.webp'}
+want = {s['key'] + end for s in STATIONS for end in FILES} | {'plain-plates.webp'} | {f'page-{p}{end}.webp' for p in PRINT['pages'] for end in ('', '-night')}
 have = {p.name for p in (ndlib.ROOT / 'posters').iterdir()}
 check(want == have, f'posters/: missing {sorted(want - have)}, not a station\'s {sorted(have - want)} (tools/posters.py)')
 trouble = re.findall(r'\.trouble\{(?:[^}]*;)?color:(#[0-9a-f]{6})', tpl)
 check(len(trouble) == 2, f'the style\'s two colours for a warning, by day and by night: {trouble}')
-for s in STATIONS if not bad else []:
+for s in [*STATIONS, *({'call': f'the page {p}', 'inks': i} for p, i in PRINT['pages'].items())] if not bad else []:
     ground, key, paper, letters = s['inks'][0], s['inks'][3], PRINT['paper'], ndlib.lifted(s['inks'][0])
     sheet = mix(key, letters, .1)
     for what, text, on in (('key ink on its ground', key, ground), ('key ink on the paper', key, paper), ('lighter text on the paper', mix(paper, key, .74), paper), ('key ink on its proof', key, mix(ground, paper, .5)), ('warnings on the paper', trouble[0], paper),

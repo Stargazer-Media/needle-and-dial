@@ -9,7 +9,10 @@ colours and its key ink (src/stations.json, "inks"). The page prints the big one
   KEY.webp               its small poster, 440 px, for the list, and KEY-night.webp for a device in its dark setting
   KEY-stamp.webp         a smaller one, 130 px, for its preset, and KEY-stamp-night.webp
 
-  python3 tools/posters.py [KEY ...]               the small ones again, from the plates: every station's, or those
+and the one of the pages beside the radio (tools/site_pages.py), a transmitter hut and its mast, in each page's own
+inks ("print", "pages"): page-NAME.webp, 600 px, and page-NAME-night.webp, from plain-plates.webp.
+
+  python3 tools/posters.py [KEY ...]               the small ones again, from the plates: every station's and page's, or those
   python3 tools/posters.py --cut KEY picture.png   a picture (cut out, on a clear ground) into its plates, and the rest
   python3 tools/posters.py --letters KEY face.ttf  its call letters in that face
 
@@ -110,6 +113,14 @@ def print_small(station):
     print(key, *(f'{f.name} {f.stat().st_size}' for f in sorted(OUT.glob(f'{key}[-.]*'))))
 
 
+def print_page(name):
+    plates = Image.open(OUT / 'plain-plates.webp').convert('RGBA')
+    for night in (False, True):
+        f = OUT / f"page-{name}{'-night' if night else ''}.webp"
+        printed(plates, TABLE['print']['pages'][name], 600, (26, 22, 548), 6, night, 40).save(f, quality=76, method=6)
+        print(f.name, f.stat().st_size)
+
+
 def letters(station, face):
     """The call letters as one outline, 1,000 units wide, for the page to ink."""
     from fontTools.pens.boundsPen import BoundsPen
@@ -148,8 +159,8 @@ def main():
         plates.save(OUT / f'{key}-plates.webp', quality=82, alpha_quality=90, method=5)
         print_small(stations[key])
     elif not a.letters:
-        for key in a.keys or stations:
-            print_small(stations[key])
+        for key in a.keys or [*stations, *TABLE['print']['pages']]:
+            print_small(stations[key]) if key in stations else print_page(key)
 
 
 if __name__ == '__main__':
