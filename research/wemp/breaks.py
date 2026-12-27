@@ -116,14 +116,15 @@ def tag(sh):
 
 
 def never():
-    """What tells whether a recording, (item, file), of a show and a day never airs: a day of WEMP's that isn't the show, or
-    one KOTW leaves out."""
+    """What tells whether a recording, (item, file), of a show and a day never airs: a day of WEMP's that isn't the show, a
+    night of Art Bell's that's another's, or one KOTW leaves out."""
     if OURS == 'kotw':
         out = {k for k, x in read(HEARD).items() if x.get('out')}
         return lambda k, x: called(k) in out
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    from wemp_draft import ANOTHER_NIGHT, BELL_SHOWS
     from wemp_weekdays import NOT_THE_SHOW
-    return lambda k, x: x['dt'] in NOT_THE_SHOW.get(x['sh'], ())
+    return lambda k, x: x['dt'] in (ANOTHER_NIGHT if x['sh'] in BELL_SHOWS else NOT_THE_SHOW.get(x['sh'], ()))
 
 
 def edges(x):

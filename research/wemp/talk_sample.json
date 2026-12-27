@@ -816,4 +816,6 @@
 {"name": "mitdbell, 2015-11-30", "hours": 2.4, "files": [
 {"sh": "mitdbell", "dt": "2015-11-30", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2015-11-30 - Art Bell MITD - Ken Gerhard Flying Humanoids.mp3", "d": 8595}]},
 {"name": "imus, 2011-02-18", "hours": 2.1, "files": [
-{"sh": "imus", "dt": "2011-02-18", "i": "kcaa-imus-20110218", "f": "kcaa-imus-20110218.mp3", "d": 7462}]}]}
+{"sh": "imus", "dt": "2011-02-18", "i": "kcaa-imus-20110218", "f": "kcaa-imus-20110218.mp3", "d": 7462}]},
+{"name": "c2c, 2000-02-24", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "2000-02-24", "i": "ultimate-ultimate-art-bell-collection", "f": "2000-02-24 - Coast to Coast AM with Art Bell - SETI Project - Seth Shostak.mp3", "d": 9632}]}]}
