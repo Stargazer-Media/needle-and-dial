@@ -911,20 +911,6 @@
   "numbers": [
    {
     "at": [
-     -2,
-     "20:00"
-    ],
-    "i": "WBNY2010",
-    "f": "BADFRIDAY.mp3",
-    "d": 1037.0,
-    "t": "WBNY",
-    "a": "WBNY",
-    "x": "Bad Friday",
-    "g": "o",
-    "say": "Commander Bunny’s station, on Good Friday."
-   },
-   {
-    "at": [
      0,
      "11:00"
     ],
@@ -940,35 +926,7 @@
    {
     "at": [
      0,
-     "13:00"
-    ],
-    "i": "WBNY2009",
-    "f": "WBNYEASTEREXPLAINED09.mp3",
-    "d": 2586.8,
-    "t": "WBNY",
-    "a": "WBNY",
-    "x": "Easter Explained · 2009",
-    "g": "o",
-    "say": "Commander Bunny explains Easter."
-   },
-   {
-    "at": [
-     0,
      "14:00"
-    ],
-    "i": "WBNY2010",
-    "f": "WBNYEASTER2010.mp3",
-    "d": 1647.0,
-    "t": "WBNY",
-    "a": "WBNY",
-    "x": "Easter · 2010",
-    "g": "o",
-    "say": "The rabbit station’s own holiday."
-   },
-   {
-    "at": [
-     0,
-     "14:30"
     ],
     "i": "WBNY2010",
     "f": "WBNYEASTER2012.mp3",
@@ -977,21 +935,7 @@
     "a": "WBNY",
     "x": "Easter · 2012",
     "g": "o",
-    "say": "And again, two years on."
-   },
-   {
-    "at": [
-     0,
-     "15:30"
-    ],
-    "i": "kracker-radio",
-    "f": "2009-0411 rji club 32 easter show.mp3",
-    "d": 1908.0,
-    "t": "Radio Jamba International",
-    "a": "Radio Jamba International",
-    "x": "Club 32 Easter Show · 11 Apr 2009",
-    "g": "o",
-    "say": "A pirate’s Easter dance party, from the night before Easter 2009."
+    "say": "Commander Bunny, a rabbit with a shortwave station of his own, is live from a bar in Lansing, Michigan."
    },
    {
     "at": [

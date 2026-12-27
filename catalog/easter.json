@@ -409,34 +409,14 @@
   ],
   "numbers": [
    [
-    "03-26",
-    "20:00",
-    "WBNY2010/BADFRIDAY.mp3"
-   ],
-   [
     "03-28",
     "11:00",
     "car-109-a-easter-sunday-1979/CAR 109A  EASTER SUNDAY 1979.MP3"
    ],
    [
     "03-28",
-    "13:00",
-    "WBNY2009/WBNYEASTEREXPLAINED09.mp3"
-   ],
-   [
-    "03-28",
     "14:00",
-    "WBNY2010/WBNYEASTER2010.mp3"
-   ],
-   [
-    "03-28",
-    "14:30",
     "WBNY2010/WBNYEASTER2012.mp3"
-   ],
-   [
-    "03-28",
-    "15:30",
-    "kracker-radio/2009-0411 rji club 32 easter show.mp3"
    ],
    [
     "03-28",
@@ -1135,15 +1115,6 @@
  "numbers": {
   "p": [
    {
-    "i": "WBNY2010",
-    "g": "o",
-    "e": [
-     "BADFRIDAY.mp3|1037.0|WBNY|Bad Friday",
-     "WBNYEASTER2010.mp3|1647.0|WBNY|Easter · 2010",
-     "WBNYEASTER2012.mp3|1944.0|WBNY|Easter · 2012"
-    ]
-   },
-   {
     "i": "car-109-a-easter-sunday-1979",
     "g": "u",
     "e": [
@@ -1151,17 +1122,10 @@
     ]
    },
    {
-    "i": "WBNY2009",
+    "i": "WBNY2010",
     "g": "o",
     "e": [
-     "WBNYEASTEREXPLAINED09.mp3|2586.8|WBNY|Easter Explained · 2009"
-    ]
-   },
-   {
-    "i": "kracker-radio",
-    "g": "o",
-    "e": [
-     "2009-0411 rji club 32 easter show.mp3|1908.0|Radio Jamba International|Club 32 Easter Show · 11 Apr 2009"
+     "WBNYEASTER2012.mp3|1944.0|WBNY|Easter · 2012"
     ]
    },
    {
