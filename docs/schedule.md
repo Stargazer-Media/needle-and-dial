@@ -60,6 +60,11 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   29:49 episode would otherwise need a whole hour), it stays 10.
 - Ads, 78s, poems, interludes or vault tracks fill the gaps, packed so nothing is faded out, and up to a minute of
   interval signal covers the rest. (6925's gaps are its own: below.)
+- The five old-time radio stations' ads are `catalog/ads.json`'s: the 62 they've had since the first prototype and, in
+  weeks drafted since 27 December 2026, 305 more commercials and public service announcements of the 1930s to 60s, picked
+  in `research/spots/` from the library survey. One can be a stretch of a longer recording. A title opens with whose it
+  is, then a colon, and no gap plays two of the same sponsor's. With this many, each airs about once or twice a week on a
+  station.
 - **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
   station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). Some
   libraries are small (37 works on Nocturne, all of Rocket's 143 hours a week), and without it a work could come back
@@ -311,7 +316,7 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
 
   **The spots** (Matt's call of 10 Dec 2026, built for audit A16). WEMP's breaks draw on two pools: its own, the
   commercials and public service announcements of the 1950s to 2003 picked in `research/spots/` from the library
-  survey, and the old-time radio stations' commercials (`fill` in `src/stations.json`). A spot's title opens with whose
+  survey, and the old-time radio stations' first 62 commercials (`fill` in `src/stations.json`). A spot's title opens with whose
   it is, then a colon, and no stretch of spots plays two of the same sponsor's. One that opens with a slate (a voice
   naming the spot for the station's engineer, never meant for the air) starts past it. A week drafted keeps the spots it
   was drafted with, in its snapshot, and one with no draft carries none.

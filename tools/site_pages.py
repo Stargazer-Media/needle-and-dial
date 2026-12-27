@@ -332,14 +332,27 @@ def uploads(key, c):
         for x in c.get('so', []) + c.get('sf', []):  # a daytimer's sign-on and sign-off
             for e in x['e']:
                 add(x['i'], e.split('|')[2])
-        spots = {}  # and what its breaks play: whose commercials and announcements, and of which years
-        for g in c.get('fl', []):
-            spots.setdefault((g['i'], g['k']), []).extend(e.split('|') for e in g['e'])
-        for (i, k), es in spots.items():
-            what = {'ad': 'commercial', 'psa': 'public service announcement'}[k]
-            ys = sorted({p[3] for p in es if p[3]})
-            when = f", {' to '.join(dict.fromkeys((ys[0], ys[-1])))}" if ys else ''
-            add(i, (f'{what.capitalize()}s' if len(es) > 1 else f'A {what}') + f"{when}: {short([p[2].split(': ')[0] for p in es], 3)}")
+        for i, whose in spots(c.get('fl', [])):  # and what its breaks play
+            add(i, whose)
+    elif key == 'ads':  # the old-time radio stations' commercials
+        for i, whose in spots([{'i': c['i'], 'k': 'ad', 'e': c['e']}] + c.get('fl', [])):
+            add(i, whose)
+    return out
+
+
+def spots(runs):
+    """A line for each upload of the commercials and announcements for a station's breaks: whose they are, and of which
+    years where that's known."""
+    by = {}
+    for g in runs:
+        by.setdefault((g['i'], g['k']), []).extend(e.split('|') for e in g['e'])
+    out = []
+    for (i, k), es in by.items():
+        what = {'ad': 'commercial', 'psa': 'public service announcement'}[k]
+        ys = sorted({p[3] for p in es if len(p) > 3 and p[3]})
+        when = f", {' to '.join(dict.fromkeys((ys[0], ys[-1])))}" if ys else ''
+        whose = [p[2].split(': ')[0] for p in es if len(p) > 2]
+        out.append((i, (f'{what.capitalize()}s' if len(es) > 1 else f'A {what}') + when + (f': {short(whose, 3)}' if whose else '')))
     return out
 
 
@@ -388,7 +401,9 @@ def credits(k, pd):
         out.append(f'<details><summary>{len(ups):,} upload{"s" if len(ups) != 1 else ""}</summary><ul class="plain">' + ''.join(lines) + '</ul></details>')
     ads = catalog('ads')
     if ads:
-        out.append(f'<h2 id="ads">Commercials</h2><p>Vintage commercials between the programs, from the Archive\'s <a href="{ARCHIVE}{esc(ads["i"])}">Old Time Radio Advertisements</a> collection.</p>')
+        ups = uploads('ads', ads)
+        out.append('<h2 id="ads">Commercials</h2><p>Vintage commercials between the programs on the old-time radio stations, most of them from the 1940s to the 60s.</p>'
+                   f'<details><summary>{len(ups):,} uploads</summary><ul class="plain">' + ''.join(credit_line(i, w, rights) for i, w in ups.items()) + '</ul></details>')
     jm = ROOT / 'audio' / 'jingles' / 'manifest.json'
     beds = {st['key']: st['bed'] for st in (json.loads(jm.read_text(encoding='utf-8'))['stations'] if jm.exists() else [])
             if st.get('bed') and any(c.get('approved') for c in st['clips']) and any(s['key'] == st['key'] for s in listed)}
