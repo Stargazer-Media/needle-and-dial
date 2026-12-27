@@ -77,8 +77,9 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     goes between two records, before the sweeper nearest the half hour.
   - Mission Control's sits between its Quindar tones, and the short pieces in its gap are packed again around it.
   - A station repeats the day's report all day, the day turning at midnight in its city.
-  - In the week of 11 January that's about 160 of the week's 168 hours on most stations, 137 on Whodunit, 126 on Laugh
-    Line, 117 on Midnight, 68 on the Taper's Section and 41 on Mission Control.
+  - In the week of 11 January that's all 168 hours on the Gramophone and the Jukebox, about 160 on Free Form, Story Hour,
+    Nocturne and Rocket, about 140 on Whodunit, Midnight, Laugh Line and Prairie, 68 on the Taper's Section and 41 on
+    Mission Control.
 - **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
   station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). Some
   libraries are small (37 works on Nocturne, all of Rocket's 143 hours a week), and without it a work could come back

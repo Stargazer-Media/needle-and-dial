@@ -17,13 +17,13 @@ Los Angeles, California. January thirteenth, two thousand seven. Sunny, with a h
 Los Angeles, California. January fourteenth, two thousand seven. This morning, thirty-six degrees, then sunny, with a high of fifty-six. Tonight, clear, and thirty-six again. Tomorrow, sunny, and sixty-one. It's a crisp recording, with plenty of treble, and it warms up nicely toward the end.
 
 ## 2027-01-15 = 2007-01-15
-Los Angeles, California. January fifteenth, two thousand seven. A cold start, then sunny, with a high of sixty-one. Tonight, clear, and thirty-seven. Tomorrow, sunny, and sixty-five. That makes nineteen days without rain, which is a very long set. Nobody's called for the encore yet.
+Los Angeles, California. January fifteenth, two thousand seven. A cold start, then sunny, with a high of sixty-one. Tonight, clear, and thirty-seven. Tomorrow, sunny, and sixty-five. That makes nineteen days without any real rain, which is a very long set. Nobody's called for the encore yet.
 
 ## 2027-01-16 = 2007-01-16
 Los Angeles, California. January sixteenth, two thousand seven. Sunny, with a high of sixty-five. Clouds by morning, and forty-four. Tomorrow, a few drops of rain before noon, then clearing, and fifty-nine. The day after, seventy. A few drops won't hurt the gear. Cover it anyway. You'll sleep better.
 
 ## 2027-01-17 = 2007-01-17
-Los Angeles, California. January seventeenth, two thousand seven. A few drops of rain this morning, the first in three weeks, then clearing, with a high of fifty-nine. Tonight, clear, and thirty-eight. Tomorrow, sunny, and seventy. It was hardly rain at all. It was somebody tapping on the microphone, to see if it's on.
+Los Angeles, California. January seventeenth, two thousand seven. A few drops of rain this morning, the first in almost two weeks, then clearing, with a high of fifty-nine. Tonight, clear, and thirty-eight. Tomorrow, sunny, and seventy. It was hardly rain at all. It was somebody tapping on the microphone, to see if it's on.
 
 ## 2027-01-18 = 2007-01-18
 Los Angeles, California. January eighteenth, two thousand seven. Sunny, with a high of seventy. Tonight, clear, and forty-five. Tomorrow, sunny, and seventy again. The day after, some clouds, and sixty-three. Yesterday was fifty-nine. That's a lovely key change, and they made it look easy.
