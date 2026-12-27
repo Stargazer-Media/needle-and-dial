@@ -60,7 +60,7 @@ h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92
 .text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}
 h2{align-self:start;position:sticky;top:18px;margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:clamp(24px,2.5vw,30px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
-p{margin:0 0 14px;max-width:68ch}p,li{text-wrap:pretty}
+p{margin:0 0 14px;max-width:68ch}p,li{text-wrap:pretty}table+p{margin-top:16px}@media(display-mode:standalone){.app-out{display:none}}
 ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.42}
 ul.plain>.n{display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:0 16px;align-items:baseline}.count{font-weight:900;font-stretch:112%;font-size:21px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
 .call{font-weight:800}
@@ -127,12 +127,13 @@ def years(k):
 
 
 def policy(page):
-    """The page's content policy: its style block and any script by hash, fonts and pictures from the site, nothing else."""
+    """The page's content policy: its style block and any script by hash, fonts, pictures and the app's details
+    (tools/app.py) from the site, nothing else."""
     sha = lambda tag: ["'sha256-%s'" % base64.b64encode(hashlib.sha256(x.encode('utf-8')).digest()).decode()  # noqa: E731
                        for x in re.findall(rf'<{tag}>(.*?)</{tag}>', page, re.S)]
     scripts = sha('script')
     return "; ".join(["default-src 'none'", 'style-src ' + ' '.join(sha('style')), 'script-src ' + (' '.join(scripts) if scripts else "'none'"),
-                      "img-src 'self'", "font-src 'self'", "base-uri 'none'", "form-action 'none'"])
+                      "img-src 'self'", "font-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'"])
 
 
 def sections(body):
@@ -161,6 +162,7 @@ def page(name, title, desc, body, listed):
 <link rel="icon" href="icons/favicon.ico" sizes="32x32">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="app.webmanifest">
 {robots}<link rel="canonical" href="{esc(SITE['url'] + name)}">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>{page_inks(key)}{posters}{CSS}</style>
@@ -199,6 +201,7 @@ def about(k, pd, last):
 <table class="dial"><thead><tr><th scope="col">Station</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead><tbody>
 {chr(10).join(rows)}
 </tbody></table>
+<p class="app-out">The radio can be an app, too: <a href="./#apph">put it on your phone or computer</a>.</p>
 <h2>One schedule for everyone</h2>
 <p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
 <h2>Where the sound comes from</h2>

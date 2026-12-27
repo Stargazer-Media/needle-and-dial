@@ -86,6 +86,13 @@ if (FIXED_VOL) {
   k.addEventListener('pointerdown', () => { lbl.textContent = 'Phone buttons'; $('#sr').textContent = 'Use the phone’s volume buttons.'; clearTimeout(t); t = setTimeout(() => { lbl.textContent = 'Volume'; }, 2500); });
 }
 takeSharedBank();
+// The app, open already and asked to open again (launch_handler, in tools/app.py), by a press on its icon or on a link to
+// the site: it comes to the front as it is, the radio playing on. A link to a bank of presets is offered under the keys,
+// as on a page just opened, and one to another of the site's pages is followed.
+if (window.launchQueue) launchQueue.setConsumer(({ targetURL }) => {
+  const to = targetURL && new URL(targetURL);
+  if (to && to.pathname !== location.pathname) location.assign(to); else if (to) takeSharedBank(to.hash);
+});
 setBand(R.band, true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === R.sleep); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
 renderRadioLog();

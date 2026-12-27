@@ -23,7 +23,8 @@ For a build that passed its checks and is wrong anyway.
      single commit, then push to `main`.
 4. CI publishes the revert once its run passes, 10 to 15 minutes later (each check's time is in the run's log, beside its usual). A page already open finds it within the hour, or when it's
    brought back to the front: with the radio off it loads it at once, and one that's playing says so in a line at
-   the top and loads it when it's switched off.
+   the top and loads it when it's switched off. The site as an app on someone's phone or computer shows it as it next
+   opens, like any page: its own copy of the site is for when the site can't be reached.
 
 Leave the weekly snapshot commits alone unless one of them is the trouble: each is next week's schedule, and
 reverting it takes next week back to the week before's catalog.
@@ -64,6 +65,20 @@ Survey data that nothing on `main` reads can go too: its summary stays, and git'
 station's five passes went on 22 Dec 2026 (`research/library/stations-to-come.md`). The daytimer's (`dayprograms`,
 `dayservice`, `dayshows`, `fullservice`, `smalltown` and `features`, 3.6 MB, and KOTW's own, `kotw_*`, 2.3 MB) can follow
 once KOTW's lineup is built.
+
+## When the app is the trouble
+
+The site can be an app on a phone or a computer, and there it keeps a copy of itself, to open with no connection
+([app.md](app.md)). If that copy, or the worker that keeps it, ever does harm (the app opens an old page with the site up,
+say, or loses its sound with the phone locked, when the site in the phone's browser doesn't):
+
+1. In `src/site.json`, set `offline` to `false`, and merge that. Each app deletes its copy and its worker the next time
+   it opens, and needs a connection to open from then on.
+2. Don't revert the change that brought the app, and don't take `sw.js` off the site: a worker whose file is gone stays
+   on the devices that have it.
+
+One person can do the same on their own device: take the app off, clear the site's data in the browser, and put the app
+back.
 
 ## When the weekend's job fails
 
