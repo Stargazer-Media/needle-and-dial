@@ -7,9 +7,10 @@ const INKS = {
   rocket: ['#b3a6f2', '#ee3f35', '#6f9fd0', '#1b1747', 4.975], saddle: ['#7ccfc4', '#e0641f', '#1fa39a', '#3a1714', 3.257], jukebox: ['#f7a9c0', '#c9264f', '#34a58c', '#38102f', 3.906], mission: ['#e3dccb', '#f0532d', '#7f9cc0', '#1a2247', 5.076],
   laugh: ['#93cdf2', '#ee3b33', '#2aa58f', '#4a1030', 6.289], gramophone: ['#eeb3a6', '#d4552f', '#2f9584', '#3a1418', 4.219], storytime: ['#b5d6a0', '#dd4528', '#2c8f60', '#16243f', 4.405], nocturne: ['#93a6ea', '#ef7d57', '#4f6fd0', '#11153f', 4.545],
   freeform: ['#fb9d62', '#ee5a3a', '#7a55c4', '#32104a', 4.31], tapers: ['#a9cbc4', '#d9542f', '#8fa6ab', '#1d2a30', 3.106], numbers: ['#79c6b4', '#e03c2e', '#8fb3c2', '#12222c', 3.509] };
-const DULL = ['#d9d6cc', '#26262b']; // the radio off: a proof on newsprint, the key plate alone
 const NIGHT = matchMedia('(prefers-color-scheme: dark)'); // a device in its dark setting gets the night print: the key ink as the ground, and the poster's ground as the lettering
-const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), blend = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), hexOf = (c) => '#' + c.map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+// The radio off is a first proof: the key plate alone, on a pale stock of the poster's colour (by night, a dark one).
+const stockOf = ([F, , , K], dark) => (dark ? blend(rgbOf(K), rgbOf('#1d1c22'), .55) : blend(rgbOf(F), rgbOf('#fff7ea'), .5)), proofInk = ([F, , , K], dark) => (dark ? blend(rgbOf(F), rgbOf('#d9d6cc'), .45) : rgbOf(K));
 const PRESS = { gl: null, u: {}, key: '', q: 1, seen: null, ink: 0, t: 0, raf: 0, later: 0, tex: new Map(), let: {}, dirty: true, inView: true, seed: 0, d: 1 };
 const PRESS_FS = `precision highp float;
 uniform vec2 R,oA,oB,cen;uniform float D,cell,noise,seed,lam,fade,reach;uniform vec4 box,lb,q1,q2;uniform vec3 roll,P,F,G,Gp,A,B,K,Kg,L;uniform float night;uniform sampler2D obj,txt;
@@ -59,15 +60,16 @@ function pressStart() {
 }
 // The page's own ink follows the poster's.
 function pressInk(key) {
-  const on = R.on && INKS[key], dark = NIGHT.matches, r = document.documentElement.style, [F, A, B, K] = on ? INKS[key] : [DULL[0], dark ? DULL[0] : DULL[1], '#8d8a80', DULL[1]], id = [key, R.on, dark].join(' ');
+  if (!INKS[key]) return;
+  const dark = NIGHT.matches, r = document.documentElement.style, [F, A, B, K] = INKS[key], id = [key, R.on, dark].join(' '), ground = R.on ? (dark ? K : F) : hexOf(stockOf(INKS[key], dark)), ink = R.on ? (dark ? F : K) : hexOf(proofInk(INKS[key], dark));
   if (PRESS.said === id) return; PRESS.said = id;
-  r.setProperty('--flood', dark ? K : F); r.setProperty('--ia', A); r.setProperty('--ib', B); r.setProperty('--key', dark ? F : K); document.querySelector('meta[name="theme-color"]').content = dark ? K : F; // the browser's own bars, where they take a colour
+  r.setProperty('--flood', ground); r.setProperty('--key', ink); r.setProperty('--ia', R.on ? A : ink); r.setProperty('--ib', R.on ? B : ink); document.querySelector('meta[name="theme-color"]').content = ground; // the browser's own bars, where they take a colour
 }
 function pressSize() {
   const s = $('#radio'), c = $('#sheet'), w = s.clientWidth, h = s.clientHeight; if (!w) return;
   const at = s.getBoundingClientRect(), of = (id) => { const r = $(id).getBoundingClientRect(); return [r.left - at.left, r.top - at.top, r.width, r.height]; };
   PRESS.d = Math.min(2, devicePixelRatio || 1); c.width = Math.round(w * PRESS.d); c.height = Math.round(h * PRESS.d);
-  Object.assign(PRESS, { w, h, art: of('#art'), room: of('#room'), fade: of('#dial')[1] - 34, words: [$('header.top').offsetHeight ? [...of('.mark').slice(0, 2), of('header.top .sub')[2], of('header.top')[1] + of('header.top')[3] - of('.mark')[1]] : of('.mark'), of('#num')], dirty: true }); pressGo();
+  Object.assign(PRESS, { w, h, art: of('#art'), room: of('#room'), fade: of('#dial')[1] - 34, words: [$('header.top .sub').offsetHeight ? [...of('.mark').slice(0, 2), of('header.top .sub')[2], of('header.top')[1] + of('header.top')[3] - of('.mark')[1]] : of('.mark'), of('#num').map((v, i) => (i === 2 ? Math.min(v, w < 600 ? 128 : v) : v))], dirty: true }); pressGo();
 }
 // No WebGL here: a poster printed beforehand, and its call letters.
 function pressFlat() { const p = proofAt(R.band, R.f[R.band]); if (!p) return; pressInk(p.S.key); $('#art').style.backgroundImage = `url(looks/c/p-${p.S.key}${NIGHT.matches ? '-night' : ''}.webp)`; $('#room').style.maskImage = $('#room').style.webkitMaskImage = `url(looks/c/call-${p.S.key}.svg)`; }
@@ -98,8 +100,8 @@ function pressDraw(k, off, f) {
   gl.uniform2f(u.R, gl.canvas.width, gl.canvas.height); gl.uniform2f(u.oB, slip, -slip * .4); gl.uniform2f(u.oA, -slip * .8, slip * .3); gl.uniform2f(u.cen, bx + s * .5, by + s * .45);
   gl.uniform1f(u.D, d); gl.uniform1f(u.cell, base * (1 + off * 1.7)); gl.uniform1f(u.noise, Math.pow(off, .8) * .92); gl.uniform1f(u.seed, X.seed); gl.uniform1f(u.lam, kh); gl.uniform1f(u.fade, X.fade); gl.uniform1f(u.reach, X.w * .8);
   gl.uniform4f(u.box, T ? bx : -9999, by, s, 0); gl.uniform4f(u.lb, T ? lx : -9999, ly, lw, lh); gl.uniform4f(u.q1, ...X.words[0]); gl.uniform4f(u.q2, ...X.words[1]); gl.uniform3f(u.roll, ez(slot(0, .5)), ez(slot(.28, .75)), ez(slot(.5, .95)));
-  const dark = NIGHT.matches, stock = rgbOf(DULL[dark ? 1 : 0]); gl.uniform1f(u.night, dark ? 1 : 0);
-  for (const [n, c] of [['P', rgbOf(dark ? '#efe4d3' : '#fff7ea')], ['F', dark ? K : F], ['L', F], ['G', stock], ['Gp', dark ? rgbOf('#a3a096') : stock], ['A', A], ['B', B], ['K', K], ['Kg', rgbOf(DULL[1])]]) gl.uniform3f(u[n], ...c);
+  const dark = NIGHT.matches, stock = stockOf(INKS[k], dark); gl.uniform1f(u.night, dark ? 1 : 0);
+  for (const [n, c] of [['P', rgbOf(dark ? '#efe4d3' : '#fff7ea')], ['F', dark ? K : F], ['L', F], ['G', stock], ['Gp', dark ? blend(proofInk(INKS[k], true), rgbOf('#26262b'), .22) : blend(stock, rgbOf('#fff7ea'), .45)], ['A', A], ['B', B], ['K', K], ['Kg', rgbOf(INKS[k][3])]]) gl.uniform3f(u[n], ...c);
   gl.drawArrays(gl.TRIANGLES, 0, 3); X.dirty = false;
 }
 // The poster itself can be dragged along to tune, as the dial can.
@@ -115,7 +117,7 @@ const inkVol = () => { const v = Math.round(R.vol * 10); $('#volFace').querySele
 new MutationObserver(inkVol).observe($('#volKnob'), { attributes: true, attributeFilter: ['aria-valuenow'] }); inkVol();
 $('#tuneKnob .star').innerHTML = `<path d="${Array.from({ length: 36 }, (_, i) => { const q = (a, r) => `${(60 + r * Math.cos(a)).toFixed(2)} ${(60 + r * Math.sin(a)).toFixed(2)}`, a = i * Math.PI / 18, b = a + Math.PI / 36; return `M60 60L${q(a, 57)}A57 57 0 0 1 ${q(b, 57)}Z`; }).join('')}"/>`;
 // The card keeps one height: where what's on next has no room left on it, its line goes.
-new MutationObserver(() => { const l = $('#card .links'), n = $('#card .nextup'); if (n) n.style.visibility = l.scrollHeight > l.clientHeight + 3 ? 'hidden' : ''; }).observe($('#card'), { childList: true });
+new MutationObserver(() => { const l = $('#card .links'), n = $('#card .nextup'); if (n && l.scrollHeight > l.clientHeight + 3) n.style.display = 'none'; }).observe($('#card'), { childList: true });
 PRESS_UP = true; NIGHT.addEventListener('change', () => { PRESS.seen = null; pressInk(PRESS.key); pressGo(); });
 if (pressStart()) {
   const c = $('#sheet'); c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); PRESS.gl = null; }); c.addEventListener('webglcontextrestored', () => { if (pressStart()) pressSize(); });
