@@ -1009,13 +1009,6 @@
     ]
    },
    {
-    "i": "spc262_2504_librivox",
-    "e": [
-     "spc262_easterchords_lcw_64kb.mp3|170|Easter Chords|Margaret E. Sangster",
-     "spc262_springinnewhampshire_pfs_64kb.mp3|52|Spring in New Hampshire|Claude McKay"
-    ]
-   },
-   {
     "i": "spc251_2405_librivox",
     "e": [
      "spc251_eastermorn_mlm_64kb.mp3|63|Easter Morn|Elizabeth H. Connor"
@@ -1084,6 +1077,12 @@
     "i": "shortpoetry_042_librivox",
     "e": [
      "april_emerson_add_64kb.mp3|78|April|Ralph Waldo Emerson"
+    ]
+   },
+   {
+    "i": "spc262_2504_librivox",
+    "e": [
+     "spc262_springinnewhampshire_pfs_64kb.mp3|52|Spring in New Hampshire|Claude McKay"
     ]
    },
    {
