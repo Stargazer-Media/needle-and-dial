@@ -38,7 +38,7 @@ import subprocess
 import sys
 
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, news_files, page_template, script_json, snapshot_hash, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, news_files, page_template, poster_css, script_json, snapshot_hash, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -160,9 +160,12 @@ def announcements():
 shutil.rmtree(ROOT / 'dist' / 'audio', ignore_errors=True)
 shutil.rmtree(ROOT / 'dist' / 'jukebox', ignore_errors=True)  # the Jukebox's weekly records, written again below
 shutil.rmtree(ROOT / 'dist' / 'weeks', ignore_errors=True)  # the page's weeks, likewise
-# The page's fonts, served from beside it (fonts/: Limelight, Oswald and Newsreader under the SIL Open Font License).
+# The page's typeface, served from beside it (fonts/: Archivo, under the SIL Open Font License).
 shutil.rmtree(ROOT / 'dist' / 'fonts', ignore_errors=True)
 shutil.copytree(ROOT / 'fonts', ROOT / 'dist' / 'fonts')
+# The stations' posters (posters/, printed by tools/posters.py).
+shutil.rmtree(ROOT / 'dist' / 'posters', ignore_errors=True)
+shutil.copytree(ROOT / 'posters', ROOT / 'dist' / 'posters', ignore=shutil.ignore_patterns('*.md'))
 # The site's icons and the picture a shared link shows (icons/, drawn by tools/icons.js, audit C5).
 shutil.rmtree(ROOT / 'dist' / 'icons', ignore_errors=True)
 shutil.copytree(ROOT / 'icons', ROOT / 'dist' / 'icons')
@@ -225,7 +228,7 @@ def page_html(weeks, build, debug=False, preview=None):
     listed = SITE['listed'] and preview is None and not debug
     files = [w['src'] for w in weeks if 'src' in w]
     assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # the head asks for each as it is
-    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights,
+    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights,
                                        '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__PREVIEW__': script_json(preview)}))
 
 
