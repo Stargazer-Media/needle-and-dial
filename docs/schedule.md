@@ -556,10 +556,11 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     to argue for too (Matt, 25 Dec 2026, who brought back the interviews, the mornings and the hours of Ali Turner's that
     had been held back for that, and the chiropractor's show). Still out: Tennessee Valley Spotlight's years of three
     hosts (Matt took the hours Ali Turner does alone, from March 2019), WJZM's hour of hard news, a Bible call-in that's
-    hard on other churches, a crude podcast, two shows that mourn someone who had just died, five of the 44 White Sox
-    tapes, which aren't a whole game, and, on an entertainment lawyer's informal advice (26 Dec 2026), American Country
-    Countdown and the Indianapolis 500. A recording is left out by a show's `skip` in `tools/kotw_shows.py`, or by `out`
-    in `research/kotw/heard.json`, each with why.
+    hard on other churches, a crude podcast, two shows that mourn someone who had just died, a swap shop whose host reads
+    live storm and flood warnings for real counties, five of the 44 White Sox tapes, which aren't a whole game, and, on
+    an entertainment lawyer's informal advice (26 Dec 2026), American Country Countdown and the Indianapolis 500. A
+    recording is left out by a show's `skip` in `tools/kotw_shows.py`, or by `out` in `research/kotw/heard.json`, each
+    with why.
 - **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
   show talks of the season it's heard in; a holiday's own shows stay with the holiday; one dated later in the month is
   kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); Today in
@@ -641,6 +642,8 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
 - **What else is settled in reading them.** A morning show's local news, forecasts and commercials go with its breaks, and
   so does an old tape's own newscast (Matt, 25 Dec 2026): it was that week's news in that town, and some of it names private
   people in trouble with the police, in an accident or lately dead. So does a host giving out a home phone number.
+  And so does the sponsor's minute in the middle of a short interview: nearly every Take Five (KBND, 2011) has the same
+  bank's, and a day can have five of them. It stops before the sponsor is named and is back at the first word after.
   Whatever else is part of the show stays in it: a quarrel, a joke, a guest's appeal, a coach's funeral in the sports,
   the show's own appeal for gifts, and the Christmas songs a show of late November plays (Matt, 26 Dec 2026: listeners
   know the site plays old radio). A show its station posted without its breaks isn't cut; but some of Your Town's have
@@ -655,9 +658,9 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   own clocks, so the time a host gives is right to a few minutes (`live()`): what's between two of the tape's breaks
   plays whole, as near its own time as the news lets it, or not at all, so one already under way at the sign-on comes in
   after one of its breaks. A feature fills five minutes or more their breaks leave empty (one from near its own time of
-  year; pets for adoption or insects from any, where nothing else fits, neither twice in half an hour nor over four times
-  a day unless there'd be nothing else for minutes); a ball game plays whole, the legal ID alone on the hour, unless the
-  sunset ends it.
+  year, Your Town or KBND's five-minute Take Five first; pets for adoption or insects from any, where nothing else fits;
+  no short one twice in half an hour nor over four times a day unless there'd be nothing else for minutes); a ball game
+  plays whole, the legal ID alone on the hour, unless the sunset ends it.
 - **Introductions** (Matt's call of 22 Dec 2026). Those shows say their own call letters and run their own towns' local
   commercials, so the break before each one introduces it, every time: "From WKAC in Athens, Alabama, as it aired in
   2011." It's two recordings of KOTW's announcer, joined as a promo's parts are (`introTake` in

@@ -69,7 +69,7 @@ Not for KOTW: Tennessee Valley Spotlight's years with three hosts, to the spring
 | Your Town | Two or three local guests, a file a guest or a file a day | 0:26 a day | Weekdays |
 | Cooking with Julia | A kitchen call-in, often with a guest cook | 0:40 | Saturday morning |
 | Garden Talk | A garden call-in | 1:16 | Saturday morning |
-| Take Five, Heart of the Arts | Five-minute interviews, a few of them political | 0:05 | Weekdays |
+| Take Five, Heart of the Arts | Five-minute interviews, a few of them political, most with the same bank's commercial in the middle | 0:05 | Weekdays |
 | Central Oregon Insights | Public affairs | 0:15 to 0:30 | Sunday |
 
 ## KORN 1490, Mitchell, South Dakota
