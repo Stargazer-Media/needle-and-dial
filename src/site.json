@@ -8,7 +8,7 @@
   "social": [
     {"name": "Facebook", "url": "https://www.facebook.com/"},
     {"name": "Instagram", "url": "https://www.instagram.com/needleanddial/"},
-    {"name": "X", "url": "https://x.com/"}
+    {"name": "X", "url": "https://x.com/needleanddial"}
   ],
-  "socialNote": "The site's accounts on other networks, which every page's footer links in this order (tools/ndlib.py, follow). Instagram's is the site's own account (27 Dec 2026). Facebook's and X's are stand-ins until Matt makes theirs: each address is its network's front page. Put an account's own address in its place, https://x.com/NAME say, and nothing else has to change."
+  "socialNote": "The site's accounts on other networks, which every page's footer links in this order (tools/ndlib.py, follow). Instagram's and X's are the site's own accounts (27 Dec 2026). Facebook's is a stand-in until Matt makes that one: its address is the network's front page. Put the account's own address in its place, and nothing else has to change."
 }
