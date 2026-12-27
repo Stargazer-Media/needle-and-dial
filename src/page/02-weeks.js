@@ -129,7 +129,6 @@ const STATIONS_ALL = STATIONS.slice(), LATE = new Map(), OFF = new Set();
 const snapFor = (w) => SNAPS.reduce((p, s) => (s.week <= w ? s : p), SNAPS[0]);
 const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
 const andList = (a) => (a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
-const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 // The years in the station table's lines that move at New Year's: {last} in the Gramophone's format line, the year of
 // the latest records it plays in week w, and {pd} in a rights line, the latest year whose recordings are in the US
 // public domain that week, 101 before the year the week starts in (tools/ndlib.py gramophone_crate).
@@ -137,7 +136,7 @@ const pdYear = (w) => new Date(weekStart(w) * 1000).getUTCFullYear() - 101;
 const lastYear = (w) => { const ys = (snapFor(w).P.g78 || []).map((r) => +r.y).filter(Boolean); return ys.length ? Math.max(...ys) : pdYear(w); };
 const fmtText = (S, w) => S.fmt.replace('{last}', () => lastYear(w));
 // A station's format line, with the year the Jukebox plays in week w ("this week, 1916").
-const fmtOf = (S, w) => { const y = S.songs && snapFor(w).P[S.songs + 'Year']; return y ? `${fmtText(S, w)} · this week, ${String(y).replace('-', '–')}` : fmtText(S, w); };
+const fmtOf = (S, w) => { const y = S.songs && snapFor(w).P[S.songs + 'Year']; return y ? `${fmtText(S, w)}: this week, ${String(y).replace('-', '–')}` : fmtText(S, w); };
 // The Jukebox's records: a file for each week beside the page (the build's crates), fetched once the page is up, so
 // the page stays as light as it was. Each goes into its week's catalog as the snapshot's own lists did (levels,
 // load gap, files held out); when this week's are in, the station comes on the dial. A file that doesn't come is

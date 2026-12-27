@@ -45,7 +45,7 @@ def check(ok, what):
 
 class Page(HTMLParser):
     """A page's links, ids, policy, style and scripts, and whether its tags close as they open."""
-    VOID = {'meta', 'link', 'br', 'img', 'hr', 'input', 'source', 'wbr'}
+    VOID = {'meta', 'link', 'base', 'br', 'img', 'hr', 'input', 'source', 'wbr'}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -86,7 +86,8 @@ def sha(x):
 
 index = parse((DIST / 'index.html').read_text(encoding='utf-8'))
 texts = {}
-for name, _title in PAGES:
+LOST = '404.html'  # what GitHub Pages shows for an address the site doesn't have
+for name in [*(f for f, _ in PAGES), LOST]:
     path = DIST / name
     if not path.exists():
         problems.append(f'{name}: not built')
@@ -112,7 +113,8 @@ for name, _title in PAGES:
         check(rules.get('manifest-src') == "'self'" and '<link rel="manifest" href="app.webmanifest">' in text, f'{name}: doesn\'t name the app\'s details, or may not load them')
     check(icon_links() in text and icon_links() in (DIST / 'index.html').read_text(encoding='utf-8'), f'{name}: its icons aren\'t the radio page\'s, each named by what\'s in it')
     # 2. Navigation and links
-    check(p.current == [name], f'{name}: marks {p.current} as the page it is')
+    check(p.current == ([] if name == LOST else [name]), f'{name}: marks {p.current} as the page it is')
+    check(('<base href="/">' in text) == (name == LOST), f'{name}: its links start from {"where it is" if name == LOST else "the root"}')
     for f, _ in PAGES:
         check(f in p.links, f'{name}: no link to {f}')
     for href in p.links:
@@ -128,7 +130,7 @@ for name, _title in PAGES:
         if frag and target is not None:
             check(frag in target.ids, f'{name}: a link to {href}, which has no #{frag}')
     robots = [m.get('content') for m in p.metas if m.get('name') == 'robots']
-    check(robots == ([] if SITE['listed'] else ['noindex']), f'{name}: robots {robots}, listed {SITE["listed"]}')
+    check(robots == ([] if SITE['listed'] and name != LOST else ['noindex']), f'{name}: robots {robots}, listed {SITE["listed"]}')
 
 # Every page of the build, those only a preview publishes too (audit C10: its listening page asked for a font from
 # Google, and had no noindex).
