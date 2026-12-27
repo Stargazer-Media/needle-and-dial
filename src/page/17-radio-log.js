@@ -53,8 +53,9 @@ function renderRadioLog() {
   const when = today ? 'today' : RL.day === 1 ? 'tomorrow' : 'on ' + new Date(from * 1000).toLocaleDateString([], { weekday: 'long' });
   const fold = (k, word, gs) => gs.length ? `<button type="button" class="rl-fold rl-${k}" aria-expanded="${RL[k]}">${RL[k] ? 'Hide' : 'Show'} ${word} ${when} <small>${edge(gs[0].h)} to ${edge(gs[gs.length - 1].h + 1)}</small></button>` : '';
   const sec = (g) => `<section class="rl-hour"${(g.early && !RL.early) || (g.later && !RL.later) ? ' hidden' : ''}><h3>${hourOf(g.h)}</h3><ul>${g.list.map(item).join('')}</ul></section>`;
+  const hoursOf = (gs) => (gs.length ? `<div class="rl-hours">${gs.map(sec).join('')}</div>` : '');
   const none = groups.length === early.length ? `<p class="rl-empty">${early.length ? 'Nothing more today.' : 'Nothing listed.'}</p>` : '';
-  $('#rlBody').innerHTML = until === null ? soon : music + fold('early', 'earlier', early) + groups.filter((g) => !g.later).map(sec).join('') + none + fold('later', 'later', later) + later.map(sec).join('') + (until < to ? soon : '');
+  $('#rlBody').innerHTML = until === null ? soon : music + fold('early', 'earlier', early) + hoursOf(groups.filter((g) => !g.later)) + none + fold('later', 'later', later) + hoursOf(later) + (until < to ? soon : '');
   updateRadioLog();
 }
 // Marks what's over and what's on now, without redrawing (so keyboard focus stays put).

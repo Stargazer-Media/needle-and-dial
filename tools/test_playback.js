@@ -857,8 +857,10 @@ async function radioLogUndrafted(browser) {
   };
   const day = (t, k) => t.page.evaluate((k) => {
     document.querySelector(`#rlDays button[data-day="${k}"]`).click();
-    const body = document.querySelector('#rlBody'); // every hour's listings, the folded ones hidden
-    return { at: [...body.querySelectorAll('li')].map((li) => +li.dataset.at), text: body.textContent };
+    const body = document.querySelector('#rlBody'), hour = [...body.querySelectorAll('.rl-hour')].find((e) => e.getClientRects().length); // every hour's listings, the folded ones hidden
+    // Safari used to print the first hour's top a second time, over the line above the columns.
+    const twice = !!hour && hour.getClientRects()[0].top < body.firstElementChild.getBoundingClientRect().bottom;
+    return { at: [...body.querySelectorAll('li')].map((li) => +li.dataset.at), text: body.textContent, twice };
   }, k);
   const close = async (t, label) => { logs.push(`--- ${label}\n` + (await t.page.evaluate(() => (window.SKY ? window.SKY.log() : '')))); for (const e of t.errors) problems.push(`${label}: page error: ${e}`); await t.ctx.close(); };
   const SOON = 'Next week’s programs are posted on Saturday.';
@@ -867,6 +869,7 @@ async function radioLogUndrafted(browser) {
   else {
     const today = await day(t, 0), sunday = await day(t, 5), monday = await day(t, 6);
     if (!today.at.length) problems.push('this week only: Tuesday lists nothing');
+    if (today.twice || sunday.twice) problems.push('the Radio Log prints its first hour over the line above it');
     if (!sunday.at.length || sunday.text.includes(SOON)) problems.push(`this week only: Sunday lists ${sunday.at.length} programs${sunday.text.includes(SOON) ? ' and says next week\'s come on Saturday' : ''}`);
     if (monday.at.length || !monday.text.includes(SOON)) problems.push(`this week only: next Monday lists ${monday.at.length} programs, and says ${JSON.stringify(monday.text.slice(0, 80))}`);
   }
