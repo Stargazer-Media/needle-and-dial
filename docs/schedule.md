@@ -554,13 +554,13 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     South Dakota, before Wednesday's. WLBK's midday of May 1995 isn't there: its tape has each record cut to seconds.
   - *Left out:* little. A show airs whoever was on it, politicians, candidates and people with something to sell or a cure
     to argue for too (Matt, 25 Dec 2026, who brought back the interviews, the mornings and the hours of Ali Turner's that
-    had been held back for that, and the chiropractor's show). Still out: Tennessee Valley Spotlight's years of three
-    hosts (Matt took the hours Ali Turner does alone, from March 2019), WJZM's hour of hard news, a Bible call-in that's
-    hard on other churches, a crude podcast, two shows that mourn someone who had just died, a swap shop whose host reads
-    live storm and flood warnings for real counties, five of the 44 White Sox tapes, which aren't a whole game, and, on
-    an entertainment lawyer's informal advice (26 Dec 2026), American Country Countdown and the Indianapolis 500. A
-    recording is left out by a show's `skip` in `tools/kotw_shows.py`, or by `out` in `research/kotw/heard.json`, each
-    with why.
+    had been held back for that, and the chiropractor's show; and on the 26th a swap shop of February 2011 whose host
+    reads that morning's storm warnings). Still out: Tennessee Valley Spotlight's years of three hosts (Matt took the
+    hours Ali Turner does alone, from March 2019), WJZM's hour of hard news, a Bible call-in that's hard on other
+    churches, a crude podcast, two shows that mourn someone who had just died, five of the 44 White Sox tapes, which
+    aren't a whole game, and, on an entertainment lawyer's informal advice (26 Dec 2026), American Country Countdown and
+    the Indianapolis 500. A recording is left out by a show's `skip` in `tools/kotw_shows.py`, or by `out` in
+    `research/kotw/heard.json`, each with why.
 - **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
   show talks of the season it's heard in; a holiday's own shows stay with the holiday; one dated later in the month is
   kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); Today in
