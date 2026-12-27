@@ -1,0 +1,259 @@
+// SPDX-License-Identifier: MPL-2.0
+// The radio in the hand, on the built page in headless Chrome: what a finger, a mouse, a wheel and a few keys do to the
+// dial, the knob, the volume and the presets; the ways around the site while the radio plays; and how the first screen
+// and the ticket fit. The keyboard and the screen reader are Gate C's (tools/gate_c.js), and what's heard is the
+// playback checks' (tools/test_playback.js). Each of these was wrong, or nearly, when the design was gone over in
+// December 2026: a needle that ran ahead of the finger, a scroll that retuned the radio, a link that turned it off.
+//
+//   node tools/test_controls.js [words]     (only the checks whose names hold the words; build first with tools/build.py)
+//
+// Archive audio is answered with silence, so it runs offline. Needs Chrome (CHROME_PATH, or /usr/bin/google-chrome)
+// and playwright-core. It prints each check and exits 1 if any fails.
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+let pw;
+try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+
+const root = path.join(__dirname, '..', 'dist');
+const TYPES = { '.html': 'text/html', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.js': 'text/javascript' };
+const SCREENS = { phone: [390, 844], tablet: [820, 1180], desk: [1440, 900] };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// A minute of silence, for every recording the page asks the Archive for.
+const SILENCE = (() => { const sr = 8000, n = sr * 60, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); return b; })();
+async function until(ask, ms = 4000) { const t = Date.now(); for (;;) { const v = await ask(); if (v || Date.now() - t > ms) return v; await sleep(50); } }
+
+// ---- What a check asks of the page. A radio is the page with the set on and tuned to a station.
+const freq = (page) => page.evaluate(() => Math.round(window.SKY.R.f[window.SKY.R.band] * 10) / 10);
+const volume = (page) => page.evaluate(() => Math.round(window.SKY.R.vol * 100));
+const scrolled = (page) => page.evaluate(() => Math.round(scrollY));
+const tuned = (page) => page.evaluate(() => (window.SKY.TUNED ? window.SKY.TUNED.call : ''));
+const needleAt = (page) => page.evaluate(() => { const r = document.querySelector('#needle').getBoundingClientRect(); return r.left + r.width / 2; });
+const boxOf = (page, sel) => page.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }, sel);
+// The middle of everything a selector finds, with what it says: the dial's names, its stations, the volume's dots.
+const spots = (page, sel) => page.evaluate((s) => [...document.querySelectorAll(s)].map((e) => { const r = e.getBoundingClientRect(); return { says: e.textContent, x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; }), sel);
+// A pointer that goes down, moves and comes up: the mouse on a computer, a finger (or two) on a phone or a tablet.
+async function handOn(ctx, page, finger) {
+  if (!finger) return { down: async (x, y) => { await page.mouse.move(x, y); await page.mouse.down(); }, move: (x, y) => page.mouse.move(x, y), up: () => page.mouse.up() };
+  const cdp = await ctx.newCDPSession(page), send = (type, ...at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at.map(([x, y], id) => ({ x, y, id })) });
+  return { down: (x, y) => send('touchStart', [x, y]), move: (x, y) => send('touchMove', [x, y]), up: () => send('touchEnd'), pinch: (type, ...two) => send(type, ...two) };
+}
+async function press(hand, x, y) { await hand.down(x, y); await sleep(30); await hand.up(); }
+// Along a line in steps, as a hand goes.
+async function drag(hand, [x0, y0], [x1, y1], steps = 24) {
+  await hand.down(x0, y0); await sleep(30);
+  for (let i = 1; i <= steps; i++) { await hand.move(x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps); await sleep(12); }
+}
+
+// ---- The checks: a name, the screens each runs on, and what it does on a radio of its own. It returns what's wrong, or nothing.
+const CHECKS = [
+  ['a finger or a mouse drags the dial with the needle under it', ['phone', 'tablet', 'desk'], async ({ page, hand, wide }) => {
+    const dial = await boxOf(page, '#dial'), from = await needleAt(page), to = from + wide * .3;
+    await drag(hand, [from, dial.cy], [to, dial.cy]); await sleep(80);
+    const at = await needleAt(page); await hand.up();
+    return Math.abs(at - to) > 3 && `the pointer at ${Math.round(to)} px, the needle at ${Math.round(at)}`;
+  }],
+  ["the needle's ring, over the dial's edge, drags the same way", ['phone', 'desk'], async ({ page, hand, wide }) => {
+    const dial = await boxOf(page, '#dial'), y = dial.y - 6, from = await needleAt(page) + 4, to = from + wide * .15;
+    await drag(hand, [from, y], [to, y]); await sleep(80);
+    const at = await needleAt(page); await hand.up();
+    return Math.abs(at - to) > 8 && `the pointer at ${Math.round(to)} px, the needle at ${Math.round(at)}`;
+  }],
+  ...['#poster', '#dial'].flatMap((where) => [
+    [`a scroll that starts on ${where} and leans keeps the station`, ['phone'], async ({ page, hand }) => {
+      const b = await boxOf(page, where), f0 = await freq(page), y = b.y + b.h * .6;
+      await drag(hand, [220, y], [220 + 120, y - 145]); await hand.up(); await sleep(300);
+      const f1 = await freq(page), down = await scrolled(page);
+      return (f1 !== f0 || down < 60) && `${f0} became ${f1}, scrolled ${down} px`;
+    }],
+    [`two fingers on ${where} zoom the page and keep the station`, ['phone'], async ({ page, hand }) => {
+      const { cy } = await boxOf(page, where), f0 = await freq(page);
+      await hand.pinch('touchStart', [170, cy], [210, cy]);
+      for (let i = 1; i <= 20; i++) { await hand.pinch('touchMove', [170 - i * 4, cy], [210 + i * 4, cy]); await sleep(16); }
+      await hand.pinch('touchEnd'); await sleep(300);
+      const zoom = await page.evaluate(() => visualViewport.scale), f1 = await freq(page);
+      return (zoom < 1.1 || f1 !== f0) && `zoomed ${zoom.toFixed(2)} times, ${f0} became ${f1}`;
+    }]]),
+  ['a tap beside a station gets it', ['phone'], async ({ page, hand }) => {
+    const dial = await boxOf(page, '#dial'), stops = await spots(page, '#dialSvg .act .stn'), wrong = [];
+    for (const [i, off] of [[0, -10], [2, 12], [3, -12]]) {
+      await press(hand, stops[i].x + off, dial.y + dial.h * .45);
+      if (!await until(async () => Math.abs(await needleAt(page) - stops[i].x) < 1.5 && await tuned(page), 2500)) wrong.push(`${off} px from the station at ${Math.round(stops[i].x)}: the needle went to ${Math.round(await needleAt(page))}`);
+    }
+    return wrong.join('; ');
+  }],
+  ["a press anywhere on a station's name on the dial tunes to it", ['tablet', 'desk'], async ({ page, hand }) => {
+    const wrong = [];
+    for (const n of await spots(page, '#dialSvg .c')) for (const part of [-.4, .4]) {
+      await press(hand, n.x + part * n.w, n.y);
+      if (!await until(async () => await tuned(page) === n.says, 2500)) wrong.push(`${n.says} gave ${await tuned(page) || 'nothing'}`);
+    }
+    return wrong.join('; ');
+  }],
+  ["a press on a band's name, at the end of its line, switches to it", ['phone', 'desk'], async ({ page, hand }) => {
+    const fm = (await spots(page, '#dialSvg .bn')).find((s) => s.says === 'FM');
+    await press(hand, fm.x, fm.y);
+    return !await until(() => page.evaluate(() => window.SKY.R.band === 'FM'), 2000) && 'still on another band';
+  }],
+  ['half a turn of the knob goes a sixth of the band', ['phone', 'desk'], async ({ page, hand }) => {
+    const k = await boxOf(page, '#tuneKnob'), rim = (turn) => [k.cx + k.w * .38 * Math.sin(turn), k.cy - k.w * .38 * Math.cos(turn)], f0 = await freq(page);
+    await hand.down(...rim(0));
+    for (let i = 1; i <= 36; i++) { await hand.move(...rim(Math.PI * i / 36)); await sleep(6); }
+    const f1 = await freq(page); await hand.up();
+    return Math.abs(f1 - f0 - 1170 / 6) > 12 && `${f0} became ${f1}`;
+  }],
+  ["the volume goes to the dot that's pressed", ['phone', 'desk'], async ({ page, hand }) => {
+    const dots = await spots(page, '#volKnob circle'), got = [];
+    for (const i of [1, 4, 8, 9]) { await press(hand, dots[i].x, dots[i].y); await sleep(100); got.push(await volume(page)); }
+    return got.join() !== '20,50,90,100' && `the 2nd, 5th, 9th and 10th dots gave ${got.join(', ')} percent`;
+  }],
+  ['a swipe up over the volume scrolls the page and leaves the sound', ['phone'], async ({ page, hand }) => {
+    const v = await boxOf(page, '#volKnob'), v0 = await volume(page);
+    await drag(hand, [v.cx, v.cy], [v.cx + 25, v.cy - 200]); await hand.up(); await sleep(300);
+    const v1 = await volume(page), down = await scrolled(page);
+    return (v1 !== v0 || down < 60) && `${v0} percent became ${v1}, scrolled ${down} px`;
+  }],
+  ['a wheel on its way down the page passes the knob and the volume by', ['desk'], async ({ page }) => {
+    const wrong = [];
+    for (const sel of ['#tuneKnob', '#volKnob']) {
+      const b = await boxOf(page, sel), was = [await freq(page), await volume(page)].join();
+      await page.mouse.move(b.cx, b.y - 300);
+      for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 100); await sleep(50); }
+      const past = await until(async () => await scrolled(page) > 900, 2000), is = [await freq(page), await volume(page)].join();
+      if (!past || is !== was) wrong.push(`${sel}: ${was} became ${is}, scrolled ${await scrolled(page)} px`);
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await sleep(700); // a wheel's turn is over once it has been still a while
+    }
+    return wrong.join('; ');
+  }],
+  ["and turns the volume once it's been pressed", ['desk'], async ({ page, hand }) => {
+    const b = await boxOf(page, '#volKnob'); await press(hand, b.cx, b.cy);
+    const v0 = await volume(page); await page.mouse.wheel(0, 100); await sleep(200);
+    return (await volume(page) >= v0 || await scrolled(page) > 0) && `${v0} percent became ${await volume(page)}, scrolled ${await scrolled(page)} px`;
+  }],
+  ['no figure off the scale shows on the way to a station', ['desk'], async ({ page }) => {
+    await page.evaluate(() => {
+      const num = document.querySelector('#num'), scale = { AM: [530, 1700], FM: [87.5, 108], MHz: [5.8, 10] }; window.__off = '';
+      new MutationObserver(() => { const [, f, unit] = /(-?[\d.]+)\s*(AM|FM|MHz)/.exec(num.textContent) || []; if (unit && (f < scale[unit][0] || f > scale[unit][1])) window.__off = `${f} ${unit}`; }).observe(num, { childList: true, subtree: true, characterData: true });
+    });
+    for (const key of ['tapers', 'numbers', 'rocket', 'nocturne', 'midnight', 'laugh']) { await page.evaluate((k) => document.querySelector(`#rows .row[data-key="${k}"]`).click(), key); await sleep(260); }
+    return await page.evaluate(() => window.__off);
+  }],
+  ['a preset pressed or saved from the keyboard keeps the focus', ['desk'], async ({ page }) => {
+    const on = () => page.evaluate(() => document.activeElement.dataset.slot || document.activeElement.tagName), got = [];
+    await page.focus('#presets button[data-slot="2"]'); await page.keyboard.press('Enter'); await sleep(1200); got.push(await on());
+    await page.keyboard.press('Shift+Digit3'); await sleep(200); got.push(await on());
+    return got.join() !== '2,2' && `the focus went to ${got.join(', then ')}`;
+  }],
+  ["the Radio Log's list of stations keeps its own keys", ['desk'], async ({ page }) => {
+    const f0 = await freq(page); await page.focus('#rlStation');
+    await page.keyboard.press('Space'); await sleep(150); await page.keyboard.press('Escape'); await page.keyboard.press('6'); await sleep(900);
+    const on = await page.evaluate(() => window.SKY.R.on), f1 = await freq(page);
+    return (!on || f1 !== f0) && (on ? `6 took the dial from ${f0} to ${f1}` : 'Space turned the radio off');
+  }],
+  ['Shift and an arrow seek from the dial, and End is the end of the scale', ['desk'], async ({ page }) => {
+    const next = await page.evaluate(() => { const { STATIONS, R } = window.SKY; return Math.min(...STATIONS.filter((S) => S.band === R.band && S.f > R.f[R.band]).map((S) => S.f)); });
+    await page.focus('#dial'); await page.keyboard.press('Shift+ArrowRight');
+    const sought = await until(async () => await freq(page) === next, 2500); await page.keyboard.press('End'); await sleep(200);
+    return (!sought || await freq(page) !== 1700 || await scrolled(page) > 0) && `sought ${sought ? 'well' : 'elsewhere than ' + next}, then End went to ${await freq(page)}, scrolled ${await scrolled(page)} px`;
+  }],
+
+  // The site's own pages leave the radio playing, and their way back leads to it.
+  ['a page opened while the radio plays takes a tab of its own, and leads back to it', ['desk'], async ({ ctx, page }) => {
+    await page.evaluate(() => { window.__same = true; });
+    const still = () => page.evaluate(() => window.__same && window.SKY.R.on);
+    const [apart] = await Promise.all([ctx.waitForEvent('page'), page.click('footer .pages a[href="about.html"]')]); await apart.waitForLoadState();
+    if (!/about\.html$/.test(apart.url()) || !await still()) return `About opened at ${apart.url()}, the radio ${await still() ? 'on' : 'gone'}`;
+    await apart.click('nav a[href="updates.html"]'); await apart.waitForURL(/updates/); await apart.click('nav li:first-child a');
+    if (!await until(async () => await still() && !await scrolled(page), 4000) || ctx.pages().length !== 2) return `Radio didn't go back to the one playing (${ctx.pages().length} tabs)`;
+    await apart.click('footer a[href="./#legal"]');
+    return !await until(async () => await still() && Math.abs((await boxOf(page, '#legal')).y) < 60, 4000) && `the privacy link left #legal ${Math.round((await boxOf(page, '#legal')).y)} px off`;
+  }],
+  ['with the radio off, a page opens in the same tab, and so does the way back', ['desk'], async ({ ctx, page }) => {
+    await page.evaluate(() => window.SKY.power(false)); await page.click('footer .pages a[href="credits.html"]'); await page.waitForURL(/credits/);
+    await page.click('.home'); await page.waitForFunction(() => window.SKY);
+    return ctx.pages().length > 1 && `${ctx.pages().length} tabs`;
+  }],
+  ...[['phone', 'apph'], ['tablet', 'warnh'], ['desk', 'legal']].map(([screen, id]) => [`a link to #${id} lands on it`, [screen], async ({ page, base }) => {
+    await page.goto('about:blank'); await page.goto(base + '#' + id); await page.waitForFunction(() => window.SKY);
+    const at = async () => (await boxOf(page, '#' + id)).y; let y0 = 1e9;
+    for (let i = 0, y; i < 12 && (y = await at()) !== y0; i++) { y0 = y; await sleep(500); } // until the page has settled round it
+    return (y0 < -5 || y0 > 60) && `${Math.round(y0)} px from the top`;
+  }]),
+  ['a page loaded again stays where it was', ['desk'], async ({ page }) => {
+    await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' })); await sleep(300); await page.reload(); await page.waitForFunction(() => window.SKY);
+    return !await until(async () => Math.abs(await scrolled(page) - 900) < 80, 3000) && `at ${await scrolled(page)} px`;
+  }],
+  ["an address the site doesn't have, however deep, gets a page that leads back", ['desk'], async ({ page, base, errors }) => {
+    await page.goto(base + 'old/show/page.html'); await page.evaluate(() => document.fonts.ready); errors.length = 0; // the page's own 404
+    const [type, back] = await page.evaluate(() => [document.fonts.check('900 40px Archivo'), document.querySelector('.home').href]);
+    return (!type || back.replace(/#.*/, '') !== base) && `its typeface ${type ? 'came' : "didn't come"}, and its way back is ${back}`;
+  }],
+
+  // The first screen: what has to be on it at each size of window, and nothing past its right edge.
+  ...[['phone', [[390, 844], [360, 740], [393, 692], [360, 640]], '#presets'], ['phone', [[844, 390], [932, 430], [667, 375]], '.c-pow, #card, .c-tune'],
+    ['desk', [[1440, 900], [1366, 657], [1920, 1080]], '#presets, .parts a']].map(([screen, sizes, what]) => [`${what} on the first screen at ${sizes.map((s) => s.join(' by ')).join(', ')}`, [screen], async ({ page }) => {
+    const wrong = [];
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height }); await sleep(400);
+      const [low, over] = await page.evaluate((s) => [Math.max(...[...document.querySelectorAll(s)].map((e) => e.getBoundingClientRect().bottom)), document.documentElement.scrollWidth - innerWidth], what);
+      if (low > height + 1.5 || over > 0) wrong.push(`at ${width} by ${height} they end at ${Math.round(low)} px${over > 0 ? `, and the page is ${over} px too wide` : ''}`);
+    }
+    return wrong.join('; ');
+  }]),
+  // The ticket is one height whatever it says, and no line on it is cut through: each is all there, or not there.
+  ['every station fits the ticket, no line cut through', ['phone', 'desk'], async ({ page }) => {
+    const tall = new Set(), wrong = [];
+    for (const key of await page.evaluate(() => window.SKY.STATIONS.filter((S) => window.SKY.holds(S, Date.now() / 1000)).map((S) => S.key))) {
+      await page.evaluate((k) => { const S = window.SKY.STATIONS.find((x) => x.key === k); window.SKY.sweepTo(S.band, S.f, 1); }, key);
+      if (!await until(() => page.evaluate((k) => window.SKY.TUNED && window.SKY.TUNED.key === k && document.querySelector('#card').dataset.state === 'tuned', key), 3000)) { wrong.push(`${key} didn't come in`); continue; }
+      const [height, cut] = await page.evaluate(() => {
+        const card = document.querySelector('#card'), c = card.getBoundingClientRect(), bad = [];
+        const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT), range = document.createRange();
+        for (let t; (t = w.nextNode());) {
+          if (!t.data.trim() || t.parentElement.closest('.sr') || !t.parentElement.getClientRects().length) continue;
+          range.selectNodeContents(t);
+          // What shows of a line is what's inside the ticket and every box that clips it on the way there.
+          const boxes = [c]; for (let e = t.parentElement; e !== card; e = e.parentElement) if (getComputedStyle(e).overflowY !== 'visible') boxes.push(e.getBoundingClientRect());
+          for (const r of range.getClientRects()) { const top = Math.max(r.top, ...boxes.map((b) => b.top)), low = Math.min(r.bottom, ...boxes.map((b) => b.bottom)); if (low - top > 3 && low - top < r.height - 4) bad.push(t.data.trim().slice(0, 40)); }
+        }
+        return [Math.round(c.height), bad];
+      });
+      tall.add(height); if (cut.length) wrong.push(`${key}: ${cut.join(', ')}`);
+    }
+    if (tall.size > 1) wrong.push(`the ticket was ${[...tall].join(', ')} px tall`);
+    return wrong.join('; ');
+  }],
+];
+
+(async () => {
+  const words = process.argv.slice(2).join(' ').toLowerCase();
+  // As GitHub Pages does, an address with nothing at it gets 404.html.
+  const server = http.createServer((req, res) => {
+    const p = decodeURIComponent(new URL(req.url, 'http://x').pathname), f = path.join(root, p === '/' ? 'index.html' : p), have = f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile();
+    res.writeHead(have ? 200 : 404, { 'content-type': have ? TYPES[path.extname(f)] || 'application/octet-stream' : 'text/html' }); fs.createReadStream(have ? f : path.join(root, '404.html')).pipe(res);
+  }).listen(0);
+  const base = `http://localhost:${server.address().port}/`;
+  const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+  const runs = CHECKS.flatMap(([name, screens, go]) => screens.map((screen) => ({ name: `${screen}: ${name}`, screen, go }))).filter((r) => r.name.toLowerCase().includes(words));
+  const one = async ({ screen, go }) => {
+    const [width, height] = SCREENS[screen], finger = screen !== 'desk', errors = [];
+    const ctx = await browser.newContext({ viewport: { width, height }, isMobile: finger, hasTouch: finger });
+    try {
+      await ctx.route(/archive\.org\/metadata/, (r) => r.fulfill({ status: 200, body: '{}' }));
+      await ctx.route(/archive\.org\/download/, (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body: SILENCE }));
+      const page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(String(e))); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      await page.goto(base); await page.waitForFunction(() => window.SKY); await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => { window.SKY.power(true); const S = window.SKY.STATIONS.find((x) => x.key === 'rocket'); window.SKY.sweepTo(S.band, S.f, 1); });
+      await until(() => page.evaluate(() => window.SKY.TUNED && window.SKY.TUNED.key === 'rocket' && document.querySelector('#card').dataset.state === 'tuned'), 5000);
+      return await go({ ctx, page, base, errors, wide: width, hand: await handOn(ctx, page, finger) }) || errors.join(' | ');
+    } catch (e) { return String(e).split('\n')[0]; } finally { await ctx.close(); }
+  };
+  // Three at a time, each in a browser context of its own; printed in order.
+  let next = 0;
+  await Promise.all([0, 1, 2].map(async () => { while (next < runs.length) { const r = runs[next++]; r.wrong = await one(r); } }));
+  await browser.close(); server.close();
+  for (const r of runs) console.log(`${r.wrong ? 'FAIL' : 'PASS'}  ${r.name}${r.wrong ? `\n      ${r.wrong}` : ''}`);
+  const failed = runs.filter((r) => r.wrong).length;
+  console.log(failed ? `${failed} of ${runs.length} checks of the controls failed` : `all ${runs.length} checks of the controls passed`);
+  process.exitCode = failed || !runs.length ? 1 : 0;
+})();
