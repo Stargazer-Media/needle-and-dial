@@ -2,23 +2,23 @@
   "week": "2027-01-11",
   "snapshot": {
     "from": "2027-01-11",
-    "sha256": "cc8d98a43b42758ac6553406b79bef21042c5c46e75f15f88e1a121315029e0c"
+    "sha256": "8f9115236aa1ee6099269b838ddea8f0fae1c7a2e73d51e03ad562408f684833"
   },
   "stations": {
     "6925": "71a84dbd38fb 774",
-    "WHOX": "95f7e4117a26 1548",
-    "WGHO": "839abf3ce2dc 1572",
+    "WHOX": "ee2ff96e43c0 1635",
+    "WGHO": "763957c35f38 1671",
     "WEMP": "4063f3bce45c 4929",
     "KOTW": "c1e55d9963b3 1859",
-    "KRCT": "f061254aa79e 1680",
-    "KRIE": "4185f9b6a6e1 1516",
-    "WJBX": "693d91be556d 3793",
-    "KAPO": "a02848b0bb28 677",
-    "WHAH": "58ded5ee5276 1388",
-    "WGPN": "ed3bbe1c362d 3780",
-    "WPGE": "fab8f1a17a18 1856",
-    "WNOT": "56fd49956b2f 2831",
-    "KFRF": "daa377878865 3095",
-    "KTPA": "7271e3ce3c2b 1869"
+    "KRCT": "c7a5293b0fec 1812",
+    "KRIE": "60fc91ac6851 1609",
+    "WJBX": "ccc06596e700 3948",
+    "KAPO": "8458abc93bba 725",
+    "WHAH": "ce789211851e 1468",
+    "WGPN": "25677d36d96b 3932",
+    "WPGE": "aef90ec236ee 2013",
+    "WNOT": "9de5cf586b5e 2995",
+    "KFRF": "aee75d2d0601 3250",
+    "KTPA": "d88b6b9fe7d0 1922"
   }
 }
