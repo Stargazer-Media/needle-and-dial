@@ -59,12 +59,19 @@ function proofAt(b, f) {
   const half = N ? Math.abs(N.f - S.f) / 2 : Math.max(1e-6, Math.abs(RANGE[b][up ? 1 : 0] - S.f)), w = b === 'AM' ? 14 : b === 'SW' ? 25 : .32, off = Math.abs(f - S.f);
   return { S, N, q: 1 - Math.min(1, Math.max(0, off - w * .3) / Math.max(half - w * .3, w * .5)), t: N ? Math.min(.5, off / half / 2) : 0 };
 }
+// How much of its square a picture fills, from its foot up, so that a wide, low one (the hat on the diner) is drawn as
+// large as its place allows. A browser that lets no script read a canvas makes it all of it.
+function heightOf(im) {
+  const n = 80, c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, n, n);
+  const top = x.getImageData(0, 0, n, n).data.findIndex((v, i) => i % 4 === 3 && v > 60); return top < 0 ? 1 : 1 - Math.floor(top / 4 / n) / n;
+}
 // A station's plates and its call letters, asked for as the dial comes near it, and kept.
 function platesOf(key) {
   const have = PRESS.plates.get(key); if (have) return have.tex ? have : null;
   const o = { tex: null, img: new Image(), call: new Image() }; PRESS.plates.set(key, o);
   const load = (im, src) => new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = 'posters/' + src; });
-  Promise.all([load(o.img, key + '-plates.webp'), load(o.call, key + '-call.svg')]).then(() => { if (PRESS.gl) { o.tex = PRESS.gl.createTexture(); takeTexture(0, o.tex, o.img); pressGo(); } else PRESS.plates.delete(key); }, () => { dlog(`${key}'s poster didn't load`); setTimeout(() => PRESS.plates.delete(key), 30000); });
+  Promise.all([load(o.img, key + '-plates.webp'), load(o.call, key + '-call.svg')]).then(() => { if (PRESS.gl) { o.tex = PRESS.gl.createTexture(); o.tall = heightOf(o.img); takeTexture(0, o.tex, o.img); pressGo(); } else PRESS.plates.delete(key); }, () => { dlog(`${key}'s poster didn't load`); setTimeout(() => PRESS.plates.delete(key), 30000); });
   return null;
 }
 function takeTexture(unit, tex, from, wrap = PRESS.gl.CLAMP_TO_EDGE) {
@@ -89,7 +96,8 @@ function pressSize() {
   const at = s.getBoundingClientRect(), of = (sel) => { const r = $(sel).getBoundingClientRect(); return [r.left - at.left, r.top - at.top, r.width, r.height]; }, d = Math.min(2, devicePixelRatio || 1, Math.sqrt(6e6 / (w * h)));
   const W = Math.round(w * d), H = Math.round(h * d); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   const mark = of('.mark'), line = of('header.top'), num = of('#num'); if (w < 600) num[2] = Math.min(num[2], 128); // what's written on the poster, which the static keeps off
-  Object.assign(PRESS, { w, h, d, art: of('#art'), room: of('#room'), foot: of('#dial')[1] - 34, words: [$('header.top .sub').offsetHeight ? [mark[0], mark[1], line[2], line[1] + line[3] - mark[1]] : mark, num] }); pressGo();
+  const art = of('#art'), clear = Math.max(art[3] * .05, num[1] < art[1] + 8 ? num[1] + num[3] - art[1] : 0); // over the picture: the frequency, on a phone, or a little of the ground
+  Object.assign(PRESS, { w, h, d, art, clear, room: of('#room'), foot: of('#dial')[1] - 34, words: [$('header.top .sub').offsetHeight ? [mark[0], mark[1], line[2], line[1] + line[3] - mark[1]] : mark, num] }); pressGo();
 }
 // The page's own ink follows the poster's: its ground, its lettering, its two colours, and the browser's own bars where they take one.
 function pressInk(S, on = R.on) {
@@ -123,11 +131,11 @@ function pressStep(t) {
 }
 function pressDraw(S, k, off, f) {
   const X = PRESS, { gl, d, type } = X, T = platesOf(S.key), roll = (a, b) => { const x = 1 - Math.min(1, Math.max(0, (X.power - a) / (b - a))); return 1 - x * x; }; // each ink's turn as the power comes up
-  const [ax, ay, aw, ah] = X.art, s = Math.min(aw, ah), x = ax + (aw - s) / 2, y = ay + ah - s, [rx, ry, rw, rh] = X.room, ratio = T ? T.call.naturalWidth / T.call.naturalHeight : 4, whole = (v) => Math.round(v * d) / d, lw = whole(Math.min(rw, rh * ratio, 4096 / d)), lh = whole(lw / ratio); // the letters on whole pixels, so their edges are clean
-  const slip = s * (.2 * Math.pow(off, 1.35) + (R.on ? .035 * (1 - roll(.75, 1)) : 0)), id = [S.key, lw, d].join(' '), one = (n, v) => gl.uniform1f(X.at[n], v), two = (n, ...v) => gl.uniform2f(X.at[n], ...v), three = (n, v) => gl.uniform3f(X.at[n], ...v), four = (n, v) => gl.uniform4f(X.at[n], ...v);
+  const [ax, ay, aw, ah] = X.art, side = Math.min(aw, ah), s = Math.min(aw, (ah - X.clear) / (T ? T.tall : 1)), x = ax + (aw - s) / 2, y = ay + ah - s, [rx, ry, rw, rh] = X.room, ratio = T ? T.call.naturalWidth / T.call.naturalHeight : 4, whole = (v) => Math.round(v * d) / d, lw = whole(Math.min(rw, rh * ratio, 4096 / d)), lh = whole(lw / ratio); // the letters on whole pixels, so their edges are clean
+  const slip = side * (.2 * Math.pow(off, 1.35) + (R.on ? .035 * (1 - roll(.75, 1)) : 0)), id = [S.key, lw, d].join(' '), one = (n, v) => gl.uniform1f(X.at[n], v), two = (n, ...v) => gl.uniform2f(X.at[n], ...v), three = (n, v) => gl.uniform3f(X.at[n], ...v), four = (n, v) => gl.uniform4f(X.at[n], ...v);
   if (T && type.id !== id) { type.id = id; type.c.width = Math.round(lw * d); type.c.height = Math.max(1, Math.round(lh * d)); type.c.getContext('2d').drawImage(T.call, 0, 0, type.c.width, type.c.height); takeTexture(1, type.tex, type.c); } // the call letters, at the size they're shown
   gl.activeTexture(gl.TEXTURE0); if (T) gl.bindTexture(gl.TEXTURE_2D, T.tex);
-  gl.viewport(0, 0, gl.canvas.width, gl.canvas.height); two('size', gl.canvas.width, gl.canvas.height); two('mid', x + s * .5, y + s * .45); const cell = Math.max(3.7, Math.min(5.6, s / 86)); two('slideA', whole(cell * .12 - slip * .8), whole(slip * .3 - cell * .08)); two('slideB', slip - cell * .14, cell * .1 - slip * .4); // never quite in register, as no press is
+  gl.viewport(0, 0, gl.canvas.width, gl.canvas.height); two('size', gl.canvas.width, gl.canvas.height); two('mid', ax + aw / 2, ay + ah - side * .55); const cell = Math.max(3.7, Math.min(5.6, side / 86)); two('slideA', whole(cell * .12 - slip * .8), whole(slip * .3 - cell * .08)); two('slideB', slip - cell * .14, cell * .1 - slip * .4); // never quite in register, as no press is
   one('dpr', d); one('cell', cell * (1 + off * 1.7)); one('noise', Math.pow(off, .8) * .92); one('seed', X.seed); one('foot', X.foot); one('reach', X.w * .8); one('night', k.dark ? 1 : 0);
   one('wave', S.band === 'AM' ? 38000 / f : S.band === 'SW' ? 34 : 24); // its transmitter's waves, closer together up the AM dial as they are in the air
   four('art', [T ? x : -9999, y, s, 0]); four('call', [T ? whole(rx) : -9999, whole(ry + rh - lh), lw, lh]); four('hush1', X.words[0]); four('hush2', X.words[1]); three('roll', [roll(0, .5), roll(.28, .75), roll(.5, .95)]);

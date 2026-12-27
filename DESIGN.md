@@ -4,18 +4,17 @@ description: A poster for every radio station, printed live in its own four inks
 colors:
   stock: "#f2e5ca"
   stock-night: "#e8dabb"
-  proof: "#b8c4af"
   key: "#2a191c"
   stop: "#b3301f"
   trouble: "#8c2317"
-  room-night: "#241919"
-  key-night: "#bac2aa"
+  ground-night: "#2a191c"
+  key-night: "#aabaa4"
   stop-night: "#e0654a"
   trouble-night: "#f2a48e"
   power-ink-night: "#1d110d"
   whox-ground: "#7da394"
-  whox-first: "#a93424"
-  whox-second: "#4a5f63"
+  whox-first: "#8a281c"
+  whox-second: "#46606a"
   whox-key: "#2a191c"
 typography:
   headline:
@@ -65,6 +64,12 @@ typography:
     fontVariation: "'wdth' 112"
     lineHeight: 1.2
     letterSpacing: "-0.02em"
+  foot:
+    fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
+    fontSize: "18px"
+    fontWeight: 800
+    fontVariation: "'wdth' 118"
+    lineHeight: 1
   part:
     fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
     fontSize: "21px"
@@ -125,7 +130,7 @@ components:
     backgroundColor: "{colors.stop}"
     textColor: "{colors.stock}"
     rounded: "{rounded.round}"
-    size: "96px"
+    size: "104px"
   power-button-on:
     backgroundColor: "{colors.key}"
     textColor: "{colors.stock}"
@@ -151,6 +156,16 @@ components:
     height: "60px"
     padding: "9px 9px 0"
     typography: "{typography.stamp}"
+  wall-poster:
+    backgroundColor: "{colors.whox-ground}"
+    textColor: "{colors.whox-first}"
+    rounded: "{rounded.none}"
+    width: "230px"
+  wall-poster-foot:
+    backgroundColor: "{colors.whox-key}"
+    textColor: "{colors.whox-ground}"
+    padding: "9px 10px 8px"
+    typography: "{typography.foot}"
   tuning-knob:
     rounded: "{rounded.round}"
     size: "124px"
@@ -166,16 +181,16 @@ components:
 
 **Creative North Star: "Every Station Is a Poster"**
 
-A radio station has no picture until somebody prints one. Here each has its own: its call letters in a face of its own, over a building that is the station (a diner under a fedora for the detectives, a rocket on its pad, a boot with a door in it), in four inks no other station has. The poster fills the first screen, printed live as the page runs, and **tuning is the press coming into register**: between stations the plates slide apart and the ink breaks up into dots of static, and on a station they land on each other. The whole page takes the inks of the station the dial is on.
+A radio station has no picture until somebody prints one. Here each has its own: its call letters in a face of its own, over a building that is the station (a diner under a fedora for the detectives, a rocket on its pad, a boot with a door in it), in four inks of its own. The poster fills the first screen, printed live as the page runs, and **tuning is the press coming into register**: between stations the plates slide apart and the ink breaks up into dots of static, and on a station they land on each other. The whole page takes the inks of the station the dial is on.
 
-It should feel like a wall of old travel posters, matchbooks and seed packets: few inks, flat grounds, dots you can see, type as big as the paper allows, on stock that has yellowed a little. What it isn't is a picture of a radio. The controls do what a radio's do, and are drawn as printed matter: a ruler for the dial, a ticket for what's on, postage stamps for the presets, a star target for the tuning knob.
+It should feel like a wall of old travel posters, matchbooks and seed packets: few inks, flat grounds, a drawing in the dark ink with color laid under it in dots you can see, type as big as the paper allows, on stock that has yellowed a little and has a grain. What it isn't is a picture of a radio. The controls do what a radio's do, and are drawn as printed matter: a ruler for the dial, a ticket for what's on, postage stamps for the presets, a star target for the tuning knob.
 
 Matt picked this look on 26 December 2026 out of three working ones, with two friends who test the site. One of them asked for older colors, so the inks are those of old printing: brick, petrol, olive, ochre and oxblood, never a pure or a bright one.
 
 **Key Characteristics:**
 - One poster a station, in four inks: a ground, two colors and a dark key ink, on aged stock.
 - The page wears the station's inks, and changes them as you tune.
-- Halftone dots, a visible register, flat blocks of ink; no gradients, no glows, no shadows but a stamp's own.
+- A line drawing, halftone dots, a visible register, flat blocks of ink on grained stock; no gradients, no glows, no shadows but a stamp's own.
 - One typeface for the page, Archivo, wide and black for the heads; a face of its own for each station's call letters.
 - The radio first: the poster, the dial and every control on the first screen, on a phone too.
 
@@ -185,24 +200,26 @@ Matt picked this look on 26 December 2026 out of three working ones, with two fr
 They are in `src/stations.json` ("inks"), in this order, and nowhere else: `tools/ndlib.py` (poster_css) turns them into the page's style, and `tools/posters.py` prints the pictures with them.
 
 - **Ground** (`--g`): the paper's flood of color, a middle tone. WHOX's is a petrol green (#7da394), KRCT's an orange brick (#d07c50), WHAH's an ochre (#d6a751).
-- **First color** (`--ia`): the warm one that does the talking, mostly a brick or an oxblood.
-- **Second color** (`--ib`): the cool one it's set against, a petrol, a slate or a green.
-- **Key** (`--k`): the darkest, never black: a near-black pushed toward plum, navy or bottle green. All the text on the page is in it.
+- **First color** (`--ia`): the warm one, mostly a brick or an oxblood; WGHO's is a plum, and WNOT's an apricot.
+- **Second color** (`--ib`): the cool one it's set against, a petrol, a slate, a green or a navy.
+- **Key** (`--k`): the darkest, never black: a near-black pushed toward plum, navy or bottle green. All the text on the page is in it, and every drawing.
 
-A new station's inks sit apart from its neighbors' on the dial, keep to old printing (dull them, then dull them again), and pass `tools/test_page_data.py`: its key reads at 4.5:1 or better on its ground and on the stock, by day and by night.
+One of the two colors **leads** (`--l`; "lead", 1 or 2, the first if it isn't said): the call letters are in it. The two that lead side by side on the dial are of different hues, so the wall isn't a row of red names.
+
+A new station's inks keep to old printing (dull them, then dull them again) and pass `tools/test_page_data.py`: its key reads at 4.5:1 or better on its ground and on the stock, by day and by night; its call letters stand 3:1 or more from its ground; and its ground is 10 or more in CIE Lab from every other station's, so no two could be taken for each other.
 
 ### The page's own
 - **Stock** (stock, `--paper`): aged paper. The ticket, the dial, the switches, and the page below the poster.
-- **Proof** (proof): the page before the power is on, a pale stock of the station's ground, with the poster on it in the key ink alone. This one is WHOX's, the station a new listener's dial is on, so the page is right before its script has run.
+- **Grain** (`--grain`, `posters/grain.webp`): the stock's fibers and flecks, a tile 256px square laid over every flat color, the stock and the inks alike, on all five pages. It shifts a color by a few hundredths and no more, so what's written on it reads as it does on the flat.
 - **Stop** (stop, `--stop`): the needle and the power button while the set is off. Nothing else is this red.
 - **Trouble** (trouble): the line on the ticket that says why there's no sound.
 - **Soft** (`--soft`): the key ink at 74% on the paper, for a second line of text.
 
 ### The night print
-A device in its dark setting gets another print, not a dimmed one. The station's **key ink is the ground**, and its own ground, lifted 42% toward the night's paper ("print", "lift"), letters it, so WHOX is petrol on plum-black and KRIE sand on bottle green. The pictures' paper shows through a shade darker (stock-night). Every picture has a night version printed beforehand (`-night.webp`), the live poster has one too, and the ticket, dial and switches are the ground with a little of the lettering in it.
+A device in its dark setting gets another print, not a dimmed one. The station's **key ink is the ground**, and its own ground, lifted 42% toward the night's paper ("print", "lift"), letters it, so WHOX is petrol on plum-black and KRIE sand on bottle green. The pictures' paper shows through a shade darker (stock-night). Every picture has a night version printed beforehand (`-night.webp`), and the live poster has one too. The ticket, the dial and the switches are the ground with a little of the lettering in it, inside a cut edge (`--rim`, the lettering at 42% on the ground), so they're still paper lying on paper.
 
 ### Named Rules
-**The Four Inks Rule.** A station's poster, stamp, row, lock-screen picture and page use its own four inks and the stock. A fifth color is a mistake.
+**The Four Inks Rule.** A station's poster, stamp, lock-screen picture and page use its own four inks and the stock. A fifth color is a mistake.
 
 **The Old Ink Rule.** No bright, pure or neon color, and no plain grey, black or white. If it couldn't have come off a press in 1935, it doesn't go on.
 
@@ -212,7 +229,7 @@ A device in its dark setting gets another print, not a dimmed one. The station's
 
 **The page's face:** Archivo, a variable grotesque (weights 400 to 900, widths 75% to 125%), served from beside the page (`fonts/`, SIL Open Font License) with an Arial fallback sized to it, so the swap barely moves a line.
 
-**The stations' faces:** each station's call letters are drawn once, as an outline (`posters/KEY-call.svg`), from a typeface that fits it: WHOX in Alfa Slab One, WGHO in Creepster, KRIE in Rye, WGPN in Limelight. "face" in `src/stations.json` names them all, and Credits thanks them. They're pictures, not fonts: nothing else is ever set in them, and the page loads none.
+**The stations' faces:** each station's call letters are drawn once, as an outline (`posters/KEY-call.svg`), from a typeface that fits it: WHOX in Alfa Slab One, WGHO in Creepster, KRIE in Rye, WGPN in Limelight. "face" in `src/stations.json` names them all, and Credits thanks them. They're pictures, not fonts: nothing else is ever set in them, and the page loads none. A face with hairlines is cut from its smallest size (WNOT's Bodoni Moda, at 6 points), so no stroke gets lost on a phone.
 
 **Character:** wood type and a jobbing printer's grotesque. The heads are as wide and black as Archivo goes, set tight; the presets are the same letters at their narrowest; the reading text is plain.
 
@@ -225,6 +242,7 @@ Thirteen sizes and no others: 12, 13, 14, 15, 16, 17 and 18px for reading and co
 - **Call** (900, 112%, 36px): on the ticket's stub.
 - **Title** (800, 24px, 1.08, balanced, two lines at most; 21px on phones): the program on the ticket.
 - **Subhead** (800, 108 to 112%, 21 or 24px): bands, and the parts of How it works.
+- **Foot** (800, 118%, 18px; 14px on phones): the frequency along the foot of a poster on the wall.
 - **Body** (400, 17px, 1.5, 68 characters at most), **listing** (16px, 1.3) and **ticket** (15px, 1.3; 14px on phones).
 - **Control** (700, 15px): the switches; 17px on Power; 14px under the knobs.
 - **Stamp** (900, 76%, 18px, with the frequency at 13px and the name at 12px, 75% wide): the presets, so a station's whole name fits a key 100px wide.
@@ -242,10 +260,11 @@ Everything hangs on one column, 1240px at most, with a gutter of max(2.4vw, 14px
 
 **The first screen** is the radio, top to bottom: the poster (the site's name and one line about it at the top left, the call letters filling the left half, the frequency and name under them, the picture on the right), the dial across the whole window, then the deck: Power over Volume, the ticket, the switches over the six presets, and the tuning knob. Together they fill the window's height, and the poster is what gives (to 340px, and to 132px on a phone).
 
-**Below it:** the keyboard's hint; **On the dial**, a wall of every station's poster, five across, by band (AM's in fives, FM's three and shortwave's one sharing a row); the **Radio Log** on the station's ground, in columns 310px wide; **How it works** on plain stock in two columns; and the colophon on the key ink.
+**Below it:** the keyboard's hint; **On the dial**, a wall of every station's poster, whole, five across, by band (AM's in fives, FM's three and shortwave's one sharing a row); the **Radio Log** on the station's ground, in columns 310px wide; **How it works** on plain stock in two columns; and the colophon on the key ink.
 
 - Under **1240px** everything beside the ticket draws in, to leave its words room. Under **1080px** the ticket takes a row of its own over the controls, and the wall is three across.
-- On a **phone** (under 600px) the poster is the call letters over the frequency, with the picture beside them, then the dial (62px), the ticket (146px), Power, the switches and the knob in two rows, and the presets in two rows of three. All of it, to the last preset, is on the first screen of a phone 578px tall or more, and every target is 44px tall or more. The call letters ride the needle on a flag, because the dial has no room to print them. The wall becomes a list: a poster 118px wide with its words beside it.
+- On a **tablet held upright** the call letters run across the top of the poster, and the picture stands under them at the right, beside the frequency and the name.
+- On a **phone** (under 600px) come the poster, the dial (62px), the ticket (146px), Power, the switches and the knob in two rows, and the presets in two rows of three. The poster has the call letters across it with the building under them, or beside it on a phone shorter than 740px. All of it, to the last preset, is on the first screen of a phone 578px tall or more, and every target is 44px tall or more. The wall becomes a list: a whole poster 112px wide with its words beside it.
 - On a phone on its side (500px tall or less) the poster is low and the rest follows it.
 
 **The Radio First Rule.** The poster, the dial and the controls come first and fill the window. Only one line about the site shares the poster with the station.
@@ -254,9 +273,9 @@ Everything hangs on one column, 1240px at most, with a gutter of max(2.4vw, 14px
 
 ## Elevation & Depth
 
-Flat. Ink lies on paper, and the only depth is what printing has: one ink over another, dots, and a plate a hair out of register. Two things are objects lying on the sheet rather than printed on it: the stamps, which have a small soft shadow of their own (`drop-shadow(0 1px 1.5px rgba(45,22,8,.34))`), and the ticket, which has a notch punched at each end of its perforation and no shadow at all.
+Flat. Ink lies on paper, and the only depth is what printing has: one ink over another, dots, the paper's grain, and a plate a hair out of register. Two things are objects lying on the sheet rather than printed on it: the stamps, which have a small soft shadow of their own (`drop-shadow(0 1px 1.5px rgba(45,22,8,.34))`), and the ticket, which has a notch punched at each end of its perforation and no shadow at all.
 
-**The Flat Ink Rule.** No gradients, glows, bevels, glass or blurs, and no offset hard-edged shadows either: that's another decade's poster.
+**The Flat Ink Rule.** No gradients, glows, bevels, glass or blurs, and no offset hard-edged shadows either: that's another decade's poster. A shade is made of dots. The one fade is the big call letters' own, dots of the key ink that thicken toward their foot, inside an edge that stays clean.
 
 ## Shapes
 
@@ -265,21 +284,23 @@ Square corners everywhere: paper is cut, not molded. Circles are for what turns 
 ## Components
 
 ### The Poster (signature)
-Printed live in WebGL on a sheet behind the whole first screen (`src/page/12-press.js`), from the station's plates (`posters/KEY-plates.webp`: how much of the first color, the second and the key goes where) and its call letters.
-- **Three screens of dots**, each at a printer's own angle (75°, 15° and 45°), on paper cut out of the ground, and the transmitter's waves on the ground behind it, closer together the higher the station is on the AM dial, as they are in the air.
-- **Off**, it's a first proof: the key plate alone, on a pale stock. **Power** rolls on the ground, then the second color, then the first, over a second and a half.
+Printed live in WebGL on a sheet behind the whole first screen (`src/page/12-press.js`), from the station's plates (`posters/KEY-plates.webp`: how much of the first color, the second and the key goes where, and the key plate's drawing) and its call letters.
+- **A drawing and three screens of dots:** the building's outline and its details in lines of the key ink, over the two colors and the key's own shade, each screen at a printer's angle (75°, 15° and 45°), on paper cut out of the ground. The color plates lie a hair out of register even at rest, as they would.
+- **The building stands on the dial**, as large as its place allows: a wide, low one (the diner under its hat) is let grow until it fills the width. Behind it the transmitter's waves cross the whole sheet, closer together the higher the station is on the AM dial, as they are in the air.
+- **The call letters** are solid, in the color that leads, with clean edges and the key ink's dots at their foot. By night they're the station's own ground, lifted.
+- **Off**, the poster is its key plate alone: the drawing and the call letters in the key ink, on the station's full ground. **Power** sends out the waves, then rolls on the second color, then the first, over a second and a half.
 - **Off a station**, the plates slide apart, the dots grow and break up into static that moves eight times a second, and the ground goes half way to the next station's. It lands as you tune in.
 - It draws only while something moves, never out of sight, and at most at twice the page's pixels. With `prefers-reduced-motion` it changes at once and the static stands still. A browser without WebGL shows the poster printed beforehand.
 - Dragging it tunes, at half the dial's rate.
 
 ### The Dial (signature)
-A strip of stock across the whole window, ruled like a ruler: the band that's on is drawn whole, with its figures, its ticks, a ring for each station and their call letters; the other two are a line each with a dot a station. One **needle**, a red line under a ring, crosses all three, because one pointer serves all three bands. Drag anywhere on it, or use the arrow keys (Shift seeks). It is also the site's icon.
+A strip of stock across the whole window, ruled like a ruler: the band that's on is drawn whole, with its figures, its ticks, a ring for each station and their call letters; the other two are a line each with a dot a station. One **needle**, a red line under a ring, crosses all three, because one pointer serves all three bands. Its ring stands clear above the strip, and its line goes behind what's written there, so it never strikes out a figure or the name of the station it's on. Drag anywhere on it, or use the arrow keys (Shift seeks). It is also the site's icon.
 
 ### The Tuning Knob and the Register Mark
 A star target, 124px, that turns three times across a band. In its eye is a printer's register mark in the poster's three inks, and it does what a tuning eye did: the three marks come together as the signal does.
 
 ### Power and Volume
-**Power** is a disk of ink, 96px, that says Power: red while the set is off and the key ink once it's on. **Volume** is a row of ten dots that grow, printed full up to the level set.
+**Power** is a disk of ink in a ring of stock, 104px across, that says Power: red while the set is off and the key ink once it's on. **Volume** is a row of ten dots that grow, printed full up to the level set.
 
 ### The Ticket
 What's on. The stub has the station (call letters, name, format); past the perforation are a line saying what kind of thing is on (Now playing, Station identification, A word from our sponsor), the title, a line about it, a credit where the license asks for one, the progress and the links. The **progress** is a row of small dots that print full as the program plays. On a phone the stub goes, since the poster just above says it.
@@ -288,19 +309,19 @@ What's on. The stub has the station (call letters, name, format); past the perfo
 AM / FM / SW, seek, and Hi-Fi / Vintage: blocks on a strip of stock, 48px tall (44px on phones). The one that's on is a block of key ink with the lettering cut out of it. Hover tints a block; a press moves it 1px.
 
 ### The Presets
-A sheet of six stamps, perforated, each in its own station's inks with its picture (`posters/KEY-stamp.webp`), its call letters, its frequency, and its name on a strip along the bottom. The one that's playing has a ring of key ink around it. Holding one presses it down for as long as a hold takes, and it's stuck on as it saves. An empty place is a dotted outline: a gap in the sheet.
+A sheet of six stamps, perforated, each in its own station's inks with its picture (`posters/KEY-stamp.webp`), its call letters, its frequency, and its name on a strip along the bottom. The one the dial is on has a ring of key ink around it. Holding one presses it down for as long as a hold takes, and it's stuck on as it saves. An empty place is a dotted outline: a gap in the sheet.
 
 ### On the Dial
-Each station's small poster (`posters/KEY.webp`) over its call letters in their own face, its frequency, its name and format, what's on now and what's next. The whole thing is one button, and it switches the radio on. On a pointer that hovers, the poster lifts 5px; the station that's on has a heavy rule around its poster.
+Every station's poster, whole: its call letters across the top in their own face and the color that leads, its building standing on a band of the key ink (`posters/KEY.webp`), and its frequency on the band. By night the band is the station's lifted ground. Under it are its name and format, what's on now and what's next. The whole thing is one button, and it switches the radio on. On a pointer that hovers, the poster lifts 5px; the station that's on has a heavy rule around its poster.
 
 ### The Radio Log
 Hours in columns under heads in black Archivo, on the station's ground. A listing is a time, call letters (underlined; pressing them tunes) and a title that links to its Archive item. What's on now is on a strip of stock. The days are blocks, like the switches.
 
 ### The Pages Beside the Radio
-About, Updates, Credits and What doesn't air (`tools/site_pages.py`): each opens on a poster in four inks of its own ("print", "pages"), a transmitter hut and its mast, with the title standing on the same ground, then each part's heading beside what it heads. About's stations and Credits' parts carry their stations' posters.
+About, Updates, Credits and What doesn't air (`tools/site_pages.py`): each opens on a poster in four inks of its own ("print", "pages"), a transmitter hut and its mast standing on the text below, with the title on the same ground and the mast's waves crossing all of it. The mast on What doesn't air is silent ("silent"): no waves. Then comes each part's heading beside what it heads, on stock. Credits' parts carry their stations' posters, and About's stations their stamps' pictures.
 
 ### Pictures Off the Site
-Drawn by `tools/icons.js`. The **icon** is the needle on its strip, on WHOX's petrol. A **shared link** shows the name over the dial and five posters. A station's **lock-screen picture** is its poster, square, with its call letters, its frequency and name, and the needle on its spot on its band's dial.
+Drawn by `tools/icons.js`. The **icon** is the needle on its strip, on WHOX's petrol. A **shared link** shows the name over the dial and five posters, whole. A station's **lock-screen picture** is its poster, square, with its call letters, its frequency and name, and the needle on its spot on its band's dial.
 
 ## Do's and Don'ts
 

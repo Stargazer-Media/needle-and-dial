@@ -233,7 +233,7 @@ footer{background:var(--grain) var(--key);color:var(--paper);padding:34px max(va
   .card{grid-column:1/-1;grid-row:1;height:168px}.c-pow{grid-row:2/4}.signs{grid-column:2;grid-row:2}.presets{grid-column:2;grid-row:3}.c-tune{grid-column:3;grid-row:2/4}.engrave{grid-column:2/-1}
   .rows{grid-template-columns:repeat(3,minmax(0,1fr))}.band[data-band]{--n:3}
 }
-@media(min-width:600px) and (max-width:1079px) and (min-height:900px){header.top{width:min(64%,520px)}.room{right:0;top:128px;bottom:auto;height:clamp(140px,23vw,200px)}.num i{display:block;margin:2px 0 0}.art{width:62%;top:auto;height:calc(100% - 136px - clamp(140px,23vw,200px))}}
+@media(min-width:600px) and (max-width:1079px) and (min-height:900px){header.top{width:min(84%,520px)}.room{right:0;top:128px;bottom:auto;height:clamp(140px,23vw,200px)}.num i{display:block;margin:2px 0 0}.art{width:62%;top:auto;height:calc(100% - 136px - clamp(140px,23vw,200px))}}
 @media(min-width:600px) and (max-width:759px){.deck{grid-template-columns:96px minmax(0,1fr) 104px;column-gap:12px}.strip{width:96px}.disc{width:104px;height:104px}}
 /* A phone on its side, or any low window: a low poster, with the rule and the ticket under it */
 @media(min-width:600px) and (max-height:500px){header.top .sub,header.top .clock{display:none}.poster{height:max(150px,100svh - 240px)}.mark{top:14px;font-size:24px}.room{top:50px;bottom:56px}.num{bottom:12px;font-size:21px}.num b{font-size:27px}}
@@ -266,7 +266,7 @@ footer{background:var(--grain) var(--key);color:var(--paper);padding:34px max(va
 @media(max-width:349px){.power{font-size:12px}}
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
 /* Colours the reader has set for every page: the marks that are drawn in ink alone take theirs */
-@media(forced-colors:active){.links a::after,a.plic::after{forced-color-adjust:none;background:LinkText}.rp b{aspect-ratio:auto;color:inherit;background:none;-webkit-mask:none;mask:none}.strip svg{fill:CanvasText}.needle,.bar i{forced-color-adjust:none;background:Highlight}.bar,.card{border:1px solid}.presets button:not([aria-pressed="true"]){outline:1px solid}[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media(forced-colors:active){.links a::after,a.plic::after{forced-color-adjust:none;background:LinkText}.rp b{aspect-ratio:auto;color:inherit;background:none;-webkit-mask:none;mask:none}.strip svg,#dialSvg .dot{fill:CanvasText}#dialSvg rect,#dialSvg .stn{fill:Canvas}#dialSvg path,#dialSvg .stn{stroke:CanvasText}.needle,.bar i{forced-color-adjust:none;background:Highlight}.needle::before{border-color:Highlight;background:Canvas}.bar,.card{border:1px solid}.presets button:not([aria-pressed="true"]){outline:1px solid}[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root,.rp,.power{transition:none}.presets button.saved{animation:none}}
 </style>
 </head>

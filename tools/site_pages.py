@@ -21,7 +21,7 @@ import html
 import json
 import re
 
-from ndlib import ROOT, SITE, TABLE, head_catalog, jukebox_christmas, lifted, now, on_dial, poster_css, week_date, week_index
+from ndlib import ROOT, SITE, TABLE, head_catalog, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, week_date, week_index
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -143,7 +143,7 @@ def page(name, title, desc, body, listed):
     key = name.split('.')[0]
     posters = poster_css() + '\n' if ' data-key="' in body else ''  # the stations', where it shows them
     lede, _, text = body.partition('</p>')
-    nav = '<ul>' + ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(t.replace("'", '’'))}</a></li>' for f, t in PAGES) + '</ul>'
+    nav = '<ul>' + ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(typeset(t))}</a></li>' for f, t in PAGES) + '</ul>'
     robots = '' if listed else '<meta name="robots" content="noindex">\n'
     ground, _, _, ink = PRINT['pages'][key]
     out = f"""<!DOCTYPE html>
@@ -151,8 +151,8 @@ def page(name, title, desc, body, listed):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} · Needle &amp; Dial</title>
-<meta name="description" content="{esc(desc)}">
+<title>{esc(typeset(title))} · Needle &amp; Dial</title>
+<meta name="description" content="{esc(typeset(desc))}">
 <meta name="theme-color" content="{ground}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{ink}" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/favicon.ico" sizes="32x32">
@@ -165,10 +165,10 @@ def page(name, title, desc, body, listed):
 <body>
 <header class="top"><a class="home" href="./">Needle &amp; Dial</a><nav aria-label="Pages">{nav}</nav></header>
 <main>
-<div class="head"><h1>{esc(title.replace("'", '’'))}</h1>
-{lede}</p></div>
+<div class="head"><h1>{esc(typeset(title))}</h1>
+{typeset(lede)}</p></div>
 <div class="text">
-{sections(text)}
+{sections(typeset(text))}
 </div>
 </main>
 <footer>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="https://archive.org/donate">Donate to the Internet Archive</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</footer>
@@ -224,7 +224,7 @@ def updates(today):
     entries = json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']
     fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %B %Y')  # noqa: E731
     item = lambda e: (f'<article data-date="{e["date"]}"><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
-                      f'<h3>{esc(e["title"])}</h3><p>{esc(e["text"])}</p></article>')
+                      f'<h3>{esc(typeset(e["title"]))}</h3><p>{esc(typeset(e["text"]))}</p></article>')
     soon = sorted((e for e in entries if e['date'] > today), key=lambda e: e['date'])
     past = sorted((e for e in entries if e['date'] <= today), key=lambda e: e['date'], reverse=True)
     out = '<p class="lede">What\'s new on the dial, newest first.</p>'
@@ -451,7 +451,7 @@ JEWISH = ('a Jewish holiday', 'Jewish holidays')
 
 def li(n, many, one):
     """A count, and what it counts: `one` for one, `many` for more."""
-    return f'<li class="n"><span class="count">{n:,}</span> <span>{esc(many if n != 1 else one)}</span></li>' if n else ''
+    return f'<li class="n"><span class="count">{n:,}</span> <span>{esc(typeset(many if n != 1 else one))}</span></li>' if n else ''
 
 
 def also(*lines):
@@ -548,7 +548,7 @@ def left_off():
     if hand:
         names = {x['i']: x['n'] for key in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh') for x in (catalog(key) or {}).get('s', []) if x.get('n')}
         out.append('<h2>Taken off by hand</h2><p>Files taken off the air one by one, and why:</p><ul class="plain">'
-                   + ''.join(f'<li><a href="{ARCHIVE}{esc(f.split("/")[0])}">{esc(names.get(f.split("/")[0], f.split("/")[0]))}</a>: {esc(r)}</li>' for f, r in hand.items()) + '</ul>')
+                   + ''.join(f'<li><a href="{ARCHIVE}{esc(f.split("/")[0])}">{esc(names.get(f.split("/")[0], f.split("/")[0]))}</a>: {esc(typeset(r))}</li>' for f, r in hand.items()) + '</ul>')
     out.append('<h2>Recordings the Archive only streams</h2><p>A recording the Archive lets people stream but not download stays off the air until a person has reviewed it.</p>'
                '<h2>Something missing from this page?</h2><p>If you think a recording that plays should be on this page, press Report by email on the radio\'s card while it plays.</p>')
     return '\n'.join(x for x in out if x)

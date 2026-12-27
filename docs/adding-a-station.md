@@ -43,15 +43,17 @@ that branch, and commits what it made to it.
 Every station is a poster ([DESIGN.md](../DESIGN.md)): the page prints it live, takes its colors, and makes its preset's
 stamp, its row and its lock-screen picture from it. `tools/posters.py` needs numpy, Pillow and fontTools.
 
-- [ ] Its four `inks`: a ground, two colors to set against it and a dark key ink, all of them old printing's (dull), and
-  apart from its neighbors' on the dial. The page's text is the key ink, so it has to read at 4.5:1 on the ground and
-  on the paper, by day and by night: `tools/test_page_data.py` measures it.
+- [ ] Its four `inks`: a ground, two colors to set against it and a dark key ink, all of them old printing's (dull).
+  The page's text is the key ink, so it has to read at 4.5:1 on the ground and on the paper, by day and by night, and
+  the ground has to be 10 or more in CIE Lab from every other station's. `lead` is the color its call letters are in:
+  1, the first, unless it says 2, and 3:1 or more on the ground. `tools/test_page_data.py` measures them all.
 - [ ] Its call letters, in a typeface of their own under an open license, named in `face` for Credits to thank:
   `python3 tools/posters.py --letters <key> face.ttf`.
 - [ ] Its picture: a building that is the station (the detectives' diner under a fedora, the space station's rocket on
-  its pad), on a clear ground, 1,000 px or more: `python3 tools/posters.py --cut <key> picture.png` parts it into its
-  inks and prints the small ones. Until there is one, `--cut <key> posters/plain-plates.webp` gives it a transmitter
-  hut and its mast.
+  its pad), on a clear ground, 1,000 px or more, and its drawing: the same view in black lines on white, twice the
+  size. `python3 tools/posters.py --cut <key> picture.png drawing.png` parts them into the station's inks and prints
+  the small ones. Until there is one, `cp posters/plain-plates.webp posters/<key>-plates.webp` and
+  `python3 tools/posters.py <key>` give it a transmitter hut and its mast.
 - [ ] `node tools/icons.js` draws its picture for the lock screen.
 
 ## 5. Its sound

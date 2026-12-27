@@ -31,6 +31,9 @@ const root = path.dirname(htmlPath);
 const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// axe-core can't tell what colour is behind text where there's a picture there, and says nothing: so before it looks, the
+// paper's grain goes, with the ticket's edges and the pages' masts and waves, and the text is measured on the flat inks.
+const flat = () => { document.documentElement.style.setProperty('--grain', 'none'); const s = document.styleSheets[0]; s.insertRule('.card::before,.card::after,.head::before,.head::after{content:none!important}', s.cssRules.length); };
 // Words in a name, not counting a lone comma or dot; and a name reduced to its letters and figures, the way axe-core
 // compares a name with the text shown.
 const words = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
@@ -301,7 +304,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       const ap = await actx.newPage(), aerr = [];
       ap.on('pageerror', (e) => aerr.push(String(e)));
       await ap.goto(base); await ap.waitForFunction(() => window.SKY); await ap.evaluate(() => document.fonts.ready); await sleep(600);
-      await ap.evaluate(AXE); // run as the test's own code: a script added to the page would be refused by its content policy
+      await ap.evaluate(flat); await ap.evaluate(AXE); // run as the test's own code: a script added to the page would be refused by its content policy
       for (const state of ['off', 'playing']) {
         if (state === 'playing') { await ap.click('#power'); await sleep(500); await ap.click('#presets button[data-slot="1"]'); await sleep(2500); }
         const v = await ap.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] }))
@@ -323,7 +326,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
         sp.on('pageerror', (e) => serr.push(String(e)));
         await sp.goto(base + name); await sp.evaluate(() => document.fonts.ready); await sleep(300);
         await sp.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
-        await sp.evaluate(AXE);
+        await sp.evaluate(flat); await sp.evaluate(AXE);
         const v = await sp.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] }))
           .violations.map((x) => `${x.id} (${x.impact}, ${x.nodes.length}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`));
         const wide = await sp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

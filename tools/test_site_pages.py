@@ -27,7 +27,7 @@ from html.parser import HTMLParser
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from ndlib import ROOT, SITE, TABLE, date_week, now, on_dial, week_index  # noqa: E402
+from ndlib import ROOT, SITE, TABLE, date_week, now, on_dial, typeset, week_index  # noqa: E402
 from site_pages import ARCHIVE, PAGES, about as about_page, credits as credits_page, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
@@ -169,7 +169,7 @@ for url in ('https://github.com/mattforney/needle-and-dial', 'https://mozilla.or
 up = texts.get('updates.html', '')
 for e in json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']:
     check(re.fullmatch(r'\d{4}-\d\d-\d\d', e['date']) and e['title'] and e['text'], f'updates.json: an entry without a date, title or text ({e.get("title")})')
-    check(up.count(f'<h3>{e["title"].replace("&", "&amp;").replace(chr(39), "&#x27;")}</h3>') == 1, f'updates.html: "{e["title"]}" not there once')
+    check(up.count(f'<h3>{typeset(e["title"]).replace("&", "&amp;")}</h3>') == 1, f'updates.html: "{e["title"]}" not there once')
 soon = re.findall(r'data-date="([^"]+)"', up.split('id="soon"')[1].split('id="past"')[0]) if 'id="soon"' in up else []
 past = re.findall(r'data-date="([^"]+)"', up.split('id="past"')[1]) if 'id="past"' in up else []
 check(soon == sorted(soon) and past == sorted(past, reverse=True), f'updates.html: out of order ({soon} | {past})')

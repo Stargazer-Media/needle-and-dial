@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-27T02:55:42Z",
+ "generatedAt": "2026-12-27T03:48:19Z",
  "title": "Design System: Needle & Dial",
  "extensions": {
   "colorMeta": {
@@ -32,21 +32,6 @@
      "#b6aa8e",
      "#dcd0b6",
      "#f9eed5"
-    ]
-   },
-   "proof": {
-    "role": "neutral",
-    "displayName": "Proof",
-    "canonical": "oklch(80.5% 0.032 132)",
-    "tonalRamp": [
-     "#070d03",
-     "#1f2718",
-     "#3c4635",
-     "#5d6755",
-     "#7f8a77",
-     "#a4af9c",
-     "#cbd5c3",
-     "#e8f2e1"
     ]
    },
    "key": {
@@ -94,34 +79,34 @@
      "#fee9e5"
     ]
    },
-   "room-night": {
+   "ground-night": {
     "role": "neutral",
     "displayName": "Night Ground",
-    "canonical": "oklch(22.7% 0.018 19)",
+    "canonical": "oklch(23.7% 0.028 8)",
     "tonalRamp": [
-     "#110909",
-     "#2c2121",
-     "#4b3f3f",
-     "#6d5f5f",
-     "#908282",
-     "#b5a7a7",
-     "#dbcdcd",
-     "#f8ebeb"
+     "#140709",
+     "#2f1f22",
+     "#503d40",
+     "#725d60",
+     "#968083",
+     "#baa4a8",
+     "#e0cbce",
+     "#fde9ec"
     ]
    },
    "key-night": {
     "role": "neutral",
     "displayName": "Night Lettering",
-    "canonical": "oklch(80.1% 0.034 122)",
+    "canonical": "oklch(77.0% 0.035 137)",
     "tonalRamp": [
-     "#090d02",
-     "#212715",
-     "#3f4531",
-     "#606751",
-     "#828a74",
-     "#a7ae98",
-     "#cdd4c0",
-     "#ebf2de"
+     "#050e03",
+     "#1c2818",
+     "#3a4735",
+     "#5a6854",
+     "#7c8b77",
+     "#a1b09c",
+     "#c8d6c3",
+     "#e6f3e1"
     ]
    },
    "stop-night": {
@@ -187,31 +172,31 @@
    "whox-first": {
     "role": "secondary",
     "displayName": "WHOX's First Color",
-    "canonical": "oklch(49.7% 0.156 31)",
+    "canonical": "oklch(42.8% 0.135 30)",
     "tonalRamp": [
-     "#1e0000",
-     "#490501",
-     "#7d1104",
-     "#aa3525",
-     "#d25c4a",
-     "#f98571",
-     "#fdc0b5",
-     "#ffe9e5"
+     "#1e0100",
+     "#490602",
+     "#7a190f",
+     "#a23e31",
+     "#c96454",
+     "#ef8b7a",
+     "#febfb4",
+     "#fee9e5"
     ]
    },
    "whox-second": {
     "role": "tertiary",
     "displayName": "WHOX's Second Color",
-    "canonical": "oklch(47.0% 0.026 211)",
+    "canonical": "oklch(47.2% 0.035 224)",
     "tonalRamp": [
-     "#010e10",
-     "#15272b",
-     "#32464a",
-     "#52686c",
-     "#758b8f",
-     "#9aafb3",
-     "#c1d5d9",
-     "#e0f3f6"
+     "#000e14",
+     "#112730",
+     "#2e4750",
+     "#4e6872",
+     "#708b96",
+     "#96b0ba",
+     "#bdd6e0",
+     "#dcf3fc"
     ]
    },
    "whox-key": {
@@ -258,6 +243,10 @@
    "subhead": {
     "displayName": "Subhead",
     "purpose": "Bands, and the parts of How it works."
+   },
+   "foot": {
+    "displayName": "Foot",
+    "purpose": "The frequency along the foot of a poster on the wall."
    },
    "part": {
     "displayName": "Part",
@@ -367,9 +356,9 @@
    "name": "Power",
    "kind": "button",
    "refersTo": "power-button",
-   "description": "A disk of ink with its name on it: red while the set is off, the key ink once it is on.",
+   "description": "A disk of ink in a ring of stock, with its name on it: red while the set is off, the key ink once it is on.",
    "html": "<button class=\"ds-power\" aria-pressed=\"false\">Power</button> <button class=\"ds-power\" aria-pressed=\"true\">Power</button>",
-   "css": ".ds-power{width:96px;height:96px;border:0;border-radius:50%;background:var(--stop,#b3301f);color:var(--paper,#f2e5ca);font:800 17px Archivo,Arial,sans-serif;cursor:pointer}.ds-power[aria-pressed=true]{background:var(--key,#2a191c)}.ds-power:active{scale:.96}.ds-power:focus-visible{outline:3px solid var(--key,#2a191c);outline-offset:3px}"
+   "css": ".ds-power{width:104px;height:104px;border:6px solid var(--paper,#f2e5ca);border-radius:50%;background:var(--stop,#b3301f);color:var(--paper,#f2e5ca);font:800 17px Archivo,Arial,sans-serif;cursor:pointer}.ds-power[aria-pressed=true]{background:var(--key,#2a191c)}.ds-power:active{scale:.96}.ds-power:focus-visible{outline:3px solid var(--key,#2a191c);outline-offset:3px}"
   },
   {
    "name": "Switch",
@@ -383,7 +372,7 @@
    "name": "Stamp",
    "kind": "button",
    "refersTo": "stamp",
-   "description": "A preset: a perforated stamp in its station's inks, with its call letters, frequency and name. The one that is playing has a ring of key ink.",
+   "description": "A preset: a perforated stamp in its station's inks, with its call letters, frequency and name. The one the dial is on has a ring of key ink.",
    "html": "<button class=\"ds-stamp\" aria-pressed=\"true\"><b>WHOX</b><span>640</span><i>Whodunit</i></button>",
    "css": ".ds-stamp{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;width:112px;height:60px;padding:9px 9px 0;border:0;background:none;color:#2a191c;text-align:left;filter:drop-shadow(0 1px 1.5px rgba(45,22,8,.34));cursor:pointer}.ds-stamp::before{content:\"\";position:absolute;inset:0;z-index:-1;padding:5px;background:linear-gradient(#7da394 0 0) content-box,#f2e5ca;--h:radial-gradient(circle,#0000 2.1px,#000 2.5px) -3.5px -3.5px/7px 7px round,linear-gradient(#000 0 0) content-box;-webkit-mask:var(--h);mask:var(--h)}.ds-stamp b{display:block;font:900 18px/17px Archivo,Arial,sans-serif;font-stretch:76%;letter-spacing:-.02em}.ds-stamp span{font:700 13px/14px Archivo,Arial,sans-serif}.ds-stamp i{position:absolute;left:5px;right:5px;bottom:5px;padding:0 4px;background:#2a191c;color:#7da394;font:700 12px/16px Archivo,Arial,sans-serif;font-stretch:75%}.ds-stamp[aria-pressed=true]{outline:3px solid #2a191c;outline-offset:2px}"
   },
@@ -400,14 +389,15 @@
    "kind": "custom",
    "description": "A strip of stock ruled like a ruler, a ring for each station, and the needle across it.",
    "html": "<div class=\"ds-dial\"><i></i></div>",
-   "css": ".ds-dial{position:relative;height:60px;background:repeating-linear-gradient(90deg,#2a191c 0 2px,#0000 2px 12px) 0 100%/100% 10px no-repeat,linear-gradient(#2a191c 0 0) 0 100%/100% 2px no-repeat,#f2e5ca}.ds-dial i{position:absolute;left:38%;top:-6px;bottom:-6px;width:3px;background:#b3301f}.ds-dial i::before{content:\"\";position:absolute;left:-8px;top:-3px;width:13px;height:13px;border:3px solid #b3301f;border-radius:50%;background:#f2e5ca}"
+   "css": ".ds-dial{position:relative;height:60px;background:repeating-linear-gradient(90deg,#2a191c 0 2px,#0000 2px 12px) 0 100%/100% 10px no-repeat,linear-gradient(#2a191c 0 0) 0 100%/100% 2px no-repeat,#f2e5ca}.ds-dial i{position:absolute;left:38%;top:-6px;bottom:-6px;width:3px;background:#b3301f}.ds-dial i::before{content:\"\";position:absolute;left:-11px;bottom:100%;margin-bottom:-4px;width:17px;height:17px;border:4px solid #b3301f;border-radius:50%;background:#f2e5ca}"
   },
   {
    "name": "Station Poster",
    "kind": "nav",
-   "description": "One station on the wall: its poster over its call letters, its name and what's on. The whole of it is the button that tunes it in.",
-   "html": "<button class=\"ds-row\"><i></i><b>WHOX</b><span>640 AM</span><strong>Whodunit</strong><small>Crime, detectives and private eyes</small></button>",
-   "css": ".ds-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:end;width:226px;padding:0;border:0;background:none;color:#2a191c;font:15px/1.3 Archivo,Arial,sans-serif;text-align:left;cursor:pointer}.ds-row i{grid-column:1/-1;aspect-ratio:1;background:#7da394;transition:translate .25s cubic-bezier(.2,.8,.2,1)}.ds-row:hover i{translate:0 -5px}.ds-row b{font:900 34px/1 Archivo,Arial,sans-serif}.ds-row span{font-weight:700}.ds-row strong,.ds-row small{grid-column:1/-1;font-size:inherit}"
+   "refersTo": "wall-poster",
+   "description": "One station on the wall: its whole poster, with its call letters, its building and its frequency along the foot, over its name and what's on. The whole of it is the button that tunes it in.",
+   "html": "<button class=\"ds-row\"><i><b>WHOX</b><u></u></i><span>640 AM</span><strong>Whodunit</strong><small>Crime, detectives and private eyes</small></button>",
+   "css": ".ds-row{display:grid;width:226px;padding:0;border:0;background:none;color:#2a191c;font:15px/1.3 Archivo,Arial,sans-serif;text-align:left;cursor:pointer}.ds-row i{position:relative;aspect-ratio:10/13;background:#7da394;font-style:normal}.ds-row b{position:absolute;inset:18px 0 auto;color:#8a281c;font:900 58px/1 Archivo,Arial,sans-serif;letter-spacing:-.04em;text-align:center}.ds-row u{position:absolute;left:22%;right:22%;bottom:0;height:44%;border:3px solid #2a191c;border-bottom:0;background:radial-gradient(circle,#8a281c 1.6px,#0000 2px) 0 0/6px 6px,#f2e5ca}.ds-row span{padding:9px 10px 8px;background:#2a191c;color:#7da394;font:800 18px/1 Archivo,Arial,sans-serif;font-stretch:118%;text-align:center}.ds-row strong{margin-top:13px;font-size:18px}.ds-row small{font-size:inherit}"
   },
   {
    "name": "Day",
@@ -427,18 +417,18 @@
  ],
  "narrative": {
   "northStar": "Every Station Is a Poster",
-  "overview": "A radio station has no picture until somebody prints one. Here each has its own: its call letters in a face of its own, over a building that is the station (a diner under a fedora for the detectives, a rocket on its pad, a boot with a door in it), in four inks no other station has. The poster fills the first screen, printed live as the page runs, and tuning is the press coming into register: between stations the plates slide apart and the ink breaks up into dots of static, and on a station they land on each other. The whole page takes the inks of the station the dial is on.\n\nIt should feel like a wall of old travel posters, matchbooks and seed packets: few inks, flat grounds, dots you can see, type as big as the paper allows, on stock that has yellowed a little. What it isn't is a picture of a radio. The controls do what a radio's do, and are drawn as printed matter: a ruler for the dial, a ticket for what's on, postage stamps for the presets, a star target for the tuning knob.\n\nMatt picked this look on 26 December 2026 out of three working ones, with two friends who test the site. One of them asked for older colors, so the inks are those of old printing: brick, petrol, olive, ochre and oxblood, never a pure or a bright one.",
+  "overview": "A radio station has no picture until somebody prints one. Here each has its own: its call letters in a face of its own, over a building that is the station (a diner under a fedora for the detectives, a rocket on its pad, a boot with a door in it), in four inks of its own. The poster fills the first screen, printed live as the page runs, and tuning is the press coming into register: between stations the plates slide apart and the ink breaks up into dots of static, and on a station they land on each other. The whole page takes the inks of the station the dial is on.\n\nIt should feel like a wall of old travel posters, matchbooks and seed packets: few inks, flat grounds, a drawing in the dark ink with color laid under it in dots you can see, type as big as the paper allows, on stock that has yellowed a little and has a grain. What it isn't is a picture of a radio. The controls do what a radio's do, and are drawn as printed matter: a ruler for the dial, a ticket for what's on, postage stamps for the presets, a star target for the tuning knob.\n\nMatt picked this look on 26 December 2026 out of three working ones, with two friends who test the site. One of them asked for older colors, so the inks are those of old printing: brick, petrol, olive, ochre and oxblood, never a pure or a bright one.",
   "keyCharacteristics": [
    "One poster a station, in four inks: a ground, two colors and a dark key ink, on aged stock.",
    "The page wears the station's inks, and changes them as you tune.",
-   "Halftone dots, a visible register, flat blocks of ink; no gradients, no glows, no shadows but a stamp's own.",
+   "A line drawing, halftone dots, a visible register, flat blocks of ink on grained stock; no gradients, no glows, no shadows but a stamp's own.",
    "One typeface for the page, Archivo, wide and black for the heads; a face of its own for each station's call letters.",
    "The radio first: the poster, the dial and every control on the first screen, on a phone too."
   ],
   "rules": [
    {
     "name": "The Four Inks Rule",
-    "body": "A station's poster, stamp, row, lock-screen picture and page use its own four inks and the stock. A fifth color is a mistake.",
+    "body": "A station's poster, stamp, lock-screen picture and page use its own four inks and the stock. A fifth color is a mistake.",
     "section": "colors"
    },
    {
@@ -478,7 +468,7 @@
    },
    {
     "name": "The Flat Ink Rule",
-    "body": "No gradients, glows, bevels, glass or blurs, and no offset hard-edged shadows either: that's another decade's poster.",
+    "body": "No gradients, glows, bevels, glass or blurs, and no offset hard-edged shadows either: that's another decade's poster. A shade is made of dots. The one fade is the big call letters' own, dots of the key ink that thicken toward their foot, inside an edge that stays clean.",
     "section": "elevation"
    }
   ],

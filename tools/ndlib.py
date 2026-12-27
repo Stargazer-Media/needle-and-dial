@@ -766,10 +766,17 @@ def page_source():
     return out[:-1] if out.endswith('\n') else out
 
 
+def typeset(html):
+    """A page's own words with a printer's apostrophes and quotes, for the keyboard's: in the text between its tags, never
+    in a tag, a comment, a script or a style. A recording's title keeps its own, since it comes escaped (&#x27;)."""
+    curl = lambda x: re.sub(r'"([^"\n]+)"', r'“\1”', re.sub(r"(?<=\w)'|^'(?=s\b)", '’', x))  # noqa: E731
+    return ''.join(x if x.startswith('<') else curl(x) for x in re.split(r'(<!--.*?-->|<(?:script|style)\b.*?</(?:script|style)>|<[^>]*>)', html, flags=re.S))
+
+
 def page_template():
     """src/index.template.html with the page's own script written in where it says __PAGE__ (page_source): the page
     tools/build.py fills, and the page's code as the tools that read it read it."""
-    tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
+    tpl = typeset((ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8'))
     assert tpl.count('__PAGE__') == 1, 'the template should hold __PAGE__ once'
     return tpl.replace('__PAGE__', page_source())
 
