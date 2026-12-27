@@ -11,7 +11,7 @@ dist/audio/jingles/  the approved jingles (audio/jingles, from tools/jingles): l
 dist/audio/news/  the newscasts and the stations' weather that the page's weeks air (named in catalog/news.json and
                  catalog/weather.json, from the news-audio and weather-audio branches): see news_audio
 dist/fonts/       the page's fonts (fonts/), self-hosted
-dist/about.html, updates.html, credits.html, left-off.html  the site's pages beside the radio (tools/site_pages.py)
+dist/about.html, updates.html, credits.html, left-off.html, 404.html  the site's pages beside the radio (tools/site_pages.py)
 dist/app.webmanifest, sw.js  what makes the site an app a phone or computer can install (tools/app.py)
 
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
