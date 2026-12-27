@@ -326,7 +326,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
         sp.on('pageerror', (e) => serr.push(String(e)));
         await sp.goto(base + name); await sp.evaluate(() => document.fonts.ready); await sleep(300);
         await sp.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
-        // Measured before flat takes the mast's waves off: they're wider than any screen, and a phone drags sideways over what sticks out
+        // Measured before flat takes the waves off: they're wider than any screen, and a phone drags sideways over what sticks out
         const wide = await sp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         await sp.evaluate(flat); await sp.evaluate(AXE);
         const v = await sp.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] }))
