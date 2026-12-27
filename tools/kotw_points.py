@@ -48,7 +48,7 @@ HEARD = os.path.join(ROOT, 'research', 'kotw', 'heard.json')
 
 # Shows posted without their station's breaks: all of the recording is the show. A ball game keeps its own, whole.
 WHOLE = {'bps', 'drjazz', 'jamboree', 'mostly', 'rhythm', 'swing', 'frank', 'dusty', 'countdown', 'appalachian', 'edge', 'cmt', 'solidgold', 'harvey', 'science', 'history', 'bugs', 'pets', 'chamber', 'farm',
-         'newsmakers', 'father', 'yourtown', 'votts', 'garden', 'julia', 'riders', 'quizbowl', 'sears', 'mutual', 'mystery', 'genmills', 'unshackled', 'gospel', 'moll', 'haysmill', 'newhope', 'kornsports',
+         'newsmakers', 'father', 'yourtown', 'takefive', 'votts', 'garden', 'julia', 'riders', 'quizbowl', 'sears', 'mutual', 'mystery', 'genmills', 'unshackled', 'gospel', 'moll', 'haysmill', 'newhope', 'kornsports',
          'basketball', 'football', 'baseball', 'softball', 'volleyball', 'legion', 'sox',
          'clay'}  # its host thanks each sponsor for "that good word", so the spots belong to it
 # Of those, one whose station left its breaks in some: a stretch that reads like one, this many seconds or longer, is for
