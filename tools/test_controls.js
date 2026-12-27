@@ -76,9 +76,11 @@ const CHECKS = [
     }]]),
   ['a tap beside a station gets it', ['phone'], async ({ page, hand }) => {
     const dial = await boxOf(page, '#dial'), stops = await spots(page, '#dialSvg .act .stn'), wrong = [];
-    for (const [i, off] of [[0, -10], [2, 12], [3, -12]]) {
-      await press(hand, stops[i].x + off, dial.y + dial.h * .45);
-      if (!await until(async () => Math.abs(await needleAt(page) - stops[i].x) < 1.5 && await tuned(page), 2500)) wrong.push(`${off} px from the station at ${Math.round(stops[i].x)}: the needle went to ${Math.round(await needleAt(page))}`);
+    // On a side where the next station is too far off for the tap to mean that one: the first such place on the dial, the middle one and the last.
+    const clear = stops.flatMap(({ x }, i) => [-12, 12].filter((off) => !stops[i + Math.sign(off)] || Math.abs(stops[i + Math.sign(off)].x - x) > 30).map((off) => [x, off]));
+    for (const [x, off] of [0, .5, 1].map((k) => clear[Math.round(k * (clear.length - 1))])) {
+      await press(hand, x + off, dial.y + dial.h * .45);
+      if (!await until(async () => Math.abs(await needleAt(page) - x) < 1.5 && await tuned(page), 2500)) wrong.push(`${off} px from the station at ${Math.round(x)}: the needle went to ${Math.round(await needleAt(page))}`);
     }
     return wrong.join('; ');
   }],
