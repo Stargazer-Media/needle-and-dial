@@ -255,9 +255,15 @@ def season_programs(h, key):
 
 def season_lines(h, key, lib):
     """The lines of a station's library that a season's programs play, {(item, line)}: they leave its crates of the weeks
-    around it, so none plays again within days."""
-    names = set(season_programs(h, key))
-    return {(s['i'], e) for s in lib['s'] for e in s['e'] if s['i'] + '/' + e.split('|')[0] in names} if names else set()
+    around it, so none plays again within days. Story Hour's go with every other reading of the same story."""
+    mine = season_programs(h, key)
+    told = {_told(e) for x in mine.values() for _, e in x} if key == 'storytime' else set()
+    return {(s['i'], e) for s in lib['s'] for e in s['e'] if s['i'] + '/' + e.split('|')[0] in mine or (told and _told(e) in told)} if mine else set()
+
+
+def _told(e):
+    """A story's title as its line gives it (file|seconds|title|writer), the same whoever reads it: no article, no case."""
+    return re.sub(r'^(?:the|an?) ', '', re.sub(r'\W+', ' ', e.split('|')[2].lower()).strip())
 
 
 def near_season(k):

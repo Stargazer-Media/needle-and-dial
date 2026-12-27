@@ -387,9 +387,11 @@ for (const S of STATIONS) { const c = SCH.at(S, now); const up = SCH.upcoming(S,
 // the two weeks' schedules have in it. The boundaries: into the short last Central week, into the first Eastern one
 // (7 Dec 2026), and into and out of the weeks the clocks change in, March's (167 hours) and November's (169).
 const BOUNDS = [1, 2, 15, 16, 49, 50];
+// Its time: a talk show's its slot's start; a program's its own, or the minute it's heard from, the load gap ahead of it over.
+const listed = (g) => { if (g.at0 != null && !g.joined) return g.at0; const m = Math.ceil(g.s / 60) * 60; return g.k === 'prog' && g.s + (g.lead || 0) >= m ? m : g.s; };
 for (const k of BOUNDS) for (const S of STATIONS) {
   const b = weekStart(k), from = b - 3 * 3600, to = b + 3 * 3600, list = SCH.between(S, from, to);
-  const want = [k - 1, k].flatMap((w) => SCH.forWeek(S, w).filter((g) => (S.type === 'music' ? g.k === 'music' : (g.k === 'prog' && (!g.pi || g.joined)) || ((g.k === 'signon' || g.k === 'signoff') && !g.n))).map((g) => weekStart(w) + (g.at0 != null && !g.joined ? g.at0 : g.s))).filter((t) => t >= from && t < to); // a talk show from its slot's start
+  const want = [k - 1, k].flatMap((w) => SCH.forWeek(S, w).filter((g) => (S.type === 'music' ? g.k === 'music' : (g.k === 'prog' && (!g.pi || g.joined)) || ((g.k === 'signon' || g.k === 'signoff') && !g.n))).map((g) => weekStart(w) + listed(g))).filter((t) => t >= from && t < to);
   if (!list.length && !BUILDING[S.key]) bad(S.key + ' between: nothing listed'); // a station still being built may have nothing in a stretch
   if (list.some((u, i) => u.at < from || u.at >= to || !(u.end > u.at) || (i && u.at < list[i - 1].end - 1e-6))) bad(`${S.key} between, at week ${k}: out of order, out of range, or overlapping`);
   if (list.map((u) => u.at).join() !== want.join()) bad(`${S.key} between, at week ${k}: lists ${list.length} starts, where its two weeks have ${want.length}`);

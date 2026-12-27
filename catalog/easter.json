@@ -75,9 +75,19 @@
     "OTRR_Jack_Benny_Singles_1947-1948/JB 1948-03-21 The Benny printing press - Ronald Colman wins the Oscar.mp3"
    ],
    [
+    "03-21",
+    "19:31",
+    "OTRR_Mel_Blanc_Singles/The_Mel_Blanc_Show_47-04-08_ep32_Easter_Egg_Hunt.mp3"
+   ],
+   [
+    "03-22",
+    "18:30",
+    "OTRR_Harris_Faye_Singles/PhilHarris51-03-25173FrankieAndEasterDinner.mp3"
+   ],
+   [
     "03-23",
     "18:30",
-    "Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3"
+    "OTRR_Life_with_Luigi_Singles/Life with Luigi 1952-04-08 (168) Easter Birthday Party.mp3"
    ],
    [
     "03-24",
@@ -90,9 +100,14 @@
     "OTRR_Father_Knows_Best_Singles/Father Knows Best (075) 1951-03-22 Stranded Strangers.mp3"
    ],
    [
+    "03-26",
+    "18:30",
+    "Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3"
+   ],
+   [
     "03-27",
     "18:30",
-    "OTRR_Harris_Faye_Singles/PhilHarris53-04-05244ColoringEasterEggsPhilsWay.mp3"
+    "OTRR_Harris_Faye_Singles/PhilHarris52-04-13211AlicesEasterDress.mp3"
    ],
    [
     "03-28",
@@ -162,12 +177,12 @@
    [
     "03-28",
     "19:31",
-    "OTRR_Our_Miss_Brooks_Singles/Our Miss Brooks 1949-04-17 (037) Easter Outfit.mp3"
+    "4e6c29e1-f468-4323-b906-e2ccefcc43d3/5110cb8c18b8836edbe6c576905f79aacb43f10c05c257e5c26a18101d54b8aa.mp3"
    ],
    [
     "03-28",
-    "20:00",
-    "OTRR_Our_Miss_Brooks_Singles/Our Miss Brooks 1950-04-09 (087) Easter Egg Dye.mp3"
+    "20:01",
+    "OTRR_Our_Miss_Brooks_Singles/Our Miss Brooks 1949-04-17 (037) Easter Outfit.mp3"
    ],
    [
     "03-28",
@@ -177,7 +192,7 @@
    [
     "03-28",
     "21:00",
-    "OTRR_Harris_Faye_Singles/PhilHarris49-04-17099DinnerForTeacher.mp3"
+    "OTRR_Our_Miss_Brooks_Singles/Our Miss Brooks 1950-04-09 (087) Easter Egg Dye.mp3"
    ],
    [
     "03-28",
@@ -186,6 +201,11 @@
    ]
   ],
   "whodunit": [
+   [
+    "03-26",
+    "20:30",
+    "OTRR_This_Is_Your_FBI_Singles/This Is Your FBI 50-04-07 (262) The Mercy Manhunt.mp3"
+   ],
    [
     "03-28",
     "18:30",
@@ -457,11 +477,34 @@
     ]
    },
    {
+    "i": "OTRR_Mel_Blanc_Singles",
+    "n": "The Mel Blanc Show",
+    "e": [
+     "The_Mel_Blanc_Show_47-04-08_ep32_Easter_Egg_Hunt.mp3|1486|The Easter Egg Hunt|1947-04-08"
+    ]
+   },
+   {
+    "i": "OTRR_Harris_Faye_Singles",
+    "n": "The Phil Harris–Alice Faye Show",
+    "e": [
+     "PhilHarris51-03-25173FrankieAndEasterDinner.mp3|1771|Frankie and Easter Dinner|1951-03-25",
+     "PhilHarris52-04-13211AlicesEasterDress.mp3|1797|Alice’s Easter Dress|1952-04-13",
+     "PhilHarris50-04-09139TheEasterBunny.mp3|1798|The Easter Bunny|1950-04-09"
+    ]
+   },
+   {
+    "i": "OTRR_Life_with_Luigi_Singles",
+    "n": "Life with Luigi",
+    "e": [
+     "Life with Luigi 1952-04-08 (168) Easter Birthday Party.mp3|1791|The Easter Birthday Party|1952-04-08"
+    ]
+   },
+   {
     "i": "Otrr_The_Great_Gildersleeve_Singles",
     "n": "The Great Gildersleeve",
     "e": [
-     "The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3|1333|The Family Prepares for Easter|1957-04-16",
      "The Great Gildersleeve 53-04-01 (492) Easter Sunrise Service.mp3|1726|Easter Sunrise Service|1953-04-01",
+     "The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3|1333|The Family Prepares for Easter|1957-04-16",
      "The Great Gildersleeve 43-04-25 (079) Rabbits.mp3|1789|Rabbits|1943-04-25"
     ]
    },
@@ -470,15 +513,6 @@
     "n": "Father Knows Best",
     "e": [
      "Father Knows Best (075) 1951-03-22 Stranded Strangers.mp3|1757|Stranded Strangers|1951-03-22"
-    ]
-   },
-   {
-    "i": "OTRR_Harris_Faye_Singles",
-    "n": "The Phil Harris–Alice Faye Show",
-    "e": [
-     "PhilHarris53-04-05244ColoringEasterEggsPhilsWay.mp3|1786|Coloring Easter Eggs, Phil’s Way|1953-04-05",
-     "PhilHarris49-04-17099DinnerForTeacher.mp3|1774|Dinner for Teacher|1949-04-17",
-     "PhilHarris50-04-09139TheEasterBunny.mp3|1798|The Easter Bunny|1950-04-09"
     ]
    },
    {
@@ -566,6 +600,13 @@
     ]
    },
    {
+    "i": "4e6c29e1-f468-4323-b906-e2ccefcc43d3",
+    "n": "The Phil Harris–Alice Faye Show",
+    "e": [
+     "5110cb8c18b8836edbe6c576905f79aacb43f10c05c257e5c26a18101d54b8aa.mp3|1789|Coloring Easter Eggs|1948-03-28"
+    ]
+   },
+   {
     "i": "OTRR_Our_Miss_Brooks_Singles",
     "n": "Our Miss Brooks",
     "e": [
@@ -577,6 +618,13 @@
  },
  "whodunit": {
   "s": [
+   {
+    "i": "OTRR_This_Is_Your_FBI_Singles",
+    "n": "This Is Your FBI",
+    "e": [
+     "This Is Your FBI 50-04-07 (262) The Mercy Manhunt.mp3|1779|The Mercy Manhunt|1950-04-07"
+    ]
+   },
    {
     "i": "OTRR_Nick_Carter_Master_Detective_Singles",
     "n": "Nick Carter, Master Detective",

@@ -16,17 +16,45 @@
    },
    {
     "at": [
+     -7,
+     "19:31"
+    ],
+    "i": "OTRR_Mel_Blanc_Singles",
+    "f": "The_Mel_Blanc_Show_47-04-08_ep32_Easter_Egg_Hunt.mp3",
+    "d": 1486,
+    "t": "The Easter Egg Hunt",
+    "n": "The Mel Blanc Show",
+    "y": "1947-04-08",
+    "say": "Mel Blanc hides a prize egg in the town’s Easter egg hunt, and then has to find the money for the prize.",
+    "j": 62
+   },
+   {
+    "at": [
+     -6,
+     "18:30"
+    ],
+    "i": "OTRR_Harris_Faye_Singles",
+    "f": "PhilHarris51-03-25173FrankieAndEasterDinner.mp3",
+    "d": 1771,
+    "t": "Frankie and Easter Dinner",
+    "n": "The Phil Harris–Alice Faye Show",
+    "y": "1951-03-25",
+    "say": "Home from church on Easter Sunday, and Frankie Remley turns up for dinner in yellow shoes. First aired Easter Sunday 1951.",
+    "j": 146
+   },
+   {
+    "at": [
      -5,
      "18:30"
     ],
-    "i": "Otrr_The_Great_Gildersleeve_Singles",
-    "f": "The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3",
-    "d": 1333,
-    "t": "The Family Prepares for Easter",
-    "n": "The Great Gildersleeve",
-    "y": "1957-04-16",
-    "say": "A bonnet, a new suit, eggs to color and the sunrise service. First aired on the Tuesday of Holy Week, 1957.",
-    "j": 27
+    "i": "OTRR_Life_with_Luigi_Singles",
+    "f": "Life with Luigi 1952-04-08 (168) Easter Birthday Party.mp3",
+    "d": 1791,
+    "t": "The Easter Birthday Party",
+    "n": "Life with Luigi",
+    "y": "1952-04-08",
+    "say": "Luigi has saved $40 to give all his friends an Easter dinner, and Pasquale has other ideas. First aired on the Tuesday of Holy Week, 1952.",
+    "j": 110
    },
    {
     "at": [
@@ -39,7 +67,7 @@
     "t": "Easter Sunrise Service",
     "n": "The Great Gildersleeve",
     "y": "1953-04-01",
-    "say": "The day before Easter in Summerfield, with everybody going to the sunrise service. First aired on the Wednesday of Holy Week, 1953."
+    "say": "The day before Easter in Summerfield, with the whole family getting up at 4 AM for the sunrise service. First aired on the Wednesday of Holy Week, 1953."
    },
    {
     "at": [
@@ -52,8 +80,22 @@
     "t": "Stranded Strangers",
     "n": "Father Knows Best",
     "y": "1951-03-22",
-    "say": "The Andersons take in a stranded family for Easter. First aired on the Thursday of Holy Week, 1951.",
+    "say": "New Easter outfits, and stranded strangers asked to stay for Easter. First aired on the Thursday of Holy Week, 1951.",
     "j": 383
+   },
+   {
+    "at": [
+     -2,
+     "18:30"
+    ],
+    "i": "Otrr_The_Great_Gildersleeve_Singles",
+    "f": "The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3",
+    "d": 1333,
+    "t": "The Family Prepares for Easter",
+    "n": "The Great Gildersleeve",
+    "y": "1957-04-16",
+    "say": "Gildersleeve gathers Leroy’s friends around the organ and tells them the story of the Crucifixion and Easter morning. First aired in Holy Week 1957.",
+    "j": 27
    },
    {
     "at": [
@@ -61,13 +103,13 @@
      "18:30"
     ],
     "i": "OTRR_Harris_Faye_Singles",
-    "f": "PhilHarris53-04-05244ColoringEasterEggsPhilsWay.mp3",
-    "d": 1786,
-    "t": "Coloring Easter Eggs, Phil’s Way",
+    "f": "PhilHarris52-04-13211AlicesEasterDress.mp3",
+    "d": 1797,
+    "t": "Alice’s Easter Dress",
     "n": "The Phil Harris–Alice Faye Show",
-    "y": "1953-04-05",
-    "say": "The drugstore’s out of egg dye, so Phil Harris makes his own. First aired Easter Sunday 1953.",
-    "j": 21
+    "y": "1952-04-13",
+    "say": "It’s the day before Easter, and Phil has ruined Alice’s new Easter dress. First aired Easter Sunday 1952.",
+    "j": 24
    },
    {
     "at": [
@@ -256,6 +298,20 @@
      0,
      "19:31"
     ],
+    "i": "4e6c29e1-f468-4323-b906-e2ccefcc43d3",
+    "f": "5110cb8c18b8836edbe6c576905f79aacb43f10c05c257e5c26a18101d54b8aa.mp3",
+    "d": 1789,
+    "t": "Coloring Easter Eggs",
+    "n": "The Phil Harris–Alice Faye Show",
+    "y": "1948-03-28",
+    "say": "What NBC aired next that same night, when it was still The Fitch Bandwagon: Phil washes his hair with the egg dye, just before church.",
+    "j": 130
+   },
+   {
+    "at": [
+     0,
+     "20:01"
+    ],
     "i": "OTRR_Our_Miss_Brooks_Singles",
     "f": "Our Miss Brooks 1949-04-17 (037) Easter Outfit.mp3",
     "d": 1710,
@@ -268,7 +324,21 @@
    {
     "at": [
      0,
-     "20:00"
+     "20:30"
+    ],
+    "i": "Otrr_The_Great_Gildersleeve_Singles",
+    "f": "The Great Gildersleeve 43-04-25 (079) Rabbits.mp3",
+    "d": 1789,
+    "t": "Rabbits",
+    "n": "The Great Gildersleeve",
+    "y": "1943-04-25",
+    "say": "Leroy buys rabbits for Easter, and by Easter morning they’ve got out. First aired Easter Sunday 1943.",
+    "j": 87
+   },
+   {
+    "at": [
+     0,
+     "21:00"
     ],
     "i": "OTRR_Our_Miss_Brooks_Singles",
     "f": "Our Miss Brooks 1950-04-09 (087) Easter Egg Dye.mp3",
@@ -282,33 +352,6 @@
    {
     "at": [
      0,
-     "20:30"
-    ],
-    "i": "Otrr_The_Great_Gildersleeve_Singles",
-    "f": "The Great Gildersleeve 43-04-25 (079) Rabbits.mp3",
-    "d": 1789,
-    "t": "Rabbits",
-    "n": "The Great Gildersleeve",
-    "y": "1943-04-25",
-    "say": ""
-   },
-   {
-    "at": [
-     0,
-     "21:00"
-    ],
-    "i": "OTRR_Harris_Faye_Singles",
-    "f": "PhilHarris49-04-17099DinnerForTeacher.mp3",
-    "d": 1774,
-    "t": "Dinner for Teacher",
-    "n": "The Phil Harris–Alice Faye Show",
-    "y": "1949-04-17",
-    "say": "Home from church on Easter Sunday 1949, with a live Easter bunny for the children. First aired that evening.",
-    "j": 117
-   },
-   {
-    "at": [
-     0,
      "21:30"
     ],
     "i": "OTRR_Harris_Faye_Singles",
@@ -317,10 +360,25 @@
     "t": "The Easter Bunny",
     "n": "The Phil Harris–Alice Faye Show",
     "y": "1950-04-09",
-    "say": ""
+    "say": "Phil Harris tells the children about the Easter Bunny, who drives up with his reindeer and comes down the chimney. First aired Easter Sunday 1950.",
+    "j": 9
    }
   ],
   "whodunit": [
+   {
+    "at": [
+     -2,
+     "20:30"
+    ],
+    "i": "OTRR_This_Is_Your_FBI_Singles",
+    "f": "This Is Your FBI 50-04-07 (262) The Mercy Manhunt.mp3",
+    "d": 1779,
+    "t": "The Mercy Manhunt",
+    "n": "This Is Your FBI",
+    "y": "1950-04-07",
+    "say": "An agent spends his own days off looking for a mother’s son, thought dead. First aired on Good Friday 1950, on ABC, at this hour.",
+    "j": 120
+   },
    {
     "at": [
      0,

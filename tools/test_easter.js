@@ -58,7 +58,9 @@ for (const [key, rows] of Object.entries(H.set)) for (const [md, hm, name] of ro
   const st = S(key), segs = all[key], plays = segs.filter((g) => keyOf(g) === name && g.pi === 0), here = `${st.call} ${md} ${hm}`;
   if (plays.length !== 1) { bad(`${here}: ${name} plays ${plays.length} times in those weeks, not once`); continue; }
   const g = plays[0], i = segs.indexOf(g), before = segs[i - 1], heard = g.at + (g.lead || 0), want = `${YEAR}-${md} ${hm}:00`, top = hm.endsWith(':00');
-  if (top ? !(before && before.k === 'id' && `${day(before.at)} ${clock(before.at)}` === want && Math.abs(before.at + before.d - g.at) < 0.01) : Math.abs(Date.parse(want.replace(' ', 'T') + 'Z') / 1000 - Date.parse(`${day(heard)}T${clock(heard)}Z`) / 1000) > 1) bad(`${here}: ${g.t} heard from ${day(heard)} ${clock(heard)}`);
+  // Straight after another of Easter's that runs past its minute, once the station break is over (NBC's hour of 1948 on Laugh Line).
+  const last = segs.slice(0, i).findLast((x) => x.k === 'prog'), late = Date.parse(`${day(heard)}T${clock(heard)}Z`) / 1000 - Date.parse(want.replace(' ', 'T') + 'Z') / 1000, room = last && last.hk && g.at - (last.at + last.d) <= 20 ? 15 : 1;
+  if (top ? !(before && before.k === 'id' && `${day(before.at)} ${clock(before.at)}` === want && Math.abs(before.at + before.d - g.at) < 0.01) : late < -1 || late > room) bad(`${here}: ${g.t} heard from ${day(heard)} ${clock(heard)}`);
   if (!g.hk) bad(`${here}: ${g.t} isn't one of Easter's programs`);
   const parts = lengths[key].get(name);
   if (parts) { const run = segs.slice(i).filter((x) => x.p === g.p && x.pi != null && x.k === 'prog').length; if (run < parts) bad(`${here}: ${run} of the ${parts} parts of ${g.w || g.a}`); }
