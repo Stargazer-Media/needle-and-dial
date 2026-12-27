@@ -11,7 +11,7 @@
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const PHONE = IOS || /Android/.test(navigator.userAgent); // or a tablet: a device whose screen locks over the page
 const ROUTE = QS.get('audio') === 'direct' ? false : QS.get('audio') === 'webaudio' ? true : !IOS;
-const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', piece: null, off: 0, t0: 0, len: 0, loop: false, fade: 1, skip: 0, lead: 0, cont: false, over: false, pre: null, fadedOut: false, it: null, lvl: 1, held: false, blocked: false, swapAt: 0, nudgeAt: 0, aim: 0, seekAt: 0, sought: false, dur: 0, waitAt: 0, progAt: 0, stalls: {}, retryAt: 0, retryKey: '', retries: {} };
+const A = { ctx: null, el: null, keep: null, g: null, src: '', kind: '', piece: null, off: 0, t0: 0, len: 0, ends: 0, loop: false, fade: 1, skip: 0, lead: 0, cont: false, over: false, pre: null, fadedOut: false, it: null, lvl: 1, held: false, blocked: false, swapAt: 0, nudgeAt: 0, aim: 0, seekAt: 0, sought: false, dur: 0, waitAt: 0, progAt: 0, stalls: {}, retryAt: 0, retryKey: '', retries: {} };
 
 // With the debug log on (at the top), ?debug=1&days=n or &at=… plays the schedule from another moment (TEST_SHIFT).
 CLOCK.shift = TEST_SHIFT;
@@ -175,9 +175,10 @@ function annAhead(S, c) {
 // and close around the forecast. WEMP News gives the time in its takes, so they are the ones for the half hour the
 // piece airs in: the open for :02 or :31, the close for :04 or :32, the weather's close for :06 or :34; NND News
 // Radio's are the same every hour. Joined a breath apart as a promo's parts are. Without all of its takes (not
-// recorded or approved yet), a piece is the stories alone.
+// recorded or approved yet), a piece is the stories alone. So is a station's period weather (src/engine/05-weather.js), a
+// report its announcer reads whole; Mission Control's sits between the Quindar tones, as its other lines do.
 function newsPick(S, seg) {
-  const body = { id: 'news/' + seg.nf, file: 'audio/news/' + seg.nf, end: seg.ne, news: true };
+  const body = { id: 'news/' + seg.nf, file: 'audio/news/' + seg.nf, end: seg.ne, news: true, ...(S.quindar && { q: true }) };
   const a = (ANN[seg.nw.slice(0, seg.nw.lastIndexOf('-'))] || {}).news || [], wx = /-wx$/.test(seg.nw), at = (top, half) => seg.hr + (seg.h === 'top' ? top : half);
   const take = (...ids) => ids.map((id) => a.find((x) => x.id === id)).find(Boolean);
   const pre = wx ? take('wxopen') : take('open-' + at('02', '31'), 'open'), post = wx ? take('wxclose-' + at('06', '34'), 'wxclose') : take('close-' + at('04', '32'), 'close');
@@ -186,11 +187,13 @@ function newsPick(S, seg) {
   const parts = [pre, body, post].map((x, i) => { const o = i ? end + PROMO_JOIN - (x.v0 || 0) : 0; end = o + x.end; return Object.assign({}, x, { at: Math.max(0, o) }); });
   return { id: parts.map((x) => x.id).join('+'), parts, end, news: true };
 }
-// A newscast plays as readied, joined to its takes; not ready in time, its day's file straight, the stories alone.
-function newsStart(S, seg, c, what) {
-  const pick = newsPick(S, seg), e = ANNS.get(annKey(S, pick, seg.d));
-  if (e && e.ready) { carry(e.url, 'news', c.start, e.len, false, `${what}: ${pick.id}`); return; }
-  carry('audio/news/' + seg.nf, 'news', c.start, 0, false, `${what}: news/${seg.nf}, straight from its file`);
+// A newscast plays as readied, joined to its takes; not ready in time, its day's file straight, the stories alone. late:
+// the recording before it ran over and finished just now, so it starts now, from its first word, and runs over in turn, to
+// where its voice ends (A.ends, 10-tick.js finishing).
+function newsStart(S, seg, c, what, late) {
+  const pick = newsPick(S, seg), e = ANNS.get(annKey(S, pick, seg.d)), t0 = late ? nowS() : c.start;
+  if (e && e.ready) { A.ends = e.used; carry(e.url, 'news', t0, e.len, false, `${what}: ${pick.id}`); return; }
+  A.ends = seg.ne; carry('audio/news/' + seg.nf, 'news', t0, 0, false, `${what}: news/${seg.nf}, straight from its file`);
   annPrep(S, pick, seg.d);
 }
 // late: a recording that ran into the break finished just now, so the break starts here, that much shorter.

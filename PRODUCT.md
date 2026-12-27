@@ -41,17 +41,17 @@ Four things together, each one confirmed as something every design decision prot
 - **Finding something to hear:** the radio's rules stay (programs play on schedule; nothing is skipped or chosen), and lists make stations easy to find: the "On the dial" list and the Radio Log switch the radio on and tune it in one tap.
 - **Station sound:** each station's breaks use its own recorded announcer and jingles; the page's own sounds (the ID chime, the interval tune) and every recording are matched in loudness. iPhone and iPad play the audio directly, so the page cannot set their volume. The phone's lock screen shows what's playing.
 - **Reporting:** a Report link on the radio's ticket writes an email to the site, in the listener's own mail app, with what was playing filled in.
-- **Technical:** one static page on GitHub Pages; no server until a planned Cloudflare Worker (the listener's city and weather, Phase 3). Playback must keep going with the screen locked on iPhone and Android. Budget is $0 a month before launch.
+- **Technical:** one static page on GitHub Pages, with no server. Playback must keep going with the screen locked on iPhone and Android. Budget is $0 a month before launch.
 - **Rights:** programs are not hosted here; only the stations' announcements and jingles are. Every station carries rights notes, and jingle beds are public domain.
 - **Terminology:** station, call letters, legal ID, sweeper, jingle, bed, station break, preset, band, dial, Radio Log, "On the dial".
-- **Undecided:** the listener's city in the IDs and the weather wait for Phase 3.
+- **Deferred:** a live and local station, with the listener's own city in the IDs and the weather (the owner, 27 December 2026). Instead the stations keep their cities, and from 11 January 2027 twelve of them give their own city's weather from the year of one of their shows, about once an hour between programs (`docs/weather.md`).
 
 ## Brand Commitments
 
 - Name: Needle & Dial.
 - The logo (Matt, 27 December 2026): the needle as a red tower, standing through the dial, a long low house whose windows are its marks. It goes wherever the site stands for itself: beside its name, its icon, what a shared link shows, and its accounts on other networks (DESIGN.md).
 - Each station has a poster of its own: four inks, a building that is the station, and a face for its call letters (DESIGN.md).
-- Call letters are fictional. W stations are licensed to New York and K stations to Los Angeles, until the listener's city arrives in Phase 3; KOTW alone has a town of its own, Ottumwa, Iowa.
+- Call letters are fictional. W stations are licensed to New York and K stations to Los Angeles, and three have a town of their own: WJBX Camden, New Jersey, KAPO Houston and KOTW Ottumwa, Iowa. The stations keep their cities and their IDs (the owner, 27 December 2026).
 - Each station has its own synthetic announcer voice (Kokoro) and jingles; the scripts are in `tools/voices/scripts.txt`. The site says the voices are synthetic.
 - Needle & Dial is a prototype, not affiliated with the Internet Archive, and asks listeners to donate to the Archive.
 

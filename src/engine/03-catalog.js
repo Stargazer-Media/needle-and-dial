@@ -176,6 +176,14 @@ function parseCatalog(C) {
     for (const [dy, x] of Object.entries(C.news.d)) days[dy] = Object.assign({ src: x.src || '' }, Object.fromEntries(Object.entries(x.p || {}).map(([k, e]) => { const [f, d, l] = sp(e); return [k, { nf: f, end: +d, len: +l || 0 }]; })));
     Object.defineProperty(P, 'news', { value: days, enumerable: false });
   }
+  // The stations' weather (05-weather.js): under each day it airs in a station's own city, a report a station,
+  // "file|seconds|date": its recording, the seconds where its voice ends, and the date it's about, from
+  // catalog/weather.json (tools/ndlib.py weather_week). By station here, then by day; out of the way as the news is.
+  if (C.weather && C.weather.d) {
+    const by = {};
+    for (const [dy, x] of Object.entries(C.weather.d)) for (const [key, e] of Object.entries(x)) { const [f, end, as] = sp(e); (by[key] = by[key] || {})[dy] = { nf: f, end: +end, as: as || '' }; }
+    Object.defineProperty(P, 'weather', { value: by, enumerable: false });
+  }
   return P;
 }
 

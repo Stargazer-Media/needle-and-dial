@@ -22,7 +22,7 @@ TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
 SITE = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))  # the site's address, whether it's listed, and its accounts on other networks
 _SCHEDULE = TABLE['schedule']
 STARTS = {st['key']: st['start'] for st in TABLE['stations'] if st.get('start')}  # a station's first week, if it starts later
-ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'wemp', 'kotw', 'news', 'holiday']
+ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'wemp', 'kotw', 'news', 'weather', 'holiday']
 EPOCH = datetime.datetime.fromisoformat(_SCHEDULE['epoch']['at'].replace('Z', '+00:00'))
 WEEK = datetime.timedelta(days=7)
 EASTERN = datetime.date.fromisoformat(_SCHEDULE['eastern']['from'])  # weeks from this Monday on Eastern time (audit C4)
@@ -114,6 +114,10 @@ def head_catalog(week=None, left_off=True):
         out['news'] = news_week(out['news'], k)
         if not out['news']['d']:
             del out['news']  # a week with no newscasts carries none: its week as it was before the news
+    if 'weather' in out:
+        out['weather'] = weather_week(out['weather'], k)
+        if not out['weather']['d']:
+            del out['weather']  # nor does a week before the stations' weather
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
     elif 'holiday' in out and not holiday_in(out['holiday'], k, countdown=False):
@@ -183,6 +187,22 @@ def news_week(lib, k):
 def news_files(cat):
     """The files a week's news names (news_week), in audio/news/."""
     return {e.split('|')[0] for day in (cat.get('news') or {}).get('d', {}).values() for e in day.get('p', {}).values()}
+
+
+def weather_week(lib, k):
+    """The stations' weather for schedule week k (catalog/weather.json, src/engine/05-weather.js): the days of the week,
+    by the date they air in each station's own city (d: 'YYYY-MM-DD' to a report a station: 'file|seconds|as of', the
+    file in audio/news/, the seconds where its voice ends, and the date it's about: tools/weather/approve.py), and the
+    Sunday before: a week opens at midnight Eastern, when it's still Sunday evening in Houston and Los Angeles."""
+    first = datetime.date.fromisoformat(week_date(k))
+    days = {(first + datetime.timedelta(days=i)).isoformat() for i in range(-1, 7)}
+    d = {dy: v for dy, v in sorted(lib.get('d', {}).items()) if dy in days}
+    return {x: v for x, v in lib.items() if x != 'd'} | {'d': d if any(dy >= first.isoformat() for dy in d) else {}}
+
+
+def weather_files(cat):
+    """The files a week's weather names (weather_week), in audio/news/."""
+    return {e.split('|')[0] for day in (cat.get('weather') or {}).get('d', {}).values() for e in day.values()}
 
 
 def holiday_in(h, k, countdown=True):
