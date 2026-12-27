@@ -78,7 +78,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && Da
 document.addEventListener('freeze', () => dlog('page frozen by the browser'));
 document.addEventListener('resume', () => dlog('page unfrozen'));
 document.addEventListener('keyup', e => { if (!e.target.closest('.knob,#dial') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.shiftKey) { clearTimeout(afc.t); afc.t = setTimeout(afc, 400); } });
-new ResizeObserver(() => drawDial()).observe($('#dial'));
+new ResizeObserver(() => drawDial()).observe($('#dial')); new ResizeObserver(fitCard).observe($('#card')); document.fonts.ready.then(fitCard);
 
 if (FIXED_VOL) {
   const k = $('#volKnob'), lbl = k.nextElementSibling; let t = 0;
