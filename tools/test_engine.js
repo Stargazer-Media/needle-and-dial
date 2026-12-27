@@ -538,6 +538,34 @@ for (const n of snaps) {
   for (const S of STATIONS) { if (!onAir(S, Ps)) continue; const segs = build(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? build(S, w - 1, Ps) : null, { week: w, exact: api.holTargets(S, w, Ps).filter((h) => h.exact).map((h) => h.at) }); } // a feed or a music station with no records that week isn't on the air
   console.log(`snapshot ${s.from} (week ${w}): ${s.exclude.length} files held out, levels for ${Object.values(s.levels || {}).reduce((k, o) => k + Object.keys(o || {}).length, 0)} files, ${s.gap ? s.gap + ' s load gap' : 'no load gap'}, ${s.brk ? s.brk + ' s station breaks' : 'station breaks of ' + ID + ' s'}`);
 }
+// The old-time commercials (catalog/ads.json; Matt's call of 10 Dec 2026): its first ones (e) are WEMP's too, and those the
+// survey found since (fl) are the old-time radio stations' alone. A week drafted before those came plays as it did; each
+// of them airs its own stretch of its file, under its title, also where a file has several; no gap plays two of one
+// sponsor's; and with this many, none comes round on a station far more often than the rest.
+{
+  const A = CAT.ads, bare = { k: A.k, i: A.i, e: A.e.map((e) => e.split('|').slice(0, 2).join('|')) }, before = parseCatalog(Object.assign({}, CAT, { ads: bare }));
+  if (before.otrads.length !== A.e.length || before.otrads.some((x, i) => x !== before.ads[i] || x.g !== undefined)) bad(`a week drafted before the survey's commercials should have the first ${A.e.length} alone: ${before.otrads.length}`);
+  const two = parseCatalog(Object.assign({}, CAT, { ads: Object.assign({}, bare, { fl: [{ i: 'x', k: 'ad', e: ['a.mp3|140|Ajax: the foaming cleanser|1950|5|64.5', 'a.mp3|140|Duz: does everything|1950|70|131', 'b.mp3|61|Lux: a star|'] }] }) }));
+  const [cut, deep, whole] = applyLevels(two, { x: { 'a.mp3': [0.7, 6, 135] } }).otrads.slice(-3);
+  if (cut.skip !== 6 || cut.out !== 64.5 || cut.d !== 59 || cut.g !== 'Ajax' || cut.y !== '1950' || deep.skip !== 70 || deep.out !== 131 || deep.d !== 61 || deep.g !== 'Duz' || whole.rng || whole.d !== 61 || whole.g !== 'Lux') bad(`a commercial's stretch, its length, its sponsor and its year: ${JSON.stringify([cut, deep, whole])}`);
+  const old = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh'], draws = (S) => (S.fill || []).map(([n]) => n), of = TABLE.stations;
+  if (of.some((S) => old.includes(S.key) !== draws(S).includes('otrads')) || of.some((S) => draws(S).includes('ads') !== (S.key === 'wemp'))) bad('the old-time radio stations draw on all the commercials, WEMP on the first ones, and no other station on either');
+  const Px = withBreak(applyGap(applyLevels(parseCatalog(CAT), JSON.parse(fs.readFileSync(__dirname + '/../catalog/levels.json', 'utf8')).items), 2), 12), most = [];
+  for (const S of STATIONS.filter((x) => old.includes(x.key))) {
+    const n = new Map(Px.otrads.map((x) => [x.t, 0])), segs = build(S, 1, Px);
+    let gap = new Set();
+    for (const g of segs) {
+      if (g.k === 'prog' || g.k === 'id') gap = new Set();
+      if (g.k !== 'ad' && g.k !== 'psa') continue;
+      if (gap.has(g.g)) bad(`${S.key}: two of ${g.g}'s commercials in the gap at ${Math.round(g.s)} s`);
+      gap.add(g.g); n.set(g.t, n.get(g.t) + 1);
+    }
+    const v = [...n.values()].sort((x, y) => x - y), mid = v[v.length >> 1], top = v[v.length - 1];
+    if (top > 2 * mid + 4) bad(`${S.key}: one commercial airs ${top} times in a week, where the middle one airs ${mid}`);
+    most.push(`${S.key} ${mid} (${top})`);
+  }
+  console.log(`the old-time stations' ${Px.otrads.length} commercials: the times a week the middle one airs, and the most any does: ${most.join(', ')}`);
+}
 // The load gap: every recording's slot opens with it (lead), its length grows by it, station sounds and
 // the program objects themselves don't, and a partial snapshot keeps the gap of the one before it.
 {

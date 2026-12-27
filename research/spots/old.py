@@ -13,17 +13,21 @@ short in another. So this fetches each recording once and prints a line of JSON 
         twentieth of a second: whether it opens or stops in the middle of something
   lev   how loud it is, by the hundredths of its time spent under each level: its noise against its voices
   spec  how loud each half kilohertz is over all of it: a copy with its highs gone is the worse one
-  fp    five bands of it, ten times a second: the same commercial has the same ones in every copy (--same)
 
     python3 research/spots/old.py 2 12           # the second of twelve shares (library-survey.yml's spotwold_ parts)
-    python3 research/spots/old.py --same LOG...  # the copies of one another in what those runs printed
+    python3 research/spots/old.py --same LOG...  # what those runs printed, the copies of one another together
+    python3 research/spots/old.py --cuts 1 4     # the picked ones that are cut (picks_otr.json), a share of them, a word at
+                                                 # a time around each cut (the spotwcut_ parts)
 
 The words go to the run's log and nowhere else: they are the advertisers', and nothing here needs them once a commercial
 is picked or left out. Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and
 requirements/listen.txt.
 """
+import collections
 import gzip
+import itertools
 import json
+import math
 import os
 import re
 import subprocess
@@ -69,8 +73,6 @@ TITLES = re.compile(r'^(?:vintage radio commercials|vintage commercials|otr comm
 LATER = re.compile(r'19(?:6[6-9]|7\d)-|psychedelic|byrds|steppenwolf|grass roots|jay and the americans|lulu', re.I)  # WEMP's, from uploads of their own
 RATE, SR = 44100, 16000
 LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
-BANDS = ((120, 350), (350, 750), (750, 1500), (1500, 2600), (2600, 4000))  # what every copy still has
-TICK = 10  # of the bands' readings in a second
 FULLSTOP = re.compile(r'[.?!]["\')\]\u2019\u201d]*$')
 
 
@@ -134,21 +136,14 @@ def measure(x):
                 hush.append([round(at / 20, 2), round(k / 20, 2)])
             at = None
     size = 4096
-    spec, bands = np.zeros(size // 2 + 1), []
-    step, window = RATE // TICK, np.hanning(size)
-    hz = np.fft.rfftfreq(size, 1 / RATE)
-    inside = [(hz >= a) & (hz < b) for a, b in BANDS]
-    for k in range(0, len(x) - size + 1, step):
-        p = np.abs(np.fft.rfft(x[k:k + size] * window)) ** 2
-        spec += p
-        bands.append([p[m].sum() for m in inside])
-    half = [10 * np.log10(spec[(hz >= a) & (hz < a + 500)].mean() + 1e-9) for a in range(0, 22000, 500)] if bands else [0.0]
-    b = 10 * np.log10(np.array(bands or [[1.0] * len(BANDS)]) + 1e-9)
-    b -= np.percentile(b, 95, axis=0)
+    spec, window, hz = np.zeros(size // 2 + 1), np.hanning(size), np.fft.rfftfreq(size, 1 / RATE)
+    for k in range(0, len(x) - size + 1, RATE // 10):
+        spec += np.abs(np.fft.rfft(x[k:k + size] * window)) ** 2
+    half = [10 * np.log10(spec[(hz >= a) & (hz < a + 500)].mean() + 1e-9) for a in range(0, 22000, 500)]
     return {'loud': round(loud, 1), 'lev': [round(float(np.percentile(lev, p)) - loud, 1) for p in (1, 5, 10, 25, 50, 75, 100)],
             'clip': round(float(np.mean(np.abs(x) > 0.985)) * 1e6), 'hush': hush,
             'head': spell(lev[:20] - loud - 12), 'tail': spell(lev[-40:] - loud - 12),
-            'spec': spell(np.array(half) - max(half)), 'fp': ''.join(spell(row) for row in b)}
+            'spec': spell(np.array(half) - max(half))}
 
 
 def sentences(segments):
@@ -188,8 +183,90 @@ def main(k, of):
         sys.exit('most of them not heard')
 
 
+AROUND, NEAR = 6, 2  # seconds either side of a cut: read out, and drawn by their loudness
+
+
+def cuts(k, of):
+    """The picked commercials that start or stop inside a recording, each place they're cut at: the words around it, one by
+    one, each with its own seconds, and how loud every twentieth of a second is, the cut at the bar. And whether the
+    recording's bitrate is steady: in one whose isn't a browser can't find a second (tools/mp3_marks.py)."""
+    import numpy as np
+    from faster_whisper import WhisperModel
+    model = WhisperModel(MODEL, revision=REVISION, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
+    with open(os.path.join(HERE, 'picks_otr.json'), encoding='utf-8') as f:
+        picked = [(g['i'], e[0], e[1], float(e[3]), float(e[4]) if len(e) > 4 else math.inf) for g in json.load(f)['runs'] for e in g['e'] if len(e) > 3]
+    files = sorted({(i, f) for i, f, *_ in picked})[k - 1::of]
+    for ident, name in files:
+        with tempfile.NamedTemporaryFile(suffix='.mp3') as f:
+            f.write(archive.get(archive.download_url(ident, name), UA, raw=True))
+            f.flush()
+            sizes = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'packet=size', '-of', 'csv=p=0', f.name], capture_output=True, text=True, check=True, timeout=60).stdout.split()
+            x, y = decode(f.name, RATE), decode(f.name, SR)
+        n = np.array([int(v.strip(',')) for v in sizes[2:-2]])
+        step = RATE // 20
+        lev = 20 * np.log10(np.sqrt(np.mean(x[:len(x) // step * step].reshape(-1, step) ** 2, axis=1)) + 1e-6)
+        lev -= np.percentile(lev, 95) + 12
+        for i, f, title, a, b in picked:
+            if (i, f) != (ident, name):
+                continue
+            line = {'i': i, 'f': f, 't': title, 'd': round(len(x) / RATE, 2), 'steady': bool(np.mean(np.abs(n - np.median(n)) <= 1) >= 0.98)}
+            for end, at in (('from', a), ('to', b)):
+                if at <= 0.05 or at >= line['d'] - 0.05:
+                    continue
+                t0 = max(0, at - AROUND)
+                said, _ = model.transcribe(y[int(t0 * SR):int((at + AROUND) * SR)], language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True)
+                line[end] = [at, ' '.join(f'{t0 + w.start:.2f}-{t0 + w.end:.2f} {blot(w.word.strip())}' for s in said for w in s.words or ()),
+                             spell(lev[max(0, round((at - NEAR) * 20)):round(at * 20)]) + '|' + spell(lev[round(at * 20):round((at + NEAR) * 20)])]
+            print('@@' + json.dumps(line, ensure_ascii=False), flush=True)
+        time.sleep(PAUSE)
+
+
+def heard(logs):
+    """What the runs printed, a recording each, by item and file: the lines of their logs that open with @@, wherever a
+    log puts the time in front of them."""
+    out = {}
+    for p in logs:
+        with open(p, encoding='utf-8') as f:
+            for x in f:
+                if '@@{' in x:
+                    line = json.loads(x[x.index('@@') + 2:])
+                    out[f"{line['i']}/{line['f']}"] = line
+    return out
+
+
+RUN, SAME = 4, 0.4  # two recordings with at least this much of the shorter one's runs of four words in common are copies of one
+
+
+def copies(lines):
+    """The recordings of one commercial together, by what they say: a list of lists of names. A jingle the recognizer makes
+    different words of each time stays apart from its copies, and two commercials with one closing song may come together."""
+    runs = {}
+    for n, x in lines.items():
+        w = re.findall(r'[a-z0-9]+', re.sub("['\u2019]", '', ' '.join(s[2] for s in x.get('w', ())).lower()))
+        runs[n] = {tuple(w[k:k + RUN]) for k in range(len(w) - RUN + 1)}
+    said = collections.defaultdict(list)
+    for n, rs in runs.items():
+        for r in rs:
+            said[r].append(n)
+    shared = collections.Counter(pair for ns in said.values() for pair in itertools.combinations(ns, 2))
+    group = {n: [n] for n in lines}
+    for (a, b), k in shared.items():
+        if k >= RUN and k >= SAME * min(len(runs[a]), len(runs[b])) and group[a] is not group[b]:
+            group[a] += group[b]
+            for n in group[b]:
+                group[n] = group[a]
+    return list({id(g): g for g in group.values()}.values())
+
+
 if __name__ == '__main__':
-    if len(sys.argv) == 3 and all(a.isdigit() for a in sys.argv[1:]) and 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
-        main(int(sys.argv[1]), int(sys.argv[2]))
+    share = [int(a) for a in sys.argv[-2:] if a.isdigit()]
+    if len(share) == 2 and 1 <= share[0] <= share[1] and sys.argv[1:-2] in ([], ['--cuts']):
+        (cuts if sys.argv[1:-2] else main)(*share)
+    elif len(sys.argv) > 2 and sys.argv[1] == '--same':
+        lines = heard(sys.argv[2:])
+        for names in copies(lines):
+            print()
+            for n in names:
+                print(n, lines[n].get('d'), ' '.join(s[2] for s in lines[n].get('w', ()))[:160], sep='\t')
     else:
         sys.exit('which share, and of how many? old.py 2 12')

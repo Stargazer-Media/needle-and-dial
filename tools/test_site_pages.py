@@ -193,6 +193,9 @@ for s in TABLE['stations']:
         continue
     missing = [i for i in uploads(s['key'], lib) if i.replace('&', '&amp;') not in linked]
     check(not missing, f'credits.html: {len(missing)} of {s["key"]}\'s uploads not linked ({missing[:3]})')
+ads = json.loads((ROOT / 'catalog' / 'ads.json').read_text(encoding='utf-8'))
+missing = [i for i in uploads('ads', ads) if i.replace('&', '&amp;') not in linked]
+check(not missing, f"credits.html: {len(missing)} of the old-time stations' commercials' uploads not linked ({missing[:3]})")
 made = {'sh': {'gmc': {'n': 'Good Morning Clarksville', 'of': 'WJZM in Clarksville, Tennessee'}}, 'weeks': {'2026-12-21': [{'sh': 'gmc', 'dt': '2015-12-23', 'p': [{'i': 'GMC122315'}]}]}}
 check(uploads('kotw', made) == {'GMC122315': ['Good Morning Clarksville, WJZM in Clarksville, Tennessee: 23 December 2015']}, f'credits.html: a show from another town as {uploads("kotw", made)}')
 check('https://archive.org/details/hessel-digital-library' in cred, 'credits.html: the Jukebox\'s collection not credited')
