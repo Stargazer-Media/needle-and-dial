@@ -63,7 +63,7 @@ h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92
 .text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}
 h2{align-self:start;position:sticky;top:18px;margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:clamp(24px,2.5vw,30px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
-p{margin:0 0 14px;max-width:68ch}p,li{text-wrap:pretty}table+p{margin-top:16px}@media(display-mode:standalone){.app-out{display:none}}
+p{margin:0 0 14px;max-width:68ch}p,li{text-wrap:pretty}@media(display-mode:standalone){.app-out{display:none}}
 ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.42}
 ul.plain>.n{display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:0 16px;align-items:baseline}.count{font-weight:900;font-stretch:112%;font-size:21px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
 .call{font-weight:800}
@@ -81,7 +81,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:36px;height:36px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
 @media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
 @media(max-width:899px){.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}h2{position:static}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
-@media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}nav ul{gap:0 18px}nav a{font-size:15px}
+@media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}nav ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}nav li:first-child{position:absolute;top:9px;right:var(--side)}
   .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}
   .dial,.dial tbody,.dial tr,.dial td,.dial th{display:block}.dial thead{display:none}.dial tr{position:relative;min-height:70px;padding:7px 0 7px 68px;border-top:1px solid var(--rule)}.dial tr:has(.band){min-height:0;padding:20px 0 6px;border:0}
   .dial td,.dial th,.dial .band{height:auto;padding:0;border:0}.dial .call{position:static;height:auto;padding:0}.dial .call::before{top:8px}.dial .fmt{font-size:15px;color:var(--soft)}ul.plain>.n{grid-template-columns:3.2em minmax(0,1fr);gap:0 12px}}
@@ -158,7 +158,9 @@ def page(name, title, desc, body, listed):
     key = name.split('.')[0]
     posters = poster_css() + '\n' if ' data-key="' in body else ''  # the stations', where it shows them
     lede, _, text = body.partition('</p>')
-    nav = '<ul>' + ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(typeset(t))}</a></li>' for f, t in PAGES) + '</ul>'
+    # The radio's own window is named radio (src/page/13-controls.js): with one open, playing, the links back go to it, by a
+    # place on its page, so that it isn't loaded again and plays on; with none, they open it.
+    nav = '<ul><li><a href="./#radio">Radio</a></li>' + ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(typeset(t))}</a></li>' for f, t in PAGES) + '</ul>'
     robots = '' if listed else '<meta name="robots" content="noindex">\n'
     ground, _, _, ink = PRINT['pages'][key]
     out = f"""<!DOCTYPE html>
@@ -166,7 +168,7 @@ def page(name, title, desc, body, listed):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(typeset(title))} · Needle &amp; Dial</title>
+<title>{esc(typeset(dict(PAGES)[name]))} · Needle &amp; Dial</title>
 <meta name="description" content="{esc(typeset(desc))}">
 <meta name="theme-color" content="{ground}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{ink}" media="(prefers-color-scheme: dark)">
@@ -177,7 +179,7 @@ def page(name, title, desc, body, listed):
 <style>{page_inks(key)}{posters}{CSS}</style>
 </head>
 <body>
-<header class="top"><a class="home" href="./">Needle &amp; Dial</a><nav aria-label="Pages">{nav}</nav></header>
+<header class="top"><a class="home" href="./#radio">Needle &amp; Dial</a><nav aria-label="Pages">{nav}</nav></header>
 <main>
 <div class="head"><h1>{esc(typeset(title))}</h1>
 {typeset(lede)}</p><i class="art"></i></div>
@@ -185,11 +187,12 @@ def page(name, title, desc, body, listed):
 {sections(typeset(text))}
 </div>
 </main>
-<footer><div>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="https://archive.org/donate">Donate to the Internet Archive</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</div>
+<footer><div>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./#radio">Back to the radio</a> · <a href="https://archive.org/donate">Donate to the Internet Archive</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</div>
 {follow()}</footer>
 </body>
 </html>
 """
+    out = out.replace('href="./#', 'target="radio" href="./#')
     charset = '<meta charset="utf-8">\n'
     return out.replace(charset, charset + f'<meta http-equiv="Content-Security-Policy" content="{policy(out)}">\n', 1)
 
@@ -209,12 +212,11 @@ def about(k, pd, last):
     if wx:
         written += (" So is the weather most stations give between shows: their own city's, as NOAA's records have it for the same date in the year "
                     "one of their shows comes from, and the card marks that too.")
-    return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.</p>
+    return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.<span class="app-out"> It can be an app, too: <a href="./#apph">put it on your phone or computer</a>.</span></p>
 <h2>The stations</h2>
 <table class="dial"><thead><tr><th scope="col">Station</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead><tbody>
 {chr(10).join(rows)}
 </tbody></table>
-<p class="app-out">The radio can be an app, too: <a href="./#apph">put it on your phone or computer</a>.</p>
 <h2>One schedule for everyone</h2>
 <p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
 <h2>Where the sound comes from</h2>

@@ -64,7 +64,7 @@ try {
 @font-face{font-family:'Archivo Fallback';src:local('Arial'),local('Helvetica');size-adjust:98%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%} /* sized to Archivo's, so the swap barely moves anything */
 :root{color-scheme:light;--grain:url(posters/grain.webp);--logo:url(posters/mark.webp);--paper:var(--stock);--flood:#7da394;--rim:#0000;--key:#2a191c;--ia:var(--key);--ib:var(--key);--stop:#b3301f;--edge:var(--stock);--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--gut:max(2.4vw,14px);--sans:Archivo,'Archivo Fallback',Arial,sans-serif} /* the page's inks change at once: a fade of them works every element's style out again at every frame, and holds the needle up. The starting ones are WHOX's, the station a new listener's dial is on; --grain, the stock's, goes over every flat colour */
 *{box-sizing:border-box;min-width:0}
-html{background:var(--flood);scroll-behavior:smooth;scrollbar-color:var(--key) var(--paper)}
+html{background:var(--flood);scrollbar-color:var(--key) var(--paper)}html.landed{scroll-behavior:smooth}
 body{margin:0;background:var(--grain) var(--paper);color:var(--key);font:17px/1.5 var(--sans);overflow-x:clip}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}@media(hover:hover){a:hover{text-decoration-thickness:2px}}
 button{font:inherit;color:inherit}
@@ -164,7 +164,9 @@ __POSTERS__
 .engrave{grid-column:3/-1;margin:0;font-weight:500;font-size:15px;line-height:1.3}
 .engrave.undoing #presetHelp,.engrave.undoing #bankTools{display:none}
 .undo,.eng-btn{font:inherit;font-weight:800;background:none;border:0;padding:7px 8px 17px;margin:-7px 0 -17px;cursor:pointer;text-decoration:underline;text-underline-offset:3px} /* 44 px to a thumb, clear of the presets above */
-.hint{margin-top:30px;margin-bottom:0;font-size:16px;text-wrap:pretty}
+/* The rest of the page, from the first screen: under the ticket, or on the edge of the paper below */
+.parts{grid-column:1/3;grid-row:3;display:flex;flex-wrap:wrap;gap:0 26px}.parts a{padding:7px 0 17px;margin:-7px 0 -17px;font-weight:700;font-size:15px;line-height:20px}
+.hint{display:flex;flex-wrap:wrap;gap:8px 44px;margin-top:30px;margin-bottom:0;font-size:16px;text-wrap:pretty}.hint>*{flex:1 1 300px}.hint .keys{flex-grow:1.6}
 kbd{font:700 13px var(--sans);padding:2px 7px;background:var(--key);color:var(--paper)}kbd svg{display:inline-block;width:12px;height:10px;vertical-align:-1px;fill:currentColor}
 
 /* On the dial: a wall of every station's poster */
@@ -203,13 +205,13 @@ h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:
 .rl-fold{display:block;margin:0 0 20px;column-span:all}.rl-hour li.past .rl-len::before{content:'Ended, '}.rl-hour li.now{background:var(--grain) var(--paper)}.rl-hour li.now .rl-len::before{content:'On now, '}
 
 /* How it works, on plain paper, and the colophon in the key ink */
-.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;padding:72px max(var(--gut),(100% - 1240px)/2) 56px}.about h2{grid-column:1/-1;margin-bottom:22px}
-.about h3{font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:28px 0 6px}.about div>h3:first-child{margin-top:0}
+.about{padding:72px max(var(--gut),(100% - 1240px)/2) 56px}.about h2{margin-bottom:22px}.how{columns:2 400px;column-gap:64px;orphans:3;widows:3}.how h3{break-after:avoid}.how li,.how .sleepset,.how .whole{break-inside:avoid}
+.about h3{font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:28px 0 6px}.legal h3:first-child{margin-top:0}
 .about p{margin:0 0 14px;text-wrap:pretty;max-width:68ch}.about .fine{display:block;margin-bottom:6px}
 .sleepset{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}.sleepset button{background:color-mix(in srgb,var(--key) 12%,var(--paper))}
-.getapp button{min-height:48px;padding:5px 18px;border:0;background:var(--key);color:var(--paper);font-weight:800;cursor:pointer;touch-action:manipulation}.getapp button[hidden]{display:none}.about .app-out,.about .app-in{margin-top:28px}.app-out>ul+p{margin-top:12px}
+.getapp button{min-height:48px;padding:5px 18px;border:0;background:var(--key);color:var(--paper);font-weight:800;cursor:pointer;touch-action:manipulation}.getapp button[hidden]{display:none}#appHow>p{margin-top:12px}
 .credits{list-style:none;margin:0;padding:0}.credits li{padding:9px 0;border-top:1px solid color-mix(in srgb,var(--key) 35%,var(--paper));font-size:16px;line-height:1.42}.credits li:first-child{border-top:0}
-.legal{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);gap:20px 64px;margin-top:48px;padding-top:32px;border-top:4px solid var(--key)}.legal p{font-size:15px;margin-bottom:11px}.legal-date{grid-column:1/-1}.legal-date+div{grid-row:2/4} /* the longest, beside the other two */.legal code{white-space:nowrap;font-size:14px}
+.legal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);gap:20px 64px;margin-top:48px;padding-top:32px;border-top:4px solid var(--key)}.legal p{font-size:15px;margin-bottom:11px}.legal-date{grid-column:1/-1}.legal-date+div{grid-row:2/4} /* the longest, beside the other two */.legal code{white-space:nowrap;font-size:14px}
 footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background:var(--grain) var(--key);color:var(--paper);padding:34px max(var(--gut),(100% - 1240px)/2) 52px;font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}footer .pages{display:flex;flex-wrap:wrap;gap:0 26px;margin-bottom:10px}footer .pages a{padding:10px 0;font-weight:800;font-size:18px}
 .follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 -6px} /* the site's accounts on other networks, by their logos, spread as wide as the line over them: beside the rest, or under it where there's no room. White is the one colour all three networks allow */
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:36px;height:36px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
@@ -234,9 +236,10 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 @media(min-width:1080px) and (max-width:1239px){.deck{grid-template-columns:96px minmax(0,1.62fr) minmax(342px,1fr) 108px;column-gap:16px}.strip{width:96px}.disc{width:108px;height:108px}.card{--stub:150px;column-gap:20px;padding-right:14px}.card .st-line{padding-left:14px}.card:not([data-state="tuned"]) .call{font-size:27px}}
 /* A tablet: the ticket over the controls */
 @media(max-width:1079px){
-  .poster{height:max(320px,100svh - 494px)}
+  .poster{height:max(250px,100svh - 549px)}
   .deck{grid-template-columns:116px minmax(0,1fr) 140px;grid-template-rows:auto 48px auto auto}
   .card{grid-column:1/-1;grid-row:1;height:168px}.c-pow{grid-row:2/4}.signs{grid-column:2;grid-row:2}.presets{grid-column:2;grid-row:3}.c-tune{grid-column:3;grid-row:2/4}.engrave{grid-column:2/-1}
+  .parts{grid-column:1/-1;grid-row:auto;margin:0 calc(50% - 50vw) -16px;padding:0 var(--gut);background:var(--grain) var(--paper)}.parts a{margin:0;padding:12px 0}.hint{margin-top:14px}
   .rows{grid-template-columns:repeat(3,minmax(0,1fr))}.band[data-band]{--n:3}
 }
 @media(min-width:600px) and (max-width:1079px) and (min-height:900px){header.top{width:min(84%,520px)}.room{right:0;top:128px;bottom:auto;height:clamp(140px,23vw,200px)}.num{bottom:26px}.num i{display:block;margin:2px 0 0}.art{width:62%;top:auto;height:calc(100% - 136px - clamp(140px,23vw,200px))}}
@@ -246,7 +249,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 /* A phone: the poster, the rule, the ticket and every control on its first screen */
 @media(max-width:599px){
   header.top .sub,header.top .clock{display:none}
-  .radio{padding-bottom:10px}.poster{height:max(132px,min(188px,100svh - 451px),100svh - 485px);width:calc(100% - 24px)} /* the presets on the first screen of a phone 583 px tall or more, the line under them on one of 673 */
+  .radio{padding-bottom:10px}.poster{height:max(132px,min(188px,100svh - 451px),100svh - 527px);width:calc(100% - 24px)} /* the presets on the first screen of a phone 583 px tall or more, the line under them on one of 673 */
   .mark{--m:31px;font-size:18px;top:6px;padding-top:6px;padding-left:37px}.room{top:38px;bottom:64px;right:55.5%}.num{bottom:15px;font-size:15px}.num b{font-size:24px}.num i{display:block;margin:0;letter-spacing:-.02em}.art{width:54%;top:4px}
   .dial{height:67px}.needle{top:-4px;bottom:-3px}.needle::before{width:17px;height:17px;margin:0 0 -6px -8.5px;border-width:3px}
   .deck{--disc:clamp(56px,18.5vw,84px);grid-template-columns:var(--disc) minmax(0,1fr) var(--disc);grid-template-rows:auto 44px 44px auto auto;gap:8px;width:calc(100% - 20px);padding-top:10px}
@@ -261,19 +264,19 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
   .strip{grid-column:2;grid-row:3;justify-self:end;width:calc((100% - 8px)/2.62);height:44px;margin:0;padding:0 5px;background:var(--grain) var(--paper);outline:3px solid var(--rim);outline-offset:-3px}.strip+.lbl,.c-tune .lbl{display:none}
   .c-tune{grid-column:3;grid-row:2/4;height:auto}.disc{width:var(--disc);height:var(--disc)}
   .presets{grid-column:1/-1;grid-row:4;gap:6px 7px}.presets button{height:54px;padding:8px 8px 0}.presets b{line-height:15px}.presets .kf1{font-size:12px;line-height:12px}.presets button::after{bottom:19px}.presets .kl{height:14px;line-height:14px;letter-spacing:-.01em}
-  .engrave{grid-column:1/-1;font-size:14px}.hint{margin-top:20px}
+  .engrave{grid-column:1/-1;font-size:14px}.parts{justify-content:space-between;gap:0 8px;margin-bottom:-10px}.parts a{font-size:14px}.hint{margin-top:10px}
   .log{padding:48px 0 44px}.radiolog,.about{padding-block:48px 40px}
   .rows{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:30px}.band[data-band]{--n:1;gap:20px}.band h3{margin-bottom:-4px}
   .row{grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:0 14px;align-items:start}.rp{grid-row:1/-1}.row>:not(.rc),.rn{grid-column:2}.rp i{padding:5px 2px 4px;font-size:14px;font-stretch:100%}.rn{margin-top:0}.slot{margin-top:6px}.slot small{display:inline;margin-right:2px}.slot .t{display:inline}.slot .t::before{content:" "}
-  .about,.legal{grid-template-columns:minmax(0,1fr)}.about{gap:28px 0}.about h2{margin-bottom:0}.legal{margin-top:20px}.legal-date+div{grid-row:auto}
+  .legal{grid-template-columns:minmax(0,1fr);margin-top:28px}.legal-date+div{grid-row:auto}
 }
 /* A taller phone: the call letters across the sheet, the building under them */
-@media(max-width:599px) and (min-height:740px){.poster{--rh:clamp(80px,(100svh - 485px)*.3,112px)}.room{right:0;top:42px;bottom:auto;height:var(--rh)}.art{width:100%;top:calc(44px + var(--rh))}.num{left:0;right:0;bottom:auto;top:calc(48px + var(--rh));display:flex;align-items:baseline;gap:.3em}.num i{margin-left:auto}}
+@media(max-width:599px) and (min-height:740px){.poster{--rh:clamp(80px,(100svh - 527px)*.3,112px)}.room{right:0;top:42px;bottom:auto;height:var(--rh)}.art{width:100%;top:calc(44px + var(--rh))}.num{left:0;right:0;bottom:auto;top:calc(48px + var(--rh));display:flex;align-items:baseline;gap:.3em}.num i{margin-left:auto}}
 @media(max-width:349px){.power{font-size:12px}}
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
 /* Colours the reader has set for every page: the marks that are drawn in ink alone take theirs */
 @media(forced-colors:active){.links a::after,a.plic::after{forced-color-adjust:none;background:LinkText}.rp b{aspect-ratio:auto;color:inherit;background:none;-webkit-mask:none;mask:none}.strip svg,.follow svg,#dialSvg .dot{fill:CanvasText}#dialSvg rect,#dialSvg .stn{fill:Canvas}#dialSvg path,#dialSvg .stn{stroke:CanvasText}.needle,.bar i{forced-color-adjust:none;background:Highlight}.needle::before{border-color:Highlight;background:Canvas}.bar,.card{border:1px solid}.presets button:not([aria-pressed="true"]){outline:1px solid}[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rp,.power{transition:none}.presets button.saved{animation:none}}
+@media(prefers-reduced-motion:reduce){html.landed{scroll-behavior:auto}.rp,.power{transition:none}.presets button.saved{animation:none}}
 </style>
 </head>
 <body>
@@ -317,17 +320,18 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
       <div class="lbl" aria-hidden="true">Tuning</div>
     </div>
     <p class="engrave"><span id="presetHelp"><span aria-hidden="true">Press a preset to tune. Hold one to save this station.</span><span class="sr">Press a preset to tune its station; hold one to save the station you’re on.</span></span><span id="bankTools" hidden> <button type="button" class="eng-btn" id="presetReset">Reset</button> <button type="button" class="eng-btn" id="presetShare">Share</button></span><span class="undo-box" hidden><span id="undoSay"></span> <button type="button" class="undo" id="undo">Undo</button></span><span class="link-box" hidden><span id="linkSay"></span> <button type="button" class="undo" id="linkUse">Use</button> <button type="button" class="undo" id="linkKeep">Keep mine</button></span></p>
+    <nav class="parts" aria-label="Further down"><a href="#wall">On the dial</a><a href="#log">Radio Log</a><a href="#how">How it works</a><a href="about.html">About</a></nav>
   </div>
 </section>
-<p class="hint">Drag the dial or the poster, or turn the tuning knob, to move between stations.<span class="keys"> On a keyboard: <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Left arrow"><path d="M5.5 0v3.4H12v3.2H5.5V10L0 5z"/></svg></kbd> <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Right arrow"><path d="M6.5 0v3.4H0v3.2h6.5V10L12 5z"/></svg></kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span><span class="app-out"> The radio can be an app, too: <a href="#apph">put it on your phone or computer</a>.</span></p>
+<p class="hint"><span>Drag the dial or the poster, or turn the tuning knob, to move between stations.</span> <span class="keys">On a keyboard: <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Left arrow"><path d="M5.5 0v3.4H12v3.2H5.5V10L0 5z"/></svg></kbd> <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Right arrow"><path d="M6.5 0v3.4H0v3.2h6.5V10L12 5z"/></svg></kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span> <span class="app-out">The radio can be an app, too: <a href="#apph">put it on your phone or computer</a>.</span></p>
 
-<section class="log" aria-labelledby="logh">
+<section class="log" id="wall" aria-labelledby="logh">
   <h2 id="logh">On the dial</h2>
   <p class="note" id="lognote">Times are in your time zone. Choose a station to tune in.</p>
   <div class="rows" id="rows"></div>
 </section>
 
-<section class="radiolog" aria-labelledby="rlh">
+<section class="radiolog" id="log" aria-labelledby="rlh">
   <h2 id="rlh">Radio Log</h2>
   <p class="note">Every program on every station for the week ahead, in your time zone. Press a station's call letters to tune in, or a title for its Archive item.</p>
   <div class="rl-bar">
@@ -337,9 +341,9 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
   <div class="rl-body" id="rlBody"></div>
 </section>
 
-<section class="about" aria-labelledby="abouth">
+<section class="about" id="how" aria-labelledby="abouth">
   <h2 id="abouth">How it works</h2>
-  <div>
+  <div class="how">
     <p>Every station runs on a fixed weekly schedule that your browser computes from the same starting moment, so anyone tuned to a station hears the same program at the same second. Dramas start on the hour or half hour; station IDs, vintage commercials and musical interludes fill the gaps, the way a real station hit its marks.</p>
     <p>The programs aren't hosted here: every one streams straight from the Internet Archive's servers, which is why the dial goes quiet if archive.org is down. Only the stations' announcements, jingles, newscasts and weather, made for this site, come from here. If you use this, <a href="https://archive.org/donate" target="_blank" rel="noopener">donate to the Archive</a>.</p>
     <p>If something sounds wrong (a broken recording, a wrong title, a long silence), press Report by email on the radio's card. It writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what's playing already filled in: say what's wrong, and send it. Without a mail app, write to that address with the station, the title and when it aired.</p>
@@ -348,13 +352,13 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
       <p>Needle &amp; Dial can be an app on your home screen, dock or taskbar: the same radio, in a window of its own, without the browser's bars. It comes straight from this page, not from an app store.</p>
       <p class="getapp"><button type="button" id="appGet" hidden>Install the app</button></p>
       <p id="appSay" hidden></p>
-      <ul class="credits" aria-labelledby="apph">
+      <div id="appHow"><ul class="credits" aria-labelledby="apph">
         <li><strong>Android:</strong> open the browser's menu and press Install app, or Add to home screen.</li>
         <li><strong>iPhone and iPad:</strong> in Safari, press Share, then View More, then Add to Home Screen. Where there's no Share button, it's in the menu beside the address.</li>
         <li><strong>Windows, or any computer with Chrome or Edge:</strong> press the install button at the right end of the address bar.</li>
         <li><strong>Mac with Safari:</strong> in the File menu, choose Add to Dock.</li>
       </ul>
-      <p>On an iPhone or iPad, and in Safari on a Mac, the app starts with the presets the radio came with, not the ones you've saved in the browser.</p>
+      <p>On an iPhone or iPad, and in Safari on a Mac, the app starts with the presets the radio came with, not the ones you've saved in the browser.</p></div>
     </div>
     <div class="app-in">
       <h3>The app</h3>
@@ -364,13 +368,13 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
     <h3 id="sleeph">Sleep timer</h3>
     <p>At night, from 10 PM to 6 AM by your device's clock, the radio turns itself off once nobody has touched it for an hour, counting from 10 PM at the earliest. The sound fades for half a minute (an iPhone just stops it), then the power goes off. Press power, or play on your lock screen, to bring it back. A press, a key or a scroll anywhere on the page counts as a touch, and so does a media key. Always turns the radio off after an untouched hour at any time of day; Off never does.</p>
     <div class="sleepset" id="sleepSet" role="group" aria-labelledby="sleeph"><button type="button" data-sleep="night" aria-pressed="true">Night only</button><button type="button" data-sleep="always" aria-pressed="false">Always</button><button type="button" data-sleep="off" aria-pressed="false">Off</button></div>
+    <div class="whole">
+      <h3 id="jinglesh" hidden>Jingles</h3>
+      <p class="fine" id="jingleNote" hidden>Each station's jingle sets its ID over a public-domain recording:</p>
+      <ul class="credits" id="jingleList" aria-labelledby="jinglesh"></ul>
+    </div>
     <h3 id="warnh">A warning about 6925</h3>
     <p>6925 plays pirate radio the way it went out: unlicensed broadcasts, recorded off the air by listeners or kept by the pirates themselves, with numbers stations and other signals heard between the shows. Some of it is crude or offensive, and so are some of the stations' names. Nothing is rated, edited or filtered by age. It's here as a record of what was on the air: Needle &amp; Dial doesn't endorse any of it, and none of it reflects the site's views. If you think a recording shouldn't be here, report it the same way.</p>
-    <h3 id="jinglesh" hidden>Jingles</h3>
-    <p class="fine" id="jingleNote" hidden>Each station's jingle sets its ID over a public-domain recording:</p>
-    <ul class="credits" id="jingleList" aria-labelledby="jinglesh"></ul>
-  </div>
-  <div>
     <h3 id="rightsh">Rights, station by station</h3>
     <ul class="credits" id="rightsList" aria-labelledby="rightsh"></ul>
   </div>

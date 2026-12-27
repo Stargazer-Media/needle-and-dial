@@ -52,6 +52,13 @@ function slide(el, { hold, waits, move, tap, drop, back }) {
   el.addEventListener('lostpointercapture', (e) => { if (e.target === el) end(drop, e); }); // not when it's only passed on, from a part of it a finger came down on
   window.addEventListener('blur', () => end(drop));
 }
+// The site's other pages, opened while the set is on, take a tab of their own, as links off the site do, so the radio plays
+// on; and their way back finds this one by its name (tools/site_pages.py). In the app, one window, they open in it.
+window.name = 'radio';
+function pagesApart(on) {
+  if (APP.matches) return;
+  for (const a of document.querySelectorAll('a[href$=".html"]:not([href*="//"])')) for (const [k, v] of [['target', '_blank'], ['rel', 'opener'], ['title', 'Opens in a tab of its own, so the radio plays on']]) if (on) a.setAttribute(k, v); else a.removeAttribute(k);
+}
 let warmT = 0;
 function power(on) {
   on = on === undefined ? !R.on : on;
@@ -73,7 +80,7 @@ function power(on) {
     TUNED = null; PLAY = { key: '' }; FILL = null; A.retryAt = 0; dropBytes(); dlog('power off');
     if (UPDATE.build) { dlog('loading the newer build'); setTimeout(() => { if (!R.on) location.reload(); }, 400); } // checkBuild
   }
-  setPlaybackState(); drawDial(); drawEye(0); render();
+  pagesApart(on); setPlaybackState(); drawDial(); drawEye(0); render();
 }
 // The tuning knob goes round with the hand: its star turns three times across a band, so a turn of the hand is a third of
 // one. Held by the eye, too near the middle to go round, it goes by how far it's drawn up or to the right.

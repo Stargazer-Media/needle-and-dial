@@ -119,6 +119,15 @@ if (window.launchQueue) launchQueue.setConsumer(({ targetURL }) => {
 setBand(R.band, true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === R.sleep); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
 renderRadioLog();
+// A link to a place on this page (About's to the app, every page's to the privacy note) lands once the wall and the log have
+// filled in above it: the browser had aimed before that, and with the page's glide (the style's landed) it stopped
+// thousands of pixels short. A page loaded again goes back to where it was.
+{
+  const nav = performance.getEntriesByType('navigation')[0], at = location.hash.length > 1 && (!nav || nav.type === 'navigate') && document.getElementById(location.hash.slice(1));
+  if (at) at.scrollIntoView();
+  if (location.hash === '#radio') history.replaceState(null, '', location.pathname + location.search);
+  requestAnimationFrame(() => document.documentElement.classList.add('landed'));
+}
 setInterval(render, 500); setInterval(updateRadioLog, 30000);
 setInterval(() => { if (LATER.length && weekStart(weekOf(LATER[0].from)) - WEEK_LEAD <= nowS()) fetchLater(); renderLog(); if (LATE.size) stationsBack(); }, 15000);
 if (SNAPS.some((s) => s.juke)) loadCrates();

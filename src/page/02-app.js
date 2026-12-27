@@ -20,6 +20,7 @@ $('#appGet').addEventListener('click', async () => {
 addEventListener('appinstalled', () => {
   dlog('installed as an app'); offered(null); keepSoon();
   $('#appSay').textContent = 'Needle & Dial is installed, with your other apps. You can close this tab.'; $('#appSay').hidden = false; tell($('#appSay').textContent);
+  $('#appHow').hidden = true; // how to install it, done
 });
 // The app keeps a copy of the site on the device, so that it opens with no connection: src/sw.js, which says why no one
 // else does. The first is asked for ten seconds on, since the radio's first program may still be loading; from then on
