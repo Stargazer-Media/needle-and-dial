@@ -803,13 +803,27 @@ def poster_css():
         + f'--cal:url(posters/{s["key"]}-call.svg)}}' for s in TABLE['stations']])
 
 
+def versioned(path):
+    """A picture's address, ending in what's in it as an announcement's does (tools/build.py). For the icons: a browser
+    keeps a tab's for days, and an installed app's until its address changes (docs/app.md)."""
+    return f'{path}?v={hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]}'
+
+
+def icon_links():
+    """The site's icons in a page's head (icons/, printed by tools/logo.py): a browser's tab's, and the one an iPhone puts
+    on its home screen."""
+    return '\n'.join(f'<link rel="{rel}" href="{versioned("icons/" + f)}"{more}>' for rel, f, more in (
+        ('icon', 'favicon.ico', ' sizes="32x32"'), ('icon', 'icon.svg', ' type="image/svg+xml"'), ('apple-touch-icon', 'apple-touch-icon.png', '')))
+
+
 def head_tags(listed):
-    """The head's tags that name the site's address (audit C5): its canonical address, and the address and picture a
-    shared link shows, which must be whole addresses; and, on a page search engines should leave out, a noindex tag.
-    The site's other tags (its description, icons, colour) are in the template."""
+    """The head's tags that the build writes in: the site's icons, and those that name its address (audit C5), which are
+    its canonical address, and the address and picture a shared link shows, which must be whole addresses; and, on a
+    page search engines should leave out, a noindex tag. The site's other tags (its description, colour) are in the
+    template."""
     url = SITE['url']
     assert re.fullmatch(r'https://[^\s"<>&]+/', url), url
-    tags = [f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{url}icons/share.jpg">']
+    tags = [icon_links(), f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{url}icons/share.jpg">']
     return '\n'.join((['<meta name="robots" content="noindex">'] if not listed else []) + tags)
 
 

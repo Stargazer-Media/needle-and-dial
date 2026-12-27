@@ -12,7 +12,9 @@ Android Auto, widgets, reminders) is in the [README's roadmap](../README.md#road
   page's own.
 - **Its icons**, `icons/app-*.png`, the logo, printed by `tools/logo.py`. `app-mask.png` has the building in the
   middle with room to spare, because Android cuts each icon to the phone's own shape. An iPhone uses
-  `apple-touch-icon.png`.
+  `apple-touch-icon.png`. Each icon's address ends in what's in it, because since version 144 Chrome takes the same
+  address for the same picture: an app that's installed gets a new icon only under a new one, once the listener has
+  reviewed it ([how](https://developer.chrome.com/blog/improvements-to-web-app-updates)).
 - **The install window's pictures**, `icons/app-*.webp`: two from a phone and one from a computer, of the page as
   built. When the look changes, take them again: `python3 tools/build.py && node tools/app_pictures.js`, and look at
   them.

@@ -21,7 +21,7 @@ import html
 import json
 import re
 
-from ndlib import ROOT, SITE, TABLE, follow, head_catalog, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, week_date, week_index
+from ndlib import ROOT, SITE, TABLE, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, week_date, week_index
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -162,9 +162,7 @@ def page(name, title, desc, body, listed):
 <meta name="description" content="{esc(typeset(desc))}">
 <meta name="theme-color" content="{ground}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{ink}" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="icons/favicon.ico" sizes="32x32">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+{icon_links()}
 <link rel="manifest" href="app.webmanifest">
 {robots}<link rel="canonical" href="{esc(SITE['url'] + name)}">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>

@@ -137,7 +137,12 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
   if (/<meta name="robots" content="noindex">/.test(head) === !!site.listed) bad(site.listed ? 'a noindex tag, though src/site.json lists the site' : 'no noindex tag, though src/site.json says the site is not listed yet');
   const icons = [...head.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)].map((m) => m[1]);
   if (icons.length < 3) bad(`icons in the head: ${icons.join(', ')}`);
-  for (const href of icons) if (!fs.existsSync(__dirname + '/../dist/' + href)) bad(`the icon ${href} isn't beside the page`);
+  // Each icon, and the app's (tools/app.py), under an address that ends in what's in it: a new one under the old address wouldn't show (docs/app.md).
+  for (const href of [...icons, ...JSON.parse(fs.readFileSync(__dirname + '/../dist/app.webmanifest', 'utf8')).icons.map((i) => i.src)]) {
+    const [f, v] = href.split('?v='), at = __dirname + '/../dist/' + f;
+    if (!fs.existsSync(at)) bad(`the icon ${href} isn't beside the page`);
+    else if (require('crypto').createHash('sha256').update(fs.readFileSync(at)).digest('hex').slice(0, 10) !== v) bad(`the icon ${href} isn't named by what's in it`);
+  }
   const jpegSize = (b) => { for (let i = 2; i + 9 < b.length;) { if (b[i] !== 0xff) return null; const m = b[i + 1], n = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + n; } return null; };
   // The picture a shared link shows: beside the page, the size the head says, and light enough for the apps that show none over 300 KB.
   const share = fs.existsSync(__dirname + '/../dist/icons/share.jpg') ? fs.readFileSync(__dirname + '/../dist/icons/share.jpg') : null, big = share && jpegSize(share);
