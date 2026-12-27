@@ -24,6 +24,7 @@ their own can stay closed. The [license](LICENSE) is what counts, not this summa
 | The name Needle & Dial, its logo, and the stations' names, call letters and pictures | `icons/`, `posters/`, and wherever they appear | Not licensed: a copy needs its own (below) |
 | What others wrote: the titles, credits, descriptions and other details of recordings, saved from the Internet Archive, the Library of Congress, NASA and other sources | In `catalog/`, `snapshots/` and `research/` | Its owners'. The MPL covers what this project added: which recordings, in what order, the notes and the code |
 | The page's typeface | `fonts/` | The SIL Open Font License, a copy beside it |
+| Facebook's, Instagram's and X's logos | `src/logos/` | Trademarks of Meta and X Corp., here to link to the site's accounts and for that alone. Each network's brand rules say how they may be used. The files are drawn from [Simple Icons](https://simpleicons.org/), which has put its own in the public domain (CC0) |
 | The recordings the stations play | Not here: they stream from the Internet Archive | Their uploaders' and rights holders'. `catalog/rights.json` lists those under a Creative Commons license |
 | The packages the tools use | Not here: `package.json` and `requirements/` name them | Each its own |
 
@@ -39,8 +40,8 @@ You're welcome to, with a name and a voice of its own:
    station, so they fail until you record your own (`tools/voices/`).
 2. Change the name and the pictures: `src/index.template.html`, `tools/site_pages.py`, `src/stations.json`,
    `icons/` and `posters/`.
-3. Change the addresses, so that your listeners' reports and takedown requests reach you: the site's in `src/site.json`,
-   the mail addresses in `src/page/15-report.js`, `src/index.template.html`, `tools/site_pages.py` and
-   `.github/SECURITY.md`, and the repository's wherever `mattforney/needle-and-dial` appears. The Internet Archive reads
-   that last one, in the tools' requests, to know whose they are.
+3. Change the addresses, so that your listeners' reports and takedown requests reach you: the site's, and its accounts'
+   on other networks, in `src/site.json`, the mail addresses in `src/page/15-report.js`, `src/index.template.html`,
+   `tools/site_pages.py` and `.github/SECURITY.md`, and the repository's wherever `mattforney/needle-and-dial` appears.
+   The Internet Archive reads that last one, in the tools' requests, to know whose they are.
 4. Keep the license lines, and link to your own source where the page names this repository.
