@@ -34,7 +34,7 @@ HUMAN = 'Human'
 RULES = [(re.compile(path), part) for path, part in [
     (r'credits/', None),
     (r'(.*/)?README\.md$|research/(.*/)?(FINDINGS|heard|stations-to-come)\.md$', 'Notes'),
-    (r'(audio|catalog|fonts|snapshots|tools/fixtures|\.impeccable)/|icons/.*(?<!\.svg)$', None),
+    (r'(audio|catalog|fonts|snapshots|src/logos|tools/fixtures|\.impeccable)/|icons/.*(?<!\.svg)$', None),
     (r'(LICENSE|package-lock\.json|requirements/.*\.txt)$', None),
     (r'(tools|research)/(.*/)?(test_[^/]*|gate_c\.js)$', 'Tests'),
     (r'research/.*\.(py|js|sh|yml)$', 'Research'),

@@ -148,7 +148,7 @@ for s in SITE['social']:
 for name, text in [('index.html', (DIST / 'index.html').read_text(encoding='utf-8')), *texts.items()]:
     footer = re.search(r'<footer.*?</footer>', text, re.S)
     check(footer and 'href="https://archive.org/donate"' in footer.group(0), f'{name}: no link in its footer to the Archive\'s donate page')
-    follow = re.findall(r'<a href="([^"]+)" target="_blank" rel="noopener">([^<]+)</a>', footer.group(0).partition('<nav class="follow"')[2]) if footer else []
+    follow = re.findall(r'<a href="([^"]+)" target="_blank" rel="noopener" aria-label="([^"]+)"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg></a>', footer.group(0).partition('<nav class="follow"')[2]) if footer else []
     check(follow == [(s['url'], s['name']) for s in SITE['social']], f'{name}: its footer links {follow}, not the accounts in src/site.json')
 
 # 3. About and Updates
