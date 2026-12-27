@@ -370,7 +370,7 @@ async function presetBanks(browser) {
   await page.click('#presets button[data-slot="1"]'); await sleep(1500); // the band switch left the pointer where it was: on to Free Form
   // The hold is a real press at the button's spot on screen: bring the bank to the top, above the debug
   // panel pinned to the bottom of the window (whether it covered the button depended on the card's height).
-  await page.evaluate(() => document.querySelector('#presets').scrollIntoView({ block: 'start' })); await sleep(100);
+  await page.evaluate(() => document.querySelector('#presets').scrollIntoView({ block: 'start', behavior: 'instant' })); await sleep(100);
   const box = await page.locator('#presets button[data-slot="3"]').boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2;
   const under = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('#presets button[data-slot="3"]') ? '' : (e ? e.id || e.className || e.tagName : 'nothing'); }, [cx, cy]);
   if (under) problems.push('something covers preset 4: ' + under);
@@ -392,7 +392,7 @@ async function presetUndo(browser) {
   const { page } = t, problems = [];
   const bank = () => page.evaluate(() => [...document.querySelectorAll('#presets button')].map((b) => b.querySelector('b').textContent));
   const hold = async (slot) => {
-    await page.evaluate(() => document.querySelector('#presets').scrollIntoView({ block: 'start' })); await sleep(100);
+    await page.evaluate(() => document.querySelector('#presets').scrollIntoView({ block: 'start', behavior: 'instant' })); await sleep(100);
     const box = await page.locator(`#presets button[data-slot="${slot}"]`).boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down(); await sleep(900); await page.mouse.up(); await sleep(250);
   };
@@ -658,15 +658,12 @@ async function licenseCard(browser) {
       links: [...document.querySelectorAll('#card .prights a')].map((a) => ({ href: a.href, rel: a.rel })) }; });
   const r = (RIGHTS.items || {})[c.seg.id], L = r && RIGHTS.licences[r[0]], name = L ? L[0] : c.seg.l;
   if (!name) problems.push(`no license known for ${c.seg.id}: Free Form's catalog gives every album one`);
-  else if (card.lic.replace(/ ↗$/, '') !== name || !card.shown) problems.push(`the card's rights line should end with “${name}”, in view: “${card.rights}”`);
+  else if (card.lic !== name || !card.shown) problems.push(`the card's rights line should end with “${name}”, in view: “${card.rights}”`);
   if (L && !(card.links.length === 1 && card.links[0].href === L[1] && /license/.test(card.links[0].rel))) problems.push(`the card should link ${L[1]} as its license: ${JSON.stringify(card.links)}`);
   if (!L && card.links.length) problems.push('a license link with no link to give');
   return finish(t, 'the card names the license and links it: a Free Form track', problems);
 }
 
-// With the radio off, the page should rest (audit P1, 2 Dec): its power glow animates only opacity, which the browser
-// runs off the main thread. The old box-shadow pulse restyled the page every frame, about 60 times a second; the
-// page's own clock, guide and Radio Log come to a few.
 // A page left open learns of a new build (audit A2, 3 Dec): back in the foreground it asks for version.json, and with
 // a newer build out, a radio that's off loads it at once; one that's playing shows the update line instead, and loads
 // the newer build when it's turned off.
@@ -1081,22 +1078,53 @@ async function newBuild(browser) {
   await ctx.close();
   return { name, ok: !problems.length, problems, log: '' };
 }
-async function idleRestyle(browser) {
-  const name = 'an idle page restyles a few times a second, not every frame';
-  const ctx = await browser.newContext(), problems = [], errors = [];
+// A page with its posters, its graphics chip under the name given, and a count of how often its poster is drawn and of
+// the fades its root starts.
+async function withPosters(ctx, chip) {
+  const file = (r) => { const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname)); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: 'not found' }); };
   await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: HTML }));
-  await ctx.route('http://nd.test/jukebox/**', (r) => {
-    const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
-    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
-  });
+  for (const d of ['jukebox', 'posters']) await ctx.route(`http://nd.test/${d}/**`, file);
   await ctx.route('https://archive.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await serveWeeks(ctx);
+  await ctx.addInitScript((name) => {
+    window.__prints = window.__fades = 0; addEventListener('transitionrun', (e) => { if (e.target === document.documentElement) window.__fades++; });
+    const G = window.WebGLRenderingContext && WebGLRenderingContext.prototype; if (!G) return; const { drawArrays, getParameter } = G;
+    G.drawArrays = function (...a) { window.__prints++; return drawArrays.apply(this, a); };
+    G.getParameter = function (k) { const v = getParameter.call(this, k); return k === 0x9246 || (k === this.RENDERER && v !== 'WebKit WebGL') ? name : v; }; // 0x9246: the chip's own name, from the extension Chrome gives it by
+  }, chip);
+}
+// The poster is drawn live where a graphics chip does the drawing. Where there's none it's the one printed beforehand:
+// drawn on the processor, the live one took the time the radio needs, and the sound came in late (GitHub's own machines,
+// 27 Dec 2026). And the page's inks change at once: a fade of them restyles all of the page at every frame.
+async function posterWays(browser) {
+  let name = 'the poster: drawn live with a graphics chip, printed beforehand without one'; const problems = [], errors = [];
+  for (const chip of ['A Graphics Chip', 'SwiftShader']) {
+    const ctx = await browser.newContext(), live = chip !== 'SwiftShader'; await withPosters(ctx, chip);
+    const page = await ctx.newPage(); page.on('pageerror', pageError(errors)); await page.goto('http://nd.test/');
+    const now = () => page.evaluate(() => ({ prints: window.__prints, fades: window.__fades, flat: document.querySelector('#radio').classList.contains('nogl'), art: document.querySelector('#art').style.backgroundImage, call: document.querySelector('#room').style.maskImage }));
+    await sleep(1500); const one = await now(); await page.keyboard.press('2'); await sleep(1500); const two = await now();
+    if (live && !(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl')))) name += ' (no WebGL here, so only the printed one)';
+    else if (live && (one.flat || two.flat || !one.prints || two.prints <= one.prints)) problems.push(`with a chip, the poster isn't drawn live: ${JSON.stringify([one, two])}`);
+    else if (!live && !(one.flat && two.flat && !two.prints && /posters\/\w+\.webp/.test(one.art) && /posters\/\w+-call\.svg/.test(one.call) && one.art !== two.art && one.call !== two.call)) problems.push(`with no chip, the poster isn't the printed one: ${JSON.stringify([one, two])}`);
+    if (two.fades) problems.push("the page's inks fade as the station changes: every frame of that restyles the whole page");
+    await ctx.close();
+  }
+  for (const e of errors) problems.push('page error: ' + e);
+  return { name, ok: !problems.length, problems, log: '' };
+}
+// With the radio off, the page should rest (audit P1, 2 Dec): nothing on it moves, so its style is worked out again only
+// for its own clock, guide and Radio Log, a few times a second, where a glow on the Power key once made it 60; and its
+// poster, once it's printed, isn't printed again.
+async function idleRestyle(browser) {
+  const name = 'an idle page restyles a few times a second, not every frame, and leaves its poster alone';
+  const ctx = await browser.newContext(), problems = [], errors = []; await withPosters(ctx, 'A Graphics Chip');
   const page = await ctx.newPage();
   page.on('pageerror', pageError(errors));
   await page.goto('http://nd.test/');
-  await sleep(1500);
-  if (!(await page.evaluate(() => document.getAnimations().some((a) => a.animationName === 'pulse' && a.playState === 'running')))) problems.push("the power key's glow isn't running, so this check proves nothing");
-  // Chrome's own count of style recalculations: outside Chrome, the glow running is all this checks.
+  await sleep(2500);
+  const moving = () => page.evaluate(() => ({ prints: window.__prints, names: document.getAnimations().filter((a) => a.playState === 'running').map((a) => a.animationName || a.transitionProperty || 'something') }));
+  const first = await moving();
+  // Chrome's own count of style recalculations: outside Chrome, the page standing still is all this checks.
   let n = 'not counted outside Chrome';
   if (CHROME) {
     const cdp = await ctx.newCDPSession(page);
@@ -1106,7 +1134,10 @@ async function idleRestyle(browser) {
     await sleep(10000);
     n = (await restyles()) - before;
     if (n > 200) problems.push(`${n} style recalculations in 10 s with the radio off: something animates on the main thread every frame`);
-  }
+  } else await sleep(3000);
+  const last = await moving();
+  if (first.names.length || last.names.length) problems.push(`with the radio off, something moves: ${[...first.names, ...last.names].join(', ')}`);
+  if (last.prints > first.prints + 1) problems.push(`with the radio off, the poster was printed ${last.prints - first.prints} times more after it settled`);
   for (const e of errors) problems.push('page error: ' + e);
   await ctx.close();
   return { name: name + (CHROME ? ` (${n} in 10 s)` : ` (${n})`), ok: !problems.length, problems, log: '' };
@@ -1149,7 +1180,7 @@ async function lockWhileLoading(browser, ua) {
   if (!/paused as the screen locked while loading; restarting/.test(s.log)) problems.push('no restart in the log');
   if (ua && !/audio direct, with keep-alive/.test(s.log)) problems.push('expected direct audio with the keep-alive on iPhone');
   // On iPhone the volume dial stays, fixed at its default: turning it changes nothing, and a tap says why.
-  const knob = await page.evaluate(() => { const k = document.querySelector('#volKnob'), before = window.SKY.R.vol; k.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); k.scrollIntoView({ block: 'start' }); return { fixed: k.classList.contains('fixed') && k.getAttribute('aria-disabled') === 'true', before, after: window.SKY.R.vol }; });
+  const knob = await page.evaluate(() => { const k = document.querySelector('#volKnob'), before = window.SKY.R.vol; k.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); k.scrollIntoView({ block: 'start', behavior: 'instant' }); return { fixed: k.classList.contains('fixed') && k.getAttribute('aria-disabled') === 'true', before, after: window.SKY.R.vol }; });
   await page.click('#volKnob', { timeout: 5000, force: true }); // a real tap, above the debug panel (force: Playwright won't tap what's marked disabled)
   knob.label = await page.evaluate(() => document.querySelector('#volKnob').nextElementSibling.textContent);
   if (ua && !(knob.fixed && knob.before === 0.75 && knob.after === 0.75 && /Phone buttons/.test(knob.label))) problems.push('on iPhone the volume dial should stay at its default and point to the phone’s buttons: ' + JSON.stringify(knob));
@@ -2351,6 +2382,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["saved settings damaged: the page starts as if they weren't there, and plays on", () => savedDamaged(browser)],
     ["a record's title holds markup and <!--<script: the page plays it and shows the title as written", () => markupTitle(browser)],
     ['the content policy: injected markup runs no script, and nothing loads from elsewhere', () => policyRefuses(browser)],
+    ['the poster: drawn live with a graphics chip, printed beforehand without one', () => posterWays(browser)],
     ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],
     ['a newer build: loaded at once with the radio off, and on power-off while playing', () => newBuild(browser)],
     ["the fade's level, worked out, agrees with the gain's own", () => fadeModel(browser)],

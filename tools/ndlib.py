@@ -766,15 +766,41 @@ def page_source():
     return out[:-1] if out.endswith('\n') else out
 
 
+def typeset(html):
+    """A page's own words with a printer's apostrophes and quotes, for the keyboard's: in the text between its tags, never
+    in a tag, a comment, a script or a style. A recording's title keeps its own, since it comes escaped (&#x27;)."""
+    curl = lambda x: re.sub(r'"([^"\n]+)"', r'“\1”', re.sub(r"(?<=\w)'|^'(?=s\b)", '’', x))  # noqa: E731
+    return ''.join(x if x.startswith('<') else curl(x) for x in re.split(r'(<!--.*?-->|<(?:script|style)\b.*?</(?:script|style)>|<[^>]*>)', html, flags=re.S))
+
+
 def page_template():
     """src/index.template.html with the page's own script written in where it says __PAGE__ (page_source): the page
     tools/build.py fills, and the page's code as the tools that read it read it."""
-    tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
+    tpl = typeset((ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8'))
     assert tpl.count('__PAGE__') == 1, 'the template should hold __PAGE__ once'
     return tpl.replace('__PAGE__', page_source())
 
 
-PLACEHOLDERS = ('__HEAD__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
+PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
+
+
+def lifted(ink):
+    """A poster's ground as it letters the page by night: lifted toward the night's paper (print, in src/stations.json)."""
+    (a, b), t = ([int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (ink, TABLE['print']['night'])), TABLE['print']['lift']
+    return '#' + ''.join(f'{round(x + (y - x) * t):02x}' for x, y in zip(a, b, strict=True))
+
+
+def poster_css():
+    """The stations' posters for a page's style: the paper they're printed on, and on whatever carries a station's key (a
+    preset, a row of the list) its ground and key ink (inks, in src/stations.json), the ink its call letters are in (lead,
+    there: its first colour, or its second), its ground as it letters the page by night, and its pictures (posters/,
+    printed by tools/posters.py): the wall's poster and the preset's by day and by night, and the call letters. The
+    template says which are shown when."""
+    pics = {'day': '', 'night': '-night', 'sday': '-stamp', 'snight': '-stamp-night'}
+    return '\n'.join([f':root{{--stock:{TABLE["print"]["paper"]};--stock-n:{TABLE["print"]["night"]}}}'] + [
+        f'[data-key="{s["key"]}"]{{--g:{s["inks"][0]};--k:{s["inks"][3]};--l:{s["inks"][s.get("lead", 1)]};--n:{lifted(s["inks"][0])};'
+        + ''.join(f'--{v}:url(posters/{s["key"]}{end}.webp);' for v, end in pics.items())
+        + f'--cal:url(posters/{s["key"]}-call.svg)}}' for s in TABLE['stations']])
 
 
 def head_tags(listed):
