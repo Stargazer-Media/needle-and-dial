@@ -174,11 +174,10 @@ components:
     textColor: "{colors.stock}"
     padding: "34px 14px 52px"
   follow:
-    backgroundColor: "{colors.stock}"
-    textColor: "{colors.key}"
+    backgroundColor: "{colors.key}"
+    textColor: "#ffffff"
     rounded: "{rounded.none}"
-    height: "48px"
-    padding: "5px 15px"
+    size: "48px"
 ---
 
 # Design System: Needle & Dial
@@ -227,7 +226,7 @@ A device in its dark setting gets another print, not a dimmed one. The station's
 ### Named Rules
 **The Four Inks Rule.** A station's poster, stamp, lock-screen picture and page use its own four inks and the stock. A fifth color is a mistake.
 
-**The Old Ink Rule.** No bright, pure or neon color, and no plain grey, black or white. If it couldn't have come off a press in 1935, it doesn't go on.
+**The Old Ink Rule.** No bright, pure or neon color, and no plain grey, black or white. If it couldn't have come off a press in 1935, it doesn't go on. The one exception is the other networks' logos in the footer.
 
 **The Readable-Quiet Rule.** Quiet text is a lighter mix of the key ink, never an opacity, and never under 4.5:1 on what's behind it.
 
@@ -324,7 +323,7 @@ Every station's poster, whole: its call letters across the top in their own face
 Hours in columns under heads in black Archivo, on the station's ground. A listing is a time, call letters (underlined; pressing them tunes) and a title that links to its Archive item. What's on now is on a strip of stock. The days are blocks, like the switches.
 
 ### The Footer
-The colophon, on the key ink: the fine print and, on the radio's page, the way to the other pages over it. Beside that on all five pages, or under it where there's no room, is **Follow Needle & Dial**: the site's accounts on other networks, each a block of stock with the network's name in the key ink, like the Radio Log's days. They're names and never logos, because Facebook doesn't let a site print its logo in colors of the site's own, and a fifth color is a mistake here. The blocks stand 10px apart, to leave room for the ring around the one in focus, which by day is their own color.
+The colophon, on the key ink: the fine print and, on the radio's page, the way to the other pages over it. Beside that on all five pages, or under it where there's no room, is **Follow Needle & Dial**: the site's accounts on other networks, by their logos (Matt, 27 December 2026), 36px each and spread as wide as the line over them. They're the one thing on the site in plain white, by day and by night, because they aren't the site's to ink: Facebook allows its logo in its own blue or in white and in no color of a site's own, X in black or in white, and Instagram in any one color. Each keeps at least half its width clear all around, as Facebook and Instagram ask. In colors the reader has set for every page they take the text's.
 
 ### The Pages Beside the Radio
 About, Updates, Credits and What doesn't air (`tools/site_pages.py`): each opens on a poster in four inks of its own ("print", "pages"), a transmitter hut and its mast standing on the text below, with the title on the same ground and the mast's waves crossing all of it. The mast on What doesn't air is silent ("silent"): no waves. Then comes each part's heading beside what it heads, on stock. Credits' parts carry their stations' posters, and About's stations their stamps' pictures.

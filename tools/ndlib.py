@@ -815,11 +815,14 @@ def head_tags(listed):
 
 def follow():
     """Follow Needle & Dial, in the footer of the radio's page and of each page beside it: the site's accounts on other
-    networks (social, in src/site.json), each opening in a tab of its own, so the radio plays on. They're the networks'
-    names and not their logos: Facebook doesn't let a site print its logo in colours of the site's own, and these pages
-    have no others (DESIGN.md)."""
+    networks (social, in src/site.json), each opening in a tab of its own, so the radio plays on. Each is its network's
+    logo (src/logos, by its name in small letters), and the link gives its name to a screen reader. The pages' styles
+    print all of them in white, the one colour the three networks each allow (DESIGN.md)."""
     assert all(re.fullmatch(r'https://[^\s"<>&]+', s['url']) for s in SITE['social']), SITE['social']
-    links = ''.join(f'<a href="{s["url"]}" target="_blank" rel="noopener">{s["name"]}</a>' for s in SITE['social'])
+    links = ''
+    for s in SITE['social']:
+        logo = (ROOT / 'src' / 'logos' / f'{s["name"].lower()}.svg').read_text(encoding='utf-8').strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
+        links += f'<a href="{s["url"]}" target="_blank" rel="noopener" aria-label="{s["name"]}">{logo}</a>'
     return f'<nav class="follow" aria-labelledby="followh"><p id="followh">Follow Needle &amp; Dial</p><div>{links}</div></nav>'
 
 
