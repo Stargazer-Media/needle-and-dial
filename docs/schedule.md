@@ -50,7 +50,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     are the station's own.
   - One that falls in an evening's block takes its slot, and the evening goes on around it (`held` in
     `tools/blocks.py`, `setSpans` in the engine). A marathon, or a window of Story Hour's kinds of story, that it runs
-    into gives way whole; the children's hour keeps its window, so its gaps still get only children's poems.
+    into gives way whole; the children's hour goes round it as an evening does, with children's stories, and children's
+    poems between them.
   - The Gramophone and the Jukebox play the day's records through that day's hours (`only`): Palm Sunday's, Good
     Friday's and Easter Sunday's, each on its own day. On the Gramophone those hours are its sacred records' (`sacred`),
     which fill what the day's own leave.

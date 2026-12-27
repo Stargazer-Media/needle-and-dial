@@ -180,11 +180,11 @@ function buildWeek(S, week, P, soft, before) {
   // Story Hour's children's hour (its nights of children's stories, from the week of 4 Jan 2027) has only children's
   // poems between its stories (Matt, 7 Dec 2026): the poems the catalog lists as its children's (P.kidPoems), and only in
   // a week that has such a night, so no other week's draws change.
-  const kidsNights = S.key === 'storytime' && P.kidPoems && P.kidPoems.size ? (P['night_' + S.key] || []).filter((nt) => nt.g === 'kids') : [];
-  const kidsList = kidsNights.length ? (P.poems || []).filter((x) => P.kidPoems.has(x.id + '/' + x.f)) : [];
+  const kidsHours = S.key === 'storytime' && P.kidPoems && P.kidPoems.size ? P.kidHours || [] : [];
+  const kidsList = kidsHours.length ? (P.poems || []).filter((x) => P.kidPoems.has(x.id + '/' + x.f)) : [];
   const kfill = kidsList.length ? S.fill.map(([name, max], i) => (name === 'poems' ? poolOf(kidsList, max, 48) : pools[i])) : null;
   const holFill = (x) => { if (!xfill) return null; const d = Math.floor(x / 86400), ymd = dayOf(week, d), md = ymd.slice(5); return holDay(S, P, ymd) && (few || HOL_FILL).some(([day, h]) => day === md && x - d * 86400 >= h * HOUR) ? xfill : null; };
-  const fillsAt = (x) => (kfill && kidsNights.some((nt) => x >= nt.a && x < nt.x) ? kfill : holFill(x) || pools);
+  const fillsAt = (x) => (kfill && kidsHours.some(([a, e]) => x >= a && x < e) ? kfill : holFill(x) || pools);
   // the shortest gap a fill can count on: the 20th-percentile item of its finest pool
   const least = Math.min(...pools.map((pl) => pl.pool.a.map((x) => x.d).sort((x, y) => x - y)[Math.floor(pl.pool.a.length / 5)]));
   let last = null;

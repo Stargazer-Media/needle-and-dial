@@ -9,6 +9,7 @@
 //   - a poem or a record of Easter's opening the gaps on Easter Sunday, and no other day
 //   - the regular evenings and marathons as they'd be: an evening goes round Easter's programs, whole but for what they
 //     leave no room for, and a marathon one runs into gives way
+//   - Story Hour's children's hour round Easter's stories in it: children's stories, and only children's poems between
 //   - every station's weeks whole: segments end to end from Monday 00:00 Eastern to the next
 //     node tools/test_easter.js
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -106,6 +107,21 @@ for (const s of drafted.raw) for (const [key, windows] of Object.entries(drafted
   }
 }
 ok(`the regular evenings and marathons, ${round} evenings going round Easter's programs, which leave no room for ${shed} of theirs`);
+
+// Story Hour's children's hour (Matt's rule of 7 Dec 2026: children's stories, and between them only children's poems)
+// round Easter's stories in it: nothing starts there but those, the hour's own children's stories, and children's poems.
+let hours = 0, stories = 0;
+for (const s of drafted.raw) {
+  const w = api.weekOf(s.from), start = api.weekStart(w), kids = (s.catalog.storytime.n || []).filter((nt) => nt.g === 'kids'), poems = new Set(s.catalog.storytime.pk);
+  if (!kids.length) bad(`week of ${s.from}: Story Hour has no children's hour`);
+  for (const nt of kids) {
+    const own = new Set(nt.p.map((q) => q.i + '/' + q.e.split('|')[0])), segs = all.storytime.filter((g) => g.at - start >= nt.a && g.at - start < nt.x);
+    for (const g of segs) if (g.k === 'prog' ? !g.hk && !own.has(keyOf(g)) : g.k === 'poem' && !poems.has(keyOf(g))) bad(`${day(g.at)} ${clock(g.at)}: ${g.t} in the children's hour`);
+    hours++;
+    stories += segs.filter((g) => g.k === 'prog' && g.pi === 0).length;
+  }
+}
+ok(`${hours} children's hours on Story Hour, with ${stories} stories, Easter's or children's, and children's poems between them`);
 
 console.log(fail ? `${fail} EASTER CHECK${fail > 1 ? 'S' : ''} FAILED` : 'ALL EASTER CHECKS PASSED');
 process.exit(fail ? 1 : 0);

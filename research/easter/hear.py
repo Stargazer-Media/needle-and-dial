@@ -14,7 +14,8 @@ names the day, the sentences that do with the one either side, and how it opens 
 
 The words go to the run's log and nowhere else, as KOTW's and the commercials' do (research/kotw/listen.py). What is
 saved, research/library/easterheard_N.json.gz, is counts alone: how often each of WORDS is said, and when the first is.
-A recording heard before isn't heard again, so a second run hears what hear.json has gained since.
+A recording heard before isn't heard again, so a second run hears what hear.json has gained since: the lineup's
+stories and poems, and 6925's shows, once picked.
 Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
 """
 import glob
@@ -38,6 +39,7 @@ WORDS = {'easter': r'\beaster\b(?! ?island)', 'friday': r'\bgood friday\b|\bpalm
 SAID = {k: re.compile(v, re.I) for k, v in WORDS.items()}
 STRONG = ('easter', 'friday', 'risen', 'cross', 'lent', 'eggs', 'service')  # what a passage is printed for
 MOST, OPENS, CLOSES, HOURS = 14, 45, 30, 4.6  # passages printed of one, the words of its opening and its end, and how long a share may run
+WHOLE = ('numbers',)  # 6925's shows are printed whole, a minute to a line: no list or book says what a pirate said
 
 
 def share(rows, part, parts):
@@ -96,9 +98,14 @@ def main():
         stamp = lambda t: f'{int(t // 60)}:{int(t % 60):02d}'  # noqa: E731
         print(f"\n## {station} | {what} | {ident}/{name} | {stamp(len(y) / listen.SR)} | {len(words)} words | " + (' '.join(f'{k}={v}' for k, v in counts.items()) or 'none'))
         print('OPENS ' + ' '.join(words[:OPENS]))
-        for at, t in passages[:MOST]:
+        if station in WHOLE:
+            minutes = {}
+            for at, t in said:
+                minutes.setdefault(int(at // 60), []).append(t)
+            passages = [[60 * m, ' '.join(t)] for m, t in minutes.items()]
+        for at, t in passages if station in WHOLE else passages[:MOST]:
             print(f'[{stamp(at)}] {t}')
-        if len(passages) > MOST:
+        if len(passages) > MOST and station not in WHOLE:
             print(f'... and {len(passages) - MOST} more')
         print('CLOSES ' + ' '.join(words[-CLOSES:]), flush=True)
     again = {(r[0], r[1]) for r in done}

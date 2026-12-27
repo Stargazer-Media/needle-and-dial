@@ -78,6 +78,8 @@ function parseCatalog(C) {
   P.poems = C.storytime.p.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a }; }));
   // Its children's poems (research/library/build.py CHILDREN_POEMS, Matt's call of 7 Dec 2026), for its children's hour.
   Object.defineProperty(P, 'kidPoems', { value: new Set(C.storytime.pk || []), enumerable: false }); // out of the way of what walks the lists, as brk is
+  // And the hours themselves, [start, end]: a week whose Easter stories leave one no room for its own has it all the same.
+  Object.defineProperty(P, 'kidHours', { value: (C.storytime.n || []).filter((nt) => nt.g === 'kids').map((nt) => [nt.a, nt.x]), enumerable: false });
   P.shows = C.tapers.s.map(s => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length }; }) }));
   P.vault = P.shows.flatMap(s => s.items.filter(t => t.d >= 150 && t.d <= 660 && !NO_FILL.test(t.t)).map(t => Object.assign({}, t, { k: 'music', vault: true })));
   // Nocturne's works, each from the catalog's upload (i) or, since its second round (5 Dec 2026), its own (w.i).

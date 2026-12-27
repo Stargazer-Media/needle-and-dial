@@ -498,13 +498,26 @@ def blocks_week(k):
     return on(k) and not (_holiday() and ndlib.holiday_in(_holiday(), k, countdown=False))
 
 
+def clear_parts(a, x, held):
+    """The stretches of [a, x) that none of the spans held overlaps, in order: [(start, end)]."""
+    out, t = [], a
+    for s, e in sorted(held):
+        if e > t and s < x:
+            if s > t:
+                out.append((t, s))
+            t = max(t, e)
+    return [*out, (t, x)] if t < x else out
+
+
 def story_nights(lib, k, past=None):
     """Week k's genre hours and author hour on Story Hour, as nights: [{'a', 'e', 'x', 'g', 'p': [{'i', 'n', 'e', 's'}]}],
     a story read in parts as its parts in order, each part with the time of its break (s, seconds into the week: the
     engine plays it there). Each genre's queue, and the author round, stand where the weeks before left them: a week
     with a snapshot (past: {week: its Story Hour nights}, ndlib.story_past) as it aired, one without as worked out the
     same way, from the first block week on (one without blocks plays none). A story the author hour plays isn't in that
-    week's genre hours."""
+    week's genre hours, nor one a season's programs play in them or the author hour in the weeks around it (as with
+    the crate: ndlib.season_lines). The children's hour goes round a season's programs at set times (set_spans), with
+    children's stories in what they leave of it, and is there even where they leave it no room."""
     wins = story_windows(k)
     if not wins:
         return []
@@ -546,22 +559,25 @@ def story_nights(lib, k, past=None):
             continue
         if kk < k and not blocks_week(kk):
             continue
-        ws = story_windows(kk)
+        ws, held = story_windows(kk), set_spans('storytime', kk, ndlib.season(kk))
+        theirs = ndlib.season_lines(ndlib.near_season(kk), 'storytime', lib)
+        off = {u['key'] for u in units if any((u['i'], r) in theirs for r in u['rows'])} if theirs else set()
         author = (rnd[(rnd.index(last) + 1) % len(rnd)] if last in rnd else rnd[(kk - k0) % len(rnd)]) if rnd else None
-        took = {n: _fill(units, mine[author], a, e, x, pb0, least=least, waits=waits[author]) for n, (a, e, x, g) in enumerate(ws) if g == 'author' and author}
+        took = {n: _fill(units, mine[author], a, e, x, pb0, off, least, waits[author]) for n, (a, e, x, g) in enumerate(ws) if g == 'author' and author}
         if any(took.values()):
             last = author
         for i, _ in (y for t in took.values() for y in t):
             elsewhere(i, True)
-        played = {units[i]['key'] for t in took.values() for i, _ in t}
+        played = off | {units[i]['key'] for t in took.values() for i, _ in t}
         for n, (a, e, x, g) in enumerate(ws):
             if g != 'author':
-                took[n] = _fill(units, queues[g], a, e, x, pb0, played, least, waits[g])
+                parts = clear_parts(a, x, held) if g == 'kids' else [(a, x)]
+                took[n] = [y for s, f in parts for y in _fill(units, queues[g], s, min(e, f), f, pb0, played, least, waits[g])]
                 for i, _ in took[n]:
                     elsewhere(i, False)
         if kk == k:
             for n, (a, e, x, g) in enumerate(ws):
-                if took.get(n):
+                if took.get(n) or (g == 'kids' and any(a < f and x > s for s, f in held)):
                     out.append({'a': a, 'e': e, 'x': x, 'g': g, 'p': [{'i': units[i]['i'], 'n': units[i]['a'], 'e': r, 's': B}
                                                                     for i, at in took[n] for r, B in zip(units[i]['rows'], at, strict=True)]})
     return out
@@ -599,11 +615,11 @@ def set_spans(key, k, season):
 
 def clear_of(windows, key, k, season):
     """A station's marathons or genre hours (windows, as marathons and story_nights give them) without those that would run
-    into its season's programs at set times: one of a single series or kind gives way whole. The children's hour gives up
-    its stories alone, and stays the hour whose gaps have only children's poems. An evening goes round them (nights: held)."""
+    into its season's programs at set times: one of a single series or kind gives way whole. An evening goes round them
+    (nights: held), and so does the children's hour (story_nights)."""
     spans = set_spans(key, k, season)
     hit = lambda nt: any(nt['a'] < e + 60 and max(nt['e'], nt['x']) > a for a, e in spans)  # noqa: E731
-    return [dict(nt, p=[]) if hit(nt) else nt for nt in windows if nt.get('g') == 'kids' or not hit(nt)]
+    return [nt for nt in windows if nt.get('g') == 'kids' or not hit(nt)]
 
 
 def story_lib(lib, k, sn):
