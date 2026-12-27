@@ -131,19 +131,19 @@ async function installing() {
 
   await cdp.send('PWA.install', { manifestId: site.url, installUrlOrBundleUrl: site.url });
   await cdp.send('PWA.openCurrentPageInApp', { manifestId: site.url });
-  await until('the page to move into the app', async () => await shown(tab) === '.app-in', 5000).catch(() => {});
+  await until('the page to move into the app', async () => await shown(tab) === '.app-in').catch(() => {});
   check('installed and moved into its window, the page says how the app works instead', await shown(tab) === '.app-in', await shown(tab));
   const launch = (url) => cdp.send('PWA.launch', { manifestId: site.url, ...(url ? { url } : {}) });
   await launch();
-  const app = await until("the app's window", () => ctx.pages().find((p) => p !== tab && p.url() === site.url), 5000);
+  const app = await until("the app's window", () => ctx.pages().find((p) => p !== tab && p.url() === site.url));
   await ready(app);
   await app.evaluate(() => { window.MARK = 1; });
   await launch(site.url + '#AM=640,1110,900');
-  await until("the link's question", () => app.evaluate(() => !document.querySelector('.link-box').hidden), 5000).catch(() => {});
+  await until("the link's question", () => app.evaluate(() => !document.querySelector('.link-box').hidden)).catch(() => {});
   const asks = await app.evaluate(() => [window.MARK, document.querySelector('.link-box').hidden, location.href]);
   check('opened again by a link to a set of presets, it stays as it is and asks whether to use them', asks[0] === 1 && !asks[1] && asks[2] === site.url && ctx.pages().length === 2, asks);
   await launch(site.url + 'about.html');
-  await until('the page the link names', () => /about\.html$/.test(app.url()), 5000).catch(() => {});
+  await until('the page the link names', () => /about\.html$/.test(app.url())).catch(() => {});
   check("and by a link to another of the site's pages, it goes there", /about\.html$/.test(app.url()), app.url());
   await ctx.close(); site.close();
 }
@@ -155,7 +155,7 @@ async function tabs() {
   site.put['/sw.js'] = Buffer.concat([Buffer.from('delete self.InstallEvent;\n'), fs.readFileSync(path.join(DIST, 'sw.js'))]);
   await go(tab, site.url);
   const say = await installed();
-  await until('the log to say so', async () => /the app keeps no copy of the site here/.test(await log(tab)), 5000).catch(() => {});
+  await until('the log to say so', async () => /the app keeps no copy of the site here/.test(await log(tab))).catch(() => {});
   check('a browser with no static routes gets no worker and keeps no copy, and the log says so', /the app keeps no copy of the site here/.test(await log(tab)) && !(await workers(tab)).length && !Object.keys(await copies(tab)).length, [await workers(tab), await copies(tab)]);
   delete site.put['/sw.js'];
   await go(tab, site.url); await installed(); await taken(tab, copyOf(DIST).name);
@@ -202,7 +202,7 @@ self.addEventListener('message', (e) => { if (e.data) for (const t = Date.now();
 
   // The site down: the radio opens from the copy, in its type, with its posters, and so do the pages beside it.
   const opens = async (page) => {
-    await until('the posters', () => page.evaluate(() => performance.getEntriesByType('resource').some((r) => /posters\/.*\.webp/.test(r.name))), 5000).catch(() => {});
+    await until('the posters', () => page.evaluate(() => performance.getEntriesByType('resource').some((r) => /posters\/.*\.webp/.test(r.name)))).catch(() => {});
     return page.evaluate(async () => { await document.fonts.ready; return { type: [...document.fonts].some((f) => f.status === 'loaded'), stations: window.SKY.STATIONS.length, poster: await new Promise((ok) => { const im = new Image(); im.onload = () => ok(true); im.onerror = () => ok(false); im.src = 'posters/whodunit.webp'; }), take: (await fetch(JSON.parse(document.getElementById('announcements').textContent).whodunit.trouble[0].file)).status }; });
   };
   const whole = (o) => o.type && o.stations > 10 && o.poster && o.take === 200;
@@ -245,7 +245,7 @@ async function renewing() {
   const open = async () => { await forget(ctx, app); await go(app, base); return buildOn(app); };
   Object.assign(site, { root: two, log: [] });
   const shows = await open();
-  await taken(app, TWO.name); await until('the old copy to go', async () => Object.keys(await copies(app)).length === 1, 5000).catch(() => {});
+  await taken(app, TWO.name); await until('the old copy to go', async () => Object.keys(await copies(app)).length === 1).catch(() => {});
   const fetched = site.log.filter((x) => x.copying && x.status === 200).map((x) => x.path).sort(), left = Object.keys(await copies(app));
   const said = (await log(app)).split('\n').flatMap((l) => /the app [^:]*copy.*/.exec(l) || []).slice(-3);
   check('a new build is shown as the app opens, and its copy fetches only what changed', shows === 'two' && fetched.every((p) => ['/', '/about.html', '/posters/whodunit.webp'].includes(p)) && fetched.includes('/about.html') && left.join() === TWO.name, { shows, fetched, left });
@@ -258,13 +258,13 @@ async function renewing() {
   const three = build('three', signed('three')), THREE = copyOf(three);
   Object.assign(site, { root: three, put: { '/': fs.readFileSync(path.join(two, 'index.html')) } });
   const half = await open();
-  await until('the log to say the copy came short', async () => /the copy of the site didn’t come whole/.test(await log(app)), 8000).catch(() => {});
+  await until('the log to say the copy came short', async () => /the copy of the site didn’t come whole/.test(await log(app))).catch(() => {});
   site.down = true;
   const kept = await open();
   Object.assign(site, { down: false, put: {} });
   check('a build only half up is left for later, and the copy before it stays whole', half === 'two' && kept === 'two' && Object.keys(await copies(app)).includes(TWO.name), [half, kept, Object.keys(await copies(app))]);
   const then = await open();
-  await taken(app, THREE.name); await until('the old copy to go', async () => Object.keys(await copies(app)).length === 1, 5000).catch(() => {});
+  await taken(app, THREE.name); await until('the old copy to go', async () => Object.keys(await copies(app)).length === 1).catch(() => {});
   check('once it is all up, the app takes it', then === 'three' && Object.keys(await copies(app)).join() === THREE.name, [then, Object.keys(await copies(app))]);
 
   // A branch's preview, under the site: an app of its own, that keeps a copy of its own and leaves the site's be.
@@ -273,7 +273,7 @@ async function renewing() {
   Object.assign(site, { root: four });
   await go(app, base + 'preview/a-branch/'); await taken(app, OTHER.name);
   const both = Object.keys(await copies(app)), who = await buildOn(app);
-  await open(); await taken(app, FOUR.name); await until('the old copy to go', async () => !Object.keys(await copies(app)).includes(THREE.name), 5000).catch(() => {});
+  await open(); await taken(app, FOUR.name); await until('the old copy to go', async () => !Object.keys(await copies(app)).includes(THREE.name)).catch(() => {});
   const after = Object.keys(await copies(app)), w = await workers(app);
   check("a branch's preview is an app of its own, with a copy of its own, and neither touches the other's", its.id === '/preview/a-branch/' && /preview/.test(its.name) && who === 'other' && both.join() === [OTHER.name, THREE.name].sort().join() && after.join() === [FOUR.name, OTHER.name].sort().join() && w.length === 2, [its.id, its.name, who, both, after, w]);
 
@@ -282,7 +282,7 @@ async function renewing() {
   fs.mkdirSync(path.join(five, 'preview')); fs.symlinkSync(other, path.join(five, 'preview', 'a-branch'));
   Object.assign(site, { root: five });
   const off = [await open()];
-  await until('the copy and its worker to go', gone, 10000).catch(() => {});
+  await until('the copy and its worker to go', gone).catch(() => {});
   off.push(await gone(), Object.keys(await copies(app)), await workers(app));
   site.put['/'] = fs.readFileSync(path.join(four, 'index.html'));
   off.push(await open()); await sleep(1500); off.push(await gone(), Object.keys(await copies(app)), await workers(app));
