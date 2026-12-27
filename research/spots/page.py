@@ -52,7 +52,7 @@ li small{display:block;color:var(--mute);font-size:14px}li[hidden]{display:none}
 </style></head><body><main>
 <h1>__TITLE__</h1>
 <p>__SAID__ <b>Play</b> starts one and goes on to the next, so you can let them run and press <b>Leave out</b> on any you don't want. Your marks stay in this browser; <b>Copy my list</b> gives them to paste back.</p>
-<p class="mute">They play from the Internet Archive, before the radio's levels are applied, so some are louder than others here and won't be on the air.</p>
+<p class="mute">They play here straight from the Internet Archive, so some are louder than others. On the air, the radio evens them out.</p>
 <div class="tools"><input id="find" type="search" placeholder="Find a sponsor, a name or a year" aria-label="Find a spot"><button type="button" id="copy">Copy my list</button><span id="count" role="status"></span></div>
 <textarea id="out" readonly hidden aria-label="The spots to leave out"></textarea>
 <div id="list"></div>
