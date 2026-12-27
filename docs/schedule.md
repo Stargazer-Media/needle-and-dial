@@ -58,8 +58,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - On Easter Sunday a gap between programs opens with one of the season's records, or on Story Hour one of its poems
     (`fill`), and the station's own fill takes the rest: there are too few of them to go round.
   - What's kept for the season stays out of the crates and the rotations for two weeks either side of it (`near_season`),
-    with Story Hour's other readings of its stories, so no episode, story or work comes round just before its day or
-    just after.
+    with Story Hour's other readings of its stories and Nocturne's other performances of its works, so no episode, story
+    or work comes round just before its day or just after.
   - `tools/test_easter.js` checks the times, the once, and the evenings around them. `python3 tools/build.py --preview`
     makes a page that plays every pick (`listen/easter.html`).
 - On the nights the clocks change, a program running through 2 AM plays all of it, once: the schedule runs on real

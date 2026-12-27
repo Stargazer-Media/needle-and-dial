@@ -123,8 +123,7 @@ def cataloged(have, keys):
         for group in [*c.get('s', []), *c.get('p', []), *c.get('w', [])]:
             for e in group.get('e') or group.get('t') or []:
                 name, secs = e.split('|')[:2]
-                item, name = (group['i'], name) if group.get('i') else name.split('/', 1)
-                have.setdefault((item, name), float(secs))
+                have.setdefault((group.get('i') or c.get('i'), name), float(secs))  # a work with no item of its own is in the catalog's
     return have
 
 

@@ -274,9 +274,10 @@ def near_season(k):
 
 def without_works(lib, h, key):
     """Nocturne's library (its works, w) or the Taper's Section's (its concerts, s) without any that shares a recording with
-    one a season plays at a set time, for the weeks around it."""
+    one a season plays at a set time, or that is the same work by another orchestra, for the weeks around it."""
     files, kind = {f"{i}/{e.split('|')[0]}" for x in season_programs(h, key).values() for i, e in x}, 'w' if key == 'nocturne' else 's'
-    mine = lambda w: any((f"{w['i']}/" if w.get('i') else '') + e.split('|')[0] in files for e in w['t'])  # noqa: E731
+    works = {(w['c'], w['n']) for w in h[key]['w']} if files and key == 'nocturne' else set()
+    mine = lambda w: (w['c'], w.get('n')) in works or any(f"{w.get('i') or lib.get('i')}/{e.split('|')[0]}" in files for e in w['t'])  # noqa: E731
     return dict(lib, **{kind: [w for w in lib[kind] if not mine(w)]}) if files else lib
 
 
