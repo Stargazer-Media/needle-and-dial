@@ -141,6 +141,12 @@ publish. Then record them again: Actions, Record the news, Run workflow, with th
 Matt hears it and `tools/news/approve.py` lists it ([news.md](news.md)) before it airs, and
 `python3 tools/snapshot.py --add news --week <Monday>` puts it into a week already drafted; pin that week again.
 
+The stations' weather is kept the same way, on the `weather-audio` branch, and named by `catalog/weather.json`, so the
+build says the same of a lost report: "N of the M weather reports the page's weeks name are neither on the weather-audio
+branch nor on the site". Take it off its week too, then record its station again: Actions, Record the weather, Run workflow,
+with the station's key (rocket, say). `tools/weather/approve.py` lists the new recordings ([weather.md](weather.md)), and
+`python3 tools/snapshot.py --add weather --week <Monday>` puts them into a week already drafted; pin that week again.
+
 ## Take a newscast off the air
 
 A day's news is five pieces, and a break airs its news only whole: without a piece, the breaks that would have used it play
@@ -151,6 +157,10 @@ commercials, and without the weather, which is in all of them, none of that day'
    The week on the air: take the same lines out of `snapshots/<this Monday>.json` by hand (`catalog`, `news`, `d`), knowing
    WEMP's commercials are dealt again from that moment, and pin it.
 3. Commit those files and push to `main`: off the air once CI's run passes, as for a takedown (below).
+
+A station's weather is the same, a report a station a day in `catalog/weather.json`, and `--add weather` in step 2 (in the
+week on the air, the station's ads and interludes are dealt again from that moment). A station without a report for a day
+fills its gaps as it did before there was any.
 
 ## Act on a takedown or a report
 

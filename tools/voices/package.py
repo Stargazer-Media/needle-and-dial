@@ -21,10 +21,12 @@ import argparse, json, math, os, re, shutil, subprocess, sys, time, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 APPROVED = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'audio', 'announcements')
 sys.path.insert(0, HERE)
-from audition import SR, log, spoken, stations  # noqa: E402
+from audition import SR, log, spoken, stations, trim  # noqa: E402
 
 LUFS, PEAK = -20.0, -2.0
+LEAD, TAIL, BREATH = 0.05, 0.15, 0.45  # seconds of silence before the voice, after it, and between paragraphs, in what's read_out
 PAD = 0.15  # seconds of silence kept before and after each recording
+SPEED_MOST = 1.06  # the quickest a piece is read to fit its time (read_to_fit): a little quicker than the voice's own pace
 SCRIPTS = os.path.join(HERE, 'scripts.txt')
 # The newscasts (Matt's calls of 10 Dec 2026, in the 840 doc), each read by its anchor in a block "== news KEY voice": not
 # stations, so not in the station table. NND News Radio is the network both 840 stations carry; WEMP News and KOTW News are
@@ -226,9 +228,45 @@ def say(text, call, pron=None, lang='a', others=False):
     return spoken(re.sub(r'\b[KW][A-Z]{2,3}\b' if others else rf'\b{call}\b', lambda m: ' '.join(m[0]), text))
 
 
+def read_out(kokoro, text, voice, call, pron, speed=1.0):
+    """A piece of copy read aloud, a paragraph at a time, a breath between them: the news (tools/news/record.py) and the
+    stations' weather (tools/weather/record.py). Each paragraph has a seed from its voice and its words, so reading it
+    again gives the same reading."""
+    import numpy as np
+    import torch
+    lang, parts = voice[0], []
+    for para in text.split('\n'):
+        torch.manual_seed(zlib.crc32(f'{voice}|{para}'.encode()))
+        got = [r.audio.detach().cpu().numpy() if hasattr(r.audio, 'detach') else np.asarray(r.audio)
+               for r in kokoro.pipeline(lang)(say(para, call, pron, lang), voice=kokoro.voice(voice), speed=speed) if r.audio is not None]
+        parts.append(trim(np.concatenate(got), np))
+    gap = np.zeros(int(BREATH * SR), dtype=np.float32)
+    body = [x for p in parts for x in (p, gap)][:-1]
+    return np.concatenate([np.zeros(int(LEAD * SR), dtype=np.float32), *body, np.zeros(int(TAIL * SR), dtype=np.float32)])
+
+
+def read_to_fit(kokoro, text, voice, call, pron, mp3, rate, most):
+    """A piece read_out into an MP3 at the news's loudness, and again a little quicker, to SPEED_MOST at most, where its
+    voice ends past "most" seconds. Gives the recording's length, where the voice is in it, the speed, and how loud it was
+    as read."""
+    import soundfile as sf
+    speed, wav = 1.0, mp3[:-len('.mp3')] + '.wav'
+    for _ in range(3):
+        audio = read_out(kokoro, text, voice, call, pron, speed)
+        sf.write(wav, audio, SR)
+        raw = level(wav, mp3, rate)
+        os.remove(wav)
+        v = voiced(mp3)
+        if v[1] <= most or speed >= SPEED_MOST:
+            break
+        speed = min(SPEED_MOST, round(speed * v[1] / (most - 0.5), 3))  # quicker, to end half a second inside
+        log(f'  {os.path.basename(mp3)[:-len(".mp3")]}: {v[1]:.1f} s, past its {most:.1f}; again at {speed}')
+    return round(len(audio) / SR, 2), v, speed, round(raw, 1)
+
+
 def level(wav, mp3, rate='96k'):
-    """Two-pass loudness normalisation to LUFS, as one fixed gain (linear), then MP3 (the news's at a lower rate:
-    tools/news/record.py)."""
+    """Two-pass loudness normalisation to LUFS, as one fixed gain (linear), then MP3 (the news's and the weather's at a
+    lower rate: tools/news/record.py, tools/weather/record.py)."""
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', f'loudnorm=I={LUFS}:TP={PEAK}:LRA=11:print_format=json', '-f', 'null', '-'],
                        capture_output=True, text=True, check=True)
     m = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1])
