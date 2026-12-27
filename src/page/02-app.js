@@ -29,13 +29,14 @@ addEventListener('appinstalled', () => {
 function keepSoon() {
   const box = navigator.serviceWorker;
   if (!KEEP || !box || keepSoon.t) return;
-  let on = null;
+  let on = null, last = null;
   const follow = (r) => {
     if (on) return;
     on = r;
     const take = () => {
       const w = r.installing;
-      if (!w) return;
+      if (!w || w === last) return; // the first is there already, and then announced too
+      last = w;
       dlog('the app is taking a copy of the site');
       w.addEventListener('statechange', () => { if (w.state === 'activated') dlog('the app has its new copy of the site'); else if (w.state === 'redundant') dlog('the copy of the site didn’t come whole'); });
     };
