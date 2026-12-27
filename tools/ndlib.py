@@ -78,6 +78,9 @@ def head_catalog(week=None, left_off=True):
         out['holiday'] = mine  # Easter's week carries its programs where Christmas's carry theirs
     if 'jukebox' in out:
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
+    for key in ('nocturne', 'tapers'):
+        if key in out:
+            out[key] = without_works(out[key], near_season(k), key)
     crates = any(key in out for key in (*OTR, 'storytime')) or bool(out.get('gramophone', {}).get('s'))
     left = otr_left_off(k - 1) if left_off and crates else {}
     if 'gramophone' in out:
@@ -98,7 +101,7 @@ def head_catalog(week=None, left_off=True):
         import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
         # An evening goes round a season's programs at set times (Easter's), a marathon that would run into one gives way,
         # and the crate leaves out what they play, as it does the evenings', that week and in the two on either side.
-        nights, near = blocks.blocks_week(k), next((h for d in range(blocks.NEAR + 1) for h in (season(k - d), season(k + d)) if h), None)
+        nights, near = blocks.blocks_week(k), near_season(k)
         for key in OTR:
             if key in out:
                 lib = out[key]
@@ -255,6 +258,20 @@ def season_lines(h, key, lib):
     around it, so none plays again within days."""
     names = set(season_programs(h, key))
     return {(s['i'], e) for s in lib['s'] for e in s['e'] if s['i'] + '/' + e.split('|')[0] in names} if names else set()
+
+
+def near_season(k):
+    """The catalog of the season whose days schedule week k meets, or that of one within blocks.NEAR weeks of it, or None."""
+    import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
+    return next((h for d in range(blocks.NEAR + 1) for h in (season(k - d), season(k + d)) if h), None)
+
+
+def without_works(lib, h, key):
+    """Nocturne's library (its works, w) or the Taper's Section's (its concerts, s) without any that shares a recording with
+    one a season plays at a set time, for the weeks around it."""
+    files, kind = {f"{i}/{e.split('|')[0]}" for x in season_programs(h, key).values() for i, e in x}, 'w' if key == 'nocturne' else 's'
+    mine = lambda w: any((f"{w['i']}/" if w.get('i') else '') + e.split('|')[0] in files for e in w['t'])  # noqa: E731
+    return dict(lib, **{kind: [w for w in lib[kind] if not mine(w)]}) if files else lib
 
 
 def countdown_only(h):
