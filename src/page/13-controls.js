@@ -14,12 +14,44 @@ function sayTuned(S, now) { if (performance.now() - TUNE_SAY > 4000 || justTold(
 let TOLD = -Infinity;
 function tell(text) { TOLD = performance.now(); $('#sr').textContent = text; }
 const justTold = () => performance.now() - TOLD < 3000;
-function sweepTo(band, f, ms) { TUNE_SAY = performance.now(); setBand(band); cancelAnimationFrame(SWEEP); const f0 = R.f[band], t0 = performance.now(); ms = CALM.matches ? 1 : ms || 650; const step = (t) => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; R.f[band] = f0 + (f - f0) * e; drawNeedle(); if (k < 1) SWEEP = requestAnimationFrame(step); else { save(); renderPresets(); } }; SWEEP = requestAnimationFrame(step); }
+// The needle's way to a station. A frame's own time can be a little before the call that asked for it, hence k from 0: a
+// sweep of 1 ms would otherwise start far off the scale, on another station's poster.
+function sweepTo(band, f, ms) { TUNE_SAY = performance.now(); setBand(band); cancelAnimationFrame(SWEEP); const f0 = R.f[band], t0 = performance.now(); ms = CALM.matches ? 1 : ms || 650; const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; R.f[band] = f0 + (f - f0) * e; drawNeedle(); if (k < 1) SWEEP = requestAnimationFrame(step); else { save(); markPresets(); } }; SWEEP = requestAnimationFrame(step); }
 function seek(dir) { const list = bandStations(R.band).sort((a, b) => a.f - b.f), f = R.f[R.band]; const tgt = dir > 0 ? (list.find(S => S.f > f + 0.05) || list[0]) : ([...list].reverse().find(S => S.f < f - 0.05) || list[list.length - 1]); sweepTo(R.band, tgt.f, 500 + Math.min(1100, Math.abs(tgt.f - f) / (RANGE[R.band][1] - RANGE[R.band][0]) * 2400)); }
 // The band switch, and the B key, change the scale under the pointer, and say where it stands there.
 function switchBand(b) { if (b === R.band) return; cancelAnimationFrame(SWEEP); TUNE_SAY = performance.now(); setBand(b); $('#sr').textContent = dialText(b, R.f[b]); }
-function nudge(df) { cancelAnimationFrame(SWEEP); R.f[R.band] = clampF(R.band, R.f[R.band] + df); drawNeedle(); renderPresets(); }
+function nudge(df) { cancelAnimationFrame(SWEEP); R.f[R.band] = clampF(R.band, R.f[R.band] + df); drawNeedle(); markPresets(); }
 function afc() { const { S, s } = strongest(); if (S && s > 0.3) sweepTo(R.band, S.f, 220); else save(); }
+// The dial or the poster let go of: the nearest station within px of the needle, as near as a fingertip (14) or a mouse
+// (8) can tell on a dial this wide, where a phone's has a pixel for every 3.5 kHz; or, past that, one within the pull above.
+const reachOf = (e) => (e && e.pointerType !== 'mouse' ? 14 : 8);
+function settle(px) {
+  const b = R.band, W = $('#dialSvg').clientWidth, off = (S) => Math.abs(fx(b, S.f, W) - fx(b, R.f[b], W)), S = bandStations(b).reduce((x, y) => (!x || off(y) < off(x) ? y : x), null);
+  if (S && off(S) <= px) sweepTo(b, S.f, 220); else { afc(); markPresets(); }
+}
+// Drawn along sideways (the dial, the poster, the volume): a mouse or a pen takes hold at the press, unless the thing
+// waits to see whether it's a drag; a finger once it goes sideways. So a swipe up or down that starts on one scrolls the
+// page, and two fingers zoom it (touch-action, in the style); whatever the browser takes over is put back as it was.
+function slide(el, { hold, waits, move, tap, drop, back }) {
+  let on = 0, x0 = 0, y0 = 0; // 1: pressed, 2: drawn along
+  const end = (how, e) => { const was = on; on = 0; if (was === 2) how(e); };
+  el.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button) return end(back); // a second finger
+    on = 1; x0 = e.clientX; y0 = e.clientY; hold(e);
+    if (e.pointerType === 'touch') return;
+    el.setPointerCapture(e.pointerId); if (!waits(e)) { on = 2; move(e); }
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!on || !e.isPrimary) return;
+    const dx = Math.abs(e.clientX - x0);
+    if (on === 1 && dx > (e.pointerType === 'touch' ? 6 : 3) && dx > Math.abs(e.clientY - y0)) { on = 2; try { el.setPointerCapture(e.pointerId); } catch (err) {} }
+    if (on === 2) move(e);
+  });
+  el.addEventListener('pointerup', (e) => { if (!e.isPrimary) return; if (on === 1) { on = 0; tap(e); } else end(drop, e); });
+  el.addEventListener('pointercancel', (e) => { if (e.isPrimary) end(back); });
+  el.addEventListener('lostpointercapture', (e) => { if (e.target === el) end(drop, e); }); // not when it's only passed on, from a part of it a finger came down on
+  window.addEventListener('blur', () => end(drop));
+}
 let warmT = 0;
 function power(on) {
   on = on === undefined ? !R.on : on;
@@ -43,7 +75,35 @@ function power(on) {
   }
   setPlaybackState(); drawDial(); drawEye(0); render();
 }
-function knobDrag(el, onDelta) { let y0 = 0, x0 = 0, dragging = false; el.addEventListener('pointerdown', e => { dragging = true; y0 = e.clientY; x0 = e.clientX; el.setPointerCapture(e.pointerId); el.style.cursor = 'grabbing'; }); el.addEventListener('pointermove', e => { if (!dragging) return; const d = (y0 - e.clientY) + (e.clientX - x0); y0 = e.clientY; x0 = e.clientX; onDelta(d); }); const end = () => { if (dragging) { dragging = false; el.style.cursor = ''; onDelta(0, true); } }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('lostpointercapture', end); window.addEventListener('blur', end); }
+// The tuning knob goes round with the hand: its star turns three times across a band, so a turn of the hand is a third of
+// one. Held by the eye, too near the middle to go round, it goes by how far it's drawn up or to the right.
+function turnKnob(el) {
+  let g = null;
+  const at = (e) => Math.atan2(e.clientY - g.y, e.clientX - g.x) / 2 / Math.PI;
+  el.addEventListener('pointerdown', (e) => {
+    const r = el.getBoundingClientRect(); g = { x: r.left + r.width / 2, y: r.top + r.height / 2, px: e.clientX, py: e.clientY };
+    g.eye = Math.hypot(e.clientX - g.x, e.clientY - g.y) < r.width * .19; g.a = at(e); el.setPointerCapture(e.pointerId); el.classList.add('held');
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!g) return;
+    if (g.eye) nudge((g.py - e.clientY + e.clientX - g.px) * tuneStep()); else { const a = at(e), d = a - g.a; g.a = a; nudge((d - Math.round(d)) * (RANGE[R.band][1] - RANGE[R.band][0]) / 3); }
+    g.px = e.clientX; g.py = e.clientY;
+  });
+  const end = () => { if (g) { g = null; el.classList.remove('held'); afc(); } };
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, end);
+  window.addEventListener('blur', end);
+}
+// A wheel, or two fingers on a trackpad, turns the knob or the volume once either has been pressed. Until then, and while
+// the page is moving under a pointer that's still, it goes on scrolling past them: it used to stop there, and take the
+// station or the sound with it. It goes by the wheel's distance: a notch is some 100 px.
+let MOVED = -Infinity;
+addEventListener('scroll', () => { MOVED = performance.now(); }, { passive: true });
+function wheeled(el, turn) {
+  el.addEventListener('wheel', (e) => {
+    if (document.activeElement !== el || performance.now() - MOVED < 500) return;
+    e.preventDefault(); turn(-(e.deltaY || e.deltaX) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1));
+  }, { passive: false });
+}
 // On iPhone and iPad the carrier plays directly (Web Audio stops there when the screen locks), and a page
 // can't set the volume of audio played that way: the phone's buttons do. The dial stays, at its default
 // (which also sets the static between stations), dimmed; a tap says to use the phone's buttons.

@@ -83,7 +83,7 @@ __POSTERS__
 /* The poster: drawn by the press on a sheet behind the whole first screen */
 .radio{position:relative;background:var(--grain) var(--flood);padding-bottom:16px;overflow:hidden}
 .sheet{position:absolute;inset:0;width:100%;height:100%;display:block}
-.poster{position:relative;height:max(340px,100svh - 333px);width:min(1240px,100% - 2*var(--gut));margin-inline:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.poster:active{cursor:grabbing}
+.poster{position:relative;height:max(340px,100svh - 333px);width:min(1240px,100% - 2*var(--gut));margin-inline:auto;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.poster:active{cursor:grabbing}
 .mark{--m:46px;position:absolute;left:0;top:9px;height:var(--m);padding:11px 0 0 calc(var(--m) + 8px);font-weight:900;font-stretch:125%;font-size:30px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .mark::before{content:"";position:absolute;left:calc(var(--m)*-.025);top:0;width:var(--m);height:var(--m);background:var(--logo) center/contain no-repeat} /* the logo, beside the name and, where there's room, the line under it */
 @media(min-width:1080px){.mark{--m:92px;top:14px;padding-top:6px}header.top{left:calc(max(var(--gut),(100% - 1240px)/2) + 100px);width:min(530px,50% - 108px)}}
@@ -93,7 +93,7 @@ __POSTERS__
 .nogl canvas{visibility:hidden}.nogl .art{background:center bottom/contain no-repeat}.nogl .room{background:var(--key);-webkit-mask:left bottom/contain no-repeat;mask:left bottom/contain no-repeat}.nogl .num{z-index:1} /* no WebGL, or no graphics chip for it: a poster printed beforehand */
 
 /* The rule it's tuned by, all three bands on it, and the needle */
-.dial{position:relative;height:87px;user-select:none;-webkit-user-select:none;background:var(--grain) var(--paper);box-shadow:inset 0 3px var(--rim),inset 0 -3px var(--rim);cursor:ew-resize;touch-action:pan-y}
+.dial{position:relative;height:87px;user-select:none;-webkit-user-select:none;background:var(--grain) var(--paper);box-shadow:inset 0 3px var(--rim),inset 0 -3px var(--rim);cursor:ew-resize;touch-action:pan-y pinch-zoom}
 .dial svg{position:absolute;left:0;top:2px;z-index:1;width:100%;height:calc(100% - 5px)}
 #dialSvg text{font-family:var(--sans);fill:var(--key)}#dialSvg rect{fill:var(--paper)}#dialSvg path{stroke:var(--key);fill:none}
 #dialSvg .bn{font-size:13px;font-weight:700;text-anchor:end;opacity:.8}#dialSvg .act .bn{font-size:21px;font-weight:900;font-stretch:118%;opacity:1}
@@ -102,6 +102,8 @@ __POSTERS__
 #dialSvg.small .bn{font-size:12px}#dialSvg.small .act .bn{font-size:14px;font-stretch:100%}#dialSvg.small .n{font-size:12px}
 .needle{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--stop);pointer-events:none} /* it goes behind what's written on the rule, and its eye stands clear above it */
 .needle::before{content:"";position:absolute;box-sizing:border-box;left:50%;bottom:100%;width:25px;height:25px;margin:0 0 -8px -12.5px;border-radius:50%;border:4px solid var(--stop);background:var(--edge)}
+.needle::after{content:"";position:absolute;left:50%;bottom:100%;width:44px;height:40px;margin:0 0 -8px -22px;pointer-events:auto} /* the ring's a handle, and this is its reach */
+#dialSvg .c,#dialSvg g:not(.act) .bn{cursor:pointer}@media(hover:hover){#dialSvg .c:hover,#dialSvg g:not(.act) .bn:hover{text-decoration:underline}}
 
 /* Under it, on the poster's ground: power and volume, the ticket, the switches and presets, the tuning knob */
 .deck{position:relative;display:grid;grid-template-columns:104px minmax(0,1.62fr) minmax(330px,1fr) 124px;grid-template-rows:48px minmax(0,1fr) auto;gap:10px 20px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding-top:14px}
@@ -134,8 +136,8 @@ __POSTERS__
 .c-pow{grid-column:1;grid-row:1/3;height:186px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
 .power{width:104px;height:104px;margin-top:-4px;flex:none;border:6px solid var(--edge);padding:0;border-radius:50%;background:var(--stop);color:var(--paper);font-weight:800;font-size:17px;cursor:pointer;touch-action:manipulation;transition:background .4s}
 .power[aria-pressed="true"]{background:var(--key)}.power:active{scale:.96}
-.knob{position:relative;cursor:grab;touch-action:none;flex:none}
-.strip{width:104px;height:46px;margin-bottom:-8px}.strip svg{display:block;width:100%;height:100%;fill:var(--key)}.strip circle{opacity:.24}.strip .on{opacity:1}
+.knob{position:relative;cursor:grab;touch-action:none;flex:none}.knob.held{cursor:grabbing}
+.strip{cursor:ew-resize;touch-action:pan-y pinch-zoom;width:104px;height:46px;margin-bottom:-8px}.strip svg{display:block;width:100%;height:100%;fill:var(--key)}.strip circle{opacity:.24}.strip .on{opacity:1}
 .c-tune{grid-column:4;grid-row:1/3;height:186px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .disc{width:124px;height:124px;border-radius:50%;box-shadow:0 0 0 3px var(--rim)}.disc svg{display:block;width:100%;height:100%;fill:var(--paper)}.disc .star{fill:none;stroke:var(--key);stroke-width:36;stroke-dasharray:1;transform-origin:60px 60px}
 .disc #eye{position:absolute;inset:31.5%;width:37%;height:37%;overflow:visible}#eye g{fill:none;stroke-width:6;mix-blend-mode:multiply}#eye .a{stroke:var(--ia)}#eye .b{stroke:var(--ib)}#eye .k{stroke:var(--key)}

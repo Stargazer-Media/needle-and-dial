@@ -150,18 +150,15 @@ function pressDraw(S, k, off, f) {
   for (const [i, n] of ['ground', 'inkA', 'inkB', 'inkK', 'own', 'lead', 'ghost'].entries()) three(n, X.seen[i]); three('paper', k.paper); three('bare', k.ink);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
-// The poster tunes too: dragged along, it goes half as far as the dial would.
-(() => {
-  const s = $('#poster'); let g = null;
-  s.addEventListener('pointerdown', (e) => { if (!e.button) g = { x: e.clientX, f: R.f[R.band], b: R.band, moved: false }; });
-  s.addEventListener('pointermove', (e) => {
-    if (!g || g.b !== R.band) return; const dx = e.clientX - g.x, [a, b] = RANGE[g.b];
-    if (!g.moved) { if (Math.abs(dx) < 7) return; g.moved = true; try { s.setPointerCapture(e.pointerId); } catch (err) {} }
-    cancelAnimationFrame(SWEEP); R.f[g.b] = clampF(g.b, g.f + dx / Math.max(320, s.clientWidth * .8) * (b - a) * .5); drawNeedle();
+// The poster tunes too: drawn along, it goes half as far as the dial would.
+{
+  const s = $('#poster'); let x = 0, f = 0, b = '';
+  slide(s, {
+    hold: (e) => { x = e.clientX; b = R.band; f = R.f[b]; }, waits: () => true, tap: () => {},
+    move: (e) => { if (b !== R.band) return; cancelAnimationFrame(SWEEP); R.f[b] = clampF(b, f + (e.clientX - x) / Math.max(320, s.clientWidth * .8) * (RANGE[b][1] - RANGE[b][0]) * .5); drawNeedle(); },
+    drop: (e) => settle(reachOf(e)), back: () => { if (b === R.band) { R.f[b] = f; drawNeedle(); } },
   });
-  const end = () => { if (!g) return; const { moved } = g; g = null; if (moved) { afc(); renderPresets(); } };
-  s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
-})();
+}
 function startPress() {
   const c = $('#sheet'); PRESS.up = true;
   NIGHT.addEventListener('change', () => { PRESS.seen = null; pressGo(); });

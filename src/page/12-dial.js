@@ -30,9 +30,11 @@ function spread(xs, gap) {
 }
 // AM at the top, then shortwave, then FM, a little lower where a thin one comes first, to clear the strip's edge. The band that's on is drawn whole, its figures over its ticks and its
 // stations' call letters under them, each on a patch of clear paper that the needle goes behind; the other two are a line each with a dot a station, there to compare and to switch to.
+// WRITTEN is where the words are, to press: a station's call letters, and a band's name.
+let WRITTEN = [];
 function drawDial() {
   const svg = $('#dialSvg'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
-  const small = narrowDial(W), thin = small ? 13 : 14, top = R.band === 'AM' ? 0 : small ? 2 : 4, whole = H - 2 * thin - top, left = padOf(W)[0], out = [], px = (x) => x.toFixed(1); let y = top;
+  const small = narrowDial(W), thin = small ? 13 : 14, top = R.band === 'AM' ? 0 : small ? 2 : 4, whole = H - 2 * thin - top, left = padOf(W)[0], out = [], px = (x) => x.toFixed(1); let y = top; WRITTEN = [];
   for (const band of ['AM', 'SW', 'FM']) {
     const act = R.band === band, [a, b] = RANGE[band], clear = (x, top, w) => `<rect x="${px(x - w / 2)}" y="${px(top)}" width="${px(w)}" height="14"/>`, line = y + (act ? (small ? whole - 11 : whole / 2 + 1) : thin / 2), across = `d="M${px(fx(band, a, W))} ${line}H${px(fx(band, b, W))}"`, g = [];
     const at = bandStations(band).map((S) => ({ S, x: fx(band, S.f, W) })).sort((p, q) => p.x - q.x).filter((o, i, all) => !i || o.x !== all[i - 1].x); // two stations on one frequency (840's) are one dot
@@ -40,15 +42,17 @@ function drawDial() {
       const { tick, wide, narrow, say } = SCALE[band], figures = small ? narrow : wide;
       for (let f = Math.ceil(a / tick) * tick; f <= b + 1e-9; f += tick) g.push(`<path class="tick" d="M${px(fx(band, f, W))} ${line}v${figures.some((n) => Math.abs(n - f) < tick / 2) ? -11 : -6}"/>`);
       for (const n of figures) g.push(`${clear(fx(band, n, W), line - 25, say(n).length * 6)}<text class="n" x="${px(fx(band, n, W))}" y="${line - 14}">${say(n)}</text>`);
-      if (!small) spread(at.map((o) => o.x), 46).forEach((lx, i) => g.push(`<path class="lead" d="M${px(at[i].x)} ${line + 6}L${px(lx)} ${line + 10}"/>${clear(lx, line + 10, 46)}<text class="c" x="${px(lx)}" y="${line + 21}">${at[i].S.call}</text>`)); // call letters close together (KAPO and WHAH, 40 kHz apart) move apart, each still tied to its dot
+      if (!small) spread(at.map((o) => o.x), 46).forEach((lx, i) => g.push(`<path class="lead" d="M${px(at[i].x)} ${line + 6}L${px(lx)} ${line + 10}"/>${clear(lx, line + 10, 46)}<text class="c" x="${px(lx)}" y="${line + 21}">${at[i].S.call}</text>`) && WRITTEN.push({ S: at[i].S, box: [lx - 23, line + 7, lx + 23, line + 27] })); // call letters close together (KAPO and WHAH, 40 kHz apart) move apart, each still tied to its dot
       g.push(`<path class="base" ${across}/>`);
     } else g.push(`<path class="lane" ${across}/>`);
     for (const { x } of at) g.push(`<circle class="${act ? 'stn' : 'dot'}" cx="${px(x)}" cy="${line}" r="${act ? (small ? 4 : 4.6) : 2.4}"/>`);
-    out.push(`<g${act ? ' class="act"' : ''}><text class="bn" x="${left - (small ? 10 : 14)}" y="${line + (act ? 5 : 4)}">${band}</text>${g.join('')}</g>`); y += act ? whole : thin;
+    out.push(`<g${act ? ' class="act"' : ''}><text class="bn" x="${left - (small ? 10 : 14)}" y="${line + (act ? 5 : 4)}">${band}</text>${g.join('')}</g>`); WRITTEN.push({ band, box: [left - (small ? 42 : 58), y, left - 6, y + (act ? whole : thin)] }); y += act ? whole : thin;
   }
   svg.classList.toggle('small', small); svg.innerHTML = out.join('');
   drawNeedle();
 }
+// What's written on the dial under a press at (x, y) on it: { S }, a station, or { band }.
+const writtenAt = (x, y) => WRITTEN.find(({ box: [l, t, r, b] }) => x >= l && x <= r && y - 2 >= t && y - 2 < b) || null; // the drawing starts 2 px down
 function drawNeedle() {
   const W = $('#dialSvg').clientWidth, b = R.band, f = R.f[b]; $('#needle').style.left = fx(b, f, W) + 'px';
   // The dial and the tuning knob are one control in two places: both give the frequency and the station there.

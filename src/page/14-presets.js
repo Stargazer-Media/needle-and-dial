@@ -20,6 +20,7 @@ const bandName = (b) => (b === 'SW' ? 'shortwave' : b);
 const onPreset = (pf) => Math.abs(R.f[R.band] - pf) <= (R.band === 'AM' ? 3 : R.band === 'SW' ? 6 : .05); // whether the dial is on it
 function markPresets() { for (const b of document.querySelectorAll('#presets [aria-pressed]')) b.setAttribute('aria-pressed', String(onPreset(PRESETS[R.band][+b.dataset.slot]))); }
 function renderPresets() {
+  const on = document.activeElement && document.activeElement.closest('#presets button'); // the keyboard keeps its place
   $('#presets').innerHTML = PRESETS[R.band].map((pf, k) => {
     // A key is named by what it shows (audit C1: a name must hold the visible label, so a voice user can say what they
     // see), and a station's key then says which preset it is, the number it doesn't show. How to save is the group's
@@ -28,6 +29,7 @@ function renderPresets() {
     const S = stationAt(R.band, pf), fq = fqOf(R.band, pf);
     return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${onPreset(pf)}" title="${S ? esc(nameOf(S)) + ' — ' + esc(fmtText(S, weekAt(nowS()))) : 'Between stations'}. Hold to save the dial’s frequency here instead."${S ? ` data-key="${S.key}"` : ''}>${S ? `<b>${S.call}</b><span class="kf1"> ${fq}</span><span class="kl"><i>${esc(nameOf(S))}</i><span class="kf2"><i> · </i>${fq}</span></span><span class="sr">, preset ${k + 1}</span>` : `<b>${k + 1}</b><span class="kl">${fq}</span><span class="sr">${fLabelOf(R.band, pf).slice(fq.length)}, between stations</span>`}</button>`;
   }).join('');
+  if (on) $(`#presets button[data-slot="${on.dataset.slot}"]`).focus();
   // Reset and Share show once the band's keys differ from the ones it came with; their names say which band.
   $('#bankTools').hidden = sameBank(PRESETS[R.band], defaultBank(R.band));
   $('#presetReset').setAttribute('aria-label', `Reset the ${bandName(R.band)} presets`);
