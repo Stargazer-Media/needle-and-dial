@@ -60,19 +60,32 @@ function proofAt(b, f) {
   const half = N ? Math.abs(N.f - S.f) / 2 : Math.max(1e-6, Math.abs(RANGE[b][up ? 1 : 0] - S.f)), w = b === 'AM' ? 14 : b === 'SW' ? 25 : .32, off = Math.abs(f - S.f);
   return { S, N, q: 1 - Math.min(1, Math.max(0, off - w * .3) / Math.max(half - w * .3, w * .5)), t: N ? Math.min(.5, off / half / 2) : 0 };
 }
-// How much of its square a picture fills, from its foot up, so that a wide, low one (the hat on the diner) is drawn as
-// large as its place allows. A browser that lets no script read a canvas makes it all of it.
-function heightOf(im) {
+// How much of its square a picture fills: from its foot up, so that a wide, low one (the hat on the diner) is drawn as large
+// as its place allows, and across, row by row. A browser that lets no script read a canvas makes it all of it.
+function shapeOf(im) {
   const n = 80, c = document.createElement('canvas'); c.width = c.height = n;
   const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, n, n);
-  const top = x.getImageData(0, 0, n, n).data.findIndex((v, i) => i % 4 === 3 && v > 60); return top < 0 ? 1 : 1 - Math.floor(top / 4 / n) / n;
+  const px = x.getImageData(0, 0, n, n).data, rows = Array.from({ length: n }, (_, r) => { let l = n, e = 0; for (let k = 0; k < n; k++) if (px[(r * n + k) * 4 + 3] > 60) { l = Math.min(l, k); e = k + 1; } return [l / n, e / n]; });
+  const top = rows.findIndex(([l]) => l < 1); return { tall: top < 0 ? 1 : 1 - top / n, wide: Math.max(...rows.map((r) => r[1])), left: rows.map((r) => r[0]) };
+}
+// Where a picture goes in its box: as large as it fits, in the middle, and off the site's name, which a phone's low poster
+// has beside it. It moves over for the name first, and only then gets smaller.
+function seat(T, [ax, ay, aw, ah], clear, [mx, my, mw, mh]) {
+  let s = Math.min(aw, (ah - clear) / (T ? T.tall : 1)), x = ax + (aw - s) / 2;
+  for (let k = 0; T && k < 40; k++, s *= .985) {
+    const y = ay + ah - s; x = ax + (aw - s) / 2;
+    T.left.forEach((l, r) => { if (l < 1 && y + r / 80 * s < my + mh + 2) x = Math.max(x, mx + mw + 7 - l * s); });
+    if (x + T.wide * s <= ax + aw + .5) break;
+  }
+  return [x, ay + ah - s, s];
 }
 // A station's plates and its call letters, asked for as the dial comes near it, and kept.
 function platesOf(key) {
   const have = PRESS.plates.get(key); if (have) return have.tex ? have : null;
   const o = { tex: null, img: new Image(), call: new Image() }; PRESS.plates.set(key, o);
+  o.call.crossOrigin = 'anonymous'; // as a style's mask asks for the same file, so one request, the head's, serves both
   const load = (im, src) => new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = 'posters/' + src; });
-  Promise.all([load(o.img, key + '-plates.webp'), load(o.call, key + '-call.svg')]).then(() => { if (PRESS.gl) { o.tex = PRESS.gl.createTexture(); o.tall = heightOf(o.img); takeTexture(0, o.tex, o.img); pressGo(); } else PRESS.plates.delete(key); }, () => { dlog(`${key}'s poster didn't load`); setTimeout(() => PRESS.plates.delete(key), 30000); });
+  Promise.all([load(o.img, key + '-plates.webp'), load(o.call, key + '-call.svg')]).then(() => { if (PRESS.gl) { o.tex = PRESS.gl.createTexture(); Object.assign(o, shapeOf(o.img)); takeTexture(0, o.tex, o.img); pressGo(); } else PRESS.plates.delete(key); }, () => { dlog(`${key}'s poster didn't load`); setTimeout(() => PRESS.plates.delete(key), 30000); });
   return null;
 }
 function takeTexture(unit, tex, from, wrap = PRESS.gl.CLAMP_TO_EDGE) {
@@ -104,7 +117,7 @@ function pressSize() {
   const W = Math.round(w * d), H = Math.round(h * d); if (PRESS.gl && (c.width !== W || c.height !== H)) { c.width = W; c.height = H; }
   const mark = of('.mark'), line = of('header.top'), num = of('#num'); if (w < 600) num[2] = Math.min(num[2], 128); // what's written on the poster, which the static keeps off
   const art = of('#art'), clear = Math.max(art[3] * .05, num[1] < art[1] + 8 ? num[1] + num[3] - art[1] : 0); // over the picture: the frequency, on a phone, or a little of the ground
-  Object.assign(PRESS, { w, h, d, art, clear, room: of('#room'), foot: of('#dial')[1] - 34, words: [$('header.top .sub').offsetHeight ? [mark[0], mark[1], line[0] + line[2] - mark[0], line[1] + line[3] - mark[1]] : mark, num] }); pressGo();
+  Object.assign(PRESS, { w, h, d, art, clear, mark, room: of('#room'), foot: of('#dial')[1] - 34, words: [$('header.top .sub').offsetHeight ? [mark[0], mark[1], line[0] + line[2] - mark[0], line[1] + line[3] - mark[1]] : mark, num] }); pressGo();
 }
 // The page's own ink follows the poster's: its ground, its lettering, its two colours, and the browser's own bars where they take one.
 function pressInk(S, on = R.on) {
@@ -139,7 +152,7 @@ function pressStep(t) {
 }
 function pressDraw(S, k, off, f) {
   const X = PRESS, { gl, d, type } = X, T = platesOf(S.key), roll = (a, b) => { const x = 1 - Math.min(1, Math.max(0, (X.power - a) / (b - a))); return 1 - x * x; }; // each ink's turn as the power comes up
-  const [ax, ay, aw, ah] = X.art, side = Math.min(aw, ah), s = Math.min(aw, (ah - X.clear) / (T ? T.tall : 1)), x = ax + (aw - s) / 2, y = ay + ah - s, [rx, ry, rw, rh] = X.room, ratio = T ? T.call.naturalWidth / T.call.naturalHeight : 4, whole = (v) => Math.round(v * d) / d, lw = whole(Math.min(rw, rh * ratio, 4096 / d)), lh = whole(lw / ratio); // the letters on whole pixels, so their edges are clean
+  const [ax, ay, aw, ah] = X.art, side = Math.min(aw, ah), [x, y, s] = seat(T, X.art, X.clear, X.mark), [rx, ry, rw, rh] = X.room, ratio = T ? T.call.naturalWidth / T.call.naturalHeight : 4, whole = (v) => Math.round(v * d) / d, lw = whole(Math.min(rw, rh * ratio, 4096 / d)), lh = whole(lw / ratio); // the letters on whole pixels, so their edges are clean
   const slip = side * (.2 * Math.pow(off, 1.35) + (R.on ? .035 * (1 - roll(.75, 1)) : 0)), id = [S.key, lw, d].join(' '), one = (n, v) => gl.uniform1f(X.at[n], v), two = (n, ...v) => gl.uniform2f(X.at[n], ...v), three = (n, v) => gl.uniform3f(X.at[n], ...v), four = (n, v) => gl.uniform4f(X.at[n], ...v);
   if (T && type.id !== id) { type.id = id; type.c.width = Math.round(lw * d); type.c.height = Math.max(1, Math.round(lh * d)); type.c.getContext('2d').drawImage(T.call, 0, 0, type.c.width, type.c.height); takeTexture(1, type.tex, type.c); } // the call letters, at the size they're shown
   gl.activeTexture(gl.TEXTURE0); if (T) gl.bindTexture(gl.TEXTURE_2D, T.tex);
@@ -150,18 +163,15 @@ function pressDraw(S, k, off, f) {
   for (const [i, n] of ['ground', 'inkA', 'inkB', 'inkK', 'own', 'lead', 'ghost'].entries()) three(n, X.seen[i]); three('paper', k.paper); three('bare', k.ink);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
-// The poster tunes too: dragged along, it goes half as far as the dial would.
-(() => {
-  const s = $('#poster'); let g = null;
-  s.addEventListener('pointerdown', (e) => { if (!e.button) g = { x: e.clientX, f: R.f[R.band], b: R.band, moved: false }; });
-  s.addEventListener('pointermove', (e) => {
-    if (!g || g.b !== R.band) return; const dx = e.clientX - g.x, [a, b] = RANGE[g.b];
-    if (!g.moved) { if (Math.abs(dx) < 7) return; g.moved = true; try { s.setPointerCapture(e.pointerId); } catch (err) {} }
-    cancelAnimationFrame(SWEEP); R.f[g.b] = clampF(g.b, g.f + dx / Math.max(320, s.clientWidth * .8) * (b - a) * .5); drawNeedle();
+// The poster tunes too: drawn along, it goes half as far as the dial would.
+{
+  const s = $('#poster'); let x = 0, f = 0, b = '';
+  slide(s, {
+    hold: (e) => { x = e.clientX; b = R.band; f = R.f[b]; }, waits: () => true, tap: () => {},
+    move: (e) => { if (b !== R.band) return; cancelAnimationFrame(SWEEP); R.f[b] = clampF(b, f + (e.clientX - x) / Math.max(320, s.clientWidth * .8) * (RANGE[b][1] - RANGE[b][0]) * .5); drawNeedle(); },
+    drop: (e) => settle(reachOf(e)), back: () => { if (b === R.band) { R.f[b] = f; drawNeedle(); } },
   });
-  const end = () => { if (!g) return; const { moved } = g; g = null; if (moved) { afc(); renderPresets(); } };
-  s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
-})();
+}
 function startPress() {
   const c = $('#sheet'); PRESS.up = true;
   NIGHT.addEventListener('change', () => { PRESS.seen = null; pressGo(); });
