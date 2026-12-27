@@ -107,6 +107,7 @@ jobs:
           later += [f'played_{n}' for n in range(1, 31)]  # what the page of clips and the radio really play, recorded: in Chromium on Linux, in Edge (2) and Chrome (3) on Windows, in Firefox and in WebKit on Linux, and in WebKit on a Mac (6); 7 to 12 are the radio alone, in the same six, and 13 to 18 other stations' recordings that have no quiet after them, on the branch's own preview; 19 to 24 are WEMP's page of clips and its radio; 25 to 30 are 840's radio alone in the last week its preview has drafted, before it airs (research/kotw/played.js)
           later += [f'spotwold_{n}' for n in range(1, 17)]  # a share each of the old-time radio stations' commercials to pick from (research/spots/old.py)
           later += [f'spotwcut_{n}' for n in range(1, 9)]  # and of those picked that are cut, where they're cut
+          later += ['pirates_names', *(f'pirates_whole_{n}' for n in range(1, 21))]  # the AM and FM pirates: the searches, then a share each of the items worth a slot, read whole (research/pirates/amfm.py)
           later += [f'late_{n}' for n in range(1, 5)]  # how late the sound comes out of Web Audio, in Safari itself on two versions of macOS, and in WebKit on a Mac and on Linux (research/kotw/late.js)
           asked = json.loads(os.environ['WEEKPARTS'] or '[]') + json.loads(os.environ['KOTWPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
@@ -164,6 +165,7 @@ jobs:
           elif [[ "$PART" == kotwclocks_* ]]; then python3 research/kotw/measure.py "${PART#kotwclocks_}" --more
           elif [[ "$PART" == wemptalk_* ]]; then python3 research/kotw/measure.py "${PART#wemptalk_}" --sample research/wemp/talk_sample.json --as wemptalk --more
           elif [[ "$PART" == kotw_* ]]; then python3 research/kotw/programs.py "${PART#kotw_}"
+          elif [[ "$PART" == pirates_* ]]; then python3 research/pirates/amfm.py "${PART#pirates_}" "$SHARES"
           elif [[ "$PART" == listen_* ]]; then python3 research/kotw/listen.py "${PART#listen_}" "$SHARES"
           elif [[ "$PART" == jumps_* ]]; then python3 research/kotw/jumps.py "${PART#jumps_}" "$SHARES"
           elif [[ "$PART" == marks_* ]]; then python3 tools/mp3_marks.py "${PART#marks_}" "$SHARES"
