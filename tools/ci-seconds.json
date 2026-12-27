@@ -1,5 +1,5 @@
 {
- "note": "What each check of tools/ci.js usually takes on GitHub's runner, in seconds: every check's from one run of 22 Dec 2026 (50968856285), the first with the rehearsal of each coming first week at its own clock and the nights of all 52 weeks (audit M10; the seven checks that came with WEMP and the news had no time here, so a slow run of one went unsaid). tools/ci.js prints each check's time beside this, and warns when one takes half as long again (and 30 s more), or has none here. Update it when a check's growth is wanted.",
+ "note": "What each check of tools/ci.js usually takes on GitHub's runner, in seconds: every check's from one run of 22 Dec 2026 (50968856285), the first with the rehearsal of each coming first week at its own clock and the nights of all 52 weeks (audit M10; the seven checks that came with WEMP and the news had no time here, so a slow run of one went unsaid). The app's is from its own pull request (28 Dec 2026). tools/ci.js prints each check's time beside this, and warns when one takes half as long again (and 30 s more), or has none here. Update it when a check's growth is wanted.",
  "checks": {
   "Build": 10,
   "Schedule checks": 27,
@@ -38,6 +38,7 @@
   "Levels rules": 0,
   "Lint: ESLint and Ruff": 2,
   "Report form": 0,
+  "The site as an app: put on a device, opened offline, kept up to date": 45,
   "Playback checks": 397,
   "Keyboard and screen-reader checks (Gate C)": 65
  }

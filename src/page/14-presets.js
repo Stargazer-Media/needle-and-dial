@@ -109,8 +109,8 @@ async function shareBank() {
 // frequencies or fewer, each where its band's dial reaches, is left alone, and the address drops it either way, so a
 // reload doesn't ask again.
 const LINKED = { b: null, vals: null };
-function takeSharedBank() {
-  const m = /^#(AM|FM|SW)=([0-9.,]{0,80})$/.exec(location.hash);
+function takeSharedBank(hash = location.hash) {
+  const m = /^#(AM|FM|SW)=([0-9.,]{0,80})$/.exec(hash);
   if (!m) return;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   const b = m[1], parts = m[2].split(','), vals = [];
