@@ -1,99 +1,81 @@
 // SPDX-License-Identifier: MPL-2.0
 // The site's icons and its link preview's picture (audit C5), drawn in headless Chrome into icons/ from icons/icon.svg
-// and the card below, in the radio's own colours and type (DESIGN.md): the walnut cabinet, the badge on its grille
-// cloth, the lit dial glass and its red needle.
+// and the two cards below, in the posters' inks and type (DESIGN.md).
 //
 //   favicon.ico            32 px, for browsers that ask for an .ico (the others take icon.svg itself)
 //   apple-touch-icon.png   180 px, square: a phone rounds its corners
-//   og.png                 1200 × 630, the picture a shared link shows
+//   og.png                 1200 × 630, the picture a shared link shows: the site's name over the dial, and five stations' posters
+//                          under it, whole
 //   stations/KEY.jpg       512 px, square (a JPEG, a third a PNG's weight): a station's picture for the phone's lock screen and the media controls
-//                          (setMediaSession): its call letters on the badge, its name and frequency, the needle on
-//                          its spot on its band's dial (src/stations.json; Matt picked this on 9 Dec 2026)
+//                          (setMediaSession), its poster: its call letters, its frequency and name, and the needle on
+//                          its spot on its band's dial (src/stations.json; Matt picked these four on 9 Dec 2026)
 //
-//   node tools/icons.js      (again after changing icon.svg or the card; then python3 tools/build.py)
+//   node tools/icons.js      (again after changing icon.svg, a card or a station's poster; then python3 tools/build.py)
+//
+// tools/posters.py prints the pictures under the lettering, so python3 has to have numpy and Pillow (PYTHON=… names another).
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
 
-const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'icons');
-const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'fonts', f)).toString('base64')}`;
-const SCALE = ['54', '60', '70', '80', '90', '100', '120', '140', '160'];
-const STATIONS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'stations.json'), 'utf8')).stations;
-// The bands as the dial draws them (RANGE in src/page/03-dial-memory.js, and the narrow dial's figures), and each one's name
-// on the glass, as the link preview's card names AM's.
+const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'icons'), SHEETS = fs.mkdtempSync(path.join(os.tmpdir(), 'sheets-'));
+const data = (type, ...f) => `data:${type};base64,${fs.readFileSync(path.join(...f)).toString('base64')}`;
+const { stations: STATIONS, print: { paper: PAPER } } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'stations.json'), 'utf8'));
+const KEY = '#2a191c', NEEDLE = '#b3301f'; // the plain key ink and the needle's red, as on the page (src/index.template.html)
+const TYPE = `@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;src:url(${data('font/woff2', ROOT, 'fonts', 'archivo-latin.woff2')}) format('woff2')}
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden}body{position:relative;font-family:Archivo}
+body::after{content:"";position:absolute;inset:0;background:url(${data('image/webp', ROOT, 'posters', 'grain.webp')})}`; // the stock's grain, over all of it
+// A station's call letters, in the ink that leads its poster, as a mask of their outline: where and how is the style's.
+const call = (S) => `background:${S.inks[S.lead || 1]};-webkit-mask-image:url(${data('image/svg+xml', ROOT, 'posters', S.key + '-call.svg')})`;
+// The needle, as on the page: a ring standing clear above the strip, r px across to its edge, over a line down to the bottom.
+const needle = (x, y, r, w) => `<svg class="needle" width="100%" height="100%"><path d="M${x} ${y}v999" stroke="${NEEDLE}" stroke-width="${w}"/><circle cx="${x}" cy="${y}" r="${r - w / 2}" fill="${PAPER}" stroke="${NEEDLE}" stroke-width="${w}"/></svg>`;
+// The bands as the dial draws them (RANGE in src/page/03-dial-memory.js, and the narrow dial's figures).
 const BAND = {
-  AM: { range: [530, 1700], marks: [600, 800, 1000, 1200, 1400, 1600], fig: (f) => String(f / 10), minor: 50, name: 'AM · KILOCYCLES' },
-  FM: { range: [87.5, 108], marks: [88, 92, 96, 100, 104, 108], fig: String, minor: 1, name: 'FM · MEGACYCLES' },
-  SW: { range: [5800, 10000], marks: [6000, 7000, 8000, 9000, 10000], fig: (f) => String(f / 1000), minor: 250, name: 'SHORTWAVE · MEGACYCLES' },
+  AM: { range: [530, 1700], marks: [600, 800, 1000, 1200, 1400, 1600], fig: String, minor: 50 },
+  FM: { range: [87.5, 108], marks: [88, 92, 96, 100, 104, 108], fig: String, minor: 1 },
+  SW: { range: [5800, 10000], marks: [6000, 7000, 8000, 9000, 10000], fig: (f) => String(f / 1000), minor: 250 },
 };
-const fLabel = (S) => (S.band === 'AM' ? S.f + ' AM' : S.band === 'SW' ? (S.f / 1000).toFixed(3) + ' MHz' : S.f.toFixed(1) + ' FM');
+const fLabel = (S) => (S.band === 'AM' ? [S.f, 'AM'] : S.band === 'SW' ? [(S.f / 1000).toFixed(3), 'MHz'] : [S.f.toFixed(1), 'FM']);
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-// A station's picture: the cabinet of the link preview's card, square, with the station's call letters on the badge, its
-// band's dial lit with the needle on its frequency, and its name and frequency under the glass.
+// A station's picture: its poster, square. Its call letters across the top, its frequency and name beside its picture,
+// and its band's strip of dial along the bottom with the needle on its frequency (over a figure, the figure goes).
 function stationCard(S) {
-  const B = BAND[S.band], [a, b] = B.range, W = 380, P = 22, x = (f) => P + (f - a) / (b - a) * (W - 2 * P);
+  const B = BAND[S.band], [a, b] = B.range, x = (f) => 86 + (f - a) / (b - a) * 398, at = x(S.f), ink = S.inks[3], [num, unit] = fLabel(S);
   const ticks = [];
   for (let f = Math.ceil(a / B.minor) * B.minor; f <= b + 1e-9; f += B.minor) {
     const major = B.marks.some((m) => Math.abs(m - f) < B.minor / 2);
-    ticks.push(`<line x1="${x(f).toFixed(1)}" x2="${x(f).toFixed(1)}" y1="${major ? 70 : 80}" y2="92" stroke="#4b2c17" stroke-width="${major ? 2.4 : 1.2}"/>`);
+    ticks.push(`<path d="M${x(f).toFixed(1)} 0v${major ? 20 : 11}" stroke="${ink}" stroke-width="${major ? 3.5 : 1.8}"/>`);
   }
-  const figs = B.marks.map((m) => `<text x="${x(m).toFixed(1)}" y="46" text-anchor="middle">${B.fig(m)}</text>`).join('');
-  const name = S.name === S.call ? S.tag : S.name;
-  return `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:Limelight;src:url(${font('limelight-latin-400-normal.woff2')}) format('woff2')}
-@font-face{font-family:Oswald;font-weight:200 700;src:url(${font('oswald-latin-wght-normal.woff2')}) format('woff2')}
-@font-face{font-family:Newsreader;font-weight:200 800;src:url(${font('newsreader-latin-opsz-normal.woff2')}) format('woff2')}
-html,body{margin:0;width:512px;height:512px}
-body{display:grid;place-items:center;background:radial-gradient(520px 420px at 50% 0%,#2c1b10 0%,#0e0a08 75%)}
-.cab{box-sizing:border-box;width:476px;height:476px;padding:26px 26px 22px;border-radius:38px;display:flex;flex-direction:column;gap:18px;
-  background:linear-gradient(90deg,#26150a,#4b2c17 18%,#734628 50%,#4b2c17 82%,#26150a);box-shadow:0 18px 40px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.07)}
-.grille{position:relative;height:168px;border-radius:16px;box-shadow:inset 0 0 0 3px #8a6630,inset 0 6px 14px rgba(0,0,0,.45);
-  background:repeating-linear-gradient(90deg,#3b2e22 0 7px,#2b2017 7px 13px)}
-.badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:2px 34px 8px;border-radius:999px;
-  font:86px/1.15 Limelight;color:#f3d38a;background:#4f3519;box-shadow:inset 0 0 0 3px #8a6630,0 6px 16px rgba(0,0,0,.4)}
-.dial{position:relative;height:132px;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 4px #d9b878,0 0 34px rgba(255,210,122,.28);
-  background:radial-gradient(120% 140% at 50% 50%,#ffd27a 0%,#f7e5b8 45%,#d9b878 100%)}
-.dial svg{position:absolute;left:22px;top:8px;font:500 30px Oswald;fill:#4b2c17}
-.band{position:absolute;left:18px;bottom:9px;font:600 15px/1 Oswald;letter-spacing:.14em;color:#8a6630}
-.needle{position:absolute;top:10px;bottom:10px;width:8px;margin-left:-4px;border-radius:4px;background:#e2412b;box-shadow:3px 2px 7px rgba(40,16,8,.4)}
-.name{text-align:center;font:500 40px/1.05 Newsreader;color:#f3e9d8;white-space:nowrap}
-.freq{text-align:center;font:500 21px/1 Oswald;letter-spacing:.12em;color:#d2aa60;margin-top:-10px}
+  const figs = B.marks.filter((m) => Math.abs(x(m) - at) > 27).map((m) => `<text x="${x(m).toFixed(1)}" y="52" text-anchor="middle">${B.fig(m)}</text>`).join('');
+  return `<!doctype html><meta charset="utf-8"><style>${TYPE}
+body{width:512px;height:512px;color:${ink};background:url(${data('image/png', SHEETS, S.key + '.png')})}
+.call{position:absolute;left:28px;top:28px;width:456px;height:112px;${call(S)};-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
+.say{position:absolute;left:28px;bottom:122px;width:180px;font-weight:700;font-size:27px;line-height:1.08;letter-spacing:-.02em}
+.say b{display:block;width:max-content;font-weight:900;font-stretch:118%;font-size:${String(num).length > 4 ? 48 : 58}px;line-height:.95;letter-spacing:-.045em}.say i{display:block;margin-bottom:8px;font-style:normal;font-weight:800}
+.strip{position:absolute;inset:auto 0 0;height:78px;background:${PAPER}}.strip svg{display:block;font:700 21px Archivo;fill:${ink}}.strip b{position:absolute;left:24px;top:29px;font-weight:900;font-stretch:112%;font-size:24px;line-height:1;letter-spacing:-.02em}
+.needle{position:absolute;inset:0}
 </style>
-<div class="cab">
-  <div class="grille"><div class="badge">${esc(S.call)}</div></div>
-  <div class="dial"><svg width="${W}" height="100">${figs}${ticks.join('')}</svg><div class="band">${B.name}</div><div class="needle" style="left:${(22 + x(S.f)).toFixed(1)}px"></div></div>
-  <div class="name">${esc(name)}</div>
-  <div class="freq">${esc(fLabel(S).toUpperCase())}</div>
-</div>`;
+<div class="call"></div>
+<div class="say"><b>${num}</b><i>${unit}</i><span class="name">${esc(S.name === S.call ? S.tag : S.name)}</span></div>
+<div class="strip"><svg width="512" height="78">${ticks.join('')}${figs}</svg><b>${S.band}</b></div>
+${needle(at.toFixed(1), 417, 18, 8)}`;
 }
-const CARD = `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:Limelight;src:url(${font('limelight-latin-400-normal.woff2')}) format('woff2')}
-@font-face{font-family:Oswald;font-weight:200 700;src:url(${font('oswald-latin-wght-normal.woff2')}) format('woff2')}
-@font-face{font-family:Newsreader;font-weight:200 800;src:url(${font('newsreader-latin-opsz-normal.woff2')}) format('woff2')}
-html,body{margin:0;width:1200px;height:630px}
-body{display:grid;place-items:center;background:radial-gradient(900px 520px at 50% 0%,#2c1b10 0%,#0e0a08 72%)}
-.cab{box-sizing:border-box;width:1104px;height:534px;padding:34px 44px 30px;border-radius:40px;display:flex;flex-direction:column;gap:24px;
-  background:linear-gradient(90deg,#26150a,#4b2c17 18%,#734628 50%,#4b2c17 82%,#26150a);box-shadow:0 28px 60px rgba(0,0,0,.65),inset 0 2px 0 rgba(255,255,255,.07)}
-.grille{position:relative;height:150px;border-radius:18px;box-shadow:inset 0 0 0 3px #8a6630,inset 0 6px 14px rgba(0,0,0,.45);
-  background:repeating-linear-gradient(90deg,#3b2e22 0 7px,#2b2017 7px 13px)}
-.badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:4px 44px 10px;border-radius:999px;
-  font:66px/1.2 Limelight;color:#f3d38a;background:#4f3519;box-shadow:inset 0 0 0 3px #8a6630,0 6px 16px rgba(0,0,0,.4)}
-.dial{position:relative;height:186px;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 4px #d9b878,0 0 44px rgba(255,210,122,.28);
-  background:radial-gradient(120% 140% at 50% 50%,#ffd27a 0%,#f7e5b8 45%,#d9b878 100%)}
-.scale{position:absolute;left:54px;right:54px;top:30px;display:flex;justify-content:space-between;font:500 38px/1 Oswald;color:#4b2c17}
-.ticks{position:absolute;left:54px;right:54px;bottom:42px;height:34px;
-  background:repeating-linear-gradient(90deg,#4b2c17 0 3px,transparent 3px 30px) bottom/100% 34px no-repeat,
-             repeating-linear-gradient(90deg,#4b2c17 0 2px,transparent 2px 15px) bottom/100% 18px no-repeat}
-.band{position:absolute;left:24px;bottom:12px;font:600 20px/1 Oswald;letter-spacing:.14em;color:#8a6630}
-.needle{position:absolute;top:12px;bottom:12px;left:63%;width:9px;margin-left:-4px;border-radius:5px;background:#e2412b;box-shadow:3px 2px 7px rgba(40,16,8,.4)}
-.line{text-align:center;font:400 40px/1 Newsreader;color:#f3e9d8;letter-spacing:.01em}
+// The share picture: the name, the dial, and under it five stations' posters edge to edge.
+const FIVE = ['whodunit', 'rocket', 'midnight', 'laugh', 'jukebox'].map((k) => STATIONS.find((S) => S.key === k));
+const card = () => `<!doctype html><meta charset="utf-8"><style>${TYPE}
+body{width:1200px;height:630px;color:${KEY};background:${PAPER}}
+h1{position:absolute;left:49px;top:30px;margin:0;font-weight:900;font-stretch:125%;font-size:138px;line-height:1;letter-spacing:-.055em;white-space:nowrap}
+p{position:absolute;left:57px;top:180px;margin:0;font-weight:600;font-size:41px;line-height:1.2;letter-spacing:-.015em}
+.ticks{position:absolute;left:0;top:282px}.row{position:absolute;left:0;bottom:0;display:flex}.row div{position:relative;width:240px;height:316px}
+.row b{position:absolute;left:14px;top:20px;width:212px;height:72px;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
+.needle{position:absolute;inset:0}
 </style>
-<div class="cab">
-  <div class="grille"><div class="badge">Needle &amp; Dial</div></div>
-  <div class="dial"><div class="scale">${SCALE.map((n) => `<span>${n}</span>`).join('')}</div><div class="ticks"></div><div class="band">AM · KILOCYCLES</div><div class="needle"></div></div>
-  <div class="line">Radio from the Internet Archive</div>
-</div>`;
+<h1>Needle &amp; Dial</h1><p>Radio from the Internet Archive</p>
+<svg class="ticks" width="1200" height="32">${Array.from({ length: 61 }, (_, i) => `<path d="M${i * 20} 32V${i % 5 ? 16 : 0}" stroke="${KEY}" stroke-width="${i % 5 ? 2 : 4.5}"/>`).join('')}</svg>
+<div class="row">${FIVE.map((S) => `<div style="background:url(${data('image/png', SHEETS, S.key + '-240.png')})"><b style="${call(S)}"></b></div>`).join('')}</div>
+${needle(720, 262, 25, 11)}`;
 
 // An .ico holding one PNG (the format every browser since 2007 reads): its directory, then the image.
 function ico(png, px) {
@@ -105,6 +87,8 @@ function ico(png, px) {
 }
 
 (async () => {
+  const python = (...a) => execFileSync(process.env.PYTHON || 'python3', a, { stdio: 'inherit' });
+  python(path.join(__dirname, 'posters.py'), '--sheets', SHEETS);
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome' });
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   async function shot(html, w, h, transparent, jpeg) {
@@ -119,15 +103,19 @@ function ico(png, px) {
   const square = svg.replace('<rect width="64" height="64" rx="14"', '<rect width="64" height="64" rx="0"');
   if (square === svg) throw new Error("icon.svg's background isn't the rect this expects");
   fs.writeFileSync(path.join(OUT, 'apple-touch-icon.png'), await shot(icon(square, 180), 180, 180));
-  fs.writeFileSync(path.join(OUT, 'og.png'), await shot(CARD, 1200, 630));
+  const og = path.join(OUT, 'og.png');
+  fs.writeFileSync(og, await shot(card(), 1200, 630));
+  // in 128 colours, all its few inks need: a quarter the weight, and some apps show no picture over 300 KB
+  python('-c', "import sys; from PIL import Image; im = Image.open(sys.argv[1]).convert('RGB').quantize(128, dither=Image.Dither.NONE); im.save(sys.argv[1], optimize=True)", og);
   fs.mkdirSync(path.join(OUT, 'stations'), { recursive: true });
   for (const S of STATIONS) {
     const jpg = await shot(stationCard(S), 512, 512, false, true);
-    // the name has to fit the cabinet: a longer one than The Taper's Section would run past the walnut
-    const over = await page.evaluate(() => [...document.querySelectorAll('.name, .badge')].some((el) => el.getBoundingClientRect().width > 452));
-    if (over) throw new Error(`${S.key}: its name or call letters are too wide for the card`);
+    // the name has two lines beside the picture: a longer one than The Taper's Section would run into it
+    const over = await page.evaluate(() => { const r = document.querySelector('.name').getBoundingClientRect(); return r.width > 182 || r.height > 64; });
+    if (over) throw new Error(`${S.key}: its name is too long for the card`);
     fs.writeFileSync(path.join(OUT, 'stations', S.key + '.jpg'), jpg);
   }
   await browser.close();
+  fs.rmSync(SHEETS, { recursive: true });
   for (const f of ['favicon.ico', 'apple-touch-icon.png', 'og.png', ...STATIONS.map((S) => `stations/${S.key}.jpg`)]) console.log(`icons/${f}: ${fs.statSync(path.join(OUT, f)).size} bytes`);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -28,7 +28,7 @@ from html.parser import HTMLParser
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from ndlib import ROOT, SITE, TABLE, date_week, now, on_dial, week_index  # noqa: E402
+from ndlib import ROOT, SITE, TABLE, date_week, now, on_dial, typeset, week_index  # noqa: E402
 from site_pages import ARCHIVE, PAGES, about as about_page, credits as credits_page, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
@@ -156,7 +156,7 @@ for s in TABLE['stations']:
     for n in (2, 1, 0) if s.get('start') else ():  # weeks before its first
         k = date_week(s['start']) - n
         a, c = about_page(k, 1926, 1926), credits_page(k, 1926)
-        row = re.search(rf'<tr><td class="call">{re.escape(s["call"])} · .*?</tr>', a)
+        row = re.search(rf'<tr data-key="{s["key"]}"><td class="call">{re.escape(s["call"])} · .*?</tr>', a)
         check(bool(row) == (f'<h2 id="{s["key"]}"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: on About or Credits too soon, or not in time")
         check(bool(row and '(from ' in row[0]) == ('On the air from ' in c) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
         if s.get('news'):
@@ -170,7 +170,7 @@ for url in ('https://github.com/mattforney/needle-and-dial', 'https://mozilla.or
 up = texts.get('updates.html', '')
 for e in json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']:
     check(re.fullmatch(r'\d{4}-\d\d-\d\d', e['date']) and e['title'] and e['text'], f'updates.json: an entry without a date, title or text ({e.get("title")})')
-    check(up.count(f'<h3>{e["title"].replace("&", "&amp;").replace(chr(39), "&#x27;")}</h3>') == 1, f'updates.html: "{e["title"]}" not there once')
+    check(up.count(f'<h3>{typeset(e["title"]).replace("&", "&amp;")}</h3>') == 1, f'updates.html: "{e["title"]}" not there once')
 soon = re.findall(r'data-date="([^"]+)"', up.split('id="soon"')[1].split('id="past"')[0]) if 'id="soon"' in up else []
 past = re.findall(r'data-date="([^"]+)"', up.split('id="past"')[1]) if 'id="past"' in up else []
 check(soon == sorted(soon) and past == sorted(past, reverse=True), f'updates.html: out of order ({soon} | {past})')

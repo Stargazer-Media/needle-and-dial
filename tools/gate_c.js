@@ -9,6 +9,7 @@
 // Screen reader: from Chrome's accessibility tree, every control's name, role, value and state; that a preset key's
 // or station row's name holds the label it shows; the landmarks and headings; nothing focusable hidden from assistive
 // technology; and what the page announces as it is used.
+// The posters: every station's printed live, as its dial position is reached, and the page's own ink with it.
 // axe-core: its whole WCAG 2.2 A and AA rule set and best practices, on a desktop and a phone, light and dark, with
 // the radio off and playing. Any violation fails.
 //
@@ -30,6 +31,9 @@ const root = path.dirname(htmlPath);
 const lum = (r, g, b) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// axe-core can't tell what colour is behind text where there's a picture there, and says nothing: so before it looks, the
+// paper's grain goes, with the ticket's edges and the pages' masts and waves, and the text is measured on the flat inks.
+const flat = () => { document.documentElement.style.setProperty('--grain', 'none'); const s = document.styleSheets[0]; s.insertRule('.card::before,.card::after,.head::before,.head::after{content:none!important}', s.cssRules.length); };
 // Words in a name, not counting a lone comma or dot; and a name reduced to its letters and figures, the way axe-core
 // compares a name with the text shown.
 const words = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
@@ -127,7 +131,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const faint = stops.filter((s) => s.ring != null && s.ring < 3);
   check(`focus rings stand out 3:1 from what is behind them (${stops.filter((s) => s.ring != null).length} measured in view)`, !faint.length, faint.map((s) => `${s.tag} “${s.name}” ${s.ring.toFixed(1)}:1`).join('; '));
   const order = stops.map((s) => s.id).filter(Boolean);
-  check('the radio comes first in the tab order: dial, power, knobs, band, tone, seek', order.slice(0, 11).join(',') === 'dial,power,tuneKnob,volKnob,bAM,bFM,bSW,tHi,tAm,seekDn,seekUp', order.slice(0, 11).join(','));
+  check('the radio comes first in the tab order: dial, power, volume, band, seek, tone, then the presets and the tuning knob', order.slice(0, 11).join(',') === 'dial,power,volKnob,bAM,bFM,bSW,seekDn,seekUp,tHi,tAm,tuneKnob' && stops.slice(10, 16).every((s) => / preset /.test(' ' + s.name + ' ')), stops.slice(0, 17).map((s) => s.id || s.name).join(', '));
   // Back from the twelfth stop to the first with Shift+Tab, through the same stops in reverse. It starts on the first
   // stop itself: after a blur, Chrome carries on tabbing from wherever the walk above left off.
   if (stops[0] && stops[0].id) await page.focus('#' + stops[0].id);
@@ -240,9 +244,10 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     await mctx.close();
   }
 
-  // ---- Phones: at 360 by 740 the whole radio is on the first screen, its presets two rows of three keys that name
-  // their stations; nothing scrolls sideways down to 320 px.
-  for (const [w, h] of [[360, 740], [393, 852], [320, 568]]) {
+  // ---- Phones: at 360 by 740 the whole radio is on the first screen, its presets two rows of three that name their
+  // stations; nothing scrolls sideways down to 320 px. An iPhone 15 or 16 is 393 by 852, of which Safari leaves the
+  // page 692 px, or 632 with all its bars out (what the page's own svh unit measures, which its poster is sized by).
+  for (const [w, h] of [[360, 740], [393, 692], [393, 632], [320, 568]]) {
     const pctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     await pctx.route(/archive\.org/, (r) => r.fulfill({ status: 200, body: '{}' }));
     const pp = await pctx.newPage(), perr = [];
@@ -256,8 +261,8 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       check('on a phone the presets are two rows of three keys, each about 100 px wide and naming its station in full, on the first screen', L.rows === 2 && L.cols === 3 && L.widths.every((x) => x >= 90) && L.names.every(Boolean) && L.bottom <= h, JSON.stringify(L));
       const misnamedPhone = await labelInName(pp, await pctx.newCDPSession(pp));
       check('on a phone too, each preset key\'s name starts with what it shows', !misnamedPhone.length, misnamedPhone.join('; '));
-      const E = await pp.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(); return { power: Math.round(r('#power').left), band: Math.round(r('.controls .sw').left), volume: Math.round(document.querySelector('#volKnob').closest('.kcol').getBoundingClientRect().right), seek: Math.round(r('.controls .fine').right) }; });
-      check('on a phone, Power lines up with the band switch and Volume with Seek, at the panel\'s edges', Math.abs(E.power - E.band) <= 1 && Math.abs(E.volume - E.seek) <= 1, JSON.stringify(E));
+      const E = await pp.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), of = (...rs) => [Math.round(Math.min(...rs.map((x) => x.left))), Math.round(Math.max(...rs.map((x) => x.right)))]; return { card: of(r('#card')), controls: of(r('#power'), r('#tuneKnob')), presets: of(r('#presets')) }; });
+      check('on a phone the card, the controls and the presets share their left and right edges', [E.controls, E.presets].every((e) => Math.abs(e[0] - E.card[0]) <= 1 && Math.abs(e[1] - E.card[1]) <= 1), JSON.stringify(E));
       // Touch holds: a key sinks as it's held; 0.7 s doesn't save, 0.9 s does.
       const cdp = await pctx.newCDPSession(pp);
       const bank = () => pp.evaluate(() => [...document.querySelectorAll('#presets button')].map((b) => b.querySelector('b').textContent));
@@ -273,12 +278,10 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       await touchHold(5, 1200, 600); const b2 = await bank();
       check('on a phone, holding a key 0.9 s saves the station to it', b2[5] !== b0[5] && !(await pp.evaluate(() => document.querySelector('.undo-box').hidden)), JSON.stringify({ b0, b2 }));
     }
-    // An iPhone 15 or 16 in Safari: the page starts below the status bar (about 52 px) and the floating bottom bar
-    // begins about 81 px above the screen's foot, so the keys (and their 5 px skirts) must end by 712 px down the page.
-    if (w === 393) check('on an iPhone (393 by 852) the keys end clear of Safari\'s floating bottom bar', L.bottom <= 712, `keys end at ${L.bottom} px`);
+    if (w === 393) check(`on an iPhone (393 by 852, ${h} of it Safari's to show the page in) the presets end on the first screen`, L.bottom <= h, `presets end at ${L.bottom} px`);
     // No control on the panel covers another: with SW added, the tone switch slid over it under about 400 px.
     const over = await pp.evaluate(() => {
-      const els = [...document.querySelectorAll('.controls button, .controls [role="slider"], .controls .lbl')].filter((e) => e.getClientRects().length), hits = [];
+      const els = [...document.querySelectorAll('.deck .card, .deck button, .deck [role="slider"], .deck .lbl')].filter((e) => e.getClientRects().length), hits = [];
       for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
         const a = els[i].getBoundingClientRect(), c = els[j].getBoundingClientRect();
         const ox = Math.min(a.right, c.right) - Math.max(a.left, c.left), oy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top);
@@ -286,8 +289,8 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       }
       return hits;
     });
-    check(`nothing on the control panel covers anything else at ${w} px wide`, !over.length, over.join('; '));
-    check(`nothing scrolls sideways at ${w} px wide`, L.scrollW <= w && !perr.length, `page ${L.scrollW} px wide ${perr.join(' | ')}`);
+    check(`nothing on the control panel covers anything else at ${w} by ${h}`, !over.length, over.join('; '));
+    check(`nothing scrolls sideways at ${w} by ${h}`, L.scrollW <= w && !perr.length, `page ${L.scrollW} px wide ${perr.join(' | ')}`);
     await pctx.close();
   }
 
@@ -301,7 +304,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       const ap = await actx.newPage(), aerr = [];
       ap.on('pageerror', (e) => aerr.push(String(e)));
       await ap.goto(base); await ap.waitForFunction(() => window.SKY); await ap.evaluate(() => document.fonts.ready); await sleep(600);
-      await ap.evaluate(AXE); // run as the test's own code: a script added to the page would be refused by its content policy
+      await ap.evaluate(flat); await ap.evaluate(AXE); // run as the test's own code: a script added to the page would be refused by its content policy
       for (const state of ['off', 'playing']) {
         if (state === 'playing') { await ap.click('#power'); await sleep(500); await ap.click('#presets button[data-slot="1"]'); await sleep(2500); }
         const v = await ap.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] }))
@@ -323,7 +326,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
         sp.on('pageerror', (e) => serr.push(String(e)));
         await sp.goto(base + name); await sp.evaluate(() => document.fonts.ready); await sleep(300);
         await sp.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
-        await sp.evaluate(AXE);
+        await sp.evaluate(flat); await sp.evaluate(AXE);
         const v = await sp.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] }))
           .violations.map((x) => `${x.id} (${x.impact}, ${x.nodes.length}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`));
         const wide = await sp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

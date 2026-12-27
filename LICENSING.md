@@ -21,9 +21,9 @@ their own can stay closed. The [license](LICENSE) is what counts, not this summa
 |---|---|---|
 | The announcers' recordings, the jingles and the newscasts' opens and closes | `audio/` | All rights reserved, but for testing (below). The music under the jingles and the opens is in the public domain, and stays so: each `manifest.json` names the recording |
 | The news: its copy and its recordings | `news/`, and the `news-audio` branch | All rights reserved, but for testing (below) |
-| The name Needle & Dial, its logo, and the stations' names, call letters and pictures | `icons/`, and wherever they appear | Not licensed: a copy needs its own (below) |
+| The name Needle & Dial, its logo, and the stations' names, call letters and pictures | `icons/`, `posters/`, and wherever they appear | Not licensed: a copy needs its own (below) |
 | What others wrote: the titles, credits, descriptions and other details of recordings, saved from the Internet Archive, the Library of Congress, NASA and other sources | In `catalog/`, `snapshots/` and `research/` | Its owners'. The MPL covers what this project added: which recordings, in what order, the notes and the code |
-| The page's typefaces | `fonts/` | The SIL Open Font License, a copy beside each |
+| The page's typeface | `fonts/` | The SIL Open Font License, a copy beside it |
 | The recordings the stations play | Not here: they stream from the Internet Archive | Their uploaders' and rights holders'. `catalog/rights.json` lists those under a Creative Commons license |
 | The packages the tools use | Not here: `package.json` and `requirements/` name them | Each its own |
 
@@ -37,7 +37,8 @@ You're welcome to, with a name and a voice of its own:
 1. Take out `audio/` and `news/`, and empty the list of days in `catalog/news.json` (`"d": {}`). The site builds without
    them, and its stations then mark their breaks with chimes. The schedule checks look for an announcer on every
    station, so they fail until you record your own (`tools/voices/`).
-2. Change the name and the pictures: `src/index.template.html`, `tools/site_pages.py`, `src/stations.json` and `icons/`.
+2. Change the name and the pictures: `src/index.template.html`, `tools/site_pages.py`, `src/stations.json`,
+   `icons/` and `posters/`.
 3. Change the addresses, so that your listeners' reports and takedown requests reach you: the site's in `src/site.json`,
    the mail addresses in `src/page/15-report.js`, `src/index.template.html`, `tools/site_pages.py` and
    `.github/SECURITY.md`, and the repository's wherever `mattforney/needle-and-dial` appears. The Internet Archive reads

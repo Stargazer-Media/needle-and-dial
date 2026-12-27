@@ -7,6 +7,7 @@ filled with a catalog whose titles hold the sequences that once could swallow th
 keeps its script elements as the template has them. tools/test_engine.js checks the built page the same way.
 """
 import json
+import math
 import pathlib
 import re
 import sys
@@ -59,7 +60,7 @@ check(js == joined, 'tools/page_source.js joins the parts as ndlib.page_source d
 tpl = ndlib.page_template()  # its own script's parts joined in (audit M9)
 catalog = [{'from': '2026-11-30', 'catalog': {'gramophone': {'k': 'gramophone', 'e': [f'item{i}|f.mp3|180|1923|{x}|{x}' for i, x in enumerate(NASTY)]}}}]
 note = {'note': ' '.join(NASTY)}
-values = {'__HEAD__': ndlib.head_tags(False), '__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
+values = {'__HEAD__': ndlib.head_tags(False), '__POSTERS__': ndlib.poster_css(), '__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
           '__RIGHTS__': ndlib.script_json({'licences': {}, 'items': {}}), '__BUILD__': 'abc1234 2026-12-03 20:00Z', '__DEBUG__': 'false', '__PREVIEW__': ndlib.script_json(note)}
 page = ndlib.fill_page(tpl, values)
 opens = lambda h: len(re.findall(r'<script\b', h, re.I))  # noqa: E731
@@ -111,6 +112,52 @@ except AssertionError:
 BANDS = ('AM', 'FM', 'SW')
 listed = [(BANDS.index(s['band']), s['f']) for s in json.loads((ndlib.ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
 check(listed == sorted(listed), 'src/stations.json lists its stations out of band order (AM, FM, shortwave, each by frequency)')
+
+# The posters (DESIGN.md): every station has its four inks and its files, posters/ holds nothing else, and what's
+# written in its inks is clear to read (4.5:1, WCAG AA) wherever the page puts them: by day its key ink on its ground
+# and on the paper; by night its ground, lifted, on its key ink and on the sheets a shade lighter. Its call letters, in
+# the colour that leads (lead: its first, or its second), stand out from its ground (3:1, as big letters must), and no
+# two stations' grounds are so near that one could be taken for the other. The mixes are the style's own (--paper and
+# --soft, in the template).
+STATIONS, PRINT = ndlib.TABLE['stations'], ndlib.TABLE['print']
+FILES, NEAREST = ('-plates.webp', '-call.svg', '.webp', '-night.webp', '-stamp.webp', '-stamp-night.webp'), 10  # in CIE Lab, where 2 or 3 is about the least a person sees
+rgb = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)] if isinstance(c, str) else c  # noqa: E731
+mix = lambda a, b, t: [x + (y - x) * t for x, y in zip(rgb(a), rgb(b), strict=True)]  # noqa: E731
+
+
+linear = lambda c: [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in (x / 255 for x in rgb(c))]  # noqa: E731
+
+
+def contrast(a, b):
+    lum = [sum(w * v for w, v in zip((.2126, .7152, .0722), linear(c), strict=True)) for c in (a, b)]
+    return (max(lum) + .05) / (min(lum) + .05)
+
+
+def lab(c):
+    f = lambda t: t ** (1 / 3) if t > .008856 else 7.787 * t + 16 / 116  # noqa: E731
+    x, y, z = (f(sum(w * v for w, v in zip(row, linear(c), strict=True)) / white) for row, white in (((.4124, .3576, .1805), .9505), ((.2126, .7152, .0722), 1), ((.0193, .1192, .9505), 1.089)))
+    return 116 * y - 16, 500 * (x - y), 200 * (y - z)
+
+
+bad = [s['key'] for s in STATIONS if len(s.get('inks', [])) != 4 or not all(re.fullmatch(r'#[0-9a-f]{6}', c) for c in s['inks'])]
+check(not bad, f'stations without four inks (src/stations.json): {bad}')
+want = {s['key'] + end for s in STATIONS for end in FILES} | {'plain-plates.webp', 'grain.webp', 'README.md'} | {f'page-{p}{end}.webp' for p in PRINT['pages'] for end in ('', '-night')}
+have = {p.name for p in (ndlib.ROOT / 'posters').iterdir()}
+check(want == have, f'posters/: missing {sorted(want - have)}, not a station\'s {sorted(have - want)} (tools/posters.py)')
+trouble = re.findall(r'\.trouble\{(?:[^}]*;)?color:(#[0-9a-f]{6})', tpl)
+check(len(trouble) == 2, f'the style\'s two colours for a warning, by day and by night: {trouble}')
+for s in [*STATIONS, *({'call': f'the page {p}', 'inks': i} for p, i in PRINT['pages'].items())] if not bad else []:
+    ground, key, paper, letters = s['inks'][0], s['inks'][3], PRINT['paper'], ndlib.lifted(s['inks'][0])
+    sheet = mix(key, letters, .1)
+    for what, text, on in (('key ink on its ground', key, ground), ('key ink on the paper', key, paper), ('lighter text on the paper', mix(paper, key, .74), paper), ('warnings on the paper', trouble[0], paper),
+                           ('text by night on its ground', letters, key), ('text by night on a sheet', letters, sheet), ('lighter text by night', mix(sheet, letters, .82), sheet), ('warnings by night', trouble[1], sheet)):
+        check(contrast(text, on) >= 4.5, f'{s["call"]}: {what} is {contrast(text, on):.2f}:1')
+for i, s in enumerate(STATIONS if not bad else []):
+    lead = s.get('lead', 1)
+    check(lead in (1, 2) and contrast(s['inks'][lead], s['inks'][0]) >= 3, f'{s["call"]}: its call letters on its ground are {contrast(s["inks"][lead], s["inks"][0]):.2f}:1 (lead, in src/stations.json, is 1 or 2)')
+    for t in STATIONS[:i]:
+        check(math.dist(lab(s['inks'][0]), lab(t['inks'][0])) >= NEAREST, f"{t['call']}'s and {s['call']}'s grounds are too alike, {math.dist(lab(s['inks'][0]), lab(t['inks'][0])):.1f} apart")
+check(set(PRINT['silent']) <= set(PRINT['pages']), f'silent (src/stations.json, print) names a page with no poster: {PRINT["silent"]}')
 
 # The built page names each week's draft by its snapshot file (snap), the hash tools/site_check.py compares with main's
 # so that a week drafted again reads as unpublished until the page carries that draft (audit O11, 14 Dec 2026).

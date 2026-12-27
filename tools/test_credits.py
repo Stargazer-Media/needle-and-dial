@@ -128,7 +128,7 @@ PARTS = {
     'Research': ['research/archive.py', 'research/kotw/late.js', 'research/experiments/trim-clips.yml'],
     'Notes': ['README.md', 'docs/news.md', 'news/README.md', 'audio/README.md', '.github/SECURITY.md', 'research/loudness/FINDINGS.md', 'research/kotw/heard.md', 'research/library/stations-to-come.md'],
     'Set-up': ['.github/workflows/ci.yml', 'package.json', 'requirements/lint.in', '.gitignore', 'ruff.toml'],
-    None: ['credits/README.md', 'credits/share.csv', 'catalog/kotw.json', 'snapshots/2026-12-21.json', 'audio/jingles/manifest.json', 'fonts/OFL-Oswald.txt', 'LICENSE', 'package-lock.json',
+    None: ['credits/README.md', 'credits/share.csv', 'catalog/kotw.json', 'snapshots/2026-12-21.json', 'audio/jingles/manifest.json', 'fonts/OFL-Archivo.txt', 'LICENSE', 'package-lock.json',
            'requirements/lint.txt', 'icons/og.png', 'icons/stations/kotw.jpg', 'tools/fixtures/chrome-break.log', '.impeccable/design.json', 'research/library/otr.md', 'research/wemp/week.md',
            'research/loudness/FINDINGS-catalog.md', 'research/kotw/points.json', 'research/mission/tapelog_djvu.txt', 'research/library/otr.json.gz'],
 }
