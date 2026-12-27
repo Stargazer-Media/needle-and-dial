@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MPL-2.0
 """The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates, Credits and What doesn't air. Each
-opens on a poster of its own, a transmitter hut and its mast in the page's inks (DESIGN.md; "print", in
+opens on a poster of its own, the logo's building in the page's inks (DESIGN.md; "print", in
 src/stations.json), over its text on plain paper, and each is static: its content policy lets nothing run but, on
 Updates, a few lines that move an entry from Coming up to the updates on its day. tools/build.py writes them into dist/
 beside the radio's page.
@@ -21,7 +21,7 @@ import html
 import json
 import re
 
-from ndlib import ROOT, SITE, TABLE, follow, head_catalog, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, week_date, week_index
+from ndlib import ROOT, SITE, TABLE, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, week_date, week_index
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -42,17 +42,20 @@ body{margin:0;background:var(--grain) var(--flood);color:var(--key);font:17px/1.
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}@media(hover:hover){a:hover{text-decoration-thickness:2px}}
 :focus-visible{outline:3px solid var(--key);outline-offset:3px}
 ::selection{background:var(--key);color:var(--paper)}
-/* The poster: the site's name and the pages across its top, the page's title and what it's about, and the hut and mast,
-   its waves going out over all of it: a screen of dots, turned as the press turns it, that shows through rings */
+/* The poster: the logo, the site's name and the pages across its top, the page's title and what it's about, and the logo's
+   building on its floor, its waves going out over all of it: a screen of dots, turned as the press turns it, that shows
+   through rings */
 .top{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:12px var(--side) 0}
-.home{padding:9px 0;font-weight:900;font-stretch:125%;font-size:30px;line-height:1;letter-spacing:-.03em;text-decoration:none}
+.home{--m:60px;position:relative;display:flex;align-items:center;min-height:var(--m);padding-left:calc(var(--m) + 8px);font-weight:900;font-stretch:125%;font-size:30px;line-height:1;letter-spacing:-.03em;text-decoration:none}
+.home::before{content:"";position:absolute;left:calc(var(--m)*-.025);top:0;width:var(--m);height:var(--m);background:var(--logo) center/contain no-repeat}
 nav ul{display:flex;flex-wrap:wrap;gap:0 24px;margin:0;padding:0;list-style:none}
 nav a{display:block;padding:11px 0;font-weight:700;font-size:16px;line-height:22px;text-decoration:none}
 @media(hover:hover){nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
-.head{--art:clamp(300px,34vw,460px);position:relative;isolation:isolate;display:grid;align-content:end;min-height:var(--art);padding:clamp(28px,5vw,56px) var(--side) 44px}.head>*{max-width:calc(100% - var(--art) - 12px)}
-.head::before,.head::after{content:"";position:absolute;z-index:-1;pointer-events:none}
-.head::after{right:var(--side);bottom:0;width:var(--art);height:var(--art);background:var(--pic) center/contain no-repeat}
-.head::before{--r:1250px;right:calc(var(--side) + var(--art)*.345 - var(--r));bottom:calc(var(--art)*.8 - var(--r));width:calc(2*var(--r));height:calc(2*var(--r));rotate:22deg;background:radial-gradient(circle,var(--wave) 2px,#0000 2.5px) 0 0/7px 7px;--rings:repeating-radial-gradient(circle,#0000 0 16px,#000 21px 25px,#0000 30px 46px),radial-gradient(closest-side,#000 10%,#0000);-webkit-mask:var(--rings);-webkit-mask-composite:source-in;mask:var(--rings);mask-composite:intersect}
+.head{--art:clamp(300px,34vw,460px);position:relative;isolation:isolate;display:grid;align-content:end;min-height:var(--art);padding:clamp(28px,5vw,56px) var(--side) calc(var(--art)*.12 + 30px)}.head>*{max-width:calc(100% - var(--art) - 12px)}
+.head::before,.head::after,.head .art{content:"";position:absolute;z-index:-1;pointer-events:none}
+.head::after{inset:auto 0 0;height:calc(var(--art)*.12);background:var(--grain) var(--floor)}
+.head .art{right:var(--side);bottom:0;z-index:0;width:var(--art);max-width:none;height:var(--art);background:var(--pic) center/contain no-repeat}
+.head::before{--r:1250px;right:calc(var(--side) + var(--art)*.5 - var(--r));bottom:calc(var(--art)*.714 - var(--r));width:calc(2*var(--r));height:calc(2*var(--r));rotate:22deg;background:radial-gradient(circle,var(--wave) 2px,#0000 2.5px) 0 0/7px 7px;--rings:repeating-radial-gradient(circle,#0000 0 16px,#000 21px 25px,#0000 30px 46px),radial-gradient(closest-side,#000 10%,#0000);-webkit-mask:var(--rings);-webkit-mask-composite:source-in;mask:var(--rings);mask-composite:intersect}
 h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.04em;text-wrap:balance}
 .lede{margin:0;font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;text-wrap:pretty}
 /* Its text, on plain paper: each part's heading beside what it heads */
@@ -77,23 +80,23 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34
 .follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 -6px}
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:36px;height:36px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
 @media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
-@media(max-width:899px){.head{padding-bottom:30px}.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}h2{position:static}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
-@media(max-width:599px){.top{padding-top:8px}.home{font-size:21px;padding:11px 0}nav ul{gap:0 18px}nav a{font-size:15px}
+@media(max-width:899px){.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}h2{position:static}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
+@media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}nav ul{gap:0 18px}nav a{font-size:15px}
   .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}
   .dial,.dial tbody,.dial tr,.dial td,.dial th{display:block}.dial thead{display:none}.dial tr{position:relative;min-height:70px;padding:7px 0 7px 68px;border-top:1px solid var(--rule)}.dial tr:has(.band){min-height:0;padding:20px 0 6px;border:0}
   .dial td,.dial th,.dial .band{height:auto;padding:0;border:0}.dial .call{position:static;height:auto;padding:0}.dial .call::before{top:8px}.dial .fmt{font-size:15px;color:var(--soft)}ul.plain>.n{grid-template-columns:3.2em minmax(0,1fr);gap:0 12px}}
-@media(forced-colors:active){.follow svg{fill:CanvasText}.head::before{display:none}.head::after,.dial .call::before,h2[data-key]::before,h2[data-key]::after{forced-color-adjust:none}}"""
+@media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,.dial .call::before,h2[data-key]::before,h2[data-key]::after{forced-color-adjust:none}}"""
 
 
 def page_inks(name):
-    """A page's own colours: its ground, its key ink, the paper and its mast's waves by day (none from a silent one); by
+    """A page's own colours: its ground, its key ink, the paper, its waves (none on a silent page) and its floor by day; by
     night the ground's its key ink, as a station's is, its ground, lifted, letters it, and what lies on it has the cut
     edge of the stock (src/index.template.html)."""
-    ground, first, _, key = PRINT['pages'][name]
+    ground, first, second, key = PRINT['pages'][name]
     pic = lambda end: f'url(posters/page-{name}{end}.webp)'  # noqa: E731
     wave = lambda a, much: '#0000' if name in PRINT['silent'] else f'color-mix(in srgb,{a} {much}%,{first})'  # noqa: E731
-    return (f':root{{color-scheme:light;--flood:{ground};--key:{key};--paper:{PRINT["paper"]};--rim:#0000;--wave:{wave(ground, 76)};--pic:{pic("")}}}'
-            f'@media(prefers-color-scheme:dark){{:root{{color-scheme:dark;--flood:{key};--key:{lifted(ground)};--paper:color-mix(in srgb,var(--flood) 90%,var(--key));--rim:{PRINT["night"]};--wave:{wave(key, 70)};--pic:{pic("-night")}}}}}\n')
+    return (f':root{{color-scheme:light;--flood:{ground};--key:{key};--paper:{PRINT["paper"]};--rim:#0000;--wave:{wave(ground, 76)};--floor:{second};--logo:url(posters/mark.webp);--pic:{pic("")}}}'
+            f'@media(prefers-color-scheme:dark){{:root{{color-scheme:dark;--flood:{key};--key:{lifted(ground)};--paper:color-mix(in srgb,var(--flood) 90%,var(--key));--rim:{PRINT["night"]};--wave:{wave(key, 70)};--floor:color-mix(in srgb,{key} 40%,{second});--logo:url(posters/mark-night.webp);--pic:{pic("-night")}}}}}\n')
 
 
 def flabel(s):
@@ -159,9 +162,7 @@ def page(name, title, desc, body, listed):
 <meta name="description" content="{esc(typeset(desc))}">
 <meta name="theme-color" content="{ground}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{ink}" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="icons/favicon.ico" sizes="32x32">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+{icon_links()}
 <link rel="manifest" href="app.webmanifest">
 {robots}<link rel="canonical" href="{esc(SITE['url'] + name)}">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -171,7 +172,7 @@ def page(name, title, desc, body, listed):
 <header class="top"><a class="home" href="./">Needle &amp; Dial</a><nav aria-label="Pages">{nav}</nav></header>
 <main>
 <div class="head"><h1>{esc(typeset(title))}</h1>
-{typeset(lede)}</p></div>
+{typeset(lede)}</p><i class="art"></i></div>
 <div class="text">
 {sections(typeset(text))}
 </div>

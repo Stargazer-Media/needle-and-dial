@@ -133,15 +133,21 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
   if (!meta('name', 'description')) bad('no description in the head');
   if (!meta('name', 'theme-color')) bad('no theme colour in the head');
   for (const p of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:image:alt']) if (!meta('property', p)) bad(`no ${p} in the head`);
-  if (meta('property', 'og:url') !== site.url || meta('property', 'og:image') !== site.url + 'icons/og.png') bad(`og:url and og:image should be src/site.json's address: ${meta('property', 'og:url')}`);
+  if (meta('property', 'og:url') !== site.url || meta('property', 'og:image') !== site.url + 'icons/share.jpg') bad(`og:url and og:image should be src/site.json's address: ${meta('property', 'og:url')}`);
   if (/<meta name="robots" content="noindex">/.test(head) === !!site.listed) bad(site.listed ? 'a noindex tag, though src/site.json lists the site' : 'no noindex tag, though src/site.json says the site is not listed yet');
   const icons = [...head.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)].map((m) => m[1]);
   if (icons.length < 3) bad(`icons in the head: ${icons.join(', ')}`);
-  for (const href of icons) if (!fs.existsSync(__dirname + '/../dist/' + href)) bad(`the icon ${href} isn't beside the page`);
-  const og = fs.existsSync(__dirname + '/../dist/icons/og.png') ? fs.readFileSync(__dirname + '/../dist/icons/og.png') : null;
-  if (!og || og.readUInt32BE(16) !== 1200 || og.readUInt32BE(20) !== 630) bad('dist/icons/og.png is not a 1200 × 630 PNG');
-  // Each station's picture for the lock screen (setMediaSession): beside the page, a 512 × 512 JPEG.
+  // Each icon, and the app's (tools/app.py), under an address that ends in what's in it: a new one under the old address wouldn't show (docs/app.md).
+  for (const href of [...icons, ...JSON.parse(fs.readFileSync(__dirname + '/../dist/app.webmanifest', 'utf8')).icons.map((i) => i.src)]) {
+    const [f, v] = href.split('?v='), at = __dirname + '/../dist/' + f;
+    if (!fs.existsSync(at)) bad(`the icon ${href} isn't beside the page`);
+    else if (require('crypto').createHash('sha256').update(fs.readFileSync(at)).digest('hex').slice(0, 10) !== v) bad(`the icon ${href} isn't named by what's in it`);
+  }
   const jpegSize = (b) => { for (let i = 2; i + 9 < b.length;) { if (b[i] !== 0xff) return null; const m = b[i + 1], n = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + n; } return null; };
+  // The picture a shared link shows: beside the page, the size the head says, and light enough for the apps that show none over 300 KB.
+  const share = fs.existsSync(__dirname + '/../dist/icons/share.jpg') ? fs.readFileSync(__dirname + '/../dist/icons/share.jpg') : null, big = share && jpegSize(share);
+  if (!big || big.join() !== [meta('property', 'og:image:width'), meta('property', 'og:image:height')].join() || share.length > 300e3) bad(`dist/icons/share.jpg should be a JPEG of the size the head says, 300 KB at most: ${share ? `${big && big.join(' × ')}, ${share.length} bytes` : 'missing'} (node tools/icons.js)`);
+  // Each station's picture for the lock screen (setMediaSession): beside the page, a 512 × 512 JPEG.
   for (const S of JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8')).stations) {
     const f = __dirname + '/../dist/icons/stations/' + S.key + '.jpg', b = fs.existsSync(f) ? fs.readFileSync(f) : null, wh = b && b[0] === 0xff && b[1] === 0xd8 ? jpegSize(b) : null;
     if (!wh || wh[0] !== 512 || wh[1] !== 512) bad(`dist/icons/stations/${S.key}.jpg should be ${S.call}'s picture, a 512 × 512 JPEG: ${b ? (wh ? wh.join(' × ') : 'not a JPEG') : 'missing'} (node tools/icons.js)`);
