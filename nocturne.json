@@ -1,0 +1,913 @@
+{
+ "note": "A station's weather as recorded by tools/weather/record.py, by the day it airs, for tools/weather/approve.py to put on the air.",
+ "voice": "bm_george",
+ "days": {
+  "2027-01-11": {
+   "as": "1909-01-11",
+   "file": "wx-nocturne-2027-01-11-b79b8747af.mp3",
+   "text": "In New York, it is Monday, the eleventh of January, nineteen oh nine. A mild, dry day, with a high of fifty. Tomorrow, dry still, forty-two at first, and falling through the day to twenty-two. By Wednesday, winter has returned, wet and freezing. It's a slow transition, and a rather beautiful one.",
+   "copy": "8158228b4b4f",
+   "seconds": 18.67,
+   "voice": [
+    0.05,
+    18.52
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-12": {
+   "as": "1909-01-12",
+   "file": "wx-nocturne-2027-01-12-78d22411b0.mp3",
+   "text": "In New York, it is Tuesday, the twelfth of January, nineteen oh nine. Dry, with a high of forty-two, and the cold gathering beneath it. Tonight, eighteen. Tomorrow, no higher than thirty-two, with wintry weather, a third of an inch of it. Thursday, more of the same, and thirty-nine. Something in a minor key, perhaps.",
+   "copy": "225127962e03",
+   "seconds": 18.86,
+   "voice": [
+    0.05,
+    18.71
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-13": {
+   "as": "1909-01-13",
+   "file": "wx-nocturne-2027-01-13-662432d3a4.mp3",
+   "text": "In New York, it is Wednesday, the thirteenth of January, nineteen oh nine. This morning, eighteen degrees, and thirty-two at the warmest, with a wet and wintry day between them. Tonight, twenty-eight. Tomorrow, wet again, though less so, and thirty-nine. Friday, dry, and forty-three. We'll keep the lamps low, and the strings warm.",
+   "copy": "27caac90f420",
+   "seconds": 19.34,
+   "voice": [
+    0.05,
+    19.2
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-14": {
+   "as": "1909-01-14",
+   "file": "wx-nocturne-2027-01-14-c210b22ce2.mp3",
+   "text": "In New York, it is Thursday, the fourteenth of January, nineteen oh nine. A little more of the wintry sort of weather, with a high of thirty-nine. Tonight, thirty-one. Tomorrow, dry, with a high of forty-three. Saturday, colder, with more than two inches of snow. Between the two movements, we suggest, you may cough.",
+   "copy": "7179457afe45",
+   "seconds": 18.23,
+   "voice": [
+    0.05,
+    18.09
+   ],
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-15": {
+   "as": "1909-01-15",
+   "file": "wx-nocturne-2027-01-15-6df789465d.mp3",
+   "text": "In New York, it is Friday, the fifteenth of January, nineteen oh nine. Dry, with a high of forty-three. Tonight, the temperature falls away, to seventeen by morning. Tomorrow, snow, a little over two inches, and thirty-one. Sunday, snow and rain, and thirty-four. The orchestra is tuning.",
+   "copy": "aab2d84db25e",
+   "seconds": 17.94,
+   "voice": [
+    0.05,
+    17.79
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-16": {
+   "as": "1909-01-16",
+   "file": "wx-nocturne-2027-01-16-ab851b8861.mp3",
+   "text": "In New York, it is Saturday, the sixteenth of January, nineteen oh nine. Snow, a little over two inches, with a high of thirty-one. Tonight, twenty-eight. Tomorrow, another inch, with rain, and thirty-four. Monday, dry, and turning bitterly cold. There are few sounds as fine as a city street, muted.",
+   "copy": "83ecd0220bc8",
+   "seconds": 17.98,
+   "voice": [
+    0.05,
+    17.83
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-17": {
+   "as": "1909-01-17",
+   "file": "wx-nocturne-2027-01-17-2ac15c3baf.mp3",
+   "text": "In New York, it is Sunday, the seventeenth of January, nineteen oh nine. An inch of snow, and rain with it, and a high of thirty-four. Tomorrow, dry, thirty-three degrees, and falling, to six above by night. Tuesday, five above in the morning. The first theme was gentle. This is the second.",
+   "copy": "bbef14fda996",
+   "seconds": 18.18,
+   "voice": [
+    0.05,
+    18.04
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-18": {
+   "as": "1909-01-18",
+   "file": "wx-nocturne-2027-01-18-a2510c8201.mp3",
+   "text": "In New York, it is Monday, the eighteenth of January, nineteen oh nine. Dry, thirty-three degrees at best, and falling. Tonight, five above zero, the coldest of the winter so far. Tomorrow, dry, with a high of thirty-three. Wednesday, forty. If your fingers are stiff, you're in good company. Ask any pianist.",
+   "copy": "0cd0151d64f7",
+   "seconds": 18.89,
+   "voice": [
+    0.05,
+    18.75
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-19": {
+   "as": "1909-01-19",
+   "file": "wx-nocturne-2027-01-19-044d85b853.mp3",
+   "text": "In New York, it is Tuesday, the nineteenth of January, nineteen oh nine. This morning, five degrees, and thirty-three this afternoon, and dry. Tonight, twenty-five. Tomorrow, dry, with a high of forty. Thursday, forty-seven. The cold resolves, slowly, bar by bar, into something almost tender.",
+   "copy": "0bd6b06a27bf",
+   "seconds": 18.54,
+   "voice": [
+    0.05,
+    18.39
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-20": {
+   "as": "1909-01-20",
+   "file": "wx-nocturne-2027-01-20-dde8997a8e.mp3",
+   "text": "In New York, it is Wednesday, the twentieth of January, nineteen oh nine. Dry, with a high of forty. Tonight, thirty-three. Tomorrow, dry, with a high of forty-seven. Friday, fifty-three. Each day a little warmer than the last, and no hurry about any of them. Andante, one would say.",
+   "copy": "903cec0a9f94",
+   "seconds": 17.39,
+   "voice": [
+    0.05,
+    17.24
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-21": {
+   "as": "1909-01-21",
+   "file": "wx-nocturne-2027-01-21-9afb071718.mp3",
+   "text": "In New York, it is Thursday, the twenty-first of January, nineteen oh nine. Dry and mild, with a high of forty-seven. Tonight, thirty-six. Tomorrow, dry and milder, with a high of fifty-three. Saturday, forty-seven, and a drop of rain. You might open a window for the slow movement.",
+   "copy": "750a8191e1c9",
+   "seconds": 17.51,
+   "voice": [
+    0.05,
+    17.36
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-22": {
+   "as": "1909-01-22",
+   "file": "wx-nocturne-2027-01-22-42c15d84f8.mp3",
+   "text": "In New York, it is Friday, the twenty-second of January, nineteen oh nine. Dry and unseasonably mild, with a high of fifty-three. Tonight, forty-two. Tomorrow, a drop of rain, and forty-seven. Sunday, dry, and forty-nine. A long, warm phrase, in the middle of January, and nobody would think of interrupting it.",
+   "copy": "aaaefd412f82",
+   "seconds": 19.32,
+   "voice": [
+    0.05,
+    19.17
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-23": {
+   "as": "1909-01-23",
+   "file": "wx-nocturne-2027-01-23-194f599e0a.mp3",
+   "text": "In New York, it is Saturday, the twenty-third of January, nineteen oh nine. A drop of rain, pizzicato, and a high of forty-seven. Tonight, forty. Tomorrow, dry, with a high of forty-nine. Monday, fifty-two. The evening is mild enough to walk home from the concert, and to hum as you go.",
+   "copy": "7f7fecd6ecd9",
+   "seconds": 18.11,
+   "voice": [
+    0.05,
+    17.96
+   ],
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "pizzicato",
+     "pizocato"
+    ]
+   ]
+  },
+  "2027-01-24": {
+   "as": "1909-01-24",
+   "file": "wx-nocturne-2027-01-24-f38ab10a36.mp3",
+   "text": "In New York, it is Sunday, the twenty-fourth of January, nineteen oh nine. Dry and mild, with a high of forty-nine. Tonight, thirty-nine. Tomorrow, dry, with a high of fifty-two. Tuesday, a little cooler, and forty-one. A quiet Sunday, in a major key.",
+   "copy": "7ca2d039c83e",
+   "seconds": 15.54,
+   "voice": [
+    0.05,
+    15.4
+   ],
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-25": {
+   "as": "1909-01-25",
+   "file": "wx-nocturne-2027-01-25-24f82c4dc8.mp3",
+   "text": "In New York, it is Monday, the twenty-fifth of January, nineteen oh nine. Dry and mild, with a high of fifty-two. Tomorrow, dry and cooler, forty-one by day, and thirty-two by night. Wednesday, forty-three. The warmth takes its leave politely, as the best guests do, before anyone has begun to wish it.",
+   "copy": "8201b4af77cc",
+   "seconds": 18.6,
+   "voice": [
+    0.05,
+    18.45
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-26": {
+   "as": "1909-01-26",
+   "file": "wx-nocturne-2027-01-26-da395bb829.mp3",
+   "text": "In New York, it is Tuesday, the twenty-sixth of January, nineteen oh nine. Dry, with a high of forty-one. Tonight, thirty-two. Tomorrow, dry, with a high of forty-three. Thursday, thirty-four. A plain and steady day, like a good accompanist. One hardly notices it, and would be lost without it.",
+   "copy": "5f7b4bb59307",
+   "seconds": 18.02,
+   "voice": [
+    0.05,
+    17.87
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-27": {
+   "as": "1909-01-27",
+   "file": "wx-nocturne-2027-01-27-fe448c3ebf.mp3",
+   "text": "In New York, it is Wednesday, the twenty-seventh of January, nineteen oh nine, and it is Mozart's birthday. Dry, with a high of forty-three. Tonight, twenty-seven. Tomorrow, dry, and colder, with a high of thirty-four. Friday, thirty-nine, with a little snow. Light, graceful, and perfectly proportioned, as he would have wished.",
+   "copy": "de6a1e4fea0a",
+   "seconds": 19.21,
+   "voice": [
+    0.05,
+    19.06
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-28": {
+   "as": "1909-01-28",
+   "file": "wx-nocturne-2027-01-28-499f22d17c.mp3",
+   "text": "In New York, it is Thursday, the twenty-eighth of January, nineteen oh nine. Dry and cold, with a high of thirty-four. Tonight, twenty-six. Tomorrow, a little snow and rain, and thirty-nine. Saturday, the largest snow of the winter so far, more than four inches. It will fall, as it always does, without any accompaniment.",
+   "copy": "59feeabb8898",
+   "seconds": 19.68,
+   "voice": [
+    0.05,
+    19.53
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-29": {
+   "as": "1909-01-29",
+   "file": "wx-nocturne-2027-01-29-620c3e9f35.mp3",
+   "text": "In New York, it is Friday, the twenty-ninth of January, nineteen oh nine. A little rain, a little snow, and a high of thirty-nine. Tonight, twenty-five. Tomorrow, snow, more than four inches, with a high of thirty-six. Sunday, dry and cold. The first few flakes are only the upbeat.",
+   "copy": "9934bc3ebfcf",
+   "seconds": 17.7,
+   "voice": [
+    0.05,
+    17.55
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-30": {
+   "as": "1909-01-30",
+   "file": "wx-nocturne-2027-01-30-e8bdd1b736.mp3",
+   "text": "In New York, it is Saturday, the thirtieth of January, nineteen oh nine. Snow, more than four inches of it, the most of the winter so far, with a high of thirty-six. Tomorrow, dry, with a high of twenty-eight, and a low of thirteen. Monday, twenty. The city is playing very softly tonight. Listen.",
+   "copy": "afa7475da8ca",
+   "seconds": 18.66,
+   "voice": [
+    0.05,
+    18.52
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-31": {
+   "as": "1909-01-31",
+   "file": "wx-nocturne-2027-01-31-252fd9b36b.mp3",
+   "text": "In New York, it is Sunday, the thirty-first of January, nineteen oh nine. It's Schubert's birthday, with new snow on the ground, and he'd have known what to do with that. Dry, and twenty-eight. Tonight, eight degrees. Tomorrow, dry, and no more than twenty, the coldest day of the winter so far.",
+   "copy": "19ecd9e8c025",
+   "seconds": 17.71,
+   "voice": [
+    0.05,
+    17.56
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-01": {
+   "as": "1909-02-01",
+   "file": "wx-nocturne-2027-02-01-a13de6c08e.mp3",
+   "text": "In New York, it is Monday, the first of February, nineteen oh nine. This morning, eight degrees, and only twenty this afternoon, dry and very cold. Tonight, nineteen. Tomorrow, dry, with a high of thirty-six. Wednesday, thirty, and a flake or two of snow. An austere beginning to the month. We rather like it.",
+   "copy": "05fb6f15bd31",
+   "seconds": 18.86,
+   "voice": [
+    0.05,
+    18.71
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-02": {
+   "as": "1909-02-02",
+   "file": "wx-nocturne-2027-02-02-adcc4ec439.mp3",
+   "text": "In New York, it is Tuesday, the second of February, nineteen oh nine. Dry, with a high of thirty-six. Tonight, twenty-five. Tomorrow, a flake or two of snow, with a high of thirty. Thursday, dry, and thirty-seven. The cold loosens its grip on the bow, a little, and then takes it up again.",
+   "copy": "9a3309be1600",
+   "seconds": 17.79,
+   "voice": [
+    0.05,
+    17.64
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-03": {
+   "as": "1909-02-03",
+   "file": "wx-nocturne-2027-02-03-42d0c6dc0d.mp3",
+   "text": "In New York, it is Wednesday, the third of February, nineteen oh nine. Felix Mendelssohn was born a hundred years ago today. A flake or two of snow, and a high of thirty. Tonight, twenty-seven. Tomorrow, dry, with a high of thirty-seven. Friday, dry and mild, and fifty-one. A light touch, all week long.",
+   "copy": "f3bc35f529a7",
+   "seconds": 18.64,
+   "voice": [
+    0.05,
+    18.49
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-04": {
+   "as": "1909-02-04",
+   "file": "wx-nocturne-2027-02-04-e1de67ce58.mp3",
+   "text": "In New York, it is Thursday, the fourth of February, nineteen oh nine. Dry, with a high of thirty-seven. Tonight, thirty-seven, for it warms as the night goes on. Tomorrow, dry and mild, with a high of fifty-one. Saturday, fifty-five, and a sprinkle. A crescendo, very well managed.",
+   "copy": "7d004cff2f96",
+   "seconds": 17.64,
+   "voice": [
+    0.05,
+    17.5
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-05": {
+   "as": "1909-02-05",
+   "file": "wx-nocturne-2027-02-05-9c1f80d587.mp3",
+   "text": "In New York, it is Friday, the fifth of February, nineteen oh nine. Dry and mild, with a high of fifty-one. Tonight, thirty-five. Tomorrow, a light rain, and fifty-five, the warmest day in a month. Sunday, dry and cooler, and forty-two. Leave your overcoat undone, and take the long way to the recital.",
+   "copy": "bc214193a390",
+   "seconds": 18.7,
+   "voice": [
+    0.05,
+    18.56
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-06": {
+   "as": "1909-02-06",
+   "file": "wx-nocturne-2027-02-06-125d64011c.mp3",
+   "text": "In New York, it is Saturday, the sixth of February, nineteen oh nine. A light rain, scarcely more than a trill, with a high of fifty-five. Tonight, thirty-three. Tomorrow, dry and cooler, with a high of forty-two. Monday, forty-three. The evening is soft, and so, for the moment, is the music.",
+   "copy": "3b2fa7aa7cc1",
+   "seconds": 17.58,
+   "voice": [
+    0.05,
+    17.43
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-07": {
+   "as": "1909-02-07",
+   "file": "wx-nocturne-2027-02-07-619938eaa9.mp3",
+   "text": "In New York, it is Sunday, the seventh of February, nineteen oh nine. Dry, with a high of forty-two. Tonight, thirty-one. Tomorrow, dry, with a high of forty-three. Tuesday, thirty-eight, with a little snow, rather less than an inch. A Sunday with nothing much written in it but rests.",
+   "copy": "c5d0bf8fd748",
+   "seconds": 17.0,
+   "voice": [
+    0.05,
+    16.86
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-08": {
+   "as": "1909-02-08",
+   "file": "wx-nocturne-2027-02-08-b4502b65ae.mp3",
+   "text": "In New York, it is Monday, the eighth of February, nineteen oh nine. Dry, with a high of forty-three. Tonight, thirty. Tomorrow, a little snow and rain, with a high of thirty-eight. Wednesday, heavy rain, and suddenly fifty-six. It begins quietly. Mahler's symphonies often do.",
+   "copy": "c6d019e99b0a",
+   "seconds": 16.86,
+   "voice": [
+    0.05,
+    16.72
+   ],
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "mahlers",
+     "marlas"
+    ]
+   ]
+  },
+  "2027-02-09": {
+   "as": "1909-02-09",
+   "file": "wx-nocturne-2027-02-09-6502f209b6.mp3",
+   "text": "In New York, it is Tuesday, the ninth of February, nineteen oh nine. A little snow, rather less than an inch, and a little rain, with a high of thirty-eight. Tonight, thirty-four. Tomorrow, rain, better than three quarters of an inch, and fifty-six. Thursday, thirty-four again. Three movements, and three very different tempos.",
+   "copy": "d1b6a7d79f38",
+   "seconds": 19.08,
+   "voice": [
+    0.05,
+    18.93
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-10": {
+   "as": "1909-02-10",
+   "file": "wx-nocturne-2027-02-10-b4ed4e48d1.mp3",
+   "text": "In New York, it is Wednesday, the tenth of February, nineteen oh nine. Rain, better than three quarters of an inch of it, and warm, with a high of fifty-six. Tonight, back to twenty-eight. Tomorrow, a flake of snow, and thirty-four. Friday, dry, and forty-three. It's a storm in the pastoral manner, and it passes.",
+   "copy": "ad88e87f56c4",
+   "seconds": 18.46,
+   "voice": [
+    0.05,
+    18.32
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-11": {
+   "as": "1909-02-11",
+   "file": "wx-nocturne-2027-02-11-6a573f19de.mp3",
+   "text": "In New York, it is Thursday, the eleventh of February, nineteen oh nine. A flake or two of snow, and a high of thirty-four. Tonight, twenty-seven. Tomorrow, dry, with a high of forty-three. Saturday, milder, fifty-three, and a drop of rain. A brief, cool interlude, for solo piano.",
+   "copy": "bb41b0f894f1",
+   "seconds": 17.45,
+   "voice": [
+    0.05,
+    17.31
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-12": {
+   "as": "1909-02-12",
+   "file": "wx-nocturne-2027-02-12-3f81643cac.mp3",
+   "text": "In New York, it is Friday, the twelfth of February, nineteen oh nine, a hundred years to the day since Abraham Lincoln was born. Dry, with a high of forty-three. Tonight, forty-two. Tomorrow, a drop of rain, and fifty-three. Sunday, a light rain, and forty-five. A good day for something plain, and noble, and slow.",
+   "copy": "56fe684d24e7",
+   "seconds": 19.14,
+   "voice": [
+    0.05,
+    18.99
+   ],
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-13": {
+   "as": "1909-02-13",
+   "file": "wx-nocturne-2027-02-13-37394947ef.mp3",
+   "text": "In New York, it is Saturday, the thirteenth of February, nineteen oh nine. A mild day, with perhaps a drop of rain, and a high of fifty-three. Tonight, thirty-nine. Tomorrow, a light rain, nearly a quarter of an inch, and forty-five. Monday, dry, and forty-four. It's a night for serenades, provided you bring an umbrella.",
+   "copy": "6786829fa821",
+   "seconds": 19.14,
+   "voice": [
+    0.05,
+    18.99
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-14": {
+   "as": "1909-02-14",
+   "file": "wx-nocturne-2027-02-14-3ce2401803.mp3",
+   "text": "In New York, it is Sunday, the fourteenth of February, nineteen oh nine. Saint Valentine's Day, with a light rain, and a high of forty-five. Tonight, thirty-nine. Tomorrow, dry, with a high of forty-four. Tuesday, more than half an inch of rain. Two hands, one keyboard, and the rain against the window. One could do worse.",
+   "copy": "18d5db071dd4",
+   "seconds": 19.23,
+   "voice": [
+    0.05,
+    19.09
+   ],
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "saint",
+     "st"
+    ]
+   ]
+  },
+  "2027-02-15": {
+   "as": "1909-02-15",
+   "file": "wx-nocturne-2027-02-15-4e054120a0.mp3",
+   "text": "In New York, it is Monday, the fifteenth of February, nineteen oh nine. Dry, with a high of forty-four. Tonight, thirty-seven. Tomorrow, rain, more than half an inch, and forty-five. Wednesday, dry and cooler, and forty. A day of rest between two wet ones, and composers have always valued a rest.",
+   "copy": "e2b48f481572",
+   "seconds": 18.79,
+   "voice": [
+    0.05,
+    18.64
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-16": {
+   "as": "1909-02-16",
+   "file": "wx-nocturne-2027-02-16-302e5dfd5c.mp3",
+   "text": "In New York, it is Tuesday, the sixteenth of February, nineteen oh nine. Rain, more than half an inch, with a high of forty-five. Tomorrow, dry and cooler, forty by day, and twenty-nine by night. Thursday, dry, and forty-five. The rain keeps a steady left hand, and leaves the melody to you.",
+   "copy": "6a8d48e43d8b",
+   "seconds": 18.34,
+   "voice": [
+    0.05,
+    18.2
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-17": {
+   "as": "1909-02-17",
+   "file": "wx-nocturne-2027-02-17-33209de77e.mp3",
+   "text": "In New York, it is Wednesday, the seventeenth of February, nineteen oh nine. Dry, with a high of forty. Tonight, thirty-two. Tomorrow, dry, with a high of forty-five. Friday, rain, nearly half an inch, and fifty-two. A dry, cool middle to the week, with very few notes in it.",
+   "copy": "015f4f90462f",
+   "seconds": 16.85,
+   "voice": [
+    0.05,
+    16.7
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-18": {
+   "as": "1909-02-18",
+   "file": "wx-nocturne-2027-02-18-659c000b48.mp3",
+   "text": "In New York, it is Thursday, the eighteenth of February, nineteen oh nine. Dry, with a high of forty-five. Tonight, a little warmer, forty-two. Tomorrow, rain, nearly half an inch of it, and fifty-two. Saturday, a drop more, and fifty-two again. The theme returns, and this time, it's in the woodwinds.",
+   "copy": "e4c8cfd849d7",
+   "seconds": 18.16,
+   "voice": [
+    0.05,
+    18.02
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-19": {
+   "as": "1909-02-19",
+   "file": "wx-nocturne-2027-02-19-16f2f69672.mp3",
+   "text": "In New York, it is Friday, the nineteenth of February, nineteen oh nine. Rain, nearly half an inch, and mild, with a high of fifty-two. Tonight, forty-one. Tomorrow, a last drop of it, and fifty-two. Sunday, a sprinkle, and forty-eight. Good listening weather. Then again, we've never found any other kind.",
+   "copy": "1d3264425018",
+   "seconds": 18.36,
+   "voice": [
+    0.05,
+    18.21
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-20": {
+   "as": "1909-02-20",
+   "file": "wx-nocturne-2027-02-20-dc0d02e379.mp3",
+   "text": "In New York, it is Saturday, the twentieth of February, nineteen oh nine. A drop of rain, and mild, with a high of fifty-two. Tonight, thirty-nine. Tomorrow, a sprinkle, with a high of forty-eight. Monday, dry, and forty-nine. The streets are damp, the lamps are lit, and somebody upstairs is practicing.",
+   "copy": "4425e6cacec1",
+   "seconds": 18.39,
+   "voice": [
+    0.05,
+    18.24
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-21": {
+   "as": "1909-02-21",
+   "file": "wx-nocturne-2027-02-21-9561264603.mp3",
+   "text": "In New York, it is Sunday, the twenty-first of February, nineteen oh nine. A sprinkle of rain, and a high of forty-eight. Tonight, thirty-eight. Tomorrow, dry, with a high of forty-nine. Tuesday, well over an inch of rain. A gentle Sunday, marked, if it were marked at all, sotto voce.",
+   "copy": "944e36dd0134",
+   "seconds": 17.02,
+   "voice": [
+    0.05,
+    16.88
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sotto",
+     "soto"
+    ]
+   ]
+  },
+  "2027-02-22": {
+   "as": "1909-02-22",
+   "file": "wx-nocturne-2027-02-22-e291dfc29a.mp3",
+   "text": "In New York, it is Monday, the twenty-second of February, nineteen oh nine. Washington's Birthday, dry, with a high of forty-nine. Tonight, forty. Tomorrow, rain, an inch and a third, with a high of forty-seven. Wednesday, more rain, and fifty-five. Today is the pause, with the baton in the air.",
+   "copy": "464d211a6d94",
+   "seconds": 18.2,
+   "voice": [
+    0.05,
+    18.05
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-23": {
+   "as": "1909-02-23",
+   "file": "wx-nocturne-2027-02-23-f5fd5c27d3.mp3",
+   "text": "In New York, it is Tuesday, the twenty-third of February, nineteen oh nine. It's Handel's birthday, and there's water music: an inch and a third of rain, with a high of forty-seven. Tonight, forty-three. Tomorrow, more rain, better than three quarters of an inch, and fifty-five. Thursday, dry, and forty-five.",
+   "copy": "7b99c1f1305a",
+   "seconds": 18.47,
+   "voice": [
+    0.05,
+    18.32
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-24": {
+   "as": "1909-02-24",
+   "file": "wx-nocturne-2027-02-24-21fec6f4ab.mp3",
+   "text": "In New York, it is Wednesday, the twenty-fourth of February, nineteen oh nine. Rain again, better than three quarters of an inch, and mild, with a high of fifty-five. Tomorrow, dry, forty-five degrees, and falling, to twenty-four by night. Friday, thirty-seven. Then the page is turned, and it's quite another piece.",
+   "copy": "81fd20359fc8",
+   "seconds": 18.61,
+   "voice": [
+    0.05,
+    18.46
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-25": {
+   "as": "1909-02-25",
+   "file": "wx-nocturne-2027-02-25-f55e793092.mp3",
+   "text": "In New York, it is Thursday, the twenty-fifth of February, nineteen oh nine. Dry, with a high of forty-five, and growing colder. Tonight, twenty-two. Tomorrow, dry, with a high of thirty-seven. Saturday, forty-four. After all that rain, a silence. The silence, too, is part of the music.",
+   "copy": "fb13a50f0edb",
+   "seconds": 17.6,
+   "voice": [
+    0.05,
+    17.45
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-26": {
+   "as": "1909-02-26",
+   "file": "wx-nocturne-2027-02-26-14f0f9f24c.mp3",
+   "text": "In New York, it is Friday, the twenty-sixth of February, nineteen oh nine. This morning, twenty-two degrees, then dry, with a high of thirty-seven. Tonight, thirty-four. Tomorrow, dry, with a high of forty-four. Sunday, forty-one, and a flake of snow. A crisp evening, best taken at a moderate pace.",
+   "copy": "5c2bb12bc9a9",
+   "seconds": 18.14,
+   "voice": [
+    0.05,
+    17.99
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-27": {
+   "as": "1909-02-27",
+   "file": "wx-nocturne-2027-02-27-abaaff33b2.mp3",
+   "text": "In New York, it is Saturday, the twenty-seventh of February, nineteen oh nine. Dry, with a high of forty-four. Tonight, near thirty. Tomorrow, a flake or two of snow, with a high of forty-one. Monday, dry, and forty-one. The winter is in its last movement now, and it's in no hurry to finish.",
+   "copy": "95173a6c52a9",
+   "seconds": 17.64,
+   "voice": [
+    0.05,
+    17.5
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-28": {
+   "as": "1909-02-28",
+   "file": "wx-nocturne-2027-02-28-7e2ee5ed6d.mp3",
+   "text": "In New York, it is Sunday, the twenty-eighth of February, nineteen oh nine. A flake or two of snow, and a high of forty-one. Tonight, twenty-four. Tomorrow, March, dry, with a high of forty-one. Tuesday, rain, and fifty. And so February ends, very quietly, with one soft chord, held.",
+   "copy": "326a25c83799",
+   "seconds": 17.46,
+   "voice": [
+    0.05,
+    17.32
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "chord",
+     "cord"
+    ]
+   ]
+  }
+ }
+}

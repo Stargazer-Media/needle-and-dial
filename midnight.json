@@ -1,0 +1,957 @@
+{
+ "note": "A station's weather as recorded by tools/weather/record.py, by the day it airs, for tools/weather/approve.py to put on the air.",
+ "voice": "af_nicole",
+ "days": {
+  "2027-01-11": {
+   "as": "1965-01-11",
+   "file": "wx-midnight-2027-01-11-98de5b9541.mp3",
+   "text": "New York, January eleventh, nineteen sixty-five. Sun on old snow, and thirty-five. Tonight, twenty-eight. Tomorrow, clouds, and thirty-six. The snow squeaks when someone walks on it. Listen.",
+   "copy": "5f133107dfa2",
+   "seconds": 19.27,
+   "voice": [
+    0.05,
+    19.13
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-12": {
+   "as": "1965-01-12",
+   "file": "wx-midnight-2027-01-12-eead14a3c1.mp3",
+   "text": "New York, January twelfth, nineteen sixty-five. Clouds over old snow, and thirty-six. Tonight, thirty-two. The footprints will keep. Tomorrow, cloudy, and forty-one. Something's coming from the north.",
+   "copy": "36259e0cd532",
+   "seconds": 19.21,
+   "voice": [
+    0.05,
+    19.06
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-13": {
+   "as": "1965-01-13",
+   "file": "wx-midnight-2027-01-13-c47d5f46aa.mp3",
+   "text": "New York, January thirteenth, nineteen sixty-five. Cloudy, and forty-one. That sound is only the snow, sliding off the roof. Tonight, near thirty. Tomorrow, sun, and a long fall to twelve by midnight.",
+   "copy": "035e4eea8940",
+   "seconds": 20.32,
+   "voice": [
+    0.05,
+    20.17
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-14": {
+   "as": "1965-01-14",
+   "file": "wx-midnight-2027-01-14-4665cacbfb.mp3",
+   "text": "New York, January fourteenth, nineteen sixty-five. Sunshine, thirty-seven, and a wind that tries every door. Tonight, ten. Tomorrow, clouds, nineteen, and after midnight, snow. You won't hear it arrive.",
+   "copy": "cdeb20b61200",
+   "seconds": 20.41,
+   "voice": [
+    0.05,
+    20.27
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-15": {
+   "as": "1965-01-15",
+   "file": "wx-midnight-2027-01-15-a35fd4a470.mp3",
+   "text": "New York, January fifteenth, nineteen sixty-five. Clouds, a rising wind, and nineteen. After midnight, snow. Tomorrow, four or five inches, and seventeen. If someone knocks, ask who it is. Twice.",
+   "copy": "f2385193bc3d",
+   "seconds": 20.32,
+   "voice": [
+    0.05,
+    20.18
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-16": {
+   "as": "1965-01-16",
+   "file": "wx-midnight-2027-01-16-4888daec5e.mp3",
+   "text": "New York, January sixteenth, nineteen sixty-five. Snow, four and a half inches, and seventeen. Tonight, nine. Tomorrow, clearing, and sixteen. The wind moves the snow around, as if it had lost something.",
+   "copy": "385a69eea193",
+   "seconds": 20.18,
+   "voice": [
+    0.05,
+    20.03
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-17": {
+   "as": "1965-01-17",
+   "file": "wx-midnight-2027-01-17-c608e9d763.mp3",
+   "text": "New York, January seventeenth, nineteen sixty-five. Nine above this morning, the coldest of the winter so far. Clearing, and sixteen. Even the pipes are whispering. Tomorrow, some sun, and twenty-five.",
+   "copy": "3ccfe465b18b",
+   "seconds": 20.62,
+   "voice": [
+    0.05,
+    20.48
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-18": {
+   "as": "1965-01-18",
+   "file": "wx-midnight-2027-01-18-2d5faa003c.mp3",
+   "text": "New York, January eighteenth, nineteen sixty-five. The clouds drift off, one at a time. High of twenty-five. Tonight, seventeen. You can see every star. Every star can see you. Tomorrow, the same.",
+   "copy": "86bfa2bd1f33",
+   "seconds": 20.52,
+   "voice": [
+    0.05,
+    20.38
+   ],
+   "speed": 1.041,
+   "raw_lufs": -24.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-19": {
+   "as": "1965-01-19",
+   "file": "wx-midnight-2027-01-19-35bf158dd5.mp3",
+   "text": "New York, January nineteenth, nineteen sixty-five. Sunshine, and no warmth in it at all. Twenty-five. Tonight, clouds, and twenty-two. Tomorrow, flurries, and thirty-eight. The icicles will let go.",
+   "copy": "69786d24b16f",
+   "seconds": 19.85,
+   "voice": [
+    0.05,
+    19.7
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-20": {
+   "as": "1965-01-20",
+   "file": "wx-midnight-2027-01-20-d84b4c73f1.mp3",
+   "text": "New York, January twentieth, nineteen sixty-five. Flurries, then sun, and thirty-eight. Drip. Drip. That's the thaw. Tonight, twenty-five. Tomorrow, thirty-six. Friday, fifty. Unnatural.",
+   "copy": "1545bba38501",
+   "seconds": 20.2,
+   "voice": [
+    0.05,
+    20.06
+   ],
+   "speed": 1.031,
+   "raw_lufs": -24.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-21": {
+   "as": "1965-01-21",
+   "file": "wx-midnight-2027-01-21-304d15d763.mp3",
+   "text": "New York, January twenty-first, nineteen sixty-five. Not a cloud, and thirty-six. Tonight, thirty. Tomorrow, a warm wind, and fifty degrees. Don't trust it. Saturday, rain, then sleet, then snow.",
+   "copy": "c48c180b25bf",
+   "seconds": 20.02,
+   "voice": [
+    0.05,
+    19.88
+   ],
+   "speed": 1.026,
+   "raw_lufs": -24.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-22": {
+   "as": "1965-01-22",
+   "file": "wx-midnight-2027-01-22-fd5488d3bf.mp3",
+   "text": "New York, January twenty-second, nineteen sixty-five. A high of fifty, and clouds closing in. Tomorrow, it turns: rain to sleet, sleet to snow, and twenty-four. By dark, everything will be under glass.",
+   "copy": "4d4f6ff96fe6",
+   "seconds": 20.33,
+   "voice": [
+    0.05,
+    20.18
+   ],
+   "speed": 1.049,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-23": {
+   "as": "1965-01-23",
+   "file": "wx-midnight-2027-01-23-e7c0fa41b9.mp3",
+   "text": "New York, January twenty-third, nineteen sixty-five. Rain, turning to sleet and ice, and falling to twenty-four. Tap, tap, tap, at the window. It's only the sleet. Tomorrow, ice, all day, and thirty-two.",
+   "copy": "a32159937d1e",
+   "seconds": 20.07,
+   "voice": [
+    0.05,
+    19.93
+   ],
+   "speed": 1.048,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "",
+     "tap"
+    ]
+   ]
+  },
+  "2027-01-24": {
+   "as": "1965-01-24",
+   "file": "wx-midnight-2027-01-24-03c5c41fe4.mp3",
+   "text": "New York, January twenty-fourth, nineteen sixty-five. Sleet, freezing rain, and thirty-two. The branches click together, like bones. Tonight, about thirty. Tomorrow, some sun, and thirty-eight.",
+   "copy": "4fb5becd6e45",
+   "seconds": 18.82,
+   "voice": [
+    0.05,
+    18.67
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-25": {
+   "as": "1965-01-25",
+   "file": "wx-midnight-2027-01-25-691f52c70a.mp3",
+   "text": "New York, January twenty-fifth, nineteen sixty-five. Clouds, then sun, and thirty-eight. The ice is coming down. Don't stand underneath. Tonight, thirty. Tomorrow, rain, then fog, and forty-four.",
+   "copy": "8ae53a495e31",
+   "seconds": 20.36,
+   "voice": [
+    0.05,
+    20.21
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-26": {
+   "as": "1965-01-26",
+   "file": "wx-midnight-2027-01-26-b3f8a78535.mp3",
+   "text": "New York, January twenty-sixth, nineteen sixty-five. A little rain, and forty-four. Tonight, fog, in the low forties. Don't answer anyone you can't see. Tomorrow, a west wind takes the fog away, and forty-two.",
+   "copy": "d01bb747eefb",
+   "seconds": 20.43,
+   "voice": [
+    0.05,
+    20.28
+   ],
+   "speed": 1.05,
+   "raw_lufs": -24.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-01-27": {
+   "as": "1965-01-27",
+   "file": "wx-midnight-2027-01-27-2d5697ee8e.mp3",
+   "text": "New York, January twenty-seventh, nineteen sixty-five. Clouds, and forty-two. Tonight, twenty-one. Tomorrow, flurries, and thirty-eight. Something's rattling the fire escape. It was the wind last time.",
+   "copy": "eaee3faa72d8",
+   "seconds": 19.9,
+   "voice": [
+    0.05,
+    19.75
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-28": {
+   "as": "1965-01-28",
+   "file": "wx-midnight-2027-01-28-39dd61557f.mp3",
+   "text": "New York, January twenty-eighth, nineteen sixty-five. Flurries, and thirty-eight. Tonight, near twenty, and the radiators knock. They always knock three times. Tomorrow, some sun, and twenty-seven.",
+   "copy": "706ec3b9bf99",
+   "seconds": 19.05,
+   "voice": [
+    0.05,
+    18.91
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighth",
+     "eight"
+    ]
+   ]
+  },
+  "2027-01-29": {
+   "as": "1965-01-29",
+   "file": "wx-midnight-2027-01-29-a2a9e08ed2.mp3",
+   "text": "New York, January twenty-ninth, nineteen sixty-five. Clouds and sun, and twenty-seven. Tonight, clear, and twelve. Someone has written on the frost, on the inside of the glass. Tomorrow, hazy, and twenty.",
+   "copy": "e5efb59f6220",
+   "seconds": 20.4,
+   "voice": [
+    0.05,
+    20.25
+   ],
+   "speed": 1.052,
+   "raw_lufs": -24.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-30": {
+   "as": "1965-01-30",
+   "file": "wx-midnight-2027-01-30-3e7f0c0345.mp3",
+   "text": "New York, January thirtieth, nineteen sixty-five. Twelve above this morning. Gray, hazy, and twenty. The sun is up there, but it isn't coming out. Tonight, fourteen. Tomorrow, sunshine, and thirty.",
+   "copy": "1296e2fc9d07",
+   "seconds": 20.27,
+   "voice": [
+    0.05,
+    20.13
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-31": {
+   "as": "1965-01-31",
+   "file": "wx-midnight-2027-01-31-9dfb88c650.mp3",
+   "text": "New York, January thirty-first, nineteen sixty-five. Sunshine, and thirty. Tonight, eighteen. Tomorrow, thirty-one. The clouds come in the afternoon, and the snow comes after them, in the dark.",
+   "copy": "dd53f019a3e3",
+   "seconds": 18.77,
+   "voice": [
+    0.05,
+    18.63
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-01": {
+   "as": "1965-02-01",
+   "file": "wx-midnight-2027-02-01-aaa6ad8ead.mp3",
+   "text": "New York, February first, nineteen sixty-five. Sun, then clouds, and thirty-one. This evening, an inch of snow. One set of tracks will lead to your door, and none will lead away. Tomorrow, thirty-four.",
+   "copy": "e6337458c8f1",
+   "seconds": 19.78,
+   "voice": [
+    0.05,
+    19.63
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-02": {
+   "as": "1965-02-02",
+   "file": "wx-midnight-2027-02-02-acdaa0b00b.mp3",
+   "text": "New York, February second, nineteen sixty-five. Sun, and a high of thirty-four. The groundhog saw a shadow. It wasn't his. Tonight, clear, and fifteen. Tomorrow, sunny, windy, and twenty-four.",
+   "copy": "b920f72313b1",
+   "seconds": 19.91,
+   "voice": [
+    0.05,
+    19.76
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-03": {
+   "as": "1965-02-03",
+   "file": "wx-midnight-2027-02-03-6343a67b86.mp3",
+   "text": "New York, February third, nineteen sixty-five. A bright, hard, empty sky, and twenty-four. Tonight, fifteen. Tomorrow, the same sun, the same west wind, and twenty-three. Haven't we been here before?",
+   "copy": "c89a991d14da",
+   "seconds": 19.91,
+   "voice": [
+    0.05,
+    19.76
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-04": {
+   "as": "1965-02-04",
+   "file": "wx-midnight-2027-02-04-81f27598e5.mp3",
+   "text": "New York, February fourth, nineteen sixty-five. Sunshine, a west wind, and twenty-three. Tonight, thirteen. The stairs will creak. It's only the cold, in the wood. Tomorrow, clouds, and thirty-three.",
+   "copy": "8cbab7f8f75a",
+   "seconds": 19.61,
+   "voice": [
+    0.05,
+    19.46
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-05": {
+   "as": "1965-02-05",
+   "file": "wx-midnight-2027-02-05-e377d5a340.mp3",
+   "text": "New York, February fifth, nineteen sixty-five. Clouds, and thirty-three. Tonight, it grows warmer in the dark, which is strange. Tomorrow, gray, damp, and fifty. Sunday, rain. Check the cellar.",
+   "copy": "b59c831814c2",
+   "seconds": 19.5,
+   "voice": [
+    0.05,
+    19.36
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-06": {
+   "as": "1965-02-06",
+   "file": "wx-midnight-2027-02-06-b51dc3ff9f.mp3",
+   "text": "New York, February sixth, nineteen sixty-five. Gray and still, and fifty. Tonight, thirty-seven, and fog. Tomorrow, more than an inch of rain, and, after dark, suddenly warm. Fifty-two. Don't ask me why.",
+   "copy": "16bd5dde867c",
+   "seconds": 20.41,
+   "voice": [
+    0.05,
+    20.27
+   ],
+   "speed": 1.049,
+   "raw_lufs": -24.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-07": {
+   "as": "1965-02-07",
+   "file": "wx-midnight-2027-02-07-dfd0d7d6c3.mp3",
+   "text": "New York, February seventh, nineteen sixty-five. Rain, more than an inch, and fog. After dark, a warm wind, and fifty-two. Something has changed. Tonight, more rain. Tomorrow, clearing, and sixty-one.",
+   "copy": "27935a811b77",
+   "seconds": 20.43,
+   "voice": [
+    0.05,
+    20.28
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-08": {
+   "as": "1965-02-08",
+   "file": "wx-midnight-2027-02-08-775860b167.mp3",
+   "text": "New York, February eighth, nineteen sixty-five. Rain, and then the sky opens. Sixty-one. Everyone has opened a window. Everyone. Tonight, thirty-eight. Close them. Tomorrow, sunny, and fifty.",
+   "copy": "5149f58b0f95",
+   "seconds": 20.59,
+   "voice": [
+    0.05,
+    20.45
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-09": {
+   "as": "1965-02-09",
+   "file": "wx-midnight-2027-02-09-70d78ee3e5.mp3",
+   "text": "New York, February ninth, nineteen sixty-five. Sunshine, and fifty. All perfectly pleasant. That's how these stories start. Tonight, rain. Tomorrow, rain, sleet, fog, and thirty-eight. You see?",
+   "copy": "68a822a0a3c5",
+   "seconds": 19.54,
+   "voice": [
+    0.05,
+    19.39
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-10": {
+   "as": "1965-02-10",
+   "file": "wx-midnight-2027-02-10-fc2e1886e4.mp3",
+   "text": "New York, February tenth, nineteen sixty-five. Rain, sleet, fog, and thirty-eight. The streetlamps have halos. Tonight, drizzle. Tomorrow, the fog thins, and forty-nine. Count how many come out of it.",
+   "copy": "52fa8b5f983b",
+   "seconds": 19.89,
+   "voice": [
+    0.05,
+    19.74
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-11": {
+   "as": "1965-02-11",
+   "file": "wx-midnight-2027-02-11-e905a85561.mp3",
+   "text": "New York, February eleventh, nineteen sixty-five. Fog, a little sun, and forty-nine. Tonight, rain toward morning. Tomorrow, rain and fog, and forty-four. A fine day to stay in bed, if the bed is empty.",
+   "copy": "748bae908d97",
+   "seconds": 20.43,
+   "voice": [
+    0.05,
+    20.28
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-12": {
+   "as": "1965-02-12",
+   "file": "wx-midnight-2027-02-12-d5255698b7.mp3",
+   "text": "New York, February twelfth, nineteen sixty-five. Rain, fog, and forty-four. Tonight, still foggy, near forty. That dripping isn't coming from outside. Tomorrow, sun, a north wind, and forty-four.",
+   "copy": "a5cc225cf96b",
+   "seconds": 20.03,
+   "voice": [
+    0.05,
+    19.88
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "twelfth",
+     "twelve"
+    ]
+   ]
+  },
+  "2027-02-13": {
+   "as": "1965-02-13",
+   "file": "wx-midnight-2027-02-13-377a79e014.mp3",
+   "text": "New York, February thirteenth, nineteen sixty-five. The fog is gone, and so is whoever was in it. Sun, and forty-four. Tonight, twenty-five. Tomorrow, gray, thirty-one, and an inch of snow in the evening.",
+   "copy": "99b196ab498b",
+   "seconds": 20.65,
+   "voice": [
+    0.05,
+    20.5
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-14": {
+   "as": "1965-02-14",
+   "file": "wx-midnight-2027-02-14-7703a037ad.mp3",
+   "text": "New York, February fourteenth, nineteen sixty-five. Gray, and thirty-one. This evening, an inch of snow. Someone has left a valentine. No name. Tonight, twenty-four. Tomorrow, sun, and forty-one.",
+   "copy": "35cef2121b13",
+   "seconds": 20.29,
+   "voice": [
+    0.05,
+    20.14
+   ],
+   "speed": 1.035,
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-15": {
+   "as": "1965-02-15",
+   "file": "wx-midnight-2027-02-15-822965fdc9.mp3",
+   "text": "New York, February fifteenth, nineteen sixty-five. Sunshine, and forty-one. The snow will be gone by evening, and with it, the evidence. Tonight, thirty-one. Tomorrow, some sun, and forty-eight.",
+   "copy": "383ef34759de",
+   "seconds": 18.94,
+   "voice": [
+    0.05,
+    18.79
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-16": {
+   "as": "1965-02-16",
+   "file": "wx-midnight-2027-02-16-fe495c27c7.mp3",
+   "text": "New York, February sixteenth, nineteen sixty-five. Sun, clouds, and forty-eight. Tonight, thirty. Tomorrow, forty-two. Nothing unusual at all. Nothing to be concerned about. Nothing.",
+   "copy": "3daba8c81235",
+   "seconds": 19.04,
+   "voice": [
+    0.05,
+    18.89
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-17": {
+   "as": "1965-02-17",
+   "file": "wx-midnight-2027-02-17-b89c1b043e.mp3",
+   "text": "New York, February seventeenth, nineteen sixty-five. Some sun, more cloud, and forty-two. Tonight, thirty-four. Tomorrow, fifty. But Friday, a wind, and by midnight, sixteen degrees. Bring in the cat.",
+   "copy": "489ae9143728",
+   "seconds": 20.57,
+   "voice": [
+    0.05,
+    20.43
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-18": {
+   "as": "1965-02-18",
+   "file": "wx-midnight-2027-02-18-7b8bc4f90d.mp3",
+   "text": "New York, February eighteenth, nineteen sixty-five. Some sun, and fifty. Tonight, the wind turns north. Tomorrow, thirty-four degrees, and falling, with gusts over thirty. The house will moan. Let it.",
+   "copy": "677edb898f27",
+   "seconds": 20.38,
+   "voice": [
+    0.05,
+    20.23
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-19": {
+   "as": "1965-02-19",
+   "file": "wx-midnight-2027-02-19-8a198d5f81.mp3",
+   "text": "New York, February nineteenth, nineteen sixty-five. The wind is at the shutters. Thirty-four, and falling. Tonight, fourteen. Tomorrow, sunshine, and thirty. If you can call that sunshine.",
+   "copy": "99fd24278872",
+   "seconds": 18.45,
+   "voice": [
+    0.05,
+    18.3
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-20": {
+   "as": "1965-02-20",
+   "file": "wx-midnight-2027-02-20-2c865d5334.mp3",
+   "text": "New York, February twentieth, nineteen sixty-five. Fourteen above this morning, then sun, and thirty. Tonight, twenty-eight. Tomorrow, suddenly, fifty. Nothing here stays buried for long.",
+   "copy": "f5790d17e97e",
+   "seconds": 19.0,
+   "voice": [
+    0.05,
+    18.86
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-21": {
+   "as": "1965-02-21",
+   "file": "wx-midnight-2027-02-21-b3e9680dd6.mp3",
+   "text": "New York, February twenty-first, nineteen sixty-five. Sun and clouds, and fifty. Tonight, rain, and the rain turns white. Tomorrow, the twenties, and a howling northwest wind. That is the wind, isn't it?",
+   "copy": "ba8d364b7401",
+   "seconds": 20.59,
+   "voice": [
+    0.05,
+    20.45
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-22": {
+   "as": "1965-02-22",
+   "file": "wx-midnight-2027-02-22-44472d189d.mp3",
+   "text": "New York, February twenty-second, nineteen sixty-five. A dusting of snow, a northwest wind, and the twenties, all day. Tonight, fifteen. Tomorrow, sunshine, and twenty-eight. Look behind you.",
+   "copy": "3abb83061bba",
+   "seconds": 19.88,
+   "voice": [
+    0.05,
+    19.73
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-23": {
+   "as": "1965-02-23",
+   "file": "wx-midnight-2027-02-23-ca2b1d2b17.mp3",
+   "text": "New York, February twenty-third, nineteen sixty-five. Sunshine, and twenty-eight. Tonight, clear and quiet, and twenty-three. Tomorrow, thirty-nine. After that comes the rain. It knows the way.",
+   "copy": "1e3ff598df7d",
+   "seconds": 19.55,
+   "voice": [
+    0.05,
+    19.4
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-24": {
+   "as": "1965-02-24",
+   "file": "wx-midnight-2027-02-24-5ceafa1bfb.mp3",
+   "text": "New York, February twenty-fourth, nineteen sixty-five. Sun, then clouds, and thirty-nine. Tonight, rain. Tomorrow, more than an inch of it, fog, and gusts over thirty. A dark and stormy night. All day.",
+   "copy": "ae79ce346da8",
+   "seconds": 20.61,
+   "voice": [
+    0.05,
+    20.46
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-25": {
+   "as": "1965-02-25",
+   "file": "wx-midnight-2027-02-25-ff13386f04.mp3",
+   "text": "New York, February twenty-fifth, nineteen sixty-five. Rain, fog, and a wind that keeps changing its mind. Fifty-two, and in the twenties by morning. Tomorrow, thirty-five. The storm has gone. Has it?",
+   "copy": "ecc32f207664",
+   "seconds": 20.25,
+   "voice": [
+    0.05,
+    20.1
+   ],
+   "speed": 1.028,
+   "raw_lufs": -23.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-26": {
+   "as": "1965-02-26",
+   "file": "wx-midnight-2027-02-26-332bfd0dd3.mp3",
+   "text": "New York, February twenty-sixth, nineteen sixty-five. Clouds, and thirty-five. Tonight, clearing, and twenty-one. It's a long night, and you won't be the only one awake. Tomorrow, thirty-five again.",
+   "copy": "98940a844ff9",
+   "seconds": 19.69,
+   "voice": [
+    0.05,
+    19.54
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-27": {
+   "as": "1965-02-27",
+   "file": "wx-midnight-2027-02-27-826bc267e9.mp3",
+   "text": "New York, February twenty-seventh, nineteen sixty-five. Some sun, and thirty-five. Tonight, thirty-three. Tomorrow, sun, and forty-nine. The days are getting longer. The nights aren't happy about it.",
+   "copy": "3b399e873dc6",
+   "seconds": 19.49,
+   "voice": [
+    0.05,
+    19.34
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-28": {
+   "as": "1965-02-28",
+   "file": "wx-midnight-2027-02-28-f23208d37d.mp3",
+   "text": "New York, February twenty-eighth, nineteen sixty-five. Sunshine, and forty-nine. The last day of February. We've all come through it. Haven't we? Tonight, twenty-eight. Tomorrow, March, and forty-six.",
+   "copy": "67f66ed99dbf",
+   "seconds": 19.48,
+   "voice": [
+    0.05,
+    19.34
+   ],
+   "speed": 1.0,
+   "raw_lufs": -24.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  }
+ }
+}

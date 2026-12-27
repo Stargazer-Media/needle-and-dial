@@ -1,0 +1,918 @@
+{
+ "note": "A station's weather as recorded by tools/weather/record.py, by the day it airs, for tools/weather/approve.py to put on the air.",
+ "voice": "bf_isabella",
+ "days": {
+  "2027-01-11": {
+   "as": "1926-01-11",
+   "file": "wx-gramophone-2027-01-11-96dc63fe78.mp3",
+   "text": "The weather in New York for Monday, the eleventh of January, nineteen twenty-six. Dry and cold, with an inch of snow still on the ground and a high of thirty-four. Tonight, nineteen. Tomorrow, dry again, with a high of thirty-five. Wednesday, colder, and no better than twenty-five. A week for staying in beside the gramophone.",
+   "copy": "6fad558d93af",
+   "seconds": 17.74,
+   "voice": [
+    0.05,
+    17.59
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-12": {
+   "as": "1926-01-12",
+   "file": "wx-gramophone-2027-01-12-b3d64eb6b8.mp3",
+   "text": "The weather in New York for Tuesday, the twelfth of January, nineteen twenty-six. Dry, with a high of thirty-five. Tonight, a sharp cold, down to thirteen. Tomorrow, dry, and only twenty-five. Thursday, twenty-eight. Do bring your records indoors. Shellac is brittle, and so, in this weather, are tempers.",
+   "copy": "496d1eda5d02",
+   "seconds": 16.87,
+   "voice": [
+    0.05,
+    16.72
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "shellac",
+     "shalak"
+    ]
+   ]
+  },
+  "2027-01-13": {
+   "as": "1926-01-13",
+   "file": "wx-gramophone-2027-01-13-1c2e49c275.mp3",
+   "text": "The weather in New York for Wednesday, the thirteenth of January, nineteen twenty-six. This morning, thirteen degrees, then dry, with a high of twenty-five. Tonight, nineteen. Tomorrow, dry, with a high of twenty-eight. Friday, it relents, and reaches forty-three. Wind the crank with your gloves on, if you must.",
+   "copy": "d0e42cbc9d3d",
+   "seconds": 16.53,
+   "voice": [
+    0.05,
+    16.38
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-14": {
+   "as": "1926-01-14",
+   "file": "wx-gramophone-2027-01-14-be1e301b15.mp3",
+   "text": "The weather in New York for Thursday, the fourteenth of January, nineteen twenty-six. Dry and cold, with a high of twenty-eight. Tonight, twenty-five. Tomorrow, still dry, but a good deal milder, with a high of forty-three. Saturday, thirty-nine. The last of the snow is wearing thin, like a favorite waltz.",
+   "copy": "7d3a8b9ae7d6",
+   "seconds": 16.5,
+   "voice": [
+    0.05,
+    16.35
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "favorite",
+     "favourite"
+    ]
+   ]
+  },
+  "2027-01-15": {
+   "as": "1926-01-15",
+   "file": "wx-gramophone-2027-01-15-05bd8fd9dc.mp3",
+   "text": "The weather in New York for Friday, the fifteenth of January, nineteen twenty-six. Dry and milder, with a high of forty-three. Tonight, twenty-seven. Tomorrow, dry, with a high of thirty-nine. Sunday, forty-one, with a few drops of rain, and on Monday, nearly an inch of it. One side at a time, please.",
+   "copy": "d0515832b886",
+   "seconds": 16.27,
+   "voice": [
+    0.05,
+    16.12
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-16": {
+   "as": "1926-01-16",
+   "file": "wx-gramophone-2027-01-16-8f35ad3322.mp3",
+   "text": "The weather in New York for Saturday, the sixteenth of January, nineteen twenty-six. Dry, as it has been all week, with a high of thirty-nine. Tonight, twenty-eight. Tomorrow, a drop or two of rain, and forty-one. Monday, nearly an inch, and fifty-four. A pleasant evening for dancing, and the pavements are clear for the walk home.",
+   "copy": "490bd44919af",
+   "seconds": 17.12,
+   "voice": [
+    0.05,
+    16.97
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-17": {
+   "as": "1926-01-17",
+   "file": "wx-gramophone-2027-01-17-329e54909f.mp3",
+   "text": "The weather in New York for Sunday, the seventeenth of January, nineteen twenty-six. A few drops of rain, and a high of forty-one. Tonight, thirty-eight. Tomorrow, a wet and mild Monday, with nearly an inch of rain and a high of fifty-four. Tuesday, fifty-one, and a sprinkle. Set out the umbrella tonight, and you shan't have to look for it.",
+   "copy": "edc1209bf392",
+   "seconds": 17.84,
+   "voice": [
+    0.05,
+    17.7
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-18": {
+   "as": "1926-01-18",
+   "file": "wx-gramophone-2027-01-18-1f9bfd4326.mp3",
+   "text": "The weather in New York for Monday, the eighteenth of January, nineteen twenty-six. Rain, nearly an inch of it, and mild, with a high of fifty-four. If it crackles on the window, that isn't the record. Tonight, thirty-six. Tomorrow, a sprinkle, and fifty-one. Wednesday, dry, and fifty-one once more.",
+   "copy": "69e4a8eb5cb4",
+   "seconds": 15.9,
+   "voice": [
+    0.05,
+    15.76
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-19": {
+   "as": "1926-01-19",
+   "file": "wx-gramophone-2027-01-19-699f936b85.mp3",
+   "text": "The weather in New York for Tuesday, the nineteenth of January, nineteen twenty-six. A sprinkle of rain, and a high of fifty-one. Tonight, thirty-five. Tomorrow, dry and mild, and fifty-one again. The needle has found a comfortable groove. Thursday, more rain, a third of an inch, with a high of forty-eight.",
+   "copy": "613899eb3f56",
+   "seconds": 16.23,
+   "voice": [
+    0.05,
+    16.08
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-20": {
+   "as": "1926-01-20",
+   "file": "wx-gramophone-2027-01-20-2c96cb774e.mp3",
+   "text": "The weather in New York for Wednesday, the twentieth of January, nineteen twenty-six. Dry and mild, with a high of fifty-one. Tonight, forty. Tomorrow, a third of an inch of rain, with a high of forty-eight. Friday, the rain turns to snow, and it's down to seventeen by night. A change of key, and rather a cold one.",
+   "copy": "ae81512a3766",
+   "seconds": 17.02,
+   "voice": [
+    0.05,
+    16.88
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-21": {
+   "as": "1926-01-21",
+   "file": "wx-gramophone-2027-01-21-f05f8f89ac.mp3",
+   "text": "The weather in New York for Thursday, the twenty-first of January, nineteen twenty-six. Rain, a third of an inch, with a high of forty-eight. Tomorrow, a little more rain, turning to snow, with a high of forty, falling to seventeen by night. Saturday, dry, and only thirty. Turn the record over, and it's winter again.",
+   "copy": "67a81f0eca04",
+   "seconds": 16.88,
+   "voice": [
+    0.05,
+    16.73
+   ],
+   "raw_lufs": -21.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-22": {
+   "as": "1926-01-22",
+   "file": "wx-gramophone-2027-01-22-9865c0d303.mp3",
+   "text": "The weather in New York for Friday, the twenty-second of January, nineteen twenty-six. Rain and snow, nearly an inch on the ground by the end of it, and a high of forty. Tonight, fifteen. Tomorrow, dry and cold, with a high of thirty. Sunday, thirty-three. Close the lid, draw the curtains, and choose something with a good deal of brass in it.",
+   "copy": "699d0be0e960",
+   "seconds": 17.98,
+   "voice": [
+    0.05,
+    17.83
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-23": {
+   "as": "1926-01-23",
+   "file": "wx-gramophone-2027-01-23-94da8cc25b.mp3",
+   "text": "The weather in New York for Saturday, the twenty-third of January, nineteen twenty-six. This morning, fifteen degrees, then dry, with a high of thirty. Tonight, twenty-two. Tomorrow, dry, with a high of thirty-three. Monday, colder, and only twenty-four. Good weather for ice skates, and for orchestras with enough violins to keep one another warm.",
+   "copy": "5a74d28bf08b",
+   "seconds": 18.54,
+   "voice": [
+    0.05,
+    18.39
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-24": {
+   "as": "1926-01-24",
+   "file": "wx-gramophone-2027-01-24-d52ed5da0f.mp3",
+   "text": "The weather in New York for Sunday, the twenty-fourth of January, nineteen twenty-six. Dry and cold, with a high of thirty-three. Tonight, twenty. Tomorrow, colder, with a high of only twenty-four. Tuesday, dry, and thirty-two. A quiet Sunday. If the parlor's cold, a tenor can do wonders.",
+   "copy": "c5f5a1247722",
+   "seconds": 16.3,
+   "voice": [
+    0.05,
+    16.15
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "parlors",
+     "parlours"
+    ]
+   ]
+  },
+  "2027-01-25": {
+   "as": "1926-01-25",
+   "file": "wx-gramophone-2027-01-25-37caa4ecb6.mp3",
+   "text": "The weather in New York for Monday, the twenty-fifth of January, nineteen twenty-six. Dry, and cold all day, with a high of twenty-four. Tonight, twenty-three. Tomorrow, dry, with a high of thirty-two. Wednesday, thirty-nine, with a few flakes of snow. Let the machine warm up a little. We all need a moment on a day like this.",
+   "copy": "eec6c5b170d1",
+   "seconds": 17.5,
+   "voice": [
+    0.05,
+    17.35
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-26": {
+   "as": "1926-01-26",
+   "file": "wx-gramophone-2027-01-26-611f0978ec.mp3",
+   "text": "The weather in New York for Tuesday, the twenty-sixth of January, nineteen twenty-six. Dry, with a high of thirty-two. Tonight, twenty-nine. Tomorrow, a few flakes of snow, and thirty-nine. And then, on Thursday, a very sudden diminuendo: thirty-six by day, and seven by night. Keep your heaviest coat near the door.",
+   "copy": "9da061983dfc",
+   "seconds": 17.46,
+   "voice": [
+    0.05,
+    17.32
+   ],
+   "raw_lufs": -22.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-27": {
+   "as": "1926-01-27",
+   "file": "wx-gramophone-2027-01-27-ec1afe3db3.mp3",
+   "text": "The weather in New York for Wednesday, the twenty-seventh of January, nineteen twenty-six. A few flakes of snow, and a high of thirty-nine. Tomorrow, a few more, and the cold arrives: thirty-six at best, and seven by tomorrow night. Friday, five in the morning, and only twenty-three by afternoon. We advise the fireside, and a foxtrot.",
+   "copy": "bfde8999aa3e",
+   "seconds": 18.0,
+   "voice": [
+    0.05,
+    17.85
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-28": {
+   "as": "1926-01-28",
+   "file": "wx-gramophone-2027-01-28-6284e5a43f.mp3",
+   "text": "The weather in New York for Thursday, the twenty-eighth of January, nineteen twenty-six. At first, thirty-six degrees, and a few flakes of snow, and then a hard, falling cold: seven by tonight, and five by morning. Tomorrow, dry, with a high of twenty-three. Saturday, forty, if you can credit it. The tempo is all over the place.",
+   "copy": "3d3b834e30ab",
+   "seconds": 18.25,
+   "voice": [
+    0.05,
+    18.11
+   ],
+   "raw_lufs": -21.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-29": {
+   "as": "1926-01-29",
+   "file": "wx-gramophone-2027-01-29-4317fdc0f9.mp3",
+   "text": "The weather in New York for Friday, the twenty-ninth of January, nineteen twenty-six. This morning, five degrees, the coldest of the winter thus far. Dry, with a high of twenty-three. Tonight, twenty-two. Tomorrow, dry, and milder, with a high of forty. Sunday, forty again, with rain. Do let the horn thaw before you ask it to sing.",
+   "copy": "24faf096d866",
+   "seconds": 18.08,
+   "voice": [
+    0.05,
+    17.93
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-30": {
+   "as": "1926-01-30",
+   "file": "wx-gramophone-2027-01-30-b9e312123a.mp3",
+   "text": "The weather in New York for Saturday, the thirtieth of January, nineteen twenty-six. Dry and milder, with a high of forty. Tonight, thirty-three. Tomorrow, rain, more than half an inch, and forty degrees. Monday, the rain turns to snow, with a high of thirty-three. A good Saturday for the record shop, while the going's dry.",
+   "copy": "1129684ac0f7",
+   "seconds": 17.32,
+   "voice": [
+    0.05,
+    17.16
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-31": {
+   "as": "1926-01-31",
+   "file": "wx-gramophone-2027-01-31-cd897f12d0.mp3",
+   "text": "The weather in New York for Sunday, the thirty-first of January, nineteen twenty-six. Rain, better than half an inch of it, with a high of forty. Tonight, twenty-seven. Tomorrow, a little rain and snow, and thirty-three. Tuesday, dry, with a high of thirty-six. A Sunday for hymns and hot tea, in whichever order you prefer.",
+   "copy": "5dc359153562",
+   "seconds": 17.52,
+   "voice": [
+    0.05,
+    17.37
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-01": {
+   "as": "1926-02-01",
+   "file": "wx-gramophone-2027-02-01-8abfabd5f4.mp3",
+   "text": "The weather in New York for Monday, the first of February, nineteen twenty-six. Rain and wet snow, less than an inch of it, with a high of thirty-three. Tonight, twenty-seven. Tomorrow, dry, with a high of thirty-six. Wednesday, snow, and on Thursday, a great deal of snow. Think of it as an overture.",
+   "copy": "e805f5d3082a",
+   "seconds": 16.24,
+   "voice": [
+    0.05,
+    16.09
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-02": {
+   "as": "1926-02-02",
+   "file": "wx-gramophone-2027-02-02-1f0d05f03a.mp3",
+   "text": "The weather in New York for Tuesday, the second of February, nineteen twenty-six. Dry, with a high of thirty-six. Tonight, twenty-five. Tomorrow, snow, about two inches, with a high of thirty-one. Thursday, more than eight inches. There's still time to lay in some coal, some candles, and a good stack of dance records.",
+   "copy": "86ce1967f53d",
+   "seconds": 17.25,
+   "voice": [
+    0.05,
+    17.11
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-03": {
+   "as": "1926-02-03",
+   "file": "wx-gramophone-2027-02-03-5eff43d01a.mp3",
+   "text": "The weather in New York for Wednesday, the third of February, nineteen twenty-six. Snow, about two inches, with a high of thirty-one. Tonight, twenty-five. Tomorrow, the largest snow of the winter so far, eight inches and a half, with a high of thirty. That was only the introduction. The full orchestra comes in tomorrow.",
+   "copy": "f5752415c29f",
+   "seconds": 17.5,
+   "voice": [
+    0.05,
+    17.36
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-04": {
+   "as": "1926-02-04",
+   "file": "wx-gramophone-2027-02-04-864b8854c3.mp3",
+   "text": "The weather in New York for Thursday, the fourth of February, nineteen twenty-six. Heavy snow, eight and a half inches of it, with a high of thirty. All that white, and only the needle making any noise. Tonight, twenty-two. Tomorrow, dry, with a high of thirty-three. Saturday, dry but for a flurry, and thirty-six.",
+   "copy": "796cac076392",
+   "seconds": 16.76,
+   "voice": [
+    0.05,
+    16.61
+   ],
+   "raw_lufs": -21.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-05": {
+   "as": "1926-02-05",
+   "file": "wx-gramophone-2027-02-05-925d3d3401.mp3",
+   "text": "The weather in New York for Friday, the fifth of February, nineteen twenty-six. The snow has stopped, and nine inches of it are lying on the ground. Dry, with a high of thirty-three. Tonight, twenty-one. Tomorrow, a flurry, and thirty-six. Sunday, dry, and forty. The city hasn't been this quiet since the last record ended.",
+   "copy": "a86e269e8710",
+   "seconds": 17.72,
+   "voice": [
+    0.05,
+    17.57
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-06": {
+   "as": "1926-02-06",
+   "file": "wx-gramophone-2027-02-06-0a830fa581.mp3",
+   "text": "The weather in New York for Saturday, the sixth of February, nineteen twenty-six. A light flurry, on top of nine inches of snow, and a high of thirty-six. Tonight, twenty-seven. Tomorrow, dry, with a high of forty. Monday, colder, and twenty-eight. Step lightly on the way to the dance. It's slippery on the turns.",
+   "copy": "c0daf9c2bee4",
+   "seconds": 17.11,
+   "voice": [
+    0.05,
+    16.96
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-07": {
+   "as": "1926-02-07",
+   "file": "wx-gramophone-2027-02-07-2ad83f3cda.mp3",
+   "text": "The weather in New York for Sunday, the seventh of February, nineteen twenty-six. Dry, with a high of forty, and eight inches of snow still on the ground. Tomorrow, colder, with a high of twenty-eight and a low of nineteen. Tuesday, twenty-seven, and snow again. This is the second chorus, and I'm afraid there's a third.",
+   "copy": "dc04bca6e0bc",
+   "seconds": 17.02,
+   "voice": [
+    0.05,
+    16.87
+   ],
+   "raw_lufs": -21.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-08": {
+   "as": "1926-02-08",
+   "file": "wx-gramophone-2027-02-08-ea96946122.mp3",
+   "text": "The weather in New York for Monday, the eighth of February, nineteen twenty-six. Dry and cold, with a high of twenty-eight, and eight inches of old snow on the ground. Tonight, sixteen. Tomorrow, an inch and a half of new snow, and twenty-seven. Wednesday, a very great deal more. Send out for needles now.",
+   "copy": "688943e6b082",
+   "seconds": 16.47,
+   "voice": [
+    0.05,
+    16.32
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-09": {
+   "as": "1926-02-09",
+   "file": "wx-gramophone-2027-02-09-3a66ed7dfc.mp3",
+   "text": "The weather in New York for Tuesday, the ninth of February, nineteen twenty-six. Snow, about an inch and a half, with a high of twenty-seven. That's the lead-in. Tomorrow, more than ten inches, the biggest snow of the winter so far, with a high of twenty-three. Whatever you've got to do out of doors, do it today.",
+   "copy": "2d72127dd267",
+   "seconds": 16.23,
+   "voice": [
+    0.05,
+    16.08
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-10": {
+   "as": "1926-02-10",
+   "file": "wx-gramophone-2027-02-10-be467b59da.mp3",
+   "text": "The weather in New York for Wednesday, the tenth of February, nineteen twenty-six. Heavy snow. More than ten inches today, and twenty inches on the ground by the end of it, with a high of twenty-three. Tonight, eight degrees. Tomorrow, dry, and no better than twenty-one. Wind the machine. Nobody's going anywhere.",
+   "copy": "03b0518a0ff3",
+   "seconds": 16.83,
+   "voice": [
+    0.05,
+    16.68
+   ],
+   "raw_lufs": -21.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-11": {
+   "as": "1926-02-11",
+   "file": "wx-gramophone-2027-02-11-f856987ed9.mp3",
+   "text": "The weather in New York for Thursday, the eleventh of February, nineteen twenty-six. This morning, eight degrees, and twenty inches of snow on the ground. Dry, with a high of twenty-one. Tonight, fifteen. Tomorrow, dry, and thirty-three. If the neighbors are dancing the Charleston upstairs, forgive them. They're only keeping warm.",
+   "copy": "7206d148115c",
+   "seconds": 17.36,
+   "voice": [
+    0.05,
+    17.21
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-12": {
+   "as": "1926-02-12",
+   "file": "wx-gramophone-2027-02-12-6be238d6b5.mp3",
+   "text": "The weather in New York for Friday, the twelfth of February, nineteen twenty-six. Dry, with a high of thirty-three, and nineteen inches of snow on the ground. Tonight, twenty-five. Tomorrow, a little snow, half an inch, and thirty-two. Sunday, thirty-eight, with rain on top of all of it. Mind the puddles, and the waltzes.",
+   "copy": "cb922329ff0b",
+   "seconds": 17.27,
+   "voice": [
+    0.05,
+    17.12
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-13": {
+   "as": "1926-02-13",
+   "file": "wx-gramophone-2027-02-13-a8c3cce76d.mp3",
+   "text": "The weather in New York for Saturday, the thirteenth of February, nineteen twenty-six. Half an inch of new snow, on eighteen inches of old, and a high of thirty-two. Tonight, thirty-two still. Tomorrow, for Saint Valentine, rain, half an inch of it, and a high of thirty-eight. Choose a love song tonight, and choose your boots tomorrow.",
+   "copy": "c4281b38f137",
+   "seconds": 16.66,
+   "voice": [
+    0.05,
+    16.52
+   ],
+   "raw_lufs": -21.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "saint",
+     "st"
+    ]
+   ]
+  },
+  "2027-02-14": {
+   "as": "1926-02-14",
+   "file": "wx-gramophone-2027-02-14-69fd31184c.mp3",
+   "text": "The weather in New York for Sunday, the fourteenth of February, nineteen twenty-six. Saint Valentine's Day, with rain, nearly half an inch, and a foot of snow going to slush. A high of thirty-eight. Tonight, thirty-three. Tomorrow, dry, and forty-six. Put on something slow, and don't look out of the window.",
+   "copy": "732d2c2fe090",
+   "seconds": 16.11,
+   "voice": [
+    0.05,
+    15.96
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "saint",
+     "st"
+    ]
+   ]
+  },
+  "2027-02-15": {
+   "as": "1926-02-15",
+   "file": "wx-gramophone-2027-02-15-405ef51798.mp3",
+   "text": "The weather in New York for Monday, the fifteenth of February, nineteen twenty-six. Dry, and quite mild, with a high of forty-six, and the snow down to eight inches and dripping from every ledge. It keeps rather good time. Tomorrow, a few flurries, with a high of thirty-seven, and twenty-one by night. Wednesday, dry, and thirty-nine.",
+   "copy": "e53ea44a461c",
+   "seconds": 17.55,
+   "voice": [
+    0.05,
+    17.4
+   ],
+   "raw_lufs": -21.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-16": {
+   "as": "1926-02-16",
+   "file": "wx-gramophone-2027-02-16-1f2679cef3.mp3",
+   "text": "The weather in New York for Tuesday, the sixteenth of February, nineteen twenty-six. A few flurries, and a high of thirty-seven, falling to twenty-one. Tonight, eighteen. Tomorrow, dry, with a high of thirty-nine. Thursday, much milder, fifty-one, with a little rain. Six inches of snow left, and the winter's nearly through its first side.",
+   "copy": "7f368a38891a",
+   "seconds": 17.84,
+   "voice": [
+    0.05,
+    17.7
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-17": {
+   "as": "1926-02-17",
+   "file": "wx-gramophone-2027-02-17-5094a258b5.mp3",
+   "text": "The weather in New York for Wednesday, the seventeenth of February, nineteen twenty-six. This morning, eighteen degrees, then dry, with a high of thirty-nine. Tonight, thirty-three. Tomorrow, a little rain, and fifty-one. Friday, rain turning to snow, with a high of forty-seven. A medley, in other words, and not a tidy one.",
+   "copy": "e24721fb9b72",
+   "seconds": 17.12,
+   "voice": [
+    0.05,
+    16.98
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-18": {
+   "as": "1926-02-18",
+   "file": "wx-gramophone-2027-02-18-86dd352064.mp3",
+   "text": "The weather in New York for Thursday, the eighteenth of February, nineteen twenty-six. A little rain, and a high of fifty-one. Tomorrow, more rain, and forty-seven, turning colder, with half an inch of snow before it's done, and twenty-two by night. Saturday, dry, and thirty-three. The thermometer is playing at the wrong speed.",
+   "copy": "4da9be0060c1",
+   "seconds": 16.98,
+   "voice": [
+    0.05,
+    16.83
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-19": {
+   "as": "1926-02-19",
+   "file": "wx-gramophone-2027-02-19-f40733c1c3.mp3",
+   "text": "The weather in New York for Friday, the nineteenth of February, nineteen twenty-six. Rain, nearly half an inch, with a high of forty-seven, then colder, with half an inch of snow. Tonight, nineteen. Tomorrow, dry, with a high of thirty-three. Sunday, thirty-four. Dry your shoes by the fire, but not your records. They warp.",
+   "copy": "441bc5851025",
+   "seconds": 17.2,
+   "voice": [
+    0.05,
+    17.06
+   ],
+   "raw_lufs": -22.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-20": {
+   "as": "1926-02-20",
+   "file": "wx-gramophone-2027-02-20-f41836ecaf.mp3",
+   "text": "The weather in New York for Saturday, the twentieth of February, nineteen twenty-six. This morning, nineteen degrees, then dry, with a high of thirty-three. Tonight, twenty-six. Tomorrow, dry, with a high of thirty-four. Monday, thirty-four again. A steady tempo, for once, and very nice for dancing in galoshes.",
+   "copy": "5e62527ea81e",
+   "seconds": 16.89,
+   "voice": [
+    0.05,
+    16.74
+   ],
+   "raw_lufs": -21.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-21": {
+   "as": "1926-02-21",
+   "file": "wx-gramophone-2027-02-21-5947371401.mp3",
+   "text": "The weather in New York for Sunday, the twenty-first of February, nineteen twenty-six. Dry, with a high of thirty-four, and three inches of old snow about. Tonight, twenty-five. Tomorrow, Washington's Birthday, dry, and thirty-four. Tuesday, two inches of new snow. A Sunday for the quieter records, and the good chair.",
+   "copy": "5fdce6bc9bc5",
+   "seconds": 17.34,
+   "voice": [
+    0.05,
+    17.19
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-22": {
+   "as": "1926-02-22",
+   "file": "wx-gramophone-2027-02-22-a045ca5a29.mp3",
+   "text": "The weather in New York for Monday, the twenty-second of February, nineteen twenty-six. Washington's Birthday, dry, with a high of thirty-four. Tonight, nineteen. Tomorrow, snow, two inches, and thirty-two. Wednesday, dry, with a high of thirty-six. A march would suit the day. We have several.",
+   "copy": "9dec9377c204",
+   "seconds": 16.02,
+   "voice": [
+    0.05,
+    15.87
+   ],
+   "raw_lufs": -21.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-23": {
+   "as": "1926-02-23",
+   "file": "wx-gramophone-2027-02-23-a944675b9f.mp3",
+   "text": "The weather in New York for Tuesday, the twenty-third of February, nineteen twenty-six. Snow, about two inches, with a high of thirty-two. Tonight, twenty. Tomorrow, dry, with a high of thirty-six. Thursday, rain, nearly an inch of it, and fifty-one. The snow, like a good refrain, keeps coming round, and then it's over.",
+   "copy": "1b55d8c28f36",
+   "seconds": 17.01,
+   "voice": [
+    0.05,
+    16.86
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-24": {
+   "as": "1926-02-24",
+   "file": "wx-gramophone-2027-02-24-9920f3e58d.mp3",
+   "text": "The weather in New York for Wednesday, the twenty-fourth of February, nineteen twenty-six. This morning, twenty degrees, then dry, with a high of thirty-six. Tonight, thirty. Tomorrow, nearly an inch of rain, and mild, with a high of fifty-one. Friday, forty-nine. Shake the snow off your coat. You mayn't have to do it many more times.",
+   "copy": "b64de944e47e",
+   "seconds": 17.64,
+   "voice": [
+    0.05,
+    17.49
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-25": {
+   "as": "1926-02-25",
+   "file": "wx-gramophone-2027-02-25-8e9fd7c4ff.mp3",
+   "text": "The weather in New York for Thursday, the twenty-fifth of February, nineteen twenty-six. Rain, nearly an inch, and mild, with a high of fifty-one. The last inch of snow is going down the gutters, in strict time. Tonight, thirty-three. Tomorrow, a drop or two more, and forty-nine. Saturday, dry, and colder, thirty-three.",
+   "copy": "a180fd98d24f",
+   "seconds": 16.99,
+   "voice": [
+    0.05,
+    16.84
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-26": {
+   "as": "1926-02-26",
+   "file": "wx-gramophone-2027-02-26-9710acebdf.mp3",
+   "text": "The weather in New York for Friday, the twenty-sixth of February, nineteen twenty-six. A drop or two of rain, and a high of forty-nine. The pavements are clear again. Tomorrow, dry and colder, with a high of thirty-three, and a low of twenty. Sunday, a few flakes, and thirty-six. Winter always did like an encore.",
+   "copy": "5d5f73513514",
+   "seconds": 16.97,
+   "voice": [
+    0.05,
+    16.82
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-27": {
+   "as": "1926-02-27",
+   "file": "wx-gramophone-2027-02-27-c62c524dcd.mp3",
+   "text": "The weather in New York for Saturday, the twenty-seventh of February, nineteen twenty-six. Dry and cold, with a high of thirty-three. Tonight, seventeen. Tomorrow, a few flakes of snow, with a high of thirty-six. Monday, the first of March, a sprinkle of rain, and fifty-three. A new month, and a new needle.",
+   "copy": "fb787f3f580c",
+   "seconds": 16.32,
+   "voice": [
+    0.05,
+    16.17
+   ],
+   "raw_lufs": -21.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-28": {
+   "as": "1926-02-28",
+   "file": "wx-gramophone-2027-02-28-299177b3d9.mp3",
+   "text": "The weather in New York for Sunday, the twenty-eighth of February, nineteen twenty-six. This morning, seventeen degrees, then a few flakes of snow, and a high of thirty-six. Tonight, thirty-five. Tomorrow, March, with a sprinkle of rain, and fifty-three. That was February, more than two feet of snow, in four movements. Do turn it over.",
+   "copy": "7752e1da9602",
+   "seconds": 17.61,
+   "voice": [
+    0.05,
+    17.46
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "then",
+     "than"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,1046 @@
+{
+ "note": "A station's weather as recorded by tools/weather/record.py, by the day it airs, for tools/weather/approve.py to put on the air.",
+ "voice": "af_aoede",
+ "days": {
+  "2027-01-11": {
+   "as": "1911-01-11",
+   "file": "wx-jukebox-2027-01-11-ddc5909d96.mp3",
+   "text": "Camden and Philadelphia, January eleventh, nineteen eleven. Hardly a drop of rain, and a high of forty-five. Tonight, thirty-seven. Tomorrow, fifty-two, and another drop. The day after, a good steady rain, better than a third of an inch. So drop in a nickel, and pick something with a lot of verses.",
+   "copy": "54228a5cd152",
+   "seconds": 17.48,
+   "voice": [
+    0.05,
+    17.34
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-12": {
+   "as": "1911-01-12",
+   "file": "wx-jukebox-2027-01-12-a2e85c3b5a.mp3",
+   "text": "Camden and Philadelphia, January twelfth, nineteen eleven. A high of fifty-two degrees, in the middle of January, with maybe a drop of rain. Tonight, thirty-five. Tomorrow, a wet one, better than a third of an inch, and forty-five. The day after, forty-eight. Go dance in the street while it's dry. Save us the next one.",
+   "copy": "85b52f73c4fb",
+   "seconds": 18.36,
+   "voice": [
+    0.05,
+    18.21
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-13": {
+   "as": "1911-01-13",
+   "file": "wx-jukebox-2027-01-13-9b0a8ba664.mp3",
+   "text": "Camden and Philadelphia, January thirteenth, nineteen eleven. Rain, better than a third of an inch of it, with a high of forty-five. Tonight, thirty-nine. Tomorrow, a drop or two, and forty-eight. The day after, more rain, and fifty. Rainy days are our busy season. Come on in, and shake off your umbrella.",
+   "copy": "d74ea0da710e",
+   "seconds": 18.08,
+   "voice": [
+    0.05,
+    17.93
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-14": {
+   "as": "1911-01-14",
+   "file": "wx-jukebox-2027-01-14-4db8cd5ed4.mp3",
+   "text": "Camden and Philadelphia, January fourteenth, nineteen eleven. A drop or two of rain, and a high of forty-eight. Tonight, thirty-five. Tomorrow, a little rain, about a sixth of an inch, and fifty. The day after, colder, thirty-five, with a few flakes. That's one last soft evening for a stroll, and a song.",
+   "copy": "5ebb1fa42b3b",
+   "seconds": 17.82,
+   "voice": [
+    0.05,
+    17.67
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-15": {
+   "as": "1911-01-15",
+   "file": "wx-jukebox-2027-01-15-94b7b20524.mp3",
+   "text": "Camden and Philadelphia, January fifteenth, nineteen eleven. A little rain, about a sixth of an inch, and a high of fifty. Tomorrow, a few flakes of snow, and thirty-five, falling to twenty-two by night. The day after, only twenty-eight. Winter's put its nickel in, folks, and here comes its number.",
+   "copy": "ce4fe303765d",
+   "seconds": 17.27,
+   "voice": [
+    0.05,
+    17.13
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-16": {
+   "as": "1911-01-16",
+   "file": "wx-jukebox-2027-01-16-7a978d8def.mp3",
+   "text": "Camden and Philadelphia, January sixteenth, nineteen eleven. A few flakes of snow, and a high of thirty-five, which is fifteen degrees less than yesterday. Tonight, twenty-one. Tomorrow, dry and cold, and twenty-eight. Pick a fast one, and pick a partner. It's cheaper than coal, and it's better company.",
+   "copy": "28d04992b7d9",
+   "seconds": 17.67,
+   "voice": [
+    0.05,
+    17.52
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixteenth",
+     "sixteen"
+    ]
+   ]
+  },
+  "2027-01-17": {
+   "as": "1911-01-17",
+   "file": "wx-jukebox-2027-01-17-d0ec171c77.mp3",
+   "text": "Camden and Philadelphia, January seventeenth, nineteen eleven. Dry and cold, with a high of twenty-eight. Tonight, nineteen. And that's all the weather we have for nineteen eleven. Tomorrow, the Jukebox flips over to nineteen twelve, where it's forty-six. Now that's what we call a warm front.",
+   "copy": "0ec7a07f71c3",
+   "seconds": 17.26,
+   "voice": [
+    0.05,
+    17.11
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventeenth",
+     "seventeen"
+    ]
+   ]
+  },
+  "2027-01-18": {
+   "as": "1912-01-18",
+   "file": "wx-jukebox-2027-01-18-8a354fc79c.mp3",
+   "text": "Camden and Philadelphia, January eighteenth, nineteen twelve. Brand new year, brand new records, and forty-six degrees, with a flake or a drop here and there. Tonight, twenty-five. Tomorrow, rain, better than a quarter of an inch, and fifty-two. The day after, dry, and twenty-eight. Dress for all of it.",
+   "copy": "b3dc3a762ec9",
+   "seconds": 18.11,
+   "voice": [
+    0.05,
+    17.96
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "eighteenth",
+     "eighteen"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-19": {
+   "as": "1912-01-19",
+   "file": "wx-jukebox-2027-01-19-53b69de74c.mp3",
+   "text": "Camden and Philadelphia, January nineteenth, nineteen twelve. Rain, better than a quarter of an inch, and fifty-two degrees. Tonight, all the way down to twenty. Tomorrow, dry and cold, and twenty-eight. The day after, forty. If you left your overcoat home, we'd get it before dinner.",
+   "copy": "ec72b5c65883",
+   "seconds": 16.95,
+   "voice": [
+    0.05,
+    16.81
+   ],
+   "raw_lufs": -21.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "nineteenth",
+     "nineteen"
+    ]
+   ]
+  },
+  "2027-01-20": {
+   "as": "1912-01-20",
+   "file": "wx-jukebox-2027-01-20-9dec75bf4c.mp3",
+   "text": "Camden and Philadelphia, January twentieth, nineteen twelve. Dry and cold, with a high of twenty-eight. Tonight, twenty-four. Tomorrow, dry, and forty. The day after, forty-three. It's climbing a little every day, just like a good chorus. Hum along if you don't know the words.",
+   "copy": "17261350ce6e",
+   "seconds": 16.2,
+   "voice": [
+    0.05,
+    16.05
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-21": {
+   "as": "1912-01-21",
+   "file": "wx-jukebox-2027-01-21-b2e5f82756.mp3",
+   "text": "Camden and Philadelphia, January twenty-first, nineteen twelve. Dry, with a high of forty. Tonight, twenty-nine. Tomorrow, dry, and forty-three. The day after, fifty-six. Isn't that something? Wind up the machine, open the parlor window an inch, and let the neighbors have some.",
+   "copy": "bda4a629743b",
+   "seconds": 16.55,
+   "voice": [
+    0.05,
+    16.41
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-22": {
+   "as": "1912-01-22",
+   "file": "wx-jukebox-2027-01-22-61654cc543.mp3",
+   "text": "Camden and Philadelphia, January twenty-second, nineteen twelve. Dry, with a high of forty-three. Tonight, thirty-five. Tomorrow, dry, and fifty-six. The day after, a drop of rain, and forty-five, then cold by night. So tomorrow's the one to circle. Wear your good shoes. The ones that spin.",
+   "copy": "7474146cfa21",
+   "seconds": 17.81,
+   "voice": [
+    0.05,
+    17.66
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-23": {
+   "as": "1912-01-23",
+   "file": "wx-jukebox-2027-01-23-26bc3fa0b9.mp3",
+   "text": "Camden and Philadelphia, January twenty-third, nineteen twelve. Dry, and fifty-six degrees, the warmest day of the year so far. Tomorrow, a drop of rain, and forty-five, then down to twenty-four by night. You could sit out on the stoop today, with a ukulele. You'd want to wrap it up by tomorrow night.",
+   "copy": "62f853031a9c",
+   "seconds": 17.48,
+   "voice": [
+    0.05,
+    17.34
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "third",
+     "three"
+    ]
+   ]
+  },
+  "2027-01-24": {
+   "as": "1912-01-24",
+   "file": "wx-jukebox-2027-01-24-2fc90b0f6f.mp3",
+   "text": "Camden and Philadelphia, January twenty-fourth, nineteen twelve. A drop of rain, and a high of forty-five, then turning colder. Tonight, about twenty. That's it for nineteen twelve. Tomorrow, we drop the needle on nineteen thirteen, and it's fifty-two. We'd stay here, but that one's got better weather.",
+   "copy": "ddb0b8991821",
+   "seconds": 17.48,
+   "voice": [
+    0.05,
+    17.33
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-25": {
+   "as": "1913-01-25",
+   "file": "wx-jukebox-2027-01-25-547c2eb176.mp3",
+   "text": "Camden and Philadelphia, January twenty-fifth, nineteen thirteen. A sprinkle of rain, and a high of fifty-two. Tonight, thirty-six. Tomorrow, dry, and fifty-seven. The day after, half an inch of rain, and forty-seven. A new year on the Jukebox, and it came in like springtime. Somebody ought to write a song about it.",
+   "copy": "1a2f47875f06",
+   "seconds": 18.46,
+   "voice": [
+    0.05,
+    18.32
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-26": {
+   "as": "1913-01-26",
+   "file": "wx-jukebox-2027-01-26-30ac273364.mp3",
+   "text": "Camden and Philadelphia, January twenty-sixth, nineteen thirteen. Dry, with a high of fifty-seven. Tonight, thirty-five. Tomorrow, rain, half an inch of it, and forty-seven. The day after, dry and cooler, and thirty-nine. Get your walking done today, and your listening done tomorrow. We're open for both.",
+   "copy": "f6ecc3292d26",
+   "seconds": 17.8,
+   "voice": [
+    0.05,
+    17.65
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-01-27": {
+   "as": "1913-01-27",
+   "file": "wx-jukebox-2027-01-27-4b9dd4d2b6.mp3",
+   "text": "Camden and Philadelphia, January twenty-seventh, nineteen thirteen. Half an inch of rain, with a high of forty-seven. Tonight, thirty. Tomorrow, dry, and thirty-nine. The day after, thirty-seven, with a little rain and a few flakes. If your feet are wet, you're standing in the right place. Try a two step.",
+   "copy": "8ab3da6b765e",
+   "seconds": 18.0,
+   "voice": [
+    0.05,
+    17.85
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventh",
+     "seven"
+    ]
+   ]
+  },
+  "2027-01-28": {
+   "as": "1913-01-28",
+   "file": "wx-jukebox-2027-01-28-abe08a7fa0.mp3",
+   "text": "Camden and Philadelphia, January twenty-eighth, nineteen thirteen. Dry and cool, with a high of thirty-nine. Tonight, twenty-nine. Tomorrow, a little rain, a few flakes, and thirty-seven. The day after, up to fifty-three. This is just the quiet part, before the band comes back in.",
+   "copy": "a222f3dd0470",
+   "seconds": 16.57,
+   "voice": [
+    0.05,
+    16.43
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-29": {
+   "as": "1913-01-29",
+   "file": "wx-jukebox-2027-01-29-d351255920.mp3",
+   "text": "Camden and Philadelphia, January twenty-ninth, nineteen thirteen. A little rain, a few flakes of snow, and a high of thirty-seven. Tonight, thirty. Tomorrow, fifty-three. The day after, sixty-two, if you can believe it. Put the kettle on, put a record on, and give it a couple of days.",
+   "copy": "8ab978026a82",
+   "seconds": 17.05,
+   "voice": [
+    0.05,
+    16.9
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-30": {
+   "as": "1913-01-30",
+   "file": "wx-jukebox-2027-01-30-7651e127e0.mp3",
+   "text": "Camden and Philadelphia, January thirtieth, nineteen thirteen. A high of fifty-three degrees, with a drop of rain or a flake of snow, whichever gets here first. Tonight, forty-two. Tomorrow, sixty-two, with a little rain. That's the last day of January, and it thinks it's April. Don't anybody tell it.",
+   "copy": "b7b5e81aba2f",
+   "seconds": 17.43,
+   "voice": [
+    0.05,
+    17.29
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-31": {
+   "as": "1913-01-31",
+   "file": "wx-jukebox-2027-01-31-32bced3af6.mp3",
+   "text": "Camden and Philadelphia, January thirty-first, nineteen thirteen. A high of sixty-two degrees, with a little rain, about an eighth of an inch. Turning colder tonight. And that's nineteen thirteen, folks, going out on a high note. Tomorrow, it's February, it's nineteen fourteen, and it's fifty. Stick around. We're just changing records.",
+   "copy": "5ecd0f26534c",
+   "seconds": 19.16,
+   "voice": [
+    0.05,
+    19.02
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-01": {
+   "as": "1914-02-01",
+   "file": "wx-jukebox-2027-02-01-2d20929d81.mp3",
+   "text": "Camden and Philadelphia, February first, nineteen fourteen. Dry, with a high of fifty. Tonight, thirty-one. Tomorrow, dry, and forty-three. The day after, fifty-six. New month, new year, new stack of records, and not a cloudburst among them. We'll play them till they wear out, and then we'll play the other side.",
+   "copy": "aa68597195c8",
+   "seconds": 17.59,
+   "voice": [
+    0.05,
+    17.44
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-02": {
+   "as": "1914-02-02",
+   "file": "wx-jukebox-2027-02-02-ff29857da1.mp3",
+   "text": "Camden and Philadelphia, February second, nineteen fourteen. Groundhog Day, dry, with a high of forty-three. Tonight, thirty-three. Tomorrow, dry, and fifty-six. The day after, fifty-five. If the groundhog comes out, tell him we've got a dance floor. If he goes back in, tell him we've got records.",
+   "copy": "a87c93df31f5",
+   "seconds": 17.92,
+   "voice": [
+    0.05,
+    17.77
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-03": {
+   "as": "1914-02-03",
+   "file": "wx-jukebox-2027-02-03-57ac362111.mp3",
+   "text": "Camden and Philadelphia, February third, nineteen fourteen. Dry and mild, with a high of fifty-six. Tonight, thirty-eight. Tomorrow, dry, and fifty-five. The day after, back down to forty. That's two fine afternoons in a row, and we intend to play something for each of them. Take your sweetheart around the block.",
+   "copy": "6c4569931da1",
+   "seconds": 18.51,
+   "voice": [
+    0.05,
+    18.36
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-04": {
+   "as": "1914-02-04",
+   "file": "wx-jukebox-2027-02-04-77851ad64d.mp3",
+   "text": "Camden and Philadelphia, February fourth, nineteen fourteen. Dry and mild again, with a high of fifty-five. Tonight, thirty-two. Tomorrow, dry, and forty. The day after, a chilly rain, and forty-two. So this is the last chorus of the warm stuff. Everybody sing, and don't rush the ending.",
+   "copy": "6eeb32d2b390",
+   "seconds": 17.61,
+   "voice": [
+    0.05,
+    17.46
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-05": {
+   "as": "1914-02-05",
+   "file": "wx-jukebox-2027-02-05-8253abf902.mp3",
+   "text": "Camden and Philadelphia, February fifth, nineteen fourteen. Dry and cooler, with a high of forty. Tonight, twenty-eight. Tomorrow, rain, nearly half an inch, maybe a flake in it, and forty-two. The day after, more rain, and fifty-one. Stock up on nickels. It's going to be an indoor couple of days.",
+   "copy": "b08923ab97ce",
+   "seconds": 17.61,
+   "voice": [
+    0.05,
+    17.46
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-06": {
+   "as": "1914-02-06",
+   "file": "wx-jukebox-2027-02-06-b2664bf1fc.mp3",
+   "text": "Camden and Philadelphia, February sixth, nineteen fourteen. Rain, nearly half an inch, with a stray flake, and a high of forty-two. Tonight, thirty-three. Tomorrow, still more rain, better than a quarter of an inch, and fifty-one. Pitter, patter, pitter, patter. It's a little behind the beat, but we like it.",
+   "copy": "90e8316bd56e",
+   "seconds": 17.39,
+   "voice": [
+    0.05,
+    17.24
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-07": {
+   "as": "1914-02-07",
+   "file": "wx-jukebox-2027-02-07-ca720c770e.mp3",
+   "text": "Camden and Philadelphia, February seventh, nineteen fourteen. More rain, better than a quarter of an inch, with a high of fifty-one. Turning colder tonight. That's nineteen fourteen, all played out. Tomorrow, we go to nineteen fifteen, where it's dry, and thirty-six. Bring a coat with you. We don't stock coats.",
+   "copy": "d6f53697ca7b",
+   "seconds": 17.84,
+   "voice": [
+    0.05,
+    17.7
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-08": {
+   "as": "1915-02-08",
+   "file": "wx-jukebox-2027-02-08-fff0ead782.mp3",
+   "text": "Camden and Philadelphia, February eighth, nineteen fifteen. Dry and chilly, with a high of thirty-six. Tonight, about twenty-three. Tomorrow, a few flakes of snow, and thirty-three. The day after, a few more, and thirty-five. Fresh year on the machine, everybody. Gather round. The horn puts out a little heat.",
+   "copy": "5bc9b09dc570",
+   "seconds": 17.68,
+   "voice": [
+    0.05,
+    17.54
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-09": {
+   "as": "1915-02-09",
+   "file": "wx-jukebox-2027-02-09-7abadf267a.mp3",
+   "text": "Camden and Philadelphia, February ninth, nineteen fifteen. A few flakes of snow, and a high of thirty-three. Tonight, down to sixteen. Tomorrow, a few more flakes, and thirty-five. The day after, dry, and forty-five. If your fingers are too cold to work the coin slot, just ask. We'll do it for you.",
+   "copy": "a6a3c4e71248",
+   "seconds": 18.07,
+   "voice": [
+    0.05,
+    17.93
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "ninth",
+     "nine"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-10": {
+   "as": "1915-02-10",
+   "file": "wx-jukebox-2027-02-10-c5c05a73fb.mp3",
+   "text": "Camden and Philadelphia, February tenth, nineteen fifteen. This morning, sixteen degrees, a few flakes of snow, and a high of thirty-five. Tonight, twenty-six. Tomorrow, dry, and forty-five. The day after, fifty-three. It's thawing out by the hour. Even the piano's starting to loosen up.",
+   "copy": "22dc789665de",
+   "seconds": 17.55,
+   "voice": [
+    0.05,
+    17.4
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "thawing",
+     "thowing"
+    ]
+   ]
+  },
+  "2027-02-11": {
+   "as": "1915-02-11",
+   "file": "wx-jukebox-2027-02-11-d1cd03d92f.mp3",
+   "text": "Camden and Philadelphia, February eleventh, nineteen fifteen. Dry, with a high of forty-five. Tonight, thirty-nine. Tomorrow, dry and mild, and fifty-three. The day after, forty-six. Now, this is weather with a skip in its step. Not in the record, though. If the record skips, give the side a gentle bump.",
+   "copy": "14c8902d441a",
+   "seconds": 18.01,
+   "voice": [
+    0.05,
+    17.86
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-12": {
+   "as": "1915-02-12",
+   "file": "wx-jukebox-2027-02-12-3f5a917338.mp3",
+   "text": "Camden and Philadelphia, February twelfth, nineteen fifteen. Lincoln's Birthday, dry and mild, with a high of fifty-three. Tonight, thirty-five. Tomorrow, dry, and forty-six. The day after, fifty-three again, with maybe a drop of rain. Honest weather, for Honest Abe. We couldn't have picked a better side.",
+   "copy": "05dc3b6ef388",
+   "seconds": 18.14,
+   "voice": [
+    0.05,
+    18.0
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-13": {
+   "as": "1915-02-13",
+   "file": "wx-jukebox-2027-02-13-337f1f4047.mp3",
+   "text": "Camden and Philadelphia, February thirteenth, nineteen fifteen. Dry, with a high of forty-six. Tonight, thirty-seven. Tomorrow, maybe a drop of rain, and fifty-three. And tomorrow's Valentine's Day, so here's some free advice. Learn one waltz. Just one. You've got until tomorrow evening.",
+   "copy": "ca2a0f9abe98",
+   "seconds": 17.52,
+   "voice": [
+    0.05,
+    17.37
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "thirteenth",
+     "thirteen"
+    ]
+   ]
+  },
+  "2027-02-14": {
+   "as": "1915-02-14",
+   "file": "wx-jukebox-2027-02-14-613c8b2e0b.mp3",
+   "text": "Camden and Philadelphia, February fourteenth, nineteen fifteen. Valentine's Day, with maybe a drop of rain, and a high of fifty-three. Tonight, a mild forty-seven. Tomorrow, though, the Jukebox turns to nineteen sixteen, and it's twenty-nine over there. So hold somebody's hand tonight. You'll want to have the habit.",
+   "copy": "59744306ed05",
+   "seconds": 18.34,
+   "voice": [
+    0.05,
+    18.2
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fourteenth",
+     "fourteen"
+    ]
+   ]
+  },
+  "2027-02-15": {
+   "as": "1916-02-15",
+   "file": "wx-jukebox-2027-02-15-34fd46f4d8.mp3",
+   "text": "Camden and Philadelphia, February fifteenth, nineteen sixteen. This morning, six degrees, with an inch of old snow on the ground, and a high of twenty-nine. Tonight, twenty-seven. Tomorrow, a sprinkle, and thirty-eight. The day after, an inch of new snow. It's a cold open, but the band's terrific.",
+   "copy": "a1da9c5c3462",
+   "seconds": 17.55,
+   "voice": [
+    0.05,
+    17.4
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-16": {
+   "as": "1916-02-16",
+   "file": "wx-jukebox-2027-02-16-eefddb1c99.mp3",
+   "text": "Camden and Philadelphia, February sixteenth, nineteen sixteen. A sprinkle, some snow still on the ground, and a high of thirty-eight. Tonight, thirty-two. Tomorrow, an inch of snow, and then up to forty-eight. The day after, fifty-one. Snow in the first verse, and mud in the second. Wipe your feet.",
+   "copy": "7921690d5a54",
+   "seconds": 17.12,
+   "voice": [
+    0.05,
+    16.97
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixteenth",
+     "sixteen"
+    ]
+   ]
+  },
+  "2027-02-17": {
+   "as": "1916-02-17",
+   "file": "wx-jukebox-2027-02-17-4cea562164.mp3",
+   "text": "Camden and Philadelphia, February seventeenth, nineteen sixteen. An inch of snow, and a high of forty-eight, so it won't be with us long. Tonight, thirty-one. Tomorrow, a drop of rain, and fifty-one. The day after, dry and colder, and thirty-one. If you want a snowman, build him fast, and don't get attached.",
+   "copy": "5ee1ca85dff0",
+   "seconds": 18.25,
+   "voice": [
+    0.05,
+    18.1
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "seventeenth",
+     "seventeen"
+    ]
+   ]
+  },
+  "2027-02-18": {
+   "as": "1916-02-18",
+   "file": "wx-jukebox-2027-02-18-f5c01039cf.mp3",
+   "text": "Camden and Philadelphia, February eighteenth, nineteen sixteen. A drop of rain, and a high of fifty-one. Tonight, all the way down to fourteen. Tomorrow, dry and cold, and thirty-one. The day after, thirty-nine, with a dusting of snow. That's a quick change of tempo. Hang on to your partner, and hang on to your hat.",
+   "copy": "e46b6ef481f2",
+   "seconds": 18.62,
+   "voice": [
+    0.05,
+    18.47
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighteenth",
+     "eighteen"
+    ]
+   ]
+  },
+  "2027-02-19": {
+   "as": "1916-02-19",
+   "file": "wx-jukebox-2027-02-19-a54db924e9.mp3",
+   "text": "Camden and Philadelphia, February nineteenth, nineteen sixteen. This morning, fourteen degrees, then dry, with a high of thirty-one. Tonight, twenty-two. Tomorrow, a dusting of snow, and thirty-nine. The day after, dry, and thirty-five. It's cold enough to see yourself sing. So go ahead. Let's see it.",
+   "copy": "08530fe4cf19",
+   "seconds": 18.45,
+   "voice": [
+    0.05,
+    18.31
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-20": {
+   "as": "1916-02-20",
+   "file": "wx-jukebox-2027-02-20-dd4ddf4c68.mp3",
+   "text": "Camden and Philadelphia, February twentieth, nineteen sixteen. A dusting of snow, just a fifth of an inch, with a high of thirty-nine. Tomorrow, dry and cold, thirty-five by day, and thirteen by night. That's barely enough snow to write your name in. Write somebody else's. It's more romantic.",
+   "copy": "f32c989f9e32",
+   "seconds": 17.32,
+   "voice": [
+    0.05,
+    17.18
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-21": {
+   "as": "1916-02-21",
+   "file": "wx-jukebox-2027-02-21-206491b9d0.mp3",
+   "text": "Camden and Philadelphia, February twenty-first, nineteen sixteen. Dry and cold, with a high of thirty-five. Tonight, seventeen. That's the end of nineteen sixteen on this machine. Tomorrow's nineteen seventeen, with two inches of snow, and forty-four. One more nickel, and we're there.",
+   "copy": "ac8a3c46ce31",
+   "seconds": 16.78,
+   "voice": [
+    0.05,
+    16.63
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-22": {
+   "as": "1917-02-22",
+   "file": "wx-jukebox-2027-02-22-45a14dd905.mp3",
+   "text": "Camden and Philadelphia, February twenty-second, nineteen seventeen. Washington's Birthday, with two inches of snow, and a high of forty-four. Tonight, twenty-nine. Tomorrow, rain, a third of an inch, and forty-seven. The day after, dry, and fifty-two. He crossed the Delaware just up the road, you know. Worse weather, too.",
+   "copy": "6f3a04cf71cd",
+   "seconds": 18.96,
+   "voice": [
+    0.05,
+    18.81
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-23": {
+   "as": "1917-02-23",
+   "file": "wx-jukebox-2027-02-23-6be16ba2ac.mp3",
+   "text": "Camden and Philadelphia, February twenty-third, nineteen seventeen. Wet, with a third of an inch of rain, and a high of forty-seven. Tonight, forty. Tomorrow, dry and mild, and fifty-two. The day after, back to forty. There goes yesterday's snow, down the gutter and out to sea. Play it something on the way.",
+   "copy": "1eaf962a0361",
+   "seconds": 18.22,
+   "voice": [
+    0.05,
+    18.07
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "third",
+     "three"
+    ]
+   ]
+  },
+  "2027-02-24": {
+   "as": "1917-02-24",
+   "file": "wx-jukebox-2027-02-24-253e106b0a.mp3",
+   "text": "Camden and Philadelphia, February twenty-fourth, nineteen seventeen. Dry and mild, with a high of fifty-two. Tomorrow, dry and cooler, forty by day, and near thirty by night. The day after, sixty. Sixty. We played it twice, in case you missed it the first time. We'd do that for any number that good.",
+   "copy": "3816531838fe",
+   "seconds": 17.84,
+   "voice": [
+    0.05,
+    17.7
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "wed",
+     "we"
+    ]
+   ]
+  },
+  "2027-02-25": {
+   "as": "1917-02-25",
+   "file": "wx-jukebox-2027-02-25-c0de007280.mp3",
+   "text": "Camden and Philadelphia, February twenty-fifth, nineteen seventeen. Dry and cooler, with a high of forty. Tonight, thirty-one. Tomorrow, dry, and sixty, the warmest day of the year so far. The day after, a little rain, and fifty-eight. If today seems slow, that's just the introduction. Wait till you hear the chorus.",
+   "copy": "95cab0eab964",
+   "seconds": 18.43,
+   "voice": [
+    0.05,
+    18.28
+   ],
+   "raw_lufs": -21.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-26": {
+   "as": "1917-02-26",
+   "file": "wx-jukebox-2027-02-26-e6e103e36a.mp3",
+   "text": "Camden and Philadelphia, February twenty-sixth, nineteen seventeen. Dry, and sixty degrees, the warmest day of the year so far. Tonight, thirty-seven. Tomorrow, a little rain, and fifty-eight. And over in New York today, five fellows are cutting a jazz record, the first anybody ever sold. We'll want two copies.",
+   "copy": "f4af082ee5f0",
+   "seconds": 18.86,
+   "voice": [
+    0.05,
+    18.71
+   ],
+   "raw_lufs": -21.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-02-27": {
+   "as": "1917-02-27",
+   "file": "wx-jukebox-2027-02-27-8ece56f75c.mp3",
+   "text": "Camden and Philadelphia, February twenty-seventh, nineteen seventeen. A little rain, and a high of fifty-eight. Tonight, thirty-one. Tomorrow, rain and snow, two inches on the ground before it's done, and thirty-eight. Come in while the coming's good. There's a warm spot right here by the horn.",
+   "copy": "195387f853fd",
+   "seconds": 17.12,
+   "voice": [
+    0.05,
+    16.97
+   ],
+   "raw_lufs": -21.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventh",
+     "seven"
+    ]
+   ]
+  },
+  "2027-02-28": {
+   "as": "1917-02-28",
+   "file": "wx-jukebox-2027-02-28-81b697e94c.mp3",
+   "text": "Camden and Philadelphia, February twenty-eighth, nineteen seventeen. Rain, two inches of snow, and a high of thirty-eight. Tonight, thirty-three. Tomorrow, it's March, and it's nineteen eighteen, and it's forty-six. That's seven years of winters in seven weeks, and you danced through every one. Thanks for the nickels.",
+   "copy": "36813dcf773e",
+   "seconds": 17.85,
+   "voice": [
+    0.05,
+    17.7
+   ],
+   "raw_lufs": -21.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighth",
+     "eight"
+    ],
+    [
+     "nickels",
+     "nichols"
+    ]
+   ]
+  }
+ }
+}

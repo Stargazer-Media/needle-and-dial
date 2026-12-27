@@ -1,0 +1,1136 @@
+{
+ "note": "A station's weather as recorded by tools/weather/record.py, by the day it airs, for tools/weather/approve.py to put on the air.",
+ "voice": "bf_lily",
+ "days": {
+  "2027-01-11": {
+   "as": "2007-01-11",
+   "file": "wx-tapers-2027-01-11-74f4945329.mp3",
+   "text": "Los Angeles, California. January eleventh, two thousand seven. Mostly cloudy and cool, with a high of sixty-four. Tonight, clearing, and forty-eight. Tomorrow, sunny, with a light breeze, and only fifty-seven. The day after, fifty-seven again. Levels are low, but very steady. Zip up your jacket, and don't touch a thing.",
+   "copy": "ae87a6908133",
+   "seconds": 16.99,
+   "voice": [
+    0.05,
+    16.84
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eleventh",
+     "eleven"
+    ]
+   ]
+  },
+  "2027-01-12": {
+   "as": "2007-01-12",
+   "file": "wx-tapers-2027-01-12-d37be8f00a.mp3",
+   "text": "Los Angeles, California. January twelfth, two thousand seven. Sunny and cool, with a northwest breeze and a high of fifty-seven, so put the windscreens on the microphones. Tonight, clear, and thirty-nine. Tomorrow, sunny, and fifty-seven. A clean signal all day, with no hiss, and no clouds.",
+   "copy": "59d60f9c5520",
+   "seconds": 16.43,
+   "voice": [
+    0.05,
+    16.29
+   ],
+   "raw_lufs": -24.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "twelfth",
+     "twelve"
+    ]
+   ]
+  },
+  "2027-01-13": {
+   "as": "2007-01-13",
+   "file": "wx-tapers-2027-01-13-3101a91ecb.mp3",
+   "text": "Los Angeles, California. January thirteenth, two thousand seven. Sunny, with a high of fifty-seven. Tonight, clear, and thirty-six, the coldest night of the winter so far. Tomorrow, sunny, and fifty-six. Cold runs down batteries, so keep the spares in an inside pocket. We learned that during somebody's best encore.",
+   "copy": "baaca160a03c",
+   "seconds": 17.76,
+   "voice": [
+    0.05,
+    17.61
+   ],
+   "raw_lufs": -24.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "thirteenth",
+     "thirteen"
+    ],
+    [
+     "learned",
+     "learn"
+    ]
+   ]
+  },
+  "2027-01-14": {
+   "as": "2007-01-14",
+   "file": "wx-tapers-2027-01-14-c12a0ecfdb.mp3",
+   "text": "Los Angeles, California. January fourteenth, two thousand seven. This morning, thirty-six degrees, then sunny, with a high of fifty-six. Tonight, clear, and thirty-six again. Tomorrow, sunny, and sixty-one. It's a crisp recording, with plenty of treble, and it warms up nicely toward the end.",
+   "copy": "36c18646cd8f",
+   "seconds": 16.25,
+   "voice": [
+    0.05,
+    16.11
+   ],
+   "raw_lufs": -24.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fourteenth",
+     "fourteen"
+    ]
+   ]
+  },
+  "2027-01-15": {
+   "as": "2007-01-15",
+   "file": "wx-tapers-2027-01-15-ba5a387f7e.mp3",
+   "text": "Los Angeles, California. January fifteenth, two thousand seven. A cold start, then sunny, with a high of sixty-one. Tonight, clear, and thirty-seven. Tomorrow, sunny, and sixty-five. That makes nineteen days without any real rain, which is a very long set. Nobody's called for the encore yet.",
+   "copy": "0e3e67578a93",
+   "seconds": 16.41,
+   "voice": [
+    0.05,
+    16.27
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fifteenth",
+     "fifteen"
+    ]
+   ]
+  },
+  "2027-01-16": {
+   "as": "2007-01-16",
+   "file": "wx-tapers-2027-01-16-7c9a13e9a0.mp3",
+   "text": "Los Angeles, California. January sixteenth, two thousand seven. Sunny, with a high of sixty-five. Clouds by morning, and forty-four. Tomorrow, a few drops of rain before noon, then clearing, and fifty-nine. The day after, seventy. A few drops won't hurt the gear. Cover it anyway. You'll sleep better.",
+   "copy": "ee0aa8275f7a",
+   "seconds": 16.32,
+   "voice": [
+    0.05,
+    16.17
+   ],
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixteenth",
+     "sixteen"
+    ]
+   ]
+  },
+  "2027-01-17": {
+   "as": "2007-01-17",
+   "file": "wx-tapers-2027-01-17-c56ca7faf0.mp3",
+   "text": "Los Angeles, California. January seventeenth, two thousand seven. A few drops of rain this morning, the first in almost two weeks, then clearing, with a high of fifty-nine. Tonight, clear, and thirty-eight. Tomorrow, sunny, and seventy. It was hardly rain at all. It was somebody tapping on the microphone, to see if it's on.",
+   "copy": "07d60a002081",
+   "seconds": 17.06,
+   "voice": [
+    0.05,
+    16.91
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventeenth",
+     "seventeen"
+    ]
+   ]
+  },
+  "2027-01-18": {
+   "as": "2007-01-18",
+   "file": "wx-tapers-2027-01-18-1467b58708.mp3",
+   "text": "Los Angeles, California. January eighteenth, two thousand seven. Sunny, with a high of seventy. Tonight, clear, and forty-five. Tomorrow, sunny, and seventy again. The day after, some clouds, and sixty-three. Yesterday was fifty-nine. That's a lovely key change, and they made it look easy.",
+   "copy": "fcc9689c21de",
+   "seconds": 15.78,
+   "voice": [
+    0.05,
+    15.63
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighteenth",
+     "eighteen"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-19": {
+   "as": "2007-01-19",
+   "file": "wx-tapers-2027-01-19-dbd71fff45.mp3",
+   "text": "Los Angeles, California. January nineteenth, two thousand seven. Sunny, with a high of seventy. Tonight, clear, and fifty. Tomorrow, some sun, some clouds, and sixty-three. The day after, sunny, and sixty-nine. If you've got tickets for something outdoors, stand near the mixing desk. That's where it sounds best.",
+   "copy": "edee7f5f3a4c",
+   "seconds": 16.9,
+   "voice": [
+    0.05,
+    16.75
+   ],
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-20": {
+   "as": "2007-01-20",
+   "file": "wx-tapers-2027-01-20-de53ed6906.mp3",
+   "text": "Los Angeles, California. January twentieth, two thousand seven. Some sun, some clouds, and a high of sixty-three. Tonight, clear, and forty-five. Tomorrow, sunny, and sixty-nine. The day after, sixty-nine again. Half sun, half cloud. In this section, we'd call that a matrix mix, and we'd argue about it until morning.",
+   "copy": "a565e1f1f883",
+   "seconds": 17.44,
+   "voice": [
+    0.05,
+    17.29
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "twentieth",
+     "twenty"
+    ]
+   ]
+  },
+  "2027-01-21": {
+   "as": "2007-01-21",
+   "file": "wx-tapers-2027-01-21-de046837cc.mp3",
+   "text": "Los Angeles, California. January twenty-first, two thousand seven. Sunny, with a high of sixty-nine. Tonight, clear, and forty-three. Tomorrow, sunny, and sixty-nine. The day after, seventy-two. Nothing to adjust. Set your levels, sit on your hands, and please don't clap next to the microphones.",
+   "copy": "2a3dc791a9f2",
+   "seconds": 16.18,
+   "voice": [
+    0.05,
+    16.03
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-22": {
+   "as": "2007-01-22",
+   "file": "wx-tapers-2027-01-22-61f7ad5925.mp3",
+   "text": "Los Angeles, California. January twenty-second, two thousand seven. Sunny, with a high of sixty-nine, exactly as yesterday. Tonight, clear, and forty-five. Tomorrow, sunny, and seventy-two. The day after, seventy-eight. If you think you've heard this one before, listen closely. It's a different night, and the tempo's up.",
+   "copy": "6aeb7f5dde91",
+   "seconds": 17.21,
+   "voice": [
+    0.05,
+    17.07
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-23": {
+   "as": "2007-01-23",
+   "file": "wx-tapers-2027-01-23-3baf7a155b.mp3",
+   "text": "Los Angeles, California. January twenty-third, two thousand seven. Sunny, with a high of seventy-two. Tonight, clear, and forty-five. Tomorrow, sunny, and seventy-eight. The day after, eighty. It's building beautifully. This is the part of the show where you stop looking at the meters, and just listen.",
+   "copy": "5ae25c3bdc72",
+   "seconds": 16.02,
+   "voice": [
+    0.05,
+    15.87
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "third",
+     "three"
+    ]
+   ]
+  },
+  "2027-01-24": {
+   "as": "2007-01-24",
+   "file": "wx-tapers-2027-01-24-323931a6e3.mp3",
+   "text": "Los Angeles, California. January twenty-fourth, two thousand seven. Sunny, with a high of seventy-eight. Tonight, clear, and forty-eight. Tomorrow, sunny, and eighty. The day after, back to sixty-nine. Warm days, cool nights, and thirty degrees between them. That's real dynamic range. You don't get that from a studio.",
+   "copy": "66eb0b03d0e9",
+   "seconds": 16.89,
+   "voice": [
+    0.05,
+    16.75
+   ],
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-25": {
+   "as": "2007-01-25",
+   "file": "wx-tapers-2027-01-25-5a8ea1a7f1.mp3",
+   "text": "Los Angeles, California. January twenty-fifth, two thousand seven. Sunny, and eighty degrees. Tonight, clear, and forty-seven. Tomorrow, sunny, and sixty-nine. The day after, a little rain in the afternoon, and sixty-two. Today's eighty is the peak of this set. If you came in late, you missed nothing. It's all on tape.",
+   "copy": "2c39c5fb68c2",
+   "seconds": 16.91,
+   "voice": [
+    0.05,
+    16.77
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fifth",
+     "five"
+    ]
+   ]
+  },
+  "2027-01-26": {
+   "as": "2007-01-26",
+   "file": "wx-tapers-2027-01-26-098e833c19.mp3",
+   "text": "Los Angeles, California. January twenty-sixth, two thousand seven. Sunny, with a high of sixty-nine. Clouds tonight, and fifty-five. Tomorrow, rain in the afternoon and evening, about a sixth of an inch, and sixty-two. The day after, clearing, and sixty-seven. Pack a bin liner. It's not for you. It's for the recorder.",
+   "copy": "10acf62e6162",
+   "seconds": 16.82,
+   "voice": [
+    0.05,
+    16.68
+   ],
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-01-27": {
+   "as": "2007-01-27",
+   "file": "wx-tapers-2027-01-27-9d354eed1c.mp3",
+   "text": "Los Angeles, California. January twenty-seventh, two thousand seven. Some sun, then rain this afternoon and evening, about a sixth of an inch, the first real rain this month, and a high of sixty-two. Tonight, fifty-three. Tomorrow, clouds, then sunshine, and sixty-seven. It's a long drum solo. Nobody ever leaves.",
+   "copy": "45f26930cf31",
+   "seconds": 17.25,
+   "voice": [
+    0.05,
+    17.1
+   ],
+   "raw_lufs": -24.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventh",
+     "seven"
+    ]
+   ]
+  },
+  "2027-01-28": {
+   "as": "2007-01-28",
+   "file": "wx-tapers-2027-01-28-95662c019a.mp3",
+   "text": "Los Angeles, California. January twenty-eighth, two thousand seven. Clouds this morning, sunshine this afternoon, and a high of sixty-seven. Tonight, clear, and fifty-one. Tomorrow, hazy, then sunny, and sixty-six. The day after, cloudy, with a few drops of rain, and sixty. So dry out your cables, and coil them properly this time.",
+   "copy": "5a739934528f",
+   "seconds": 18.18,
+   "voice": [
+    0.05,
+    18.03
+   ],
+   "raw_lufs": -24.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighth",
+     "eight"
+    ],
+    [
+     "sunshine",
+     "sunshing"
+    ]
+   ]
+  },
+  "2027-01-29": {
+   "as": "2007-01-29",
+   "file": "wx-tapers-2027-01-29-dba78759bc.mp3",
+   "text": "Los Angeles, California. January twenty-ninth, two thousand seven. Hazy this morning, then sunny, with a high of sixty-six. Clouds tonight, and fifty-four. Tomorrow, cloudy, with a few drops of rain, and sixty. The day after, sixty-four. A little haze over the top end, but the middle's clear as anything.",
+   "copy": "9c55583206f3",
+   "seconds": 16.55,
+   "voice": [
+    0.05,
+    16.41
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "ninth",
+     "nine"
+    ]
+   ]
+  },
+  "2027-01-30": {
+   "as": "2007-01-30",
+   "file": "wx-tapers-2027-01-30-8cd67ca007.mp3",
+   "text": "Los Angeles, California. January thirtieth, two thousand seven. Cloudy and hazy, with a few drops of rain, and a high of sixty. Tonight, fifty-one. Tomorrow, mostly cloudy, and sixty-four. The day after, sixty-two. Not much happening on stage. They're tuning. Keep the tape rolling, because you never know.",
+   "copy": "2f423d83e78e",
+   "seconds": 16.12,
+   "voice": [
+    0.05,
+    15.98
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "thirtieth",
+     "thirty"
+    ]
+   ]
+  },
+  "2027-01-31": {
+   "as": "2007-01-31",
+   "file": "wx-tapers-2027-01-31-b98029d9ff.mp3",
+   "text": "Los Angeles, California. January thirty-first, two thousand seven. Mostly cloudy, with a high of sixty-four. Tonight, fifty-three. Tomorrow, clouds and some sun, and sixty-two. The day after, sunny, and sixty-seven. And there goes January, with hardly a fifth of an inch of rain in all. A very dry recording.",
+   "copy": "20a8c8094936",
+   "seconds": 17.08,
+   "voice": [
+    0.05,
+    16.93
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-01": {
+   "as": "2007-02-01",
+   "file": "wx-tapers-2027-02-01-2c9f3b1ad8.mp3",
+   "text": "Los Angeles, California. February first, two thousand seven. Clouds, some sun, and a high of sixty-two. Tonight, clearing, and forty-eight. Tomorrow, sunny, and sixty-seven. The day after, seventy-four. New month, new tape. Write the date on the label before you forget. Future generations will be grateful, and so will you.",
+   "copy": "f0008a982936",
+   "seconds": 17.09,
+   "voice": [
+    0.05,
+    16.95
+   ],
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-02": {
+   "as": "2007-02-02",
+   "file": "wx-tapers-2027-02-02-9f3f9bf3c4.mp3",
+   "text": "Los Angeles, California. February second, two thousand seven. Sunny, with a high of sixty-seven. Tonight, clear, and forty-six. Tomorrow, sunny, and seventy-four. The day after, eighty-eight. That's the volume going up, quite quickly. Turn your input down a little now, and you won't have to do it in a panic.",
+   "copy": "0ac7eae3a9b3",
+   "seconds": 16.43,
+   "voice": [
+    0.05,
+    16.28
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "second",
+     "two"
+    ]
+   ]
+  },
+  "2027-02-03": {
+   "as": "2007-02-03",
+   "file": "wx-tapers-2027-02-03-748fb1ab9e.mp3",
+   "text": "Los Angeles, California. February third, two thousand seven. Sunny, with a high of seventy-four. Tonight, clear, and fifty-three. Tomorrow, sunny, and eighty-eight. The day after, eighty-nine. We're setting up outdoors, and we'd suggest a hat. You can't reach your sun cream once the music starts.",
+   "copy": "a9ad928dd8ad",
+   "seconds": 15.79,
+   "voice": [
+    0.05,
+    15.65
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "third",
+     "three"
+    ]
+   ]
+  },
+  "2027-02-04": {
+   "as": "2007-02-04",
+   "file": "wx-tapers-2027-02-04-c59ccf7d01.mp3",
+   "text": "Los Angeles, California. February fourth, two thousand seven. Sunny, and eighty-eight degrees. That's into the red. Tonight, clear, and fifty-seven. Tomorrow, sunny, and eighty-nine. The day after, hazy, and eighty. Keep your tapes out of the car. They don't mind the heat. They just come back sounding like someone else.",
+   "copy": "15faf051ff9f",
+   "seconds": 16.55,
+   "voice": [
+    0.05,
+    16.41
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fourth",
+     "four"
+    ]
+   ]
+  },
+  "2027-02-05": {
+   "as": "2007-02-05",
+   "file": "wx-tapers-2027-02-05-e6fda4e954.mp3",
+   "text": "Los Angeles, California. February fifth, two thousand seven. Sunny, and eighty-nine degrees, the warmest day since November. Tonight, clear, and fifty-three. Tomorrow, hazy sunshine, and eighty. The day after, fog, then haze, and seventy-four. That was the big finish. The rest of the week is a slow fade.",
+   "copy": "3328cf0d05b8",
+   "seconds": 16.92,
+   "voice": [
+    0.05,
+    16.77
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-06": {
+   "as": "2007-02-06",
+   "file": "wx-tapers-2027-02-06-4add3b8f95.mp3",
+   "text": "Los Angeles, California. February sixth, two thousand seven. Hazy sunshine, with a high of eighty. Thicker haze and some fog tonight, and fifty-two. Tomorrow, foggy early, then hazy, and seventy-four. The day after, seventy. It all sounds a bit distant today, as if it were taped from the back of the lawn.",
+   "copy": "e22c7334bd5a",
+   "seconds": 16.64,
+   "voice": [
+    0.05,
+    16.49
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-02-07": {
+   "as": "2007-02-07",
+   "file": "wx-tapers-2027-02-07-e1fdf24041.mp3",
+   "text": "Los Angeles, California. February seventh, two thousand seven. Fog early, then hazy sunshine, with a high of seventy-four. Hazy tonight, and fifty. Tomorrow, hazy sun, and seventy. The day after, seventy again. It's a fourth-generation copy of a sunny day. You can still tell what song it is.",
+   "copy": "964fabeb2885",
+   "seconds": 16.43,
+   "voice": [
+    0.05,
+    16.28
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventh",
+     "seven"
+    ]
+   ]
+  },
+  "2027-02-08": {
+   "as": "2007-02-08",
+   "file": "wx-tapers-2027-02-08-d82f5c4d84.mp3",
+   "text": "Los Angeles, California. February eighth, two thousand seven. Hazy sunshine, with a high of seventy. Tonight, hazy, and fifty-four. Tomorrow, more haze, and seventy. The day after, clearer, and seventy-one. We could take some of that out with a filter, but we'd rather leave it as we found it.",
+   "copy": "d5a9584c69b6",
+   "seconds": 15.74,
+   "voice": [
+    0.05,
+    15.6
+   ],
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighth",
+     "eight"
+    ]
+   ]
+  },
+  "2027-02-09": {
+   "as": "2007-02-09",
+   "file": "wx-tapers-2027-02-09-f7719ff7aa.mp3",
+   "text": "Los Angeles, California. February ninth, two thousand seven. Hazy sunshine, with a high of seventy. Tonight, fifty-three. Tomorrow, sun, then clouds late, and seventy-one. After midnight tomorrow, rain, nearly half an inch. That's one more dry evening for taping. If you're waiting for a sign, that's it.",
+   "copy": "890182116dae",
+   "seconds": 16.36,
+   "voice": [
+    0.05,
+    16.21
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "ninth",
+     "nine"
+    ]
+   ]
+  },
+  "2027-02-10": {
+   "as": "2007-02-10",
+   "file": "wx-tapers-2027-02-10-90648b87a4.mp3",
+   "text": "Los Angeles, California. February tenth, two thousand seven. Sunny, then clouds late in the day, with a high of seventy-one. Tonight, rain after midnight, and near sixty. Tomorrow, more rain in the morning, nearly half an inch in all, then some sun, and sixty-nine. Load out quickly tonight. Do the microphones first.",
+   "copy": "5943cfaad123",
+   "seconds": 17.05,
+   "voice": [
+    0.05,
+    16.9
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "tenth",
+     "ten"
+    ],
+    [
+     "then",
+     "than"
+    ]
+   ]
+  },
+  "2027-02-11": {
+   "as": "2007-02-11",
+   "file": "wx-tapers-2027-02-11-e62e0ac22b.mp3",
+   "text": "Los Angeles, California. February eleventh, two thousand seven. Rain, mostly before noon, nearly half an inch, then some sun, with a high of sixty-nine. Tonight, fifty-seven. Tomorrow, mostly cloudy, a drop or two, and sixty-six. It's the most rain in one day since we started this tape, and it's a very nice steady hiss.",
+   "copy": "ccd5bc17ee04",
+   "seconds": 17.65,
+   "voice": [
+    0.05,
+    17.5
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eleventh",
+     "eleven"
+    ],
+    [
+     "then",
+     "than"
+    ]
+   ]
+  },
+  "2027-02-12": {
+   "as": "2007-02-12",
+   "file": "wx-tapers-2027-02-12-b83045bf80.mp3",
+   "text": "Los Angeles, California. February twelfth, two thousand seven. Mostly cloudy, perhaps a drop of rain, and a high of sixty-six. Clearing tonight, and fifty. Tomorrow, sunny, a stray drop, and sixty-eight. The day after, seventy-four. It's an intermission. Stretch your legs, change your batteries, and save us a seat.",
+   "copy": "9cf9abee3193",
+   "seconds": 16.73,
+   "voice": [
+    0.05,
+    16.58
+   ],
+   "raw_lufs": -24.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "twelfth",
+     "twelve"
+    ]
+   ]
+  },
+  "2027-02-13": {
+   "as": "2007-02-13",
+   "file": "wx-tapers-2027-02-13-76c8b20fb7.mp3",
+   "text": "Los Angeles, California. February thirteenth, two thousand seven. Sunny, perhaps one stray drop this afternoon, with a high of sixty-eight. Tonight, clear, and forty-nine. Tomorrow, sunny, and seventy-four. The day after, seventy-four again. The rain's packed up its amplifiers and gone. It didn't even stay to sign anything.",
+   "copy": "43caee96dd4d",
+   "seconds": 17.63,
+   "voice": [
+    0.05,
+    17.48
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "thirteenth",
+     "thirteen"
+    ],
+    [
+     "drop",
+     "dropped"
+    ]
+   ]
+  },
+  "2027-02-14": {
+   "as": "2007-02-14",
+   "file": "wx-tapers-2027-02-14-8a4822a2d2.mp3",
+   "text": "Los Angeles, California. February fourteenth, two thousand seven. Sunny, with a high of seventy-four. Tonight, clear, and fifty. Tomorrow, sunny, and seventy-four. The day after, eighty-three. Happy Valentine's Day. If they've held a microphone stand for you through two whole sets, that's love. Marry them.",
+   "copy": "f282cd228f55",
+   "seconds": 16.06,
+   "voice": [
+    0.05,
+    15.91
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fourteenth",
+     "fourteen"
+    ]
+   ]
+  },
+  "2027-02-15": {
+   "as": "2007-02-15",
+   "file": "wx-tapers-2027-02-15-c10c9b25e1.mp3",
+   "text": "Los Angeles, California. February fifteenth, two thousand seven. Sunny, with a high of seventy-four. Tonight, a little haze, and fifty-two. Tomorrow, sunny, and eighty-three. The day after, eighty-nine. Watch your levels. It's the same song as yesterday, but somebody has just walked over to the big amplifier.",
+   "copy": "f2d8b4eb2812",
+   "seconds": 16.11,
+   "voice": [
+    0.05,
+    15.97
+   ],
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fifteenth",
+     "fifteen"
+    ]
+   ]
+  },
+  "2027-02-16": {
+   "as": "2007-02-16",
+   "file": "wx-tapers-2027-02-16-72c1199835.mp3",
+   "text": "Los Angeles, California. February sixteenth, two thousand seven. Sunny, with a high of eighty-three. Tonight, clear, and fifty-five. Tomorrow, sunny, some haze, and eighty-nine. The day after, seventy-six, with a sprinkle in the evening. Come early. Bring water. The support act is also the sun.",
+   "copy": "65ee57a889b7",
+   "seconds": 16.04,
+   "voice": [
+    0.05,
+    15.89
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixteenth",
+     "sixteen"
+    ]
+   ]
+  },
+  "2027-02-17": {
+   "as": "2007-02-17",
+   "file": "wx-tapers-2027-02-17-cbb64b5eaa.mp3",
+   "text": "Los Angeles, California. February seventeenth, two thousand seven. Sunny and hot, with a high of eighty-nine. Tonight, clear, and fifty-eight. Tomorrow, sun, then clouds, a sprinkle by evening, and seventy-six. The day after, sixty-seven. Today's eighty-nine is as loud as it gets this month. Mind your ears, and your nose.",
+   "copy": "825bec7e5d9b",
+   "seconds": 17.54,
+   "voice": [
+    0.05,
+    17.39
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventeenth",
+     "seventeen"
+    ],
+    [
+     "a sprinkle",
+     "are sprinkled"
+    ]
+   ]
+  },
+  "2027-02-18": {
+   "as": "2007-02-18",
+   "file": "wx-tapers-2027-02-18-3cbffd93ba.mp3",
+   "text": "Los Angeles, California. February eighteenth, two thousand seven. Sunny, then clouds, and a sprinkle this evening, with a high of seventy-six. A little more tonight, and fifty-six. Tomorrow, clouds, then sun, and sixty-seven. It went straight from sunshine into rain, with no break between. That's a proper segue.",
+   "copy": "475f1104525b",
+   "seconds": 16.99,
+   "voice": [
+    0.05,
+    16.84
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighteenth",
+     "eighteen"
+    ],
+    [
+     "sunshine",
+     "sunshin"
+    ]
+   ]
+  },
+  "2027-02-19": {
+   "as": "2007-02-19",
+   "file": "wx-tapers-2027-02-19-adaab21c1f.mp3",
+   "text": "Los Angeles, California. February nineteenth, two thousand seven. A sprinkle before dawn, then clouds, then sun, with a high of sixty-seven. Tonight, fifty-five. Tomorrow, clouds and some sun, and sixty-eight. The day after, seventy. Three songs in one morning. Do write them all down. The set list always gets lost.",
+   "copy": "9df562617dc6",
+   "seconds": 17.37,
+   "voice": [
+    0.05,
+    17.22
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "nineteenth",
+     "nineteen"
+    ]
+   ]
+  },
+  "2027-02-20": {
+   "as": "2007-02-20",
+   "file": "wx-tapers-2027-02-20-53a63f88dd.mp3",
+   "text": "Los Angeles, California. February twentieth, two thousand seven. Clouds this morning, some sun this afternoon, and a high of sixty-eight. Tonight, clear, and fifty-one. Tomorrow, hazy, then sunny, and seventy. The day after, rain, better than a third of an inch. Charge everything tomorrow night. Then check that it's charged.",
+   "copy": "2c326767cf6f",
+   "seconds": 17.3,
+   "voice": [
+    0.05,
+    17.15
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "twentieth",
+     "twenty"
+    ]
+   ]
+  },
+  "2027-02-21": {
+   "as": "2007-02-21",
+   "file": "wx-tapers-2027-02-21-20398eb018.mp3",
+   "text": "Los Angeles, California. February twenty-first, two thousand seven. Hazy this morning, sunny this afternoon, and a high of seventy. Clouds tonight, middle fifties. Tomorrow, rain, better than a third of an inch, mostly in the afternoon and evening, and sixty-four. The quiet bit's nearly over. Don't cough.",
+   "copy": "3c148f85d2f6",
+   "seconds": 16.64,
+   "voice": [
+    0.05,
+    16.49
+   ],
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-22": {
+   "as": "2007-02-22",
+   "file": "wx-tapers-2027-02-22-b63847863d.mp3",
+   "text": "Los Angeles, California. February twenty-second, two thousand seven. Rain, better than a third of an inch, mostly this afternoon and evening, with a high of sixty-four. Tonight, clearing, and forty-seven. Tomorrow, sunny and breezy, and sixty-two. If you're recording at home, open the window an inch. It's a good source.",
+   "copy": "9670b5de759e",
+   "seconds": 16.92,
+   "voice": [
+    0.05,
+    16.77
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "second",
+     "two"
+    ]
+   ]
+  },
+  "2027-02-23": {
+   "as": "2007-02-23",
+   "file": "wx-tapers-2027-02-23-440ba8d8ae.mp3",
+   "text": "Los Angeles, California. February twenty-third, two thousand seven. Sunny, with a northwest breeze and a high of sixty-two. Tonight, clear, and forty-five. Tomorrow, sunny, and sixty-eight. The day after, sun, then clouds, and sixty-four. Everything's sharp today, right to the back row. Somebody's cleaned the heads.",
+   "copy": "92e6bf593d8b",
+   "seconds": 16.77,
+   "voice": [
+    0.05,
+    16.62
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "third",
+     "three"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-24": {
+   "as": "2007-02-24",
+   "file": "wx-tapers-2027-02-24-204604ca88.mp3",
+   "text": "Los Angeles, California. February twenty-fourth, two thousand seven. Sunny, with a high of sixty-eight. Tonight, clear, and forty-six. Tomorrow, sun, then clouds, and sixty-four. The day after, clouds, then sun, and sixty-six. So the next two days are the same tune, played forwards, and then backwards.",
+   "copy": "7171753bc624",
+   "seconds": 16.58,
+   "voice": [
+    0.05,
+    16.43
+   ],
+   "raw_lufs": -24.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fourth",
+     "four"
+    ]
+   ]
+  },
+  "2027-02-25": {
+   "as": "2007-02-25",
+   "file": "wx-tapers-2027-02-25-5d012aa30e.mp3",
+   "text": "Los Angeles, California. February twenty-fifth, two thousand seven. Sunny this morning, cloudy this afternoon, and a high of sixty-four. Tonight, fifty-one. Tomorrow, clouds, then sun, and sixty-six. The day after, a sprinkle early, then sunny and breezy, and sixty-three. We'll be here for all of it. We generally are.",
+   "copy": "2e96dd183929",
+   "seconds": 16.89,
+   "voice": [
+    0.05,
+    16.74
+   ],
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fifth",
+     "five"
+    ]
+   ]
+  },
+  "2027-02-26": {
+   "as": "2007-02-26",
+   "file": "wx-tapers-2027-02-26-6ed020cb6b.mp3",
+   "text": "Los Angeles, California. February twenty-sixth, two thousand seven. Cloudy and hazy this morning, sunny this afternoon, and a high of sixty-six. Tonight, a sprinkle before dawn, and middle fifties. Tomorrow, clearing, with a west breeze, and sixty-three. If you're splicing this day together, make your cut around noon.",
+   "copy": "865d2143b017",
+   "seconds": 17.29,
+   "voice": [
+    0.05,
+    17.14
+   ],
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-02-27": {
+   "as": "2007-02-27",
+   "file": "wx-tapers-2027-02-27-839b13342b.mp3",
+   "text": "Los Angeles, California. February twenty-seventh, two thousand seven. A sprinkle before dawn, then sunny, with a brisk west breeze and a high of sixty-three. Tonight, forty-six. Tomorrow, mostly sunny, and sixty-three. The day after, sunny, and sixty-six. That thumping in the background is only the wind. We've got it in stereo.",
+   "copy": "960c409f0ae3",
+   "seconds": 17.5,
+   "voice": [
+    0.05,
+    17.35
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventh",
+     "seven"
+    ]
+   ]
+  },
+  "2027-02-28": {
+   "as": "2007-02-28",
+   "file": "wx-tapers-2027-02-28-c5a80ec816.mp3",
+   "text": "Los Angeles, California. February twenty-eighth, two thousand seven. Mostly sunny, with a high of sixty-three. Tonight, clear and breezy, and forty-seven. Tomorrow, the first of March, sunny, and sixty-six. That's the end of the reel. As ever, you may trade this forecast freely, but please, never sell it.",
+   "copy": "c33dff5ebae8",
+   "seconds": 16.33,
+   "voice": [
+    0.05,
+    16.18
+   ],
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighth",
+     "eight"
+    ]
+   ]
+  }
+ }
+}

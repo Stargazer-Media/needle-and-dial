@@ -1,0 +1,1152 @@
+{
+ "note": "A station's weather as recorded by tools/weather/record.py, by the day it airs, for tools/weather/approve.py to put on the air.",
+ "voice": "am_michael",
+ "days": {
+  "2027-01-11": {
+   "as": "1954-01-11",
+   "file": "wx-saddle-2027-01-11-cf8e1fd062.mp3",
+   "text": "Out in Los Angeles, it's Monday, January eleventh, nineteen fifty-four. Clouding up, with a little rain this afternoon, the first in better than five weeks, and a high of fifty-eight. A few showers tonight, upper forties. Tomorrow, thunder, hail, and half an inch of rain. Fifty-one. Might be a day to mend harness.",
+   "copy": "df9054415684",
+   "seconds": 20.11,
+   "voice": [
+    0.05,
+    19.97
+   ],
+   "raw_lufs": -27.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-12": {
+   "as": "1954-01-12",
+   "file": "wx-saddle-2027-01-12-6091a09957.mp3",
+   "text": "Out in Los Angeles, it's Tuesday, January twelfth, nineteen fifty-four. Thunder and hail this morning, and half an inch of rain, with a high of fifty-one. The horses didn't care for it, and neither did we. Clearing off tonight, down to forty-two. Tomorrow, blue sky, and sixty-three.",
+   "copy": "d1191bb91b46",
+   "seconds": 18.13,
+   "voice": [
+    0.05,
+    17.98
+   ],
+   "raw_lufs": -27.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "twelfth",
+     "twelve"
+    ]
+   ]
+  },
+  "2027-01-13": {
+   "as": "1954-01-13",
+   "file": "wx-saddle-2027-01-13-88c1193752.mp3",
+   "text": "Out in Los Angeles, it's Wednesday, January thirteenth, nineteen fifty-four. Clear, with a breeze off the ocean, and a high of sixty-three. Tonight, clear, and forty-four. Tomorrow, sunny, and sixty-four. The trail's had a day to dry out, and there's not one thing between you and the horizon.",
+   "copy": "e04497ac0ddf",
+   "seconds": 19.0,
+   "voice": [
+    0.05,
+    18.85
+   ],
+   "raw_lufs": -27.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-14": {
+   "as": "1954-01-14",
+   "file": "wx-saddle-2027-01-14-bcef0ed9c8.mp3",
+   "text": "Out in Los Angeles, it's Thursday, January fourteenth, nineteen fifty-four. Sunny, with a high of sixty-four. Tonight, forty-five. Tomorrow, clouds and haze, and sixty. Saturday, sun in the morning, clouds in the afternoon, and sixty-four. Fine weather for riding fence. It's always fine weather for somebody else to ride fence.",
+   "copy": "b954cdceef71",
+   "seconds": 21.8,
+   "voice": [
+    0.05,
+    21.65
+   ],
+   "raw_lufs": -27.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-15": {
+   "as": "1954-01-15",
+   "file": "wx-saddle-2027-01-15-e89feda826.mp3",
+   "text": "Out in Los Angeles, it's Friday, January fifteenth, nineteen fifty-four. Cloudy and hazy, with a high of sixty. If that's a dust cloud on the horizon, you'd have a hard time telling. Tonight, forty-three. Tomorrow, some sun early, then clouds, and sixty-four. Sunday, fog in the morning, and rain by evening.",
+   "copy": "6b9ba1c61e71",
+   "seconds": 20.2,
+   "voice": [
+    0.05,
+    20.05
+   ],
+   "raw_lufs": -27.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-16": {
+   "as": "1954-01-16",
+   "file": "wx-saddle-2027-01-16-91000942a2.mp3",
+   "text": "Out in Los Angeles, it's Saturday, January sixteenth, nineteen fifty-four. Hazy sun this morning, clouds this afternoon, and a high of sixty-four. Cloudy tonight, and forty-five. Tomorrow, fog early, rain by evening, and fifty-nine. There's a wet week coming, folks. If your roof leaks, today's the day you know about it.",
+   "copy": "53da646119c9",
+   "seconds": 21.34,
+   "voice": [
+    0.05,
+    21.2
+   ],
+   "raw_lufs": -27.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-17": {
+   "as": "1954-01-17",
+   "file": "wx-saddle-2027-01-17-52470942fe.mp3",
+   "text": "Out in Los Angeles, it's Sunday, January seventeenth, nineteen fifty-four. Fog this morning, clouds this afternoon, and rain by evening, with a high of fifty-nine. More rain tonight, and fifty-one. Tomorrow, rain and fog the whole day through, near half an inch, and fifty-eight. Bring in the bedrolls.",
+   "copy": "cfc93f434a61",
+   "seconds": 19.79,
+   "voice": [
+    0.05,
+    19.64
+   ],
+   "raw_lufs": -27.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-18": {
+   "as": "1954-01-18",
+   "file": "wx-saddle-2027-01-18-52c42a1ee3.mp3",
+   "text": "Out in Los Angeles, it's Monday, January eighteenth, nineteen fifty-four. Rain and fog, near half an inch, and a high of fifty-eight. More rain tonight, around fifty. Tomorrow, an inch and a quarter, with a wind out of the southeast, and fifty-seven. A slicker won't keep you dry in that. It'll just keep you wet slower.",
+   "copy": "36f934e73cea",
+   "seconds": 20.18,
+   "voice": [
+    0.05,
+    20.03
+   ],
+   "raw_lufs": -27.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-19": {
+   "as": "1954-01-19",
+   "file": "wx-saddle-2027-01-19-f2affc9091.mp3",
+   "text": "Out in Los Angeles, it's Tuesday, January nineteenth, nineteen fifty-four. An inch and a quarter of rain, a hard southeast wind this afternoon, and a high of fifty-seven. Rain again before morning, and forty-five. Tomorrow, it clears, and fifty-nine. Stay off the low crossings, and don't argue with a creek.",
+   "copy": "ed5daa9548c6",
+   "seconds": 21.11,
+   "voice": [
+    0.05,
+    20.96
+   ],
+   "raw_lufs": -27.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "nineteenth",
+     "nineteen"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-20": {
+   "as": "1954-01-20",
+   "file": "wx-saddle-2027-01-20-633207361e.mp3",
+   "text": "Out in Los Angeles, it's Wednesday, January twentieth, nineteen fifty-four. The last of the rain fell before sunup, and it's clearing, with a high of fifty-nine. Tonight, clear, and forty-eight. Tomorrow, more clouds than sun, and sixty-two. Shake out your hat. If there's a fish in it, he's yours.",
+   "copy": "85fc03325896",
+   "seconds": 19.06,
+   "voice": [
+    0.05,
+    18.91
+   ],
+   "raw_lufs": -27.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-21": {
+   "as": "1954-01-21",
+   "file": "wx-saddle-2027-01-21-b2159cb6d3.mp3",
+   "text": "Out in Los Angeles, it's Thursday, January twenty-first, nineteen fifty-four. Hazy early, then more clouds than sun, with a high of sixty-two. Tonight, clear, and forty-six. Tomorrow, clouds, then sunshine, and sixty-five. That's about as much weather as a sensible man needs. We've got more coming anyhow.",
+   "copy": "9c6577a2a47d",
+   "seconds": 20.8,
+   "voice": [
+    0.05,
+    20.65
+   ],
+   "raw_lufs": -27.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-22": {
+   "as": "1954-01-22",
+   "file": "wx-saddle-2027-01-22-768ff53fe0.mp3",
+   "text": "Out in Los Angeles, it's Friday, January twenty-second, nineteen fifty-four. A few clouds, then sunny, with a high of sixty-five. Tonight, forty-five. Tomorrow, smoke, fog and drizzle, fifty-nine, and rain after dark. Sunday, better than an inch of it. Whatever you've been putting off, put off no longer.",
+   "copy": "a5733b3016ab",
+   "seconds": 20.38,
+   "voice": [
+    0.05,
+    20.23
+   ],
+   "raw_lufs": -27.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-23": {
+   "as": "1954-01-23",
+   "file": "wx-saddle-2027-01-23-3ac2989b22.mp3",
+   "text": "Out in Los Angeles, it's Saturday, January twenty-third, nineteen fifty-four. Smoke, fog and drizzle, with a high of fifty-nine. You could lose a herd in it. You could lose a horse you were sitting on. Steady rain tonight, and fifty-four. Tomorrow, an inch and a quarter more, a southwest wind, and fifty-seven.",
+   "copy": "4187cbd0ec53",
+   "seconds": 20.16,
+   "voice": [
+    0.05,
+    20.02
+   ],
+   "raw_lufs": -27.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-24": {
+   "as": "1954-01-24",
+   "file": "wx-saddle-2027-01-24-c876e19d4c.mp3",
+   "text": "Out in Los Angeles, it's Sunday, January twenty-fourth, nineteen fifty-four. Rain and fog, an inch and a quarter in all, with a stiff southwest wind and a high of fifty-seven. More rain tonight, around fifty. Tomorrow, wet in the morning, some sun by afternoon, and fifty-seven. Put on another pot of coffee. You're not going anyplace.",
+   "copy": "5efb4b2579eb",
+   "seconds": 22.03,
+   "voice": [
+    0.05,
+    21.88
+   ],
+   "raw_lufs": -27.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-25": {
+   "as": "1954-01-25",
+   "file": "wx-saddle-2027-01-25-4ead9f72e2.mp3",
+   "text": "Out in Los Angeles, it's Monday, January twenty-fifth, nineteen fifty-four. Rain early, and a west wind, then some sun this afternoon, and a high of fifty-seven. Clearing tonight, and forty-five. Tomorrow, cloudy, and fifty-nine. Wednesday, seventy-one. You'll be complaining of the heat by supper Thursday.",
+   "copy": "1e8fe6dffdf9",
+   "seconds": 20.27,
+   "voice": [
+    0.05,
+    20.13
+   ],
+   "raw_lufs": -27.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fifth",
+     "five"
+    ],
+    [
+     "then",
+     "than"
+    ]
+   ]
+  },
+  "2027-01-26": {
+   "as": "1954-01-26",
+   "file": "wx-saddle-2027-01-26-bc3e33f764.mp3",
+   "text": "Out in Los Angeles, it's Tuesday, January twenty-sixth, nineteen fifty-four. Cloudy, with a high of fifty-nine. Tonight, forty-five. Tomorrow, mostly sunny, and a good bit warmer, seventy-one. Thursday, hazy, and seventy-four. We've had our rain, and there's no more in sight. Turn the horses out, and let them roll.",
+   "copy": "15f985c92346",
+   "seconds": 20.7,
+   "voice": [
+    0.05,
+    20.55
+   ],
+   "raw_lufs": -27.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-01-27": {
+   "as": "1954-01-27",
+   "file": "wx-saddle-2027-01-27-63cb14424c.mp3",
+   "text": "Out in Los Angeles, it's Wednesday, January twenty-seventh, nineteen fifty-four. Mostly sunny, with a high of seventy-one. Clouds tonight, and fifty-four. Tomorrow, warm and hazy, and seventy-four. Friday, smoke and fog, and sixty-seven. A day like this one, a fella could forgive just about anybody.",
+   "copy": "4f483dfe087c",
+   "seconds": 20.43,
+   "voice": [
+    0.05,
+    20.28
+   ],
+   "raw_lufs": -27.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventh",
+     "seven"
+    ],
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-28": {
+   "as": "1954-01-28",
+   "file": "wx-saddle-2027-01-28-39ca0ec49a.mp3",
+   "text": "Out in Los Angeles, it's Thursday, January twenty-eighth, nineteen fifty-four. Warm and hazy, with a high of seventy-four. Tonight, fog, and fifty-two. Tomorrow, smoke, fog and clouds, and sixty-seven. Saturday, fog, then some sun, and seventy. If you can't see the trail, give the horse his head. He knows where the oats are.",
+   "copy": "2351272da2cb",
+   "seconds": 21.67,
+   "voice": [
+    0.05,
+    21.52
+   ],
+   "raw_lufs": -27.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighth",
+     "eight"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-29": {
+   "as": "1954-01-29",
+   "file": "wx-saddle-2027-01-29-4db8fb32ed.mp3",
+   "text": "Out in Los Angeles, it's Friday, January twenty-ninth, nineteen fifty-four. Smoke, fog and clouds, with a high of sixty-seven. Thick fog tonight, and fifty-one. Tomorrow, foggy till the sun gets to work on it, and seventy. Sunday, eighty-six. No, ma'am, we don't drink on duty. Eighty-six.",
+   "copy": "cd66445810d8",
+   "seconds": 19.69,
+   "voice": [
+    0.05,
+    19.54
+   ],
+   "raw_lufs": -27.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "ninth",
+     "nine"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-30": {
+   "as": "1954-01-30",
+   "file": "wx-saddle-2027-01-30-c1dcd92e04.mp3",
+   "text": "Out in Los Angeles, it's Saturday, January thirtieth, nineteen fifty-four. Fog this morning, hazy sun this afternoon, and a high of seventy. Fog again tonight, and fifty-one. Tomorrow, sunshine, and it jumps to eighty-six. Monday, the same. Fill your canteen, and pack your good hat, the one with the wide brim.",
+   "copy": "395603a7676d",
+   "seconds": 20.45,
+   "voice": [
+    0.05,
+    20.3
+   ],
+   "raw_lufs": -27.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-31": {
+   "as": "1954-01-31",
+   "file": "wx-saddle-2027-01-31-c5458b8ce3.mp3",
+   "text": "Out in Los Angeles, it's Sunday, January thirty-first, nineteen fifty-four. A little early fog, then sunshine, and eighty-six degrees, the warmest day of the year so far. Tonight, clear, and fifty-six. Tomorrow, sunny, and eighty-six again. Find some shade, and see that the stock gets there first.",
+   "copy": "8c42b785c21b",
+   "seconds": 19.97,
+   "voice": [
+    0.05,
+    19.82
+   ],
+   "raw_lufs": -27.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-01": {
+   "as": "1954-02-01",
+   "file": "wx-saddle-2027-02-01-db31d31d0d.mp3",
+   "text": "Out in Los Angeles, it's Monday, February first, nineteen fifty-four. Sunny, with a high of eighty-six. Tonight, clear, and fifty-four. Tomorrow, sunny, and eighty-six. Wednesday, sunny, and eighty-six. We'd make it more exciting if we could, but a cowboy learns to leave good weather be.",
+   "copy": "687ff9f9e20a",
+   "seconds": 18.93,
+   "voice": [
+    0.05,
+    18.78
+   ],
+   "raw_lufs": -27.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-02": {
+   "as": "1954-02-02",
+   "file": "wx-saddle-2027-02-02-61227f4a99.mp3",
+   "text": "Out in Los Angeles, it's Tuesday, February second, nineteen fifty-four. Groundhog Day, sunny, with a high of eighty-six. We went to ask him about it. He was asleep in the shade. Tonight, clear, and fifty-nine. Tomorrow, sunny, and eighty-six. Thursday, eighty-four. That's what passes for a cold snap.",
+   "copy": "2ad499705a5b",
+   "seconds": 20.05,
+   "voice": [
+    0.05,
+    19.9
+   ],
+   "raw_lufs": -27.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-03": {
+   "as": "1954-02-03",
+   "file": "wx-saddle-2027-02-03-b817c6d321.mp3",
+   "text": "Out in Los Angeles, it's Wednesday, February third, nineteen fifty-four. Clear as a bell, and eighty-six, four days running now. Tonight, clear, and fifty-seven. Tomorrow, sunny, some smoke in the air, and eighty-four. The dust is coming back up on the road. Ride out in front, if they'll let you.",
+   "copy": "c28193a9df52",
+   "seconds": 19.12,
+   "voice": [
+    0.05,
+    18.98
+   ],
+   "raw_lufs": -27.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-04": {
+   "as": "1954-02-04",
+   "file": "wx-saddle-2027-02-04-ae903deac9.mp3",
+   "text": "Out in Los Angeles, it's Thursday, February fourth, nineteen fifty-four. Sunny, a little smoky this afternoon, with a high of eighty-four. Tonight, fifty-four. Tomorrow, hazy sunshine, and eighty-four. Ten days now without a drop of rain, and nothing on the horizon but more horizon.",
+   "copy": "d7c20406387a",
+   "seconds": 19.16,
+   "voice": [
+    0.05,
+    19.02
+   ],
+   "raw_lufs": -27.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-05": {
+   "as": "1954-02-05",
+   "file": "wx-saddle-2027-02-05-7a82376453.mp3",
+   "text": "Out in Los Angeles, it's Friday, February fifth, nineteen fifty-four. Hazy sunshine, with a high of eighty-four. Tonight, fifty-six. Tomorrow, sunny, and eighty-two. Sunday, eighty-eight. It's payday, it's Friday, and the weather's beautiful. If there's going to be trouble in town, that's how it starts.",
+   "copy": "45424c3ef55b",
+   "seconds": 19.59,
+   "voice": [
+    0.05,
+    19.45
+   ],
+   "raw_lufs": -27.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-06": {
+   "as": "1954-02-06",
+   "file": "wx-saddle-2027-02-06-666a9e24f0.mp3",
+   "text": "Out in Los Angeles, it's Saturday, February sixth, nineteen fifty-four. Hazy sunshine, with a high of eighty-two, and some fog along the coast tonight. Fifty-four in town. Tomorrow, clear and hot, and eighty-eight. A night to sleep out, with your saddle for a pillow. It's not comfortable. It just sounds good in the songs.",
+   "copy": "b14f6e76dd19",
+   "seconds": 20.54,
+   "voice": [
+    0.05,
+    20.39
+   ],
+   "raw_lufs": -27.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-07": {
+   "as": "1954-02-07",
+   "file": "wx-saddle-2027-02-07-0f41819701.mp3",
+   "text": "Out in Los Angeles, it's Sunday, February seventh, nineteen fifty-four. Clear and hot, with a high of eighty-eight, the warmest since November. Tonight, clear, and fifty-five. Tomorrow, sunny, and eighty-five. Tuesday, a breeze off the water, and seventy. Go easy on the horses today. They're wearing fur.",
+   "copy": "b2409cb10400",
+   "seconds": 19.88,
+   "voice": [
+    0.05,
+    19.73
+   ],
+   "raw_lufs": -27.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventh",
+     "seven"
+    ],
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-08": {
+   "as": "1954-02-08",
+   "file": "wx-saddle-2027-02-08-6c262d5d49.mp3",
+   "text": "Out in Los Angeles, it's Monday, February eighth, nineteen fifty-four. Sunny, with a high of eighty-five. Tonight, fifty-four. Tomorrow, mostly sunny, with a south wind and a high of seventy. Wednesday, sixty-six. The heat's packing up its bedroll, and moving on without paying its bill.",
+   "copy": "0600dedb0c86",
+   "seconds": 19.23,
+   "voice": [
+    0.05,
+    19.08
+   ],
+   "raw_lufs": -27.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-09": {
+   "as": "1954-02-09",
+   "file": "wx-saddle-2027-02-09-e461c825b6.mp3",
+   "text": "Out in Los Angeles, it's Tuesday, February ninth, nineteen fifty-four. Mostly sunny, with a breeze off the ocean and a high of seventy. Clouds tonight, middle fifties. Tomorrow, cloudy early, clear by afternoon, and sixty-six. That's good working weather, and we're sorry to be the ones to tell you.",
+   "copy": "85d6d9960fb0",
+   "seconds": 19.48,
+   "voice": [
+    0.05,
+    19.33
+   ],
+   "raw_lufs": -27.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "ninth",
+     "nine"
+    ]
+   ]
+  },
+  "2027-02-10": {
+   "as": "1954-02-10",
+   "file": "wx-saddle-2027-02-10-84a5022f10.mp3",
+   "text": "Out in Los Angeles, it's Wednesday, February tenth, nineteen fifty-four. Cloudy this morning, clear this afternoon, with a high of sixty-six. Tonight, clear, and forty-eight. Tomorrow, hazy sunshine, and sixty-eight. A cool, clear night, and all the stars a fella could ask for. Bring your own harmonica.",
+   "copy": "6cddf6c32704",
+   "seconds": 19.68,
+   "voice": [
+    0.05,
+    19.53
+   ],
+   "raw_lufs": -27.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-11": {
+   "as": "1954-02-11",
+   "file": "wx-saddle-2027-02-11-c989c9d54e.mp3",
+   "text": "Out in Los Angeles, it's Thursday, February eleventh, nineteen fifty-four. Hazy sunshine, with a high of sixty-eight. Clouds and some fog tonight, and forty-eight. Tomorrow, cloudy, and sixty-one. Now, Saturday, it's going to rain, near three inches of it. We'd move the herd to high ground. We wouldn't wait on Saturday to do it.",
+   "copy": "db815897a618",
+   "seconds": 20.99,
+   "voice": [
+    0.05,
+    20.84
+   ],
+   "raw_lufs": -27.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-12": {
+   "as": "1954-02-12",
+   "file": "wx-saddle-2027-02-12-49f1a00788.mp3",
+   "text": "Out in Los Angeles, it's Friday, February twelfth, nineteen fifty-four. Cloudy and smoky, with a high of sixty-one. Tonight, a southeast wind, rain toward morning, and fifty-one. Tomorrow, near three inches of rain, a high wind, and fifty-seven. It's quiet out there. Folks always say it's too quiet. Well, it is.",
+   "copy": "5efd8938ac62",
+   "seconds": 21.39,
+   "voice": [
+    0.05,
+    21.25
+   ],
+   "raw_lufs": -27.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "twelfth",
+     "twelve"
+    ],
+    [
+     "rain",
+     "rained"
+    ],
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-13": {
+   "as": "1954-02-13",
+   "file": "wx-saddle-2027-02-13-e4236127e4.mp3",
+   "text": "Out in Los Angeles, it's Saturday, February thirteenth, nineteen fifty-four. Heavy rain and fog, near three inches of it, with a wind close to thirty miles an hour, and a high of fifty-seven. It breaks up tonight. Tomorrow, showers, maybe some hail, then clearing, and sixty. Nobody's going anywhere. Deal the cards.",
+   "copy": "124f7844b159",
+   "seconds": 20.59,
+   "voice": [
+    0.05,
+    20.44
+   ],
+   "raw_lufs": -27.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "thirteenth",
+     "thirteen"
+    ]
+   ]
+  },
+  "2027-02-14": {
+   "as": "1954-02-14",
+   "file": "wx-saddle-2027-02-14-6195d6bd4f.mp3",
+   "text": "Out in Los Angeles, it's Sunday, February fourteenth, nineteen fifty-four. Showers this morning, with a little hail, then clearing, with a hard west wind and a high of sixty. Tonight, clear, and forty-four. Tomorrow, sun, then clouds, and sixty-one. It's Valentine's Day. Hold on to your hat, and hold on to her, too.",
+   "copy": "045cc3acf788",
+   "seconds": 20.38,
+   "voice": [
+    0.05,
+    20.23
+   ],
+   "raw_lufs": -27.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-15": {
+   "as": "1954-02-15",
+   "file": "wx-saddle-2027-02-15-748b80c10b.mp3",
+   "text": "Out in Los Angeles, it's Monday, February fifteenth, nineteen fifty-four. Sun this morning, clouds this afternoon, and a high of sixty-one. Tonight, forty-seven. Tomorrow, sunny and breezy, and sixty-five. Wednesday, clouds, with a little drizzle, and sixty-four. The creek's still up. The mule's still mad about it.",
+   "copy": "5bb8c8757dbb",
+   "seconds": 20.8,
+   "voice": [
+    0.05,
+    20.65
+   ],
+   "raw_lufs": -27.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-16": {
+   "as": "1954-02-16",
+   "file": "wx-saddle-2027-02-16-95999cf13e.mp3",
+   "text": "Out in Los Angeles, it's Tuesday, February sixteenth, nineteen fifty-four. Sunny, with a good west wind, and a high of sixty-five. Tonight, forty-nine. Tomorrow, cloudy and hazy, with some drizzle in the afternoon, and sixty-four. Thursday, a big wind out of the north. If you've got tumbleweeds, count 'em now.",
+   "copy": "08d1f6561cdf",
+   "seconds": 20.75,
+   "voice": [
+    0.05,
+    20.6
+   ],
+   "raw_lufs": -27.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixteenth",
+     "sixteen"
+    ],
+    [
+     "and",
+     "in"
+    ],
+    [
+     "em",
+     "them"
+    ]
+   ]
+  },
+  "2027-02-17": {
+   "as": "1954-02-17",
+   "file": "wx-saddle-2027-02-17-54ecfb9a97.mp3",
+   "text": "Out in Los Angeles, it's Wednesday, February seventeenth, nineteen fifty-four. Clouds and haze, some drizzle this afternoon, and a high of sixty-four. Clearing tonight, and fifty. Tomorrow, sun, then clouds, sixty-four, and a north wind at twenty miles an hour or better. Close the gate behind you. We won't ask twice.",
+   "copy": "486070c04bd3",
+   "seconds": 20.96,
+   "voice": [
+    0.05,
+    20.82
+   ],
+   "raw_lufs": -27.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventeenth",
+     "seventeen"
+    ],
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-18": {
+   "as": "1954-02-18",
+   "file": "wx-saddle-2027-02-18-24402a2abc.mp3",
+   "text": "Out in Los Angeles, it's Thursday, February eighteenth, nineteen fifty-four. A north wind, better than twenty miles an hour, with sun, then clouds, and a high of sixty-four. Tonight, clear, and forty-six. Tomorrow, sunny, and seventy-two. Saturday, seventy-nine. That hat went by here about an hour ago. It was making good time.",
+   "copy": "4d0c2095b46e",
+   "seconds": 21.43,
+   "voice": [
+    0.05,
+    21.28
+   ],
+   "raw_lufs": -28.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-19": {
+   "as": "1954-02-19",
+   "file": "wx-saddle-2027-02-19-6cec317de2.mp3",
+   "text": "Out in Los Angeles, it's Friday, February nineteenth, nineteen fifty-four. Clear, with a high of seventy-two. Tonight, clear, and fifty. Tomorrow, sunny, and seventy-nine. Sunday, eighty-three. The wind's laid down, the sky's wide open, and there's not a reason in the world to stay indoors. Except us, of course.",
+   "copy": "ca84043a26e6",
+   "seconds": 20.59,
+   "voice": [
+    0.05,
+    20.45
+   ],
+   "raw_lufs": -27.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "skys",
+     "skies"
+    ]
+   ]
+  },
+  "2027-02-20": {
+   "as": "1954-02-20",
+   "file": "wx-saddle-2027-02-20-7194e4e3c1.mp3",
+   "text": "Out in Los Angeles, it's Saturday, February twentieth, nineteen fifty-four. Sunny, with a high of seventy-nine. Tonight, clear, and fifty-five. Tomorrow, some high clouds, and eighty-three. Monday, eighty-six. It's a good night for a dance, if you've got a clean shirt. If you haven't, stand over by the horses.",
+   "copy": "e0dc36b0a2f1",
+   "seconds": 19.75,
+   "voice": [
+    0.05,
+    19.6
+   ],
+   "raw_lufs": -27.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-21": {
+   "as": "1954-02-21",
+   "file": "wx-saddle-2027-02-21-7e15338912.mp3",
+   "text": "Out in Los Angeles, it's Sunday, February twenty-first, nineteen fifty-four. Sun and some clouds, with a high of eighty-three. Tonight, clear, and fifty-five. Tomorrow, sunny, and eighty-six. Tuesday, ninety. It's getting so the lizards are looking for a place to sit down.",
+   "copy": "3424f0f7a823",
+   "seconds": 18.08,
+   "voice": [
+    0.05,
+    17.93
+   ],
+   "raw_lufs": -27.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-22": {
+   "as": "1954-02-22",
+   "file": "wx-saddle-2027-02-22-b32ada71d2.mp3",
+   "text": "Out in Los Angeles, it's Monday, February twenty-second, nineteen fifty-four. Washington's Birthday, sunny, with a high of eighty-six. Tonight, clear, and fifty-five. Tomorrow, ninety, and not a cloud. Wednesday, eighty-nine. The General was a fine horseman. He'd have had the sense to go early, and be home by noon.",
+   "copy": "74dae3d6232c",
+   "seconds": 20.82,
+   "voice": [
+    0.05,
+    20.67
+   ],
+   "raw_lufs": -27.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-23": {
+   "as": "1954-02-23",
+   "file": "wx-saddle-2027-02-23-45b944226d.mp3",
+   "text": "Out in Los Angeles, it's Tuesday, February twenty-third, nineteen fifty-four. A high of ninety degrees, and not a cloud in the sky, the hottest it's been since early October. Tonight, sixty-one. Tomorrow, sunny, and eighty-nine. Thursday, eighty-seven. Water the horses. Then water yourself. Then go sit down.",
+   "copy": "cb760a9b6cd1",
+   "seconds": 21.21,
+   "voice": [
+    0.05,
+    21.06
+   ],
+   "raw_lufs": -27.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "third",
+     "three"
+    ]
+   ]
+  },
+  "2027-02-24": {
+   "as": "1954-02-24",
+   "file": "wx-saddle-2027-02-24-03225504f4.mp3",
+   "text": "Out in Los Angeles, it's Wednesday, February twenty-fourth, nineteen fifty-four. Sunny and hot, with a high of eighty-nine. Tonight, clear, and fifty-three. Tomorrow, sunny, and eighty-seven. Friday, clouds, and sixty-three. So there's an end to it, off yonder, and you can just about make it out from here.",
+   "copy": "efba1d37e7ac",
+   "seconds": 19.5,
+   "voice": [
+    0.05,
+    19.36
+   ],
+   "raw_lufs": -27.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-25": {
+   "as": "1954-02-25",
+   "file": "wx-saddle-2027-02-25-04df096a8a.mp3",
+   "text": "Out in Los Angeles, it's Thursday, February twenty-fifth, nineteen fifty-four. Sunny, with a high of eighty-seven. Tonight, fog coming in off the ocean, and fifty-two. Tomorrow, cloudy and hazy, and just sixty-three. You'll want your coat, and you won't remember where you left it. It's on the fence post.",
+   "copy": "521e521ae7ec",
+   "seconds": 18.8,
+   "voice": [
+    0.05,
+    18.66
+   ],
+   "raw_lufs": -27.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-26": {
+   "as": "1954-02-26",
+   "file": "wx-saddle-2027-02-26-4302cf9f5b.mp3",
+   "text": "Out in Los Angeles, it's Friday, February twenty-sixth, nineteen fifty-four. Clouds and haze, with a high of sixty-three, after eighty-seven yesterday. The horses look about as surprised as we are. Cloudy tonight, and fifty-five. Tomorrow, clouds, then sunshine, and seventy-two. Sunday, seventy-eight.",
+   "copy": "9e5d13e594c6",
+   "seconds": 20.32,
+   "voice": [
+    0.05,
+    20.18
+   ],
+   "raw_lufs": -27.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-27": {
+   "as": "1954-02-27",
+   "file": "wx-saddle-2027-02-27-6516728a4d.mp3",
+   "text": "Out in Los Angeles, it's Saturday, February twenty-seventh, nineteen fifty-four. Clouds early, then sunshine, with a high of seventy-two. Tonight, fifty-one. Tomorrow, hazy, some sun, some clouds, and seventy-eight. Monday, cloudy, and sixty-eight. Saddle up slow. It's Saturday, and nobody's chasing anybody till dark.",
+   "copy": "702fb8c27ff2",
+   "seconds": 21.36,
+   "voice": [
+    0.05,
+    21.21
+   ],
+   "raw_lufs": -27.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventh",
+     "seven"
+    ]
+   ]
+  },
+  "2027-02-28": {
+   "as": "1954-02-28",
+   "file": "wx-saddle-2027-02-28-93a6af5e8f.mp3",
+   "text": "Out in Los Angeles, it's Sunday, February twenty-eighth, nineteen fifty-four. A little fog early, then hazy sun, some clouds, and a high of seventy-eight. Cloudy tonight, and fifty-one. Tomorrow's the first of March, cloudy, and sixty-eight. That's the end of February, folks. It was a short one, and it rode off without looking back.",
+   "copy": "61e0fe324d35",
+   "seconds": 21.16,
+   "voice": [
+    0.05,
+    21.02
+   ],
+   "raw_lufs": -27.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighth",
+     "eight"
+    ],
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  }
+ }
+}

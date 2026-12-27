@@ -1,0 +1,941 @@
+{
+ "note": "A station's weather as recorded by tools/weather/record.py, by the day it airs, for tools/weather/approve.py to put on the air.",
+ "voice": "af_bella",
+ "days": {
+  "2027-01-11": {
+   "as": "2010-01-11",
+   "file": "wx-freeform-2027-01-11-6846a97e01.mp3",
+   "text": "Hey, it's Monday, January eleventh, twenty ten, in Los Angeles. Sunny, hardly any wind, and a high of eighty-one, the warmest day of the year so far. Tonight, clear, and fifty-three. Tomorrow, sunny, some haze by evening, and seventy-three. Wednesday, a little rain, really early. That's the whole forecast. It's mostly just nice.",
+   "copy": "d0e543aa5eb0",
+   "seconds": 20.66,
+   "voice": [
+    0.05,
+    20.51
+   ],
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-12": {
+   "as": "2010-01-12",
+   "file": "wx-freeform-2027-01-12-16813933b0.mp3",
+   "text": "Hey, it's Tuesday, January twelfth, twenty ten, in Los Angeles. Sunny, getting hazy later on, with a high of seventy-three. Tonight, some rain after midnight, the first in two weeks, and fifty-four. Tomorrow, wet early, clear by afternoon, and sixty-six. If you hear something tapping in the headphones, that part's outside.",
+   "copy": "bd8ffcc7a14f",
+   "seconds": 20.36,
+   "voice": [
+    0.05,
+    20.22
+   ],
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-13": {
+   "as": "2010-01-13",
+   "file": "wx-freeform-2027-01-13-84fa68dc03.mp3",
+   "text": "Hey, it's Wednesday, January thirteenth, twenty ten, in Los Angeles. It rained before sunup, about a sixth of an inch, and now it's clearing out, with a high of sixty-six. Tonight, clear, and fifty-one. Tomorrow, sunny, and seventy-four. Friday, seventy-six. The air's really clean right now. Go breathe some.",
+   "copy": "f519ea53d668",
+   "seconds": 19.12,
+   "voice": [
+    0.05,
+    18.98
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-14": {
+   "as": "2010-01-14",
+   "file": "wx-freeform-2027-01-14-6a8c1b3fdf.mp3",
+   "text": "Hey, it's Thursday, January fourteenth, twenty ten, in Los Angeles. Sunny, barely a breeze, and a high of seventy-four. Tonight, clear, and fifty. Tomorrow, sunny, and seventy-six. Saturday, still sunny, and seventy-one. We looked for something to warn you about, and honestly, there's nothing. Wear whatever you want.",
+   "copy": "81c2d7124a67",
+   "seconds": 19.8,
+   "voice": [
+    0.05,
+    19.65
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "looked",
+     "look"
+    ]
+   ]
+  },
+  "2027-01-15": {
+   "as": "2010-01-15",
+   "file": "wx-freeform-2027-01-15-ebce1dc6b9.mp3",
+   "text": "Hey, it's Friday, January fifteenth, twenty ten, in Los Angeles. Sunny, with a high of seventy-six. Tonight, clear, and fifty-four. Tomorrow, sunny, and seventy-one. Sunday, clouds, then rain in the afternoon. And after that, a whole lot of rain. So this would be the day to skip out of work early. You didn't hear it from us.",
+   "copy": "6dc29fc176c8",
+   "seconds": 20.54,
+   "voice": [
+    0.05,
+    20.39
+   ],
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-16": {
+   "as": "2010-01-16",
+   "file": "wx-freeform-2027-01-16-f91919e987.mp3",
+   "text": "Hey, it's Saturday, January sixteenth, twenty ten, in Los Angeles. Mostly sunny, with a high of seventy-one. Tonight, fifty-four. Tomorrow, clouds, then rain in the afternoon, and sixty-six. Monday, better than an inch of it. We're about to have an actual rainy week, so go find the umbrella. Try the trunk.",
+   "copy": "485eed22da5f",
+   "seconds": 19.17,
+   "voice": [
+    0.05,
+    19.02
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-17": {
+   "as": "2010-01-17",
+   "file": "wx-freeform-2027-01-17-b8dbd308b3.mp3",
+   "text": "Hey, it's Sunday, January seventeenth, twenty ten, in Los Angeles. Clouds, then rain this afternoon, about a third of an inch, with a high of sixty-six. Rain tonight, and fifty-six. Tomorrow, rain pretty much all day, better than an inch, and sixty-two. You're going to want a long record for this. Maybe a box set.",
+   "copy": "170299dfa86c",
+   "seconds": 19.66,
+   "voice": [
+    0.05,
+    19.52
+   ],
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-18": {
+   "as": "2010-01-18",
+   "file": "wx-freeform-2027-01-18-f2f69243b7.mp3",
+   "text": "Hey, it's Monday, January eighteenth, twenty ten, in Los Angeles. Martin Luther King Day, and it's pouring, better than an inch, with fog, and a high of sixty-two. Tonight, a break in it, and low fifties. Tomorrow, more than half an inch, and fifty-eight. Wednesday, another inch and change. Stay in. Play the slow stuff.",
+   "copy": "46d89d4c0c7a",
+   "seconds": 19.48,
+   "voice": [
+    0.05,
+    19.34
+   ],
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-01-19": {
+   "as": "2010-01-19",
+   "file": "wx-freeform-2027-01-19-dd2aee6152.mp3",
+   "text": "Hey, it's Tuesday, January nineteenth, twenty ten, in Los Angeles. More rain, better than half an inch, with an east wind and a high of fifty-eight. Tonight, fifty-one. Tomorrow, rain, a little over an inch, and fifty-nine. Thursday, about another inch. Nobody in this town can drive in it, and we feel great about being indoors.",
+   "copy": "a9f9382f5ffe",
+   "seconds": 20.04,
+   "voice": [
+    0.05,
+    19.89
+   ],
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-20": {
+   "as": "2010-01-20",
+   "file": "wx-freeform-2027-01-20-97faa9fcbb.mp3",
+   "text": "Hey, it's Wednesday, January twentieth, twenty ten, in Los Angeles. Day four of the rain, and there's more than an inch of it today, with fog, and a high of fifty-nine. Tonight, right around fifty. Tomorrow, close to another inch, and fifty-eight. It's basically a drum loop now. Not a bad one, either.",
+   "copy": "bcdf6de6e494",
+   "seconds": 18.32,
+   "voice": [
+    0.05,
+    18.18
+   ],
+   "raw_lufs": -24.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-21": {
+   "as": "2010-01-21",
+   "file": "wx-freeform-2027-01-21-c90b802e16.mp3",
+   "text": "Hey, it's Thursday, January twenty-first, twenty ten, in Los Angeles. Nearly an inch of rain, windy this afternoon, with a high of fifty-eight. Tonight, showers, and upper forties. Tomorrow, a third of an inch, and only fifty-three. Then Saturday, the sun. Remember the sun? Big yellow thing. It had some hits.",
+   "copy": "84a91ab527b3",
+   "seconds": 19.24,
+   "voice": [
+    0.05,
+    19.09
+   ],
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "an"
+    ]
+   ]
+  },
+  "2027-01-22": {
+   "as": "2010-01-22",
+   "file": "wx-freeform-2027-01-22-da11d815f7.mp3",
+   "text": "Hey, it's Friday, January twenty-second, twenty ten, in Los Angeles. One more day of rain, about a third of an inch, and fifty-three degrees, the coolest day we've had all winter. That makes four and a half inches in six days. Clearing tonight, and forty-two. Tomorrow, sunny, and sixty. We made it. Good job, everybody.",
+   "copy": "cea3d6537e4a",
+   "seconds": 19.66,
+   "voice": [
+    0.05,
+    19.51
+   ],
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-23": {
+   "as": "2010-01-23",
+   "file": "wx-freeform-2027-01-23-7e3c73815e.mp3",
+   "text": "Hey, it's Saturday, January twenty-third, twenty ten, in Los Angeles. Sunny. Really sunny. With a high of sixty. Tonight, clear, and forty-three. Tomorrow, sunny, and sixty-four. Monday, sixty-seven. After that much rain, you can probably see the mountains from wherever you are. There may be snow on them. It's a pretty good show.",
+   "copy": "082e1fc9af7b",
+   "seconds": 20.14,
+   "voice": [
+    0.05,
+    19.99
+   ],
+   "raw_lufs": -24.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-24": {
+   "as": "2010-01-24",
+   "file": "wx-freeform-2027-01-24-2da9da4483.mp3",
+   "text": "Hey, it's Sunday, January twenty-fourth, twenty ten, in Los Angeles. Sunny, with a high of sixty-four. Tonight, clear, and forty-six. Tomorrow, sunny, and sixty-seven. Tuesday, sun, then a little rain in the afternoon, and sixty-one. No plans, no clouds, no reason to get up. Turn it over, and play side two.",
+   "copy": "c710f98468bd",
+   "seconds": 19.59,
+   "voice": [
+    0.05,
+    19.45
+   ],
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "two",
+     "too"
+    ]
+   ]
+  },
+  "2027-01-25": {
+   "as": "2010-01-25",
+   "file": "wx-freeform-2027-01-25-7e293f11fd.mp3",
+   "text": "Hey, it's Monday, January twenty-fifth, twenty ten, in Los Angeles. Sunny, with a high of sixty-seven. Tonight, clear, and forty-seven. Tomorrow, sun in the morning, rain in the afternoon, about a fifth of an inch, and sixty-one. Wednesday, sunny again, and sixty-nine. It's one song's worth of rain. A short one.",
+   "copy": "6e733db1779e",
+   "seconds": 19.65,
+   "voice": [
+    0.05,
+    19.5
+   ],
+   "raw_lufs": -24.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-26": {
+   "as": "2010-01-26",
+   "file": "wx-freeform-2027-01-26-07e070ba10.mp3",
+   "text": "Hey, it's Tuesday, January twenty-sixth, twenty ten, in Los Angeles. Sunny early, then clouds, and a little rain this afternoon, with a high of sixty-one. Cloudy tonight, and fifty-four. Tomorrow, the clouds clear out, and it's sixty-nine. Thursday, seventy-one. So, a quick shower, and then back to our regular program.",
+   "copy": "5df7235262ca",
+   "seconds": 19.88,
+   "voice": [
+    0.05,
+    19.73
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-27": {
+   "as": "2010-01-27",
+   "file": "wx-freeform-2027-01-27-d0f0cdb060.mp3",
+   "text": "Hey, it's Wednesday, January twenty-seventh, twenty ten, in Los Angeles. Cloudy first thing, then sunny, with a high of sixty-nine. Tonight, clear, and fifty. Tomorrow, sunny, and seventy-one. Friday, sunny, and sixty-eight. There's no rain in here for a week or more. We're going to open a window, and let the music out.",
+   "copy": "c0e5328b5724",
+   "seconds": 19.7,
+   "voice": [
+    0.05,
+    19.55
+   ],
+   "raw_lufs": -23.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-28": {
+   "as": "2010-01-28",
+   "file": "wx-freeform-2027-01-28-4a3a09c8e0.mp3",
+   "text": "Hey, it's Thursday, January twenty-eighth, twenty ten, in Los Angeles. Sunny, nice and still, with a high of seventy-one. Tonight, clear, and fifty. Tomorrow, sunny, some fog by evening, and sixty-eight. Saturday, haze, then sun, and sixty-four. It's a good day to take your headphones for a walk.",
+   "copy": "d6b3f923836d",
+   "seconds": 18.68,
+   "voice": [
+    0.05,
+    18.53
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-29": {
+   "as": "2010-01-29",
+   "file": "wx-freeform-2027-01-29-6b0e8733b3.mp3",
+   "text": "Hey, it's Friday, January twenty-ninth, twenty ten, in Los Angeles. Sunny, with a high of sixty-eight. Fog tonight, and forty-eight. Tomorrow, hazy in the morning, sunny in the afternoon, and sixty-four. Sunday, sixty-six. Fog's great, by the way. It's like somebody turned the reverb up on the whole city.",
+   "copy": "50bfca20c247",
+   "seconds": 19.0,
+   "voice": [
+    0.05,
+    18.85
+   ],
+   "raw_lufs": -24.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-30": {
+   "as": "2010-01-30",
+   "file": "wx-freeform-2027-01-30-1c9ac70d51.mp3",
+   "text": "Hey, it's Saturday, January thirtieth, twenty ten, in Los Angeles. Hazy this morning, sunny this afternoon, and a high of sixty-four. Tonight, clear, and forty-seven. Tomorrow, a little haze, then sun, and sixty-six. Monday, sixty-eight. It creeps up two degrees at a time around here. Nobody's in a rush.",
+   "copy": "61bec33f5e18",
+   "seconds": 19.37,
+   "voice": [
+    0.05,
+    19.22
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-31": {
+   "as": "2010-01-31",
+   "file": "wx-freeform-2027-01-31-0854ebe42f.mp3",
+   "text": "Hey, it's Sunday, January thirty-first, twenty ten, in Los Angeles. A little haze, then sunny, with a high of sixty-six. Tonight, fifty. Tomorrow, hazy sun, and sixty-eight. Tuesday, sixty-six. The Grammys are downtown tonight, and it's dry for the red carpet. We weren't nominated. We're fine about it. We're totally fine.",
+   "copy": "dd4c26a098df",
+   "seconds": 20.64,
+   "voice": [
+    0.05,
+    20.49
+   ],
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-01": {
+   "as": "2010-02-01",
+   "file": "wx-freeform-2027-02-01-67545c7750.mp3",
+   "text": "Hey, it's Monday, February first, twenty ten, in Los Angeles. Hazy sunshine, with a high of sixty-eight. Some fog tonight, and fifty-four. Tomorrow, fog early, then hazy sun, and sixty-six. Wednesday, clear, and seventy. New month, same sky. If it isn't broken, don't remix it.",
+   "copy": "f8ebd44f9280",
+   "seconds": 18.61,
+   "voice": [
+    0.05,
+    18.47
+   ],
+   "raw_lufs": -24.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "then",
+     "than"
+    ]
+   ]
+  },
+  "2027-02-02": {
+   "as": "2010-02-02",
+   "file": "wx-freeform-2027-02-02-a4a10d42a0.mp3",
+   "text": "Hey, it's Tuesday, February second, twenty ten, in Los Angeles. Fog early, then hazy sun, with a high of sixty-six. It's Groundhog Day, and yeah, we did think about playing the same record all day. Tonight, forty-nine. Tomorrow, sunny, and seventy. Thursday, some sun, some clouds, and sixty-five.",
+   "copy": "dd7790278efd",
+   "seconds": 18.96,
+   "voice": [
+    0.05,
+    18.81
+   ],
+   "raw_lufs": -24.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-03": {
+   "as": "2010-02-03",
+   "file": "wx-freeform-2027-02-03-6a6c6f7b24.mp3",
+   "text": "Hey, it's Wednesday, February third, twenty ten, in Los Angeles. Sunny, with a high of seventy. Clouds coming in tonight, and fifty-five. Tomorrow, some sun, some clouds, and sixty-five. Then Friday, rain, close to an inch, and only fifty-eight. So get your outside stuff done today, and save your inside stuff for Friday.",
+   "copy": "a4608dd6a1d6",
+   "seconds": 19.91,
+   "voice": [
+    0.05,
+    19.77
+   ],
+   "raw_lufs": -24.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-04": {
+   "as": "2010-02-04",
+   "file": "wx-freeform-2027-02-04-a296914a5c.mp3",
+   "text": "Hey, it's Thursday, February fourth, twenty ten, in Los Angeles. Some sun, some clouds, and a high of sixty-five. Cloudy tonight, and fifty-four. Tomorrow, rain all day, close to an inch, and fifty-eight. Saturday, nearly two inches more. It's going to be loud on the roof. Pick something with a lot of low end.",
+   "copy": "66290d4806b5",
+   "seconds": 18.77,
+   "voice": [
+    0.05,
+    18.63
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-05": {
+   "as": "2010-02-05",
+   "file": "wx-freeform-2027-02-05-18b91ea3a8.mp3",
+   "text": "Hey, it's Friday, February fifth, twenty ten, in Los Angeles. Rain and fog all day, close to an inch, the first rain in ten days, and a high of fifty-eight. Heavier tonight, and fifty-five. Tomorrow, nearly two inches, most of it by noon, and sixty-three. Sunday, sunshine. Hang in there till Sunday.",
+   "copy": "d811fdb20fc1",
+   "seconds": 19.14,
+   "voice": [
+    0.05,
+    18.99
+   ],
+   "raw_lufs": -24.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-06": {
+   "as": "2010-02-06",
+   "file": "wx-freeform-2027-02-06-5af9946750.mp3",
+   "text": "Hey, it's Saturday, February sixth, twenty ten, in Los Angeles. Rain, nearly two inches of it, most of it this morning, and a high of sixty-three. Clearing tonight, and forty-five. Tomorrow, sunny, and sixty-four. That's close to three inches in two days, and it's already on its way out. No encore.",
+   "copy": "44660ee696f1",
+   "seconds": 18.86,
+   "voice": [
+    0.05,
+    18.72
+   ],
+   "raw_lufs": -24.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-07": {
+   "as": "2010-02-07",
+   "file": "wx-freeform-2027-02-07-29987ac75f.mp3",
+   "text": "Hey, it's Sunday, February seventh, twenty ten, in Los Angeles. Sunny, with a high of sixty-four. Tonight, forty-nine. Tomorrow, clouds, then sun, and sixty-four. Tuesday, rain again, close to half an inch. It's Super Bowl Sunday, which means the record stores are empty. Just putting that out there.",
+   "copy": "05d4ab512a08",
+   "seconds": 19.02,
+   "voice": [
+    0.05,
+    18.87
+   ],
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-08": {
+   "as": "2010-02-08",
+   "file": "wx-freeform-2027-02-08-91e7dda70c.mp3",
+   "text": "Hey, it's Monday, February eighth, twenty ten, in Los Angeles. Clouds, then sun, with a high of sixty-four. Tonight, fifty-one. Tomorrow, rain, close to half an inch, mostly in the afternoon, and fifty-nine. Wednesday, sunny, and sixty-five. One more rainy day, and then we've got nine dry ones in a row. We checked.",
+   "copy": "a27a7f4c7c80",
+   "seconds": 19.95,
+   "voice": [
+    0.05,
+    19.8
+   ],
+   "raw_lufs": -24.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-09": {
+   "as": "2010-02-09",
+   "file": "wx-freeform-2027-02-09-f807814007.mp3",
+   "text": "Hey, it's Tuesday, February ninth, twenty ten, in Los Angeles. Rain, close to half an inch, mostly this afternoon, and a high of fifty-nine. Clearing tonight, and forty, the coldest night in two months. Tomorrow, sunny, and sixty-five. Put on a sweater, and put on something with a warm sound. Tubes, if you've got them.",
+   "copy": "0439a6dc4340",
+   "seconds": 19.46,
+   "voice": [
+    0.05,
+    19.32
+   ],
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-10": {
+   "as": "2010-02-10",
+   "file": "wx-freeform-2027-02-10-7ef0f5fbc8.mp3",
+   "text": "Hey, it's Wednesday, February tenth, twenty ten, in Los Angeles. Forty degrees early this morning, and then sunny, with a high of sixty-five. Tonight, fifty. Tomorrow, clouds, then sun, and sixty-five. Friday, hazy, then sunny, and sixty-seven. It's a perfectly good Wednesday. Those are hard to come by.",
+   "copy": "6afb263df566",
+   "seconds": 19.77,
+   "voice": [
+    0.05,
+    19.63
+   ],
+   "raw_lufs": -24.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-11": {
+   "as": "2010-02-11",
+   "file": "wx-freeform-2027-02-11-4a764721bd.mp3",
+   "text": "Hey, it's Thursday, February eleventh, twenty ten, in Los Angeles. Clouds, then sun, with a high of sixty-five. Tonight, some fog, and fifty. Tomorrow, hazy, then sunny, and sixty-seven. Saturday, seventy-five. Sunday, eighty-one. It's a slow build, but wait for the drop. Actually, there's no drop. It just keeps going up.",
+   "copy": "8a6d645159c6",
+   "seconds": 20.67,
+   "voice": [
+    0.05,
+    20.52
+   ],
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-12": {
+   "as": "2010-02-12",
+   "file": "wx-freeform-2027-02-12-cda07d1479.mp3",
+   "text": "Hey, it's Friday, February twelfth, twenty ten, in Los Angeles. Hazy this morning, sunny this afternoon, and a high of sixty-seven. Tonight, forty-nine. Tomorrow, sunny, and seventy-five. Sunday, eighty-one. The Winter Olympics open tonight, up in Vancouver, and we'd like to wish them all the snow we aren't using.",
+   "copy": "25c46dbe1c91",
+   "seconds": 19.87,
+   "voice": [
+    0.05,
+    19.72
+   ],
+   "raw_lufs": -24.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "open",
+     "opened"
+    ]
+   ]
+  },
+  "2027-02-13": {
+   "as": "2010-02-13",
+   "file": "wx-freeform-2027-02-13-00c527b75f.mp3",
+   "text": "Hey, it's Saturday, February thirteenth, twenty ten, in Los Angeles. A little fog before sunup, then sunny, with a high of seventy-five. Tonight, clear, and fifty-two. Tomorrow, sunny, and eighty-one, for Valentine's Day. So if you haven't made anybody a mixtape yet, you've got tonight. Don't open with the sad one.",
+   "copy": "cb03dc31b71e",
+   "seconds": 19.47,
+   "voice": [
+    0.05,
+    19.32
+   ],
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "the",
+     "a"
+    ]
+   ]
+  },
+  "2027-02-14": {
+   "as": "2010-02-14",
+   "file": "wx-freeform-2027-02-14-ed81e72c7f.mp3",
+   "text": "Hey, it's Sunday, February fourteenth, twenty ten, in Los Angeles. Sunny, with a high of eighty-one. Tonight, clear, and fifty-seven. Tomorrow, sunny, and eighty-two. Tuesday, eighty-four. Happy Valentine's Day. One pair of headphones, two people, one ear each. It's terrible for the stereo, and we fully support it.",
+   "copy": "fe454c9bb5f1",
+   "seconds": 19.82,
+   "voice": [
+    0.05,
+    19.67
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-15": {
+   "as": "2010-02-15",
+   "file": "wx-freeform-2027-02-15-cd39d94f75.mp3",
+   "text": "Hey, it's Monday, February fifteenth, twenty ten, in Los Angeles. Presidents' Day, sunny, with a high of eighty-two, the warmest day of the year so far. Tonight, clear, and fifty-seven. Tomorrow, sunny, and eighty-four. Wednesday, eighty. A day off, in February, and it's eighty-two out. We don't know what to tell you.",
+   "copy": "5bea7ecc4b18",
+   "seconds": 19.34,
+   "voice": [
+    0.05,
+    19.19
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-16": {
+   "as": "2010-02-16",
+   "file": "wx-freeform-2027-02-16-a0b73969a6.mp3",
+   "text": "Hey, it's Tuesday, February sixteenth, twenty ten, in Los Angeles. Sunny, and eighty-four, the warmest day of the year so far, again. Tonight, clear, and fifty-five. Tomorrow, sunny, and eighty. Thursday, foggy, then hazy, and sixty-nine. It's Mardi Gras, too, so if you own a trombone, this is kind of your day.",
+   "copy": "691496e08fa4",
+   "seconds": 19.86,
+   "voice": [
+    0.05,
+    19.71
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "mardi gras",
+     "marty grau"
+    ]
+   ]
+  },
+  "2027-02-17": {
+   "as": "2010-02-17",
+   "file": "wx-freeform-2027-02-17-ec697dfe6f.mp3",
+   "text": "Hey, it's Wednesday, February seventeenth, twenty ten, in Los Angeles. Sunny, with a high of eighty. Fog late tonight, and fifty-six. Tomorrow, fog, then hazy sun, and sixty-nine. Friday, cloudy, and sixty-four, with a little rain by evening. That's the end of the warm stuff for a bit. It was a good set.",
+   "copy": "32b0fa998c90",
+   "seconds": 19.48,
+   "voice": [
+    0.05,
+    19.33
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-18": {
+   "as": "2010-02-18",
+   "file": "wx-freeform-2027-02-18-3fd0e3889d.mp3",
+   "text": "Hey, it's Thursday, February eighteenth, twenty ten, in Los Angeles. Fog early, then hazy sun, with a high of sixty-nine. Clouds tonight, middle fifties. Tomorrow, cloudy, with a little rain by evening, and sixty-four. Saturday, mostly sunny, and sixty-four. Everything's a little out of focus out there. It suits the music.",
+   "copy": "f0c707e4c4b8",
+   "seconds": 20.3,
+   "voice": [
+    0.05,
+    20.15
+   ],
+   "raw_lufs": -24.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "and",
+     "in"
+    ],
+    [
+     "and",
+     "in"
+    ]
+   ]
+  },
+  "2027-02-19": {
+   "as": "2010-02-19",
+   "file": "wx-freeform-2027-02-19-6cc2cb734c.mp3",
+   "text": "Hey, it's Friday, February nineteenth, twenty ten, in Los Angeles. Cloudy, with a high of sixty-four, and a little rain this evening, the first in ten days. Tonight, fifty-two. Tomorrow, mostly sunny, and sixty-four. Sunday, clouds, and a sprinkle. It's barely rain. It's more like surface noise.",
+   "copy": "4ca088396a71",
+   "seconds": 18.9,
+   "voice": [
+    0.05,
+    18.75
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-20": {
+   "as": "2010-02-20",
+   "file": "wx-freeform-2027-02-20-56ea1d0dee.mp3",
+   "text": "Hey, it's Saturday, February twentieth, twenty ten, in Los Angeles. A little rain overnight, then mostly sunny, with a high of sixty-four. Clouds tonight, and fifty-four. Tomorrow, mostly cloudy, with a sprinkle in the evening, and sixty-five. Monday, sunny and breezy, and seventy. Go dig through some crates. It's what Saturdays are for.",
+   "copy": "539ae6616dc9",
+   "seconds": 20.48,
+   "voice": [
+    0.05,
+    20.34
+   ],
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-21": {
+   "as": "2010-02-21",
+   "file": "wx-freeform-2027-02-21-7a17b551eb.mp3",
+   "text": "Hey, it's Sunday, February twenty-first, twenty ten, in Los Angeles. Mostly cloudy, a sprinkle this evening, and a high of sixty-five. Tonight, fifty-two. Tomorrow, sunny, with a little breeze, and seventy. Tuesday, sunny, and sixty-nine. A gray Sunday's kind of a gift around here. Unwrap it slowly.",
+   "copy": "2dae1b43de40",
+   "seconds": 19.33,
+   "voice": [
+    0.05,
+    19.18
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-22": {
+   "as": "2010-02-22",
+   "file": "wx-freeform-2027-02-22-4e7e4ddbb5.mp3",
+   "text": "Hey, it's Monday, February twenty-second, twenty ten, in Los Angeles. A few clouds early, then sunny, with a light north breeze and a high of seventy. Tonight, clear, and forty-seven. Tomorrow, sunny, and sixty-nine. Wednesday, cloudy, a few drops, and sixty-six. As Mondays go, we'd play this one again.",
+   "copy": "8d4e75af38e9",
+   "seconds": 19.86,
+   "voice": [
+    0.05,
+    19.71
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-23": {
+   "as": "2010-02-23",
+   "file": "wx-freeform-2027-02-23-60303d6866.mp3",
+   "text": "Hey, it's Tuesday, February twenty-third, twenty ten, in Los Angeles. Sunny, with a high of sixty-nine. Tonight, fifty-three. Tomorrow, cloudy, with a few drops of rain, and sixty-six. Thursday, fog, then sun, and seventy. If you've been meaning to sit outside and listen to something all the way through, today's good.",
+   "copy": "c271c3a99a87",
+   "seconds": 19.55,
+   "voice": [
+    0.05,
+    19.4
+   ],
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-24": {
+   "as": "2010-02-24",
+   "file": "wx-freeform-2027-02-24-e14d17ad15.mp3",
+   "text": "Hey, it's Wednesday, February twenty-fourth, twenty ten, in Los Angeles. Cloudy, with a few drops of rain, and a high of sixty-six. Fog tonight, and fifty-three. Tomorrow, foggy early, then sunny, and seventy. Friday, seventy-five. You don't need an umbrella for this. You could probably just walk between them.",
+   "copy": "5b5355cf0646",
+   "seconds": 18.98,
+   "voice": [
+    0.05,
+    18.83
+   ],
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-25": {
+   "as": "2010-02-25",
+   "file": "wx-freeform-2027-02-25-a25754cfc4.mp3",
+   "text": "Hey, it's Thursday, February twenty-fifth, twenty ten, in Los Angeles. Fog early, then sunny, with a high of seventy. Tonight, clear, and fifty-six. Tomorrow, sunny, and seventy-five. Saturday, rain, better than three quarters of an inch, and sixty-three. That's how it goes in February. You take the sunny side when it comes up.",
+   "copy": "b1ab13681e57",
+   "seconds": 20.23,
+   "voice": [
+    0.05,
+    20.09
+   ],
+   "raw_lufs": -24.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-26": {
+   "as": "2010-02-26",
+   "file": "wx-freeform-2027-02-26-5eaa2c54b8.mp3",
+   "text": "Hey, it's Friday, February twenty-sixth, twenty ten, in Los Angeles. Sunny, with a high of seventy-five. Rain moves in before morning, middle fifties. Tomorrow, rain most of the day, better than three quarters of an inch, and sixty-three. Sunday, sunny, and sixty-eight. So do tonight tonight, and do nothing tomorrow.",
+   "copy": "4cc4393aa8f2",
+   "seconds": 19.72,
+   "voice": [
+    0.05,
+    19.57
+   ],
+   "raw_lufs": -24.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-27": {
+   "as": "2010-02-27",
+   "file": "wx-freeform-2027-02-27-e9bb8d687f.mp3",
+   "text": "Hey, it's Saturday, February twenty-seventh, twenty ten, in Los Angeles. Rain most of the day, better than three quarters of an inch, and a high of sixty-three. Clearing tonight, and forty-seven. Tomorrow, sunny, and sixty-eight. Monday, seventy-one. Rainy Saturday. Big couch. Good speakers. You're all set.",
+   "copy": "ecd67a2f64ab",
+   "seconds": 18.91,
+   "voice": [
+    0.05,
+    18.77
+   ],
+   "raw_lufs": -24.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-28": {
+   "as": "2010-02-28",
+   "file": "wx-freeform-2027-02-28-0aae250325.mp3",
+   "text": "Hey, it's Sunday, February twenty-eighth, twenty ten, in Los Angeles. Sunny, with a high of sixty-eight. Tonight, clear, and fifty-two. Tomorrow, it's March, and it's sunny, and seventy-one. Tuesday, clouds, and sixty-seven. That's February. We had rain, we had fog, we had a whole heat wave. Pretty decent mix.",
+   "copy": "94536d60b80d",
+   "seconds": 19.13,
+   "voice": [
+    0.05,
+    18.98
+   ],
+   "raw_lufs": -24.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  }
+ }
+}

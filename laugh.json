@@ -1,0 +1,1115 @@
+{
+ "note": "A station's weather as recorded by tools/weather/record.py, by the day it airs, for tools/weather/approve.py to put on the air.",
+ "voice": "af_heart",
+ "days": {
+  "2027-01-11": {
+   "as": "1937-01-11",
+   "file": "wx-laugh-2027-01-11-43d1cddf8f.mp3",
+   "text": "New York weather for Monday, January eleventh, nineteen thirty-seven. A high of thirty-six, and a few snowflakes, just enough to ruin a hat. Tonight, thirty-three. Tomorrow, forty-six, with flakes that didn't get the message. Wednesday, dry, and forty-six. We'd do a joke, but it's too mild.",
+   "copy": "4b4f6abee4b2",
+   "seconds": 17.49,
+   "voice": [
+    0.05,
+    17.34
+   ],
+   "speed": 1.036,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "wed",
+     "we"
+    ]
+   ]
+  },
+  "2027-01-12": {
+   "as": "1937-01-12",
+   "file": "wx-laugh-2027-01-12-d3ac696293.mp3",
+   "text": "New York weather for Tuesday, January twelfth, nineteen thirty-seven. A high of forty-six degrees, with a snowflake here and there, looking lost. Tonight, thirty-four. Tomorrow, dry, and forty-six. Thursday, sixty-four. In January. Go ahead, put away the shovel. That's what it's waiting for.",
+   "copy": "de44f8fae71a",
+   "seconds": 17.55,
+   "voice": [
+    0.05,
+    17.41
+   ],
+   "speed": 1.06,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "twelfth",
+     "twelve"
+    ]
+   ]
+  },
+  "2027-01-13": {
+   "as": "1937-01-13",
+   "file": "wx-laugh-2027-01-13-6071fb5965.mp3",
+   "text": "New York weather for Wednesday, January thirteenth, nineteen thirty-seven. Dry, with a high of forty-six. Tonight, forty-three, so somebody forgot to turn off the heat. Tomorrow, sixty-four. Friday, sixty-six, with rain. It's the middle of January, and the snowmen are all calling their lawyers.",
+   "copy": "3e43d9d41dc9",
+   "seconds": 17.39,
+   "voice": [
+    0.05,
+    17.24
+   ],
+   "speed": 1.044,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "thirteenth",
+     "thirteen"
+    ]
+   ]
+  },
+  "2027-01-14": {
+   "as": "1937-01-14",
+   "file": "wx-laugh-2027-01-14-a0c1139a74.mp3",
+   "text": "New York weather for Thursday, January fourteenth, nineteen thirty-seven. A high of sixty-four. In January! The bears are getting up and complaining to the front desk. Maybe a sprinkle. Tonight, forty-two. Tomorrow, sixty-six, with nearly half an inch of rain. Bring an umbrella and a bathing suit.",
+   "copy": "97684c653327",
+   "seconds": 17.5,
+   "voice": [
+    0.05,
+    17.36
+   ],
+   "speed": 1.057,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fourteenth",
+     "fourteen"
+    ]
+   ]
+  },
+  "2027-01-15": {
+   "as": "1937-01-15",
+   "file": "wx-laugh-2027-01-15-dd85c25ce7.mp3",
+   "text": "New York weather for Friday, January fifteenth, nineteen thirty-seven. A high of sixty-six degrees, the warmest since November, and it's raining on it. Nearly half an inch. That's show business. Tomorrow, dry, and only forty-two. Sunday, rain, and fifty-three. Make up your mind!",
+   "copy": "369e4be29505",
+   "seconds": 17.5,
+   "voice": [
+    0.05,
+    17.36
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fifteenth",
+     "fifteen"
+    ]
+   ]
+  },
+  "2027-01-16": {
+   "as": "1937-01-16",
+   "file": "wx-laugh-2027-01-16-f8190b3a65.mp3",
+   "text": "New York weather for Saturday, January sixteenth, nineteen thirty-seven. Dry, and forty-two. Yesterday was sixty-six, so whoever's holding the door open, thank you, that's enough. Tonight, twenty-seven. Tomorrow, rain, three quarters of an inch, and fifty-three. A perfect Sunday, for a duck.",
+   "copy": "1d4cbebddd20",
+   "seconds": 17.58,
+   "voice": [
+    0.05,
+    17.43
+   ],
+   "speed": 1.06,
+   "raw_lufs": -25.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixteenth",
+     "sixteen"
+    ]
+   ]
+  },
+  "2027-01-17": {
+   "as": "1937-01-17",
+   "file": "wx-laugh-2027-01-17-68a7b81574.mp3",
+   "text": "New York weather for Sunday, January seventeenth, nineteen thirty-seven. Rain, three quarters of an inch, and fifty-three. Stay in with the funnies, and send the umbrella out alone. Tonight, forty-four. Tomorrow, more rain, and fifty-five. Anyone washing a car has a great sense of humor.",
+   "copy": "c37194da0ce6",
+   "seconds": 17.39,
+   "voice": [
+    0.05,
+    17.24
+   ],
+   "speed": 1.037,
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventeenth",
+     "seventeen"
+    ]
+   ]
+  },
+  "2027-01-18": {
+   "as": "1937-01-18",
+   "file": "wx-laugh-2027-01-18-6948c705e0.mp3",
+   "text": "New York weather for Monday, January eighteenth, nineteen thirty-seven. A little more rain, and a high of fifty-five. Tomorrow, fifty-five again, maybe a sprinkle, and then it gets down to thirty-three. And Wednesday, nearly six inches of snow. That's not a punch line. We only wish it were.",
+   "copy": "9e1df60e07d3",
+   "seconds": 17.53,
+   "voice": [
+    0.05,
+    17.38
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighteenth",
+     "eighteen"
+    ]
+   ]
+  },
+  "2027-01-19": {
+   "as": "1937-01-19",
+   "file": "wx-laugh-2027-01-19-5b44724089.mp3",
+   "text": "New York weather for Tuesday, January nineteenth, nineteen thirty-seven. A high of fifty-five, with a sprinkle or two. Lovely, isn't it? Tomorrow, snow, nearly six inches, and thirty-three. We wanted you to hear it from a friend. Thursday, forty-eight, and it's all soup. No crackers.",
+   "copy": "1b70393a40b7",
+   "seconds": 17.46,
+   "voice": [
+    0.05,
+    17.31
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "nineteenth",
+     "nineteen"
+    ]
+   ]
+  },
+  "2027-01-20": {
+   "as": "1937-01-20",
+   "file": "wx-laugh-2027-01-20-afe3b9f1ff.mp3",
+   "text": "New York weather for Wednesday, January twentieth, nineteen thirty-seven. Snow, nearly six inches, the most this winter. High of thirty-three. The good news is, it covers yesterday's mistakes. Tomorrow, forty-eight, and slush. Friday, rain on that. It's a layer cake, if you hated cake.",
+   "copy": "248649fee7c3",
+   "seconds": 17.32,
+   "voice": [
+    0.05,
+    17.18
+   ],
+   "speed": 1.032,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-21": {
+   "as": "1937-01-21",
+   "file": "wx-laugh-2027-01-21-3d5396844b.mp3",
+   "text": "New York weather for Thursday, January twenty-first, nineteen thirty-seven. A high of forty-eight, and yesterday's snow is today's puddle. It's deepest where you step off the curb. Tonight, forty-two. Tomorrow, a quarter inch of rain, and forty-eight. Galoshes: not just funny to say.",
+   "copy": "54dc174fe7bc",
+   "seconds": 17.46,
+   "voice": [
+    0.05,
+    17.32
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-22": {
+   "as": "1937-01-22",
+   "file": "wx-laugh-2027-01-22-385cbc0558.mp3",
+   "text": "New York weather for Friday, January twenty-second, nineteen thirty-seven. Rain, a quarter inch, and forty-eight. Tomorrow, a little rain, a little snow, and forty-two. That's what they call mixed reviews. By tomorrow night, twenty-nine. Sunday, rain again. This is a rerun, isn't it?",
+   "copy": "d13f5fe5a93f",
+   "seconds": 17.58,
+   "voice": [
+    0.05,
+    17.43
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-23": {
+   "as": "1937-01-23",
+   "file": "wx-laugh-2027-01-23-0a0e9858dd.mp3",
+   "text": "New York weather for Saturday, January twenty-third, nineteen thirty-seven. Rain, with some snow in it, or snow, with some rain in it. Nobody wants the credit. High of forty-two. Tonight, twenty-seven. Tomorrow, a third of an inch of rain, and forty-one. Monday, fifty-four, and, look, more rain.",
+   "copy": "09faa0a0dadc",
+   "seconds": 17.48,
+   "voice": [
+    0.05,
+    17.33
+   ],
+   "speed": 1.06,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-24": {
+   "as": "1937-01-24",
+   "file": "wx-laugh-2027-01-24-4099b85c74.mp3",
+   "text": "New York weather for Sunday, January twenty-fourth, nineteen thirty-seven. Rain, a third of an inch, with a high of forty-one. A good day to visit your relatives, if you'd like them to feel sorry for you. Tonight, forty. Tomorrow, rain again, and fifty-four. Tuesday, dry. We checked twice.",
+   "copy": "9b3c125c310f",
+   "seconds": 17.45,
+   "voice": [
+    0.05,
+    17.3
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fourth",
+     "four"
+    ],
+    [
+     "checked",
+     "check"
+    ]
+   ]
+  },
+  "2027-01-25": {
+   "as": "1937-01-25",
+   "file": "wx-laugh-2027-01-25-7406180e60.mp3",
+   "text": "New York weather for Monday, January twenty-fifth, nineteen thirty-seven. A quarter inch of rain, and a high of fifty-four. It's rained, or something like it, almost every day for two weeks. The pigeons are asking about boats. Tomorrow, dry at last, and forty-six. Wednesday, dry, but thirty-two.",
+   "copy": "c5ea5039af6f",
+   "seconds": 17.65,
+   "voice": [
+    0.05,
+    17.5
+   ],
+   "speed": 1.06,
+   "raw_lufs": -25.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fifth",
+     "five"
+    ]
+   ]
+  },
+  "2027-01-26": {
+   "as": "1937-01-26",
+   "file": "wx-laugh-2027-01-26-721ec21c4d.mp3",
+   "text": "New York weather for Tuesday, January twenty-sixth, nineteen thirty-seven. No rain! No snow! We had to read it twice. A high of forty-six. Tonight, twenty-six. Tomorrow, dry, but only thirty-two. Thursday, thirty-seven. Our producer calls it a dry spell, and he means the writers.",
+   "copy": "1d67ca4b5654",
+   "seconds": 17.46,
+   "voice": [
+    0.05,
+    17.31
+   ],
+   "speed": 1.051,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-01-27": {
+   "as": "1937-01-27",
+   "file": "wx-laugh-2027-01-27-aa8d16d0f2.mp3",
+   "text": "New York weather for Wednesday, January twenty-seventh, nineteen thirty-seven. Dry, and thirty-two. That's freezing on the nose. Also on the ears. Tonight, twenty-five. Tomorrow, dry, and thirty-seven. Friday, forty-four. It's warming up, which is more than we can say for the audience.",
+   "copy": "0e9e3448f47e",
+   "seconds": 17.41,
+   "voice": [
+    0.05,
+    17.26
+   ],
+   "speed": 1.055,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventh",
+     "seven"
+    ]
+   ]
+  },
+  "2027-01-28": {
+   "as": "1937-01-28",
+   "file": "wx-laugh-2027-01-28-011b2ea877.mp3",
+   "text": "New York weather for Thursday, January twenty-eighth, nineteen thirty-seven. Dry, and thirty-seven. Tonight, thirty-five. Why turn off the lights? Tomorrow, dry, and forty-four. Saturday, dry, and forty. The phone book has livelier material, but it never got this many laughs.",
+   "copy": "da31317c32f8",
+   "seconds": 17.39,
+   "voice": [
+    0.05,
+    17.24
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighth",
+     "eight"
+    ]
+   ]
+  },
+  "2027-01-29": {
+   "as": "1937-01-29",
+   "file": "wx-laugh-2027-01-29-e01507509f.mp3",
+   "text": "New York weather for Friday, January twenty-ninth, nineteen thirty-seven. Dry, and forty-four. Tonight, thirty. Tomorrow, dry, and forty. That's two nice days in a row, so naturally, on Sunday, an inch of rain. It's all in the timing.",
+   "copy": "b0fca9df3a72",
+   "seconds": 15.15,
+   "voice": [
+    0.05,
+    15.0
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-30": {
+   "as": "1937-01-30",
+   "file": "wx-laugh-2027-01-30-731ec2fca6.mp3",
+   "text": "New York weather for Saturday, January thirtieth, nineteen thirty-seven. Dry, with a high of forty. Tonight, thirty-six. Tomorrow, forty-eight, and about an inch of rain, all day Sunday, with nobody at work to complain to. You'll have to complain to each other. Monday, dry, and forty-two.",
+   "copy": "0dc457219048",
+   "seconds": 17.5,
+   "voice": [
+    0.05,
+    17.35
+   ],
+   "speed": 1.043,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "thirtieth",
+     "thirty"
+    ]
+   ]
+  },
+  "2027-01-31": {
+   "as": "1937-01-31",
+   "file": "wx-laugh-2027-01-31-3e0393feb9.mp3",
+   "text": "New York weather for Sunday, January thirty-first, nineteen thirty-seven. Rain, nearly an inch, and a high of forty-eight. A fine day to stay in and count your money, if you're the type. Tomorrow, dry, and forty-two. Tuesday, a few flurries, and twenty-eight. Good night, January. Don't slam the door.",
+   "copy": "c0b13a2be668",
+   "seconds": 17.54,
+   "voice": [
+    0.05,
+    17.39
+   ],
+   "speed": 1.056,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-01": {
+   "as": "1937-02-01",
+   "file": "wx-laugh-2027-02-01-16998204ad.mp3",
+   "text": "New York weather for Monday, February first, nineteen thirty-seven. Dry, with a high of forty-two. Tomorrow, hold on to that hat: down it goes, to sixteen, with a high of twenty-eight, and a few flurries. Tomorrow's also Groundhog Day. He'll come up, take one look, and ask for his money back.",
+   "copy": "7ae10551aef9",
+   "seconds": 17.32,
+   "voice": [
+    0.05,
+    17.18
+   ],
+   "speed": 1.031,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-02": {
+   "as": "1937-02-02",
+   "file": "wx-laugh-2027-02-02-88ba10d8da.mp3",
+   "text": "New York weather for Tuesday, February second, nineteen thirty-seven. Groundhog Day. A high of twenty-eight, with a few flurries. The groundhog saw his breath. Tonight, fourteen, the coldest since the first of December. Tomorrow, thirty-three, and dry. If your teeth chatter, keep time.",
+   "copy": "ab2a96b9ba62",
+   "seconds": 17.48,
+   "voice": [
+    0.05,
+    17.34
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-03": {
+   "as": "1937-02-03",
+   "file": "wx-laugh-2027-02-03-38cc143897.mp3",
+   "text": "New York weather for Wednesday, February third, nineteen thirty-seven. This morning, fourteen degrees. We've had warmer receptions in Cleveland. Dry, and thirty-three. Tonight, fifteen. Tomorrow, dry, and thirty-one. Friday, two inches of snow. You heard it here, and you didn't laugh.",
+   "copy": "db5d9ee098a2",
+   "seconds": 17.44,
+   "voice": [
+    0.05,
+    17.29
+   ],
+   "speed": 1.044,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-04": {
+   "as": "1937-02-04",
+   "file": "wx-laugh-2027-02-04-cb8d6ec919.mp3",
+   "text": "New York weather for Thursday, February fourth, nineteen thirty-seven. Dry, cold, and thirty-one. It's so cold, the cab drivers have their hands in their own pockets. Tonight, twenty-eight. Tomorrow, about two inches of snow, and thirty-three. Saturday, dry, and thirty-seven.",
+   "copy": "aeb6c2266a42",
+   "seconds": 17.08,
+   "voice": [
+    0.05,
+    16.93
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fourth",
+     "four"
+    ]
+   ]
+  },
+  "2027-02-05": {
+   "as": "1937-02-05",
+   "file": "wx-laugh-2027-02-05-e335a55d11.mp3",
+   "text": "New York weather for Friday, February fifth, nineteen thirty-seven. Snow, a little over two inches. High of thirty-three. Enough for a snowball, but not for a day off. Tonight, twenty-seven. Tomorrow, dry, and thirty-seven. Sunday, thirty-nine, and it all goes down the drain, like vaudeville.",
+   "copy": "603c900c6fca",
+   "seconds": 17.6,
+   "voice": [
+    0.05,
+    17.45
+   ],
+   "speed": 1.054,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-06": {
+   "as": "1937-02-06",
+   "file": "wx-laugh-2027-02-06-52f1855fc9.mp3",
+   "text": "New York weather for Saturday, February sixth, nineteen thirty-seven. Dry, and thirty-seven, with about an inch of snow on the ground. It used to be white. Tonight, thirty-two. Tomorrow, dry, and thirty-nine. Monday, thirty-nine again. Even the thermometer's doing the same joke twice.",
+   "copy": "a0c07696b895",
+   "seconds": 17.28,
+   "voice": [
+    0.05,
+    17.13
+   ],
+   "speed": 1.031,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-02-07": {
+   "as": "1937-02-07",
+   "file": "wx-laugh-2027-02-07-0b8170b9af.mp3",
+   "text": "New York weather for Sunday, February seventh, nineteen thirty-seven. Dry, with a high of thirty-nine. Tonight, thirty-four. Tomorrow, thirty-nine again, with a drop of rain, maybe two. Tuesday, a few more, and fifty-one. Nice age, thirty-nine. There's a man on this station who's been it for years.",
+   "copy": "0f8b310947f7",
+   "seconds": 17.52,
+   "voice": [
+    0.05,
+    17.38
+   ],
+   "speed": 1.056,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventh",
+     "seven"
+    ]
+   ]
+  },
+  "2027-02-08": {
+   "as": "1937-02-08",
+   "file": "wx-laugh-2027-02-08-b8eec0870f.mp3",
+   "text": "New York weather for Monday, February eighth, nineteen thirty-seven. A high of thirty-nine degrees, with a sprinkle so light, it's more of a rumor. Tonight, the same, thirty-nine. Tomorrow, fifty-one, with a few more drops. Wednesday, forty-one. If you don't like it, wait a minute, and complain about that.",
+   "copy": "9df33e955e38",
+   "seconds": 17.64,
+   "voice": [
+    0.05,
+    17.49
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-09": {
+   "as": "1937-02-09",
+   "file": "wx-laugh-2027-02-09-9bf8c4add3.mp3",
+   "text": "New York weather for Tuesday, February ninth, nineteen thirty-seven. A high of fifty-one degrees, with a few drops of rain. You could leave your overcoat at home, or at the pawnshop, whichever's closer. Tomorrow, forty-one, with a flake or two. Thursday, thirty-two. Better go get that coat.",
+   "copy": "30c251ea9768",
+   "seconds": 17.41,
+   "voice": [
+    0.05,
+    17.27
+   ],
+   "speed": 1.033,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "ninth",
+     "nine"
+    ]
+   ]
+  },
+  "2027-02-10": {
+   "as": "1937-02-10",
+   "file": "wx-laugh-2027-02-10-5c9776a098.mp3",
+   "text": "New York weather for Wednesday, February tenth, nineteen thirty-seven. A high of forty-one, with a few snowflakes that couldn't find parking. Tonight, down in the twenties. Tomorrow, dry, and thirty-two. Friday, forty-eight. Up, down, up, down. The thermometer's taking violin lessons.",
+   "copy": "6599122c2886",
+   "seconds": 17.48,
+   "voice": [
+    0.05,
+    17.34
+   ],
+   "speed": 1.051,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "tenth",
+     "ten"
+    ],
+    [
+     "",
+     "up"
+    ]
+   ]
+  },
+  "2027-02-11": {
+   "as": "1937-02-11",
+   "file": "wx-laugh-2027-02-11-bb0727ba89.mp3",
+   "text": "New York weather for Thursday, February eleventh, nineteen thirty-seven. Dry, with a high of thirty-two. Tonight, twenty-seven. Tomorrow, dry, and forty-eight. Saturday, fifty-seven! That's in the shade. In the sun, it'll cost you extra.",
+   "copy": "47fe53f50660",
+   "seconds": 15.09,
+   "voice": [
+    0.05,
+    14.94
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-12": {
+   "as": "1937-02-12",
+   "file": "wx-laugh-2027-02-12-2e3e898686.mp3",
+   "text": "New York weather for Friday, February twelfth, nineteen thirty-seven. It's Lincoln's Birthday, dry, with a high of forty-eight. Tonight, forty. Tomorrow, fifty-seven, the warmest in four weeks. Sunday, better than half an inch of rain. So enjoy tomorrow. Honest.",
+   "copy": "ce61b25a0109",
+   "seconds": 16.66,
+   "voice": [
+    0.05,
+    16.52
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "twelfth",
+     "twelve"
+    ]
+   ]
+  },
+  "2027-02-13": {
+   "as": "1937-02-13",
+   "file": "wx-laugh-2027-02-13-568b54b9ba.mp3",
+   "text": "New York weather for Saturday, February thirteenth, nineteen thirty-seven. Dry, and fifty-seven. If you've got a sweetheart, buy the flowers today. Tomorrow's Valentine's Day, and it's going to rain, half an inch and more, with a high of fifty-three. Nothing says romance like a wet box of chocolates.",
+   "copy": "16e643e9155c",
+   "seconds": 17.5,
+   "voice": [
+    0.05,
+    17.36
+   ],
+   "speed": 1.045,
+   "raw_lufs": -25.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "thirteenth",
+     "thirteen"
+    ]
+   ]
+  },
+  "2027-02-14": {
+   "as": "1937-02-14",
+   "file": "wx-laugh-2027-02-14-ed56d99ceb.mp3",
+   "text": "New York weather for Sunday, February fourteenth, nineteen thirty-seven. Rain, better than half an inch, and fifty-three. It's Valentine's Day, and it's Jack Benny's birthday. He's forty-three. Please don't tell him we said so. Tonight, twenty-nine. Tomorrow, dry, and forty-two.",
+   "copy": "8f5690a0cc46",
+   "seconds": 16.74,
+   "voice": [
+    0.05,
+    16.59
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fourteenth",
+     "fourteen"
+    ]
+   ]
+  },
+  "2027-02-15": {
+   "as": "1937-02-15",
+   "file": "wx-laugh-2027-02-15-40ceb78b34.mp3",
+   "text": "New York weather for Monday, February fifteenth, nineteen thirty-seven. Dry, and forty-two. The candy's half price today, and so is the romance. Tonight, thirty. Tomorrow, thirty-eight, with a few flurries. Wednesday, dry, and forty-two. It's a weather report, folks. They can't all be gems.",
+   "copy": "86f9189b7fe2",
+   "seconds": 17.36,
+   "voice": [
+    0.05,
+    17.22
+   ],
+   "speed": 1.041,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "price",
+     "priced"
+    ]
+   ]
+  },
+  "2027-02-16": {
+   "as": "1937-02-16",
+   "file": "wx-laugh-2027-02-16-0e69bd6fbb.mp3",
+   "text": "New York weather for Tuesday, February sixteenth, nineteen thirty-seven. A high of thirty-eight degrees, and a few flurries, strictly walk-ons. Tonight, twenty-four. Tomorrow, dry, and forty-two. Thursday, dry, and thirty-nine. It's the kind of week that's so ordinary, it could run for office.",
+   "copy": "e3eec6cc30b8",
+   "seconds": 17.43,
+   "voice": [
+    0.05,
+    17.28
+   ],
+   "speed": 1.049,
+   "raw_lufs": -25.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-17": {
+   "as": "1937-02-17",
+   "file": "wx-laugh-2027-02-17-e6a1ed5178.mp3",
+   "text": "New York weather for Wednesday, February seventeenth, nineteen thirty-seven. This morning, twenty-four, then dry, with a high of forty-two. Tonight, twenty-eight. Tomorrow, thirty-nine. Friday, fifty-one. Your overcoat is getting mixed signals, and frankly, so are we.",
+   "copy": "cffa2b71b20c",
+   "seconds": 16.3,
+   "voice": [
+    0.05,
+    16.16
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "seventeenth",
+     "seventeen"
+    ]
+   ]
+  },
+  "2027-02-18": {
+   "as": "1937-02-18",
+   "file": "wx-laugh-2027-02-18-c212fad60b.mp3",
+   "text": "New York weather for Thursday, February eighteenth, nineteen thirty-seven. Dry, with a high of thirty-nine. Tonight, thirty-two. Tomorrow, dry, and fifty-one. Saturday, fifty-one, maybe a sprinkle. Sunday, rain, so if you're planning a parade, try Monday. No, wait, that's worse.",
+   "copy": "597af48fbf0d",
+   "seconds": 17.52,
+   "voice": [
+    0.05,
+    17.37
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighteenth",
+     "eighteen"
+    ]
+   ]
+  },
+  "2027-02-19": {
+   "as": "1937-02-19",
+   "file": "wx-laugh-2027-02-19-4023f933f7.mp3",
+   "text": "New York weather for Friday, February nineteenth, nineteen thirty-seven. Dry, with a high of fifty-one. Tonight, thirty-six. Tomorrow, fifty-one again, with maybe a drop of rain. Sunday, more than a drop. Monday, more than an inch. It's a slow build, but the finish will bring down the house.",
+   "copy": "0df89532210a",
+   "seconds": 17.61,
+   "voice": [
+    0.05,
+    17.46
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "nineteenth",
+     "nineteen"
+    ]
+   ]
+  },
+  "2027-02-20": {
+   "as": "1937-02-20",
+   "file": "wx-laugh-2027-02-20-9df3513858.mp3",
+   "text": "New York weather for Saturday, February twentieth, nineteen thirty-seven. A high of fifty-one, with a drop or two of rain. Tonight, forty. Tomorrow, over a quarter inch of rain, and fifty-four. Monday, over an inch. If you lent somebody an umbrella last month, try to remember who.",
+   "copy": "d8cc4f720923",
+   "seconds": 17.35,
+   "voice": [
+    0.05,
+    17.2
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.1,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "twentieth",
+     "twenty"
+    ]
+   ]
+  },
+  "2027-02-21": {
+   "as": "1937-02-21",
+   "file": "wx-laugh-2027-02-21-69d48409b3.mp3",
+   "text": "New York weather for Sunday, February twenty-first, nineteen thirty-seven. Rain, over a quarter inch, and fifty-four. Tomorrow's Washington's Birthday, with fifty-four degrees and over an inch of rain. He crossed the Delaware. You'll cross Forty-second Street. History will decide who had it worse.",
+   "copy": "4787fbcd1f91",
+   "seconds": 17.52,
+   "voice": [
+    0.05,
+    17.37
+   ],
+   "speed": 1.052,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "forty second",
+     "42nd"
+    ]
+   ]
+  },
+  "2027-02-22": {
+   "as": "1937-02-22",
+   "file": "wx-laugh-2027-02-22-109dfc312d.mp3",
+   "text": "New York weather for Monday, February twenty-second, nineteen thirty-seven. Washington's Birthday. More than an inch of rain, and a high of fifty-four, falling to thirty-two. I cannot tell a lie. It's awful. Tomorrow, forty-four, with a few flurries. Wednesday, dry, and forty-two.",
+   "copy": "d06120a4ab26",
+   "seconds": 17.13,
+   "voice": [
+    0.05,
+    16.98
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-23": {
+   "as": "1937-02-23",
+   "file": "wx-laugh-2027-02-23-2b03876a9e.mp3",
+   "text": "New York weather for Tuesday, February twenty-third, nineteen thirty-seven. A high of forty-four, with a few snowflakes who missed the last train. Tonight, thirty-two. Tomorrow, dry, and forty-two. Thursday, snow, about an inch. That's the trouble with winter. It never knows when to get off.",
+   "copy": "6896b618e3f8",
+   "seconds": 17.36,
+   "voice": [
+    0.05,
+    17.21
+   ],
+   "speed": 1.049,
+   "raw_lufs": -25.3,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "third",
+     "three"
+    ]
+   ]
+  },
+  "2027-02-24": {
+   "as": "1937-02-24",
+   "file": "wx-laugh-2027-02-24-d00138a06d.mp3",
+   "text": "New York weather for Wednesday, February twenty-fourth, nineteen thirty-seven. Dry, with a high of forty-two. Tomorrow, an inch of snow, and thirty-eight, and down to twenty-three by night. Friday, dry, and thirty-seven. If you've got a warm seat, don't get up. Somebody'll take it.",
+   "copy": "297739ffe7ad",
+   "seconds": 16.61,
+   "voice": [
+    0.05,
+    16.47
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "fourth",
+     "four"
+    ]
+   ]
+  },
+  "2027-02-25": {
+   "as": "1937-02-25",
+   "file": "wx-laugh-2027-02-25-661dc7bae8.mp3",
+   "text": "New York weather for Thursday, February twenty-fifth, nineteen thirty-seven. Snow, about an inch, and a high of thirty-eight. It looks lovely, on other people's sidewalks. Tonight, twenty. Tomorrow, dry, and thirty-seven. Saturday, dry, and thirty-eight. Even the weather's playing it safe.",
+   "copy": "34cfe7d778a0",
+   "seconds": 17.42,
+   "voice": [
+    0.05,
+    17.27
+   ],
+   "speed": 1.038,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-26": {
+   "as": "1937-02-26",
+   "file": "wx-laugh-2027-02-26-7c4c57d33d.mp3",
+   "text": "New York weather for Friday, February twenty-sixth, nineteen thirty-seven. This morning, twenty, then dry, with a high of thirty-seven. Tonight, twenty-three. Tomorrow, thirty-eight, and dry. Sunday, thirty-four, and dry. We asked for spring. They said it's on order.",
+   "copy": "0cebbf3ddc94",
+   "seconds": 16.42,
+   "voice": [
+    0.05,
+    16.27
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-02-27": {
+   "as": "1937-02-27",
+   "file": "wx-laugh-2027-02-27-6b6b3833e0.mp3",
+   "text": "New York weather for Saturday, February twenty-seventh, nineteen thirty-seven. Dry, with a high of thirty-eight. Tonight, twenty. Tomorrow, dry, and thirty-four. February has one more day to play, and it's going out the way it came in: cold, and looking for a cheap seat.",
+   "copy": "ae2f05c0b018",
+   "seconds": 16.46,
+   "voice": [
+    0.05,
+    16.32
+   ],
+   "speed": 1.0,
+   "raw_lufs": -25.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eight",
+     "it"
+    ]
+   ]
+  },
+  "2027-02-28": {
+   "as": "1937-02-28",
+   "file": "wx-laugh-2027-02-28-11b3974dec.mp3",
+   "text": "New York weather for Sunday, February twenty-eighth, nineteen thirty-seven. Dry, and thirty-four. Tonight, twenty-three. Tomorrow, the first of March, dry, and forty-six. They say it comes in like a lion. This one's more like a fellow who's lost his hat. Good night, February. Thanks for being short.",
+   "copy": "bc5b711138cf",
+   "seconds": 17.57,
+   "voice": [
+    0.05,
+    17.43
+   ],
+   "speed": 1.06,
+   "raw_lufs": -25.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "eighth",
+     "eight"
+    ]
+   ]
+  }
+ }
+}

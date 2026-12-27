@@ -1,0 +1,985 @@
+{
+ "note": "A station's weather as recorded by tools/weather/record.py, by the day it airs, for tools/weather/approve.py to put on the air.",
+ "voice": "bf_emma",
+ "days": {
+  "2027-01-11": {
+   "as": "1915-01-11",
+   "file": "wx-storytime-2027-01-11-e2f644b491.mp3",
+   "text": "Our story is set in New York, on Monday, January the eleventh, nineteen fifteen. It is a dry, chilly day, thirty-six at its warmest. Tonight, thirty-five. Tomorrow, the plot thickens: more than two inches of rain, and forty-four degrees. On Wednesday, more rain, with a little snow stirred in. You'll want a good book, and a dry chair.",
+   "copy": "2d002f0cdfe9",
+   "seconds": 17.7,
+   "voice": [
+    0.04,
+    17.56
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-12": {
+   "as": "1915-01-12",
+   "file": "wx-storytime-2027-01-12-26fdfd3fcb.mp3",
+   "text": "Our story is set in New York, on Tuesday, January the twelfth, nineteen fifteen. It was a dark day, and it rained, and rained, more than two inches of it, with a high of forty-four. Tonight, thirty-two. Tomorrow, another inch of rain, with a little snow at the edges, and forty-six. Thursday is dry. Every story needs its turning point.",
+   "copy": "99b0d1b49fd3",
+   "seconds": 18.04,
+   "voice": [
+    0.05,
+    17.89
+   ],
+   "raw_lufs": -23.9,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "high of",
+     "higher"
+    ]
+   ]
+  },
+  "2027-01-13": {
+   "as": "1915-01-13",
+   "file": "wx-storytime-2027-01-13-f6e0766e67.mp3",
+   "text": "Our story is set in New York, on Wednesday, January the thirteenth, nineteen fifteen. An inch of rain, and just enough snow to say there was some, with a high of forty-six. Tonight, twenty-eight. Tomorrow, the umbrellas are folded, and it's dry, with a high of forty-four. Friday, a sprinkle, and forty-eight. Our hero may venture out for bread.",
+   "copy": "63223b037d33",
+   "seconds": 18.16,
+   "voice": [
+    0.05,
+    18.01
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "high of",
+     "higher"
+    ],
+    [
+     "high of",
+     "higher"
+    ]
+   ]
+  },
+  "2027-01-14": {
+   "as": "1915-01-14",
+   "file": "wx-storytime-2027-01-14-5ada6a1139.mp3",
+   "text": "Our story is set in New York, on Thursday, January the fourteenth, nineteen fifteen. A dry day, after two very wet ones, with a high of forty-four. Tonight, thirty-seven. Tomorrow, the lightest of sprinkles, and forty-eight. Saturday, dry again, and forty-three. Nothing whatever happens, and it's told beautifully.",
+   "copy": "82590841db37",
+   "seconds": 17.2,
+   "voice": [
+    0.05,
+    17.05
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "high of",
+     "higher"
+    ]
+   ]
+  },
+  "2027-01-15": {
+   "as": "1915-01-15",
+   "file": "wx-storytime-2027-01-15-41f868fa6d.mp3",
+   "text": "Our story is set in New York, on Friday, January the fifteenth, nineteen fifteen. A sprinkle of rain, no more than a line or two, and a high of forty-eight. Tonight, thirty-four. Tomorrow, dry, with a high of forty-three. Sunday, half an inch of rain, and fifty-two. A mild sort of chapter, with an umbrella in it.",
+   "copy": "9ef6f6e995c0",
+   "seconds": 16.7,
+   "voice": [
+    0.05,
+    16.55
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "high of",
+     "higher"
+    ]
+   ]
+  },
+  "2027-01-16": {
+   "as": "1915-01-16",
+   "file": "wx-storytime-2027-01-16-0fc435b17f.mp3",
+   "text": "Our story is set in New York, on Saturday, January the sixteenth, nineteen fifteen. Dry, with a high of forty-three. Tonight, thirty-seven. Tomorrow, rain, nearly half an inch, and mild, with a high of fifty-two. Monday, twice as much rain, and fifty-five. If you've a walk to take, take it on this page, and not the next.",
+   "copy": "fdda50831349",
+   "seconds": 17.39,
+   "voice": [
+    0.05,
+    17.24
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-17": {
+   "as": "1915-01-17",
+   "file": "wx-storytime-2027-01-17-e825decb39.mp3",
+   "text": "Our story is set in New York, on Sunday, January the seventeenth, nineteen fifteen. Rain, nearly half an inch of it, and a soft, mild day, with a high of fifty-two. Tonight, forty-seven. Tomorrow, an inch of rain, and fifty-five. Tuesday, a last light sprinkle, and fifty-eight. Stay by the window. It's a very good place for reading.",
+   "copy": "b5086491a993",
+   "seconds": 18.22,
+   "voice": [
+    0.04,
+    18.07
+   ],
+   "raw_lufs": -23.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-18": {
+   "as": "1915-01-18",
+   "file": "wx-storytime-2027-01-18-b1fabb33f7.mp3",
+   "text": "Our story is set in New York, on Monday, January the eighteenth, nineteen fifteen. Rain, a full inch, on a day so mild, at fifty-five, that January has plainly lost its place. Tomorrow, a last light sprinkle, and fifty-eight, the warmest day of the year so far. By tomorrow night, it's down to thirty-seven. Winter has found the bookmark.",
+   "copy": "fb34e5e4108c",
+   "seconds": 18.91,
+   "voice": [
+    0.05,
+    18.76
+   ],
+   "raw_lufs": -23.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-19": {
+   "as": "1915-01-19",
+   "file": "wx-storytime-2027-01-19-24cbbfd3f4.mp3",
+   "text": "Our story is set in New York, on Tuesday, January the nineteenth, nineteen fifteen. A light sprinkle of rain, and a high of fifty-eight, the warmest since early December. Tonight, in the thirties. Tomorrow, forty-one, with a flake or two of snow. Thursday, thirty-four, and another flake or two. The author is changing the scenery while you sleep.",
+   "copy": "c0e99de23be8",
+   "seconds": 18.41,
+   "voice": [
+    0.05,
+    18.26
+   ],
+   "raw_lufs": -23.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-20": {
+   "as": "1915-01-20",
+   "file": "wx-storytime-2027-01-20-61eb38eb7c.mp3",
+   "text": "Our story is set in New York, on Wednesday, January the twentieth, nineteen fifteen. A high of forty-one degrees, and falling, with a flake or two of snow, just for atmosphere. Tomorrow, a few flakes more, with a high of thirty-four and a low of twenty-three. Friday, a light snow, and thirty-one. It's the sort of chapter that begins with a knock at the door.",
+   "copy": "02fdcbcbf40e",
+   "seconds": 18.25,
+   "voice": [
+    0.05,
+    18.11
+   ],
+   "raw_lufs": -23.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-21": {
+   "as": "1915-01-21",
+   "file": "wx-storytime-2027-01-21-d065c9fbe4.mp3",
+   "text": "Our story is set in New York, on Thursday, January the twenty-first, nineteen fifteen. A cold day, thirty-four at best, with a few flakes of snow. Tonight, twenty-one. Tomorrow, a light snow, less than half an inch, and thirty-one. Then Saturday, snow, and rain, and fifty-four, all in one day. We think the author was paid by the word.",
+   "copy": "c44914f4d829",
+   "seconds": 18.4,
+   "voice": [
+    0.04,
+    18.25
+   ],
+   "raw_lufs": -23.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-22": {
+   "as": "1915-01-22",
+   "file": "wx-storytime-2027-01-22-d8305a9e6a.mp3",
+   "text": "Our story is set in New York, on Friday, January the twenty-second, nineteen fifteen. A light snow, less than half an inch, with a high of thirty-one. Tonight, thirty-one. Tomorrow, the snow turns to rain, better than half an inch, and it climbs to fifty-four. Sunday, thirty-four again. A story with a great deal of incident, and no moral.",
+   "copy": "107fdd093b5b",
+   "seconds": 18.44,
+   "voice": [
+    0.04,
+    18.29
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-23": {
+   "as": "1915-01-23",
+   "file": "wx-storytime-2027-01-23-1d8893d50b.mp3",
+   "text": "Our story is set in New York, on Saturday, January the twenty-third, nineteen fifteen. Snow, and then rain, and then, quite suddenly, fifty-four degrees. Tonight, back down to twenty-nine. Tomorrow, a little rain and a stray flake, with a high of thirty-four. Monday, rain again, and thirty-eight. Reader, bring a coat.",
+   "copy": "0e27dd0e05f7",
+   "seconds": 17.16,
+   "voice": [
+    0.04,
+    17.02
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-24": {
+   "as": "1915-01-24",
+   "file": "wx-storytime-2027-01-24-2782f2d36f.mp3",
+   "text": "Our story is set in New York, on Sunday, January the twenty-fourth, nineteen fifteen. A little rain, a stray flake, and a high of thirty-four. Tonight, thirty. Tomorrow, rain, nearly half an inch, and thirty-eight. Tuesday, dry, and thirty-eight. The sort of Sunday that has an aunt in it, and seed cake, and a clock.",
+   "copy": "af13ee0f282b",
+   "seconds": 16.97,
+   "voice": [
+    0.05,
+    16.82
+   ],
+   "raw_lufs": -23.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-25": {
+   "as": "1915-01-25",
+   "file": "wx-storytime-2027-01-25-11ee920cef.mp3",
+   "text": "Our story is set in New York, on Monday, January the twenty-fifth, nineteen fifteen. Rain, nearly half an inch, and a high of thirty-eight. Tonight, twenty-nine. Tomorrow, dry, and thirty-eight. Wednesday, thirty-six, with perhaps a drop of rain, and perhaps not. We do like an ending that leaves you wondering.",
+   "copy": "181024a066df",
+   "seconds": 16.75,
+   "voice": [
+    0.05,
+    16.61
+   ],
+   "raw_lufs": -23.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-26": {
+   "as": "1915-01-26",
+   "file": "wx-storytime-2027-01-26-91b76c02ea.mp3",
+   "text": "Our story is set in New York, on Tuesday, January the twenty-sixth, nineteen fifteen. Dry, with a high of thirty-eight. Tonight, thirty-three. Tomorrow, thirty-six, and a drop of rain, if that. Thursday, a very little snow, and thirty-eight. After that, it turns bitterly cold. We mention it now, so that nobody can say it wasn't foreshadowed.",
+   "copy": "d7b4b5e85a08",
+   "seconds": 18.7,
+   "voice": [
+    0.05,
+    18.55
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-01-27": {
+   "as": "1915-01-27",
+   "file": "wx-storytime-2027-01-27-845b5df6f5.mp3",
+   "text": "Our story is set in New York, on Wednesday, January the twenty-seventh, nineteen fifteen. A drop of rain, hardly worth its own sentence, and a high of thirty-six. Tonight, near thirty. Tomorrow, a very little snow, and thirty-eight. Friday, dry and cold, twenty-eight by day and seventeen by night. Somebody in this story ought to be knitting.",
+   "copy": "53ac1cba6cd4",
+   "seconds": 18.85,
+   "voice": [
+    0.05,
+    18.7
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-28": {
+   "as": "1915-01-28",
+   "file": "wx-storytime-2027-01-28-af1a77ef36.mp3",
+   "text": "Our story is set in New York, on Thursday, January the twenty-eighth, nineteen fifteen. A very little snow, not enough to bury a clue, and a high of thirty-eight. Then the cold comes down. Tomorrow, dry, twenty-eight by day and seventeen by night. Saturday, twelve in the morning, and twenty-four in the afternoon. Pull the blanket up. That's better.",
+   "copy": "5617ae0b8ebf",
+   "seconds": 18.69,
+   "voice": [
+    0.05,
+    18.54
+   ],
+   "raw_lufs": -23.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-29": {
+   "as": "1915-01-29",
+   "file": "wx-storytime-2027-01-29-73d6a6d5e5.mp3",
+   "text": "Our story is set in New York, on Friday, January the twenty-ninth, nineteen fifteen. Dry and very cold, no more than twenty-eight. Tonight, twelve. Tomorrow, twenty-four, the coldest day of the whole tale so far. Sunday, thirty-six, with snow, and then rain. If the kettle were a character, it would be the hero.",
+   "copy": "ac5223e9414e",
+   "seconds": 17.2,
+   "voice": [
+    0.05,
+    17.05
+   ],
+   "raw_lufs": -24.0,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-30": {
+   "as": "1915-01-30",
+   "file": "wx-storytime-2027-01-30-1cf8b68979.mp3",
+   "text": "Our story is set in New York, on Saturday, January the thirtieth, nineteen fifteen. This morning, twelve degrees, the coldest since Christmas week. Dry, with a high of twenty-four. Tonight, eighteen. Tomorrow, an inch and a half of snow, with rain after it, and thirty-six. Monday, rain and more rain. The hero has only the one pair of boots.",
+   "copy": "9c47d33329b7",
+   "seconds": 18.66,
+   "voice": [
+    0.05,
+    18.51
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-01-31": {
+   "as": "1915-01-31",
+   "file": "wx-storytime-2027-01-31-a2e7818686.mp3",
+   "text": "Our story is set in New York, on Sunday, January the thirty-first, nineteen fifteen. An inch and a half of snow, and rain besides, with a high of thirty-six. Tonight, thirty. Tomorrow, more than two inches of rain, and forty-three. Tuesday, colder, with snow. This is what is known as a sweeping saga.",
+   "copy": "79387d605ffa",
+   "seconds": 16.97,
+   "voice": [
+    0.05,
+    16.82
+   ],
+   "raw_lufs": -23.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-01": {
+   "as": "1915-02-01",
+   "file": "wx-storytime-2027-02-01-be5b5e7de9.mp3",
+   "text": "Our story is set in New York, on Monday, February the first, nineteen fifteen. Rain, more than two inches of it, with a high of forty-three. Tomorrow, colder, thirty at best and twenty-one by night, with more than two inches of snow. Wednesday, two inches more. The next chapter is called, simply, Shovels.",
+   "copy": "d88ccffa0708",
+   "seconds": 16.07,
+   "voice": [
+    0.05,
+    15.92
+   ],
+   "raw_lufs": -23.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "the first",
+     "one"
+    ],
+    [
+     "high of",
+     "higher"
+    ]
+   ]
+  },
+  "2027-02-02": {
+   "as": "1915-02-02",
+   "file": "wx-storytime-2027-02-02-d41d987057.mp3",
+   "text": "Our story is set in New York, on Tuesday, February the second, nineteen fifteen. Snow, more than two inches of it, with a high of thirty. Tonight, twenty. Tomorrow, two inches more, and only twenty-three. Thursday, a flurry, and thirty-one. It's the day of the groundhog, who makes a brief appearance, and thinks better of it.",
+   "copy": "5a4a7ce60b57",
+   "seconds": 16.91,
+   "voice": [
+    0.05,
+    16.76
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "the second",
+     "two"
+    ]
+   ]
+  },
+  "2027-02-03": {
+   "as": "1915-02-03",
+   "file": "wx-storytime-2027-02-03-e5756fbf45.mp3",
+   "text": "Our story is set in New York, on Wednesday, February the third, nineteen fifteen. Snow, two inches of it, for four on the ground, and a high of only twenty-three. Tonight, twenty-one. Tomorrow, a stray flake, and thirty-one. Friday, a sprinkle, and forty-four. The illustrations, in this part of the book, are mostly white.",
+   "copy": "06376c55fdb6",
+   "seconds": 16.88,
+   "voice": [
+    0.05,
+    16.73
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "the third",
+     "three"
+    ]
+   ]
+  },
+  "2027-02-04": {
+   "as": "1915-02-04",
+   "file": "wx-storytime-2027-02-04-726277bdc6.mp3",
+   "text": "Our story is set in New York, on Thursday, February the fourth, nineteen fifteen. Snow on the ground, three inches of it, a stray flake in the air, and a high of thirty-one. Tonight, twenty-seven. Tomorrow, a sprinkle, and forty-four. Saturday, rain, and fifty-five. By then, the snowman will have been written out altogether.",
+   "copy": "493dc9ac949d",
+   "seconds": 17.32,
+   "voice": [
+    0.05,
+    17.17
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "the fourth",
+     "four"
+    ]
+   ]
+  },
+  "2027-02-05": {
+   "as": "1915-02-05",
+   "file": "wx-storytime-2027-02-05-af827261d9.mp3",
+   "text": "Our story is set in New York, on Friday, February the fifth, nineteen fifteen. A sprinkle of rain on the last inch of snow, with a high of forty-four. Tonight, forty-one. Tomorrow, rain, nearly half an inch, and a balmy fifty-five. Sunday, dry, and forty-two. The snowman's hat was found in the morning. The rest was a puddle.",
+   "copy": "0288859025ee",
+   "seconds": 17.92,
+   "voice": [
+    0.05,
+    17.77
+   ],
+   "raw_lufs": -23.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "the fifth",
+     "five"
+    ]
+   ]
+  },
+  "2027-02-06": {
+   "as": "1915-02-06",
+   "file": "wx-storytime-2027-02-06-08a1caa57e.mp3",
+   "text": "Our story is set in New York, on Saturday, February the sixth, nineteen fifteen. Rain, nearly half an inch, and mild, with a high of fifty-five. Tomorrow, dry, with a high of forty-two, and thirty-four by night. Monday, dry, and thirty-five. A chapter of puddles, umbrellas, and one very good hat, which does not survive it.",
+   "copy": "3cc8f71c9e1e",
+   "seconds": 17.42,
+   "voice": [
+    0.05,
+    17.27
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-07": {
+   "as": "1915-02-07",
+   "file": "wx-storytime-2027-02-07-f7f04a7269.mp3",
+   "text": "Our story is set in New York, on Sunday, February the seventh, nineteen fifteen. Dry, with a high of forty-two. Tonight, near thirty. Tomorrow, dry, with a high of thirty-five. Tuesday, colder, only twenty-nine, and sixteen by night. A long, dry, quiet stretch begins, and it's a great thing for getting to the end of a novel.",
+   "copy": "dbfc9424d87f",
+   "seconds": 17.77,
+   "voice": [
+    0.05,
+    17.62
+   ],
+   "raw_lufs": -23.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-08": {
+   "as": "1915-02-08",
+   "file": "wx-storytime-2027-02-08-ae177c9692.mp3",
+   "text": "Our story is set in New York, on Monday, February the eighth, nineteen fifteen. Dry, with a high of thirty-five. Tomorrow, dry and colder, twenty-nine by day, and sixteen by night. Wednesday, thirteen at dawn, and thirty-one. Nobody goes out. Everybody talks. It's that kind of a book.",
+   "copy": "15d70650104a",
+   "seconds": 15.88,
+   "voice": [
+    0.05,
+    15.73
+   ],
+   "raw_lufs": -23.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "the",
+     ""
+    ]
+   ]
+  },
+  "2027-02-09": {
+   "as": "1915-02-09",
+   "file": "wx-storytime-2027-02-09-54791444b5.mp3",
+   "text": "Our story is set in New York, on Tuesday, February the ninth, nineteen fifteen. Dry and cold, twenty-nine at the warmest. Tonight, thirteen. Tomorrow, dry, with a high of thirty-one. Thursday, forty-five. The wolf at the door has been let in, and turns out to be rather nice, once he's been given some soup.",
+   "copy": "7ec451753b12",
+   "seconds": 16.73,
+   "voice": [
+    0.05,
+    16.58
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "the ninth",
+     "nine"
+    ]
+   ]
+  },
+  "2027-02-10": {
+   "as": "1915-02-10",
+   "file": "wx-storytime-2027-02-10-57ba178aa1.mp3",
+   "text": "Our story is set in New York, on Wednesday, February the tenth, nineteen fifteen. This morning, thirteen degrees, then dry, with a high of thirty-one. Tonight, twenty-five. Tomorrow, dry, with a high of forty-five. Friday, forty-nine, and a drop of rain, perhaps. Take heart. The middle of the book is always the coldest part.",
+   "copy": "77e3bb9184ca",
+   "seconds": 17.27,
+   "voice": [
+    0.05,
+    17.12
+   ],
+   "raw_lufs": -23.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-11": {
+   "as": "1915-02-11",
+   "file": "wx-storytime-2027-02-11-ce3c926eb1.mp3",
+   "text": "Our story is set in New York, on Thursday, February the eleventh, nineteen fifteen. Dry and milder, with a high of forty-five. Tonight, thirty-nine. Tomorrow, forty-nine, and perhaps a drop of rain. Saturday, dry, and forty-one. A pleasant day for walking to the library, and a pleasanter one for walking back.",
+   "copy": "a542a95219b4",
+   "seconds": 16.98,
+   "voice": [
+    0.05,
+    16.84
+   ],
+   "raw_lufs": -23.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-12": {
+   "as": "1915-02-12",
+   "file": "wx-storytime-2027-02-12-2a7819de9a.mp3",
+   "text": "Our story is set in New York, on Friday, February the twelfth, nineteen fifteen. It is Lincoln's Birthday, forty-nine degrees, with perhaps one drop of rain. Tonight, thirty-three. Tomorrow, dry, and forty-one. Sunday, a sprinkle, and forty-six. He was a great reader, you know, and by a worse light than yours.",
+   "copy": "149ccd29f1ff",
+   "seconds": 16.82,
+   "voice": [
+    0.05,
+    16.67
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-13": {
+   "as": "1915-02-13",
+   "file": "wx-storytime-2027-02-13-a44c58cf27.mp3",
+   "text": "Our story is set in New York, on Saturday, February the thirteenth, nineteen fifteen. Dry, with a high of forty-one. Tonight, thirty-six. Tomorrow, Valentine's Day, with the merest sprinkle, and forty-six. Monday, rain, and fifty-eight. Somewhere in the city, a young man is trying to find a rhyme for Gertrude.",
+   "copy": "0e3a3d31a7b4",
+   "seconds": 16.82,
+   "voice": [
+    0.05,
+    16.68
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "the thirteenth",
+     "thirteen"
+    ]
+   ]
+  },
+  "2027-02-14": {
+   "as": "1915-02-14",
+   "file": "wx-storytime-2027-02-14-898f3e6139.mp3",
+   "text": "Our story is set in New York, on Sunday, February the fourteenth, nineteen fifteen. A love story, naturally. The merest sprinkle of rain, and a high of forty-six. Tonight, thirty-nine. Tomorrow, half an inch of rain, and a warm fifty-eight. Tuesday, a sprinkle more, and fifty. They lived happily, and rather damply, ever after.",
+   "copy": "a0d05bb099cf",
+   "seconds": 18.01,
+   "voice": [
+    0.05,
+    17.86
+   ],
+   "raw_lufs": -23.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-15": {
+   "as": "1915-02-15",
+   "file": "wx-storytime-2027-02-15-d4338d1f8a.mp3",
+   "text": "Our story is set in New York, on Monday, February the fifteenth, nineteen fifteen. Rain, half an inch, on a day as mild as April, with a high of fifty-eight. Tonight, near forty. Tomorrow, a sprinkle more, and fifty. Wednesday, dry, and thirty-nine. The spring in this story is what we call a red herring.",
+   "copy": "639e16de9e41",
+   "seconds": 16.34,
+   "voice": [
+    0.05,
+    16.2
+   ],
+   "raw_lufs": -23.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-16": {
+   "as": "1915-02-16",
+   "file": "wx-storytime-2027-02-16-aa998a6d37.mp3",
+   "text": "Our story is set in New York, on Tuesday, February the sixteenth, nineteen fifteen. A sprinkle of rain, and a high of fifty. Tomorrow, dry and colder, thirty-nine by day, and twenty-eight by night. Thursday, thirty-five. A door closes softly, somewhere in the house, and somebody says it was only the cat. You know better.",
+   "copy": "6677d01f89ec",
+   "seconds": 17.34,
+   "voice": [
+    0.05,
+    17.2
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-17": {
+   "as": "1915-02-17",
+   "file": "wx-storytime-2027-02-17-c35c949fb1.mp3",
+   "text": "Our story is set in New York, on Wednesday, February the seventeenth, nineteen fifteen. Dry, with a high of thirty-nine. Tonight, twenty-two. Tomorrow, dry, and thirty-five. Friday, dry, and forty-one. A whole week begins here in which hardly a drop falls. You may read it on a park bench, if you wear your scarf.",
+   "copy": "474f8812de02",
+   "seconds": 17.05,
+   "voice": [
+    0.05,
+    16.9
+   ],
+   "raw_lufs": -23.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-18": {
+   "as": "1915-02-18",
+   "file": "wx-storytime-2027-02-18-269e307008.mp3",
+   "text": "Our story is set in New York, on Thursday, February the eighteenth, nineteen fifteen. Dry and cold, with a high of thirty-five. Tonight, twenty-five. Tomorrow, dry, with a high of forty-one. Saturday, fifty-one. It's an old, old plot. The cold goes out, looking for somebody, and the warm comes in by the other door.",
+   "copy": "58f857ab1391",
+   "seconds": 17.09,
+   "voice": [
+    0.05,
+    16.95
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-19": {
+   "as": "1915-02-19",
+   "file": "wx-storytime-2027-02-19-a568bb8109.mp3",
+   "text": "Our story is set in New York, on Friday, February the nineteenth, nineteen fifteen. Dry, with a high of forty-one. Tonight, thirty-two. Tomorrow, dry and mild, with a high of fifty-one. Sunday, forty-eight. An excellent weekend for a picnic, on page forty, provided everybody has brought a rug.",
+   "copy": "911e492a6eb2",
+   "seconds": 16.43,
+   "voice": [
+    0.05,
+    16.29
+   ],
+   "raw_lufs": -23.8,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "high of",
+     "higher"
+    ],
+    [
+     "high of",
+     "higher"
+    ]
+   ]
+  },
+  "2027-02-20": {
+   "as": "1915-02-20",
+   "file": "wx-storytime-2027-02-20-16e1c3cdfa.mp3",
+   "text": "Our story is set in New York, on Saturday, February the twentieth, nineteen fifteen. Dry and mild, with a high of fifty-one. Tonight, thirty-four. Tomorrow, dry, with a high of forty-eight. Monday, dry, and forty-nine. The children have been sent out to play, and the house, for the length of one chapter, is silent.",
+   "copy": "85ff349ca36f",
+   "seconds": 16.86,
+   "voice": [
+    0.05,
+    16.72
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-21": {
+   "as": "1915-02-21",
+   "file": "wx-storytime-2027-02-21-31bdd1490b.mp3",
+   "text": "Our story is set in New York, on Sunday, February the twenty-first, nineteen fifteen. Dry, with a high of forty-eight. Tonight, thirty-four. Tomorrow, Washington's Birthday, dry, and forty-nine. Tuesday, fifty-one, and a drop of rain. You'll remember the boy, and the cherry tree. A good story, and very likely, only a story.",
+   "copy": "233bffecca96",
+   "seconds": 17.63,
+   "voice": [
+    0.04,
+    17.48
+   ],
+   "raw_lufs": -23.4,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-22": {
+   "as": "1915-02-22",
+   "file": "wx-storytime-2027-02-22-86aa5e8d01.mp3",
+   "text": "Our story is set in New York, on Monday, February the twenty-second, nineteen fifteen. Washington's Birthday, dry, with a high of forty-nine. Tonight, forty-one. Tomorrow, fifty-one, and a drop of rain. Wednesday, an inch and a half. All this fine weather was the calm before it, and any reader could have told you so.",
+   "copy": "91ef32d17a33",
+   "seconds": 17.24,
+   "voice": [
+    0.05,
+    17.09
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "high of",
+     "higher"
+    ]
+   ]
+  },
+  "2027-02-23": {
+   "as": "1915-02-23",
+   "file": "wx-storytime-2027-02-23-4ba1f66252.mp3",
+   "text": "Our story is set in New York, on Tuesday, February the twenty-third, nineteen fifteen. A drop of rain, no more, and a high of fifty-one. Tonight, forty-six. Tomorrow, an inch and a half of rain, and fifty-three. Thursday, another quarter inch, and fifty. Fetch in the washing, the cat, and the second volume.",
+   "copy": "0689dfd1bcb1",
+   "seconds": 16.34,
+   "voice": [
+    0.05,
+    16.2
+   ],
+   "raw_lufs": -23.5,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-24": {
+   "as": "1915-02-24",
+   "file": "wx-storytime-2027-02-24-f8c6dc6d22.mp3",
+   "text": "Our story is set in New York, on Wednesday, February the twenty-fourth, nineteen fifteen. Rain, an inch and a half of it, and mild, with a high of fifty-three. Tonight, in the forties. Tomorrow, more rain, a quarter of an inch, and fifty. Friday, colder. The rain on the roof is reading aloud. Do let it finish.",
+   "copy": "040068d0d53d",
+   "seconds": 16.68,
+   "voice": [
+    0.05,
+    16.53
+   ],
+   "raw_lufs": -23.2,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-25": {
+   "as": "1915-02-25",
+   "file": "wx-storytime-2027-02-25-d6629b333b.mp3",
+   "text": "Our story is set in New York, on Thursday, February the twenty-fifth, nineteen fifteen. Rain, a quarter of an inch, with a high of fifty. Tomorrow, colder, forty by day and twenty-six by night, with perhaps a flake of snow. Saturday, dry, and thirty-one. Nobody expected winter in the last chapter. That's why the author put it there.",
+   "copy": "866e78307fc4",
+   "seconds": 18.46,
+   "voice": [
+    0.05,
+    18.32
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  },
+  "2027-02-26": {
+   "as": "1915-02-26",
+   "file": "wx-storytime-2027-02-26-e95a5db068.mp3",
+   "text": "Our story is set in New York, on Friday, February the twenty-sixth, nineteen fifteen. A flake of snow, perhaps two, and a high of forty, falling to twenty-six. Tomorrow, dry and cold, thirty-one by day, and nineteen by night. Sunday, thirty-seven. The villain is back, and he's left the window open.",
+   "copy": "118178f793d9",
+   "seconds": 16.58,
+   "voice": [
+    0.05,
+    16.43
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "sixth",
+     "six"
+    ]
+   ]
+  },
+  "2027-02-27": {
+   "as": "1915-02-27",
+   "file": "wx-storytime-2027-02-27-a6d169b96c.mp3",
+   "text": "Our story is set in New York, on Saturday, February the twenty-seventh, nineteen fifteen. Dry and cold, with a high of thirty-one. Tonight, twenty-four. Tomorrow, dry, with a high of thirty-seven. Monday, the first of March, dry, and thirty-eight. Only a page or two of winter left, we think. We've peeked.",
+   "copy": "1df6fc48154e",
+   "seconds": 16.66,
+   "voice": [
+    0.05,
+    16.52
+   ],
+   "raw_lufs": -23.6,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": [
+    [
+     "peeked",
+     "peaked"
+    ]
+   ]
+  },
+  "2027-02-28": {
+   "as": "1915-02-28",
+   "file": "wx-storytime-2027-02-28-3bec13c3c2.mp3",
+   "text": "Our story is set in New York, on Sunday, February the twenty-eighth, nineteen fifteen. Dry, with a high of thirty-seven. Tonight, twenty-two. Tomorrow, March, dry, with a high of thirty-eight. Tuesday, forty-four. And so February closes, a little damp, a little cold, and, on the whole, very well told. The end.",
+   "copy": "7a78f8bee861",
+   "seconds": 16.9,
+   "voice": [
+    0.05,
+    16.75
+   ],
+   "raw_lufs": -23.7,
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4"
+   },
+   "off": []
+  }
+ }
+}
