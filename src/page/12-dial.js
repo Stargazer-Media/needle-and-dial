@@ -28,11 +28,11 @@ function spread(xs, gap) {
   }
   return g.flatMap((c) => Array.from({ length: c.n }, (_, k) => c.x + (k - (c.n - 1) / 2) * gap));
 }
-// AM at the top, then shortwave, then FM. The band that's on is drawn whole, its figures over its ticks and its
+// AM at the top, then shortwave, then FM, a little lower where a thin one comes first, to clear the strip's edge. The band that's on is drawn whole, its figures over its ticks and its
 // stations' call letters under them, each on a patch of clear paper that the needle goes behind; the other two are a line each with a dot a station, there to compare and to switch to.
 function drawDial() {
   const svg = $('#dialSvg'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
-  const small = narrowDial(W), thin = small ? 13 : 14, whole = H - 2 * thin, left = padOf(W)[0], out = [], px = (x) => x.toFixed(1); let y = 0;
+  const small = narrowDial(W), thin = small ? 13 : 14, top = R.band === 'AM' ? 0 : small ? 2 : 4, whole = H - 2 * thin - top, left = padOf(W)[0], out = [], px = (x) => x.toFixed(1); let y = top;
   for (const band of ['AM', 'SW', 'FM']) {
     const act = R.band === band, [a, b] = RANGE[band], clear = (x, top, w) => `<rect x="${px(x - w / 2)}" y="${px(top)}" width="${px(w)}" height="14"/>`, line = y + (act ? (small ? whole - 11 : whole / 2 + 1) : thin / 2), across = `d="M${px(fx(band, a, W))} ${line}H${px(fx(band, b, W))}"`, g = [];
     const at = bandStations(band).map((S) => ({ S, x: fx(band, S.f, W) })).sort((p, q) => p.x - q.x).filter((o, i, all) => !i || o.x !== all[i - 1].x); // two stations on one frequency (840's) are one dot

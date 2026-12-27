@@ -5,9 +5,10 @@ colours and its key ink (src/stations.json, "inks"). The page prints the big one
 
   KEY-plates.webp        its picture parted into plates, 720 px, its foot on the bottom edge: how much of the first
                          colour (red), the second (green) and the key ink (blue) goes where in dots, and the key
-                         plate's drawing (LEVELS, in alpha: a line, a thing too thin to outline, a wire or a twig,
-                         which is ink by day and bare paper by night, and the rest of it: in that order up from
-                         nothing, so that an edge drawn soft never passes for something else)
+                         plate's drawing (LEVELS, in alpha: a line; a thing too thin to be seen by its outline, a
+                         wire or a lattice, which is ink by day and the picture's paper by night; and the rest of
+                         it: in that order up from nothing, so that an edge drawn soft never passes for something
+                         else)
   KEY-call.svg           its call letters, as outlines in a face of its own
   KEY.webp               its poster for the wall, 440 x 572 px, with room at the top for the call letters, which the
                          page sets there, and KEY-night.webp for a device in its dark setting
@@ -21,8 +22,9 @@ grain.webp, the grain of the stock, which every flat colour of the site has.
   python3 tools/posters.py --cut KEY picture.png [drawing.png]
                                                    a picture (cut out, on a clear ground) into its plates, and the rest;
                                                    the drawing, lined up with it, is white where the key plate has a
-                                                   line, a light grey (75%) on thin things, and black elsewhere (KEY
-                                                   can be plain, the hut and mast of the pages)
+                                                   line, a light grey (75%) on thin things, and black elsewhere:
+                                                   by night a line is the ground's own ink, so a mast in outline
+                                                   would fall to pieces (KEY can be plain, the pages' hut and mast)
   python3 tools/posters.py --letters KEY face.ttf  its call letters in that face
   python3 tools/posters.py --sheets folder         the prints under the lock-screen pictures and the share picture, for
                                                    tools/icons.js, which letters them

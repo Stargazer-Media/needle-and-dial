@@ -50,9 +50,10 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
 - [ ] Its call letters, in a typeface of their own under an open license, named in `face` for Credits to thank:
   `python3 tools/posters.py --letters <key> face.ttf`.
 - [ ] Its picture: a building that is the station (the detectives' diner under a fedora, the space station's rocket on
-  its pad), on a clear ground, 1,000 px or more, and its drawing: the same view in black lines on white, twice the
-  size. `python3 tools/posters.py --cut <key> picture.png drawing.png` parts them into the station's inks and prints
-  the small ones. Until there is one, `cp posters/plain-plates.webp posters/<key>-plates.webp` and
+  its pad), on a clear ground, 1,000 px or more, and its drawing: the same view in white lines on black, twice the
+  size, with what is thin (a wire, a mast, a railing) in light grey, 75%.
+  `python3 tools/posters.py --cut <key> picture.png drawing.png` parts them into the station's inks and prints the
+  small ones. Until there is one, `cp posters/plain-plates.webp posters/<key>-plates.webp` and
   `python3 tools/posters.py <key>` give it a transmitter hut and its mast.
 - [ ] `node tools/icons.js` draws its picture for the lock screen.
 
