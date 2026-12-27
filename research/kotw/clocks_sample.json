@@ -1291,5 +1291,344 @@
 {"sh": "takefive", "dt": "2011-02-21", "i": "KbndTakeFive02-21-11", "f": "TakeFive_Daily.mp3", "d": 307},
 {"sh": "takefive", "dt": "2011-02-22", "i": "TakeFive02-22-11", "f": "TakeFive_Daily41.mp3", "d": 270},
 {"sh": "takefive", "dt": "2011-02-23", "i": "KbndTakeFive02-23-11", "f": "TakeFive_Daily1.mp3", "d": 296}
+]},
+{"name":"WJZM in Clarksville, Tennessee; Oliver B. Greene","hours":5.0,"files":[
+{"sh": "gmc", "dt": "2014-02-17", "i": "wjzm021714gmc", "f": "wjzm021714gmc.mp3", "d": 10986, "from": 2940, "to": 10986},
+{"sh": "gmc", "dt": "2014-01-21", "i": "wjzm012114gmc", "f": "wjzm012114gmc.mp3", "d": 10948, "from": 2820, "to": 10948},
+{"sh": "gospel", "dt": null, "i": "04-wed-133935878", "f": "01-Sun-137079933.mp3", "d": 1740}
+]},
+{"name":"WJZM in Clarksville, Tennessee; Scientific American","hours":4.8,"files":[
+{"sh": "gmc", "dt": "2014-02-19", "i": "wjzm021914gmc", "f": "wjzm021914gmc.mp3", "d": 11143, "from": 2760, "to": 11143},
+{"sh": "gmc", "dt": "2014-02-20", "i": "wjzm022014gmc", "f": "wjzm022014gmc.mp3", "d": 10993, "from": 2700, "to": 10993},
+{"sh": "science", "dt": "2010-02-15", "i": "sciam60s", "f": "sciam_0887.mp3", "d": 74},
+{"sh": "science", "dt": "2010-02-16", "i": "sciam60s", "f": "sciam_0888.mp3", "d": 77},
+{"sh": "science", "dt": "2010-02-17", "i": "sciam60s", "f": "sciam_0889.mp3", "d": 76},
+{"sh": "science", "dt": "2010-02-18", "i": "sciam60s", "f": "sciam_0890.mp3", "d": 74},
+{"sh": "science", "dt": "2010-02-19", "i": "sciam60s", "f": "sciam_0891.mp3", "d": 76},
+{"sh": "science", "dt": "2010-02-22", "i": "sciam60s", "f": "sciam_0892.mp3", "d": 76},
+{"sh": "science", "dt": "2010-02-23", "i": "sciam60s", "f": "sciam_0893.mp3", "d": 76},
+{"sh": "science", "dt": "2010-02-24", "i": "sciam60s", "f": "sciam_0894.mp3", "d": 74},
+{"sh": "science", "dt": "2010-02-25", "i": "sciam60s", "f": "sciam_0895.mp3", "d": 76},
+{"sh": "science", "dt": "2010-02-26", "i": "sciam60s", "f": "sciam_0896.mp3", "d": 76}
+]},
+{"name":"WJZM in Clarksville, Tennessee","hours":4.8,"files":[
+{"sh": "gmc", "dt": "2014-02-21", "i": "wjzm022114gmc", "f": "wjzm022114gmc.mp3", "d": 11126, "from": 2580, "to": 11126},
+{"sh": "gmc", "dt": "2014-02-24", "i": "wjzm022414gmc", "f": "wjzm022414gmc.mp3", "d": 11019, "from": 2340, "to": 11019}
+]},
+{"name":"WJZM in Clarksville, Tennessee","hours":4.9,"files":[
+{"sh": "gmc", "dt": "2014-02-25", "i": "wjzm022514gmc", "f": "wjzm022514gmc.mp3", "d": 10976, "from": 2280, "to": 10976},
+{"sh": "gmc", "dt": "2014-02-26", "i": "wjzm022614gmc", "f": "wjzm022614gmc.mp3", "d": 10996, "from": 2160, "to": 10996}
+]},
+{"name":"WJZM in Clarksville, Tennessee","hours":4.9,"files":[
+{"sh": "gmc", "dt": "2014-02-27", "i": "wjzm022714gmc", "f": "wjzm022714gmc.mp3", "d": 10960, "from": 2100, "to": 10960},
+{"sh": "gmc", "dt": "2014-02-28", "i": "wjzm022814gmc", "f": "wjzm022814gmc.mp3", "d": 10822, "from": 1980, "to": 10822}
+]},
+{"name":"WJZM in Clarksville, Tennessee","hours":4.9,"files":[
+{"sh": "campbell", "dt": "2016-02-19", "i": "wjzm021916gmc", "f": "wjzm021916MWR.mp3", "d": 1519},
+{"sh": "campbell", "dt": "2016-02-26", "i": "wjzm022616gmc", "f": "wjzm022616mwr.mp3", "d": 1613},
+{"sh": "maxhealth", "dt": "2014-02-05", "i": "wjzm020514dd", "f": "wjzm020514dd.mp3", "d": 3670},
+{"sh": "myb", "dt": "2016-02-17", "i": "wjzm021716myb", "f": "wjzm021716myb.mp3", "d": 3557},
+{"sh": "myb", "dt": "2015-02-25", "i": "wjzm022515MYB", "f": "wjzm022515MYB.mp3", "d": 3627},
+{"sh": "myb", "dt": "2014-02-26", "i": "wjzm022614myb", "f": "wjzm022614myb.mp3", "d": 3648}
+]},
+{"name":"WJZM in Clarksville, Tennessee; WQXE in Elizabethtown, Kentucky","hours":4.9,"files":[
+{"sh": "sportstalk", "dt": "2016-02-15", "i": "wjzm021516st", "f": "wjzm021516st.mp3", "d": 5719, "to": 5400, "from": 0},
+{"sh": "sportstalk", "dt": "2016-02-18", "i": "wjzm021816ST", "f": "wjzm021816ST.mp3", "d": 7296, "to": 5400, "from": 0},
+{"sh": "sportstalk", "dt": "2016-02-22", "i": "wjzm022216st", "f": "wjzm022216st.mp3", "d": 7322, "to": 5400, "from": 0},
+{"sh": "bugs", "dt": "2020-08-28", "i": "amywheresthatbug-082820", "f": "AMYWHERESTHATBUG082820.mp3", "d": 302},
+{"sh": "bugs", "dt": "2021-08-25", "i": "letstalkaboutbugsamy-082521", "f": "LETSTALKABOUTBUGSAMY082521.mp3", "d": 328},
+{"sh": "bugs", "dt": "2024-08-28", "i": "letstalkaboutbugsamy-082824", "f": "LETSTALKABOUTBUGSAMY082824.mp3", "d": 298},
+{"sh": "chamber", "dt": "2022-04-12", "i": "chambermatters-041222", "f": "CHAMBERMATTERS041222.mp3", "d": 201},
+{"sh": "chamber", "dt": "2023-04-11", "i": "chamber-matters-041123", "f": "ChamberMatters041123.mp3", "d": 266}
+]},
+{"name":"WJZM in Clarksville, Tennessee; KSAV, an internet station; Paul Harvey","hours":4.9,"files":[
+{"sh": "sportstalk", "dt": "2016-02-25", "i": "wjzm022516st", "f": "wjzm022516st.mp3", "d": 7273, "to": 5400, "from": 0},
+{"sh": "countdown", "dt": null, "i": "cc1972_201905", "f": "cc1974.mp3", "d": 6582},
+{"sh": "swing", "dt": "2014-03-29", "i": "TheSwingMuseumWithJanEberle", "f": "MillerHour-032914.mp3", "d": 3575},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Ancient_Inventor_Paul_Jr.mp3", "d": 220},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Ancient_Scalpel.mp3", "d": 215},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Ancient_Snowstorm.mp3", "d": 223},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Andorra_Military_Paul_Jr.mp3", "d": 227},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Andrew_Carnegie_Paul_Jr.mp3", "d": 224},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Andrew_Jackson.mp3", "d": 228},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Andrew_Jackson_2_Paul_Jr.mp3", "d": 230},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Andrew_Johnson.mp3", "d": 227},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Antique_SUV_Paul_Jr.mp3", "d": 223},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Archduke_Ferdinand.mp3", "d": 228}
+]},
+{"name":"KBND in Bend, Oregon; KQAD in Luverne, Minnesota","hours":4.9,"files":[
+{"sh": "julia", "dt": "2012-02-18", "i": "CookingWithJulia2-18-12GaryLewisBillValentineSykesMitchell", "f": "2-18LewisValentineSykes.mp3", "d": 2376},
+{"sh": "julia", "dt": "2012-02-25", "i": "CookingWithJulia2-25-12-TimGarling", "f": "2-25Garling.mp3", "d": 2349},
+{"sh": "julia", "dt": "2011-02-19", "i": "CookingWithJulia02-19-11", "f": "2-19CookingWithJulia-Lybeck.mp3", "d": 2400},
+{"sh": "julia", "dt": "2011-02-26", "i": "CookingWithJulia02-26-11", "f": "2-26Barbeau.mp3", "d": 2395},
+{"sh": "garden", "dt": "2012-02-18", "i": "1110KbndGardenTalk21812", "f": "Gt2-18Pod.mp3", "d": 4901},
+{"sh": "newsmakers", "dt": "2014-04-06", "i": "PatBaustianNewsmakers4614", "f": "Pat Baustian Newsmakers 4-6-14.mp3", "d": 610},
+{"sh": "newsmakers", "dt": "2015-04-09", "i": "RockCountyLibrary", "f": "Library.mp3", "d": 673},
+{"sh": "newsmakers", "dt": "2015-04-15", "i": "MeaslesNewsmakers", "f": "Measles Newsmakers.mp3", "d": 381},
+{"sh": "newsmakers", "dt": "2015-04-27", "i": "RummageSales", "f": "Rummage Sales.mp3", "d": 474},
+{"sh": "newsmakers", "dt": "2014-07-24", "i": "NewsmakersArchAllies", "f": "Newsmakers 7-24-14.mp3", "d": 441},
+{"sh": "newsmakers", "dt": "2015-10-05", "i": "JohnCall4", "f": "John Call.mp3", "d": 631}
+]},
+{"name":"KBND in Bend, Oregon","hours":4.9,"files":[
+{"sh": "garden", "dt": "2012-02-25", "i": "1110KbndGardenTalkWithDougStott", "f": "2-25-12Podcast.mp3", "d": 4823},
+{"sh": "takefive", "dt": "2011-04-21", "i": "1110KbndTakeFive42111Lawncare", "f": "TakeFive110421LawnCarePodcast.mp3", "d": 308},
+{"sh": "takefive", "dt": "2011-04-25", "i": "1110KbndTakeFive42511CongressmanGregWalden", "f": "TakeFive110425GregWaldenPodcast.mp3", "d": 300},
+{"sh": "takefive", "dt": "2011-04-28", "i": "1110KbndTakeFive42811-RenewableEnergy", "f": "TakeFive110448RenewableEnergyDebatePodcast.mp3", "d": 301},
+{"sh": "takefive", "dt": "2011-04-29", "i": "1110KbndTakeFive429112ndStreetTheaterReview", "f": "TakeFive110429SecondStTheaterPodcast.mp3", "d": 298},
+{"sh": "takefive", "dt": "2011-05-02", "i": "1110KbndTakeFive5211SusanCastillo", "f": "TakeFive110502SusanCastilloX.mp3", "d": 300},
+{"sh": "takefive", "dt": "2011-05-04", "i": "1110KbndTakeFive5411PronghornGolfCourse", "f": "TakeFive110504Pronghorn.mp3", "d": 298},
+{"sh": "takefive", "dt": "2011-05-05", "i": "1110KbndTakeFive5511RaisingChickens", "f": "TakeFive110505RaisingChickensX.mp3", "d": 299},
+{"sh": "takefive", "dt": "2011-05-06", "i": "1110KbndTakeFive5611DistractedByCtc", "f": "TakeFive110506Distracted.mp3", "d": 286},
+{"sh": "takefive", "dt": "2011-05-10", "i": "1110KbndTakeFive51011CraterLake", "f": "CraterLakeMix.mp3", "d": 299},
+{"sh": "takefive", "dt": "2011-05-11", "i": "1110KbndTakeFive5-11-11RiversEdgeGolfCourse", "f": "TakeFive110511RiversEdge.mp3", "d": 297},
+{"sh": "takefive", "dt": "2011-05-12", "i": "1110KbndTakeFive05-12-11TheExpenseOfPoverty", "f": "TakeFive110512ExpensivePovertyX.mp3", "d": 278},
+{"sh": "takefive", "dt": "2011-05-17", "i": "1110KbndTakeFive5-17-11-HorseNeglect", "f": "TakeFive110517HorseNeglectX.mp3", "d": 299},
+{"sh": "takefive", "dt": "2011-05-18", "i": "1110KbndTakeFive5-18-11LostTracksGolfCourse", "f": "TakeFive110518LostTracksX.mp3", "d": 309},
+{"sh": "takefive", "dt": "2011-05-20", "i": "1110KbndTakeFive52011RolandWhite", "f": "TakeFive110520RolandWhite.mp3", "d": 282},
+{"sh": "takefive", "dt": "2011-05-24", "i": "1110KbndTakeFive52411BendHighLifeSkills", "f": "LifeSkillsMix.mp3", "d": 299},
+{"sh": "takefive", "dt": "2011-05-27", "i": "1110KbndTakeFive52711RonSteenBand", "f": "TakeFive110527RonSteenBand.mp3", "d": 300},
+{"sh": "takefive", "dt": "2010-11-09", "i": "1110KbndRadioNewsTakeFive11-9-10MountBachelor", "f": "TakeFive1109MtBachelor.mp3", "d": 291},
+{"sh": "takefive", "dt": "2010-11-11", "i": "1110KbndRadioNews11-11-10TakeFiveParkwaySafety", "f": "TakeFive1111ParkwaySafety.mp3", "d": 297},
+{"sh": "takefive", "dt": "2010-10-21", "i": "1110KbndRadioNews10-21-10TakeFiveDmvFlap", "f": "TakeFive1021DmvFlap.mp3", "d": 309},
+{"sh": "takefive", "dt": "2012-05-10", "i": "1110KbndTakeFive05-10-12LocalRealEstateTrends", "f": "TakeFive051012LocalRealEstateTrendsX.mp3", "d": 307},
+{"sh": "yourtown", "dt": "2012-03-26", "i": "1110KbndYourTown03-26-12CentralOregonMagazine-photographers", "f": "120327Photographers.mp3", "d": 707},
+{"sh": "yourtown", "dt": "2012-03-28", "i": "1110KbndYourTown3-28-12SheriffLarryBlanton", "f": "120328SherriffBlanton.mp3", "d": 789},
+{"sh": "yourtown", "dt": "2012-03-29", "i": "1110KbndYourTown3-29-12AlastairPaterson-TheAspirationalAlliance", "f": "Yt120329AlastairPattersonRev.mp3", "d": 715},
+{"sh": "yourtown", "dt": "2013-03-27", "i": "1110KbndYourTown32713", "f": "032813ChrisCarney.mp3", "d": 491},
+{"sh": "yourtown", "dt": "2013-03-29", "i": "1110KbndYourTown32913", "f": "Yt130329JasonConger.mp3", "d": 514},
+{"sh": "yourtown", "dt": "2011-04-06", "i": "1110KbndYourTown4611MidOregonCreditUnion", "f": "AmShow110406CreditUnion.mp3", "d": 725},
+{"sh": "yourtown", "dt": "2011-04-11", "i": "1110KbndYourTown-4-11-11-BendLaPineSchoolsBoundary", "f": "AmShow110411Wilkinson.mp3", "d": 732},
+{"sh": "yourtown", "dt": "2011-04-12", "i": "1110KbndYourTown41211-PeterMurphyWithOdot", "f": "AmShow110412PeterMurphy.mp3", "d": 782},
+{"sh": "yourtown", "dt": "2011-04-13", "i": "1110KbndYourTown04-13-11EarlyChildhood", "f": "AmShow110413EarlyChildhood.mp3", "d": 738},
+{"sh": "yourtown", "dt": "2011-04-14", "i": "1110KbndYourTown41411-CityOfBend", "f": "AmShow110414EricKing.mp3", "d": 748}
+]},
+{"name":"KBND in Bend, Oregon","hours":4.8,"files":[
+{"sh": "yourtown", "dt": "2011-04-19", "i": "1110KbndYourTown41911BillValentine", "f": "AmShow110419Valentine.mp3", "d": 775},
+{"sh": "yourtown", "dt": "2011-04-20", "i": "1110KbndYourTown42011LibertyRally", "f": "AmShow110420Patriots.mp3", "d": 717},
+{"sh": "yourtown", "dt": "2011-04-21", "i": "1110KbndYourTown42111GeorgeEndicott", "f": "AmShow110421Endicott.mp3", "d": 677},
+{"sh": "yourtown", "dt": "2011-04-25", "i": "1110KbndYourTown42511KidsCenter", "f": "AmShow110425KidsCenter.mp3", "d": 772},
+{"sh": "yourtown", "dt": "2011-04-26", "i": "1110kbndYourTown42611SeanWattWithHomeFederalBank", "f": "AmShow110426SeanWatt.mp3", "d": 789},
+{"sh": "yourtown", "dt": "2011-04-27", "i": "1110KbndYourTown42711SheriffLarryBlanton", "f": "AmShow110427SheriffBlanton.mp3", "d": 792},
+{"sh": "yourtown", "dt": "2011-04-27", "i": "1110KbndYourTown4-27-11CrookedRiverRanchGolfCourse", "f": "TakeFive0427CcrGolfPodcast.mp3", "d": 285},
+{"sh": "yourtown", "dt": "2011-04-28", "i": "1110KbndYourTown42811PatriciaGradyWithLifewise", "f": "AmShow110428PatriciaGrady.mp3", "d": 764},
+{"sh": "yourtown", "dt": "2012-04-03", "i": "1110KbndYourTown4312CompassCommercial", "f": "T50402Compass.mp3", "d": 1234},
+{"sh": "yourtown", "dt": "2012-04-03", "i": "1110KbndYourTown4-3-12Abilitree", "f": "Yt120403Abilitree.mp3", "d": 1060},
+{"sh": "yourtown", "dt": "2012-04-04", "i": "1110KbndYourTown4-4-12MidOregonCreditUnion", "f": "Yt120404MidOregonFcu.mp3", "d": 929},
+{"sh": "yourtown", "dt": "2012-04-05", "i": "1110KbndYourTown4512TowerTheatre", "f": "Yt120405TowerTheatre.mp3", "d": 852},
+{"sh": "yourtown", "dt": "2012-04-09", "i": "1110KbndYourTown4-9-12BrianJenningsPart2", "f": "Yt120409BrianJennings.mp3", "d": 1908},
+{"sh": "yourtown", "dt": "2012-04-09", "i": "1110KbndYourTown4-9-12BrianJenningsPart1", "f": "Yt120409BrianJenningsSeg1.mp3", "d": 437},
+{"sh": "yourtown", "dt": "2012-04-10", "i": "1110KbndYourTown4-10-12Sprinklers", "f": "Yt120410ISprinklers.mp3", "d": 485},
+{"sh": "yourtown", "dt": "2012-04-11", "i": "1110KbndYourTown041112CrimeVictims", "f": "Yt120411CrimeVictimsPart2.mp3", "d": 567},
+{"sh": "yourtown", "dt": "2012-04-11", "i": "1110KbndYourTown041112KidsCenter", "f": "Yt120411IKidsCenterPart1.mp3", "d": 707},
+{"sh": "yourtown", "dt": "2012-04-12", "i": "1110KbndYourTown4-12-12-Part1BoysGirlsClub", "f": "Yt120412BoysNGirlsClub.mp3", "d": 757},
+{"sh": "yourtown", "dt": "2012-04-12", "i": "1110KbndYourTown41212-Part2CityOfBend", "f": "YtPt2120412CityOfBendPodcast.mp3", "d": 727},
+{"sh": "yourtown", "dt": "2012-04-13", "i": "1110KbndYourTown4-13-12Part1JasonConderAndSeniors", "f": "Yt120413SeniorsConger.mp3", "d": 751},
+{"sh": "yourtown", "dt": "2012-04-13", "i": "1110KbndYourTown4-13-12TaxFreedomDay", "f": "Yt120413TaxFreedomDay.mp3", "d": 548},
+{"sh": "yourtown", "dt": "2012-04-16", "i": "1110KbndYourTown4-16-12CollegeChoices", "f": "Yt120416IiiCollege.mp3", "d": 813}
+]},
+{"name":"KBND in Bend, Oregon","hours":4.9,"files":[
+{"sh": "yourtown", "dt": "2012-04-16", "i": "1110KbndYourTown41612Parts12-OsuCascadesYouthConcussion", "f": "Yt1204161and2ForPodcast.mp3", "d": 821},
+{"sh": "yourtown", "dt": "2012-04-17", "i": "1110KbndYourTown04-17-12PeterMurphyWithOdot", "f": "Yt120417PeterMurphyOdot.mp3", "d": 1775},
+{"sh": "yourtown", "dt": "2012-04-17", "i": "1110KbndYourTown41712-RedmondHumaneSociety", "f": "Yt120417RdmHumaneSociety.mp3", "d": 605},
+{"sh": "yourtown", "dt": "2012-04-18", "i": "1110KbndYourTown41812Part1-GaryLewis", "f": "Yt120418SegIGaryLewis.mp3", "d": 575},
+{"sh": "yourtown", "dt": "2012-04-18", "i": "1110KbndYourTown4-18-12Part2-RedmondMayorGeorgeEndicott", "f": "Yt120418SegIi-3Mix.mp3", "d": 896},
+{"sh": "yourtown", "dt": "2012-04-19", "i": "1110KbndYourTown4-19-12ChuckArnold", "f": "Yt120419SegIiChuckArnold.mp3", "d": 598},
+{"sh": "yourtown", "dt": "2012-04-19", "i": "1110KbndYourTown4-19-12Part1JackieHooper", "f": "Yt120419SegIJackieHooper.mp3", "d": 818},
+{"sh": "yourtown", "dt": "2012-04-20", "i": "1110KbndYourTown42012JohnStaffordcentralOregonMagazine", "f": "Yt120420JohnStafford.mp3", "d": 425},
+{"sh": "yourtown", "dt": "2012-04-20", "i": "1110KbndYourTown4-20-12Part1-KimCurleyCommuteOptions", "f": "Yt120420KimCurley.mp3", "d": 387},
+{"sh": "yourtown", "dt": "2012-04-20", "i": "1110KbndYourTown42012RedmondPatriots", "f": "Yt120420RdmPatriots.mp3", "d": 547},
+{"sh": "yourtown", "dt": "2012-04-23", "i": "1110KbndYourTown42312Casa", "f": "Yt120423Casa.mp3", "d": 451},
+{"sh": "yourtown", "dt": "2012-04-23", "i": "1110KbndYourTown4-23-12Part2sunriver", "f": "Yt120423Sunriver.mp3", "d": 560},
+{"sh": "yourtown", "dt": "2012-04-24", "i": "1110KbndYourTown4-24-12Edco", "f": "Yt120424Edco.mp3", "d": 903},
+{"sh": "yourtown", "dt": "2012-04-24", "i": "1110KbndYourTown4-24-12Edco", "f": "Yt120424Globetrotter.mp3", "d": 445},
+{"sh": "yourtown", "dt": "2012-04-25", "i": "1110KbndYourTown42512GaryHughes", "f": "Yt120425GaryHughes.mp3", "d": 373},
+{"sh": "yourtown", "dt": "2012-04-25", "i": "1110KbndYourTown42512GaryLewis", "f": "Yt120425GaryLewis.mp3", "d": 320},
+{"sh": "yourtown", "dt": "2012-04-25", "i": "110KbndYourTown42512LarryBlanton", "f": "Yt120425LarryBlanton.mp3", "d": 583},
+{"sh": "yourtown", "dt": "2012-04-26", "i": "1110KbndYourTown42612JaneMeyer", "f": "Yt120426JaneMeyer.mp3", "d": 705},
+{"sh": "yourtown", "dt": "2012-04-26", "i": "1110KbndYourTown42612PovertySimulation", "f": "Yt120426PovertySimulation.mp3", "d": 288},
+{"sh": "yourtown", "dt": "2012-04-27", "i": "1110KbndYourTown4-27-12-JohnKruseWithNwOutdoorsShow", "f": "Yt120427JohnKruse.mp3", "d": 375},
+{"sh": "yourtown", "dt": "2012-04-27", "i": "1110KbndYourTown42712RidgeviewHighSchool", "f": "Yt120427RdmHigh.mp3", "d": 371},
+{"sh": "yourtown", "dt": "2012-04-30", "i": "1110KbndYourTown043012DrugDisposal", "f": "120430RxDrugDisposal.mp3", "d": 411},
+{"sh": "yourtown", "dt": "2012-04-30", "i": "1110KbndYourTown43012FirePrevention", "f": "Yt120430FirePrevention.mp3", "d": 1030},
+{"sh": "yourtown", "dt": "2013-04-01", "i": "1110KbndYourTown4213", "f": "Yt130401Both.mp3", "d": 866},
+{"sh": "yourtown", "dt": "2013-04-03", "i": "1110KbndYourTown4313", "f": "Yt130403Both.mp3", "d": 863},
+{"sh": "yourtown", "dt": "2013-04-04", "i": "1110KbndYourTown4413", "f": "Yt130404Both.mp3", "d": 954},
+{"sh": "yourtown", "dt": "2013-04-08", "i": "1110KbndYourTown4812", "f": "Yt130408BendSchools.mp3", "d": 586}
+]},
+{"name":"KBND in Bend, Oregon; WKAC in Athens, Alabama; Matt Greene","hours":4.9,"files":[
+{"sh": "yourtown", "dt": "2013-04-09", "i": "1110KbndYourTown4913", "f": "Yt130409Botc.mp3", "d": 545},
+{"sh": "yourtown", "dt": "2013-04-10", "i": "1110KbndYourTown41013", "f": "130410Tom.mp3", "d": 571},
+{"sh": "yourtown", "dt": "2013-04-11", "i": "1110KbndYourTown041113", "f": "Yt130411.mp3", "d": 410},
+{"sh": "yourtown", "dt": "2013-04-12", "i": "1110KbndYourTown41213", "f": "Yt130412Suicide.mp3", "d": 602},
+{"sh": "yourtown", "dt": "2013-04-15", "i": "1110KbndYourTown41513", "f": "Yt130415CoccMath.mp3", "d": 574},
+{"sh": "yourtown", "dt": "2013-04-16", "i": "1110KbndYourTown041613", "f": "Yt041613Odot.mp3", "d": 546},
+{"sh": "yourtown", "dt": "2013-04-17", "i": "1110KbndYourTown41713", "f": "Yt130417Redmond.mp3", "d": 569},
+{"sh": "yourtown", "dt": "2013-04-18", "i": "1110KbndYourTown41813", "f": "Yt130418Both.mp3", "d": 840},
+{"sh": "yourtown", "dt": "2013-04-19", "i": "1110KbndYourTown041913", "f": "130419YourTownJettstream.mp3", "d": 1260},
+{"sh": "yourtown", "dt": "2013-04-23", "i": "1110KbndYourTown022313", "f": "Yt130423BizExpo.mp3", "d": 620},
+{"sh": "yourtown", "dt": "2013-04-24", "i": "1110KbndYourTown42413", "f": "Yt130424SheriffBlanton.mp3", "d": 488},
+{"sh": "yourtown", "dt": "2013-04-26", "i": "1110KbndYourTown42613", "f": "Yt130426BendFollies.mp3", "d": 460},
+{"sh": "yourtown", "dt": "2013-04-29", "i": "1110KbndYourTown42913", "f": "Yt130429Both.mp3", "d": 780},
+{"sh": "yourtown", "dt": "2013-04-30", "i": "1110KbndYourTown43013", "f": "Yt130430SoldierSongs.mp3", "d": 494},
+{"sh": "tailgate", "dt": "2016-02-27", "i": "TailgateTalk02-27-16", "f": "Tailgate Talk.mp3", "d": 3598},
+{"sh": "haysmill", "dt": "2016-02-28", "i": "HaysMill02-28-16And03-06-16", "f": "Hays Mill 02-28-16.mp3", "d": 1740},
+{"sh": "moll", "dt": "2021-02-21", "i": "stephen-moll-02-14-21-and-02-21-21", "f": "Stephen Moll 02-21-21.mp3", "d": 1720},
+{"sh": "history", "dt": "2021-02-15", "i": "tihpodcastMonFeb152021", "f": "today-in-history-e2069-Mon-Feb-15-2021.mp3", "d": 239},
+{"sh": "history", "dt": "2021-02-16", "i": "tihpodcastTueFeb162021", "f": "today-in-history-e2070-Tue-Feb-16-2021.mp3", "d": 198},
+{"sh": "history", "dt": "2016-02-17", "i": "TodayInHistoryWedFeb172016", "f": "Today_In_History_Wed-Feb-17-2016.mp3", "d": 213},
+{"sh": "history", "dt": "2016-02-19", "i": "TodayInHistoryFriFeb192016", "f": "Today_In_History_Fri-Feb-19-2016.mp3", "d": 208},
+{"sh": "history", "dt": "2016-02-23", "i": "TodayInHistoryTueFeb232016", "f": "Today_In_History_Tue-Feb-23-2016.mp3", "d": 275},
+{"sh": "history", "dt": "2022-02-24", "i": "tihpodcastThuFeb242022", "f": "today-in-history-e2442-Thu-Feb-24-2022.mp3", "d": 133},
+{"sh": "history", "dt": "2018-02-25", "i": "tihpodcastSunFeb252018", "f": "today-in-history-e996-Sun-Feb-25-2018.mp3", "d": 328},
+{"sh": "history", "dt": "2018-02-26", "i": "tihpodcastMonFeb262018", "f": "today-in-history-e997-Mon-Feb-26-2018.mp3", "d": 319}
+]},
+{"name":"WKAC in Athens, Alabama","hours":5.0,"files":[
+{"sh": "dial", "dt": "2011-02-14", "i": "Classifieds02-14-11", "f": "Classifieds.mp3", "d": 3565},
+{"sh": "dial", "dt": "2011-03-01", "i": "Classifieds03-01-11", "f": "Classifieds.mp3", "d": 3716},
+{"sh": "dial", "dt": "2011-02-23", "i": "Classifieds02-23-11", "f": "Classifieds.mp3", "d": 3644},
+{"sh": "dial", "dt": "2011-03-24", "i": "Classifieds03-24-11", "f": "Classifieds.mp3", "d": 3682},
+{"sh": "dial", "dt": "2011-02-25", "i": "Classifieds02-25-11", "f": "Classifieds.mp3", "d": 3355}
+]},
+{"name":"WKAC in Athens, Alabama","hours":4.5,"files":[
+{"sh": "dial", "dt": "2011-03-08", "i": "Classifieds03-08-11", "f": "Classifieds.mp3", "d": 3584},
+{"sh": "dial", "dt": "2011-03-02", "i": "Classifieds03-02-11Abd03-03-11", "f": "Classifieds03-02-11.mp3", "d": 3673},
+{"sh": "dial", "dt": "2011-03-31", "i": "Classifieds03-31-11", "f": "Classifieds.mp3", "d": 3561},
+{"sh": "dial", "dt": "2011-03-11", "i": "Classifieds03-11-11", "f": "Classifieds.mp3", "d": 3649},
+{"sh": "horses", "dt": "2016-02-15", "i": "AllAboutHorses02-15-16", "f": "All About Horses.mp3", "d": 1830}
+]},
+{"name":"WKAC in Athens, Alabama; Pacific Garden Mission, Chicago","hours":4.7,"files":[
+{"sh": "horses", "dt": "2016-02-22", "i": "WKACMonday02-22-16", "f": "All About Horses.mp3", "d": 1794},
+{"sh": "thrifty", "dt": "2010-06-08", "i": "TwoThriftySisters06-08-10", "f": "TwoThriftySisters06-08-10.mp3", "d": 1594},
+{"sh": "thrifty", "dt": "2010-06-15", "i": "TwoThriftySisters06-15-10", "f": "TwoThriftySisters06-15-10.mp3", "d": 1991},
+{"sh": "playaction", "dt": "2022-02-16", "i": "playaction-sports-report-02-16-22", "f": "PlayAction Sports Report.mp3", "d": 1514},
+{"sh": "playaction", "dt": "2022-02-23", "i": "playaction-sports-report-02-23-22", "f": "PlayAction Sports Report.mp3", "d": 1706},
+{"sh": "danw", "dt": "2011-02-14", "i": "DanWilliams02-14-11", "f": "DanWilliams02-14-11.mp3", "d": 3110},
+{"sh": "turner", "dt": "2020-02-24", "i": "wkacmonday02-24-20", "f": "Tennessee Valley Spotlight.mp3", "d": 3410},
+{"sh": "unshackled", "dt": "1978-11-05", "i": "d14ae4c1-5b47-4d50-80d9-9e3c27e2c794", "f": "08c7960f687c004449bff8f68c99989d07f3f6a37a16fabcf0635792b5f23be0.mp3", "d": 1836}
+]},
+{"name":"WKAC in Athens, Alabama","hours":4.9,"files":[
+{"sh": "markw", "dt": "2019-02-15", "i": "MarkWhite02-15-19", "f": "Mark White.mp3", "d": 3570},
+{"sh": "markw", "dt": "2019-02-22", "i": "MarkWhite02-22-19", "f": "Mark White.mp3", "d": 3570},
+{"sh": "dialsat", "dt": "2011-02-19", "i": "Classifieds02-19-11", "f": "SaturdayClassifieds.mp3", "d": 3502},
+{"sh": "dialsat", "dt": "2011-02-26", "i": "Classifieds02-26-11", "f": "SaturdayClassifieds.mp3", "d": 3374},
+{"sh": "tailgate", "dt": "2016-02-20", "i": "TailgateTalk02-20-16", "f": "Tailgate Talk.mp3", "d": 3591}
+]},
+{"name":"KDTH in Dubuque, Iowa","hours":4.4,"files":[
+{"sh": "father", "dt": "2021-02-18", "i": "father-andy-feb-18", "f": "Father Andy Feb 18.mp3", "d": 692},
+{"sh": "father", "dt": "2021-02-25", "i": "father-andy-feb-25", "f": "Father Andy Feb 25.mp3", "d": 600},
+{"sh": "votts", "dt": "2021-02-15", "i": "votts-february-15-2021", "f": "VOTTS-FEBRUARY 15, 2021.mp3", "d": 1320},
+{"sh": "votts", "dt": "2022-02-15", "i": "votts-feb152022", "f": "votts-feb152022.mp3", "d": 1601},
+{"sh": "votts", "dt": "2021-02-17", "i": "votts-february-17-2021", "f": "VOTTS-FEBRUARY 17, 2021.mp3", "d": 1560},
+{"sh": "votts", "dt": "2022-02-17", "i": "votts-feb172022", "f": "votts-feb172022.mp3", "d": 1412},
+{"sh": "votts", "dt": "2021-02-19", "i": "votts-february-19-2021", "f": "VOTTS-FEBRUARY 19, 2021.mp3", "d": 1579},
+{"sh": "votts", "dt": "2021-02-22", "i": "votts-february-22-2021", "f": "VOTTS-FEBRUARY 22, 2021.mp3", "d": 1337},
+{"sh": "votts", "dt": "2021-02-23", "i": "votts-february-23-2021", "f": "VOTTS-FEBRUARY 23, 2021.mp3", "d": 1216},
+{"sh": "votts", "dt": "2021-02-24", "i": "votts-february-24-2021", "f": "VOTTS-FEBRUARY 24, 2021.mp3", "d": 1578},
+{"sh": "votts", "dt": "2019-02-21", "i": "VOTTSFEBRUARY212019", "f": "VOTTS-FEBRUARY 21, 2019.mp3", "d": 1385},
+{"sh": "votts", "dt": "2019-02-22", "i": "VOTTSFEBRUARY222019", "f": "VOTTS-FEBRUARY 22, 2019.mp3", "d": 1503}
+]},
+{"name":"KDTH in Dubuque, Iowa","hours":4.4,"files":[
+{"sh": "coaches", "dt": "2022-02-19", "i": "coaches-show-2-19-22", "f": "COACHES SHOW 2-19-22.mp3", "d": 3688},
+{"sh": "basketball", "dt": "2017-02-20", "i": "BHSBB02202017", "f": "BHSBB 02-20-2017.mp3", "d": 6087},
+{"sh": "basketball", "dt": "2018-02-21", "i": "GHSBB08212018", "f": "GHSBB 08-21-2018.mp3", "d": 6027}
+]},
+{"name":"KDTH in Dubuque, Iowa; KORN in Mitchell, South Dakota","hours":5.0,"files":[
+{"sh": "basketball", "dt": "2017-02-27", "i": "BHSBB02272017", "f": "BHSBB 02-27-2017.MP3", "d": 6511},
+{"sh": "basketball", "dt": "2017-02-28", "i": "BHSBB02282017", "f": "BHSBB 02-28-2017.MP3", "d": 7555},
+{"sh": "kornsports", "dt": "2016-02-15", "i": "February2016KORNSports", "f": "Sports Update Feb 15.MP3", "d": 277},
+{"sh": "kornsports", "dt": "2016-02-16", "i": "February2016KORNSports", "f": "Sports Update Feb 16.MP3", "d": 394},
+{"sh": "kornsports", "dt": "2016-02-17", "i": "February2016KORNSports", "f": "Sports Update Feb 17.MP3", "d": 466},
+{"sh": "kornsports", "dt": "2016-02-18", "i": "February2016KORNSports", "f": "Sports Update Feb 18.MP3", "d": 486},
+{"sh": "kornsports", "dt": "2016-02-19", "i": "February2016KORNSports", "f": "Sports Update Feb 19.MP3", "d": 294},
+{"sh": "kornsports", "dt": "2016-02-22", "i": "February2016KORNSports", "f": "Sports Update Feb 22.MP3", "d": 438},
+{"sh": "kornsports", "dt": "2016-02-23", "i": "February2016KORNSports", "f": "Sports Update Feb 23.MP3", "d": 374},
+{"sh": "kornsports", "dt": "2016-02-24", "i": "February2016KORNSports", "f": "Sports Update Feb 24.MP3", "d": 369},
+{"sh": "kornsports", "dt": "2016-02-25", "i": "February2016KORNSports", "f": "Sports Update Feb 25.MP3", "d": 406},
+{"sh": "kornsports", "dt": "2016-02-26", "i": "February2016KORNSports", "f": "Sports Update Feb 26.MP3", "d": 254}
+]},
+{"name":"Gassaway, West Virginia","hours":4.0,"files":[
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_026.mp3", "d": 3597},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_028.mp3", "d": 3634},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_029.mp3", "d": 3634},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_030.mp3", "d": 3620}
+]},
+{"name":"Gassaway, West Virginia","hours":4.1,"files":[
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_031.mp3", "d": 3650},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_032.mp3", "d": 3648},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_033.mp3", "d": 3638},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_034.mp3", "d": 3645}
+]},
+{"name":"Gassaway, West Virginia; KCHW in Chewelah, Washington","hours":4.0,"files":[
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_035.mp3", "d": 3592},
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_036.mp3", "d": 3645},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113536", "f": "DJH 120 Bossa Nova.mp3", "d": 3513},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113537", "f": "DJH 121 Illinois Jazz Musicians.mp3", "d": 3502}
+]},
+{"name":"KSAV, an internet station","hours":4.0,"files":[
+{"sh": "rhythm", "dt": "2019-02-21", "i": "RockinInRhythm", "f": "ksav-cummings-022119.mp3", "d": 3600},
+{"sh": "rhythm", "dt": "2019-02-28", "i": "RockinInRhythm", "f": "ksav-cummings-022819.mp3", "d": 3604},
+{"sh": "rhythm", "dt": "2019-01-24", "i": "RockinInRhythm", "f": "ksav-cummings-012419.mp3", "d": 3600},
+{"sh": "mostly", "dt": "2013-02-28", "i": "mm022813", "f": "ksav-cummings-022813.mp3", "d": 3601}
+]},
+{"name":"KSAV, an internet station","hours":5.0,"files":[
+{"sh": "mostly", "dt": "2013-03-07", "i": "mm030913", "f": "ksav-cummings-030713.mp3", "d": 3600},
+{"sh": "frank", "dt": "2013-03-02", "i": "pf030213", "f": "ksav-pf-030213.mp3", "d": 3609},
+{"sh": "frank", "dt": "2013-03-09", "i": "pf030913", "f": "ksav-pf-030913.mp3", "d": 3605},
+{"sh": "swing", "dt": "2014-03-22", "i": "TheSwingMuseumWithJanEberle", "f": "CountBasie-032214.mp3", "d": 3560},
+{"sh": "swing", "dt": "2012-03-24", "i": "TheSwingMuseumWithJanEberle", "f": "BillieHoliday-032412.mp3", "d": 3582}
+]},
+{"name":"WRIR in Richmond, Virginia","hours":4.0,"files":[
+{"sh": "edge", "dt": "2010-02-17", "i": "radio4all-39925", "f": "3782-1-edge_of_am_-_fat_tuesday_2010.mp3", "d": 7356},
+{"sh": "edge", "dt": "2012-02-21", "i": "radio4all-59330", "f": "3782-1-edge_of_am_20120221.mp3", "d": 7138}
+]},
+{"name":"WRIR in Richmond, Virginia","hours":4.0,"files":[
+{"sh": "edge", "dt": "2009-02-24", "i": "radio4all-32155", "f": "3782-1-edge_of_am_feb_24_2009.mp3", "d": 7226},
+{"sh": "edge", "dt": "2010-02-08", "i": "radio4all-39571", "f": "3782-1-edge_of_am_-_feb_8_2010.mp3", "d": 7246}
+]},
+{"name":"WHAI in Greenfield, Massachusetts","hours":3.7,"files":[
+{"sh": "mintz", "dt": "1993-02-21", "i": "whai-aaron-mintz-2-21-93-1-mardi-gras-unscoped", "f": "WHAI Aaron Mintz 2-21-93-1 Mardi Gras Unscoped.mp3", "d": 3537},
+{"sh": "mintz", "dt": "1993-02-21", "i": "whai-aaron-mintz-2-21-93-1-mardi-gras-unscoped", "f": "WHAI Aaron Mintz 2-21-93-2 Mardi Gras Unscoped.mp3", "d": 3307},
+{"sh": "mintz", "dt": "1993-02-21", "i": "whai-aaron-mintz-2-21-93-1-mardi-gras-unscoped", "f": "WHAI Aaron Mintz 2-21-93-3 Mardi Gras Unscoped.mp3", "d": 3026},
+{"sh": "mintz", "dt": "1993-02-21", "i": "whai-aaron-mintz-2-21-93-1-mardi-gras-unscoped", "f": "WHAI Aaron Mintz 2 21 93-4 Mardi Gras Unscoped.mp3", "d": 3480}
+]},
+{"name":"WHAI in Greenfield, Massachusetts","hours":3.9,"files":[
+{"sh": "mintz", "dt": "1997-03-02", "i": "whai-aaron-mintz-sound-alike-acts-3-2-97-unscoped", "f": "WHAI Aaron Mintz Sound Alike Acts 3-2-97-1 Unscoped.mp3", "d": 5411},
+{"sh": "mintz", "dt": "1997-03-02", "i": "whai-aaron-mintz-sound-alike-acts-3-2-97-unscoped", "f": "WHAI Aaron Mintz Sound Alike Acts 3-2-97-2 Unscoped.mp3", "d": 5521},
+{"sh": "mintz", "dt": "1997-03-02", "i": "whai-aaron-mintz-sound-alike-acts-3-2-97-unscoped", "f": "WHAI Aaron Mintz Sound Alike Acts 3-2-97-3 Unscoped.mp3", "d": 2971}
+]},
+{"name":"KCHW in Chewelah, Washington","hours":4.9,"files":[
+{"sh": "drjazz", "dt": null, "i": "radio4all-113531", "f": "DJH 115 Standards XV.mp3", "d": 3585},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113532", "f": "DJH 116 Caribbean Jazz.mp3", "d": 3468},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113533", "f": "DJH 117 Missouri Jazz Musicians.mp3", "d": 3540},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113534", "f": "DJH 118 Vocalese.mp3", "d": 3520},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113535", "f": "DJH 119 Andy Razaf - Songwriter.mp3", "d": 3537}
+]},
+{"name":"WDWS in Champaign, Illinois; WLNG in Sag Harbor, New York","hours":4.9,"files":[
+{"sh": "standard", "dt": "2010-02-21", "i": "WdwsStandardTimeFebruary21st2010", "f": "02-21-10WDWS1400AMChampaignIllinois0602CST.MP3", "d": 12267, "from": 2280, "to": 7680},
+{"sh": "standard", "dt": "2010-02-28", "i": "WdwsStandardTimeFebruary28th2010", "f": "02-28-10WDWS1400AMChampaignIllinois0600CST.MP3", "d": 12427, "from": 1800, "to": 7800},
+{"sh": "wlng", "dt": "2015-03-07", "i": "scotty-hart-wlng-fm-sag-harbor-ny-march-7-2015-unscoped", "f": "Scotty Hart, WLNG-FM Sag Harbor, NY March 7, 2015 Pt.1 (Unscoped).mp3", "d": 2997},
+{"sh": "wlng", "dt": "2015-03-07", "i": "scotty-hart-wlng-fm-sag-harbor-ny-march-7-2015-unscoped", "f": "Scotty Hart, WLNG-FM Sag Harbor, NY March 7, 2015 Pt.2 (Unscoped).mp3", "d": 3067}
+]},
+{"name":"WNOI in Flora, Illinois; KVIK in Decorah, Iowa","hours":4.9,"files":[
+{"sh": "clay", "dt": "2013-02-20", "i": "clay-county-country-bluegrass-09-20-17", "f": "2013/WNOI Bluegrass 02-20-13.mp3", "d": 3437},
+{"sh": "clay", "dt": "2013-02-27", "i": "clay-county-country-bluegrass-09-20-17", "f": "2013/WNOI Bluegrass 02-27-13.mp3", "d": 3782},
+{"sh": "clay", "dt": "2012-02-28", "i": "clay-county-country-bluegrass-09-20-17", "f": "2012/WNOI Bluegrass 02-28-12.mp3", "d": 3573},
+{"sh": "kvik", "dt": null, "i": "kvik-decorah-1", "f": "FILE5-LES1.mp3", "d": 3685},
+{"sh": "kvik", "dt": null, "i": "kvik-decorah-1", "f": "FILE8-NELL1.mp3", "d": 3139}
+]},
+{"name":"Berkeley, California; WKTX in Cortland, Ohio","hours":4.5,"files":[
+{"sh": "jamboree", "dt": "2018-05-17", "i": "radio4all-97543", "f": "4461-1-Country_Jamboree_May_17_2018_pt.1.mp3", "d": 1952},
+{"sh": "jamboree", "dt": "2018-05-17", "i": "radio4all-97543", "f": "4461-2-Country_Jamboree_May_17_2018_pt.2.mp3", "d": 1640},
+{"sh": "jamboree", "dt": "2018-05-24", "i": "radio4all-97642", "f": "4461-1-Country_Jamboree_May_24_2018_Pt._2.mp3", "d": 1799},
+{"sh": "jamboree", "dt": "2018-05-24", "i": "radio4all-97642", "f": "4461-2-Country_jamboree_May_24_2018_Pt.1.mp3", "d": 1804},
+{"sh": "jamboree", "dt": "2018-06-07", "i": "radio4all-97843", "f": "4461-1-Country_Jamboree_June_7_2018_part_1.mp3", "d": 1790},
+{"sh": "jamboree", "dt": "2018-06-07", "i": "radio4all-97843", "f": "4461-2-Country_Jamboree_June_7_2018_part_2.mp3", "d": 1762},
+{"sh": "maddaddy", "dt": "1999-04-13", "i": "mad-daddy-jack-corey-4-13-99-wktx-cortland-unscoped", "f": "Mad Daddy Jack Corey 4 13 99 WKTX Cortland, Unscoped.mp3", "d": 5324}
+]},
+{"name":"Danny Hensley, Claxton, Tennessee; CBS","hours":3.8,"files":[
+{"sh": "appalachian", "dt": "2022-02-20", "i": "radio4all-111704", "f": "5053-1-The_Appalachian_Sunday_Morning_2-20-2022.mp3", "d": 7101, "to": 4500, "from": 0},
+{"sh": "appalachian", "dt": "2021-02-28", "i": "radio4all-107944", "f": "5053-1-The_Appalachian_Sunday_Morning_2-28-2021.mp3", "d": 6546, "to": 4500, "from": 0},
+{"sh": "genmills", "dt": "1977-02-19", "i": "7710db0d-b616-4b15-b0d6-ac6bc61b16ae", "f": "the_general_mills_radio_adventure_theater_1977-02-19_the_boy_who_would_be_a_sailor - 68417a24e309b33e.mp3", "d": 2378},
+{"sh": "genmills", "dt": "1977-02-26", "i": "TGMRAT", "f": "770226_07_The_Caliph_of_Baghdad.mp3", "d": 2442}
 ]}
 ]}
