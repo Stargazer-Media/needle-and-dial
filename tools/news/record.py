@@ -18,18 +18,17 @@ where its voice starts and ends, the speed, and the time the piece takes in its 
 
   python3 tools/news/record.py OUT --days 2027-01-11..2027-01-17 [--keep STORE]
 """
-import argparse, hashlib, json, os, shutil, sys, time, zlib
+import argparse, hashlib, json, os, shutil, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'voices'))
 sys.path.insert(0, HERE)
 import newscopy  # noqa: E402
 import store  # noqa: E402
-from audition import SR, log, trim  # noqa: E402
-from package import NEWS, level, read_scripts, say, voiced  # noqa: E402
+from audition import SR, log  # noqa: E402
+from package import NEWS, level, read_out, read_scripts, voiced  # noqa: E402
 
 RATE = '64k'
-LEAD, TAIL, BREATH = 0.05, 0.15, 0.45  # seconds of silence before the voice, after it, and between stories
 SPEED_MOST = 1.06  # the quickest a piece is read to fit its slot: a little quicker than the voice's own pace
 
 
@@ -57,24 +56,11 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     t0, kokoro = time.time(), None
     if any(set(c['p']) - set(kept[day]) for day, c in copies.items()):
-        import numpy as np
         import soundfile as sf
-        import torch
         from model import Kokoro
         kokoro = Kokoro()
     manifest = {'note': 'Each day\'s news as recorded by tools/news/record.py: its pieces, for tools/news/approve.py to put on the air.',
                 'made': kokoro.made if kokoro else None, 'days': {}}
-
-    def read_piece(text, voice, call, pron, speed):
-        lang, parts = voice[0], []
-        for para in text.split('\n'):
-            torch.manual_seed(zlib.crc32(f'{voice}|{para}'.encode()))
-            got = [r.audio.detach().cpu().numpy() if hasattr(r.audio, 'detach') else np.asarray(r.audio)
-                   for r in kokoro.pipeline(lang)(say(para, call, pron, lang), voice=kokoro.voice(voice), speed=speed) if r.audio is not None]
-            parts.append(trim(np.concatenate(got), np))
-        gap = np.zeros(int(BREATH * SR), dtype=np.float32)
-        body = [x for p in parts for x in (p, gap)][:-1]
-        return np.concatenate([np.zeros(int(LEAD * SR), dtype=np.float32), *body, np.zeros(int(TAIL * SR), dtype=np.float32)])
 
     for day, c in copies.items():
         out = manifest['days'][day] = {'src': c['src'], 'pieces': {}}
@@ -92,7 +78,7 @@ def main():
                 continue
             pron = p['pron']
             for _ in range(3):
-                audio = read_piece(p['text'], b['voice'], NEWS[who]['call'], pron, speed)
+                audio = read_out(kokoro, p['text'], b['voice'], NEWS[who]['call'], pron, speed)
                 wav = os.path.join(a.out, f'{day}-{key}.wav')
                 sf.write(wav, audio, SR)
                 tmp = os.path.join(a.out, f'{day}-{key}.mp3')
