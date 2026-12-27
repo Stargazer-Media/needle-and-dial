@@ -7,12 +7,12 @@ name wrong. The recognizer mishears too, a composer's name most of all, so a dif
 mistake by itself.
 
 Runs in the job that records them (.github/workflows/weather.yml), with requirements/listen.txt in an environment of its
-own; a recording heard already isn't heard again.
+own; a recording heard already isn't heard again. Needs ffmpeg.
 
   python3 tools/weather/listen.py DIR           # hears each recording in DIR (record.py's), and writes "off" in its KEY.json
   python3 tools/weather/listen.py --off DIR     # what was heard otherwise in each, a line a difference, the commonest first
 """
-import collections, difflib, json, os, re, sys, time
+import collections, difflib, json, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -21,6 +21,7 @@ from reports import ONES, ORDINALS, TENS, said_year  # noqa: E402
 # Whisper large-v3, distilled (MIT licence), as faster-whisper reads it, at one commit of its repository: the one that
 # heard the old commercials (research/spots/old.py)
 MODEL, REVISION = 'Systran/faster-distil-whisper-large-v3', 'c3058b475261292e64a0412df1d2681c06260fab'
+SR = 16000  # what it hears at
 
 
 def number(n):
@@ -50,6 +51,14 @@ def off(written, heard):
     return out
 
 
+def decode(path):
+    """A recording as the recognizer takes it. ffmpeg reads the file, as in the repository's other listening: the
+    recognizer's own reader (PyAV) and the version of it that requirements/listen.txt pins don't get on."""
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True, timeout=120)
+    return np.frombuffer(r.stdout, '<i2').astype(np.float32) / 32768
+
+
 def hear(where):
     from faster_whisper import WhisperModel
     model, t0, n = None, time.time(), 0
@@ -61,7 +70,7 @@ def hear(where):
             if 'off' in e:
                 continue
             model = model or WhisperModel(MODEL, revision=REVISION, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
-            said, _ = model.transcribe(os.path.join(where, e['file']), language='en', beam_size=5, condition_on_previous_text=False)
+            said, _ = model.transcribe(decode(os.path.join(where, e['file'])), language='en', beam_size=5, condition_on_previous_text=False)
             e['off'] = off(e['text'], ' '.join(s.text for s in said))
             n += 1
             if e['off']:

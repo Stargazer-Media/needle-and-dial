@@ -1,8 +1,9 @@
 {
- "note": "What each check of tools/ci.js usually takes on GitHub's runner, in seconds: every check's from one run of 22 Dec 2026 (50968856285), the first with the rehearsal of each coming first week at its own clock and the nights of all 52 weeks (audit M10; the seven checks that came with WEMP and the news had no time here, so a slow run of one went unsaid). The app's is from its own pull request (27 Dec 2026). tools/ci.js prints each check's time beside this, and warns when one takes half as long again (and 30 s more), or has none here. Update it when a check's growth is wanted.",
+ "note": "What each check of tools/ci.js usually takes on GitHub's runner, in seconds: every check's from one run of 22 Dec 2026 (50968856285), the first with the rehearsal of each coming first week at its own clock and the nights of all 52 weeks (audit M10; the seven checks that came with WEMP and the news had no time here, so a slow run of one went unsaid). The app's is from its own pull request (27 Dec 2026), and so are the two of the stations' weather. tools/ci.js prints each check's time beside this, and warns when one takes half as long again (and 30 s more), or has none here. Update it when a check's growth is wanted.",
  "checks": {
   "Build": 10,
   "Schedule checks": 27,
+  "The stations' weather in their weeks: once an hour where there's room, moving nothing": 5,
   "The night station's program clocks": 0,
   "A stretch of a recording, loaded by its bytes": 1,
   "Ottumwa's sunrise and sunset: who has 840": 1,
@@ -30,6 +31,7 @@
   "The review pages build": 1,
   "The voice model is pinned": 0,
   "The news: its copy, its time in the break, where its recordings are kept and what goes on the air": 0,
+  "The stations' weather: its copy against NOAA's figures, its recordings and what goes on the air": 2,
   "The catalog builders make what is committed, and 6925's rules hold": 13,
   "The live-site check": 1,
   "Branch previews": 1,

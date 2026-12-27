@@ -80,10 +80,12 @@ function stallCheck(t) {
 
 // In a week with a load gap, a recording that started late finishes before the next item starts, up to
 // 4 s past its slot, while it is playing; the next item's lead takes up the delay. Past that it is cut,
-// and the log says how much of it went unplayed.
+// and the log says how much of it went unplayed. So does a newscast or a station's weather that started late, to the
+// end of its voice (newsStart).
 const gapFor = (w) => SNAPS.reduce((g, s) => (s.week <= w ? s.gap : g), SNAPS[0].gap);
 function finishing(now) {
   const it = A.it, el = A.el;
+  if (A.kind === 'news' && PLAY.seg && PLAY.seg.k === 'news') { const over = now - (PLAY.start + PLAY.seg.d); return over >= 0 && over <= 4 && !A.held && !el.paused && here() < A.ends; }
   if (!(it && it.lead) || A.kind !== 'media' || it !== PLAY.seg || A.held) return false;
   const over = now - (PLAY.start + PLAY.seg.d), left = fileEnd(it, A.skip) - here();
   if (over < 0) return false; // still inside its slot: a recording being asked for again, not one running late
