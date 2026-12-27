@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: MPL-2.0
 """The page to hear Easter's programs on before they air: every one of catalog/easter.json's, by day and station, with a
 button that plays it, the places in it that are about Easter to jump to (picks.json's j, in seconds), and one that marks
-it to leave out. It's the commercials' page (research/spots/page.py), filled with these.
+it to leave out. The announcers' Easter lines come first, once they're recorded (audio/announcements, approved or waiting
+to be). It's the commercials' page (research/spots/page.py), filled with these.
 
     python3 research/easter/listen.py [--out DIR]  # writes DIR/easter.html (tools/build.py --preview: in listen/)
 
@@ -12,6 +13,7 @@ import argparse
 import datetime
 import json
 import os
+import shutil
 import sys
 import zoneinfo
 
@@ -23,8 +25,9 @@ import build  # noqa: E402
 import page as spots  # noqa: E402
 
 CENTRAL, EASTERN = zoneinfo.ZoneInfo('America/Chicago'), zoneinfo.ZoneInfo('America/New_York')
-SAID = ('What the stations would play for Easter: {n} programs, records and poems, {h:.1f} hours in all. Times are Central. '
+SAID = ('What the stations would play for Easter: {n} programs, records and poems, {h:.1f} hours in all{lines}. Times are Central. '
         'The small buttons jump to where a program turns to Easter.')
+LINES = ('easter', 'easter-greeting')  # the promos in tools/voices/scripts.txt
 ON = {-7: 'Palm Sunday', -2: 'Good Friday', -1: 'Holy Saturday', 0: 'Easter Sunday'}
 
 
@@ -79,6 +82,20 @@ def rows(picks, year):
     return sorted(out, key=lambda r: order.index(r['k'])), {k: heads[k] for k in order}
 
 
+def lines(out):
+    """The announcers' Easter lines, a row each, with their takes copied beside the page."""
+    here, mine = os.path.join(ROOT, 'audio', 'announcements'), []
+    with open(os.path.join(here, 'manifest.json'), encoding='utf-8') as f:
+        stations = json.load(f)['stations']
+    for s in stations:
+        for c in (c for c in s['clips'] if c.get('promo') in LINES):
+            to = f"easter/{c['file'].replace('/', '-')}"
+            os.makedirs(os.path.join(out, 'easter'), exist_ok=True)
+            shutil.copy2(os.path.join(here, c['file']), os.path.join(out, to))
+            mine.append({'k': '000-lines', 't': c['text'], 'y': f"{s['name']} · {'greeting' if c['promo'] == LINES[1] else 'promo'}", 'd': round(c['seconds']), 'u': to, 'm': to, 's': 0, 'e': 0})
+    return mine
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--out', default=os.path.join(ROOT, 'out', 'listen'))
@@ -86,12 +103,15 @@ def main():
     a = ap.parse_args()
     with open(os.path.join(HERE, 'picks.json'), encoding='utf-8') as f:
         mine, heads = rows(json.load(f), a.year)
-    said = SAID.format(n=len(mine), h=sum(r['d'] for r in mine) / 3600)
     os.makedirs(a.out, exist_ok=True)
+    said = lines(a.out)
+    text = SAID.format(n=len(mine), h=sum(r['d'] for r in mine) / 3600, lines=f", after the announcers' {len(said)} lines" if said else '')
+    if said:
+        mine, heads = said + mine, {'000-lines': 'The announcers’ lines', **heads}
     path = os.path.join(a.out, 'easter.html')
     with open(path, 'w', encoding='utf-8') as f:
-        f.write(spots.fill('easter', f'Easter {a.year}, to hear', said, 'Easter', heads, 'Find a title, a name or a year', mine))
-    print(path, said)
+        f.write(spots.fill('easter', f'Easter {a.year}, to hear', text, 'Easter', heads, 'Find a title, a name or a year', mine))
+    print(path, text)
 
 
 if __name__ == '__main__':
