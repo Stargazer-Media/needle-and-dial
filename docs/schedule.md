@@ -643,7 +643,7 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   so does an old tape's own newscast (Matt, 25 Dec 2026): it was that week's news in that town, and some of it names private
   people in trouble with the police, in an accident or lately dead. So does a host giving out a home phone number.
   And so does the sponsor's minute in the middle of a short interview: nearly every Take Five (KBND, 2011) has the same
-  bank's, and a day can have five of them. It stops before the sponsor is named and is back at the first word after.
+  bank's, and a day can have five of them. It stops where the host hands over to it, and is back at the first word after.
   Whatever else is part of the show stays in it: a quarrel, a joke, a guest's appeal, a coach's funeral in the sports,
   the show's own appeal for gifts, and the Christmas songs a show of late November plays (Matt, 26 Dec 2026: listeners
   know the site plays old radio). A show its station posted without its breaks isn't cut; but some of Your Town's have
