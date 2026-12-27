@@ -165,7 +165,7 @@ shutil.rmtree(ROOT / 'dist' / 'fonts', ignore_errors=True)
 shutil.copytree(ROOT / 'fonts', ROOT / 'dist' / 'fonts')
 # The stations' posters (posters/, printed by tools/posters.py).
 shutil.rmtree(ROOT / 'dist' / 'posters', ignore_errors=True)
-shutil.copytree(ROOT / 'posters', ROOT / 'dist' / 'posters')
+shutil.copytree(ROOT / 'posters', ROOT / 'dist' / 'posters', ignore=shutil.ignore_patterns('*.md'))
 # The site's icons and the picture a shared link shows (icons/, drawn by tools/icons.js, audit C5).
 shutil.rmtree(ROOT / 'dist' / 'icons', ignore_errors=True)
 shutil.copytree(ROOT / 'icons', ROOT / 'dist' / 'icons')
