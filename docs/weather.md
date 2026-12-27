@@ -41,8 +41,11 @@ year: 1954
 Los Angeles, planet Earth. Monday, January eleventh, nineteen fifty-four. ...
 ```
 
-A report is one paragraph, 15 to 20 seconds as its announcer reads it and 25 at most, since the gaps between shows are
-short. It has to:
+A report is one paragraph, 14 to 21 seconds as its announcer reads it and 25 at most, since the gaps between shows are
+short. Two stations' have to be shorter still. Laugh Line's shows most often leave 18 seconds and Midnight's 21, so a
+report a second too long misses some 20 airings a week. Their files have a `most:` line, the longest a report of theirs
+may run (17.5 and 20.5, each half a second inside its gap), and a reading that comes out longer is made again, up to 1.06
+times as quick, as the news's are. A report has to:
 
 - say its city, its date and its year, so nobody takes it for today's;
 - give today, tonight and tomorrow, and the day after where there's room, as a forecast made that morning would. It airs

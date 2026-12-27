@@ -1516,15 +1516,16 @@ async function newsJoin(browser) {
   }
   return finish(t, name, problems);
 }
-// The stations' period weather (src/engine/05-weather.js): this week with a report for each day, a tone standing in for
-// the voice, 1.2 s short of its slot. With the screen locked, a show on Whodunit, then its station's report as one
-// readied clip, then what's next; the card gives the station, and the date the forecast is as of. Mission Control's
-// report sits between the Quindar tones. And on the Gramophone, a record that loads late and runs over into the
-// report: the report starts then, from its first word, and plays to its last, past its own slot, before the sweeper.
+// The stations' period weather (src/engine/05-weather.js): this week with a report for each day, and the next, which a
+// check run just before the week's turn reaches into; a tone stands in for the voice, 1.2 s short of its slot. With the
+// screen locked, a show on Whodunit, then its station's report as one readied clip, then what's next; the card gives the
+// station, and the date the forecast is as of. Mission Control's report sits between the Quindar tones. And on the
+// Gramophone, a record that loads late and runs over into the report: the report starts then, from its first word, and
+// plays to its last, past its own slot, before the sweeper.
 const WX_BODY = 16.3, WX_KEYS = ['whodunit', 'gramophone', 'mission'];
 const withWeather = (snaps) => {
   const c = snaps[0].catalog, d = {};
-  for (let i = -1; i < 7; i++) { const day = new Date(Date.parse(snaps[0].from) + i * 86400000).toISOString().slice(0, 10); d[day] = Object.fromEntries(WX_KEYS.map((k) => [k, `test-${k}.wav|${WX_BODY}|1954${day.slice(4)}`])); }
+  for (let i = -1; i < 14; i++) { const day = new Date(Date.parse(snaps[0].from) + i * 86400000).toISOString().slice(0, 10); d[day] = Object.fromEntries(WX_KEYS.map((k) => [k, `test-${k}.wav|${WX_BODY}|1954${day.slice(4)}`])); }
   c.weather = { d };
   return snaps;
 };

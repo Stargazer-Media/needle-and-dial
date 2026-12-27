@@ -19,7 +19,9 @@ records and its year, then has a report for each day, the day it airs and the da
 "record" is NOAA's daily record for the city and "hours" its hourly one, with the hours the city is from UTC
 (tools/weather/facts.py); a station whose year has no hourly record leaves "hours" out, and its reports say nothing of
 the sky or the wind, which nobody wrote down. The Jukebox plays a year a week, so its year is "the Jukebox's", and at
-the end of a week its "tomorrow" is the next week's year's.
+the end of a week its "tomorrow" is the next week's year's. A "most: 17.5" line is the longest a station's reports may
+run, in seconds, where a little shorter gets them into far more of the gaps between its shows (docs/weather.md); a
+reading that comes out longer is read again a little quicker (tools/voices/package.py read_to_fit).
 
 A report says its city, its date and its year, so nobody takes it for today's; and its weekday only where that year's
 weekdays are this year's, as 1954's are 2027's. A report airs all day, so it says "today" and "tonight", not "now".
@@ -38,11 +40,12 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'voices'))
 JUKEBOX = "the Jukebox's"
 CITY = {'jukebox': 'Camden'}  # the others' is the city in their file's first line
-# Each announcer's pace, letters a second, for an estimate before a report is recorded: as the voices read the first
-# reports (27 Dec 2026); and the longest a report should run, so the gaps between shows have room for it (docs/weather.md).
-PACE = {'am_adam': 14.0, 'af_nicole': 8.6, 'af_heart': 13.6, 'bf_isabella': 13.9, 'bf_emma': 13.3, 'bm_george': 11.8, 'bm_daniel': 13.7, 'am_michael': 12.3,
-        'af_bella': 12.7, 'bf_lily': 13.7, 'am_eric': 16.0, 'af_aoede': 13.7}
-MOST = 25
+# About how long a report runs, before it's recorded, as the voices read the first of them (27 Dec 2026): a start, its
+# letters at its announcer's pace, letters a second, and a rest at each stop and comma. Two in three come within 0.4 s.
+PACE = {'am_adam': 20.0, 'af_nicole': 9.8, 'af_heart': 18.1, 'bf_isabella': 21.0, 'bf_emma': 20.6, 'bm_george': 17.9, 'bm_daniel': 24.0, 'am_michael': 16.0,
+        'af_bella': 17.1, 'bf_lily': 21.4, 'am_eric': 25.1, 'af_aoede': 18.9}
+START, STOP, COMMA = 3.92, 0.09, 0.07
+MOST = 25  # the longest a report may run, in seconds, where its station's file has no "most:" of its own
 DAYS = 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split()
 MONTHS = 'January February March April May June July August September October November December'.split()
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
@@ -107,18 +110,18 @@ def as_of(c, day):
 
 
 def read(key, text=None):
-    """A station's copy, {'title', 'city', 'record', 'hours', 'year', 'pron', 'days': {day: {'as', 'text', 'hash'}}}, and
+    """A station's copy, {'title', 'city', 'record', 'hours', 'year', 'most', 'pron', 'days': {day: {'as', 'text'}}}, and
     what's wrong with how it's set out."""
     if text is None:
         with open(os.path.join(COPY, key + '.md'), encoding='utf-8') as f:
             text = f.read()
-    c, bad, day = {'key': key, 'title': '', 'city': '', 'record': '', 'hours': None, 'year': '', 'pron': {}, 'days': {}}, [], None
+    c, bad, day = {'key': key, 'title': '', 'city': '', 'record': '', 'hours': None, 'year': '', 'most': None, 'pron': {}, 'days': {}}, [], None
     for n, raw in enumerate(text.split('\n'), 1):
         s = raw.strip()
         if not s:
             continue
         head = re.fullmatch(r'## (\d{4}-\d\d-\d\d) = (\d{4}-\d\d-\d\d)', s)
-        field = re.fullmatch(r'(record|hours|year|pron): (.+)', s) if not day else None
+        field = re.fullmatch(r'(record|hours|year|most|pron): (.+)', s) if not day else None
         if s.startswith('# ') and not c['title']:
             c['title'] = s[2:]
             m = re.match(r'[KW][A-Z]{3} ([^:]+):', c['title'])
@@ -133,6 +136,10 @@ def read(key, text=None):
             c['hours'] = (m[1], int(m[2])) if m else None
             if not m:
                 bad.append(f'line {n}: "{s}" should be "hours: 999999-23174 -8", a station of the hourly record and its hours from UTC')
+        elif field and field[1] == 'most':
+            c['most'] = float(field[2]) if re.fullmatch(r'\d+(?:\.\d+)?', field[2]) else None
+            if not c['most']:
+                bad.append(f'line {n}: "{s}" should be "most: 17.5", the longest its reports may run, in seconds')
         elif field and field[1] == 'pron':
             m = re.fullmatch(r"([\w'\u2019 -]+?)\s+/([^/]+)/(?:\s+/([^/]+)/)?", field[2])
             if m:
@@ -176,15 +183,18 @@ def pron_in(c, text):
 
 
 def hash_of(c, day):
-    """A report's hash: its voice, its words and how the names in them are said, so a recording is known to be of the
-    copy as it stands."""
+    """A report's hash: its voice, its words, how the names in them are said and, where its file says, the longest it may
+    run, so a recording is known to be of the copy as it stands."""
     text = c['days'][day]['text']
-    return hashlib.sha256(json.dumps([voices()[c['key']]['voice'], text, sorted(pron_in(c, text).items())], ensure_ascii=False).encode()).hexdigest()[:12]
+    how = [voices()[c['key']]['voice'], text, sorted(pron_in(c, text).items())] + ([c['most']] if c['most'] else [])
+    return hashlib.sha256(json.dumps(how, ensure_ascii=False).encode()).hexdigest()[:12]
 
 
 def seconds(c, day):
-    """About how long a report will run."""
-    return len(re.sub('[^a-z]', '', c['days'][day]['text'].lower())) / PACE[voices()[c['key']]['voice']]
+    """About how long a report will run, read at its announcer's own pace."""
+    text = c['days'][day]['text']
+    letters, stops, commas = (len(re.findall(x, text)) for x in ('[A-Za-z]', '[.!?:]', '[,;]'))
+    return START + letters / PACE[voices()[c['key']]['voice']] + STOP * stops + COMMA * commas
 
 
 # The check of the figures. A sentence is about a day ("Tomorrow", "Thursday", "The day after") or a night ("Tonight"),
@@ -391,6 +401,7 @@ def date_said(d):
 
 def check(key, facts, c=None):
     """What's wrong with a station's reports, by day."""
+    from package import SPEED_MOST
     out = {}
     if c is None:
         c, bad = read(key)
@@ -415,9 +426,9 @@ def check(key, facts, c=None):
         if text in seen:
             bad.append(f'the same as {seen[text]}')
         seen[text] = day
-        run = seconds(c, day)
-        if run > MOST:
-            bad.append(f'would run {run:.0f} s, past {MOST}')
+        run, most = seconds(c, day), c['most'] or MOST
+        if run > most * SPEED_MOST:
+            bad.append(f'would run {run:.1f} s, too long for {most:g} even read a little quicker')
         fig = Figures(facts, c['record'], {**{n: at + datetime.timedelta(n) for n in range(-6, 5)}, **({1: as_of(c, plus(day, 1))} if as_of(c, plus(day, 1)).year != at.year else {})})
         if not all(fig.day.get(n) for n in (0, 1)):
             bad.append("weather/facts.json hasn't its days: python3 tools/weather/facts.py --save")
@@ -439,7 +450,7 @@ def main():
         c, bad = read(key)
         got = {'': bad} if bad else check(key, facts, c)
         runs = [seconds(c, d) for d in c['days']] if not bad else []
-        print(f"{key}: {len(c['days'])} reports" + (f", about {min(runs):.0f} to {max(runs):.0f} s" if runs else ''))
+        print(f"{key}: {len(c['days'])} reports" + (f", about {min(runs):.0f} to {max(runs):.0f} s" if runs else '') + (f", read to fit {c['most']:g}" if c['most'] else ''))
         for day, xs in got.items():
             for x in xs:
                 n += 1

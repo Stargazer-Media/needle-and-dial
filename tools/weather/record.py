@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: MPL-2.0
 """Records the stations' weather (docs/weather.md): each station's reports (weather/KEY.md), read by its own announcer in
 the voice that reads its IDs (tools/voices/scripts.txt), at the news's loudness and rate. A report is a paragraph, read as
-the news's are (tools/voices/package.py read_out), with a seed from its voice and words, so one recorded again reads the
-same. Its file is named by its station, its day and its content.
+the news's are (tools/voices/package.py read_to_fit), with a seed from its voice and words, so one recorded again reads the
+same, and a little quicker where its station's have to be short ("most:" in its file). Its file is named by its station,
+its day and its content.
 
 With --keep, a report the branch already has, recorded from its copy as it stands, stays as it is, file and all
 (tools/weather/shelf.py), unless --again asks for a new one; and so does a recording that's on the air or in a week
@@ -22,8 +23,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'voices'))
 sys.path.insert(0, HERE)
 import reports  # noqa: E402
 import shelf  # noqa: E402
-from audition import SR, log  # noqa: E402
-from package import level, read_out, voiced  # noqa: E402
+from audition import log  # noqa: E402
+from package import read_to_fit  # noqa: E402
 
 RATE = '64k'
 NOTE = "A station's weather as recorded by tools/weather/record.py, by the day it airs, for tools/weather/approve.py to put on the air."
@@ -57,20 +58,16 @@ def main():
                 shutil.copyfile(os.path.join(a.keep, have[day]['file']), os.path.join(a.out, have[day]['file']))
                 continue
             if kokoro is None:  # the model, once a report needs recording
-                import soundfile as sf
                 from model import Kokoro
                 kokoro = Kokoro()
-            audio = read_out(kokoro, d['text'], v['voice'], v['call'], {**v['pron'], **c['pron']})
-            wav, mp3 = os.path.join(a.out, f'{key}-{day}.wav'), os.path.join(a.out, f'{key}-{day}.mp3')
-            sf.write(wav, audio, SR)
-            raw = level(wav, mp3, RATE)
-            os.remove(wav)
+            mp3 = os.path.join(a.out, f'{key}-{day}.mp3')
+            seconds, voice, speed, raw = read_to_fit(kokoro, d['text'], v['voice'], v['call'], {**v['pron'], **c['pron']}, mp3, RATE, c['most'] or reports.MOST)
             with open(mp3, 'rb') as f:
                 name = f'wx-{key}-{day}-{hashlib.sha256(f.read()).hexdigest()[:10]}.mp3'
             os.replace(mp3, os.path.join(a.out, name))
-            m['days'][day] = {'as': d['as'], 'file': name, 'text': d['text'], 'copy': reports.hash_of(c, day), 'seconds': round(len(audio) / SR, 2),
-                              'voice': voiced(os.path.join(a.out, name)), 'raw_lufs': round(raw, 1), 'made': kokoro.made}
-            log(f"  {key} {day}: {m['days'][day]['voice'][1]:.1f} s")
+            m['days'][day] = {'as': d['as'], 'file': name, 'text': d['text'], 'copy': reports.hash_of(c, day), 'seconds': seconds,
+                              'voice': voice, 'speed': speed, 'raw_lufs': raw, 'made': kokoro.made}
+            log(f'  {key} {day}: {voice[1]:.1f} s' + (f' at {speed}' if speed != 1.0 else ''))
         if a.keep:  # what's on the air, or in a week drafted, from copy since changed
             for f in shelf.still_named(a.keep, key):
                 shutil.copyfile(os.path.join(a.keep, f), os.path.join(a.out, f))

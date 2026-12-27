@@ -4,28 +4,33 @@
 python3 tools/test_weather.py. Where the reports go in a station's week is tools/test_weather.js's.
 
 1. The copy: every report in weather/ reads whole and agrees with NOAA's figures (weather/facts.json); one with a wrong
-   temperature, amount of rain, sky, wind, weekday or date is caught, and so is a dry day called wet or a wet one dry.
+   temperature, amount of rain, sky, wind, weekday or date is caught, and so is a dry day called wet or a wet one dry,
+   and one too long for its station's gaps.
 2. The dates: a report is about its day's date in its station's year, the Jukebox's in the year it plays that week, and
    29 February is the 28th in a year without one. Years as they're said.
-3. The shelf (the weather-audio branch): a report recorded from other copy, or said another way, is to be recorded again,
-   and only that station's are; the others' stay as they are, but for days long past; a file on the air or in a drafted
-   week stays though its copy has changed.
+3. The shelf (the weather-audio branch): a report recorded from other copy, said another way or for another length is to
+   be recorded again, and only that station's are; the others' stay as they are, but for days long past; a file on the
+   air or in a drafted week stays though its copy has changed.
 4. Approval: a day goes in as 'file|seconds|date', the engine's format, only as its copy stands; the other stations'
    and days' entries stay. What's in catalog/weather.json is about its date, from a file named for it.
 5. A week's snapshot takes its own days and the Sunday before, and none where it has no day of its own.
 6. What a recognizer writes is held to the copy word for word, a figure as it's said, and "January 12" is no mistake
    for "January twelfth".
 7. The words to look at before a batch is recorded: those a dictionary says two ways, and those none has.
+8. A reading past the longest it may run, the news's or the weather's, is made again a little quicker, 1.06 times at most.
 """
-import datetime, json, os, pathlib, sys, tempfile
+import contextlib, datetime, io, json, os, pathlib, sys, tempfile
 from types import SimpleNamespace
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(0, str(ROOT / 'tools' / 'voices'))
 sys.path.insert(0, str(ROOT / 'tools' / 'weather'))
 import approve  # noqa: E402
 import listen  # noqa: E402
 import ndlib  # noqa: E402
+import package  # noqa: E402
 import reports  # noqa: E402
 import shelf  # noqa: E402
 import sounds  # noqa: E402
@@ -68,9 +73,12 @@ for key, day, a, b, want in WRONG:
     c['days'][day]['text'] = text.replace(a, b, 1)
     got = reports.check(key, facts, c).get(day, [])
     check(any(want in x for x in got), f'{key} {day} with "{b}" for "{a}" should say "{want}", not {got}')
+got = reports.check('laugh', facts, dict(copies['laugh'], most=12.0)).get('2027-01-11', [])
+check(any('too long for 12' in x for x in got), f"a report longer than its station's file allows: {got}")
 for text, want in [('# KRCT Los Angeles: x\nyear: 1954\n\n## 2027-01-11 = 1954-01-11\nDry.', 'no "record:" line'), ('# KRCT Los Angeles: x\nrecord: R\nyear: 1954\n\n## 2027-01-11 = 1954-01-12\nDry.', "but that day's is about 1954-01-11"),
                    ('# KRCT Los Angeles: x\nrecord: R\nyear: 1954\n\n## 2027-01-11 = 1954-01-11\nDry.\n\nWet.', 'one paragraph'), ('# KRCT Los Angeles: x\nrecord: R\nyear: 1954\n\n## 2027-01-11 = 1954-01-11\n', 'no report'),
-                   ('# KRCT Los Angeles: x\nrecord: R\nyear: 1954\nhours: 1\n\n## 2027-01-11 = 1954-01-11\nDry.', 'hours: 999999-23174 -8')]:
+                   ('# KRCT Los Angeles: x\nrecord: R\nyear: 1954\nhours: 1\n\n## 2027-01-11 = 1954-01-11\nDry.', 'hours: 999999-23174 -8'),
+                   ('# KRCT Los Angeles: x\nrecord: R\nyear: 1954\nmost: short\n\n## 2027-01-11 = 1954-01-11\nDry.', 'should be "most: 17.5"')]:
     got = reports.read('rocket', text)[1]
     check(any(want in x for x in got), f'copy that should say {want!r} says {got}')
 
@@ -111,6 +119,8 @@ with tempfile.TemporaryDirectory() as t:
         check(shelf.todo(str(t / 'shelf'), today=today) == ['rocket'] and list(shelf.recorded(str(t / 'shelf'), 'rocket', reports.read('rocket')[0])) == ['2027-01-11'], 'a report rewritten: its station to do, the other day kept')
         write(pron='pron: Angeles /x/')
         check(list(shelf.recorded(str(t / 'shelf'), 'rocket', reports.read('rocket')[0])) == [], 'a name said another way: its reports again')
+        write(pron='most: 17.5')
+        check(list(shelf.recorded(str(t / 'shelf'), 'rocket', reports.read('rocket')[0])) == [], 'the longest they may run set: its reports again')
         write()
         cat = t / 'weather.json'
         cat.write_text(json.dumps({'d': {'2027-01-11': {'saddle': 'wx-saddle-2027-01-11-0123456789.mp3|9|1954-01-11'}, '2027-01-13': {'rocket': 'kept|1|1954-01-13'}}}))
@@ -163,6 +173,21 @@ report = [SimpleNamespace(text=w, phonemes=ph, whitespace=sp, _=SimpleNamespace(
            ('of', 'o', ' ', 4), ('winds', 'w\u02c8\u026andz', ' ', 5), ('and', 'n', ' ', 4), ('Mahler', 'm', '', 2), ('.', '.', '', None))]
 got = sounds.listed(report, golds)
 check(got == [('winds', 'w\u02c8Indz', 'Sunny, winds south. A', False), ('mahler', 'm', 'of winds and Mahler.', True)], f'the words to look at, but not one with a "pron:" line, or a stress apart: {got}')
+
+# 8. A reading that runs over
+def read_to_fit(long, most):
+    """What the recorder makes of a report the voice takes "long" seconds to read at its own pace: the speeds it's read at,
+    and what's kept."""
+    asked = []
+    with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()), mock.patch.multiple(
+            package, read_out=lambda *a: asked.append(a[-1]) or [0.0] * package.SR, level=lambda *a: -21.04, voiced=lambda mp3: [0.05, long / asked[-1]]), mock.patch.dict(
+            sys.modules, soundfile=SimpleNamespace(write=lambda f, audio, sr: open(f, 'w').close())):
+        return asked, package.read_to_fit(None, 'Dry.', 'am_adam', 'WHOX', {}, os.path.join(t, 'x.mp3'), '64k', most)
+
+
+for long, most, want in [(17.4, 17.5, [1.0]), (17.9, 17.5, [1.0, 1.053]), (21.0, 17.5, [1.0, 1.06])]:
+    asked, got = read_to_fit(long, most)
+    check(asked == want and got == (1.0, [0.05, long / want[-1]], want[-1], -21.0), f'{long} s read to fit {most}: at {asked}, {got}')
 
 print(f'{fail} failures' if fail else f"weather: {n} reports of {len(copies)} stations agree with NOAA's figures; the dates, the shelf, approval and a week's snapshot check out")
 sys.exit(1 if fail else 0)

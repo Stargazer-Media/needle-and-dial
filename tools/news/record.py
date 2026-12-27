@@ -25,11 +25,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'voices'))
 sys.path.insert(0, HERE)
 import newscopy  # noqa: E402
 import store  # noqa: E402
-from audition import SR, log  # noqa: E402
-from package import NEWS, level, read_out, read_scripts, voiced  # noqa: E402
+from audition import log  # noqa: E402
+from package import NEWS, read_scripts, read_to_fit  # noqa: E402
 
 RATE = '64k'
-SPEED_MOST = 1.06  # the quickest a piece is read to fit its slot: a little quicker than the voice's own pace
 
 
 def main():
@@ -56,7 +55,6 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     t0, kokoro = time.time(), None
     if any(set(c['p']) - set(kept[day]) for day, c in copies.items()):
-        import soundfile as sf
         from model import Kokoro
         kokoro = Kokoro()
     manifest = {'note': 'Each day\'s news as recorded by tools/news/record.py: its pieces, for tools/news/approve.py to put on the air.',
@@ -67,7 +65,7 @@ def main():
         for key in newscopy.pieces(c):
             who = newscopy.PIECES[key][0]
             p, b = c['p'][key], anchors[who]
-            most, speed = newscopy.budget(key, have, numbers), 1.0
+            most = newscopy.budget(key, have, numbers)
             if key in kept[day]:  # as it is, with the time it takes as the takes around it now stand
                 e = kept[day][key]
                 shutil.copyfile(os.path.join(a.keep, e['file']), os.path.join(a.out, e['file']))
@@ -76,25 +74,14 @@ def main():
                                       **({'over': over} if over else {})}
                 log(f'  {day} {key}: kept, {e["file"]}')
                 continue
-            pron = p['pron']
-            for _ in range(3):
-                audio = read_out(kokoro, p['text'], b['voice'], NEWS[who]['call'], pron, speed)
-                wav = os.path.join(a.out, f'{day}-{key}.wav')
-                sf.write(wav, audio, SR)
-                tmp = os.path.join(a.out, f'{day}-{key}.mp3')
-                raw = level(wav, tmp, RATE)
-                os.remove(wav)
-                v = voiced(tmp)
-                if v[1] <= most or speed >= SPEED_MOST:
-                    break
-                speed = min(SPEED_MOST, round(speed * v[1] / (most - 0.5), 3))  # quicker, to end half a second inside
-                log(f'  {day} {key}: {v[1]:.1f} s, past its {most:.1f}; again at {speed}')
+            tmp = os.path.join(a.out, f'{day}-{key}.mp3')
+            seconds, v, speed, raw = read_to_fit(kokoro, p['text'], b['voice'], NEWS[who]['call'], p['pron'], tmp, RATE, most)
             body = open(tmp, 'rb').read()
             name = f'{day}-{key}-{hashlib.sha256(body).hexdigest()[:10]}.mp3'
             os.replace(tmp, os.path.join(a.out, name))
             over = round(v[1] - most, 1) if v[1] > most else 0
             out['pieces'][key] = {'file': name, 'text': p['text'], 'sources': p['sources'], 'copy': p['hash'], 'voice_name': b['voice'],
-                                  'seconds': round(len(audio) / SR, 2), 'voice': v, 'speed': speed, 'raw_lufs': round(raw, 1),
+                                  'seconds': seconds, 'voice': v, 'speed': speed, 'raw_lufs': raw,
                                   'most': most, 'took': newscopy.took(key, v[1], have, numbers), **({'over': over} if over else {})}
             log(f"  {day} {key}: {v[1]:.1f} s of {most:.1f}" + (f' at {speed}' if speed != 1.0 else '') + (f', {over} s over: cut it' if over else ''))
         log(f'{day}: {sum(x["voice"][1] for x in out["pieces"].values()):.0f} s of news')
