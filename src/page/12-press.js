@@ -116,7 +116,7 @@ function pressFlat() {
 }
 function pressGo() { if (!PRESS.up) return; if (!PRESS.gl) return pressFlat(); if (!PRESS.raf && PRESS.near) PRESS.raf = requestAnimationFrame(pressStep); }
 function pressStep(t) {
-  const X = PRESS, dt = Math.min(.05, Math.max(.001, (t - X.t) / 1000 || .016)); X.raf = 0; X.t = t; if (!X.w) return;
+  const X = PRESS, dt = Math.min(.05, Math.max(.001, (t - X.t) / 1000 || .016)); X.raf = 0; X.t = t; if (!X.w || !X.gl) return;
   const f = R.f[R.band], p = proofAt(R.band, f); if (!p) return;
   const calm = CALM.matches, ease = (s) => (calm ? 1 : 1 - Math.exp(-dt / s)), want = R.on ? p.q : 1, goal = R.on ? 1 : 0, k = inksOf(p.S), n = p.N && inksOf(p.N);
   if (p.S.key !== X.key) { X.q = X.key && R.on ? Math.min(X.q, .1) : want; X.key = p.S.key; }
@@ -158,7 +158,9 @@ function pressDraw(S, k, off, f) {
 function startPress() {
   const c = $('#sheet'); PRESS.up = true;
   NIGHT.addEventListener('change', () => { PRESS.seen = null; pressGo(); });
-  if (!pressReady()) { PRESS.gl = null; $('#radio').classList.add('nogl'); return pressFlat(); }
-  c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); PRESS.gl = null; }); c.addEventListener('webglcontextrestored', () => { if (pressReady()) pressSize(); });
+  const flat = (yes) => { $('#radio').classList.toggle('nogl', yes); if (yes) { PRESS.gl = null; pressFlat(); } else for (const q of ['#art', '#room']) $(q).removeAttribute('style'); };
+  if (!pressReady()) flat(true);
+  // A phone may take the sheet back while the page is out of sight, and give it again later: the printed poster stands in.
+  c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); flat(true); }); c.addEventListener('webglcontextrestored', () => { if (pressReady()) { flat(false); pressSize(); } });
   new IntersectionObserver(([e]) => { PRESS.near = e.isIntersecting; if (PRESS.near) pressGo(); }).observe(c); const o = new ResizeObserver(pressSize); o.observe($('#radio')); o.observe($('#num')); pressSize(); // the frequency too: the static keeps clear of it, however long the station's name
 }
