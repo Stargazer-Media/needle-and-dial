@@ -70,6 +70,11 @@
  "set": {
   "laugh": [
    [
+    "03-21",
+    "19:00",
+    "OTRR_Jack_Benny_Singles_1947-1948/JB 1948-03-21 The Benny printing press - Ronald Colman wins the Oscar.mp3"
+   ],
+   [
     "03-28",
     "13:00",
     "OTRR_Jack_Benny_Singles_1935-1936/JB 1936-04-12 From Cleveland - Ah, Wilderness.mp3"
@@ -97,37 +102,37 @@
    [
     "03-28",
     "15:30",
-    "OTRR_Jack_Benny_Singles_1940-1941/JB 1941-04-13 Jack Prepares For Appearance On The Quiz Kids.mp3"
-   ],
-   [
-    "03-28",
-    "16:00",
     "OTRR_Jack_Benny_Singles_1941-1942/JB 1942-04-05 Don Won't Read Jack's Jell-O Commercial.mp3"
    ],
    [
     "03-28",
-    "16:30",
+    "16:00",
     "OTRR_Jack_Benny_Singles_1942-1943/JB 1943-04-25 Jack's swimming pool - Rochester's horse is in the Kentucky Derby.mp3"
    ],
    [
     "03-28",
-    "17:00",
-    "OTRR_Jack_Benny_Singles_1943-1944/JB 1944-04-09 Repairing Jack's sidewalk.mp3"
-   ],
-   [
-    "03-28",
-    "17:30",
-    "OTRR_Jack_Benny_Singles_1944-1945/JB 1945-04-01 How Jack Met Phil Harris (AFRS).mp3"
-   ],
-   [
-    "03-28",
-    "18:00",
+    "16:30",
     "OTRR_Jack_Benny_Singles_1945-1946/JB 1946-04-21 Aboard the Saratoga (4 days before it sank).mp3"
    ],
    [
     "03-28",
-    "18:30",
+    "17:00",
     "OTRR_Jack_Benny_Singles_1946-1947/JB 1947-04-06 Jack Asks Goldwyn To Do Jack's Life.mp3"
+   ],
+   [
+    "03-28",
+    "17:30",
+    "OTRR_Jack_Benny_Singles_1948-1949/JB 1949-04-17 A Walk Through The Easter Parade.mp3"
+   ],
+   [
+    "03-28",
+    "18:00",
+    "OTRR_Jack_Benny_Singles_1950-1951/JB 1951-03-25 Sunset Boulevard.mp3"
+   ],
+   [
+    "03-28",
+    "18:30",
+    "OTRR_Jack_Benny_Singles_1954-1955/JB 1955-04-10 Easter Parade.mp3"
    ],
    [
     "03-28",
@@ -152,7 +157,7 @@
    [
     "03-28",
     "21:00",
-    "OTRR_Jack_Benny_Singles_1948-1949/JB 1949-04-17 A Walk Through The Easter Parade.mp3"
+    "OTRR_Harris_Faye_Singles/PhilHarris49-04-17099DinnerForTeacher.mp3"
    ],
    [
     "03-28",
@@ -419,17 +424,25 @@
  "laugh": {
   "s": [
    {
+    "i": "OTRR_Jack_Benny_Singles_1947-1948",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1948-03-21 The Benny printing press - Ronald Colman wins the Oscar.mp3|1800|Ronald Colman Wins the Oscar|1948-03-21",
+     "JB 1948-03-28 Your money or your life - Ronald Colman's Oscar is stolen.mp3|1800|Your Money or Your Life|1948-03-28"
+    ]
+   },
+   {
     "i": "OTRR_Jack_Benny_Singles_1935-1936",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1936-04-12 From Cleveland - Ah, Wilderness.mp3|1560|From Cleveland - Ah, Wilderness|1936-04-12"
+     "JB 1936-04-12 From Cleveland - Ah, Wilderness.mp3|1560|From Cleveland: Ah, Wilderness|1936-04-12"
     ]
    },
    {
     "i": "OTRR_Jack_Benny_Singles_1936-1937",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1937-03-28 The Train Ride To Hollywood.mp3|1770|The Train Ride To Hollywood|1937-03-28"
+     "JB 1937-03-28 The Train Ride To Hollywood.mp3|1770|The Train Ride to Hollywood|1937-03-28"
     ]
    },
    {
@@ -443,21 +456,14 @@
     "i": "OTRR_Jack_Benny_Singles_1938-1939",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1939-04-09 Easter Show - 'Four Girls In White'.mp3|1770|Easter Show - 'Four Girls In White'|1939-04-09"
+     "JB 1939-04-09 Easter Show - 'Four Girls In White'.mp3|1770|Easter Show: Four Girls in White|1939-04-09"
     ]
    },
    {
     "i": "OTRR_Jack_Benny_Singles_1939-1940",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1940-03-24 Trailer Of Pinocchio.mp3|1740|Trailer Of Pinocchio|1940-03-24"
-    ]
-   },
-   {
-    "i": "OTRR_Jack_Benny_Singles_1940-1941",
-    "n": "The Jack Benny Program",
-    "e": [
-     "JB 1941-04-13 Jack Prepares For Appearance On The Quiz Kids.mp3|1770|Jack Prepares For Appearance On The Quiz Kids|1941-04-13"
+     "JB 1940-03-24 Trailer Of Pinocchio.mp3|1740|Trailer of Pinocchio|1940-03-24"
     ]
    },
    {
@@ -471,21 +477,7 @@
     "i": "OTRR_Jack_Benny_Singles_1942-1943",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1943-04-25 Jack's swimming pool - Rochester's horse is in the Kentucky Derby.mp3|1770|Jack's swimming pool - Rochester's horse is in the Kentucky Derby|1943-04-25"
-    ]
-   },
-   {
-    "i": "OTRR_Jack_Benny_Singles_1943-1944",
-    "n": "The Jack Benny Program",
-    "e": [
-     "JB 1944-04-09 Repairing Jack's sidewalk.mp3|1605|Repairing Jack's sidewalk|1944-04-09"
-    ]
-   },
-   {
-    "i": "OTRR_Jack_Benny_Singles_1944-1945",
-    "n": "The Jack Benny Program",
-    "e": [
-     "JB 1945-04-01 How Jack Met Phil Harris (AFRS).mp3|1770|How Jack Met Phil Harris|1945-04-01"
+     "JB 1943-04-25 Jack's swimming pool - Rochester's horse is in the Kentucky Derby.mp3|1770|Jack's Swimming Pool|1943-04-25"
     ]
    },
    {
@@ -499,14 +491,28 @@
     "i": "OTRR_Jack_Benny_Singles_1946-1947",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1947-04-06 Jack Asks Goldwyn To Do Jack's Life.mp3|1770|Jack Asks Goldwyn To Do Jack's Life|1947-04-06"
+     "JB 1947-04-06 Jack Asks Goldwyn To Do Jack's Life.mp3|1770|Jack Asks Goldwyn to Do His Life Story|1947-04-06"
     ]
    },
    {
-    "i": "OTRR_Jack_Benny_Singles_1947-1948",
+    "i": "OTRR_Jack_Benny_Singles_1948-1949",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1948-03-28 Your money or your life - Ronald Colman's Oscar is stolen.mp3|1800|Your money or your life - Ronald Colman's Oscar is stolen|1948-03-28"
+     "JB 1949-04-17 A Walk Through The Easter Parade.mp3|1770|A Walk Through The Easter Parade|1949-04-17"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1950-1951",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1951-03-25 Sunset Boulevard.mp3|1770|Sunset Boulevard|1951-03-25"
+    ]
+   },
+   {
+    "i": "OTRR_Jack_Benny_Singles_1954-1955",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1955-04-10 Easter Parade.mp3|1770|Easter Parade|1955-04-10"
     ]
    },
    {
@@ -525,16 +531,10 @@
     ]
    },
    {
-    "i": "OTRR_Jack_Benny_Singles_1948-1949",
-    "n": "The Jack Benny Program",
-    "e": [
-     "JB 1949-04-17 A Walk Through The Easter Parade.mp3|1770|A Walk Through The Easter Parade|1949-04-17"
-    ]
-   },
-   {
     "i": "OTRR_Harris_Faye_Singles",
     "n": "The Phil Harris–Alice Faye Show",
     "e": [
+     "PhilHarris49-04-17099DinnerForTeacher.mp3|1774|Dinner for Teacher|1949-04-17",
      "PhilHarris50-04-09139TheEasterBunny.mp3|1798|The Easter Bunny|1950-04-09"
     ]
    }

@@ -3,16 +3,29 @@
   "laugh": [
    {
     "at": [
+     -7,
+     "19:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1947-1948",
+    "f": "JB 1948-03-21 The Benny printing press - Ronald Colman wins the Oscar.mp3",
+    "d": 1800,
+    "t": "Ronald Colman Wins the Oscar",
+    "n": "The Jack Benny Program",
+    "y": "1948-03-21",
+    "say": "Aired on this date and at this hour in 1948, the night after Ronald Colman won his Oscar. Next Sunday’s show takes up the story."
+   },
+   {
+    "at": [
      0,
      "13:00"
     ],
     "i": "OTRR_Jack_Benny_Singles_1935-1936",
     "f": "JB 1936-04-12 From Cleveland - Ah, Wilderness.mp3",
     "d": 1560,
-    "t": "From Cleveland - Ah, Wilderness",
+    "t": "From Cleveland: Ah, Wilderness",
     "n": "The Jack Benny Program",
     "y": "1936-04-12",
-    "say": "From the stage in Cleveland.",
+    "say": "From the stage in Cleveland, with an Easter poem from Mary.",
     "j": 9
    },
    {
@@ -23,10 +36,11 @@
     "i": "OTRR_Jack_Benny_Singles_1936-1937",
     "f": "JB 1937-03-28 The Train Ride To Hollywood.mp3",
     "d": 1770,
-    "t": "The Train Ride To Hollywood",
+    "t": "The Train Ride to Hollywood",
     "n": "The Jack Benny Program",
     "y": "1937-03-28",
-    "say": "Aired on this date, the last time but one that Easter Sunday fell on March 28."
+    "say": "Aired on this date, when Easter Sunday was March 28 too: the gang’s on a train to Hollywood, and Mary won’t stop reading her Easter poem.",
+    "j": 8
    },
    {
     "at": [
@@ -39,7 +53,7 @@
     "t": "Easter Show",
     "n": "The Jack Benny Program",
     "y": "1938-04-17",
-    "say": "",
+    "say": "Jack’s in a new Easter outfit, and the shoes squeak.",
     "j": 5
    },
    {
@@ -50,10 +64,10 @@
     "i": "OTRR_Jack_Benny_Singles_1938-1939",
     "f": "JB 1939-04-09 Easter Show - 'Four Girls In White'.mp3",
     "d": 1770,
-    "t": "Easter Show - 'Four Girls In White'",
+    "t": "Easter Show: Four Girls in White",
     "n": "The Jack Benny Program",
     "y": "1939-04-09",
-    "say": "Mary has an Easter poem, and there’s an egg hunt.",
+    "say": "An Easter bunny’s poem, and Kenny Baker’s late from an egg hunt.",
     "j": 4
    },
    {
@@ -64,10 +78,10 @@
     "i": "OTRR_Jack_Benny_Singles_1939-1940",
     "f": "JB 1940-03-24 Trailer Of Pinocchio.mp3",
     "d": 1740,
-    "t": "Trailer Of Pinocchio",
+    "t": "Trailer of Pinocchio",
     "n": "The Jack Benny Program",
     "y": "1940-03-24",
-    "say": "",
+    "say": "Andy Devine drops in to show off his new Easter suit.",
     "j": 5
    },
    {
@@ -75,71 +89,33 @@
      0,
      "15:30"
     ],
-    "i": "OTRR_Jack_Benny_Singles_1940-1941",
-    "f": "JB 1941-04-13 Jack Prepares For Appearance On The Quiz Kids.mp3",
-    "d": 1770,
-    "t": "Jack Prepares For Appearance On The Quiz Kids",
-    "n": "The Jack Benny Program",
-    "y": "1941-04-13",
-    "say": ""
-   },
-   {
-    "at": [
-     0,
-     "16:00"
-    ],
     "i": "OTRR_Jack_Benny_Singles_1941-1942",
     "f": "JB 1942-04-05 Don Won't Read Jack's Jell-O Commercial.mp3",
     "d": 1710,
     "t": "Don Won't Read Jack's Jell-O Commercial",
     "n": "The Jack Benny Program",
     "y": "1942-04-05",
-    "say": ""
+    "say": "Jack’s suspenders gave way in the Easter parade.",
+    "j": 82
    },
    {
     "at": [
      0,
-     "16:30"
+     "16:00"
     ],
     "i": "OTRR_Jack_Benny_Singles_1942-1943",
     "f": "JB 1943-04-25 Jack's swimming pool - Rochester's horse is in the Kentucky Derby.mp3",
     "d": 1770,
-    "t": "Jack's swimming pool - Rochester's horse is in the Kentucky Derby",
+    "t": "Jack's Swimming Pool",
     "n": "The Jack Benny Program",
     "y": "1943-04-25",
-    "say": "The orchestra plays “Easter Parade”.",
+    "say": "Was that “White Christmas” or “Easter Parade”? Phil’s band takes a vote.",
     "j": 170
    },
    {
     "at": [
      0,
-     "17:00"
-    ],
-    "i": "OTRR_Jack_Benny_Singles_1943-1944",
-    "f": "JB 1944-04-09 Repairing Jack's sidewalk.mp3",
-    "d": 1605,
-    "t": "Repairing Jack's sidewalk",
-    "n": "The Jack Benny Program",
-    "y": "1944-04-09",
-    "say": ""
-   },
-   {
-    "at": [
-     0,
-     "17:30"
-    ],
-    "i": "OTRR_Jack_Benny_Singles_1944-1945",
-    "f": "JB 1945-04-01 How Jack Met Phil Harris (AFRS).mp3",
-    "d": 1770,
-    "t": "How Jack Met Phil Harris",
-    "n": "The Jack Benny Program",
-    "y": "1945-04-01",
-    "say": ""
-   },
-   {
-    "at": [
-     0,
-     "18:00"
+     "16:30"
     ],
     "i": "OTRR_Jack_Benny_Singles_1945-1946",
     "f": "JB 1946-04-21 Aboard the Saratoga (4 days before it sank).mp3",
@@ -147,22 +123,64 @@
     "t": "Aboard the USS Saratoga",
     "n": "The Jack Benny Program",
     "y": "1946-04-21",
-    "say": "From the deck of the aircraft carrier USS Saratoga, three months before she was sunk in the Bikini atom-bomb tests.",
+    "say": "From the deck of the aircraft carrier USS Saratoga, three months before she was sunk in the atom-bomb tests at Bikini.",
     "j": 416
+   },
+   {
+    "at": [
+     0,
+     "17:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1946-1947",
+    "f": "JB 1947-04-06 Jack Asks Goldwyn To Do Jack's Life.mp3",
+    "d": 1770,
+    "t": "Jack Asks Goldwyn to Do His Life Story",
+    "n": "The Jack Benny Program",
+    "y": "1947-04-06",
+    "say": "Rochester hides the eggs, so Jack can have fun on Easter Sunday.",
+    "j": 107
+   },
+   {
+    "at": [
+     0,
+     "17:30"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1948-1949",
+    "f": "JB 1949-04-17 A Walk Through The Easter Parade.mp3",
+    "d": 1770,
+    "t": "A Walk Through The Easter Parade",
+    "n": "The Jack Benny Program",
+    "y": "1949-04-17",
+    "say": "Jack and Mary stroll down Wilshire Boulevard and meet everybody they know, the walk he took on the air most Easters after.",
+    "j": 70
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1950-1951",
+    "f": "JB 1951-03-25 Sunset Boulevard.mp3",
+    "d": 1770,
+    "t": "Sunset Boulevard",
+    "n": "The Jack Benny Program",
+    "y": "1951-03-25",
+    "say": "“Jack Bunny” opens the show, and then it’s Sunset Boulevard.",
+    "j": 111
    },
    {
     "at": [
      0,
      "18:30"
     ],
-    "i": "OTRR_Jack_Benny_Singles_1946-1947",
-    "f": "JB 1947-04-06 Jack Asks Goldwyn To Do Jack's Life.mp3",
+    "i": "OTRR_Jack_Benny_Singles_1954-1955",
+    "f": "JB 1955-04-10 Easter Parade.mp3",
     "d": 1770,
-    "t": "Jack Asks Goldwyn To Do Jack's Life",
+    "t": "Easter Parade",
     "n": "The Jack Benny Program",
-    "y": "1947-04-06",
-    "say": "An egg hunt with Rochester.",
-    "j": 107
+    "y": "1955-04-10",
+    "say": "The walk once more, on his last Easter on radio.",
+    "j": 97
    },
    {
     "at": [
@@ -172,7 +190,7 @@
     "i": "OTRR_Jack_Benny_Singles_1947-1948",
     "f": "JB 1948-03-28 Your money or your life - Ronald Colman's Oscar is stolen.mp3",
     "d": 1800,
-    "t": "Your money or your life - Ronald Colman's Oscar is stolen",
+    "t": "Your Money or Your Life",
     "n": "The Jack Benny Program",
     "y": "1948-03-28",
     "say": "Seventy-nine years later to the day and the hour, Easter Sunday again: “Your money or your life.”",
@@ -224,13 +242,14 @@
      0,
      "21:00"
     ],
-    "i": "OTRR_Jack_Benny_Singles_1948-1949",
-    "f": "JB 1949-04-17 A Walk Through The Easter Parade.mp3",
-    "d": 1770,
-    "t": "A Walk Through The Easter Parade",
-    "n": "The Jack Benny Program",
+    "i": "OTRR_Harris_Faye_Singles",
+    "f": "PhilHarris49-04-17099DinnerForTeacher.mp3",
+    "d": 1774,
+    "t": "Dinner for Teacher",
+    "n": "The Phil Harris–Alice Faye Show",
     "y": "1949-04-17",
-    "say": ""
+    "say": "Home from church on Easter Sunday 1949, with a live Easter bunny for the children. First aired that evening.",
+    "j": 117
    },
    {
     "at": [
