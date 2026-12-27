@@ -64,10 +64,7 @@ try {
 @font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
 @font-face{font-family:Archivo;font-weight:400 900;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0300-0303,U+0305-0307,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Archivo Fallback';src:local('Arial'),local('Helvetica');size-adjust:98%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%} /* sized to Archivo's, so the swap barely moves anything */
-@property --flood{syntax:'<color>';inherits:true;initial-value:#7da394}
-@property --key{syntax:'<color>';inherits:true;initial-value:#2a191c}
-@property --ia{syntax:'<color>';inherits:true;initial-value:#2a191c}
-:root{color-scheme:light;--grain:url(posters/grain.webp);--paper:var(--stock);--flood:#7da394;--rim:#0000;--key:#2a191c;--ia:var(--key);--ib:var(--key);--stop:#b3301f;--edge:var(--stock);--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--gut:max(2.4vw,14px);--sans:Archivo,'Archivo Fallback',Arial,sans-serif;transition:--flood .5s,--key .5s,--ia .5s} /* the starting inks are WHOX's, the station a new listener's dial is on; --grain, the stock's, goes over every flat colour */
+:root{color-scheme:light;--grain:url(posters/grain.webp);--paper:var(--stock);--flood:#7da394;--rim:#0000;--key:#2a191c;--ia:var(--key);--ib:var(--key);--stop:#b3301f;--edge:var(--stock);--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--gut:max(2.4vw,14px);--sans:Archivo,'Archivo Fallback',Arial,sans-serif} /* the page's inks change at once: a fade of them works every element's style out again at every frame, and holds the needle up. The starting ones are WHOX's, the station a new listener's dial is on; --grain, the stock's, goes over every flat colour */
 *{box-sizing:border-box;min-width:0}
 html{background:var(--flood);scroll-behavior:smooth;scrollbar-color:var(--key) var(--paper)}
 body{margin:0;background:var(--grain) var(--paper);color:var(--key);font:17px/1.5 var(--sans);overflow-x:clip}
@@ -93,7 +90,7 @@ __POSTERS__
 .room{position:absolute;left:0;right:47.8%;top:126px;bottom:80px} /* the call letters' */
 .num{position:absolute;left:0;bottom:24px;font-weight:600;font-stretch:112%;font-size:27px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}.num b{font-weight:900;font-size:36px;font-stretch:125%;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.num i{font-style:normal;margin-left:.7em}
 .art{position:absolute;right:0;top:8px;bottom:0;width:47%}
-.nogl canvas{visibility:hidden}.nogl .art{background:center bottom/contain no-repeat}.nogl .room{background:var(--key);-webkit-mask:left bottom/contain no-repeat;mask:left bottom/contain no-repeat}.nogl .num{z-index:1} /* no WebGL: a poster printed beforehand */
+.nogl canvas{visibility:hidden}.nogl .art{background:center bottom/contain no-repeat}.nogl .room{background:var(--key);-webkit-mask:left bottom/contain no-repeat;mask:left bottom/contain no-repeat}.nogl .num{z-index:1} /* no WebGL, or no graphics chip for it: a poster printed beforehand */
 
 /* The rule it's tuned by, all three bands on it, and the needle */
 .dial{position:relative;height:87px;user-select:none;-webkit-user-select:none;background:var(--grain) var(--paper);box-shadow:inset 0 3px var(--rim),inset 0 -3px var(--rim);cursor:ew-resize;touch-action:pan-y}
@@ -173,6 +170,7 @@ h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:
 .log{padding:72px 0 70px}.note{margin:0 0 18px;font-size:18px;text-wrap:pretty;max-width:70ch}
 .rows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:60px 22px;margin-top:44px}
 .band{--n:5;grid-column:span var(--n);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:34px 22px;align-content:start}.band[data-band="FM"]{--n:3}.band[data-band="SW"]{--n:2} /* five posters across: FM's three, then shortwave's one in the room of two */
+@media(min-width:1080px){.band[data-band="SW"]:has(.row+.row){--n:5}} /* with a second station, shortwave takes a row of its own */
 .band h3{grid-column:1/-1;font-weight:800;font-stretch:112%;font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:0 0 -14px}
 .row{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;width:100%;padding:0;border:0;background:none;color:var(--tx);text-align:left;cursor:pointer;font-size:15px;line-height:1.36;touch-action:manipulation}.rc{display:contents}
 .rp{display:grid;grid-template-columns:minmax(0,1fr);background:var(--grain) var(--fl);line-height:1;transition:translate .25s cubic-bezier(.2,.8,.2,1)} /* a whole poster: the call letters, the picture, and the frequency along its foot */
@@ -182,7 +180,6 @@ h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:
 .rn{margin-top:13px;font-weight:700;font-size:18px;line-height:1.25}.rn>span:last-child{display:block;font-weight:400;font-size:15px;line-height:1.3}.rn>span[aria-hidden]:not([id]){display:none}
 .slot{display:block;margin-top:8px}.slot small{display:block;font-weight:700;font-size:14px;white-space:nowrap}.slot .t{display:block}.row .later{display:none}
 @media(hover:hover){.row:hover .rp{translate:0 -5px}}
-[data-band="SW"] .row{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);gap:0 22px}[data-band="SW"] .rp{grid-row:1/4;align-self:start}[data-band="SW"] .row>:not(.rc),[data-band="SW"] .rn{grid-column:2}[data-band="SW"] .rn{margin-top:0}
 .row:focus-visible{outline-offset:7px}.row[aria-current="true"] .rp{outline:5px solid var(--tx);outline-offset:4px}
 
 /* The Radio Log, on the poster's own ground */
@@ -258,7 +255,7 @@ footer{background:var(--grain) var(--key);color:var(--paper);padding:34px max(va
   .engrave{grid-column:1/-1;font-size:14px}.hint{margin-top:20px}
   .log{padding:48px 0 44px}.radiolog,.about{padding-block:48px 40px}
   .rows{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:30px}.band[data-band]{--n:1;gap:20px}.band h3{margin-bottom:-4px}
-  .row,[data-band="SW"] .row{grid-column:auto;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:0 14px;align-items:start}.row .rp,[data-band="SW"] .rp{grid-row:1/-1}.row>:not(.rc),.rn{grid-column:2}.rp i{padding:5px 2px 4px;font-size:14px;font-stretch:100%}.rn{margin-top:0}.slot{margin-top:6px}.slot small{display:inline;margin-right:2px}.slot .t{display:inline}.slot .t::before{content:" "}
+  .row{grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:0 14px;align-items:start}.rp{grid-row:1/-1}.row>:not(.rc),.rn{grid-column:2}.rp i{padding:5px 2px 4px;font-size:14px;font-stretch:100%}.rn{margin-top:0}.slot{margin-top:6px}.slot small{display:inline;margin-right:2px}.slot .t{display:inline}.slot .t::before{content:" "}
   .about,.legal{grid-template-columns:minmax(0,1fr)}.about{gap:28px 0}.about h2{margin-bottom:0}.legal{margin-top:20px}.legal-date+div{grid-row:auto}
 }
 /* A taller phone: the call letters across the sheet, the building under them */
@@ -267,7 +264,7 @@ footer{background:var(--grain) var(--key);color:var(--paper);padding:34px max(va
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
 /* Colours the reader has set for every page: the marks that are drawn in ink alone take theirs */
 @media(forced-colors:active){.links a::after,a.plic::after{forced-color-adjust:none;background:LinkText}.rp b{aspect-ratio:auto;color:inherit;background:none;-webkit-mask:none;mask:none}.strip svg,#dialSvg .dot{fill:CanvasText}#dialSvg rect,#dialSvg .stn{fill:Canvas}#dialSvg path,#dialSvg .stn{stroke:CanvasText}.needle,.bar i{forced-color-adjust:none;background:Highlight}.needle::before{border-color:Highlight;background:Canvas}.bar,.card{border:1px solid}.presets button:not([aria-pressed="true"]){outline:1px solid}[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root,.rp,.power{transition:none}.presets button.saved{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rp,.power{transition:none}.presets button.saved{animation:none}}
 </style>
 </head>
 <body>

@@ -1078,27 +1078,46 @@ async function newBuild(browser) {
   await ctx.close();
   return { name, ok: !problems.length, problems, log: '' };
 }
+// A page with its posters, its graphics chip under the name given, and a count of how often its poster is drawn and of
+// the fades its root starts.
+async function withPosters(ctx, chip) {
+  const file = (r) => { const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname)); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: 'not found' }); };
+  await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: HTML }));
+  for (const d of ['jukebox', 'posters']) await ctx.route(`http://nd.test/${d}/**`, file);
+  await ctx.route('https://archive.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await serveWeeks(ctx);
+  await ctx.addInitScript((name) => {
+    window.__prints = window.__fades = 0; addEventListener('transitionrun', (e) => { if (e.target === document.documentElement) window.__fades++; });
+    const G = window.WebGLRenderingContext && WebGLRenderingContext.prototype; if (!G) return; const { drawArrays, getParameter } = G;
+    G.drawArrays = function (...a) { window.__prints++; return drawArrays.apply(this, a); };
+    G.getParameter = function (k) { const v = getParameter.call(this, k); return k === 0x9246 || (k === this.RENDERER && v !== 'WebKit WebGL') ? name : v; }; // 0x9246: the chip's own name, from the extension Chrome gives it by
+  }, chip);
+}
+// The poster is drawn live where a graphics chip does the drawing. Where there's none it's the one printed beforehand:
+// drawn on the processor, the live one took the time the radio needs, and the sound came in late (GitHub's own machines,
+// 27 Dec 2026). And the page's inks change at once: a fade of them restyles all of the page at every frame.
+async function posterWays(browser) {
+  let name = 'the poster: drawn live with a graphics chip, printed beforehand without one'; const problems = [], errors = [];
+  for (const chip of ['A Graphics Chip', 'SwiftShader']) {
+    const ctx = await browser.newContext(), live = chip !== 'SwiftShader'; await withPosters(ctx, chip);
+    const page = await ctx.newPage(); page.on('pageerror', pageError(errors)); await page.goto('http://nd.test/');
+    const now = () => page.evaluate(() => ({ prints: window.__prints, fades: window.__fades, flat: document.querySelector('#radio').classList.contains('nogl'), art: document.querySelector('#art').style.backgroundImage, call: document.querySelector('#room').style.maskImage }));
+    await sleep(1500); const one = await now(); await page.keyboard.press('2'); await sleep(1500); const two = await now();
+    if (live && !(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl')))) name += ' (no WebGL here, so only the printed one)';
+    else if (live && (one.flat || two.flat || !one.prints || two.prints <= one.prints)) problems.push(`with a chip, the poster isn't drawn live: ${JSON.stringify([one, two])}`);
+    else if (!live && !(one.flat && two.flat && !two.prints && /posters\/\w+\.webp/.test(one.art) && /posters\/\w+-call\.svg/.test(one.call) && one.art !== two.art && one.call !== two.call)) problems.push(`with no chip, the poster isn't the printed one: ${JSON.stringify([one, two])}`);
+    if (two.fades) problems.push("the page's inks fade as the station changes: every frame of that restyles the whole page");
+    await ctx.close();
+  }
+  for (const e of errors) problems.push('page error: ' + e);
+  return { name, ok: !problems.length, problems, log: '' };
+}
 // With the radio off, the page should rest (audit P1, 2 Dec): nothing on it moves, so its style is worked out again only
 // for its own clock, guide and Radio Log, a few times a second, where a glow on the Power key once made it 60; and its
 // poster, once it's printed, isn't printed again.
 async function idleRestyle(browser) {
   const name = 'an idle page restyles a few times a second, not every frame, and leaves its poster alone';
-  const ctx = await browser.newContext(), problems = [], errors = [];
-  await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: HTML }));
-  await ctx.route('http://nd.test/jukebox/**', (r) => {
-    const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
-    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
-  });
-  await ctx.route('http://nd.test/posters/**', (r) => {
-    const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
-    return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: 'not found' });
-  });
-  await ctx.route('https://archive.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
-  await serveWeeks(ctx);
-  await ctx.addInitScript(() => { // how often the poster is printed
-    window.__prints = 0; const draw = window.WebGLRenderingContext && WebGLRenderingContext.prototype.drawArrays;
-    if (draw) WebGLRenderingContext.prototype.drawArrays = function (...a) { window.__prints++; return draw.apply(this, a); };
-  });
+  const ctx = await browser.newContext(), problems = [], errors = []; await withPosters(ctx, 'A Graphics Chip');
   const page = await ctx.newPage();
   page.on('pageerror', pageError(errors));
   await page.goto('http://nd.test/');
@@ -2363,6 +2382,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["saved settings damaged: the page starts as if they weren't there, and plays on", () => savedDamaged(browser)],
     ["a record's title holds markup and <!--<script: the page plays it and shows the title as written", () => markupTitle(browser)],
     ['the content policy: injected markup runs no script, and nothing loads from elsewhere', () => policyRefuses(browser)],
+    ['the poster: drawn live with a graphics chip, printed beforehand without one', () => posterWays(browser)],
     ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],
     ['a newer build: loaded at once with the radio off, and on power-off while playing', () => newBuild(browser)],
     ["the fade's level, worked out, agrees with the gain's own", () => fadeModel(browser)],

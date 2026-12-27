@@ -51,7 +51,7 @@ void main(){
  c=lay(c,inkK,dots(mix(one,o.b,roll.z),.7854,g,cell*.86,n*.75,seed*11.)*up,on,mix(own,ground,.25));
  c=mix(c,inkK,line*mix(1.,dots(1.,.7854,g,cell*.6,n*.8,seed*5.),loose));
  vec4 q=texture2D(grain,p/256.);gl_FragColor=vec4(mix(c,q.rgb,q.a),1.);}`;
-const PRESS = { up: false, gl: null, at: {}, key: '', q: 1, power: 0, seen: null, t: 0, raf: 0, later: 0, plates: new Map(), type: null, near: true, seed: 0, said: '' };
+const PRESS = { up: false, gl: null, at: {}, key: '', q: 1, power: 0, seen: null, t: 0, raf: 0, later: 0, plates: new Map(), type: null, near: true, seed: 0, said: '', flat: '' };
 // Which poster is on the press at a frequency, its neighbour that way, and how near register it is: 1 on the station, 0
 // half way to the next.
 function proofAt(b, f) {
@@ -79,8 +79,14 @@ function takeTexture(unit, tex, from, wrap = PRESS.gl.CLAMP_TO_EDGE) {
   const { gl } = PRESS; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, from);
   for (const [k, v] of [[gl.TEXTURE_WRAP_S, wrap], [gl.TEXTURE_WRAP_T, wrap], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 }
+// With no graphics chip, a browser works WebGL out on the processor the radio keeps its time by: a second's tuning takes
+// it a second or two on every core, and the sound comes in late. Such a computer has the printed poster too.
+function onProcessor(gl) {
+  let name = gl.getParameter(gl.RENDERER); if (name === 'WebKit WebGL') { const e = gl.getExtension('WEBGL_debug_renderer_info'); if (e) name = gl.getParameter(e.UNMASKED_RENDERER_WEBGL); }
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
 function pressReady() {
-  const gl = $('#sheet').getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!gl) return false;
+  const gl = $('#sheet').getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!gl || onProcessor(gl)) return false;
   const p = gl.createProgram();
   for (const [t, s] of [[gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'], [gl.FRAGMENT_SHADER, PRESS_FS]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) { dlog('the press: ' + gl.getShaderInfoLog(h)); return false; } gl.attachShader(p, h); }
   gl.linkProgram(p); gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -95,7 +101,7 @@ function pressReady() {
 function pressSize() {
   const s = $('#radio'), c = $('#sheet'), w = s.clientWidth, h = s.clientHeight; if (!w || !PRESS.up) return;
   const at = s.getBoundingClientRect(), of = (sel) => { const r = $(sel).getBoundingClientRect(); return [r.left - at.left, r.top - at.top, r.width, r.height]; }, d = Math.min(2, devicePixelRatio || 1, Math.sqrt(6e6 / (w * h)));
-  const W = Math.round(w * d), H = Math.round(h * d); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  const W = Math.round(w * d), H = Math.round(h * d); if (PRESS.gl && (c.width !== W || c.height !== H)) { c.width = W; c.height = H; }
   const mark = of('.mark'), line = of('header.top'), num = of('#num'); if (w < 600) num[2] = Math.min(num[2], 128); // what's written on the poster, which the static keeps off
   const art = of('#art'), clear = Math.max(art[3] * .05, num[1] < art[1] + 8 ? num[1] + num[3] - art[1] : 0); // over the picture: the frequency, on a phone, or a little of the ground
   Object.assign(PRESS, { w, h, d, art, clear, room: of('#room'), foot: of('#dial')[1] - 34, words: [$('header.top .sub').offsetHeight ? [mark[0], mark[1], line[2], line[1] + line[3] - mark[1]] : mark, num] }); pressGo();
@@ -107,11 +113,12 @@ function pressInk(S, on = R.on) {
   for (const [name, c] of [['--flood', ground], ['--key', ink], ['--ia', on ? hexOf(k.first) : ink], ['--ib', on ? hexOf(k.second) : ink]]) r.setProperty(name, c);
   for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = ground;
 }
-// A browser without WebGL shows the poster printed beforehand, whether the set is on or off: its picture as wide as the
-// live one, and its call letters.
+// Without WebGL, or a graphics chip to run it, the page shows the poster printed beforehand, whether the set is on or off:
+// its picture as wide as the live one, and its call letters.
 function pressFlat() {
-  const p = proofAt(R.band, R.f[R.band]); if (!p) return; pressInk(p.S, true);
-  const a = $('#art'), r = $('#room').style; Object.assign(a.style, { backgroundImage: `url(posters/${p.S.key}${NIGHT.matches ? '-night' : ''}.webp)`, backgroundSize: Math.round(Math.min(a.clientWidth, a.clientHeight) * 1.11) + 'px auto' });
+  const p = proofAt(R.band, R.f[R.band]), { art } = PRESS; if (!p || !art) return; pressInk(p.S, true);
+  const wide = Math.round(Math.min(art[2], art[3]) * 1.11), id = [p.S.key, NIGHT.matches, wide].join(' '), r = $('#room').style; if (PRESS.flat === id) return; PRESS.flat = id; // the needle asks at every step it moves
+  Object.assign($('#art').style, { backgroundImage: `url(posters/${p.S.key}${NIGHT.matches ? '-night' : ''}.webp)`, backgroundSize: wide + 'px auto' });
   r.maskImage = r.webkitMaskImage = `url(posters/${p.S.key}-call.svg)`; r.background = hexOf(inksOf(p.S).lead);
 }
 function pressGo() { if (!PRESS.up) return; if (!PRESS.gl) return pressFlat(); if (!PRESS.raf && PRESS.near) PRESS.raf = requestAnimationFrame(pressStep); }
@@ -158,7 +165,7 @@ function pressDraw(S, k, off, f) {
 function startPress() {
   const c = $('#sheet'); PRESS.up = true;
   NIGHT.addEventListener('change', () => { PRESS.seen = null; pressGo(); });
-  const flat = (yes) => { $('#radio').classList.toggle('nogl', yes); if (yes) { PRESS.gl = null; pressFlat(); } else for (const q of ['#art', '#room']) $(q).removeAttribute('style'); };
+  const flat = (yes) => { $('#radio').classList.toggle('nogl', yes); PRESS.flat = ''; if (yes) { PRESS.gl = null; pressFlat(); } else for (const q of ['#art', '#room']) $(q).removeAttribute('style'); };
   if (!pressReady()) flat(true);
   // A phone may take the sheet back while the page is out of sight, and give it again later: the printed poster stands in.
   c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); flat(true); }); c.addEventListener('webglcontextrestored', () => { if (pressReady()) { flat(false); pressSize(); } });

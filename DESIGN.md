@@ -260,7 +260,7 @@ Everything hangs on one column, 1240px at most, with a gutter of max(2.4vw, 14px
 
 **The first screen** is the radio, top to bottom: the poster (the site's name and one line about it at the top left, the call letters filling the left half, the frequency and name under them, the picture on the right), the dial across the whole window, then the deck: Power over Volume, the ticket, the switches over the six presets, and the tuning knob. Together they fill the window's height, and the poster is what gives (to 340px, and to 132px on a phone).
 
-**Below it:** the keyboard's hint; **On the dial**, a wall of every station's poster, whole, five across, by band (AM's in fives, FM's three and shortwave's one sharing a row); the **Radio Log** on the station's ground, in columns 310px wide; **How it works** on plain stock in two columns; and the colophon on the key ink.
+**Below it:** the keyboard's hint; **On the dial**, a wall of every station's poster, whole, five across, with its words under it, by band (AM's in fives; FM's three and shortwave's one share a row until shortwave has a second station, and then it takes a row of its own); the **Radio Log** on the station's ground, in columns 310px wide; **How it works** on plain stock in two columns; and the colophon on the key ink.
 
 - Under **1240px** everything beside the ticket draws in, to leave its words room. Under **1080px** the ticket takes a row of its own over the controls, and the wall is three across.
 - On a **tablet held upright** the call letters run across the top of the poster, and the picture stands under them at the right, beside the frequency and the name.
@@ -290,7 +290,7 @@ Printed live in WebGL on a sheet behind the whole first screen (`src/page/12-pre
 - **The call letters** are solid, in the color that leads, with clean edges and the key ink's dots at their foot. By night they're the station's own ground, lifted, and the dots at their foot are a deeper tone of it, never the ground, so every stroke stays whole.
 - **Off**, the poster is its key plate alone: the drawing and the call letters in the key ink, on the station's full ground. **Power** sends out the waves, then rolls on the second color, then the first, over a second and a half.
 - **Off a station**, the plates slide apart, the dots grow and break up into static that moves eight times a second, and the ground goes half way to the next station's. It lands as you tune in.
-- It draws only while something moves, never out of sight, and at most at twice the page's pixels. With `prefers-reduced-motion` it changes at once and the static stands still. A browser without WebGL shows the poster printed beforehand.
+- It draws only while something moves, never out of sight, and at most at twice the page's pixels. With `prefers-reduced-motion` it changes at once and the static stands still. A browser without WebGL, or a computer with no graphics chip to run it, shows the poster printed beforehand: drawn on the processor, the live one would hold up the radio.
 - Dragging it tunes, at half the dial's rate.
 
 ### The Dial (signature)
