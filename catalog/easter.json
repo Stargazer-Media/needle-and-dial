@@ -107,7 +107,7 @@
    [
     "03-27",
     "18:30",
-    "OTRR_Harris_Faye_Singles/PhilHarris52-04-13211AlicesEasterDress.mp3"
+    "581d17ed-fdab-474c-85a9-d2dac7ba089b/cbb336ebc04b2a21a6ef6fd4e878296cdf12512015f1d28fb025ac4dcda2c4bc.mp3"
    ],
    [
     "03-28",
@@ -488,7 +488,6 @@
     "n": "The Phil Harris–Alice Faye Show",
     "e": [
      "PhilHarris51-03-25173FrankieAndEasterDinner.mp3|1771|Frankie and Easter Dinner|1951-03-25",
-     "PhilHarris52-04-13211AlicesEasterDress.mp3|1797|Alice’s Easter Dress|1952-04-13",
      "PhilHarris50-04-09139TheEasterBunny.mp3|1798|The Easter Bunny|1950-04-09"
     ]
    },
@@ -513,6 +512,13 @@
     "n": "Father Knows Best",
     "e": [
      "Father Knows Best (075) 1951-03-22 Stranded Strangers.mp3|1757|Stranded Strangers|1951-03-22"
+    ]
+   },
+   {
+    "i": "581d17ed-fdab-474c-85a9-d2dac7ba089b",
+    "n": "The Phil Harris–Alice Faye Show",
+    "e": [
+     "cbb336ebc04b2a21a6ef6fd4e878296cdf12512015f1d28fb025ac4dcda2c4bc.mp3|1782|The Easter Bunny Suit|1947-04-06"
     ]
    },
    {
