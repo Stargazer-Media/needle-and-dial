@@ -16,6 +16,61 @@
    },
    {
     "at": [
+     -5,
+     "18:30"
+    ],
+    "i": "Otrr_The_Great_Gildersleeve_Singles",
+    "f": "The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3",
+    "d": 1333,
+    "t": "The Family Prepares for Easter",
+    "n": "The Great Gildersleeve",
+    "y": "1957-04-16",
+    "say": "A bonnet, a new suit, eggs to color and the sunrise service. First aired on the Tuesday of Holy Week, 1957.",
+    "j": 27
+   },
+   {
+    "at": [
+     -4,
+     "18:30"
+    ],
+    "i": "Otrr_The_Great_Gildersleeve_Singles",
+    "f": "The Great Gildersleeve 53-04-01 (492) Easter Sunrise Service.mp3",
+    "d": 1726,
+    "t": "Easter Sunrise Service",
+    "n": "The Great Gildersleeve",
+    "y": "1953-04-01",
+    "say": "The day before Easter in Summerfield, with everybody going to the sunrise service. First aired on the Wednesday of Holy Week, 1953."
+   },
+   {
+    "at": [
+     -3,
+     "18:30"
+    ],
+    "i": "OTRR_Father_Knows_Best_Singles",
+    "f": "Father Knows Best (075) 1951-03-22 Stranded Strangers.mp3",
+    "d": 1757,
+    "t": "Stranded Strangers",
+    "n": "Father Knows Best",
+    "y": "1951-03-22",
+    "say": "The Andersons take in a stranded family for Easter. First aired on the Thursday of Holy Week, 1951.",
+    "j": 383
+   },
+   {
+    "at": [
+     -1,
+     "18:30"
+    ],
+    "i": "OTRR_Harris_Faye_Singles",
+    "f": "PhilHarris53-04-05244ColoringEasterEggsPhilsWay.mp3",
+    "d": 1786,
+    "t": "Coloring Easter Eggs, Phil’s Way",
+    "n": "The Phil Harris–Alice Faye Show",
+    "y": "1953-04-05",
+    "say": "The drugstore’s out of egg dye, so Phil Harris makes his own. First aired Easter Sunday 1953.",
+    "j": 21
+   },
+   {
+    "at": [
      0,
      "13:00"
     ],
@@ -207,7 +262,7 @@
     "t": "Easter Outfit",
     "n": "Our Miss Brooks",
     "y": "1949-04-17",
-    "say": "",
+    "say": "Miss Brooks spends her Easter vacation behind a store counter, to pay for a dress to wear in the Easter parade. First aired Easter Sunday 1949.",
     "j": 32
    },
    {
@@ -221,7 +276,7 @@
     "t": "Easter Egg Dye",
     "n": "Our Miss Brooks",
     "y": "1950-04-09",
-    "say": "",
+    "say": "Easter breakfast at Miss Brooks’s, with eggs in Walter Denton’s homemade dye. First aired Easter Sunday 1950.",
     "j": 15
    },
    {
@@ -350,6 +405,20 @@
     "y": "1951-03-25",
     "say": "The case opens on Good Friday, March 26, 1937, ninety years ago to the day, and runs to the eve of Easter.",
     "j": 58
+   },
+   {
+    "at": [
+     0,
+     "19:30"
+    ],
+    "i": "OTRR_Romance_Ranchos_Singles",
+    "f": "Romance_of_the_Ranchos_42-04-05_ep30_Rancho_San_Pasqual.mp3",
+    "d": 1697,
+    "t": "Rancho San Pasqual",
+    "n": "Romance of the Ranchos",
+    "y": "1942-04-05",
+    "say": "The “Easter Day” ranch that became Pasadena, and how it was given on Easter Sunday 1826. First aired Easter Sunday 1942.",
+    "j": 124
    },
    {
     "at": [

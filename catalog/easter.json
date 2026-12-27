@@ -75,6 +75,26 @@
     "OTRR_Jack_Benny_Singles_1947-1948/JB 1948-03-21 The Benny printing press - Ronald Colman wins the Oscar.mp3"
    ],
    [
+    "03-23",
+    "18:30",
+    "Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3"
+   ],
+   [
+    "03-24",
+    "18:30",
+    "Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 53-04-01 (492) Easter Sunrise Service.mp3"
+   ],
+   [
+    "03-25",
+    "18:30",
+    "OTRR_Father_Knows_Best_Singles/Father Knows Best (075) 1951-03-22 Stranded Strangers.mp3"
+   ],
+   [
+    "03-27",
+    "18:30",
+    "OTRR_Harris_Faye_Singles/PhilHarris53-04-05244ColoringEasterEggsPhilsWay.mp3"
+   ],
+   [
     "03-28",
     "13:00",
     "OTRR_Jack_Benny_Singles_1935-1936/JB 1936-04-12 From Cleveland - Ah, Wilderness.mp3"
@@ -199,6 +219,11 @@
     "03-26",
     "20:00",
     "OTRR_Tales_of_the_Texas_Rangers_Single/Tales of the Texas Rangers 1951-03-25 (36) Breakdown.mp3"
+   ],
+   [
+    "03-28",
+    "19:30",
+    "OTRR_Romance_Ranchos_Singles/Romance_of_the_Ranchos_42-04-05_ep30_Rancho_San_Pasqual.mp3"
    ],
    [
     "03-28",
@@ -432,6 +457,31 @@
     ]
    },
    {
+    "i": "Otrr_The_Great_Gildersleeve_Singles",
+    "n": "The Great Gildersleeve",
+    "e": [
+     "The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3|1333|The Family Prepares for Easter|1957-04-16",
+     "The Great Gildersleeve 53-04-01 (492) Easter Sunrise Service.mp3|1726|Easter Sunrise Service|1953-04-01",
+     "The Great Gildersleeve 43-04-25 (079) Rabbits.mp3|1789|Rabbits|1943-04-25"
+    ]
+   },
+   {
+    "i": "OTRR_Father_Knows_Best_Singles",
+    "n": "Father Knows Best",
+    "e": [
+     "Father Knows Best (075) 1951-03-22 Stranded Strangers.mp3|1757|Stranded Strangers|1951-03-22"
+    ]
+   },
+   {
+    "i": "OTRR_Harris_Faye_Singles",
+    "n": "The Phil Harris–Alice Faye Show",
+    "e": [
+     "PhilHarris53-04-05244ColoringEasterEggsPhilsWay.mp3|1786|Coloring Easter Eggs, Phil’s Way|1953-04-05",
+     "PhilHarris49-04-17099DinnerForTeacher.mp3|1774|Dinner for Teacher|1949-04-17",
+     "PhilHarris50-04-09139TheEasterBunny.mp3|1798|The Easter Bunny|1950-04-09"
+    ]
+   },
+   {
     "i": "OTRR_Jack_Benny_Singles_1935-1936",
     "n": "The Jack Benny Program",
     "e": [
@@ -522,21 +572,6 @@
      "Our Miss Brooks 1949-04-17 (037) Easter Outfit.mp3|1710|Easter Outfit|1949-04-17",
      "Our Miss Brooks 1950-04-09 (087) Easter Egg Dye.mp3|1769|Easter Egg Dye|1950-04-09"
     ]
-   },
-   {
-    "i": "Otrr_The_Great_Gildersleeve_Singles",
-    "n": "The Great Gildersleeve",
-    "e": [
-     "The Great Gildersleeve 43-04-25 (079) Rabbits.mp3|1789|Rabbits|1943-04-25"
-    ]
-   },
-   {
-    "i": "OTRR_Harris_Faye_Singles",
-    "n": "The Phil Harris–Alice Faye Show",
-    "e": [
-     "PhilHarris49-04-17099DinnerForTeacher.mp3|1774|Dinner for Teacher|1949-04-17",
-     "PhilHarris50-04-09139TheEasterBunny.mp3|1798|The Easter Bunny|1950-04-09"
-    ]
    }
   ]
  },
@@ -590,6 +625,13 @@
     "n": "Tales of the Texas Rangers",
     "e": [
      "Tales of the Texas Rangers 1951-03-25 (36) Breakdown.mp3|1770|Breakdown|1951-03-25"
+    ]
+   },
+   {
+    "i": "OTRR_Romance_Ranchos_Singles",
+    "n": "Romance of the Ranchos",
+    "e": [
+     "Romance_of_the_Ranchos_42-04-05_ep30_Rancho_San_Pasqual.mp3|1697|Rancho San Pasqual|1942-04-05"
     ]
    },
    {
