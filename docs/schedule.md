@@ -41,6 +41,25 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   plays once in the season: none is in the season's order, and the poem is no fill in its week. In that week a
   program that would run into one gives way to another that ends before it, a holiday one on the holiday's days,
   rather than leave the air to the fill (`tools/test_holiday.js` checks the times and the once).
+- **Easter's programs** (Matt's call of 27 Dec 2026) are a season of their own, whose days move from year to year. The
+  picks are in `research/easter/picks.json`, each with its day counted from Easter Sunday (-7 is Palm Sunday, -2 Good
+  Friday), and `research/easter/build.py --year 2027` puts that year's dates to them in `catalog/easter.json`. A week
+  whose days meet the season's carries it in its snapshot as its holiday programs (`season` in `tools/ndlib.py`), with
+  tables of its own in place of Christmas's (`P.holWin` in `src/engine/04-holidays-blocks.js`):
+  - Every program has a minute of its own (`set`), as Christmas's classics do, and plays once. The day's other programs
+    are the station's own.
+  - One that falls in an evening's block takes its slot, and the evening goes on around it (`held` in
+    `tools/blocks.py`, `setSpans` in the engine). A marathon, or a window of Story Hour's kinds of story, that it runs
+    into gives way whole; the children's hour keeps its window, so its gaps still get only children's poems.
+  - The Gramophone and the Jukebox play the day's records through that day's hours (`only`): Palm Sunday's, Good
+    Friday's and Easter Sunday's, each on its own day. On the Gramophone those hours are its sacred records' (`sacred`),
+    which fill what the day's own leave.
+  - On Easter Sunday a gap between programs opens with one of the season's records, or on Story Hour one of its poems
+    (`fill`), and the station's own fill takes the rest: there are too few of them to go round.
+  - What's kept for the season stays out of the crates and the rotations for two weeks either side of it (`near_season`),
+    so no episode, story or work comes round just before its day or just after.
+  - `tools/test_easter.js` checks the times, the once, and the evenings around them. `python3 tools/build.py --preview`
+    makes a page that plays every pick (`listen/easter.html`).
 - On the nights the clocks change, a program running through 2 AM plays all of it, once: the schedule runs on real
   time from the week's start, so the hour the clock skips cuts nothing off and the hour it repeats plays nothing
   again (`tools/test_engine.js` checks both weeks).
@@ -108,9 +127,9 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   the survey found (`research/library/survey.py sacred`) and the rules let in, by their subjects or a hymn's title
   (`gramophone_sacred` in `research/library/build.py`, through the Gramophone's word list): one record of each title
   and performer, the most downloaded copy, and every version of a title (Matt's call of 7 Dec), the versions sharing a
-  mark, a line's eighth field. Christmas's are left to the Christmas programming; Easter's, Thanksgiving's and the
-  Jewish holidays' are reserved for their seasons; a national anthem, an opera's or a stage work's aria, a sermon, a
-  love song or a song that only names a hymn stays out.
+  mark, a line's eighth field. Christmas's are left to the Christmas programming, and Easter's to Easter's;
+  Thanksgiving's and the Jewish holidays' are reserved for their seasons; a national anthem, an opera's or a stage
+  work's aria, a sermon, a love song or a song that only names a hymn stays out.
 - The hour goes round them as Story Hour goes round its stories (`sacred_crate` in `tools/ndlib.py`). Each week's
   snapshot carries a crate of them, two and a half hours' worth (`SACRED_CRATE`, room for the schedule to fill the hour
   to the second), in the order of a hash of each entry, so one added or taken out leaves the rest in order; the engine
@@ -143,7 +162,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   drawn while another has some. Christmas and New Year's programs play beside the crate and aren't counted in it.
 - The episodes added on 5 Dec leave out those for a holiday (Christmas, New Year's, Easter, Thanksgiving, Halloween,
   Valentine's, or anything broadcast from 20 to 31 December): the Christmas and New Year's ones are in the Christmas
-  programming. The few the stations already played stay on the year round, as Matt asked.
+  programming, and those picked for Easter in Easter's. The few the stations already played stay on the year round, as
+  Matt asked.
 - A series Matt asked to have, or have more of, beyond the OTRR's sets (`research/library/more.json`, 5 Dec) comes from
   the uploads named there: on Rocket, more 2000 Plus; Exploring Tomorrow, Tales of Tomorrow, Beyond Tomorrow, Tom
   Corbett, Space Cadet and Buck Rogers in the 25th Century; and its nonfiction (below). Uploads of the broadcasts
@@ -262,8 +282,8 @@ places every one and every station's week ends when it should.
   by the measuring, as the stories are chosen; the titles and poets the Archive's tags got wrong put right
   (`POEM_TITLES`, `POETS` in `research/library/build.py`). Its hymns, prayers and spirituals, and its Christmas poems,
   are the Christmas programming's (Matt's calls of 6 Dec, `POEMS_CHRISTMAS`): on Christmas Eve from noon and Christmas
-  Day they fill Story Hour's minutes with the programming's other poems. Spenser's "Easter" is kept for Easter
-  programming in 2027, if there is some (`POEMS_LATER`), as the Gramophone's Easter Fantasia is.
+  Day they fill Story Hour's minutes with the programming's other poems. Spenser's "Easter" is Easter's
+  (`POEMS_LATER`), as the Gramophone's Easter Fantasia is.
 - The children's hour, 6 to 7 PM Eastern on the nights of children's stories, plays only children's poems between its
   stories (Matt's call of 7 Dec): 163, his picks of 8 Dec from the survey's collections (`CHILDREN_POEMS` in
   `research/library/build.py`, the catalog's `pk`), poems from their poets' books for children and some whose style or
