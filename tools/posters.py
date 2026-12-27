@@ -15,6 +15,8 @@ inks ("print", "pages"): page-NAME.webp, 600 px, and page-NAME-night.webp, from 
   python3 tools/posters.py [KEY ...]               the small ones again, from the plates: every station's and page's, or those
   python3 tools/posters.py --cut KEY picture.png   a picture (cut out, on a clear ground) into its plates, and the rest
   python3 tools/posters.py --letters KEY face.ttf  its call letters in that face
+  python3 tools/posters.py --sheets folder         the prints under the lock-screen pictures and the share picture, for
+                                                   tools/icons.js, which letters them
 
 A new station's picture can come later: until it does, --cut KEY posters/plain-plates.webp gives it a transmitter hut
 and its mast in its own inks. Needs numpy and Pillow, and fontTools for the letters; nothing in CI runs it (what it
@@ -121,6 +123,15 @@ def print_page(name):
         print(f.name, f.stat().st_size)
 
 
+def print_sheets(folder):
+    """Each station's picture again at the sizes tools/icons.js needs: 512 px with room for the lettering (KEY.png), and
+    a small poster for the share picture, 240 px (KEY-240.png)."""
+    for s in TABLE['stations']:
+        plates = Image.open(OUT / f"{s['key']}-plates.webp").convert('RGBA')
+        printed(plates, s['inks'], 512, (190, 134, 304), 5.6, wave=wavelength(s)).save(folder / f"{s['key']}.png")
+        printed(plates, s['inks'], 240, (14, 12, 212), 4.4, wave=wavelength(s) * .6).save(folder / f"{s['key']}-240.png")
+
+
 def letters(station, face):
     """The call letters as one outline, 1,000 units wide, for the page to ink."""
     from fontTools.pens.boundsPen import BoundsPen
@@ -149,7 +160,10 @@ def main():
     ap.add_argument('keys', nargs='*')
     ap.add_argument('--cut', nargs=2, metavar=('KEY', 'PICTURE'))
     ap.add_argument('--letters', nargs=2, metavar=('KEY', 'FACE'))
+    ap.add_argument('--sheets', type=Path, metavar='FOLDER')
     a = ap.parse_args()
+    if a.sheets:
+        return print_sheets(a.sheets)
     stations = {s['key']: s for s in TABLE['stations']}
     if a.letters:
         letters(stations[a.letters[0]], a.letters[1])

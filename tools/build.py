@@ -160,7 +160,7 @@ def announcements():
 shutil.rmtree(ROOT / 'dist' / 'audio', ignore_errors=True)
 shutil.rmtree(ROOT / 'dist' / 'jukebox', ignore_errors=True)  # the Jukebox's weekly records, written again below
 shutil.rmtree(ROOT / 'dist' / 'weeks', ignore_errors=True)  # the page's weeks, likewise
-# The page's fonts, served from beside it (fonts/: Limelight, Oswald and Newsreader under the SIL Open Font License).
+# The page's typeface, served from beside it (fonts/: Archivo, under the SIL Open Font License).
 shutil.rmtree(ROOT / 'dist' / 'fonts', ignore_errors=True)
 shutil.copytree(ROOT / 'fonts', ROOT / 'dist' / 'fonts')
 # The stations' posters (posters/, printed by tools/posters.py).
