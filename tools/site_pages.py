@@ -37,7 +37,7 @@ CSS = """@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125
 @font-face{font-family:'Archivo Fallback';src:local('Arial'),local('Helvetica');size-adjust:98%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%}
 :root{--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--rule:color-mix(in srgb,var(--key) 35%,var(--paper));--tint:color-mix(in srgb,var(--key) 12%,var(--paper));--gut:max(2.4vw,14px);--side:max(var(--gut),(100% - 1240px)/2);--sans:Archivo,'Archivo Fallback',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--flood)}
+html{background:var(--flood);scrollbar-color:var(--key) var(--paper)}
 body{margin:0;background:var(--paper);color:var(--key);font:17px/1.55 var(--sans);overflow-x:clip}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}@media(hover:hover){a:hover{text-decoration-thickness:2px}}
 :focus-visible{outline:3px solid var(--key);outline-offset:3px}
@@ -50,7 +50,7 @@ nav a{display:block;padding:11px 0;font-weight:700;font-size:16px;line-height:22
 @media(hover:hover){nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
 .head{position:relative;display:grid;align-content:end;min-height:380px;padding:clamp(28px,6vw,72px) var(--side) 40px;background:var(--flood)}.head>*{max-width:calc(100% - 372px)}
 .head::after{content:"";position:absolute;right:var(--side);bottom:0;width:380px;height:380px;background:var(--pic) center/cover;pointer-events:none;mask:linear-gradient(90deg,#0000,#000 14%,#000 88%,#0000),linear-gradient(#0000,#000 12%);mask-composite:intersect}
-h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.05em;text-wrap:balance}
+h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.04em;text-wrap:balance}
 .lede{margin:0;font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;text-wrap:pretty}
 /* Its text: each part's heading beside what it heads */
 main>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}main>section+section{border-top:1px solid var(--rule)}main>section[hidden]{display:none}main>section>div{grid-column:2}
@@ -72,7 +72,7 @@ footer{padding:34px var(--side) 52px;background:var(--key);color:var(--paper);fo
 @media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--small:var(--snight);--big:var(--night)}footer{background:var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
 @media(max-width:899px){.head{min-height:270px;padding-bottom:30px}.head>*{max-width:calc(100% - 250px)}.head::after{width:270px;height:270px}main>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}main>section>div{grid-column:1}h2{position:static}h2[data-key]{display:flex;align-items:center;gap:14px}h2[data-key]::before{flex:none;width:72px;margin:0}}
 @media(max-width:599px){.top{padding-top:8px}.home{font-size:21px;padding:11px 0}nav ul{gap:0 18px}nav a{font-size:15px}
-  .head{min-height:0;padding:26px var(--side) 0}.head>*{max-width:none}.head::after{position:static;justify-self:end;width:164px;height:164px;margin-top:-2px}h1{letter-spacing:-.045em}
+  .head{min-height:0;padding:26px var(--side) 0}.head>*{max-width:none}.head::after{position:static;justify-self:end;width:164px;height:164px;margin-top:-2px}
   .dial,.dial tbody,.dial tr,.dial td,.dial th{display:block}.dial thead{display:none}.dial tr{position:relative;min-height:70px;padding:7px 0 7px 68px;border-top:1px solid var(--rule)}.dial tr:has(.band){min-height:0;padding:20px 0 6px;border:0}
   .dial td,.dial th,.dial .band{height:auto;padding:0;border:0}.dial .call{position:static;height:auto;padding:0}.dial .call::before{top:8px}.dial .fmt{font-size:15px;color:var(--soft)}ul.plain>.n{grid-template-columns:3.2em minmax(0,1fr);gap:0 12px}}
 @media(forced-colors:active){.head::after,.dial .call::before,h2[data-key]::before{forced-color-adjust:none}}"""

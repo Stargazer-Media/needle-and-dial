@@ -84,14 +84,15 @@ function pressSize() {
   Object.assign(PRESS, { w, h, d, art: of('#art'), room: of('#room'), foot: of('#dial')[1] - 34, words: [$('header.top .sub').offsetHeight ? [mark[0], mark[1], line[2], line[1] + line[3] - mark[1]] : mark, num] }); pressGo();
 }
 // The page's own ink follows the poster's: its ground, its lettering, its two colours, and the browser's own bars where they take one.
-function pressInk(S) {
-  const id = [S.key, R.on, NIGHT.matches].join(' '), r = document.documentElement.style; if (PRESS.said === id) return; PRESS.said = id;
-  const k = inksOf(S), ground = hexOf(R.on ? k.ground : k.proof), ink = hexOf(R.on ? k.ink : k.proofInk);
-  for (const [name, c] of [['--flood', ground], ['--key', ink], ['--ia', R.on ? hexOf(k.first) : ink], ['--ib', R.on ? hexOf(k.second) : ink]]) r.setProperty(name, c);
+function pressInk(S, on = R.on) {
+  const id = [S.key, on, NIGHT.matches].join(' '), r = document.documentElement.style; if (PRESS.said === id) return; PRESS.said = id;
+  const k = inksOf(S), ground = hexOf(on ? k.ground : k.proof), ink = hexOf(on ? k.ink : k.proofInk);
+  for (const [name, c] of [['--flood', ground], ['--key', ink], ['--ia', on ? hexOf(k.first) : ink], ['--ib', on ? hexOf(k.second) : ink]]) r.setProperty(name, c);
   for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = ground;
 }
-// A browser without WebGL shows the poster printed beforehand, and its call letters in the key ink.
-function pressFlat() { const p = proofAt(R.band, R.f[R.band]); if (!p) return; pressInk(p.S); $('#art').style.backgroundImage = `url(posters/${p.S.key}${NIGHT.matches ? '-night' : ''}.webp)`; $('#room').style.maskImage = $('#room').style.webkitMaskImage = `url(posters/${p.S.key}-call.svg)`; }
+// A browser without WebGL shows the poster printed beforehand, on its own ground whether the set is on or off, and its
+// call letters in the key ink.
+function pressFlat() { const p = proofAt(R.band, R.f[R.band]); if (!p) return; pressInk(p.S, true); $('#art').style.backgroundImage = `url(posters/${p.S.key}${NIGHT.matches ? '-night' : ''}.webp)`; $('#room').style.maskImage = $('#room').style.webkitMaskImage = `url(posters/${p.S.key}-call.svg)`; }
 function pressGo() { if (!PRESS.up) return; if (!PRESS.gl) return pressFlat(); if (!PRESS.raf && PRESS.near) PRESS.raf = requestAnimationFrame(pressStep); }
 function pressStep(t) {
   const X = PRESS, dt = Math.min(.05, Math.max(.001, (t - X.t) / 1000 || .016)); X.raf = 0; X.t = t; if (!X.w) return;

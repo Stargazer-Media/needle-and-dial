@@ -658,7 +658,7 @@ async function licenseCard(browser) {
       links: [...document.querySelectorAll('#card .prights a')].map((a) => ({ href: a.href, rel: a.rel })) }; });
   const r = (RIGHTS.items || {})[c.seg.id], L = r && RIGHTS.licences[r[0]], name = L ? L[0] : c.seg.l;
   if (!name) problems.push(`no license known for ${c.seg.id}: Free Form's catalog gives every album one`);
-  else if (card.lic.replace(/ ↗$/, '') !== name || !card.shown) problems.push(`the card's rights line should end with “${name}”, in view: “${card.rights}”`);
+  else if (card.lic !== name || !card.shown) problems.push(`the card's rights line should end with “${name}”, in view: “${card.rights}”`);
   if (L && !(card.links.length === 1 && card.links[0].href === L[1] && /license/.test(card.links[0].rel))) problems.push(`the card should link ${L[1]} as its license: ${JSON.stringify(card.links)}`);
   if (!L && card.links.length) problems.push('a license link with no link to give');
   return finish(t, 'the card names the license and links it: a Free Form track', problems);

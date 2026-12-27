@@ -24,7 +24,7 @@ typography:
     fontWeight: 900
     fontVariation: "'wdth' 125"
     lineHeight: 0.95
-    letterSpacing: "-0.05em"
+    letterSpacing: "-0.04em"
   mark:
     fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
     fontSize: "30px"
@@ -38,6 +38,13 @@ typography:
     fontWeight: 900
     fontVariation: "'wdth' 125"
     letterSpacing: "-0.035em"
+  station:
+    fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
+    fontSize: "27px"
+    fontWeight: 600
+    fontVariation: "'wdth' 112"
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
   call:
     fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
     fontSize: "36px"
@@ -58,6 +65,12 @@ typography:
     fontVariation: "'wdth' 112"
     lineHeight: 1.2
     letterSpacing: "-0.02em"
+  part:
+    fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
+    fontSize: "21px"
+    fontWeight: 800
+    fontVariation: "'wdth' 108"
+    lineHeight: 1.2
   body:
     fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
     fontSize: "17px"
@@ -77,6 +90,10 @@ typography:
     fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
     fontSize: "15px"
     fontWeight: 700
+  label:
+    fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
+    fontSize: "14px"
+    fontWeight: 700
   figure:
     fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
     fontSize: "13px"
@@ -87,6 +104,11 @@ typography:
     fontWeight: 900
     fontVariation: "'wdth' 76"
     lineHeight: 0.9
+  stamp-name:
+    fontFamily: "Archivo, 'Archivo Fallback', Arial, sans-serif"
+    fontSize: "12px"
+    fontWeight: 700
+    fontVariation: "'wdth' 75"
 rounded:
   none: "0"
   round: "50%"

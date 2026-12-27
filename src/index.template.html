@@ -69,7 +69,7 @@ try {
 @property --ia{syntax:'<color>';inherits:true;initial-value:#2a191c}
 :root{color-scheme:light;--paper:var(--stock);--flood:#b8c4af;--key:#2a191c;--ia:var(--key);--ib:var(--key);--stop:#b3301f;--edge:var(--stock);--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--gut:max(2.4vw,14px);--sans:Archivo,'Archivo Fallback',Arial,sans-serif;transition:--flood .5s,--key .5s,--ia .5s} /* the starting inks are the proof of WHOX's poster, the station a new listener's dial is on */
 *{box-sizing:border-box;min-width:0}
-html{background:var(--flood);scroll-behavior:smooth}
+html{background:var(--flood);scroll-behavior:smooth;scrollbar-color:var(--key) var(--paper)}
 body{margin:0;background:var(--paper);color:var(--key);font:17px/1.5 var(--sans);overflow-x:clip}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}@media(hover:hover){a:hover{text-decoration-thickness:2px}}
 button{font:inherit;color:inherit}
@@ -93,7 +93,7 @@ __POSTERS__
 .room{position:absolute;left:0;right:46.5%;top:126px;bottom:76px} /* the call letters' */
 .num{position:absolute;left:0;bottom:20px;font-weight:600;font-stretch:112%;font-size:27px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}.num b{font-weight:900;font-size:36px;font-stretch:125%;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.num i{font-style:normal;margin-left:.7em}
 .art{position:absolute;right:0;top:8px;bottom:0;width:47%}
-.nogl .art{background:center bottom/contain no-repeat}.nogl .room{background:var(--key);-webkit-mask:left bottom/contain no-repeat;mask:left bottom/contain no-repeat} /* no WebGL: a poster printed beforehand */
+.nogl .art{background:center bottom/contain no-repeat}.nogl .room{background:var(--key);-webkit-mask:left bottom/contain no-repeat;mask:left bottom/contain no-repeat}.nogl .num{z-index:1} /* no WebGL: a poster printed beforehand */
 
 /* The rule it's tuned by, all three bands on it, and the needle */
 .dial{position:relative;height:82px;user-select:none;-webkit-user-select:none;background:var(--paper);cursor:ew-resize;touch-action:pan-y}
@@ -128,8 +128,9 @@ __POSTERS__
 .trouble{font-weight:700;color:#8c2317;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .card:has(.trouble) .ptitle{-webkit-line-clamp:1}.card[data-state="tuned"]:has(.trouble) .pline,.card[data-state="tuned"]:has(.trouble) .prights{display:none} /* a warning takes their room */
 .prog{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
-.bar{flex:1;height:8px;background:radial-gradient(circle,var(--key) .9px,#0000 1.3px) 0 50%/6px 6px}.bar i{display:block;height:100%;width:0;background:radial-gradient(circle,var(--key) 3.5px,#0000 4px) 0 50%/6px 8px,var(--paper)} /* dots, small to come and full once played */
+.bar{flex:1;height:8px;background:radial-gradient(circle,var(--key) .9px,#0000 1.3px) 0 50%/6px 6px}.bar i{display:block;height:100%;width:0;background:radial-gradient(circle,var(--key) 2.8px,#0000 3.2px) 0 50%/6px 8px round no-repeat,var(--paper)} /* dots, small to come and full once played */
 .links{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;padding:4px 4px 0;margin:-1px -4px 0}.links a{flex:none;padding:10px 0;margin:-10px 0}
+.links a::after,a.plic::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.36em;background:currentColor;clip-path:polygon(20% 0,100% 0,100% 80%,82% 80%,82% 31%,13% 100%,0 87%,69% 18%,20% 18%)} /* it leaves the page */
 .nextup{flex:1 0 100%;overflow:hidden;text-overflow:ellipsis;color:var(--soft)}
 .card :focus-visible{outline-offset:1px}
 
@@ -169,7 +170,7 @@ __POSTERS__
 kbd{font:700 13px var(--sans);padding:2px 7px;background:var(--key);color:var(--paper)}
 
 /* On the dial: a wall of every station's poster */
-h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.05em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.04em;margin:0 0 12px;text-wrap:balance}
 .log{padding:72px 0 70px}.note{margin:0 0 18px;font-size:18px;text-wrap:pretty;max-width:70ch}
 .rows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:60px 22px;margin-top:44px}
 .band{--n:5;grid-column:span var(--n);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:34px 22px;align-content:start}.band[data-band="FM"]{--n:3}.band[data-band="SW"]{--n:2} /* five posters across: FM's three, then shortwave's one in the room of two */
@@ -264,7 +265,7 @@ footer{background:var(--key);color:var(--paper);padding:34px max(var(--gut),(100
 @media(max-width:599px) and (min-height:740px){.poster{--rh:clamp(80px,(100svh - 480px)*.3,112px)}.room{right:0;top:42px;bottom:auto;height:var(--rh)}.art{width:100%;top:calc(44px + var(--rh))}.num{left:0;right:0;bottom:auto;top:calc(48px + var(--rh));display:flex;align-items:baseline;gap:.3em}.num i{margin-left:auto}}
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
 /* Colours the reader has set for every page: the marks that are drawn in ink alone take theirs */
-@media(forced-colors:active){.row .rc b{height:auto;color:inherit;background:none;-webkit-mask:none;mask:none}.strip svg{fill:CanvasText}.needle,.bar i{forced-color-adjust:none;background:Highlight}.bar,.card,.presets button{border:1px solid}[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media(forced-colors:active){.links a::after,a.plic::after{forced-color-adjust:none;background:LinkText}.row .rc b{height:auto;color:inherit;background:none;-webkit-mask:none;mask:none}.strip svg{fill:CanvasText}.needle,.bar i{forced-color-adjust:none;background:Highlight}.bar,.card{border:1px solid}.presets button:not([aria-pressed="true"]){outline:1px solid}[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root,.row::before,.power,.flag{transition:none}.presets button.saved{animation:none}}
 </style>
 </head>

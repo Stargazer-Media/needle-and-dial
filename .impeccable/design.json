@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-27T02:48:44Z",
+ "generatedAt": "2026-12-27T02:55:42Z",
  "title": "Design System: Needle & Dial",
  "extensions": {
   "colorMeta": {
@@ -243,6 +243,10 @@
     "displayName": "Frequency",
     "purpose": "The frequency on the poster, under the call letters."
    },
+   "station": {
+    "displayName": "Station",
+    "purpose": "The band and the station's name, after its frequency on the poster."
+   },
    "call": {
     "displayName": "Call",
     "purpose": "Call letters on the ticket's stub."
@@ -254,6 +258,10 @@
    "subhead": {
     "displayName": "Subhead",
     "purpose": "Bands, and the parts of How it works."
+   },
+   "part": {
+    "displayName": "Part",
+    "purpose": "The parts of How it works, and the ticket's program on a phone."
    },
    "body": {
     "displayName": "Body",
@@ -271,6 +279,10 @@
     "displayName": "Control",
     "purpose": "The switches and the days."
    },
+   "label": {
+    "displayName": "Label",
+    "purpose": "Under the knobs, and the ticket on a phone."
+   },
    "figure": {
     "displayName": "Figure",
     "purpose": "The dial's figures."
@@ -278,6 +290,10 @@
    "stamp": {
     "displayName": "Stamp",
     "purpose": "A preset's call letters, at Archivo's narrowest."
+   },
+   "stamp-name": {
+    "displayName": "Stamp Name",
+    "purpose": "A preset's name, across its foot."
    }
   },
   "shadows": [
@@ -406,7 +422,7 @@
    "kind": "custom",
    "description": "A head: Archivo as wide and black as it goes, set tight.",
    "html": "<h2 class=\"ds-head\">On the dial</h2>",
-   "css": ".ds-head{margin:0;color:#2a191c;font:900 72px/.95 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.05em}"
+   "css": ".ds-head{margin:0;color:#2a191c;font:900 72px/.95 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.04em}"
   }
  ],
  "narrative": {
