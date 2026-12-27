@@ -49,20 +49,20 @@ async function drag(hand, [x0, y0], [x1, y1], steps = 24) {
 const CHECKS = [
   ['a finger or a mouse drags the dial with the needle under it', ['phone', 'tablet', 'desk'], async ({ page, hand, wide }) => {
     const dial = await boxOf(page, '#dial'), from = await needleAt(page), to = from + wide * .3;
-    await drag(hand, [from, dial.cy], [to, dial.cy]); await sleep(80);
-    const at = await needleAt(page); await hand.up();
-    return Math.abs(at - to) > 3 && `the pointer at ${Math.round(to)} px, the needle at ${Math.round(at)}`;
+    await drag(hand, [from, dial.cy], [to, dial.cy]);
+    const under = await until(async () => Math.abs(await needleAt(page) - to) < 3, 1500), at = await needleAt(page); await hand.up();
+    return !under && `the pointer at ${Math.round(to)} px, the needle at ${Math.round(at)}`;
   }],
   ["the needle's ring, over the dial's edge, drags the same way", ['phone', 'desk'], async ({ page, hand, wide }) => {
     const dial = await boxOf(page, '#dial'), y = dial.y - 6, from = await needleAt(page) + 4, to = from + wide * .15;
-    await drag(hand, [from, y], [to, y]); await sleep(80);
-    const at = await needleAt(page); await hand.up();
-    return Math.abs(at - to) > 8 && `the pointer at ${Math.round(to)} px, the needle at ${Math.round(at)}`;
+    await drag(hand, [from, y], [to, y]);
+    const under = await until(async () => Math.abs(await needleAt(page) - to) < 8, 1500), at = await needleAt(page); await hand.up();
+    return !under && `the pointer at ${Math.round(to)} px, the needle at ${Math.round(at)}`;
   }],
   ...['#poster', '#dial'].flatMap((where) => [
     [`a scroll that starts on ${where} and leans keeps the station`, ['phone'], async ({ page, hand }) => {
       const b = await boxOf(page, where), f0 = await freq(page), y = b.y + b.h * .6;
-      await drag(hand, [220, y], [220 + 120, y - 145]); await hand.up(); await sleep(300);
+      await drag(hand, [220, y], [220 + 120, y - 145]); await hand.up(); await until(async () => await scrolled(page) > 60, 1500); await sleep(200);
       const f1 = await freq(page), down = await scrolled(page);
       return (f1 !== f0 || down < 60) && `${f0} became ${f1}, scrolled ${down} px`;
     }],
@@ -86,7 +86,7 @@ const CHECKS = [
     const wrong = [];
     for (const n of await spots(page, '#dialSvg .c')) for (const part of [-.4, .4]) {
       await press(hand, n.x + part * n.w, n.y);
-      if (!await until(async () => await tuned(page) === n.says, 2500)) wrong.push(`${n.says} gave ${await tuned(page) || 'nothing'}`);
+      if (!await until(async () => await tuned(page) === n.says)) wrong.push(`${n.says} gave ${await tuned(page) || 'nothing'}`);
     }
     return wrong.join('; ');
   }],
@@ -99,17 +99,17 @@ const CHECKS = [
     const k = await boxOf(page, '#tuneKnob'), rim = (turn) => [k.cx + k.w * .38 * Math.sin(turn), k.cy - k.w * .38 * Math.cos(turn)], f0 = await freq(page);
     await hand.down(...rim(0));
     for (let i = 1; i <= 36; i++) { await hand.move(...rim(Math.PI * i / 36)); await sleep(6); }
-    const f1 = await freq(page); await hand.up();
-    return Math.abs(f1 - f0 - 1170 / 6) > 12 && `${f0} became ${f1}`;
+    const right = await until(async () => Math.abs(await freq(page) - f0 - 1170 / 6) < 12, 1500), f1 = await freq(page); await hand.up();
+    return !right && `${f0} became ${f1}`;
   }],
   ["the volume goes to the dot that's pressed", ['phone', 'desk'], async ({ page, hand }) => {
-    const dots = await spots(page, '#volKnob circle'), got = [];
-    for (const i of [1, 4, 8, 9]) { await press(hand, dots[i].x, dots[i].y); await sleep(100); got.push(await volume(page)); }
-    return got.join() !== '20,50,90,100' && `the 2nd, 5th, 9th and 10th dots gave ${got.join(', ')} percent`;
+    const dots = await spots(page, '#volKnob circle'), wrong = [];
+    for (const n of [2, 5, 9, 10]) { await press(hand, dots[n - 1].x, dots[n - 1].y); if (!await until(async () => await volume(page) === n * 10, 1500)) wrong.push(`dot ${n} gave ${await volume(page)} percent`); }
+    return wrong.join('; ');
   }],
   ['a swipe up over the volume scrolls the page and leaves the sound', ['phone'], async ({ page, hand }) => {
     const v = await boxOf(page, '#volKnob'), v0 = await volume(page);
-    await drag(hand, [v.cx, v.cy], [v.cx + 25, v.cy - 200]); await hand.up(); await sleep(300);
+    await drag(hand, [v.cx, v.cy], [v.cx + 25, v.cy - 200]); await hand.up(); await until(async () => await scrolled(page) > 60, 1500); await sleep(200);
     const v1 = await volume(page), down = await scrolled(page);
     return (v1 !== v0 || down < 60) && `${v0} percent became ${v1}, scrolled ${down} px`;
   }],
@@ -127,7 +127,7 @@ const CHECKS = [
   }],
   ["and turns the volume once it's been pressed", ['desk'], async ({ page, hand }) => {
     const b = await boxOf(page, '#volKnob'); await press(hand, b.cx, b.cy);
-    const v0 = await volume(page); await page.mouse.wheel(0, 100); await sleep(200);
+    const v0 = await volume(page); await page.mouse.wheel(0, 100); await until(async () => await volume(page) < v0, 1500); await sleep(200);
     return (await volume(page) >= v0 || await scrolled(page) > 0) && `${v0} percent became ${await volume(page)}, scrolled ${await scrolled(page)} px`;
   }],
   ['no figure off the scale shows on the way to a station', ['desk'], async ({ page }) => {

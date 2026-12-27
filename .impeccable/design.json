@@ -479,7 +479,7 @@
    },
    {
     "name": "The Keep Playing Rule",
-    "body": "Only Power and the sleep timer turn the radio off. While it plays, a link to one of the site's own pages opens it in a tab of its own, and that page's way back goes to the radio that's playing, never to a second one. A new version of the site waits until the radio is off.",
+    "body": "Only Power and the sleep timer turn the radio off. While it plays, a link to one of the site's own pages opens it in a tab of its own, and that page's way back goes to the radio that's playing, never to a second one. (The installed app has one window, so there a page still takes the radio's place.) A new version of the site waits until the radio is off.",
     "section": "layout"
    },
    {

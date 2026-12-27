@@ -274,7 +274,7 @@ Everything hangs on one column, 1240px at most, with a gutter of max(2.4vw, 14px
 
 **The Radio First Rule.** The poster, the dial and the controls come first and fill the window. Only one line about the site shares the poster with the station.
 
-**The Keep Playing Rule.** Only Power and the sleep timer turn the radio off. While it plays, a link to one of the site's own pages opens it in a tab of its own, and that page's way back goes to the radio that's playing, never to a second one. A new version of the site waits until the radio is off.
+**The Keep Playing Rule.** Only Power and the sleep timer turn the radio off. While it plays, a link to one of the site's own pages opens it in a tab of its own, and that page's way back goes to the radio that's playing, never to a second one. (The installed app has one window, so there a page still takes the radio's place.) A new version of the site waits until the radio is off.
 **The One Height Rule.** The ticket keeps its height whatever it says: a credit line, a warning or a long title takes room from another line, never from the page. A line is there whole or not at all: none is cut through its middle.
 
 ## Elevation & Depth

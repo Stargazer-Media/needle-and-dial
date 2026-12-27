@@ -319,8 +319,9 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   }
 
   // ---- The pages beside the radio (audit T11, 8 Dec 2026): About, Updates, Credits with its lists open, What
-  // doesn't air, and the one for an address the site doesn't have, through the same axe-core rules on a desktop and a phone, light and dark, with no sideways scroll and
-  // no script error. tools/test_site_pages.py checks their links, policy and counts; this, that they stay usable.
+  // doesn't air, and the one for an address the site doesn't have, through the same axe-core rules on a desktop and a
+  // phone, light and dark, with no sideways scroll and no script error. tools/test_site_pages.py checks their links,
+  // policy and counts; this, that they stay usable.
   for (const name of ['about.html', 'updates.html', 'credits.html', 'left-off.html', '404.html']) {
     for (const [w, h] of [[1440, 900], [360, 740]]) {
       for (const scheme of ['light', 'dark']) {
