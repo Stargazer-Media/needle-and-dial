@@ -599,10 +599,11 @@ def set_spans(key, k, season):
 
 def clear_of(windows, key, k, season):
     """A station's marathons or genre hours (windows, as marathons and story_nights give them) without those that would run
-    into its season's programs at set times: one of a single series or kind gives way whole. An evening goes round them
-    (nights: held)."""
+    into its season's programs at set times: one of a single series or kind gives way whole. The children's hour gives up
+    its stories alone, and stays the hour whose gaps have only children's poems. An evening goes round them (nights: held)."""
     spans = set_spans(key, k, season)
-    return [nt for nt in windows if not any(nt['a'] < e + 60 and max(nt['e'], nt['x']) > a for a, e in spans)]
+    hit = lambda nt: any(nt['a'] < e + 60 and max(nt['e'], nt['x']) > a for a, e in spans)  # noqa: E731
+    return [dict(nt, p=[]) if hit(nt) else nt for nt in windows if nt.get('g') == 'kids' or not hit(nt)]
 
 
 def story_lib(lib, k, sn):

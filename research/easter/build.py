@@ -9,15 +9,17 @@ play (src/engine/04-holidays-blocks.js, P.holWin). To air it another year: --yea
 
   picks.json   station: its programs at set times (at: [day, "HH:MM"], Eastern), each with its Archive item (i), file
                (f) and length in seconds (d), and what its card shows; a work of several movements, or a concert, has
-               its recordings under t. gramophone and jukebox: the hours their records play on each day (palm, easter).
-               The Gramophone's are here by day, in its catalog's lines; the Jukebox's are the sides its builder kept for
-               Easter (research/jukebox/easter.json), The Palms and Hosanna on Palm Sunday, with a few of its own that
-               suit the day (also). poems: Story Hour's, for Easter Sunday's gaps.
+               its recordings under t. gramophone and jukebox: the hours their records play on each day (palm, friday,
+               easter). The Gramophone's are here by day, in its catalog's lines; the Jukebox's are the sides its builder
+               kept for Easter (research/jukebox/easter.json), The Palms and Hosanna on Palm Sunday, Crucifix on Good
+               Friday and the rest on Easter Sunday, with those of its own that suit each day (also). poems: Story
+               Hour's, for Easter Sunday's gaps.
 
     python3 research/easter/build.py [--year 2027]      # Easter Sunday 28 March 2027
     python3 research/easter/build.py --list             # the files to measure (tools/measure_list.py easter)
 
-Nothing is fetched. A pick whose file or length the surveys (research/library) don't have as given stops it.
+Nothing is fetched. A pick whose file or length neither the surveys (research/library) nor its station's own catalog
+has as given stops it.
 """
 import argparse
 import datetime
@@ -31,9 +33,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 LIBRARY = os.path.join(ROOT, 'research', 'library')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
-PALM, EASTER = 'pa', 'ea'  # the kinds of the record stations' days: Palm Sunday's records and Easter's
-OF_PALM = re.compile(r'^(the palms|les rameaux|hosanna)\b', re.I)  # a side of the Jukebox's for Palm Sunday, by its title
-DAYS = {'palm': (-7, PALM), 'easter': (0, EASTER)}
+PALM, FRIDAY, EASTER = 'pa', 'gf', 'ea'  # the kinds of the record stations' days: Palm Sunday's records, Good Friday's and Easter's
+OF_PALM, OF_FRIDAY = re.compile(r'^(the palms|les rameaux|hosanna)\b', re.I), re.compile(r'^crucifix', re.I)  # the Jukebox's sides for them, by title
+DAYS = {'palm': (-7, PALM), 'friday': (-2, FRIDAY), 'easter': (0, EASTER)}
 NOTE = ("What the stations play for Easter (research/easter/build.py, from picks.json): from and to are its first and last day; "
         "k its kind; days, only, set, fill and sacred its tables (src/engine/04-holidays-blocks.js, tools/blocks.py).")
 
@@ -79,7 +81,7 @@ def catalog(picks, year):
     for key, by_day in records.items():
         if not by_day:
             continue
-        mine = [(day, *DAYS[day]) for day in DAYS if by_day.get(day)]
+        mine = [(day, *DAYS[day]) for day in DAYS if day in by_day['hours'] and by_day.get(day)]
         width = 7 if key == 'gramophone' else 8  # its line's own fields, before the kind of day
         out[key] = {'e': ['|'.join([*e.split('|'), *[''] * width][:width] + [kind]) for day, _, kind in mine for e in by_day[day]]}
         only[key] = [[md(n), md(n), kind, 0, *hours(by_day['hours'][day])] for day, n, kind in mine]
@@ -100,13 +102,30 @@ def jukebox(p):
         kept = json.load(f)['e']
     with open(os.path.join(ROOT, 'catalog', 'jukebox.json'), encoding='utf-8') as f:
         by = {e.split('|')[0]: e for e in json.load(f)['e']}
-    palm = [e for e in kept if OF_PALM.search(e.split('|')[4])]
-    return {'hours': p['hours'], 'palm': palm, 'easter': sorted([e for e in kept if e not in palm] + [by[i] for i in p.get('also', [])], key=lambda e: e.split('|')[3])}
+    days = {day: [by[i] for i in p.get('also', {}).get(day, [])] for day in DAYS}
+    for e in kept:
+        title = e.split('|')[4]
+        days['palm' if OF_PALM.search(title) else 'friday' if OF_FRIDAY.search(title) else 'easter'].append(e)
+    return {'hours': p['hours'], **{day: sorted(v, key=lambda e: e.split('|')[3:5]) for day, v in days.items()}}
 
 
 def hours(span):
     """["08:00", "10:00"] as the hours of a day's row: 8, 10."""
     return [int(x.split(':')[0]) + int(x.split(':')[1]) / 60 for x in span]
+
+
+def cataloged(have, keys):
+    """Adds to have the files the stations' own catalogs hold ({(item, file): seconds}): a season's set piece can be one a
+    station plays the year round."""
+    for key in keys:
+        with open(os.path.join(ROOT, 'catalog', key + '.json'), encoding='utf-8') as f:
+            c = json.load(f)
+        for group in [*c.get('s', []), *c.get('p', []), *c.get('w', [])]:
+            for e in group.get('e') or group.get('t') or []:
+                name, secs = e.split('|')[:2]
+                item, name = (group['i'], name) if group.get('i') else name.split('/', 1)
+                have.setdefault((item, name), float(secs))
+    return have
 
 
 def surveyed():
@@ -136,8 +155,8 @@ KEYS = {'files', 'episodes', 'poems', 'stories', 'item', 'items', 'sets', 'recor
 
 
 def check(picks):
-    """The picks no survey has as they're given: a file by that name in that item, within two seconds of that length."""
-    have, out = surveyed(), []
+    """The picks no survey or catalog has as they're given: a file by that name in that item, within two seconds of that length."""
+    have, out = cataloged(surveyed(), picks['set']), []
     for key, rows in picks['set'].items():
         for r in rows:
             for f, d in ([(r['f'], r['d'])] if not isinstance(r['t'], list) else [(e.split('|')[0], float(e.split('|')[1])) for e in r['t']]):

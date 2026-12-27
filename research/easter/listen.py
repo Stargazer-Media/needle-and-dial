@@ -68,7 +68,7 @@ def rows(picks, year):
                 aired = datetime.date.fromisoformat(r['y']).strftime('first aired %-d %B %Y') if len(r.get('y') or '') == 10 else ''
                 add(r['at'][0], i, key, names[key], r['t'], ' · '.join(x for x in (at, who, aired) if x), r['i'], r['f'], r['d'], **more)
     for i, (key, p) in enumerate({'gramophone': picks.get('gramophone'), 'jukebox': build.jukebox(picks['jukebox']) if 'jukebox' in picks else None}.items()):
-        for name, (day, _) in build.DAYS.items() if p else ():
+        for name, (day, _) in ((n, d) for n, d in build.DAYS.items() if p and n in p['hours']):
             a, b = (clock(when(day, x)) for x in p['hours'][name])
             for e in p[name]:
                 item, file, secs, year, title, *who = e.split('|')
