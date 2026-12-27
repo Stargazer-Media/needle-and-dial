@@ -21,7 +21,7 @@ import html
 import json
 import re
 
-from ndlib import ROOT, SITE, TABLE, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, week_date, week_index
+from ndlib import ROOT, SITE, TABLE, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, weather_week, week_date, week_index
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -120,6 +120,14 @@ def since(s, k):
     return None if on_dial(s, k) else taped(s['start'])
 
 
+def weather_by(k):
+    """Whether the stations' weather (catalog/weather.json) airs in schedule week k or the next: the pages tell of it from
+    the week before its first, as they list a station."""
+    p = ROOT / 'catalog' / 'weather.json'
+    lib = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+    return any(weather_week(lib, w)['d'] for w in (k, k + 1))
+
+
 def years(k):
     """{pd}: the latest year whose recordings are in the US public domain in week k (src/page/02-weeks.js pdYear);
     {last}: the Gramophone's latest record in its crate that week."""
@@ -197,6 +205,10 @@ def about(k, pd, last):
                  f'<td class="fmt">{esc(s["fmt"].replace("{last}", str(last)))}{f" (from {since(s, k)})" if since(s, k) else ""}</td></tr>' for s in ss]
     written = (f" So are {news} newscasts: each day's are written as the news stood on the same date in 1999, from the reporting of the time, "
                "and the radio's card marks them as written for the site.") if news else ''
+    wx = weather_by(k)
+    if wx:
+        written += (" So is the weather most stations give between shows: their own city's, as NOAA's records have it for the same date in the year "
+                    "one of their shows comes from, and the card marks that too.")
     return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.</p>
 <h2>The stations</h2>
 <table class="dial"><thead><tr><th scope="col">Station</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead><tbody>
@@ -206,7 +218,7 @@ def about(k, pd, last):
 <h2>One schedule for everyone</h2>
 <p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
 <h2>Where the sound comes from</h2>
-<p>Every program and every record streams from its page on the Internet Archive, and the radio's card links each one to its page: the site itself serves only the stations' announcements, jingles and newscasts. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
+<p>Every program and every record streams from its page on the Internet Archive, and the radio's card links each one to its page: the site itself serves only the stations' announcements, jingles{', newscasts and weather' if wx else ' and newscasts'}. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
 <h2>What plays</h2>
 <p>Recordings their uploaders shared, under the license each gives where there is one: the radio's card names it, with the credit it asks for. On the Jukebox and the Gramophone, records published in {pd} or earlier, which are out of copyright in the US. On Nocturne, works published in {pd + 5} or earlier, in recordings their performers put in the public domain or under Creative Commons.</p>
 <p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 6925 plays pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
@@ -215,7 +227,7 @@ def about(k, pd, last):
 <h2>When something's wrong</h2>
 <p>Press Report by email on the radio's card while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
 <h2>The code</h2>
-<p>Needle &amp; Dial's code is open source, under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it or suggest a change <a href="https://github.com/mattforney/needle-and-dial">on GitHub</a>. The license doesn't cover the announcements, jingles and newscasts, the site's name and logo, or the recordings, which belong to their owners.</p>"""
+<p>Needle &amp; Dial's code is open source, under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it or suggest a change <a href="https://github.com/mattforney/needle-and-dial">on GitHub</a>. The license doesn't cover the announcements, jingles, newscasts and weather reports, the site's name and logo, or the recordings, which belong to their owners.</p>"""
 
 
 # ---- Updates ---------------------------------------------------------------------------------------------------------
@@ -429,6 +441,9 @@ def credits(k, pd):
                  + esc(', '.join(str(x) for x in (st['bed']['creator'], st['bed'].get('year')) if x)) + '</li>' for st in sb]
         out.append('<h2 id="sounders">Sounders</h2><p>840\'s newscasts open over a few seconds of a public-domain recording, '
                    'which the site mixes with the anchor\'s voice and serves itself:</p><ul class="plain">' + ''.join(lines) + '</ul>')
+    if weather_by(k):
+        out.append('<h2 id="weather">The weather</h2><p>The weather reports are written for the site from the public-domain records of the '
+                   '<a href="https://www.ncei.noaa.gov/">National Centers for Environmental Information</a>, part of NOAA: its Global Historical Climatology Network Daily and Integrated Surface Database.</p>')
     hol = catalog('holiday') or {}
     seen = set()
     for s in listed:
