@@ -27,7 +27,7 @@ Later on 3 Dec: the album's other side by Caruso, Rossini's Domine Deus, plays a
 
 ## The commercials (`catalog/ads.json`)
 
-The five drama stations play these between programs.
+The five drama stations play these between programs. In weeks drafted since 27 December 2026 they have more beside them, the ones the library survey found (`research/spots/picks_otr.json`), and each of these has a title there.
 
 - **Candidates:** the original MP3s in the Archive item `Old_Radio_Adverts_01` that run 20 to 95 seconds.
 - **The screen:** a commercial was left out if its file name, with underscores read as spaces, carried any word in the commercials' list (`~/screen/commercials.txt`, the same 49 words as the Gramophone's).
