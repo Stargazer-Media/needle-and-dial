@@ -58,7 +58,7 @@ function programStream(S, P, r, spaced, recent = []) {
 // softId (softWeek); true or false whatever the week's date, or left out for the week's own. before: what the station
 // started late in the week before (spacingBefore), which the spacing keeps from coming back too soon after the boundary.
 function buildStation(S, week, P, soft, before) {
-  const w = promoPass(S, week, P, S.type === 'feed' ? buildFeed(S, week, P) : S.type === 'talk' ? buildTalk(S, week, P) : buildWeek(S, week, P, soft, before));
+  const w = promoPass(S, week, P, S.type === 'feed' ? feedWeather(S, week, P, buildFeed(S, week, P)) : S.type === 'talk' ? buildTalk(S, week, P) : buildWeek(S, week, P, soft, before));
   return S.sun === 'day' ? frameDaytimer(S, week, P, w) : w; // the daytimer: on the air from sunrise to sunset (06-sun.js)
 }
 function buildWeek(S, week, P, soft, before) {
@@ -95,6 +95,8 @@ function buildWeek(S, week, P, soft, before) {
     if (T - t > 60) pools.forEach((pl) => from(pl, pl.max, true));
     if (T - t > 0) push({ k: 'interval' }, T - t);
   };
+  const wx = weatherFor(S, week, P); // the station's weather (05-weather.js), from the week of 11 Jan 2027
+  const fillTo = (T, pools) => { const g = wx && T > t ? wx(t, T - t) : null; if (g) push(g); packTo(T, pools); }; // a stretch between programs, its report first where one's due
   const poolOf = (name, max, look, keep) => { const pool = new Pool(Array.isArray(name) ? name : P[name], r, keep); return { pool, max, look, long: pool.a.reduce((m, x) => Math.max(m, x.d), 0) }; };
   if (S.type === 'music') {
     const songs = [poolOf(S.songs, 1e9, 90)], hol = holTargets(S, week, P);
@@ -137,15 +139,21 @@ function buildWeek(S, week, P, soft, before) {
       brk('id', ID);
       const pool = poolFor(h);
       if (!sweep) { if (pool === songs) holHour((h + 1) * HOUR); packTo((h + 1) * HOUR, pool); continue; }
-      const i0 = segs.length, t0 = t;
-      if (pool === songs) holHour((h + 1) * HOUR - 3 * sweep);
-      packTo((h + 1) * HOUR - 3 * sweep, pool);
+      // The hour's weather goes before the sweeper nearest the half hour, the hour packed short by its length too.
+      let report = wx && wx(h * HOUR + 2 * QH, HOUR);
+      const i0 = segs.length, t0 = t, end = (h + 1) * HOUR - 3 * sweep - (report ? report.d : 0);
+      if (pool === songs) holHour(end);
+      packTo(end, pool);
       const hour = segs.splice(i0); t = t0;
       let q = 1;
       for (const g of hour) {
-        if (q <= 3 && g.k === 'music' && !(g.part && g.part[0] > 1) && t >= h * HOUR + q * QH) { brk('imaging', sweep); q++; while (q <= 3 && t >= h * HOUR + q * QH + QH / 2) q++; } // never between a record's parts
+        if (q <= 3 && g.k === 'music' && !(g.part && g.part[0] > 1) && t >= h * HOUR + q * QH) { // never between a record's parts
+          if (report && t >= h * HOUR + 2 * QH - QH / 2) { push(report); report = null; }
+          brk('imaging', sweep); q++; while (q <= 3 && t >= h * HOUR + q * QH + QH / 2) q++;
+        }
         push(g, g.d);
       }
+      if (report) push(report); // no record starts late enough in the hour
       if (q <= 3) push({ k: 'interval' }, (4 - q) * sweep); // too few records to carry them all: interval signal, as for any short hour
     }
     return segs;
@@ -246,7 +254,7 @@ function buildWeek(S, week, P, soft, before) {
     }
     if (!b && pick < 0) { // nothing fits before the week ends: filler, hour by hour
       if (t < L && t % HOUR === 0) brk('id', ID);
-      for (let top = (Math.floor(t / HOUR) + 1) * HOUR; top <= L; top += HOUR) { packTo(top, fillsAt(top - 1)); if (top < L) brk('id', ID); }
+      for (let top = (Math.floor(t / HOUR) + 1) * HOUR; top <= L; top += HOUR) { fillTo(top, fillsAt(top - 1)); if (top < L) brk('id', ID); }
       break;
     }
     if (!b) { b = waiting.splice(pick, 1)[0]; waiting.forEach((x) => x.passed++); }
@@ -255,8 +263,8 @@ function buildWeek(S, week, P, soft, before) {
     const pl = fillsAt(t), mixed = S.mix && pl.length > 1 && r() < S.mix ? [pl[1], pl[0], ...pl.slice(2)] : pl; // mix: the share of gaps that open with the second pool
     // Filler that runs through a top of the hour stops for the legal ID on it, as the week's last hours do (the
     // spacing can put the next program past the next :00).
-    if (!S.free && B > t) { if (t > 0 && t % HOUR === 0 && !(segs.length && segs[segs.length - 1].k === 'id')) brk('id', ID); for (let top = (Math.floor(t / HOUR) + 1) * HOUR; top < B; top += HOUR) { packTo(top, mixed); brk('id', ID); } }
-    packTo(B, mixed);
+    if (!S.free && B > t) { if (t > 0 && t % HOUR === 0 && !(segs.length && segs[segs.length - 1].k === 'id')) brk('id', ID); for (let top = (Math.floor(t / HOUR) + 1) * HOUR; top < B; top += HOUR) { fillTo(top, mixed); brk('id', ID); } }
+    fillTo(B, mixed);
     brk(B % HOUR ? 'imaging' : 'id', pb - (b.pg.items[0].lead || 0));
     // Through each top of the hour, the legal ID goes into the nearest natural break: between two
     // items, but not where one track runs straight into the next (a '>' after its title).

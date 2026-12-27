@@ -22,8 +22,8 @@ The code is open source, so a pull request can come from anyone, with changes to
   contributors", since 24 Dec 2026). Look at what it changes in `.github/` and `tools/` before approving.
 - A run that starts has a token that can only read, and there are no stored secrets for it to find: the workflows use
   none.
-- It gets no preview and records no news, and its runs share no group with this repository's, so they can't cancel a
-  preview or a recording that's waiting (`preview.yml`, `news.yml`).
+- It gets no preview and records no news or weather, and its runs share no group with this repository's, so they can't
+  cancel a preview or a recording that's waiting (`preview.yml`, `news.yml`, `weather.yml`).
 - Keep it so in a new workflow: a job that writes, or a group that runs share, first checks that a pull request's branch is
   this repository's own (`github.event.pull_request.head.repo.full_name == github.repository`), and none starts on
   `pull_request_target`, which hands a stranger's pull request a token that writes.
@@ -34,7 +34,7 @@ The code is open source, so a pull request can come from anyone, with changes to
 
 The one-off jobs start only by hand: Actions, the workflow, then Run workflow, choosing the branch it should commit
 to. They are each station's survey and details, the measuring (one workflow for every library, Measure a library:
-audit M4), the voices, the jingle beds, the news (Record the news, `news.yml`: `docs/news.md`), the browser self-test, the call-sign check between its monthly runs, and
+audit M4), the voices, the jingle beds, the news (Record the news, `news.yml`: `docs/news.md`), the stations' weather (Record the weather, `weather.yml`: `docs/weather.md`), the browser self-test, the call-sign check between its monthly runs, and
 Compare readings (`compare-readings.yml`), which measures the Christmas programming's stories and poems read more
 than once and names the cleanest reading of each to keep (`research/christmas/readings.py`); like the licences'
 workflow, it also runs on a branch that changes its script. A

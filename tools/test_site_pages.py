@@ -11,8 +11,9 @@
    every other page the build writes (a preview's radio, its listening page), and none takes a style, a script or a
    font from another site.
 3. About lists every station on the dial, and one from the week before its first, with its date; its newscasts are among
-   what's synthetic from then too. It links the code and its license, which the radio's page names at its top. Updates
-   has every entry, once: what's coming soonest first, then the rest newest first.
+   what's synthetic from then too, and so is the stations' weather from the week before its first. It links the code and
+   its license, which the radio's page names at its top. Updates has every entry, once: what's coming soonest first, then
+   the rest newest first.
 4. Credits links every upload a station on About's list plays (the Jukebox's by their collection) and every jingle's bed,
    and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
    shows that has a host, by the host or by name; one without has where it's from in the station's list.
@@ -172,6 +173,11 @@ for s in TABLE['stations']:
         if s.get('news'):
             named = bool(re.search(rf"{s['call']}'s (and [A-Z]+'s )?newscasts", a))
             check(named == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
+# The stations' weather, once it's approved: told of from the week before its first report.
+wx = ROOT / 'catalog' / 'weather.json'
+for n in (2, 1, 0) if wx.exists() else ():
+    k = date_week(min(json.loads(wx.read_text(encoding='utf-8'))['d'])) - n
+    check(('So is the weather' in about_page(k, 1926, 1926)) == ('id="weather"' in credits_page(k, 1926)) == (n < 2), f'the weather, {n} weeks before its first: on About or Credits too soon, or not in time')
 # Where the code is, and its license: linked from About, and named at the top of the radio's page, which carries the code.
 top = (DIST / 'index.html').read_text(encoding='utf-8').split('<title>')[0]
 for url in ('https://github.com/mattforney/needle-and-dial', 'https://mozilla.org/MPL/2.0/'):
