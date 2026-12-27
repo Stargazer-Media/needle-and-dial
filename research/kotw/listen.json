@@ -8829,5 +8829,15 @@
 ["rhythm", "RockinInRhythm", {"file": "ksav-cummings-011019.mp3", "spelled": [[3600.2, "stop"]]}],
 ["gospel", "04-wed-133935886", {"file": "01-Sun-135919920.mp3", "spelled": [[1740.4, "stop"]]}],
 ["basketball", "BHSBB02072017", {"file": "BHSBB 02-07-2017.mp3", "spelled": [[6644.5, "stop"]]}]
+],
+[
+["dial", "Classifieds03-07-11", {"file": "Classifieds.mp3", "around": [[2350.7, 3527.5]]}],
+["dial", "Classifieds03-07-11", {"file": "Classifieds.mp3", "around": [[0, 1176.8]]}],
+["dial", "Classifieds02-21-11", {"file": "Classifieds.mp3", "around": [[1213.2, 2429.4]]}],
+["dial", "Classifieds02-21-11", {"file": "Classifieds.mp3", "around": [[0, 1215.2]]}],
+["dial", "Classifieds02-21-11", {"file": "Classifieds.mp3", "around": [[2427.4, 3642.6]]}],
+["dial", "Classifieds03-07-11", {"file": "Classifieds.mp3", "around": [[1174.8, 2352.7]]}],
+["yourtown", "1110KbndYourTown22813", {"file": "Yt130228Both.mp3", "around": [[648, 712]]}],
+["yourtown", "1110KbndYourTown2-21-12PeterMurphy-Odot", {"file": "Yt120221Odot.mp3", "around": [[398, 524]]}]
 ]
 ]
