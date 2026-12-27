@@ -183,7 +183,7 @@ def main(k, of):
         sys.exit('most of them not heard')
 
 
-AROUND, NEAR = 6, 2  # seconds either side of a cut: read out, and drawn by their loudness
+AROUND = 6  # seconds either side of a cut
 
 
 def lufs(path, start=0, end=math.inf):
@@ -225,7 +225,7 @@ def cuts(k, of):
                 t0 = max(0, at - AROUND)
                 said, _ = model.transcribe(y[int(t0 * SR):int((at + AROUND) * SR)], language='en', beam_size=5, condition_on_previous_text=False, word_timestamps=True)
                 line[end] = [at, ' '.join(f'{t0 + w.start:.2f}-{t0 + w.end:.2f} {blot(w.word.strip())}' for s in said for w in s.words or ()),
-                             spell(lev[max(0, round((at - NEAR) * 20)):round(at * 20)]) + '|' + spell(lev[round(at * 20):round((at + NEAR) * 20)])]
+                             spell(lev[round(t0 * 20):round(at * 20)]) + '|' + spell(lev[round(at * 20):round((at + AROUND) * 20)])]
             print('@@' + json.dumps(line, ensure_ascii=False), flush=True)
         time.sleep(PAUSE)
 
