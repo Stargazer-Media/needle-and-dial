@@ -29,7 +29,7 @@ from html.parser import HTMLParser
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from ndlib import ROOT, SITE, TABLE, date_week, now, on_dial, typeset, week_index  # noqa: E402
+from ndlib import ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
 from site_pages import ARCHIVE, PAGES, about as about_page, credits as credits_page, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
@@ -108,6 +108,7 @@ for name, _title in PAGES:
         check(bool(scripts) == (name == 'updates.html'), f'{name}: {len(scripts)} scripts')
         check(rules.get('font-src') == "'self'" and rules.get('img-src') == "'self'", f'{name}: fonts or pictures from elsewhere')
         check(rules.get('manifest-src') == "'self'" and '<link rel="manifest" href="app.webmanifest">' in text, f'{name}: doesn\'t name the app\'s details, or may not load them')
+    check(icon_links() in text and icon_links() in (DIST / 'index.html').read_text(encoding='utf-8'), f'{name}: its icons aren\'t the radio page\'s, each named by what\'s in it')
     # 2. Navigation and links
     check(p.current == [name], f'{name}: marks {p.current} as the page it is')
     for f, _ in PAGES:

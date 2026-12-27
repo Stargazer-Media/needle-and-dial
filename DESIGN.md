@@ -216,7 +216,7 @@ A new station's inks keep to old printing (dull them, then dull them again) and 
 ### The page's own
 - **Stock** (stock, `--paper`): aged paper. The ticket, the dial, the switches, and the page below the poster.
 - **Grain** (`--grain`, `posters/grain.webp`): the stock's fibers and flecks, a tile 256px square laid over every flat color, the stock and the inks alike, on all five pages. It shifts a color by a few hundredths and no more, so what's written on it reads as it does on the flat.
-- **Stop** (stop, `--stop`): the needle and the power button while the set is off. Nothing else is this red.
+- **Stop** (stop, `--stop`): the needle, the logo's tower, which is the needle as a building, and the power button while the set is off. Nothing else is this red.
 - **Trouble** (trouble): the line on the ticket that says why there's no sound.
 - **Soft** (`--soft`): the key ink at 74% on the paper, for a second line of text.
 
@@ -224,7 +224,7 @@ A new station's inks keep to old printing (dull them, then dull them again) and 
 A device in its dark setting gets another print, not a dimmed one. The station's **key ink is the ground**, and its own ground, lifted 42% toward the night's paper ("print", "lift"), letters it, so WHOX is petrol on plum-black and KRIE sand on bottle green. The pictures' paper shows through a shade darker (stock-night). Every picture has a night version printed beforehand (`-night.webp`), and the live poster has one too. The ticket, the dial and the switches are the ground with a little of the lettering in it, inside a cut edge of the stamps' own stock (`--rim`, 3px of stock-night), so they're still paper lying on paper.
 
 ### Named Rules
-**The Four Inks Rule.** A station's poster, stamp, lock-screen picture and page use its own four inks and the stock. A fifth color is a mistake.
+**The Four Inks Rule.** A station's poster, stamp, lock-screen picture and page use its own four inks and the stock. A fifth color is a mistake. The logo beside the site's name is the one thing on a station's page that keeps inks of its own.
 
 **The Old Ink Rule.** No bright, pure or neon color, and no plain grey, black or white. If it couldn't have come off a press in 1935, it doesn't go on. The one exception is the other networks' logos in the footer.
 
@@ -242,7 +242,7 @@ A device in its dark setting gets another print, not a dimmed one. The station's
 Thirteen sizes and no others: 12, 13, 14, 15, 16, 17 and 18px for reading and controls, then 21, 24, 27, 30 and 36px, then the heads. A new part of the page takes one of them.
 
 - **Headline** (900, 125% wide, clamp(40px, 7vw, 92px), 0.95): On the dial, Radio Log, How it works, and the titles of the pages beside the radio.
-- **Mark** (900, 125%, 30px; 18px on phones): the site's name.
+- **Mark** (900, 125%, 30px; 18px on phones): the site's name, always beside the logo.
 - **Frequency** (900, 125%, 36px; 24px on phones), with the band and the station's name after it at 27px (15px on phones): on the poster, under the call letters.
 - **Call** (900, 112%, 36px): on the ticket's stub.
 - **Title** (800, 24px, 1.08, balanced, two lines at most; 21px on phones): the program on the ticket.
@@ -263,7 +263,7 @@ Thirteen sizes and no others: 12, 13, 14, 15, 16, 17 and 18px for reading and co
 
 Everything hangs on one column, 1240px at most, with a gutter of max(2.4vw, 14px). Blocks of color run the full width of the window and their contents keep to the column.
 
-**The first screen** is the radio, top to bottom: the poster (the site's name and one line about it at the top left, the call letters filling the left half, the frequency and name under them, the picture on the right), the dial across the whole window, then the deck: Power over Volume, the ticket, the switches over the six presets, and the tuning knob. Together they fill the window's height, and the poster is what gives (to 340px, and to 132px on a phone).
+**The first screen** is the radio, top to bottom: the poster (the logo, the site's name and one line about it at the top left, the call letters filling the left half, the frequency and name under them, the picture on the right), the dial across the whole window, then the deck: Power over Volume, the ticket, the switches over the six presets, and the tuning knob. Together they fill the window's height, and the poster is what gives (to 340px, and to 132px on a phone).
 
 **Below it:** the keyboard's hint; **On the dial**, a wall of every station's poster, whole, five across, with its words under it, by band (AM's in fives; FM's three and shortwave's one share a row until shortwave has a second station, and then it takes a row of its own); the **Radio Log** on the station's ground, in columns 310px wide; **How it works** on plain stock in two columns; and the colophon on the key ink.
 
@@ -288,6 +288,14 @@ Square corners everywhere: paper is cut, not molded. Circles are for what turns 
 
 ## Components
 
+### The Logo (signature)
+The needle and the dial as a building (Matt, 27 December 2026): the needle is a red tower with its ring on top, standing through the dial, a long low house whose windows are a ruler's marks. It's modeled and printed as the stations' buildings are, from plates of its own (`icons/logo-plates.webp`, printed by `tools/logo.py`), in the stop red, slate, the plain key ink and the stock ("print", "logo", in `src/stations.json`), and it stands for the site wherever the site stands for itself.
+- **Beside the name** on all five pages, cut out, with nothing behind it but the ground: 92px tall beside the name and the line under it on a computer, 46px on a tablet and 31px on a phone; 60px and 46px on the pages beside the radio. By night its outline is the ground's own ink, as a station's is.
+- **Whole**, on WHOX's petrol with its waves going out: the icon on a phone's home screen and of the installed app, and the profile picture of the site's accounts.
+- **In a browser's tab** it's drawn again (`icons/icon.svg`): flat ink, four marks, and edges on the pixels at 16px, where the dots would be mud. That drawing is for 48px or less.
+- **Big**, on the pages beside the radio, in each page's inks. That's the only place it changes color.
+- The building is never cropped, tilted or mirrored, and nothing is laid over it. Its waves are dots, never lines.
+
 ### The Poster (signature)
 Printed live in WebGL on a sheet behind the whole first screen (`src/page/12-press.js`), from the station's plates (`posters/KEY-plates.webp`: how much of the first color, the second and the key goes where, and the key plate's drawing) and its call letters.
 - **A drawing and three screens of dots:** the building's outline and its details in lines of the key ink, over the two colors and the key's own shade, each screen at a printer's angle (75°, 15° and 45°), on paper cut out of the ground. By night the ground is the key ink, so there the outline is only where the paper stops, and what is thin (a wire, a mast, a railing) is left whole on the paper. The color plates lie a hair out of register even at rest, as they would.
@@ -299,7 +307,7 @@ Printed live in WebGL on a sheet behind the whole first screen (`src/page/12-pre
 - Dragging it tunes, at half the dial's rate.
 
 ### The Dial (signature)
-A strip of stock across the whole window, ruled like a ruler: the band that's on is drawn whole, with its figures, its ticks, a ring for each station and their call letters; the other two are a line each with a dot a station. One **needle**, a red line under a ring, crosses all three, because one pointer serves all three bands. Its ring stands clear above the strip, and its line goes behind what's written there, so it never strikes out a figure or the name of the station it's on. Drag anywhere on it, or use the arrow keys (Shift seeks). It is also the site's icon.
+A strip of stock across the whole window, ruled like a ruler: the band that's on is drawn whole, with its figures, its ticks, a ring for each station and their call letters; the other two are a line each with a dot a station. One **needle**, a red line under a ring, crosses all three, because one pointer serves all three bands. Its ring stands clear above the strip, and its line goes behind what's written there, so it never strikes out a figure or the name of the station it's on. Drag anywhere on it, or use the arrow keys (Shift seeks). The logo is the two of them as a building.
 
 ### The Tuning Knob and the Register Mark
 A star target, 124px, that turns three times across a band. In its eye is a printer's register mark in the poster's three inks, and it does what a tuning eye did: the three marks come together as the signal does.
@@ -326,10 +334,10 @@ Hours in columns under heads in black Archivo, on the station's ground. A listin
 The colophon, on the key ink: the fine print and, on the radio's page, the way to the other pages over it. Beside that on all five pages, or under it where there's no room, is **Follow Needle & Dial**: the site's accounts on other networks, by their logos (Matt, 27 December 2026), 36px each and spread as wide as the line over them. They're the one thing on the site in plain white, by day and by night, because they aren't the site's to ink: Facebook allows its logo in its own blue or in white and in no color of a site's own, X in black or in white, and Instagram in any one color. Each keeps at least half its width clear all around, as Facebook and Instagram ask. In colors the reader has set for every page they take the text's.
 
 ### The Pages Beside the Radio
-About, Updates, Credits and What doesn't air (`tools/site_pages.py`): each opens on a poster in four inks of its own ("print", "pages"), a transmitter hut and its mast standing on the text below, with the title on the same ground and the mast's waves crossing all of it. The mast on What doesn't air is silent ("silent"): no waves. Then comes each part's heading beside what it heads, on stock. Credits' parts carry their stations' posters, and About's stations their stamps' pictures.
+About, Updates, Credits and What doesn't air (`tools/site_pages.py`): each opens on a poster in four inks of its own ("print", "pages"), the logo's building standing on a floor of the second color, with the title on the same ground and its waves crossing all of it. On What doesn't air it's silent ("silent"): no waves. Then comes each part's heading beside what it heads, on stock. Credits' parts carry their stations' posters, and About's stations their stamps' pictures.
 
 ### Pictures Off the Site
-Drawn by `tools/icons.js`. The **icon** is the needle on its strip, on WHOX's petrol; the **app's** is the same, and the one Android cuts to a phone's own shape has more ground around it. The pictures an **install window** shows are the page itself (`tools/app_pictures.js`). A **shared link** shows the name over the dial and five posters, whole. A station's **lock-screen picture** is its poster, square, with its call letters, its frequency and name, and the needle on its spot on its band's dial.
+The **icon** is the logo (above), printed by `tools/logo.py`; the one Android cuts to a phone's own shape has more ground around it. The pictures an **install window** shows are the page itself (`tools/app_pictures.js`). A **shared link** shows the name over a street of five stations' buildings, with the logo's standing over them (`tools/icons.js`). A station's **lock-screen picture** is its poster, square, with its call letters, its frequency and name, and the needle on its spot on its band's dial.
 
 ## Do's and Don'ts
 
