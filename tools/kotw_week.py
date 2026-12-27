@@ -159,7 +159,7 @@ def blocks(day, on, off):
         b.append((T(13), T(17), 'game', [game, *after]) if game else (T(13), T(15), 'hour', ['cir']))
         if not game:
             b.append((T(15), T(17), 'music', ['edge']))
-        b.append((T(17), T(18), 'hour', ['genmills']) if within(day, (2, 13), (11, 10)) else (T(17), T(18), 'music', ['edge']))
+        b.append((T(17), T(18), 'hour', ['genmills']) if within(day, (2, 20), (11, 10)) else (T(17), T(18), 'music', ['edge']))
         b += [(T(18), T(18, 35), 'hour', ['riders']), (T(18, 35), T(21), 'music', ['clay'])] if within(day, (3, 1), (11, 10)) else [(T(18), T(21), 'music', ['clay'])]
     else:
         game = next((g for a, e, g in GAMES[6] if within(day, a, e)), None)

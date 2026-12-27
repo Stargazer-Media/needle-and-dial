@@ -8873,5 +8873,19 @@
 ["takefive", "TakeFive01-31-11", {"file": "TakeFive_Daily37.mp3", "spelled": [[302.5, "stop"]]}],
 ["mintz", "whai-aaron-mintz-mardi-gras-2-9-97-1-unscoped", {"file": "WHAI Aaron Mintz Mardi Gras 2-9-97-1 Unscoped.mp3", "spelled": [[2122.44, "return"]]}],
 ["dial", "Classifieds02-11-11", {"file": "Classifieds.mp3", "spelled": [[3645.25, "stop"]]}]
+],
+[
+["takefive", "KbndTakeFive02-16-11", {"file": "KbndTakeFive02-16-11.mp3", "around": [[0, 323.8]]}],
+["takefive", "KbndTakeFive02-21-11", {"file": "TakeFive_Daily.mp3", "around": [[0, 306.9]]}],
+["takefive", "TakeFive02-18-11", {"file": "TakeFive_Daily9.mp3", "around": [[0, 303.7]]}],
+["takefive", "TakeFive02-15-11", {"file": "TakeFive_Daily8.mp3", "around": [[0, 301.8]]}],
+["takefive", "KbndTakeFive02-23-11", {"file": "TakeFive_Daily1.mp3", "around": [[0, 296.3]]}],
+["takefive", "1110KbndRadioNewsTakeFive03-16-10CougarHunting", {"file": "TakeFive0316CougarReform.mp3", "around": [[0, 298.8]]}],
+["takefive", "TakeFive01-11-10", {"file": "TakeFive_Daily29.mp3", "around": [[0, 300.1]]}],
+["takefive", "1110KbndRadioNewsTakeFive03-15-10OregonCongressmanGregWaldenOn", {"file": "TakeFive0315WaldenEarmarks.mp3", "around": [[0, 300.2]]}],
+["yourtown", "1110KbndYourTown22812CentralOregonMagazine", {"file": "Yt120228CoMag.mp3", "around": [[8, 50]]}],
+["takefive", "TakeFive02-22-11", {"file": "TakeFive_Daily41.mp3", "around": [[0, 269.7]]}],
+["takefive", "TakeFive02-14-11", {"file": "TakeFive_Daily7.mp3", "around": [[0, 273.9]]}],
+["takefive", "KbndTakeFive02-17-11", {"file": "TakeFive_Daily40.mp3", "around": [[0, 286.6]]}]
 ]
 ]
