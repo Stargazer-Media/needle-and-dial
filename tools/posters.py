@@ -14,9 +14,9 @@ colours and its key ink (src/stations.json, "inks"). The page prints the big one
                          page sets there, and KEY-night.webp for a device in its dark setting
   KEY-stamp.webp         its picture alone, small, for its preset, 130 px, and KEY-stamp-night.webp
 
-and the one of the pages beside the radio (tools/site_pages.py), a transmitter hut and its mast, in each page's own
-inks ("print", "pages"): page-NAME.webp, 600 px, cut out, and page-NAME-night.webp, from plain-plates.webp. And
-grain.webp, the grain of the stock, which every flat colour of the site has.
+and the one of the pages beside the radio (tools/site_pages.py), the logo's building in each page's own inks ("print",
+"pages"): page-NAME.webp, 600 px, cut out, and page-NAME-night.webp, from the logo's plates (tools/logo.py, which prints
+it in inks of its own). And grain.webp, the grain of the stock, which every flat colour of the site has.
 
   python3 tools/posters.py [KEY ...]               the small ones again, from the plates: every station's and page's, or those
   python3 tools/posters.py --cut KEY picture.png [drawing.png]
@@ -24,10 +24,10 @@ grain.webp, the grain of the stock, which every flat colour of the site has.
                                                    the drawing, lined up with it, is white where the key plate has a
                                                    line, a light grey (75%) on thin things, and black elsewhere:
                                                    by night a line is the ground's own ink, so a mast in outline
-                                                   would fall to pieces (KEY can be plain, the pages' hut and mast)
+                                                   would fall to pieces
   python3 tools/posters.py --letters KEY face.ttf  its call letters in that face
-  python3 tools/posters.py --sheets folder         the prints under the lock-screen pictures and the share picture, for
-                                                   tools/icons.js, which letters them
+  python3 tools/posters.py --sheets folder         the prints under the lock-screen pictures, for tools/icons.js, which
+                                                   letters them
 
 A new station's picture can come later: until it does, --cut KEY posters/plain-plates.webp gives it a transmitter hut
 and its mast in its own inks. Needs numpy and Pillow, with scipy for a drawing and fontTools for the letters; nothing in
@@ -39,7 +39,7 @@ import math
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'posters'
@@ -126,10 +126,11 @@ def dots(amount, cell, angle, x, y):
     return np.clip((amount * 1.06 - .03 - .5 + .25 * (np.cos(u) + np.cos(v))) * cell / 1.7 + .5, 0, 1) * (amount > .015)
 
 
-def printed(plates, inks, size, at, cell, night=False, wave=0, cut_out=False):
+def printed(plates, inks, size, at, cell, night=False, wave=0, cut_out=False, solid=1.1):
     """A poster, size (across, down) in px: the ground, a transmitter's waves on it (wave px apart; 0 for none), the
     picture's paper, its three inks in dots and its drawing. at is where the picture's square stands: its left, its
-    top, its side. By night the key ink is the ground. Drawn at twice the size. cut_out leaves the ground clear."""
+    top, its side. By night the key ink is the ground. Drawn at twice the size. cut_out leaves the ground clear, and an
+    ink over solid has no pinholes left in it, which in a small print are only noise."""
     w, h = size[0] * 2, size[1] * 2
     y, x = np.mgrid[0:h, 0:w].astype(np.float32) / 2
     ground, first, second, key = map(rgb, inks)
@@ -149,7 +150,7 @@ def printed(plates, inks, size, at, cell, night=False, wave=0, cut_out=False):
     out = out * (1 - on[..., None]) + paper * on[..., None]
     for plate, angle, k, slip in SCREENS:
         ink = moved(p[..., plate] * on, *(round(v * cell * 2) for v in slip)) * (on if night else 1)
-        d = dots(ink, cell * k, angle, x, y)[..., None]
+        d = dots(np.where(ink > solid, 1.15, ink), cell * k, angle, x, y)[..., None]
         out *= 1 - d * (1 - np.clip((first, second, key)[plate] / rgb(PAPER), 0, 1))
     out = out * (1 - line) + key * line
     if cut_out:
@@ -173,16 +174,11 @@ def print_small(station):
 
 
 def print_page(name):
-    """A page's hut and mast, cut out: the page lays the ground and the waves under it. Where the mast is silent
-    ("print", "silent"), the waves that stand off its tip are left out: only what holds together with the hut is kept."""
-    plates = Image.open(OUT / 'plain-plates.webp').convert('RGBA')
-    if name in TABLE['print']['silent']:
-        whole = plates.getchannel('A').point(lambda v: 255 if v > 60 else 0)
-        ImageDraw.floodfill(whole, (round(PLATES * .3), round(PLATES * .9)), 128)
-        plates.putalpha(Image.composite(plates.getchannel('A'), Image.new('L', plates.size), whole.point(lambda v: 255 if v == 128 else 0)))
+    """A page's picture, the logo's building, cut out: the page lays the ground and the needle's waves under it."""
+    plates = Image.open(ROOT / 'icons' / 'logo-plates.webp').convert('RGBA')
     for night in (False, True):
         f = OUT / f"page-{name}{'-night' if night else ''}.webp"
-        printed(plates, TABLE['print']['pages'][name], (600, 600), (0, 0, 600), 6, night, cut_out=True).save(f, quality=76, method=6)
+        printed(plates, TABLE['print']['pages'][name], (600, 600), (0, 0, 600), 6, night, cut_out=True, solid=.97).save(f, quality=76, method=6)
         print(f.name, f.stat().st_size)
 
 
@@ -206,13 +202,11 @@ def print_grain():
 
 
 def print_sheets(folder):
-    """Each station's picture again at the sizes tools/icons.js needs: 512 px with room for the lettering, standing on
-    the strip of dial along its foot (KEY.png), and as a whole poster for the share picture, 240 px across
-    (KEY-240.png)."""
+    """Each station's picture again as tools/icons.js needs it, KEY.png: 512 px with room for the lettering, standing on
+    the strip of dial along its foot."""
     for s in TABLE['stations']:
         plates = Image.open(OUT / f"{s['key']}-plates.webp").convert('RGBA')
         printed(plates, s['inks'], (512, 512), (194, 130, 304), 5.6, wave=wavelength(s)).save(folder / f"{s['key']}.png")
-        printed(plates, s['inks'], (240, 316), (12, 100, 216), 4.4, wave=wavelength(s) * .6).save(folder / f"{s['key']}-240.png")
 
 
 def letters(station, face):
@@ -252,10 +246,9 @@ def main():
         letters(stations[a.letters[0]], a.letters[1])
     if a.cut:
         key, picture, *drawing = a.cut
-        inks = stations[key]['inks'] if key in stations else pages['about']
-        plates = Image.open(picture) if picture.endswith('-plates.webp') else cut(picture, inks, *drawing)
+        plates = Image.open(picture) if picture.endswith('-plates.webp') else cut(picture, stations[key]['inks'], *drawing)
         plates.save(OUT / f'{key}-plates.webp', quality=82, alpha_quality=100, method=6)
-        a.keys = [key] if key in stations else pages
+        a.keys = [key]
     if a.cut or not a.letters:
         for key in a.keys or [*stations, *pages, 'grain']:
             print_small(stations[key]) if key in stations else print_page(key) if key in pages else print_grain()

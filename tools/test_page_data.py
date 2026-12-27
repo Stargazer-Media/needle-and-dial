@@ -76,7 +76,7 @@ check(not re.search(r'__[A-Z]+__', page.replace('reads __DEBUG__ __PREVIEW__ __B
 # The head's address tags (audit C5): whole addresses from src/site.json, and noindex on a page that isn't listed.
 listed, unlisted = ndlib.head_tags(True), ndlib.head_tags(False)
 url = ndlib.SITE['url']
-check(f'<link rel="canonical" href="{url}">' in listed and f'<meta property="og:image" content="{url}icons/og.png">' in listed and url.startswith('https://') and url.endswith('/'),
+check(f'<link rel="canonical" href="{url}">' in listed and f'<meta property="og:image" content="{url}icons/share.jpg">' in listed and url.startswith('https://') and url.endswith('/'),
       'canonical and og:image are whole addresses from src/site.json')
 check('noindex' not in listed and unlisted.startswith('<meta name="robots" content="noindex">') and unlisted.endswith(listed), 'noindex on an unlisted page, and only there')
 check(page.count('<meta name="robots"') == 1 and page.index('<meta name="robots"') < page.index('</head>') and page.index('og:image" content') < page.index('og:image:width'),
@@ -141,9 +141,14 @@ def lab(c):
 
 bad = [s['key'] for s in STATIONS if len(s.get('inks', [])) != 4 or not all(re.fullmatch(r'#[0-9a-f]{6}', c) for c in s['inks'])]
 check(not bad, f'stations without four inks (src/stations.json): {bad}')
-want = {s['key'] + end for s in STATIONS for end in FILES} | {'plain-plates.webp', 'grain.webp', 'README.md'} | {f'page-{p}{end}.webp' for p in PRINT['pages'] for end in ('', '-night')}
+want = {s['key'] + end for s in STATIONS for end in FILES} | {'plain-plates.webp', 'grain.webp', 'mark.webp', 'mark-night.webp', 'README.md'} | {f'page-{p}{end}.webp' for p in PRINT['pages'] for end in ('', '-night')}
 have = {p.name for p in (ndlib.ROOT / 'posters').iterdir()}
 check(want == have, f'posters/: missing {sorted(want - have)}, not a station\'s {sorted(have - want)} (tools/posters.py)')
+# The logo: its red is the needle's own, and its drawing for a browser's tab is in its inks and the stock, nothing else.
+logo = PRINT['logo']
+check(len(logo) == 4 and f'--stop:{logo[1]}' in tpl, f'the logo\'s four inks, its red the needle\'s (--stop, in the template): {logo}')
+drawn = set(re.findall(r'"(#[^"]*)"', (ndlib.ROOT / 'icons' / 'icon.svg').read_text(encoding='utf-8')))
+check(drawn == {*logo, PRINT['paper']}, f'icons/icon.svg is drawn in {sorted(drawn)}, not the logo\'s inks and the stock')
 trouble = re.findall(r'\.trouble\{(?:[^}]*;)?color:(#[0-9a-f]{6})', tpl)
 check(len(trouble) == 2, f'the style\'s two colours for a warning, by day and by night: {trouble}')
 for s in [*STATIONS, *({'call': f'the page {p}', 'inks': i} for p, i in PRINT['pages'].items())] if not bad else []:

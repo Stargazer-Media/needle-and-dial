@@ -30,7 +30,7 @@ HUMAN = 'Human'
 
 # The part of the project a file belongs to: the first of these that fits its path. A file in None doesn't count: this
 # count itself, what a program wrote (catalogs, snapshots, locks, the research's data and the reports made of it, and
-# the pictures tools/icons.js draws) and what others did (a license, a typeface). credits/README.md says it in words.
+# the pictures tools/logo.py and tools/icons.js draw) and what others did (a license, a typeface). credits/README.md says it in words.
 RULES = [(re.compile(path), part) for path, part in [
     (r'credits/', None),
     (r'(.*/)?README\.md$|research/(.*/)?(FINDINGS|heard|stations-to-come)\.md$', 'Notes'),

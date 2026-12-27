@@ -11,10 +11,10 @@ import html
 import json
 import re
 
-from ndlib import ROOT, SITE, page_template
+from ndlib import ROOT, SITE, page_template, versioned
 from site_pages import PAGES
 
-# The app's pictures (tools/icons.js draws the icons, tools/app_pictures.js takes the others): file, size, and what a picture shows.
+# The app's pictures (tools/logo.py prints the icons, tools/app_pictures.js takes the others): file, size, and what a picture shows.
 ICONS = [('icons/app-192.png', 192, 'any'), ('icons/app-512.png', 512, 'any'), ('icons/app-mask.png', 512, 'maskable')]
 PICTURES = [('icons/app-phone.webp', 786, 1660, 'narrow', 'A station on the air: its poster, the dial, what’s playing and the presets'),
             ('icons/app-stations.webp', 786, 1660, 'narrow', 'The stations on the dial, with what each is playing now and next'),
@@ -34,7 +34,7 @@ def manifest(slug=''):
         'start_url': './', 'scope': './', 'display': 'standalone', 'theme_color': colour, 'background_color': colour,
         # opened again, it comes to the front as it is, the radio playing on (src/page/18-events.js)
         'launch_handler': {'client_mode': ['focus-existing', 'auto']},
-        'icons': [{'src': f, 'sizes': f'{px}x{px}', 'type': 'image/png', 'purpose': use} for f, px, use in ICONS],
+        'icons': [{'src': versioned(f), 'sizes': f'{px}x{px}', 'type': 'image/png', 'purpose': use} for f, px, use in ICONS],
         'screenshots': [{'src': f, 'sizes': f'{w}x{h}', 'type': 'image/webp', 'form_factor': form, 'label': label} for f, w, h, form, label in PICTURES],
     }
 
