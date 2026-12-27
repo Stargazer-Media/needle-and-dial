@@ -37,7 +37,7 @@ CSS = """@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125
 @font-face{font-family:'Archivo Fallback';src:local('Arial'),local('Helvetica');size-adjust:98%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%}
 :root{--grain:url(posters/grain.webp);--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--rule:color-mix(in srgb,var(--key) 35%,var(--paper));--tint:color-mix(in srgb,var(--key) 12%,var(--paper));--gut:max(2.4vw,14px);--side:max(var(--gut),(100% - 1240px)/2);--sans:Archivo,'Archivo Fallback',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--flood);scrollbar-color:var(--key) var(--paper)}
+html{background:var(--flood);scrollbar-color:var(--key) var(--paper);overflow-x:clip} /* and body's: without this one a browser takes body's for the window's, which a finger drags sideways over the waves */
 body{margin:0;background:var(--grain) var(--flood);color:var(--key);font:17px/1.55 var(--sans);overflow-x:clip}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}@media(hover:hover){a:hover{text-decoration-thickness:2px}}
 :focus-visible{outline:3px solid var(--key);outline-offset:3px}
