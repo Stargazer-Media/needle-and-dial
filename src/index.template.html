@@ -70,7 +70,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}@media(h
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--key);outline-offset:3px}
 ::selection{background:var(--key);color:var(--paper)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nb{white-space:nowrap}
 .wrap{position:relative;overflow-x:clip}
 .hint,.log{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
 header.top{position:absolute;z-index:3;left:max(var(--gut),(100% - 1240px)/2);top:60px;width:min(46%,530px);font-size:17px;font-weight:500;line-height:1.36;pointer-events:none;text-wrap:pretty}
@@ -109,25 +109,27 @@ __POSTERS__
 .deck{position:relative;display:grid;grid-template-columns:104px minmax(0,1.62fr) minmax(330px,1fr) 124px;grid-template-rows:48px minmax(0,1fr) auto;gap:10px 20px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding-top:14px}
 
 /* The ticket: the station on its stub, what's on beside it. One height, whatever it says */
-.card{--stub:182px;--perf:calc(var(--stub) + 12px);grid-column:2;grid-row:1/3;position:relative;height:186px;display:grid;grid-template-columns:var(--stub) minmax(0,1fr);grid-template-rows:repeat(5,min-content) minmax(0,1fr) min-content minmax(22px,min-content);column-gap:24px;padding:10px 20px 8px 0;background:var(--grain) var(--paper);font-size:15px;line-height:1.3;
+.card{--stub:182px;--perf:calc(var(--stub) + 12px);grid-column:2;grid-row:1/3;position:relative;height:186px;display:grid;grid-template-columns:var(--stub) minmax(0,1fr);grid-template-rows:repeat(5,min-content) minmax(0,1fr) min-content minmax(22px,min-content);column-gap:24px;padding:8px 20px 6px 0;background:var(--grain) var(--paper);font-size:15px;line-height:1.3;
   --punch:radial-gradient(circle 9px at var(--perf) 0,#0000 8.6px,#000 9px) top/100% 51% no-repeat,radial-gradient(circle 9px at var(--perf) 100%,#0000 8.6px,#000 9px) bottom/100% 51% no-repeat;-webkit-mask:var(--punch);mask:var(--punch)}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;border:3px solid var(--rim);background:radial-gradient(circle 13px at var(--perf) -3px,#0000 8.8px,var(--rim) 9.2px 11.8px,#0000 12.2px) 0 0/100% 100% border-box,radial-gradient(circle 13px at var(--perf) calc(100% + 3px),#0000 8.8px,var(--rim) 9.2px 11.8px,#0000 12.2px) 0 0/100% 100% border-box}
 .card::before{content:"";position:absolute;left:calc(var(--perf) - 1.5px);top:16px;bottom:16px;width:3px;background:radial-gradient(circle,var(--key) 1.2px,#0000 1.6px) 0 0/3px 7px}
 .card>*{grid-column:2}.card .prog{grid-row:7}.card .links{grid-row:8}
-.card .st-line{grid-column:1;grid-row:1/-1;display:flex;flex-direction:column;gap:2px;padding:6px 0 3px 18px}.card .call{margin-bottom:auto}
-.call{font-weight:900;font-stretch:112%;font-size:36px;line-height:1;letter-spacing:-.04em}.st-name{font-weight:700;font-size:15px;line-height:1.2}.st-fmt{font-size:13px;line-height:1.26;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.card .st-line{grid-column:1;grid-row:1/-1;display:flex;flex-direction:column;gap:2px;padding:8px 0 5px 18px}.card .call{margin-bottom:auto}
+.call{font-weight:900;font-stretch:112%;font-size:36px;line-height:1;letter-spacing:-.04em}.st-name{font-weight:700;font-size:15px;line-height:1.2}.st-name span{display:block}.st-fmt{font-size:13px;line-height:1.3;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .card:not([data-state="tuned"]) .call{font-size:30px}
 .kicker{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ptitle{font-weight:800;font-size:24px;line-height:1.08;letter-spacing:-.025em;margin:1px 0 3px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
 .card:not([data-state="tuned"]) .ptitle{padding-top:14px;font-size:27px}
 .card[data-state="static"] .ptitle{-webkit-line-clamp:3;font-size:24px}
-.pline{color:var(--soft)}.card[data-state="tuned"] .pline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pline{color:var(--soft);text-wrap:pretty}.card[data-state="tuned"] .pline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .pline.two{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
 .prights{display:flex;gap:.35em;white-space:nowrap;color:var(--soft);font-size:13px}.pcredit{overflow:hidden;text-overflow:ellipsis}.plic,.psep{flex:none}
-.trouble{font-weight:700;color:#8c2317;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.trouble{font-weight:700;color:#8c2317;text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .card:has(.trouble) .ptitle{-webkit-line-clamp:1}.card[data-state="tuned"]:has(.trouble) .pline,.card[data-state="tuned"]:has(.trouble) .prights{display:none} /* a warning takes their room */
-.prog{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
-.bar{flex:1;height:8px;background:radial-gradient(circle,var(--key) .9px,#0000 1.3px) 0 50%/6px 6px}.bar i{display:block;height:100%;width:0;background:radial-gradient(circle,var(--key) 2.8px,#0000 3.2px) 0 50%/6px 8px round no-repeat,var(--paper)} /* dots, small to come and full once played */
-.links{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;padding:4px 4px 0;margin:-1px -4px 0}.links a{flex:none;padding:10px 0;margin:-10px 0}
+.prog{display:flex;align-items:center;gap:10px;margin-top:4px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:8px;background:radial-gradient(circle,var(--key) .9px,#0000 1.3px) 0 50%/6px 6px}.bar i{display:block;height:100%;width:var(--at,0);background:radial-gradient(circle,var(--key) 2.8px,#0000 3.2px) 0 50%/6px 8px round no-repeat,var(--paper)} /* dots, small to come and full once played: whole ones only */
+@supports(width:round(down,10%,6px)){.bar i{width:round(down,var(--at,0%),6px);background-color:#0000}}
+.links{display:flex;flex-wrap:wrap;gap:1px 16px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;padding-top:3px}.links a{flex:none}
+.links a,a.plic{position:relative}.links a::before,a.plic::before{content:"";position:absolute;inset:-13px -5px} /* 44 px to a thumb, the ring drawn round the words */
 .links a::after,a.plic::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.36em;background:currentColor;clip-path:polygon(20% 0,100% 0,100% 80%,82% 80%,82% 31%,13% 100%,0 87%,69% 18%,20% 18%)} /* it leaves the page */
 .nextup{flex:1 0 100%;overflow:hidden;text-overflow:ellipsis;color:var(--soft)}
 .card :focus-visible{outline-offset:1px}
@@ -191,17 +193,19 @@ h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:
 .rl-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
 .rl-days{display:flex;flex-wrap:wrap;gap:6px}
 .rl-days button,.rl-fold,.sleepset button{min-height:48px;padding:5px 15px;border:0;background:var(--grain) var(--paper);box-shadow:inset 0 0 0 2px var(--rim);text-align:left;line-height:1.15;font-weight:700;cursor:pointer;touch-action:manipulation}
-.rl-days small{display:block;font-size:13px;font-weight:500}
+.rl-days small,.rl-fold small{display:block;font-size:13px;font-weight:500}.rl-fold small::first-letter{text-transform:uppercase}.rl-days .sm{display:none}
 @media(hover:hover){.rl-days button:not([aria-pressed="true"]):hover,.rl-fold:hover{background:color-mix(in srgb,var(--key) 12%,var(--paper))}}
 .rl-days button[aria-pressed="true"],.sleepset button[aria-pressed="true"]{background:var(--key);color:var(--paper)}
-.rl-pick{display:flex;gap:10px;align-items:center;font-weight:700}.rl-pick select{font:inherit;min-height:48px;padding:4px 12px;border:0;border-radius:0;background:var(--grain) var(--paper);box-shadow:inset 0 0 0 2px var(--rim);color:var(--key);max-width:100%}
-.rl-body{column-width:310px;column-gap:44px}.rl-music{margin:0 0 16px;column-span:all;text-wrap:pretty;max-width:80ch}
-.rl-hour{break-inside:avoid;margin:0 0 22px}.rl-hour h3{font-weight:900;font-stretch:118%;font-size:24px;line-height:1.1;letter-spacing:-.03em;margin:0 0 6px}
+.rl-pick{display:flex;gap:10px;align-items:center;font-weight:700}.rl-pick select{appearance:none;font:inherit;min-height:48px;padding:4px 44px 4px 15px;border:0;border-radius:0;background:var(--grain) var(--paper);box-shadow:inset 0 0 0 2px var(--rim);color:var(--key);width:100%;text-overflow:ellipsis;cursor:pointer}
+.rl-sel{position:relative;min-width:0}.rl-sel::after{content:'';position:absolute;right:16px;top:calc(50% - 4px);width:14px;height:8px;background:var(--key);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none} /* its arrow, in the ink */
+.rl-body{column-width:310px;column-gap:44px}.rl-music{margin:0 0 16px;column-span:all;text-wrap:pretty;max-width:54ch}
+/* An hour runs on into the next column, a program never does: kept whole, two hours left a wide window's third column bare. */
+.rl-hour{margin:0 0 22px}.rl-hour li{break-inside:avoid}.rl-hour h3{break-after:avoid;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.1;letter-spacing:-.03em;margin:0 0 6px}
 .rl-hour ul{list-style:none;margin:0;padding:0}.rl-hour li{display:grid;grid-template-columns:3.2em 3.7em minmax(0,1fr);gap:0 8px;align-items:baseline;padding:4px 10px;margin:0 -10px;font-size:16px;line-height:1.3}
 .rl-hour time{font-variant-numeric:tabular-nums}
 .rl-call{font-weight:800;border:0;background:none;color:inherit;padding:4px 0 0;margin:-4px 0;min-height:44px;align-self:stretch;display:flex;align-items:flex-start;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.rl-hour a{text-decoration:none}@media(hover:hover){.rl-hour a:hover{text-decoration:underline}}
-.rl-t,.rl-len{display:block}.rl-len{font-size:14px}
+.rl-hour a{display:block;text-decoration:none;text-wrap:balance}@media(hover:hover){.rl-hour a:hover{text-decoration:underline}}
+.rl-t,.rl-len{display:block}.rl-len{font-size:14px}.rl-t{position:relative}.rl-t a::after{content:'';position:absolute;inset:-4px 0} /* a title's link is its whole row */
 .rl-fold{display:block;margin:0 0 20px;column-span:all}.rl-hour li.past .rl-len::before{content:'Ended, '}.rl-hour li.now{background:var(--grain) var(--paper)}.rl-hour li.now .rl-len::before{content:'On now, '}
 
 /* How it works, on plain paper, and the colophon in the key ink */
@@ -253,12 +257,12 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
   .mark{--m:31px;font-size:18px;top:6px;padding-top:6px;padding-left:37px}.room{top:38px;bottom:64px;right:55.5%}.num{bottom:15px;font-size:15px}.num b{font-size:24px}.num i{display:block;margin:0;letter-spacing:-.02em}.art{width:54%;top:4px}
   .dial{height:67px}.needle{top:-4px;bottom:-3px}.needle::before{width:17px;height:17px;margin:0 0 -6px -8.5px;border-width:3px}
   .deck{--disc:clamp(56px,18.5vw,84px);grid-template-columns:var(--disc) minmax(0,1fr) var(--disc);grid-template-rows:auto 44px 44px auto auto;gap:8px;width:calc(100% - 20px);padding-top:10px}
-  .card{height:146px;display:flex;flex-direction:column;padding:8px 12px 7px;font-size:14px;line-height:1.28;-webkit-mask:none;mask:none}.card::before{display:none}.card::after{background:none}
+  .card{height:146px;display:flex;flex-direction:column;padding:6px 12px 5px;font-size:14px;line-height:1.28;-webkit-mask:none;mask:none}.card::before{display:none}.card::after{background:none}
   .card .st-line,.card[data-state] .st-line{flex:none;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:0 8px;margin:0 0 3px;padding:0}
   .card[data-state="tuned"] .st-line{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)} /* the poster says it, just above */
   .call,.card:not([data-state="tuned"]) .call{font-size:24px;line-height:1.05}.st-fmt{font-size:14px;-webkit-line-clamp:1}
   .kicker{font-size:14px}.ptitle{font-size:21px;line-height:1.06;margin:0 0 2px;flex:none}.card:not([data-state="tuned"]) .ptitle{padding-top:6px;font-size:21px}
-  .prog{margin-top:auto}.links{margin-top:1px}.nextup{display:none}
+  .card>*{flex:none}.prog{margin-top:auto}.links{padding:0}.nextup{display:none}
   .c-pow{display:contents}.power{grid-column:1;grid-row:2/4;align-self:center;width:var(--disc);height:var(--disc);margin:0;border-width:4px;font-size:14px}
   .signs{grid-column:2;grid-row:2/4;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:8px}.signs button{min-height:44px;font-size:14px;padding:0 2px}
   .strip{grid-column:2;grid-row:3;justify-self:end;width:calc((100% - 8px)/2.62);height:44px;margin:0;padding:0 5px;background:var(--grain) var(--paper);outline:3px solid var(--rim);outline-offset:-3px}.strip+.lbl,.c-tune .lbl{display:none}
@@ -266,13 +270,15 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
   .presets{grid-column:1/-1;grid-row:4;gap:6px 7px}.presets button{height:54px;padding:8px 8px 0}.presets b{line-height:15px}.presets .kf1{font-size:12px;line-height:12px}.presets button::after{bottom:19px}.presets .kl{height:14px;line-height:14px;letter-spacing:-.01em}
   .engrave{grid-column:1/-1;font-size:14px}.parts{justify-content:space-between;gap:0 8px;margin-bottom:-10px}.parts a{font-size:14px}.hint{margin-top:10px}
   .log{padding:48px 0 44px}.radiolog,.about{padding-block:48px 40px}
+  .rl-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%}.rl-days button{padding:5px 0;text-align:center;font-size:14px}
+  .rl-days .lg{display:none}.rl-days .sm{display:inline}.rl-pick,.rl-sel{width:100%}
   .rows{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:30px}.band[data-band]{--n:1;gap:20px}.band h3{margin-bottom:-4px}
   .row{grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:0 14px;align-items:start}.rp{grid-row:1/-1}.row>:not(.rc),.rn{grid-column:2}.rp i{padding:5px 2px 4px;font-size:14px;font-stretch:100%}.rn{margin-top:0}.slot{margin-top:6px}.slot small{display:inline;margin-right:2px}.slot .t{display:inline}.slot .t::before{content:" "}
   .legal{grid-template-columns:minmax(0,1fr);margin-top:28px}.legal-date+div{grid-row:auto}
 }
 /* A taller phone: the call letters across the sheet, the building under them */
 @media(max-width:599px) and (min-height:740px){.poster{--rh:clamp(80px,(100svh - 527px)*.3,112px)}.room{right:0;top:42px;bottom:auto;height:var(--rh)}.art{width:100%;top:calc(44px + var(--rh))}.num{left:0;right:0;bottom:auto;top:calc(48px + var(--rh));display:flex;align-items:baseline;gap:.3em}.num i{margin-left:auto}}
-@media(max-width:349px){.power{font-size:12px}}
+@media(max-width:349px){.power{font-size:12px}.card[data-state="off"] .st-fmt{-webkit-line-clamp:2;line-height:1.15;text-wrap:pretty}.rl-days{gap:3px}.rl-days button{font-size:13px}}
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
 /* Colours the reader has set for every page: the marks that are drawn in ink alone take theirs */
 @media(forced-colors:active){.links a::after,a.plic::after{forced-color-adjust:none;background:LinkText}.rp b{aspect-ratio:auto;color:inherit;background:none;-webkit-mask:none;mask:none}.strip svg,.follow svg,#dialSvg .dot{fill:CanvasText}#dialSvg rect,#dialSvg .stn{fill:Canvas}#dialSvg path,#dialSvg .stn{stroke:CanvasText}.needle,.bar i{forced-color-adjust:none;background:Highlight}.needle::before{border-color:Highlight;background:Canvas}.bar,.card{border:1px solid}.presets button:not([aria-pressed="true"]){outline:1px solid}[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
@@ -336,7 +342,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
   <p class="note">Every program on every station for the week ahead, in your time zone. Press a station's call letters to tune in, or a title for its Archive item.</p>
   <div class="rl-bar">
     <div class="rl-days" id="rlDays" role="group" aria-label="Day"></div>
-    <label class="rl-pick">Station <select id="rlStation"></select></label>
+    <label class="rl-pick">Station <span class="rl-sel"><select id="rlStation"></select></span></label>
   </div>
   <div class="rl-body" id="rlBody"></div>
 </section>
