@@ -5,8 +5,9 @@ colours and its key ink (src/stations.json, "inks"). The page prints the big one
 
   KEY-plates.webp        its picture parted into plates, 720 px, its foot on the bottom edge: how much of the first
                          colour (red), the second (green) and the key ink (blue) goes where in dots, and the key
-                         plate's drawing (alpha: 0 off the picture, half on it, full on a line, and three quarters on a
-                         thing too thin to outline, a wire or a twig, which is ink by day and bare paper by night)
+                         plate's drawing (LEVELS, in alpha: a line, a thing too thin to outline, a wire or a twig,
+                         which is ink by day and bare paper by night, and the rest of it: in that order up from
+                         nothing, so that an edge drawn soft never passes for something else)
   KEY-call.svg           its call letters, as outlines in a face of its own
   KEY.webp               its poster for the wall, 440 x 572 px, with room at the top for the call letters, which the
                          page sets there, and KEY-night.webp for a device in its dark setting
@@ -27,8 +28,9 @@ grain.webp, the grain of the stock, which every flat colour of the site has.
                                                    tools/icons.js, which letters them
 
 A new station's picture can come later: until it does, --cut KEY posters/plain-plates.webp gives it a transmitter hut
-and its mast in its own inks. Needs numpy and Pillow, and fontTools for the letters; nothing in CI runs it (what it
-made is committed), and tools/test_page_data.py checks that every station on the dial has its files."""
+and its mast in its own inks. Needs numpy and Pillow, with scipy for a drawing and fontTools for the letters; nothing in
+CI runs it (what it made is committed), and tools/test_page_data.py checks that every station on the dial has its
+files."""
 import argparse
 import json
 import math
@@ -42,6 +44,7 @@ OUT = ROOT / 'posters'
 TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
 PAPER, PAPER_NIGHT = TABLE['print']['paper'], TABLE['print']['night']  # by day, and what shows through a night print
 PLATES, WALL = 720, (440, 572)
+LEVELS = 96, 208, 255  # what a plate's alpha says is there: a line, a thin thing, the rest of the picture
 # The three screens of dots, at a printer's angles: the plate, its angle, its dots against the picture's own, and how
 # far it lies out of register with the drawing, in dots
 SCREENS = ((1, 75, 1, (.12, -.08)), (0, 15, 1, (-.14, .1)), (2, 45, .86, (0, 0)))
@@ -61,6 +64,13 @@ def cut(picture, inks, drawing=None):
 
     def square(im, k=1):
         return im.crop([round(v * k) for v in (x0, y1 - side, x0 + side, y1)]).resize((PLATES, PLATES), Image.LANCZOS)
+    on = im.getchannel('A')
+    if drawing:
+        d = Image.open(drawing).convert('L')
+        on = on.resize(d.size, Image.LANCZOS)
+        on.paste(LEVELS[1], mask=d.point(lambda v: 255 * (150 < v <= 222)))
+        on.paste(LEVELS[0], mask=d.point(lambda v: 255 * (v > 222)))
+        on = without_slivers(on)
     a = np.asarray(square(im)).astype(np.float32) / 255
     paper, alpha = rgb(PAPER), a[..., 3]
     want = -np.log(np.clip(np.clip(a[..., :3] * 1.16 + .015, .02, 1) / paper, .02, 1))
@@ -77,11 +87,23 @@ def cut(picture, inks, drawing=None):
     c = np.clip((c * np.clip(1 - over * .35, 0, 1)[..., None] - .03) * 1.3, 0, 1)
     plates = np.dstack([c, np.clip((left - .06) * 1.18, 0, 1)])
     plates = np.where(alpha[..., None] > .02, plates, 0)
-    line = alpha * .5
-    if drawing:
-        d = Image.open(drawing).convert('L')
-        line = np.maximum(line, np.asarray(square(d, d.width / im.width)).astype(np.float32) / 255)
-    return Image.fromarray((np.dstack([plates, line]) * 255).astype(np.uint8), 'RGBA')
+    on = np.clip((np.asarray(square(on, on.width / im.width)).astype(int) + 4) // 8 * 8, 0, 255).astype(np.uint8)  # in 33 steps, for a file a third smaller
+    return Image.fromarray(np.dstack([(plates * 255).astype(np.uint8), on]), 'RGBA')
+
+
+def without_slivers(on):
+    """Its slivers taken for lines: bits of the picture along its outside, shut in by the drawing and no wider than a
+    hair or no bigger than a speck, which by night would lie round it as crumbs of paper."""
+    from scipy import ndimage
+    v = np.asarray(on).copy()
+    bits, n = ndimage.label(v > 222)
+    each = range(n + 1)
+    wide = ndimage.maximum(ndimage.distance_transform_edt(v > 222), bits, each)
+    inside = ndimage.minimum(ndimage.distance_transform_edt(v > 40), bits, each)
+    gone = ((wide < 3) | (np.bincount(bits.ravel()) < 90)) & (inside < 14)
+    gone[0] = False
+    v[gone[bits]] = LEVELS[0]
+    return Image.fromarray(v)
 
 
 def ramp(a, b, v):
@@ -112,7 +134,9 @@ def printed(plates, inks, size, at, cell, night=False, wave=0, cut_out=False):
     sheet = Image.new('RGBA', (w, h))
     sheet.paste(plates.resize((round(at[2] * 2),) * 2, Image.LANCZOS), (round(at[0] * 2), round(at[1] * 2)))
     p = np.asarray(sheet).astype(np.float32) / 255
-    on = ramp(.2, .45, p[..., 3])
+    whole, clear = ramp(.12, .3, p[..., 3]), ramp(.42, .54, p[..., 3])  # all of the picture, and what's inside its outline
+    on = clear if night else whole  # by night an outline is the ground's own ink, so its paper is cut to the inside of it
+    line = (whole * (1 - (clear if night else ramp(.85, .95, p[..., 3]))))[..., None]
     out = np.ones((h, w, 3), np.float32) * (key if night else ground)
     if wave:
         r = np.hypot(x - at[0] - at[2] * .5, y - at[1] - at[2] * .42)
@@ -125,7 +149,6 @@ def printed(plates, inks, size, at, cell, night=False, wave=0, cut_out=False):
         ink = moved(p[..., plate] * on, *(round(v * cell * 2) for v in slip)) * (on if night else 1)
         d = dots(ink, cell * k, angle, x, y)[..., None]
         out *= 1 - d * (1 - np.clip((first, second, key)[plate] / rgb(PAPER), 0, 1))
-    line = (ramp(.8, .92, p[..., 3]) if night else ramp(.56, .68, p[..., 3]))[..., None]
     out = out * (1 - line) + key * line
     if cut_out:
         out = np.dstack([out, on])

@@ -41,7 +41,7 @@ that branch, and commits what it made to it.
 ## 4. Its poster
 
 Every station is a poster ([DESIGN.md](../DESIGN.md)): the page prints it live, takes its colors, and makes its preset's
-stamp, its row and its lock-screen picture from it. `tools/posters.py` needs numpy, Pillow and fontTools.
+stamp, its row and its lock-screen picture from it. `tools/posters.py` needs numpy, Pillow, scipy and fontTools.
 
 - [ ] Its four `inks`: a ground, two colors to set against it and a dark key ink, all of them old printing's (dull).
   The page's text is the key ink, so it has to read at 4.5:1 on the ground and on the paper, by day and by night, and

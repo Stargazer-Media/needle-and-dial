@@ -18,14 +18,15 @@ function inksOf(S) {
   const dark = NIGHT.matches, [own, first, second, key] = S.inks.map(rgbOf), paper = rgbOf(dark ? STOCK.night : STOCK.paper), ink = dark ? blend(own, paper, STOCK.lift) : key;
   return { dark, own, first, second, key, paper, ink, lead: dark ? ink : S.lead === 2 ? second : first, ghost: S.lead === 2 || dark ? first : second, ground: dark ? key : own };
 }
-// The sheet's one shader. By day an ink darkens what it's laid on; by night, off the cut paper, it covers it. In a plate's
-// alpha half is the picture and the rest its drawing (tools/posters.py): a thin thing at three quarters, a line at the full.
+// The sheet's one shader. By day an ink darkens what it's laid on; by night, off the cut paper, it covers it. A plate's
+// alpha is its picture and the drawing over it (tools/posters.py, LEVELS): a line at three eighths, a thin thing at four
+// fifths, the rest of the picture full. By night the lines are the ground's own ink, so the paper is cut to the inside of them.
 const PRESS_FS = `precision highp float;
 uniform vec2 size,slideA,slideB,mid;uniform float dpr,cell,noise,seed,wave,foot,reach,night;
 uniform vec4 art,call,hush1,hush2;uniform vec3 roll,paper,ground,inkA,inkB,inkK,lead,ghost,bare,own;uniform sampler2D plates,letters,grain;
 float calm=1.;
 float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-vec4 plate(vec2 p){vec2 t=(p-art.xy)/art.z;if(t.x<0.||t.y<0.||t.x>1.||t.y>1.)return vec4(0.);vec4 c=texture2D(plates,t);return vec4(c.rgb*smoothstep(.2,.45,c.a),c.a);}
+vec4 plate(vec2 p){vec2 t=(p-art.xy)/art.z;if(t.x<0.||t.y<0.||t.x>1.||t.y>1.)return vec4(0.);vec4 c=texture2D(plates,t);return vec4(c.rgb*smoothstep(.12,.3,c.a),c.a);}
 float letter(vec2 p){vec2 t=(p-call.xy)/call.zw;if(t.x<0.||t.y<0.||t.x>1.||t.y>1.)return 0.;return texture2D(letters,t).a;}
 float dots(float ink,float turn,vec2 p,float c,float n,float s){float a=cos(turn),b=sin(turn);vec2 q=vec2(p.x*a+p.y*b,p.y*a-p.x*b)/c;
  ink=mix(ink,pow(hash(floor(q+.5)+s),2.2)*.8,n)*calm;
@@ -35,7 +36,7 @@ vec3 lay(vec3 c,vec3 ink,float d,float on,vec3 off){vec3 m=c*(1.-d*(1.-ink/paper
 float laid(float w,vec2 p){return clamp((w*1.5-p.x/size.x*dpr-.1)/.32,0.,1.);}
 void main(){
  vec2 p=vec2(gl_FragCoord.x,size.y-gl_FragCoord.y)/dpr,g=p-mid;vec4 o=plate(p),a=plate(p-slideA),b=plate(p-slideB);
- float on=smoothstep(.2,.45,o.a),r=length(g),up=step(p.y,foot+60.),n=noise*up,loose=min(1.,n*4.),m=letter(p)*(1.-on);
+ float all=smoothstep(.12,.3,o.a),clear=smoothstep(.42,.54,o.a),line=all*(1.-mix(smoothstep(.85,.95,o.a),clear,night)),on=mix(all,clear,night),r=length(g),up=step(p.y,foot+60.),n=noise*up,loose=min(1.,n*4.),m=letter(p)*(1.-on);
  float ring=clamp((.5+.5*cos(r*6.28318/wave))*1.5-.62,0.,1.)*.55*clamp(1.25-r/reach,0.,1.)*(1.-smoothstep(foot,foot+90.,p.y));
  vec3 c=ground*(1.-dots(ring*laid(roll.x,p)*(1.-max(on,m)),.38,g,cell*1.25,0.,0.)*(1.-(ground*.82+inkA*.18)/max(ground,vec3(.01))));
  calm=mix(1.,hush(p,hush1)*hush(p,hush2),min(1.,noise*1.5));
@@ -43,12 +44,12 @@ void main(){
  float la=letter(p-slideA),sA=dots(1.,.2618,g,cell,n,seed*7.),sB=dots(.86,1.309,g,cell,n,seed*3.),fade=.62*smoothstep(.36,1.06,(p.y-call.y)/call.w);
  c=mix(c,ghost,letter(p-slideB)*(1.-on)*loose*sB);
  c=mix(c,mix(bare,lead,laid(roll.y,p)),la*(1.-on)*mix(1.,sA,loose));
- c=mix(c,inkK,m*mix(la,1.,loose)*dots(fade,.7854,g,cell*.86,n*.75,seed*11.));
+ c=mix(c,mix(inkK,mix(lead,inkK,.4),night*(1.-loose)),m*mix(la,1.,loose)*dots(fade,.7854,g,cell*.86,n*.75,seed*11.));
  float one=(o.b*.8+o.r*.36+o.g*.3+.01)*on;
  c=lay(c,inkB,dots(b.g*laid(roll.y,p),1.309,g,cell,n,seed*3.)*up,on,inkB);
  c=lay(c,inkA,dots(a.r*laid(roll.z,p),.2618,g,cell,n,seed*7.)*up,on,inkA);
  c=lay(c,inkK,dots(mix(one,o.b,roll.z),.7854,g,cell*.86,n*.75,seed*11.)*up,on,mix(own,ground,.25));
- c=mix(c,inkK,mix(smoothstep(.56,.68,o.a),smoothstep(.8,.92,o.a),night)*mix(1.,dots(1.,.7854,g,cell*.6,n*.8,seed*5.),loose));
+ c=mix(c,inkK,line*mix(1.,dots(1.,.7854,g,cell*.6,n*.8,seed*5.),loose));
  vec4 q=texture2D(grain,p/256.);gl_FragColor=vec4(mix(c,q.rgb,q.a),1.);}`;
 const PRESS = { up: false, gl: null, at: {}, key: '', q: 1, power: 0, seen: null, t: 0, raf: 0, later: 0, plates: new Map(), type: null, near: true, seed: 0, said: '' };
 // Which poster is on the press at a frequency, its neighbour that way, and how near register it is: 1 on the station, 0

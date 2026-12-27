@@ -216,7 +216,7 @@ A new station's inks keep to old printing (dull them, then dull them again) and 
 - **Soft** (`--soft`): the key ink at 74% on the paper, for a second line of text.
 
 ### The night print
-A device in its dark setting gets another print, not a dimmed one. The station's **key ink is the ground**, and its own ground, lifted 42% toward the night's paper ("print", "lift"), letters it, so WHOX is petrol on plum-black and KRIE sand on bottle green. The pictures' paper shows through a shade darker (stock-night). Every picture has a night version printed beforehand (`-night.webp`), and the live poster has one too. The ticket, the dial and the switches are the ground with a little of the lettering in it, inside a cut edge (`--rim`, the lettering at 42% on the ground), so they're still paper lying on paper.
+A device in its dark setting gets another print, not a dimmed one. The station's **key ink is the ground**, and its own ground, lifted 42% toward the night's paper ("print", "lift"), letters it, so WHOX is petrol on plum-black and KRIE sand on bottle green. The pictures' paper shows through a shade darker (stock-night). Every picture has a night version printed beforehand (`-night.webp`), and the live poster has one too. The ticket, the dial and the switches are the ground with a little of the lettering in it, inside a cut edge of the stamps' own stock (`--rim`, 3px of stock-night), so they're still paper lying on paper.
 
 ### Named Rules
 **The Four Inks Rule.** A station's poster, stamp, lock-screen picture and page use its own four inks and the stock. A fifth color is a mistake.
@@ -264,7 +264,7 @@ Everything hangs on one column, 1240px at most, with a gutter of max(2.4vw, 14px
 
 - Under **1240px** everything beside the ticket draws in, to leave its words room. Under **1080px** the ticket takes a row of its own over the controls, and the wall is three across.
 - On a **tablet held upright** the call letters run across the top of the poster, and the picture stands under them at the right, beside the frequency and the name.
-- On a **phone** (under 600px) come the poster, the dial (62px), the ticket (146px), Power, the switches and the knob in two rows, and the presets in two rows of three. The poster has the call letters across it with the building under them, or beside it on a phone shorter than 740px. All of it, to the last preset, is on the first screen of a phone 578px tall or more, and every target is 44px tall or more. The wall becomes a list: a whole poster 112px wide with its words beside it.
+- On a **phone** (under 600px) come the poster, the dial (67px), the ticket (146px), Power, the switches and the knob in two rows, and the presets in two rows of three. The poster has the call letters across it with the building under them, or beside it on a phone shorter than 740px. All of it, to the last preset, is on the first screen of a phone 578px tall or more, and every target is 44px tall or more. The wall becomes a list: a whole poster 112px wide with its words beside it.
 - On a phone on its side (500px tall or less) the poster is low and the rest follows it.
 
 **The Radio First Rule.** The poster, the dial and the controls come first and fill the window. Only one line about the site shares the poster with the station.
@@ -285,9 +285,9 @@ Square corners everywhere: paper is cut, not molded. Circles are for what turns 
 
 ### The Poster (signature)
 Printed live in WebGL on a sheet behind the whole first screen (`src/page/12-press.js`), from the station's plates (`posters/KEY-plates.webp`: how much of the first color, the second and the key goes where, and the key plate's drawing) and its call letters.
-- **A drawing and three screens of dots:** the building's outline and its details in lines of the key ink, over the two colors and the key's own shade, each screen at a printer's angle (75°, 15° and 45°), on paper cut out of the ground. The color plates lie a hair out of register even at rest, as they would.
+- **A drawing and three screens of dots:** the building's outline and its details in lines of the key ink, over the two colors and the key's own shade, each screen at a printer's angle (75°, 15° and 45°), on paper cut out of the ground. By night the ground is the key ink, so there the outline is only where the paper stops, and a wire or a twig is bare paper. The color plates lie a hair out of register even at rest, as they would.
 - **The building stands on the dial**, as large as its place allows: a wide, low one (the diner under its hat) is let grow until it fills the width. Behind it the transmitter's waves cross the whole sheet, closer together the higher the station is on the AM dial, as they are in the air.
-- **The call letters** are solid, in the color that leads, with clean edges and the key ink's dots at their foot. By night they're the station's own ground, lifted.
+- **The call letters** are solid, in the color that leads, with clean edges and the key ink's dots at their foot. By night they're the station's own ground, lifted, and the dots at their foot are a deeper tone of it, never the ground, so every stroke stays whole.
 - **Off**, the poster is its key plate alone: the drawing and the call letters in the key ink, on the station's full ground. **Power** sends out the waves, then rolls on the second color, then the first, over a second and a half.
 - **Off a station**, the plates slide apart, the dots grow and break up into static that moves eight times a second, and the ground goes half way to the next station's. It lands as you tune in.
 - It draws only while something moves, never out of sight, and at most at twice the page's pixels. With `prefers-reduced-motion` it changes at once and the static stands still. A browser without WebGL shows the poster printed beforehand.

@@ -35,7 +35,7 @@ PRINT = TABLE['print']
 CSS = """@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
 @font-face{font-family:Archivo;font-weight:400 900;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0300-0303,U+0305-0307,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Archivo Fallback';src:local('Arial'),local('Helvetica');size-adjust:98%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%}
-:root{--grain:url(posters/grain.webp);--rim:#0000;--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--rule:color-mix(in srgb,var(--key) 35%,var(--paper));--tint:color-mix(in srgb,var(--key) 12%,var(--paper));--gut:max(2.4vw,14px);--side:max(var(--gut),(100% - 1240px)/2);--sans:Archivo,'Archivo Fallback',Arial,sans-serif}
+:root{--grain:url(posters/grain.webp);--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--rule:color-mix(in srgb,var(--key) 35%,var(--paper));--tint:color-mix(in srgb,var(--key) 12%,var(--paper));--gut:max(2.4vw,14px);--side:max(var(--gut),(100% - 1240px)/2);--sans:Archivo,'Archivo Fallback',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--flood);scrollbar-color:var(--key) var(--paper)}
 body{margin:0;background:var(--grain) var(--flood);color:var(--key);font:17px/1.55 var(--sans);overflow-x:clip}
@@ -65,7 +65,7 @@ ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;bor
 ul.plain>.n{display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:0 16px;align-items:baseline}.count{font-weight:900;font-stretch:112%;font-size:21px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
 .call{font-weight:800}
 article{padding:18px 0 6px;border-top:1px solid var(--rule)}article:first-child{padding-top:0;border-top:0}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
-summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:0 0 0 1px var(--rim);font-weight:700;cursor:pointer}
+summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:inset 0 0 0 2px var(--rim);font-weight:700;cursor:pointer}
 /* A station's row on About, with its preset's picture, and its part of Credits, with its poster */
 [data-key]{--fl:var(--g);--cl:var(--l);--small:var(--sday);--big:var(--day)}
 table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}th,td{padding:7px 18px 7px 0;border-top:1px solid var(--rule);text-align:left}thead th,tr:first-child>.band{border-top:0}
@@ -74,7 +74,7 @@ thead th{font-weight:700;font-size:14px;color:var(--soft)}th.band{padding-top:24
 h2[data-key]{display:grid}h2[data-key]::before{content:"";grid-area:1/1;width:min(100%,200px);aspect-ratio:10/13;margin-bottom:14px;background:var(--grain),var(--fl) var(--big) center/cover}
 h2[data-key]::after{content:"";grid-area:1/1;width:176px;aspect-ratio:2.9;margin:13px 0 0 12px;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
 footer{padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}
-@media(prefers-color-scheme:dark){:root{--rim:color-mix(in srgb,var(--key) 42%,var(--flood));--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
+@media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
 @media(max-width:899px){.head{padding-bottom:30px}.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}h2{position:static}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
 @media(max-width:599px){.top{padding-top:8px}.home{font-size:21px;padding:11px 0}nav ul{gap:0 18px}nav a{font-size:15px}
   .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}
@@ -85,12 +85,13 @@ footer{padding:34px var(--side) 52px;background:var(--grain) var(--key);color:va
 
 def page_inks(name):
     """A page's own colours: its ground, its key ink, the paper and its mast's waves by day (none from a silent one); by
-    night the ground's its key ink, as a station's is, and its ground, lifted, letters it (src/index.template.html)."""
+    night the ground's its key ink, as a station's is, its ground, lifted, letters it, and what lies on it has the cut
+    edge of the stock (src/index.template.html)."""
     ground, first, _, key = PRINT['pages'][name]
     pic = lambda end: f'url(posters/page-{name}{end}.webp)'  # noqa: E731
     wave = lambda a, much: '#0000' if name in PRINT['silent'] else f'color-mix(in srgb,{a} {much}%,{first})'  # noqa: E731
-    return (f':root{{color-scheme:light;--flood:{ground};--key:{key};--paper:{PRINT["paper"]};--wave:{wave(ground, 76)};--pic:{pic("")}}}'
-            f'@media(prefers-color-scheme:dark){{:root{{color-scheme:dark;--flood:{key};--key:{lifted(ground)};--paper:color-mix(in srgb,var(--flood) 90%,var(--key));--wave:{wave(key, 70)};--pic:{pic("-night")}}}}}\n')
+    return (f':root{{color-scheme:light;--flood:{ground};--key:{key};--paper:{PRINT["paper"]};--rim:#0000;--wave:{wave(ground, 76)};--pic:{pic("")}}}'
+            f'@media(prefers-color-scheme:dark){{:root{{color-scheme:dark;--flood:{key};--key:{lifted(ground)};--paper:color-mix(in srgb,var(--flood) 90%,var(--key));--rim:{PRINT["night"]};--wave:{wave(key, 70)};--pic:{pic("-night")}}}}}\n')
 
 
 def flabel(s):

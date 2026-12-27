@@ -141,7 +141,7 @@ def lab(c):
 
 bad = [s['key'] for s in STATIONS if len(s.get('inks', [])) != 4 or not all(re.fullmatch(r'#[0-9a-f]{6}', c) for c in s['inks'])]
 check(not bad, f'stations without four inks (src/stations.json): {bad}')
-want = {s['key'] + end for s in STATIONS for end in FILES} | {'plain-plates.webp', 'grain.webp'} | {f'page-{p}{end}.webp' for p in PRINT['pages'] for end in ('', '-night')}
+want = {s['key'] + end for s in STATIONS for end in FILES} | {'plain-plates.webp', 'grain.webp', 'README.md'} | {f'page-{p}{end}.webp' for p in PRINT['pages'] for end in ('', '-night')}
 have = {p.name for p in (ndlib.ROOT / 'posters').iterdir()}
 check(want == have, f'posters/: missing {sorted(want - have)}, not a station\'s {sorted(have - want)} (tools/posters.py)')
 trouble = re.findall(r'\.trouble\{(?:[^}]*;)?color:(#[0-9a-f]{6})', tpl)
