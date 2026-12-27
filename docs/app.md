@@ -10,8 +10,8 @@ Android Auto, widgets, reminders) is in the [README's roadmap](../README.md#road
 - **Its details**, `app.webmanifest`, which `tools/app.py` writes and every page of the site names: the name, the
   icons, the colour, how it opens, and the pictures an install window shows. The description and the colour are the
   page's own.
-- **Its icons**, `icons/app-*.png`, drawn from the site's icon by `tools/icons.js`. `app-mask.png` has the drawing in
-  the middle with room to spare, because Android cuts each icon to the phone's own shape. An iPhone uses
+- **Its icons**, `icons/app-*.png`, the logo, printed by `tools/logo.py`. `app-mask.png` has the building in the
+  middle with room to spare, because Android cuts each icon to the phone's own shape. An iPhone uses
   `apple-touch-icon.png`.
 - **The install window's pictures**, `icons/app-*.webp`: two from a phone and one from a computer, of the page as
   built. When the look changes, take them again: `python3 tools/build.py && node tools/app_pictures.js`, and look at

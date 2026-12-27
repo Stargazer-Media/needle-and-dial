@@ -14,7 +14,7 @@ import re
 from ndlib import ROOT, SITE, page_template
 from site_pages import PAGES
 
-# The app's pictures (tools/icons.js draws the icons, tools/app_pictures.js takes the others): file, size, and what a picture shows.
+# The app's pictures (tools/logo.py prints the icons, tools/app_pictures.js takes the others): file, size, and what a picture shows.
 ICONS = [('icons/app-192.png', 192, 'any'), ('icons/app-512.png', 512, 'any'), ('icons/app-mask.png', 512, 'maskable')]
 PICTURES = [('icons/app-phone.webp', 786, 1660, 'narrow', 'A station on the air: its poster, the dial, what’s playing and the presets'),
             ('icons/app-stations.webp', 786, 1660, 'narrow', 'The stations on the dial, with what each is playing now and next'),

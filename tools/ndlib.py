@@ -809,7 +809,7 @@ def head_tags(listed):
     The site's other tags (its description, icons, colour) are in the template."""
     url = SITE['url']
     assert re.fullmatch(r'https://[^\s"<>&]+/', url), url
-    tags = [f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{url}icons/og.png">']
+    tags = [f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{url}icons/share.jpg">']
     return '\n'.join((['<meta name="robots" content="noindex">'] if not listed else []) + tags)
 
 

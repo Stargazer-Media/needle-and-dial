@@ -1,21 +1,18 @@
 // SPDX-License-Identifier: MPL-2.0
-// The site's icons and its link preview's picture (audit C5), drawn in headless Chrome into icons/ from icons/icon.svg
-// and the two cards below, in the posters' inks and type (DESIGN.md).
+// The pictures that are lettered (audit C5), drawn in headless Chrome into icons/ in the posters' inks and type
+// (DESIGN.md), and the icon for a browser that wants an .ico:
 //
-//   favicon.ico            32 px, for browsers that ask for an .ico (the others take icon.svg itself)
-//   apple-touch-icon.png   180 px, square: a phone rounds its corners
-//   app-192.png, app-512.png   the icon of the site put on a device as an app (docs/app.md)
-//   app-mask.png           the same for Android, 512 px, which cuts an icon to a shape of its own: drawn smaller, so that nothing
-//                          is lost but the ends of the strip
-//   og.png                 1200 × 630, the picture a shared link shows: the site's name over the dial, and five stations' posters
-//                          under it, whole
+//   favicon.ico            icon.svg at 16, 32 and 48 px (the other browsers take icon.svg itself)
+//   share.jpg              1200 × 630, the picture a shared link shows: the site's name over a street of five stations' buildings,
+//                          the logo's standing over it
 //   stations/KEY.jpg       512 px, square (a JPEG, a third a PNG's weight): a station's picture for the phone's lock screen and the media controls
 //                          (setMediaSession), its poster: its call letters, its frequency and name, and the needle on
 //                          its spot on its band's dial (src/stations.json; Matt picked these four on 9 Dec 2026)
 //
-//   node tools/icons.js      (again after changing icon.svg, a card or a station's poster; then python3 tools/build.py)
+//   node tools/icons.js      (again after changing icon.svg, the logo, a card or a station's poster; then python3 tools/build.py)
 //
-// tools/posters.py prints the pictures under the lettering, so python3 has to have numpy and Pillow (PYTHON=… names another).
+// tools/logo.py and tools/posters.py print the pictures under the lettering, so python3 has to have numpy, Pillow and scipy
+// (PYTHON=… names another). The logo as an icon, for a phone and for the installed app, is tools/logo.py's alone.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -65,64 +62,47 @@ body{width:512px;height:512px;color:${ink};background:url(${data('image/png', SH
 <div class="strip"><svg width="512" height="78">${ticks.join('')}${figs}</svg><b>${S.band}</b></div>
 ${needle(at.toFixed(1), 417, 18, 8)}`;
 }
-// The share picture: the name, the dial, and under it five stations' posters edge to edge.
-const FIVE = ['whodunit', 'rocket', 'midnight', 'laugh', 'jukebox'].map((k) => STATIONS.find((S) => S.key === k));
+// The picture a shared link shows: the name and what the site is, over the street (tools/logo.py).
 const card = () => `<!doctype html><meta charset="utf-8"><style>${TYPE}
-body{width:1200px;height:630px;color:${KEY};background:${PAPER}}
-h1{position:absolute;left:49px;top:30px;margin:0;font-weight:900;font-stretch:125%;font-size:138px;line-height:1;letter-spacing:-.055em;white-space:nowrap}
-p{position:absolute;left:57px;top:180px;margin:0;font-weight:600;font-size:41px;line-height:1.2;letter-spacing:-.015em}
-.ticks{position:absolute;left:0;top:282px}.row{position:absolute;left:0;bottom:0;display:flex}.row div{position:relative;width:240px;height:316px}
-.row b{position:absolute;left:14px;top:20px;width:212px;height:72px;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
-.needle{position:absolute;inset:0}
+body{width:1200px;height:630px;color:${KEY};background:url(${data('image/png', SHEETS, 'share.png')})}
+h1{position:absolute;left:44px;top:34px;margin:0;font-weight:900;font-stretch:125%;font-size:150px;line-height:.86;letter-spacing:-.055em}
+p{position:absolute;left:52px;top:306px;margin:0;font-weight:700;font-size:37px;line-height:1.2;letter-spacing:-.015em}
 </style>
-<h1>Needle &amp; Dial</h1><p>Radio from the Internet Archive</p>
-<svg class="ticks" width="1200" height="32">${Array.from({ length: 61 }, (_, i) => `<path d="M${i * 20} 32V${i % 5 ? 16 : 0}" stroke="${KEY}" stroke-width="${i % 5 ? 2 : 4.5}"/>`).join('')}</svg>
-<div class="row">${FIVE.map((S) => `<div style="background:url(${data('image/png', SHEETS, S.key + '-240.png')})"><b style="${call(S)}"></b></div>`).join('')}</div>
-${needle(720, 262, 25, 11)}`;
+<h1>Needle<br>&amp; Dial</h1><p>Radio from the Internet Archive</p>`;
 
-// An .ico holding one PNG (the format every browser since 2007 reads): its directory, then the image.
-function ico(png, px) {
-  const head = Buffer.alloc(22);
-  head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4); // reserved, an icon, one image
-  head.writeUInt8(px, 6); head.writeUInt8(px, 7); head.writeUInt8(0, 8); head.writeUInt8(0, 9);
-  head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12); head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
-  return Buffer.concat([head, png]);
+// An .ico holding PNGs, each [the image, its px] (the format every browser since 2007 reads): its directory, then the images.
+function ico(images) {
+  const head = Buffer.alloc(6 + 16 * images.length);
+  let at = head.length;
+  head.writeUInt16LE(1, 2); head.writeUInt16LE(images.length, 4); // an icon, and how many images
+  images.forEach(([png, px], i) => {
+    const o = 6 + 16 * i;
+    head.writeUInt8(px, o); head.writeUInt8(px, o + 1);
+    head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6); head.writeUInt32LE(png.length, o + 8); head.writeUInt32LE(at, o + 12);
+    at += png.length;
+  });
+  return Buffer.concat([head, ...images.map(([png]) => png)]);
 }
 
 (async () => {
   const python = (...a) => execFileSync(process.env.PYTHON || 'python3', a, { stdio: 'inherit' });
   python(path.join(__dirname, 'posters.py'), '--sheets', SHEETS);
+  python(path.join(__dirname, 'logo.py'), '--share', path.join(SHEETS, 'share.png'));
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome' });
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   async function shot(html, w, h, transparent, jpeg) {
     await page.setViewportSize({ width: w, height: h });
     await page.setContent(html, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
-    return page.screenshot(jpeg ? { type: 'jpeg', quality: 90 } : { type: 'png', omitBackground: !!transparent });
+    return page.screenshot(jpeg ? { type: 'jpeg', quality: jpeg } : { type: 'png', omitBackground: !!transparent });
   }
-  const svg = fs.readFileSync(path.join(OUT, 'icon.svg'), 'utf8');
-  const icon = (s, px) => `<!doctype html><style>html,body{margin:0;background:transparent}svg{display:block;width:${px}px;height:${px}px}</style>${s}`;
-  fs.writeFileSync(path.join(OUT, 'favicon.ico'), ico(await shot(icon(svg, 32), 32, 32, true), 32));
-  const square = svg.replace('<rect width="64" height="64" rx="14"', '<rect width="64" height="64" rx="0"');
-  if (square === svg) throw new Error("icon.svg's background isn't the rect this expects");
-  fs.writeFileSync(path.join(OUT, 'apple-touch-icon.png'), await shot(icon(square, 180), 180, 180));
-  for (const px of [192, 512]) fs.writeFileSync(path.join(OUT, `app-${px}.png`), await shot(icon(svg, px), px, px, true));
-  // Whatever shape a phone cuts keeps the middle circle of 80% across: the needle's ring goes inside it, and the ground,
-  // the strip and its marks go on to the edges.
-  let wide = svg;
-  for (const [was, is] of [['viewBox="0 0 64 64"', 'viewBox="-6 -6 76 76"'], ['<rect width="64" height="64" rx="14"', '<rect x="-6" y="-6" width="76" height="76"'],
-    ['M0 33h64v18H0z', 'M-6 33h76v18H-6z'], ['M7 33v9', 'M-3 33v6M7 33v9'], ['M57 33v6', 'M57 33v6M67 33v9'], ['M37 26v38', 'M37 26v44']]) {
-    if (wide.split(was).length !== 2) throw new Error(`icon.svg doesn't hold ${was} once, as this expects`);
-    wide = wide.replace(was, is);
-  }
-  fs.writeFileSync(path.join(OUT, 'app-mask.png'), await shot(icon(wide, 512), 512, 512));
-  const og = path.join(OUT, 'og.png');
-  fs.writeFileSync(og, await shot(card(), 1200, 630));
-  // in 128 colours, all its few inks need: a quarter the weight, and some apps show no picture over 300 KB
-  python('-c', "import sys; from PIL import Image; im = Image.open(sys.argv[1]).convert('RGB').quantize(128, dither=Image.Dither.NONE); im.save(sys.argv[1], optimize=True)", og);
+  const svg = fs.readFileSync(path.join(OUT, 'icon.svg'), 'utf8'), tabs = [];
+  for (const px of [16, 32, 48]) tabs.push([await shot(`<!doctype html><style>html,body{margin:0;background:transparent}svg{display:block;width:${px}px;height:${px}px}</style>${svg}`, px, px, true), px]);
+  fs.writeFileSync(path.join(OUT, 'favicon.ico'), ico(tabs));
+  fs.writeFileSync(path.join(OUT, 'share.jpg'), await shot(card(), 1200, 630, false, 88)); // under 300 KB: some apps show no picture over that
   fs.mkdirSync(path.join(OUT, 'stations'), { recursive: true });
   for (const S of STATIONS) {
-    const jpg = await shot(stationCard(S), 512, 512, false, true);
+    const jpg = await shot(stationCard(S), 512, 512, false, 90);
     // the name has two lines beside the picture: a longer one than The Taper's Section would run into it
     const over = await page.evaluate(() => { const r = document.querySelector('.name').getBoundingClientRect(); return r.width > 182 || r.height > 64; });
     if (over) throw new Error(`${S.key}: its name is too long for the card`);
@@ -130,5 +110,5 @@ function ico(png, px) {
   }
   await browser.close();
   fs.rmSync(SHEETS, { recursive: true });
-  for (const f of ['favicon.ico', 'apple-touch-icon.png', 'app-192.png', 'app-512.png', 'app-mask.png', 'og.png', ...STATIONS.map((S) => `stations/${S.key}.jpg`)]) console.log(`icons/${f}: ${fs.statSync(path.join(OUT, f)).size} bytes`);
+  for (const f of ['favicon.ico', 'share.jpg', ...STATIONS.map((S) => `stations/${S.key}.jpg`)]) console.log(`icons/${f}: ${fs.statSync(path.join(OUT, f)).size} bytes`);
 })().catch((e) => { console.error(e); process.exit(1); });
