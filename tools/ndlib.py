@@ -19,7 +19,7 @@ import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
-SITE = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))  # the site's address, and whether it's listed
+SITE = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))  # the site's address, whether it's listed, and its accounts on other networks
 _SCHEDULE = TABLE['schedule']
 STARTS = {st['key']: st['start'] for st in TABLE['stations'] if st.get('start')}  # a station's first week, if it starts later
 ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'wemp', 'kotw', 'news', 'holiday']
@@ -781,7 +781,7 @@ def page_template():
     return tpl.replace('__PAGE__', page_source())
 
 
-PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
+PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
 
 
 def lifted(ink):
@@ -811,6 +811,16 @@ def head_tags(listed):
     assert re.fullmatch(r'https://[^\s"<>&]+/', url), url
     tags = [f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{url}icons/og.png">']
     return '\n'.join((['<meta name="robots" content="noindex">'] if not listed else []) + tags)
+
+
+def follow():
+    """Follow Needle & Dial, in the footer of the radio's page and of each page beside it: the site's accounts on other
+    networks (social, in src/site.json), each opening in a tab of its own, so the radio plays on. They're the networks'
+    names and not their logos: Facebook doesn't let a site print its logo in colours of the site's own, and these pages
+    have no others (DESIGN.md)."""
+    assert all(re.fullmatch(r'https://[^\s"<>&]+', s['url']) for s in SITE['social']), SITE['social']
+    links = ''.join(f'<a href="{s["url"]}" target="_blank" rel="noopener">{s["name"]}</a>' for s in SITE['social'])
+    return f'<nav class="follow" aria-labelledby="followh"><p id="followh">Follow Needle &amp; Dial</p><div>{links}</div></nav>'
 
 
 def fill_page(tpl, values):

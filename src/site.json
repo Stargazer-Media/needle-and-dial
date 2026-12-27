@@ -1,6 +1,12 @@
 {
-  "about": "The site's address, and whether search engines may list it (audit C5). tools/build.py writes both into the page's head: its canonical address, the address and picture a shared link shows, and the noindex tag. tools/site_check.py reads the address. Its own domain, needleanddial.com, from December 2026: tools/build.py also writes it into dist/CNAME, which GitHub Pages reads for the domain (CI replaces gh-pages whole on every publish, so the file comes with each build).",
+  "about": "The site's address, whether search engines may list it (audit C5), and its accounts on other networks. tools/build.py writes the first two into the page's head: its canonical address, the address and picture a shared link shows, and the noindex tag. tools/site_check.py reads the address. Its own domain, needleanddial.com, from December 2026: tools/build.py also writes it into dist/CNAME, which GitHub Pages reads for the domain (CI replaces gh-pages whole on every publish, so the file comes with each build).",
   "url": "https://needleanddial.com/",
   "listed": false,
-  "listedNote": "false until launch: every page carries a noindex tag, so search engines leave the site out, while a link shared by hand still shows its preview. Set it to true at launch. A robots.txt counts only at the root of a domain, so one waits for the site's own domain."
+  "listedNote": "false until launch: every page carries a noindex tag, so search engines leave the site out, while a link shared by hand still shows its preview. Set it to true at launch. A robots.txt counts only at the root of a domain, so one waits for the site's own domain.",
+  "social": [
+    {"name": "Facebook", "url": "https://www.facebook.com/"},
+    {"name": "Instagram", "url": "https://www.instagram.com/"},
+    {"name": "X", "url": "https://x.com/"}
+  ],
+  "socialNote": "The site's accounts on other networks, which every page's footer links in this order (tools/ndlib.py, follow). Stand-ins until Matt makes the accounts (27 Dec 2026): each address is its network's front page. Put an account's own address in its place, https://x.com/NAME say, and nothing else has to change."
 }

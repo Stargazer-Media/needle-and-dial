@@ -173,6 +173,12 @@ components:
     backgroundColor: "{colors.key}"
     textColor: "{colors.stock}"
     padding: "34px 14px 52px"
+  follow:
+    backgroundColor: "{colors.stock}"
+    textColor: "{colors.key}"
+    rounded: "{rounded.none}"
+    height: "48px"
+    padding: "5px 15px"
 ---
 
 # Design System: Needle & Dial
@@ -316,6 +322,9 @@ Every station's poster, whole: its call letters across the top in their own face
 
 ### The Radio Log
 Hours in columns under heads in black Archivo, on the station's ground. A listing is a time, call letters (underlined; pressing them tunes) and a title that links to its Archive item. What's on now is on a strip of stock. The days are blocks, like the switches.
+
+### The Footer
+The colophon, on the key ink: the fine print and, on the radio's page, the way to the other pages over it. Beside that on all five pages, or under it where there's no room, is **Follow Needle & Dial**: the site's accounts on other networks, each a block of stock with the network's name in the key ink, like the Radio Log's days. They're names and never logos, because Facebook doesn't let a site print its logo in colors of the site's own, and a fifth color is a mistake here. The blocks stand 10px apart, to leave room for the ring around the one in focus, which by day is their own color.
 
 ### The Pages Beside the Radio
 About, Updates, Credits and What doesn't air (`tools/site_pages.py`): each opens on a poster in four inks of its own ("print", "pages"), a transmitter hut and its mast standing on the text below, with the title on the same ground and the mast's waves crossing all of it. The mast on What doesn't air is silent ("silent"): no waves. Then comes each part's heading beside what it heads, on stock. Credits' parts carry their stations' posters, and About's stations their stamps' pictures.
