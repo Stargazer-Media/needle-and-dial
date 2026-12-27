@@ -514,11 +514,19 @@ def easter_records(key):
     return kept & {e.split('|')[0] for e in ((catalog('easter') or {}).get(key) or {}).get('e', [])}
 
 
+def easter_days(key):
+    """The days a record station plays its Easter records on, as a sentence says them."""
+    rows = ((catalog('easter') or {}).get('only') or {}).get(key, [])
+    days = [name for kind, name in (('pa', 'Palm Sunday'), ('gf', 'Good Friday'), ('ea', 'Easter Sunday')) if any(r[2] == kind for r in rows)]
+    return ' and '.join([', '.join(days[:-1]), days[-1]]) if len(days) > 1 else ''.join(days)
+
+
 def left_off():
     jl, jh = read('research', 'jukebox', 'left-out.json'), read('research', 'jukebox', 'held.json')
     jb, je, ge = dict(jl.get('left out', {})), easter_records('jukebox'), easter_records('gramophone')
-    if je:  # its Easter sides, on the air on Easter's days: what's left of them is a part without the rest
-        jl, jb = {**jl, 'plays': jl['plays'] + len(je)}, {**jb, 'part alone': jb.get('part alone', 0) + jb.get('Easter', 0) - len(je), 'Easter': 0}
+    if je:  # its Easter sides, on the air on Easter's days: those its builder didn't keep for them are parts without the rest
+        n = len(read('research', 'jukebox', 'easter.json')['e'])
+        jl, jb = {**jl, 'plays': jl['plays'] + len(je)}, {**jb, 'part alone': jb.get('part alone', 0) + jb.get('Easter', 0) - n, 'Easter': n - len(je)}
     gh, nh, lh = read('research', 'gramophone', 'held.json'), read('research', 'numbers', 'held.json'), read('research', 'library', 'held.json')
     hand = read('catalog', 'review', 'held.json').get('files', {})
     why = list((gh.get('why') or {}).values())
@@ -557,7 +565,7 @@ def left_off():
               'file that is silent, missing, or too short or long to be a whole side.'),
            '</ul>',
            jukebox_xmas(),
-           f'<p>Its {len(je):,} Easter sides play only on Palm Sunday and Easter Sunday.</p>' if je else '',
+           f"<p>Its {len(je):,} Easter sides play only on {easter_days('jukebox')}.</p>" if je else '',
            also(li(len(jh.get('cleared') or {}), 'sides the word list or the genre would have held, cleared after a listen.',
                    'side the word list or the genre would have held, cleared after a listen.')),
            '<h2>The Gramophone</h2>',
@@ -580,7 +588,7 @@ def left_off():
                    'record cleared after a listen, which the word list, or a likely dialect lyric, had held.'),
                 li(xmas, "Christmas records that play only in the Christmas and New Year's programs, from 14 December to New Year's Day.",
                    "Christmas record that plays only in the Christmas and New Year's programs, from 14 December to New Year's Day."),
-                li(len(ge), 'Easter records that play only on Palm Sunday and Easter Sunday.', 'Easter record that plays only at Easter.')),
+                li(len(ge), f"Easter records that play only on {easter_days('gramophone')}.", 'Easter record that plays only at Easter.')),
            '<h2>6925</h2>',
            '<p>Nothing is held. 6925 plays pirate radio as it went out, offensive content included, under <a href="./#warnh">a warning on the radio\'s page</a>. '
            + (f"Recordings the word list flags get a listen first; {len(nh.get('cleared') or {}):,} have been heard and cleared." if nh.get('cleared') else '') + '</p>',

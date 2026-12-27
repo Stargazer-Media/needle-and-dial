@@ -64,7 +64,7 @@ def rows(picks, year):
                     add(r['at'][0], i, key, names[key], whole + (f': {name}' if name else ''), ' · '.join([at, r['c'] if key == 'nocturne' else r['a'], r['p'] if key == 'nocturne' else r['d']]), r['i'], f, secs, **more)
                     more = {}
             else:
-                who = {'storytime': r.get('a'), 'numbers': r.get('g')}.get(key) or r.get('n')
+                who = {'storytime': r.get('a'), 'numbers': r.get('x')}.get(key) or r.get('n')
                 aired = datetime.date.fromisoformat(r['y']).strftime('first aired %-d %B %Y') if len(r.get('y') or '') == 10 else ''
                 add(r['at'][0], i, key, names[key], r['t'], ' · '.join(x for x in (at, who, aired) if x), r['i'], r['f'], r['d'], **more)
     for i, (key, p) in enumerate({'gramophone': picks.get('gramophone'), 'jukebox': build.jukebox(picks['jukebox']) if 'jukebox' in picks else None}.items()):
