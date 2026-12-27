@@ -111,7 +111,8 @@ hash, its recording and where its voice ends. Each run replaces the branch with 
 ## Matt's read, then the air
 
 Matt hears the first day of a batch whole, and as many of the rest as he likes, on a review page: a ticket a report, in its
-station's inks, with what NOAA recorded that day under its words. A mark stays with the recording it was made on.
+station's inks, with what NOAA recorded that day under its words. A mark stays with the recording it was made on. A day's
+recordings go in one file, since an artifact holds 512 files at most, so a batch of any length is one page.
 
     python3 tools/weather/shelf.py get /tmp/weather
     python3 tools/review/build.py weather /tmp/weather /tmp/weather-review --preset batch --days 2027-01-11..2027-01-17

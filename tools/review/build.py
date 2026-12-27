@@ -24,6 +24,7 @@ file of the same shape instead (--copy FILE.json).
 import argparse
 import datetime
 import functools
+import hashlib
 import json
 import os
 import pathlib
@@ -316,7 +317,9 @@ def recorded(f):
 def weather(a):
     """The stations' weather as Matt reads and hears it before it airs (docs/weather.md): the days asked for, each
     station's report as its announcer reads it, the date it's about and what NOAA recorded then, from the weather-audio
-    branch (tools/weather/shelf.py get SHELF_DIR). In the site's own look, a ticket a report in its station's inks."""
+    branch (tools/weather/shelf.py get SHELF_DIR). In the site's own look, a ticket a report in its station's inks. A day's
+    recordings go in one file, end to end, each report with its first byte and its length: an artifact holds 512 files at
+    most, which is six weeks of twelve stations."""
     sys.path.insert(0, str(ROOT / 'tools' / 'weather'))
     import reports  # noqa: PLC0415
     days = reports.days_of(a.days)
@@ -332,17 +335,19 @@ def weather(a):
         lost = [k for k in keys if day in copies[k]['days'] and day not in rec[k]]
         if lost:
             sys.exit(f"{day}: {', '.join(lost)} not on the weather-audio branch: record them first (weather.yml)")
-        rows = []
+        rows, sound = [], b''
         for k in (k for k in keys if day in copies[k]['days']):
             r, c, d = rec[k][day], copies[k], datetime.date.fromisoformat(copies[k]['days'][day]['as'])
-            (out / 'wx').mkdir(exist_ok=True)
-            shutil.copy2(src / r['file'], out / 'wx' / r['file'])
+            body = (src / r['file']).read_bytes()
             rows.append({'key': k, 'place': c['city'], 'date': long_date(d), 'text': r['text'], 'source': recorded(facts[c['record']][d.isoformat()]),
-                         'file': f"wx/{r['file']}", 'rec': r['file'], 'len': round(r['voice'][1], 1), 'stale': r['copy'] != reports.hash_of(c, day)})
+                         'at': [len(sound), len(body)], 'rec': r['file'], 'len': round(r['voice'][1], 1), 'stale': r['copy'] != reports.hash_of(c, day)})
+            sound += body
         if not rows:
             sys.exit(f'{day}: no station has a report for it')
-        d = datetime.date.fromisoformat(day)
-        out_days.append({'day': day, 'airs': f'{d:%A} {long_date(d)}', 'reports': rows})
+        d, name = datetime.date.fromisoformat(day), f'wx/{day}-{hashlib.sha256(sound).hexdigest()[:8]}.mp3'
+        (out / 'wx').mkdir(exist_ok=True)
+        (out / name).write_bytes(sound)
+        out_days.append({'day': day, 'airs': f'{d:%A} {long_date(d)}', 'file': name, 'reports': rows})
     (out / 'stamps').mkdir()
     for k in keys:
         shutil.copy2(ROOT / 'posters' / f'{k}-stamp.webp', out / 'stamps' / f'{k}.webp')

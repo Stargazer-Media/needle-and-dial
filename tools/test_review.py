@@ -243,7 +243,7 @@ with tempfile.TemporaryDirectory() as tmp:
     ws.mkdir()
     for k in keys:
         c = reports.read(k)[0]
-        mp3(ws / f'wx-{k}-{day}-0123456789.mp3')
+        (ws / f'wx-{k}-{day}-0123456789.mp3').write_bytes(b'ID3' + k.encode())
         (ws / f'{k}.json').write_text(json.dumps({'days': {day: {'as': c['days'][day]['as'], 'file': f'wx-{k}-{day}-0123456789.mp3', 'text': c['days'][day]['text'] + ' </script>',
                                                                  'copy': 'older' if k == 'rocket' else reports.hash_of(c, day), 'voice': [0.05, 17.4]}}}), encoding='utf-8')
     for p in PRESETS['weather']:
@@ -253,7 +253,8 @@ with tempfile.TemporaryDirectory() as tmp:
             d = json.loads(m.group(1)) if m else {'days': [{'reports': []}], 'stations': []}
             got = {x['key']: x for x in d['days'][0]['reports']}
             check(sorted(got) == sorted(keys) == sorted(s['key'] for s in d['stations']), f'weather {p}: a report for every station: {sorted(got)}')
-            check(all((out / x['file']).is_file() and x['source'].startswith("NOAA's record: high ") for x in got.values()) and all((out / s['stamp']).is_file() for s in d['stations']), f'weather {p}: its recordings, figures and stamps')
+            sound = (out / d['days'][0]['file']).read_bytes() if d['days'][0].get('file') else b''
+            check(all(sound[x['at'][0]:sum(x['at'])] == b'ID3' + k.encode() and x['source'].startswith("NOAA's record: high ") for k, x in got.items()) and all((out / s['stamp']).is_file() for s in d['stations']), f'weather {p}: its recordings, figures and stamps')
             check([k for k, x in got.items() if x['stale']] == ['rocket'], f"weather {p}: a report recorded from older words says so, and only that: {[k for k, x in got.items() if x['stale']]}")
             check(got.get('whodunit', {}).get('date') == '11 January 1954' and '5.4 in. of snow' in got['whodunit']['source'], f"weather {p}: each with its own date and figures: {got.get('whodunit')}")
     # a new station's wording from a file

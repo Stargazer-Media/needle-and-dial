@@ -31,11 +31,11 @@ details[open]>summary b::before{content:'\2212'}
 summary span{color:var(--soft);font-size:15px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px;padding-bottom:26px}
-.t{display:grid;grid-template-columns:86px 1fr;background:light-dark(#faf1dc,#35252a);border:2px solid var(--k);align-content:start}
+.t{display:grid;grid-template-columns:86px 1fr;background:light-dark(#faf1dc,#35252a);border:2px solid var(--k)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .t{border-color:var(--g)}}
 :root[data-theme=dark] .t{border-color:var(--g)}
 .t.change{outline:3px solid var(--stop);outline-offset:2px}
-.stub{background:var(--g);color:var(--k);padding:8px;display:flex;flex-direction:column;gap:6px;border-right:2px dashed var(--k);grid-row:1/span 2}
+.stub{background:var(--g);color:var(--k);padding:8px;display:flex;flex-direction:column;gap:6px;border-right:2px dashed var(--k)}
 .stub img{width:66px;height:66px;display:block}
 .stub b{font:900 21px/1 Archivo,Arial,sans-serif;font-stretch:88%;letter-spacing:-.02em}
 .stub small{font-size:13px;line-height:1.2;font-weight:600}
@@ -84,7 +84,7 @@ __NOTES__
   const ticket = (d, r) => { const s = ST[r.key], k = `${d.day}/${r.key}`, i = k.replace(/\W/g, '-'); return `<article class="t" data-t="${esc(k)}" data-who="${esc(r.key)}" style="--g:${esc(s.inks[0])};--k:${esc(s.inks[3])}">
     <div class="stub"><img src="${esc(s.stamp)}" alt="" loading="lazy" width="66" height="66"><b>${esc(s.call)}</b><small>${esc(s.name)}</small></div>
     <div class="say"><h3>${esc(r.place)}, ${esc(r.date)}</h3>
-      <button type="button" class="play" data-src="${esc(r.file)}" aria-pressed="false" aria-label="Play ${esc(s.call)}, ${esc(d.airs)}">Play <i>${mmss(r.len)}</i></button>
+      <button type="button" class="play" aria-pressed="false" aria-label="Play ${esc(s.call)}, ${esc(d.airs)}">Play <i>${mmss(r.len)}</i></button>
       <p>${esc(r.text)}</p><p class="src">${esc(r.source)}</p>${r.stale ? '<p class="src">Recorded from older words than these.</p>' : ''}
       <fieldset><legend>${esc(s.call)}, ${esc(d.airs)}</legend>
         <label class="mark"><input type="radio" name="m-${i}" id="g-${i}" value="good" data-k="${esc(k)}"><span>Good</span></label>
@@ -96,7 +96,7 @@ __NOTES__
     <div class="wall">${d.reports.map((r) => ticket(d, r)).join('')}</div></details>`).join('');
   $('who').innerHTML = `<option value="">All ${D.stations.length} stations</option>` + D.stations.map((s) => `<option value="${esc(s.key)}">${esc(s.call)}, ${esc(s.name)}</option>`).join('');
   // A mark stays with the recording it was made on: a report recorded again comes back unmarked.
-  const ALL = D.days.flatMap((d) => d.reports.map((r) => ({ k: `${d.day}/${r.key}`, day: d.day, key: r.key, rec: r.rec }))), BY = Object.fromEntries(ALL.map((x) => [x.k, x]));
+  const ALL = D.days.flatMap((d) => d.reports.map((r) => ({ k: `${d.day}/${r.key}`, day: d.day, key: r.key, rec: r.rec, at: r.at }))), BY = Object.fromEntries(ALL.map((x) => [x.k, x]));
   const mk = (x) => { const m = marks[x.k]; return m && m.rec === x.rec ? m : {}; };
   const put = (k, v) => { marks[k] = Object.assign({}, mk(BY[k]), v, { rec: BY[k].rec }); };
   const date = (x) => new Date(x + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -112,12 +112,31 @@ __NOTES__
     const more = ALL.filter((x) => mk(x).mark === 'change' || (mk(x).note || '').trim()).map((x) => { const m = mk(x); return `${x.day} ${x.key}: ${m.mark || 'not marked'}${(m.note || '').trim() ? ` (${m.note.trim()})` : ''}`; });
     $('sum').textContent = `Weather review, ${date(D.days[0].day)} to ${date(D.days[D.days.length - 1].day)}: ${good} good, ${chg} to change, ${ALL.length - good - chg} not marked, of ${ALL.length}` + (more.length ? '; ' + more.join('; ') : '');
   }
-  const el = new Audio(), calm = matchMedia('(prefers-reduced-motion:reduce)');
+  // An artifact holds 512 files at most, so a day's recordings are one file, end to end. It's fetched once the day is opened,
+  // or one of its reports asked for, and each report plays from its own bytes of it (at).
+  const FILE = Object.fromEntries(D.days.map((d) => [d.day, d.file])), got = {};
+  const fetched = (day) => got[day] = got[day] || fetch(FILE[day]).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then((f) => { for (const x of ALL) if (x.day === day) x.url = URL.createObjectURL(f.slice(x.at[0], x.at[0] + x.at[1], 'audio/mpeg')); })
+    .catch((e) => { delete got[day]; throw e; });
+  const ahead = (day) => { fetched(day).catch(() => {}); };
+  const el = new Audio(), calm = matchMedia('(prefers-reduced-motion:reduce)'), of = (b) => BY[b.closest('.t').dataset.t];
+  // A blink of silence, played on the press itself while a day's file is on its way: an iPhone lets a player that a press
+  // started go on, and no other.
+  const HUSH = 'data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
   let cur = null, queue = [], turn = null, wait = 0;
   const off = () => { if (cur) cur.setAttribute('aria-pressed', 'false'); cur = null; };
   const stop = () => { clearTimeout(wait); el.pause(); off(); queue = []; if (turn) { turn.setAttribute('aria-pressed', 'false'); turn.textContent = turn.dataset.say; } turn = null; };
-  const start = (b) => { cur = b; b.setAttribute('aria-pressed', 'true'); el.src = b.dataset.src; if (turn) b.closest('.t').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); const p = el.play(); if (p && p.catch) p.catch((e) => { if (!e || e.name !== 'AbortError') stop(); }); };
-  el.addEventListener('ended', () => { off(); if (queue.length) wait = setTimeout(() => start(queue.shift()), 900); else stop(); });
+  const play = (src) => { el.src = src; const p = el.play(); if (p && p.catch) p.catch((e) => { if (!e || e.name !== 'AbortError') stop(); }); };
+  const start = (b) => {
+    const x = of(b), say = (w) => { b.firstChild.data = w + ' '; };
+    cur = b; b.setAttribute('aria-pressed', 'true');
+    if (turn) b.closest('.t').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+    if (queue.length) ahead(of(queue[0]).day);
+    if (x.url) { play(x.url); return; }
+    say('Loading'); play(HUSH);
+    fetched(x.day).then(() => { say('Play'); if (cur === b) play(x.url); }, () => { say("Didn't load. Try again"); if (cur === b) stop(); });
+  };
+  el.addEventListener('ended', () => { if (el.src === HUSH) return; off(); if (queue.length) wait = setTimeout(() => start(queue.shift()), 900); else stop(); });
   const inTurn = (btn, list) => { const was = turn === btn; stop(); if (was || !list.length) return; turn = btn; btn.dataset.say = btn.textContent; btn.textContent = 'Stop'; btn.setAttribute('aria-pressed', 'true'); queue = list; start(queue.shift()); };
   const shown = (from) => [...from.querySelectorAll('.t:not([hidden]) .play')];
   document.addEventListener('click', (e) => {
@@ -135,6 +154,7 @@ __NOTES__
   });
   document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.k) { put(t.dataset.k, { mark: t.value }); save(); paint(t.dataset.k); } });
   document.addEventListener('input', (e) => { const t = e.target; if (t.dataset.note) { put(t.dataset.note, { note: t.value }); save(); paint(t.dataset.note); } });
+  document.addEventListener('toggle', (e) => { if (e.target.open && e.target.dataset.day && !$('who').value) ahead(e.target.dataset.day); }, true);
   // One station alone: its reports day by day, every day open.
   $('who').addEventListener('change', () => {
     stop();
@@ -143,6 +163,7 @@ __NOTES__
     document.querySelectorAll('details').forEach((d, i) => { d.open = !!w || i === 0; });
   });
   paint();
+  ahead(D.days[0].day);
 }
 </script>
 </body></html>
