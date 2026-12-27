@@ -11,6 +11,7 @@ dist/audio/jingles/  the approved jingles (audio/jingles, from tools/jingles): l
 dist/audio/news/  the newscasts the page's weeks air (named in catalog/news.json, from the news-audio branch): see news_audio
 dist/fonts/       the page's fonts (fonts/), self-hosted
 dist/about.html, updates.html, credits.html, left-off.html  the site's pages beside the radio (tools/site_pages.py)
+dist/app.webmanifest, sw.js  what makes the site an app a phone or computer can install (tools/app.py)
 
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
 --debug also writes dist/index-debug.html, with the event log on unless the address says
@@ -171,7 +172,8 @@ shutil.rmtree(ROOT / 'dist' / 'icons', ignore_errors=True)
 shutil.copytree(ROOT / 'icons', ROOT / 'dist' / 'icons')
 # Everything the build writes into the page's scripts is JSON from script_json, with every '<' escaped (audit S5), and
 # goes in with fill_page, in one pass over the template (page_html, below).
-ann = script_json(announcements())
+TAKES = announcements()
+ann = script_json(TAKES)
 
 
 def news_audio(cats):
@@ -220,8 +222,8 @@ ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// =
 
 def page_html(weeks, build, debug=False, preview=None):
     """The page: the template with the engine, its weeks (inline_for: each written in, or its file's name, which the
-    head asks for as it is read), the announcements, the credits, the footer's links to the site's accounts, the build's name, whether the debug log is on, and a preview's
-    note (or none) written in. Search engines may list only the live page, and that only once src/site.json says so
+    head asks for as it is read), the announcements, the credits, the footer's links to the site's accounts, the build's name, whether the debug log is on, whether
+    the installed app keeps a copy of the site (offline, in src/site.json), and a preview's note (or none) written in. Search engines may list only the live page, and that only once src/site.json says so
     (audit C5): a preview or a debug copy, never. Last, the page's content policy, with its own script's hash (audit
     S4)."""
     assert re.fullmatch(r'[0-9A-Za-z+ :.-]+', build), build  # it goes in a quoted string as it is
@@ -229,7 +231,7 @@ def page_html(weeks, build, debug=False, preview=None):
     files = [w['src'] for w in weeks if 'src' in w]
     assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # the head asks for each as it is
     return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights, '__FOLLOW__': follow(),
-                                       '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__PREVIEW__': script_json(preview)}))
+                                       '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__KEEP__': 'true' if SITE['offline'] else 'false', '__PREVIEW__': script_json(preview)}))
 
 
 # Later snapshots go on the page as just the stations, and the items' levels, that differ from the one
@@ -402,6 +404,10 @@ if not HOST.endswith('.github.io'):
 # Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Credits and What doesn't air.
 from site_pages import write_pages  # noqa: E402
 PAGE_BYTES = write_pages(ROOT / 'dist', listed=SITE['listed'] and not BRANCH)  # a branch preview's pages: never listed
+# Last, what makes the site an app (tools/app.py), as it lists each file above that the installed app keeps.
+from app import write_app  # noqa: E402
+from pages import slug  # noqa: E402
+APP = write_app(ROOT / 'dist', catalog, TAKES, slug(BRANCH) if BRANCH else '')
 if '--debug' in sys.argv[1:]:
     (ROOT / 'dist' / 'index-debug.html').write_text(page_html(catalog, BUILD, debug=True, preview=LABEL), encoding='utf-8')
 if '--preview' in sys.argv[1:]:
@@ -441,4 +447,5 @@ if '--next' in sys.argv[1:]:
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])
 print('week', k, '(' + week_date(k) + '); snapshots on the page:', ', '.join(s['from'] for s in page))
 print('pages:', ', '.join(f'{n} {b} bytes' for n, b in PAGE_BYTES.items()))
+print('app: keeps', *(('nothing (offline, in src/site.json)',) if not APP[0] else (APP[0], 'files,', APP[1], 'bytes')))
 print('html bytes', len(html.encode()), '| weeks beside it:', ', '.join(f"{w['from']} {(ROOT / 'dist' / w['src']).stat().st_size} bytes" for w in catalog))

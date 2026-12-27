@@ -781,7 +781,7 @@ def page_template():
     return tpl.replace('__PAGE__', page_source())
 
 
-PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
+PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__KEEP__', '__PREVIEW__')
 
 
 def lifted(ink):
@@ -842,8 +842,9 @@ ARCHIVE = 'https://archive.org https://*.archive.org'
 def content_policy(html):
     """The page's content policy (audit S4): its own inline scripts and style by their SHA-256 hashes, and nothing
     else that runs: no inline handler, no other inline script, no eval, no script from anywhere. Images and fonts from
-    the site; media from the site, the page's own sounds and the Archive; connections to the site and the Archive.
-    No <base>, no form posts. Each built page has its own, since each carries its own script."""
+    the site; media from the site, the page's own sounds and the Archive; connections to the site and the Archive. The
+    app's details and its worker (tools/app.py) from the site. No <base>, no form posts. Each built page has its own,
+    since each carries its own script."""
     sha = lambda text: "'sha256-%s'" % base64.b64encode(hashlib.sha256(text.encode('utf-8')).digest()).decode()  # noqa: E731
     scripts = [m.group(2) for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', html, re.S) if 'json' not in m.group(1)]
     styles = re.findall(r'<style>(.*?)</style>', html, re.S)
@@ -856,6 +857,8 @@ def content_policy(html):
         "font-src 'self'",
         f"media-src 'self' blob: {ARCHIVE}",
         f"connect-src 'self' {ARCHIVE}",
+        "manifest-src 'self'",
+        "worker-src 'self'",
         "base-uri 'none'",
         "form-action 'none'",
     ])

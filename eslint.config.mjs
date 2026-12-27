@@ -12,6 +12,8 @@ export default [
   js.configs.recommended,
   // module: the engine's export to the tools, which it makes only where there is one (typeof module === 'object').
   { files: ['page.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, module: 'readonly' } }, rules },
-  { files: ['**/*.js'], ignores: ['page.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'commonjs', globals: { ...globals.node, ...globals.browser } }, rules },
+  // the app's worker, with the list its build writes in (tools/app.py)
+  { files: ['src/sw.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.serviceworker, __COPY__: 'readonly' } }, rules },
+  { files: ['**/*.js'], ignores: ['page.js', 'src/sw.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'commonjs', globals: { ...globals.node, ...globals.browser } }, rules },
   { files: ['**/*.mjs'], languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: { ...globals.node } }, rules },
 ];

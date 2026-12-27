@@ -4,8 +4,8 @@
 
   python3 tools/test_site_pages.py      # after python3 tools/build.py
 
-1. Each page is there, with one content policy that lets in only its own style block and fonts and pictures from the
-   site, and no script but Updates' own few lines, each by hash.
+1. Each page is there, with one content policy that lets in only its own style block, fonts and pictures from the site
+   and the app's details, and no script but Updates' own few lines, each by hash.
 2. Each page's navigation names the four pages and marks its own; every link to a page of the site, or to a place on
    one, finds it; a page the site doesn't list asks not to be indexed, and so does a branch preview's copy. So does
    every other page the build writes (a preview's radio, its listening page), and none takes a style, a script or a
@@ -108,6 +108,7 @@ for name, _title in PAGES:
         check(rules.get('script-src') == want, f'{name}: script-src {rules.get("script-src")!r}, its scripts {want!r}')
         check(bool(scripts) == (name == 'updates.html'), f'{name}: {len(scripts)} scripts')
         check(rules.get('font-src') == "'self'" and rules.get('img-src') == "'self'", f'{name}: fonts or pictures from elsewhere')
+        check(rules.get('manifest-src') == "'self'" and '<link rel="manifest" href="app.webmanifest">' in text, f'{name}: doesn\'t name the app\'s details, or may not load them')
     # 2. Navigation and links
     check(p.current == [name], f'{name}: marks {p.current} as the page it is')
     for f, _ in PAGES:
