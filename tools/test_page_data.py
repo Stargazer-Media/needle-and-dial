@@ -59,7 +59,7 @@ check(js == joined, 'tools/page_source.js joins the parts as ndlib.page_source d
 tpl = ndlib.page_template()  # its own script's parts joined in (audit M9)
 catalog = [{'from': '2026-11-30', 'catalog': {'gramophone': {'k': 'gramophone', 'e': [f'item{i}|f.mp3|180|1923|{x}|{x}' for i, x in enumerate(NASTY)]}}}]
 note = {'note': ' '.join(NASTY)}
-values = {'__HEAD__': ndlib.head_tags(False), '__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
+values = {'__HEAD__': ndlib.head_tags(False), '__POSTERS__': ndlib.poster_css(), '__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
           '__RIGHTS__': ndlib.script_json({'licences': {}, 'items': {}}), '__BUILD__': 'abc1234 2026-12-03 20:00Z', '__DEBUG__': 'false', '__PREVIEW__': ndlib.script_json(note)}
 page = ndlib.fill_page(tpl, values)
 opens = lambda h: len(re.findall(r'<script\b', h, re.I))  # noqa: E731
@@ -111,6 +111,36 @@ except AssertionError:
 BANDS = ('AM', 'FM', 'SW')
 listed = [(BANDS.index(s['band']), s['f']) for s in json.loads((ndlib.ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
 check(listed == sorted(listed), 'src/stations.json lists its stations out of band order (AM, FM, shortwave, each by frequency)')
+
+# The posters (DESIGN.md): every station has its four inks and its files, posters/ holds nothing else, and what's
+# written in its inks is clear to read (4.5:1, WCAG AA) wherever the page puts them: by day its key ink on its ground,
+# on the paper and on the proof it's shown as with the radio off; by night its ground, lifted, on its key ink, on the
+# sheets a shade lighter and on the proof. The mixes are the style's own (--paper and --soft, in the template) and the
+# press's (inksOf, in src/page/12-press.js).
+STATIONS, PRINT = ndlib.TABLE['stations'], ndlib.TABLE['print']
+FILES = ('-plates.webp', '-call.svg', '.webp', '-night.webp', '-stamp.webp', '-stamp-night.webp')
+rgb = lambda c: [int(c[i:i + 2], 16) for i in (1, 3, 5)] if isinstance(c, str) else c  # noqa: E731
+mix = lambda a, b, t: [x + (y - x) * t for x, y in zip(rgb(a), rgb(b), strict=True)]  # noqa: E731
+
+
+def contrast(a, b):
+    lum = [sum(w * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for w, v in zip((.2126, .7152, .0722), (x / 255 for x in rgb(c)), strict=True)) for c in (a, b)]
+    return (max(lum) + .05) / (min(lum) + .05)
+
+
+bad = [s['key'] for s in STATIONS if len(s.get('inks', [])) != 4 or not all(re.fullmatch(r'#[0-9a-f]{6}', c) for c in s['inks'])]
+check(not bad, f'stations without four inks (src/stations.json): {bad}')
+want = {s['key'] + end for s in STATIONS for end in FILES} | {'plain-plates.webp'}
+have = {p.name for p in (ndlib.ROOT / 'posters').iterdir()}
+check(want == have, f'posters/: missing {sorted(want - have)}, not a station\'s {sorted(have - want)} (tools/posters.py)')
+trouble = re.findall(r'\.trouble\{(?:[^}]*;)?color:(#[0-9a-f]{6})', tpl)
+check(len(trouble) == 2, f'the style\'s two colours for a warning, by day and by night: {trouble}')
+for s in STATIONS if not bad else []:
+    ground, key, paper, letters = s['inks'][0], s['inks'][3], PRINT['paper'], ndlib.lifted(s['inks'][0])
+    sheet = mix(key, letters, .1)
+    for what, text, on in (('key ink on its ground', key, ground), ('key ink on the paper', key, paper), ('lighter text on the paper', mix(paper, key, .74), paper), ('key ink on its proof', key, mix(ground, paper, .5)), ('warnings on the paper', trouble[0], paper),
+                           ('text by night on its ground', letters, key), ('text by night on a sheet', letters, sheet), ('lighter text by night', mix(sheet, letters, .82), sheet), ('text by night on its proof', mix(letters, PRINT['night'], .25), mix(key, [30.6, 25.5, 22.95], .55)), ('warnings by night', trouble[1], sheet)):
+        check(contrast(text, on) >= 4.5, f'{s["call"]}: {what} is {contrast(text, on):.2f}:1')
 
 # The built page names each week's draft by its snapshot file (snap), the hash tools/site_check.py compares with main's
 # so that a week drafted again reads as unpublished until the page carries that draft (audit O11, 14 Dec 2026).

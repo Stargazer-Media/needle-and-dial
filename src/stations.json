@@ -102,6 +102,12 @@
      "marathon": {"days": ["Sat", "Sun"], "from": "13:00", "hours": [[200, 3], [100, 2], [26, 1]]}
    }
  },
+ "print": {
+  "paper": "#f2e5ca",
+  "night": "#e8dabb",
+  "lift": 0.42,
+  "note": "What the stations' posters are printed on (posters/, DESIGN.md): aged stock by day, and by night, for a device in its dark setting, the paper that shows through the pictures. By night a station's key ink is the ground and its own ground letters it, lifted this far toward the night's paper so the text reads clearly (4.5:1 at the least, on every station)."
+ },
  "stations": [
   {"key":"whodunit","band":"AM","f":640,"call":"WHOX","name":"Whodunit","fmt":"Crime, detectives and private eyes","type":"prog","fill":[["ads",2],["g78",9]],"inks":["#7da394","#a93424","#4a5f63","#2a191c"],"say":"This is W H O X. Whodunit. Six forty on your dial.","motif":[659.3,523.3,784],"tune":[523.3,659.3,784,659.3,587.3,698.5,880,0],"rights":"Old-time radio, 1940s–60s, from the Old Time Radio Researchers’ collections on the Internet Archive; where a collection carries a Creative Commons license, each episode’s card names it, with the credit it asks for. Many episodes are believed to be public domain but not all have been checked."},
   {"key":"midnight","band":"AM","f":760,"call":"WGHO","name":"Midnight","fmt":"Suspense and the supernatural","type":"prog","fill":[["ads",2],["g78",9]],"inks":["#9a9f5f","#5f3148","#41573c","#241627"],"say":"W G H O. Midnight. Seven sixty.","motif":[440,415.3,349.2],"tune":[440,523.3,415.3,349.2,440,329.6,0,0],"rights":"Old-time radio, 1940s–60s, from the Old Time Radio Researchers’ collections on the Internet Archive; where a collection carries a Creative Commons license, each episode’s card names it, with the credit it asks for. Rights not individually checked."},

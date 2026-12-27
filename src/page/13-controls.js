@@ -47,7 +47,8 @@ function knobDrag(el, onDelta) { let y0 = 0, x0 = 0, dragging = false; el.addEve
 // On iPhone and iPad the carrier plays directly (Web Audio stops there when the screen locks), and a page
 // can't set the volume of audio played that way: the phone's buttons do. The dial stays, at its default
 // (which also sets the static between stations), dimmed; a tap says to use the phone's buttons.
+// The volume is a printer's scale of tints: ten dots, fine to coarse, inked as far as it's turned up.
 const FIXED_VOL = IOS && !ROUTE;
-function setVol(v) { if (FIXED_VOL) v = 0.75; R.vol = Math.min(1, Math.max(0, v)); $('#volKnob .ind').style.transform = `rotate(${-135 + R.vol * 270}deg)`; $('#volKnob').setAttribute('aria-valuenow', Math.round(R.vol * 100)); if (!FIXED_VOL) $('#volKnob').setAttribute('aria-valuetext', `${Math.round(R.vol * 100)} percent`); save(); } // a phone's own buttons: its words stay (below)
+function setVol(v) { if (FIXED_VOL) v = 0.75; R.vol = Math.min(1, Math.max(0, v)); document.querySelectorAll('#volKnob circle').forEach((c, i) => c.classList.toggle('on', i < Math.round(R.vol * 10))); $('#volKnob').setAttribute('aria-valuenow', Math.round(R.vol * 100)); if (!FIXED_VOL) $('#volKnob').setAttribute('aria-valuetext', `${Math.round(R.vol * 100)} percent`); save(); } // a phone's own buttons: its words stay (below)
 const tuneStep = () => R.band === 'AM' ? 1 : R.band === 'SW' ? 5 : 0.025;
 

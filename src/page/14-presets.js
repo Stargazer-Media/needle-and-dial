@@ -44,7 +44,7 @@ function savePreset(k) {
   const was = prev != null && Math.abs(prev - f) > 1e-6 ? prev : null, P = was != null ? stationAt(b, was) : null, name = (x, F) => (F ? F.call + ' ' : '') + fLabelOf(b, x);
   tell(`Saved ${name(f, S)} to preset ${k + 1}.` + (was != null ? ` It held ${name(was, P)}; Undo, under the presets, puts it back.` : ''));
   if (was == null) { undoDone(); return; }
-  offerUndo({ b, k, prev: was }, `Saved ${S ? S.call : fLabelOf(b, f)} to key ${k + 1}`);
+  offerUndo({ b, k, prev: was }, `Saved ${S ? S.call : fLabelOf(b, f)} to preset ${k + 1}`);
 }
 // Undo, under the keys, for a key saved over (k, what it held) or a whole bank replaced (k = BANK, the bank it was).
 function offerUndo(u, say, ms) {

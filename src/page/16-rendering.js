@@ -13,7 +13,7 @@ function render() {
   const { S, s } = strongest();
   const warn = (archiveDown() ? (OUTAGE.why === 'this device is offline' ? 'This device is offline, so nothing can play; the radio picks up when it’s back.' : 'The Internet Archive isn’t answering, so nothing can play; the radio keeps trying.') : TROUBLE) || (A.blocked ? 'Your browser stopped the radio. Tap anywhere on the page to start it again.' : A.held ? 'Paused by your phone or browser. Tap anywhere on the page to resume.' : '');
   const late = !S || s <= 0 ? [...LATE.values()].find((x) => x.band === R.band && signalOf(x, R.f[R.band]) > 0.5) : null; // a station still waiting for its records
-  if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fLabel}.` : late ? `${late.call} ${late.fLabel}: tuning in. Its schedule is on its way.` : 'Nothing on this frequency. Keep turning, or press SEEK.'; setTitle(dialAt + ' · Static'); card.dataset.key = ''; card.dataset.state = 'static'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
+  if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fLabel}.` : late ? `${late.call} ${late.fLabel}: tuning in. Its schedule is on its way.` : 'Nothing on this frequency. Keep turning, or press a double arrow to seek.'; setTitle(dialAt + ' · Static'); card.dataset.key = ''; card.dataset.state = 'static'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
   const c = SCH.at(TUNED, now), F = filling() && PLAY.S === TUNED ? FILL.cur : null, seg = F ? F.it : c.seg, off = F ? now - F.at : c.off;
   const d = describe(TUNED, seg), el = A.kind === 'media' && isMedia(seg) ? A.el : null;
   setTitle(TUNED.call + ' · ' + d.title);
@@ -30,16 +30,24 @@ function render() {
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
     <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
     <div class="links">${link}${report}${nxt ? `<span class="nextup">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`;
+    fitCard();
   }
   // a piece of a recording the station stopped for a break (Mission Control's): where it is in the whole recording
   const pl = seg.lead || 0, po = Math.max(0, off - pl), into = seg.e0 != null ? seg.skip - seg.s0 + po : po, len = seg.e0 != null ? seg.e0 - seg.s0 : seg.d - pl;
   $('#pEl').textContent = fmtDur(into); $('#pBar').style.width = Math.min(100, into / len * 100).toFixed(1) + '%';
   drawEye(s);
 }
+// The card is one height whatever it says, so nothing under it moves: with no line left for what's on next, that goes.
+function fitCard() { const n = $('#card .nextup'); if (!n) return; n.hidden = false; const l = n.parentElement; n.hidden = l.scrollHeight > l.clientHeight + 3; }
 // On the dial: each station's row is a button that stays put while its text updates, so keyboard focus survives the refresh.
+// Its poster is asked for as the row comes near the screen.
+const WALL = new IntersectionObserver((seen) => { for (const { isIntersecting, target } of seen) if (isIntersecting) { target.classList.add('near'); WALL.unobserve(target); } }, { rootMargin: '300px' });
 function renderLog() {
   const now = nowS(), box = $('#rows');
-  if (!box.querySelector('.row')) box.innerHTML = BANDS.map((b) => `<h3 class="band-h">${b === 'SW' ? 'Shortwave' : b + ' band'}</h3>` + bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-describedby="fm-${S.key} on-${S.key}-0 on-${S.key}-1"></button>`).join('')).join('');
+  if (!box.querySelector('.row')) {
+    box.innerHTML = BANDS.map((b) => `<div class="band" data-band="${b}"><h3>${b === 'SW' ? 'Shortwave' : b + ' band'}</h3>${bandStations(b).map((S) => `<button class="row" data-key="${S.key}" aria-describedby="fm-${S.key} on-${S.key}-0 on-${S.key}-1"></button>`).join('')}</div>`).join('');
+    for (const el of box.querySelectorAll('.row')) WALL.observe(el);
+  }
   for (const el of box.querySelectorAll('.row')) {
     const S = STATIONS.find((x) => x.key === el.dataset.key), cur = SCH.current(S, now), up = SCH.upcoming(S, now, 2, now + DAY); // times only: the day ahead
     const nowTxt = S.type === 'music' ? progLabel(S, cur.seg.k === 'music' ? cur.seg : null) || 'Station break' : cur.seg.k === 'signon' || cur.seg.k === 'signoff' ? progLabel(S, cur.seg) : (cur.inProg ? progLabel(S, cur.head) : 'Between programs');

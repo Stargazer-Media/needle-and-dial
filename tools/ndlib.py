@@ -777,15 +777,22 @@ def page_template():
 PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
 
 
+def lifted(ink):
+    """A poster's ground as it letters the page by night: lifted toward the night's paper (print, in src/stations.json)."""
+    (a, b), t = ([int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (ink, TABLE['print']['night'])), TABLE['print']['lift']
+    return '#' + ''.join(f'{round(x + (y - x) * t):02x}' for x, y in zip(a, b, strict=True))
+
+
 def poster_css():
-    """The stations' posters for the page's style: on whatever carries a station's key (a preset, a row of the list), its
-    ground and its key ink (inks, in src/stations.json) and its pictures (posters/, printed by tools/posters.py): the
-    small poster and the preset's by day and by night, and the call letters. The template says which are shown when."""
+    """The stations' posters for a page's style: the paper they're printed on, and on whatever carries a station's key (a
+    preset, a row of the list) its ground and key ink (inks, in src/stations.json), its ground as it letters the page by
+    night, and its pictures (posters/, printed by tools/posters.py): the small poster and the preset's by day and by
+    night, and the call letters. The template says which are shown when."""
     pics = {'day': '', 'night': '-night', 'sday': '-stamp', 'snight': '-stamp-night'}
-    return '\n'.join(
-        f'[data-key="{s["key"]}"]{{--g:{s["inks"][0]};--k:{s["inks"][3]};'
+    return '\n'.join([f':root{{--stock:{TABLE["print"]["paper"]};--stock-n:{TABLE["print"]["night"]}}}'] + [
+        f'[data-key="{s["key"]}"]{{--g:{s["inks"][0]};--k:{s["inks"][3]};--n:{lifted(s["inks"][0])};'
         + ''.join(f'--{v}:url(posters/{s["key"]}{end}.webp);' for v, end in pics.items())
-        + f'--cal:url(posters/{s["key"]}-call.svg)}}' for s in TABLE['stations'])
+        + f'--cal:url(posters/{s["key"]}-call.svg)}}' for s in TABLE['stations']])
 
 
 def head_tags(listed):

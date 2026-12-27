@@ -26,7 +26,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'posters'
-PAPER, PAPER_NIGHT = '#f2e5ca', '#e8dabb'  # the page's --paper by day, and what shows through a night print
+TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
+PAPER, PAPER_NIGHT = TABLE['print']['paper'], TABLE['print']['night']  # by day, and what shows through a night print
 PLATES = 720
 # The three screens of dots, at a printer's angles: the plate, its angle, its dots against the picture's own
 SCREENS = ((1, 75, 1), (0, 15, 1), (2, 45, .86))
@@ -138,7 +139,7 @@ def main():
     ap.add_argument('--cut', nargs=2, metavar=('KEY', 'PICTURE'))
     ap.add_argument('--letters', nargs=2, metavar=('KEY', 'FACE'))
     a = ap.parse_args()
-    stations = {s['key']: s for s in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']}
+    stations = {s['key']: s for s in TABLE['stations']}
     if a.letters:
         letters(stations[a.letters[0]], a.letters[1])
     if a.cut:
