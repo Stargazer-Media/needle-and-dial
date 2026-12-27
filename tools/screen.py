@@ -102,7 +102,7 @@ def entries(station):
     station's own screen reads: 6925's, a recording's station or title, its card line and its file name; the
     Jukebox's, a side's title (its file and item are named from it too), and the Gramophone's, a record's title alone
     (its file and item name the performers as well), not their performers, who are checked against TROUPE; the
-    commercials', the file name."""
+    commercials', the file name and the title."""
     if station == '6925':
         cat = json.loads((ROOT / 'catalog' / 'numbers.json').read_text(encoding='utf-8'))
         for group in ('p', 'f', 'h'):
@@ -112,9 +112,10 @@ def entries(station):
                     yield x['i'], f, ' '.join([name, line, f]), x['i'] + '#' + hashlib.sha1((x['i'] + '/' + f).encode()).hexdigest()[:12], ''
     elif station == 'commercials':
         cat = json.loads((ROOT / 'catalog' / 'ads.json').read_text(encoding='utf-8'))
-        for e in cat['e']:
-            f = e.split('|')[0]
-            yield cat['i'], f, f.replace('_', ' ').replace('--', ' '), None, ''
+        for item, es in [(cat['i'], cat['e'])] + [(g['i'], g['e']) for g in cat.get('fl', [])]:
+            for e in es:
+                f, _, title = (e.split('|') + [''] * 3)[:3]
+                yield item, f, ' '.join([f.replace('_', ' ').replace('--', ' '), title]), None, ''
     else:
         sources = [json.loads((ROOT / 'catalog' / f'{station}.json').read_text(encoding='utf-8'))['e']]
         holiday = json.loads((ROOT / 'catalog' / 'holiday.json').read_text(encoding='utf-8'))

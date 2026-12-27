@@ -81,18 +81,18 @@ BUILDS = [
     ('research/library/build.py', ['storytime'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/storytime.json', 'catalog/measurements.json', 'catalog/holiday.json'],
      ['catalog/storytime.json']),
-    # And the commercials and announcements for WEMP's breaks and KOTW's (audit A16, 22 Dec 2026), into their catalogs as
-    # they stand.
+    # And the commercials and announcements for WEMP's breaks and KOTW's (audit A16, 22 Dec 2026), and the old-time radio
+    # stations' commercials (27 Dec), into their catalogs as they stand.
     ('research/spots/build.py', [], ['research/spots', 'research/library/spots.json.gz', 'tools/wemp_week.py', 'tools/wemp_points.py', 'tools/mp3_marks.py', 'tools/ndlib.py',
-                                     'src/stations.json', 'src/site.json', 'catalog/wemp.json', 'catalog/kotw.json'],
-     ['catalog/wemp.json', 'catalog/kotw.json']),
+                                     'src/stations.json', 'src/site.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json'],
+     ['catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json']),
 ]
 # What a build without the list says about it differs from what a screened one says: the line that says so is left
 # out of the comparison.
 SCREEN_LINE = re.compile(r'^(Screened:|\*\*Not screened\*\*).*\n', re.M)
 INPUT_TOO = {'research/numbers/held.json', 'research/jukebox/held.json', 'catalog/holiday.json', 'research/gramophone/held.json',
              'catalog/gramophone.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json',
-             'catalog/storytime.json', 'catalog/wemp.json', 'catalog/kotw.json', *[f'catalog/{k}.json' for k in OTR]}  # read, then written back
+             'catalog/storytime.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json', *[f'catalog/{k}.json' for k in OTR]}  # read, then written back
 for script, args, reads, writes in BUILDS:
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
@@ -305,13 +305,14 @@ left = [p[4] for p in sides if (p[0], p[1]) not in tried]
 check(not left, f"the Gramophone: {len(left)} sides not measured ({', '.join(left[:3])}): run the measuring's gramophone library")
 if not left:
     print(f"the Gramophone: all {len(sides)} sides measured, every year's and its Sunday hour's")
-# So are the commercials and announcements for WEMP's breaks and KOTW's, which their weeks carry only once they're drafted.
-for key in ('wemp', 'kotw'):
+# So are the commercials and announcements for WEMP's breaks and KOTW's, which their weeks carry only once they're drafted,
+# and the old-time radio stations' commercials.
+for key, whose in (('wemp', "WEMP's breaks"), ('kotw', "KOTW's breaks"), ('ads', "the old-time stations' breaks")):
     spots = [(g['i'], *e.split('|')) for g in json.loads((ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8')).get('fl', []) for e in g['e']]
     left = [p[3] for p in spots if (p[0], p[1]) not in tried]
-    check(not left, f"{key.upper()}'s breaks: {len(left)} spots not measured ({', '.join(left[:3])}): run the measuring's spots library")
+    check(not left, f"{whose}: {len(left)} spots not measured ({', '.join(left[:3])}): run the measuring's spots library")
     if not left:
-        print(f"{key.upper()}'s breaks: all {len(spots)} commercials and announcements measured")
+        print(f"{whose}: all {len(spots)} commercials and announcements measured")
 
 # The Jukebox's records in parts (research/jukebox/catalog.py part_sets; Matt's principle, 3 Dec: a record in parts plays
 # whole): a title's part however the Library writes it, and only whole sets, one performer's in one year, marked.
