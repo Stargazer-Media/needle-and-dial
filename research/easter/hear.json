@@ -511,5 +511,15 @@
 ["loc-jukebox-655890-the-bunnies-at-bunnyville-center", "jukebox-655890_the-bunnies-at-bunnyville-center.mp3", 202, "Adeline Francis | 1917 | The bunnies at Bunnyville Center", "jukebox"],
 ["loc-jukebox-660452-memories-of-easter", "jukebox-660452_memories-of-easter.mp3", 212, "Marie Morrisey | 1919 | Memories of Easter", "jukebox"],
 ["loc-jukebox-660455-memories-of-easter", "jukebox-660455_memories-of-easter.mp3", 210, "Columbia Stellar Quartette | 1919 | Memories of Easter", "jukebox"],
-["loc-jukebox-42567-april-showers", "jukebox-42567_april-showers.mp3", 198, "Paul Whiteman Orchestra | 1921 | April showers", "jukebox"]
+["loc-jukebox-42567-april-showers", "jukebox-42567_april-showers.mp3", 198, "Paul Whiteman Orchestra | 1921 | April showers", "jukebox"],
+["Otrr_The_Great_Gildersleeve_Singles", "The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3", 1333, "The Great Gildersleeve | 1957-04-16 (-5) | Family Prepares For Easter", "laugh", [0, 1333]],
+["OTRR_Whistler_Singles", "Whistler_54-04-18_ep618_Days_of_Fear.mp3", 1326, "The Whistler | 1954-04-18 (+0) | Days Of Fear", "midnight", [0, 1326]],
+["OTRR_Romance_Ranchos_Singles", "Romance_of_the_Ranchos_42-04-05_ep30_Rancho_San_Pasqual.mp3", 1697, "Romance of the Ranchos | 1942-04-05 (+0) | Rancho San Pasqual", "saddle", [0, 1697]],
+["OTRR_Tales_of_the_Texas_Rangers_Single", "Tales of the Texas Rangers 1951-03-25 (36) Breakdown.mp3", 1770, "Tales of the Texas Rangers | 1951-03-25 (+0) | Breakdown", "saddle", [0, 1770]],
+["OTRR_The_Six_Shooter_Singles", "1954-04-15 Ep 29 Crisis At Easter Creek.mp3", 1790, "The Six Shooter | 1954-04-15 (-3) | Crisis At Easter Creek", "saddle", [0, 1790]],
+["OTRR_Nick_Carter_Master_Detective_Singles", "Nick Carter 48-03-28 (333) The Case of the Martyred Rat.mp3", 1608, "Nick Carter, Master Detective | 1948-03-28 (+0) | The Case of the Martyred Rat", "whodunit", [0, 1608]],
+["OTRR_Man_Called_X_Singles", "Man Called X 48-03-28 (52) A Ruby for Pearl.mp3", 1324, "The Man Called X | 1948-03-28 (+0) | A Ruby for Pearl", "whodunit", [0, 1324]],
+["OTRR_This_Is_Your_FBI_Singles", "This Is Your FBI 50-04-07 (262) The Mercy Manhunt.mp3", 1779, "This Is Your FBI | 1950-04-07 (-2) | The Mercy Manhunt", "whodunit", [0, 1779]],
+["581d17ed-fdab-474c-85a9-d2dac7ba089b", "cbb336ebc04b2a21a6ef6fd4e878296cdf12512015f1d28fb025ac4dcda2c4bc.mp3", 1782, "The Fitch Bandwagon (Phil Harris) | undated | The Easter Bunny Suit", "laugh", [0, 1782]],
+["4e6c29e1-f468-4323-b906-e2ccefcc43d3", "5110cb8c18b8836edbe6c576905f79aacb43f10c05c257e5c26a18101d54b8aa.mp3", 1789, "The Fitch Bandwagon (Phil Harris) | undated | Coloring Easter Eggs", "laugh", [0, 1789]]
 ]

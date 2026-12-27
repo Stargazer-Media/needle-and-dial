@@ -8,7 +8,8 @@ old-time radio stations have from Palm Sunday to Easter Monday of each year, the
 Easter survey found (find.py), are heard right through by a speech recognizer, and for each this prints how often it
 names the day, the sentences that do with the one either side, and how it opens and closes, to pick from.
 
-  hear.json   [[item, file, seconds, what it is, "station"], ...]; a sixth field, [from, to], hears that much of it
+  hear.json   [[item, file, seconds, what it is, "station"], ...]; a sixth field, [from, to], has that much of it read
+              whole, once an episode is picked, to say what it's about: by the shares from READS on, and they read no other
 
     python3 research/easter/hear.py 2 12     # the second of twelve shares (library-survey.yml's easterheard_ parts)
 
@@ -39,6 +40,7 @@ WORDS = {'easter': r'\beaster\b(?! ?island)', 'friday': r'\bgood friday\b|\bpalm
 SAID = {k: re.compile(v, re.I) for k, v in WORDS.items()}
 STRONG = ('easter', 'friday', 'risen', 'cross', 'lent', 'eggs', 'service')  # what a passage is printed for
 MOST, OPENS, CLOSES, HOURS = 14, 45, 30, 4.6  # passages printed of one, the words of its opening and its end, and how long a share may run
+READS = 17  # the first share that reads hear.json's picked stretches whole
 WHOLE = ('numbers', 'jukebox')  # printed whole, a minute to a line: no list or book says what a pirate said, or what a comic song of 1917 sings
 
 
@@ -73,9 +75,9 @@ def heard(said):
 def main():
     part, parts = int(sys.argv[1]), int(sys.argv[2])
     old = before()
-    known = {(ident, name) for rows in old.values() for ident, name, secs, *_ in rows if secs}
+    known = {(ident, name) for n, rows in old.items() for ident, name, secs, *_ in rows if secs and (n >= READS) == (part >= READS)}
     with open(os.path.join(HERE, 'hear.json'), encoding='utf-8') as f:
-        mine = share([r for r in json.load(f) if (r[0], r[1]) not in known], part, parts)
+        mine = share([r for r in json.load(f) if (r[0], r[1]) not in known and (len(r) > 5) == (part >= READS)], part, parts)
     ears, t0, done = listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} recordings, {sum(r[2] for r in mine) / 3600:.1f} hours', flush=True)
     for ident, name, _secs, what, station, *some in mine:
@@ -99,14 +101,15 @@ def main():
         stamp = lambda t: f'{int(t // 60)}:{int(t % 60):02d}'  # noqa: E731
         print(f"\n## {station} | {what} | {ident}/{name} | {stamp(len(y) / listen.SR)} | {len(words)} words | " + (' '.join(f'{k}={v}' for k, v in counts.items()) or 'none'))
         print('OPENS ' + ' '.join(words[:OPENS]))
-        if station in WHOLE:
+        whole = station in WHOLE or part >= READS
+        if whole:
             minutes = {}
             for at, t in said:
                 minutes.setdefault(int(at // 60), []).append(t)
             passages = [[60 * m, ' '.join(t)] for m, t in minutes.items()]
-        for at, t in passages if station in WHOLE else passages[:MOST]:
+        for at, t in passages if whole else passages[:MOST]:
             print(f'[{stamp(at)}] {t}')
-        if len(passages) > MOST and station not in WHOLE:
+        if len(passages) > MOST and not whole:
             print(f'... and {len(passages) - MOST} more')
         print('CLOSES ' + ' '.join(words[-CLOSES:]), flush=True)
     again = {(r[0], r[1]) for r in done}

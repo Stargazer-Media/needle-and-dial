@@ -12,7 +12,8 @@
     "t": "From Cleveland - Ah, Wilderness",
     "n": "The Jack Benny Program",
     "y": "1936-04-12",
-    "say": "From the stage in Cleveland."
+    "say": "From the stage in Cleveland.",
+    "j": 9
    },
    {
     "at": [
@@ -38,7 +39,8 @@
     "t": "Easter Show",
     "n": "The Jack Benny Program",
     "y": "1938-04-17",
-    "say": ""
+    "say": "",
+    "j": 5
    },
    {
     "at": [
@@ -201,7 +203,8 @@
     "t": "Easter Egg Dye",
     "n": "Our Miss Brooks",
     "y": "1950-04-09",
-    "say": ""
+    "say": "",
+    "j": 15
    },
    {
     "at": [
@@ -274,6 +277,20 @@
   "midnight": [
    {
     "at": [
+     -1,
+     "22:00"
+    ],
+    "i": "OTRR_Whistler_Singles",
+    "f": "Whistler_54-04-18_ep618_Days_of_Fear.mp3",
+    "d": 1326,
+    "t": "Days of Fear",
+    "n": "The Whistler",
+    "y": "1954-04-18",
+    "say": "A sleepless night before Easter, and a special delivery at the front door on Easter morning.",
+    "j": 833
+   },
+   {
+    "at": [
      0,
      "16:00"
     ],
@@ -303,7 +320,7 @@
   "saddle": [
    {
     "at": [
-     0,
+     -2,
      "20:00"
     ],
     "i": "OTRR_Tales_of_the_Texas_Rangers_Single",
@@ -312,8 +329,22 @@
     "t": "Breakdown",
     "n": "Tales of the Texas Rangers",
     "y": "1951-03-25",
-    "say": "A case the Rangers worked from Good Friday to the eve of Easter 1937, on the same dates as this year’s. First aired Easter Sunday 1951.",
+    "say": "The case opens on Good Friday, March 26, 1937, ninety years ago to the day, and runs to the eve of Easter.",
     "j": 58
+   },
+   {
+    "at": [
+     0,
+     "20:00"
+    ],
+    "i": "OTRR_The_Six_Shooter_Singles",
+    "f": "1954-04-15 Ep 29 Crisis At Easter Creek.mp3",
+    "d": 1790,
+    "t": "Crisis at Easter Creek",
+    "n": "The Six Shooter",
+    "y": "1954-04-15",
+    "say": "James Stewart rides into a town called Easter Creek, which has no church, and no organ for its Easter service.",
+    "j": 146
    }
   ],
   "nocturne": [

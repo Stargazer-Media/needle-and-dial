@@ -174,6 +174,11 @@
   ],
   "midnight": [
    [
+    "03-27",
+    "22:00",
+    "OTRR_Whistler_Singles/Whistler_54-04-18_ep618_Days_of_Fear.mp3"
+   ],
+   [
     "03-28",
     "16:00",
     "OTRR_CBS_Radio_Workshop_Singles/CBS_Radio_Workshop_57-04-21_ep64_The_Son_of_Man.mp3"
@@ -186,9 +191,14 @@
   ],
   "saddle": [
    [
-    "03-28",
+    "03-26",
     "20:00",
     "OTRR_Tales_of_the_Texas_Rangers_Single/Tales of the Texas Rangers 1951-03-25 (36) Breakdown.mp3"
+   ],
+   [
+    "03-28",
+    "20:00",
+    "OTRR_The_Six_Shooter_Singles/1954-04-15 Ep 29 Crisis At Easter Creek.mp3"
    ]
   ],
   "nocturne": [
@@ -551,6 +561,13 @@
  "midnight": {
   "s": [
    {
+    "i": "OTRR_Whistler_Singles",
+    "n": "The Whistler",
+    "e": [
+     "Whistler_54-04-18_ep618_Days_of_Fear.mp3|1326|Days of Fear|1954-04-18"
+    ]
+   },
+   {
     "i": "OTRR_CBS_Radio_Workshop_Singles",
     "n": "CBS Radio Workshop",
     "e": [
@@ -573,6 +590,13 @@
     "n": "Tales of the Texas Rangers",
     "e": [
      "Tales of the Texas Rangers 1951-03-25 (36) Breakdown.mp3|1770|Breakdown|1951-03-25"
+    ]
+   },
+   {
+    "i": "OTRR_The_Six_Shooter_Singles",
+    "n": "The Six Shooter",
+    "e": [
+     "1954-04-15 Ep 29 Crisis At Easter Creek.mp3|1790|Crisis at Easter Creek|1954-04-15"
     ]
    }
   ]
