@@ -3,7 +3,7 @@
 /* ---------- Dial ---------- */
 // The rule runs the page's whole width. Its scales keep to the page's column (1240 px), past the bands' names at the
 // left; on a narrow page they run nearly edge to edge.
-const narrowDial = (W) => W < 700, padOf = (W) => (narrowDial(W) ? [42, 16] : [Math.max(64, (W - 1240) / 2 + 58), Math.max(26, (W - 1240) / 2 + 12)]);
+const narrowDial = (W) => W < 700, edgeOf = (W) => Math.max(14, W * .024, (W - 1240) / 2), padOf = (W) => (narrowDial(W) ? [42, 16] : [edgeOf(W) + 58, edgeOf(W) + 12]); // a band's name starts on the column's edge (--gut)
 const fx = (band, f, W) => { const [l, r] = padOf(W); return l + (f - RANGE[band][0]) / (RANGE[band][1] - RANGE[band][0]) * (W - l - r); };
 const xf = (band, x, W) => { const [l, r] = padOf(W); return RANGE[band][0] + (x - l) / (W - l - r) * (RANGE[band][1] - RANGE[band][0]); };
 const clampF = (band, f) => Math.min(RANGE[band][1], Math.max(RANGE[band][0], f));
@@ -59,7 +59,7 @@ function drawNeedle() {
   const vt = dialText(b, f);
   for (const el of [$('#dial'), $('#tuneKnob')]) { el.setAttribute('aria-valuemin', RANGE[b][0]); el.setAttribute('aria-valuemax', RANGE[b][1]); el.setAttribute('aria-valuenow', f.toFixed(b === 'FM' ? 1 : 0)); if (el.getAttribute('aria-valuetext') !== vt) el.setAttribute('aria-valuetext', vt); }
   $('#tuneKnob .star').style.transform = `rotate(${posOf(b, f) * 1080}deg)`;
-  const S = stationAt(b, f), say = `<b>${fqOf(b, f)}</b> ${b === 'SW' ? 'MHz' : b}${S && S.name !== S.call ? ` <i>${esc(S.name)}</i>` : ''}`; if (drawNeedle.said !== say) $('#num').innerHTML = drawNeedle.said = say; // on the poster, under its call letters
+  const S = stationAt(b, f), say = `<b>${fqOf(b, f)}</b> ${b === 'SW' ? 'MHz' : b}${S ? ` <i>${esc(nameOf(S))}</i>` : ''}`; if (drawNeedle.said !== say) $('#num').innerHTML = drawNeedle.said = say; // on the poster, under its call letters
   pressGo();
 }
 // The tuning eye, in the middle of the knob, is a printer's register mark: three of them, one in each ink, that come

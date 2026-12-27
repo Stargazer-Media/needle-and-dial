@@ -478,7 +478,7 @@ async function bankTools(browser) {
   if (!r.undo || r.focus !== 'undo') problems.push(`after Reset, Undo is ${r.undo ? '' : 'not '}offered and the focus is on #${r.focus}`);
   await page.keyboard.press('Control+z'); await sleep(300);
   if ((await bank()) !== custom) problems.push('Ctrl+Z after Reset left the FM bank as ' + (await bank()));
-  // the link, opened (audit S8): the dial shows AM and a line under the keys asks, Use or Keep mine, with the keys as
+  // the link, opened (audit S8): the dial shows AM and a line at the top asks, Use them or Keep mine, with the keys as
   // they were until then and the address dropping the link. Use: the AM keys take its frequencies, with Undo. Keep
   // mine: nothing changes, then or after a reload.
   const am = (k) => String(api.STATIONS.find((x) => x.key === k).f), mine = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'].map((k) => CALL[k]).join();

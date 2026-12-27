@@ -110,7 +110,7 @@ if (FIXED_VOL) {
 }
 takeSharedBank();
 // The app, open already and asked to open again (launch_handler, in tools/app.py), by a press on its icon or on a link to
-// the site: it comes to the front as it is, the radio playing on. A link to a bank of presets is offered under the keys,
+// the site: it comes to the front as it is, the radio playing on. A link to a bank of presets is offered at its top,
 // as on a page just opened, and one to another of the site's pages is followed.
 if (window.launchQueue) launchQueue.setConsumer(({ targetURL }) => {
   const to = targetURL && new URL(targetURL);

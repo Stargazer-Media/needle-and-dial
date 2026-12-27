@@ -25,7 +25,7 @@ Android Auto, widgets, reminders) is in the [README's roadmap](../README.md#road
 In the app, How it works has a part called The app in place of that one (the style's `app-in` and `app-out`), a pull
 down at the top of the page doesn't load it again, which would turn the radio off, and the window's title leaves out
 the site's name, which the window has already. Pressing its icon while it's open brings it forward as it is, still
-playing (`launch_handler`); a link to a bank of presets, opened from elsewhere, is offered under the keys as in a
+playing (`launch_handler`); a link to a bank of presets, opened from elsewhere, is offered at its top as in a
 browser.
 
 ## Its copy of the site

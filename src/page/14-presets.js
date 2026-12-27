@@ -72,10 +72,13 @@ function undoPreset() {
 // button does, and the set stays quiet until Power. The Radio Log and the station rows still switch on and tune in one.
 function pressPreset(k) {
   const pf = PRESETS[R.band][k];
-  if (pf == null) { $('#sr').textContent = `Preset ${k + 1} is empty. Hold it, or press Shift and ${k + 1}, to save the frequency the dial is on.`; return; }
+  if (pf == null) { $('#sr').textContent = `Preset ${k + 1} is empty. Hold it, or press Shift and ${k + 1}, to save the frequency the dial is on.`; adviseOn(k); return; }
   sweepTo(R.band, pf, 700);
   if (!R.on) { const S = stationAt(R.band, pf); $('#sr').textContent = `${S ? S.call + ' ' : ''}${fLabelOf(R.band, pf)}. The radio is off: Power turns it on.`; }
 }
+// An empty key, pressed: the line under the keys says what it's for, for a few seconds.
+const HELP = $('#presetHelp [aria-hidden]').innerHTML;
+function adviseOn(k) { const say = $('#presetHelp [aria-hidden]'); say.textContent = `Preset ${k + 1} is empty. Hold it to save this station.`; clearTimeout(adviseOn.t); adviseOn.t = setTimeout(() => { say.innerHTML = HELP; }, 5000); }
 // Reset puts the band's keys back to the stations they came with; Undo, under the keys, puts the listener's back.
 function resetBank() {
   const b = R.band, prev = PRESETS[b].slice();
@@ -105,8 +108,8 @@ async function shareBank() {
   btn.textContent = said; tell(`${said}. It sets the ${bandName(b)} presets on another phone or a friend’s.`);
   clearTimeout(shareBank.t); shareBank.t = setTimeout(() => { btn.textContent = 'Share'; }, 2500);
 }
-// A bank from a link: the dial shows that band, and a line under the keys asks whether to use the link's presets, with
-// Use and Keep mine; nothing is saved until Use, which offers Undo as any change to the keys does (audit S8, 8 Dec
+// A bank from a link: the dial shows that band, and a line at the top asks whether to use the link's presets, with Use
+// them and Keep mine; nothing is saved until Use, which offers Undo as any change to the keys does (audit S8, 8 Dec
 // 2026: the link used to replace the listener's keys as the page loaded, with 30 s to undo it). A link that isn't six
 // frequencies or fewer, each where its band's dial reaches, is left alone, and the address drops it either way, so a
 // reload doesn't ask again.
@@ -128,12 +131,11 @@ function takeSharedBank(hash = location.hash) {
   if (vals.every((v) => v == null) || sameBank(vals, PRESETS[b])) return;
   Object.assign(LINKED, { b, vals });
   if (R.band !== b) setBand(b);
-  const list = vals.map((v, k) => (v == null ? null : `${k + 1}: ${fLabelOf(b, v)}`)).filter(Boolean).join(', ');
-  $('#linkSay').textContent = `Use the ${bandName(b)} presets in this link (${list})?`;
-  $('.engrave').classList.add('undoing'); $('.link-box').hidden = false;
-  $('#sr').textContent = `This link holds a set of ${bandName(b)} presets: ${list}. Use them, or keep yours? The choice is under the presets.`;
+  const list = andList(vals.filter((v) => v != null).map((v) => { const S = stationAt(b, v); return S ? S.call : fLabelOf(b, v); }));
+  $('#linkSay').textContent = `Use the ${bandName(b)} presets in this link: ${list}?`; $('.link-box').hidden = false; $('.link-box').scrollIntoView({ block: 'nearest' });
+  $('#sr').textContent = `This link holds a set of ${bandName(b)} presets: ${list}. Use them, or keep yours? The choice is at the top of the page.`;
 }
-function linkDone() { LINKED.b = null; LINKED.vals = null; $('.link-box').hidden = true; $('.engrave').classList.remove('undoing'); }
+function linkDone() { LINKED.b = null; LINKED.vals = null; $('.link-box').hidden = true; }
 function useLinkedBank() {
   const { b, vals } = LINKED;
   if (!b) return;
