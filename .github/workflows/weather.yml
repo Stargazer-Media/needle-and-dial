@@ -1,0 +1,120 @@
+# Records the stations' weather (tools/weather/record.py): each station's reports in weather/, read by its own announcer in
+# their Kokoro voice, a job a station, then heard against their copy by a speech recognizer (tools/weather/listen.py). The
+# recordings go to the weather-audio branch (tools/weather/shelf.py), which holds only the days still to air and the last
+# few. catalog/weather.json names the ones that air, once Matt has OK'd them (tools/weather/approve.py, docs/weather.md).
+# As in news.yml, the jobs that record hold a token that can only read, with their packages pinned by hash and the models
+# at the commits the tools pin; the last job (save-results.yml) replaces the branch with what the others leave.
+name: Record the weather
+
+on:
+  # A pull request with reports: at each push, those whose copy the branch hasn't recorded as it stands.
+  pull_request:
+    paths:
+      - 'weather/*.md'
+  # By hand (Actions, then Run workflow): every report of the stations asked for, again, whatever the branch has.
+  workflow_dispatch:
+    inputs:
+      stations:
+        description: The stations to record, by key, separated by spaces (rocket saddle)
+        required: true
+
+permissions:
+  contents: read
+
+# One recording at a time: each starts from the branch as the last one left it. A pull request from a fork records
+# nothing, and its run has a group of its own (as in news.yml).
+concurrency:
+  group: weather-audio${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && format('-{0}', github.run_id) || '' }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      stations: ${{ steps.todo.outputs.stations }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check the copy against NOAA's figures
+        run: python tools/weather/reports.py
+      - name: The weather-audio branch as it is
+        run: python tools/weather/shelf.py get shelf
+      - name: The stations to record
+        id: todo
+        env:
+          STATIONS: ${{ inputs.stations }}
+        run: |
+          if [ -n "$STATIONS" ]; then
+            python -c 'import json, sys; sys.path.insert(0, "tools/weather"); import reports; print("stations=" + json.dumps([k for k in reports.stations() if k in sys.argv[1].split()]))' "$STATIONS" >> "$GITHUB_OUTPUT"
+          else
+            python tools/weather/shelf.py todo shelf >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+      - name: The other stations' recordings, as they are
+        if: steps.todo.outputs.stations != '[]'
+        env:
+          STATIONS: ${{ join(fromJSON(steps.todo.outputs.stations), ' ') }}
+        run: python tools/weather/shelf.py rest shelf rest $STATIONS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.todo.outputs.stations != '[]'
+        with:
+          name: weather-audio-rest
+          path: rest/
+          if-no-files-found: ignore
+
+  record:
+    needs: plan
+    if: needs.plan.outputs.stations != '[]'
+    strategy:
+      fail-fast: false # a station that fails is run again by itself (Re-run failed jobs), and then the branch is saved
+      matrix:
+        station: ${{ fromJSON(needs.plan.outputs.stations) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      STATION: ${{ matrix.station }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: The weather-audio branch as it is
+        run: python tools/weather/shelf.py get shelf
+      - name: Install Kokoro, on the CPU
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          pip install -q --require-hashes -r requirements/voices.txt
+      - name: How it will say the words with two sounds
+        run: python tools/weather/sounds.py "$STATION"
+      - name: Record
+        env:
+          BY_HAND: ${{ inputs.stations }}
+        run: |
+          python tools/weather/record.py out --only "$STATION" --keep shelf ${BY_HAND:+--again}
+      - name: Hear each one against its copy
+        run: |
+          python -m venv "$RUNNER_TEMP/ears"
+          "$RUNNER_TEMP/ears/bin/pip" install -q --require-hashes -r requirements/listen.txt
+          "$RUNNER_TEMP/ears/bin/python" tools/weather/listen.py out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: weather-audio-${{ matrix.station }}
+          path: out/
+
+  save:
+    needs: [plan, record]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: weather-audio-*
+      branch: weather-audio
+      message: The stations' weather, run ${{ github.run_id }} from ${{ github.sha }}

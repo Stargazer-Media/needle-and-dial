@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="A listening page for a radio site's weather reports. Each day is a wall of tickets, one a station, in the station's own poster inks: its stamp, the city and the date its weather is from, a play button, the report as read, the weather service's figures behind it, and buttons to mark it good or for a change, with a note. A station can be heard alone, a day can be played in turn, and a line at the bottom sums up the marks to copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* The site's own look (DESIGN.md): a wall of tickets on aged stock, each stub in its station's ground with its stamp, the
+   words in its key ink; Archivo, wide and black for the heads. At night the page is printed on the key ink. */
+:root{color-scheme:light dark;--stock:light-dark(#f2e5ca,#2a191c);--ink:light-dark(#2a191c,#e8dabb);--soft:light-dark(#5e4d49,#b9aa93);--rule:light-dark(#cbb894,#5b4643);--stop:light-dark(#b3301f,#e0654a);--ground:light-dark(#7da394,#3c3337)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:16px 0 130px}
+body{margin:0;background:var(--stock);color:var(--ink);font:17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding-inline:max(2.4vw,16px);max-width:1272px;margin-inline:auto}
+header{background:var(--ground);padding-block:28px 20px}
+h1{font:900 clamp(40px,7vw,72px)/.95 Archivo,Arial,sans-serif;font-stretch:125%;letter-spacing:-.04em;margin:0 0 14px;text-wrap:balance}
+header p{max-width:68ch;margin:0 0 10px;text-wrap:pretty}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}
+label.sel{display:grid;gap:4px;font-weight:700;font-size:15px}
+select{font:700 16px Archivo,Arial,sans-serif;min-height:44px;padding:0 10px;border:2px solid var(--ink);background:var(--stock);color:var(--ink);border-radius:0}
+button{font:700 15px Archivo,Arial,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--stock);color:var(--ink);cursor:pointer;border-radius:0}
+button[aria-pressed=true]{background:var(--ink);color:var(--stock)}
+details{border-top:2px solid var(--ink)}
+summary{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:14px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary b{font:800 24px/1.2 Archivo,Arial,sans-serif;font-stretch:112%;letter-spacing:-.02em}
+summary b::before{content:'+';display:inline-block;width:.8em}
+details[open]>summary b::before{content:'\2212'}
+summary span{color:var(--soft);font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px;padding-bottom:26px}
+.t{display:grid;grid-template-columns:86px 1fr;background:light-dark(#faf1dc,#35252a);border:2px solid var(--k)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .t{border-color:var(--g)}}
+:root[data-theme=dark] .t{border-color:var(--g)}
+.t.change{outline:3px solid var(--stop);outline-offset:2px}
+.stub{background:var(--g);color:var(--k);padding:8px;display:flex;flex-direction:column;gap:6px;border-right:2px dashed var(--k)}
+.stub img{width:66px;height:66px;display:block}
+.stub b{font:900 21px/1 Archivo,Arial,sans-serif;font-stretch:88%;letter-spacing:-.02em}
+.stub small{font-size:13px;line-height:1.2;font-weight:600}
+.say{padding:10px 12px 12px;display:grid;gap:8px;align-content:start}
+.say h3{margin:0;font:800 18px/1.2 Archivo,Arial,sans-serif;letter-spacing:-.01em}
+.say p{margin:0;font-size:16px;text-wrap:pretty}
+.say .src{font-size:14px;line-height:1.35;color:var(--soft)}
+.play{display:flex;justify-content:space-between;align-items:center;width:100%}
+.play i{font-style:normal;font-weight:500}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mark{position:relative}
+.mark input{position:absolute;opacity:0;inset:0;margin:0}
+.mark span{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--rule);font-weight:700;font-size:15px}
+.mark input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--stock)}
+.mark.bad input:checked+span{background:var(--stop);border-color:var(--stop);color:light-dark(#fff6e6,#2a191c)}
+textarea{font:16px Archivo,Arial,sans-serif;width:100%;min-height:44px;padding:9px 10px;border:2px solid var(--rule);background:transparent;color:var(--ink);border-radius:0;resize:vertical}
+button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible,.mark input:focus-visible+span{outline:3px solid var(--stop);outline-offset:2px}
+footer{color:var(--soft);font-size:15px;padding-block:20px 28px;border-top:2px solid var(--ink)}
+footer p{max-width:68ch;margin:0 0 8px}
+.sum{position:sticky;bottom:0;background:var(--ink);color:var(--stock);padding:10px max(2.4vw,16px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.sum output{flex:1 1 240px;font-size:15px;line-height:1.35;max-height:4.2em;overflow:auto}
+.sum button{border-color:var(--stock)}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="band">
+<h1>__TITLE__</h1>
+__INTRO__
+<div class="pick"><label class="sel" for="who">Hear<select id="who"></select></label><button type="button" id="all" aria-pressed="false">Play what's open, in turn</button></div>
+</div></header>
+<main class="band" id="days"></main>
+<footer class="band">
+__NOTES__
+</footer>
+<div class="sum"><output id="sum" aria-live="polite"></output><button type="button" id="copy">Copy the line</button></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+  const D = JSON.parse(document.getElementById('data').textContent), KEY = '__KEY__', $ = (i) => document.getElementById(i);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  let marks = {};
+  try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { marks = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} };
+  const mmss = (x) => `${Math.floor(Math.round(x) / 60)}:${String(Math.round(x) % 60).padStart(2, '0')}`;
+  const ST = Object.fromEntries(D.stations.map((s) => [s.key, s]));
+  const ticket = (d, r) => { const s = ST[r.key], k = `${d.day}/${r.key}`, i = k.replace(/\W/g, '-'); return `<article class="t" data-t="${esc(k)}" data-who="${esc(r.key)}" style="--g:${esc(s.inks[0])};--k:${esc(s.inks[3])}">
+    <div class="stub"><img src="${esc(s.stamp)}" alt="" loading="lazy" width="66" height="66"><b>${esc(s.call)}</b><small>${esc(s.name)}</small></div>
+    <div class="say"><h3>${esc(r.place)}, ${esc(r.date)}</h3>
+      <button type="button" class="play" aria-pressed="false" aria-label="Play ${esc(s.call)}, ${esc(d.airs)}">Play <i>${mmss(r.len)}</i></button>
+      <p>${esc(r.text)}</p><p class="src">${esc(r.source)}</p>${r.stale ? '<p class="src">Recorded from older words than these.</p>' : ''}
+      <fieldset><legend>${esc(s.call)}, ${esc(d.airs)}</legend>
+        <label class="mark"><input type="radio" name="m-${i}" id="g-${i}" value="good" data-k="${esc(k)}"><span>Good</span></label>
+        <label class="mark bad"><input type="radio" name="m-${i}" id="c-${i}" value="change" data-k="${esc(k)}"><span>Change</span></label></fieldset>
+      <textarea rows="1" id="n-${i}" aria-label="Note on ${esc(s.call)}, ${esc(d.airs)} (optional)" placeholder="Note (optional)" data-note="${esc(k)}"></textarea></div>
+  </article>`; };
+  $('days').innerHTML = D.days.map((d, i) => `<details${i ? '' : ' open'} data-day="${esc(d.day)}"><summary><b>${esc(d.airs)}</b><span>${d.reports.length} reports, ${mmss(d.reports.reduce((n, r) => n + r.len, 0))}</span></summary>
+    <div class="acts"><button type="button" class="turn" aria-pressed="false">Play the day, in turn</button><button type="button" class="good">Mark the day good</button></div>
+    <div class="wall">${d.reports.map((r) => ticket(d, r)).join('')}</div></details>`).join('');
+  $('who').innerHTML = `<option value="">All ${D.stations.length} stations</option>` + D.stations.map((s) => `<option value="${esc(s.key)}">${esc(s.call)}, ${esc(s.name)}</option>`).join('');
+  // A mark stays with the recording it was made on: a report recorded again comes back unmarked.
+  const ALL = D.days.flatMap((d) => d.reports.map((r) => ({ k: `${d.day}/${r.key}`, day: d.day, key: r.key, rec: r.rec, at: r.at }))), BY = Object.fromEntries(ALL.map((x) => [x.k, x]));
+  const mk = (x) => { const m = marks[x.k]; return m && m.rec === x.rec ? m : {}; };
+  const put = (k, v) => { marks[k] = Object.assign({}, mk(BY[k]), v, { rec: BY[k].rec }); };
+  const date = (x) => new Date(x + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const T = Object.fromEntries([...document.querySelectorAll('.t')].map((t) => [t.dataset.t, t]));
+  function paint(k) { // one ticket's marks, or everyone's, and the line at the bottom
+    for (const x of k ? [BY[k]] : ALL) {
+      const m = mk(x), t = T[x.k], n = t.querySelector('textarea');
+      t.querySelectorAll('input').forEach((i) => { i.checked = i.value === m.mark; });
+      if (n.value !== (m.note || '')) n.value = m.note || '';
+      t.classList.toggle('change', m.mark === 'change');
+    }
+    const c = (v) => ALL.filter((x) => mk(x).mark === v).length, good = c('good'), chg = c('change');
+    const more = ALL.filter((x) => mk(x).mark === 'change' || (mk(x).note || '').trim()).map((x) => { const m = mk(x); return `${x.day} ${x.key}: ${m.mark || 'not marked'}${(m.note || '').trim() ? ` (${m.note.trim()})` : ''}`; });
+    $('sum').textContent = `Weather review, ${date(D.days[0].day)} to ${date(D.days[D.days.length - 1].day)}: ${good} good, ${chg} to change, ${ALL.length - good - chg} not marked, of ${ALL.length}` + (more.length ? '; ' + more.join('; ') : '');
+  }
+  // An artifact holds 512 files at most, so a day's recordings are one file, end to end. It's fetched once the day is opened,
+  // or one of its reports asked for, and each report plays from its own bytes of it (at).
+  const FILE = Object.fromEntries(D.days.map((d) => [d.day, d.file])), got = {};
+  const fetched = (day) => got[day] = got[day] || fetch(FILE[day]).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then((f) => { for (const x of ALL) if (x.day === day) x.url = URL.createObjectURL(f.slice(x.at[0], x.at[0] + x.at[1], 'audio/mpeg')); })
+    .catch((e) => { delete got[day]; throw e; });
+  const ahead = (day) => { fetched(day).catch(() => {}); };
+  const el = new Audio(), calm = matchMedia('(prefers-reduced-motion:reduce)'), of = (b) => BY[b.closest('.t').dataset.t];
+  // A blink of silence, played on the press itself while a day's file is on its way: an iPhone lets a player that a press
+  // started go on, and no other.
+  const HUSH = 'data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+  let cur = null, queue = [], turn = null, wait = 0;
+  const off = () => { if (cur) cur.setAttribute('aria-pressed', 'false'); cur = null; };
+  const stop = () => { clearTimeout(wait); el.pause(); off(); queue = []; if (turn) { turn.setAttribute('aria-pressed', 'false'); turn.textContent = turn.dataset.say; } turn = null; };
+  const play = (src) => { el.src = src; const p = el.play(); if (p && p.catch) p.catch((e) => { if (!e || e.name !== 'AbortError') stop(); }); };
+  const start = (b) => {
+    const x = of(b), say = (w) => { b.firstChild.data = w + ' '; };
+    cur = b; b.setAttribute('aria-pressed', 'true');
+    if (turn) b.closest('.t').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+    if (queue.length) ahead(of(queue[0]).day);
+    if (x.url) { play(x.url); return; }
+    say('Loading'); play(HUSH);
+    fetched(x.day).then(() => { say('Play'); if (cur === b) play(x.url); }, () => { say("Didn't load. Try again"); if (cur === b) stop(); });
+  };
+  el.addEventListener('ended', () => { if (el.src === HUSH) return; off(); if (queue.length) wait = setTimeout(() => start(queue.shift()), 900); else stop(); });
+  const inTurn = (btn, list) => { const was = turn === btn; stop(); if (was || !list.length) return; turn = btn; btn.dataset.say = btn.textContent; btn.textContent = 'Stop'; btn.setAttribute('aria-pressed', 'true'); queue = list; start(queue.shift()); };
+  const shown = (from) => [...from.querySelectorAll('.t:not([hidden]) .play')];
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.classList.contains('play')) { const was = cur === b; stop(); if (!was) start(b); }
+    else if (b.classList.contains('turn')) inTurn(b, shown(b.closest('details')));
+    else if (b.id === 'all') inTurn(b, [...document.querySelectorAll('details[open]')].flatMap(shown));
+    else if (b.classList.contains('good')) { for (const t of b.closest('details').querySelectorAll('.t:not([hidden])')) if (mk(BY[t.dataset.t]).mark !== 'change') put(t.dataset.t, { mark: 'good' }); save(); paint(); }
+    else if (b.id === 'copy') {
+      const done = (t) => { b.textContent = t; setTimeout(() => (b.textContent = 'Copy the line'), 1800); };
+      const pick = () => { const r = document.createRange(); r.selectNodeContents($('sum')); getSelection().removeAllRanges(); getSelection().addRange(r); done('Selected: copy it'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText($('sum').textContent).then(() => done('Copied'), pick); else pick();
+    }
+  });
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.k) { put(t.dataset.k, { mark: t.value }); save(); paint(t.dataset.k); } });
+  document.addEventListener('input', (e) => { const t = e.target; if (t.dataset.note) { put(t.dataset.note, { note: t.value }); save(); paint(t.dataset.note); } });
+  document.addEventListener('toggle', (e) => { if (e.target.open && e.target.dataset.day && !$('who').value) ahead(e.target.dataset.day); }, true);
+  // One station alone: its reports day by day, every day open.
+  $('who').addEventListener('change', () => {
+    stop();
+    const w = $('who').value;
+    for (const t of document.querySelectorAll('.t')) t.hidden = !!w && t.dataset.who !== w;
+    document.querySelectorAll('details').forEach((d, i) => { d.open = !!w || i === 0; });
+  });
+  paint();
+  ahead(D.days[0].day);
+}
+</script>
+</body></html>

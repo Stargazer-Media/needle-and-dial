@@ -65,6 +65,21 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   in `research/spots/` from the library survey. One can be a stretch of a longer recording. A title opens with whose it
   is, then a colon, and no gap plays two of the same sponsor's. With this many, each airs about once or twice a week on a
   station.
+- **The weather** (`src/engine/05-weather.js`; Matt's calls of 27 Dec 2026): from Monday 11 January 2027 the stations but
+  6925 and 840's give their own city's weather, on the same date in the year of one of their shows, in their announcers'
+  voices ([weather.md](weather.md)). It fills between shows, about once an hour where there's room, and whenever it's
+  convenient on a station whose shows run an hour or more:
+  - A report opens a gap, right after the show before it (or after the legal ID, in a gap that runs through the top of the
+    hour), where the gap has room for it, none has aired yet in that hour of the clock, and the last was 40 minutes before
+    or more. The ads or interludes after it are packed into what it leaves, so every show, break and legal ID starts when
+    it would have without it.
+  - The Gramophone, Free Form and the Jukebox have no gaps, so each of their hours is packed short by the report, which
+    goes between two records, before the sweeper nearest the half hour.
+  - Mission Control's sits between its Quindar tones, and the short pieces in its gap are packed again around it.
+  - A station repeats the day's report all day, the day turning at midnight in its city.
+  - In the week of 11 January that's all 168 hours on the Gramophone and the Jukebox, about 160 on Free Form, Story Hour,
+    Nocturne and Rocket, about 140 on Whodunit, Midnight, Laugh Line and Prairie, 68 on the Taper's Section and 41 on
+    Mission Control.
 - **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
   station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). Some
   libraries are small (37 works on Nocturne, all of Rocket's 143 hours a week), and without it a work could come back

@@ -108,7 +108,7 @@ function startSeg(S, c, cont) {
   else if (byBytes(seg)) startBytes(what, cont);
   else if (isMedia(seg)) carry(ia(seg.id, seg.f), 'media', c.start, 0, false, what, seg, cont);
   else if (seg.k === 'id' || seg.k === 'imaging') annStart(S, seg, c, cont && c.off > 0.5, what); // after a recording that ran late, from the start
-  else if (seg.k === 'news') newsStart(S, seg, c, what);
+  else if (seg.k === 'news') newsStart(S, seg, c, what, cont && c.off > 0.5 && c.off < 5); // so too, whole
   else { const k = clip('interval', S); carry(k.url, 'interval', c.start, k.len, true, what); }
   clip('id', S); clip('interval', S); annAhead(S, c);
   setMediaSession(S, seg);

@@ -16,6 +16,7 @@ browser). Nothing here writes into the repository.
 | Jingles: each legal ID over the chosen bed, take 1 to compare | `audio/jingles` in the repository | `python3 tools/review/build.py jingles OUT_DIR --preset jukebox` |
 | Sounders: each newscast's opens over its sounder, labelled with the time each gives | A run of `tools/jingles/beds.py sounders` (`beds.yml`, the `bed-audition` branch) | `python3 tools/review/build.py sounders RUN_DIR OUT_DIR --preset 840` |
 | A week's news: each day's copy and sources, and each piece as it airs, between its 7 o'clock open and close (`sample`: the 10 Dec doc's day; `kotw`: KOTW's newscast and weather alone) | The `news-audio` branch (`news.yml`), fetched with `python3 tools/news/store.py get STORE_DIR` | `python3 tools/review/build.py news STORE_DIR OUT_DIR --preset week --days 2027-01-11..2027-01-17` |
+| The stations' weather: each day's reports, the date each is about, what NOAA recorded then, and the recording as it airs | The `weather-audio` branch (`weather.yml`), fetched with `python3 tools/weather/shelf.py get SHELF_DIR` | `python3 tools/review/build.py weather SHELF_DIR OUT_DIR --preset batch --days 2027-01-11..2027-01-17` |
 | Station breaks as aired: every take as the page composes a 10 s break, chime or jingle included | `audio/announcements` and the built page (`python3 tools/build.py` first) | `node tools/review/aired.js OUT_DIR [station,station]` |
 
 A branch's files: `git fetch origin voice-audition && git worktree add /tmp/render FETCH_HEAD` (or `git archive
@@ -35,7 +36,7 @@ A new station's page takes a file of the same shape as its nearest entry: `--cop
   year lines; `audition-pilots.html` is the first audition, every pilot station on one page.
 - `takes.html`: one station's takes (6925's). `takes-promos.html` is every station's promo takes on one page. `takes-years.html` adds a year line section (the Jukebox's);
   `takes-mission.html` is Mission Control's, its takes between the Quindar tones.
-- `beds.html`, `jingles.html`, `aired.html`: any stations, in the order given. `sounders.html`: any newscasts, in the order given. `news.html`: any days of news, the pieces in the order they air; a mark stays with the recording it was made on (each piece's mix is named by its recording), so a piece recorded again comes back unmarked.
+- `beds.html`, `jingles.html`, `aired.html`: any stations, in the order given. `sounders.html`: any newscasts, in the order given. `weather.html`: any days of the stations' weather, in the site's own look (DESIGN.md). `news.html`: any days of news, the pieces in the order they air; a mark stays with the recording it was made on (each piece's mix is named by its recording), so a piece recorded again comes back unmarked.
 
 `python3 tools/test_review.py` builds every preset from small stand-in runs, and the jingles from the repository, and
 CI runs it, so a change to a manifest's shape shows there first.

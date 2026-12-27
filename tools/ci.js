@@ -21,6 +21,7 @@ const path = require('path');
 const CHECKS = [
   ['Build', 'python3 tools/build.py --preview'],
   ['Schedule checks', 'node tools/test_engine.js'],
+  ["The stations' weather in their weeks: once an hour where there's room, moving nothing", 'node tools/test_weather.js'],
   ["The night station's program clocks", 'node tools/test_talk.js'],
   ["A stretch of a recording, loaded by its bytes", 'node tools/test_bytes.js'],
   ["Ottumwa's sunrise and sunset: who has 840", 'node tools/test_sun.js'],
@@ -52,6 +53,7 @@ const CHECKS = [
   ['The review pages build', 'python3 tools/test_review.py'],
   ['The voice model is pinned', 'python3 tools/test_voice_model.py'],
   ['The news: its copy, its time in the break, where its recordings are kept and what goes on the air', 'python3 tools/test_news.py'],
+  ["The stations' weather: its copy against NOAA's figures, its recordings and what goes on the air", 'python3 tools/test_weather.py'],
   ["The catalog builders make what is committed, and 6925's rules hold", 'python3 tools/test_builders.py', { warnOnly: 'workflow_dispatch' }],
   ['The live-site check', 'python3 tools/test_site_check.py'],
   ['Branch previews', 'python3 tools/test_pages.py'],
