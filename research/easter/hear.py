@@ -15,7 +15,7 @@ names the day, the sentences that do with the one either side, and how it opens 
 The words go to the run's log and nowhere else, as KOTW's and the commercials' do (research/kotw/listen.py). What is
 saved, research/library/easterheard_N.json.gz, is counts alone: how often each of WORDS is said, and when the first is.
 A recording heard before isn't heard again, so a second run hears what hear.json has gained since: the lineup's
-stories and poems, and 6925's shows, once picked.
+stories and poems, 6925's shows and the Jukebox's songs, once picked.
 Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
 """
 import glob
@@ -39,12 +39,13 @@ WORDS = {'easter': r'\beaster\b(?! ?island)', 'friday': r'\bgood friday\b|\bpalm
 SAID = {k: re.compile(v, re.I) for k, v in WORDS.items()}
 STRONG = ('easter', 'friday', 'risen', 'cross', 'lent', 'eggs', 'service')  # what a passage is printed for
 MOST, OPENS, CLOSES, HOURS = 14, 45, 30, 4.6  # passages printed of one, the words of its opening and its end, and how long a share may run
-WHOLE = ('numbers',)  # 6925's shows are printed whole, a minute to a line: no list or book says what a pirate said
+WHOLE = ('numbers', 'jukebox')  # printed whole, a minute to a line: no list or book says what a pirate said, or what a comic song of 1917 sings
 
 
 def share(rows, part, parts):
-    """This share's recordings: the longest first, dealt out like cards, so the shares take about as long."""
-    return sorted(rows, key=lambda r: (-(r[5][1] - r[5][0] if len(r) > 5 else r[2]), r[0], r[1]))[part - 1::parts]
+    """This share's recordings: the longest first, dealt out like cards, so the shares take about as long. Shares may be
+    asked for by any run of numbers: a second round's 9 to 12, the first's 1 to 8 still being heard."""
+    return sorted(rows, key=lambda r: (-(r[5][1] - r[5][0] if len(r) > 5 else r[2]), r[0], r[1]))[(part - 1) % parts::parts]
 
 
 def before():
