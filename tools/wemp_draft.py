@@ -52,7 +52,8 @@ SHOW_ORDER = ['Coast to Coast AM', 'Dreamland', 'Somewhere in Time']
 EASTERN = dt.timezone(dt.timedelta(hours=-5))  # the block's hours: standard time; a weeknight block never spans a change
 EDT = dt.timezone(dt.timedelta(hours=-4))
 # Never drafted, by the date the Archive has them under: the recording is another night's
-ANOTHER_NIGHT = {'1999-02-24': "24 November 1999's, the night before Thanksgiving, as it says itself: the Archive has it under that date too"}
+ANOTHER_NIGHT = {'1999-02-19': "30 March 1999's, as the network's announcer says four times in it",
+                 '1999-02-24': "24 November 1999's, the night before Thanksgiving, as it says itself: the Archive has it under that date too"}
 BELL_SHOWS = ('c2c', 'mitdbell')  # the catalog's shows from his nights here: weeknights and Saturdays, Sundays' Midnight in the Desert
 
 

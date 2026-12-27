@@ -70,6 +70,7 @@ got = W.pick(dt.date(2026, 12, 14), dict(best, **dict([night('2000-12-14', 2.7),
 W.ANOTHER_NIGHT = was
 check(got and got[0] == '2000-12-14', f"Monday's show, its own another night's: {got}")
 check('1999-02-24' in W.ANOTHER_NIGHT and '1999-11-24' not in W.ANOTHER_NIGHT, "24 Feb 1999's Coast to Coast AM, November's, not set aside")
+check('1999-02-19' in W.ANOTHER_NIGHT, "19 Feb 1999's Somewhere in Time, 30 March's, not set aside")
 # 2027's nights take 1999's dates; the long one isn't repeated.
 cat2, rows2 = W.draft(dt.date(2026, 12, 28), 1, best)
 r = [x for x in rows2 if x['night'] == '2027-01-01'][0]
