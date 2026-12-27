@@ -186,9 +186,17 @@ def main(k, of):
 AROUND, NEAR = 6, 2  # seconds either side of a cut: read out, and drawn by their loudness
 
 
+def lufs(path, start=0, end=math.inf):
+    """How loud a stretch of a recording is, as the measuring says how loud a whole one is (tools/loudness_survey.js)."""
+    trim = f'atrim=start={start}' + ('' if end == math.inf else f':end={end}')
+    r = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-nostats', '-i', path, '-af', f'{trim},ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True, check=True, timeout=300)
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)[-1])
+
+
 def cuts(k, of):
     """The picked commercials that start or stop inside a recording, each place they're cut at: the words around it, one by
-    one, each with its own seconds, and how loud every twentieth of a second is, the cut at the bar. And whether the
+    one, each with its own seconds, and how loud every twentieth of a second is, the cut at the bar. How loud the cut
+    stretch is, and its whole recording, whose loudness sets the volume for both (tools/levels.js). And whether the
     recording's bitrate is steady: in one whose isn't a browser can't find a second (tools/mp3_marks.py)."""
     import numpy as np
     from faster_whisper import WhisperModel
@@ -202,6 +210,7 @@ def cuts(k, of):
             f.flush()
             sizes = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'packet=size', '-of', 'csv=p=0', f.name], capture_output=True, text=True, check=True, timeout=60).stdout.split()
             x, y = decode(f.name, RATE), decode(f.name, SR)
+            loud = {(a, b): lufs(f.name, a, b) for i, n, _, a, b in picked + [(ident, name, '', 0, math.inf)] if (i, n) == (ident, name)}
         n = np.array([int(v.strip(',')) for v in sizes[2:-2]])
         step = RATE // 20
         lev = 20 * np.log10(np.sqrt(np.mean(x[:len(x) // step * step].reshape(-1, step) ** 2, axis=1)) + 1e-6)
@@ -209,7 +218,7 @@ def cuts(k, of):
         for i, f, title, a, b in picked:
             if (i, f) != (ident, name):
                 continue
-            line = {'i': i, 'f': f, 't': title, 'd': round(len(x) / RATE, 2), 'steady': bool(np.mean(np.abs(n - np.median(n)) <= 1) >= 0.98)}
+            line = {'i': i, 'f': f, 't': title, 'd': round(len(x) / RATE, 2), 'steady': bool(np.mean(np.abs(n - np.median(n)) <= 1) >= 0.98), 'lufs': [loud[a, b], loud[0, math.inf]]}
             for end, at in (('from', a), ('to', b)):
                 if at <= 0.05 or at >= line['d'] - 0.05:
                     continue
