@@ -185,7 +185,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     return { early: q('#rlBody .rl-early') ? q('#rlBody .rl-early').textContent : '', later: q('#rlBody .rl-later') ? q('#rlBody .rl-later').textContent : '', first: first ? first.querySelector('h3').textContent : '',
       shown: [...document.querySelectorAll('#rlBody li')].filter(vis).length, all: document.querySelectorAll('#rlBody li').length, folds: document.querySelectorAll('#rlBody .rl-fold').length }; });
   const d2 = await dayLog();
-  check('another day opens at 7 PM with about forty listings, the hours before and after folded', /^Show earlier (on \w+|tomorrow) \(12 AM to 6 PM\)$/.test(d2.early) && d2.first === '7 PM' && d2.shown >= 30 && d2.shown <= 80 && /^Show later (on \w+|tomorrow) \(\d+ PM to 11 PM\)$/.test(d2.later), JSON.stringify(d2));
+  check('another day opens at 7 PM with about forty listings, the hours before and after folded', /^Show earlier (on \w+|tomorrow) midnight to 7 PM$/.test(d2.early) && d2.first === '7 PM' && d2.shown >= 30 && d2.shown <= 80 && /^Show later (on \w+|tomorrow) \d+ PM to midnight$/.test(d2.later), JSON.stringify(d2));
   await page.selectOption('#rlStation', 'whodunit'); await sleep(200);
   const d2s = await dayLog();
   check('one talk station\'s day prints whole', !d2s.folds && d2s.all > 20 && d2s.shown === d2s.all, JSON.stringify(d2s));
@@ -224,7 +224,8 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   check('the content policy refused nothing along the way', !refused.length, refused.join(' | '));
 
   // ---- Morning: Today's Radio Log shows about forty listings, then folds the rest of the day behind one button,
-  // so a keyboard doesn't face some 700 stops. Run in a time zone where it is 7 AM now, whatever the hour here.
+  // so a keyboard doesn't face some 700 stops. It opens at the present hour, on what's on now. Run in a time zone where
+  // it is 7 AM now, whatever the hour here.
   {
     const off = ((7 - new Date().getUTCHours()) % 24 + 24) % 24, z = off > 12 ? off - 24 : off;
     const mctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: z ? `Etc/GMT${z > 0 ? '-' : '+'}${Math.abs(z)}` : 'UTC' });
@@ -232,11 +233,12 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     const mp = await mctx.newPage(), merr = [];
     mp.on('pageerror', (e) => merr.push(String(e)));
     await mp.goto(base); await mp.waitForFunction(() => window.SKY); await sleep(600);
-    const log = () => mp.evaluate(() => { const b = document.querySelector('#rlBody .rl-later');
-      return { hour: new Date().getHours(), btn: b ? b.textContent : '', open: b && b.getAttribute('aria-expanded'), focused: !!b && document.activeElement === b,
+    const log = () => mp.evaluate(() => { const b = document.querySelector('#rlBody .rl-later'), first = [...document.querySelectorAll('#rlBody .rl-hour')].find((e) => e.getClientRects().length);
+      return { hour: new Date().getHours(), first: first ? first.querySelector('h3').textContent : '', btn: b ? b.textContent : '', open: b && b.getAttribute('aria-expanded'), focused: !!b && document.activeElement === b,
         shown: [...document.querySelectorAll('#rlBody li')].filter((li) => li.getClientRects().length).length, all: document.querySelectorAll('#rlBody li').length }; });
     const a = await log();
-    check('in the morning, Today\'s Radio Log shows about forty listings and folds the rest of the day', (a.hour === 7 || a.hour === 8) && /^Show later today \(\d+ [AP]M to 11 PM\)$/.test(a.btn) && a.open === 'false' && a.shown >= 30 && a.shown <= 80 && a.all > 200, JSON.stringify(a));
+    check('in the morning, Today\'s Radio Log opens at the present hour', a.first === `${a.hour} AM`, JSON.stringify(a));
+    check('it shows about forty listings and folds the rest of the day', (a.hour === 7 || a.hour === 8) && /^Show later today \d+ [AP]M to midnight$/.test(a.btn) && a.open === 'false' && a.shown >= 30 && a.shown <= 80 && a.all > 200, JSON.stringify(a));
     await mp.focus('#rlBody .rl-later'); await mp.keyboard.press('Enter'); await sleep(200);
     const b = await log();
     check('Enter on "Show later today" shows the whole day and keeps focus on the button', b.open === 'true' && b.focused && /^Hide later today/.test(b.btn) && b.shown > 200, JSON.stringify(b));
@@ -279,13 +281,14 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       check('on a phone, holding a key 0.9 s saves the station to it', b2[5] !== b0[5] && !(await pp.evaluate(() => document.querySelector('.undo-box').hidden)), JSON.stringify({ b0, b2 }));
     }
     if (w === 393) check(`on an iPhone (393 by 852, ${h} of it Safari's to show the page in) the presets end on the first screen`, L.bottom <= h, `presets end at ${L.bottom} px`);
-    // No control on the panel covers another: with SW added, the tone switch slid over it under about 400 px.
+    // No control on the panel covers another: with SW added, the tone switch slid over it under about 400 px. The volume's
+    // name is in the same box as its dots here, so it's measured against the biggest of them.
     const over = await pp.evaluate(() => {
-      const els = [...document.querySelectorAll('.deck .card, .deck button, .deck [role="slider"], .deck .lbl')].filter((e) => e.getClientRects().length), hits = [];
+      const els = [...document.querySelectorAll('.deck .card, .deck button, #tuneKnob, #volKnob circle:last-child, .deck .lbl')].filter((e) => e.getClientRects().length), hits = [];
       for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
         const a = els[i].getBoundingClientRect(), c = els[j].getBoundingClientRect();
         const ox = Math.min(a.right, c.right) - Math.max(a.left, c.left), oy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top);
-        if (ox > 0.5 && oy > 0.5) hits.push(`${els[i].id || els[i].textContent} under ${els[j].id || els[j].textContent} by ${ox.toFixed(1)} px`);
+        if (ox > 0.5 && oy > 0.5) hits.push(`${els[i].id || els[i].textContent || els[i].tagName} under ${els[j].id || els[j].textContent || els[j].tagName} by ${ox.toFixed(1)} px`);
       }
       return hits;
     });
@@ -315,10 +318,11 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     }
   }
 
-  // ---- The pages beside the radio (audit T11, 8 Dec 2026): About, Updates, Credits with its lists open, and What
-  // doesn't air, through the same axe-core rules on a desktop and a phone, light and dark, with no sideways scroll and
-  // no script error. tools/test_site_pages.py checks their links, policy and counts; this, that they stay usable.
-  for (const name of ['about.html', 'updates.html', 'credits.html', 'left-off.html']) {
+  // ---- The pages beside the radio (audit T11, 8 Dec 2026): About, Updates, Credits with its lists open, What
+  // doesn't air, and the one for an address the site doesn't have, through the same axe-core rules on a desktop and a
+  // phone, light and dark, with no sideways scroll and no script error. tools/test_site_pages.py checks their links,
+  // policy and counts; this, that they stay usable.
+  for (const name of ['about.html', 'updates.html', 'credits.html', 'left-off.html', '404.html']) {
     for (const [w, h] of [[1440, 900], [360, 740]]) {
       for (const scheme of ['light', 'dark']) {
         const sctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, ...(w < 500 ? { isMobile: true, hasTouch: true } : {}) });

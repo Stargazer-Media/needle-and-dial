@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-27T05:03:12Z",
+ "generatedAt": "2026-12-27T20:54:24Z",
  "title": "Design System: Needle & Dial",
  "extensions": {
   "colorMeta": {
@@ -322,6 +322,11 @@
     "name": "poster-lift",
     "value": "translate .25s cubic-bezier(.2,.8,.2,1)",
     "purpose": "A poster on the wall lifting 5px under a pointer that hovers."
+   },
+   {
+    "name": "stamp-lift",
+    "value": "translate 0 -2px, at once",
+    "purpose": "A preset lifting under a pointer that hovers."
    }
   ],
   "breakpoints": [
@@ -342,8 +347,12 @@
     "value": "599px"
    },
    {
+    "name": "phone-on-its-side",
+    "value": "500px tall or less, 600 to 1079px wide"
+   },
+   {
     "name": "low",
-    "value": "500px tall, 600px wide or more"
+    "value": "500px tall or less, 1080px wide or more"
    },
    {
     "name": "dial-narrow",
@@ -372,9 +381,9 @@
    "name": "Stamp",
    "kind": "button",
    "refersTo": "stamp",
-   "description": "A preset: a perforated stamp in its station's inks, with its call letters, frequency and name. The one the dial is on has a ring of key ink.",
+   "description": "A preset: a perforated stamp in its station's inks, with its call letters, frequency and name. The one the dial is on has one line of key ink around it, and the one the keyboard is on has two.",
    "html": "<button class=\"ds-stamp\" aria-pressed=\"true\"><b>WHOX</b><span>640</span><i>Whodunit</i></button>",
-   "css": ".ds-stamp{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;width:112px;height:60px;padding:9px 9px 0;border:0;background:none;color:#2a191c;text-align:left;filter:drop-shadow(0 1px 1.5px rgba(45,22,8,.34));cursor:pointer}.ds-stamp::before{content:\"\";position:absolute;inset:0;z-index:-1;padding:5px;background:linear-gradient(#7da394 0 0) content-box,#f2e5ca;--h:radial-gradient(circle,#0000 2.1px,#000 2.5px) -3.5px -3.5px/7px 7px round,linear-gradient(#000 0 0) content-box;-webkit-mask:var(--h);mask:var(--h)}.ds-stamp b{display:block;font:900 18px/17px Archivo,Arial,sans-serif;font-stretch:76%;letter-spacing:-.02em}.ds-stamp span{font:700 13px/14px Archivo,Arial,sans-serif}.ds-stamp i{position:absolute;left:5px;right:5px;bottom:5px;padding:0 4px;background:#2a191c;color:#7da394;font:700 12px/16px Archivo,Arial,sans-serif;font-stretch:75%}.ds-stamp[aria-pressed=true]{outline:3px solid #2a191c;outline-offset:2px}"
+   "css": ".ds-stamp{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;width:112px;height:60px;padding:9px 9px 0;border:0;background:none;color:#2a191c;text-align:left;filter:drop-shadow(0 1px 1.5px rgba(45,22,8,.34));cursor:pointer}.ds-stamp::before{content:\"\";position:absolute;inset:0;z-index:-1;padding:5px;background:linear-gradient(#7da394 0 0) content-box,#f2e5ca;--h:radial-gradient(circle,#0000 2.1px,#000 2.5px) -3.5px -3.5px/7px 7px round,linear-gradient(#000 0 0) content-box;-webkit-mask:var(--h);mask:var(--h)}.ds-stamp b{display:block;font:900 18px/17px Archivo,Arial,sans-serif;font-stretch:76%;letter-spacing:-.02em}.ds-stamp span{font:700 13px/14px Archivo,Arial,sans-serif}.ds-stamp i{position:absolute;left:5px;right:5px;bottom:5px;padding:0 4px;background:#2a191c;color:#7da394;font:700 12px/16px Archivo,Arial,sans-serif;font-stretch:75%}.ds-stamp[aria-pressed=true]{outline:3px solid #2a191c;outline-offset:2px}.ds-stamp:focus-visible{outline:7px double #2a191c;outline-offset:1px}"
   },
   {
    "name": "Ticket",
@@ -406,6 +415,13 @@
    "description": "A day of the Radio Log: a block of stock on the ground; the chosen one is a block of key ink.",
    "html": "<button class=\"ds-day\" aria-pressed=\"true\">Today<small>Dec 26</small></button> <button class=\"ds-day\">Tomorrow<small>Dec 27</small></button>",
    "css": ".ds-day{min-height:48px;padding:5px 15px;border:0;background:#f2e5ca;color:#2a191c;font:700 17px/1.15 Archivo,Arial,sans-serif;text-align:left;cursor:pointer}.ds-day small{display:block;font-size:13px;font-weight:500}.ds-day[aria-pressed=true]{background:#2a191c;color:#f2e5ca}"
+  },
+  {
+   "name": "Bar",
+   "kind": "custom",
+   "description": "A line across the top of the page in the key ink, for what it has to say or ask before anything else: a newer version, the presets in a shared link, a preview's name. Its buttons are stock and say what they do.",
+   "html": "<div class=\"ds-bar\"><span>Use the AM presets in this link: WHOX, WGHO and KRCT?</span><button>Use them</button><button>Keep mine</button></div>",
+   "css": ".ds-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 14px;background:var(--key,#2a191c);color:var(--paper,#f2e5ca);font:15px/1.35 Archivo,Arial,sans-serif}.ds-bar span{flex:1 1 320px}.ds-bar button{min-height:44px;padding:4px 14px;border:0;background:var(--paper,#f2e5ca);color:var(--key,#2a191c);font:700 15px Archivo,Arial,sans-serif;cursor:pointer}.ds-bar button:focus-visible{outline:3px solid var(--paper,#f2e5ca);outline-offset:3px}"
   },
   {
    "name": "Headline",
@@ -453,7 +469,7 @@
    },
    {
     "name": "The Straggler Rule",
-    "body": "Paragraphs and list items wrap with text-wrap: pretty and headings with balance, so no line ends on a lone word where a wider column could avoid it.",
+    "body": "Paragraphs and list items wrap with text-wrap: pretty and headings with balance, so no line ends on a lone word where a wider column could avoid it. A dash or a dot between two titles stays at the end of its line.",
     "section": "typography"
    },
    {
@@ -462,8 +478,13 @@
     "section": "layout"
    },
    {
+    "name": "The Keep Playing Rule",
+    "body": "Only Power and the sleep timer turn the radio off. While it plays, a link to one of the site's own pages opens it in a tab of its own, and that page's way back goes to the radio that's playing, never to a second one. (The installed app has one window, so there a page still takes the radio's place.) A new version of the site waits until the radio is off.",
+    "section": "layout"
+   },
+   {
     "name": "The One Height Rule",
-    "body": "The ticket keeps its height whatever it says: a credit line, a warning or a long title takes room from another line, never from the page.",
+    "body": "The ticket keeps its height whatever it says: a credit line, a warning or a long title takes room from another line, never from the page. A line is there whole or not at all: none is cut through its middle.",
     "section": "layout"
    },
    {
