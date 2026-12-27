@@ -49,6 +49,7 @@ Four things together, each one confirmed as something every design decision prot
 ## Brand Commitments
 
 - Name: Needle & Dial.
+- Each station has a poster of its own: four inks, a building that is the station, and a face for its call letters (DESIGN.md).
 - Call letters are fictional. W stations are licensed to New York and K stations to Los Angeles, until the listener's city arrives in Phase 3.
 - Each station has its own synthetic announcer voice (Kokoro) and jingles; the scripts are in `tools/voices/scripts.txt`. The site says the voices are synthetic.
 - Needle & Dial is a prototype, not affiliated with the Internet Archive, and asks listeners to donate to the Archive.

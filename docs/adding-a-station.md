@@ -29,16 +29,32 @@ that branch, and commits what it made to it.
 
 - [ ] Its line in `src/stations.json`: `key`, `band`, `f`, `call`, `name`, `fmt`, `type` (`prog`, `music` or `feed`),
   `fill`, `say` (the line its voice audition reads), `motif` (its chime's three notes, after the voice in a break, and
-  alone until its announcer is recorded), `tune` (its interval signal), `rights` (its note in the About section), and
-  any rule of its own (`clock`, `longForm`, `songs`, `city`). A station that should reach the page a week at a time
-  from a given Monday takes `start`.
+  alone until its announcer is recorded), `tune` (its interval signal), `rights` (its note in the About section),
+  `inks` and `face` (its poster's, step 4), and any rule of its own (`clock`, `longForm`, `songs`, `city`). A station
+  that should reach the page a week at a time from a given Monday takes `start`.
 - [ ] Its key in `ORDER` in `tools/ndlib.py`, so the build and the snapshots carry its catalog.
 - [ ] A catalog of a new shape needs reading in the engine (`parseCatalog` in `src/engine/03-catalog.js`, and `buildStation` for its kind),
   with `tools/test_engine.js` auditing it; that test already audits every station's week by the rules in
   [schedule.md](schedule.md).
 - [ ] Credit its sources in the README's Credits, and in its `rights` note.
 
-## 4. Its sound
+## 4. Its poster
+
+Every station is a poster ([DESIGN.md](../DESIGN.md)): the page prints it live, takes its colors, and makes its preset's
+stamp, its row and its lock-screen picture from it. `tools/posters.py` needs numpy, Pillow and fontTools.
+
+- [ ] Its four `inks`: a ground, two colors to set against it and a dark key ink, all of them old printing's (dull), and
+  apart from its neighbors' on the dial. The page's text is the key ink, so it has to read at 4.5:1 on the ground and
+  on the paper, by day and by night: `tools/test_page_data.py` measures it.
+- [ ] Its call letters, in a typeface of their own under an open license, named in `face` for Credits to thank:
+  `python3 tools/posters.py --letters <key> face.ttf`.
+- [ ] Its picture: a building that is the station (the detectives' diner under a fedora, the space station's rocket on
+  its pad), on a clear ground, 1,000 px or more: `python3 tools/posters.py --cut <key> picture.png` parts it into its
+  inks and prints the small ones. Until there is one, `--cut <key> posters/plain-plates.webp` gives it a transmitter
+  hut and its mast.
+- [ ] `node tools/icons.js` draws its picture for the lock screen.
+
+## 5. Its sound
 
 - [ ] Measure its files: Actions, Measure a library, with the library `catalog`. It commits
   `catalog/measurements.json` and `catalog/levels.json` to the branch.
@@ -51,7 +67,7 @@ that branch, and commits what it made to it.
 - [ ] Jingles, if it gets them: beds found and auditioned with `tools/jingles/beds.py` (the Jingle beds workflow), the
   pick in `tools/jingles/jingles.json`, and the ones Matt approves put on the air with `python3 tools/jingles/approve.py`.
 
-## 5. Hear it, then launch it
+## 6. Hear it, then launch it
 
 - [ ] `python3 tools/build.py --next` writes `dist/next.html`: the live schedule with the new station on the dial.
   The label `preview` on the pull request puts it, and the branch's page, on the site for a phone (see

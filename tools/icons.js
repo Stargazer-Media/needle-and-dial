@@ -22,7 +22,7 @@ try { pw = require('playwright-core'); } catch (e) { pw = require('playwright');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'icons'), SHEETS = fs.mkdtempSync(path.join(os.tmpdir(), 'sheets-'));
 const data = (type, ...f) => `data:${type};base64,${fs.readFileSync(path.join(...f)).toString('base64')}`;
 const { stations: STATIONS, print: { paper: PAPER } } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'stations.json'), 'utf8'));
-const KEY = '#241919', NEEDLE = '#b5301f'; // the plain key ink and the needle's red, as on the page (src/index.template.html)
+const KEY = '#2a191c', NEEDLE = '#b3301f'; // the plain key ink and the needle's red, as on the page (src/index.template.html)
 const TYPE = `@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;src:url(${data('font/woff2', ROOT, 'fonts', 'archivo-latin.woff2')}) format('woff2')}
 *{box-sizing:border-box}html,body{margin:0;overflow:hidden}body{position:relative;font-family:Archivo}`;
 // The needle, as on the page: a ring standing on the strip, r px across to its edge, over a line down to the bottom.
