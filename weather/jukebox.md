@@ -6,7 +6,7 @@ year: the Jukebox's
 Camden and Philadelphia, January eleventh, nineteen eleven. Hardly a drop of rain, and a high of forty-five. Tonight, thirty-seven. Tomorrow, fifty-two, and another drop. The day after, a good steady rain, better than a third of an inch. So drop in a nickel, and pick something with a lot of verses.
 
 ## 2027-01-12 = 1911-01-12
-Camden and Philadelphia, January twelfth, nineteen eleven. Fifty-two degrees, in the middle of January, with maybe a drop of rain. Tonight, thirty-five. Tomorrow, a wet one, better than a third of an inch, and forty-five. The day after, forty-eight. Go dance in the street while it's dry. Save us the next one.
+Camden and Philadelphia, January twelfth, nineteen eleven. A high of fifty-two degrees, in the middle of January, with maybe a drop of rain. Tonight, thirty-five. Tomorrow, a wet one, better than a third of an inch, and forty-five. The day after, forty-eight. Go dance in the street while it's dry. Save us the next one.
 
 ## 2027-01-13 = 1911-01-13
 Camden and Philadelphia, January thirteenth, nineteen eleven. Rain, better than a third of an inch of it, with a high of forty-five. Tonight, thirty-nine. Tomorrow, a drop or two, and forty-eight. The day after, more rain, and fifty. Rainy days are our busy season. Come on in, and shake off your umbrella.
@@ -60,10 +60,10 @@ Camden and Philadelphia, January twenty-eighth, nineteen thirteen. Dry and cool,
 Camden and Philadelphia, January twenty-ninth, nineteen thirteen. A little rain, a few flakes of snow, and a high of thirty-seven. Tonight, thirty. Tomorrow, fifty-three. The day after, sixty-two, if you can believe it. Put the kettle on, put a record on, and give it a couple of days.
 
 ## 2027-01-30 = 1913-01-30
-Camden and Philadelphia, January thirtieth, nineteen thirteen. Fifty-three degrees, with a drop of rain or a flake of snow, whichever gets here first. Tonight, forty-two. Tomorrow, sixty-two, with a little rain. That's the last day of January, and it thinks it's April. Don't anybody tell it.
+Camden and Philadelphia, January thirtieth, nineteen thirteen. A high of fifty-three degrees, with a drop of rain or a flake of snow, whichever gets here first. Tonight, forty-two. Tomorrow, sixty-two, with a little rain. That's the last day of January, and it thinks it's April. Don't anybody tell it.
 
 ## 2027-01-31 = 1913-01-31
-Camden and Philadelphia, January thirty-first, nineteen thirteen. Sixty-two degrees, with a little rain, about an eighth of an inch. Turning colder tonight. And that's nineteen thirteen, folks, going out on a high note. Tomorrow, it's February, it's nineteen fourteen, and it's fifty. Stick around. We're just changing records.
+Camden and Philadelphia, January thirty-first, nineteen thirteen. A high of sixty-two degrees, with a little rain, about an eighth of an inch. Turning colder tonight. And that's nineteen thirteen, folks, going out on a high note. Tomorrow, it's February, it's nineteen fourteen, and it's fifty. Stick around. We're just changing records.
 
 ## 2027-02-01 = 1914-02-01
 Camden and Philadelphia, February first, nineteen fourteen. Dry, with a high of fifty. Tonight, thirty-one. Tomorrow, dry, and forty-three. The day after, fifty-six. New month, new year, new stack of records, and not a cloudburst among them. We'll play them till they wear out, and then we'll play the other side.
@@ -87,13 +87,13 @@ Camden and Philadelphia, February sixth, nineteen fourteen. Rain, nearly half an
 Camden and Philadelphia, February seventh, nineteen fourteen. More rain, better than a quarter of an inch, with a high of fifty-one. Turning colder tonight. That's nineteen fourteen, all played out. Tomorrow, we go to nineteen fifteen, where it's dry, and thirty-six. Bring a coat with you. We don't stock coats.
 
 ## 2027-02-08 = 1915-02-08
-Camden and Philadelphia, February eighth, nineteen fifteen. Dry and chilly, with a high of thirty-six. Tonight, about twenty-three. Tomorrow, a few flakes of snow, and thirty-three. The day after, a few more, and thirty-five. Fresh year on the machine, everybody. Gather in close. The horn puts out a little heat.
+Camden and Philadelphia, February eighth, nineteen fifteen. Dry and chilly, with a high of thirty-six. Tonight, about twenty-three. Tomorrow, a few flakes of snow, and thirty-three. The day after, a few more, and thirty-five. Fresh year on the machine, everybody. Gather round. The horn puts out a little heat.
 
 ## 2027-02-09 = 1915-02-09
 Camden and Philadelphia, February ninth, nineteen fifteen. A few flakes of snow, and a high of thirty-three. Tonight, down to sixteen. Tomorrow, a few more flakes, and thirty-five. The day after, dry, and forty-five. If your fingers are too cold to work the coin slot, just ask. We'll do it for you.
 
 ## 2027-02-10 = 1915-02-10
-Camden and Philadelphia, February tenth, nineteen fifteen. Sixteen degrees this morning, a few flakes of snow, and a high of thirty-five. Tonight, twenty-six. Tomorrow, dry, and forty-five. The day after, fifty-three. It's thawing out by the hour. Even the piano's starting to loosen up.
+Camden and Philadelphia, February tenth, nineteen fifteen. This morning, sixteen degrees, a few flakes of snow, and a high of thirty-five. Tonight, twenty-six. Tomorrow, dry, and forty-five. The day after, fifty-three. It's thawing out by the hour. Even the piano's starting to loosen up.
 
 ## 2027-02-11 = 1915-02-11
 Camden and Philadelphia, February eleventh, nineteen fifteen. Dry, with a high of forty-five. Tonight, thirty-nine. Tomorrow, dry and mild, and fifty-three. The day after, forty-six. Now, this is weather with a skip in its step. Not in the record, though. If the record skips, give the side a gentle bump.
@@ -108,7 +108,7 @@ Camden and Philadelphia, February thirteenth, nineteen fifteen. Dry, with a high
 Camden and Philadelphia, February fourteenth, nineteen fifteen. Valentine's Day, with maybe a drop of rain, and a high of fifty-three. Tonight, a mild forty-seven. Tomorrow, though, the Jukebox turns to nineteen sixteen, and it's twenty-nine over there. So hold somebody's hand tonight. You'll want to have the habit.
 
 ## 2027-02-15 = 1916-02-15
-Camden and Philadelphia, February fifteenth, nineteen sixteen. Six degrees this morning, with an inch of old snow on the ground, and a high of twenty-nine. Tonight, twenty-seven. Tomorrow, a sprinkle, and thirty-eight. The day after, an inch of new snow. It's a cold open, but the band's terrific.
+Camden and Philadelphia, February fifteenth, nineteen sixteen. This morning, six degrees, with an inch of old snow on the ground, and a high of twenty-nine. Tonight, twenty-seven. Tomorrow, a sprinkle, and thirty-eight. The day after, an inch of new snow. It's a cold open, but the band's terrific.
 
 ## 2027-02-16 = 1916-02-16
 Camden and Philadelphia, February sixteenth, nineteen sixteen. A sprinkle, some snow still on the ground, and a high of thirty-eight. Tonight, thirty-two. Tomorrow, an inch of snow, and then up to forty-eight. The day after, fifty-one. Snow in the first verse, and mud in the second. Wipe your feet.
@@ -120,7 +120,7 @@ Camden and Philadelphia, February seventeenth, nineteen sixteen. An inch of snow
 Camden and Philadelphia, February eighteenth, nineteen sixteen. A drop of rain, and a high of fifty-one. Tonight, all the way down to fourteen. Tomorrow, dry and cold, and thirty-one. The day after, thirty-nine, with a dusting of snow. That's a quick change of tempo. Hang on to your partner, and hang on to your hat.
 
 ## 2027-02-19 = 1916-02-19
-Camden and Philadelphia, February nineteenth, nineteen sixteen. Fourteen degrees this morning, then dry, with a high of thirty-one. Tonight, twenty-two. Tomorrow, a dusting of snow, and thirty-nine. The day after, dry, and thirty-five. It's cold enough to see yourself sing. So go ahead. Let's see it.
+Camden and Philadelphia, February nineteenth, nineteen sixteen. This morning, fourteen degrees, then dry, with a high of thirty-one. Tonight, twenty-two. Tomorrow, a dusting of snow, and thirty-nine. The day after, dry, and thirty-five. It's cold enough to see yourself sing. So go ahead. Let's see it.
 
 ## 2027-02-20 = 1916-02-20
 Camden and Philadelphia, February twentieth, nineteen sixteen. A dusting of snow, just a fifth of an inch, with a high of thirty-nine. Tomorrow, dry and cold, thirty-five by day, and thirteen by night. That's barely enough snow to write your name in. Write somebody else's. It's more romantic.
@@ -132,7 +132,7 @@ Camden and Philadelphia, February twenty-first, nineteen sixteen. Dry and cold, 
 Camden and Philadelphia, February twenty-second, nineteen seventeen. Washington's Birthday, with two inches of snow, and a high of forty-four. Tonight, twenty-nine. Tomorrow, rain, a third of an inch, and forty-seven. The day after, dry, and fifty-two. He crossed the Delaware just up the road, you know. Worse weather, too.
 
 ## 2027-02-23 = 1917-02-23
-Camden and Philadelphia, February twenty-third, nineteen seventeen. Rain, a third of an inch of it, with a high of forty-seven. Tonight, forty. Tomorrow, dry and mild, and fifty-two. The day after, back to forty. There goes yesterday's snow, down the gutter and out to sea. Play it something on the way.
+Camden and Philadelphia, February twenty-third, nineteen seventeen. Wet, with a third of an inch of rain, and a high of forty-seven. Tonight, forty. Tomorrow, dry and mild, and fifty-two. The day after, back to forty. There goes yesterday's snow, down the gutter and out to sea. Play it something on the way.
 
 ## 2027-02-24 = 1917-02-24
 Camden and Philadelphia, February twenty-fourth, nineteen seventeen. Dry and mild, with a high of fifty-two. Tomorrow, dry and cooler, forty by day, and near thirty by night. The day after, sixty. Sixty. We played it twice, in case you missed it the first time. We'd do that for any number that good.
@@ -141,7 +141,7 @@ Camden and Philadelphia, February twenty-fourth, nineteen seventeen. Dry and mil
 Camden and Philadelphia, February twenty-fifth, nineteen seventeen. Dry and cooler, with a high of forty. Tonight, thirty-one. Tomorrow, dry, and sixty, the warmest day of the year so far. The day after, a little rain, and fifty-eight. If today seems slow, that's just the introduction. Wait till you hear the chorus.
 
 ## 2027-02-26 = 1917-02-26
-Camden and Philadelphia, February twenty-sixth, nineteen seventeen. Dry, and sixty degrees, the warmest day of the year so far. Tonight, thirty-seven. Tomorrow, a little rain, and fifty-eight. And over in New York today, five fellows are cutting the first jazz record anybody ever sold. We'll want two copies.
+Camden and Philadelphia, February twenty-sixth, nineteen seventeen. Dry, and sixty degrees, the warmest day of the year so far. Tonight, thirty-seven. Tomorrow, a little rain, and fifty-eight. And over in New York today, five fellows are cutting a jazz record, the first anybody ever sold. We'll want two copies.
 
 ## 2027-02-27 = 1917-02-27
 Camden and Philadelphia, February twenty-seventh, nineteen seventeen. A little rain, and a high of fifty-eight. Tonight, thirty-one. Tomorrow, rain and snow, two inches on the ground before it's done, and thirty-eight. Come in while the coming's good. There's a warm spot right here by the horn.

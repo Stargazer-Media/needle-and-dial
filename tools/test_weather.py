@@ -13,9 +13,12 @@ python3 tools/test_weather.py. Where the reports go in a station's week is tools
 4. Approval: a day goes in as 'file|seconds|date', the engine's format, only as its copy stands; the other stations'
    and days' entries stay. What's in catalog/weather.json is about its date, from a file named for it.
 5. A week's snapshot takes its own days and the Sunday before, and none where it has no day of its own.
-6. What a recognizer writes is held to the copy word for word, a figure as it's said.
+6. What a recognizer writes is held to the copy word for word, a figure as it's said, and "January 12" is no mistake
+   for "January twelfth".
+7. The words to look at before a batch is recorded: those a dictionary says two ways, and those none has.
 """
 import datetime, json, os, pathlib, sys, tempfile
+from types import SimpleNamespace
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -25,6 +28,7 @@ import listen  # noqa: E402
 import ndlib  # noqa: E402
 import reports  # noqa: E402
 import shelf  # noqa: E402
+import sounds  # noqa: E402
 
 fail = 0
 
@@ -147,6 +151,18 @@ for wrote, heard, want in [('Monday, January eleventh, nineteen fifty-four. High
                            ('a sundown rain', 'a sun down rain', [])]:
     got = listen.off(wrote, heard)
     check(got == want, f'"{wrote}" heard as "{heard}": {got}')
+
+for wrote, heard, want in [('twelfth', 'twelve', True), ('the first', 'one', True), ('thirtieth', 'thirty', True), ('and', 'in', True), ('saint', 'st', True), ('the', '', True),
+                           ('high of', 'higher', False), ('sixth', 'seven', False), ('', 'four forty', False)]:
+    check(listen.alike(wrote, heard) == want, f'"{wrote}" and "{heard}" as one thing said: {not want}')
+
+# 7. The words said two ways, and those no dictionary has
+golds = {'winds': {'DEFAULT': 'w\u02c8\u026andz', 'VERB': 'w\u02c8Indz'}, 'rerun': {'DEFAULT': '\u0279i\u0279\u02c8\u028cn', 'NOUN': '\u0279\u02c8i\u0279\u02cc\u028cn'}, 'south': 's\u02c8W\u03b8'}
+report = [SimpleNamespace(text=w, phonemes=ph, whitespace=sp, _=SimpleNamespace(rating=r)) for w, ph, sp, r in
+          (('Sunny', 's', '', 4), (',', ',', ' ', 4), ('winds', 'w\u02c8Indz', ' ', 4), ('south', 's', '', 4), ('.', '.', ' ', 4), ('A', 'a', ' ', 4), ('rerun', 'r', ' ', 4),
+           ('of', 'o', ' ', 4), ('winds', 'w\u02c8\u026andz', ' ', 5), ('and', 'n', ' ', 4), ('Mahler', 'm', '', 2), ('.', '.', '', None))]
+got = sounds.listed(report, golds)
+check(got == [('winds', 'w\u02c8Indz', 'Sunny, winds south. A', False), ('mahler', 'm', 'of winds and Mahler.', True)], f'the words to look at, but not one with a "pron:" line, or a stress apart: {got}')
 
 print(f'{fail} failures' if fail else f"weather: {n} reports of {len(copies)} stations agree with NOAA's figures; the dates, the shelf, approval and a week's snapshot check out")
 sys.exit(1 if fail else 0)

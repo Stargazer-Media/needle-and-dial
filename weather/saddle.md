@@ -13,7 +13,7 @@ Out in Los Angeles, it's Tuesday, January twelfth, nineteen fifty-four. Thunder 
 Out in Los Angeles, it's Wednesday, January thirteenth, nineteen fifty-four. Clear, with a breeze off the ocean, and a high of sixty-three. Tonight, clear, and forty-four. Tomorrow, sunny, and sixty-four. The trail's had a day to dry out, and there's not one thing between you and the horizon.
 
 ## 2027-01-14 = 1954-01-14
-Out in Los Angeles, it's Thursday, January fourteenth, nineteen fifty-four. Sunny, with a high of sixty-four. Forty-five tonight. Tomorrow, clouds and haze, and sixty. Saturday, sun in the morning, clouds in the afternoon, and sixty-four. Fine weather for riding fence. It's always fine weather for somebody else to ride fence.
+Out in Los Angeles, it's Thursday, January fourteenth, nineteen fifty-four. Sunny, with a high of sixty-four. Tonight, forty-five. Tomorrow, clouds and haze, and sixty. Saturday, sun in the morning, clouds in the afternoon, and sixty-four. Fine weather for riding fence. It's always fine weather for somebody else to ride fence.
 
 ## 2027-01-15 = 1954-01-15
 Out in Los Angeles, it's Friday, January fifteenth, nineteen fifty-four. Cloudy and hazy, with a high of sixty. If that's a dust cloud on the horizon, you'd have a hard time telling. Tonight, forty-three. Tomorrow, some sun early, then clouds, and sixty-four. Sunday, fog in the morning, and rain by evening.
@@ -46,7 +46,7 @@ Out in Los Angeles, it's Saturday, January twenty-third, nineteen fifty-four. Sm
 Out in Los Angeles, it's Sunday, January twenty-fourth, nineteen fifty-four. Rain and fog, an inch and a quarter in all, with a stiff southwest wind and a high of fifty-seven. More rain tonight, around fifty. Tomorrow, wet in the morning, some sun by afternoon, and fifty-seven. Put on another pot of coffee. You're not going anyplace.
 
 ## 2027-01-25 = 1954-01-25
-Out in Los Angeles, it's Monday, January twenty-fifth, nineteen fifty-four. Rain early, wind out of the west, then some sun this afternoon, and a high of fifty-seven. Clearing tonight, and forty-five. Tomorrow, cloudy, and fifty-nine. Wednesday, seventy-one. You'll be complaining of the heat by supper Thursday.
+Out in Los Angeles, it's Monday, January twenty-fifth, nineteen fifty-four. Rain early, and a west wind, then some sun this afternoon, and a high of fifty-seven. Clearing tonight, and forty-five. Tomorrow, cloudy, and fifty-nine. Wednesday, seventy-one. You'll be complaining of the heat by supper Thursday.
 
 ## 2027-01-26 = 1954-01-26
 Out in Los Angeles, it's Tuesday, January twenty-sixth, nineteen fifty-four. Cloudy, with a high of fifty-nine. Tonight, forty-five. Tomorrow, mostly sunny, and a good bit warmer, seventy-one. Thursday, hazy, and seventy-four. We've had our rain, and there's no more in sight. Turn the horses out, and let them roll.
@@ -133,7 +133,7 @@ Out in Los Angeles, it's Sunday, February twenty-first, nineteen fifty-four. Sun
 Out in Los Angeles, it's Monday, February twenty-second, nineteen fifty-four. Washington's Birthday, sunny, with a high of eighty-six. Tonight, clear, and fifty-five. Tomorrow, ninety, and not a cloud. Wednesday, eighty-nine. The General was a fine horseman. He'd have had the sense to go early, and be home by noon.
 
 ## 2027-02-23 = 1954-02-23
-Out in Los Angeles, it's Tuesday, February twenty-third, nineteen fifty-four. Ninety degrees, and not a cloud in the sky, the hottest it's been since early October. Tonight, sixty-one. Tomorrow, sunny, and eighty-nine. Thursday, eighty-seven. Water the horses. Then water yourself. Then go sit down.
+Out in Los Angeles, it's Tuesday, February twenty-third, nineteen fifty-four. A high of ninety degrees, and not a cloud in the sky, the hottest it's been since early October. Tonight, sixty-one. Tomorrow, sunny, and eighty-nine. Thursday, eighty-seven. Water the horses. Then water yourself. Then go sit down.
 
 ## 2027-02-24 = 1954-02-24
 Out in Los Angeles, it's Wednesday, February twenty-fourth, nineteen fifty-four. Sunny and hot, with a high of eighty-nine. Tonight, clear, and fifty-three. Tomorrow, sunny, and eighty-seven. Friday, clouds, and sixty-three. So there's an end to it, off yonder, and you can just about make it out from here.

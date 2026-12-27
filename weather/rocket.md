@@ -112,7 +112,7 @@ Los Angeles, planet Earth. Sunday, February fourteenth, nineteen fifty-four. Sho
 Los Angeles, planet Earth. Monday, February fifteenth, nineteen fifty-four. Sun this morning, clouds this afternoon, and a high of sixty-one. Tonight, a low of forty-seven. Tomorrow, sunny and breezy, with a high of sixty-five. Wednesday, clouds, a little drizzle, and sixty-four. Conditions nominal. That's a good word. You may borrow it.
 
 ## 2027-02-16 = 1954-02-16
-Los Angeles, planet Earth. Tuesday, February sixteenth, nineteen fifty-four. Sunny, with a brisk west wind and a high of sixty-five. Tonight, a low of forty-nine. Tomorrow, clouds and haze, with a little drizzle in the afternoon, and sixty-four. Thursday, a strong north wind. Ground crews should tie down the saucers.
+Los Angeles, planet Earth. Tuesday, February sixteenth, nineteen fifty-four. Sunny, with a brisk west wind and a high of sixty-five. Tonight, a low of forty-nine. Tomorrow, clouds and haze, with a little drizzle in the afternoon, and sixty-four. Thursday, a strong north wind. Ground crews should tie down the flying saucers.
 
 ## 2027-02-17 = 1954-02-17
 Los Angeles, planet Earth. Wednesday, February seventeenth, nineteen fifty-four. Clouds and haze, a little drizzle this afternoon, and a high of sixty-four. Tonight, clearing, with a low of fifty. Tomorrow, a north wind of twenty miles an hour or better, sun, then clouds, and sixty-four. After that, straight up.
@@ -133,7 +133,7 @@ Los Angeles, planet Earth. Sunday, February twenty-first, nineteen fifty-four. S
 Los Angeles, planet Earth. Monday, February twenty-second, nineteen fifty-four. Sunny, with a high of eighty-six. Tonight, clear, with a low of fifty-five. Tomorrow, sunny and hot, with a high of ninety. Wednesday, eighty-nine. Washington's Birthday, and he never told a lie, so we wouldn't dare. It's really going to be ninety.
 
 ## 2027-02-23 = 1954-02-23
-Los Angeles, planet Earth. Tuesday, February twenty-third, nineteen fifty-four. Ninety degrees, under a perfectly clear sky, the hottest day since early October. Tonight, a low of sixty-one. Tomorrow, sunny, with a high of eighty-nine. Thursday, eighty-seven. All hands to the cooling system. That's the lemonade.
+Los Angeles, planet Earth. Tuesday, February twenty-third, nineteen fifty-four. A high of ninety degrees, under a perfectly clear sky, the hottest day since early October. Tonight, a low of sixty-one. Tomorrow, sunny, with a high of eighty-nine. Thursday, eighty-seven. All hands to the cooling system. That's the lemonade.
 
 ## 2027-02-24 = 1954-02-24
 Los Angeles, planet Earth. Wednesday, February twenty-fourth, nineteen fifty-four. Sunny and hot, with a high of eighty-nine. Tonight, clear, with a low of fifty-three. Tomorrow, sunny, with a high of eighty-seven, and fog on the coast by night. Friday, clouds, and only sixty-three. Brace for deceleration.

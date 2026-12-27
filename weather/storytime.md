@@ -30,7 +30,7 @@ Our story is set in New York, on Monday, January the eighteenth, nineteen fiftee
 Our story is set in New York, on Tuesday, January the nineteenth, nineteen fifteen. A light sprinkle of rain, and a high of fifty-eight, the warmest since early December. Tonight, in the thirties. Tomorrow, forty-one, with a flake or two of snow. Thursday, thirty-four, and another flake or two. The author is changing the scenery while you sleep.
 
 ## 2027-01-20 = 1915-01-20
-Our story is set in New York, on Wednesday, January the twentieth, nineteen fifteen. Forty-one degrees, and falling, with a flake or two of snow, just for atmosphere. Tomorrow, a few flakes more, with a high of thirty-four and a low of twenty-three. Friday, a light snow, and thirty-one. It's the sort of chapter that begins with a knock at the door.
+Our story is set in New York, on Wednesday, January the twentieth, nineteen fifteen. A high of forty-one degrees, and falling, with a flake or two of snow, just for atmosphere. Tomorrow, a few flakes more, with a high of thirty-four and a low of twenty-three. Friday, a light snow, and thirty-one. It's the sort of chapter that begins with a knock at the door.
 
 ## 2027-01-21 = 1915-01-21
 Our story is set in New York, on Thursday, January the twenty-first, nineteen fifteen. A cold day, thirty-four at best, with a few flakes of snow. Tonight, twenty-one. Tomorrow, a light snow, less than half an inch, and thirty-one. Then Saturday, snow, and rain, and fifty-four, all in one day. We think the author was paid by the word.
@@ -60,7 +60,7 @@ Our story is set in New York, on Thursday, January the twenty-eighth, nineteen f
 Our story is set in New York, on Friday, January the twenty-ninth, nineteen fifteen. Dry and very cold, no more than twenty-eight. Tonight, twelve. Tomorrow, twenty-four, the coldest day of the whole tale so far. Sunday, thirty-six, with snow, and then rain. If the kettle were a character, it would be the hero.
 
 ## 2027-01-30 = 1915-01-30
-Our story is set in New York, on Saturday, January the thirtieth, nineteen fifteen. Twelve degrees this morning, the coldest since Christmas week. Dry, with a high of twenty-four. Tonight, eighteen. Tomorrow, an inch and a half of snow, with rain after it, and thirty-six. Monday, rain and more rain. The hero has only the one pair of boots.
+Our story is set in New York, on Saturday, January the thirtieth, nineteen fifteen. This morning, twelve degrees, the coldest since Christmas week. Dry, with a high of twenty-four. Tonight, eighteen. Tomorrow, an inch and a half of snow, with rain after it, and thirty-six. Monday, rain and more rain. The hero has only the one pair of boots.
 
 ## 2027-01-31 = 1915-01-31
 Our story is set in New York, on Sunday, January the thirty-first, nineteen fifteen. An inch and a half of snow, and rain besides, with a high of thirty-six. Tonight, thirty. Tomorrow, more than two inches of rain, and forty-three. Tuesday, colder, with snow. This is what is known as a sweeping saga.
@@ -75,7 +75,7 @@ Our story is set in New York, on Tuesday, February the second, nineteen fifteen.
 Our story is set in New York, on Wednesday, February the third, nineteen fifteen. Snow, two inches of it, for four on the ground, and a high of only twenty-three. Tonight, twenty-one. Tomorrow, a stray flake, and thirty-one. Friday, a sprinkle, and forty-four. The illustrations, in this part of the book, are mostly white.
 
 ## 2027-02-04 = 1915-02-04
-Our story is set in New York, on Thursday, February the fourth, nineteen fifteen. Three inches of snow on the ground, a stray flake in the air, and a high of thirty-one. Tonight, twenty-seven. Tomorrow, a sprinkle, and forty-four. Saturday, rain, and fifty-five. By then, the snowman will have been written out altogether.
+Our story is set in New York, on Thursday, February the fourth, nineteen fifteen. Snow on the ground, three inches of it, a stray flake in the air, and a high of thirty-one. Tonight, twenty-seven. Tomorrow, a sprinkle, and forty-four. Saturday, rain, and fifty-five. By then, the snowman will have been written out altogether.
 
 ## 2027-02-05 = 1915-02-05
 Our story is set in New York, on Friday, February the fifth, nineteen fifteen. A sprinkle of rain on the last inch of snow, with a high of forty-four. Tonight, forty-one. Tomorrow, rain, nearly half an inch, and a balmy fifty-five. Sunday, dry, and forty-two. The snowman's hat was found in the morning. The rest was a puddle.
@@ -93,7 +93,7 @@ Our story is set in New York, on Monday, February the eighth, nineteen fifteen. 
 Our story is set in New York, on Tuesday, February the ninth, nineteen fifteen. Dry and cold, twenty-nine at the warmest. Tonight, thirteen. Tomorrow, dry, with a high of thirty-one. Thursday, forty-five. The wolf at the door has been let in, and turns out to be rather nice, once he's been given some soup.
 
 ## 2027-02-10 = 1915-02-10
-Our story is set in New York, on Wednesday, February the tenth, nineteen fifteen. Thirteen degrees this morning, then dry, with a high of thirty-one. Tonight, twenty-five. Tomorrow, dry, with a high of forty-five. Friday, forty-nine, and a drop of rain, perhaps. Take heart. The middle of the book is always the coldest part.
+Our story is set in New York, on Wednesday, February the tenth, nineteen fifteen. This morning, thirteen degrees, then dry, with a high of thirty-one. Tonight, twenty-five. Tomorrow, dry, with a high of forty-five. Friday, forty-nine, and a drop of rain, perhaps. Take heart. The middle of the book is always the coldest part.
 
 ## 2027-02-11 = 1915-02-11
 Our story is set in New York, on Thursday, February the eleventh, nineteen fifteen. Dry and milder, with a high of forty-five. Tonight, thirty-nine. Tomorrow, forty-nine, and perhaps a drop of rain. Saturday, dry, and forty-one. A pleasant day for walking to the library, and a pleasanter one for walking back.
@@ -147,4 +147,4 @@ Our story is set in New York, on Friday, February the twenty-sixth, nineteen fif
 Our story is set in New York, on Saturday, February the twenty-seventh, nineteen fifteen. Dry and cold, with a high of thirty-one. Tonight, twenty-four. Tomorrow, dry, with a high of thirty-seven. Monday, the first of March, dry, and thirty-eight. Only a page or two of winter left, we think. We've peeked.
 
 ## 2027-02-28 = 1915-02-28
-Our story is set in New York, on Sunday, February the twenty-eighth, nineteen fifteen. Dry, with a high of thirty-seven. Tonight, twenty-two. Tomorrow, March, dry, with a high of thirty-eight. Tuesday, forty-four. And so February comes to a close, a little damp, a little cold, and, on the whole, very well told. The end.
+Our story is set in New York, on Sunday, February the twenty-eighth, nineteen fifteen. Dry, with a high of thirty-seven. Tonight, twenty-two. Tomorrow, March, dry, with a high of thirty-eight. Tuesday, forty-four. And so February closes, a little damp, a little cold, and, on the whole, very well told. The end.

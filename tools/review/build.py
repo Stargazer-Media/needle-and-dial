@@ -15,6 +15,8 @@ artifact or opened from a local server. Nothing it writes belongs in the reposit
   python3 tools/review/build.py sounders RUN_DIR OUT_DIR --preset 840             newscasts' opens over their sounders (beds.yml)
   python3 tools/review/build.py news STORE_DIR OUT_DIR --preset week --days 2027-01-11..2027-01-17
                                                                                   a week's news, its copy and as it airs (news.yml)
+  python3 tools/review/build.py weather SHELF_DIR OUT_DIR --preset batch --days 2027-01-11..2027-01-17
+                                                                                  the stations' weather, day by day (weather.yml)
 
 --station and --preset name the wording in tools/review/presets.json; a new station's page takes its wording from a
 file of the same shape instead (--copy FILE.json).
@@ -299,6 +301,59 @@ def news(a):
     print('wrote', out / 'index.html', sum(len(d['pieces']) for d in out_days), 'pieces for', len(out_days), 'days')
 
 
+def recorded(f):
+    """What NOAA recorded on a day (weather/facts.json), in a line to read a report beside."""
+    amount = lambda v, what: [] if not v else [f'a trace of {what}' if v == 'T' else f'{v:g} in. of {what}']  # noqa: E731
+    sky = lambda x: next(w for w, most in (('clear', 1), ('partly cloudy', 4), ('mostly cloudy', 7), ('overcast', 8)) if int(x.split('/')[0]) <= most)  # noqa: E731
+    out = [f"high {f['hi']}, low {f['lo']}" + (f", {f['night']} that night" if f['night'] != '?' else '')]
+    out += [', '.join(wet)] if (wet := amount(f['rain'], 'rain or melted snow' if f['snow'] else 'rain') + amount(f['snow'], 'snow')) else ['dry']
+    for part, h in list(zip(('overnight', 'morning', 'afternoon', 'evening'), f.get('hours', []), strict=False))[1:3]:  # the daytime
+        way, mean, most = h[1].split()
+        out.append(f'{part} {sky(h[0])}, ' + ('calm' if way == 'calm' else f'wind {way} {mean}' + (f' to {most}' if most != mean else '') + ' mph') + (f', {h[2]}' if h[2] else ''))
+    return "NOAA's record: " + '; '.join(out) + '.'
+
+
+def weather(a):
+    """The stations' weather as Matt reads and hears it before it airs (docs/weather.md): the days asked for, each
+    station's report as its announcer reads it, the date it's about and what NOAA recorded then, from the weather-audio
+    branch (tools/weather/shelf.py get SHELF_DIR). In the site's own look, a ticket a report in its station's inks."""
+    sys.path.insert(0, str(ROOT / 'tools' / 'weather'))
+    import reports  # noqa: PLC0415
+    days = reports.days_of(a.days)
+    w = {k: v.replace('{first}', days[0]) for k, v in wording('weather', a.preset, a.copy).items()}
+    src, out = pathlib.Path(a.src), fresh(a.out)
+    facts = json.loads((ROOT / 'weather' / 'facts.json').read_text(encoding='utf-8'))['d']
+    long_date = lambda d: f'{d.day} {d:%B %Y}'  # noqa: E731
+    table = {s['key']: s for s in json.loads((ROOT / 'src/stations.json').read_text(encoding='utf-8'))['stations']}
+    keys = [k for k in table if k in reports.stations()]
+    copies, rec = {k: reports.read(k)[0] for k in keys}, {k: json.loads((src / f'{k}.json').read_text(encoding='utf-8'))['days'] for k in keys}
+    out_days = []
+    for day in days:
+        lost = [k for k in keys if day in copies[k]['days'] and day not in rec[k]]
+        if lost:
+            sys.exit(f"{day}: {', '.join(lost)} not on the weather-audio branch: record them first (weather.yml)")
+        rows = []
+        for k in (k for k in keys if day in copies[k]['days']):
+            r, c, d = rec[k][day], copies[k], datetime.date.fromisoformat(copies[k]['days'][day]['as'])
+            (out / 'wx').mkdir(exist_ok=True)
+            shutil.copy2(src / r['file'], out / 'wx' / r['file'])
+            rows.append({'key': k, 'place': c['city'], 'date': long_date(d), 'text': r['text'], 'source': recorded(facts[c['record']][d.isoformat()]),
+                         'file': f"wx/{r['file']}", 'rec': r['file'], 'len': round(r['voice'][1], 1), 'stale': r['copy'] != reports.hash_of(c, day)})
+        if not rows:
+            sys.exit(f'{day}: no station has a report for it')
+        d = datetime.date.fromisoformat(day)
+        out_days.append({'day': day, 'airs': f'{d:%A} {long_date(d)}', 'reports': rows})
+    (out / 'stamps').mkdir()
+    for k in keys:
+        shutil.copy2(ROOT / 'posters' / f'{k}-stamp.webp', out / 'stamps' / f'{k}.webp')
+    stations = [{'key': k, 'call': table[k]['call'], 'name': table[k]['name'], 'inks': table[k]['inks'], 'stamp': f'stamps/{k}.webp'} for k in keys]
+    page = fill('weather.html', w)
+    assert page.count('__DATA__') == 1
+    (out / 'index.html').write_text(page.replace('__DATA__', inline({'stations': stations, 'days': out_days})), encoding='utf-8')
+    files = [f for f in out.rglob('*') if f.is_file()]
+    print('wrote', out / 'index.html', sum(len(d['reports']) for d in out_days), 'reports for', len(out_days), f'days: {len(files)} files, {sum(f.stat().st_size for f in files) / 1e6:.1f} MB')
+
+
 def heard_once(pairs):
     """Introductions, (town, year) pairs that some show has, in which every town and every year is heard: a year of its own
     for each town, then a town for each year left over, the ones heard least."""
@@ -426,7 +481,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split('\n\n', 1)[1])
     sub = ap.add_subparsers(dest='kind', required=True)
     for kind, fn, src in [('audition', audition, 'RENDER_DIR'), ('takes', takes, 'RECORDING_DIR'), ('beds', beds, 'RUN_DIR'), ('jingles', jingles, None), ('promos', promos, 'RECORDING_DIR'), ('intros', intros, 'RECORDING_DIR'), ('sounders', sounders, 'RUN_DIR'),
-                          ('news', news, 'STORE_DIR')]:
+                          ('news', news, 'STORE_DIR'), ('weather', weather, 'SHELF_DIR')]:
         p = sub.add_parser(kind)
         if src:
             p.add_argument('src', metavar=src)
@@ -434,7 +489,7 @@ if __name__ == '__main__':
         p.add_argument('--station' if kind in ('audition', 'takes') else '--preset', dest='station' if kind in ('audition', 'takes') else 'preset',
                        help="the wording in presets.json: a station's key, or a batch's name")
         p.add_argument('--copy', help="a new page's wording, a JSON file shaped like its entry in presets.json")
-        if kind == 'news':
+        if kind in ('news', 'weather'):
             p.add_argument('--days', required=True, help='2027-01-11..2027-01-17, or days separated by commas')
         p.set_defaults(fn=fn)
     a = ap.parse_args()

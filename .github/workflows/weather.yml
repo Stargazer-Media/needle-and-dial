@@ -92,6 +92,8 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
           pip install -q --require-hashes -r requirements/voices.txt
+      - name: How it will say the words with two sounds
+        run: python tools/weather/sounds.py "$STATION"
       - name: Record
         env:
           BY_HAND: ${{ inputs.stations }}

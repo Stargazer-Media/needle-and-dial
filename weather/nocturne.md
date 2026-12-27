@@ -9,7 +9,7 @@ In New York, it is Monday, the eleventh of January, nineteen oh nine. A mild, dr
 In New York, it is Tuesday, the twelfth of January, nineteen oh nine. Dry, with a high of forty-two, and the cold gathering beneath it. Tonight, eighteen. Tomorrow, no higher than thirty-two, with wintry weather, a third of an inch of it. Thursday, more of the same, and thirty-nine. Something in a minor key, perhaps.
 
 ## 2027-01-13 = 1909-01-13
-In New York, it is Wednesday, the thirteenth of January, nineteen oh nine. Eighteen degrees this morning, and thirty-two at the warmest, with a wet and wintry day between them. Tonight, twenty-eight. Tomorrow, wet again, though less so, and thirty-nine. Friday, dry, and forty-three. We'll keep the lamps low, and the strings warm.
+In New York, it is Wednesday, the thirteenth of January, nineteen oh nine. This morning, eighteen degrees, and thirty-two at the warmest, with a wet and wintry day between them. Tonight, twenty-eight. Tomorrow, wet again, though less so, and thirty-nine. Friday, dry, and forty-three. We'll keep the lamps low, and the strings warm.
 
 ## 2027-01-14 = 1909-01-14
 In New York, it is Thursday, the fourteenth of January, nineteen oh nine. A little more of the wintry sort of weather, with a high of thirty-nine. Tonight, thirty-one. Tomorrow, dry, with a high of forty-three. Saturday, colder, with more than two inches of snow. Between the two movements, we suggest, you may cough.
@@ -27,7 +27,7 @@ In New York, it is Sunday, the seventeenth of January, nineteen oh nine. An inch
 In New York, it is Monday, the eighteenth of January, nineteen oh nine. Dry, thirty-three degrees at best, and falling. Tonight, five above zero, the coldest of the winter so far. Tomorrow, dry, with a high of thirty-three. Wednesday, forty. If your fingers are stiff, you're in good company. Ask any pianist.
 
 ## 2027-01-19 = 1909-01-19
-In New York, it is Tuesday, the nineteenth of January, nineteen oh nine. Five degrees this morning, and thirty-three this afternoon, and dry. Tonight, twenty-five. Tomorrow, dry, with a high of forty. Thursday, forty-seven. The cold resolves, slowly, bar by bar, into something almost tender.
+In New York, it is Tuesday, the nineteenth of January, nineteen oh nine. This morning, five degrees, and thirty-three this afternoon, and dry. Tonight, twenty-five. Tomorrow, dry, with a high of forty. Thursday, forty-seven. The cold resolves, slowly, bar by bar, into something almost tender.
 
 ## 2027-01-20 = 1909-01-20
 In New York, it is Wednesday, the twentieth of January, nineteen oh nine. Dry, with a high of forty. Tonight, thirty-three. Tomorrow, dry, with a high of forty-seven. Friday, fifty-three. Each day a little warmer than the last, and no hurry about any of them. Andante, one would say.
@@ -66,7 +66,7 @@ In New York, it is Saturday, the thirtieth of January, nineteen oh nine. Snow, m
 In New York, it is Sunday, the thirty-first of January, nineteen oh nine. It's Schubert's birthday, with new snow on the ground, and he'd have known what to do with that. Dry, and twenty-eight. Tonight, eight degrees. Tomorrow, dry, and no more than twenty, the coldest day of the winter so far.
 
 ## 2027-02-01 = 1909-02-01
-In New York, it is Monday, the first of February, nineteen oh nine. Eight degrees this morning, and only twenty this afternoon, dry and very cold. Tonight, nineteen. Tomorrow, dry, with a high of thirty-six. Wednesday, thirty, and a flake or two of snow. An austere beginning to the month. We rather like it.
+In New York, it is Monday, the first of February, nineteen oh nine. This morning, eight degrees, and only twenty this afternoon, dry and very cold. Tonight, nineteen. Tomorrow, dry, with a high of thirty-six. Wednesday, thirty, and a flake or two of snow. An austere beginning to the month. We rather like it.
 
 ## 2027-02-02 = 1909-02-02
 In New York, it is Tuesday, the second of February, nineteen oh nine. Dry, with a high of thirty-six. Tonight, twenty-five. Tomorrow, a flake or two of snow, with a high of thirty. Thursday, dry, and thirty-seven. The cold loosens its grip on the bow, a little, and then takes it up again.
@@ -141,7 +141,7 @@ In New York, it is Wednesday, the twenty-fourth of February, nineteen oh nine. R
 In New York, it is Thursday, the twenty-fifth of February, nineteen oh nine. Dry, with a high of forty-five, and growing colder. Tonight, twenty-two. Tomorrow, dry, with a high of thirty-seven. Saturday, forty-four. After all that rain, a silence. The silence, too, is part of the music.
 
 ## 2027-02-26 = 1909-02-26
-In New York, it is Friday, the twenty-sixth of February, nineteen oh nine. Twenty-two degrees this morning, then dry, with a high of thirty-seven. Tonight, thirty-four. Tomorrow, dry, with a high of forty-four. Sunday, forty-one, and a flake of snow. A crisp evening, best taken at a moderate pace.
+In New York, it is Friday, the twenty-sixth of February, nineteen oh nine. This morning, twenty-two degrees, then dry, with a high of thirty-seven. Tonight, thirty-four. Tomorrow, dry, with a high of forty-four. Sunday, forty-one, and a flake of snow. A crisp evening, best taken at a moderate pace.
 
 ## 2027-02-27 = 1909-02-27
 In New York, it is Saturday, the twenty-seventh of February, nineteen oh nine. Dry, with a high of forty-four. Tonight, near thirty. Tomorrow, a flake or two of snow, with a high of forty-one. Monday, dry, and forty-one. The winter is in its last movement now, and it's in no hurry to finish.

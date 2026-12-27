@@ -109,16 +109,16 @@ New York, Saturday, February thirteenth, nineteen fifty-four. Eleven above this 
 New York, Sunday, February fourteenth, nineteen fifty-four. Valentine's Day. Flowers are for the living, so buy some. Cloudy, with a south wind and a high of forty-four. Tonight, it stays right there, forty-four. Tomorrow, some sun, and all the way up to sixty-nine, the warmest since November. Tuesday, seventy-one. Rain and trouble by nightfall.
 
 ## 2027-02-15 = 1954-02-15
-New York, Monday, February fifteenth, nineteen fifty-four. Sixty-nine degrees, with some sun, the warmest day since November. People are walking around with their coats open, like they've got nothing to hide. Tonight, clouds, with a low in the fifties. Tomorrow, seventy-one, then rain after dark, and it goes cold in a hurry. Wednesday, rain, fog, and forty-three.
+New York, Monday, February fifteenth, nineteen fifty-four. A high of sixty-nine degrees, with some sun, the warmest day since November. People are walking around with their coats open, like they've got nothing to hide. Tonight, clouds, with a low in the fifties. Tomorrow, seventy-one, then rain after dark, and it goes cold in a hurry. Wednesday, rain, fog, and forty-three.
 
 ## 2027-02-16 = 1954-02-16
-New York, Tuesday, February sixteenth, nineteen fifty-four. Seventy-one degrees in the middle of February. It's a setup. The wind turns northeast this evening, the rain comes in, and it's down to the low forties by midnight. By morning, thirty-eight. Tomorrow, rain and fog, better than half an inch, with a high of forty-three. Thursday, sunny, and fifty-eight.
+New York, Tuesday, February sixteenth, nineteen fifty-four. A high of seventy-one degrees in the middle of February. It's a setup. The wind turns northeast this evening, the rain comes in, and it's down to the low forties by midnight. By morning, thirty-eight. Tomorrow, rain and fog, better than half an inch, with a high of forty-three. Thursday, sunny, and fifty-eight.
 
 ## 2027-02-17 = 1954-02-17
 New York, Wednesday, February seventeenth, nineteen fifty-four. Rain and fog, a north wind, and a high of forty-three. Yesterday was seventy-one, and yesterday isn't taking calls. Tonight, the rain quits, and it clears, with a low of thirty-six. Tomorrow, sunny and windy, with a high of fifty-eight. Friday, sunny again, with a high of fifty-nine.
 
 ## 2027-02-18 = 1954-02-18
-New York, Thursday, February eighteenth, nineteen fifty-four. Sunny, with a brisk northwest wind and a high of fifty-eight. Tonight, clear, with a low of thirty-five. Tomorrow, not a cloud on the books, less wind, and a high of fifty-nine. Saturday, a little fog early, then mostly sunny, and fifty-three. Three good days in a row. Don't get used to it.
+New York, Thursday, February eighteenth, nineteen fifty-four. Sunny, with a brisk northwest wind and a high of fifty-eight. Tonight, clear, with a low of thirty-five. Tomorrow, not a cloud on the books, less wind, and a high of fifty-nine. Saturday, a little fog early, then mostly sunny, and fifty-three. That's three good days in a row. Nobody gets away with four.
 
 ## 2027-02-19 = 1954-02-19
 New York, Friday, February nineteenth, nineteen fifty-four. Nothing but sunshine, and a high of fifty-nine. It's quiet. You know what they say about quiet. Tonight, clear, a little smoke and ground fog, and a low of thirty-six. Tomorrow, sun and a few clouds, with a high of fifty-three. Sunday, a southeast wind, and half an inch of rain.

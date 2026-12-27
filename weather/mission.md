@@ -2,6 +2,7 @@
 record: USW00012960
 hours: 999999-12960 -6
 year: 1971
+pron: winds /wˈɪndz/
 
 ## 2027-01-11 = 1971-01-11
 Houston weather for Monday, January eleventh, nineteen seventy-one. Fog this morning, sunshine this afternoon, winds southwest at nine, and a high of seventy-seven. Tonight, more fog, and fifty-eight. Tomorrow, fog, then overcast, and seventy-four. Wednesday, seventy-eight. All conditions are within limits. For January, they're well within limits.
@@ -19,7 +20,7 @@ Houston weather for Thursday, January fourteenth, nineteen seventy-one. Fog this
 Houston weather for Friday, January fifteenth, nineteen seventy-one. The front is through. Fog early, then clear skies, winds north at fourteen, and a high of seventy. Tonight, clear, and thirty-four. Tomorrow, sunny, and sixty-five. Sunday, seventy-four. That's forty-eight degrees down, and forty back up again. We've ridden rougher trajectories.
 
 ## 2027-01-16 = 1971-01-16
-Houston weather for Saturday, January sixteenth, nineteen seventy-one. Thirty-four degrees this morning, then sunny, winds south at ten, and a high of sixty-five. Tonight, some fog, and forty-four. Tomorrow, fog early, then mostly sunny, and seventy-four. All systems are quiet. Weekend staffing is in effect. So is the barbecue.
+Houston weather for Saturday, January sixteenth, nineteen seventy-one. This morning, thirty-four degrees, then sunny, winds south at ten, and a high of sixty-five. Tonight, some fog, and forty-four. Tomorrow, fog early, then mostly sunny, and seventy-four. All systems are quiet. Weekend staffing is in effect. So is the barbecue.
 
 ## 2027-01-17 = 1971-01-17
 Houston weather for Sunday, January seventeenth, nineteen seventy-one. Fog early, then mostly sunny, with light winds and a high of seventy-four. Tonight, forty-three. Tomorrow, some sun, some clouds, and seventy-one, with a north wind picking up. Tuesday, only fifty-one. Another front is inbound, and it's right on the flight plan.
@@ -31,7 +32,7 @@ Houston weather for Monday, January eighteenth, nineteen seventy-one. Fog early,
 Houston weather for Tuesday, January nineteenth, nineteen seventy-one. Clear and cold, winds north at twelve this morning, and a high of fifty-one. Tonight, clear, and twenty-nine. Tomorrow, sunny, and fifty-nine. Thursday, seventy-five. Pipes, pets and pansies should all be moved to internal power before sunset.
 
 ## 2027-01-20 = 1971-01-20
-Houston weather for Wednesday, January twentieth, nineteen seventy-one. Twenty-nine degrees this morning, then sunny, winds southeast at thirteen, and a high of fifty-nine. Tonight, forty-six. Tomorrow, clouds moving in, and seventy-five. Recovery is proceeding on schedule. The pansies report they are in good condition.
+Houston weather for Wednesday, January twentieth, nineteen seventy-one. This morning, twenty-nine degrees, then sunny, winds southeast at thirteen, and a high of fifty-nine. Tonight, forty-six. Tomorrow, clouds moving in, and seventy-five. Recovery is proceeding on schedule. The pansies report they are in good condition.
 
 ## 2027-01-21 = 1971-01-21
 Houston weather for Thursday, January twenty-first, nineteen seventy-one. Some sun, then clouds, winds southwest at eighteen, and a high of seventy-five. That's twenty-four degrees up from Tuesday. Tonight, cloudy, and sixty-three. Tomorrow, cloudy, breezy, and seventy-eight. Hold on to your papers in the parking lot.
@@ -49,7 +50,7 @@ Houston weather for Sunday, January twenty-fourth, nineteen seventy-one. Clouds,
 Houston weather for Monday, January twenty-fifth, nineteen seventy-one. Fog and drizzle this morning, sunshine this afternoon, winds southwest at thirteen, and a high of eighty-one. Tonight, clearing, and forty-two. Tomorrow, sunny, and seventy-nine. That's a wide swing overnight. Please keep your coat, and your arms, inside the vehicle.
 
 ## 2027-01-26 = 1971-01-26
-Houston weather for Tuesday, January twenty-sixth, nineteen seventy-one. Forty-two degrees this morning, then sunny, winds east at twelve, and a high of seventy-nine. Tonight, clear, and forty. Tomorrow, sunny, a little breezy, and sixty-three. Thursday, seventy-four. No action is required at this time. Go outside, if you can be spared.
+Houston weather for Tuesday, January twenty-sixth, nineteen seventy-one. This morning, forty-two degrees, then sunny, winds east at twelve, and a high of seventy-nine. Tonight, clear, and forty. Tomorrow, sunny, a little breezy, and sixty-three. Thursday, seventy-four. No action is required at this time. Go outside, if you can be spared.
 
 ## 2027-01-27 = 1971-01-27
 Houston weather for Wednesday, January twenty-seventh, nineteen seventy-one. Sunny, winds east at twelve, and a high of sixty-three. Tonight, clear, and thirty-seven. Tomorrow, some sun, some clouds, and seventy-four. Friday, eighty. It's four days to the launch of Apollo Fourteen. In this room, we expect scattered coffee, and some pacing.
@@ -76,7 +77,7 @@ Houston weather for Tuesday, February second, nineteen seventy-one. Overcast, a 
 Houston weather for Wednesday, February third, nineteen seventy-one. Cloudy and much warmer, a drop or two of rain, winds south at fifteen, and a high of seventy-eight. Tonight, cloudy, upper sixties. Tomorrow, wind, a brief thunderstorm, then clearing, and seventy-eight. Apollo Fourteen should be in lunar orbit by morning.
 
 ## 2027-02-04 = 1971-02-04
-Houston weather for Thursday, February fourth, nineteen seventy-one. A brief thunderstorm, gusty southwest winds, and a high of seventy-eight. It's the first measurable rain in twenty-five days, and it measures two hundredths. Tonight, clear, and thirty-four. Tomorrow, sunny, and sixty-six. Apollo Fourteen is in lunar orbit, and lands tomorrow, before dawn.
+Houston weather for Thursday, February fourth, nineteen seventy-one. A brief thunderstorm, gusty southwest winds, and a high of seventy-eight. It's the first measurable rain in twenty-five days, and it measures two hundredths of an inch. Tonight, clear, and thirty-four. Tomorrow, sunny, and sixty-six. Apollo Fourteen is in lunar orbit, and lands tomorrow, before dawn.
 
 ## 2027-02-05 = 1971-02-05
 Houston weather for Friday, February fifth, nineteen seventy-one. Sunny, winds south at nine, and a high of sixty-six. Tonight, clear, and forty. Tomorrow, sun, then clouds, evening thunderstorms, and seventy-two. At eighteen minutes past three this morning, Houston time, Shepard and Mitchell landed on the moon. Visibility there is excellent.
@@ -94,7 +95,7 @@ Houston weather for Monday, February eighth, nineteen seventy-one. Clearing earl
 Houston weather for Tuesday, February ninth, nineteen seventy-one. Sunny, winds north at thirteen, and a high of fifty. Tonight, clear, and twenty-five, for the third night in a row. Tomorrow, sunny, and sixty-three. Apollo Fourteen splashes down this afternoon, in the South Pacific. The water's fine. We checked with the navy.
 
 ## 2027-02-10 = 1971-02-10
-Houston weather for Wednesday, February tenth, nineteen seventy-one. Twenty-five degrees this morning, then sunny, winds south at twelve, and a high of sixty-three. Tonight, clouds moving in, and forty-eight. Tomorrow, mostly cloudy, a sprinkle, and seventy-one. The crew is safely aboard ship. In this room, somebody has found the cigars.
+Houston weather for Wednesday, February tenth, nineteen seventy-one. This morning, twenty-five degrees, then sunny, winds south at twelve, and a high of sixty-three. Tonight, clouds moving in, and forty-eight. Tomorrow, mostly cloudy, a sprinkle, and seventy-one. The crew is safely aboard ship. In this room, somebody has found the cigars.
 
 ## 2027-02-11 = 1971-02-11
 Houston weather for Thursday, February eleventh, nineteen seventy-one. Mostly cloudy, a sprinkle of rain, winds south at sixteen, and a high of seventy-one. Tonight, middle fifties. Tomorrow, sunny, with a very strong northwest wind, and sixty-eight. If it isn't bolted down, bolt it down. If it is bolted down, check the bolts.
@@ -106,13 +107,13 @@ Houston weather for Friday, February twelfth, nineteen seventy-one. Sunny, with 
 Houston weather for Saturday, February thirteenth, nineteen seventy-one. Sunny and calmer, winds northwest at eight, and a high of sixty. Tonight, clear, and thirty-two. Tomorrow, sunny, breezy, and seventy-four. Monday, seventy-eight. All trash can lids have been recovered. Post flight inspection shows some denting.
 
 ## 2027-02-14 = 1971-02-14
-Houston weather for Sunday, February fourteenth, nineteen seventy-one. Thirty-two degrees this morning, then sunny, winds south at sixteen, and a high of seventy-four. Tonight, fifty. Tomorrow, sun and clouds, and seventy-eight. It's Valentine's Day. This is your two minute warning on the flowers.
+Houston weather for Sunday, February fourteenth, nineteen seventy-one. This morning, thirty-two degrees, then sunny, winds south at sixteen, and a high of seventy-four. Tonight, fifty. Tomorrow, sun and clouds, and seventy-eight. It's Valentine's Day. This is your two minute warning on the flowers.
 
 ## 2027-02-15 = 1971-02-15
 Houston weather for Monday, February fifteenth, nineteen seventy-one. Sun and clouds, winds south at twelve, and a high of seventy-eight. Tonight, some fog, and fifty-four. Tomorrow, fog early, then some sun, and eighty. Wednesday, seventy-six. Trending warm. If you have a window in your building, this would be the time to use it.
 
 ## 2027-02-16 = 1971-02-16
-Houston weather for Tuesday, February sixteenth, nineteen seventy-one. Fog early, then some sun, winds south at sixteen, and a high of eighty. Tonight, fog, and sixty. Tomorrow, fog, then clouds and some sun, and seventy-six. Eighty degrees, in the middle of February. We've asked for a second reading, and it agrees.
+Houston weather for Tuesday, February sixteenth, nineteen seventy-one. Fog early, then some sun, winds south at sixteen, and a high of eighty. Tonight, fog, and sixty. Tomorrow, fog, then clouds and some sun, and seventy-six. That's eighty degrees, in the middle of February. We've asked for a second reading, and it agrees.
 
 ## 2027-02-17 = 1971-02-17
 Houston weather for Wednesday, February seventeenth, nineteen seventy-one. Fog this morning, then clouds and some sun, winds southeast at eighteen, and a high of seventy-six. Tonight, cloudy, and sixty-five. Tomorrow, cloudy, windy, and seventy-eight. If you can't see the parking lot, it's still there. It was there when we left it.
@@ -130,10 +131,10 @@ Houston weather for Saturday, February twentieth, nineteen seventy-one. Fog and 
 Houston weather for Sunday, February twenty-first, nineteen seventy-one. A sprinkle this morning, then clearing, with northwest winds at twenty, and a high of seventy-four. Tonight, clear, and thirty. Tomorrow, sunny, breezy, and fifty-eight. That's a drop of forty-four degrees by morning. Please check your blankets for proper deployment.
 
 ## 2027-02-22 = 1971-02-22
-Houston weather for Monday, February twenty-second, nineteen seventy-one. Thirty degrees this morning, then sunny, winds west at sixteen, and a high of fifty-eight. Tonight, clear, and twenty-eight. Tomorrow, sunny, and sixty-eight. It's Washington's Birthday. There were no cherry trees in the flight plan, and we cannot tell a lie.
+Houston weather for Monday, February twenty-second, nineteen seventy-one. This morning, thirty degrees, then sunny, winds west at sixteen, and a high of fifty-eight. Tonight, clear, and twenty-eight. Tomorrow, sunny, and sixty-eight. It's Washington's Birthday. There were no cherry trees in the flight plan, and we cannot tell a lie.
 
 ## 2027-02-23 = 1971-02-23
-Houston weather for Tuesday, February twenty-third, nineteen seventy-one. Twenty-eight degrees this morning, then sunny, light winds, and a high of sixty-eight. Tonight, clouds, and forty-five. Tomorrow, cloudy, and seventy. Thursday, thunderstorms, and nearly an inch of rain. We're calling that one two days out. We feel good about it.
+Houston weather for Tuesday, February twenty-third, nineteen seventy-one. This morning, twenty-eight degrees, then sunny, light winds, and a high of sixty-eight. Tonight, clouds, and forty-five. Tomorrow, cloudy, and seventy. Thursday, thunderstorms, and nearly an inch of rain. We're calling that one two days out. We feel good about it.
 
 ## 2027-02-24 = 1971-02-24
 Houston weather for Wednesday, February twenty-fourth, nineteen seventy-one. Cloudy, winds southeast at thirteen, and a high of seventy. Tonight, cloudy, and fifty-two. Tomorrow, fog, then thunderstorms, nearly an inch of rain, and seventy-one. Umbrellas are go for tomorrow. Galoshes are go. Convertibles are no go.

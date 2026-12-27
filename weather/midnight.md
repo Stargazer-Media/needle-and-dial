@@ -37,7 +37,7 @@ New York, January twentieth, nineteen sixty-five. A few flurries early, some sun
 New York, January twenty-first, nineteen sixty-five. Not a cloud, and a high of thirty-six. Tonight, clear, with a low of thirty. Tomorrow, a warm wind and fifty degrees. Don't trust it. Saturday, rain, then sleet, then snow, and the ice begins to grow.
 
 ## 2027-01-22 = 1965-01-22
-New York, January twenty-second, nineteen sixty-five. Fifty degrees, and clouds closing in. Tonight, rain before dawn. Tomorrow, it turns. Rain to sleet, sleet to snow, and forty-seven degrees down to twenty-four. By dark, everything will be under glass.
+New York, January twenty-second, nineteen sixty-five. A high of fifty degrees, and clouds closing in. Tonight, rain before dawn. Tomorrow, it turns. Rain to sleet, sleet to snow, and forty-seven degrees down to twenty-four. By dark, everything will be under glass.
 
 ## 2027-01-23 = 1965-01-23
 New York, January twenty-third, nineteen sixty-five. Rain, turning to sleet and ice, and temperatures falling to twenty-four. Tap, tap, tap, at the window. It's only the sleet. Tonight, more of it, near twenty-five. Tomorrow, ice, all day, and thirty-two. Hold on to the railing.
@@ -112,7 +112,7 @@ New York, February fourteenth, nineteen sixty-five. Gray skies, and a high of th
 New York, February fifteenth, nineteen sixty-five. Sunshine all day, and a high of forty-one. The snow will be gone by evening, and with it, the evidence. Tonight, thirty-one. Tomorrow, some sun, a southwest wind, and forty-eight. Go out, if you like. We'll wait.
 
 ## 2027-02-16 = 1965-02-16
-New York, February sixteenth, nineteen sixty-five. Sun, clouds, and a high of forty-eight. Tonight, the clouds close over, with a low of thirty. Tomorrow, a little cooler, forty-two, with some sun. Nothing unusual at all. Nothing to be concerned about. Nothing.
+New York, February sixteenth, nineteen sixty-five. Sun, clouds, and a high of forty-eight. Tonight, the clouds draw together, with a low of thirty. Tomorrow, a little cooler, forty-two, with some sun. Nothing unusual at all. Nothing to be concerned about. Nothing.
 
 ## 2027-02-17 = 1965-02-17
 New York, February seventeenth, nineteen sixty-five. Some sun, more cloud, and a high of forty-two. Tonight, cloudy, with a low of thirty-four. Tomorrow, sun and clouds, and fifty. But Friday, the wind gets up, and by Friday midnight, sixteen degrees. Bring in the cat.

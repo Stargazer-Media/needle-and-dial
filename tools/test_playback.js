@@ -243,9 +243,9 @@ async function open(browser, sc, opt) {
   await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: sc.html || HTML }));
   await ctx.route('https://archive.org/download/**', async (route) => {
     const ru = route.request().url();
-    // A slow network keeps the file loading: its first request waits 2.5 s. Only the first, so a load takes
+    // A slow network keeps the file loading: its first request waits 2.5 s, or sc.slowFor ms. Only the first, so a load takes
     // about as long however many range requests the browser makes for it (two or three, as it chooses).
-    if (sc.slow && route.request().method() === 'GET' && !slowed.has(ru) && (sc.slow instanceof Set ? sc.slow.has(ru) : sc.slow.test(ru))) { slowed.add(ru); await sleep(2500); }
+    if (sc.slow && route.request().method() === 'GET' && !slowed.has(ru) && (sc.slow instanceof Set ? sc.slow.has(ru) : sc.slow.test(ru))) { slowed.add(ru); await sleep(sc.slowFor || 2500); }
     const req = route.request(), u = req.url(), h = { 'content-type': 'audio/wav', 'accept-ranges': 'bytes', 'access-control-allow-origin': '*' };
     if (sc.failAll || (sc.failAlways && sc.failAlways.includes(u))) return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not found' });
     if (req.method() === 'GET' && sc.failOnce && sc.failOnce.includes(u) && !failed.has(u)) { failed.add(u); return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not found' }); }
@@ -272,6 +272,7 @@ async function open(browser, sc, opt) {
   // of a recording that won't load, not found. After the page's own route, so it comes first.
   await ctx.route('http://nd.test/audio/**', (r) => {
     const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
+    if (sc.news && /\/audio\/news\//.test(r.request().url())) return r.fulfill({ status: 200, contentType: 'audio/wav', body: sc.news }); // a news recording of the check's own
     if (sc.annFail || !fs.existsSync(f)) return r.fulfill({ status: 404, body: 'not found' });
     return r.fulfill({ status: 200, contentType: 'audio/mpeg', body: fs.readFileSync(f) });
   });
@@ -1466,14 +1467,19 @@ async function promoJoin(browser) {
 // for :34 at the half hour; the network's between its own open and close; one whose takes aren't all there, the day's
 // file alone. Whodunit's sweepers stand in for the takes, and a tone for the day's file. The card marks each as written
 // for the site (audit C9).
+// A tone in stereo for a news recording of so many seconds, as the anchors' recordings are read at 24000.
+function newsTone(secs) {
+  const sr = 24000, n = Math.round(secs * sr), body = Buffer.alloc(44 + 2 * n);
+  body.write('RIFF', 0); body.writeUInt32LE(36 + 2 * n, 4); body.write('WAVEfmt ', 8); body.writeUInt32LE(16, 16); body.writeUInt16LE(1, 20); body.writeUInt16LE(1, 22);
+  body.writeUInt32LE(sr, 24); body.writeUInt32LE(2 * sr, 28); body.writeUInt16LE(2, 32); body.writeUInt16LE(16, 34); body.write('data', 36); body.writeUInt32LE(2 * n, 40);
+  for (let i = 0; i < n; i++) body.writeInt16LE(Math.round(9000 * Math.sin(2 * Math.PI * 330 * i / sr)), 44 + 2 * i);
+  return body;
+}
 async function newsJoin(browser) {
   const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [], name = 'news: each newscast between its open and close, WEMP News’ timed for the half hour';
-  const BODY = 20, sr = 24000, n = BODY * sr, body = Buffer.alloc(44 + 2 * n);
-  body.write('RIFF', 0); body.writeUInt32LE(36 + 2 * n, 4); body.write('WAVEfmt ', 8); body.writeUInt32LE(16, 16); body.writeUInt16LE(1, 20); body.writeUInt16LE(1, 22);
-  body.writeUInt32LE(sr, 24); body.writeUInt32LE(2 * sr, 28); body.writeUInt16LE(2, 32); body.writeUInt16LE(16, 34); body.write('data', 36); body.writeUInt32LE(2 * n, 40);
-  for (let i = 0; i < n; i++) body.writeInt16LE(Math.round(9000 * Math.sin(2 * Math.PI * 330 * i / sr)), 44 + 2 * i);
+  const BODY = 20, body = newsTone(BODY);
   await t.ctx.route('http://nd.test/audio/news/**', (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body }));
   const w = await page.evaluate(async (BODY) => {
     const K = window.SKY, S = K.STATIONS_ALL.find((s) => s.key === 'wemp'), sw = (K.ANN.whodunit || {}).sweeper || [];
@@ -1507,6 +1513,76 @@ async function newsJoin(browser) {
     if (w.chime || !(w.after < 0.002)) problems.push(`sound after the close (a chime?): peak ${w.after.toFixed(4)}`);
     if (w.marks.some((x) => x !== 'Written for Needle & Dial')) problems.push('a newscast the card doesn’t mark as written for the site: ' + JSON.stringify(w.marks));
     if (!w.playing || !/→ WEMP news at 0 of 120 s: open-702\+news\/test-day\.wav\+close-704/.test(w.log)) problems.push('the readied newscast should play, and the log say so: ' + (w.log.split('\n').filter((l) => /WEMP news/.test(l)).join(' | ') || 'no line for it'));
+  }
+  return finish(t, name, problems);
+}
+// The stations' period weather (src/engine/05-weather.js): this week with a report for each day, a tone standing in for
+// the voice, 1.2 s short of its slot. With the screen locked, a show on Whodunit, then its station's report as one
+// readied clip, then what's next; the card gives the station, and the date the forecast is as of. Mission Control's
+// report sits between the Quindar tones. And on the Gramophone, a record that loads late and runs over into the
+// report: the report starts then, from its first word, and plays to its last, past its own slot, before the sweeper.
+const WX_BODY = 16.3, WX_KEYS = ['whodunit', 'gramophone', 'mission'];
+const withWeather = (snaps) => {
+  const c = snaps[0].catalog, d = {};
+  for (let i = -1; i < 7; i++) { const day = new Date(Date.parse(snaps[0].from) + i * 86400000).toISOString().slice(0, 10); d[day] = Object.fromEntries(WX_KEYS.map((k) => [k, `test-${k}.wav|${WX_BODY}|1954${day.slice(4)}`])); }
+  c.weather = { d };
+  return snaps;
+};
+const INLINE_WX = snapshotted ? withWeather(thisWeek({ gap: 2, brk: 12 })) : null;
+if (snapshotted) INLINE_WX[0].levels = INLINE_GAP[0].levels; // the Gramophone's 78s cut to GAP_SOUND, as the load gap's check has them
+const HTML_WX = snapshotted ? inlined(INLINE_WX) : HTML;
+const SCH_WX = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_WX)) : null;
+async function weatherPlay(browser, late) {
+  const name = late ? "the weather: a record that ran over, then the station's report from its first word to its last" : "the weather: a station's report after a show, with the screen locked, and Mission Control's between its tones";
+  const K = late ? S : api.STATIONS.find((x) => x.key === 'whodunit'), nx = (c) => SCH_WX.at(K, c.start + c.seg.d + 0.01);
+  let c = SCH_WX.at(K, tnow() + 90), n1 = nx(c), n2 = nx(n1);
+  const rec = (x) => x.seg.k === 'music' && x.seg.lead === 2 && Math.abs(x.seg.d - (GAP_SOUND + 2)) < 0.05;
+  let before = null; // late: the record before the slow one, which the page opens in
+  for (let k = 0; k < 9000 && !(n1.seg.k === 'news' && media(c) && (late ? before && rec(before) && rec(c) && n2.seg.k === 'imaging' : c.seg.d > 60)); k++) { before = c; c = n1; n1 = n2; n2 = nx(n2); }
+  if (n1.seg.k !== 'news') return { name, ok: false, problems: [`no report on ${K.call} within reach`], log: '' };
+  const first = late ? before : c, sound = (x) => (x.seg.skip || 0) + x.seg.d - (x.seg.lead || 0);
+  const sc = { at: end(first), first, lead: late ? GAP_SOUND / 2 + 2 : 30, html: HTML_WX, tune: late ? null : ['AM', K.f], news: newsTone(WX_BODY), len: { [url(first.seg)]: sound(first) + 3, [url(c.seg)]: sound(c) + 3 } };
+  if (late) { sc.slow = new Set([url(c.seg)]); sc.slowFor = 3600; }
+  const t = await open(browser, sc, { strict: true, timers: 'slow' });
+  const { page } = t, problems = [];
+  if (!late) await page.evaluate(() => window.__lock());
+  // The report as it plays: when it was first seen, how far into it that was, and the furthest it got.
+  await until(page, n1.start - 0.5);
+  let from = null, far = 0, when = 0;
+  for (const stop = end(n1) + (late ? 5 : 1); (await pageNow(page)) < stop; await sleep(150)) {
+    const x = await page.evaluate(() => { const A = window.SKY.A; return { kind: A.kind, at: A.el ? A.el.currentTime : 0, on: !!A.el && !A.el.paused, blob: A.src.startsWith('blob:'), now: Date.now() / 1000 }; });
+    if (x.kind !== 'news') { if (from) break; continue; }
+    if (!x.blob) { problems.push('the report should play as readied, not straight from its file'); break; }
+    if (x.on && x.at > 0) { from = from || x; far = Math.max(far, x.at); when = x.now; }
+  }
+  if (!from) problems.push('the report never played');
+  else {
+    const lag = from.now - from.at - n1.start;
+    if (late ? !(lag > 0.5 && lag < 4) : !(Math.abs(lag) < 1)) problems.push(`the report started ${lag.toFixed(1)} s after its slot opened${late ? '; the record before it ran over by 0.5 to 4 s' : ''}`);
+    if (!(far > WX_BODY - 0.35)) problems.push(`the report was cut ${far.toFixed(1)} s in, its voice ${WX_BODY} s`);
+    if (late && lag > n1.seg.d - WX_BODY && !(when > end(n1))) problems.push('a report that starts that late should run past its slot');
+  }
+  await until(page, n2.start + (late ? 6 : 4));
+  const log = await page.evaluate(() => window.SKY.log()), after = log.slice(log.search(new RegExp(`→ ${K.call} news at `)));
+  if (!new RegExp(`→ ${K.call} news at \\d+ of ${n1.seg.d} s: news/test-${K.key}\\.wav\\n`).test(log)) problems.push(`no line for ${K.call}'s report of ${n1.seg.d} s: ${(/.* news at .*/.exec(log) || ['none for any'])[0]}`);
+  if (!new RegExp(`→ ${K.call} ${n2.seg.k === 'id' || n2.seg.k === 'imaging' ? n2.seg.k : n2.seg.k === 'interval' ? '.*interval' : '\\S+'}`).test(after.slice(after.indexOf('\n')))) problems.push('nothing after the report: ' + after.split('\n').slice(0, 4).join(' | '));
+  if (/couldn't ready|news\/\S+, straight from its file|resync/.test(log)) problems.push('unexpected: ' + /.*(couldn't ready|news\/\S+, straight from its file|resync).*/.exec(log)[0]);
+  if (!late) {
+    const w = await page.evaluate(async ([seg, BODY]) => {
+      const K = window.SKY, W = K.STATIONS_ALL.find((s) => s.key === 'whodunit'), M = K.STATIONS_ALL.find((s) => s.key === 'mission'), d = K.describe(W, seg);
+      const g = Object.assign({}, seg, { nw: 'mission-wx', nf: 'test-mission.wav', d: 19 }), pick = K.newsPick(M, g), e = K.annPrep(M, pick, g.d);
+      for (let i = 0; i < 100 && !e.ready && !e.failed; i++) await new Promise((r) => setTimeout(r, 100));
+      if (!e.ready) return { err: "Mission Control's report was never ready" };
+      const b = new DataView(await window.__T.bytes(e.url)), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2;
+      const peak = (t0, t1) => { let m = 0; for (let i = Math.max(0, Math.round(t0 * sr)); i < Math.min(n, Math.round(t1 * sr)); i++) m = Math.max(m, Math.abs(b.getInt16(44 + 2 * i, true)) / 32768); return m; };
+      return { card: [d.kick, d.title, d.line, d.lic && d.lic.name].join(' / '), q: pick.q, down: peak(0.02, 0.23), hush: peak(0.27, 0.48), voice: peak(0.6, BODY), open: peak(BODY + 0.55, BODY + 0.78), up: peak(BODY + 0.82, BODY + 1.03), after: peak(BODY + 1.12, n / sr) };
+    }, [n1.seg, WX_BODY]).catch((e) => ({ err: String(e) }));
+    if (w.err) problems.push(w.err);
+    else {
+      const asOf = new Date(n1.seg.ns + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+      if (w.card !== `Weather / ${K.call} weather / The forecast as of ${asOf} / Written for Needle & Dial`) problems.push('the card: ' + w.card);
+      if (!w.q || !(w.down > 0.02) || !(w.hush < 0.01) || !(w.voice > 0.1) || !(w.open < 0.01) || !(w.up > 0.02) || !(w.after < 0.002)) problems.push("Mission Control's report should sit between the Quindar tones: " + JSON.stringify(w));
+    }
   }
   return finish(t, name, problems);
 }
@@ -2371,7 +2447,9 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
   const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['a server that ignores ranges: three seeks, then on from where it is', () => seekIgnored(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)],
-    ['introduction: a show from another town, by its town and year; a sweeper when it isn’t ready', () => introPlay(browser)], ['news: each newscast between its open and close, WEMP News’ timed for the half hour', () => newsJoin(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+    ['introduction: a show from another town, by its town and year; a sweeper when it isn’t ready', () => introPlay(browser)], ['news: each newscast between its open and close, WEMP News’ timed for the half hour', () => newsJoin(browser)],
+    ["the weather: a station's report after a show, with the screen locked, and Mission Control's between its tones", () => weatherPlay(browser)], ["the weather: a record that ran over, then the station's report from its first word to its last", () => weatherPlay(browser, true)],
+    ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['soft legal ID read over a concert at the top of the hour', () => softPlay(browser)], ['soft legal ID read over a concert at the top of the hour · iPhone', () => softPlay(browser, IPHONE)],
     ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away', () => softPlay(browser, null, true)], ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away · iPhone', () => softPlay(browser, IPHONE, true)],

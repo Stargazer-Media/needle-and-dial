@@ -2,6 +2,7 @@
 record: USW00093134
 hours: 722874-93134 -8
 year: 2010
+pron: Mardi Gras /mˈɑɹdi ɡɹˌɑ/
 
 ## 2027-01-11 = 2010-01-11
 Hey, it's Monday, January eleventh, twenty ten, in Los Angeles. Sunny, hardly any wind, and a high of eighty-one, the warmest day of the year so far. Tonight, clear, and fifty-three. Tomorrow, sunny, some haze by evening, and seventy-three. Wednesday, a little rain, really early. That's the whole forecast. It's mostly just nice.

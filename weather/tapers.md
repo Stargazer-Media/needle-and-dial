@@ -2,6 +2,7 @@
 record: USW00093134
 hours: 722874-93134 -8
 year: 2007
+pron: batteries /bˈæTəɹiz/ /bˈatəɹiz/
 
 ## 2027-01-11 = 2007-01-11
 Los Angeles, California. January eleventh, two thousand seven. Mostly cloudy and cool, with a high of sixty-four. Tonight, clearing, and forty-eight. Tomorrow, sunny, with a light breeze, and only fifty-seven. The day after, fifty-seven again. Levels are low, but very steady. Zip up your jacket, and don't touch a thing.
@@ -13,7 +14,7 @@ Los Angeles, California. January twelfth, two thousand seven. Sunny and cool, wi
 Los Angeles, California. January thirteenth, two thousand seven. Sunny, with a high of fifty-seven. Tonight, clear, and thirty-six, the coldest night of the winter so far. Tomorrow, sunny, and fifty-six. Cold runs down batteries, so keep the spares in an inside pocket. We learned that during somebody's best encore.
 
 ## 2027-01-14 = 2007-01-14
-Los Angeles, California. January fourteenth, two thousand seven. Thirty-six degrees this morning, then sunny, with a high of fifty-six. Tonight, clear, and thirty-six again. Tomorrow, sunny, and sixty-one. It's a crisp recording, with plenty of treble, and it warms up nicely toward the end.
+Los Angeles, California. January fourteenth, two thousand seven. This morning, thirty-six degrees, then sunny, with a high of fifty-six. Tonight, clear, and thirty-six again. Tomorrow, sunny, and sixty-one. It's a crisp recording, with plenty of treble, and it warms up nicely toward the end.
 
 ## 2027-01-15 = 2007-01-15
 Los Angeles, California. January fifteenth, two thousand seven. A cold start, then sunny, with a high of sixty-one. Tonight, clear, and thirty-seven. Tomorrow, sunny, and sixty-five. That makes nineteen days without rain, which is a very long set. Nobody's called for the encore yet.
@@ -46,7 +47,7 @@ Los Angeles, California. January twenty-third, two thousand seven. Sunny, with a
 Los Angeles, California. January twenty-fourth, two thousand seven. Sunny, with a high of seventy-eight. Tonight, clear, and forty-eight. Tomorrow, sunny, and eighty. The day after, back to sixty-nine. Warm days, cool nights, and thirty degrees between them. That's real dynamic range. You don't get that from a studio.
 
 ## 2027-01-25 = 2007-01-25
-Los Angeles, California. January twenty-fifth, two thousand seven. Sunny, and eighty degrees. Tonight, clear, and forty-seven. Tomorrow, sunny, and sixty-nine. The day after, a little rain in the afternoon, and sixty-two. Eighty's the peak of this set. If you came in late, you missed nothing. It's all on tape.
+Los Angeles, California. January twenty-fifth, two thousand seven. Sunny, and eighty degrees. Tonight, clear, and forty-seven. Tomorrow, sunny, and sixty-nine. The day after, a little rain in the afternoon, and sixty-two. Today's eighty is the peak of this set. If you came in late, you missed nothing. It's all on tape.
 
 ## 2027-01-26 = 2007-01-26
 Los Angeles, California. January twenty-sixth, two thousand seven. Sunny, with a high of sixty-nine. Clouds tonight, and fifty-five. Tomorrow, rain in the afternoon and evening, about a sixth of an inch, and sixty-two. The day after, clearing, and sixty-seven. Pack a bin liner. It's not for you. It's for the recorder.
@@ -55,7 +56,7 @@ Los Angeles, California. January twenty-sixth, two thousand seven. Sunny, with a
 Los Angeles, California. January twenty-seventh, two thousand seven. Some sun, then rain this afternoon and evening, about a sixth of an inch, the first real rain this month, and a high of sixty-two. Tonight, fifty-three. Tomorrow, clouds, then sunshine, and sixty-seven. It's a long drum solo. Nobody ever leaves.
 
 ## 2027-01-28 = 2007-01-28
-Los Angeles, California. January twenty-eighth, two thousand seven. Clouds this morning, sunshine this afternoon, and a high of sixty-seven. Tonight, clear, and fifty-one. Tomorrow, hazy, then sunny, and sixty-six. The day after, cloudy, with a few drops of rain, and sixty. Dry out your cables. Coil them properly this time.
+Los Angeles, California. January twenty-eighth, two thousand seven. Clouds this morning, sunshine this afternoon, and a high of sixty-seven. Tonight, clear, and fifty-one. Tomorrow, hazy, then sunny, and sixty-six. The day after, cloudy, with a few drops of rain, and sixty. So dry out your cables, and coil them properly this time.
 
 ## 2027-01-29 = 2007-01-29
 Los Angeles, California. January twenty-ninth, two thousand seven. Hazy this morning, then sunny, with a high of sixty-six. Clouds tonight, and fifty-four. Tomorrow, cloudy, with a few drops of rain, and sixty. The day after, sixty-four. A little haze over the top end, but the middle's clear as anything.
@@ -115,7 +116,7 @@ Los Angeles, California. February fifteenth, two thousand seven. Sunny, with a h
 Los Angeles, California. February sixteenth, two thousand seven. Sunny, with a high of eighty-three. Tonight, clear, and fifty-five. Tomorrow, sunny, some haze, and eighty-nine. The day after, seventy-six, with a sprinkle in the evening. Come early. Bring water. The support act is also the sun.
 
 ## 2027-02-17 = 2007-02-17
-Los Angeles, California. February seventeenth, two thousand seven. Sunny and hot, with a high of eighty-nine. Tonight, clear, and fifty-eight. Tomorrow, sun, then clouds, a sprinkle by evening, and seventy-six. The day after, sixty-seven. Eighty-nine's as loud as it gets this month. Mind your ears, and your nose.
+Los Angeles, California. February seventeenth, two thousand seven. Sunny and hot, with a high of eighty-nine. Tonight, clear, and fifty-eight. Tomorrow, sun, then clouds, a sprinkle by evening, and seventy-six. The day after, sixty-seven. Today's eighty-nine is as loud as it gets this month. Mind your ears, and your nose.
 
 ## 2027-02-18 = 2007-02-18
 Los Angeles, California. February eighteenth, two thousand seven. Sunny, then clouds, and a sprinkle this evening, with a high of seventy-six. A little more tonight, and fifty-six. Tomorrow, clouds, then sun, and sixty-seven. It went straight from sunshine into rain, with no break between. That's a proper segue.

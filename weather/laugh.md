@@ -6,7 +6,7 @@ year: 1937
 New York weather for Monday, January eleventh, nineteen thirty-seven. A high of thirty-six, and a few snowflakes, just enough to ruin a good hat. Tonight, thirty-three. Tomorrow, forty-six, with a few more flakes that didn't get the message. Wednesday, dry, and forty-six again. We'd do a joke about it, but it's too mild.
 
 ## 2027-01-12 = 1937-01-12
-New York weather for Tuesday, January twelfth, nineteen thirty-seven. Forty-six degrees, with a snowflake here and there, looking lost. Tonight, thirty-four. Tomorrow, dry, and forty-six again. Thursday, sixty-four. In January. Go ahead, put away the snow shovel. That's what it's waiting for.
+New York weather for Tuesday, January twelfth, nineteen thirty-seven. A high of forty-six degrees, with a snowflake here and there, looking lost. Tonight, thirty-four. Tomorrow, dry, and forty-six again. Thursday, sixty-four. In January. Go ahead, put away the snow shovel. That's what it's waiting for.
 
 ## 2027-01-13 = 1937-01-13
 New York weather for Wednesday, January thirteenth, nineteen thirty-seven. Dry, with a high of forty-six. Tonight, forty-three, so somebody forgot to turn off the heat. Tomorrow, sixty-four. Friday, sixty-six, with rain. It's the middle of January, and the snowmen are all calling their lawyers.
@@ -15,25 +15,25 @@ New York weather for Wednesday, January thirteenth, nineteen thirty-seven. Dry, 
 New York weather for Thursday, January fourteenth, nineteen thirty-seven. A high of sixty-four. In January! The bears are getting up, looking at the calendar, and complaining to the front desk. Maybe a sprinkle. Tonight, forty-two. Tomorrow, sixty-six, with nearly half an inch of rain. Bring an umbrella and a bathing suit.
 
 ## 2027-01-15 = 1937-01-15
-New York weather for Friday, January fifteenth, nineteen thirty-seven. Sixty-six degrees, the warmest since November, and it's raining on it. Nearly half an inch. You can't have everything. Where would you keep it? Tomorrow, dry, but only forty-two, and down to twenty-eight. Sunday, rain, and fifty-three. Make up your mind!
+New York weather for Friday, January fifteenth, nineteen thirty-seven. A high of sixty-six degrees, the warmest since November, and it's raining on it. Nearly half an inch. You can't have everything. Where would you keep it? Tomorrow, dry, but only forty-two, and down to twenty-eight. Sunday, rain, and fifty-three. Make up your mind!
 
 ## 2027-01-16 = 1937-01-16
 New York weather for Saturday, January sixteenth, nineteen thirty-seven. Dry, and forty-two. Yesterday was sixty-six, so whoever's been standing with the door open, thank you, that's enough. Tonight, twenty-seven. Tomorrow, rain, three quarters of an inch, and fifty-three. A perfect Sunday, for a duck.
 
 ## 2027-01-17 = 1937-01-17
-New York weather for Sunday, January seventeenth, nineteen thirty-seven. Rain, three quarters of an inch, with a high of fifty-three. Stay home, read the funnies, and let the umbrella go out by itself. Tonight, forty-four. Tomorrow, more rain, and fifty-five. If you're washing the car, you've got a wonderful sense of humor.
+New York weather for Sunday, January seventeenth, nineteen thirty-seven. Rain, three quarters of an inch, with a high of fifty-three. Stay home with the funnies, and let the umbrella go out by itself. Tonight, forty-four. Tomorrow, more rain, and fifty-five. If you're washing the car, you've got a wonderful sense of humor.
 
 ## 2027-01-18 = 1937-01-18
 New York weather for Monday, January eighteenth, nineteen thirty-seven. A little more rain, and a high of fifty-five. Tomorrow, fifty-five again, maybe a sprinkle, and then it gets down to thirty-three. And Wednesday, nearly six inches of snow. That's not a punch line. We only wish it were.
 
 ## 2027-01-19 = 1937-01-19
-New York weather for Tuesday, January nineteenth, nineteen thirty-seven. Fifty-five degrees, with a sprinkle or two. Lovely, isn't it? Tomorrow, snow, nearly six inches, and thirty-three. We thought you'd want to hear it from a friend. Thursday, forty-eight, and it all turns to soup. No crackers.
+New York weather for Tuesday, January nineteenth, nineteen thirty-seven. A high of fifty-five degrees, with a sprinkle or two. Lovely, isn't it? Tomorrow, snow, nearly six inches, and thirty-three. We thought you'd want to hear it from a friend. Thursday, forty-eight, and it all turns to soup. No crackers.
 
 ## 2027-01-20 = 1937-01-20
 New York weather for Wednesday, January twentieth, nineteen thirty-seven. Snow, nearly six inches, the most so far this winter. High of thirty-three. The good news is, it covers up yesterday's mistakes. Tonight, thirty-two. Tomorrow, forty-eight, and slush. Friday, rain on the slush. It's like a layer cake, if you hated cake.
 
 ## 2027-01-21 = 1937-01-21
-New York weather for Thursday, January twenty-first, nineteen thirty-seven. Forty-eight degrees, and yesterday's snow is today's puddle. The deepest part is always right where you step off the curb. Tonight, forty-two. Tomorrow, a quarter inch of rain, and forty-eight again. Galoshes: they're not just funny to say.
+New York weather for Thursday, January twenty-first, nineteen thirty-seven. A high of forty-eight degrees, and yesterday's snow is today's puddle. The deepest part is always right where you step off the curb. Tonight, forty-two. Tomorrow, a quarter inch of rain, and forty-eight again. Galoshes: they're not just funny to say.
 
 ## 2027-01-22 = 1937-01-22
 New York weather for Friday, January twenty-second, nineteen thirty-seven. Rain, a quarter of an inch, and a high of forty-eight. Tomorrow, a little rain, a little snow, and forty-two. That's what they call mixed reviews. By tomorrow night, twenty-nine. Sunday, rain again. This is a rerun, isn't it?
@@ -72,7 +72,7 @@ New York weather for Monday, February first, nineteen thirty-seven. Dry, with a 
 New York weather for Tuesday, February second, nineteen thirty-seven. Groundhog Day. A high of twenty-eight, with a few flurries. The groundhog saw his breath. Tonight, fourteen, the coldest since the first of December. Tomorrow, thirty-three, and dry. If your teeth are chattering, try to do it in time with the music.
 
 ## 2027-02-03 = 1937-02-03
-New York weather for Wednesday, February third, nineteen thirty-seven. Fourteen this morning! We've had warmer receptions in Cleveland. A high of thirty-three, and dry. Tonight, fifteen. Tomorrow, dry, and thirty-one. Friday, a couple of inches of snow. If anybody asks, you heard it here, and you didn't laugh.
+New York weather for Wednesday, February third, nineteen thirty-seven. This morning, fourteen degrees. We've had warmer receptions in Cleveland. A high of thirty-three, and dry. Tonight, fifteen. Tomorrow, dry, and thirty-one. Friday, a couple of inches of snow. If anybody asks, you heard it here, and you didn't laugh.
 
 ## 2027-02-04 = 1937-02-04
 New York weather for Thursday, February fourth, nineteen thirty-seven. Dry, cold, and thirty-one. It's so cold, the cab drivers have their hands in their own pockets. Tonight, twenty-eight. Tomorrow, about two inches of snow, and thirty-three. Saturday, dry, and thirty-seven.
@@ -84,13 +84,13 @@ New York weather for Friday, February fifth, nineteen thirty-seven. Snow, a litt
 New York weather for Saturday, February sixth, nineteen thirty-seven. Dry, with a high of thirty-seven, and about an inch of snow left on the ground. It used to be white. Tonight, thirty-two. Tomorrow, dry, and thirty-nine. Monday, thirty-nine again. Even the thermometer's doing the same joke twice.
 
 ## 2027-02-07 = 1937-02-07
-New York weather for Sunday, February seventh, nineteen thirty-seven. Dry, with a high of thirty-nine. Tonight, thirty-four. Tomorrow, thirty-nine again, with a drop of rain, maybe two. Tuesday, a few more, and fifty-one. Thirty-nine. There's a man on this station who's been that age for years.
+New York weather for Sunday, February seventh, nineteen thirty-seven. Dry, with a high of thirty-nine. Tonight, thirty-four. Tomorrow, thirty-nine again, with a drop of rain, maybe two. Tuesday, a few more, and fifty-one. Nice age, thirty-nine. There's a man on this station who's been it for years.
 
 ## 2027-02-08 = 1937-02-08
-New York weather for Monday, February eighth, nineteen thirty-seven. Thirty-nine degrees, with a sprinkle so light, it's really more of a rumor. Tonight, thirty-nine. That's right, the same. Tomorrow, fifty-one, with a few more drops. Wednesday, forty-one. If you don't like the weather, wait a minute, and then complain about that.
+New York weather for Monday, February eighth, nineteen thirty-seven. A high of thirty-nine degrees, with a sprinkle so light, it's really more of a rumor. Tonight, thirty-nine. That's right, the same. Tomorrow, fifty-one, with a few more drops. Wednesday, forty-one. If you don't like the weather, wait a minute, and then complain about that.
 
 ## 2027-02-09 = 1937-02-09
-New York weather for Tuesday, February ninth, nineteen thirty-seven. Fifty-one degrees, with a few drops of rain. You could leave your overcoat at home, or at the pawnshop, whichever's closer. Tomorrow, forty-one, a flake or two, and down to twenty-seven by night. Thursday, thirty-two. Better go get that coat.
+New York weather for Tuesday, February ninth, nineteen thirty-seven. A high of fifty-one degrees, with a few drops of rain. You could leave your overcoat at home, or at the pawnshop, whichever's closer. Tomorrow, forty-one, a flake or two, and down to twenty-seven by night. Thursday, thirty-two. Better go get that coat.
 
 ## 2027-02-10 = 1937-02-10
 New York weather for Wednesday, February tenth, nineteen thirty-seven. A high of forty-one, with a few snowflakes that couldn't find parking. By tonight, it's down in the twenties. Tomorrow, dry, and thirty-two. Friday, forty-eight. Up, down, up, down. The thermometer must be taking violin lessons.
@@ -111,10 +111,10 @@ New York weather for Sunday, February fourteenth, nineteen thirty-seven. Rain, b
 New York weather for Monday, February fifteenth, nineteen thirty-seven. Dry, with a high of forty-two. The candy's half price today, and so is the romance. Tonight, thirty. Tomorrow, thirty-eight, with a few flurries. Wednesday, dry, and forty-two. It's a weather report, folks. They can't all be gems.
 
 ## 2027-02-16 = 1937-02-16
-New York weather for Tuesday, February sixteenth, nineteen thirty-seven. Thirty-eight degrees, and a few flurries, strictly walk-ons. Tonight, twenty-four. Tomorrow, dry, and forty-two. Thursday, dry, and thirty-nine. It's the kind of week that's so ordinary, it could run for office.
+New York weather for Tuesday, February sixteenth, nineteen thirty-seven. A high of thirty-eight degrees, and a few flurries, strictly walk-ons. Tonight, twenty-four. Tomorrow, dry, and forty-two. Thursday, dry, and thirty-nine. It's the kind of week that's so ordinary, it could run for office.
 
 ## 2027-02-17 = 1937-02-17
-New York weather for Wednesday, February seventeenth, nineteen thirty-seven. Twenty-four this morning, then dry, with a high of forty-two. Tonight, twenty-eight. Tomorrow, thirty-nine. Friday, fifty-one. Your overcoat is getting mixed signals, and frankly, so are we.
+New York weather for Wednesday, February seventeenth, nineteen thirty-seven. This morning, twenty-four, then dry, with a high of forty-two. Tonight, twenty-eight. Tomorrow, thirty-nine. Friday, fifty-one. Your overcoat is getting mixed signals, and frankly, so are we.
 
 ## 2027-02-18 = 1937-02-18
 New York weather for Thursday, February eighteenth, nineteen thirty-seven. Dry, with a high of thirty-nine. Tonight, thirty-two. Tomorrow, dry, and fifty-one. Saturday, fifty-one again, maybe a sprinkle. By Sunday, rain, so if you're planning a parade, talk to somebody in Monday's department. No, wait, that's worse.
@@ -123,7 +123,7 @@ New York weather for Thursday, February eighteenth, nineteen thirty-seven. Dry, 
 New York weather for Friday, February nineteenth, nineteen thirty-seven. Dry, with a high of fifty-one. Tonight, thirty-six. Tomorrow, fifty-one again, with maybe a drop of rain. Sunday, more than a drop. Monday, more than an inch. It's a slow build, but the finish will bring down the house.
 
 ## 2027-02-20 = 1937-02-20
-New York weather for Saturday, February twentieth, nineteen thirty-seven. Fifty-one degrees, with a drop or two of rain. Tonight, forty. Tomorrow, over a quarter inch of rain, and fifty-four. Monday, over an inch. If you lent somebody an umbrella last month, this would be a good time to remember who.
+New York weather for Saturday, February twentieth, nineteen thirty-seven. A high of fifty-one degrees, with a drop or two of rain. Tonight, forty. Tomorrow, over a quarter inch of rain, and fifty-four. Monday, over an inch. If you lent somebody an umbrella last month, this would be a good time to remember who.
 
 ## 2027-02-21 = 1937-02-21
 New York weather for Sunday, February twenty-first, nineteen thirty-seven. Rain, over a quarter of an inch, and fifty-four. Tomorrow's Washington's Birthday, with fifty-four degrees and more than an inch of rain. He crossed the Delaware. Tomorrow, you'll cross Forty-second Street. History will decide who had it worse.
@@ -141,10 +141,10 @@ New York weather for Wednesday, February twenty-fourth, nineteen thirty-seven. D
 New York weather for Thursday, February twenty-fifth, nineteen thirty-seven. Snow, about an inch, and a high of thirty-eight. It looks lovely, on other people's sidewalks. Tonight, twenty. Tomorrow, dry, and thirty-seven. Saturday, dry, and thirty-eight. Even the weather's playing it safe.
 
 ## 2027-02-26 = 1937-02-26
-New York weather for Friday, February twenty-sixth, nineteen thirty-seven. Twenty this morning, then dry, with a high of thirty-seven. Tonight, twenty-three. Tomorrow, thirty-eight, and dry. Sunday, thirty-four, and dry. We asked for spring. They said it's on order.
+New York weather for Friday, February twenty-sixth, nineteen thirty-seven. This morning, twenty, then dry, with a high of thirty-seven. Tonight, twenty-three. Tomorrow, thirty-eight, and dry. Sunday, thirty-four, and dry. We asked for spring. They said it's on order.
 
 ## 2027-02-27 = 1937-02-27
-New York weather for Saturday, February twenty-seventh, nineteen thirty-seven. Dry, with a high of thirty-eight. Tonight, twenty. Tomorrow, dry, and thirty-four. It's February's last night but one, and it's going out the way it came in: cold, and looking for a cheap seat.
+New York weather for Saturday, February twenty-seventh, nineteen thirty-seven. Dry, with a high of thirty-eight. Tonight, twenty. Tomorrow, dry, and thirty-four. February has one more day to play, and it's going out the way it came in: cold, and looking for a cheap seat.
 
 ## 2027-02-28 = 1937-02-28
 New York weather for Sunday, February twenty-eighth, nineteen thirty-seven. Dry, with a high of thirty-four. Tonight, twenty-three. Tomorrow, the first of March, dry, and forty-six. They say it comes in like a lion. This one's coming in like a fellow who's lost his hat. Good night, February. You've been a wonderful month to leave.

@@ -235,6 +235,27 @@ with tempfile.TemporaryDirectory() as tmp:
     else:
         check(os.environ.get('GITHUB_EVENT_NAME') != 'pull_request', "news: no ffmpeg on this runner, so its page goes unchecked (.github/workflows/ci.yml installs it)")
         print(('::warning::' if os.environ.get('GITHUB_ACTIONS') else '') + 'news: no ffmpeg here, so its page is left unbuilt')
+    # the stations' weather, from a stand-in of the weather-audio branch: a day's report for every station, each about its own
+    # date, with what NOAA recorded on it, and one recorded from older words marked so
+    sys.path.insert(0, str(ROOT / 'tools' / 'weather'))
+    import reports
+    ws, day, keys = tmp / 'ws', '2027-01-11', reports.stations()
+    ws.mkdir()
+    for k in keys:
+        c = reports.read(k)[0]
+        mp3(ws / f'wx-{k}-{day}-0123456789.mp3')
+        (ws / f'{k}.json').write_text(json.dumps({'days': {day: {'as': c['days'][day]['as'], 'file': f'wx-{k}-{day}-0123456789.mp3', 'text': c['days'][day]['text'] + ' </script>',
+                                                                 'copy': 'older' if k == 'rocket' else reports.hash_of(c, day), 'voice': [0.05, 17.4]}}}), encoding='utf-8')
+    for p in PRESETS['weather']:
+        out = tmp / f'weather-{p}'
+        if run('weather', ws, out, '--preset', p, '--days', day):
+            m = re.search(r'<script id="data" type="application/json">(.*?)</script>', whole(out, f'weather {p}', r'<script id="data" type="application/json">(.*?)</script>'), re.S)
+            d = json.loads(m.group(1)) if m else {'days': [{'reports': []}], 'stations': []}
+            got = {x['key']: x for x in d['days'][0]['reports']}
+            check(sorted(got) == sorted(keys) == sorted(s['key'] for s in d['stations']), f'weather {p}: a report for every station: {sorted(got)}')
+            check(all((out / x['file']).is_file() and x['source'].startswith("NOAA's record: high ") for x in got.values()) and all((out / s['stamp']).is_file() for s in d['stations']), f'weather {p}: its recordings, figures and stamps')
+            check([k for k, x in got.items() if x['stale']] == ['rocket'], f"weather {p}: a report recorded from older words says so, and only that: {[k for k, x in got.items() if x['stale']]}")
+            check(got.get('whodunit', {}).get('date') == '11 January 1954' and '5.4 in. of snow' in got['whodunit']['source'], f"weather {p}: each with its own date and figures: {got.get('whodunit')}")
     # a new station's wording from a file
     copy = tmp / 'copy.json'
     copy.write_text(json.dumps({k: v for k, v in PRESETS['beds']['jukebox'].items()}), encoding='utf-8')

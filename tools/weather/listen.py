@@ -4,13 +4,15 @@
 the words it heard that aren't the report's are kept with it ("off" in KEY.json: [[as written, as heard], ...]), for a
 person to go through. There are far more reports than anyone will listen to, and a voice can swallow a word or say a
 name wrong. The recognizer mishears too, a composer's name most of all, so a difference is a place to listen, not a
-mistake by itself.
+mistake by itself. And a word that's written one way and said two ("winds") it hears as written, however it was said:
+tools/weather/sounds.py is for those.
 
 Runs in the job that records them (.github/workflows/weather.yml), with requirements/listen.txt in an environment of its
 own; a recording heard already isn't heard again. Needs ffmpeg.
 
   python3 tools/weather/listen.py DIR           # hears each recording in DIR (record.py's), and writes "off" in its KEY.json
-  python3 tools/weather/listen.py --off DIR     # what was heard otherwise in each, a line a difference, the commonest first
+  python3 tools/weather/listen.py --off DIR     # what was heard otherwise in each, a line a difference, the commonest first,
+                                                # but for what's one way of saying it written two ways (alike)
 """
 import collections, difflib, json, os, re, subprocess, sys, time
 
@@ -40,6 +42,17 @@ def words(text):
     t = re.sub(r'\b(\d{1,2})[.:](\d\d?)\b', lambda m: number(int(m[1])) + ' ' + number(int(m[2])), t)
     t = re.sub(r'\b\d{1,3}\b', lambda m: number(int(m[0])), t)
     return re.findall(r"[a-z0-9]+", t.replace("'", ''))
+
+
+# What the recognizer writes in its own way, whatever the voice said: a date's "January 12" for "January twelfth", "St"
+# for Saint, and "in" for the "and" that's said in passing
+PLAIN = {**{o: ONES[n + 1] if n < 19 else TENS[(n + 1) // 10] for n, o in enumerate(ORDINALS) if '-' not in o}, 'saint': 'st', 'and': 'in', 'an': 'in', 'the': '', 'a': ''}
+
+
+def alike(a, b):
+    """Whether two lots of words are one way of saying a thing, written two ways."""
+    a, b = (' '.join(filter(None, (PLAIN.get(w, w) for w in x.split()))) for x in (a, b))
+    return a == b
 
 
 def off(written, heard):
@@ -73,8 +86,9 @@ def hear(where):
             said, _ = model.transcribe(decode(os.path.join(where, e['file'])), language='en', beam_size=5, condition_on_previous_text=False)
             e['off'] = off(e['text'], ' '.join(s.text for s in said))
             n += 1
-            if e['off']:
-                print(f'  {name[:-5]} {day}: ' + '; '.join(f'"{a}" heard as "{b}"' for a, b in e['off']), flush=True)
+            said = [f'"{a}" heard as "{b}"' for a, b in e['off'] if not alike(a, b)]
+            if said:
+                print(f'  {name[:-5]} {day}: ' + '; '.join(said), flush=True)
         with open(p, 'w', encoding='utf-8') as f:
             json.dump(m, f, ensure_ascii=False, indent=1)
     print(f'{n} heard in {time.time() - t0:.0f} s', flush=True)
@@ -87,7 +101,8 @@ def tally(where):
         with open(os.path.join(where, name), encoding='utf-8') as f:
             for day, e in json.load(f)['days'].items():
                 for a, b in e.get('off', ()):
-                    by[a, b].append(f'{name[:-5]} {day[5:]}')
+                    if not alike(a, b):
+                        by[a, b].append(f'{name[:-5]} {day[5:]}')
     for (a, b), at in sorted(by.items(), key=lambda x: (-len(x[1]), x[1])):
         print(f'{len(at):4d}  "{a}" heard as "{b}": ' + ', '.join(at[:6]) + (f' and {len(at) - 6} more' if len(at) > 6 else ''))
 
