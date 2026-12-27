@@ -42,11 +42,11 @@ header.top .sub,header.top .clock{display:inline}.clock{font-weight:800;font-var
 .flag.show{opacity:1}.flag.left{transform:translateX(-100%)}
 
 /* The ticket: the station on its stub, what's on beside it */
-.card{grid-column:2;grid-row:1/3;position:relative;height:174px;display:grid;grid-template-columns:182px minmax(0,1fr);grid-template-rows:repeat(5,min-content) minmax(0,1fr) min-content minmax(22px,min-content);column-gap:24px;padding:13px 20px 11px 0;background:linear-gradient(90deg,var(--paper),var(--paper));font-size:15px;line-height:1.3;
+.card{grid-column:2;grid-row:1/3;position:relative;height:174px;display:grid;grid-template-columns:182px minmax(0,1fr);grid-template-rows:repeat(5,min-content) minmax(0,1fr) min-content minmax(22px,min-content);column-gap:24px;padding:10px 20px 8px 0;background:linear-gradient(90deg,var(--paper),var(--paper));font-size:15px;line-height:1.3;
   -webkit-mask:radial-gradient(circle 9px at 194px 0,#0000 8.6px,#000 9px) top/100% 51% no-repeat,radial-gradient(circle 9px at 194px 100%,#0000 8.6px,#000 9px) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 194px 0,#0000 8.6px,#000 9px) top/100% 51% no-repeat,radial-gradient(circle 9px at 194px 100%,#0000 8.6px,#000 9px) bottom/100% 51% no-repeat}
 .card::before{content:"";position:absolute;left:192.5px;top:16px;bottom:16px;width:3px;background:radial-gradient(circle,var(--key) 1.2px,#0000 1.6px) 0 0/3px 7px}
 .card>*{grid-column:2}.card .prog{grid-row:7}.card .links{grid-row:8}
-.card .st-line{grid-column:1;grid-row:1/-1;display:flex;flex-direction:column;gap:2px;padding:4px 0 1px 18px}.card .call{margin-bottom:auto}
+.card .st-line{grid-column:1;grid-row:1/-1;display:flex;flex-direction:column;gap:2px;padding:6px 0 3px 18px}.card .call{margin-bottom:auto}
 .call{font-weight:900;font-stretch:112%;font-size:39px;line-height:1;letter-spacing:-.04em}.st-name{font-weight:700;font-size:15.5px;line-height:1.2}.st-fmt{font-size:13.5px;line-height:1.24;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .card:not([data-state="tuned"]) .call{font-size:31px}
 .kicker{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

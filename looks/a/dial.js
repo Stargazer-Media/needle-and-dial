@@ -32,7 +32,7 @@ function drawDial() {
     g.push(`<text class="bn" x="${tall ? 7 : 12}" y="${line + (tall ? 3.5 : 5)}">${band}</text>`, `<path d="M${fx(band, a, W)} ${line}H${fx(band, b, W)}" stroke-width="1"/>`);
     for (let f = Math.ceil(a / minor) * minor; f <= b + 1e-9; f += minor) { const x = fx(band, f, W).toFixed(1), major = labels.some((L) => Math.abs(L - f) < minor / 2); g.push(`<path d="M${x} ${line}v${major ? (tall ? 7 : 9) : (tall ? 3.5 : 5)}" stroke-width="${major ? 1.5 : .8}"/>`); }
     labels.forEach((L) => g.push(`<text class="n" x="${fx(band, L, W)}" y="${line - (tall ? 4 : 5)}">${band === 'AM' ? L / 10 : band === 'SW' ? L / 1000 : L}</text>`));
-    const st = bandStations(band).map((S) => ({ S, x: fx(band, S.f, W) })).sort((p, q) => p.x - q.x).filter((o, i, l) => !i || o.x !== l[i - 1].x), lx = spread(st.map((o) => o.x), 38);
+    const st = bandStations(band).map((S) => ({ S, x: fx(band, S.f, W) })).sort((p, q) => p.x - q.x).filter((o, i, l) => !i || o.x !== l[i - 1].x), lx = spread(st.map((o) => o.x), 43);
     st.forEach(({ S, x }, i) => { g.push(`<circle class="s" cx="${x.toFixed(1)}" cy="${line}" r="${act ? (tall ? 2.6 : 3.2) : 2.4}"/>`); if (act && !tall) g.push(`<path class="s" d="M${x.toFixed(1)} ${line + 9.5}L${lx[i].toFixed(1)} ${line + 13.5}" stroke-width=".9"/><text class="c" x="${lx[i].toFixed(1)}" y="${line + 23.5}">${S.call}</text>`); });
     out.push(`<g class="b${act ? ' act' : ''}">${g.join('')}</g>`);
   });

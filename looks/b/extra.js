@@ -69,4 +69,6 @@ function sceneLight() {
 { const w = roadImg('road', ROAD.x0, ROAD.tw * ROAD.n, $('#world'), 'tile'); w.style.filter = 'blur(1px)'; }
 // The volume gauge's face: nought to ten, over three quarters of a turn.
 $('#volFace').innerHTML = Array.from({ length: 21 }, (_, i) => { const a = (-135 + i * 13.5) * Math.PI / 180, p = (r) => `${(50 + r * Math.sin(a)).toFixed(2)} ${(50 - r * Math.cos(a)).toFixed(2)}`; return `<path d="M${p(36)}L${p(i % 2 ? 33.5 : 31)}" class="${i > 16 ? 'hi' : ''}"/>` + (i % 10 ? '' : `<text x="${(50 + 23 * Math.sin(a)).toFixed(1)}" y="${(50 - 23 * Math.cos(a) + 3.6).toFixed(1)}">${i / 2}</text>`); }).join('');
+// The card keeps one height: where what's on next has no room left on it, its line goes.
+new MutationObserver(() => { const l = $('#card .links'), n = $('#card .nextup'); if (n) n.style.visibility = l.scrollHeight > l.clientHeight + 3 ? 'hidden' : ''; }).observe($('#card'), { childList: true });
 ROAD_UP = true; new ResizeObserver(sceneSize).observe($('#scene')); sceneSize(); NARROW.addEventListener('change', drawDial);

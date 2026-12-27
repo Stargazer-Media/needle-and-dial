@@ -70,7 +70,7 @@ header.top{display:flex;align-items:baseline;gap:24px;padding-top:18px;font-size
 .k svg{width:calc(24*var(--p));fill:currentColor;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55))}
 .power{color:#fff3e4;text-shadow:0 -1px 0 rgba(70,0,6,.65)}
 .k:active,.k[aria-pressed="true"]{translate:0 calc(1.5*var(--p));scale:.985}
-#bAM[aria-pressed="true"],#bFM[aria-pressed="true"],#bSW[aria-pressed="true"],#tHi[aria-pressed="true"],#tAm[aria-pressed="true"]{color:var(--red)}
+#bAM[aria-pressed="true"],#bFM[aria-pressed="true"],#bSW[aria-pressed="true"],#tHi[aria-pressed="true"],#tAm[aria-pressed="true"]{color:#7a0612}#power[aria-pressed="true"]{color:#4a0a04;text-shadow:0 1px 0 rgba(255,220,205,.45)}
 .presets{position:absolute;inset:0;pointer-events:none}.presets button{pointer-events:auto;color:#fff6e6;text-shadow:0 -1px 0 rgba(0,0,0,.45);line-height:1.05}
 .presets b{font-weight:700;font-size:calc(18*var(--p));letter-spacing:.01em}.presets .kf1,.presets i{display:none}.presets .kl{font-weight:500;font-size:calc(13.5*var(--p))}
 .presets button:not([data-key]){color:#143d2e;text-shadow:0 1px 0 rgba(255,255,255,.55)}.presets .empty .kh{display:none}

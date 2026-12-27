@@ -110,6 +110,8 @@ $('#volFace').innerHTML = Array.from({ length: 10 }, (_, i) => `<circle cx="${(5
 const inkVol = () => { const v = Math.round(R.vol * 10); $('#volFace').querySelectorAll('circle').forEach((c, i) => c.classList.toggle('on', i < v)); };
 new MutationObserver(inkVol).observe($('#volKnob'), { attributes: true, attributeFilter: ['aria-valuenow'] }); inkVol();
 $('#tuneKnob .star').innerHTML = `<path d="${Array.from({ length: 36 }, (_, i) => { const q = (a, r) => `${(60 + r * Math.cos(a)).toFixed(2)} ${(60 + r * Math.sin(a)).toFixed(2)}`, a = i * Math.PI / 18, b = a + Math.PI / 36; return `M60 60L${q(a, 57)}A57 57 0 0 1 ${q(b, 57)}Z`; }).join('')}"/>`;
+// The card keeps one height: where what's on next has no room left on it, its line goes.
+new MutationObserver(() => { const l = $('#card .links'), n = $('#card .nextup'); if (n) n.style.visibility = l.scrollHeight > l.clientHeight + 3 ? 'hidden' : ''; }).observe($('#card'), { childList: true });
 PRESS_UP = true;
 if (pressStart()) {
   const c = $('#sheet'); c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); PRESS.gl = null; }); c.addEventListener('webglcontextrestored', () => { if (pressStart()) pressSize(); });
