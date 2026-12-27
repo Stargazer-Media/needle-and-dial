@@ -57,7 +57,7 @@ BUILDS = [
     ('research/numbers/curate.py', ['--no-screen'], ['research/numbers', 'catalog/measurements.json', 'src/stations.json'],
      ['catalog/numbers.json', 'research/numbers/held.json', 'research/numbers/curate.md']),
     ('research/jukebox/catalog.py', ['--no-screen'], ['research/jukebox', 'catalog/measurements.json', 'src/stations.json'],
-     ['catalog/jukebox.json', 'research/jukebox/held.json', 'research/jukebox/left-out.json']),
+     ['catalog/jukebox.json', 'research/jukebox/held.json', 'research/jukebox/left-out.json', 'research/jukebox/easter.json']),
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
     ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),
     # Matt's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).
@@ -357,7 +357,10 @@ check(jbc.EASTER.pattern.startswith(lib.SACRED_EASTER.pattern), "the Jukebox's E
 titles = [line.split('|')[4] for line in json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))['e']]
 check(not any(jbc.easter(t) for t in titles), f"the Jukebox: Easter records play all year: {[t for t in titles if jbc.easter(t)][:5]}")
 check('Resurrection of Ukraine' in titles and 'Inneggiamo il signor' not in titles, "the Jukebox: a patriotic song held for Easter, or Cavalleria's Easter hymn playing")
-check(left.get('Easter') == 38, f"the Jukebox: {left.get('Easter')} Easter sides kept for Easter, not 38")
+kept = [line.split('|') for line in json.loads((ROOT / 'research' / 'jukebox' / 'easter.json').read_text(encoding='utf-8'))['e']]
+hymn = [f for f in kept if len(f) > 6]  # Cavalleria's Easter hymn, a set of two; a Polish family's Easter, a part alone, plays no more than the others do
+check(left.get('Easter') == 41 and len(kept) == 40 and all(jbc.easter(f[4]) for f in kept) and [f[6] for f in sorted(hymn, key=lambda f: f[6])] == ['1/2', '2/2'],
+      f"the Jukebox: {left.get('Easter')} Easter sides kept for Easter, not 41, or {len(kept)} to play, not 40")
 # A set of two years' sides plays in its later year's week, whole: the Mad Scene (1917 and 1922) in 1922's, not 1917's.
 import ndlib  # noqa: E402
 k0 = ndlib.date_week(jlib['start'])

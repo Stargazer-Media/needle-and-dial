@@ -156,8 +156,10 @@ function parseCatalog(C) {
       P.hol_stories = Hc.storytime.s.flatMap((s) => s.e.map((e, i) => { const [f, d, t, a] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: a || s.a || '', x: 'LibriVox', hk: K }, s.serial ? { ser: s.i, n: i + 1, of: s.e.length, bk: s.n || '' } : {}); }));
       P.hol_poems = Hc.storytime.p.flatMap((s) => s.e.map((e) => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a, hk: K }; }));
     }
-    if (Hc.gramophone) P.hol_g78 = Hc.gramophone.e.map((e) => { const [id, f, d, y, t, a, k] = sp(e); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record', hk: k || K }; });
-    if (Hc.jukebox) P.hol_juke = jukeItems(Hc.jukebox.e).map((x) => Object.assign(x, { hk: K }));
+    // Its records, in their stations' own lines (a record in parts marked as there), with a kind of day of their own, if
+    // they have one, in a field after (Palm Sunday's, pa, beside Easter's).
+    if (Hc.gramophone) P.hol_g78 = Hc.gramophone.e.map((e) => { const [id, f, d, y, t, a, pt, k] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record', hk: k || K }, pt ? { part: pt.split('/').map(Number) } : {}); });
+    if (Hc.jukebox) P.hol_juke = jukeItems(Hc.jukebox.e).map((x, i) => Object.assign(x, { hk: sp(Hc.jukebox.e[i])[8] || K }));
     // Nocturne's works of the season (Matt's call of 5 Dec 2026), each a program of its movements: holTargets plays a
     // work whole, as the regular rotation does.
     if (Hc.nocturne && C.nocturne) P.hol_nocturne = Hc.nocturne.w.map((w) => Object.assign(workOf(w, K), { hk: K, d: w.t.reduce((a, e) => a + +sp(e)[1], 0) }));
@@ -166,7 +168,7 @@ function parseCatalog(C) {
     if (Hc.numbers) P.hol_numbers = Hc.numbers.p.flatMap((p) => p.e.map((e) => { const [f, d, a, x] = sp(e); return { k: 'prog', id: p.i, f, d: +d, t: a, a, x, g: p.g, hk: K }; }));
     // The season's days, and the tables of its own it carries (04-holidays-blocks.js: Easter's, a movable feast's), out
     // of the way of what walks the lists.
-    Object.defineProperty(P, 'holWin', { value: { from: Hc.from, to: Hc.to, days: Hc.days, only: Hc.only, set: Hc.set, fill: Hc.fill }, enumerable: false });
+    Object.defineProperty(P, 'holWin', { value: { from: Hc.from, to: Hc.to, k: K, days: Hc.days, only: Hc.only, set: Hc.set, fill: Hc.fill }, enumerable: false });
     // What each station's holiday days before the season's one order played, in the order they aired (aired: "item/file"
     // by station): the order puts them last (holLists). Recorded, not drawn again, since a week whose programs differ
     // (one held out, one taken off) would draw those days otherwise.

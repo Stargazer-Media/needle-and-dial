@@ -9,10 +9,13 @@ play (src/engine/04-holidays-blocks.js, P.holWin). To air it another year: --yea
 
   picks.json   station: its programs at set times (at: [day, "HH:MM"], Eastern), each with its Archive item (i), file
                (f) and length in seconds (d), and what its card shows; a work of several movements, or a concert, has
-               its recordings under t. gramophone and jukebox: their records, in their catalogs' lines, the
-               Gramophone's by the day they're for (palm, easter). poems: Story Hour's, for Easter Sunday's gaps.
+               its recordings under t. gramophone and jukebox: the hours their records play on each day (palm, easter).
+               The Gramophone's are here by day, in its catalog's lines; the Jukebox's are the sides its builder kept for
+               Easter (research/jukebox/easter.json), The Palms and Hosanna on Palm Sunday, with a few of its own that
+               suit the day (also). poems: Story Hour's, for Easter Sunday's gaps.
 
     python3 research/easter/build.py [--year 2027]      # Easter Sunday 28 March 2027
+    python3 research/easter/build.py --list             # the files to measure (tools/measure_list.py easter)
 
 Nothing is fetched. A pick whose file or length the surveys (research/library) don't have as given stops it.
 """
@@ -28,7 +31,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 LIBRARY = os.path.join(ROOT, 'research', 'library')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
-PALM, EASTER = 'pa', 'ea'  # the kinds of the Gramophone's days: Palm Sunday's records and Easter's
+PALM, EASTER = 'pa', 'ea'  # the kinds of the record stations' days: Palm Sunday's records and Easter's
+OF_PALM = re.compile(r'^(the palms|les rameaux|hosanna)\b', re.I)  # a side of the Jukebox's for Palm Sunday, by its title
+DAYS = {'palm': (-7, PALM), 'easter': (0, EASTER)}
 NOTE = ("What the stations play for Easter (research/easter/build.py, from picks.json): from and to are its first and last day; "
         "k its kind; days, only, set, fill and sacred its tables (src/engine/04-holidays-blocks.js, tools/blocks.py).")
 
@@ -70,23 +75,33 @@ def catalog(picks, year):
             out[key] = {'s': [{k: r[k] for k in ('i', 'a', 'd', 'v', 'c', 't')} for r in rows]}
         else:
             sys.exit(f'no such station: {key}')
-    rows = []
-    g = picks.get('gramophone')
-    if g:
-        out['gramophone'] = {'e': [e + '|' + kind for part, kind in (('palm', PALM), ('easter', EASTER)) for e in g.get(part, [])]}
-        rows = [[md(-7), md(-7), PALM, 0, *hours(g['hours']['palm'])]] if g.get('palm') else []
-        days |= {-7} if g.get('palm') else set()
-    sacred = {md(n): g['hours'][part] for n, part in ((-7, 'palm'), (0, 'easter')) if g and g.get(part)}
-    only = {'gramophone': [*rows, [md(0), md(0), EASTER, 0, *hours(g['hours']['easter'])]]} if g else {}
-    if picks.get('jukebox'):
-        out['jukebox'] = {'e': picks['jukebox']}
-        only['jukebox'] = [[md(0), md(0), EASTER, 0, 0, 24]]
+    only, sacred, records = {}, {}, {'gramophone': picks.get('gramophone'), 'jukebox': jukebox(picks['jukebox']) if 'jukebox' in picks else None}
+    for key, by_day in records.items():
+        if not by_day:
+            continue
+        mine = [(day, *DAYS[day]) for day in DAYS if by_day.get(day)]
+        width = 7 if key == 'gramophone' else 8  # its line's own fields, before the kind of day
+        out[key] = {'e': ['|'.join([*e.split('|'), *[''] * width][:width] + [kind]) for day, _, kind in mine for e in by_day[day]]}
+        only[key] = [[md(n), md(n), kind, 0, *hours(by_day['hours'][day])] for day, n, kind in mine]
+        days |= {n for _, n, _ in mine}
+        if key == 'gramophone':  # its records of the day play in the hour of its sacred ones, which has the rest of it
+            sacred = {md(n): by_day['hours'][day] for day, n, _ in mine}
     if picks.get('poems'):
         out.setdefault('storytime', {'s': [], 'p': []})['p'] = group(picks['poems'], lambda r: {'i': r[0]}, lambda r: f'{r[1]}|{r[2]}|{r[3]}|{r[4]}')
     first, last = min(days), max(days)
     every = [md(first), md(last), EASTER, 0, 0, 24]  # a station's day: its programs at set times, and nothing drawn
     return {'from': (sunday + datetime.timedelta(days=first)).isoformat(), 'to': (sunday + datetime.timedelta(days=last)).isoformat(), 'k': EASTER, 'note': NOTE,
             'days': [every], 'only': only, 'set': sets, 'fill': [[md(0), 0, picks.get('open', 1)]], 'sacred': sacred, **out}
+
+
+def jukebox(p):
+    """The Jukebox's sides for each day, as its picks' hours and the rest name them."""
+    with open(os.path.join(ROOT, 'research', 'jukebox', 'easter.json'), encoding='utf-8') as f:
+        kept = json.load(f)['e']
+    with open(os.path.join(ROOT, 'catalog', 'jukebox.json'), encoding='utf-8') as f:
+        by = {e.split('|')[0]: e for e in json.load(f)['e']}
+    palm = [e for e in kept if OF_PALM.search(e.split('|')[4])]
+    return {'hours': p['hours'], 'palm': palm, 'easter': sorted([e for e in kept if e not in palm] + [by[i] for i in p.get('also', [])], key=lambda e: e.split('|')[3])}
 
 
 def hours(span):
@@ -136,11 +151,39 @@ def check(picks):
     return out
 
 
+def measure_list(H):
+    """Every file the catalog names, in the form tools/loudness_survey.js measures from: dist/easter-all.json."""
+    files = []
+
+    def add(pool, item, name, secs, title):
+        files.append({'pool': pool, 'id': item, 'f': name, 'd': round(float(secs)), 't': title})
+    for key, c in H.items():
+        for kind, pool in (('s', key), ('p', 'poems' if key == 'storytime' else key)) if isinstance(c, dict) and key in (*OTR, 'storytime', 'numbers') else ():
+            for s in c.get(kind, []):
+                for e in s['e']:
+                    add(pool, s['i'], *e.split('|')[:3])
+        for w in (c.get('w') or c['s']) if key in ('nocturne', 'tapers') else ():
+            for e in w['t']:
+                add(key, w['i'], *e.split('|')[:3])
+        if key in ('gramophone', 'jukebox'):
+            for e in c['e']:
+                item, name, secs, _, title = e.split('|')[:5]
+                add('g78' if key == 'gramophone' else 'juke', item, name, secs, title)
+    os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
+    with open(os.path.join(ROOT, 'dist', 'easter-all.json'), 'w', encoding='utf-8') as f:
+        json.dump({'made': 'easter', 'seed': 0, 'pools': {}, 'files': files}, f)
+    print(len(files), 'files to measure')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--year', type=int, default=2027)
+    ap.add_argument('--list', action='store_true', help='write the files of catalog/easter.json as it stands to dist/easter-all.json, to measure')
     ap.add_argument('--no-check', action='store_true', help="don't look the picks up in the surveys")
     a = ap.parse_args()
+    if a.list:
+        with open(os.path.join(ROOT, 'catalog', 'easter.json'), encoding='utf-8') as f:
+            return measure_list(json.load(f))
     with open(os.path.join(HERE, 'picks.json'), encoding='utf-8') as f:
         picks = json.load(f)
     wrong = [] if a.no_check else check(picks)

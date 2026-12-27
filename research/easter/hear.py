@@ -61,7 +61,7 @@ def main():
         mine = share(json.load(f), part, parts)
     ears, t0, done = listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} recordings, {sum(r[2] for r in mine) / 3600:.1f} hours', flush=True)
-    for ident, name, secs, what, station, *some in mine:
+    for ident, name, _secs, what, station, *some in mine:
         if time.time() - t0 > HOURS * 3600:
             print(f'NOT HEARD, out of time: {ident}/{name}', flush=True)
             continue

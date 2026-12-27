@@ -19,6 +19,7 @@ const HOL_ONLY = { jukebox: [['12-24', '12-25', 'xm', 0, 0, 24]] };
 // gap opens with as many as its row's third number says, and the station's own fill takes the rest.
 const HOL_FILL = [['12-24', 12], ['12-25', 0]];
 const holPoolOf = (S, P) => (S.key === 'storytime' ? P.hol_stories : S.key === 'gramophone' ? P.hol_g78 : S.key === 'jukebox' ? P.hol_juke : S.key === 'tapers' ? P.hol_shows : P['hol_' + S.key]);
+const holPool = (S, P) => { const pool = holPoolOf(S, P); return pool && S.type === 'music' ? joinParts(pool) : pool; }; // a record in parts plays whole, as in the station's rotation
 const dayOf = (week, d) => new Date((weekStart(week) + d * DAY) * 1000).toISOString().slice(0, 10); // a schedule day starts at midnight Eastern (Central before 7 Dec 2026), 04:00 to 06:00 UTC: its UTC date is its date
 function holDay(S, P, ymd) {
   const W = P.holWin;
@@ -226,7 +227,7 @@ function blockTargets(S, week, P) {
 }
 
 function holTargets(S, week, P) {
-  const pool = holPoolOf(S, P), out = cdTargets(S, week, P).concat(blockTargets(S, week, P), nightTargets(S, week, P)), music = S.type === 'music';
+  const pool = holPool(S, P), out = cdTargets(S, week, P).concat(blockTargets(S, week, P), nightTargets(S, week, P)), music = S.type === 'music';
   if (!pool || !pool.length) return out.sort((a, b) => a.at - b.at);
   const lists = holLists(S, P, pool, dayOf(week, 6)), set = holSet(S, P);
   for (let d = 0; d < 7; d++) {
@@ -251,8 +252,9 @@ function holTargets(S, week, P) {
       const parts = pool.filter((x) => x.ser).sort((a, b) => (a.ser < b.ser ? -1 : a.ser > b.ser ? 1 : a.n - b.n));
       if (parts.length) out.push({ at: D + 18 * HOUR, pg: { items: parts, meta: null }, exact: true, top: true, end }); // its legal ID at 6 PM
     }
-    // As many as fit in the day's hours (holCount), spread over them, in the day's order (holLists).
-    const list = lists.get(ymd) || [], span = (day.h1 - day.h0) * HOUR, n = list.length ? holCount(day, list, music) : 0;
+    // As many as fit in the day's hours (holCount), spread over them, in the day's order (holLists). A season's own hours
+    // may be one or two of a morning, so there the last is due ten minutes sooner, with room left for it.
+    const list = lists.get(ymd) || [], span = (day.h1 - day.h0) * HOUR - (P.holWin.days ? 600 : 0), n = list.length ? holCount(day, list, music) : 0;
     for (let i = 0; i < n && i < list.length; i++) {
       const at = D + day.h0 * HOUR + Math.floor((i * span) / n), x = list[i];
       out.push(x.items ? { at, pg: { meta: x.meta, items: x.items }, end } : { at, item: x, end }); // a work: its movements, one program

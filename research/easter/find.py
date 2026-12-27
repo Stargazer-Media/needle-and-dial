@@ -126,7 +126,7 @@ def librivox():
 
 
 def g78():
-    found = ask('g78', f'collection:78rpm AND title:({SONGS}) AND year:[1890 TO 1926]', f'collection:78rpm AND subject:(easter OR lent OR "holy week") AND year:[1890 TO 1926]', pages=3)
+    found = ask('g78', f'collection:78rpm AND title:({SONGS}) AND year:[1890 TO 1926]', 'collection:78rpm AND subject:(easter OR lent OR "holy week") AND year:[1890 TO 1926]', pages=3)
     ids = [i for i, d in found.items() if not i.startswith('loc-jukebox-')]  # the Jukebox's survey has the Library's sides
     read('g78', found, ids[:700], most=6)
     return found
