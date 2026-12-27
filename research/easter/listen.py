@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """The page to hear Easter's programs on before they air: every one of catalog/easter.json's, by day and station, with a
-button that plays it, the places in it that are about Easter to jump to (picks.json's j, in seconds), and one that marks
-it to leave out. The announcers' Easter lines come first, once they're recorded (audio/announcements, approved or waiting
-to be). It's the commercials' page (research/spots/page.py), filled with these.
+button that plays it, one that jumps to where it first turns to Easter (picks.json's j, in seconds) unless that's in its
+first half minute, and one that marks it to leave out. The announcers' Easter lines come first, once they're recorded
+(audio/announcements, approved or waiting to be). It's the commercials' page (research/spots/page.py), filled with these.
 
     python3 research/easter/listen.py [--out DIR]  # writes DIR/easter.html (tools/build.py --preview: in listen/)
 
@@ -26,7 +26,7 @@ import page as spots  # noqa: E402
 
 CENTRAL, EASTERN = zoneinfo.ZoneInfo('America/Chicago'), zoneinfo.ZoneInfo('America/New_York')
 SAID = ('What the stations would play for Easter: {n} programs, records and poems, {h:.1f} hours in all{lines}. Times are Central. '
-        'The small buttons jump to where a program turns to Easter.')
+        'A small button with a time jumps to where the program first turns to Easter.')
 LINES = ('easter', 'easter-greeting')  # the promos in tools/voices/scripts.txt
 ON = {-7: 'Palm Sunday', -2: 'Good Friday', -1: 'Holy Saturday', 0: 'Easter Sunday'}
 
@@ -59,7 +59,7 @@ def rows(picks, year):
         for r in sets:
             t = when(*r['at'])
             at = clock(t) + ('' if t.date() == sunday + datetime.timedelta(days=r['at'][0]) else t.strftime(' %A'))
-            more = {'n': r.get('say'), 'j': r.get('j')}
+            more = {'n': r.get('say'), 'j': [r['j']] if r.get('j', 0) >= 30 else None}
             if isinstance(r['t'], list):
                 whole = r['n'] if key == 'nocturne' else r['v']
                 for e in r['t']:
