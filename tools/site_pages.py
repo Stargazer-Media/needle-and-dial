@@ -21,7 +21,7 @@ import html
 import json
 import re
 
-from ndlib import ROOT, SITE, TABLE, head_catalog, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, week_date, week_index
+from ndlib import ROOT, SITE, TABLE, follow, head_catalog, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, week_date, week_index
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -73,7 +73,9 @@ thead th{font-weight:700;font-size:14px;color:var(--soft)}th.band{padding-top:24
 .dial .call{position:relative;height:66px;padding-left:68px;white-space:nowrap}.dial .call::before{content:"";position:absolute;left:0;top:6px;width:54px;height:54px;background:var(--fl) var(--small) center/cover}.dial .nm{font-weight:700}
 h2[data-key]{display:grid}h2[data-key]::before{content:"";grid-area:1/1;width:min(100%,200px);aspect-ratio:10/13;margin-bottom:14px;background:var(--grain),var(--fl) var(--big) center/cover}
 h2[data-key]::after{content:"";grid-area:1/1;width:176px;aspect-ratio:2.9;margin:13px 0 0 12px;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
-footer{padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}
+footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}
+.follow p{margin:0 0 10px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;gap:10px}
+.follow a{display:grid;place-items:center;min-width:48px;min-height:48px;padding:5px 15px;background:var(--grain) var(--paper);box-shadow:inset 0 0 0 2px var(--rim);color:var(--key);font-weight:700;font-size:17px;line-height:1.15;text-decoration:none}@media(hover:hover){.follow a:hover{background:var(--grain) var(--tint);text-decoration:none}}
 @media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
 @media(max-width:899px){.head{padding-bottom:30px}.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}h2{position:static}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
 @media(max-width:599px){.top{padding-top:8px}.home{font-size:21px;padding:11px 0}nav ul{gap:0 18px}nav a{font-size:15px}
@@ -172,7 +174,8 @@ def page(name, title, desc, body, listed):
 {sections(typeset(text))}
 </div>
 </main>
-<footer>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="https://archive.org/donate">Donate to the Internet Archive</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</footer>
+<footer><div>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="https://archive.org/donate">Donate to the Internet Archive</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</div>
+{follow()}</footer>
 </body>
 </html>
 """
