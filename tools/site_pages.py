@@ -35,25 +35,29 @@ PRINT = TABLE['print']
 CSS = """@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
 @font-face{font-family:Archivo;font-weight:400 900;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0300-0303,U+0305-0307,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Archivo Fallback';src:local('Arial'),local('Helvetica');size-adjust:98%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%}
-:root{--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--rule:color-mix(in srgb,var(--key) 35%,var(--paper));--tint:color-mix(in srgb,var(--key) 12%,var(--paper));--gut:max(2.4vw,14px);--side:max(var(--gut),(100% - 1240px)/2);--sans:Archivo,'Archivo Fallback',Arial,sans-serif}
+:root{--grain:url(posters/grain.webp);--rim:#0000;--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--rule:color-mix(in srgb,var(--key) 35%,var(--paper));--tint:color-mix(in srgb,var(--key) 12%,var(--paper));--gut:max(2.4vw,14px);--side:max(var(--gut),(100% - 1240px)/2);--sans:Archivo,'Archivo Fallback',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--flood);scrollbar-color:var(--key) var(--paper)}
-body{margin:0;background:var(--paper);color:var(--key);font:17px/1.55 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--grain) var(--flood);color:var(--key);font:17px/1.55 var(--sans);overflow-x:clip}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}@media(hover:hover){a:hover{text-decoration-thickness:2px}}
 :focus-visible{outline:3px solid var(--key);outline-offset:3px}
 ::selection{background:var(--key);color:var(--paper)}
-/* The poster: the site's name and the pages across its top, the page's title and what it's about, and the hut and mast */
-.top{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:12px var(--side) 0;background:var(--flood)}
+/* The poster: the site's name and the pages across its top, the page's title and what it's about, and the hut and mast,
+   its waves going out over all of it: a screen of dots, turned as the press turns it, that shows through rings */
+.top{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:12px var(--side) 0}
 .home{padding:9px 0;font-weight:900;font-stretch:125%;font-size:30px;line-height:1;letter-spacing:-.03em;text-decoration:none}
 nav ul{display:flex;flex-wrap:wrap;gap:0 24px;margin:0;padding:0;list-style:none}
 nav a{display:block;padding:11px 0;font-weight:700;font-size:16px;line-height:22px;text-decoration:none}
 @media(hover:hover){nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
-.head{position:relative;display:grid;align-content:end;min-height:380px;padding:clamp(28px,6vw,72px) var(--side) 40px;background:var(--flood)}.head>*{max-width:calc(100% - 372px)}
-.head::after{content:"";position:absolute;right:var(--side);bottom:0;width:380px;height:380px;background:var(--pic) center/cover;pointer-events:none;mask:linear-gradient(90deg,#0000,#000 14%,#000 88%,#0000),linear-gradient(#0000,#000 12%);mask-composite:intersect}
+.head{--art:clamp(300px,34vw,460px);position:relative;isolation:isolate;display:grid;align-content:end;min-height:var(--art);padding:clamp(28px,5vw,56px) var(--side) 44px}.head>*{max-width:calc(100% - var(--art) - 12px)}
+.head::before,.head::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.head::after{right:var(--side);bottom:0;width:var(--art);height:var(--art);background:var(--pic) center/contain no-repeat}
+.head::before{--r:1250px;right:calc(var(--side) + var(--art)*.345 - var(--r));bottom:calc(var(--art)*.8 - var(--r));width:calc(2*var(--r));height:calc(2*var(--r));rotate:22deg;background:radial-gradient(circle,var(--wave) 2px,#0000 2.5px) 0 0/7px 7px;--rings:repeating-radial-gradient(circle,#0000 0 16px,#000 21px 25px,#0000 30px 46px),radial-gradient(closest-side,#000 10%,#0000);-webkit-mask:var(--rings);-webkit-mask-composite:source-in;mask:var(--rings);mask-composite:intersect}
 h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.04em;text-wrap:balance}
 .lede{margin:0;font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;text-wrap:pretty}
-/* Its text: each part's heading beside what it heads */
-main>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}main>section+section{border-top:1px solid var(--rule)}main>section[hidden]{display:none}main>section>div{grid-column:2}
+/* Its text, on plain paper: each part's heading beside what it heads */
+.text{position:relative;background:var(--grain) var(--paper)}
+.text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}
 h2{align-self:start;position:sticky;top:18px;margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:clamp(24px,2.5vw,30px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0 0 14px;max-width:68ch}p,li{text-wrap:pretty}
@@ -61,30 +65,32 @@ ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;bor
 ul.plain>.n{display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:0 16px;align-items:baseline}.count{font-weight:900;font-stretch:112%;font-size:21px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
 .call{font-weight:800}
 article{padding:18px 0 6px;border-top:1px solid var(--rule)}article:first-child{padding-top:0;border-top:0}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
-summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--tint);font-weight:700;cursor:pointer}
-/* A station's row on About, with its preset's poster, and its part of Credits, with its own */
-[data-key]{--fl:var(--g);--small:var(--sday);--big:var(--day)}
+summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:0 0 0 1px var(--rim);font-weight:700;cursor:pointer}
+/* A station's row on About, with its preset's picture, and its part of Credits, with its poster */
+[data-key]{--fl:var(--g);--cl:var(--l);--small:var(--sday);--big:var(--day)}
 table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}th,td{padding:7px 18px 7px 0;border-top:1px solid var(--rule);text-align:left}thead th,tr:first-child>.band{border-top:0}
 thead th{font-weight:700;font-size:14px;color:var(--soft)}th.band{padding-top:24px;font-weight:800;font-stretch:112%;font-size:18px;letter-spacing:-.02em}
 .dial .call{position:relative;height:66px;padding-left:68px;white-space:nowrap}.dial .call::before{content:"";position:absolute;left:0;top:6px;width:54px;height:54px;background:var(--fl) var(--small) center/cover}.dial .nm{font-weight:700}
-h2[data-key]::before{content:"";display:block;width:min(100%,200px);aspect-ratio:1;margin-bottom:14px;background:var(--fl) var(--big) center/cover}
-footer{padding:34px var(--side) 52px;background:var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}
-@media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--small:var(--snight);--big:var(--night)}footer{background:var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
-@media(max-width:899px){.head{min-height:270px;padding-bottom:30px}.head>*{max-width:calc(100% - 250px)}.head::after{width:270px;height:270px}main>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}main>section>div{grid-column:1}h2{position:static}h2[data-key]{display:flex;align-items:center;gap:14px}h2[data-key]::before{flex:none;width:72px;margin:0}}
+h2[data-key]{display:grid}h2[data-key]::before{content:"";grid-area:1/1;width:min(100%,200px);aspect-ratio:10/13;margin-bottom:14px;background:var(--grain),var(--fl) var(--big) center/cover}
+h2[data-key]::after{content:"";grid-area:1/1;width:176px;aspect-ratio:2.9;margin:13px 0 0 12px;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
+footer{padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}
+@media(prefers-color-scheme:dark){:root{--rim:color-mix(in srgb,var(--key) 42%,var(--flood));--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
+@media(max-width:899px){.head{padding-bottom:30px}.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}h2{position:static}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
 @media(max-width:599px){.top{padding-top:8px}.home{font-size:21px;padding:11px 0}nav ul{gap:0 18px}nav a{font-size:15px}
-  .head{min-height:0;padding:26px var(--side) 0}.head>*{max-width:none}.head::after{position:static;justify-self:end;width:164px;height:164px;margin-top:-2px}
+  .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}
   .dial,.dial tbody,.dial tr,.dial td,.dial th{display:block}.dial thead{display:none}.dial tr{position:relative;min-height:70px;padding:7px 0 7px 68px;border-top:1px solid var(--rule)}.dial tr:has(.band){min-height:0;padding:20px 0 6px;border:0}
   .dial td,.dial th,.dial .band{height:auto;padding:0;border:0}.dial .call{position:static;height:auto;padding:0}.dial .call::before{top:8px}.dial .fmt{font-size:15px;color:var(--soft)}ul.plain>.n{grid-template-columns:3.2em minmax(0,1fr);gap:0 12px}}
-@media(forced-colors:active){.head::after,.dial .call::before,h2[data-key]::before{forced-color-adjust:none}}"""
+@media(forced-colors:active){.head::before{display:none}.head::after,.dial .call::before,h2[data-key]::before,h2[data-key]::after{forced-color-adjust:none}}"""
 
 
 def page_inks(name):
-    """A page's own colours: its ground, its key ink and the paper by day; by night the ground's its key ink, as a
-    station's is, and its ground, lifted, letters it (src/index.template.html)."""
-    ground, _, _, key = PRINT['pages'][name]
+    """A page's own colours: its ground, its key ink, the paper and its mast's waves by day (none from a silent one); by
+    night the ground's its key ink, as a station's is, and its ground, lifted, letters it (src/index.template.html)."""
+    ground, first, _, key = PRINT['pages'][name]
     pic = lambda end: f'url(posters/page-{name}{end}.webp)'  # noqa: E731
-    return (f':root{{color-scheme:light;--flood:{ground};--key:{key};--paper:{PRINT["paper"]};--pic:{pic("")}}}'
-            f'@media(prefers-color-scheme:dark){{:root{{color-scheme:dark;--flood:{key};--key:{lifted(ground)};--paper:color-mix(in srgb,var(--flood) 90%,var(--key));--pic:{pic("-night")}}}}}\n')
+    wave = lambda a, much: '#0000' if name in PRINT['silent'] else f'color-mix(in srgb,{a} {much}%,{first})'  # noqa: E731
+    return (f':root{{color-scheme:light;--flood:{ground};--key:{key};--paper:{PRINT["paper"]};--wave:{wave(ground, 76)};--pic:{pic("")}}}'
+            f'@media(prefers-color-scheme:dark){{:root{{color-scheme:dark;--flood:{key};--key:{lifted(ground)};--paper:color-mix(in srgb,var(--flood) 90%,var(--key));--wave:{wave(key, 70)};--pic:{pic("-night")}}}}}\n')
 
 
 def flabel(s):
@@ -137,7 +143,7 @@ def page(name, title, desc, body, listed):
     key = name.split('.')[0]
     posters = poster_css() + '\n' if ' data-key="' in body else ''  # the stations', where it shows them
     lede, _, text = body.partition('</p>')
-    nav = '<ul>' + ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(t)}</a></li>' for f, t in PAGES) + '</ul>'
+    nav = '<ul>' + ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(t.replace("'", '’'))}</a></li>' for f, t in PAGES) + '</ul>'
     robots = '' if listed else '<meta name="robots" content="noindex">\n'
     ground, _, _, ink = PRINT['pages'][key]
     out = f"""<!DOCTYPE html>
@@ -161,7 +167,9 @@ def page(name, title, desc, body, listed):
 <main>
 <div class="head"><h1>{esc(title.replace("'", '’'))}</h1>
 {lede}</p></div>
+<div class="text">
 {sections(text)}
+</div>
 </main>
 <footer>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./">Back to the radio</a> · <a href="https://archive.org/donate">Donate to the Internet Archive</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</footer>
 </body>

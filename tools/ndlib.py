@@ -785,12 +785,13 @@ def lifted(ink):
 
 def poster_css():
     """The stations' posters for a page's style: the paper they're printed on, and on whatever carries a station's key (a
-    preset, a row of the list) its ground and key ink (inks, in src/stations.json), its ground as it letters the page by
-    night, and its pictures (posters/, printed by tools/posters.py): the small poster and the preset's by day and by
-    night, and the call letters. The template says which are shown when."""
+    preset, a row of the list) its ground and key ink (inks, in src/stations.json), the ink its call letters are in (lead,
+    there: its first colour, or its second), its ground as it letters the page by night, and its pictures (posters/,
+    printed by tools/posters.py): the wall's poster and the preset's by day and by night, and the call letters. The
+    template says which are shown when."""
     pics = {'day': '', 'night': '-night', 'sday': '-stamp', 'snight': '-stamp-night'}
     return '\n'.join([f':root{{--stock:{TABLE["print"]["paper"]};--stock-n:{TABLE["print"]["night"]}}}'] + [
-        f'[data-key="{s["key"]}"]{{--g:{s["inks"][0]};--k:{s["inks"][3]};--n:{lifted(s["inks"][0])};'
+        f'[data-key="{s["key"]}"]{{--g:{s["inks"][0]};--k:{s["inks"][3]};--l:{s["inks"][s.get("lead", 1)]};--n:{lifted(s["inks"][0])};'
         + ''.join(f'--{v}:url(posters/{s["key"]}{end}.webp);' for v, end in pics.items())
         + f'--cal:url(posters/{s["key"]}-call.svg)}}' for s in TABLE['stations']])
 

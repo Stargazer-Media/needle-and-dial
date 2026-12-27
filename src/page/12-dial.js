@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 /* ---------- Dial ---------- */
 // The rule runs the page's whole width. Its scales keep to the page's column (1240 px), past the bands' names at the
-// left; on a narrow page they run nearly edge to edge, and the station's call letters ride the needle (drawFlag).
+// left; on a narrow page they run nearly edge to edge.
 const narrowDial = (W) => W < 700, padOf = (W) => (narrowDial(W) ? [42, 16] : [Math.max(64, (W - 1240) / 2 + 58), Math.max(26, (W - 1240) / 2 + 12)]);
 const fx = (band, f, W) => { const [l, r] = padOf(W); return l + (f - RANGE[band][0]) / (RANGE[band][1] - RANGE[band][0]) * (W - l - r); };
 const xf = (band, x, W) => { const [l, r] = padOf(W); return RANGE[band][0] + (x - l) / (W - l - r) * (RANGE[band][1] - RANGE[band][0]); };
@@ -29,18 +29,18 @@ function spread(xs, gap) {
   return g.flatMap((c) => Array.from({ length: c.n }, (_, k) => c.x + (k - (c.n - 1) / 2) * gap));
 }
 // AM at the top, then shortwave, then FM. The band that's on is drawn whole, its figures over its ticks and its
-// stations' call letters under them; the other two are a line each with a dot a station, there to compare and to switch to.
+// stations' call letters under them, each on a patch of clear paper that the needle goes behind; the other two are a line each with a dot a station, there to compare and to switch to.
 function drawDial() {
   const svg = $('#dialSvg'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
   const small = narrowDial(W), thin = small ? 13 : 14, whole = H - 2 * thin, left = padOf(W)[0], out = [], px = (x) => x.toFixed(1); let y = 0;
   for (const band of ['AM', 'SW', 'FM']) {
-    const act = R.band === band, [a, b] = RANGE[band], line = y + (act ? (small ? whole - 11 : whole / 2 + 1) : thin / 2), across = `d="M${px(fx(band, a, W))} ${line}H${px(fx(band, b, W))}"`, g = [];
+    const act = R.band === band, [a, b] = RANGE[band], clear = (x, top, w) => `<rect x="${px(x - w / 2)}" y="${px(top)}" width="${px(w)}" height="14"/>`, line = y + (act ? (small ? whole - 11 : whole / 2 + 1) : thin / 2), across = `d="M${px(fx(band, a, W))} ${line}H${px(fx(band, b, W))}"`, g = [];
     const at = bandStations(band).map((S) => ({ S, x: fx(band, S.f, W) })).sort((p, q) => p.x - q.x).filter((o, i, all) => !i || o.x !== all[i - 1].x); // two stations on one frequency (840's) are one dot
     if (act) {
       const { tick, wide, narrow, say } = SCALE[band], figures = small ? narrow : wide;
       for (let f = Math.ceil(a / tick) * tick; f <= b + 1e-9; f += tick) g.push(`<path class="tick" d="M${px(fx(band, f, W))} ${line}v${figures.some((n) => Math.abs(n - f) < tick / 2) ? -11 : -6}"/>`);
-      for (const n of figures) g.push(`<text class="n" x="${px(fx(band, n, W))}" y="${line - 14}">${say(n)}</text>`);
-      if (!small) spread(at.map((o) => o.x), 46).forEach((lx, i) => g.push(`<path class="lead" d="M${px(at[i].x)} ${line + 6}L${px(lx)} ${line + 10}"/><text class="c" x="${px(lx)}" y="${line + 21}">${at[i].S.call}</text>`)); // call letters close together (KAPO and WHAH, 40 kHz apart) move apart, each still tied to its dot
+      for (const n of figures) g.push(`${clear(fx(band, n, W), line - 25, say(n).length * 6)}<text class="n" x="${px(fx(band, n, W))}" y="${line - 14}">${say(n)}</text>`);
+      if (!small) spread(at.map((o) => o.x), 46).forEach((lx, i) => g.push(`<path class="lead" d="M${px(at[i].x)} ${line + 6}L${px(lx)} ${line + 10}"/>${clear(lx, line + 10, 46)}<text class="c" x="${px(lx)}" y="${line + 21}">${at[i].S.call}</text>`)); // call letters close together (KAPO and WHAH, 40 kHz apart) move apart, each still tied to its dot
       g.push(`<path class="base" ${across}/>`);
     } else g.push(`<path class="lane" ${across}/>`);
     for (const { x } of at) g.push(`<circle class="${act ? 'stn' : 'dot'}" cx="${px(x)}" cy="${line}" r="${act ? (small ? 4 : 4.6) : 2.4}"/>`);
@@ -49,13 +49,8 @@ function drawDial() {
   svg.classList.toggle('small', small); svg.innerHTML = out.join('');
   drawNeedle();
 }
-function drawFlag() {
-  const fl = $('#flag'), W = $('#dialSvg').clientWidth, { S } = strongest(), show = R.on && W > 0 && narrowDial(W) && !!TUNED && S === TUNED;
-  if (show) { const x = fx(R.band, R.f[R.band], W); if (fl.textContent !== S.call) fl.textContent = S.call; fl.style.left = x + 'px'; fl.classList.toggle('left', x > W * .8); }
-  fl.classList.toggle('show', show);
-}
 function drawNeedle() {
-  const W = $('#dialSvg').clientWidth, b = R.band, f = R.f[b]; $('#needle').style.left = fx(b, f, W) + 'px'; drawFlag();
+  const W = $('#dialSvg').clientWidth, b = R.band, f = R.f[b]; $('#needle').style.left = fx(b, f, W) + 'px';
   // The dial and the tuning knob are one control in two places: both give the frequency and the station there.
   const vt = dialText(b, f);
   for (const el of [$('#dial'), $('#tuneKnob')]) { el.setAttribute('aria-valuemin', RANGE[b][0]); el.setAttribute('aria-valuemax', RANGE[b][1]); el.setAttribute('aria-valuenow', f.toFixed(b === 'FM' ? 1 : 0)); if (el.getAttribute('aria-valuetext') !== vt) el.setAttribute('aria-valuetext', vt); }

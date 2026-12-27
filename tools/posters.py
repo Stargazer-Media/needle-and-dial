@@ -3,17 +3,25 @@
 colours and its key ink (src/stations.json, "inks"). The page prints the big one live, from the first two of these
 (src/page/12-press.js), and shows the others as they are:
 
-  KEY-plates.webp        its picture parted into plates, 720 px: how much of the first colour (red), the second
-                         (green) and the key ink (blue) goes where, and the picture's outline (alpha)
+  KEY-plates.webp        its picture parted into plates, 720 px, its foot on the bottom edge: how much of the first
+                         colour (red), the second (green) and the key ink (blue) goes where in dots, and the key
+                         plate's drawing (alpha: 0 off the picture, half on it, full on a line, and three quarters on a
+                         thing too thin to outline, a wire or a twig, which is ink by day and bare paper by night)
   KEY-call.svg           its call letters, as outlines in a face of its own
-  KEY.webp               its small poster, 440 px, for the list, and KEY-night.webp for a device in its dark setting
-  KEY-stamp.webp         a smaller one, 130 px, for its preset, and KEY-stamp-night.webp
+  KEY.webp               its poster for the wall, 440 x 572 px, with room at the top for the call letters, which the
+                         page sets there, and KEY-night.webp for a device in its dark setting
+  KEY-stamp.webp         its picture alone, small, for its preset, 130 px, and KEY-stamp-night.webp
 
 and the one of the pages beside the radio (tools/site_pages.py), a transmitter hut and its mast, in each page's own
-inks ("print", "pages"): page-NAME.webp, 600 px, and page-NAME-night.webp, from plain-plates.webp.
+inks ("print", "pages"): page-NAME.webp, 600 px, cut out, and page-NAME-night.webp, from plain-plates.webp. And
+grain.webp, the grain of the stock, which every flat colour of the site has.
 
   python3 tools/posters.py [KEY ...]               the small ones again, from the plates: every station's and page's, or those
-  python3 tools/posters.py --cut KEY picture.png   a picture (cut out, on a clear ground) into its plates, and the rest
+  python3 tools/posters.py --cut KEY picture.png [drawing.png]
+                                                   a picture (cut out, on a clear ground) into its plates, and the rest;
+                                                   the drawing, lined up with it, is white where the key plate has a
+                                                   line, a light grey (75%) on thin things, and black elsewhere (KEY
+                                                   can be plain, the hut and mast of the pages)
   python3 tools/posters.py --letters KEY face.ttf  its call letters in that face
   python3 tools/posters.py --sheets folder         the prints under the lock-screen pictures and the share picture, for
                                                    tools/icons.js, which letters them
@@ -27,30 +35,33 @@ import math
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'posters'
 TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
 PAPER, PAPER_NIGHT = TABLE['print']['paper'], TABLE['print']['night']  # by day, and what shows through a night print
-PLATES = 720
-# The three screens of dots, at a printer's angles: the plate, its angle, its dots against the picture's own
-SCREENS = ((1, 75, 1), (0, 15, 1), (2, 45, .86))
+PLATES, WALL = 720, (440, 572)
+# The three screens of dots, at a printer's angles: the plate, its angle, its dots against the picture's own, and how
+# far it lies out of register with the drawing, in dots
+SCREENS = ((1, 75, 1, (.12, -.08)), (0, 15, 1, (-.14, .1)), (2, 45, .86, (0, 0)))
 
 
 def rgb(h):
     return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], np.float32) / 255
 
 
-def cut(picture, inks):
-    """A picture on a clear ground as three plates and its outline: the two colours first, the key ink for what they
+def cut(picture, inks, drawing=None):
+    """A picture on a clear ground as three plates and its drawing: the two colours first, the key ink for what they
     can't reach, each pixel's ink amounts the nonnegative ones that come nearest its own density."""
     im = Image.open(picture).convert('RGBA')
     ys, xs = np.where(np.asarray(im)[..., 3] > 40)
-    side = max(xs.max() - xs.min(), ys.max() - ys.min()) * 1.09
-    x0, y1 = (xs.min() + xs.max() - side) / 2, ys.max() + side * .045
-    im = im.crop((round(x0), round(y1 - side), round(x0 + side), round(y1))).resize((PLATES, PLATES), Image.LANCZOS)
-    a = np.asarray(im).astype(np.float32) / 255
+    side = max(xs.max() - xs.min(), ys.max() - ys.min()) * 1.05
+    x0, y1 = (xs.min() + xs.max() - side) / 2, ys.max() - side * .006
+
+    def square(im, k=1):
+        return im.crop([round(v * k) for v in (x0, y1 - side, x0 + side, y1)]).resize((PLATES, PLATES), Image.LANCZOS)
+    a = np.asarray(square(im)).astype(np.float32) / 255
     paper, alpha = rgb(PAPER), a[..., 3]
     want = -np.log(np.clip(np.clip(a[..., :3] * 1.16 + .015, .02, 1) / paper, .02, 1))
     inked = np.stack([-np.log(np.clip(rgb(c) / paper, .02, .995)) for c in inks[1:]], 1)
@@ -63,10 +74,25 @@ def cut(picture, inks):
     left = np.clip(want - c @ two.T, 0, None) @ key / (key @ key)
     left = np.where(c.sum(-1) > .05, np.clip((left - .05) * 1.35, 0, 1), left)
     over = np.clip((c @ two.T - want).max(-1), 0, 1)
-    c = np.clip((c * np.clip(1 - over * .35, 0, 1)[..., None] - .03) * 1.12, 0, 1)
+    c = np.clip((c * np.clip(1 - over * .35, 0, 1)[..., None] - .03) * 1.3, 0, 1)
     plates = np.dstack([c, np.clip((left - .06) * 1.18, 0, 1)])
     plates = np.where(alpha[..., None] > .02, plates, 0)
-    return Image.fromarray((np.dstack([plates, alpha]) * 255).astype(np.uint8), 'RGBA')
+    line = alpha * .5
+    if drawing:
+        d = Image.open(drawing).convert('L')
+        line = np.maximum(line, np.asarray(square(d, d.width / im.width)).astype(np.float32) / 255)
+    return Image.fromarray((np.dstack([plates, line]) * 255).astype(np.uint8), 'RGBA')
+
+
+def ramp(a, b, v):
+    """0 below a, 1 above b and a straight run between, as an edge of the drawing is read."""
+    return np.clip((v - a) / (b - a), 0, 1)
+
+
+def moved(a, across, down):
+    """A plate laid a few pixels off, with nothing coming round from its far edge."""
+    h, w = a.shape
+    return np.pad(a, 8)[8 - down:8 - down + h, 8 - across:8 - across + w]
 
 
 def dots(amount, cell, angle, x, y):
@@ -76,28 +102,34 @@ def dots(amount, cell, angle, x, y):
     return np.clip((amount * 1.06 - .03 - .5 + .25 * (np.cos(u) + np.cos(v))) * cell / 1.7 + .5, 0, 1) * (amount > .015)
 
 
-def printed(plates, inks, side, box, cell, night=False, wave=0):
-    """A square poster, side px: the ground, a transmitter's waves on it (wave px apart; 0 for none), the picture's
-    paper, and its three inks in dots. By night the key ink is the ground. Drawn at twice the size."""
-    n = side * 2
-    y, x = np.mgrid[0:n, 0:n].astype(np.float32) / 2
+def printed(plates, inks, size, at, cell, night=False, wave=0, cut_out=False):
+    """A poster, size (across, down) in px: the ground, a transmitter's waves on it (wave px apart; 0 for none), the
+    picture's paper, its three inks in dots and its drawing. at is where the picture's square stands: its left, its
+    top, its side. By night the key ink is the ground. Drawn at twice the size. cut_out leaves the ground clear."""
+    w, h = size[0] * 2, size[1] * 2
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32) / 2
     ground, first, second, key = map(rgb, inks)
-    sheet = Image.new('RGBA', (n, n))
-    sheet.paste(plates.resize((round(box[2] * 2),) * 2, Image.LANCZOS), (round(box[0] * 2), round(box[1] * 2)))
+    sheet = Image.new('RGBA', (w, h))
+    sheet.paste(plates.resize((round(at[2] * 2),) * 2, Image.LANCZOS), (round(at[0] * 2), round(at[1] * 2)))
     p = np.asarray(sheet).astype(np.float32) / 255
-    base = key if night else ground
-    out = np.ones((n, n, 3), np.float32) * base
+    on = ramp(.2, .45, p[..., 3])
+    out = np.ones((h, w, 3), np.float32) * (key if night else ground)
     if wave:
-        r = np.hypot(x - box[0] - box[2] * .5, y - box[1] - box[2] * .42)
-        ring = np.clip((.5 + .5 * np.cos(r * 2 * math.pi / wave)) * 1.5 - .62, 0, 1) * .55 * np.clip(1.25 - r / (side * .95), 0, 1)
+        r = np.hypot(x - at[0] - at[2] * .5, y - at[1] - at[2] * .42)
+        ring = np.clip((.5 + .5 * np.cos(r * 2 * math.pi / wave)) * 1.5 - .62, 0, 1) * .55 * np.clip(1.25 - r / (max(size) * .95), 0, 1)
         d = dots(ring, cell * 1.25, 22, x, y)[..., None]
         out = out * (1 - d) + d * (key * .74 + first * .26 if night else ground * .82 + first * .18)
-    alpha = p[..., 3:]
-    out = out * (1 - alpha) + rgb(PAPER_NIGHT if night else PAPER) * alpha
-    for plate, angle, k in SCREENS:
-        d = dots(p[..., plate] * p[..., 3], cell * k, angle, x, y)[..., None]
+    paper = rgb(PAPER_NIGHT if night else PAPER)
+    out = out * (1 - on[..., None]) + paper * on[..., None]
+    for plate, angle, k, slip in SCREENS:
+        ink = moved(p[..., plate] * on, *(round(v * cell * 2) for v in slip)) * (on if night else 1)
+        d = dots(ink, cell * k, angle, x, y)[..., None]
         out *= 1 - d * (1 - np.clip((first, second, key)[plate] / rgb(PAPER), 0, 1))
-    return Image.fromarray((out.clip(0, 1) * 255).astype(np.uint8)).resize((side, side), Image.LANCZOS)
+    line = (ramp(.8, .92, p[..., 3]) if night else ramp(.56, .68, p[..., 3]))[..., None]
+    out = out * (1 - line) + key * line
+    if cut_out:
+        out = np.dstack([out, on])
+    return Image.fromarray((out.clip(0, 1) * 255).astype(np.uint8)).resize(size, Image.LANCZOS)
 
 
 def wavelength(station):
@@ -110,26 +142,52 @@ def print_small(station):
     plates = Image.open(OUT / f'{key}-plates.webp').convert('RGBA')
     for night in (False, True):
         end = '-night.webp' if night else '.webp'
-        printed(plates, inks, 440, (26, 22, 388), 5.2, night, wavelength(station)).save(OUT / (key + end), quality=78, method=6)
-        printed(plates, inks, 130, (8, 6.5, 117), 3.5, night).save(OUT / (key + '-stamp' + end), quality=76, method=6)
+        printed(plates, inks, WALL, (22, 176, 396), 5.2, night, wavelength(station)).save(OUT / (key + end), quality=78, method=6)
+        printed(plates, inks, (130, 130), (5, 10, 120), 3.5, night).save(OUT / (key + '-stamp' + end), quality=76, method=6)
     print(key, *(f'{f.name} {f.stat().st_size}' for f in sorted(OUT.glob(f'{key}[-.]*'))))
 
 
 def print_page(name):
+    """A page's hut and mast, cut out: the page lays the ground and the waves under it. Where the mast is silent
+    ("print", "silent"), the waves that stand off its tip are left out: only what holds together with the hut is kept."""
     plates = Image.open(OUT / 'plain-plates.webp').convert('RGBA')
+    if name in TABLE['print']['silent']:
+        whole = plates.getchannel('A').point(lambda v: 255 if v > 60 else 0)
+        ImageDraw.floodfill(whole, (round(PLATES * .3), round(PLATES * .9)), 128)
+        plates.putalpha(Image.composite(plates.getchannel('A'), Image.new('L', plates.size), whole.point(lambda v: 255 if v == 128 else 0)))
     for night in (False, True):
         f = OUT / f"page-{name}{'-night' if night else ''}.webp"
-        printed(plates, TABLE['print']['pages'][name], 600, (26, 22, 548), 6, night, 40).save(f, quality=76, method=6)
+        printed(plates, TABLE['print']['pages'][name], (600, 600), (0, 0, 600), 6, night, cut_out=True).save(f, quality=76, method=6)
         print(f.name, f.stat().st_size)
 
 
+def print_grain():
+    """The grain of the stock, a tile 256 px square that repeats, laid over every flat colour of the site: fibres and
+    flecks a little darker or lighter than what they lie on, black or white by how much."""
+    rng, k = np.random.default_rng(1936), np.fft.fftfreq(256)
+    fx, fy = np.meshgrid(k, k)
+
+    def cloud(across, down):
+        v = np.fft.ifft2(np.fft.fft2(rng.normal(size=(256, 256))) * np.exp(-((fx * across) ** 2 + (fy * down) ** 2) * 20)).real
+        return v / v.std()
+    v = cloud(.5, .5) * .6 + cloud(2.6, .8) * .4 + cloud(9, 7) * .22
+    for n, size, much in ((46, 1, -3.4), (30, 1, 3.2), (9, 2, -3)):
+        for x, y in rng.integers(0, 256, (n, 2)):
+            v[np.ix_([y, (y + size - 1) % 256], [x, (x + size) % 256])] += much
+    a = np.clip(np.round(np.abs(v) * 2) / 2 * .02, 0, .12)
+    tile = np.dstack([np.repeat((v > 0)[..., None], 3, 2) * 255, a * 255]).astype(np.uint8)
+    Image.fromarray(tile, 'RGBA').save(OUT / 'grain.webp', lossless=True, quality=100, method=6)
+    print('grain.webp', (OUT / 'grain.webp').stat().st_size)
+
+
 def print_sheets(folder):
-    """Each station's picture again at the sizes tools/icons.js needs: 512 px with room for the lettering (KEY.png), and
-    a small poster for the share picture, 240 px (KEY-240.png)."""
+    """Each station's picture again at the sizes tools/icons.js needs: 512 px with room for the lettering, standing on
+    the strip of dial along its foot (KEY.png), and as a whole poster for the share picture, 240 px across
+    (KEY-240.png)."""
     for s in TABLE['stations']:
         plates = Image.open(OUT / f"{s['key']}-plates.webp").convert('RGBA')
-        printed(plates, s['inks'], 512, (190, 134, 304), 5.6, wave=wavelength(s)).save(folder / f"{s['key']}.png")
-        printed(plates, s['inks'], 240, (14, 12, 212), 4.4, wave=wavelength(s) * .6).save(folder / f"{s['key']}-240.png")
+        printed(plates, s['inks'], (512, 512), (194, 130, 304), 5.6, wave=wavelength(s)).save(folder / f"{s['key']}.png")
+        printed(plates, s['inks'], (240, 316), (12, 100, 216), 4.4, wave=wavelength(s) * .6).save(folder / f"{s['key']}-240.png")
 
 
 def letters(station, face):
@@ -158,23 +216,24 @@ def letters(station, face):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('keys', nargs='*')
-    ap.add_argument('--cut', nargs=2, metavar=('KEY', 'PICTURE'))
+    ap.add_argument('--cut', nargs='+', metavar='KEY PICTURE [DRAWING]')
     ap.add_argument('--letters', nargs=2, metavar=('KEY', 'FACE'))
     ap.add_argument('--sheets', type=Path, metavar='FOLDER')
     a = ap.parse_args()
     if a.sheets:
         return print_sheets(a.sheets)
-    stations = {s['key']: s for s in TABLE['stations']}
+    stations, pages = {s['key']: s for s in TABLE['stations']}, TABLE['print']['pages']
     if a.letters:
         letters(stations[a.letters[0]], a.letters[1])
     if a.cut:
-        key, picture = a.cut
-        plates = Image.open(picture) if picture.endswith('-plates.webp') else cut(picture, stations[key]['inks'])
-        plates.save(OUT / f'{key}-plates.webp', quality=82, alpha_quality=90, method=5)
-        print_small(stations[key])
-    elif not a.letters:
-        for key in a.keys or [*stations, *TABLE['print']['pages']]:
-            print_small(stations[key]) if key in stations else print_page(key)
+        key, picture, *drawing = a.cut
+        inks = stations[key]['inks'] if key in stations else pages['about']
+        plates = Image.open(picture) if picture.endswith('-plates.webp') else cut(picture, inks, *drawing)
+        plates.save(OUT / f'{key}-plates.webp', quality=82, alpha_quality=100, method=6)
+        a.keys = [key] if key in stations else pages
+    if a.cut or not a.letters:
+        for key in a.keys or [*stations, *pages, 'grain']:
+            print_small(stations[key]) if key in stations else print_page(key) if key in pages else print_grain()
 
 
 if __name__ == '__main__':

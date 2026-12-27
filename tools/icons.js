@@ -4,7 +4,8 @@
 //
 //   favicon.ico            32 px, for browsers that ask for an .ico (the others take icon.svg itself)
 //   apple-touch-icon.png   180 px, square: a phone rounds its corners
-//   og.png                 1200 × 630, the picture a shared link shows: the site's name over the dial and five stations' posters
+//   og.png                 1200 × 630, the picture a shared link shows: the site's name over the dial, and five stations' posters
+//                          under it, whole
 //   stations/KEY.jpg       512 px, square (a JPEG, a third a PNG's weight): a station's picture for the phone's lock screen and the media controls
 //                          (setMediaSession), its poster: its call letters, its frequency and name, and the needle on
 //                          its spot on its band's dial (src/stations.json; Matt picked these four on 9 Dec 2026)
@@ -24,8 +25,11 @@ const data = (type, ...f) => `data:${type};base64,${fs.readFileSync(path.join(..
 const { stations: STATIONS, print: { paper: PAPER } } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'stations.json'), 'utf8'));
 const KEY = '#2a191c', NEEDLE = '#b3301f'; // the plain key ink and the needle's red, as on the page (src/index.template.html)
 const TYPE = `@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;src:url(${data('font/woff2', ROOT, 'fonts', 'archivo-latin.woff2')}) format('woff2')}
-*{box-sizing:border-box}html,body{margin:0;overflow:hidden}body{position:relative;font-family:Archivo}`;
-// The needle, as on the page: a ring standing on the strip, r px across to its edge, over a line down to the bottom.
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden}body{position:relative;font-family:Archivo}
+body::after{content:"";position:absolute;inset:0;background:url(${data('image/webp', ROOT, 'posters', 'grain.webp')})}`; // the stock's grain, over all of it
+// A station's call letters, in the ink that leads its poster, as a mask of their outline: where and how is the style's.
+const call = (S) => `background:${S.inks[S.lead || 1]};-webkit-mask-image:url(${data('image/svg+xml', ROOT, 'posters', S.key + '-call.svg')})`;
+// The needle, as on the page: a ring standing clear above the strip, r px across to its edge, over a line down to the bottom.
 const needle = (x, y, r, w) => `<svg class="needle" width="100%" height="100%"><path d="M${x} ${y}v999" stroke="${NEEDLE}" stroke-width="${w}"/><circle cx="${x}" cy="${y}" r="${r - w / 2}" fill="${PAPER}" stroke="${NEEDLE}" stroke-width="${w}"/></svg>`;
 // The bands as the dial draws them (RANGE in src/page/03-dial-memory.js, and the narrow dial's figures).
 const BAND = {
@@ -47,7 +51,7 @@ function stationCard(S) {
   const figs = B.marks.filter((m) => Math.abs(x(m) - at) > 27).map((m) => `<text x="${x(m).toFixed(1)}" y="52" text-anchor="middle">${B.fig(m)}</text>`).join('');
   return `<!doctype html><meta charset="utf-8"><style>${TYPE}
 body{width:512px;height:512px;color:${ink};background:url(${data('image/png', SHEETS, S.key + '.png')})}
-.call{position:absolute;left:28px;top:28px;width:456px;height:112px;background:${ink};-webkit-mask:url(${data('image/svg+xml', ROOT, 'posters', S.key + '-call.svg')}) left top/contain no-repeat}
+.call{position:absolute;left:28px;top:28px;width:456px;height:112px;${call(S)};-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
 .say{position:absolute;left:28px;bottom:122px;width:180px;font-weight:700;font-size:27px;line-height:1.08;letter-spacing:-.02em}
 .say b{display:block;width:max-content;font-weight:900;font-stretch:118%;font-size:${String(num).length > 4 ? 48 : 58}px;line-height:.95;letter-spacing:-.045em}.say i{display:block;margin-bottom:8px;font-style:normal;font-weight:800}
 .strip{position:absolute;inset:auto 0 0;height:78px;background:${PAPER}}.strip svg{display:block;font:700 21px Archivo;fill:${ink}}.strip b{position:absolute;left:24px;top:29px;font-weight:900;font-stretch:112%;font-size:24px;line-height:1;letter-spacing:-.02em}
@@ -56,21 +60,22 @@ body{width:512px;height:512px;color:${ink};background:url(${data('image/png', SH
 <div class="call"></div>
 <div class="say"><b>${num}</b><i>${unit}</i><span class="name">${esc(S.name === S.call ? S.tag : S.name)}</span></div>
 <div class="strip"><svg width="512" height="78">${ticks.join('')}${figs}</svg><b>${S.band}</b></div>
-${needle(at.toFixed(1), 422, 18, 8)}`;
+${needle(at.toFixed(1), 417, 18, 8)}`;
 }
 // The share picture: the name, the dial, and under it five stations' posters edge to edge.
-const FIVE = ['whodunit', 'rocket', 'midnight', 'laugh', 'jukebox'];
+const FIVE = ['whodunit', 'rocket', 'midnight', 'laugh', 'jukebox'].map((k) => STATIONS.find((S) => S.key === k));
 const card = () => `<!doctype html><meta charset="utf-8"><style>${TYPE}
 body{width:1200px;height:630px;color:${KEY};background:${PAPER}}
-h1{position:absolute;left:49px;top:58px;margin:0;font-weight:900;font-stretch:125%;font-size:138px;line-height:1;letter-spacing:-.055em;white-space:nowrap}
-p{position:absolute;left:57px;top:216px;margin:0;font-weight:600;font-size:41px;line-height:1.2;letter-spacing:-.015em}
-.ticks{position:absolute;left:0;top:346px}.row{position:absolute;left:0;bottom:0;display:flex}.row img{display:block;width:240px;height:240px}
+h1{position:absolute;left:49px;top:30px;margin:0;font-weight:900;font-stretch:125%;font-size:138px;line-height:1;letter-spacing:-.055em;white-space:nowrap}
+p{position:absolute;left:57px;top:180px;margin:0;font-weight:600;font-size:41px;line-height:1.2;letter-spacing:-.015em}
+.ticks{position:absolute;left:0;top:282px}.row{position:absolute;left:0;bottom:0;display:flex}.row div{position:relative;width:240px;height:316px}
+.row b{position:absolute;left:14px;top:20px;width:212px;height:72px;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
 .needle{position:absolute;inset:0}
 </style>
 <h1>Needle &amp; Dial</h1><p>Radio from the Internet Archive</p>
 <svg class="ticks" width="1200" height="32">${Array.from({ length: 61 }, (_, i) => `<path d="M${i * 20} 32V${i % 5 ? 16 : 0}" stroke="${KEY}" stroke-width="${i % 5 ? 2 : 4.5}"/>`).join('')}</svg>
-<div class="row">${FIVE.map((k) => `<img alt="" src="${data('image/png', SHEETS, k + '-240.png')}">`).join('')}</div>
-${needle(720, 340, 25, 11)}`;
+<div class="row">${FIVE.map((S) => `<div style="background:url(${data('image/png', SHEETS, S.key + '-240.png')})"><b style="${call(S)}"></b></div>`).join('')}</div>
+${needle(720, 262, 25, 11)}`;
 
 // An .ico holding one PNG (the format every browser since 2007 reads): its directory, then the image.
 function ico(png, px) {
@@ -100,8 +105,8 @@ function ico(png, px) {
   fs.writeFileSync(path.join(OUT, 'apple-touch-icon.png'), await shot(icon(square, 180), 180, 180));
   const og = path.join(OUT, 'og.png');
   fs.writeFileSync(og, await shot(card(), 1200, 630));
-  // in 256 colours, all its few inks need: a third the weight, and some apps show no picture over 300 KB
-  python('-c', "import sys; from PIL import Image; im = Image.open(sys.argv[1]).convert('RGB').quantize(256, dither=Image.Dither.NONE); im.save(sys.argv[1], optimize=True)", og);
+  // in 128 colours, all its few inks need: a quarter the weight, and some apps show no picture over 300 KB
+  python('-c', "import sys; from PIL import Image; im = Image.open(sys.argv[1]).convert('RGB').quantize(128, dither=Image.Dither.NONE); im.save(sys.argv[1], optimize=True)", og);
   fs.mkdirSync(path.join(OUT, 'stations'), { recursive: true });
   for (const S of STATIONS) {
     const jpg = await shot(stationCard(S), 512, 512, false, true);
