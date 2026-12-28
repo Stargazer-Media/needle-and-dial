@@ -99,7 +99,7 @@ DJS = {
     'Phil Mitchell': r'phil ?mitchell', 'Dave Simmons': r'dave ?simmons', 'Dave Gregory': r'dave ?gregory', 'Johnny Dwyer': r'johnny ?dwyer', 'Ray Warner': r'ray ?warner', 'Suzanne Charles': r'suzanne ?charles', 'Alan Simons': r'alan ?simons', 'Michael Benjamin': r'michael ?benn?jamin|michael ?bejamin', 'Jonell Pernula': r'jonell', 'Rick Dane': r'rick ?dane', 'Christopher Moore': r'christopher ?moore',
     'Carl Conway': r'carl ?conway', 'Dianne': r'\bdianne\b', 'Ian MacRae': r'ian ?macrae', 'Richard Park': r'richard ?park', 'Paul McKenna': r'paul ?mckenna', 'Paul Graham': r'paul ?graham', 'Steve Phillips': r'steve ?phillips',
     'Stewart Ross': r'stewart ?ross', 'Mighty Joe Young': r'mighty ?joe', 'Jeff Davis': r'jeff ?davis', 'Johnny Flux': r'johnny ?flux', 'Alexander Dee': r'alexander ?dee', 'Simon West': r'simon ?west', 'Mark Summers': r'mark ?summers',
-    'Jerry Blavat': r'geeter', 'Johnny Jackson': r'johnny ?jackson', 'Tom the Cook': r"tom the cook|'Tom'", 'Peter Brian': r'peter ?brian', 'Dennis Jason': r'dennis ?jason', 'Mike Lloyd': r'mike ?lloyd', 'Gary Courtney': r'gary ?courtney', 'Mike Raven': r'mike ?raven', 'Phil Hayton': r'phil ?hayton', 'Stephen Ladd': r'ste(?:ph|v)en ?ladd', 'Roger Keene': r'roger ?keene', 'Ed Moreno': r'ed ?moreno',
+    'Jerry Blavat': r'geeter', 'Johnny Jackson': r'johnny ?jackson', 'Tom the Cook': r"tom the cook|'Tom'", 'Peter Brian': r'peter ?brian', 'Dennis Jason': r'dennis ?jason', 'Mike Lloyd': r'mike ?lloyd', 'Gary Courtney': r'gary ?courtney', 'Mike Raven': r'mike ?raven', 'Phil Hayton': r'phil ?hayton', 'Bill Reid': r'bill ?re[ei]ds?\b', 'Stephen Ladd': r'ste(?:ph|v)en ?ladd', 'Roger Keene': r'roger ?keene', 'Ed Moreno': r'ed ?moreno',
 }
 DJS = {who: re.compile(p, re.I) for who, p in DJS.items()}
 # What a tape is of, where its name says: the first two that match go in its title
@@ -108,8 +108,8 @@ SHOWS = [
     (r'perfumed garden', 'The Perfumed Garden'), (r'flashback ?6?7?', 'Flashback 67'), (r'sunday joint', 'The Sunday Joint'), (r'country time', 'Country Time'), (r'countdown', 'the countdown'), (r'club request', 'the Club Request Hour'),
     (r'request', 'requests'), (r'big band', 'big bands'), (r'magic motown', 'Magic Motown'), (r'rockin.? america', 'Rockin’ America Top 30'), (r'snapp?,? crackle|snack crackle', 'Snap, Crackle and Pop'), (r'blast off', 'Blast Off'),
     (r'rebound', 'the Rebound Show'), (r'ns?gdx|goes dx|dx party|- dx', 'Northsea Goes DX'), (r'in ?concert', 'In Concert'), (r'skyline', 'Skyline'), (r'fab 40', 'the Fab 40'), (r'top[ -]?(15|20|30|40|50)(?!\d)', r'the Top \1'), (r'toppers', 'the hits'),
-    (r'ship tour|tour round|tour of the ship', 'a tour of the ship'), (r'tenth birthday', 'the tenth birthday'), (r'(?:1|first) year celeb', 'the first birthday'), (r'new ?year|31[- .]12[- .]|12[- .]31(?!\d)', 'New Year’s Eve'),
-    (r'x-?mas|christmas|25[- .]12[- .]|12[- .]25(?!\d)', 'Christmas'), (r'(?:first|1e) ?show ?back|first show back', 'back on the air'), (r'(?:first|1e) show', 'a first show'), (r'(?:final|last) (?:live )?show', 'a last show'),
+    (r'ship tour|tour round|tour of the ship', 'a tour of the ship'), (r'tenth birthday', 'the tenth birthday'), (r'(?:1|first) year celeb', 'the first birthday'), (r'new ?year', 'New Year’s Eve'),
+    (r'x-?mas|christmas', 'Christmas'), (r'(?:first|1e) ?show ?back|first show back', 'back on the air'), (r'(?:first|1e) show', 'a first show'), (r'(?:final|last) (?:live )?show', 'a last show'),
     (r'first (?:day|evening)', 'the first day'), (r'(?:final|last) ?(?:day|hours?|broadcast)', 'the last day'), (r'sinking', 'the ship in trouble'), (r'closing due|force 1?\d', 'a storm'), (r'raid', 'the raid'), (r'hijack', 'the hijack'), (r'in trouble', 'the ship in trouble'), (r'stormy? weather|rough storm', 'stormy weather'), (r'on deck', 'live on deck'), (r'opening|opens', 'the opening'), (r'clos(?:es|ing|e)\b', 'the closing'),
     (r'news reports', 'in the news'), (r'roadshow', 'the Caroline Roadshow'), (r'true story', 'the true story'), (r'14th birthday', 'the fourteenth birthday'), (r'reopening', 'back on the air'),
     (r'dinner ?at ?8', 'Dinner at Eight'), (r'saturday night at', 'Saturday Night at Nine'), (r'swing session', 'Swing Session'), (r'serenade', 'Serenade'), (r'lunchbreak', 'Lunchbreak'), (r'melody fair', 'Melody Fair'),
@@ -211,12 +211,14 @@ def part_of_day(hours):
     return '' if h < 0 else 'Through the night' if h < 5 else 'Early morning' if h < 9 else 'The morning' if h < 12 else 'The afternoon' if h < 18 else 'The evening'
 
 
-def title(name, hours):
-    """What the page calls a tape: its DJs in the order the name gives them, and its show."""
+def title(name, hours, day=None):
+    """What the page calls a tape: its DJs in the order the name gives them, and its show, or the holiday it's from."""
     n = re.sub(r'([a-z])([A-Z])', r'\1 \2', re.sub(r'\.mp3$', '', name, flags=re.I)).replace('_', ' ').replace('Mc Kenzie', 'McKenzie')
     who = sorted(((m.start(), dj) for dj, p in DJS.items() if (m := p.search(n))))
     who = [dj for _, dj in who][:4]
     show = next((m.expand(s) if '\\' in s else s for p, s in SHOWS if (m := p.search(n))), '')
+    if not show and day and day.month == 12 and day.day in (25, 31):
+        show = 'Christmas Day' if day.day == 25 else 'New Year’s Eve'
     names = ', '.join(who[:-1]) + (' and ' if len(who) > 1 else '') + who[-1] if who else ''
     if names and show:
         return names + ': ' + show
@@ -242,12 +244,13 @@ def tapes():
             key = fix.get('station') or station(ident, name, day, hours)
             if not key:
                 continue
-            row = {'st': key, 'i': ident, 'f': path, 'd': secs, 'day': day.isoformat() if day else '', 'hours': hours, 't': fix.get('title') or title(name, hours)}
+            row = {'st': key, 'i': ident, 'f': path, 'd': secs, 'day': day.isoformat() if day else '', 'hours': hours, 't': fix.get('title') or title(name, hours, day)}
             says = (bool(hours), bool(fix), sum(bool(p.search(name)) for p in DJS.values()), len(row['t']))
-            once = (round(secs / 3), day) if day else (secs, name[:14])
+            once = (round(secs / 3), day, hours and hours[0] // 20) if day else (secs, name[:14], None)
             if once not in best or says > best[once][0]:
                 best[once] = (says, row)
-    return [row for _, row in best.values()]
+    timed = {k[:2] for k in best if k[2] is not None}
+    return [row for k, (_, row) in best.items() if k[2] is not None or k[:2] not in timed]
 
 
 def place(key, day):

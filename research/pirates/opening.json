@@ -1,0 +1,22 @@
+{
+"note": "What is laid out by hand: a station's first hours on the air, and the days kept for something (plan558.py, plan879.py). Rows as in weeks/: [seconds into the week, item, file, from, to].",
+"am558": {"2027-01-04": [
+  [0, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0500-0501  L558 - Ric Harris - Official Opening Announcement.mp3", 0, 60],
+  [75, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.23  0955-1041  L558  Continuous Music Test.mp3", 0, 1345],
+  [1440, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0524-0600  L558 - Ric Harris - First Day.mp3", 0, 1710],
+  [3600, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0600-0634  L558 - Ric Harris - First Day.mp3", 0, 2056],
+  [7200, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0700-0800  L558 - Ric Harris - First Day.mp3", 0, 3710],
+  [10925, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0800-0900  L558  Rick Harris.mp3", 95, 3638],
+  [14520, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0900-1000  L558  Rick Harris.mp3", 130, 3596],
+  [18120, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  1002-1102  L558  David Lee Stone.mp3", 0, 3642],
+  [21780, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  1102-1203  L558  David Lee Stone.mp3", 30, 3649],
+  [30600, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  1330-1500  L558  David Lee Stone.mp3", 0, 4824],
+  [36000, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  1500-1610  L558  Jessie Brandon.mp3", 0, 4192],
+  [40320, "1984-05-24-thu-1900-2000-laser-558-jessie-brandon-first-day-steve-masters-news", "1984 05 24 Thu 1600-1700 Laser 558 - Jessie Brandon - First Day (Steve Masters - News).mp3", 700, 3517],
+  [43200, "1984-05-24-thu-1900-2000-laser-558-jessie-brandon-first-day-steve-masters-news", "1984 05 24 Thu 1700-1740 Laser 558 - Jessie Brandon - First Day (Steve Masters - News).mp3", 0, 2317],
+  [47820, "1984-05-24-thu-1900-2000-laser-558-jessie-brandon-first-day-steve-masters-news", "1984 05 24 Thu 1817-1900 Laser 558 - Jessie Brandon - First Day.mp3", 0, 2572],
+  [50460, "1984-05-24-thu-1900-2000-laser-558-jessie-brandon-first-day-steve-masters-news", "1984 05 24 Thu 1900-2000 Laser 558 - Jessie Brandon - First Day (Steve Masters - News).mp3", 30, 3638],
+  [56400, "1984-05-24-laser-558-1984-05-24-thu-2040-2218-steve-masters-improved", "1984 05 24    Laser 558 1984 05 24 Thu 2040-2218  - Steve Masters (improved).mp3", 0, 5985]
+]},
+"fm879": {}
+}
