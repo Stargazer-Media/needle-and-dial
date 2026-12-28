@@ -5,7 +5,7 @@
 tools/promos.py works out when each station's lines may air, week by week, and the engine plays them in those windows
 (src/engine.js promoPass, checked in tools/test_engine.js). Here: the Christmas lines' windows in the holiday weeks, the
 openers' week, Easter's in the year its catalog is for, a block week's lines from a stand-in week's nights (the evening blocks, the marathons with their series,
-the writer of the week, Johnny Dollar's serial, the Lone Ranger), that every line and name the windows can ask for
+the writer of the week, Johnny Dollar's serial, the shows with an hour of their own), that every line and name the windows can ask for
 is in tools/voices/scripts.txt for its station, in every zone where it names a time, and that every promo fits a
 station break, with its opener or its longest name joined to it (the built page's takes: python3 tools/build.py first).
 """
@@ -106,16 +106,20 @@ k = date_week(blocks.START)
 night = lambda d, hhmm, eps, **kw: {'a': at(k, d, hhmm), 'e': at(k, d, hhmm) + 3600, 'x': at(k, d, hhmm) + 3600, 'p': eps, **kw}  # noqa: E731
 jd = lambda d: {'i': 'jd', 'n': 'Yours Truly, Johnny Dollar', 'e': 'x', 'at': at(k, d, '20:00')}  # noqa: E731
 days = ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08']
-cat = {'whodunit': {'n': [night(d, '19:00', [jd(d)]) for d in days] + [night('2027-01-09', '13:00', [{'i': 'x', 'n': 'Dragnet', 'e': 'x'}]),
-                                                                          night('2027-01-10', '13:00', [{'i': 'x', 'n': "Mr. Keen, Tracer of Lost Persons", 'e': 'x'}])]},
+at_mark = lambda d, hhmm, name: {'i': 'x', 'n': name, 'e': 'x', 'at': at(k, d, hhmm)}  # noqa: E731
+cat = {'whodunit': {'n': [night(d, '18:00', [jd(d)] + [at_mark(d, '20:30', 'Sherlock Holmes')] * (d == days[0])) for d in days]
+                    + [night(days[0], '17:00', [at_mark(days[0], '17:00', 'Perry Mason')]), night('2027-01-09', '13:00', [{'i': 'x', 'n': 'Dragnet', 'e': 'x'}]),
+                       night('2027-01-10', '13:00', [{'i': 'x', 'n': "Mr. Keen, Tracer of Lost Persons", 'e': 'x'}])]},
        'saddle': {'n': [night('2027-01-05', '17:00', [{'i': 'x', 'n': 'Hopalong Cassidy', 'e': 'x'}]),
                         night('2027-01-08', '17:00', [{'i': 'x', 'n': 'The Lone Ranger', 'e': 'x', 'at': at(k, '2027-01-08', '19:30')}])]},
+       'midnight': {'n': [night(days[1], '17:00', [{'i': 'x', 'n': 'Chandu the Magician', 'e': 'x'}]), night('2027-01-10', '17:00', [at_mark('2027-01-10', '17:30', 'The Shadow')])]},
+       'rocket': {'n': [night(days[0], '17:00', [at_mark(days[0], '17:15', 'The Adventures of Superman')]), night(days[1], '17:00', [{'i': 'x', 'n': 'Space Patrol', 'e': 'x'}])]},
        'laugh': {'n': [night('2027-01-06', '17:00', [{'i': 'x', 'n': 'Easy Aces', 'e': 'x'}]), night('2027-01-06', '19:00', [{'i': 'x', 'n': 'Duffy\'s Tavern', 'e': 'x'}])]},
        'storytime': {'n': [{'a': at(k, '2027-01-10', '21:00'), 'e': 0, 'x': 0, 'g': 'author', 'p': [{'i': 'x', 'n': 'Jacob & Wilhelm Grimm', 'e': 'x', 's': 0}]}]},
        'gramophone': {'w': [[at(k, '2027-01-10', '08:00'), at(k, '2027-01-10', '09:00')]]}}
 w = promos.windows(k, cat)
 L = round((week_start(k + 1) - week_start(k)).total_seconds())
-check(wins(w, 'whodunit', 'tonight') == [[at(k, d, '06:00'), at(k, d, '19:00'), 'tonight', '', 0] for d in days], 'a tonight line from 6 AM until its block, on the days it plays')
+check(wins(w, 'whodunit', 'tonight') == [[at(k, d, '06:00'), at(k, d, '18:00'), 'tonight', '', 0] for d in days], 'a tonight line from 6 AM until its block, on the days it plays')
 check(wins(w, 'whodunit', 'saturday') == [[0, at(k, '2027-01-09', '13:00'), 'saturday', 'dragnet', 0]]
       and wins(w, 'whodunit', 'sunday') == [[0, at(k, '2027-01-10', '13:00'), 'sunday', 'mr-keen-tracer-of-lost-persons', 0]], 'the marathon lines until their start, with their series')
 check(wins(w, 'whodunit', 'dollar') == [[0, at(k, '2027-01-08', '20:00'), 'dollar', '', 0]], 'Johnny Dollar\'s line in a week of all five weeknights, until Friday\'s')
@@ -124,13 +128,21 @@ check(not wins(promos.windows(k, cat), 'whodunit', 'dollar'), 'no Johnny Dollar 
 check(wins(w, 'saddle', 'buckaroos') == [[at(k, d, '06:00'), at(k, d, '17:00'), 'buckaroos', '', 0] for d in ('2027-01-05', '2027-01-08')], 'the children\'s hours\' line on their days')
 check(wins(w, 'saddle', 'ranger') == [[at(k, '2027-01-08', '06:00'), at(k, '2027-01-08', '19:30'), 'ranger', '', 0]], 'the Lone Ranger\'s line on the days he rides, until 7:30')
 check(not wins(w, 'saddle', 'tonight'), 'no tonight line on a day its block plays nothing')
+check(wins(w, 'whodunit', 'chapters') == [[at(k, days[0], '06:00'), at(k, days[0], '17:00'), 'chapters', '', 0]]
+      and wins(w, 'whodunit', 'holmes') == [[at(k, days[0], '06:00'), at(k, days[0], '20:30'), 'holmes', '', 0]], 'the detective serials\' line until 5 PM, and Sherlock Holmes\'s until 8:30')
+check([x for x in wins(w, 'midnight') if x[:2] != [0, L]] == [[at(k, days[1], '06:00'), at(k, days[1], '17:00'), 'chandu', '', 0], [at(k, '2027-01-10', '06:00'), at(k, '2027-01-10', '17:30'), 'shadow', '', 0]],
+      'Midnight\'s 5 PM hour: Chandu\'s line on his days, and The Shadow\'s on Sunday until 5:30')
+check(wins(w, 'rocket', 'cadets') == [[at(k, d, '06:00'), at(k, d, '17:00'), 'cadets', '', 0] for d in days[:2]]
+      and wins(w, 'rocket', 'superman') == [[at(k, days[0], '06:00'), at(k, days[0], '17:15'), 'superman', '', 0]], 'Superman\'s line on the days he\'s on, until 5:15')
 check(wins(w, 'laugh', 'quarters') == [[at(k, '2027-01-06', '06:00'), at(k, '2027-01-06', '17:00'), 'quarters', '', 0]]
       and wins(w, 'laugh', 'tonight') == [[at(k, '2027-01-06', '06:00'), at(k, '2027-01-06', '19:00'), 'tonight', '', 0]], 'the daily quarter hours\' line until 5 PM, and the evening\'s until 7')
-check([x[2] for x in wins(w, 'laugh') if x[:2] == [0, L]] == ['shows', 'more'] and not wins(w, 'saddle', 'more'), 'Laugh Line\'s two lines of its shows, all week')
+for key in ('whodunit', 'midnight', 'saddle', 'laugh'):
+    check([x[2] for x in wins(w, key) if x[:2] == [0, L]] == ['shows', 'more'], f'{key}: its two lines of its shows, all week')
 check(wins(w, 'storytime', 'writer') == [[0, at(k, '2027-01-10', '21:00'), 'writer', 'jacob-and-wilhelm-grimm', 0]], 'the writer of the week until Sunday\'s hour')
 check(wins(w, 'gramophone', 'sacred') == [[0, at(k, '2027-01-10', '08:00'), 'sacred', '', 1], [at(k, '2027-01-10', '09:00'), L, 'sacred', '', 0]],
       'the sacred hour\'s line opened until its first hour, then on its own')
-check(not wins(w, 'midnight'), 'no lines for a station whose week has no nights')
+cat['midnight']['n'] = []
+check(not wins(promos.windows(k, cat), 'midnight'), 'no lines for a station whose week has no nights')
 
 # Every line and name the windows can ask for is recorded for its station
 lines, names, zoned, opener = {}, {}, {}, set()
@@ -155,8 +167,9 @@ for kk in (date_week('2026-12-14'), date_week('2026-12-21'), date_week('2026-12-
         asked |= {(st, x[2]) for x in ws}
         if any(x[4] for x in ws):
             check(st in opener, f'{st}: an opened line but no opener in the scripts')
-for st, ln in sorted(asked | {(s, x) for s in ('midnight', 'rocket', 'saddle', 'laugh') for x in ('shows', 'tonight', 'saturday', 'sunday')}
-                     | {('rocket', 'cadets'), ('saddle', 'buckaroos'), ('laugh', 'quarters'), ('saddle', 'ranger'), ('storytime', 'writer'), ('storytime', 'mysteries'), ('gramophone', 'sacred')}):
+early = {(s, x) for s, line in promos.EARLY.items() for x in (line.values() if isinstance(line, dict) else [line])}
+for st, ln in sorted(asked | early | {(s, x) for s in blocks.CFG['prime'] for x in ('shows', 'more', 'tonight', 'saturday', 'sunday')}
+                     | {(s, x) for s, of in promos.KNOWN.items() for x in of.values()} | {('storytime', 'writer'), ('storytime', 'mysteries'), ('gramophone', 'sacred')}):
     check(ln in lines.get(st, set()), f'{st}: no "promo {ln}" line in the scripts')
 for (st, ln), zs in zoned.items():
     check(zs == {'et', 'ct', 'mt', 'pt'}, f'{st} promo-{ln}: a take for every zone ({sorted(zs)})')
