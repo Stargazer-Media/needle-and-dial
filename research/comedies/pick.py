@@ -29,7 +29,7 @@ import hear  # noqa: E402
 
 OUT = os.path.join(hear.LIBRARY, 'comedypicks.json.gz')
 FAINT, DULL = (8, 1.5), (12, 2.5)  # decibels of voice over the quiet, and kHz of voice left: see faint()
-SMALL = 'A|An|The|Of|In|At|For|To|Or|On|And|By|With|From|As'  # words a title has in small letters
+SMALL = 'A|An|The|Of|In|At|For|To|Or|On|And|By|With|From|As|Via'  # words a title has in small letters
 
 
 def cased(t):
@@ -69,12 +69,13 @@ def faint(q, words):
 
 def settled(rows, wrong=None, again=()):
     """Which copy each of a series' broadcasts is played from, {its place in rows: (the place of the broadcast the copy was
-    under, the copy's number)}; and those with only another's recording, {its place: that other's}.
+    under, the copy's number)}; those with only another's recording, {its place: that other's}; and the copies under each
+    that turned out to be another's, {its place: {the copy's number}}.
 
     A recording heard under two dates (alike.groups) goes to the one that the collectors who listed such mistakes say it's
-    of (wrong: {a date: the dates that what's often under it is really of}); then to the one that more of its copies are of,
-    less those that aren't, then to the date with more copies, then to the better-sounding; the other date takes another
-    recording heard under it, if there is one. A recording that names its series and that nobody of our own day introduces
+    of (wrong: {a date: the dates that what's often under it is really of}); then to the one on a day of the week that the
+    series aired on then; then to the one that more of its copies are of, less those that aren't, then to the date with more
+    copies, then to the better-sounding; the other date takes another recording heard under it, if there is one. A recording that names its series and that nobody of our own day introduces
     comes first. It's played from the best copy of it, whichever date that was under: a wrong date, or a title with no
     date, may be on the best there is, and so may one where the recognizer missed the name that it made out in another.
     again has the pairs of dates that are two broadcasts of one script and not one recording."""
@@ -86,10 +87,17 @@ def settled(rows, wrong=None, again=()):
         of[n, group].append(h)
         copies_of[group].append((n, h))
     dates = {group: {rows[n]['b']['d'] for n, _ in its} for group, its in copies_of.items()}
+    days = [datetime.date.fromisoformat(r['b']['d']) if r['b']['d'] else None for r in rows]
+
+    def aired(n):
+        """2 for a date on a weekday the series aired on then, by its others within ten weeks (one that they're on a quarter
+        as often as on their usual one, or more); 0 for one on another day, 1 where fewer than four can't say."""
+        near = Counter(d.weekday() for d in days if d and days[n] and 0 < abs((d - days[n]).days) <= 70)
+        return 2 if near and near[days[n].weekday()] * 4 >= max(near.values()) else int(near.total() < 4)
 
     def claim(at):
         r, hs = rows[at[0]], of[at]
-        return (dates[at[1]].isdisjoint((wrong or {}).get(r['b']['d'], ())), max(map(hear.fit, hs)), bool(r['b']['d']), 2 * len(hs) - len(r['row']['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
+        return (dates[at[1]].isdisjoint((wrong or {}).get(r['b']['d'], ())), aired(at[0]), max(map(hear.fit, hs)), bool(r['b']['d']), 2 * len(hs) - len(r['row']['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
                 max(hear.score(r['cs'][h['n']], r['qs'][h['n']]) for h in hs))
 
     def best(group):  # of those nobody of our own day introduces, and none with its start or its end cut off
@@ -101,7 +109,22 @@ def settled(rows, wrong=None, again=()):
     for n, group in sorted(of, key=claim, reverse=True):
         if n not in out and group not in taken:
             taken[group], out[n] = n, best(group)
-    return out, {n: taken[group] for n, group in of if n not in out}
+    strays = defaultdict(set)
+    for (n, group), hs in of.items():
+        if taken.get(group) != n:
+            strays[n] |= {h['n'] for h in hs}
+    return out, {n: taken[group] for n, group in of if n not in out}, strays
+
+
+def own(r, strays):
+    """A broadcast without the copies of another's recording (strays), or any as long as one of those to the second and not
+    as long as one of its own: its title is then its own copies', and not the other broadcast's."""
+    def near(c, ks):
+        return any(abs(c['s'] - r['cs'][k]['s']) <= 1 for k in ks)
+    theirs = {(r['cs'][k]['i'], r['cs'][k]['f']) for k in strays}
+    mine = {h['n'] for h in r['row']['heard']} - strays
+    cs = [c for c in r['b']['c'] if (c['i'], c['f']) not in theirs and (near(c, mine) or not near(c, strays))]
+    return {**r['b'], 't': copies.best_title(cs) or r['b']['t']}
 
 
 def picks(say=None):
@@ -130,7 +153,7 @@ def picks(say=None):
                 say.append(f"too faint ({q['voice'] - q['floor']:.0f} dB, {q['top']} kHz, {c['k']} kb/s): {what}")
                 continue
             rows.append({'b': b, 'row': row, 'cs': cs, 'qs': qs, 'clear': clear, 'what': what})
-        chosen, twins = settled(rows, cfg.get('wrong'), cfg.get('again', ()))
+        chosen, twins, strays = settled(rows, cfg.get('wrong'), cfg.get('again', ()))
         for n, other in sorted(twins.items()):
             why['a recording again'] += 1
             say.append(f"again: {rows[n]['what']} = {rows[other]['b']['d']} {rows[other]['b']['t']}")
@@ -138,7 +161,7 @@ def picks(say=None):
         for n, (m, k) in sorted(chosen.items()):
             r, c = rows[n], rows[m]['cs'][k]
             h = next(h for h in rows[m]['row']['heard'] if h['n'] == k)
-            out[name].append([c['i'], c['f'], c['s'], titled(r['b'], cfg), r['b']['d'] or cfg.get('year', '')])
+            out[name].append([c['i'], c['f'], c['s'], titled(own(r, strays[n]) if strays[n] else r['b'], cfg), r['b']['d'] or cfg.get('year', '')])
             if r['what'].split(' | ')[1] not in cfg.get('fine', []) and (h['modern'] or not h['says'] or sum(h['words']) < 60):
                 flagged.append(f"{r['what']} | says {h['says']} words {h['words']} {' '.join(h['modern'])}")
         say.append(f"## {name}: {len(out[name])} picked" + (f" (left out: {', '.join(f'{k} {v}' for k, v in why.most_common())})" if why else ''))
