@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-27T20:54:24Z",
+ "generatedAt": "2026-12-27T23:28:16Z",
  "title": "Design System: Needle & Dial",
  "extensions": {
   "colorMeta": {
@@ -305,7 +305,7 @@
    },
    {
     "name": "inks",
-    "value": "--flood .5s, --key .5s, --ia .5s",
+    "value": "at once",
     "purpose": "The page taking the next station's inks."
    },
    {
@@ -327,6 +327,11 @@
     "name": "stamp-lift",
     "value": "translate 0 -2px, at once",
     "purpose": "A preset lifting under a pointer that hovers."
+   },
+   {
+    "name": "page-over",
+    "value": "transform .24s cubic-bezier(.2,.7,.2,1), up from the foot of the screen; off at once; at once under reduced motion",
+    "purpose": "In the installed app, one of the site's other pages coming over the radio, which plays on under it."
    }
   ],
   "breakpoints": [
@@ -419,7 +424,7 @@
   {
    "name": "Bar",
    "kind": "custom",
-   "description": "A line across the top of the page in the key ink, for what it has to say or ask before anything else: a newer version, the presets in a shared link, a preview's name. Its buttons are stock and say what they do.",
+   "description": "A line across the top of the page in the key ink, for what it has to say or ask before anything else: a newer version, the presets in a shared link, a preview's name. Its buttons are stock and say what they do. Over a page that lies on the radio, in the installed app, it has the station's call letters, what's on and Close, 56px tall whatever it says; by night it stays dark, in the station's key ink.",
    "html": "<div class=\"ds-bar\"><span>Use the AM presets in this link: WHOX, WGHO and KRCT?</span><button>Use them</button><button>Keep mine</button></div>",
    "css": ".ds-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 14px;background:var(--key,#2a191c);color:var(--paper,#f2e5ca);font:15px/1.35 Archivo,Arial,sans-serif}.ds-bar span{flex:1 1 320px}.ds-bar button{min-height:44px;padding:4px 14px;border:0;background:var(--paper,#f2e5ca);color:var(--key,#2a191c);font:700 15px Archivo,Arial,sans-serif;cursor:pointer}.ds-bar button:focus-visible{outline:3px solid var(--paper,#f2e5ca);outline-offset:3px}"
   },
@@ -479,7 +484,7 @@
    },
    {
     "name": "The Keep Playing Rule",
-    "body": "Only Power and the sleep timer turn the radio off. While it plays, a link to one of the site's own pages opens it in a tab of its own, and that page's way back goes to the radio that's playing, never to a second one. (The installed app has one window, so there a page still takes the radio's place.) A new version of the site waits until the radio is off.",
+    "body": "Only Power and the sleep timer turn the radio off. While it plays, a link to one of the site's own pages opens it in a tab of its own, and that page's way back goes to the radio that's playing, never to a second one. In the installed app, which has one window, the page lies over the radio instead, under a bar that says what's on. A new version of the site waits until the radio is off, and until nobody is reading a page over it.",
     "section": "layout"
    },
    {
@@ -505,7 +510,7 @@
    "Don't draw a radio: no walnut, brass, bakelite, glass or glowing dial.",
    "Don't round a corner, add a gradient or a glow, or put a shadow under anything but a stamp.",
    "Don't set anything but call letters in a station's face, or anything the site says in anything but Archivo.",
-   "Don't animate for show. The press moves because the dial did, or the power.",
+   "Don't animate for show. The press moves because the dial did, or the power. In the app, a page comes up over the radio because that's where it lies.",
    "Don't put a small line of capitals over a heading, or a card inside a card.",
    "Don't show a station without its poster, or a poster in another station's inks."
   ]

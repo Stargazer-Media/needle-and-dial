@@ -225,9 +225,15 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 /* The site as an app (src/page/02-app.js): what's said of it in a browser, and what in the app, where a pull down at the
    top of the page doesn't load it again, which would turn the radio off */
 .app-in{display:none}@media(display-mode:standalone){.app-in{display:block}.app-out{display:none}html{overscroll-behavior-y:contain}}
+/* There, one of the site's other pages lies over the radio, under a bar with what's on and the way back (src/page/02-pages.js) */
+.over{width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:0;overflow:hidden;background:var(--grain) var(--fl,var(--flood));color:var(--tx,var(--key))}.over::backdrop{background:none}.over[open]{display:grid;grid-template-rows:auto minmax(0,1fr);animation:over .24s cubic-bezier(.2,.7,.2,1)}
+@keyframes over{from{transform:translateY(100%)}}html.under{overflow:hidden}
+.over iframe,.over .wait{grid-area:2/1}.over iframe{width:100%;height:100%;border:0;visibility:hidden}.over iframe.in{visibility:visible}
+.over .wait{margin:0;padding:28px max(var(--gut),(100% - 1240px)/2);font-weight:700;font-size:18px}.over:not([open]){display:none}[tabindex="-1"]:focus-visible{outline:none}
 
 /* Lines at the top (an update, the schedule on its way, a preview), the checks' panel, the event log */
 .pv,.selftest{position:relative;z-index:6;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px var(--gut);background:var(--key);color:var(--paper);font-size:15px}.pv.low{position:static}.pv[hidden],.pv-sw[hidden],.dbg[hidden],.row .later[hidden]{display:none}.pv-note{flex:1 1 320px;line-height:1.35;text-wrap:pretty}.pv button{min-height:44px;border:0;padding:4px 14px;background:var(--paper);color:var(--key);font-weight:700;cursor:pointer}.pv :focus-visible{outline-color:var(--paper)}.link-box .pv-sw{display:flex;gap:10px}
+.over .pv{flex-wrap:nowrap;gap:14px;min-height:56px;padding:2px max(var(--gut),(100% - 1240px)/2)}.over .pv b{font-weight:900;font-stretch:118%;font-size:21px;line-height:1;letter-spacing:-.03em;white-space:nowrap}.over .pv b:empty{display:none}.over .pv-note{flex:1 1 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.2;text-wrap:balance}
 .dbg{position:fixed;inset:auto 0 0;z-index:50;max-height:38vh;display:flex;flex-direction:column;background:var(--key);color:var(--paper);font:12px/1.4 ui-monospace,monospace}.dbg pre{margin:0;padding:8px;overflow:auto;white-space:pre-wrap}
 
 /* The night print, for a device in its dark setting: the key ink is the ground, and the poster's ground colour letters it */
@@ -236,6 +242,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
   [data-key]{--fl:var(--k);--tx:var(--n);--cl:var(--n);--pic:var(--night);--small:var(--snight)}
   .power{color:#1d110d}.power[aria-pressed="true"]{color:var(--flood)}.trouble{color:#f2a48e}.presets button{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}#eye g{mix-blend-mode:screen}
   footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}
+  .over .pv{background:var(--grain) var(--flood);color:var(--key);box-shadow:inset 0 -3px var(--rim)}.over .pv button{background:var(--key);color:var(--flood)}.over .pv :focus-visible{outline-color:var(--key)}
 }
 
 /* A narrower window: everything beside the ticket drawn in, to leave its words room */
@@ -282,7 +289,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
   .strip{grid-column:2;grid-row:3;justify-self:end;width:calc((100% - 8px)/2.62);height:44px;margin:0;padding:0 5px;background:var(--grain) var(--paper);outline:3px solid var(--rim);outline-offset:-3px}.strip svg{height:30px;margin-top:14px}.strip+.lbl{grid-column:2;grid-row:3;place-self:start end;width:calc((100% - 8px)/2.62);padding-top:6px;text-align:center;font-size:12px}.c-tune .lbl{display:none}
   .c-tune{grid-column:3;grid-row:2/4;height:auto}.disc{width:var(--disc);height:var(--disc)}
   .presets{grid-column:1/-1;grid-row:4;gap:6px 7px;min-height:114px}.presets button{height:54px;padding:8px 8px 0}.presets b{line-height:15px}.presets .kf1{font-size:12px;line-height:12px}.presets button::after{bottom:19px}.presets .kl{height:14px;padding:0 3px;line-height:14px;letter-spacing:-.01em}
-  #upd{flex-wrap:nowrap;gap:12px;font-size:14px}#upd b,.link-box b{display:none}#upd .pv-note{flex:1 1 0}.engrave:has(#bankTools:not([hidden])) .press{display:none} /* one line, with Reset and Share on it */
+  .over .pv{font-size:14px}#upd{flex-wrap:nowrap;gap:12px;font-size:14px}#upd b,.link-box b{display:none}#upd .pv-note{flex:1 1 0}.engrave:has(#bankTools:not([hidden])) .press{display:none} /* one line, with Reset and Share on it */
   .engrave{grid-column:1/-1;font-size:14px}.parts{justify-content:space-between;gap:0 8px;margin-bottom:-10px}.parts a{font-size:14px}.hint{margin-top:10px}
   .log{padding:48px 0 44px}.radiolog,.about{padding-block:48px 40px}
   .rl-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%}.rl-days button{padding:5px 0;text-align:center;font-size:14px}
@@ -301,7 +308,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
 /* Colours the reader has set for every page: the marks that are drawn in ink alone take theirs */
 @media(forced-colors:active){.links a::after,a.plic::after{forced-color-adjust:none;background:LinkText}.nogl .room{forced-color-adjust:none;background:CanvasText!important}.rp b{aspect-ratio:auto;color:inherit;background:none;-webkit-mask:none;mask:none}.strip svg,.follow svg,#dialSvg .dot{fill:CanvasText}#dialSvg rect,#dialSvg .stn{fill:Canvas}#dialSvg path,#dialSvg .stn{stroke:CanvasText}.needle,.bar i{forced-color-adjust:none;background:Highlight}.needle::before{border-color:Highlight;background:Canvas}.bar,.card{border:1px solid}.presets button:not([aria-pressed="true"]){outline:1px solid}[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}.presets [aria-pressed="true"]{forced-color-adjust:auto;outline-color:Highlight}}
-@media(prefers-reduced-motion:reduce){html.landed{scroll-behavior:auto}.rp,.power{transition:none}.presets button.saved{animation:none}}
+@media(prefers-reduced-motion:reduce){html.landed{scroll-behavior:auto}.rp,.power{transition:none}.presets button.saved,.over[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -437,6 +444,8 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 <footer><div><nav class="pages" aria-label="Pages"><a href="about.html">About</a><a href="updates.html">Updates</a><a href="credits.html">Credits</a><a href="left-off.html">What doesn't air</a><a href="https://archive.org/donate" target="_blank" rel="noopener">Donate to the Internet Archive</a></nav>Needle &amp; Dial is not affiliated with the Internet Archive. Station call letters are fictional. Audio and metadata: Internet Archive contributors, Old Time Radio Researchers, LibriVox, the Great 78 Project, the Live Music Archive tapers, Musopen and the netlabels credited on air. Station announcements and newscasts: synthetic voices made with Kokoro. <a href="#legal">Privacy, terms and takedowns</a>.</div>
 __FOLLOW__</footer>
 </div>
+
+<dialog class="over" id="over"><div class="pv"><b id="overCall">Off</b><span class="pv-note" id="overSay"></span><button type="button" id="overShut">Close</button></div><p class="wait" id="overNote" role="status"></p></dialog>
 
 <div class="dbg" id="dbg" hidden><div class="dbg-h"><b>Debug log</b><button id="dbgShare" type="button" hidden>Share</button><button id="dbgCopy" type="button">Copy</button><button id="dbgClear" type="button">Clear</button></div><pre id="dbgLog"></pre></div>
 
