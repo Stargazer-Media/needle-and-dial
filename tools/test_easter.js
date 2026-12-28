@@ -10,7 +10,7 @@
 //   - the regular evenings and marathons as they'd be: an evening goes round Easter's programs, whole but for what they
 //     leave no room for, and a marathon one runs into gives way
 //   - Story Hour's children's hour round Easter's stories in it: children's stories, and only children's poems between
-//   - every station's weeks whole: segments end to end from Monday 00:00 Eastern to the next
+//   - every station's weeks whole: segments end to end from Monday 00:00 Eastern to the next, no fill through an hour
 //     node tools/test_easter.js
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), FILE = path.join(ROOT, 'catalog', 'easter.json');
@@ -49,6 +49,13 @@ for (const st of api.STATIONS) for (const w of W) {
   if (broken || Math.abs(t - api.weekLen(w)) > 0.01) bad(`${st.call} week of ${day(api.weekStart(w))}: segments not end to end at ${broken || 'the end'}`);
 }
 ok('every station\'s weeks run end to end');
+
+// What fills a gap stops at the top of the hour for the station's break, up to a program at a set time too (28 Dec 2026:
+// a pirate's at 10:01 PM had a numbers station run through 10). tools/test_engine.js holds the drafted weeks to it.
+for (const st of api.STATIONS) if (!['feed', 'talk'].includes(st.type)) for (const g of all[st.key]) {
+  if (g.f && g.k !== 'prog' && clock(g.at).slice(0, 2) !== clock(g.at + g.d - 0.01).slice(0, 2)) bad(`${st.call} ${day(g.at)} ${clock(g.at)}: ${g.k} ${g.t || g.f} runs through the top of the hour`);
+}
+ok('no fill runs through the top of an hour');
 
 // The programs at set times: heard from their minute (on the hour, right after the legal ID), whole, once.
 const lengths = Object.fromEntries(Object.entries(H).filter(([, v]) => v && typeof v === 'object').map(([key, v]) => [key, new Map((v.w || []).concat(key === 'tapers' ? v.s || [] : []).map((x) => [x.i + '/' + x.t[0].split('|')[0], x.t.length]))]));
