@@ -337,6 +337,14 @@ close = [a for a, b in zip(turns, turns[1:] + turns[:1], strict=True) if a == b]
 check(not close, f"the Gramophone's sermons: {', '.join(close)} two weeks running")
 check(all(r.get('heard') for r in talks['air'] + talks['season'] + talks['readings']), 'a sermon or a reading to air that has not been heard right through yet (heard in research/library/sermons.json; research/library/sermons.py)')
 check(all(r.get('why') for r in talks['out']), 'a sermon left out without saying why (research/library/sermons.json)')
+for r in talks['season']:
+    check(r['i'] in (ROOT / 'research' / r['for'].lower() / 'picks.json').read_text(encoding='utf-8'), f"{r['t']}, a sermon kept for {r['for']}, isn't among its picks")
+# And the page they're heard on before they air (research/library/listen.py): each of them, with what it says or why it's out.
+with tempfile.TemporaryDirectory() as tmp:
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'library' / 'listen.py'), '--out', tmp], check=True, capture_output=True, timeout=120)
+    page = (pathlib.Path(tmp) / 'sermons.html').read_text(encoding='utf-8')
+    rows = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)[1])
+    check([(r['t'], r['d']) for r in rows] == [(r['t'], r['d']) for k in ('air', 'season', 'out') for r in talks[k]] and all(r['n'] for r in rows), "the page of the Gramophone's sermons isn't sermons.json's, each with a line on it")
 print(f"the Gramophone's sermons: {len(marked)}, a week each, no preacher two weeks running")
 # So are the commercials and announcements for WEMP's breaks and KOTW's, which their weeks carry only once they're drafted,
 # and the old-time radio stations' commercials.

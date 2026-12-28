@@ -153,6 +153,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     for a holiday; `readings`, a preacher's records that read Scripture or hold a service and don't preach, so they
     aren't counted; `out`, those left out, each with why. A speech recognizer hears each one right through before it
     airs (`research/library/sermons.py`, the survey workflow's `listen_sermons` part), and `heard` is the day it did.
+    `python3 tools/build.py --preview` makes a page that plays them all (`listen/sermons.html`).
   - They share a mark, `sermon`, as a title's versions do. Every crate opens with the one up next (`sacred_crate`), and
     the engine plays it at the first break between records after 8:27 AM Eastern (`SERMON` in
     `src/engine/03-catalog.js`), so it falls about the half hour. Once it has aired, the next one listed is up.
