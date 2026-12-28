@@ -48,7 +48,7 @@ DATES = [  # (pattern, the groups that are year, month and day)
 # whole ones, since a title may have a word of theirs ("Gracie Wants Bing Crosby to Retire").
 ELSEWHERE = re.compile(r"\b(?:lux radio|lux presents|screen ?guild|screen ?directors|magic key|command performance|mail call|gi journal|g\.i\. journal|family theat(?:er|re)|treasury star parade|"
                        r"stage door canteen|kraft music hall|birds ?eye open house|radio hall of fame|philco radio (?:time|hall)|biography in sound|golden days of radio|return with us now|"
-                       r"same time,? same station|recollections at|whatever became|hollywood star (?:time|playhouse|theat))\b", re.I)
+                       r"same time,? same station|recollections at|whatever became|hollywood star (?:time|playhouse|theat)|here'?s to veterans)\b", re.I)
 
 # Not a whole broadcast: a part of one, or a rehearsal, or the program made to sell the series ("Audition", not "Cedric Auditions
 # to Be Radio Announcer")
