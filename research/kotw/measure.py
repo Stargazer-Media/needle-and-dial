@@ -25,8 +25,8 @@ group n in clocks_sample.json, one station's as far as they fit, each downloaded
     one, in minutes after twelve. how has [the pause after it in seconds, how sure the recognizer was of its words in
     percent, its mark] for each: it's surer of talk than of singing; and two sentences with the same words have the same
     mark (mark()), so a commercial that ran on another day is known by them, whatever group that day was measured in.
-The words go to the run's log and nowhere else, as listen.py's do: each sentence with a letter, and the first of each
-minute, telephone numbers blotted. Times are seconds into the file. research/library/kotwclocks_<n>.json.gz has the rest.
+The words go to the run's log and nowhere else, as listen.py's do: each sentence with a letter, the first of each minute,
+and each that names a month, a season or a day near it (marked m, DATED), telephone numbers blotted. Times are seconds into the file. research/library/kotwclocks_<n>.json.gz has the rest.
 
   python3 research/kotw/measure.py N [--sample FILE] [--as NAME] [--more] [--local DIR] [--out DIR]
 
@@ -107,6 +107,14 @@ KINDS = {
                     r"|\bthat'?s (?:our|the|it for|all for) (?:the )?(?:show|today|time)", re.I),
 }
 
+# A month, a season, a holiday or a day near it: an interview that names none can fill an hour at another time of year. For
+# the log alone, which shows the words around the first it names.
+DATED = re.compile(r"\b(?:january|february|april|june|july|august|september|october|november|december|(?:march|may) (?:the )?\d+"
+                   r"|(?:in|of|this|last|next|early|late|mid|by|since|until|through) (?:march|may)|spring(?:time)?|summer(?:time)?|winter(?:time)?|autumn"
+                   r"|(?:this|last|next|in the|every|early|late) fall|snow\w*|easter|passover|halloween|thanksgiving|christmas|new year'?s?|fourth of july|tax (?:day|season)"
+                   r"|(?:mother|father|president|valentine|veteran|patrick)'?s'? day|(?:memorial|labor|earth|independence|flag) day|election|ballots?|graduat\w+|school year|back to school"
+                   r"|(?:this|next|last|coming) (?:week|weekend|month|(?:mon|tues|wednes|thurs|fri|satur|sun)day)|tomorrow|tonight|yesterday|\d+(?:st|nd|rd|th))\b", re.I)
+
 # How a sentence stands to its neighbours: a question, whose answer comes next; one that isn't over where the recognizer
 # broke it off, or that the next goes on from in the same breath; and one that goes on from the one before it.
 ASKS, UNDONE, GOES_ON = 'q', 'u', 'c'
@@ -131,6 +139,13 @@ def clock_of(text):
 
 def letters(text):
     return ''.join(k for k, rx in KINDS.items() if rx.search(text))
+
+
+def shown(text, dated):
+    """The words of a sentence that its line in the log shows: its first, or those around the date it names."""
+    words, at = text.split(), len(text[:dated.start()].split()) if dated else 0
+    a = max(0, min(at - SHOWN // 2, len(words) - SHOWN))
+    return ' '.join(words[a:a + SHOWN])
 
 
 def mark(text, run=4):
@@ -224,10 +239,10 @@ def hear(listener, path, secs, lev, start=0, stop=None):
             text, then = listen.blot(text), said[k + 1] if k + 1 < len(said) else None
             pause = min(9.9, max(0.0, then[0] - b if then else min(listen.CHUNK, end - at) - b))
             a, b = at + a, at + b
-            kinds, clock = letters(text), clock_of(text)
+            kinds, clock, dated = letters(text), clock_of(text), DATED.search(text)
             line = None
-            if kinds or clock is not None or int(a // 60) > minute:
-                line = f"[{stamp(a)} {kinds or '-'}{'' if clock is None else f' {clock // 60 or 12}:{clock % 60:02d}'}] {' '.join(text.split()[:SHOWN])}"
+            if kinds or dated or clock is not None or int(a // 60) > minute:
+                line = f"[{stamp(a)} {kinds + 'm' * bool(dated) or '-'}{'' if clock is None else f' {clock // 60 or 12}:{clock % 60:02d}'}] {shown(text, dated)}"
             minute = max(minute, int(a // 60))
             kinds += (ASKS if text.endswith('?') else '') + ('' if over else UNDONE) + (GOES_ON if GOING_ON.match(text) or not text[:1].isupper() else '')
             yield ([round(a, 1), round(quietest(lev, b - 0.1, b + min(pause, 1.5) + 0.1), 1), len(text.split()), kinds] + ([] if clock is None else [clock]),
