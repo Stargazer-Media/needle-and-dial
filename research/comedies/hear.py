@@ -296,6 +296,14 @@ def wanted(known, only=()):
 
 def main():
     part, parts = int(sys.argv[1]), int(sys.argv[2])
+    if part == 20:  # for one run (28 Dec 2026): the copies named in whole.json, measured from end to end, four at a time
+        import subprocess
+        runs = [subprocess.Popen(['node', 'tools/loudness_survey.js', 'measure', os.path.join(HERE, 'whole.json'), f'/tmp/whole-{n}.json', '--shard', f'{n}/4'], cwd=os.path.dirname(os.path.dirname(HERE))) for n in range(4)]
+        print('ended with', [r.wait() for r in runs], flush=True)
+        whole = [x for n in range(4) if os.path.exists(f'/tmp/whole-{n}.json') for x in json.load(open(f'/tmp/whole-{n}.json', encoding='utf-8'))['files']]
+        with gzip.open(os.path.join(LIBRARY, 'comedyheard_20.json.gz'), 'wt', encoding='utf-8') as f:
+            json.dump({'heard': [], 'whole': whole}, f, separators=(',', ':'), ensure_ascii=False)
+        return
     import listen
     known, own = before()
     rows = wanted(known, sys.argv[3:])
