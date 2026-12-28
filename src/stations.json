@@ -88,6 +88,18 @@
        "laugh": {"The Jack Benny Program": "1934-10-14", "Edgar Bergen and Charlie McCarthy": "1940-01-07", "The Fred Allen Show": "1945-10-07", "Amos 'n' Andy": "1945-10-02", "Fibber McGee and Molly": "1939-09-05", "The Bob Hope Show": "1938-09-27", "The Red Skelton Show": "1942-09-15",
                  "The Aldrich Family": "1940-07-04", "The Burns and Allen Show": "1946-09-05", "The Eddie Cantor Show": "1946-09-26", "The Baby Snooks Show": "1946-09-06", "The Life of Riley": "1945-09-08", "The Judy Canova Show": "1945-01-06"}
      },
+     "later": {
+       "whodunit": {"Candy Matson, YUkon 2-8209": "2027-01-18", "Crime Club": "2027-02-08", "The Casebook of Gregory Hood": "2027-03-01",
+                    "Top Secret": "2027-03-08", "Danger, Dr. Danfield": "2027-03-15", "Murder and Mr. Malone": "2027-03-15",
+                    "Cloak and Dagger": "2027-03-29", "Rogue's Gallery": "2027-04-12", "The Shadow of Fu Manchu": "2027-04-26",
+                    "Barrie Craig, Confidential Investigator": "2027-05-10", "Secrets of Scotland Yard": "2027-05-31",
+                    "Crime Classics": "2027-06-07", "Murder By Experts": "2027-07-12", "Mr. Keen, Tracer of Lost Persons": "2027-08-30",
+                    "Jeff Regan, Investigator": "2027-09-06", "In the Name of the Law": "2027-10-04", "Counterspy": "2027-11-08",
+                    "The Adventures of Frank Race": "2027-12-27", "The Big Story": "2027-12-27", "Whitehall 1212": "2027-12-27"},
+       "midnight": {"Chet Chetter's Tales from the Morgue": "2027-06-28", "Mystery House": "2027-11-22"},
+       "saddle": {"Fort Laramie": "2027-01-18", "Lightning Jim": "2027-02-01", "Romance of the Ranchos": "2027-04-26",
+                  "The Six Shooter": "2027-09-13"}
+     },
      "serials": {
        "whodunit": {"Johnny Dollar, the 1955–56 serial": {"of": "Yours Truly, Johnny Dollar", "from": "1955-10-03", "to": "1956-11-02"}},
        "laugh": {"Fibber McGee and Molly, the daily show": {"of": "Fibber McGee and Molly", "from": "1953-10-05", "to": "1956-03-23"}}

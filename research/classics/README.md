@@ -46,7 +46,7 @@ the comedies', given `--classics`:
   I Love a Mystery's sets mix in chapters of "The Temple of Vampires" that KALW in San Francisco made again in 1989, and Lights Out's
   mix in Arch Oboler's reissues of 1970 and 1971, which play only where the broadcast of 1942 or 1943 is lost.
 - About fifty broadcasts that survive only as a later station played them again, with its host, its commercials or its messages:
-  Red Ryder's of early 1945 (as KNX gave them in 1985), fifteen of The Cisco Kid's of 1953 and 1954 (with health messages of about
+  Red Ryder's of early 1945 (as KNX gave them in 1985), fourteen of The Cisco Kid's of 1953 and 1954 (with health messages of about
   1970), nine of Gang Busters' and eleven chapters of Perry Mason from a podcast. No name says so, only what's heard: `hear.py`
   marks a copy that a later host introduces (`later`), but not one with later commercials, which a search of the runs' logs finds.
 - Australia's productions of the scripts, for The Shadow and Sherlock Holmes. The Clock and The Witch's Tale keep some of theirs.

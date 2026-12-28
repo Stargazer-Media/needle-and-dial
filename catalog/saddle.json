@@ -3712,6 +3712,7 @@
 "COTY 49-02-28 (0619) River Pirates.mp3|1768|River Pirates|1949-02-28",
 "COTY 49-03-02 (0620) Ambush at Forty Mile.mp3|1767|Ambush at Forty Mile|1949-03-02",
 "COTY 49-03-04 (0621) The Music Hall Murder.mp3|1767|The Music Hall Murder|1949-03-04",
+"COTY 49-03-07 (0622) Trail Mates.mp3|1775|Trail Mates|1949-03-07",
 "COTY 49-03-09 (0623) Bulldog Charm.mp3|1764|Bulldog Charm|1949-03-09",
 "COTY 49-03-11 (0624) The Meal that Convicted.mp3|1764|The Meal That Convicted|1949-03-11",
 "COTY 49-03-14 (0625) The White Huskie.mp3|1782|The White Husky|1949-03-14",
@@ -3784,11 +3785,10 @@
 "COTY 49-10-31 (0698) Nipper Moves Himself.mp3|1769|Nipper Moves Himself|1949-10-31",
 "COTY 49-11-02 (0699) Bear Trap.mp3|1765|Bear Trap|1949-11-02",
 "COTY 49-11-04 (0700) Dr Blake's Surrender.mp3|1780|Doctor Blake's Surrender|1949-11-04",
-"COTY 49-11-11 (0703) The Old Timer.mp3|2013|The Old Timer|1949-11-11",
 "COTY 49-11-23 (0708) The Stolen Box.mp3|1775|The Stolen Box|1949-11-23",
+"COTY 49-12-02 (0712) Outlaw's Twin.mp3|1778|Outlaw's Twin|1949-12-02",
 "COTY 49-12-05 (0713) Dance at Caribou Creek.mp3|1764|Dance at Caribou Creek|1949-12-05",
 "COTY 49-12-07 (0714) The Return of Tom Becket.mp3|1763|The Return of Tom Beckett|1949-12-07",
-"COTY 49-12-09 (0715) Swindler's Luck.mp3|1956|Swindler's Luck|1949-12-09",
 "COTY 49-12-12 (0716) Copper Gulch Patrol.mp3|1889|Copper Gulch Patrol|1949-12-12",
 "COTY 49-12-16 (0718) The Black Bag.mp3|1937|The Black Bag|1949-12-16",
 "COTY 50-01-02 (0725) Rainbow's End.mp3|1974|Rainbow's End|1950-01-02",
@@ -3807,7 +3807,6 @@
 "COTY 50-02-06 (0740) Jailbreak.mp3|1768|Jailbreak|1950-02-06",
 "COTY 50-02-08 (0741) The Runaway Heir.mp3|1771|The Runaway Heir|1950-02-08",
 "COTY 50-02-10 (0742) Flaming Valley.mp3|1767|Flaming Valley|1950-02-10",
-"COTY 50-02-13 (0743) The Haunted Mine.mp3|1985|The Haunted Mine|1950-02-13",
 "COTY 50-02-15 (0744) The Black Cat.mp3|1997|The Black Cat|1950-02-15",
 "COTY 50-02-20 (0746) The Murdered Witness.mp3|2097|The Murdered Witness|1950-02-20",
 "COTY 50-02-22 (0747) Trail's End.mp3|1966|Trail's End|1950-02-22",
@@ -3841,10 +3840,8 @@
 "COTY 50-08-16 (0801) Ten Thousand Counterfeit.mp3|1794|Ten Thousand Counterfeit|1950-08-16",
 "COTY 50-08-30 (0803) Logan's Luck.mp3|1804|Logan's Luck|1950-08-30",
 "COTY 50-09-11 (0805) The Gold Behind the Waterfall.mp3|1847|The Gold Behind the Waterfall|1950-09-11",
-"COTY 50-09-13 (0806) The Polar Quest.mp3|1463|The Polar Quest|1950-09-13",
 "COTY 50-09-15 (0807) Left to Die.mp3|1840|Left to Die|1950-09-15",
 "COTY 50-09-18 (0808) The Sack of Sand.mp3|1905|The Sack of Sand|1950-09-18",
-"COTY 50-09-20 (0809) The Malemute Express.mp3|1320|The Malamute Express|1950-09-20",
 "COTY 50-09-22 (0810) The Torn Map.mp3|1815|The Torn Map|1950-09-22",
 "COTY 50-09-25 (0811) Diagram of Danger.mp3|1734|Diagram of Danger|1950-09-25",
 "COTY 50-09-27 (0812) The Red Raiders.mp3|1740|The Red Raiders|1950-09-27",
@@ -4028,8 +4025,6 @@
 "COTY 48-12-03 (0583) The Sergeant's Right - 30caae6651d7fa76.mp3|1732|The Sergeant's Right|1948-12-03"]},
 {"i":"e576a08d-db8b-4e38-92e1-b186588e79ba","n":"Challenge of the Yukon","e":[
 "challenge_of_the_yukon_1949-01-07_jim_beldens_secret - 2edadd4c278cd0f6.mp3|1785|Jim Belden's Secret|1949-01-07"]},
-{"i":"4ead9065-8115-426a-ba5a-36a04457524a","n":"Challenge of the Yukon","e":[
-"COTY 49-03-07 (0622) Trail Mates - fb78121570589b0c.mp3|1559|Trail Mates|1949-03-07"]},
 {"i":"3b73dcf0-f568-4241-8f65-4e1af5736077","n":"Challenge of the Yukon","e":[
 "COTY 49-06-08 (0662) The Case of the Yellow Ribbon - e8a265fb732d3e9a.mp3|1767|The Case of the Yellow Ribbon|1949-06-08"]},
 {"i":"6ec664ac-afd9-4f94-bda1-c1384bc090df","n":"Challenge of the Yukon","e":[
@@ -4040,6 +4035,10 @@
 "COTY 49-08-10 (0672) What Price King - 00f2e9fb00670b29.mp3|1763|What Price King|1949-08-10"]},
 {"i":"05924243-ee1c-46c1-97c9-ec793eaf551d","n":"Challenge of the Yukon","e":[
 "COTY 49-09-12 (0677) The Fan-Tan Gold Robbery - 0767f45c8b1b4278.mp3|1770|The Fan Tan Gold Robbery|1949-09-12"]},
+{"i":"943a733a-a305-4567-80b6-7a62ff3c3399","n":"Challenge of the Yukon","e":[
+"COTY 49-11-09 (0702) The Miser and the Mob - 7c09e11c3bb2f519.mp3|1794|The Miser and the Mob|1949-11-09"]},
+{"i":"8aad0524-84a7-4750-a55e-3eec51117779","n":"Challenge of the Yukon","e":[
+"COTY 49-11-11 (0703) The Old Timer - fadefb907d28fb1b.mp3|1789|The Old Timer|1949-11-11"]},
 {"i":"3ed54338-4e4c-41ef-83ec-0ebc42390c88","n":"Challenge of the Yukon","e":[
 "COTY 49-11-14 (0704) The Senator Finds a Treasure - 087aaefe7f99e213.mp3|1797|The Senator Finds a Treasure|1949-11-14"]},
 {"i":"1b1bfcd4-aede-4f91-ae96-379bdba3f861","n":"Challenge of the Yukon","e":[
@@ -4054,8 +4053,8 @@
 "COTY 49-11-28 (0710) Grubstake for Vickers - 90f56f2ac89afefc.mp3|1801|Grubstake for Vickers|1949-11-28"]},
 {"i":"dd485206-b4eb-4e15-8a2f-0c1f8082c06b","n":"Challenge of the Yukon","e":[
 "COTY 49-11-30 (0711) 48 Hours to Pay - 2ea515781899ea80.mp3|1768|Hours to Pay|1949-11-30"]},
-{"i":"8fb800f3-2401-46eb-ba43-504e6a3b1057","n":"Challenge of the Yukon","e":[
-"COTY 49-12-02 (0712) Outlaw's Twin - 8793e8a71d6cc0be.mp3|1781|Outlaw's Twin|1949-12-02"]},
+{"i":"8ecb93ff-cb64-47b4-a3c2-f624267c3fcc","n":"Challenge of the Yukon","e":[
+"COTY 49-12-09 (0715) Swindler's Luck - 8ab049af6899fd02.mp3|1757|Swindler's Luck|1949-12-09"]},
 {"i":"06f57d03-e5ab-4cef-81aa-843db104a719","n":"Challenge of the Yukon","e":[
 "COTY 49-12-14 (0717) The Wainwright Cache - d4f4f0b39d662f33.mp3|1755|The Wainwright Cache|1949-12-14"]},
 {"i":"99682b79-0f89-47ff-a1b1-08351833ec5c","n":"Challenge of the Yukon","e":[
@@ -4064,6 +4063,8 @@
 "COTY 50-01-11 (0729) Red Devil - c45eb55705a88dd7.mp3|1780|Red Devil|1950-01-11"]},
 {"i":"2623da62-4bd8-404f-943c-66ff3551799b","n":"Challenge of the Yukon","e":[
 "COTY 50-01-20 (0733) No Epitaph for Tombstone - 97bcdccc1a0b6645.mp3|1777|No Epitaph for Tombstone|1950-01-20"]},
+{"i":"726569f0-db6f-4ffd-8492-cee31563933c","n":"Challenge of the Yukon","e":[
+"COTY 50-02-13 (0743) The Haunted Mine - 498a57980257f02c.mp3|1775|The Haunted Mine|1950-02-13"]},
 {"i":"8e109993-7f75-4adf-b885-09d39e1fbd3a","n":"Challenge of the Yukon","e":[
 "COTY 50-03-01 (0750) When Thief Catches Thief - 62298f45c552cc24.mp3|1778|When Thief Catches Thief|1950-03-01"]},
 {"i":"6aee3d2e-5d73-46b8-89f4-41e07509f7b9","n":"Challenge of the Yukon","e":[
@@ -4078,6 +4079,10 @@
 "COTY 50-08-23 (0802) The Branded Pelts - d3e6dc2895157a48.mp3|1742|The Branded Pelts|1950-08-23"]},
 {"i":"53177a35-eaad-45d8-a614-808bd1ba95b0","n":"Challenge of the Yukon","e":[
 "challenge_of_the_yukon_1950-09-06_cal_dorsets_hair - 219e61935e3915a2.mp3|1726|Cal Dorset's Heir|1950-09-06"]},
+{"i":"6721f66a-065e-41ad-9054-7410d23a4531","n":"Challenge of the Yukon","e":[
+"COTY 50-09-13 (0806) The Polar Quest - d2d83bfeb16c66e1.mp3|1879|The Polar Quest|1950-09-13"]},
+{"i":"04f04d7e-d125-497e-a715-ee51135d4899","n":"Challenge of the Yukon","e":[
+"COTY 50-09-20 (0809) The Malemute Express - 68c3a64e45b3b68c.mp3|1770|The Malamute Express|1950-09-20"]},
 {"i":"83dc101e-cd08-41bb-af37-6b32be3ed83d","n":"Challenge of the Yukon","e":[
 "COTY 50-11-24 (0837) Death Waits on the River - 9f3f35bdf951ceea.mp3|1718|Death Waits on the River|1950-11-24"]},
 {"i":"e78efda2-8929-487d-b694-f832cb499a09","n":"Challenge of the Yukon","e":[
@@ -4335,6 +4340,8 @@
 "Cisco_Kid_53-10-20_131_Buffalo_Skinner - 349c9d8f708ceab7.mp3|1612|The Buffalo Skinner|1953-10-20"]},
 {"i":"362533f0-dcbd-4379-bcf1-33347cbdfae2","n":"The Cisco Kid","e":[
 "Cisco_Kid_53-10-22_132_Test - 9d4d4ebcddaaacc0.mp3|1618|The Test|1953-10-22"]},
+{"i":"f8710dad-9e60-43e1-aaa3-0ede40b557ba","n":"The Cisco Kid","e":[
+"Cisco Kid 531124 141 Posse of Killers (128-48) - b7f941785ce7b8ca.mp3|1559|Posse of Killers|1953-11-24"]},
 {"i":"otr_ciscokid","n":"The Cisco Kid","e":[
 "531210-CiscoKid-Ep0146-TheHilaStallion-12-10-1953.mp3|1436|The Gila Stallion|1953-12-10",
 "531215-CiscoKid-Ep0147-TheCoyotePup-12-15-1953.mp3|1760|The Coyote Pup|1953-12-15",
@@ -4621,7 +4628,7 @@
 {"i":"The-Cisco-Kid-VER.2","n":"The Cisco Kid","e":[
 "Cisco_Kid_5XXXXX__CUP_OF_JUSTICE.mp3|1360|Cup of Justice|"]},
 {"i":"5baa5018-6e39-4ac6-9ed6-230b80ec8634","n":"The Cisco Kid","e":[
-"Cisco Kid 5xxxxx 698 Death Gun - fa977dd8f868a02f.mp3|1508|Death Gun|"]},
+"Cisco Kid 59xxxx 698 Death Gun - 7f9884e3e0f8478d.mp3|1797|Death Gun|"]},
 {"i":"301a3fe2-85a9-4eab-ba0c-9a71e0c9c179","n":"The Cisco Kid","e":[
 "the_cisco_kid_195x-xx-xx_the_disaster_at_the_bridge - 5c448f268606c57c.mp3|1620|The Disaster at the Bridge|"]},
 {"i":"da21e8dc-f836-4d46-99b6-31fd6b89f4bd","n":"The Cisco Kid","e":[
@@ -4946,6 +4953,7 @@
 "red_ryder_1942-03-21_sundown_valley.mp3|1509|Sundown Valley|1942-03-21",
 "red_ryder_1942-03-24_the_sheriff_of_painted_valley.mp3|1502|The Sheriff of Painted Valley|1942-03-24",
 "red_ryder_1942-03-26_trouble_in_pepperwood.mp3|1517|Trouble in Pepperwood|1942-03-26",
+"red_ryder_1942-03-31_stoney_barton.mp3|1771|Stoney Barton|1942-03-31",
 "red_ryder_1942-04-02_the_bucktooth_canyon_dam.mp3|1561|The Bucktooth Canyon Dam|1942-04-02",
 "red_ryder_1942-04-09_trouble_along_brimstone_way.mp3|1575|Trouble Along Brimstone Way|1942-04-09",
 "red_ryder_1942-04-11_painted_valley_rustlers.mp3|1765|Painted Valley Rustlers|1942-04-11",
@@ -4981,8 +4989,6 @@
 "704c52b02b5350a0318185e8fb148ef1dc1dd515c3025a538585bf6591a58cb7.mp3|1541|Trouble in Frying Pan Valley|1942-03-14"]},
 {"i":"19ca08c7-24da-4535-9478-4d092fe749eb","n":"Red Ryder","e":[
 "Red Ryder 420328 24 Trouble In Devil's Hole (2) - fbcd1725aace602d.mp3|1558|Trouble in Devil's Hole|1942-03-28"]},
-{"i":"2653785d-5dcc-42b4-bca0-3d55200b05b6","n":"Red Ryder","e":[
-"4ab60227015c11eebf1adf5e94b331ecf385ac97aecb3dac048a5720541f83a3.mp3|1541|Stoney Barton|1942-03-31"]},
 {"i":"04f8f5b4-a35b-4de9-a07e-fb4cc3bf6c18","n":"Red Ryder","e":[
 "903f5896cee06dec5f57db00a89a0a7acbce7dd5e3a0ef4ef1ee8faa724ecb32.mp3|1772|Scarbone Clauson|1942-04-18"]},
 {"i":"red-ryder","n":"Red Ryder","e":[
@@ -5181,7 +5187,7 @@
 "tom_mix_1941-04-18_hidden_mesa - 269d78c9c48b9b7a.mp3|892|Hidden Mesa|1941-04-18"]},
 {"i":"TomMixRalstonStraightShooters","n":"Tom Mix and His Ralston Straight Shooters","e":[
 "Tm1941-12-01TheMysteryOfTheBlackCat.mp3|792|Mystery of the Black Cat|1941-12-01",
-"Tm1944-06-21VanishingHerd1.mp3|891|The Vanishing Herd, Part 1 of 3|1944-06-21"]},
+"Tm1945-08-13VanishingVillagePart2.mp3|876|The Vanishing Village, Part 1|1945-08-10"]},
 {"i":"cd01bf80-11bc-472d-959c-7353c8ca37b4","n":"Tom Mix and His Ralston Straight Shooters","e":[
 "tom_mix_1941-12-08_mystery_of_the_black_cat_part_2 - 3826a2f5114c4100.mp3|864|Mystery of the Black Cat, Part 1 of 2|1941-12-08"]},
 {"i":"e0aeae4c-ab3d-4e9e-a8d6-c3f2cb89982d","n":"Tom Mix and His Ralston Straight Shooters","e":[
@@ -5192,6 +5198,8 @@
 "the_tom_mix_ralston_straight_shooters_1942-01-01_the_mystery_of_the_master_mind - aced99ec4944cab3.mp3|828|The Mystery of the Master Mind|1942-01-01"]},
 {"i":"79653f00-cbae-40d1-b591-1e1981f3219b","n":"Tom Mix and His Ralston Straight Shooters","e":[
 "the_tom_mix_ralston_straight_shooters_1942-02-01_bay_of_whales - 6715bfc4c83847cd.mp3|869|The Bay of Whales|1942-02-01"]},
+{"i":"28134b4e-a7f7-4cee-a832-6505642556a5","n":"Tom Mix and His Ralston Straight Shooters","e":[
+"the_tom_mix_ralston_straight_shooters_1944-06-21_vanishing_herd_part_1 - e0bc7832e6215a4d.mp3|891|The Vanishing Herd, Part 1 of 3|1944-06-21"]},
 {"i":"0e2a1143-0e74-4f6e-8d81-5100b5ab33b8","n":"Tom Mix and His Ralston Straight Shooters","e":[
 "tom_mix_1944-06-23_vanishing_herd_part_2 - 28d2e7dac547c64d.mp3|885|The Vanishing Herd, Part 2 of 3|1944-06-23"]},
 {"i":"105b64a0-3df4-476a-b62b-1735934c1b8f","n":"Tom Mix and His Ralston Straight Shooters","e":[
@@ -5199,7 +5207,6 @@
 {"i":"762ca37f-e512-422c-af67-49c00c70e597","n":"Tom Mix and His Ralston Straight Shooters","e":[
 "curley_bradley_the_singing_marshall_1945-05-08_tom_mix_45_05_08_secret_mission - fb69e2849e9fde66.mp3|866|Secret Mission|1945-05-08"]},
 {"i":"the-tom-mix-ralston-straightshooters-august-14-1945-mutual-the-mystery-of-the-vanishing-village","n":"Tom Mix and His Ralston Straight Shooters","e":[
-"The Tom Mix Ralston Straightshooters - August 10, 1945 - Mutual - The Mystery Of The Vanishing Village.mp3|861|The Vanishing Village, Part 1|1945-08-10",
 "The Tom Mix Ralston Straightshooters - August 13, 1945 - Mutual - The Mystery Of The Vanishing Village.mp3|737|The Vanishing Village, Part 2|1945-08-13",
 "The Tom Mix Ralston Straightshooters - August 14, 1945 - Mutual - The Mystery Of The Vanishing Village.mp3|883|The Vanishing Village, Part 3|1945-08-14"]},
 {"i":"072d168d-757c-405c-b964-d05bba239e54","n":"Tom Mix and His Ralston Straight Shooters","e":[
@@ -5222,9 +5229,10 @@
 "Tm1948ScarletScarecrow.mp3|921|Scarlet Scarecrow|"]},
 {"i":"34a90f03-9098-43ca-a5c8-468ee89646f8","n":"Tom Mix and His Ralston Straight Shooters","e":[
 "2935f43d02e8fd05b050b1708aa206b72815effba5c47971a3302bbdec877b51.mp3|789|Whispering Canyon|"]},
-{"i":"Tennessee_Jed","n":"Tennessee Jed","e":[
-"Tennessee_Jed_450810_095_Circle_K_Cattle_Have_Hoof_And_Mouth_Disease.mp3|849|Circle K Cattle Have Hoof and Mouth Disease|1945-08-10",
-"Tennessee_Jed_451228_085_Dalton_Tells_The_Rat_To_Kill_Tennessee.mp3|819|Dalton Tells the Rat to Kill Tennessee|1945-12-28"]},
+{"i":"TennesseeJed","n":"Tennessee Jed","e":[
+"Tjed1945-08-10095CircleKCattleHaveHoofMouthDisease.mp3|845|Circle K Cattle Have Hoof and Mouth Disease|1945-08-10",
+"Tjed1945-12-25082TennesseeStopsAWagon.mp3|875|Tennessee Stops a Wagon|1945-12-25",
+"Tjed1946-05-21187SlaterTriesToAmbushTennessee.mp3|841|Slater Tries to Ambush Tennessee|1946-05-21"]},
 {"i":"1d82a848-f64f-4a9b-9ca6-179e65457115","n":"Tennessee Jed","e":[
 "88f5855b0415883e9b12abbbf491c5c048f4173e84f6eedfe9be28f4f763e33b.mp3|881|Captured by Indians|1945-12-05"]},
 {"i":"TennesseeJedJHMC","n":"Tennessee Jed","e":[
@@ -5235,13 +5243,12 @@
 "Tennessee Jed 460122 Jed rescues Cookstove Tate & Jose from hanging.mp3|865|Tennessee Thwarts a Hanging|1946-01-22",
 "Tennessee Jed 1947-05-26 Becomes foreman for Sanchez York.mp3|844|Tennessee Becomes Foreman for Sanchez York|1947-05-26",
 "Tennessee Jed 1947-06-20 Confrontation with Red Downey.mp3|848|Confrontation with Red Downey|1947-06-20"]},
-{"i":"TennesseeJed","n":"Tennessee Jed","e":[
-"Tjed1945-12-25082TennesseeStopsAWagon.mp3|875|Tennessee Stops a Wagon|1945-12-25",
-"Tjed1946-01-17099DeputyReturnsInjured.mp3|878|Deputy Returns Injured|1946-01-17",
-"Tjed1946-05-21187SlaterTriesToAmbushTennessee.mp3|841|Slater Tries to Ambush Tennessee|1946-05-21",
-"Tjed1946-05-38192StagecoachPushedOffCliff.mp3|867|Stagecoach Pushed Off Cliff|1946-05-28"]},
 {"i":"b83777fe-e8af-4142-b6ba-fc62ef40966e","n":"Tennessee Jed","e":[
 "416b6fbd74cbb1886c4fb02dcaf8cc9c25d74933d1cf9784531f2704c4470dbf.mp3|875|Tennessee Taken to Dalton's Hideout|1945-12-27"]},
+{"i":"Tennessee_Jed","n":"Tennessee Jed","e":[
+"Tennessee_Jed_451228_085_Dalton_Tells_The_Rat_To_Kill_Tennessee.mp3|819|Dalton Tells the Rat to Kill Tennessee|1945-12-28",
+"Tennessee_Jed_460117_099_Deputy_Returns_Injured.mp3|822|Deputy Returns Injured|1946-01-17",
+"Tennessee_Jed_460528_192_Stagecoach_Pushed_Off_Cliff.mp3|811|Stagecoach Pushed Off Cliff|1946-05-28"]},
 {"i":"5ada6215-a0de-408f-a2c6-4759f578cfb2","n":"Tennessee Jed","e":[
 "Tennessee Jed 460213 xxx Cookstove And Tennessee Held Captive - bea7a379b6a00683.mp3|871|Cookstove and Tennessee Held Captive|1946-02-13"]},
 {"i":"48096ac8-c1c7-4373-9004-0138123d922a","n":"Tennessee Jed","e":[
@@ -5295,15 +5302,14 @@
 "Hw001MrJeffersonsDream.mp3|1840|Mr. Jefferson's Dream|1965-11-14",
 "Hw002TheConfrontation.mp3|1843|The Confrontation|1965-11-21",
 "Hw005TheGreatFalls.mp3|1851|The Great Falls|1965-12-12"]},
-{"i":"da1d9785-4413-4b6d-a5ff-25881528cbb8","n":"Horizons West","e":[
-"horizons_west_19xx_xx_xx_dakota_winter - 423791eb0ccbff3d.mp3|1844|Dakota Winter|1965-11-28"]},
-{"i":"54b007d3-0f98-42f5-b7e8-631e5a0511d0","n":"Horizons West","e":[
-"horizons_west_19xx_xx_xx_into_the_unknown - 2366a72400cce42b.mp3|1843|Into the Unknown|1965-12-05"]},
 {"i":"HorizonsWest","n":"Horizons West","e":[
+"Horizons_West_03_Dakota_Winter.mp3|1853|Dakota Winter|1965-11-28",
 "Horizons_West_06_Shoshone_Country.mp3|1851|Shoshone Country|1965-12-19",
 "Horizons_West_10_Decision_at_Traveler_s_R.mp3|1837|Decision at Traveler's Rest|1966-01-16",
 "Horizons_West_11_Clark_and_the_Horse_Thie.mp3|1840|Clark and the Horse Thieves|1966-01-23",
 "Horizons_West_12_Lewis_and_the_Blackfeet.mp3|1843|Lewis and the Blackfeet|1966-01-30"]},
+{"i":"54b007d3-0f98-42f5-b7e8-631e5a0511d0","n":"Horizons West","e":[
+"horizons_west_19xx_xx_xx_into_the_unknown - 2366a72400cce42b.mp3|1843|Into the Unknown|1965-12-05"]},
 {"i":"048743ec-a76d-459e-a631-cae2376fa757","n":"Horizons West","e":[
 "d3806ad8ef771290c5c06ef3cb8c8a84e16b6bc8b663d56ac6196ae9061cb561.mp3|1827|Fort on the Columbia|1966-01-02"]},
 {"i":"6244e092-f017-4bcb-9322-e5b9a689e779","n":"Horizons West","e":[
@@ -5312,8 +5318,6 @@
 "bddb3882fce2024389bd139ff407b4808bd6baaf5bbaa0c1344d862ba9c5300e.mp3|1840|Down the Missouri to St. Louis|1966-02-06"]},
 {"i":"7c63cfa1-6e62-4ae5-acec-240d6a54247b","n":"Straight Arrow","e":[
 "Straight Arrow 480506 001 Stage From Calvados (192-44) - 8cae20bbd4c1e98b.mp3|1769|Stage from Calvados|1948-05-06"]},
-{"i":"cf210e12-8a04-4566-bdb7-cc9bb9cdd3d8","n":"Straight Arrow","e":[
-"straight_arrow_1949-01-02_the_high_mountains - 16d6fd03ad43bd83.mp3|1734|The High Mountains|1949-01-02"]},
 {"i":"StraightArrow","n":"Straight Arrow","e":[
 "StraightArrow-landOfOurFathers.mp3|1673|Land of Our Fathers|1949-03-24"]},
 {"i":"87a224ac-d84e-41c1-a684-fc88807ffead","n":"Straight Arrow","e":[
@@ -5353,8 +5357,8 @@
 "HawkLarabee470517FredCollinsShot.mp3|1822|Gold Camp at Mulberry Creek|1947-05-22",
 "HawkLarabee470906BlindChuckALuck.mp3|1722|Blind Chuck-a-Luck|1947-09-06",
 "HawkLarabee471018CaliforniaKid.mp3|1678|California Kid|1947-10-18"]},
-{"i":"HawkLarabee_412","n":"Hawk Larabee","e":[
-"Hl1946-11-07013TillieMcgoonThePreacherakaDeputyPreacher.mp3|2055|Deputy Preacher|1946-11-07"]},
+{"i":"a897b6ea-27be-4453-a2e3-f82b4096d3e2","n":"Hawk Larabee","e":[
+"d62fb0e8f4fc6b244ef9ae838b1521b5f77ee9e00d21102016b0de9043e3a730.mp3|1709|Deputy Preacher|1946-11-07"]},
 {"i":"a9f2a1dc-a3df-483b-bcc6-b1df06ecdf9d","n":"Hawk Larabee","e":[
 "70b329faa5a220fedea4a5474cb0b8c1a0ae95ca41b438c97c7bba01e13fe04c.mp3|1798|Mountain Central Railroad|1947-07-18"]}
 ]}

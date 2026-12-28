@@ -2462,8 +2462,9 @@
 "1932-09-14_-_0138_-_Chandu_The_Magician_-_Gunfire_Heard_-_32-16_-_14m00s.mp3|840|Gunfire Heard|1932-09-14",
 "1932-09-30_-_0150_-_Chandu_The_Magician_-_Estaben_s_Identity_Learned_-_32-16_-_14m01s.mp3|842|Estaben's Identity Is Learned|1932-09-30",
 "1932-10-03_-_0151_-_Chandu_The_Magician_-_Nadji_Disappears_-_32-16_-_14m18s.mp3|859|Nadji Disappears|1932-10-03",
-"1932-10-07_-_0155_-_Chandu_The_Magician_-_Leaving_After_The_Fire_-_32-16_-_14m06s.mp3|847|Leaving After the Fire|1932-10-07",
-"1932-09-12_-_0136_-_Chandu_The_Magician_-_Chandu_Warns_Nicky_-_32-22_-_14m23s.mp3|864|Condemned to Death|1949-01-04"]},
+"1932-10-05_-_0153_-_Chandu_The_Magician_-_Count_Exposed_To_Nicholas_-_32-16_-_13m49s.mp3|830|Count Exposed to Nicholas|1932-10-05",
+"1932-10-06_-_0154_-_Chandu_The_Magician_-_Nadji_Saved_From_Fire_-_32-16_-_14m11s.mp3|851|Nadji Saved from Fire|1932-10-06",
+"1932-10-07_-_0155_-_Chandu_The_Magician_-_Leaving_After_The_Fire_-_32-16_-_14m06s.mp3|847|Leaving After the Fire|1932-10-07"]},
 {"i":"b5000b58-b81e-431e-b66c-d38dd8cfc1f7","n":"Chandu the Magician","e":[
 "chandu_the_magician_1932-04-13_betty_and_bob_disappear - 80e2d600b6ad302c.mp3|874|Betty and Bob Disappear|1932-04-13"]},
 {"i":"e5289aee-11e3-45f8-ae69-e6808590e60e","n":"Chandu the Magician","e":[
@@ -2471,11 +2472,7 @@
 {"i":"ChanduTheMagician321013TheClockStrikesFive","n":"Chandu the Magician","e":[
 "Chandu The Magician-320913-Betty Reminisces.mp3|774|Betty Reminisces|1932-09-13",
 "Chandu The Magician-341031-Dimitri Defeated.mp3|754|Dimitri Defeated|1932-10-04",
-"Chandu The Magician-321005-Count Exposed to Nicholas.mp3|724|Count Exposed to Nicholas|1932-10-05",
-"Chandu The Magician-321006-Nadji Saved from Fire.mp3|722|Nadji Saved from Fire|1932-10-06",
 "Chandu The Magician-321011-Cafe Waiter is Otto.mp3|800|Cafe Waiter Is Otto|1932-10-11",
-"Chandu The Magician-341109-Yogi Warns Chandu.mp3|795|Yogi Warns Chandu|1932-10-12",
-"Chandu The Magician-321108-News Of Robert Location.mp3|759|News of Robert's Location|1932-11-08",
 "Chandu The Magician-341219-Will Chandu Save Dorothy.mp3|816|Will Chandu Save Dorothy?|1932-11-16",
 "Chandu The Magician-341221-Chandu & Betty Visit Dorothy.mp3|786|Chandu and Betty Visit Dorothy|1932-11-18",
 "Chandu The Magician-341222-Cobra Decides Fate.mp3|826|Cobra Decides Fate|1932-11-21",
@@ -2501,7 +2498,6 @@
 "Chandu The Magician-330217-Snake Charmer.mp3|866|Snake Charmer|1933-02-17",
 "Chandu The Magician-330220-Discuss Situation.mp3|859|Situation Discussed|1933-02-20",
 "Chandu The Magician-330221-Locked in Inner Room.mp3|854|Locked in Inner Room|1933-02-21",
-"Chandu The Magician-330223-Note Found.mp3|679|Note Found|1933-02-23",
 "Chandu The Magician-330421-Vindion Spotted.mp3|836|Vindion Is Spotted|1933-04-21",
 "Chandu The Magician-330425-297 Native Tells A Story.mp3|859|Native Tells a Story|1933-04-25",
 "Chandu The Magician-330426-298 Aboard Wilson's Sailing Vessel.mp3|859|Aboard Wilson's Sailing Vessel|1933-04-26",
@@ -2520,8 +2516,12 @@
 "Chandu The Magician-330524-318 In Vitrius Observatory.mp3|873|In Vitrius' Observatory|1933-05-24",
 "Chandu The Magician-330601-324 Vitrius Thought Chandu Was Dead.mp3|796|Vitrius Thought Chandu Was Dead|1933-06-01",
 "Chandu The Magician-320531-Captured By Roxor.mp3|887|Betty and Bob Run|1948-09-22"]},
+{"i":"ea3ab0e6-26e8-40d3-aea8-d436202c0afd","n":"Chandu the Magician","e":[
+"Chandu 32-10-12 (158) Yogi Warns Chandu - ebe7b870ccee5e59.mp3|852|Yogi Warns Chandu|1932-10-12"]},
 {"i":"7f7245f5-01ac-481c-935d-9f060fc15791","n":"Chandu the Magician","e":[
 "chandu_the_magician_1932-10-13_the_clock_strikes_five - dab825b3da2ae53d.mp3|868|The Clock Strikes 5|1932-10-13"]},
+{"i":"4d59f06c-355b-425b-ab77-7886138ba8c2","n":"Chandu the Magician","e":[
+"chandu_the_magician_1932-11-08_news_of_roberts_location - e5881b61086d8ca5.mp3|857|News of Robert's Location|1932-11-08"]},
 {"i":"3d02922a-1037-460d-9b21-c8254f1bb326","n":"Chandu the Magician","e":[
 "chandu_the_magician_1932-11-17_magic_fails - 0b00af79b68659a6.mp3|859|Magic Fails|1932-11-17"]},
 {"i":"6acc84e6-6698-429b-a281-82fe4051420b","n":"Chandu the Magician","e":[
@@ -2530,6 +2530,8 @@
 "Chandu 35-01-02 (xxx) Magic Successful - 8fcc70808fbed3cd.mp3|845|Magic Successful|1932-11-30"]},
 {"i":"540a89af-ebb8-40cc-a793-fb4ffb5fecde","n":"Chandu the Magician","e":[
 "1933-02-22 - 253) Chandu Recognized - 7d1893c7b62983a9.mp3|860|Chandu Recognized|1933-02-22"]},
+{"i":"544d38e5-111a-42e2-9712-561aad5e8f68","n":"Chandu the Magician","e":[
+"1933-02-23 - 254) Note Found - 6305bcfab56eba90.mp3|854|Note Found|1933-02-23"]},
 {"i":"e2bf1cdb-33d8-48ae-a2a9-2fdcfe5f7560","n":"Chandu the Magician","e":[
 "Chandu 35-06-24 (xxx) Adrift At Sea - 1750b2550dc14421.mp3|839|Water Supply Low|1933-04-17"]},
 {"i":"21b899a2-9b43-4070-899c-57f655c0d253","n":"Chandu the Magician","e":[
@@ -2592,6 +2594,7 @@
 "Chandu the Magician 071 48-10-05 Chandu Asks Dorothy, Bob, And Betty to Come to Paris (BB REEL 0555).mp3|906|Gardener Recognized|1948-10-05",
 "Chandu the Magician 072 48-10-06 Regent to Accept Paris Assignment (BB REEL 0555).mp3|943|Bribery Attempt|1948-10-06",
 "Chandu the Magician 075 48-10-11 The Ghost (BB REEL 0555).mp3|932|The Map in the Wall|1948-10-11",
+"Chandu the Magician 076 48-10-12 Gypsy Fortune Teller (BB REEL 0555).mp3|975|A Gypsy Warning|1948-10-12",
 "Chandu the Magician 077 48-10-13 Ambassador Mason's Reception (BB REEL 0555).mp3|961|Dancing Partner Recognized|1948-10-13",
 "Chandu the Magician 078 48-10-14 DiMitri (BB REEL 0555).mp3|916|Prince Dimitri|1948-10-14",
 "Chandu the Magician 079 48-10-15 Attic Tower (BB REEL 0555).mp3|926|Spell Cast on Bob|1948-10-15",
@@ -2632,6 +2635,7 @@
 "Chandu the Magician 133 48-12-30 LOOKING FOR BETTY (JD REEL 1902).mp3|919|Looking for Betty|1948-12-30",
 "Chandu the Magician 134 48-12-31DOROTHY IN TEMPLE (JD REEL 1902).mp3|926|Dorothy in Temple|1948-12-31",
 "Chandu the Magician 135 48-01-03 TALKS TO CHIEF (JD REEL 1902).mp3|947|Powerless|1949-01-03",
+"Chandu the Magician 136 48-01-04 FATE TO BE DECIDED SOON (JD REEL 1902).mp3|1003|Condemned to Death|1949-01-04",
 "Chandu the Magician 137 49-01-05 FAILS COBRA TEST (JD REEL 1903).mp3|921|Midnight Trial|1949-01-05",
 "Chandu the Magician 138 49-01-06 REFUSES ESCAPE PLAN (JD REEL 1903).mp3|948|Bob's and Betty's Plans|1949-01-06",
 "Chandu the Magician 139 49-01-07ROBERT RETURNS (JD REEL 1903).mp3|954|Native Treachery|1949-01-07",
@@ -2687,7 +2691,6 @@
 "48-10-01_VISIONS_OF_DISASTER.MP3|855|Visions of Disaster|1948-10-01",
 "48-10-07_RENDEVOUS_IN_PARIS.MP3|853|Secret Meeting|1948-10-07",
 "48-10-08_SPECTOR_OF_THE_SWORD.MP3|856|Specter of the Sword|1948-10-08",
-"48-10-12_A_GYPSY_WARNING.MP3|870|A Gypsy Warning|1948-10-12",
 "48-10-20_ANCIENT_HISTORY.MP3|861|Ancient History|1948-10-20",
 "48-10-21_MESSAGE_FROM_NADJI.MP3|870|Message from Nadji|1948-10-21",
 "48-10-25_MEETING_WITH_VONMETZOSS.MP3|859|Tells About Plans|1948-10-25",
@@ -2719,7 +2722,8 @@
 "49-02-24_BLOOD_OATH.MP3|1863|The Brotherhood of the Blood Oath|1949-02-24",
 "1949-12-03_Xxxx_-_Chandu_the_Magician_-_Death_on_the_Golden_Horn.mp3|1767|Death on the Golden Horn|1949-12-03",
 "1949-12-10_Xxxx_-_Chandu_the_Magician_-_Wizard_of_the_Kalahari.mp3|1767|Wizard of the Kalahari|1949-12-10",
-"1949-12-17_Xxxx_-_Chandu_the_Magician_-_Terror_in_the_Negev_Desert.mp3|1777|Terror in the Negev Desert|1949-12-17"]},
+"1949-12-17_Xxxx_-_Chandu_the_Magician_-_Terror_in_the_Negev_Desert.mp3|1777|Terror in the Negev Desert|1949-12-17",
+"1950-08-09_Xxxx_-_Chandu_the_Magician_-_Dress_Designer_the.mp3|1750|The Black Market Racket|1950-08-09"]},
 {"i":"3dfd6947-3fa6-45d1-b381-19e80bbeddfe","n":"Chandu the Magician","e":[
 "e0e42132fc84e68050df90a5ac8959669ec0bed503667d06af05a13467d465cc.mp3|839|Sick Camel|1948-08-06"]},
 {"i":"9297a619-d3ec-4388-a2ee-b348065f2816","n":"Chandu the Magician","e":[
@@ -2745,9 +2749,7 @@
 {"i":"2a27fcc1-60cc-4b3c-9edc-261c85d40fb8","n":"Chandu the Magician","e":[
 "1950-08-02_Xxxx_-_Chandu_the_Magician_-_Clever_Jeff_Adams - b12954c2ab2036a6.mp3|1753|Clever Jeff Adams|1950-08-02"]},
 {"i":"83cda897-ffe8-47c6-8f50-81979c4bc386","n":"Chandu the Magician","e":[
-"1950-08-09_Xxxx_-_Chandu_the_Magician_-_Dress_Designer_the - 22b5031d3dd8f6ff.mp3|1759|The Black Market Racket|1950-08-09"]},
-{"i":"1ef540e2-d275-48c7-a256-093e8984ed91","n":"Chandu the Magician","e":[
-"1950-08-16_Xxxx_-_Chandu_the_Magician_-_Black_Market_Hijackers - 33e4cda150eecbc9.mp3|1807|Black Market Hijackers|1950-08-16"]},
+"1950-08-09_Xxxx_-_Chandu_the_Magician_-_Dress_Designer_the - 22b5031d3dd8f6ff.mp3|1759|Black Market Hijackers|1950-08-16"]},
 {"i":"7f68f317-02a1-4183-ad75-309813a9d152","n":"Chandu the Magician","e":[
 "1950-08-23_Xxxx_-_Chandu_the_Magician_-_Coleman_Alias_Dr_Bauer - 603327a708d689be.mp3|1802|Coleman Alias Dr. Bauer|1950-08-23"]},
 {"i":"7c582f73-aad8-4532-b047-17342c9f9930","n":"Chandu the Magician","e":[
@@ -2813,6 +2815,7 @@
 "The Shadow 1940-09-29 (195) Death in a Minor Key.mp3|1598|Death in a Minor Key|1940-09-29",
 "The Shadow 1940-10-06 (196) Ghost Town.mp3|1701|Ghost Town|1940-10-06",
 "The Shadow 1940-10-13 (197) The Isle of the Living Dead.mp3|1778|The Isle of the Living Dead|1940-10-13",
+"The Shadow 1940-10-20 (198) The Oracle of Death.mp3|1551|The Oracle of Death|1940-10-20",
 "The Shadow 1940-10-27 (199) The Mark of the Black Widow.mp3|1755|The Mark of the Black Widow|1940-10-27",
 "The Shadow 1940-11-03 (200) The Creeper.mp3|1509|The Creeper|1940-11-03",
 "The Shadow 1940-11-17 (202) The House of Horror.mp3|1469|The House of Horror|1940-11-17",
@@ -2861,6 +2864,7 @@
 "The Shadow 1947-01-05 (391) The Werewolf of Hamilton Mansion.mp3|1412|The Werewolf of Hamilton Mansion|1947-01-05",
 "The Shadow 1947-02-02 (395) Scent of Death.mp3|1715|The Scent of Death|1947-02-02",
 "The Shadow 1947-05-11 (409) The Shadows Revenge.mp3|1769|The Shadow's Revenge|1947-05-11",
+"The Shadow 1947-05-18 (410) Death Rides High.mp3|1796|Death Rides High|1947-05-18",
 "The Shadow 1947-06-01 (412) Spider Boy.mp3|1755|Spider Boy|1947-06-01",
 "The Shadow 1947-09-28 (416) Death Takes the Wheel.mp3|1777|Death Takes the Wheel|1947-09-28",
 "The Shadow 1947-10-05 (417) The Curse of the Gypsies.mp3|1774|The Curse of the Gypsies|1947-10-05",
@@ -2870,7 +2874,6 @@
 "The Shadow 1948-01-11 (430) The Bones of the Dragon.mp3|1783|The Bones of the Dragon|1948-01-11",
 "The Shadow 1948-01-18 (431) Death and the Black Fedora.mp3|1766|Death and the Black Fedora|1948-01-18",
 "The Shadow 1948-01-25 (432) The House That Death Built.mp3|1768|The House That Death Built|1948-01-25",
-"The Shadow 1948-02-22 (436) The Nursery Rhyme Murders.mp3|1453|The Nursery Rhyme Murders|1948-02-22",
 "The Shadow 1948-03-14 (439) Stake Out.mp3|1471|Stake Out|1948-03-14",
 "The Shadow 1948-03-21 (440) Death Coils to Strike.mp3|1758|Death Coils to Strike|1948-03-21",
 "The Shadow 1948-04-04 (442) The Ghost That Gleams.mp3|1767|The Ghost That Gleams|1948-04-04",
@@ -2893,7 +2896,8 @@
 "The Shadow/Season 6 (1942-43)/1942.12.06 Death Shoots an Arrow.mp3|1688|Death Shoots an Arrow|1942-12-06",
 "The Shadow/Season 8 (1944-45)/1945.04.08 Little Man Who Wasnt There.mp3|1784|The Little Man Who Wasn't There|1945-04-08",
 "The Shadow/Season 10 (1946-47)/1947.05.25 Seance With Death.mp3|1802|Seance with Death|1947-05-25",
-"The Shadow/Season 11 (1947-48)/1947.10.19 The Ruby of Karaval.mp3|1761|The Ruby of Karvahl|1947-10-19"]},
+"The Shadow/Season 11 (1947-48)/1947.10.19 The Ruby of Karaval.mp3|1761|The Ruby of Karvahl|1947-10-19",
+"The Shadow/Season 11 (1947-48)/1948.02.29 Man Who Was Death.mp3|1668|The Man Who Was Death|1948-02-29"]},
 {"i":"04add566-e81b-475b-b3f7-62b9c8b58790","n":"The Shadow","e":[
 "Shadow 371212 098 The Death Triangle (80-44) - 89be28765757bbb9.mp3|1702|The Death Triangle|1937-12-12"]},
 {"i":"TheShadow_29","n":"The Shadow","e":[
@@ -2936,7 +2940,6 @@
 "1938-11-20 - Death Is Blind.MP3|1729|Death Is Blind|1938-11-20",
 "1939-01-08 - Island Of The Devil.MP3|1757|Island of the Devil|1939-01-08",
 "1940-03-17 - Murderer's Vanity.MP3|1440|Murderer's Vanity|1940-03-17",
-"1940-10-20 - The Oracle of Death.MP3|1748|The Oracle of Death|1940-10-20",
 "1941-02-09 - The Man Who Lived Twice.mp3|1395|The Man Who Lived Twice|1941-02-09",
 "1941-02-16 - The Phantom Voyage.mp3|1489|The Phantom Voyage|1941-02-16",
 "1943-12-05 -  Bubbling Death.mp3|1523|Bubbling Death|1943-12-05",
@@ -2946,7 +2949,6 @@
 "1947-09-07 - The Phantom Of The Lighthouse.mp3|1754|The Phantom of the Lighthouse|1947-09-07",
 "1947-09-21 - The Face.mp3|1697|The Face|1947-09-21",
 "1947-10-26 - The Death Hunt.mp3|1839|The Death Hunt|1947-10-26",
-"1948-02-29 - The Man Who Was Death.MP3|1436|The Man Who Was Death|1948-02-29",
 "1948-03-07 - The Beast of Darrow House.MP3|1730|The Beast of Darrow House|1948-03-07",
 "1948-10-10 - A Mask For Murder.MP3|1622|A Mask for Murder|1948-10-10",
 "1948-10-17 - Dead Man's Ride.MP3|1763|Dead Man's Ride|1948-10-17",
@@ -3002,12 +3004,12 @@
 "Shadow 460602 381 Death In A Minor Key - 833d64372f627a4f.mp3|1763|Death in a Minor Key|1946-06-02"]},
 {"i":"ffc1b49a-02f3-4dbe-9e20-1acf268edbb4","n":"The Shadow","e":[
 "1946-12-01 - Makeup for Murder - 91f99bf138831bef.mp3|1729|Makeup for Murder|1946-12-01"]},
-{"i":"da4a4597-1273-46d1-aab6-1e741cbcf465","n":"The Shadow","e":[
-"The Shadow 1947-05-18 (410) Death Rides High - dd07552ed0377481.mp3|1456|Death Rides High|1947-05-18"]},
 {"i":"edab07ef-d7a2-49a1-ba01-cd85371f9ecb","n":"The Shadow","e":[
 "Shadow 480201 433 One Dead And Two To Go (80-44) - e9e4035f87e5ce61.mp3|1748|One Dead and Two to Go|1948-02-01"]},
 {"i":"e8529610-2f37-43d2-8792-682f6def019e","n":"The Shadow","e":[
 "lum_and_abner_xxxx-xx-xx_shadow_480215_terror_at_wolfs_head_knoll_cleaned - ed939ae6a0a288fc.mp3|1774|The Terror at Wolf's Head Knoll|1948-02-15"]},
+{"i":"353ed2c9-51ea-447e-8b02-c888ec5e075c","n":"The Shadow","e":[
+"The Shadow 1948-02-22 (436) The Nursery Rhyme Murders - 3f370b666ffc5fd1.mp3|1754|The Nursery Rhyme Murders|1948-02-22"]},
 {"i":"f16e1a2e-4798-492e-ba7a-637d3303eb32","n":"The Shadow","e":[
 "The Shadow 1948-05-02 Legend of the Living Swamp - d65d24a7790ec7a7.mp3|1366|The Legend of the Living Swamp|1948-05-02"]},
 {"i":"dfe54f69-1a53-4f24-8fa7-8658e21b21b9","n":"The Shadow","e":[
@@ -3038,7 +3040,6 @@
 "Quiet, Please #014 09-10-47 HOW ARE YOU, PAL THIS POINT.mp3|1856|How Are You, Pal?|1947-09-10",
 "Quiet, Please #018 10-06-47 NOT ENOUGH TIME .mp3|1806|Not Enough Time|1947-10-06",
 "Quiet, Please #037 02-16-48 WHENCE CAME YOU.mp3|1781|Whence Came You?|1948-02-16",
-"Quiet, Please 48-05-15 - The Little Morning.mp3|2085|The Little Morning|1948-05-15",
 "Quiet, Please #051 05-24-48 IN THE HOUSE WHERE I WAS BORN.mp3|1750|In the House Where I Was Born|1948-05-24",
 "Quiet, Please #055 06-28-48 LET THE LILLIES CONSIDER .mp3|1507|Let the Lilies Consider|1948-06-28",
 "Quiet, Please #056 07-05-48 AHINE TAHIT.mp3|1534|Wahine Tahiti|1948-07-05",
@@ -3047,8 +3048,7 @@
 "Quiet, Please #062 08-23-48 3,000 WORDS.mp3|1556|Three Thousand Words|1948-08-23",
 "Quiet, Please #064 09-06-48 THE THIRD MAN'S STORY.mp3|1580|The Third Man's Story|1948-09-06",
 "Quiet, Please #065 09-13-48 SYMPHONY IN D MINORWEEK.mp3|1525|Symphony in D Minor|1948-09-13",
-"Quiet, Please #095 04-10-49 DIALOGUE FOR A TRAGEDY.mp3|1810|Dialogue for a Tragedy|1949-04-10",
-"Quiet, Please #096 04-17-49 SHADOW OF THE WINGS.mp3|1848|Shadow of the Wings|1949-04-17"]},
+"Quiet, Please #095 04-10-49 DIALOGUE FOR A TRAGEDY.mp3|1810|Dialogue for a Tragedy|1949-04-10"]},
 {"i":"87aeec1f-07a9-4c8f-9b88-a5211678c1b2","n":"Quiet, Please","e":[
 "1197d828d7e89f95ace84ca677944f6668671fb79ea2a8feff0a1554b1a9f1c0.mp3|1755|I Remember Tomorrow|1947-07-27"]},
 {"i":"2ad08956-dbb9-428c-9977-451ef7e9ed02","n":"Quiet, Please","e":[
@@ -3066,6 +3066,7 @@
 "Quiet_Please_480809_060_The_Thing_on_the_Fourble_Board.mp3|1783|The Thing on the Fourble Board|1948-08-09",
 "Quiet_Please_490313_091_Dark_Rosaleen.mp3|1721|Dark Rosaleen|1949-03-13",
 "Quiet_Please_490424_097_The_Vail_of_Glen_Cove.mp3|1795|The Vale of Glen Coe|1949-04-24",
+"Quiet_Please_490508_099_Other_Side_of_the_Stars.mp3|1771|The Other Side of the Stars|1949-05-08",
 "Quiet_Please_490528_102_In_the_House_Where_I_Was_Born.mp3|1662|In the House Where I Was Born|1949-05-28"]},
 {"i":"613dfabb-6b98-4593-82f2-767b0392bc96","n":"Quiet, Please","e":[
 "2aa612314e20decdcd78702486a4a2a5b0a4b7315d4fa95225ec0c0d2be16d08.mp3|1463|Little Fellow|1947-12-15"]},
@@ -3135,12 +3136,12 @@
 "9554c378705d06c16628d995ea953652b2d077cbc1c333dff2d7357e9a7615ae.mp3|1773|The Smell of High Wines|1949-03-20"]},
 {"i":"92270d05-de61-496b-a582-ed8471af0cb4","n":"Quiet, Please","e":[
 "6039016f90df1e9f4da35f7696f7e1fe24a2f0a75fe67a5e8f16c14d2414d3ab.mp3|1761|A Time to Be Born, and a Time to Die|1949-03-27"]},
+{"i":"5eba6ef2-6876-47e4-819a-f5dd75b4c304","n":"Quiet, Please","e":[
+"aa86a4784c077edc106a3db6678ddc575c1e3c8444dab566167f26b51d82aa72.mp3|1772|Shadow of the Wings|1949-04-17"]},
 {"i":"8f52357f-09f6-44cb-9ce0-fde045fc55fb","n":"Quiet, Please","e":[
 "QuietPleaseDarkGrayMagic-05-01-1949 - 25abaf819a847fe4.mp3|1759|Dark Gray Magic|1949-05-01"]},
-{"i":"07fb3f72-8eb3-47d4-94bc-c4c922d855af","n":"Quiet, Please","e":[
-"Quiet_Please_490508_099_Other_Side_of_the_Stars - 961d76dd175823d4.mp3|1763|The Other Side of the Stars|1949-05-08"]},
-{"i":"5eba6ef2-6876-47e4-819a-f5dd75b4c304","n":"Quiet, Please","e":[
-"6e22af3af5c781401ae0627ea7d424cadc0aad79df1ad6b3fc91e187dd88341a.mp3|1733|The Little Morning|1949-05-15"]},
+{"i":"41213676-087d-4565-8e06-10965a3574b9","n":"Quiet, Please","e":[
+"Quiet Please 490515 100 The Little Morning (192-44) - d2c889b96f127491.mp3|1760|The Little Morning|1949-05-15"]},
 {"i":"307c832c-946c-4d23-9075-2377fbd41051","n":"Quiet, Please","e":[
 "7f8e67e561b73cb098504d2e647033ed67b0b8cbcd5ef7c697e14875159cda5c.mp3|1769|The Oldest Man in the World|1949-05-21"]},
 {"i":"ed0ffe09-57d0-4fd9-a27a-918ccdffd9e1","n":"Quiet, Please","e":[
@@ -3241,8 +3242,7 @@
 "Clk1947-05-18028UncleAmos.mp3|1481|Uncle Amos|1947-05-18",
 "Clk1947-06-15032IslandParadiseakaPrestonReagan.mp3|1442|Island Paradise|1947-06-15",
 "Clk1947-06-22033ThouShaltNotKillakaManWhoCounldntLose.mp3|1421|Thou Shalt Not Kill|1947-06-22",
-"Clk1947-07-21037GusFowlerakaRendezvousWDeath.mp3|1420|Gus Fowler|1947-07-21",
-"Clk1947-09-18046Ophelia.mp3|1408|Ophelia|1947-09-18",
+"Clk1947-07-28038FlamingFrances.mp3|1508|Flaming Frances|1947-07-28",
 "Clk1947-11-06053ConsueloakaSweetCheat.mp3|1523|Consuelo|1947-11-06"]},
 {"i":"TheClock","n":"The Clock","e":[
 "CLOCK_46_11_10ep02_The_Actor.mp3|1440|The Actor|1946-11-10",
@@ -3268,12 +3268,13 @@
 "CLOCK_47_06_08ep31_Coming_Events.mp3|1334|Coming Events|1947-06-08",
 "CLOCK_47_07_06ep35_The_Hypnotist.mp3|1406|The Hypnotist|1947-07-06",
 "CLOCK_47_07_14ep36_The_Manicurist.mp3|1609|The Manicurist|1947-07-14",
-"CLOCK_47_07_28ep38_Flaming_Frances.mp3|1297|Flaming Frances|1947-07-28",
+"CLOCK_47_07_21ep37_Gus_Fowler.mp3|1598|Gus Fowler|1947-07-21",
 "CLOCK_47_08_11ep40_Ted_and_Cora.mp3|1401|Ted and Cora|1947-08-11",
 "CLOCK_47_08_25ep42_Professor_Leonard_Higgens.mp3|1341|Professor Leonard Higgens|1947-08-25",
 "CLOCK_47_09_01ep43_Don_Miguel.mp3|1332|Don Miguel|1947-09-01",
 "CLOCK_47_09_04ep44_Mikes_Dream.mp3|1462|Mike's Dream|1947-09-04",
 "CLOCK_47_09_11ep45_Sea_Story.mp3|1332|Sea Story|1947-09-11",
+"CLOCK_47_09_18ep46_Ophelia.mp3|1584|Ophelia|1947-09-18",
 "CLOCK_47_09_25ep47_Deadlier_Than_the_Male.mp3|1634|Deadlier Than the Male|1947-09-25",
 "CLOCK_47_10_02ep48_TheJekyll_andHydeGangster.mp3|1506|The Jekyll and Hyde Gangster|1947-10-02",
 "CLOCK_47_10_09ep49_Lefty_and_Delilah.mp3|1389|Lefty and Delilah|1947-10-09",
@@ -3456,10 +3457,8 @@
 {"i":"haunting_hour","n":"The Haunting Hour","e":[
 "Out_Of_The Night.mp3|1772|Out of the Night|"]},
 {"i":"the-haunting-hour-1945-1949-radio-program-all-episodes-without-unknown-airdates","n":"The Haunting Hour","e":[
-"Perfect Crime.mp3|1608|Perfect Crime|"]},
-{"i":"haunting_hour","n":"The Haunting Hour","e":[
-"450000_Sixth_Button.mp3|1141|The Sixth Button|"]},
-{"i":"the-haunting-hour-1945-1949-radio-program-all-episodes-without-unknown-airdates","n":"The Haunting Hour","e":[
+"Perfect Crime.mp3|1608|Perfect Crime|",
+"The Sixth Button (xx-xx-1946).mp3|1526|The Sixth Button|",
 "Till Murder Do Us Part.mp3|1860|Till Murder Do Us Part|"]},
 {"i":"470213ThePerfectScript","n":"The Hall of Fantasy","e":[
 "470213_The_Perfect_Script.mp3|1592|The Perfect Script|1947-02-13",
@@ -3586,12 +3585,13 @@
 "c62bc5211a7a85554142ef6e912199642699d1b3a4e117f59e5794ff9db9b168.mp3|1834|The Laughter|"]},
 {"i":"TheUnexpected_201902","n":"The Unexpected","e":[
 "1948-04-11 Mercy Killing.mp3|700|Mercy Killing|1948-04-11",
-"1948-04-18 Birthday Present.mp3|694|Birthday Present|1948-04-18",
 "1948-04-25 Solid Citizen.mp3|693|Solid Citizen|1948-04-25",
 "1948-05-02 Finale.mp3|709|Finale|1948-05-02",
 "1948-08-01 Easy Money.mp3|723|Easy Money|1948-08-01",
 "1948-09-12 The Revere Cup.mp3|706|The Revere Cup|1948-09-12",
 "1948-09-19 Silver Fox.mp3|706|Silver Fox|1948-09-19"]},
+{"i":"TheUnexpected","n":"The Unexpected","e":[
+"Unexpected-480418-Birthday_Present.mp3|881|Birthday Present|1948-04-18"]},
 {"i":"b2df637b-f7e2-4617-8f15-b55af64cef8d","n":"The Unexpected","e":[
 "cc07f53d73ce4c92bc5aff6b2d2756559b699b342914c0d5aee41bd49a12d778.mp3|883|Cargo Unknown|1948-05-09"]},
 {"i":"7cab634e-a6cd-4f6f-a592-9c9e967a27b6","n":"The Unexpected","e":[
@@ -3756,7 +3756,7 @@
 "The_Strange_Dr_Weird_45-04-17_ep24_Dead_Mans_Paradise.mp3|746|Dead Man's Paradise|1945-04-17",
 "The_Strange_Dr_Weird_45-04-24_ep25_The_Ghost_Ship.mp3|723|The Ghost Ship|1945-04-24",
 "The_Strange_Dr_Weird_45-05-01_ep26_The_Man_Who_Played_Dead.mp3|728|The Man Who Played Dead|1945-05-01",
-"The_Strange_Dr_Weird_45-05-08_ep27_Murder_One_Million_BC.mp3|853|Revenge from the Grave|1945-05-08",
+"The_Strange_Dr_Weird_45-05-08_ep27_Murder_One_Million_BC.mp3|853|Murder, One Million B.C.|1945-05-08",
 "The_Strange_Dr_Weird_45-05-15_ep28_Picture_of_a_Killer.mp3|717|Revenge from the Grave|1945-05-15"]},
 {"i":"DiaryOfFate","n":"Diary of Fate","e":[
 "DF48-02-23PeterDrake.mp3|1788|Peter Drake|1948-02-23",
