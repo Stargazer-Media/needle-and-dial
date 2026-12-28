@@ -1,1 +1,58 @@
-{"ships": {}, "shows": {}}
+{
+ "note": "What the names of the pirates’ recordings get wrong, by item and file, found by listening (27 and 28 Dec 2026): day and hours (minutes from midnight, London’s clock), station, title, the second a tape is no longer itself at (to), or out, for one that isn’t what it says at all. ships: 558’s; shows: 87.9’s.",
+ "ships": {
+  "1977-00-00-stuart-russell-caroline/1977 03 22 Caroline  EdFoster-JamesRoss1012-1215.mp3": {
+   "out": true,
+   "why": "jumps about 11:25 AM to Johnny Jason’s afternoon"
+  },
+  "s-l1600_202509/1965 03 04  London 04.03.65 Dave Dennis 12.25 - 13.32 SUPERB Quality!.mp3": {
+   "day": "1965-03-14",
+   "why": "the DJ gives the date"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 03 22 and NY Eve 1979 12 31.mp3": {
+   "day": "1977-03-22",
+   "hours": [
+    837,
+    867
+   ],
+   "to": 1800,
+   "why": "22 March 1977, 1:57 to 2:27 PM, then New Year’s Eve 1979"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser 1987/Laser  1987 03 22  1000-1200 Bill Reeds, Paul Jackson.mp3": {
+   "hours": [
+    540,
+    660
+   ],
+   "why": "its name is in Central European Time"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser 1987/Laser  1987 03 22  1415-1555 Laser Hot Hits - Paul Jackson, John Anthony.mp3": {
+   "hours": [
+    795,
+    895
+   ],
+   "why": "its name is in Central European Time"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser 1987/Laser  1987 03 22  1510-1555JohnAnthonyDLBogart.mp3": {
+   "hours": [
+    850,
+    895
+   ],
+   "why": "its name is in Central European Time"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser 1987/Laser  1987 03 22  1700-1830 John Anthony, Jim Perry.mp3": {
+   "hours": [
+    960,
+    1050
+   ],
+   "why": "its name is in Central European Time"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 8/87.03.22  1415-1555  L576  Paul Jackson - John Anthony.mp3": {
+   "hours": [
+    795,
+    895
+   ],
+   "why": "its name is in Central European Time"
+  }
+ },
+ "shows": {}
+}

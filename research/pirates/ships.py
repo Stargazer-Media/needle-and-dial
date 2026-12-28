@@ -226,6 +226,22 @@ def title(name, hours, day=None):
     return names or (show[:1].upper() + show[1:]) or part_of_day(hours) or (f'On {metres.group(1)} meters' if metres and metres.group(1) != '962' else 'On the air')
 
 
+def described(ident, path, secs, fix):
+    """What a file of an item is, by its name and what fixes.json has on it (fix): its row, or None for one that isn't a
+    ship's in English."""
+    name = path.split('/')[-1]
+    day, at = dated(name)
+    hours = clock(name, at, secs)
+    if 'day' in fix:
+        day = datetime.date.fromisoformat(fix['day']) if fix['day'] else None
+    if 'hours' in fix:
+        hours = fix['hours']
+    key = fix.get('station') or station(ident, name, day, hours)
+    if not key:
+        return None
+    return {'st': key, 'i': ident, 'f': path, 'd': secs, 'day': day.isoformat() if day else '', 'hours': hours, 't': fix.get('title') or title(name, hours, day)}
+
+
 def tapes():
     """Every tape of the ships in English, once: its station, item, file, length, day, hours and title. Of a tape posted
     twice, the copy whose name says the more: its hours, then its DJs, then its show."""
@@ -233,24 +249,22 @@ def tapes():
     for ident, item in whole().items():
         for path, secs, _, private in item['files']:
             name, fix = path.split('/')[-1], fixed.get(f'{ident}/{path}', {})
-            if secs < SHORTEST or private or fix.get('out'):
+            if secs < SHORTEST or private or fix.get('out') or not (row := described(ident, path, secs, fix)):
                 continue
-            day, at = dated(name)
-            hours = clock(name, at, secs)
-            if 'day' in fix:
-                day = datetime.date.fromisoformat(fix['day']) if fix['day'] else None
-            if 'hours' in fix:
-                hours = fix['hours']
-            key = fix.get('station') or station(ident, name, day, hours)
-            if not key:
-                continue
-            row = {'st': key, 'i': ident, 'f': path, 'd': secs, 'day': day.isoformat() if day else '', 'hours': hours, 't': fix.get('title') or title(name, hours, day)}
+            day, hours = row['day'], row['hours']
             says = (bool(hours), bool(fix), sum(bool(p.search(name)) for p in DJS.values()), len(row['t']))
             once = (round(secs / 3), day, hours and hours[0] // 20) if day else (secs, name[:14], None)
             if once not in best or says > best[once][0]:
                 best[once] = (says, row)
     timed = {k[:2] for k in best if k[2] is not None}
     return [row for k, (_, row) in best.items() if k[2] is not None or k[:2] not in timed]
+
+
+def known():
+    """Every file of the ships', by 'item/file': what build.py makes of a row, whichever copy it names and however short."""
+    fixed = fixes('ships')
+    return {f'{ident}/{path}': row for ident, item in whole().items() for path, secs, _, _ in item['files']
+            if (row := described(ident, path, secs, fixed.get(f'{ident}/{path}', {})))}
 
 
 def place(key, day):
