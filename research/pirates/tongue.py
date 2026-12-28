@@ -17,6 +17,7 @@ long it is, its language, how sure of it in hundredths]. No words are written do
 reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
 """
 import concurrent.futures
+import hashlib
 import os
 import sys
 import time
@@ -37,9 +38,11 @@ SHORTEST, VOICES = 3, 2  # seconds a voice must last to be asked about, and how 
 AT_ONCE = 3  # stretches asked of the Archive at a time
 
 
-def doubtful():
-    """The tapes whose language their names may not say, in the order of the ships' list."""
-    return [t for t in ships.tapes() if t['st'] in SPOKE_DUTCH and (not t['when'] or FIRST <= int(t['when'][:4]) <= LAST)]
+def doubtful(k, of):
+    """Share k of the tapes whose language their names may not say: each is in the same share however the list changes, as
+    fixes.json may while the shares wait their turn."""
+    here = [t for t in ships.tapes() if t['st'] in SPOKE_DUTCH and (not t['when'] or FIRST <= int(t['when'][:4]) <= LAST)]
+    return [t for t in here if int(hashlib.sha1(f"{t['i']}/{t['f']}".encode()).hexdigest(), 16) % of == k - 1]
 
 
 def windows(secs):
@@ -58,7 +61,7 @@ def voices(x):
 
 def main(k, of):
     from faster_whisper import WhisperModel
-    todo = doubtful()[k - 1::of]
+    todo = doubtful(k, of)
     model, got, t0 = WhisperModel(MODEL, revision=REVISION, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4), {}, time.time()
     with concurrent.futures.ThreadPoolExecutor(AT_ONCE) as pool:
         for n, t in enumerate(todo, 1):

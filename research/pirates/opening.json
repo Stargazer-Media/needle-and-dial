@@ -1,5 +1,5 @@
 {
-"note": "What is laid out by hand: a station's first hours on the air, and the days kept for something (plan558.py, plan879.py). Rows as in weeks/: [seconds into the week, item, file, from, to].",
+"note": "What is laid out by hand: a station's first hours on the air, and the days kept for something (plan558.py, plan879.py). Rows as in weeks/: [seconds into the week, item, file, from, to] on 558, [seconds into the week, [[item, file, from, to], ...]] on 87.9.",
 "am558": {"2027-01-04": [
   [0, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0500-0501  L558 - Ric Harris - Official Opening Announcement.mp3", 0, 60],
   [75, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.23  0955-1041  L558  Continuous Music Test.mp3", 0, 1345],
@@ -18,5 +18,7 @@
   [50460, "1984-05-24-thu-1900-2000-laser-558-jessie-brandon-first-day-steve-masters-news", "1984 05 24 Thu 1900-2000 Laser 558 - Jessie Brandon - First Day (Steve Masters - News).mp3", 30, 3638],
   [56400, "1984-05-24-laser-558-1984-05-24-thu-2040-2218-steve-masters-improved", "1984 05 24    Laser 558 1984 05 24 Thu 2040-2218  - Steve Masters (improved).mp3", 0, 5985]
 ]},
-"fm879": {}
+"fm879": {"2027-01-04": [
+  [0, [["stranger_mutiny_radio", "StrangerInAStrangeLand-20080913.mp3", 0, 7124]]]
+]}
 }

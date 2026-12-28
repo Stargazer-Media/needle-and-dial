@@ -70,7 +70,7 @@ DJS = {
     'Brian McKenzie': r'brian ?mc ?kenzie|\bmckenzie\b', 'Robb Eden': r'robb? ?eden|\beden\b', 'Roger Day': r"roger ?'?(?:twiggy)?'? ?day", 'Bob Noakes': r'bob ?noakes|\bnoakes\b', 'Carl Mitchell': r'carl ?mitchell?|^RNI \d+ +MITCHELL',
     'Brian Anderson': r'brian ?anderson', 'Norman Barrington': r'norman ?barr?ington|\bbarrington\b', 'Robin Banks': r'robin ?banks', 'Robin Adcroft': r'robin ?adcroft|\badcroft\b', 'Paul Dean': r'paul ?dean', 'Brandy Lee': r'brandy ?lee',
     'Tom Anderson': r'tom ?anderson', 'Paul Alexander': r'paul ?alexander', 'David Lee Stone': r'david ?lee ?stone', 'Charlie Wolf': r'charlie ?wolfe?', 'Rick Harris': r'rick? ?harris', 'Martin Fisher': r'martin ?fis?c?her',
-    'Stevie Gordon': r'steve?i?e? ?gordon', 'Stevi Merike': r'stevi?e? ?mer+i[ck]+e?|merrick', 'Mark Wesley': r'mark ?wesley|mark ?slate', 'Brian Martin': r'brian ?martin', 'Mike Stevens': r'mike ?stevens|\bstevens\.|\.stevens\b', 'Dave Owen': r'dave ?owen',
+    'Stevie Gordon': r'steve?i?e? ?gordon', 'Stevi Merike': r'stevi?e? ?mer+i[ck]+e?|merrick', 'Mark Wesley': r'mark ?wesley|mark ?slate', 'Brian Martin': r'brian ?martin', 'Mike Stevens': r'mike ?stevens|(?<!gary )\bstevens\.|\.stevens\b', 'Dave Owen': r'dave ?owen',
     'Mike Hagler': r'mike ?hagg?ler', 'Andrew Turner': r'andrew ?turner', 'Paul Jackson': r'paul ?jackson', 'Jonathan Day': r'jonathan ?day', 'Tommy Rivers': r'to(?:mm|n)y *rivers', 'Robbie Dale': r'rob+ie ?d(?:a|u)[lk]e',
     'Spangles Muldoon': r'spang[le]+s ?m[au]ldoon|muldoon|chris ?cary', 'Steve Kent': r'steve ?kent', 'Martin Kayne': r'martin ?kayne|\bkayne\b', 'Kenny Everett': r'kenny ?everett|kenny (?:&|and) cash', 'Dave Cash': r'(?:&|and) cash',
     'Jessie Brandon': r'jess?ie ?brandon', 'Larry Tremaine': r'tr[ae]mai?y?n?e?', 'Steven Bishop': r'ste(?:v|ph)en ?bisc?hop', 'Dick Palmer': r'dick ?palmer', 'Chris Carson': r'chris ?carson', 'Richard Thompson': r'richard ?thompson',
@@ -92,7 +92,7 @@ DJS = {
     'Susan Woodcock': r'susan ?wood', 'Lesley Smith': r'lesley ?smith', 'Ann Smithson': r'ann ?smith', 'Steve Mitchell': r'steve ?mitchell', 'Bob Scott': r'bob ?scott', 'Paul Kramer': r'paul ?kramer', 'Glenn Adams': r'glenn? ?adams',
     'John Tyler': r'john ?tyler', 'Kevin Turner': r'kevin ?turner', 'Judy Murphy': r'judy ?murphy', 'Chris Kennedy': r'chris ?kennedy', 'Ian Palmer': r'ian ?palmer', 'Rob Harrison': r'rob ?harrison', 'Dave Farrell': r'dave ?farrell',
     'Susan Charles': r'susan ?charles', 'Peter Philips': r'peter ?phill?ips', 'Tony Peters': r'tony ?peters', 'K.C.': r'- KC\b', 'Dave Windsor': r'dave ?windsor', 'Brian Allen': r'brian ?allen', 'Peter King': r'peter ?king', 'Michael Dean': r'michael ?dean',
-    'Chuck Cannon': r'chuck ?cannon', 'Micky Mercer': r'mick(?:e?y)? ?mercer', 'Keith Skues': r'keith ?skues', 'Ricky Jones': r'ricky ?jones', 'Hannibal': r'hannibal', 'A.J. Beirens': r'b(?:ei|ie)rens|axel john|\brni aj\b', 'David Andrews': r'david ?andrews',
+    'Chuck Cannon': r'chuck ?cannon', 'Micky Mercer': r'mick(?:e?y)? ?mer[cs]er', 'Keith Skues': r'keith ?skues', 'Ricky Jones': r'ricky ?jones', 'Hannibal': r'hannibal', 'A.J. Beirens': r'b(?:ei|ie)rens|axel john|\brni aj\b', 'David Andrews': r'david ?andrews',
     'Dave England': r'dave ?england', 'Jim Murphy': r'jim ?murphy', 'Mike Lennox': r'mike ?lennox', 'Mark Roman': r'mark ?roman', 'Arnold Layne': r'\blayne\b', 'Leon Keezer': r'leon ?keezer', 'Scott Shannon': r'scott ?shannon',
     'Brian Richards': r'brian ?richards', 'Greg Warren': r'greg ?warren', 'Dave Gilbee': r'dave ?gilbee', 'Bud Ballou': r'bud ?ballou', 'Freddie Beare': r'fredd?ie ?bear', 'Tom Edwards': r'tom ?edwards', 'Screaming Lord Sutch': r'lord ?sutch',
     'Dixie Peach': r'dixie ?peach', 'Tony Gareth': r'tony ?gareth', 'Bryan Vaughan': r'bryan ?vaughan', 'Guy Hamilton': r'guy ?hamilton', 'Larry Dean': r'larry ?dean', 'Jerry Smithwick': r'jerry ?smithwick',
@@ -169,6 +169,7 @@ MONTHS = [re.compile(p) for p in (r'(?<!\d)(?P<y>19[6-9]\d)[-_. ](?P<m>0[1-9]|1[
 def about(name):
     """The month or the year of a tape whose name doesn't give its day: YYYY-MM or YYYY, or '' where it gives neither, or
     more than one year."""
+    name = re.sub(r'\.mp3$', '', name, flags=re.I)
     m = next((m for p in MONTHS if (m := p.search(name))), None)
     if m:
         return ('19' + m['y'])[-4:] + f"-{int(m['m']):02d}"
@@ -243,11 +244,18 @@ def title(name, hours, day=None):
     return names or (show[:1].upper() + show[1:]) or part_of_day(hours) or (f'On {metres.group(1)} meters' if metres and metres.group(1) != '962' else 'On the air')
 
 
-def described(ident, path, secs, fix):
-    """What a file of an item is, by its name and what fixes.json has on it (fix): its row, or None for one that isn't a
-    ship's in English."""
+def page(item):
+    """What an item's own title can say of a file, '' where it has more than one."""
+    return item['title'] if sum(not private for *_, private in item['files']) == 1 else ''
+
+
+def described(ident, path, secs, fix, page):
+    """What a file of an item is, by its name, what its item's title adds (page), and what fixes.json has on it (fix): its
+    row, or None for one that isn't a ship's in English."""
     name = path.split('/')[-1]
     day, at = dated(name)
+    if not day and 'when' not in fix:
+        day = dated(page)[0]
     hours = clock(name, at, secs)
     if 'day' in fix:
         day = datetime.date.fromisoformat(fix['day']) if fix['day'] else None
@@ -256,8 +264,12 @@ def described(ident, path, secs, fix):
     key = fix.get('station') or station(ident, name, day, hours)
     if not key:
         return None
-    return {'st': key, 'i': ident, 'f': path, 'd': min(secs, fix.get('to', secs)), 'day': day.isoformat() if day else '', 'when': day.isoformat() if day else fix.get('when', about(name)), 'hours': hours,
-            't': fix.get('title') or title(name, hours, day)}
+    when, more = about(name), about(page)
+    called = title(name, hours, day)
+    if not (says := title(name, None, day)) or says.startswith('On '):  # it names nobody, and no show
+        called = next((t for t in [title(page, None, day)] if not t.startswith('On ')), called)
+    return {'st': key, 'i': ident, 'f': path, 'd': min(secs, fix.get('to', secs)), 'day': day.isoformat() if day else '', 'when': day.isoformat() if day else fix.get('when', more if more.startswith(when) else when), 'hours': hours,
+            't': fix.get('title') or called}
 
 
 def tapes():
@@ -267,7 +279,7 @@ def tapes():
     for ident, item in whole().items():
         for path, secs, _, private in item['files']:
             name, fix = path.split('/')[-1], fixed.get(f'{ident}/{path}', {})
-            if secs < SHORTEST or private or fix.get('out') or not (row := described(ident, path, secs, fix)):
+            if secs < SHORTEST or private or fix.get('out') or not (row := described(ident, path, secs, fix, page(item))):
                 continue
             day, hours = row['day'], row['hours']
             says = (bool(hours), bool(fix), sum(bool(p.search(name)) for p in DJS.values()), len(row['t']))
@@ -282,7 +294,7 @@ def known():
     """Every file of the ships', by 'item/file': what build.py makes of a row, whichever copy it names and however short."""
     fixed = fixes('ships')
     return {f'{ident}/{path}': row for ident, item in whole().items() for path, secs, _, _ in item['files']
-            if (row := described(ident, path, secs, fixed.get(f'{ident}/{path}', {})))}
+            if (row := described(ident, path, secs, fixed.get(f'{ident}/{path}', {}), page(item)))}
 
 
 def place(key, day):

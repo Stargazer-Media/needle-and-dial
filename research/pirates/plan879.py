@@ -89,8 +89,8 @@ def may(x, day):
         return x['only'] == day
     if x.get('own') and x['wd'] != day.weekday():
         return False
-    kept, on = shows.waits(x), (day.month, day.day)
-    return not kept or (kept[0] <= on <= kept[1] if kept[0] <= kept[1] else on >= kept[0] or on <= kept[1])
+    kept = shows.waits(x)
+    return not kept or shows.within((day.month, day.day), kept)
 
 
 def letters(title):

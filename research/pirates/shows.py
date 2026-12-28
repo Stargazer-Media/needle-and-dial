@@ -5,8 +5,9 @@ that share the station with it, read from their files' names.
 Pirate Cat Radio of San Francisco recorded itself through its last year, 7 March 2010 to 16 February 2011: an item a show,
 a file a broadcast, named by its day ("PunkPrescription-20110105.mp3"), each as long as its hours and ten seconds. The hours
 aren't in most of the names. HOURS has them, as the shows' own DJs give them on the air; the items' descriptions, written
-later, are sometimes an hour or two out. The file's day is right where the show's name isn't: "Wednesday6to8AM" was on on
-Tuesdays.
+later, are sometimes an hour or two out. A show nobody gives the hour of took over from one that ended the week before, at the
+same hour: Pigs to the Blotter from the Brood of the Mau Mau, then from the Show With No Name. The file's day is right where
+the show's name isn't: "Wednesday6to8AM" was on on Tuesdays.
 
 The others: Boulder's Green Light Radio, Santa Cruz's and Olympia's free radio, Austin's KAOS, New York's holiday pirates,
 and Pirate Cat's own earlier years on 87.9. OTHERS says how each show's files are named, which day of the week it was on,
@@ -38,32 +39,28 @@ SOURCES = {
 HOURS = {
     'pcrnewsmonday': ('Pirate Cat Radio News', 6), 'pcrnewswednesday': ('Pirate Cat Radio News', 6), 'pcrnewsfriday': ('Pirate Cat Radio News', 6),
     'thisistheweekthatis': ('This Is the Week That Is', 8), 'shotinthearm': ('Shot in the Arm', 10), 'voodooidol': ('Brood of the Mau Mau', 14),
-    'pcrinternsmonday': ('The Pirate Cat interns', 14), 'pcrinternstuesday': ('The Pirate Cat interns', None), 'pcrinternsthursday': ('The Pirate Cat interns', None), 'pcrinternsfriday': ('The Pirate Cat interns', None),
-    'pigstotheblotter': ('Pigs to the Blotter', None), 'notesfromtheunderground': ('Notes From the Underground', None), 'tinyantenna': ('Tiny Antenna', None),
-    'thejivehive': ('The Jive Hive', 22), 'postpunk': ('Post-Punk for Post-Punks', 22), 'mrzip': ('The Post Modern Post', None),
+    'pcrinternsmonday': ('The Pirate Cat interns', 0), 'pcrinternstuesday': ('The Pirate Cat interns', 0), 'pcrinternsthursday': ('The Pirate Cat interns', 0), 'pcrinternsfriday': ('The Pirate Cat interns', 0),
+    'pigstotheblotter': ('Pigs to the Blotter', {0: 14, 2: 20}), 'notesfromtheunderground': ('Notes From the Underground', 16), 'tinyantenna': ('Tiny Antenna', 18),
+    'thejivehive': ('The Jive Hive', 22), 'postpunk': ('Post-Punk for Post-Punks', 22), 'mrzip': ('The Post Modern Post', 22),
     'tuesday6to8am': ('Tuesday, 6 to 8 AM', 6), 'wednesday6to8am': ('Tuesday, 6 to 8 AM', 6), 'thepregameritual': ('The Pregame Ritual', 6), 'tuesday12to2pm': ('Tuesday, noon to 2 PM', 12),
     'tuesday2to4pm': ('Tuesday, 2 to 4 PM', 14), 'unicornuniverse': ('Unicorn Universe', 14), 'setuppunch': ('Set Up Punch', 16), 'tuesday4to6pm': ('Tuesday, 4 to 6 PM', 16),
     'tuesday6to8pm': ('Tuesday, 6 to 8 PM', 18), 'neat': ('Neat Neat Noise', 18), 'noise': ('Neat Neat Noise', 18), 'thefuzzandthefog': ('The Fuzz and the Fog', 18),
     'nocturna': ('Nocturna', 0), 'wednesday12to2am': ('Wednesday, midnight to 2 AM', 0), 'morningwood': ('The Morning Wood', 8), 'wednesday8to10am': ('Wednesday, 8 to 10 AM', 8), 'passerby': ('The Passerby', 10),
-    'punkprescription': ('Punk Prescription', 14), 'wednesday6to8pm': ('Wednesday, 6 to 8 PM', 18), 'starbuck': ('Starbuck', 18), 'showwithnoname': ('The Show With No Name', None), 'wednesday10to12pm': ('Wednesday, 10 PM to midnight', 22),
+    'punkprescription': ('Punk Prescription', 14), 'wednesday6to8pm': ('Wednesday, 6 to 8 PM', 18), 'starbuck': ('Starbuck', 18), 'showwithnoname': ('The Show With No Name', 20), 'wednesday10to12pm': ('Wednesday, 10 PM to midnight', 22),
     'thursday6to8am': ('Thursday, 6 to 8 AM', 6), 'prettygoodnotmuch': ('Pretty Good Not Much', 8), 'thursday10to12am': ('Thursday, 10 PM to midnight', 22), 'thursday2to4pm': ('Thursday, 2 to 4 PM', 14), 'thewaitingroom': ('The Waiting Room', 14),
     'scooterstalin': ('Opiates for the Masses', 14), 'soundsfromthestreet': ('Sounds From the Street', 16), 'thursday10to12pm': ('Thursday, 10 PM to midnight', 22), 'spacesinbetween': ('Spaces In Between', 22),
     'theleaguesf': ('The League of Pissed Off Voters', 18), 'pixiesbordello': ('Pixie’s Bordello', 20),
     'psionic': ('Psionic Dehiscence', 0), 'stranger': ('Stranger in a Strange Land', 2), 'saturday12to2pm': ('Saturday, noon to 2 PM', 12), 'saturday2to4pm': ('Saturday, 2 to 4 PM', 14),
     'torrentialdissonance': ('Torrential Dissonance', 16), 'torrentialdissonance2': ('Torrential Dissonance', 18), 'torrentialdissonance3': ('Torrential Dissonance', 14),
-    'saturday8to10pm': ('Saturday, 8 to 10 PM', 20), 'sanguine': ('Sanguine Soul', {5: 20, 6: None}), 'saturday10to12pm': ('Saturday, 10 PM to midnight', 22),
-    'sunday12to2am': ('Sunday, midnight to 2 AM', 0), 'welcometolalaland': ('Welcome to La La Land', 8), 'officehours': ('Office Hours', 9), 'sunday9to11am': ('Sunday, 9 to 11 AM', 9), 'radiogravy': ('Radio Gravy', None),
+    'saturday8to10pm': ('Saturday, 8 to 10 PM', 20), 'sanguine': ('Sanguine Soul', {5: 20, 6: 15}), 'saturday10to12pm': ('Saturday, 10 PM to midnight', 22),
+    'sunday12to2am': ('Sunday, midnight to 2 AM', 0), 'welcometolalaland': ('Welcome to La La Land', 8), 'officehours': ('Office Hours', 9), 'sunday9to11am': ('Sunday, 9 to 11 AM', 9), 'radiogravy': ('Radio Gravy', 8),
     'sunday10to11am': ('Sunday, 10 to 11 AM', 10), 'sunday11to1pm': ('Sunday, 11 AM to 1 PM', 11), 'thephonographicfunhouse': ('The Phonographic Funhouse', 11), 'newmusicshowcase': ('New Music Showcase', None),
     'soundbites': ('Sound Bites', 15), 'sunday3to5pm': ('Sunday, 3 to 5 PM', 15), 'progressiveprogressions': ('Progressive Progressions', 17), 'sunday5to6pm': ('Sunday, 5 to 6 PM', 17), 'technoforscience': ('Techno for Science', 17),
     'telepathicopera': ('Telepathic Opera', 18), 'nocturnavolume2': ('Nocturna, Volume 2', 20),
 }
 
 # Where nothing gives a show's hour, those that are free on its day and likely for it
-LIKELY = {
-    'notesfromtheunderground': (12, 16, 18), 'tinyantenna': (16, 18, 20), 'pigstotheblotter': (12, 16, 20), 'showwithnoname': (12, 16, 20, 22),
-    'pcrinternstuesday': (8, 10, 20, 22), 'pcrinternsthursday': (12, 18, 20), 'pcrinternsfriday': (8, 10, 12, 14, 16),
-    'newmusicshowcase': (13, 15), 'sanguine': (13, 15, 22), 'radiogravy': (6, 7, 8), 'mrzip': (2,),
-}
+LIKELY = {'newmusicshowcase': (22, 6, 4)}
 
 
 def cat():
@@ -85,7 +82,7 @@ def cat():
 
 MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
 NAMED = [(re.compile(p, re.I), order) for p, order in (
-    (r'(20[01]\d)[-_. ]([01]?\d)[-_. ]([0-3]?\d)(?!\d)', 'ymd'), (r'(20[01]\d)([01]\d)([0-3]\d)(?!\d)', 'ymd'), (r'(?<!\d)([01]?\d)[-_. ]([0-3]?\d)[-_. ](20[01]\d|[01]\d)(?!\d)', 'mdy'),
+    (r'(20[01]\d)[-_. ]([01]?\d)[-_. ]([0-3]?\d)(?!\d)', 'ymd'), (r'(20[01]\d)([01]\d)([0-3]\d)(?!\d)', 'ymd'), (r'(?<!\d)([01]?\d)[-_. ]([0-3]?\d)[-_. ](20[01]\d)(?!\d)', 'mdy'), (r'(?<!\d)([01]?\d)[-_. ]([0-3]?\d)[-_. ]([01]\d)(?!\d)', 'mdy'),
     (r'(?<!\d)([01]\d)([0-3]\d)(20[01]\d|[01]\d)(?!\d)', 'mdy'), (r'(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[ _.-]*(\d{1,2})[a-z]*[ _.,-]*(20[01]\d)', 'bdy'), (r'(0\d)(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(\d\d)(?!\d)', 'ybd'))]
 
 
@@ -142,16 +139,25 @@ OTHERS = [
     (r'(?i)0707TheRogueUnit|the-?rogue-?unit', r'.', 'The Rogue Unit', 'olympia', LATE, None, r'^'),
 ]
 SAME = 90  # seconds: two files of one show and day this near in length are the same broadcast, posted twice
-# A show made for a holiday waits for it, and a last show for its day: what its name says, and the days it can be on
-HOLIDAYS = [(re.compile(p, re.I), first, last) for p, first, last in (
-    (r'hallow', (10, 25), (11, 1)), (r'thanksgiv', (11, 20), (11, 28)), (r'x-?mas|christmas', (12, 10), (12, 26)), (r'new.?year', (12, 27), (1, 3)),
-    (r'(?:july|jul).?4(?:th)?(?!\d)|KAOS7409', (7, 1), (7, 7)), (r'final show', (10, 15), (10, 29)))]
+# A show made for a holiday waits for it, and a last show for its day: what its name says, the days of the year that one made on
+# them is taken to be about it, and the days it can be on
+HOLIDAYS = [(re.compile(p, re.I), made, on) for p, made, on in (
+    (r'hallow', ((10, 28), (10, 31)), ((10, 25), (11, 1))), (r'thanksgiv', ((11, 22), (11, 28)), ((11, 20), (11, 28))),
+    (r'x-?mas|christmas', ((12, 14), (12, 25)), ((12, 10), (12, 26))), (r'new.?year', ((12, 26), (1, 1)), ((12, 26), (1, 3))),
+    (r'(?:july|jul).?4(?:th)?(?!\d)|KAOS7409', ((7, 2), (7, 5)), ((7, 1), (7, 7))), (r'final show', None, ((10, 15), (10, 29))))]
+
+
+def within(day, days):
+    """Whether a day of the year, (month, day), is one of a run of them, which may go over the new year."""
+    first, last = days
+    return first <= day <= last if first <= last else day >= first or day <= last
 
 
 def waits(x):
     """The days of the year a show is kept for, ((month, day), (month, day)), or None."""
     words = ' '.join([x['t'], *(f'{p[0]} {p[1]}' for p in x['parts'][:3])])
-    return next(((first, last) for p, first, last in HOLIDAYS if p.search(words)), None)
+    made = (int(x['day'][5:7]), int(x['day'][8:])) if x['day'] else None
+    return next((on for p, _, on in HOLIDAYS if p.search(words)), None) or next((on for _, days, on in HOLIDAYS if made and days and within(made, days)), None)
 
 
 def others():

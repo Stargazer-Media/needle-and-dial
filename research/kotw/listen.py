@@ -79,6 +79,7 @@ ONCE, OVER = 75, 2  # the seconds of a stretch heard at once, since the speller'
 KINDS, NAMED, EACH = ('Speech', 'Singing', 'Music'), (5.76, 3.84), 0.24  # what a second may sound like; the seconds before an edge and after it that are named, 0.96 at a time; and how far apart those start
 DRAWN, BANDS, SHADES = 15, 32, '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-'  # seconds of a picture either side, its bands of pitch, and how loud each is: -92 dB below full scale and less, then 1.2 dB a step
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
+SILENT = 0.001  # the loudest sample of a stretch with nothing on it at all, of 1: 60 dB below full scale
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
 FULLSTOP = re.compile(r"[.?!][\"')\]\u2019\u201d]*$")
 SHORTENED = re.compile(r"[A-Z]\.|(?:[ap]\.m|[A-Z]\.[A-Z]|mr|mrs|ms|dr|st|jr|sr|vs|rev|sgt|capt|col|gen|lt|prof|sen|gov|rep|ft|mt|etc)\.|.*\.\.\.", re.I)  # a full stop that needn't end a sentence
@@ -152,11 +153,13 @@ class Listener:
 
 def outline(listener, ident, name, secs, start=0, every=False):
     """A recording heard through from start, a line at a time: [minutes:seconds] and the first words of each minute, a
-    sentence that marks a break, the time or what's next (starred), and each stretch without words; or every sentence."""
+    sentence that marks a break, the time or what's next (starred), and each stretch without words, or with no sound at
+    all; or every sentence."""
     stamp = lambda t: f'{int(t // 60)}:{t % 60:04.1f}' if every else f'{int(t // 60)}:{int(t % 60):02d}'  # noqa: E731
     minute, last = -1, float(start)
     for at in range(int(start), int(secs), CHUNK):
-        said, _ = listener.model.transcribe(audio(ident, name, at, min(CHUNK, secs - at)), language='en', beam_size=1, condition_on_previous_text=False, vad_filter=True, word_timestamps=True)
+        x = audio(ident, name, at, min(CHUNK, secs - at))
+        said, _ = listener.model.transcribe(x, language='en', beam_size=1, condition_on_previous_text=False, vad_filter=True, word_timestamps=True)
         for a, b, text, *_ in sentences(said):
             a, b, text = at + a, at + b, blot(text)
             if a - last >= HUSH:
@@ -168,6 +171,8 @@ def outline(listener, ident, name, secs, start=0, every=False):
             elif int(a // 60) > minute:
                 yield f'[{stamp(a)}] {" ".join(text.split()[:WORDS])}'
             minute, last = max(minute, int(a // 60)), b
+        if len(x) and abs(x).max() < SILENT:
+            yield f'[{stamp(at)} to {stamp(at + len(x) / SR)}, silent]'
     if secs - last >= HUSH:
         yield f'[{stamp(last)} to {stamp(secs)}, no words]'
 

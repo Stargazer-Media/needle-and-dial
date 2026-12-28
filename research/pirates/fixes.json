@@ -340,6 +340,37 @@
   "aa-25.12.67/AA 25.12.67.mp3": {
    "station": "south",
    "title": "Andy Archer and guests: Christmas Day"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 01 07 Caroline_1973_01_07_0958-1305-RonDolman-DennisKing.mp3": {
+   "out": true,
+   "why": "in Dutch"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 01 07 Caroline_1973_01_07_1308-1608-Dennis_King-Ron_Dolman.mp3": {
+   "out": true,
+   "why": "in Dutch"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 7/86.01.03  1300-1400  L576  Paul Dean.mp3": {
+   "day": "1986-12-13",
+   "hours": null,
+   "why": "the news is of the crash at East Berlin on 12 December 1986, and it’s morning"
+  },
+  "270-dave-sinclair-19670109-r-270-david-sinclair-00.00-01.00/270 Dave Sinclair19670109R270DavidSinclair00.00-01.00.mp3": {
+   "hours": [
+    1407,
+    1470
+   ],
+   "title": "David Sinclair: the Midnight Hour",
+   "why": "midnight comes 32 minutes into it"
+  },
+  "caroline-6-hrs/Caroline 6 hrs.mp3": {
+   "station": "south"
+  },
+  "rni-75-a-radio-390-graham-gill-6.67/RNI 75A RADIO 390 GRAHAM GILL 6.67.MP3": {
+   "station": "390"
+  },
+  "rni-25-closedown-1970-plus-dave-rogers-reopening-day-2.71/RNI 25 CLOSEDOWN 1970 PLUS DAVE ROGERS REOPENING DAY 2.71.MP3": {
+   "title": "The closing in 1970, and David Rogers on the day it opened again",
+   "day": "1971-02-21"
   }
  },
  "shows": {}
