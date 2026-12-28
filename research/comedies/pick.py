@@ -29,7 +29,18 @@ import hear  # noqa: E402
 
 OUT = os.path.join(hear.LIBRARY, 'comedypicks.json.gz')
 FAINT = (12, 2.5)  # decibels of voice over the quiet, and kHz of voice left, under either of which a program is hard to follow
+SMALL = 'A|An|The|Of|In|At|For|To|Or|On|And|By|With|From|As'  # words a title has in small letters
 SAME = 5  # numbers two sketches share when they're of one recording: two programs share none, or one or two of a slogan's
+
+
+def cased(t):
+    """A title in capitals as the rest are: its small words in small letters, but for the first, the last and one after a
+    colon, a semicolon or a dash; and, where most of its words have capitals, is and are with theirs."""
+    t = re.sub(rf"(?<=[\w'’,?!)] )(?:{SMALL})(?= \S)", lambda m: m[0].lower(), t)
+    words = re.findall(r"[A-Za-z][\w'’]*", t)
+    if sum(w[0].isupper() for w in words) * 2 >= len(words):
+        t = re.sub(r'(?<=[\w\'’] )(?:is|are|was|be|his|her|it|its)(?= \S)', lambda m: m[0].capitalize(), t)
+    return t
 
 
 def titled(b, cfg):
@@ -39,9 +50,11 @@ def titled(b, cfg):
     t = next((by_hand[k] for k in (b['d'] or f"#{b['n']}", b['t']) if k in by_hand), None)
     if t is None:
         t = re.sub(r'\s*\((?:OTR|JD[ #]?\d+|x+)\)|\s*\[(?:OTR|x+)\]', '', b['t']).strip(' -_')
-        t = re.sub(r'^First Song - ', 'First Song: ', re.sub(r'^Guests? - ', 'With ', t))
+        t = re.sub(r"^Guests?(?: ?[-:/] ?| (?=[A-Z][\w'’]+ [A-Z][\w'’]+$))", 'With ', re.sub(r'^First Song - ', 'First Song: ', t))
+        t = re.sub(r'(?:,| -|:)? \(?P(?:ar)?t\.? ?(\d)\)?(?= of \d|$)', r', Part \1', t.replace(' & ', ' and '))
         for rx, to in cfg.get('rename', []):
             t = re.sub(rx, to, t)
+        t = cased(t[:1].upper() + t[1:])
     if (not t or re.fullmatch(r'(?:unknown|untitled)(?: title| episode| show)?', t, re.I)) and b['d']:
         d = datetime.date.fromisoformat(b['d'])
         t = f'Broadcast of {d:%B} {d.day}, {d.year}'

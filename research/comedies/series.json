@@ -8,9 +8,10 @@
    "years": [1935, 1956],
    "minutes": [["1935-01-01", 20, 65], ["1953-10-01", 11, 20]],
    "daily": "1953-10-01",
-   "not": "good old days|series clips|rebroadcast of|\\(rerun|\\(repeat",
+   "not": "good old days|series clips|rebroadcast of|\\(rerun|\\(repeat|fred waring show|^the johnson'?s wax program 42",
    "says": "fibber|mc ?gee|molly|johnson.?s? wax|wistful vista",
-   "titles": {"1939-11-07": "Hiawatha", "1953-06-30": "Fishing Trip"}
+   "rename": [["LaTrivia", "La Trivia"]],
+   "titles": {"1939-11-07": "Hiawatha", "1953-06-30": "Fishing Trip", "1935-07-08": "Meeting the Senator in Washington", "1935-08-26": "The McGees Win 79 Wistful Vista", "1935-10-21": "I'm on a Seesaw; a Courtroom Full of McGees", "1939-04-18": "Molly Returns, Sets Up a Budget", "1940-11-26": "Uncle Dennis Visits the McGees", "1941-03-04": "The McGees Give a Party", "1941-06-17": "The McGees Take Sis to the Amusement Park", "1941-09-30": "Back from Vacation; Gildy Says Goodbye", "1941-12-09": "Forty Percent Off", "1942-09-29": "Back from Vacation; the Lost Camera", "1943-09-28": "The McGees Go to the Movies", "1944-03-14": "The McGees Hire Beulah", "1944-10-24": "Bank Statement Error; Mining Stock", "1946-10-29": "Dinner Party with Doc and La Trivia", "1947-01-21": "House Alteration: Looking for an Architect", "1947-04-22": "The McGees Go to the Carnival", "1950-09-19": "The Chicken Barbecue", "1951-10-30": "Young Fireball, the McGees' New Dog", "1953-10-09": "Buying Shampoo at Kremer's", "1953-10-16": "Fibber Goes Hoarse, Molly Speaks", "1953-12-09": "Waiting by the Phone for Washington, D.C.", "1954-09-26": "Feed 'Em and Weep", "1954-12-01": "Rumor: Doc to Marry", "1955-02-09": "The McGees' Anniversary", "1955-02-16": "The House Gets Painted, But...", "1955-03-30": "One Man's Meters, Another Man's Poison", "1955-05-25": "Busy Bees Bug the McGees", "1956-02-07": "McGee Digs Up a Drum", "1956-02-10": "The Gold Brooch"}
   },
   "The Burns and Allen Show": {
    "search": ["Burns and Allen", "Burns Allen", "George Burns Gracie Allen", "Burns & Allen"],
@@ -18,7 +19,8 @@
    "sets": {"BDP_BurnsAllen": "", "the-burns-and-allen-show-1934-09-26-2-leaving-for-america": "", "TheBurnsAndAllenShow062545-22650": "", "TheBurnsAllenShow": "", "burns-allen": "", "BurnsAllan": ""},
    "years": [1932, 1950],
    "minutes": [["1932-01-01", 20, 65]],
-   "says": "burns|allen|gracie|george"
+   "says": "burns|allen|gracie|george",
+   "titles": {"1943-12-14": "Kay Kyser's Blind Date", "1944-02-22": "Cecil B. DeMille", "1945-09-20": "The New House", "1948-01-15": "Income Tax Time"}
   },
   "The Adventures of Ozzie and Harriet": {
    "search": ["Ozzie and Harriet", "Ozzie Harriet", "Ozzie & Harriet"],
@@ -26,7 +28,8 @@
    "sets": {"ozzie-and-harriet-1945-08-12-37-antique-vase": "", "OzzieHarriet": "", "AdventuresOfOzzie_Harriet": "", "OzzieHarriet1948-12-26-willThereBeSnowForChristmas": ""},
    "years": [1944, 1954],
    "minutes": [["1944-01-01", 20, 65]],
-   "says": "ozzie|harriet|nelson|ricky|david"
+   "says": "ozzie|harriet|nelson|ricky|david",
+   "titles": {"1944-11-19": "Ozzie Enters an Essay Contest", "1946-06-23": "Ozzie Thinks He'll Be a New Father", "1948-12-05": "With Bing Crosby and Lindsay Crosby", "1950-06-02": "The Bridal Shower"}
   },
   "The Life of Riley": {
    "search": ["Life of Riley", "Life of Reilly"],
@@ -34,7 +37,9 @@
    "sets": {"BDP_LifeOfRiley": "", "life-of-riley-1944-04-23-15-proxy-wedding-part-2": "", "TheLifeOfRiley": "", "TheLifeOfRiley_1949": "", "TheLifeOfRiley19501951": "", "LifeOfRiley19450908TwoWeeksVacation": "", "LifeOfRiley480619FathersDayBathrobes": "", "LifeOfRiley500616TwoTVsForFathersDay": ""},
    "years": [1941, 1951],
    "minutes": [["1941-01-01", 20, 65]],
-   "says": "riley|bendix|junior|babs|peg\\b"
+   "says": "riley|bendix|junior|babs|peg\\b",
+   "titles": {"1945-03-04": "Expectant Fathers", "1946-12-28": "New Year's Eve: Ten Dates for Babs", "1947-02-01": "Mr. X: Riley Switched as a Baby", "1947-03-29": "Riley the Gentleman; the New Chair", "1947-04-19": "Riley the Boxer; Junior the Coward", "1947-12-27": "Family Christmas Present: TV or Piano", "1948-01-10": "Women's Equal Rights; the Wedding Ring", "1948-01-17": "The Telephone Is Rationed; the Walking Man Contest", "1948-03-06": "The Nuts and Bolts Club; Riley Punches His Foreman", "1948-03-27": "The Giant Easter Bunny and the Fertilizer", "1948-05-01": "Junior's Baseball Uniform; Reform School", "1948-11-26": "Babs' Elderly Boyfriend", "1948-12-03": "Riley Tries to Get Football Tickets; a Foremanship Is Up for Grabs", "1948-12-31": "Riley Invites Himself to His Boss's New Year's Eve Party", "1949-02-25": "Sneak Preview of the Movie", "1949-03-04": "The Rileys Go to the Film's Opening in Cincinnati", "1949-03-11": "Wedding Photograph; Wire Recorder", "1949-03-18": "The Rileys' Wedding, Complete with Monahan", "1949-10-07": "Babs' Wedding; Baby Sitting", "1949-12-16": "Flashback: Riley, the Fireman", "1949-12-30": "Riley Drives a Cab for Babs' Boyfriend", "1950-04-14": "The Rileys' Anniversary", "1950-05-12": "Mother's Day", "1950-10-13": "Riley's First Car; Traffic Court", "1950-11-03": "Babs' Elopement", "1950-11-17": "The Rileys' First Date", "1950-12-15": "Riley the Coward; Peg Goes to Work", "1951-01-12": "Anniversary Tiff; Riley Pays the Light Bill", "1951-01-19": "Scoutmaster Riley; Housekeeping System", "1951-01-26": "Tillie Boomer; Riley Becomes Engaged to Two Women", "1951-04-13": "Civil Service Exam; Riley Contemplates Changing Jobs", "1951-04-27": "Babs Wants Privacy, Moves Out", "1951-06-29": "The Rileys Leave for a Vacation in Brooklyn"},
+   "out": {"1943-07-25": "the audition, before the series began"}
   },
   "My Favorite Husband": {
    "search": ["My Favorite Husband"],
@@ -51,10 +56,11 @@
    "sets": {"fred-allen-radio-show": "", "town-hall-tonight-1938-06-08-232-music-publisher-needs-a-tune": "", "otr_fredallen": "^Fred_Allen_-_\\d{6}", "FredAllen--theFredAllenShow1945-1949": "", "FredAllen-texacoStarTheater1941-1944": "", "Fred_Allen_Show": "", "FredAllen-theFredAllenShowhourOfSmiles1939-40": "", "FredAllen--townHallTonight1935-1939": "", "tht-01-06": "", "FredAllenTownHallTonight": ""},
    "years": [1932, 1949],
    "minutes": [["1932-01-01", 20, 65]],
-   "not": "summer show|^jack benny 19|the jack benny program|with bing crosby|^jb\\d",
+   "not": "summer show|^jack benny 19|the jack benny program|with bing crosby|^jb\\d|^(?:aldrich|edgar bergen|bing crosby|jb )",
    "dates": {"tht-01-06/THT 01-01.mp3": "1936-01-01", "tht-01-06/THT 01-06.mp3": "1937-01-06", "tht-01-06/THT 01-20.mp3": "1937-01-20", "tht-01-06/THT 02-10.mp3": "1937-02-10", "tht-01-06/THT 02-24.mp3": "1937-02-24", "tht-01-06/THT 05-12.mp3": "1937-05-12"},
    "says": "allen|portland|texaco|town hall",
-   "titles": {"1939-10-18": "Edgar Rice Burroughs", "1947-04-06": "The Shoshlik Shanty, with Gregory Ratoff"}
+   "titles": {"1939-10-18": "Edgar Rice Burroughs", "1947-04-06": "The Shoshlik Shanty, with Gregory Ratoff", "1940-11-13": "Mountain Justice", "1941-04-30": "The Baritone's Plight", "1941-11-12": "Havoc in the Auto Factory", "1941-12-03": "How Clean Is My Valley", "1942-10-11": "Shrimp Cocktail, with Roland Young", "1942-10-18": "Les Miserables", "1942-11-01": "Trouble Hearing the Show, with Robert Benchley", "1942-12-06": "The First Allen's Alley, with George Jessel", "1943-04-04": "With Jimmy Durante", "1944-02-27": "Murder in Studio H, with the Quiz Kids", "1944-04-09": "Fetlock Bones, with Reginald Gardiner", "1944-06-11": "South Dakota, with Deems Taylor", "1945-11-25": "Brooklyn Pinafore, with Leo Durocher", "1946-06-30": "Unknown", "1948-01-04": "With James Mason"},
+   "out": {"1947-11-02": "Edgar Bergen's program, with Fred Allen on it"}
   },
   "The Bob Hope Show": {
    "search": ["Bob Hope", "Pepsodent Show"],
@@ -62,8 +68,9 @@
    "sets": {"The_Bob_Hope_Program": "", "the-pepsodent-show-01-23-1945-guest-marilyn-maxwell-uso-naval-air-station-quonse": "", "PDP_BobHopeShow": "", "otr_bobhope": "", "otr_bobhopeshow": "", "BobHope_501": ""},
    "years": [1935, 1955],
    "minutes": [["1935-01-01", 20, 65]],
-   "not": "preview|showboat",
-   "says": "hope|colonna|pepsodent|swan|chesterfield"
+   "not": "preview|showboat|^sam hayes",
+   "says": "hope|colonna|pepsodent|swan|chesterfield",
+   "titles": {"1938-09-27": "First Pepsodent Show, with Constance Bennett", "1938-12-27": "With Lum and Abner", "1944-02-29": "With Lum and Abner", "1941-06-10": "From Bob's Hometown, Cleveland, Ohio", "1941-12-23": "Madeleine Carroll", "1942-10-13": "Bette Davis", "1945-01-09": "Pat O'Brien", "1945-02-06": "From the Naval Air Technical Center, Memphis, Tennessee", "1945-05-15": "From Birmingham Hospital, San Fernando, California", "1945-05-29": "Herbert Marshall and Bing Crosby", "1949-03-29": "Dean Martin and Jerry Lewis", "1949-10-25": "From Fort Ord, California", "1949-11-15": "Beethoven Sketch, with Bing Crosby", "1950-03-21": "With Bing Crosby and Doris Day", "1950-03-28": "With Bing Crosby and Doris Day", "1950-06-06": "From Washington, D.C.", "1951-11-27": "Jerry Colonna and Virginia Mayo", "1953-01-14": "From Fort Ord, with Terry Moore and Bing Crosby", "1953-01-21": "Eisenhower's Inauguration, with Zsa Zsa Gabor", "1953-03-04": "Income Tax Forms, with Jane Russell", "1953-09-25": "Whatever Lola Wants, with Phil Harris", "1954-03-05": "The History of Radio, with David Niven"}
   },
   "The Red Skelton Show": {
    "search": ["Red Skelton", "Raleigh Cigarette Program", "Avalon Time"],
@@ -72,7 +79,7 @@
    "years": [1939, 1953],
    "minutes": [["1939-01-01", 20, 65]],
    "says": "skelton|raleigh|avalon|tide",
-   "titles": {"1939-01-07": "Red's First Broadcast", "1943-03-30": "Swindling Rackets", "1939-07-08": "Fourth of July Picnic"}
+   "titles": {"1939-01-07": "Red's First Broadcast", "1943-03-30": "Swindling Rackets", "1939-07-08": "Fourth of July Picnic", "1939-04-08": "Skelton's Flea Circus", "1939-04-15": "Red Discovers America", "1939-05-27": "Edna's Birthday Party", "1939-06-03": "Stolen Plans", "1939-06-24": "Policeman's Ball", "1939-07-29": "Dangerous Dan McGrew", "1939-08-26": "High School Dance and Baby Sitting", "1939-10-11": "World Series Baseball", "1941-11-25": "Red's Latest Picture", "1945-12-04": "Dancing in the Dark", "1947-05-20": "The Mothers of Invention", "1950-04-09": "The Skunk Patrol's Easter Benefit Show", "1951-04-22": "McPug's Magic Gloves"}
   },
   "Edgar Bergen and Charlie McCarthy": {
    "search": ["Edgar Bergen", "Charlie McCarthy", "Chase and Sanborn", "Chase Sanborn"],
@@ -81,7 +88,8 @@
    "years": [1937, 1956],
    "minutes": [["1937-01-01", 20, 65]],
    "not": "remembers radio|retrospective",
-   "says": "bergen|mccarthy|charlie|mortimer|chase"
+   "says": "bergen|mccarthy|charlie|mortimer|chase",
+   "titles": {"1937-05-09": "Ann Harding, with Rodgers and Hart", "1937-08-08": "With Wendy Barrie; Nelson Eddy Joins the Cast", "1937-12-12": "Adam and Eve, with Mae West", "1938-01-30": "Boris Karloff", "1938-02-13": "Charlie's Attorney Gazzolo Wants a Raise", "1939-07-09": "Stuart Erwin and Tony Galento", "1939-07-16": "With Andrea Leeds and Charles Irwin", "1939-09-17": "With Helen Broderick and Fred MacMurray", "1939-09-24": "Anita Louise and David Niven", "1939-10-29": "With Clark Gable and Vera Vague", "1944-03-05": "Cecil B. DeMille", "1944-03-12": "Charles Ruggles and Verna Felton", "1944-12-10": "With Signe Hasso", "1945-05-13": "With Edward Everett Horton", "1945-09-23": "With Anne Baxter", "1945-12-16": "With Susan Hayward", "1955-10-16": "With Jack Kirkwood and Carol Richards", "1955-10-23": "Professor Hal Sparks Teaches Charlie About Termites"}
   },
   "The Eddie Cantor Show": {
    "search": ["Eddie Cantor"],
@@ -91,7 +99,7 @@
    "minutes": [["1931-01-01", 20, 65]],
    "not": "condon|duffy.s tavern",
    "says": "cantor|eddie|ida",
-   "titles": {"1940-10-09": "Eddie's Ninth Year in Radio"}
+   "titles": {"1940-10-09": "Eddie's Ninth Year in Radio", "1941-02-19": "With Dr. M. Sayle Taylor", "1943-03-31": "With Edward G. Robinson", "1943-06-16": "With Joe E. Brown", "1944-02-09": "With Ginny Simms", "1947-11-20": "With Jack Benny", "1948-10-01": "With William Powell"}
   },
   "The Martin and Lewis Show": {
    "search": ["Martin and Lewis", "Martin & Lewis", "Martin Lewis Show"],
@@ -99,7 +107,8 @@
    "sets": {"MartinAndLewis_OldTimeRadio": "", "MartinLewisShow490512BurlIves": "", "MartinLewisShow490517GuestArthurTreacher": ""},
    "years": [1948, 1953],
    "minutes": [["1948-01-01", 20, 65]],
-   "says": "martin|lewis|dean|jerry"
+   "says": "martin|lewis|dean|jerry",
+   "titles": {"1952-01-04": "Mona Freeman", "1952-02-22": "Linda Darnell", "1953-04-14": "Linda Darnell", "1953-03-31": "Jack Webb"}
   },
   "The Milton Berle Show": {
    "search": ["Milton Berle"],
@@ -107,7 +116,8 @@
    "sets": {"Milton_Berle_47-48": "", "MiltonBerleShowopeningEndingSongsCommercialsDeleted": ""},
    "years": [1939, 1949],
    "minutes": [["1939-01-01", 20, 65]],
-   "says": "berle|philip morris"
+   "says": "berle|philip morris",
+   "titles": {"1947-11-11": "Salute to Washington, D.C."}
   },
   "The Aldrich Family": {
    "search": ["Aldrich Family", "Aldrich Famly", "Henry Aldrich"],
@@ -116,16 +126,17 @@
    "years": [1939, 1953],
    "minutes": [["1939-01-01", 20, 65]],
    "undated": "index",
-   "says": "aldrich|henry|homer|jell-?o"
+   "says": "aldrich|henry|homer|jell-?o",
+   "titles": {"1939-10-17": "Girl Trouble", "1944-01-13": "Elwood's Pants", "1944-02-03": "Unknown", "1949-01-06": "Cousin Lionel's Speech", "1949-03-03": "Planning a Trip to Washington", "1952-10-26": "Parents' Day"}
   },
   "The Baby Snooks Show": {
    "search": ["Baby Snooks", "Fanny Brice", "Maxwell House Coffee Time"],
-   "index": [["(?:The )?Baby Snooks(?: Show)?", "", ""], ["Fanny Brice Frank Morgan", "", ""], ["Maxwell House Coffee Time", "", ""]],
+   "index": [["(?:The )?Baby Snooks(?: Show)?", "", ""], ["Fanny Brice Frank Morgan", "", ""], ["Maxwell House Coffee Time", "", "1944-12-31"]],
    "sets": {"OTR_Baby-Snooks": "", "BabySnooks_316": "", "BabySnooksOldTimeRadio": "", "BabySnooks": "", "TheBestOfFannieBriceSide2._20170704": ""},
    "years": [1937, 1951],
    "minutes": [["1937-01-01", 20, 65]],
    "says": "snooks|daddy|fanny brice|jell-?o|sanka|tums",
-   "titles": {"1944-06-01": "Snooks's Screen Test"}
+   "titles": {"1944-06-01": "Snooks' Screen Test", "1939-12-21": "Good News of 1940", "1943-11-04": "Baby Snooks Goes to Court", "1944-05-18": "Frank Morgan's Spanish Serenade", "1944-12-03": "Daddy Tries to Cure Snooks' Lying", "1945-11-25": "Shopping for the Higgins Family", "1945-12-16": "Baby Snooks Is Lost", "1947-11-28": "Attic Refuge", "1948-03-26": "Snooks Inherits a Million Dollars", "1951-05-01": "Snooks Signs Daddy's Name on Her Report Card"}
   },
   "Blondie": {
    "search": ["Blondie"],
@@ -134,8 +145,9 @@
    "years": [1939, 1950],
    "minutes": [["1939-01-01", 20, 65]],
    "undated": "index",
+   "not": "^science magazine",
    "says": "blondie|dagwood|bumstead|dithers",
-   "titles": {"1950-01-05": "An Arab in Love with Blondie"}
+   "titles": {"1950-01-05": "An Arab in Love with Blondie", "1944-04-17": "Mr. Dithers Gets Out of the Hospital", "1944-08-18": "Blondie Cracks an Alibi", "1948-11-03": "The Children's Newspaper, the Tattletale", "1948-11-17": "The New Car", "1950-04-20": "Dagwood Worries How Blondie Really Feels About Him", "Buys a Lot": "Dagwood Buys a Lot", "Camping in Back Yard": "Camping in the Back Yard", "Dagwood Loses Dithers 5000 Dollars": "Dagwood Loses Mr. Dithers' Five Thousand Dollars", "Fly Worth 2000 Dollars": "The Fly Worth Two Thousand Dollars", "Fly Worth Two Thousand Dollars": "The Fly Worth Two Thousand Dollars", "Please Not C.O.D": "Please, Not C.O.D."}
   },
   "The Adventures of Archie Andrews": {
    "search": ["Archie Andrews", "Adventures of Archie"],
@@ -143,7 +155,8 @@
    "sets": {"480612ArchieHasACold": "", "Archie-Andrews": "", "ArchieAndrewsOTR": "", "OtrArchieAndrews50Episodes": "", "ArchieAndrews": "", "bdc_archie-andrews": ""},
    "years": [1943, 1953],
    "minutes": [["1943-01-01", 11, 65]],
-   "says": "archie|jughead|veronica|betty|riverdale"
+   "says": "archie|jughead|veronica|betty|riverdale",
+   "titles": {"1945-08-18": "Careful, Don't Waken Father", "1949-05-28": "Careful, Don't Waken Father", "1948-09-18": "Archie's in Love", "1948-11-13": "Dinner at a Restaurant", "1948-11-20": "Guests Are Coming for Dinner"}
   },
   "Lum and Abner": {
    "search": ["Lum and Abner", "Lum & Abner"],
@@ -153,7 +166,9 @@
    "minutes": [["1932-01-01", 9, 35]],
    "daily": "1932-01-01",
    "whole": "sabotage rehearsal",
-   "says": "lum|abner|jot ?'?em|pine ridge|dick huddleston|grandpap|cedric|squire"
+   "not": "^(?:let'?s pretend|true detective|the cass daley|murder and mr|the road of life|beauty vrs|daniel boone|the secret life of walter|sealtest|those mad|thirteenth juror|young love|up for parole|much ado|bunco|i fly anything|defense rests|meet mister)",
+   "says": "lum|abner|jot ?'?em|pine ridge|dick huddleston|grandpap|cedric|squire",
+   "titles": {"1942-06-11": "Lum Tries to Get Poetic License", "1947-05-14": "The Wedding Will Be Tomorrow", "1948-08-03": "Squire Tries to Sell Swampland Oil Co. Stock", "1948-09-06": "Abner's Money Goes to Lizabeth's Head", "1948-09-15": "Lum, Abner and Friends Visit the Grand Canyon"}
   },
   "Vic and Sade": {
    "search": ["Vic and Sade", "Vic & Sade", "Vic Sade"],
@@ -163,7 +178,8 @@
    "minutes": [["1932-01-01", 8, 32]],
    "daily": "1932-01-01",
    "whole": "lodge speech",
-   "says": "vic|sade|rush|uncle fletcher|crisco|gook"
+   "says": "vic|sade|rush|uncle fletcher|crisco|gook",
+   "titles": {"1940-01-24": "Y. Y. Flirch Elected Best-Looking Man", "1940-12-10": "H. K. Fleeber's Forty-Eight Teeth", "1943-11-19": "The Caribbean Dream Flute"}
   },
   "Easy Aces": {
    "search": ["Easy Aces"],
@@ -176,7 +192,8 @@
    "year": "1945",
    "whole": "audition|rehears",
    "says": "ace|jane|marge|anacin",
-   "titles": {"1937-08-03": "How Did Mr. Ace Meet Jane?"}
+   "rename": [["Kookie", "Cokie"], ["\\bNeil\\b", "Neal"], ["\\bLorenz\\b", "Lorentz"], ["Evertt", "Everett"], ["Fredric", "Frederic"]],
+   "titles": {"1937-08-03": "How Did Mr. Ace Meet Jane?", "#14": "Everett Talks to Ace About the Deal", "#17": "Ace Can't Get His Regular Lawyer, Who's Out of Town", "#31": "The Runaway Boy", "#54": "Jane Has a New Next-Door Neighbor, a Movie Director", "#63": "Jane and Marge Make Up; Betty Lamar Arrives", "#111": "Jane Is a Suspect; Ace Buys a Bracelet", "#116": "Ace's Big Deal; Jane Leads a Protest", "#121": "The City Decides Against Ace's Deal", "#122": "Jane Finds an Error in Her Checkbook", "#130": "Betty Has a Crush on Neal; Jane Is Upset", "#168": "Jane Inherits Eighteen Hundred Dollars; Johnny and Ace Both Want It", "#173": "Jane Plays Her Part Too Well and Loses the Sale", "#176": "Marge Gets Ace's Story; Jane Sees a Lawyer", "#177": "Marge Gets Ace's Story; Jane Wants Pictures", "#179": "Ace Sells the Farm; Jane Teaches Cokie Bridge", "#181": "Mrs. Adams Meets Jane and Talks", "#182": "Mrs. Adams Meets Jane and Talks", "#227": "Carl and Betty Are Happy; Jane Wants a Mink Coat", "#263": "Everyone Talks About Their New Bridge Business"}
   },
   "Mr. Ace and Jane": {
    "search": ["Mr Ace and Jane", "Mr. Ace and Jane", "Mr. Ace & Jane"],
@@ -184,7 +201,9 @@
    "sets": {"EasyAces-MrAceJane-CasesOfMr.Ace": "^MrAce", "ma-j-48-02-28-3-hiring-a-maid": "", "Mr.AceAndJane": "", "PublicDomainmr.aceandJANE": ""},
    "years": [1948, 1949],
    "minutes": [["1948-01-01", 20, 35]],
-   "says": "ace|jane"
+   "says": "ace|jane",
+   "titles": {"1948-02-21": "You Don't Bring Me Flowers"},
+   "out": {"1948-01-16": "the audition, before the series began"}
   },
   "The Couple Next Door": {
    "search": ["Couple Next Door"],
@@ -194,7 +213,8 @@
    "minutes": [["1957-01-01", 8, 32]],
    "daily": "1957-01-01",
    "whole": "dance recital",
-   "says": "couple|betsy|aunt effie|peg lynch|next door"
+   "says": "couple|betsy|aunt effie|peg lynch|next door",
+   "titles": {"1958-06-27": "Birthday Party at 4 AM", "1958-10-17": "A Jury Trial", "1959-06-22": "Alarm Set for 4 AM", "1959-09-30": "Hotel Bill for Stamps"}
   },
   "The Goldbergs": {
    "search": ["The Goldbergs", "Goldbergs"],
@@ -203,7 +223,9 @@
    "years": [1929, 1950],
    "minutes": [["1929-01-01", 8, 35]],
    "daily": "1929-01-01",
-   "says": "goldberg|molly|jake|sammy|rosie|uncle david|oxydol|sanka"
+   "says": "goldberg|molly|jake|sammy|rosie|uncle david|oxydol|sanka",
+   "rename": [["\\bMollie\\b", "Molly"]],
+   "titles": {"1938-07-12": "Joyce, the Senator's Daughter"}
   },
   "Bob and Ray": {
    "search": ["Bob and Ray", "Bob & Ray"],
@@ -214,7 +236,8 @@
    "daily": "1946-01-01",
    "whole": "ghostly rehearsal",
    "says": "bob|ray|wally ballou|mary mcgoon|matinee",
-   "rename": [["^(?:Present the CBS Radio Network\\W*|Matinee with Bob and Ray\\W*)+", ""], ["^\\d\\d - [A-Z][a-z]+ \\d+,? \\d{4} - WIP.*$", ""]]
+   "rename": [["^(?:Present the CBS Radio Network\\W*|Matinee with Bob and Ray\\W*)+", ""], ["^\\d\\d - [A-Z][a-z]+ \\d+,? \\d{4} - WIP.*$", ""], ["^X (?:the )?(?=\\S)", ""], ["Lawrence Fletchenberger", "Lawrence Fechtenberger"], ["Fechtenberger Interstellar", "Fechtenberger, Interstellar"], ["One (?:Fellas|Feller's)", "One Fella's"], ["Professor Gr[ao]gg[io]ns?(?:'s)? Space ?[Ss]hip", "Professor Groggins' Spaceship"], ["Armistead", "Armstead"]],
+   "titles": {"1948-08-27": "Unknown", "1949-09-05": "Unknown", "1949-09-07": "Unknown", "1949-10-21": "Unknown", "1949-12-13": "Unknown", "1949-12-26": "Unknown", "1949-07-29": "Vaudevillians Jaffe and Barnes", "1949-11-17": "With Billy B. Van", "1949-12-17": "Arthur Sturdley's Good Scouts", "1950-08-17": "The Origin of the Word Hamburger", "1950-10-07": "O'Shaughnessy, Crime Photographer", "1950-12-23": "The Leftover Christmas Party Guest", "1951-04-18": "The Day Before the Boston Marathon", "1952-10-16": "Unknown", "1959-07-20": "Ingemar Johansson", "1959-09-17": "Lawrence Fechtenberger, Interstellar Officer Candidate", "1959-09-28": "Flyaway School for Airline Hostesses", "1959-10-01": "Jack Headstrong, All-American American", "1959-10-19": "Unknown", "1959-10-20": "Unknown", "1959-10-21": "Unknown", "1959-10-22": "Unknown", "1959-10-23": "Unknown", "1959-11-19": "Arthur Schrank from Lansing", "1959-12-15": "One Fella's Family: Missing Christmas Ornaments", "1959-12-21": "One Fella's Family: Wrapping the Presents", "1960-01-07": "The Dirtiest Town in the U.S.A.", "1960-02-18": "Ward Stuffer Reports", "1960-02-23": "Anna Mae Studley, Animal Lady", "1960-04-28": "Wally Ballou", "1960-05-09": "Mr. Trace, Keener Than Most Persons", "1960-06-10": "Wally Ballou from Salt Flats, Vermont"}
   },
   "The Bickersons": {
    "search": ["Bickersons"],
@@ -223,8 +246,9 @@
    "years": [1946, 1951],
    "minutes": [["1946-01-01", 8, 65]],
    "undated": "index",
-   "not": "best of",
-   "says": "bickerson|blanche|john|drene|ameche|langford"
+   "not": "best of|two routines|round (?:i{2,3}|iv|three)\\b",
+   "says": "bickerson|blanche|john|drene|ameche|langford",
+   "titles": {"1947-01-05": "Everybody Has a Baby", "1947-01-12": "Allergic to Dogs", "1947-02-23": "Brother Amos Wrecks John's New Car", "1947-03-16": "Blanche Bets on the Horses", "1948-12-19": "Christmas Eve", "1951-08-28": "John the Shoplifter", "Amos in Jail & the Drene Shampoo Show": "Amos in Jail"}
   },
   "A Date with Judy": {
    "search": ["A Date with Judy", "Date with Judy"],
@@ -232,7 +256,8 @@
    "sets": {"a-date-with-judy-horse-races-aka-judy-goes-to-the-race-track-aka-the-evils-of-be": "", "a-date-with-judy-46-04-16-158-father-invests-in-a-race-horse-256-44": "", "ADateWithJudy": "", "A_Date_With_Judy": "", "ADateWithJudy14Eps": "", "a-date-with-judy": "", "a-date-with-judy-47-02-18-mr-foster-tries-to-rest-otr": ""},
    "years": [1941, 1950],
    "minutes": [["1941-01-01", 20, 65]],
-   "says": "judy|foster|oogie|randolph|tums"
+   "says": "judy|foster|oogie|randolph|tums",
+   "titles": {"1945-02-06": "The Strange Case of Joseph Cotten"}
   },
   "Meet Corliss Archer": {
    "search": ["Corliss Archer"],
@@ -242,7 +267,8 @@
    "minutes": [["1943-01-01", 20, 65]],
    "undated": "index",
    "not": "wbai|interview with",
-   "says": "corliss|archer|dexter|campbell"
+   "says": "corliss|archer|dexter|campbell",
+   "titles": {"Dexter Takes Out a Life Insurance Policy for Himself": "Dexter's Life Insurance Policy", "Dexters Life Insurance Policy": "Dexter's Life Insurance Policy"}
   },
   "My Little Margie": {
    "search": ["My Little Margie"],
@@ -250,9 +276,8 @@
    "sets": {"my-little-margie-otr": "", "MyLittleMargie550612CampingTripToTheLake": "", "MyLittleMargie550612TripToSilverLakeakaSpendingTheNightOnTheRoof": "", "MyLittleMargie_201712": "", "BDP_MyLittleMargie": "", "MyLittleMargie": ""},
    "years": [1952, 1955],
    "minutes": [["1952-01-01", 20, 65]],
-   "undated": "index",
    "says": "margie|albright|philip morris|honeywell",
-   "titles": {"1953-01-25": "Dad's Birthday"}
+   "titles": {"1953-01-25": "Dad's Birthday", "1953-11-29": "A Hundred Shares of Stock", "1955-09-04": "The Radio Quiz Show"}
   },
   "Mr. and Mrs. Blandings": {
    "search": ["Mr. and Mrs. Blandings", "Mrs Blandings", "Mrs. Blandings"],
@@ -261,7 +286,8 @@
    "years": [1950, 1951],
    "minutes": [["1950-01-01", 20, 65]],
    "undated": "index",
-   "says": "blandings|cary grant|betsy"
+   "says": "blandings|cary grant|betsy",
+   "out": {"1950-11-08": "the audition, before the series began"}
   },
   "Amos 'n' Andy": {
    "search": ["Amos n Andy", "Amos and Andy", "Amos & Andy", "Amos 'n' Andy"],
@@ -270,7 +296,8 @@
    "years": [1943, 1955],
    "minutes": [["1943-01-01", 20, 65]],
    "not": "music hall",
-   "says": "amos|andy|kingfish|sapphire|rinso|lightnin"
+   "says": "amos|andy|kingfish|sapphire|rinso|lightnin",
+   "titles": {"1944-02-18": "Ruby's Diamond", "1944-02-25": "Sunday, Monday or Always", "1944-08-04": "Alice Mainweather, Dead or Alive", "1947-01-21": "Sapphire's Sister Floresca", "1947-08-05": "The Kingfish Takes In a Boarder", "1949-12-18": "Andy Married", "1950-01-08": "Andy Gets Married, Part 3", "1950-01-15": "Andy vs. Abigail Simpson Brown", "1950-04-23": "The Mystic Knights of the Sea Convention in Chicago", "1952-06-30": "Kingfish Adopts a Great Dane", "1952-11-16": "The 10,000th Show", "1953-12-06": "Cleaning Thirty-Two Typewriters", "1954-10-24": "Unknown"}
   },
   "Beulah": {
    "search": ["Beulah Show", "Beulah"],
@@ -279,7 +306,8 @@
    "years": [1945, 1954],
    "minutes": [["1945-01-01", 20, 65], ["1947-11-01", 10, 35]],
    "daily": "1947-11-01",
-   "says": "beulah|henderson|oriole|bill jackson"
+   "says": "beulah|henderson|oriole|bill jackson",
+   "rename": [["The Gilbert's Niece", "The Gilberts' Niece"], ["^(?:PTA )?Fund-Raising(?: Show)?", "PTA Fund-Raising Show"]]
   },
   "The Jimmy Durante Show": {
    "search": ["Jimmy Durante"],
@@ -287,7 +315,8 @@
    "sets": {"TheJimmyDuranteShow_201802": "", "TheJimmyDuranteShow": "", "Jimmy_Durante_And_Garry_Moore_Show": ""},
    "years": [1943, 1950],
    "minutes": [["1943-01-01", 20, 65]],
-   "says": "durante|jimmy|garry moore|rexall|camel"
+   "says": "durante|jimmy|garry moore|rexall|camel",
+   "titles": {"1944-09-01": "Unknown", "1945-02-16": "Unknown", "1945-06-08": "Unknown", "1945-04-27": "The Story of Balboa Flingeblister", "1947-10-01": "With Greer Garson", "1947-12-03": "With Charles Boyer", "1947-12-24": "Christmas Eve at Home, with Margaret O'Brien and Peggy Lee", "1948-01-21": "Captain Jolie's Showboat, with Al Jolson", "1948-02-25": "Jimmy and Victor Go to a Racetrack", "1948-03-03": "Jimmy and Victor Take Flying Lessons", "1950-04-21": "With Vera Vague"}
   },
   "The Judy Canova Show": {
    "search": ["Judy Canova"],
@@ -295,7 +324,8 @@
    "sets": {"The.Judy.Canova.Show": ""},
    "years": [1943, 1953],
    "minutes": [["1943-01-01", 20, 65]],
-   "says": "canova|judy|pedro|geranium"
+   "says": "canova|judy|pedro|geranium",
+   "titles": {"1943-07-06": "The First Show", "1943-10-19": "Back from Army Camp; Pistol Packin' Mama", "1945-09-15": "An Exclusive Place in Brentwood", "1947-12-06": "Humphrey Cooper Is Judy's Dream Man", "1948-01-17": "With Eddie Cantor", "1948-12-11": "Humphrey Cooper, Handsome Actor", "1948-12-25": "Judy Wants Better Publicity"}
   },
   "It Pays to Be Ignorant": {
    "search": ["It Pays to Be Ignorant", "Pays to be Ignorant", "ItPaysToBeIgnorant"],
@@ -304,7 +334,9 @@
    "years": [1942, 1951],
    "minutes": [["1942-01-01", 20, 65]],
    "undated": "index",
-   "says": "ignorant|howard|shelton|mcconnell|lulu"
+   "says": "ignorant|howard|shelton|mcconnell|lulu",
+   "rename": [["^((?:What|Why|When|Where|Who|How|Can|Do|Does|Is)\\b.*[^?])$", "\\1?"]],
+   "titles": {"1945-11-09": "How Does a Stove Feel When It's Full of Coal?", "1945-11-23": "What Is a Window Screen?", "1945-12-07": "What Is a Mother-in-Law?", "1950-09-13": "Why Is a Man Like a Worm?"}
   },
   "You Bet Your Life": {
    "search": ["You Bet Your Life"],
@@ -314,7 +346,7 @@
    "minutes": [["1947-01-01", 20, 40]],
    "not": "\\btv\\b|television|unedited|best of",
    "says": "groucho|secret word|de ?soto|fenneman|elgin|marx",
-   "rename": [["^\\W*(?:Secret Word\\W*)?(\\w.*?)\\W*$", "Secret Word: \\1"]]
+   "rename": [["^\\W*(?:Secret Word\\W*)?(\\w.*?)\\W*$", "Secret Word: \\1"], ["^Secret Word: (?:The Secret Word Is '?)?(\\w+)\\b.*$", "Secret Word: \\1"]]
   },
   "The Alan Young Show": {
    "search": ["Alan Young Show", "Alan Young"],
@@ -322,7 +354,8 @@
    "sets": {"AlanYoungShow_259": "", "otr_alanyoung": ""},
    "years": [1944, 1949],
    "minutes": [["1944-01-01", 20, 65]],
-   "says": "alan young|alan|dittenfeffer|ipana|tums"
+   "says": "alan young|alan|dittenfeffer|ipana|tums",
+   "titles": {"1945-02-13": "Selling Rabbits", "1945-04-03": "The Year-Old Wedding Proposal", "1945-09-11": "The Third Try to Get a Trip to Canada", "1945-10-30": "Boy Loves Girl", "1947-01-03": "Napoleon's Descendant", "1947-02-28": "The Kiss Maker"}
   },
   "The Jack Carson Show": {
    "search": ["Jack Carson"],
@@ -330,7 +363,8 @@
    "sets": {},
    "years": [1943, 1956],
    "minutes": [["1943-01-01", 20, 65]],
-   "says": "carson|campbell|treacher"
+   "says": "carson|campbell|treacher",
+   "titles": {"1946-10-02": "Jack Runs for County Commissioner"}
   },
   "Ethel and Albert": {
    "search": ["Ethel and Albert", "Ethel & Albert"],
@@ -340,7 +374,9 @@
    "minutes": [["1944-01-01", 10, 35]],
    "daily": "1944-01-01",
    "undated": "index",
-   "says": "ethel|albert|susy|arbuckle"
+   "not": "recreation",
+   "says": "ethel|albert|susy|arbuckle",
+   "titles": {"1948-04-21": "Ethel's Fender-Bender"}
   },
   "The Stan Freberg Show": {
    "search": ["Stan Freberg"],
@@ -348,7 +384,8 @@
    "sets": {"stan_freberg_show": ""},
    "years": [1957, 1957],
    "minutes": [["1957-01-01", 20, 35]],
-   "says": "freberg|billy may|daws"
+   "says": "freberg|billy may|daws",
+   "titles": {"1957-07-14": "The Tuned Sheep, and Incident at Los Voraces", "1957-08-04": "Great Moments in History: Paul Revere"}
   },
   "The Henry Morgan Show": {
    "search": ["Henry Morgan", "Here's Morgan"],
@@ -356,9 +393,11 @@
    "sets": {"henrymorganshowotr": "", "TheHenryMorganShowPartOne": "", "TheHenryMorganShowPartTwo": "", "TheHenryMorganShowPartThree": "", "heres-morgan-1-march-26-1942-starring-henry-morgan-wor-ny": ""},
    "years": [1940, 1950],
    "minutes": [["1940-01-01", 11, 65]],
-   "not": "afloat",
+   "not": "afloat|^hearts in harmony|heres to romance",
+   "skip": ["197ac39b-98f4-4da1-aa84-932a422d5ff1", "cb639a5a-877d-433c-ba86-c1059dd0d66d", "1ccd3bfb-40ba-4a11-8e93-ee546cce1df7"],
    "says": "morgan|gerard|arnold stang|eversharp",
-   "rename": [["^Here's Morgan - \\d+ - .*$", ""]]
+   "rename": [["^Here's Morgan - \\d+ - .*$", ""]],
+   "titles": {"1946-09-02": "Manhattan in the Year 3000", "1946-09-09": "The March of Science: The Discovery of Air", "1947-06-11": "Summer Resort Hotel, and Doctor I.J., the Mental Fox", "1947-10-29": "The Morgan Daily Gazette", "1950-05-09": "Playing Canasta, and Doctor I.J., the Mental Fox"}
   },
   "The Magnificent Montague": {
    "search": ["Magnificent Montague"],
