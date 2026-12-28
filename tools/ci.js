@@ -33,6 +33,7 @@ const CHECKS = [
   ["KOTW's week: its hours laid out, and whole weeks drafted and played", 'python3 tools/test_kotw_week.py'],
   ['A pinned week keeps its schedules: the week on the air, and next week once drafted', 'node tools/test_pins.js'],
   ["Christmas and New Year's schedule", 'node tools/test_holiday.js'],
+  ["Easter's schedule", 'node tools/test_easter.js'],
   ['Program blocks: prime time, weekend marathons and Story Hour\'s evenings', 'python3 tools/test_blocks.py', { bg: true }],
   ['Promos: when each line may air, and its recordings', 'python3 tools/test_promos.py'],
   ["The announcers' and newscasts' scripts keep their rules", 'python3 tools/voices/package.py --check'],

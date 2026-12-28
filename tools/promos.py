@@ -28,6 +28,10 @@ marathon's series, the writer of the week), '' for none; opener is 1 for a line 
 - Holiday greetings (Matt's calls of 9 Dec 2026), every station's: its Christmas greeting from 6 AM Eastern on Christmas
   Eve to 3 AM Eastern on the 26th, and its New Year's from 6 AM on New Year's Eve to 3 AM on 2 January (midnight
   Pacific), so each is heard on its two days, and only then, in all four mainland zones.
+- Easter (catalog/easter.json, in the year it's built for): the line of each station that has one ("easter"), from the
+  Monday before until the first of its Easter Sunday programs starts, or on Whodunit and Prairie, whose afternoon starts
+  with shows the line doesn't name, the first it does (EASTER_NAMES); and every station's greeting ("easter-greeting")
+  from 6 AM Eastern on Easter Sunday to 3 AM on the Monday.
 """
 import datetime
 import json
@@ -41,22 +45,43 @@ import blocks
 
 EASTERN = blocks.EASTERN
 HOLIDAY = json.loads((ROOT / 'catalog' / 'holiday.json').read_text(encoding='utf-8'))
+EASTER = ROOT / 'catalog' / 'easter.json'
 STATION_KEYS = [x['key'] for x in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
 # The stations with a voice: a section of their own in the scripts. One still waiting for its announcer has no lines
 # to air yet, so no greetings; nor have 840's two, voiced on 10 Dec 2026 with no greetings drafted for them.
-VOICED = set(re.findall(r'^== (?!news )(\w+) ', (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8'), re.M))  # a station's block, not a newscast's
+SCRIPTS = (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8')
+VOICED = set(re.findall(r'^== (?!news )(\w+) ', SCRIPTS, re.M))  # a station's block, not a newscast's
 NO_GREETINGS = {'wemp', 'kotw'}
 SEASON = ('whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone', 'nocturne')
 KIDS = {'rocket': 'cadets', 'saddle': 'buckaroos'}  # the line for an evening window of children's series
 OPENED = {'whodunit': ['shows'], 'midnight': ['shows'], 'rocket': ['shows'], 'saddle': ['shows'], 'laugh': ['shows'],
           'storytime': ['kinds', 'children', 'scifi', 'ghosts']}
 APOLLO = (19, 11)  # Apollo 8's tape on Christmas Eve, Eastern (FEED_BREAKS)
+EASTER_NAMES = {'whodunit': 'Nick Carter 48-03-28', 'saddle': 'Crisis At Easter Creek'}  # the program a station's Easter line runs until, by its file's name
 
 
 def slug(s):
     """A name's key in the scripts (name KEY): lower case, '&' as 'and', apostrophes dropped, the rest hyphens."""
     s = s.replace('&', ' and ').replace('’', '').replace("'", '').lower()
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+def has_line(key, line):
+    """Whether a station's block in the scripts has a promo of this name."""
+    block = re.search(rf'^== {key} .*?(?=^== |\Z)', SCRIPTS, re.M | re.S)
+    return bool(block and re.search(rf'^promo {re.escape(line)}(?: et)?:', block.group(), re.M))
+
+
+def easter_firsts(cat):
+    """When each station's Easter Sunday programs begin, or the one its line names (EASTER_NAMES), from the season's
+    catalog: {station: (Easter Sunday, hours from its midnight)}."""
+    md = cat['fill'][0][0]
+    day, out = datetime.date.fromisoformat(cat['from'][:5] + md), {}
+    for key, rows in cat['set'].items():
+        out[key] = [int(at[:2]) + int(at[3:]) / 60 for d, at, name in rows if d == md and EASTER_NAMES.get(key, '') in name]
+    for key, rows in cat['only'].items():
+        out[key] = out.get(key, []) + [r[4] for r in rows if r[0] == md]
+    return {key: (day, min(v)) for key, v in out.items() if v}
 
 
 def windows(k, cat):
@@ -86,6 +111,13 @@ def windows(k, cat):
     for key in [k for k in STATION_KEYS if k in VOICED and k not in NO_GREETINGS]:  # the greetings
         add(key, sec(et(y, 12, 24, 6)), sec(et(y, 12, 26, 3)), 'christmas-greeting')
         add(key, sec(et(y, 12, 31, 6)), sec(et(y + 1, 1, 2, 3)), 'newyear-greeting')
+
+    if EASTER.exists():  # Easter's lines and greetings
+        for key, (day, h) in easter_firsts(json.loads(EASTER.read_text(encoding='utf-8'))).items():
+            if has_line(key, 'easter'):
+                add(key, sec(et(day.year, day.month, day.day)) - 6 * 86400, sec(et(day.year, day.month, day.day)) + h * 3600, 'easter')
+        for key in [k for k in STATION_KEYS if has_line(k, 'easter-greeting')]:
+            add(key, sec(et(day.year, day.month, day.day, 6)), sec(et(day.year, day.month, day.day)) + 27 * 3600, 'easter-greeting')
 
     k0 = date_week(blocks.START)
     if k == k0 - 1:  # the week before the blocks: the lines without a day of their own, after the opener

@@ -44,6 +44,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 ul{list-style:none;margin:10px 0 0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 li.on{background:light-dark(#d8eef0,#1d3a3d);margin:0 -10px;padding-inline:10px}li.out span{text-decoration:line-through;color:var(--mute)}
+.at{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.at button{font-size:14px;padding:0 10px}
 li small{display:block;color:var(--mute);font-size:14px}li[hidden]{display:none}
 #bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}
 #bar button{border-color:var(--bg);color:var(--bg)}#bar button[aria-pressed=true]{background:var(--bg);color:var(--ink)}#now{flex:1 1 14em}
@@ -53,8 +54,8 @@ li small{display:block;color:var(--mute);font-size:14px}li[hidden]{display:none}
 <h1>__TITLE__</h1>
 <p>__SAID__ <b>Play</b> starts one and goes on to the next, so you can let them run and press <b>Leave out</b> on any you don't want. Your marks stay in this browser; <b>Copy my list</b> gives them to paste back.</p>
 <p class="mute">They play here straight from the Internet Archive, so some are louder than others. On the air, the radio evens them out.</p>
-<div class="tools"><input id="find" type="search" placeholder="Find a sponsor, a name or a year" aria-label="Find a spot"><button type="button" id="copy">Copy my list</button><span id="count" role="status"></span></div>
-<textarea id="out" readonly hidden aria-label="The spots to leave out"></textarea>
+<div class="tools"><input id="find" type="search" placeholder="__FIND__" aria-label="Find one"><button type="button" id="copy">Copy my list</button><span id="count" role="status"></span></div>
+<textarea id="out" readonly hidden aria-label="What to leave out"></textarea>
 <div id="list"></div>
 </main>
 <div id="bar"><span id="now">Nothing playing</span><button type="button" id="pause">Pause</button><button type="button" id="next">Next</button><button type="button" id="drop" aria-pressed="false">Leave out</button></div>
@@ -65,11 +66,11 @@ li small{display:block;color:var(--mute);font-size:14px}li[hidden]{display:none}
 const S = JSON.parse(document.getElementById('data').textContent), $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ms = (s) => Math.floor(s / 60) + ':' + String(Math.round(s) % 60).padStart(2, '0');
-const STORE = '__KEY__-spots-1', KINDS = { ask: 'Hear these first', ad: 'Commercials', psa: 'Public service announcements' };
+const STORE = '__KEY__-spots-1', KINDS = __KINDS__;
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { marks = {}; }
 const line = (x) => x.t + ' (' + [x.y, ms(x.d)].filter(Boolean).join(', ') + ')';
-$('list').innerHTML = Object.entries(KINDS).filter(([k]) => S.some((x) => x.k === k)).map(([k, name]) => `<section><h2>${name}</h2><ul>${S.map((x, i) => (x.k !== k ? '' : `<li id="s${i}"><div><span>${esc(x.t)}</span><small>${esc([x.y, ms(x.d)].filter(Boolean).join(' · '))} · <a href="${esc(x.u)}">the file</a>${x.n ? '<br>' + esc(x.n) : ''}</small></div><button type="button" data-p="${i}">Play</button><button type="button" class="no" data-x="${i}" aria-pressed="false">Leave out</button></li>`)).join('')}</ul></section>`).join('');
+$('list').innerHTML = Object.entries(KINDS).filter(([k]) => S.some((x) => x.k === k)).map(([k, name]) => `<section><h2>${name}</h2><ul>${S.map((x, i) => (x.k !== k ? '' : `<li id="s${i}"><div><span>${esc(x.t)}</span><small>${esc([x.y, ms(x.d)].filter(Boolean).join(' · '))} · <a href="${esc(x.u)}">the file</a>${x.n ? '<br>' + esc(x.n) : ''}</small>${x.j ? `<div class="at">${x.j.map((s) => `<button type="button" data-p="${i}" data-t="${s}">${ms(s)}</button>`).join('')}</div>` : ''}</div><button type="button" data-p="${i}">Play</button><button type="button" class="no" data-x="${i}" aria-pressed="false">Leave out</button></li>`)).join('')}</ul></section>`).join('');
 const order = [...document.querySelectorAll('li')].map((li) => +li.id.slice(1)), a = $('a');
 let on = -1;
 const show = () => {
@@ -79,21 +80,22 @@ const show = () => {
   $('drop').setAttribute('aria-pressed', String(on >= 0 && !!marks[S[on].m]));
 };
 const mark = (i) => { if (i < 0) return; const m = S[i].m; if (marks[m]) delete marks[m]; else marks[m] = 1; try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { /* kept for this visit only */ } show(); };
-const play = (i) => {
-  on = i; show();
+let from = 0; // where in it to start
+const play = (i, t) => {
+  on = i; from = t || (i < 0 ? 0 : S[i].s); show();
   if (i < 0) { a.pause(); $('now').textContent = 'Nothing playing'; return; }
   const x = S[i];
-  a.src = x.u + (x.s ? '#t=' + x.s : '');
+  a.src = x.u + (from ? '#t=' + from : '');
   $('now').textContent = 'Loading ' + x.t + '…'; $('pause').textContent = 'Pause';
   $('s' + i).scrollIntoView({ block: 'nearest' });
   a.play().catch(() => { if (on === i && a.paused) $('now').textContent = 'The browser kept it from playing: press Play again.'; });
 };
 const next = () => { const seen = order.filter((i) => !$('s' + i).hidden), at = seen.indexOf(on); play(at + 1 < seen.length ? seen[at + 1] : -1); };
-document.addEventListener('click', (e) => { const p = e.target.closest('[data-p]'), x = e.target.closest('[data-x]'); if (p) play(+p.dataset.p); if (x) mark(+x.dataset.x); });
+document.addEventListener('click', (e) => { const p = e.target.closest('[data-p]'), x = e.target.closest('[data-x]'); if (p) play(+p.dataset.p, +p.dataset.t); if (x) mark(+x.dataset.x); });
 $('pause').addEventListener('click', () => { if (on < 0) { next(); return; } if (a.paused) { a.play(); $('pause').textContent = 'Pause'; } else { a.pause(); $('pause').textContent = 'Go on'; } });
 $('next').addEventListener('click', next);
 $('drop').addEventListener('click', () => mark(on));
-a.addEventListener('loadedmetadata', () => { if (on >= 0 && S[on].s && a.currentTime < S[on].s) a.currentTime = S[on].s; });
+a.addEventListener('loadedmetadata', () => { if (on >= 0 && from && a.currentTime < from) a.currentTime = from; });
 a.addEventListener('timeupdate', () => {
   if (on < 0 || a.paused) return;
   if (S[on].e && a.currentTime >= S[on].e) { next(); return; } // it ends before its file does
@@ -104,7 +106,7 @@ a.addEventListener('error', () => { if (on >= 0) $('now').textContent = 'The Arc
 $('find').addEventListener('input', () => { const q = $('find').value.trim().toLowerCase(); S.forEach((x, i) => { $('s' + i).hidden = !!q && !line(x).toLowerCase().includes(q); }); });
 $('copy').addEventListener('click', () => {
   const list = order.filter((i) => marks[S[i].m]).map((i) => line(S[i])), out = $('out');
-  out.value = list.length ? 'Leave these out of __WHOSE__ breaks:\\n' + list.join('\\n') : 'Nothing marked yet.'; out.hidden = false; out.select();
+  out.value = list.length ? 'Leave these out of __WHOSE__:\\n' + list.join('\\n') : 'Nothing marked yet.'; out.hidden = false; out.select();
   const said = (m) => { $('count').textContent = m; };
   try { navigator.clipboard.writeText(out.value).then(() => said('Copied ' + list.length), () => said('Select the text and copy it')); } catch (e) { said('Select the text and copy it'); }
 });
@@ -134,8 +136,18 @@ def spots(key, ask):
     return sorted(out, key=lambda x: (x['t'].casefold(), x['y'], x['d']))
 
 
-PAGES = (('wemp', 'spots.html', "The spots for WEMP's breaks", 'WEMP\\u2019s'), ('kotw', 'spots-kotw.html', "The spots for KOTW's breaks", 'KOTW\\u2019s'),
-         ('ads', 'spots-otr.html', 'Old commercials for the old-time stations', 'the old-time stations\\u2019'))
+PAGES = (('wemp', 'spots.html', "The spots for WEMP's breaks", 'WEMP\\u2019s breaks'), ('kotw', 'spots-kotw.html', "The spots for KOTW's breaks", 'KOTW\\u2019s breaks'),
+         ('ads', 'spots-otr.html', 'Old commercials for the old-time stations', 'the old-time stations\\u2019 breaks'))
+KINDS = {'ask': 'Hear these first', 'ad': 'Commercials', 'psa': 'Public service announcements'}
+
+
+def fill(key, title, said, whose, kinds, find, rows):
+    """The page for a list of recordings: rows as spots() gives them, under the headings of their kinds. A long one can
+    have the places in it to jump to (j, in seconds). research/easter/listen.py makes Easter's with it too."""
+    page = PAGE
+    for name, text in (('TITLE', title), ('WHOSE', whose), ('KEY', key), ('SAID', said), ('FIND', find), ('KINDS', json.dumps(kinds, ensure_ascii=False).replace('<', '\\u003c'))):
+        page = page.replace(f'__{name}__', text)
+    return page.replace('__DATA__', json.dumps(rows, ensure_ascii=False).replace('<', '\\u003c'))
 
 
 def main():
@@ -150,9 +162,8 @@ def main():
         psas = sum(1 for x in rows if x['k'] == 'psa')
         said = f"{len(rows) - psas} commercials" + (f' and {psas} public service announcements' if psas else '') + f", {sum(x['d'] for x in rows) / 3600:.1f} hours in all."
         path = os.path.join(a.out, name)
-        page = PAGE.replace('__TITLE__', title).replace('__WHOSE__', whose).replace('__KEY__', key).replace('__SAID__', said)
         with open(path, 'w', encoding='utf-8') as f:
-            f.write(page.replace('__DATA__', json.dumps(rows, ensure_ascii=False).replace('<', '\\u003c')))
+            f.write(fill(key, title, said, whose, KINDS, 'Find a sponsor, a name or a year', rows))
         print(path, said)
 
 

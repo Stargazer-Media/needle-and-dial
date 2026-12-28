@@ -4,7 +4,7 @@
 
 tools/promos.py works out when each station's lines may air, week by week, and the engine plays them in those windows
 (src/engine.js promoPass, checked in tools/test_engine.js). Here: the Christmas lines' windows in the holiday weeks, the
-openers' week, a block week's lines from a stand-in week's nights (the evening blocks, the marathons with their series,
+openers' week, Easter's in the year its catalog is for, a block week's lines from a stand-in week's nights (the evening blocks, the marathons with their series,
 the writer of the week, Johnny Dollar's serial, the Lone Ranger), that every line and name the windows can ask for
 is in tools/voices/scripts.txt for its station, in every zone where it names a time, and that every promo fits a
 station break, with its opener or its longest name joined to it (the built page's takes: python3 tools/build.py first).
@@ -81,6 +81,25 @@ for key in keys:
 opened = sorted((key, x[2]) for key in w['s'] for x in w['s'][key] if x[4])
 check(opened == sorted([(k2, ln) for k2, lines in promos.OPENED.items() for ln in lines] + [('gramophone', 'sacred')]), f'the opened lines in the week of 28 Dec: {opened}')
 check(not wins(w, 'whodunit', 'tonight') and not wins(w, 'storytime', 'mysteries'), 'no line with a day of its own before the blocks')
+
+# Easter, in the year its catalog is built for: each station's line from the Monday before until the first of its Easter
+# Sunday programs, or the one it names, and every station's greeting from 6 AM Eastern on Easter Sunday to midnight Pacific
+if promos.EASTER.exists():
+    firsts = promos.easter_firsts(json.loads(promos.EASTER.read_text(encoding='utf-8')))
+    day = next(iter(firsts.values()))[0]
+    monday, k = day - datetime.timedelta(days=6), date_week((day - datetime.timedelta(days=6)).isoformat())
+    w, before, after = (promos.windows(k + n, {}) for n in (0, -1, 1))
+    L = round((week_start(k + 1) - week_start(k)).total_seconds())
+    check(monday.weekday() == 0 and w['from'] == monday.isoformat(), f'Easter Sunday ends its week: {day}')
+    check(set(promos.EASTER_NAMES) <= set(firsts), f'the programs those lines name are on Easter Sunday: {sorted(set(promos.EASTER_NAMES) - set(firsts))}')
+    for key in promos.STATION_KEYS:
+        want = [[0, round(at(k, day.isoformat()) + firsts[key][1] * 3600), 'easter', '', 0]] if key in firsts and promos.has_line(key, 'easter') and firsts[key][1] < 24 else []
+        check(wins(w, key, 'easter') == want, f'{key}: its Easter line from Monday until the first of its Easter Sunday programs: {wins(w, key, "easter")}')
+        greets = promos.has_line(key, 'easter-greeting')
+        check(wins(w, key, 'easter-greeting') == ([[at(k, day.isoformat(), '06:00'), L, 'easter-greeting', '', 0]] if greets else [])
+              and wins(after, key, 'easter-greeting') == ([[0, 3 * 3600, 'easter-greeting', '', 0]] if greets else []),
+              f'{key}: its Easter greeting from 6 AM Eastern on Easter Sunday to midnight Pacific')
+        check(not wins(before, key, 'easter') and not wins(after, key, 'easter') and not wins(before, key, 'easter-greeting'), f'{key}: no Easter line in another week')
 
 # A block week, from a stand-in week's nights
 k = date_week(blocks.START)
@@ -159,6 +178,11 @@ ROOM = ndlib.BREAK - ndlib.GAP
 page = ROOT / 'dist' / 'index.html'
 check(page.exists(), 'dist/index.html: build the page first (python3 tools/build.py)')
 ann = json.loads(page.read_text(encoding='utf-8').split('<script id="announcements"', 1)[1].split('>', 1)[1].split('</script>', 1)[0]) if page.exists() else {}
+# A take waiting to be heard is measured too, so one too long to air is recorded again before anyone's asked to approve it.
+for x in json.loads((ROOT / 'audio' / 'announcements' / 'manifest.json').read_text(encoding='utf-8'))['stations']:
+    for c in x['clips']:
+        if c['kind'] == 'promo' and not c.get('approved'):
+            ann.setdefault(x['key'], {}).setdefault('promo', []).append({'id': c['id'], 'p': c['promo'], 'v0': c['voice'][0], 'end': c['voice'][1]})
 colon, key = set(), None
 for raw in (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8').split('\n'):
     m = re.match(r'== (\w+) ', raw)

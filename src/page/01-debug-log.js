@@ -9,10 +9,11 @@ const PREVIEW = __PREVIEW__; // the preview build's note (tools/build.py --previ
 const UPDATE = { build: '' }; // a newer build seen by checkBuild, that loads when the radio is turned off
 const DEBUG_PAGE = __DEBUG__; // dist/index-debug.html (tools/build.py --debug): the log on unless the address says ?debug=0
 const DBG = { on: QS.get('debug') === '1' || (DEBUG_PAGE && QS.get('debug') !== '0'), lines: [], hb: 0, paint: 0 };
-// ?debug=1&days=n plays the schedule n days on, and &at=2026-12-24T21:20-05:00 from that moment instead, within 60
-// days either way (CLOCK.shift, below): read here, as the page's weeks load by the clock too (loadWeeks).
-const TEST_SHIFT = !DBG.on ? 0 : QS.get('at') && Math.abs(Date.parse(QS.get('at')) - Date.now()) <= 60 * 86400000 ? Date.parse(QS.get('at')) - Date.now()
-  : QS.get('days') ? Math.max(-60, Math.min(60, +QS.get('days') || 0)) * 86400000 : 0; // far enough to hear Christmas from a preview built weeks before
+// ?debug=1&days=n plays the schedule n days on, and &at=2026-12-24T21:20-05:00 from that moment instead, within 120
+// days either way (CLOCK.shift, below): read here, as the page's weeks load by the clock too (loadWeeks). Far enough
+// to hear a holiday from a preview built months before.
+const TEST_SHIFT = !DBG.on ? 0 : QS.get('at') && Math.abs(Date.parse(QS.get('at')) - Date.now()) <= 120 * 86400000 ? Date.parse(QS.get('at')) - Date.now()
+  : QS.get('days') ? Math.max(-120, Math.min(120, +QS.get('days') || 0)) * 86400000 : 0;
 // The log kept from before a reload: its lines, if it's a list of them (audit S6); otherwise it starts again.
 if (DBG.on) { try { const v = JSON.parse(localStorage.getItem('needle-dial.debug') || '[]'); if (Array.isArray(v)) DBG.lines = v.filter((x) => typeof x === 'string').slice(-3000); } catch (e) {} }
 function dlog(msg) {

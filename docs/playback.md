@@ -205,5 +205,5 @@ legal ID read over it at :00 instead of stopping for it (`docs/schedule.md`).
   every week, to hear the ID in the track break as before. Either way this page's KTPA and Nocturne then run on a
   schedule of their own, not everyone else's.
 - `?debug=1&days=n` plays the schedule n days on, to hear a later week before it airs, and
-  `?debug=1&at=<time>` plays it from that moment, within 60 days either way.
+  `?debug=1&at=<time>` plays it from that moment, within 120 days either way.
 - `?selftest=1` measures the limiter, the high-pass and the fades in the browser at hand and copies the results.
