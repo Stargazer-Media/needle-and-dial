@@ -59,9 +59,9 @@ check(js == joined, 'tools/page_source.js joins the parts as ndlib.page_source d
 # The real template, filled with a catalog, announcements and a preview note that hold each of the strings above.
 tpl = ndlib.page_template()  # its own script's parts joined in (audit M9)
 catalog = [{'from': '2026-11-30', 'catalog': {'gramophone': {'k': 'gramophone', 'e': [f'item{i}|f.mp3|180|1923|{x}|{x}' for i, x in enumerate(NASTY)]}}}]
-note = {'note': ' '.join(NASTY)}
+note, pops = {'note': ' '.join(NASTY)}, [{'id': f'x{i}', 'title': x, 'text': x} for i, x in enumerate(NASTY)]
 values = {'__HEAD__': ndlib.head_tags(False), '__POSTERS__': ndlib.poster_css(), '__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
-          '__RIGHTS__': ndlib.script_json({'licences': {}, 'items': {}}), '__FOLLOW__': ndlib.follow(), '__BUILD__': 'abc1234 2026-12-03 20:00Z', '__DEBUG__': 'false', '__KEEP__': 'true', '__PREVIEW__': ndlib.script_json(note)}
+          '__RIGHTS__': ndlib.script_json({'licences': {}, 'items': {}}), '__POPUPS__': ndlib.script_json(pops), '__FOLLOW__': ndlib.follow(), '__BUILD__': 'abc1234 2026-12-03 20:00Z', '__DEBUG__': 'false', '__KEEP__': 'true', '__PREVIEW__': ndlib.script_json(note)}
 page = ndlib.fill_page(tpl, values)
 opens = lambda h: len(re.findall(r'<script\b', h, re.I))  # noqa: E731
 check(opens(page) == opens(tpl), f'the filled page has {opens(page)} script elements; the template, {opens(tpl)}')
@@ -70,6 +70,7 @@ for m in re.finditer(r'<script\b([^>]*)>(.*?)</script', page, re.S | re.I):
 block = lambda name: page.split(f'<script id="{name}" type="application/json">')[1].split('</script>')[0]  # noqa: E731
 check(json.loads(block('catalog')) == catalog, 'the catalog does not read back from the page as it went in')
 check(json.loads(block('announcements'))['gramophone']['id'][1]['text'] == NASTY[1], 'the announcements do not read back')
+check(json.loads(block('popups')) == pops, 'the pop-ups do not read back')
 check(json.loads(page.split('const PREVIEW = ')[1].split('; // the preview')[0]) == note, 'the preview note does not read back')
 check("const BUILD = 'abc1234 2026-12-03 20:00Z';" in page and 'const DEBUG_PAGE = false;' in page and 'const KEEP = true;' in page, 'the build, debug and app values are not where the template has them')
 check(not re.search(r'__[A-Z]+__', page.replace('reads __DEBUG__ __PREVIEW__ __BUILD__', '')), 'a placeholder left in the page')
