@@ -1131,6 +1131,33 @@
    {
     "at": [
      0,
+     "15:00"
+    ],
+    "i": "RockyJordan",
+    "f": "RJ_50-04-09_ep075-Holiday_Weekend.mp3",
+    "d": 1795,
+    "t": "Holiday Weekend",
+    "n": "Rocky Jordan",
+    "y": "1950-04-09",
+    "say": "First aired Easter Sunday 1950. The sponsor hopes you had pineapple juice with your Easter breakfast.",
+    "j": 1406
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "BDP_TheSaint",
+    "f": "Saint, The 51-03-25 The Formula.mp3",
+    "d": 1770,
+    "t": "Formula for Death",
+    "n": "The Saint",
+    "y": "1951-03-25",
+    "say": "First aired Easter Sunday 1951. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
      "16:00"
     ],
     "i": "OTRR_YoursTrulyJohnnyDollar_Singles",
@@ -1209,6 +1236,20 @@
    {
     "at": [
      0,
+     "19:00"
+    ],
+    "i": "a12aded0-7df6-4483-98dd-8e68ec27ec08",
+    "f": "480328 - 239c4d5d573ff9cb.mp3",
+    "d": 1754,
+    "t": "The Disappearance of Lady Frances Carfax",
+    "n": "Sherlock Holmes",
+    "y": "1948-03-28",
+    "say": "Still Easter Sunday 1948, on Mutual, at this hour. Dr. Watson’s in a new Easter suit, from the sponsor.",
+    "j": 35
+   },
+   {
+    "at": [
+     0,
      "20:30"
     ],
     "i": "OTRR_Man_Called_X_Singles",
@@ -1234,6 +1275,60 @@
     "y": "1954-04-18",
     "say": "Roseanne’s sure her stepmother murdered her father, and by the night before Easter she thinks she’s next. First aired Easter Sunday 1954.",
     "j": 833
+   },
+   {
+    "at": [
+     0,
+     "14:00"
+    ],
+    "i": "b9032bda-3b39-4211-bbb7-41cb37cbfc0c",
+    "f": "1938-04-17 - The Blind Beggar Dies - 6b6ea82af8fe2e0b.mp3",
+    "d": 1721,
+    "t": "The Blind Beggar Dies",
+    "n": "The Shadow",
+    "y": "1938-04-17",
+    "say": "First aired Easter Sunday 1938. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "14:30"
+    ],
+    "i": "ab7e47bf-da00-43f4-a7b6-deafd45b5b56",
+    "f": "The Shadow 1940-03-24 (192) The Plot That Failed - 09418f3d3557b565.mp3",
+    "d": 1767,
+    "t": "The Plot That Failed",
+    "n": "The Shadow",
+    "y": "1940-03-24",
+    "say": "Margo has 400 Easter eggs to boil and dye by morning, and a professor’s looking for the Shadow. First aired Easter Sunday 1940.",
+    "j": 193
+   },
+   {
+    "at": [
+     0,
+     "15:00"
+    ],
+    "i": "the-shadow-1938-10-09-141-death-stalks-the-shadow",
+    "f": "The Shadow 1941-04-13 (223) Death on the Rails.mp3",
+    "d": 1767,
+    "t": "Death on the Rails",
+    "n": "The Shadow",
+    "y": "1941-04-13",
+    "say": "First aired Easter Sunday 1941, with a happy Easter from the coal dealers at the end.",
+    "j": 1756
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "the-shadow-1938-10-09-141-death-stalks-the-shadow",
+    "f": "The Shadow 1946-04-21 (368) The Gorilla Man.mp3",
+    "d": 1763,
+    "t": "The Gorilla Man",
+    "n": "The Shadow",
+    "y": "1946-04-21",
+    "say": "First aired Easter Sunday 1946. It never mentions the day."
    },
    {
     "at": [
@@ -1267,19 +1362,6 @@
      0,
      "17:00"
     ],
-    "i": "OTRR_Suspense_Singles",
-    "f": "Suspense 580406 745 Just One Happy Little Family (128-44) 22868  23m42s AFRS.mp3",
-    "d": 1443,
-    "t": "Just One Happy Little Family",
-    "n": "Suspense",
-    "y": "1958-04-06",
-    "say": "First aired Easter Sunday 1958. It never mentions the day."
-   },
-   {
-    "at": [
-     0,
-     "17:00"
-    ],
     "i": "the-shadow-1938-10-09-141-death-stalks-the-shadow",
     "f": "The Shadow 1949-04-17 (482) Death and the Easter Bonnet.mp3",
     "d": 1767,
@@ -1294,13 +1376,13 @@
      0,
      "17:30"
     ],
-    "i": "OTRR_Suspense_Singles",
-    "f": "Suspense 590329 796 John Barbey and Son (64-44) 12276 24m49s.mp3",
-    "d": 1530,
-    "t": "John Barbey and Son",
-    "n": "Suspense",
-    "y": "1959-03-29",
-    "say": "First aired Easter Sunday 1959. It never mentions the day."
+    "i": "5eba6ef2-6876-47e4-819a-f5dd75b4c304",
+    "f": "aa86a4784c077edc106a3db6678ddc575c1e3c8444dab566167f26b51d82aa72.mp3",
+    "d": 1772,
+    "t": "Shadow of the Wings",
+    "n": "Quiet, Please",
+    "y": "1949-04-17",
+    "say": "A sick little girl has a visitor no one else can see, who tells her about the first Passover. First aired Easter Sunday 1949, on ABC, at this hour."
    },
    {
     "at": [
@@ -1328,6 +1410,45 @@
     "n": "Suspense",
     "y": "1962-04-22",
     "say": "First aired Easter Sunday 1962. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "19:00"
+    ],
+    "i": "OTRR_Suspense_Singles",
+    "f": "Suspense 580406 745 Just One Happy Little Family (128-44) 22868  23m42s AFRS.mp3",
+    "d": 1443,
+    "t": "Just One Happy Little Family",
+    "n": "Suspense",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "19:30"
+    ],
+    "i": "OTRR_Suspense_Singles",
+    "f": "Suspense 590329 796 John Barbey and Son (64-44) 12276 24m49s.mp3",
+    "d": 1530,
+    "t": "John Barbey and Son",
+    "n": "Suspense",
+    "y": "1959-03-29",
+    "say": "First aired Easter Sunday 1959. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "20:00"
+    ],
+    "i": "The_Chase_OTR",
+    "f": "The_Chase_530405.mp3",
+    "d": 1772,
+    "t": "Johnny and Ellen, Killer and Hostage",
+    "n": "The Chase",
+    "y": "1953-04-05",
+    "say": "First aired Easter Sunday 1953. It never mentions the day."
    },
    {
     "at": [
@@ -1435,6 +1556,32 @@
     "n": "Gunsmoke",
     "y": "1961-04-02",
     "say": "First aired Easter Sunday 1961. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "OTRR_Challenge_of_the_Yukon_Singles",
+    "f": "COTY 51-03-25 (0862) Old Faithful.mp3",
+    "d": 1868,
+    "t": "Old Faithful",
+    "n": "Challenge of the Yukon",
+    "y": "1951-03-25",
+    "say": "First aired Easter Sunday 1951. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "19:00"
+    ],
+    "i": "3e1d2e60-c6d2-4d31-adff-061560a3ae04",
+    "f": "2f703203228d4b8c6c02cc6ec55de5010691883fae4bff1af2f6a2ba285e5674.mp3",
+    "d": 1487,
+    "t": "Powder River Kid",
+    "n": "Frontier Gentleman",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
    },
    {
     "at": [

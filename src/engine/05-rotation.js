@@ -16,7 +16,7 @@ const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.type ===
 // spaced (spaceWeek): each new round of a station's programs starts with half of them that weren't among the last
 // round's final half, so none comes back sooner than half a round on (an old-time radio series' episodes, within
 // their series); buildStation's pick then holds them apart in time.
-function programStream(S, P, r, spaced, recent = []) {
+function programStream(S, P, r, spaced, recent, week) {
   let q = [];
   const drawn = [], take = () => { const x = q.shift(); drawn.push(x); return x; };
   if (recent.length) { // the week before's last programs (buildStation's before), as if drawn just now, oldest first
@@ -35,9 +35,13 @@ function programStream(S, P, r, spaced, recent = []) {
   if (S.key === 'storytime') return () => { if (!q.length) q = P.stories.length && P.stories[0].crate ? P.stories.slice() : round(P.stories); return take(); };
   if (S.key === 'numbers') return () => { if (!q.length) q = round(P.pirates); return { items: [take()], meta: null }; };
   const series = P[S.key]; let last = -1;
+  // In a week with no crate of its own the last one's plays again (crate: the week it's for), each series opening after
+  // what the week before ended on: with late starts Rocket's crate, all the science fiction it has for its days, runs out
+  // some hours before the week does and starts over, and its first shows would be back within the night.
+  const ended = new Set(series.length && series[0].crate && series[0].crate !== week ? recent : []), late = (x) => ended.has(progKey(x));
   // A series' episodes for the next round: a serial's in order; another's shuffled, spaced as a station's rounds are.
   const order = (s) => {
-    if (s.serial) return s.eps.slice();
+    if (s.serial) return [...s.eps.filter((x) => !late(x)), ...s.eps.filter(late)];
     const fresh = shuffle(s.eps, r);
     if (!spaced) return fresh;
     const half = Math.floor(s.eps.length / 2), mine = new Set(s.eps), recent = new Set(drawn.filter((x) => mine.has(x)).slice(-half)), head = new Set(fresh.filter((x) => !recent.has(x)).slice(0, half));
@@ -175,7 +179,7 @@ function buildWeek(S, week, P, soft, before) {
   // started, by its first recording, the week before's last ones too (before).
   const spaced = spaceWeek(week), GAP = spaced ? SPACE : 0, keyOf = (b) => progKey(b.pg.items[0]);
   const aired = new Map(spaced && before ? before.map(([k, ago]) => [k, -ago]) : []);
-  const next = programStream(S, P, r, spaced, spaced && before ? before.map(([k]) => k) : []), who = (b) => b.pg.items[0].a, waiting = [];
+  const next = programStream(S, P, r, spaced, spaced && before ? before.map(([k]) => k) : [], week), who = (b) => b.pg.items[0].a, waiting = [];
   const hq = holTargets(S, week, P).map((h) => (h.pg ? h : { at: h.at, end: h.end, pg: { items: [h.item], meta: null }, exact: h.exact }));
   // a week with classics at set times (HOL_SET), and those classics
   const setWeek = hq.some((h) => h.set), setKeys = new Set(hq.filter((h) => h.set).map((h) => holKey(h.pg.items[0])));
