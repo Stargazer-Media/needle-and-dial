@@ -1387,19 +1387,29 @@ def best_copies(key, cat, data, meas):
 HOLIDAYS = (('01-01', '01-08'), ('02-07', '02-21'), ('03-15', '04-30'), ('10-20', '12-31'))  # New Year's, Valentine's Day, Easter, and from Halloween to Christmas
 
 
-def comedies(key):
-    """Laugh Line's comedies beyond the OTRR's sets (Matt's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording
-    of each broadcast that research/comedies picked (comedypicks.json.gz, in the order they aired), less those kept for a
-    holiday; and why each that's left out is. The series with the most to play come first. A holiday's name in the title
-    of an episode that aired out of its season (HOLIDAYS) keeps nothing back: a serial sells Christmas cards in August."""
-    path = os.path.join(HERE, 'comedypicks.json.gz')
+def picked(key):
+    """A station's series beyond the OTRR's sets (Matt's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording of
+    each broadcast that research/comedies picked, in the order they aired (Laugh Line's comedypicks.json.gz, with
+    research/comedies/series.json, and the other stations' classicpicks.json.gz, with research/classics/series.json, which
+    says whose each series is), less those kept for a holiday; and why each that's left out is. The series with the most to
+    play come first. A holiday's name in the title of an episode that aired out of its season (HOLIDAYS) keeps nothing
+    back: a serial sells Christmas cards in August. Nor is a chapter of a story in parts kept back (a series' serial;
+    elsewhere, one its title numbers, such as "Part 7 of 39", unless it's named for the day), or the story would have a hole
+    each December. What series.json says of one by hand (holiday) goes before all of these: a turkey shoot is a
+    Thanksgiving story whatever its title, and a chapter of late December that has nothing of Christmas isn't kept for it."""
+    kind, stem = ('comedies', 'comedypicks') if key == 'laugh' else ('classics', 'classicpicks')
+    if not os.path.exists(os.path.join(HERE, stem + '.json.gz')):
+        return {}, defaultdict(int)
+    of = {n: c for n, c in read('research', kind, 'series.json')['series'].items() if c.get('station', 'laugh') == key}
     out, why = {}, defaultdict(int)
-    for name, rows in (load('comedypicks')['series'] if key == 'laugh' and os.path.exists(path) else {}).items():
-        runs, at = [], {}
+    for name, rows in load(stem)['series'].items():
+        if name not in of:
+            continue
+        runs, at, serial, by_hand = [], {}, of[name].get('serial'), of[name].get('holiday', {})
         for i, f, secs, t, d in rows:
             if '|' in f:
                 why['a file name the catalogs can\'t hold'] += 1
-            elif ((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31'):
+            elif by_hand[d or t] if (d or t) in by_hand else not serial and (((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31' and not re.search(r', Part \d+ of \d+$', t))):
                 why['holiday'] += 1
             else:
                 # A set's episodes go together, but those without a date, which play in this order, one after another
@@ -1424,7 +1434,7 @@ def otr(screen):
         # A series of more.json's is made again each time from its sources (its OTRR set too, where it has one), as
         # best_copies chooses them, so a second build makes the same catalog.
         cfgs = more().get(key, {})
-        added, kept_back = comedies(key)
+        added, kept_back = picked(key)
         cat['s'] = [x for x in cat['s'] if x['n'] not in cfgs and x['n'] not in added]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}

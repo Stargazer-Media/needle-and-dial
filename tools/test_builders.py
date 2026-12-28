@@ -29,7 +29,8 @@
    would have 1926's, so records added to its catalog wait for the measuring's gramophone library before they merge.
 9. The comedies' titles, off their files and the radio index, read as titles do (research/comedies/pick.py, 28 Dec). Of a
    broadcast's copies a whole one airs before one with its commercials cut out, unless that one is far clearer (hear.py),
-   and a show filed under another's name stands by itself once it's titled by hand (copies.py).
+   and a show filed under another's name stands by itself once it's titled by hand (copies.py). An episode that series.json
+   keeps for a holiday by hand is off the year-round schedule, and one it lets go is on it.
 """
 import collections
 import gzip
@@ -83,7 +84,8 @@ BUILDS = [
     ('research/comedies/pick.py', [], ['research/comedies', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py'], ['research/library/comedypicks.json.gz']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
-     ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json', *[f'catalog/{k}.json' for k in OTR]],
+     ['research/library', 'research/comedies', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
+      *[f'catalog/{k}.json' for k in OTR]],
      [f'catalog/{k}.json' for k in OTR]),
     # And Story Hour's whole library (Matt's picks of 5 Dec), one reading of each story by the measuring.
     ('research/library/build.py', ['storytime'],
@@ -480,6 +482,21 @@ for one, want in (((), 2), (('1945-09-08',), 1)):
     got = len(set(alike.groups(apart, one=one)))
     check(got == want, f"two recordings of a date with no words in common, the date {'said' if one else 'not said'} to be one broadcast's: {got} broadcasts")
 print(f"the comedies' copies: {len(CHOICES) + 7} choices tried")
+
+# An episode that only its story keeps for a holiday (series.json's holiday) is off the year-round schedule, and one whose
+# title or day only seems to be a holiday's is on it (research/library/build.py, picked).
+year_round = {(s['n'], p[3] or p[2]) for k in OTR for s in json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8'))['s'] for p in (e.split('|') for e in s['e'])}
+for kind, stem in (('comedies', 'comedypicks'), ('classics', 'classicpicks')):
+    if not (ROOT / 'research' / 'library' / f'{stem}.json.gz').exists():
+        continue
+    of = json.loads((ROOT / 'research' / kind / 'series.json').read_text(encoding='utf-8'))['series']
+    recorded = json.loads(gzip.decompress((ROOT / 'research' / 'library' / f'{stem}.json.gz').read_bytes()))['series']
+    by_hand = [(n, which, day) for n, c in of.items() for which, day in c.get('holiday', {}).items()]
+    never = [f'{n} {which}' for n, which, _ in by_hand if which not in {r[4] or r[3] for r in recorded.get(n, [])}]
+    check(by_hand and not never, f'the {kind}: an episode kept for a holiday by hand that was never picked: {never or "none is kept by hand"}')
+    amiss = [f'{n} {which}' for n, which, day in by_hand if ((n, which) in year_round) == bool(day)]
+    check(not amiss, f'the {kind}: kept for a holiday by hand yet on the year-round schedule, or the other way about: {amiss}')
+    print(f'the {kind}: {len(by_hand)} episodes kept for a holiday by hand, or let go by it')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

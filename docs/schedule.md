@@ -233,7 +233,11 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     start is cut off. Kept once: NBC's repeats of Fibber McGee and Molly in 1955 and 1956, and a story told again every
     year in the same words (Lum and Abner's at Christmas).
   - `pick.py` writes the recording of each (`research/library/comedypicks.json.gz`), and `research/library/build.py otr`
-    puts them in the catalog, less the holiday ones, which are kept for their seasons.
+    puts them in the catalog, less those for a holiday, which are kept for their seasons: one whose title names the day,
+    in its season, and anything broadcast from 20 to 31 December but the chapters of a running story (`serial` in
+    `series.json`: Lum and Abner, The Goldbergs), which would leave a hole in it every year. `holiday` there names by
+    hand those only their words tell: a turkey shoot kept for Thanksgiving, a show of 30 December that has nothing of
+    the season let go.
 
 ## Rocket's hour of science
 
