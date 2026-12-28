@@ -228,12 +228,14 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     are a part of one (`slot`, The Bickersons), and what stays out, with why (`out`): a star's summer stand-ins and
     vacation weeks, and other programs filed under the show's name.
   - `hear.py`, on GitHub's servers (`library-survey.yml`'s `comedyheard_` parts), measures the best few copies of each
-    broadcast in three places and takes the one whose voices stand clearest of the noise. A whole broadcast goes before
-    one with its commercials or its songs cut out, as the armed forces' copies have, unless the shorter one sounds far
-    better. A speech recognizer then hears its opening and a minute from its middle, to tell whether it's the show it
-    says it is, whether somebody of our own day introduces it, and whether two dates hold one recording (`alike.py`).
-    Its later runs hear what's still in doubt: every copy of those, and of the dates named in `hear`, and the recording
-    goes to the date most of its copies are under. The words stay in the run's log.
+    broadcast in three places and takes the one whose voices stand clearest of the noise. Two faults that measure can't
+    hear count against a copy: a bit rate under 24 kb/s, which cuts the quiet between words to nothing and warbles the
+    words, and sound recorded too loud for the file, which distorts. A whole broadcast goes before one with its
+    commercials or its songs cut out, as the armed forces' copies have, unless the shorter one sounds far better. A
+    speech recognizer then hears its opening and a minute from its middle, to tell whether it's the show it says it is,
+    whether somebody of our own day introduces it, and whether two dates hold one recording (`alike.py`). Its later runs
+    hear what's still in doubt: every copy of those, and of the dates named in `hear`, and the recording goes to the
+    date most of its copies are under. The words stay in the run's log.
   - `doubles.py` reads those logs for the doubles that misses: a network's repeat, with a new opening, or a copy whose
     start is cut off. Kept once: NBC's repeats of Fibber McGee and Molly in 1955 and 1956, and a story told again every
     year in the same words (Lum and Abner's at Christmas).
