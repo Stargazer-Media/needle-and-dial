@@ -127,6 +127,8 @@ OTHERS = [
     (r'OneMoreSaturdayAfternoon_kglr', r'OMSA|One More', 'One More Saturday Afternoon', 'glr', DAY, 5, None),
     (r'Hairs_House_KGLRFM', r'HairHouse', 'Hair’s House', 'glr', LATE, None, None),
     (r'(?i)(?:the)?network(?!First)', r'.', 'The Network', 'glr', EVENING, 6, None),
+    (r'(?i)anything_goes', r'.', 'Anything Goes', 'glr', EVENING, 6, None),
+    (r'cylahseastershow', r'.', 'Cylah’s Easter Show', 'glr', DAY, 6, None),
     (r'LotusAndRocky|RockyAndLotus', r'.', 'Lotus and Rocky, live', 'glr', EVENING, 4, None),
     (r'kglrsoundtracksundays', r'(?!The Hobbit|12 Monkeys Mashup2)', 'Soundtrack Sundays', 'glr', DAY, 6, r'12 Monkeys|Blazing|[Bb]oondock|FightClub|Oh Brother|Spawn|Lebowski'),
     (r'kglrfm_local_recordings', r'(?:Big Love|Elana Brody - live|Eric Michelson|RogueSoundTues|Summa live|Harold Liller|Wandering Monks|the mthds live|signal live)', 'Bands in the studio', 'glr', DAY, None, r'the mthds'),
@@ -145,6 +147,18 @@ HOLIDAYS = [(re.compile(p, re.I), made, on) for p, made, on in (
     (r'hallow', ((10, 28), (10, 31)), ((10, 25), (11, 1))), (r'thanksgiv', ((11, 22), (11, 28)), ((11, 20), (11, 28))),
     (r'x-?mas|christmas', ((12, 14), (12, 25)), ((12, 10), (12, 26))), (r'new.?year', ((12, 26), (1, 1)), ((12, 26), (1, 3))),
     (r'(?:july|jul).?4(?:th)?(?!\d)|KAOS7409', ((7, 2), (7, 5)), ((7, 1), (7, 7))), (r'final show', None, ((10, 15), (10, 29))))]
+
+
+EASTER = re.compile(r'easter(?!n)', re.I)  # and one named for Easter waits for it
+
+
+def easter(year):
+    """Easter Sunday of a year, by the Gregorian rule, as research/easter/find.py has it."""
+    a, b, c = year % 19, year // 100, year % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    n = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    month, day = divmod(h + n - 7 * ((a + 11 * h + 22 * n) // 451) + 114, 31)
+    return datetime.date(year, month, day + 1)
 
 
 def within(day, days):

@@ -117,7 +117,7 @@ DJS = {who: re.compile(p, re.I) for who, p in (DJS | IN_DUTCH).items()}
 # What a tape is of, where its name says: the first two that match go in its title
 SHOWS = [
     (r'dik ?voor ?mekaar', 'the Dik Voormekaar Show'), (r'driemaster', 'Driemaster'), (r'kop ?op', 'Kop Op'), (r'doorsnee', 'Doorsnee Noordzee'), (r'buitengaats', 'Buitengaats'), (r'wekker ?radio', 'Wekkerradio'),
-    (r'top[ -]?500\D{0,12}(\d{3})-(\d{3})', r'the Top 500, \1 to \2'), (r'top[ -]?500', 'the Top 500'), (r'top 100 album|top albums?|album chart|lp ?(?:top|chart)', 'the album chart'), (r'personal top', 'a listener’s Personal Top 30'),
+    (r'top[ -]?500\D{0,12}0*(\d{1,3})-0*(\d{1,3})', r'the Top 500, \1 to \2'), (r'top[ -]?500', 'the Top 500'), (r'top 100 album|top albums?|album chart|lp ?(?:top|chart)', 'the album chart'), (r'personal top', 'a listener’s Personal Top 30'),
     (r'perfumed garden', 'The Perfumed Garden'), (r'flashback ?6?7?', 'Flashback 67'), (r'sunday joint', 'The Sunday Joint'), (r'country time', 'Country Time'), (r'countdown', 'the countdown'), (r'club request', 'the Club Request Hour'),
     (r'request', 'requests'), (r'big band', 'big bands'), (r'magic motown', 'Magic Motown'), (r'rockin.? america', 'Rockin’ America Top 30'), (r'snapp?,? crackle|snack crackle', 'Snap, Crackle and Pop'), (r'blast off', 'Blast Off'),
     (r'rebound', 'the Rebound Show'), (r'ns?gdx|goes dx|dx party|- dx', 'Northsea Goes DX'), (r'in ?concert', 'In Concert'), (r'skyline', 'Skyline'), (r'fab 40', 'the Fab 40'), (r'top[ -]?(15|20|30|40|50)(?!\d)', r'the Top \1'), (r'toppers', 'the hits'),

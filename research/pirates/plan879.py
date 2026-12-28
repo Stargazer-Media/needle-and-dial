@@ -5,7 +5,7 @@
 Pirate Cat's shows are on when they were: the same day of the week, at the same hour by San Francisco's clock, in the week of
 the year they were made. Its recordings run from 7 March 2010 to 16 February 2011, and 2010's days of the week are 2027's, so
 from 8 March each is on on its own date; January and February take the same week of 2011, a day off the date. No recording is
-left of 17 February to 6 March, and those weeks replay November's (TURNS). A show whose hour isn't known is on on its day, at
+left of 17 February to 6 March, and those weeks replay November's (TURNS). Its Easter weekend is on at Easter (EASTER). A show whose hour isn't known is on on its day, at
 one that's likely for it.
 
 The hours nobody recorded at Pirate Cat go to the other shows (shows.py, OTHERS): of all the ways to run some of them between
@@ -36,6 +36,9 @@ WEEKS = os.path.join(HERE, 'weeks', 'fm879.json')
 OPENING = os.path.join(HERE, 'opening.json')
 PACIFIC = ZoneInfo('America/Los_Angeles')
 TURNS = [(datetime.date(2027, 2, 18), 835), (datetime.date(2027, 3, 7), 850), (datetime.date(2028, 2, 20), 887)]  # up to each day, how many weeks back Pirate Cat's week is
+# Easter Sunday was 4 April in 2010 and is 28 March in 2027: Pirate Cat's Easter weekend, Good Friday to Easter Monday, is on a
+# week early, and the weekend before it a week late. {day of the schedule: how many days on from its own}
+EASTER = {friday + datetime.timedelta(days=n): on for friday, on in ((datetime.date(2027, 3, 26), 7), (datetime.date(2027, 4, 2), -7)) for n in range(4)}
 AGAIN = 12  # weeks between a Pirate Cat show's own day on the schedule and another it fills in on
 WAIT = 200  # the most seconds between one show and the next: short pieces and the announcer fill them
 TAIL = 150  # seconds of a show's end that can go without a loss: the next one's DJ is mostly heard there
@@ -45,7 +48,7 @@ BEAM, NEAR = 48, 110  # how many ways are kept at each step, and how many shows 
 
 def back(day):
     """The day in Pirate Cat's year that a day of the schedule replays."""
-    return day - datetime.timedelta(weeks=next(n for until, n in TURNS if day < until))
+    return day - datetime.timedelta(weeks=next(n for until, n in TURNS if day < until)) + datetime.timedelta(days=EASTER.get(day, 0))
 
 
 def at(start, day, hour):
@@ -55,8 +58,8 @@ def at(start, day, hour):
 
 def airs(made):
     """The days of the schedule that replay a day of Pirate Cat's year."""
-    days = [(made + datetime.timedelta(weeks=n), until, n) for until, n in TURNS]
-    return [d for d, until, n in days if d < until and back(d) == made]
+    days = [(made + datetime.timedelta(weeks=n, days=on), until) for until, n in TURNS for on in (0, 7, -7)]
+    return [d for d, until in days if d < until and back(d) == made]
 
 
 def guests(start, cat):
@@ -70,11 +73,11 @@ def guests(start, cat):
 
 def again(monday_, cat):
     """Pirate Cat's shows from another season, whose own days on the schedule are AGAIN weeks off or more, for the hours no other
-    show is left for: not its news, nor what it had on for Halloween, Thanksgiving or Christmas."""
+    show is left for: not its news, nor what it had on for Easter Sunday, Halloween, Thanksgiving or Christmas."""
     out = []
     for x in (x for rows in cat.values() for x in rows):
         made = datetime.date.fromisoformat(x['day'])
-        if x['t'] == 'Pirate Cat Radio News' or (10, 28) <= (made.month, made.day) <= (10, 31) or made.month == 11 and 22 <= made.day <= 27 or made.month == 12 and made.day > 10:
+        if x['t'] == 'Pirate Cat Radio News' or made == shows.easter(made.year) or (10, 28) <= (made.month, made.day) <= (10, 31) or made.month == 11 and 22 <= made.day <= 27 or made.month == 12 and made.day > 10:
             continue
         if all(abs((d - monday_).days) >= 7 * AGAIN for d in airs(made)):
             hours = [x['on']] if x['on'] is not None else list(shows.LIKELY[x['show']])
@@ -84,11 +87,13 @@ def again(monday_, cat):
 
 def may(x, day):
     """Whether a show can be on that day: one of Pirate Cat's without an hour on its own only, one named for a day of the week
-    on that, one made for a holiday around it (shows.waits)."""
+    on that, one made for a holiday around it (shows.waits), and one for Easter on Easter Sunday, which moves."""
     if 'only' in x:
         return x['only'] == day
     if x.get('own') and x['wd'] != day.weekday():
         return False
+    if any(shows.EASTER.search(p[1]) for p in x['parts']):
+        return day == shows.easter(day.year)
     kept = shows.waits(x)
     return not kept or shows.within((day.month, day.day), kept)
 

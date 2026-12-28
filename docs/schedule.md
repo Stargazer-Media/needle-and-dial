@@ -344,6 +344,12 @@ one (`nl` in `research/pirates/ships.py`).
   2010 to 16 February 2011, and 2010's days of the week are 2027's, so from 8 March each show is on on its own date;
   January and February replay 2011's, and 18 February to 6 March, which nobody recorded, November's. The other cities' shows,
   and Pirate Cat's from other seasons, have the hours it left.
+- **Easter** (Matt's ask of 27 Dec 2026; Easter Sunday is 28 March in 2027). 558 replays Radio Caroline's Top 500 of Easter
+  1984 from Good Friday to Easter Monday, each part at its own hour, with Friday's and Monday's on again that night, as
+  Caroline ran Friday's. On Easter Sunday every tape but two short ones was made on an Easter Sunday, from 1964 to 1984.
+  Those hours are laid out by hand (`opening.json`), and the countdown's second hearing is the one exception to the nine
+  weeks. 87.9 has Pirate Cat's own Easter weekend, 2 to 5 April 2010, a week early, and the weekend before it a week late
+  (`EASTER` in `plan879.py`), with two of Boulder's Easter shows. A show named for Easter waits for Easter Sunday.
 - **Their weeks are laid out ahead**, by `research/pirates/plan558.py` and `plan879.py`, and `research/pirates/build.py`
   makes the two catalogs from them. What airs in a week doesn't come back for nine. A week that isn't laid out would be
   silence, as on 840: [the runbook](runbook.md#when-a-talk-station-has-no-lineup) says how to lay out more.
