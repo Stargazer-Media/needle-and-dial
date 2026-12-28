@@ -155,7 +155,7 @@ name the-devil-and-mr-o: An hour of The Devil and Mister O.
 name the-sealed-book: An hour of The Sealed Book.
 promo christmas-greeting: Merry Christmas from Midnight, seven-sixty. Mind what's waiting under the tree.
 promo newyear-greeting: Happy New Year from Midnight, seven-sixty. Leave the old year behind, and don't look back.
-promo easter: Easter weekend: a sleepless night before Easter morning, and a snake loose at sea. Midnight, seven-sixty.
+promo easter: Easter weekend: a sleepless night, and a snake loose at sea. Midnight, seven-sixty.
 promo easter-greeting: Happy Easter from Midnight, seven-sixty. Whatever's in the grass, leave it there.
 
 == rocket bm_daniel nine hundred
