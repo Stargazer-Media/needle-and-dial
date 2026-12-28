@@ -3749,6 +3749,8 @@
 "COTY 49-11-02 (0699) Bear Trap.mp3|1765|Bear Trap|1949-11-02",
 "COTY 49-11-04 (0700) Dr Blake's Surrender.mp3|1780|Doctor Blake's Surrender|1949-11-04",
 "COTY 49-11-11 (0703) The Old Timer.mp3|2013|The Old Timer|1949-11-11",
+"COTY 49-11-16 (0705) Note of Evidence.mp3|1879|Note of Evidence|1949-11-16",
+"COTY 49-11-18 (0706) The Brothers' Promise.mp3|1852|The Brother's Promise|1949-11-18",
 "COTY 49-11-23 (0708) The Stolen Box.mp3|1775|The Stolen Box|1949-11-23",
 "COTY 49-11-30 (0711) 48 Hours to Pay.mp3|1925|Hours to Pay|1949-11-30",
 "COTY 49-12-02 (0712) Outlaw's Twin.mp3|1778|Outlaw's Twin|1949-12-02",
@@ -3756,6 +3758,7 @@
 "COTY 49-12-07 (0714) The Return of Tom Becket.mp3|1763|The Return of Tom Beckett|1949-12-07",
 "COTY 49-12-09 (0715) Swindler's Luck.mp3|1956|Swindler's Luck|1949-12-09",
 "COTY 49-12-12 (0716) Copper Gulch Patrol.mp3|1889|Copper Gulch Patrol|1949-12-12",
+"COTY 49-12-14 (0717) The Wainwright Cache.mp3|1917|The Wainwright Cache|1949-12-14",
 "COTY 49-12-16 (0718) The Black Bag.mp3|1937|The Black Bag|1949-12-16",
 "COTY 49-12-19 (0719) Missing Gold.mp3|1937|Missing Gold|1949-12-19",
 "COTY 50-01-02 (0725) Rainbow's End.mp3|1974|Rainbow's End|1950-01-02",
@@ -3861,6 +3864,7 @@
 "COTY 51-03-10 (0857) Secret of the Closed Room.mp3|1873|Secret of the Closed Room|1951-03-10",
 "COTY 51-03-11 (0858) Doctor Redcoat.mp3|1794|Doctor Redcoat|1951-03-11",
 "COTY 51-03-17 (0859) The Third Strike.mp3|1882|The Third Strike|1951-03-17",
+"COTY 51-03-18 (0860) Never Be Missed.mp3|1816|Never Be Missed|1951-03-18",
 "COTY 51-03-24 (0861) The Counterfeit Heiress.mp3|1882|The Counterfeit Heiress|1951-03-24",
 "COTY 51-03-25 (0862) Old Faithful.mp3|1868|Old Faithful|1951-03-25",
 "COTY 51-03-31 (0863) Cabin 102.mp3|1737|Cabin 102|1951-03-31",
@@ -4030,8 +4034,8 @@
 "COTY 46-07-11 (0439) Flash - 8dbef6def8d63800.mp3|889|Flash|1946-07-11"]},
 {"i":"826400a8-e381-4047-b60e-283fbafaba98","n":"Challenge of the Yukon","e":[
 "COTY 47-05-14 (0482) The Usurpers - acc185903bd40d2d.mp3|859|The Usurpers|1947-05-14"]},
-{"i":"f24bc259-e354-4ebb-a4cd-6739f94dc53a","n":"Challenge of the Yukon","e":[
-"COTY 47-09-06 (0496) The Stolen Pups - ee9427c5e0d1ce51.mp3|1708|The Stolen Pups|1947-09-06"]},
+{"i":"e68b16fe-d0c5-4faf-8f6a-c2dedb9260c1","n":"Challenge of the Yukon","e":[
+"challenge_of_the_yukon_1947-09-04_the_stolen_pups - 487d480c6bc95f71.mp3|1716|The Stolen Pups|1947-09-06"]},
 {"i":"becd9825-f0a9-425d-9f48-ce92d7f070e3","n":"Challenge of the Yukon","e":[
 "challenge_of_the_yukon_1947-12-13_white_mans_law - afe1a2c67010544d.mp3|1728|White Man's Law|1947-12-13"]},
 {"i":"c6f945df-905c-4f5a-b2d9-f10da4a567e7","n":"Challenge of the Yukon","e":[
@@ -4086,18 +4090,12 @@
 "COTY 49-11-09 (0702) The Miser and the Mob - 7c09e11c3bb2f519.mp3|1794|The Miser and the Mob|1949-11-09"]},
 {"i":"3ed54338-4e4c-41ef-83ec-0ebc42390c88","n":"Challenge of the Yukon","e":[
 "COTY 49-11-14 (0704) The Senator Finds a Treasure - 087aaefe7f99e213.mp3|1797|The Senator Finds a Treasure|1949-11-14"]},
-{"i":"1b1bfcd4-aede-4f91-ae96-379bdba3f861","n":"Challenge of the Yukon","e":[
-"COTY 49-11-16 (0705) Note of Evidence - bcd4976cf579e509.mp3|1781|Note of Evidence|1949-11-16"]},
-{"i":"4ebb5783-7a42-483e-a851-de6e5b8b8ef2","n":"Challenge of the Yukon","e":[
-"COTY 49-11-18 (0706) The Brothers' Promise - aae2fa55b1d7db9a.mp3|1785|The Brother's Promise|1949-11-18"]},
 {"i":"64b5a21d-1384-48cf-ab6e-f78bf892dcbc","n":"Challenge of the Yukon","e":[
 "COTY 49-11-21 (0707) The King Emperor - e76357d5562f94c4.mp3|1760|The King Emperor|1949-11-21"]},
 {"i":"9e68f1a1-b259-4c5e-8b99-b1596d5d8367","n":"Challenge of the Yukon","e":[
 "COTY 49-11-25 (0709) The Barbary Gang - b1419e7dfe3d1b91.mp3|1789|The Barbary Gang|1949-11-25"]},
 {"i":"e1e8b915-9456-40ea-ade7-4e1dffba723a","n":"Challenge of the Yukon","e":[
 "COTY 49-11-28 (0710) Grubstake for Vickers - 90f56f2ac89afefc.mp3|1801|Grubstake for Vickers|1949-11-28"]},
-{"i":"06f57d03-e5ab-4cef-81aa-843db104a719","n":"Challenge of the Yukon","e":[
-"COTY 49-12-14 (0717) The Wainwright Cache - d4f4f0b39d662f33.mp3|1755|The Wainwright Cache|1949-12-14"]},
 {"i":"162f07be-1924-4462-b475-0ea5a333bf13","n":"Challenge of the Yukon","e":[
 "COTY 50-01-11 (0729) Red Devil - c45eb55705a88dd7.mp3|1780|Red Devil|1950-01-11"]},
 {"i":"8e109993-7f75-4adf-b885-09d39e1fbd3a","n":"Challenge of the Yukon","e":[
@@ -4116,8 +4114,6 @@
 "COTY 50-11-24 (0837) Death Waits on the River - 9f3f35bdf951ceea.mp3|1718|Death Waits on the River|1950-11-24"]},
 {"i":"e78efda2-8929-487d-b694-f832cb499a09","n":"Challenge of the Yukon","e":[
 "COTY 51-03-03 (0855) Job for Jim Lackey - 2ca3037ac924d405.mp3|1755|Job for Jim Lackey|1951-03-03"]},
-{"i":"7cdfe667-5c3d-424c-b13e-9c9629e328f2","n":"Challenge of the Yukon","e":[
-"COTY 51-03-18 (0860) Never Be Missed - 840dbaa2292b1b27.mp3|1754|Never Be Missed|1951-03-18"]},
 {"i":"8190e5b3-6746-4c04-944e-ff858a69e9bb","n":"Challenge of the Yukon","e":[
 "Challenge of The Yukon 510407 0865 Trapper's Trail - 4f884904d258884e.mp3|1534|Trapper's Trail|1951-04-07"]},
 {"i":"45117362-e4cc-4202-b3c3-96e944bad47f","n":"Challenge of the Yukon","e":[
@@ -4267,6 +4263,7 @@
 "CiscoKid_530224_bullets_and_ballets.mp3|1602|Bullets and Ballots|1953-02-24",
 "CiscoKid_530310_the_gunmans_twin.mp3|1612|The Gunman's Twin|1953-03-10",
 "CiscoKid_530312_the_son_of_whitey_king.mp3|1725|The Son of Whitey King|1953-03-12",
+"CiscoKid_530317_night_stage.mp3|1651|Night Stage|1953-03-17",
 "CiscoKid_530409_fire_in_the_night.mp3|1606|Gunman for Hire|1953-04-09",
 "CiscoKid_530414_disappearing_cabin.mp3|1741|The Disappearing Cabin|1953-04-14",
 "CiscoKid_530416_the_flume_of_death.mp3|1767|Flume of Death|1953-04-16",
