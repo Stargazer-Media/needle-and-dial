@@ -79,7 +79,7 @@ class Tapes:
             x['who'] = [dj for dj, p in ships.DJS.items() if p.search(name)]
             x['kept'] = bool(KEPT.search(x['t'])) or x['day'] in DAYS or (x['date'] is not None and x['date'].month == 1 and x['date'].day == 1)
             x['rough'] = bool(ROUGH.search(name))
-            x['place'] = (x['st'], ships.place(x['st'], x['day']))
+            x['place'] = (x['st'], ships.place(x['st'], x['when']))
             x['tie'] = int(hashlib.sha1(x['key'].encode()).hexdigest()[:8], 16) / 2 ** 32  # settles equals, the same every time
             if x['hours']:
                 for dj in x['who']:

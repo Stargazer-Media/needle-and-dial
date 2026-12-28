@@ -12,6 +12,7 @@ a recording longer than its slot stops at its last pause there. The short pieces
 """
 import datetime
 import json
+import math
 import os
 import re
 import sys
@@ -37,12 +38,13 @@ def length(week):
     return int((plan558.monday(day + datetime.timedelta(days=7)) - plan558.monday(day)).total_seconds())
 
 
-def entry(ident, path, secs, title, start, end):
-    """A recording in a slot, or its stretch from start to end where it isn't whole."""
+def entry(ident, path, secs, title, start, end, cut):
+    """A recording in a slot, or its stretch from start to end where it isn't whole. cut: the slot is over before it is, so
+    it's measured with its pauses (cm, src/engine/03-catalog.js), to stop at one."""
     title = title.replace('|', '/')
     if '|' in path:
         sys.exit(f'build: a | in the name of {ident}/{path}')
-    return {'i': ident, 'e': f'{path}|{secs}|{title}' + (f'|{start}|{end}' if start or end < secs else '')}
+    return {'i': ident, 'e': f'{path}|{secs}|{title}' + (f'|{start}|{end}' if start or end < secs else ''), **({'cut': 1} if cut else {})}
 
 
 def slots(week, rows, of):
@@ -51,11 +53,13 @@ def slots(week, rows, of):
     out, whole = [], ships.whole()
     for n, (at, parts) in enumerate(rows):
         key, title, day, stops = of(f'{parts[0][0]}/{parts[0][1]}')
-        p = []
+        p, t, until = [], at + plan558.BREAK, rows[n + 1][0] if n + 1 < len(rows) else length(week)
         for ident, path, start, _ in parts:
             secs = next(f[1] for f in whole[ident]['files'] if f[0] == path)
-            p.append(entry(ident, path, secs, title, round(start, 1) if start % 1 else int(start), min(secs, stops.get(f'{ident}/{path}', secs))))
-        out.append({'a': at, 'e': rows[n + 1][0] if n + 1 < len(rows) else length(week), 'sh': key, 'dt': day, 'p': p})
+            start, end = round(start, 1) if start % 1 else int(start), min(secs, stops.get(f'{ident}/{path}', secs))
+            t += plan558.LEAD + math.ceil(end - start)
+            p.append(entry(ident, path, secs, title, start, end, t > until))
+        out.append({'a': at, 'e': until, 'sh': key, 'dt': day, 'p': p})
     return out
 
 
@@ -65,10 +69,10 @@ def am558():
 
     def of(name):
         x = known[name]
-        where = ships.place(x['st'], x['day'])
+        where = ships.place(x['st'], x['when'])
         key = x['st'] if len(ships.STATIONS[x['st']][1]) == 1 else x['st'] + '-' + re.sub(r'\W', '', where.split(' ')[-1].lower())
         sh[key] = {'n': ships.STATIONS[x['st']][0], 'a': where, 'fr': x['st']}
-        return key, x['t'], x['day'], {name: fixed[name]['to']} if 'to' in fixed.get(name, {}) else {}
+        return key, x['t'], x['when'], {name: fixed[name]['to']} if 'to' in fixed.get(name, {}) else {}
     weeks = {w: slots(w, [[r[0], [[r[1], r[2], r[3], r[4]]]] for r in rows], of) for w, rows in load('weeks/am558.json').items()}
     return {'k': 'am558', 'sh': dict(sorted(sh.items())), 'fl': load('pieces.json')['am558'], 'weeks': weeks}
 

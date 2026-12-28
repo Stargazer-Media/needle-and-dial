@@ -43,6 +43,8 @@
 // short leaves the rest of its slot to the fill, the legal ID at each top of the hour; one that runs long stops at its
 // last break in the slot. An hour the grid leaves empty is fill, the legal ID at its top.
 const TALK_HARD = 60, TALK_FLOAT = 180, TALK_EDGE = 30, TALK_TOP = [0, 360, 'top'];
+// How long before its slot's end a pirate's recording may stop (freeSlot): its pauses are measured one in every minute and a half.
+const TALK_FREE = 120;
 // The longest stretch of fill before the interval signal takes the rest: a slot whose show ran short, an empty hour.
 const TALK_FILL_MAX = 360;
 // The news (Matt's calls of 10 Dec 2026, in the doc "840: WEMP and KOTW, imaging and a sample news day"; the engine's
@@ -230,10 +232,10 @@ function buildTalk(S, week, P) {
   };
   const endOf = (x) => (x.out != null ? x.out : (x.skip || 0) + x.d - (x.lead || 0)); // where a recording ends, in its file
   // Where recording x, playing from position a now, stops before air time X: its pause nearest before X, within
-  // TALK_HARD of it and TALK_EDGE clear of where it picked up and of its end; else a second before X.
-  const stopBefore = (x, a, X) => {
+  // TALK_HARD of it (or within) and TALK_EDGE clear of where it picked up and of its end; else a second before X.
+  const stopBefore = (x, a, X, within = TALK_HARD) => {
     const lead = x.lead || 0, b = endOf(x), w = (p) => t + lead + Math.ceil(p - a);
-    const pz = (x.pz || []).filter((y) => y > a + TALK_EDGE && y < b - TALK_EDGE && w(y) <= X - 1 && w(y) >= X - TALK_HARD);
+    const pz = (x.pz || []).filter((y) => y > a + TALK_EDGE && y < b - TALK_EDGE && w(y) <= X - 1 && w(y) >= X - within);
     return pz.length ? Math.max(...pz) : a + Math.max(0, X - 1 - t - lead);
   };
   // A pirate's slot, from t to E: the station break, then its recordings straight through.
@@ -244,7 +246,7 @@ function buildTalk(S, week, P) {
     for (const x of sl.items) {
       const lead = x.lead || 0, a = x.skip || 0, b = endOf(x), left = E - t - lead;
       if (left < Math.min(TALK_EDGE, b - a)) break; // too little of the slot to start it in
-      const p = Math.ceil(b - a) <= left ? b : stopBefore(x, a, E);
+      const p = Math.ceil(b - a) <= left ? b : stopBefore(x, a, E, TALK_FREE);
       push(Object.assign({}, x, { skip: a, out: p, lead, pi, s0: a, e0: b }, pi++ ? {} : { at0: T0 }), lead + Math.ceil(p - a));
       if (p < b) break; // the slot is over
     }

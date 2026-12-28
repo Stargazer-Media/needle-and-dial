@@ -1,5 +1,5 @@
 {
- "note": "What the names of the pirates’ recordings get wrong, by item and file, found by listening (27 and 28 Dec 2026): day and hours (minutes from midnight, London’s clock), station, title, the second a tape is no longer itself at (to), or out, for one that isn’t what it says at all. ships: 558’s; shows: 87.9’s.",
+ "note": "What the names of the pirates’ recordings get wrong or leave out, by item and file, found by listening or on their Archive pages (from 27 Dec 2026): day and hours (minutes from midnight, London’s clock), when, for a month or a year alone, station, title, the second a tape is no longer itself at (to), or out, for one that isn’t what it says at all or is better heard elsewhere. ships: 558’s; shows: 87.9’s.",
  "ships": {
   "1977-00-00-stuart-russell-caroline/1977 03 22 Caroline  EdFoster-JamesRoss1012-1215.mp3": {
    "out": true,
@@ -52,6 +52,294 @@
     895
    ],
    "why": "its name is in Central European Time"
+  },
+  "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club/04 London 00 07 1965 1742-1828 Kenny And Cash {Some Edits}.mp3": {
+   "station": "london",
+   "when": "1965-07",
+   "hours": [
+    1062,
+    1108
+   ],
+   "title": "Kenny Everett and Dave Cash"
+  },
+  "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club/London 12 04 66 (15 mins) Top Deck with Kenny Everett STUDIO! SUPERB!.mp3": {
+   "title": "Kenny Everett: Top Deck"
+  },
+  "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club/London__02.09.1965__17.07_to_18.06__Kenny___Cash__LiveAtTheMarqeeClub.mp3": {
+   "hours": [
+    1027,
+    1086
+   ],
+   "title": "Kenny Everett and Dave Cash: live at the Marquee Club"
+  },
+  "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club/London__04.02.1967__14.30_to_15.00__Kenny_Everett.mp3": {
+   "hours": [
+    870,
+    900
+   ]
+  },
+  "06.1-london-final-perfumed-garden-14-08-67-part-1/#06.1 London Final Perfumed Garden 14 08 67 Part 1.mp3": {
+   "title": "John Peel: the last Perfumed Garden, part 1 of 5",
+   "out": true,
+   "why": "part of the last Perfumed Garden, 14 August 1967, which john-peel-radio-london-final-show-aug.-1967 has whole"
+  },
+  "06.2-london-final-perfumed-garden-14-08-67-part-2/#06.2 London Final Perfumed Garden 14 08 67 Part 2.mp3": {
+   "title": "John Peel: the last Perfumed Garden, part 2 of 5",
+   "out": true,
+   "why": "part of the last Perfumed Garden, 14 August 1967, which john-peel-radio-london-final-show-aug.-1967 has whole"
+  },
+  "06.3-london-final-perfumed-garden-14-08-67-part-3/#06.3 London Final Perfumed Garden 14 08 67 Part 3.mp3": {
+   "title": "John Peel: the last Perfumed Garden, part 3 of 5",
+   "out": true,
+   "why": "part of the last Perfumed Garden, 14 August 1967, which john-peel-radio-london-final-show-aug.-1967 has whole"
+  },
+  "06.5-london-final-perfumed-garden-14-08-67-part-5/#06.5 London Final Perfumed Garden 14 08 67 Part 5.mp3": {
+   "title": "John Peel: the last Perfumed Garden, part 5 of 5",
+   "out": true,
+   "why": "part of the last Perfumed Garden, 14 August 1967, which john-peel-radio-london-final-show-aug.-1967 has whole"
+  },
+  "john-peel-radio-london-final-show-aug.-1967/John Peel Perfumed Garden Radio London 1967 Part 1.mp3": {
+   "station": "london",
+   "day": "1967-08-14",
+   "hours": [
+    0,
+    109
+   ],
+   "title": "John Peel: the last Perfumed Garden, part 1 of 3",
+   "why": "its page says the day; from midnight, five and a half hours"
+  },
+  "john-peel-radio-london-final-show-aug.-1967/John Peel Perfumed Garden Radio London 1967 Part 2.mp3": {
+   "station": "london",
+   "day": "1967-08-14",
+   "hours": [
+    109,
+    219
+   ],
+   "title": "John Peel: the last Perfumed Garden, part 2 of 3",
+   "why": "its page says the day; from midnight, five and a half hours"
+  },
+  "john-peel-radio-london-final-show-aug.-1967/John Peel Perfumed Garden Radio London 1967 Part 3.mp3": {
+   "station": "london",
+   "day": "1967-08-14",
+   "hours": [
+    219,
+    331
+   ],
+   "title": "John Peel: the last Perfumed Garden, part 3 of 3",
+   "why": "its page says the day; from midnight, five and a half hours"
+  },
+  "08.1-vince-rusty-allen-radio-270-1967-part-1/#08.1 Vince 'Rusty' Allen Radio 270 1967 Part 1.mp3": {
+   "station": "270",
+   "title": "Rusty Allen, part 1"
+  },
+  "08.2-vince-rusty-allen-radio-270-1967-part-2/#08.2 Vince 'Rusty' Allen Radio 270 1967 part 2.mp3": {
+   "station": "270",
+   "title": "Rusty Allen, part 2"
+  },
+  "09-ron-o-quinn-johnnie-walker-britain-radio-06-11-66/#09 Ron O'Quinn, Johnnie Walker Britain Radio 06 11 66.mp3": {
+   "day": "1966-06-11",
+   "why": "month first: Johnnie Walker had left for Caroline by November"
+  },
+  "10-radio-sutch-screaming-lord-sutch-1964/#10 Radio Sutch Screaming Lord Sutch 1964.mp3": {
+   "station": "sutch",
+   "title": "Screaming Lord Sutch"
+  },
+  "1964-00-00-aircheck-pirate-radio-offshore-radio-londonwith-kenny-everett-1964-1967/1964 00 00  Aircheck - Pirate Radio - Offshore - Radio London,with Kenny Everett ,1964-1967.mp3": {
+   "station": "london",
+   "title": "Kenny Everett"
+  },
+  "390-00-06-1967-1500-1545-lee-gilbert-melody-faire-edward-cole-stateside-special-/390 - 00-06-1967 - 1500-1545 - Lee Gilbert - Melody Faire - Edward Cole - Stateside Special - Lee Gilbert - Intermezzo.mp3": {
+   "station": "390",
+   "hours": [
+    900,
+    945
+   ],
+   "title": "Lee Gilbert and Edward Cole: Melody Fair"
+  },
+  "390-00061967-0900-0937-unknown-edward-cole-stephen-west-spotlight-masters-of-org/390-00061967 - 0900-0937 - Unknown - Edward Cole - Stephen West - Spotlight - Masters Of Organ - South Of The Border.mp3": {
+   "station": "390",
+   "hours": [
+    540,
+    577
+   ],
+   "title": "Edward Cole and Stephen West: Spotlight"
+  },
+  "390-11-06-1967-1630-1700-david-sinclair-swing-session-tommy-dorsey-special-studio/390 - 11-06-1967 - 1630-1700 - David Sinclair - Swing Session - Tommy Dorsey special (studio).mp3": {
+   "title": "David Sinclair: Swing Session, all Tommy Dorsey"
+  },
+  "390-29071967-david-sinclair-1630-1700-swing-session-niet-uitgezondenstudio/390-29071967DavidSinclair1630-1700SwingSession(NietUitgezonden)(studio).mp3": {
+   "station": "390",
+   "day": null,
+   "when": "",
+   "hours": null,
+   "title": "David Sinclair: Swing Session, made for 29 July 1967 and never broadcast",
+   "why": "made at the fort for a day after Radio 390 had closed (28 July 1967)"
+  },
+  "390-30-07-1967-david-sinclair-1630-1700-swing-session-niet-uitgezondenstudio/390 - 30-07-1967 - David Sinclair - 1630-1700 - Swing Session (Niet Uitgezonden)(studio).mp3": {
+   "station": "390",
+   "day": null,
+   "when": "",
+   "hours": null,
+   "title": "David Sinclair: Swing Session, made for 30 July 1967 and never broadcast",
+   "why": "made at the fort for a day after Radio 390 had closed (28 July 1967)"
+  },
+  "390_20240203/390.mp3": {
+   "station": "390",
+   "day": "1967-03-13",
+   "to": 4800,
+   "title": "Edward Cole and Christopher Clark",
+   "why": "its page: 80 minutes of 13 March 1967, then 14 March"
+  },
+  "46.1-1965-04-00-xxx-1200-1300-king-r-236m-bruce-holland-all-that-jazz/#46.1 1965 04 00 xxx 1200-1300 KING R (236m) - Bruce Holland - All That Jazz.mp3": {
+   "station": "king",
+   "hours": [
+    720,
+    780
+   ],
+   "title": "Bruce Holland: All That Jazz"
+  },
+  "46.2-1965-08-00-xxx-1530-1630-king-r-236m-roger-gomez-lucky-numbers-studio/#46.2 1965 08 00 xxx 1530-1630 KING R (236m) - Roger Gomez - Lucky Numbers (studio).mp3": {
+   "station": "king",
+   "hours": [
+    930,
+    990
+   ],
+   "title": "Roger Gomez: Lucky Numbers"
+  },
+  "83-1965-11-early-1700-1755-r-city-299m-chris-cross-5-by-4-show-200th-edition/#83 1965 11 (early) 1700-1755 R City (299m) - Chris Cross - 5 by 4 Show - 200th Edition.mp3": {
+   "station": "city",
+   "when": "1965-11",
+   "hours": [
+    1020,
+    1075
+   ],
+   "title": "Chris Cross: the 200th 5 by 4 Show"
+  },
+  "aa-13.12.67/AA 13.12.67.mp3": {
+   "station": "south",
+   "title": "Andy Archer"
+  },
+  "aa-14.12.67/AA 14.12.67.mp3": {
+   "station": "south",
+   "title": "Andy Archer"
+  },
+  "atlanta-1964-06-00-1700-1820-66min-tony-withers-mike-raven/Atlanta - 1964-06-00 - 1700-1820(66min) - Tony Withers - Mike Raven.mp3": {
+   "station": "atlanta",
+   "when": "1964-06",
+   "hours": [
+    1020,
+    1086
+   ],
+   "title": "Tony Withers and Mike Raven"
+  },
+  "atlanta-test-tx/Atlanta test tx.mp3": {
+   "station": "atlanta",
+   "when": "1964-05",
+   "title": "Bob Scott and Johnny Jackson, after a test transmission",
+   "why": "its page: 13 minutes of tests on 10 May 1964, then a Sunday in May, probably the 17th"
+  },
+  "atlanta-thur/Atlanta thur.mp3": {
+   "station": "atlanta",
+   "when": "1964-05",
+   "title": "Bob Scott and Johnny Jackson",
+   "why": "its page: a Thursday, probably 21 May 1964"
+  },
+  "atlanta-wed/Atlanta Wed.mp3": {
+   "station": "atlanta",
+   "when": "1964-05",
+   "title": "Bob Scott and Johnny Jackson",
+   "why": "its page: a Wednesday, probably 20 May 1964"
+  },
+  "atlanta-whit-monday/Atlanta whit monday.mp3": {
+   "station": "atlanta",
+   "when": "1964-05",
+   "title": "Mike Raven, Bob Scott and Johnny Jackson: Whit Monday",
+   "why": "its page says 25 May 1964, but Whit Monday was the 18th"
+  },
+  "britain-00-06-1966-18min-johnny-dark-roger-day/Britain - 00-06 -1966 - 18min - Johnny Dark -  Roger Day.mp3": {
+   "station": "britain",
+   "when": "1966-06",
+   "title": "Johnny Dark and Roger Day"
+  },
+  "city-1965-10-00-65-min-chris-clark-basildon-request-show/City - 1965-10-00 - 65 min - Chris Cross - Basildon Request Show.mp3": {
+   "station": "city",
+   "when": "1965-10",
+   "title": "Chris Cross: the Basildon Request Show"
+  },
+  "essex-1966-08-00-1900-2000-guy-hamilton/Essex - 1966-08-00 - 1900-2000 - Guy Hamilton.mp3": {
+   "station": "essex",
+   "when": "1966-08",
+   "hours": [
+    1140,
+    1200
+   ],
+   "title": "Guy Hamilton"
+  },
+  "jack-spector-on-radio-caroline-1965-and-1966/1966 02 10    Caroline Jack Spector (using WMCA chart from 1966-01-26).mp3": {
+   "station": "caroline"
+  },
+  "jack-spector-on-radio-caroline-1965-and-1966/1966 06 10  Caroline Jack Spector (using WMCA chart from 1966-05-25).mp3": {
+   "station": "caroline"
+  },
+  "perfumed-garden-22-jul-67/PERFUMED GARDEN 22 Jul 67.mp3": {
+   "station": "london",
+   "day": "1967-07-22",
+   "title": "John Peel: The Perfumed Garden"
+  },
+  "pg-12-july/PG 12 July.mp3": {
+   "station": "london",
+   "day": "1967-07-12",
+   "title": "John Peel: The Perfumed Garden"
+  },
+  "pg-14-july/PG 14 July.mp3": {
+   "station": "london",
+   "day": "1967-07-14",
+   "title": "John Peel: The Perfumed Garden"
+  },
+  "pg-16-july/PG 16 July.mp3": {
+   "station": "london",
+   "day": "1967-07-16",
+   "title": "John Peel: The Perfumed Garden"
+  },
+  "pg-18-july/PG 18 July.mp3": {
+   "station": "london",
+   "day": "1967-07-18",
+   "title": "John Peel: The Perfumed Garden"
+  },
+  "radio-london-7-22-67-ed-stewart-unscoped/Radio London 7-22-67  Ed Stewart Unscoped.mp3": {
+   "station": "london"
+  },
+  "scotland-1986-01-20-1200-1300-tony-meehan-radio-scotland-story/A Sound Memorial To Radio Scotland - 1967.mp3": {
+   "station": "scotland",
+   "title": "A Sound Memorial to Radio Scotland",
+   "why": "a record of 1967 about the station"
+  },
+  "steve-young-25.2.67/Steve Young 25.2.67.mp3": {
+   "station": "south",
+   "title": "Steve Young: the Night Owl Prowl",
+   "why": "its page: from just after midnight, with a break in transmission"
+  },
+  "07-earl-richmond-radio-london-24-12-64/#07 Earl Richmond Radio London 24 12 64.mp3": {
+   "station": "london",
+   "title": "Earl Richmond"
+  },
+  "25.12.66-mike-a-and-dlt-part-1/25.12.66 Mike A and DLT part 1.mp3": {
+   "station": "south",
+   "title": "Mike Ahern and Dave Lee Travis: Christmas Day, part 1"
+  },
+  "25.12.66-mike-a-and-dlt-part-2/25.12.66 Mike A and DLT part 2.mp3": {
+   "station": "south",
+   "title": "Mike Ahern and Dave Lee Travis: Christmas Day, part 2"
+  },
+  "aa-22-and-24.12.67/AA 22 and 24.12.67.mp3": {
+   "station": "south",
+   "when": "1967-12",
+   "day": null,
+   "title": "Andy Archer: 22 December and Christmas Eve"
+  },
+  "aa-25.12.67/AA 25.12.67.mp3": {
+   "station": "south",
+   "title": "Andy Archer and guests: Christmas Day"
   }
  },
  "shows": {}

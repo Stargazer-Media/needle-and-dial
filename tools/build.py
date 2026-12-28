@@ -40,7 +40,7 @@ import subprocess
 import sys
 
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, load_snapshots, news_files, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, load_snapshots, news_files, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_policy
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -441,14 +441,21 @@ if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'kotw' / 'clips.py').exi
     for station in ('kotw', 'wemp'):
         subprocess.run([sys.executable, str(ROOT / 'research' / 'kotw' / 'clips.py'), '--station', station, '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--next' in sys.argv[1:]:
-    # dist/next.html: the live page with the station the catalog has and the snapshots don't yet (a new station,
-    # before its first week) on the dial, with its levels, for trying it on a phone before it goes on the air.
-    new = [k for k in cat if all(k not in s['catalog'] for s in page)]
-    extra = catalog_levels({k: cat[k] for k in new})
-    weeks = [dict(s, catalog=dict(s['catalog'], **{k: cat[k] for k in new}), levels=dict(s.get('levels') or {}, **extra)) for s in page]
-    names = {'mission': 'Mission Control (KAPO, 1200 AM)', 'jukebox': 'The Jukebox (WJBX, 1170 AM)'}
-    note = (f"{', '.join(names.get(k, k) for k in new) or 'Nothing new'} isn't on the live site yet: this copy adds it to this week's schedule. "
-            "Everything else is the live schedule.")
+    # dist/next.html: the live page with the stations the catalog has and the snapshots don't yet (a new station,
+    # before its first week) on the dial, with their levels, for trying them on a phone before they go on the air. One whose
+    # weeks are laid out one by one (a talk station's: 87.9 and 558) plays its first, on the same days and hours.
+    table = {st['key']: st for st in TABLE['stations']}
+    new = {key: cat[key] for key in cat if all(key not in s['catalog'] for s in page)}
+    for key in new:
+        if table.get(key, {}).get('type') == 'talk':
+            lib = json.loads((ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))
+            new[key] = talk_week(lib, date_week(min(lib['weeks'])))
+    extra = catalog_levels(new)
+    weeks = [dict(s, catalog=dict(s['catalog'], **new), levels=dict(s.get('levels') or {}, **extra)) for s in page]
+    called = [f"{st['f']} {st['band']}" if st.get('free') else f"{st['name']} ({st['call']}, {st['f']} {st['band']})" for st in (table[key] for key in new if key in table)]
+    many = len(called) > 1
+    note = (f"{' and '.join(called)} {'aren’t' if many else 'isn’t'} on the live site yet: this copy adds {'their first weeks' if many else 'its first week'} to this week's schedule. "
+            if called else 'Nothing here is new. ') + 'Everything else is the live schedule.'
     (ROOT / 'dist' / 'next.html').write_text(page_html(inline_for(weeks), build_id() + ' next', preview={'note': note, 'limiter': False}), encoding='utf-8')
     print('next: adds', ', '.join(new) or 'nothing', 'with levels for', sum(len(v) for v in extra.values()), 'files')
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])

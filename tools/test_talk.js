@@ -27,7 +27,7 @@
 //   node tools/test_talk.js
 'use strict';
 const api = require('../src/engine.js');
-const { parseCatalog, applyLevels, applyGap, withBreak, buildStation, fillerFor, makeScheduler, weekStart, weekLen, weekOf, HOUR, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, talkClock, SKELETON } = api;
+const { parseCatalog, applyLevels, applyGap, withBreak, buildStation, fillerFor, makeScheduler, weekStart, weekLen, weekOf, HOUR, TALK_HARD, TALK_FREE, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, talkClock, SKELETON } = api;
 let fail = 0;
 const bad = (m) => { fail++; console.log('FAIL', m); };
 const DAY = 86400;
@@ -537,7 +537,7 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
     pieces.forEach((g, k) => {
       const d = +x.p[k].e.split('|')[1], cut = PB + GAP + d > x.e - x.a;
       if (!cut && (g.skip !== 0 || g.out !== d)) bad(`${label}: ${g.f} plays ${g.skip} to ${g.out} of its ${d} s`);
-      if (cut && !(LV.pirates[g.f][4].includes(g.out) && x.e - (g.s + g.d) >= 1 && x.e - (g.s + g.d) <= TALK_HARD)) bad(`${label}: ${g.f}, too long for its slot, stops at ${g.out}, ${x.e - (g.s + g.d)} s before the slot's end`);
+      if (cut && !(LV.pirates[g.f][4].includes(g.out) && x.e - (g.s + g.d) >= 1 && x.e - (g.s + g.d) <= TALK_FREE)) bad(`${label}: ${g.f}, too long for its slot, stops at ${g.out}, ${x.e - (g.s + g.d)} s before the slot's end`);
     });
     const last = pieces[pieces.length - 1], left = got.filter((g) => g.s >= last.s + last.d && g.s < x.e), room = x.e - last.s - last.d;
     if (left.some((g) => !isSpot(g) && g.k !== 'imaging' && g.k !== 'interval') || (left[0] && (left[0].k === 'imaging') !== (room >= 2 * PB))) bad(`${label}: the ${room} s it leaves are ${left.map((g) => g.k).join(', ')}`);

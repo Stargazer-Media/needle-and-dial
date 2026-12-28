@@ -23,6 +23,9 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
             which their weeks carry only once they're drafted, and the old-time radio stations' (catalog/ads.json's)
   kotw      the recordings of the weeks being drafted for KOTW (research/kotw/clocks_sample.json, tools/kotw_week.py's
             --sample); a ball game's with its pauses, where the legal ID stops it on the hour
+  pirates   what 87.9 and 558 play in the weeks laid out for them (catalog/fm879.json and am558.json, from
+            research/pirates/build.py), ahead of the weeks' drafts: a recording longer than its slot with its pauses, to
+            stop at one; and their short pieces
 
 Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
 """
@@ -34,7 +37,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'easter', 'otr', 'storytime', 'more', 'spots', 'kotw')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'easter', 'otr', 'storytime', 'more', 'spots', 'kotw', 'pirates')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 
 
@@ -118,6 +121,19 @@ def write(library):
         files = [{'pool': 'talk_kotw', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{SHOWS[x['sh']]['n']} {x['dt'] or ''}".strip(), **({'cm': 'spread'} if SHOWS[x['sh']].get('nn') else {})} for g in groups for x in g['files'] if x['sh'] in SHOWS]
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'kotw', 'seed': 0, 'pools': {'talk_kotw': {'files': len(files)}}, 'files': files}, f)
+    elif library == 'pirates':
+        files, pools = {}, []
+        for key in ('fm879', 'am558'):
+            lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
+            for pool, groups in ((f'talk_{key}', [s['p'] for w in lib['weeks'].values() for s in w]), (f'talkfill_{key}', [[{'i': g['i'], 'e': e} for e in g['e']] for g in lib['fl']])):
+                pools.append(pool)
+                for x in (x for g in groups for x in g):
+                    f, secs, title, *_ = x['e'].split('|')
+                    at = files.setdefault((x['i'], f), {'pool': pool, 'id': x['i'], 'f': f, 'd': int(secs), 't': title})
+                    if x.get('cut'):
+                        at['cm'] = 'spread'
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': 'pirates', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files.values() if x['pool'] == k)} for k in pools}, 'files': list(files.values())}, f)
     else:
         sys.exit(f'measure_list.py: no library {library!r}; one of {", ".join(LIBRARIES)}')
     n = len(json.load(open(OUT, encoding='utf-8'))['files'])

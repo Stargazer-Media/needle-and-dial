@@ -48,7 +48,7 @@ STATIONS = {
 
 # Not the ships: other stations, tributes, and the ships' names on something else
 OTHERS = re.compile(r'\bbbc\b|\brsl\b|capital|luxembourg|\bnord\b|mercur|\bsyd\b|delmare|del mare|donna|\bvara\b|\bnos\b|veronica|monique|\bvrijheid|tros\b|\bvoo\b|hollandfm|\bkro\b|avro\b|radio 538|10 ?gold|10 ?fm|'
-                    r'nationaal|arrow|zondag|zaterdag|kilt|kyw|\bkol\b|wabc|wmca|wls\b|cklw|swing(?!ing)|condor|hilversum|city sound|essex 19[89]|essex 200|\bwatts\b|tribute|jackie|benelux|\bbrt\b|euroradio|\bkhj\b|kfrc|'
+                    r'nationaal|arrow|zondag|zaterdag|kilt|kyw|\bkol\b|wabc|wmca|wls\b|cklw|swing(?!ing| session)|medway|condor|hilversum|city sound|essex 19[89]|essex 200|\bwatts\b|tribute|jackie|benelux|\bbrt\b|euroradio|\bkhj\b|kfrc|'
                     r'beaconsfield|satellite|\bastra\b|on cable|3xy|new ?york ?int|radio one', re.I)
 # The Dutch services of the same ships, by their DJs and their words
 DUTCH = re.compile(r'ad ?roberts|luikinga|de ?vries|hudson|de ?wit\b|hoogland|herman[ _]?de|schipper|wekker|scheepsplaat|expresso|toorn ?vliet|marc jacobs|baken|boolen|gangboord|tussen|keuken|laatste|van ?dam|verhoof|'
@@ -121,8 +121,9 @@ SHOWS = [(re.compile(p, re.I), n) for p, n in SHOWS]
 
 
 def whole():
-    """Every item amfm.py read whole, by its identifier."""
-    out = {}
+    """Every item amfm.py read whole, by its identifier, and the few 6925 had besides (moved.json)."""
+    with open(os.path.join(HERE, 'moved.json'), encoding='utf-8') as f:
+        out = json.load(f)['items']
     for path in sorted(glob.glob(os.path.join(LIBRARY, 'pirates_whole_*.json.gz'))):
         with gzip.open(path, 'rt', encoding='utf-8') as f:
             out.update(json.load(f)['items'])
@@ -145,7 +146,8 @@ def _day(y, m, d):
 
 DATES = [(re.compile(p), order) for p, order in (
     (r'(?<!\d)(\d\d?)[-_. ](\d\d?)[-_. ](19[6-9]\d)(?!\d)', 'dmy'), (r'(?<!\d)(19[6-9]\d)[-_. ](\d\d)[-_. ](\d\d)(?!\d)', 'ymd'), (r'(?<!\d)(19[6-9]\d)(\d\d)(\d\d)(?!\d)', 'ymd'),
-    (r'(?<!\d)([6-9]\d)\.(\d\d)\.(\d\d)(?!\d)', 'ymd'), (r'(?<!\d)(\d\d?)\.(\d\d?)\.([6-9]\d)(?!\d)', 'dmy'), (r'(?<!\d)([0-3]\d)([01]\d)(19[6-9]\d)(?!\d)', 'dmy'))]
+    (r'(?<!\d)([6-9]\d)\.(\d\d)\.(\d\d)(?!\d)', 'ymd'), (r'(?<!\d)(\d\d?)\.(\d\d?)\.([6-9]\d)(?!\d)', 'dmy'), (r'(?<!\d)([0-3]\d)([01]\d)(19[6-9]\d)(?!\d)', 'dmy'),
+    (r'(?<!\d)(\d\d?) (\d\d?) ([67]\d)(?!\d)', 'dmy'), (r'(?<!\d)([6-9]\d)(0[1-9]|1[0-2])([0-3]\d)(?!\d)', 'ymd'), (r'(?<!\d)(\d\d?)-(1[3-9]|2\d|3[01])-(6\d)(?!\d)', 'mdy'))]
 
 
 def dated(name):
@@ -158,6 +160,20 @@ def dated(name):
             if day:
                 found.append((m.start(), m.start() - m.end(), m.end(), day))
     return (min(found)[3], min(found)[2]) if found else (None, 0)
+
+
+MONTHS = [re.compile(p) for p in (r'(?<!\d)(?P<y>19[6-9]\d)[-_. ](?P<m>0[1-9]|1[0-2])[-_. ](?:00|XX|xx)(?!\d)', r'(?<!\d)00[-_. ]?(?P<m>0[1-9]|1[0-2]) ?[-_. ]?(?P<y>19[6-9]\d)(?!\d)',
+                                  r'(?<!\d)(?P<y>[6-9]\d)\.(?P<m>0[1-9]|1[0-2])\.00(?!\d)', r'(?<![\d.])(?P<m>0?[1-9]|1[0-2])\.(?P<y>[67]\d)(?![\d.])')]
+
+
+def about(name):
+    """The month or the year of a tape whose name doesn't give its day: YYYY-MM or YYYY, or '' where it gives neither, or
+    more than one year."""
+    m = next((m for p in MONTHS if (m := p.search(name))), None)
+    if m:
+        return ('19' + m['y'])[-4:] + f"-{int(m['m']):02d}"
+    years = set(re.findall(r'(?<!\d)(19[67]\d|198\d|1990)(?!\d)', name))
+    return years.pop() if len(years) == 1 else ''
 
 
 HOURS = re.compile(r'(?<!\d)([0-2]?\d)[:.]?([0-5]\d)\s?[+ ]*(?:-|to|_|tot)\s?\+?([0-2]?\d)[:.]?([0-5]\d)(?!\d)')
@@ -177,6 +193,7 @@ def clock(name, at, secs):
 
 def station(ident, name, day, hours):
     """The station a tape is of (a key of STATIONS), or None: another's, or a ship's Dutch service."""
+    name = name.replace('_', ' ')
     if OTHERS.search(name) or re.search(r'(?<!\d)20[0-2]\d(?!\d)', re.sub(r'\d{4}\s?[-to]+\s?\d{4}', '', name)):
         return None
     year, ours = day.year if day else 0, re.search('caroline', name, re.I)
@@ -188,7 +205,7 @@ def station(ident, name, day, hours):
         return 'seagull'
     if re.search('atlantis', name, re.I):
         return None if DUTCH.search(name) or NORTHSEA_DUTCH.search(name) or year > 1974 or 'spokenletter' in name else 'atlantis'
-    if re.search(r'\brni\b|\brci\b|northsea|north sea|noordzee', name, re.I) or re.match(r'rni[-_ ]', ident, re.I):
+    if (re.search(r'\brni\b|\brci\b|northsea|north sea|noordzee', name, re.I) or re.match(r'rni[-_ ]', ident, re.I)) and not (0 < year < 1970 or re.search(r'caroline int|\(caroline\)', name, re.I)):
         if NORTHSEA_ENGLISH.search(re.sub('RNI|International', '', name)) and not re.search(NORTHSEA_DUTCH.pattern.replace('hans |', ''), name, re.I):
             return 'northsea'
         if NORTHSEA_DUTCH.search(name):
@@ -239,7 +256,8 @@ def described(ident, path, secs, fix):
     key = fix.get('station') or station(ident, name, day, hours)
     if not key:
         return None
-    return {'st': key, 'i': ident, 'f': path, 'd': secs, 'day': day.isoformat() if day else '', 'hours': hours, 't': fix.get('title') or title(name, hours, day)}
+    return {'st': key, 'i': ident, 'f': path, 'd': secs, 'day': day.isoformat() if day else '', 'when': day.isoformat() if day else fix.get('when', about(name)), 'hours': hours,
+            't': fix.get('title') or title(name, hours, day)}
 
 
 def tapes():
@@ -268,9 +286,9 @@ def known():
 
 
 def place(key, day):
-    """Where a station broadcast from on a day."""
-    year = int(day[:4]) if day else 9998
-    return next(where for last, where in STATIONS[key][1] if year <= last)
+    """Where a station broadcast from on a day, or in a month or a year; of one that moved, for a tape with no date, its sea."""
+    places = STATIONS[key][1]
+    return next(where for last, where in places if int(day[:4]) <= last) if day else places[0][1] if len(places) == 1 else 'in the North Sea'
 
 
 if __name__ == '__main__':

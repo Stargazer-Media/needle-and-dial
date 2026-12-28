@@ -123,6 +123,7 @@ function parseCatalog(C) {
         const [f, d, t, r0, r1] = sp(q.e), o = { k: 'prog', id: q.i, f, d: +d, t: t || sh.n || '', a: sh.a || sh.n || '', x: sh.n || '', y: x.dt || '' };
         if (Number.isFinite(q.due) && q.due >= 0) o.due = q.due; // a show on its own points: when its sound is due (06-talk.js)
         if (Array.isArray(q.by)) o.by = q.by; // which byte each half minute of its stretch starts at (tools/mp3_marks.py, src/page/08-bytes.js)
+        if (q.cut) o.cm = 'spread'; // its slot is over before it is, on a pirate station: measured with its pauses, to stop at one
         return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1 }) : o;
       });
       return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length };
@@ -134,9 +135,9 @@ function parseCatalog(C) {
     Object.defineProperty(P, 'talkshows_' + key, { value: shows, enumerable: false }); // out of the way of what walks the lists
   }
   // 6925: pirate radio, each recording "file|seconds|station|line" (line: when and where it was heard), by group g:
-  // n North American pirates off the air, s pirates' studio tapes, o the pirates' own recordings of their shows, u the
-  // 1960s British offshore stations. Between
-  // the shows, numbers stations (nums) and other signals on the band (odds), "file|seconds|title|line".
+  // n North American pirates off the air, s pirates' studio tapes, o the pirates' own recordings of their shows (u, in the
+  // weeks before 4 January 2027: the 1960s British offshore stations, since then on 558). Between the shows, numbers
+  // stations (nums) and other signals on the band (odds), "file|seconds|title|line".
   const N = C.numbers || { p: [], f: [] };
   P.pirates = N.p.flatMap((p) => p.e.map((e) => { const [f, d, a, x] = sp(e); return { k: 'prog', id: p.i, f, d: +d, t: a, a, x, g: p.g }; }));
   const fillsOf = (k) => N.f.filter((x) => x.k === k).flatMap((x) => x.e.map((e) => { const [f, d, t, l] = sp(e); return { k, id: x.i, f, d: +d, t, x: l }; }));
