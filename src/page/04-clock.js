@@ -45,7 +45,8 @@ function described(S, seg) {
       if (S.type === 'talk' && S.free) return { kick: [seg.x, seg.a].filter(Boolean).join(' · '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' }; // the pirate a recording is of, and where it was
       if (S.type === 'talk') return { kick: [seg.x, seg.a].filter((v, i, a) => v && a.indexOf(v) === i).join(' with '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : '' }; // the night station's shows
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
-    case 'ad': return { kick: 'A word from our sponsor', title: seg.t, line: seg.y ? 'Radio commercial, ' + seg.y : 'Vintage radio commercial' };
+    case 'ad': if (S.type === 'talk' && S.free) return { kick: 'Between shows', title: seg.t, line: seg.y ? fmtDate(seg.y) : '' }; // a pirate's jingles, drops and commercials
+      return { kick: 'A word from our sponsor', title: seg.t, line: seg.y ? 'Radio commercial, ' + seg.y : 'Vintage radio commercial' };
     case 'psa': return { kick: 'Public service announcement', title: seg.t, line: seg.y ? 'Radio announcement, ' + seg.y : 'Vintage radio announcement' }; // in WEMP's breaks (research/spots)
     case 'news': return /-wx$/.test(seg.nw) ? { kick: 'Weather', title: S.call + ' weather', line: seg.ns ? 'The forecast as of ' + fmtDate(seg.ns) : '' } // src/engine/06-talk.js newsBlock
       : { kick: seg.h === 'top' ? 'News at the top of the hour' : seg.h === 'own' ? 'Local news' : 'News at the half hour', title: seg.nw.indexOf(S.news + '-') === 0 ? S.call + ' News' : NEWS_NET, line: seg.ns ? 'The news as of ' + fmtDate(seg.ns) : '' };

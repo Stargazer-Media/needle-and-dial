@@ -3,8 +3,9 @@
 /* ---------- Presets: a bank of six per band, as on a car radio ---------- */
 // A press tunes to the frequency a button holds; holding it (or Shift with its number key) stores the
 // frequency the dial is on. By default the AM bank runs WHOX to WGPN and leaves out WPGE.
-const BANK = 6, PRESET_KEYS = { AM: ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'], FM: ['nocturne', 'freeform', 'tapers'], SW: ['numbers'] };
+const BANK = 6, PRESET_KEYS = { AM: ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'], FM: ['nocturne', 'freeform', 'tapers', 'fm879'], SW: ['numbers'] };
 const fLabelOf = (band, f) => (band === 'AM' ? Math.round(f) + ' AM' : band === 'SW' ? (f / 1000).toFixed(3) + ' MHz' : f.toFixed(1) + ' FM');
+const lettersOf = (S) => (S && S.fRest === S.fLabel ? S.call + ' ' : ''); // said before a frequency: nothing for 87.9, which is named for it
 const fqOf = (band, f) => (band === 'AM' ? String(Math.round(f)) : band === 'SW' ? (f / 1000).toFixed(3) : f.toFixed(1)); // a preset key's figure
 const defaultBank = (b) => Array.from({ length: BANK }, (_, k) => { const S = STATIONS.find((x) => x.key === PRESET_KEYS[b][k]); return S ? S.f : null; });
 const PRESETS = (() => {
@@ -26,8 +27,8 @@ function renderPresets() {
     // see), and a station's key then says which preset it is, the number it doesn't show. How to save is the group's
     // description.
     if (pf == null) return `<button type="button" class="empty" data-slot="${k}"><b>${k + 1}</b><span class="kl">Empty<i class="kh"> · hold to save</i></span></button>`;
-    const S = stationAt(R.band, pf), fq = fqOf(R.band, pf);
-    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${onPreset(pf)}" title="${S ? esc(nameOf(S)) + ' — ' + esc(fmtText(S, weekAt(nowS()))) : 'Between stations'}. Hold to save the dial’s frequency here instead."${S ? ` data-key="${S.key}"` : ''}>${S ? `<b>${S.call}</b><span class="kf1"> ${fq}</span><span class="kl"><i>${esc(nameOf(S))}</i><span class="kf2"><i> · </i>${fq}</span></span><span class="sr">, preset ${k + 1}</span>` : `<b>${k + 1}</b><span class="kl">${fq}</span><span class="sr">${fLabelOf(R.band, pf).slice(fq.length)}, between stations</span>`}</button>`;
+    const S = stationAt(R.band, pf), fq = fqOf(R.band, pf), by = S && S.call === fq ? S.band : fq; // 87.9's own name is its figure
+    return `<button type="button" data-slot="${k}"${S ? ` data-i="${STATIONS.indexOf(S)}"` : ''} aria-pressed="${onPreset(pf)}" title="${S ? esc(nameOf(S)) + ' — ' + esc(fmtText(S, weekAt(nowS()))) : 'Between stations'}. Hold to save the dial’s frequency here instead."${S ? ` data-key="${S.key}"` : ''}>${S ? `<b>${S.call}</b><span class="kf1"> ${by}</span><span class="kl"><i>${esc(nameOf(S))}</i><span class="kf2"><i> · </i>${by}</span></span><span class="sr">, preset ${k + 1}</span>` : `<b>${k + 1}</b><span class="kl">${fq}</span><span class="sr">${fLabelOf(R.band, pf).slice(fq.length)}, between stations</span>`}</button>`;
   }).join('');
   if (on) $(`#presets button[data-slot="${on.dataset.slot}"]`).focus();
   // Reset and Share show once the band's keys differ from the ones it came with; their names say which band.
@@ -44,7 +45,7 @@ function savePreset(k) {
   storePresets();
   renderPresets();
   const btn = $(`#presets button[data-slot="${k}"]`); if (btn) { btn.classList.add('saved'); setTimeout(() => btn.classList.remove('saved'), 700); }
-  const was = prev != null && Math.abs(prev - f) > 1e-6 ? prev : null, P = was != null ? stationAt(b, was) : null, name = (x, F) => (F ? F.call + ' ' : '') + fLabelOf(b, x);
+  const was = prev != null && Math.abs(prev - f) > 1e-6 ? prev : null, P = was != null ? stationAt(b, was) : null, name = (x, F) => lettersOf(F) + fLabelOf(b, x);
   tell(`Saved ${name(f, S)} to preset ${k + 1}.` + (was != null ? ` It held ${name(was, P)}; Undo, under the presets, puts it back.` : ''));
   if (was == null) { undoDone(); return; }
   offerUndo({ b, k, prev: was }, `Saved ${S ? S.call : fLabelOf(b, f)} to preset ${k + 1}`);
@@ -65,7 +66,7 @@ function undoPreset() {
   storePresets();
   undoDone(); if (b === R.band) renderPresets();
   if (k === BANK) tell(`The ${bandName(b)} presets are yours again.`);
-  else { const P = stationAt(b, prev); tell(`Preset ${k + 1} is ${P ? P.call + ' ' : ''}${fLabelOf(b, prev)} again.`); }
+  else { const P = stationAt(b, prev); tell(`Preset ${k + 1} is ${lettersOf(P)}${fLabelOf(b, prev)} again.`); }
   if (back) { const kb = $(`#presets button[data-slot="${k === BANK ? 0 : k}"]`); if (kb) kb.focus(); }
 }
 // Power first (Matt's idea; roadmap, Phase 2): a key pressed with the set off moves the pointer, as a mechanical push
@@ -74,7 +75,7 @@ function pressPreset(k) {
   const pf = PRESETS[R.band][k];
   if (pf == null) { $('#sr').textContent = `Preset ${k + 1} is empty. Hold it, or press Shift and ${k + 1}, to save the frequency the dial is on.`; adviseOn(k); return; }
   sweepTo(R.band, pf, 700);
-  if (!R.on) { const S = stationAt(R.band, pf); $('#sr').textContent = `${S ? S.call + ' ' : ''}${fLabelOf(R.band, pf)}. The radio is off: Power turns it on.`; }
+  if (!R.on) { const S = stationAt(R.band, pf); $('#sr').textContent = `${lettersOf(S)}${fLabelOf(R.band, pf)}. The radio is off: Power turns it on.`; }
 }
 // An empty key, pressed: the line under the keys says what it's for, for a few seconds.
 const HELP = $('#presetHelp [aria-hidden]').innerHTML;

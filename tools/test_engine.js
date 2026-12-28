@@ -1053,6 +1053,9 @@ for (const S of STATIONS) {
   if (!it || it.id !== 'from-wkac+aired-2011+after-dial' || at0(it.parts[1].at) !== at0(2.8 + INTRO_JOIN - 0.2) || at0(it.parts[2].at) !== at0(it.parts[1].at + 2.1 + PROMO_JOIN - 0.2) || at0(it.end) !== at0(it.parts[2].at + 3)) bad(`introductions: the town, its year and what's after them, in turn (${it && it.id})`);
   if (says(['wkac', '', ''], 12) !== 'from-wkac+aired-archive') bad('introductions: a show with no year comes by way of the Archive');
   if (says(['wkac', '1999', ''], 12) !== 'sweeper-1' || says(['kdth', '2011', ''], 12) !== 'sweeper-1' || says(['wkac', '2011', 'other'], 12) !== 'sweeper-1' || says(['wkac', '2011', 'dial'], 7) !== 'sweeper-1') bad('introductions: the sweeper where one isn\'t recorded, or doesn\'t fit');
+  // A pirate's (87.9, 558) gives its own name first, its plain IDs in turn, where the break has room for one.
+  const pir = Object.assign({ legal: [{ id: 'legal-1', end: 2.4, v0: 0.2 }, { id: 'legal-2', end: 3, v0: 0.2 }] }, kn), led = (n, d) => (introTake(pir, { fr: ['wkac', '2011', '', 1], n, d }) || {}).id;
+  if (led(0, 12) !== 'legal-1+from-wkac+aired-2011' || led(1, 12) !== 'legal-2+from-wkac+aired-2011' || led(0, 6) !== 'from-wkac+aired-2011') bad(`introductions: a pirate's, its own name first where it fits: ${led(0, 12)}, ${led(1, 12)}, ${led(0, 6)}`);
   const t = (y, m, d) => Date.UTC(y, m - 1, d, 18) / 1000;
   const zones = [[t(2027, 1, 4), -360, 'ct'], [t(2027, 7, 4), -360, 'mt'], [t(2027, 7, 4), -420, 'pt'], [t(2027, 1, 4), -420, 'mt'], [t(2027, 1, 4), -600, 'et'], [t(2027, 1, 4), 0, 'et'], [t(2027, 7, 4), -240, 'et']];
   for (const [when, local, want] of zones) if (promoZone(when, local) !== want) bad(`promos: a clock ${local} minutes from UTC on ${new Date(when * 1000).toISOString().slice(0, 10)} should hear ${want}, not ${promoZone(when, local)}`);

@@ -26,10 +26,10 @@ SHORTEST = 1500  # seconds: a shorter recording of a show isn't the show
 SOURCES = {
     'cat': ('Pirate Cat Radio', 'San Francisco'),
     'glr': ('Green Light Radio', 'Boulder, Colorado'),
-    'kbfr': ('Boulder Free Radio', 'Boulder, Colorado'),
-    'frsc': ('Free Radio Santa Cruz', 'Santa Cruz, California'),
+    'kbfr': ('Boulder Free Radio', 'Colorado'),
+    'frsc': ('Free Radio Santa Cruz', 'California'),
     'kaos': ('KAOS Radio', 'Austin, Texas'),
-    'olympia': ('Free Radio Olympia', 'Olympia, Washington'),
+    'olympia': ('Free Radio Olympia', 'Washington'),
     'ny': ('Pirates of New York', 'New York'),
 }
 
