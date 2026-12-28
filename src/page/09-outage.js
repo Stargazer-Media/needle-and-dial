@@ -112,7 +112,7 @@ function startSeg(S, c, cont) {
   else { const k = clip('interval', S); carry(k.url, 'interval', c.start, k.len, true, what); }
   clip('id', S); clip('interval', S); annAhead(S, c);
   setMediaSession(S, seg);
-  if (!justTold()) $('#sr').textContent = S.call + ' ' + S.fLabel + ': ' + describe(S, seg).title;
+  if (!justTold()) $('#sr').textContent = S.call + ' ' + S.fRest + ': ' + describe(S, seg).title;
   if (lost) { dlog(`${S.call}: “${seg.t}” follows a part that wouldn’t load`); startFiller('the part before it would not load'); }
 }
 function warmNext(c) {
