@@ -1,0 +1,89 @@
+{
+ "note": "The comedies Laugh Line lacked: series the Old Time Radio Researchers have no set of (research/library/otr.md), whose recordings other people posted (Matt's yes, 27 Dec 2026). For each: search, the names that find its uploads; index, how the radio index's titles of it open (a pattern); sets, the uploads read whole, each with a pattern its files' names must match, or none; years, its first and last; minutes, how long its programs ran, from a date on; daily, when it became one; not, titles that are no episode of it; skip, an item, or one file of one, that isn't it; dates, one put right; says, what names it when it's heard.",
+ "series": {
+  "My Favorite Husband": {
+   "search": [
+    "My Favorite Husband"
+   ],
+   "index": "My Favorite Husband",
+   "sets": {
+    "my-favorite-husband-1949-09-30-55-womens-club-election": "",
+    "MyFavoriteHusbandOTR1948-1951": "",
+    "my-favorite-husband-high-quality": "",
+    "MyFavoriteHusband": "",
+    "MyFavoriteHusband_201708": "",
+    "MyFavoriteHusband_866": ""
+   },
+   "years": [
+    1948,
+    1951
+   ],
+   "minutes": [
+    [
+     "1948-01-01",
+     20,
+     65
+    ]
+   ],
+   "says": "favorite husband|lucille ball|cooper|cugat|\\bliz\\b|jell-?o"
+  },
+  "The Burns and Allen Show": {
+   "search": [
+    "Burns and Allen",
+    "Burns Allen",
+    "George Burns Gracie Allen",
+    "Burns & Allen"
+   ],
+   "index": "(?:The )?Burns and Allen(?: Show)?",
+   "sets": {
+    "BDP_BurnsAllen": "",
+    "the-burns-and-allen-show-1934-09-26-2-leaving-for-america": "",
+    "TheBurnsAndAllenShow062545-22650": "",
+    "TheBurnsAllenShow": "",
+    "burns-allen": "",
+    "BurnsAllan": ""
+   },
+   "years": [
+    1932,
+    1950
+   ],
+   "minutes": [
+    [
+     "1932-01-01",
+     20,
+     65
+    ]
+   ],
+   "says": "burns|allen|gracie|george"
+  },
+  "The Life of Riley": {
+   "search": [
+    "Life of Riley",
+    "Life of Reilly"
+   ],
+   "index": "(?:The )?Life of Riley",
+   "sets": {
+    "BDP_LifeOfRiley": "",
+    "life-of-riley-1944-04-23-15-proxy-wedding-part-2": "",
+    "TheLifeOfRiley": "",
+    "TheLifeOfRiley_1949": "",
+    "TheLifeOfRiley19501951": "",
+    "LifeOfRiley19450908TwoWeeksVacation": "",
+    "LifeOfRiley480619FathersDayBathrobes": "",
+    "LifeOfRiley500616TwoTVsForFathersDay": ""
+   },
+   "years": [
+    1941,
+    1951
+   ],
+   "minutes": [
+    [
+     "1941-01-01",
+     20,
+     65
+    ]
+   ],
+   "says": "riley|bendix|junior|babs|peg\\b"
+  }
+ }
+}

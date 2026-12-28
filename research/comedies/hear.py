@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
+"""Which copy of each comedy's broadcast sounds best, and whether it is that broadcast.
+
+copies.py puts every copy of a broadcast together; most have three or four. Matt's rule for one recording posted many
+times is to keep the best of them, so this listens to the copies worth it (worth(): the best bit rates there are, and the
+best of those below), a stretch of each at the same places, and measures
+
+  voice, floor   the level of its voices and of the quiet between them (tools/loudness_survey.js's 95th and 10th
+                 percentiles), whose difference is how clean it is
+  top            how high in pitch the voices still stand clear of the noise, in kHz: a tape of a transcription disc
+                 reaches 7 or 8, a copy of a copy at a low bit rate 3 or 4
+  clip           how many of a thousand samples are at the very top, distorted
+
+and picks one (choose()). Of the one picked a speech recognizer then hears the opening and a stretch of the middle, to say
+whether its series is named there (series.json's "says"), whether somebody of our own day introduces it, and what's said,
+as a handful of numbers that tell one program from another without its words (sketch()), so two dates of one recording show.
+
+    python3 research/comedies/hear.py 2 16     # the second of sixteen shares (library-survey.yml's comedyheard_ parts)
+
+The words go to the run's log and nowhere else, as KOTW's do (research/kotw/listen.py); what's saved, in
+research/library/comedyheard_N.json.gz, is the numbers. A broadcast heard before isn't heard again, unless its copies have
+changed, or the rule has and picks another of them. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg and
+requirements/listen.txt.
+"""
+import glob
+import gzip
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LIBRARY = os.path.join(os.path.dirname(HERE), 'library')
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'kotw'))
+import copies  # noqa: E402
+
+RATE = 32000  # samples a second to measure at: nothing here has a voice above 16 kHz
+PLACES, STRETCH = (0.22, 0.5, 0.78), 20  # where in a copy it's measured, and the seconds of each
+OPENING, MIDDLE = 110, 60  # seconds heard of the one picked, from its start and from its middle
+HOURS = 4.6  # how long a share may run
+MODERN = re.compile(r"\b(?:podcast|web ?site|dot com|www|internet|old[- ]time radio|radio classics|when radio was|golden (?:age|days)|cassette|re-?broadcast|nostalgi\w+|vintage|collectors?|"
+                    r"archives?|mp3|compact disc|years ago|originally (?:aired|broadcast|heard)|first (?:aired|heard|broadcast)|this (?:program|episode|show|broadcast) (?:was|is) from|"
+                    r"nineteen (?:thirty|forty|fifty)|armed forces radio)\b", re.I)
+
+
+def tier(k):
+    """How much of the sound a copy's bit rate keeps: 2 from 96 kb/s, 1 from 48, 0 below."""
+    return 2 if k >= 96 else 1 if k >= 48 else 0
+
+
+def worth(cs):
+    """The copies of a broadcast worth listening to: one of each file, however many uploads have it (the same length and
+    bit rate), the sets' before the radio index's; none much shorter than the rest; the best three there are by bit rate,
+    and the best of the next bit rates down."""
+    ones = {}
+    for c in sorted(cs, key=lambda c: (c['x'], -c['k'], c['i'], c['f'])):
+        if not any(abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1 for o in ones.values()):
+            ones[(c['i'], c['f'])] = c
+    longest = sorted((c['s'] for c in ones.values()), reverse=True)
+    usual = longest[min(1, len(longest) - 1)]  # the second longest: one alone may have something else on its end
+    whole = [c for c in ones.values() if c['s'] >= 0.9 * usual] or list(ones.values())
+    by = sorted(whole, key=lambda c: (-tier(c['k']), c['x'], -c['k'], c['i'], c['f']))
+    best = [c for c in by if tier(c['k']) == tier(by[0]['k'])]
+    return best[:3] + [c for c in by if tier(c['k']) < tier(by[0]['k'])][:1]
+
+
+def stretch(ident, name, start, secs, rate):
+    """A stretch of a recording as mono samples, asked of the Archive for that stretch alone."""
+    import listen
+    import numpy as np
+    for wait in (5, 20, 60, 0):
+        r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-user_agent', listen.UA, '-ss', f'{start:.1f}', '-t', str(secs), '-i', listen.archive.download_url(ident, name),
+                            '-ac', '1', '-ar', str(rate), '-f', 's16le', '-'], capture_output=True, timeout=300)
+        if r.stdout or not wait:
+            break
+        time.sleep(wait)
+    if not r.stdout:
+        raise OSError(r.stderr.decode('utf-8', 'replace').strip()[-160:] or 'no sound')
+    return np.frombuffer(r.stdout, np.int16).astype(np.float32) / 32768
+
+
+def quality(x):
+    """How a copy sounds, from its stretches put together: {voice, floor, top, clip}."""
+    import numpy as np
+    block = RATE // 10
+    b = x[:len(x) // block * block].reshape(-1, block)
+    level = 10 * np.log10(np.mean(b ** 2, axis=1) + 1e-12)
+    level = level[level > -90]
+    if len(level) < 50:
+        return None
+    size = 1024
+    frames = np.lib.stride_tricks.sliding_window_view(x, size)[::size // 2] * np.hanning(size)
+    power = np.abs(np.fft.rfft(frames)) ** 2
+    loud = power.sum(axis=1)
+    order = np.argsort(loud)
+    order = order[loud[order] > 1e-9]
+    said, hush = power[order[-len(order) // 3:]].mean(axis=0), power[order[:max(8, len(order) // 7)]].mean(axis=0)
+    per = 8  # bins of 31 Hz to a band of 250
+    bands = min(len(said), len(hush)) // per
+    s = 10 * np.log10(said[:bands * per].reshape(bands, per).mean(axis=1) + 1e-12)
+    h = 10 * np.log10(hush[:bands * per].reshape(bands, per).mean(axis=1) + 1e-12)
+    clear = np.nonzero((s - h >= 8) & (s >= s.max() - 60))[0]
+    return {'voice': round(float(np.percentile(level, 95)), 1), 'floor': round(float(np.percentile(level, 10)), 1),
+            'top': round((int(clear[-1]) + 1) * per * RATE / size / 1000, 2) if len(clear) else 0, 'clip': round(1000 * float(np.mean(np.abs(x) >= 0.985)), 2)}
+
+
+def measured(c):
+    try:
+        import numpy as np
+        return quality(np.concatenate([stretch(c['i'], c['f'], c['s'] * at, STRETCH, RATE) for at in PLACES]))
+    except Exception as e:  # noqa: BLE001  (a file gone or garbled: say so and go on)
+        print(f"FAILED {c['i']}/{c['f']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
+        return None
+
+
+def score(c, q):
+    """How good a copy is: how far its voices stand above the quiet between them, in decibels, and a few more for each kHz
+    of their sound that's left and for a bit rate that keeps it, less for distortion."""
+    return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip'])
+
+
+def choose(cs, qs):
+    """The number of the copy to keep: the best by score(); a set's before an item of its own that's hardly better, so the
+    Archive is asked for fewer. None if none could be measured."""
+    ok = [n for n, q in enumerate(qs) if q]
+    if not ok:
+        return None
+    top = max(score(cs[n], qs[n]) for n in ok)
+    return min((n for n in ok if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (cs[n]['x'], -score(cs[n], qs[n])))
+
+
+def sketch(text, n=24):
+    """What's said, as the least n of a number for each four words in a row: two hearings of one recording share most of
+    them, two programs none."""
+    ws = re.findall(r"[a-z0-9']+", text.lower())
+    return sorted({int(hashlib.blake2b(' '.join(ws[k:k + 4]).encode(), digest_size=5).hexdigest(), 16) for k in range(len(ws) - 3)})[:n]
+
+
+def numbers(row):
+    """A saved row's copies as choose() takes them: their bit rates and whose they are, and what was measured of each."""
+    return ([{'i': c[0], 'f': c[1], 's': c[2], 'k': c[3], 'x': bool(copies.INDEX.match(c[0]))} for c in row['c']],
+            [dict(zip(('voice', 'floor', 'top', 'clip'), c[4:], strict=True)) if len(c) > 4 else None for c in row['c']])
+
+
+def before():
+    """What earlier runs heard: {(series, date, title): its row}, and each share's own rows."""
+    known, own = {}, {}
+    for p in glob.glob(os.path.join(LIBRARY, 'comedyheard_*.json.gz')):
+        with gzip.open(p, 'rt', encoding='utf-8') as f:
+            rows = json.load(f)['heard']
+        own[int(re.search(r'_(\d+)\.', os.path.basename(p))[1])] = rows
+        known.update({tuple(r['b']): r for r in rows})
+    return known, own
+
+
+def wanted(only=()):
+    """Every broadcast of the series (series.json), with the copies worth listening to."""
+    items, sets = copies.found(), copies.series()
+    return [{'b': [name, b['d'], b['t']], 'c': worth(b['c'])} for name, cfg in sets.items() if not only or name in only for b in copies.broadcasts(name, cfg, items)]
+
+
+def main():
+    part, parts = int(sys.argv[1]), int(sys.argv[2])
+    import listen
+    known, own = before()
+
+    def over(w):
+        """What a broadcast's copies measured in an earlier run, if they were these."""
+        row = known.get(tuple(w['b']))
+        return numbers(row)[1] if row and [(c[0], c[1]) for c in row['c']] == [(c['i'], c['f']) for c in w['c']] and any(len(c) > 4 for c in row['c']) else None
+    rows = [w for w in wanted(sys.argv[3:]) if not (over(w) and 'says' in known[tuple(w['b'])] and choose(w['c'], over(w)) == known[tuple(w['b'])]['n'])]
+    mine = rows[part - 1::parts]
+    sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
+    print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)
+
+    def fetched(w):
+        """A broadcast's copies measured, one of them chosen, and its opening and middle."""
+        qs = over(w) or [measured(c) for c in w['c']]
+        n = choose(w['c'], qs)
+        if n is None:
+            return w, qs, n, None
+        c = w['c'][n]
+        try:
+            return w, qs, n, [stretch(c['i'], c['f'], 0, OPENING, listen.SR), stretch(c['i'], c['f'], c['s'] * 0.5, MIDDLE, listen.SR)]
+        except Exception as e:  # noqa: BLE001
+            print(f"FAILED {c['i']}/{c['f']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
+            return w, qs, n, None
+
+    with ThreadPoolExecutor(4) as pool:
+        waiting = []
+        for w in mine + [None] * 6:  # a few broadcasts ahead of the recognizer
+            if w and time.time() - t0 < HOURS * 3600:
+                waiting.append(pool.submit(fetched, w))
+            if len(waiting) < 6 and w:
+                continue
+            if not waiting:
+                break
+            w, qs, n, x = waiting.pop(0).result()
+            row = {'b': w['b'], 'c': [[c['i'], c['f'], c['s'], c['k'], *([q['voice'], q['floor'], q['top'], q['clip']] if q else [])] for c, q in zip(w['c'], qs, strict=True)], 'n': n}
+            print(f"\n## {' | '.join(w['b'])}", flush=True)
+            for k, (c, q) in enumerate(zip(w['c'], qs, strict=True)):
+                print(f"{'->' if k == n else '  '} {c['k']:3d} kb/s {c['s'] / 60:4.1f} min " + (f"clean {q['voice'] - q['floor']:4.1f} (voice {q['voice']}, floor {q['floor']}) top {q['top']} kHz clip {q['clip']} score {score(c, q):.1f}" if q else 'not measured')
+                      + f" {c['i']}/{c['f']}")
+            if x:
+                opens, middle = (listen.blot(ears.hear(y)[0]) for y in x)
+                says = re.compile(sets[w['b'][0]]['says'], re.I)
+                row.update(says=len(says.findall(opens + ' ' + middle)), words=[len(opens.split()), len(middle.split())], modern=sorted({m.lower() for m in MODERN.findall(opens)}), sketch=sketch(middle))
+                print('OPENS ' + ' '.join(opens.split()[:150]) + '\nMIDDLE ' + ' '.join(middle.split()[:60]), flush=True)
+            done.append(row)
+    again = {tuple(r['b']) for r in done}
+    with gzip.open(os.path.join(LIBRARY, f'comedyheard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
+        json.dump({'heard': [r for r in own.get(part, []) if tuple(r['b']) not in again] + done}, f, separators=(',', ':'), ensure_ascii=False)
+    print(f'\n{len(done)} heard in {(time.time() - t0) / 60:.0f} minutes', flush=True)
+
+
+if __name__ == '__main__':
+    main()
