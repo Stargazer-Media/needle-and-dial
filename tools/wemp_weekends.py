@@ -277,8 +277,9 @@ def near_off(d, night):
 
 def bell_counts(b, key, used, show, full):
     """Whether one of Art Bell's nights counts: one recording of the show, at least full long, not stream-only, not
-    drafted already."""
-    return bool(b) and key not in used and b.get('show') == show and len(b['files']) == 1 and b['secs'] >= full and not b.get('stream')
+    drafted already, and that night's own."""
+    return (bool(b) and key not in used and key not in WN.ANOTHER_NIGHT and b.get('show') == show and len(b['files']) == 1
+            and b['secs'] >= full and not b.get('stream'))
 
 
 def pick_earlier(night, best, used):

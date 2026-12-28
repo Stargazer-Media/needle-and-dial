@@ -1,10 +1,11 @@
 # Measures every file of a library not yet measured, on GitHub's servers, which can reach the Archive: each file's
 # loudness and true peak, the silence at its ends and, for Mission Control's tapes, the pauses in the talk
 # (tools/loudness_survey.js). A plan works out what is left (tools/measure_list.py writes the library's list) and how
-# many machines to share it over, one for every ten hours of sound and twenty at most; the machines measure their
-# shares; a last job joins their results, derives the levels (tools/levels.js) and commits catalog/measurements.json
-# and catalog/levels.json to the branch the run is on. Files already measured are skipped, so a run resumes, and one
-# whose download failed is tried again (--retry-errors), as is a tape measured by an earlier rule (--redo-tapes).
+# many machines to share it over, one for every ten hours of sound and as many at most as a run has lanes
+# (tools/lanes.py); the machines measure their shares; a last job joins their results, derives the levels
+# (tools/levels.js) and commits catalog/measurements.json and catalog/levels.json to the branch the run is on. Files
+# already measured are skipped, so a run resumes, and one whose download failed is tried again (--retry-errors), as is a
+# tape measured by an earlier rule (--redo-tapes).
 # The machines that read the Archive and run ffmpeg hold a token that can only read; the commit is a job of its own
 # (save-results.yml). The weekly Archive check measures new and changed files the same way.
 #
@@ -41,17 +42,22 @@ permissions:
 # One run at a time, each from the branch as it stands when it starts (not the commit that queued it), so a run
 # queued behind another sees its results: on 1 Dec two runs both measured Apollo 12's 359-AAA, and the second
 # couldn't commit over the first.
+# Every run waits its turn, in order (queue: max): by default GitHub keeps one waiting, and cancels it when another queues.
 concurrency:
   group: measure
   cancel-in-progress: false
+  queue: max
 
 jobs:
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read # who is in which lane (tools/lanes.py)
     outputs:
       todo: ${{ steps.plan.outputs.todo }}
-      shards: ${{ steps.plan.outputs.shards }}
+      matrix: ${{ steps.lanes.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -66,15 +72,23 @@ jobs:
           LIBRARY: ${{ inputs.library || 'pirates' }}
         run: |
           python3 tools/measure_list.py "$LIBRARY"
-          node tools/loudness_survey.js plan dist/measure-list.json catalog/measurements.json --retry-errors --redo-tapes
+          node tools/loudness_survey.js plan dist/measure-list.json catalog/measurements.json --retry-errors --redo-tapes --machines "$(python3 tools/lanes.py --count)"
+      # A lane for each share, which takes some minutes, so listening and measuring never hold every machine (tools/lanes.py)
+      - id: lanes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARDS: ${{ steps.plan.outputs.shards }}
+        run: python3 tools/lanes.py --short shard "$SHARDS"
 
   measure:
     needs: plan
     if: needs.plan.outputs.todo != '0'
     strategy:
       fail-fast: false
-      matrix:
-        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }} # each share and its lane
+    concurrency: # its turn in the lane (tools/lanes.py)
+      group: ${{ matrix.lane }}
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
