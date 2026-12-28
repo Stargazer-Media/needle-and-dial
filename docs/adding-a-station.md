@@ -76,15 +76,16 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
   The label `preview` on the pull request puts it, and the branch's page, on the site for a phone (see
   [workflows.md](workflows.md)).
 - [ ] Its update in `src/updates.json`, dated its first day: the Updates page has it under Coming up until then. With it
-  goes a `popup`, which the radio's page shows everyone once in the four weeks from that day, over the radio, with the
-  station's poster to press ([playback.md](playback.md)):
+  goes a `popup`, which the radio's page shows once on that day, from midnight Eastern to midnight, to everyone who knew
+  the site before, over the radio, with the station's poster to press ([playback.md](playback.md)):
   `"popup": {"id": "840", "stations": ["kotw", "wemp"], "text": "By day it's KOTW, …"}`. Its `id` is a name no other has
   had, since a browser keeps the ones it has closed. Its title is the update's, short enough for two lines on a phone,
   and its `text` has 280 letters at most: what the station is, for someone who has never heard of it. It waits by
-  itself until all its `stations` are on the dial, so a launch that slips holds it back. Look it over before its day
-  with `?popup=840` after the page's address, on a phone too; `tools/test_popups.js` opens each on six screens. A
-  feature as big as a station gets one the same way, with a `link` to its place on the page instead of stations:
-  `["See the Radio Log", "#log"]`.
+  itself until all its `stations` are on the dial, so a launch that's hours late holds it back; one that slips by a day
+  or more needs the update's date moved, or nobody sees it. Look it over before its day with `?popup=840` after the
+  page's address, on a phone too; `tools/test_popups.js` opens each on eight screens. A feature as big as a station gets
+  one the same way, with a `link` to its place on the page instead of stations: `["See the Radio Log", "#log"]`. Its day
+  ends at midnight Eastern as well, so one that goes live in the evening is dated the day after.
 - [ ] Merge. Saturday's draft takes the catalog as it stands, so the station airs from the Monday after.
 - [ ] To bring it into a week already drafted: `python3 tools/snapshot.py --add <key> --week <Monday>`, which leaves
   every other station as drafted (see [runbook.md](runbook.md)).
