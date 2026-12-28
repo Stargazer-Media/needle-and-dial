@@ -45,6 +45,30 @@ The measuring also starts by itself every Tuesday at 08:53 UTC, on `main`, for t
 next three weeks: some 300 hours of sound a week, which is more than Saturday's Archive check has time to measure. A
 Tuesday that GitHub skips loses nothing, because each run takes whatever of the three weeks is still to measure.
 
+## The machines that listening and measuring may hold
+
+GitHub runs 20 of this account's jobs at a time, for all the branches together, and at most five of those on Macs.
+Listening to a library, or measuring it, can use as many machines as it's given, for hours. On the night of 27 December
+2026 such runs held 16 or more of the 20 for ten hours, and merges, previews and publishes waited behind them, one
+preview for an hour and a half. So since 28 December they have a limit, whatever branches they're on: 16 machines at
+once to begin with, which leaves four for everything else.
+
+- **Lanes.** Each part of a survey, share of a measuring run or station's weather takes a lane: a concurrency group, in
+  which GitHub runs one job at a time. There are as many lanes as machines they may hold. Most are for any run
+  (`listening-1` on, twelve to begin with). The rest are for short runs alone (`listening-short-1` on, four to begin
+  with), because one would wait hours in line behind a long run's job. A short run is one of four jobs or fewer, or one
+  that says it is: the measuring, the weather and 840's week. A run's first job deals the rest out to the lanes with the
+  fewest in line (`tools/lanes.py`), and each job's name says which lane it has.
+- **Waiting is normal.** A job that waits for its lane says so on its page ("This job is waiting on ... to complete before
+  running"), and a run whose jobs all wait says "Waiting". Nothing cancels them: up to 100 wait in a line, and go in
+  order. A run in more parts than there are lanes isn't done sooner, because the rest of them only wait.
+- **To change the limit**, change `LONG` and `SHORT` at the top of `tools/lanes.py`, and nothing else. Leave some of the
+  account's machines free: with a plan that has more of them, there can be more lanes. A branch goes by its own copy of
+  the file, and one from before 28 December 2026 has no limit at all, so bring `main` into it before its next run.
+- **A new workflow** whose matrix is worked out by the run itself, and so can be any size, needs a lane for each job, as
+  `measure.yml` has. CI fails without it (`tools/test_lanes.py`). A small matrix that's written out in its workflow needs
+  none.
+
 ## The count of who wrote what
 
 Who wrote what (`.github/workflows/credits.yml`) counts every night, at 08:23 UTC, how much of the project each Claude
