@@ -77,6 +77,8 @@ def write(library):
         for key in OTR:
             lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
             files += [{'pool': key, 'id': s['i'], 'f': p[0], 'd': int(p[1]), 't': p[2]} for s in lib['s'] for p in (e.split('|') for e in s['e'])]
+        only = {tuple(x) for x in json.load(open(os.path.join(ROOT, 'research', 'library', 'measure_only.json'), encoding='utf-8'))['files']}  # FOR ONE RUN
+        files = [x for x in files if (x['id'], x['f']) in only]  # FOR ONE RUN
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'otr', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in OTR}, 'files': files}, f)
     elif library == 'storytime':
