@@ -327,13 +327,13 @@ places every one and every station's week ends when it should.
   Fibber McGee and Molly on 5 September 1939, with a season of Tuesdays at 9:30, not with two and a half years of
   Mondays. So does the Jack Benny Program, on 14 October 1934, the first of its Sundays at 7 (28 Dec), for a Sunday
   evening that's whole from the first week. The classics added to the other stations the same month have the hours of
-  Radio Mirror's listings of 1940 to 1951: The Shadow at 5:30 on Sundays, Superman at 5:15 on weekdays, Sherlock
-  Holmes at 8:30 on Mondays and Gang Busters at 9 on Saturdays; and some start partway, on the night or with the
-  chapter they're known for: Sherlock Holmes in May 1944, on Mondays, and I Love a Mystery with "The Thing That Cries
-  in the Night". A known slot that the show before it runs into, or that the clock's rules can't start it on, is given
-  up for that night, and the show goes in with the rest: a recording a few seconds over 29:50 can't start at half
-  past, as nearly all of Red Skelton's first season of Tuesdays are, so his run starts with the second, on 15
-  September 1942.
+  Radio Mirror's listings of 1940 to 1951: The Shadow at 5:30 on Sundays, Superman at 5:15 on weekdays (three a week
+  until 1942), Sherlock Holmes at 8:30 on Mondays and Gang Busters at 9 on Saturdays; and some start partway, on the
+  night or with the chapter they're known for: Sherlock Holmes in May 1944, on Mondays, and I Love a Mystery with "The
+  Thing That Cries in the Night". A known slot that the show before it runs into, or that the clock's rules can't start
+  it on, is given up for that night, and the show goes in with the rest: a recording a few seconds over 29:50 can't
+  start at half past, as nearly all of Red Skelton's first season of Tuesdays are, so his run starts with the second, on
+  15 September 1942.
 - Whodunit's early hour may run on to 6:30, and the evening then starts when it ends. That takes a day with four serials,
   one of them too long for its quarter hour, or with one of I Love a Mystery's half hours: two in all of 2027.
 - Whodunit alone has about 80 series, more than its evenings hold at once. So the big names and the newest series start

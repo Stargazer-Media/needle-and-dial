@@ -15,10 +15,10 @@ end: Fibber McGee and Molly would otherwise have been two years on Mondays first
 `short` episodes, plays only there (slotOnly), and leaves the rotation: no part of a serial turns up out of place. A
 serial with no dates (Planet Man) is a strip, its chapters in order on the days it names. Undated episodes of other
 series stay in the rotation alone, or come after the run, one a week, where the rotation doesn't play the series. A
-series named in `later` comes to the evenings on the Monday given, its run from its
-start then, so the short runs take turns through the year: all of Whodunit's at once would crowd its nights, and what a
-crowded night sheds is the big names, as the rotation plays them too. Till its Monday the rotation plays it, one of
-fewer than `short` episodes too; only a serial waits.
+series named in `later` comes to the evenings on the Monday given, its run from its start then, so the short runs take
+turns through the year: all of Whodunit's at once would crowd its nights, and what a crowded night sheds is the big
+names, as the rotation plays them too. Till its Monday the rotation plays it, one of fewer than `short` episodes too;
+only a serial waits.
 
 Marathons. Saturday and Sunday afternoons each hold one series for one to three hours by the length of its run, from
 where its last marathon ended, the stations' series in turn, longest run first. A series' first marathon starts
