@@ -2,12 +2,12 @@
  "made": "2026-12-28",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 38,
-  "creative commons": 500,
-  "items": 8634,
-  "no licence stated": 5556,
-  "public domain dedication": 245,
-  "public domain mark": 2295
+  "cc0": 39,
+  "creative commons": 506,
+  "items": 8514,
+  "no licence stated": 5437,
+  "public domain dedication": 250,
+  "public domain mark": 2282
  },
  "other licences": {},
  "licences": {
@@ -114,6 +114,10 @@
   "by-nd/2.0/uk": [
    "CC BY-ND 2.0 UK",
    "https://creativecommons.org/licenses/by-nd/2.0/uk/"
+  ],
+  "by-nd/3.0": [
+   "CC BY-ND 3.0",
+   "https://creativecommons.org/licenses/by-nd/3.0/"
   ],
   "by-nd/3.0/de": [
    "CC BY-ND 3.0 DE",
@@ -744,6 +748,10 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Blue_Beetle_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Boston_Blackie_Singles": [
    "by-nc-sa/3.0",
    "Old Time Radio Researchers Group"
@@ -882,6 +890,10 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Magic_Island_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Mel_Blanc_Singles": [
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
@@ -970,6 +982,10 @@
    "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Strange_Dr_Weird_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Suspense_Singles": [
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
@@ -997,6 +1013,9 @@
   "OTRR_YoursTrulyJohnnyDollar_Singles": [
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
+  ],
+  "OTR_DICKTRACY": [
+   "by-nc-nd/3.0/us"
   ],
   "OtherSideOfTheTracksAcidWesterns": [
    "by-nc-nd/3.0"
@@ -1093,6 +1112,10 @@
    "by-nc-sa/3.0",
    "Mastertoaster Recordings"
   ],
+  "TheClock": [
+   "by-nc-sa/2.5",
+   "The Clock"
+  ],
   "TheCrystalShip6.925504MHz26Feb130": [
    "by-nc-sa/3.0",
    "swling.com"
@@ -1112,6 +1135,9 @@
   "TheRogueUnit6-1-07": [
    "by-nc-nd/4.0",
    "The Commander"
+  ],
+  "TheThinManOTR": [
+   "by-nd/3.0"
   ],
   "The_Four_Seasons_Vivaldi-10361": [
    "by-sa/3.0",
