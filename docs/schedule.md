@@ -87,7 +87,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   in `src/stations.json`, and `late` on the station's line; `lateStart` in `src/engine.js`). It began with Laugh Line,
   and Matt had it switched on for the other four too (28 Dec 2026). Many of the old recordings run a few seconds over
   thirty minutes, and each left half an hour of records behind it: 33 hours of Laugh Line's first week, and 10
-  with this; on the other four, 78 hours in all, and 36. The top of the hour is always on time, and so are the
+  with this; on the other four, 76 hours in all, and 36. The top of the hour is always on time, and so are the
   evenings' known marks.
 - The break is 10 seconds. From the week of 7 December it is 12 (a snapshot's `brk`), so the longest recorded
   announcements fit it with the load gap after them. Before a program those 2 seconds would push out of its slot (a
@@ -261,7 +261,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   Challenge of the Yukon, Melody Ranch, The Roy Rogers Show, Buck Rogers and Murder at Midnight. `research/classics/series.json`
   has their uploads, dates and titles, its `README.md` says what's in and what was left out, and `build.py otr` takes
   their recordings from `research/library/classicpicks.json.gz`. Of two copies that sound nearly alike, the one kept is
-  the one that fits its half hour.
+  the one that fits its half hour. Of the 6,109 broadcasts, 65 went to a sound copy once they were measured from end to
+  end, and 10 damaged ones stay, for want of a better.
 
 ## Rocket's hour of science
 
