@@ -52,7 +52,7 @@ move, the change in the pull request is what redraws the week: its log names the
 
 ## Old snapshots out of the tree
 
-Each week's snapshot is about 3 MB, toward the 200 MB of files that `tools/test_repo.py` allows (it warns from 160).
+Each week's snapshot is about 3 MB, toward the 300 MB of files that `tools/test_repo.py` allows (it warns from 240).
 Since a week is built from its own snapshot alone (it keeps its tail, above), the snapshots of weeks that ended more
 than a month ago can move to the branch `snapshots-archive`, with their pins. CI's repository check warns once four are
 due ("Snapshots due to move"), first on 21 January 2027. `python3 tools/snapshot_archive.py` lists them, and with
