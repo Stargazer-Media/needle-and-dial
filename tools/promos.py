@@ -19,8 +19,9 @@ marathon's series, the writer of the week), '' for none; opener is 1 for a line 
   Eve; Apollo 8 until 7:11 PM that evening (FEED_BREAKS in src/engine.js); from 26 Dec the New Year's Eve concert until
   9 PM on the 31st, and New Year's Day's until 8 PM on the 1st. Rocket's hour of science from 14 Dec on, every week.
 - The week before the program blocks' first (28 Dec): the lines with no day of their own, after the opener.
-- A block week: each station's shows line; a "tonight" line (Story Hour's and the Gramophone's lines all week) on the
-  days its evening block has programs, from 6 AM until the block starts, so "today" is one day in all four zones;
+- A block week: each station's shows line, and Laugh Line's second; a "tonight" line (Story Hour's and the Gramophone's
+  lines all week) on the days its evening block has programs, from 6 AM until the block starts, so "today" is one day in
+  all four zones, and one for the earlier block of a station that has one (EARLY) the same way;
   the marathon lines until their start, with the week's series; the writer of the week until Sunday's hour; Johnny
   Dollar's line in a week the 1955-56 serial plays all five weeknights at 8, until Friday's; the Lone Ranger's on the
   days he rides at 7:30, until then. The Gramophone's sacred hour line opens with "Starting Sunday, January tenth." in
@@ -53,7 +54,7 @@ SCRIPTS = (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8'
 VOICED = set(re.findall(r'^== (?!news )(\w+) ', SCRIPTS, re.M))  # a station's block, not a newscast's
 NO_GREETINGS = {'wemp', 'kotw'}
 SEASON = ('whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone', 'nocturne')
-KIDS = {'rocket': 'cadets', 'saddle': 'buckaroos'}  # the line for an evening window of children's series
+EARLY = {'rocket': 'cadets', 'saddle': 'buckaroos', 'laugh': 'quarters'}  # the line for an evening's earlier window, of its own series: children's, or Laugh Line's daily quarter hours
 OPENED = {'whodunit': ['shows'], 'midnight': ['shows'], 'rocket': ['shows'], 'saddle': ['shows'], 'laugh': ['shows'],
           'storytime': ['kinds', 'children', 'scifi', 'ghosts']}
 APOLLO = (19, 11)  # Apollo 8's tape on Christmas Eve, Eastern (FEED_BREAKS)
@@ -137,14 +138,16 @@ def windows(k, cat):
         if not nights:
             continue
         add(key, 0, L, 'shows')
-        kids = {w['from'] for w in blocks.CFG['prime'][key] if 'series' in w}
+        if has_line(key, 'more'):  # a second line of its shows (Laugh Line's, for the comedies added in January 2027)
+            add(key, 0, L, 'more')
+        early = {w['from'] for w in blocks.CFG['prime'][key] if 'series' in w}
         dollar = set()
         for nt in nights:
             t = clock(nt['a'])
             if t.strftime('%H:%M') == blocks.CFG['marathon']['from'] and t.strftime('%a') in blocks.CFG['marathon']['days']:
                 add(key, 0, nt['a'], t.strftime('%A').lower(), slug(nt['p'][0]['n']) if nt['p'] else '')
                 continue
-            add(key, morning(nt['a']), nt['a'], KIDS[key] if t.strftime('%H:%M') in kids else 'tonight')
+            add(key, morning(nt['a']), nt['a'], EARLY[key] if t.strftime('%H:%M') in early else 'tonight')
             for p in nt['p']:
                 if 'at' not in p:
                     continue

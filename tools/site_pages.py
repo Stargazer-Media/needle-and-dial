@@ -312,8 +312,9 @@ def uploads(key, c):
     out = {}
     add = lambda i, what: out.setdefault(i, []).append(what)  # noqa: E731
     if key in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh'):
-        for s in c['s']:
-            add(s['i'], s.get('n') or s['i'])
+        for s in c['s']:  # a set by its series; an upload of one broadcast, as a radio index's are, by that broadcast too
+            n = s.get('n') or s['i']
+            add(s['i'], f"{n}: {s['e'][0].split('|')[2]}" if len(s['e']) == 1 else n)
     elif key == 'storytime':
         for s in c['s'] + c.get('p', []):
             if s.get('n'):  # a book or a collection by its name (the holiday programs')
