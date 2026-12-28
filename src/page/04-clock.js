@@ -42,6 +42,7 @@ function described(S, seg) {
       if (S.key === 'storytime') { const sp = storyParts(seg); return { kick: sp ? 'Story · ' + sp.part : 'Story', title: sp ? sp.name : seg.t, line: [creditOf(seg.a), 'read by a LibriVox volunteer'].filter(Boolean).join(' · ') }; }
       if (S.key === 'numbers') return { kick: seg.g === 'u' ? 'Offshore radio, the 1960s' : seg.g === 's' ? 'Pirate radio · a studio tape' : seg.g === 'o' ? 'Pirate radio · the station’s own recording' : 'Pirate radio · heard off the air', title: seg.t, line: seg.x || '' };
       if (seg.cd) return { kick: seg.a + ' · chapter ' + seg.n + ' of ' + seg.of, title: seg.t, line: 'First aired ' + fmtDate(seg.y) }; // a countdown serial's
+      if (S.type === 'talk' && S.free) return { kick: [seg.x, seg.a].filter(Boolean).join(' · '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' }; // the pirate a recording is of, and where it was
       if (S.type === 'talk') return { kick: [seg.x, seg.a].filter((v, i, a) => v && a.indexOf(v) === i).join(' with '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : '' }; // the night station's shows
       return { kick: seg.a, title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' };
     case 'ad': return { kick: 'A word from our sponsor', title: seg.t, line: seg.y ? 'Radio commercial, ' + seg.y : 'Vintage radio commercial' };
@@ -61,7 +62,7 @@ function described(S, seg) {
       if (seg.vault) return { kick: seg.cut ? 'From the vault · playing us into the next show' : 'From the vault', title: seg.t, line: seg.a + ' · ' + fmtDate(seg.y) };
       if (seg.id === 'musopen-chopin') return { kick: 'Interlude', title: seg.t, line: seg.a + ' · ' + seg.x };
       return { kick: 'Musical interlude', title: seg.t, line: [seg.a, seg.y].filter(Boolean).join(' · ') + ' · from a 78 rpm record' };
-    case 'id': return { kick: 'Station identification', title: S.call + ' · ' + S.fLabel, line: nameOf(S) + ' — ' + fmtText(S, weekAt(nowS())) };
+    case 'id': return { kick: 'Station identification', title: (S.name === S.call ? S.tag : S.call) + ' · ' + S.fLabel, line: nameOf(S) + ' — ' + fmtText(S, weekAt(nowS())) };
     case 'imaging': return { kick: 'You’re listening to', title: (S.name === S.call ? S.tag : S.name) + ' · ' + S.fLabel, line: fmtText(S, weekAt(nowS())) };
     default: return { kick: 'Stand by', title: S.name, line: 'Interval signal' };
   }

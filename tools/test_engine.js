@@ -222,11 +222,12 @@ const fmtT = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 
 // A news and talk station (src/engine/06-talk.js) keeps each show's own clock, which tools/test_talk.js holds it to: here,
 // the legal ID at :00 exactly each hour it's on the air, none anywhere else, and no recording running past the end of
 // its stretch. A daytimer (sun 'day') is off the air from sunset to sunrise, and its sign-on and sign-off stand for the
-// hour's ID when they take its top (tools/test_sun.js frames its days).
+// hour's ID when they take its top (tools/test_sun.js frames its days). A pirate (S.free: 87.9, 558) owes no legal ID, and
+// a recording runs over any top of the hour.
 function talkAudit(label, S, segs, stats) {
   const fails = [], L = lenOf(segs), at = (x) => segs.find((g) => g.s <= x && x < g.s + g.d);
   const onAir = (x) => { const g = at(Math.min(Math.max(x, 0), L - 1)); return !!g && !['off', 'signon', 'signoff'].includes(g.k); };
-  for (let H = 0; H < L; H += HOUR) if (onAir(H - 1) && onAir(H) && !segs.some((g) => g.k === 'id' && g.s === H)) fails.push(`no legal ID at ${fmtT(H)}`);
+  for (let H = 0; H < (S.free ? 0 : L); H += HOUR) if (onAir(H - 1) && onAir(H) && !segs.some((g) => g.k === 'id' && g.s === H)) fails.push(`no legal ID at ${fmtT(H)}`);
   segs.forEach((g) => {
     if (g.k === 'id' && g.s % HOUR) fails.push(`legal ID away from the top of the hour at ${fmtT(g.s)}`);
     if (g.f && g.out != null && Math.ceil(g.out - (g.skip || 0) + (g.lead || 0)) < g.d - 1) fails.push(`${g.f} at ${fmtT(g.s)} is given ${g.d} s for ${Math.round(g.out - (g.skip || 0))} s of sound`);
@@ -608,9 +609,10 @@ for (const n of snaps) {
   if (P2.vault.some((x) => gone.includes(x.id + '/' + x.f))) bad('excludeFiles: held-out tracks still in the vault pool');
   for (const S of STATIONS) { const segs = build(S, 0, P2); audit('excluded ' + S.key, S, segs); clockAudit('excluded ' + S.key, S, segs); if (segs.some((g) => g.f && gone.includes(g.id + '/' + g.f))) bad(`excludeFiles: ${S.key} still plays a held-out file`); }
   const two = makeScheduler((w) => (w < 1 ? P : P2)), t1 = weekStart(1) + 3600;
-  if (JSON.stringify(two.forWeek(STATIONS[0], 0)) !== JSON.stringify(all[STATIONS[0].key])) bad('makeScheduler: week 0 should use its own catalog');
-  if (two.forWeek(STATIONS[0], 1).some((g) => g.f && gone.includes(g.id + '/' + g.f))) bad('makeScheduler: week 1 should use the later catalog');
-  if (!two.at(STATIONS[0], t1).seg) bad('makeScheduler over two catalogs: no segment');
+  const W = STATIONS.find((x) => x.key === 'whodunit');
+  if (JSON.stringify(two.forWeek(W, 0)) !== JSON.stringify(all.whodunit)) bad('makeScheduler: week 0 should use its own catalog');
+  if (two.forWeek(W, 1).some((g) => g.f && gone.includes(g.id + '/' + g.f))) bad('makeScheduler: week 1 should use the later catalog');
+  if (!two.at(W, t1).seg) bad('makeScheduler over two catalogs: no segment');
 }
 // The page's form: a later snapshot listing only changed stations takes the rest from the one before.
 {
