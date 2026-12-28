@@ -326,7 +326,8 @@ def main(first, last):
     weeks = {k: v for k, v in weeks.items() if k < first}
     tapes, k = Tapes(), datetime.date.fromisoformat(first)
     while k.isoformat() <= last:
-        weeks[k.isoformat()] = week(tapes, k, lately(weeks, k), given.get(k.isoformat(), []))
+        ahead = {w: rows for w, rows in given.items() if w > k.isoformat()}  # a tape kept by hand for Easter rests before it too
+        weeks[k.isoformat()] = week(tapes, k, lately(weeks | ahead, k), given.get(k.isoformat(), []))
         k += datetime.timedelta(days=7)
         save(WEEKS, weeks)
     return weeks
