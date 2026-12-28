@@ -159,9 +159,14 @@ def sentences(segments):
 
 
 def main(k, of):
+    hear(candidates()[k - 1::of])
+
+
+def hear(todo):
+    """Hears and measures each of [(item, file, seconds), ...], and prints its line."""
     from faster_whisper import WhisperModel
     model = WhisperModel(MODEL, revision=REVISION, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
-    todo, t0, missed = candidates()[k - 1::of], time.time(), 0
+    t0, missed = time.time(), 0
     for ident, name, secs in todo:
         line = {'i': ident, 'f': name, 's': secs}
         try:
