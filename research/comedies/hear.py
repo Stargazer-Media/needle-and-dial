@@ -43,7 +43,7 @@ import copies  # noqa: E402
 
 RATE = 32000  # samples a second to measure at: nothing here has a voice above 16 kHz
 PLACES, STRETCH = (0.22, 0.5, 0.78), 20  # where in a copy it's measured, and the seconds of each
-OPENING, MIDDLE = 110, 60  # seconds heard of the one picked, from its start and from its middle
+OPENING, MIDDLE = 90, 60  # seconds heard of the one picked, from its start and from its middle
 HOURS = 4.6  # how long a share may run
 # A later station's, collector's or podcast's introduction; and a year said with its century, which one often gives, but so
 # does the government's own announcement about canning in 1945: enough to look at, not to pass a copy over.
