@@ -421,6 +421,22 @@ def main():
         with gzip.open(os.path.join(LIBRARY, f'{copies.STEM}heard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
             json.dump({'heard': [], 'whole': whole}, f, separators=(',', ':'), ensure_ascii=False)
         return
+    if part == 17:  # for one run (28 Dec 2026): what's said at the end of the shows in research/classics/tails.json, and in the long quiet after it, turned up
+        import listen
+        import numpy as np
+        ears, out = listen.Listener(), []
+        with open(os.path.join(os.path.dirname(HERE), 'classics', 'tails.json'), encoding='utf-8') as f:
+            tails = json.load(f)
+        for x in tails:
+            for name, start, secs in (('before', x['ends'] - 60, 62), ('after', x['ends'] + 1, min(120, x['still'] - x['ends'] - 2)), ('later', (x['ends'] + x['still']) / 2, min(60, (x['still'] - x['ends']) / 2 - 1))):
+                y = stretch(x['i'], x['f'], start, secs, listen.SR, ('-af', 'highpass=f=80'))
+                rms, peak = 10 * np.log10(np.mean(y ** 2) + 1e-12), float(np.max(np.abs(y))) or 1
+                said = listen.blot(ears.hear(y * min(200, 0.7 / peak))[0])
+                print(f"{name.upper()} {x['f'][:60]} at {start:.0f} s, {secs:.0f} s, level {rms:.1f} dB, peak {20 * np.log10(peak):.1f}: {said}", flush=True)
+                out.append([x['f'], name, round(start), round(float(rms), 1), said])
+        with gzip.open(os.path.join(LIBRARY, f'{copies.STEM}heard_17.json.gz'), 'wt', encoding='utf-8') as f:
+            json.dump({'heard': [], 'tails': out}, f, ensure_ascii=False)
+        return
     import listen
     known, own = before()
     rows = wanted(known, only)

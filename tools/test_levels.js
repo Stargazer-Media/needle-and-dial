@@ -23,6 +23,11 @@ eq(derive(Object.assign({}, m, { I: -30, TP: -5 })), [10, 1.7, 97.3, 4], 'a gain
 eq(derive(Object.assign({}, m, { lead_silent: 0.2, tail_silent: 0 })), [5, 0, 100], 'less than 0.3 s of silence: nothing cut');
 eq(derive(Object.assign({}, m, { I: -46.1, TP: -15.3, prog: -21.3 })), [-2.5, 1.7, 97.3], 'a file whose format changes partway, metered over its last stretch alone: its gain by the level of all of it, not 20 dB up');
 eq(derive(Object.assign({}, m, { I: -30, TP: -20, prog: -26 })), [10, 1.7, 97.3], 'a loudness a little under the middle level: its own');
+// Hiss after a show, louder than silence but far under the show: cut from an old radio show if it goes on for two minutes.
+const long = Object.assign({}, m, { dur: 1860, tail_silent: 83.2, tail_quiet: 431.6 });
+eq(derive(Object.assign({ pool: 'midnight' }, long)), [5, 1.7, 1428.7], 'six minutes of hiss after an old radio show: it ends where its sound does');
+eq(derive(Object.assign({ pool: 'midnight' }, long, { tail_quiet: 200 })), [5, 1.7, 1777.1], 'a quiet minute or two at its end stays');
+eq(derive(Object.assign({ pool: 'nocturne' }, long)), [5, 1.7, 1777.1], 'and so does a long soft ending in music');
 // A program in parts: its gain for every part, trimmed only at its very start and end.
 eq(derive(m, { gain: -2, gain0: -2, first: true, last: false }), [-2, 1.7, 100], 'first part: start trimmed, end as recorded');
 eq(derive(m, { gain: 7, gain0: 3, first: true, last: false }), [7, 1.7, 100, 3], 'a program whose gain needs the limiter: both gains on every part');
