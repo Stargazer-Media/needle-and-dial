@@ -1253,10 +1253,14 @@
    "title": "Graham Gill: Good Friday"
   },
   "car-229-martin-fisher-24.3.78-part-one/CAR 229 MARTIN FISHER 24.3.78 PART ONE.MP3": {
-   "title": "Martin Fisher: Good Friday, part 1"
+   "title": "Martin Fisher: Easter Saturday morning, part 1",
+   "day": "1978-03-25",
+   "why": "“this Easter Saturday morning”"
   },
   "car-230-a-martin-fisher-24.3.78-part-two/CAR 230A MARTIN FISHER 24.3.78 PART TWO.MP3": {
-   "title": "Martin Fisher: Good Friday, part 2"
+   "title": "Martin Fisher: Easter Saturday morning, part 2",
+   "day": "1978-03-25",
+   "why": "goes on from CAR 229, whose DJ says it’s Easter Saturday"
   },
   "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 04 17 Sat 1857-1926 R Caroline (259m) - Mark Lawrence - Easter Saturday - 12th Birthday.mp3": {
    "title": "Mark Lawrence: Easter Saturday, Caroline’s twelfth birthday"
@@ -1940,6 +1944,106 @@
    "day": "1967-06-13",
    "title": "Christopher Clark",
    "why": "it isn’t 390.mp3, though it sounds like it to copies.py: that one is of 13 March, and ends its hour with another talk on the stars"
+  },
+  "rni-68-a-rni-20.1.73-part-2/RNI 68A  RNI 20.1.73 PART 2.MP3": {
+   "hours": [
+    283,
+    351
+   ],
+   "why": "“sixteen and a half minutes to six” half a minute in, by Holland’s clock"
+  },
+  "1970-06-12-2309-0300-alan-west-andy-archer-carl-mitchell-rni-became-caroline-on-244mtr/1970 06 18 CAROLINE 6.70 TREMAYNE A.mp3": {
+   "hours": [
+    960,
+    983
+   ],
+   "why": "opens with the 4 o’clock news"
+  },
+  "rni-272-mike-ross-toppers-4.1.74/RNI 272 MIKE ROSS TOPPERS 4.1.74.MP3": {
+   "hours": [
+    1200,
+    1323
+   ],
+   "why": "opens at 9 o’clock by Holland’s clock"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 08 14   Martin Fisher.mp3": {
+   "day": "1978-03-25",
+   "title": "Martin Fisher: Easter Saturday morning",
+   "why": "the whole of what CAR 229, 230A and 230B have in parts, whose DJ says it’s Easter Saturday"
+  },
+  "rni-tape-2-tony-allen-alan-west-9-4-71/RNI TAPE 2 Tony Allen Alan West 9 4 71.mp3": {
+   "out": true,
+   "why": "the same show as G0115RNI09041971TonyAllen-AlanWest1730-1900Drivetime.mp3, from half past five on"
+  },
+  "rni-289-a-robin-banks-13.4.74/RNI 289A ROBIN BANKS 13.4.74.MP3": {
+   "hours": [
+    1372,
+    1406
+   ],
+   "title": "Robin Banks: Easter Saturday night",
+   "why": "“eight minutes to go before 11 o’clock news”, and the news of Easter Saturday"
+  },
+  "car-230-b-martin-fisher-continued/CAR 230B MARTIN FISHER CONTINUED.MP3": {
+   "day": "1978-03-25",
+   "title": "Martin Fisher: Easter Saturday morning, part 3",
+   "why": "goes on from CAR 229 and 230A, whose DJ says it’s Easter Saturday"
+  },
+  "car-218-a-easter-13.4.74/CAR 218A EASTER 13.4.74.MP3": {
+   "when": "1974-04",
+   "hours": [
+    1276,
+    1323
+   ],
+   "title": "With the engineer, Bob Noakes",
+   "why": "“13 minutes away from 10” half an hour in; not the evening of 13 April, whose tape has another record then"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 04 13  CAR 218A EASTER 13.4.74.MP3": {
+   "when": "1974-04",
+   "hours": [
+    1276,
+    1323
+   ],
+   "title": "With the engineer, Bob Noakes",
+   "why": "“13 minutes away from 10” half an hour in; not the evening of 13 April, whose tape has another record then"
+  },
+  "1974-07-21-rni-aj-beirens-on-sunday-studio-1974-07m-21-part-2-60-min/1974 07 28  rni nsgdx aj and friends 1974 07 28 60 min studio.mp3": {
+   "hours": [
+    540,
+    600
+   ],
+   "why": "“9 o’clock on the shortwave service”"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 04 03  RNI 245B TONY ALLEN 3.4.71.MP3": {
+   "hours": [
+    412,
+    443
+   ],
+   "title": "Tony Allan: the breakfast show",
+   "why": "“22 minutes past seven” half an hour in"
+  },
+  "rni-245-b-tony-allen-3.4.71/RNI 245B TONY ALLEN 3.4.71.MP3": {
+   "hours": [
+    412,
+    443
+   ],
+   "title": "Tony Allan: the breakfast show",
+   "why": "“22 minutes past seven” half an hour in"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 2/84.09.16  1342-1430  L558  Tommy Rivers.mp3": {
+   "clock": "Holland",
+   "why": "“18 minutes before 1 o’clock in Britain, 18 before 2 on the continent” as it starts"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 2/84.09.22  0100-0200  L558  Jessie Brandon-Paul Dean.mp3": {
+   "clock": "Holland",
+   "why": "“Paul Dean is up for the next hour to close things out”: the station closed at 1 in London"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 2/84.09.22  0937-1000  L558  Rick Harris.mp3": {
+   "clock": "Holland",
+   "why": "named as that month’s others are, whose DJs give the time"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 2/84.09.12  1110-1158  L558  Jessie Brandon.mp3": {
+   "clock": "Holland",
+   "why": "named as that month’s others are, whose DJs give the time"
   }
  },
  "shows": {

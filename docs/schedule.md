@@ -380,7 +380,7 @@ one (`nl` in `research/pirates/ships.py`).
   more is left out (`quiet.json`, which `quiet.py` reads from the Archive's own pictures of each recording's sound).
 - **Easter** (Matt's ask of 27 Dec 2026; Easter Sunday is 28 March in 2027). 558 replays Radio Caroline's Top 500 of Easter
   1984 from Good Friday to Easter Monday, each part at its own hour, with Friday's and Monday's on again that night, as
-  Caroline ran Friday's. On Easter Sunday every tape but two short ones was made on an Easter Sunday, from 1964 to 1984.
+  Caroline ran Friday's. On Easter Sunday every tape but a short one was made on an Easter Sunday, from 1964 to 1984.
   Those hours are laid out by hand (`opening.json`), and the countdown's second hearing is the one exception to the nine
   weeks. 87.9 has Pirate Cat's own Easter weekend, 2 to 5 April 2010, a week early, and the weekend before it a week late
   (`EASTER` in `plan879.py`), with two of Boulder's Easter shows. A show named for Easter waits for Easter Sunday.
