@@ -159,6 +159,7 @@
    "dates": {"MartinAndLewis_OldTimeRadio/MartinLewisShow490515_007_ArthurTreacher.mp3": "1949-05-22", "MartinAndLewis_OldTimeRadio/MartinLewisShow490522_008_JohnGarfield.mp3": "1949-05-29", "MartinAndLewis_OldTimeRadio/MartinLewisShow490529_009_HenryFonda.mp3": "1949-06-05", "MartinAndLewis_OldTimeRadio/MartinLewisShow490605_010_MarilynMaxwell.mp3": "1949-06-12", "MartinAndLewis_OldTimeRadio/MartinLewisShow490612_011_BurlIves.mp3": "1949-05-15", "8267dc10-c9f7-4617-928c-246e6bbe6a91": "1949-05-22", "79cdc2da-4f3a-4c0e-80ee-4b84f7914998": "1949-05-29", "82645018-4127-4bf7-8c84-0ce6b6bae0c3": "1949-06-05", "35100260-7bd9-4e05-9252-7b7a876b02c4": "1949-06-12", "2317614c-fb57-49f9-8d91-2de293a7f7ff": "1949-05-15"},
    "wrong": {"1949-05-17": "1949-05-22", "1953-03-31": "1953-01-13"},
    "says": "martin and lewis|\\bdean\\b|\\bjerry\\b|\\blewis\\b",
+   "holiday": {"1952-04-11": "Easter"},
    "titles": {"1952-01-04": "Mona Freeman", "1952-02-22": "Linda Darnell", "1953-04-14": "Linda Darnell", "1953-03-31": "Jack Webb", "1952-01-11": "Hans Conried"}
   },
   "The Milton Berle Show": {
