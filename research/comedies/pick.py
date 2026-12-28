@@ -120,7 +120,7 @@ def settled(rows, wrong=None, again=()):
     return out, {n: taken[group] for n, group in of if n not in out}, strays
 
 
-def own(r, strays):
+def own(r, strays, right=None):
     """A broadcast without the copies of another's recording (strays), or any as long as one of those to the second and not
     as long as one of its own: its title is then its own copies', and not the other broadcast's."""
     def near(c, ks):
@@ -128,7 +128,7 @@ def own(r, strays):
     theirs = {(r['cs'][k]['i'], r['cs'][k]['f']) for k in strays}
     mine = {h['n'] for h in r['heard']} - strays
     cs = [c for c in r['b']['c'] if (c['i'], c['f']) not in theirs and (near(c, mine) or not near(c, strays))]
-    return {**r['b'], 't': copies.best_title(cs) or r['b']['t']}
+    return {**r['b'], 't': copies.best_title(cs, right) or r['b']['t']}
 
 
 def picks(say=None):
@@ -165,7 +165,7 @@ def picks(say=None):
         for n, (m, k) in sorted(chosen.items()):
             r, c = rows[n], rows[m]['cs'][k]
             h = next(h for h in rows[m]['heard'] if h['n'] == k)
-            out[name].append([c['i'], c['f'], c['s'], titled(own(r, strays[n]) if strays[n] else r['b'], cfg), r['b']['d'] or cfg.get('year', '')])
+            out[name].append([c['i'], c['f'], c['s'], titled(own(r, strays[n], cfg.get('right')) if strays[n] else r['b'], cfg), r['b']['d'] or cfg.get('year', '')])
             if r['what'].split(' | ')[1] not in cfg.get('fine', []) and (h['modern'] or not h['says'] or sum(h['words']) < 60):
                 flagged.append(f"{r['what']} | says {h['says']} words {h['words']} {' '.join(h['modern'])}")
         say.append(f"## {name}: {len(out[name])} picked" + (f" (left out: {', '.join(f'{k} {v}' for k, v in why.most_common())})" if why else ''))

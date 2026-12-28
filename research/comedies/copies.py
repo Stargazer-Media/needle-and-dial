@@ -360,6 +360,34 @@ def by_count(name, cfg, dated, undated):
     return days, [c for d, c in rest if not d]
 
 
+def by_length(name, cfg, byno):
+    """A serial's copies by number, those put right whose set or index has them under another's: one that isn't as long as
+    the copies there of the sets whose numbers are right (right), but is as long, to the second, as theirs of one that they
+    call much the same; or, in another set, of the number before or after, with what the index has as long as that there.
+
+    Of Easy Aces' four sets, three have each recording under one number, by its length; the fourth's titles, and some of its
+    files, go one off them from the hundreds on, then two, and the index has both (28 Dec 2026)."""
+    long, called = defaultdict(list), defaultdict(list)
+    for n, cs in byno.items():
+        for c in cs:
+            if c['i'] in cfg['right']:
+                long[n].append(c['s'])
+                called[n].append(c['t'])
+    often = Counter(w for ts in called.values() for w in {w for t in ts for w in key(t).split()})
+    usual = ' '.join([name, 'from about', *(w for w, n in often.items() if n > 0.08 * len(called))])  # Jane, Ace, Marge: in too many titles to tell two apart
+    out, went = defaultdict(list), defaultdict(list)
+    for n, c in sorted(((n, c) for n, cs in byno.items() for c in cs), key=lambda x: x[1]['x']):
+        m = n
+        if c['i'] not in cfg['right'] and not any(abs(c['s'] - s) <= 2.5 for s in long.get(n, ())):
+            along = [(1, 0, m) for m, s in went[n] if c['x'] and abs(c['s'] - s) <= 1.5]
+            ones = [(max(alike(c['t'], t, usual) for t in called[m]), not c['x'] and abs(m - n) == 1, m) for m, ss in long.items() if m != n and any(abs(c['s'] - s) <= 1.5 for s in ss)]
+            m = max(along or [x for x in ones if x[0] >= 0.6 or x[1]], default=(0, 0, n))[-1]
+            if m != n:
+                went[n].append((m, c['s']))
+        out[m].append(c)
+    return out
+
+
 def halved(cs):
     """A broadcast's copies, less the mistake in one the Archive gives as twice as long as it is, at half its bit rate: twice
     as long as another copy, and under 20 kb/s. (find.py goes by the Ogg copy the Archive made; later uploads have none.)"""
@@ -393,6 +421,7 @@ def broadcasts(name, cfg, items, say=None):
     for c in undated:
         n = numbered(cfg, c)
         (byno[n] if n else rest).append(c)
+    byno = by_length(name, cfg, byno) if cfg.get('right') else byno
     names = defaultdict(set)
     for w, cs in [*dated.items(), *byno.items()]:
         for c in cs:
@@ -412,8 +441,8 @@ def broadcasts(name, cfg, items, say=None):
     if say is not None:
         say.update(moved=moved, out=out, days=days)
     off = {d for d, cs in dated.items() if d not in known and d < cfg.get('daily', '9999') and day(d).weekday() not in days.get(d, ()) and alone(cs)}
-    return ([{'d': d, 'n': 0, 't': best_title(cs), 'c': cs, **({'off': 1} if d in off else {})} for d, cs in sorted(dated.items())]
-            + [{'d': '', 'n': n, 't': best_title(cs), 'c': cs} for n, cs in sorted(byno.items())]
+    return ([{'d': d, 'n': 0, 't': best_title(cs, cfg.get('right')), 'c': cs, **({'off': 1} if d in off else {})} for d, cs in sorted(dated.items())]
+            + [{'d': '', 'n': n, 't': best_title(cs, cfg.get('right')), 'c': cs} for n, cs in sorted(byno.items())]
             + [{'d': '', 'n': 0, 't': best_title(cs), 'c': cs} for _, cs in sorted(loose.items())])
 
 
@@ -431,9 +460,13 @@ def kept(name, cfg, items):
     return sure + [b for b in more if not any((c['s'], c['k']) in long for c in b['c']) and max((alike(b['t'], o['t'], name) for o in sure), default=0) < 0.5]
 
 
-def best_title(cs):
-    """A broadcast's title: the radio index's; of two it has, the one that shares more of its words with the sets' files."""
+def best_title(cs, right=None):
+    """A broadcast's title: the radio index's; of two it has, the one that shares more of its words with the sets' files.
+    Where only some sets have the right ones (right), it's one like theirs, or theirs."""
     index, sets = {c['t'] for c in cs if c['x'] and c['t']}, [c['t'] for c in cs if not c['x'] and c['t']]
+    sure = [c['t'] for c in cs if c['i'] in (right or ()) and c['t']]
+    if sure:
+        index, sets = {t for t in index if max(alike(t, s) for s in sure) >= 0.34}, sure
     if index:
         return max(sorted(index), key=lambda t: (sum(alike(t, s) for s in sets), len(t)))
     spelled = Counter(sets)
