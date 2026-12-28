@@ -6,7 +6,7 @@ const $ = (s) => document.querySelector(s);
 const QS = new URLSearchParams(location.search);
 const BUILD = '__BUILD__';
 const PREVIEW = __PREVIEW__; // the preview build's note (tools/build.py --preview), or null
-const UPDATE = { build: '' }; // a newer build seen by checkBuild, that loads when the radio is turned off
+const UPDATE = { build: '', popups: [] }; // a newer build seen by checkBuild, that loads when the radio is turned off, and what it has to say (src/page/19-popup.js)
 const DEBUG_PAGE = __DEBUG__; // dist/index-debug.html (tools/build.py --debug): the log on unless the address says ?debug=0
 const DBG = { on: QS.get('debug') === '1' || (DEBUG_PAGE && QS.get('debug') !== '0'), lines: [], hb: 0, paint: 0 };
 // ?debug=1&days=n plays the schedule n days on, and &at=2026-12-24T21:20-05:00 from that moment instead, within 120
