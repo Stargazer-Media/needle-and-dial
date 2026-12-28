@@ -119,8 +119,12 @@ def load(name):
 
 
 MORE = os.path.join(HERE, 'more.json')  # series Matt asked for more of (5 Dec), by station: the uploads of them to add
-# Files a set holds that aren't its series': a Phil Harris show among the OTRR's 2000 Plus singles.
-NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3')}
+# Files a set holds that aren't its series': a Phil Harris show among the OTRR's 2000 Plus singles, and among Sam Spade's
+# the BBC's programs of decades later, a half hour about him and a Maltese Falcon in four parts that's on sale today
+# (Matt took all five off, 28 Dec 2026).
+NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3'),
+                  ('OTRR_Sam_Spade_Singles', 'BbcSamSpade-TheOriginalPrivateEye.mp3'),
+                  *(('OTRR_Sam_Spade_Singles', f'BbcSaturdayNightTheater-D.HammettsMalteseFalcon{n}-4.mp3') for n in range(1, 5))}
 
 
 def more():
@@ -1481,6 +1485,8 @@ def otr(screen):
         cfgs = more().get(key, {})
         added, kept_back = picked(key)
         cat['s'] = [x for x in unswapped(cat['s'], swaps(key)) if x['n'] not in cfgs and x['n'] not in added]
+        for x in cat['s']:
+            x['e'] = [e for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]

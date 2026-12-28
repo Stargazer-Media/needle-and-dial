@@ -436,8 +436,6 @@ def main():
     import listen
     known, own = before()
     rows = wanted(known, only)
-    some = {('Lum and Abner', d) for d in ('1942-02-03', '1943-02-09', '1943-02-15', '1943-08-26')} | {('The Red Skelton Show', d) for d in ('1946-02-26', '1939-04-08', '1939-10-18')}  # FOR ONE RUN
-    rows = [r for r in rows if tuple(r['b'][:2]) in some]
     mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
     sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)
