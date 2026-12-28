@@ -36,6 +36,7 @@ The words go to the run's log and nowhere else, as KOTW's do (research/kotw/list
 research/library/comedyheard_N.json.gz (classicheard_N), is the numbers. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg
 and requirements/listen.txt.
 """
+import functools
 import glob
 import gzip
 import json
@@ -211,24 +212,33 @@ def hurt(m):
     return (min(20, 3 + m['TP'] / 2) if m['TP'] >= 6 else 0) + 10 * (m['I'] < m['prog'] - 5) + 10 * short
 
 
+LOUD = 1.5  # of a copy's score(): the most that being recorded too loud, with nothing broken, takes off it
+
+
 def spoiled(w):
     """What a copy loses of its score() for the noise that reading it from end to end found (damage.py), which goes before
     what hurt() makes of its highest peak. A file with broken spots, where the decoder found one part after another that made
     no sense: 10, and 1 for every ten of those, to 20 (a sound file has up to four, at its start or its end). A burst of noise
     10 decibels past full scale or more, however few, by how far, to 20. A recording that only runs past full scale where it's
     loudest, with nothing broken, was made at the top of the scale, and a low bit rate overshoots it: that's hardly heard, and
-    costs 1 for every three seconds of it, to 1.5, which only settles a tie."""
+    costs 1 for every three seconds of it, to LOUD, which only settles a tie."""
     torn = 10 + min(10, w['broken'] / 10) if w['broken'] > 4 else 0
     burst = min(20, 3 + w['peak'] / 2) if w['bursts'] and w['peak'] >= 10 else 0
-    return max(torn, burst, min(1.5, w['noise'] / 3))
+    return max(torn, burst, min(LOUD, w['noise'] / 3))
+
+
+@functools.cache
+def records():
+    """The records of the files that have been measured from end to end, all but those that failed. They're the catalog's, and
+    stay when another copy goes on the air."""
+    with open(MEASURED, encoding='utf-8') as f:
+        return [m for m in json.load(f)['files'] if not m.get('error')]
 
 
 def faults():
     """What's taken off each copy that has been measured from end to end and found with something wrong, {(its item, its
-    file): how much}: by hurt(), and for its noise by spoiled() where damage.py has read it. The measuring's records are the
-    catalog's, and stay when another copy goes on the air."""
-    with open(MEASURED, encoding='utf-8') as f:
-        whole = {(m['id'], m['f']): m for m in json.load(f)['files']}
+    file): how much}: by hurt(), and for its noise by spoiled() where damage.py has read it."""
+    whole = {(m['id'], m['f']): m for m in records()}
     off = {at: hurt(m) for at, m in whole.items()}
     for p in glob.glob(os.path.join(LIBRARY, 'damage_*.json.gz')):
         with gzip.open(p, 'rt', encoding='utf-8') as f:
@@ -236,6 +246,15 @@ def faults():
                 if 'failed' not in w:
                     off[i, name] = spoiled(w) + (hurt({**whole[i, name], 'TP': 0}) if (i, name) in whole else 10 * w['format'])
     return {at: much for at, much in off.items() if much}
+
+
+def lengths():
+    """How long a copy runs on the air, {(its item, its file): seconds}, where measuring it from end to end found it over half
+    a minute shorter than its page says. A page guesses the length of a file whose bit rate varies: a set of Challenge of the
+    Yukon's at about 60 kb/s has half hours down as 31 to 36 minutes, too long for their slot. Not of a damaged copy, which
+    may lack a piece."""
+    return {(m['id'], m['f']): math.ceil(m['dur'] - max(0, (m.get('lead_silent') or 0) - 0.3) - max(0, (m.get('tail_silent') or 0) - 0.3))
+            for m in records() if m.get('dur') and m['dur'] < m['d'] - 30 and not hurt(m)}
 
 
 def silent(x, rate):
@@ -292,8 +311,8 @@ def score(c, q):
 
 def choose(cs, qs, slot, clock=None):
     """The number of the copy to keep, of a broadcast in a slot that long: the best by score(), of the whole ones (whole) and
-    of any others that sound far better (CUT); a set's before an item of its own that's hardly better, so the Archive is
-    asked for fewer. But where that one runs a little past what the clock lets start on a half hour (or a quarter hour, or an
+    of any others that sound far better (CUT); a sound one before a damaged one that's hardly better, and a set's before an
+    item of its own that is, so the Archive is asked for fewer. But where that one runs a little past what the clock lets start on a half hour (or a quarter hour, or an
     hour) and another that sounds nearly as good can stand in for it (stands_in()), that other: a show of 30 minutes and 5
     seconds can't go on at 9:30, and leaves half an hour to fill. How nearly is GIVE, or series.json's "clock", {"give"}.
     None if none could be measured."""
@@ -311,7 +330,7 @@ def choose(cs, qs, slot, clock=None):
 
     def best(ns):
         top = max(score(cs[n], qs[n]) for n in ns)
-        return min((n for n in ns if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (cs[n]['x'], -score(cs[n], qs[n])))
+        return min((n for n in ns if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (qs[n].get('hurt', 0) > LOUD, cs[n]['x'], -score(cs[n], qs[n])))
     first = best(ok)
     fits = [n for n in known if stands_in(air[n], air[first], slot, clock) and score(cs[n], qs[n]) >= score(cs[first], qs[first]) - give]
     return best(fits) if fits else first
@@ -343,7 +362,8 @@ def before():
     """What earlier runs found of each copy, {(its item, its file): {'q': what was measured, or None if it wouldn't open, 'h':
     what was heard of it, if it was, 't': when}}, and each share's own rows. It goes by the copy and not by the broadcast it
     was under, for copies are put under other dates as their mistakes come to light, and needn't be heard again for that.
-    Those that have been measured from end to end carry what that takes off their score (hurt())."""
+    Those that have been measured from end to end carry what that takes off their score (hurt()), and their true length where
+    the page's is far off (lengths())."""
     known, own = {}, {}
     for p in sorted(glob.glob(os.path.join(LIBRARY, copies.STEM + 'heard_*.json.gz'))):
         with gzip.open(p, 'rt', encoding='utf-8') as f:
@@ -357,9 +377,10 @@ def before():
                     late, early = (new, was) if new['t'] >= was['t'] else (was, new)
                     new = {k: late[k] or early[k] for k in late}
                 known[c['i'], c['f']] = new
-    for at, off in faults().items():
-        if (x := known.get(at)) and x['q']:
-            x['q'] = {**x['q'], 'hurt': off}
+    for what, found_so in (('hurt', faults()), ('airs', lengths())):
+        for at, n in found_so.items():
+            if (x := known.get(at)) and x['q']:
+                x['q'] = {**x['q'], what: n}
     return known, own
 
 
@@ -433,6 +454,14 @@ def wanted(known, only=()):
 def main():
     part, parts, *only = copies.asked()
     part, parts = int(part), int(parts)
+    if part in (18, 20):  # for one run (28 Dec 2026): the copies named in research/classics/whole.json, measured from end to end, half of them each and four at a time
+        root = os.path.dirname(os.path.dirname(HERE))
+        runs = [subprocess.Popen(['node', 'tools/loudness_survey.js', 'measure', os.path.join(root, 'research', 'classics', 'whole.json'), f'/tmp/whole-{n}.json', '--shard', f'{n}/8'], cwd=root) for n in range(*((0, 4) if part == 18 else (4, 8)))]
+        print('ended with', [r.wait() for r in runs], flush=True)
+        whole = [x for n in range(8) if os.path.exists(f'/tmp/whole-{n}.json') for x in json.load(open(f'/tmp/whole-{n}.json', encoding='utf-8'))['files']]
+        with gzip.open(os.path.join(LIBRARY, f'{copies.STEM}heard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
+            json.dump({'heard': [], 'whole': whole}, f, separators=(',', ':'), ensure_ascii=False)
+        return
     import listen
     known, own = before()
     rows = wanted(known, only)

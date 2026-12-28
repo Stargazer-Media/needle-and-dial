@@ -120,7 +120,8 @@ middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 2
 Each file plays from its level entry (`catalog/levels.json`, frozen into each week's snapshot), where it has one:
 
 - It starts past any silence at its head, keeping 0.3 s of it, and the schedule gives it its true length less the
-  silence at its tail.
+  silence at its tail. An old radio show whose recording runs on in hiss for 50 seconds or more after its last sound
+  ends there too: eleven do, some by several minutes.
 - Its gain brings it toward −20 LUFS, turning down as far as needed and turning up until its true peak would pass
   −1 dBTP by 6 dB.
 - Before the gain, a high-pass at 20 Hz takes out any DC offset or rumble below hearing. One LibriVox reading sits a
