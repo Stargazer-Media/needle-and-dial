@@ -1326,7 +1326,8 @@ def picked(key):
     classicpicks.json.gz for the others, research/classics/series.json saying whose each series is), less those kept for a
     holiday; and why each that's left out is. The series with the most to play come first. A holiday's name in the title
     of an episode that aired out of its season (HOLIDAYS) keeps nothing back: a serial sells Christmas cards in August. Nor
-    is a chapter of a story in parts kept back (a series' serial), or the story would have a hole each December."""
+    is a chapter of a story in parts kept back (a series' serial; elsewhere, one its title numbers, such as Charlie Chan's
+    "Part 7 of 39", unless it's named for the day), or the story would have a hole each December."""
     stem = 'comedypicks' if key == 'laugh' else 'classicpicks'
     of = {n: c for n, c in read('research', 'classics', 'series.json')['series'].items() if c['station'] == key} if key != 'laugh' else None
     out, why = {}, defaultdict(int)
@@ -1337,7 +1338,7 @@ def picked(key):
         for i, f, secs, t, d in rows:
             if '|' in f:
                 why['a file name the catalogs can\'t hold'] += 1
-            elif not serial and (((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31')):
+            elif not serial and (((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31' and not re.search(r', Part \d+ of \d+$', t))):
                 why['holiday'] += 1
             else:
                 # A set's episodes go together, but those without a date, which play in this order, one after another
