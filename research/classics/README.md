@@ -49,7 +49,7 @@ the comedies', given `--classics`:
   Red Ryder's of early 1945 (as KNX gave them in 1985), fourteen of The Cisco Kid's of 1953 and 1954 (with health messages of about
   1970), nine of Gang Busters' and eleven chapters of Perry Mason from a podcast. No name says so, only what's heard: `hear.py`
   marks a copy that a later host introduces (`later`), but not one with later commercials, which a search of the runs' logs finds.
-- Australia's productions of the scripts, for The Shadow and Sherlock Holmes. The Clock and The Witch's Tale keep some of theirs.
+- Australia's productions of the scripts, for The Shadow and Sherlock Holmes. Three series keep theirs, under their own dates (below).
 - A broadcast the Archive has no usable copy of: each series' `out` says which, and why.
 
 ## Before changing one
@@ -57,9 +57,14 @@ the comedies', given `--classics`:
 - An upload's date is often wrong, or a rebroadcast's. `dates`, `wrong`, `several`, `same`, `aired` and `skip` have been worked out from the sets' own
   logs, the collectors' list of misdated recordings (OTR Errors), the radio index's titles and what's said in the recordings, so look
   there before adding a broadcast back. A series sent out on disc has no date of its own: each station played it when it liked.
+- Some of the recordings are Sydney's, made later from the American scripts, though the uploads file them under the American
+  broadcasts' dates: 49 of The Clock's 56 (Grace Gibson's, of 1955 and 1956) and 21 of The Fat Man's 31 (Artransa's, of 1954 and
+  1955), which have the Australian dates and titles from the collectors' logs instead (australianotr.com.au, read 28 December
+  2026), and 23 of The Witch's Tale's 40 (Mason Wood's, about 1941), which have no date, as none is known (`remade`). Each was told
+  by its characters' names, by who is thanked at its end, or by how the series opened there.
 - A change to how copies are put together (`index`, `sets`, `skip`, `dates`, `several`, `same`, `aired`, `not`, `apart`, `undated`), or to `wrong`, `again`,
   `hear` or `clock`, can leave a broadcast with a recording that hasn't been heard yet: run the listening again, which takes only
-  those. `titles`, `rename`, `holiday`, `fine` and `out` change nothing heard.
+  those. `titles`, `rename`, `holiday`, `remade`, `fine` and `out` change nothing heard.
 - An episode is kept for a holiday, off the year-round schedule, by its title or its date (`research/library/build.py`, `picked()`).
   `holiday` keeps one that only its story tells, such as Sherlock Holmes' "The Blue Carbuncle", a Christmas tale broadcast in
   March, and lets go of one whose title only seems to name a day.

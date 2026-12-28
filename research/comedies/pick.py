@@ -163,7 +163,8 @@ def picks(say=None):
         for n, (m, k) in sorted(chosen.items()):
             r, c = rows[n], rows[m]['cs'][k]
             h = next(h for h in rows[m]['heard'] if h['n'] == k)
-            out[name].append([c['i'], c['f'], c['s'], titled(own(r, strays[n], cfg.get('right')) if strays[n] else r['b'], cfg), r['b']['d'] or cfg.get('year', '')])
+            date = '' if r['b']['d'] in cfg.get('remade', ()) else r['b']['d']  # another country's production of the script first heard that day has no date we know
+            out[name].append([c['i'], c['f'], c['s'], titled(own(r, strays[n], cfg.get('right')) if strays[n] else r['b'], cfg), date or cfg.get('year', '')])
             if r['what'].split(' | ')[1] not in cfg.get('fine', []) and (h['modern'] or not h['says'] or sum(h['words']) < 60):
                 flagged.append(f"{r['what']} | says {h['says']} words {h['words']} {' '.join(h['modern'])}")
         say.append(f"## {name}: {len(out[name])} picked" + (f" (left out: {', '.join(f'{k} {v}' for k, v in why.most_common())})" if why else ''))
