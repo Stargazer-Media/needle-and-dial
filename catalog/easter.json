@@ -535,13 +535,43 @@
    ],
    [
     "03-28",
-    "08:31",
+    "00:00",
+    "ShortwavePirateRadio/EccentricShortwave6925Usb0412z-0432z04-24-11.mp3"
+   ],
+   [
+    "03-28",
+    "00:20",
+    "ShortwavePirateRadio/EccentricShortwave6925Usb0440z-0508z04-24-11.mp3"
+   ],
+   [
+    "03-28",
+    "00:50",
+    "Httparchive.orgdetailsShortwavePirateRadioCont2/HotRadio6925Usb0430z-0456z04-20-14.mp3"
+   ],
+   [
+    "03-28",
+    "01:20",
+    "wddr-drunken-dj-radio-6950-usb-0414.11-utc-9-apr-2023/WDDR Drunken DJ Radio 6950 USB 0414.11 UTC 9 APR 2023.mp3"
+   ],
+   [
+    "03-28",
+    "09:00",
     "ShortwavePirateRadio/Wldj6925Usb1231z-1300z04-04-10.mp3"
+   ],
+   [
+    "03-28",
+    "09:35",
+    "ShortwavePirateRadio/BarnyardRadio6945Usb2357z-0119z04-04_05-10.mp3"
    ],
    [
     "03-28",
     "11:00",
     "kracker-radio/2011-0424 rji .mp3"
+   ],
+   [
+    "03-28",
+    "12:10",
+    "wwbr-worldwide-basement-radio-6925-am-2331.43-utc-31-mar-2024-k-8-bmz/WWBR Worldwide Basement Radio 6925 AM 2331.43 UTC 31 MAR 2024 (K8BMZ).mp3"
    ],
    [
     "03-28",
@@ -560,47 +590,57 @@
    ],
    [
     "03-28",
+    "15:05",
+    "CaptainMorganOffAir6924.8am4-4-10/CaptainMorgan.mp3"
+   ],
+   [
+    "03-28",
     "15:30",
     "kracker-radio/2009-0411 rji club 32 easter show.mp3"
    ],
    [
     "03-28",
-    "16:30",
+    "16:05",
     "kracker-radio/2009-0412 rji.mp3"
    ],
    [
     "03-28",
-    "17:30",
+    "16:40",
     "kracker-radio/2010-0404 rji.mp3"
    ],
    [
     "03-28",
-    "18:51",
+    "19:00",
     "kipm-via-undercover-radio-6960-am-2251.42-utc-9-apr-2023/KIPM via Undercover Radio 6960 AM 2251.42 UTC 9 APR 2023.mp3"
    ],
    [
     "03-28",
-    "19:34",
+    "19:30",
     "damn-skippy-6925-usb-2334.43-utc-9-apr-2023/Damn Skippy 6925 USB 2334.43 UTC 9 APR 2023.mp3"
    ],
    [
     "03-28",
-    "20:04",
+    "20:00",
     "xerox-6935-am-0004.18-utc-1-apr-2024-k-1-vl/XEROX 6935 AM 0004.18 UTC 1 APR 2024 (K1VL).mp3"
    ],
    [
     "03-28",
-    "21:12",
+    "20:40",
     "ShortwavePirateRadio/DeadCatRadio6925Usb0112z-0155z04-13-09.mp3"
    ],
    [
     "03-28",
-    "22:01",
+    "21:25",
     "ShortwavePirateRadioCont/RenegadeRadio6925Usb0201z-0251z04-09-12.mp3"
    ],
    [
     "03-28",
-    "23:19",
+    "22:15",
+    "kipm-via-undercover-radio-6935-usb-0203.44-utc-10-apr-2023/KIPM via Undercover Radio 6935 USB 0203.44 UTC 10 APR 2023.mp3"
+   ],
+   [
+    "03-28",
+    "23:30",
     "foxy-am-6880-am-0319.33-utc-10-apr-2023/Foxy AM 6880 AM 0319.33 UTC 10 APR 2023.mp3"
    ]
   ]
@@ -1397,8 +1437,25 @@
     "i": "ShortwavePirateRadio",
     "g": "n",
     "e": [
+     "EccentricShortwave6925Usb0412z-0432z04-24-11.mp3|1188.0|Eccentric Shortwave|Easter Sunday 2011 · 6925 kHz USB",
+     "EccentricShortwave6925Usb0440z-0508z04-24-11.mp3|1676.0|Eccentric Shortwave|Easter Sunday 2011 · 6925 kHz USB",
      "Wldj6925Usb1231z-1300z04-04-10.mp3|1790.0|WLDJ|Easter Sunday 2010 · 6925 kHz USB",
+     "BarnyardRadio6945Usb2357z-0119z04-04_05-10.mp3|4918.0|Barnyard Radio|Easter Sunday 2010 · 6945 kHz USB",
      "DeadCatRadio6925Usb0112z-0155z04-13-09.mp3|2597.0|Dead Cat Radio|Easter Sunday 2009 · 6925 kHz USB"
+    ]
+   },
+   {
+    "i": "Httparchive.orgdetailsShortwavePirateRadioCont2",
+    "g": "n",
+    "e": [
+     "HotRadio6925Usb0430z-0456z04-20-14.mp3|1574.0|Hot Radio|Easter Sunday 2014 · 6925 kHz USB"
+    ]
+   },
+   {
+    "i": "wddr-drunken-dj-radio-6950-usb-0414.11-utc-9-apr-2023",
+    "g": "n",
+    "e": [
+     "WDDR Drunken DJ Radio 6950 USB 0414.11 UTC 9 APR 2023.mp3|4984.0|WDDR|Easter Sunday 2023 · 6950 kHz USB"
     ]
    },
    {
@@ -1412,10 +1469,24 @@
     ]
    },
    {
+    "i": "wwbr-worldwide-basement-radio-6925-am-2331.43-utc-31-mar-2024-k-8-bmz",
+    "g": "n",
+    "e": [
+     "WWBR Worldwide Basement Radio 6925 AM 2331.43 UTC 31 MAR 2024 (K8BMZ).mp3|2702.0|WWBR Worldwide Basement Radio|Easter Sunday 2024 · 6925 kHz AM"
+    ]
+   },
+   {
     "i": "WBNY2009",
     "g": "o",
     "e": [
      "WBNYEASTEREXPLAINED09.mp3|2586.8|WBNY|Easter Explained · 2009"
+    ]
+   },
+   {
+    "i": "CaptainMorganOffAir6924.8am4-4-10",
+    "g": "n",
+    "e": [
+     "CaptainMorgan.mp3|1329.0|Captain Morgan Shortwave|Easter Sunday 2010 · 6924.8 kHz AM"
     ]
    },
    {
@@ -1444,6 +1515,13 @@
     "g": "n",
     "e": [
      "RenegadeRadio6925Usb0201z-0251z04-09-12.mp3|2963.0|Renegade Radio|Easter Sunday 2012 · 6925 kHz USB"
+    ]
+   },
+   {
+    "i": "kipm-via-undercover-radio-6935-usb-0203.44-utc-10-apr-2023",
+    "g": "n",
+    "e": [
+     "KIPM via Undercover Radio 6935 USB 0203.44 UTC 10 APR 2023.mp3|4403.0|KIPM via Undercover Radio|Easter Sunday 2023 · 6935 kHz USB"
     ]
    },
    {

@@ -1244,7 +1244,63 @@
    {
     "at": [
      0,
-     "08:31"
+     "00:00"
+    ],
+    "i": "ShortwavePirateRadio",
+    "f": "EccentricShortwave6925Usb0412z-0432z04-24-11.mp3",
+    "d": 1188.0,
+    "t": "Eccentric Shortwave",
+    "a": "Eccentric Shortwave",
+    "x": "Easter Sunday 2011 · 6925 kHz USB",
+    "g": "n",
+    "say": "Music alone, picked up just after midnight as Easter Sunday 2011 began."
+   },
+   {
+    "at": [
+     0,
+     "00:20"
+    ],
+    "i": "ShortwavePirateRadio",
+    "f": "EccentricShortwave6925Usb0440z-0508z04-24-11.mp3",
+    "d": 1676.0,
+    "t": "Eccentric Shortwave",
+    "a": "Eccentric Shortwave",
+    "x": "Easter Sunday 2011 · 6925 kHz USB",
+    "g": "n",
+    "say": "More from the same night."
+   },
+   {
+    "at": [
+     0,
+     "00:50"
+    ],
+    "i": "Httparchive.orgdetailsShortwavePirateRadioCont2",
+    "f": "HotRadio6925Usb0430z-0456z04-20-14.mp3",
+    "d": 1574.0,
+    "t": "Hot Radio",
+    "a": "Hot Radio",
+    "x": "Easter Sunday 2014 · 6925 kHz USB",
+    "g": "n",
+    "say": "Music alone, picked up half an hour into Easter Sunday 2014."
+   },
+   {
+    "at": [
+     0,
+     "01:20"
+    ],
+    "i": "wddr-drunken-dj-radio-6950-usb-0414.11-utc-9-apr-2023",
+    "f": "WDDR Drunken DJ Radio 6950 USB 0414.11 UTC 9 APR 2023.mp3",
+    "d": 4984.0,
+    "t": "WDDR",
+    "a": "WDDR",
+    "x": "Easter Sunday 2023 · 6950 kHz USB",
+    "g": "n",
+    "say": "Music, and hardly a word, from the first hours of Easter Sunday 2023."
+   },
+   {
+    "at": [
+     0,
+     "09:00"
     ],
     "i": "ShortwavePirateRadio",
     "f": "Wldj6925Usb1231z-1300z04-04-10.mp3",
@@ -1253,7 +1309,21 @@
     "a": "WLDJ",
     "x": "Easter Sunday 2010 · 6925 kHz USB",
     "g": "n",
-    "say": "Half an hour of music, at the hour it was heard on Easter Sunday 2010."
+    "say": "Half an hour of music, picked up on Easter morning 2010."
+   },
+   {
+    "at": [
+     0,
+     "09:35"
+    ],
+    "i": "ShortwavePirateRadio",
+    "f": "BarnyardRadio6945Usb2357z-0119z04-04_05-10.mp3",
+    "d": 4918.0,
+    "t": "Barnyard Radio",
+    "a": "Barnyard Radio",
+    "x": "Easter Sunday 2010 · 6945 kHz USB",
+    "g": "n",
+    "say": "Music, from the evening of Easter Sunday 2010."
    },
    {
     "at": [
@@ -1267,7 +1337,21 @@
     "a": "Radio Jamba International",
     "x": "Easter Sunday · 24 Apr 2011",
     "g": "o",
-    "say": "Radio Jamba’s Easter Sunday of 2011, which opens with “Peter Cottontail”."
+    "say": "Radio Jamba’s Easter Sunday of 2011, with “Peter Cottontail”."
+   },
+   {
+    "at": [
+     0,
+     "12:10"
+    ],
+    "i": "wwbr-worldwide-basement-radio-6925-am-2331.43-utc-31-mar-2024-k-8-bmz",
+    "f": "WWBR Worldwide Basement Radio 6925 AM 2331.43 UTC 31 MAR 2024 (K8BMZ).mp3",
+    "d": 2702.0,
+    "t": "WWBR Worldwide Basement Radio",
+    "a": "WWBR Worldwide Basement Radio",
+    "x": "Easter Sunday 2024 · 6925 kHz AM",
+    "g": "n",
+    "say": "Music, from the evening of Easter Sunday 2024."
    },
    {
     "at": [
@@ -1314,6 +1398,20 @@
    {
     "at": [
      0,
+     "15:05"
+    ],
+    "i": "CaptainMorganOffAir6924.8am4-4-10",
+    "f": "CaptainMorgan.mp3",
+    "d": 1329.0,
+    "t": "Captain Morgan Shortwave",
+    "a": "Captain Morgan Shortwave",
+    "x": "Easter Sunday 2010 · 6924.8 kHz AM",
+    "g": "n",
+    "say": "Music and a little talk, from Easter Sunday 2010."
+   },
+   {
+    "at": [
+     0,
      "15:30"
     ],
     "i": "kracker-radio",
@@ -1328,7 +1426,7 @@
    {
     "at": [
      0,
-     "16:30"
+     "16:05"
     ],
     "i": "kracker-radio",
     "f": "2009-0412 rji.mp3",
@@ -1337,12 +1435,12 @@
     "a": "Radio Jamba International",
     "x": "Easter Sunday · 12 Apr 2009",
     "g": "o",
-    "say": "The next night, Easter Sunday 2009."
+    "say": "The next night: Easter Sunday 2009."
    },
    {
     "at": [
      0,
-     "17:30"
+     "16:40"
     ],
     "i": "kracker-radio",
     "f": "2010-0404 rji.mp3",
@@ -1356,7 +1454,7 @@
    {
     "at": [
      0,
-     "18:51"
+     "19:00"
     ],
     "i": "kipm-via-undercover-radio-6960-am-2251.42-utc-9-apr-2023",
     "f": "KIPM via Undercover Radio 6960 AM 2251.42 UTC 9 APR 2023.mp3",
@@ -1365,12 +1463,12 @@
     "a": "KIPM via Undercover Radio",
     "x": "Easter Sunday 2023 · 6960 kHz AM",
     "g": "n",
-    "say": "The sunset, the stars and our place among them, at the hour it was heard on Easter Sunday 2023."
+    "say": "The stars and our place among them, picked up at 6:51 PM Eastern on Easter Sunday 2023."
    },
    {
     "at": [
      0,
-     "19:34"
+     "19:30"
     ],
     "i": "damn-skippy-6925-usb-2334.43-utc-9-apr-2023",
     "f": "Damn Skippy 6925 USB 2334.43 UTC 9 APR 2023.mp3",
@@ -1379,12 +1477,12 @@
     "a": "Damn Skippy",
     "x": "Easter Sunday 2023 · 6925 kHz USB",
     "g": "n",
-    "say": "Music, at the hour it was heard on Easter Sunday 2023."
+    "say": "Music, picked up at 7:34 the same evening."
    },
    {
     "at": [
      0,
-     "20:04"
+     "20:00"
     ],
     "i": "xerox-6935-am-0004.18-utc-1-apr-2024-k-1-vl",
     "f": "XEROX 6935 AM 0004.18 UTC 1 APR 2024 (K1VL).mp3",
@@ -1393,12 +1491,12 @@
     "a": "XEROX",
     "x": "Easter Sunday 2024 · 6935 kHz AM",
     "g": "n",
-    "say": "An old reggae chart from Jamaican radio, at the hour it was heard on Easter Sunday 2024."
+    "say": "A reggae chart, picked up at 8:04 PM on Easter Sunday 2024."
    },
    {
     "at": [
      0,
-     "21:12"
+     "20:40"
     ],
     "i": "ShortwavePirateRadio",
     "f": "DeadCatRadio6925Usb0112z-0155z04-13-09.mp3",
@@ -1407,12 +1505,12 @@
     "a": "Dead Cat Radio",
     "x": "Easter Sunday 2009 · 6925 kHz USB",
     "g": "n",
-    "say": "Music, at the hour it was heard on Easter Sunday 2009."
+    "say": "Music, picked up at 9:12 PM on Easter Sunday 2009."
    },
    {
     "at": [
      0,
-     "22:01"
+     "21:25"
     ],
     "i": "ShortwavePirateRadioCont",
     "f": "RenegadeRadio6925Usb0201z-0251z04-09-12.mp3",
@@ -1421,12 +1519,26 @@
     "a": "Renegade Radio",
     "x": "Easter Sunday 2012 · 6925 kHz USB",
     "g": "n",
-    "say": "Rock, and a host whose batteries are running down, at the hour it was heard on Easter Sunday 2012."
+    "say": "Rock, and a host whose batteries are running down, picked up at 10:01 PM on Easter Sunday 2012."
    },
    {
     "at": [
      0,
-     "23:19"
+     "22:15"
+    ],
+    "i": "kipm-via-undercover-radio-6935-usb-0203.44-utc-10-apr-2023",
+    "f": "KIPM via Undercover Radio 6935 USB 0203.44 UTC 10 APR 2023.mp3",
+    "d": 4403.0,
+    "t": "KIPM via Undercover Radio",
+    "a": "KIPM via Undercover Radio",
+    "x": "Easter Sunday 2023 · 6935 kHz USB",
+    "g": "n",
+    "say": "KIPM again: diamond hunters, and a night in the jungle, picked up at 10:03 PM on Easter Sunday 2023."
+   },
+   {
+    "at": [
+     0,
+     "23:30"
     ],
     "i": "foxy-am-6880-am-0319.33-utc-10-apr-2023",
     "f": "Foxy AM 6880 AM 0319.33 UTC 10 APR 2023.mp3",
@@ -1435,7 +1547,7 @@
     "a": "Foxy AM",
     "x": "Easter Sunday 2023 · 6880 kHz AM",
     "g": "n",
-    "say": "House music, and a wish for a wonderful Easter, at the hour it was heard on Easter Sunday 2023."
+    "say": "House music, and a wish for a wonderful Easter, picked up at 11:19 PM on Easter Sunday 2023."
    }
   ]
  },

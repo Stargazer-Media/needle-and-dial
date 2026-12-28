@@ -50,7 +50,9 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     are the station's own.
   - Easter Sunday also has shows that first aired on an Easter Sunday and never mention it (Matt's call of 27 Dec 2026):
     all of Jack Benny's in order on Laugh Line, in the afternoon Gunsmoke on Prairie, Johnny Dollar on Whodunit and
-    Suspense on Midnight, and on 6925 shortwave pirates, each at the hour it was heard.
+    Suspense on Midnight, and on 6925 every pirate in its library heard on an Easter Sunday, 18 shows from 2009 to 2024.
+    6925's day is laid out in three runs, from midnight, 9 AM and 7 PM Eastern, each on the hour and each show a few
+    minutes after the last: a show has to end before a set time, so one set alone leaves up to half an hour to the fill.
   - One that falls in an evening's block takes its slot, and the evening goes on around it (`held` in
     `tools/blocks.py`, `setSpans` in the engine). A marathon, or a window of Story Hour's kinds of story, that it runs
     into gives way whole; the children's hour goes round it as an evening does, with children's stories, and children's
