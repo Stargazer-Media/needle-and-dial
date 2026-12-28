@@ -3,7 +3,10 @@
 
 const STATIONS = TABLE.stations; // src/stations.json, one station a line
 STATIONS.forEach(S => { S.fLabel = S.band === 'AM' ? String(S.f) + ' AM' : S.band === 'SW' ? (S.f / 1000).toFixed(3) + ' MHz' : S.f.toFixed(1) + ' FM'; });
-// A station named for its frequency (6925) has no call letters of its own to show beside it: where the page would
+// What's printed after its call letters: its frequency, or for a station named for it as the dial prints it (87.9, 558) the
+// band alone, "87.9 FM".
+STATIONS.forEach((S) => { S.fRest = S.fLabel.indexOf(S.call + ' ') === 0 ? S.fLabel.slice(S.call.length + 1) : S.fLabel; });
+// A station named for its frequency (6925, 87.9, 558) has no call letters of its own to show beside it: where the page would
 // give call letters and a name, it gives the name and what kind of station it is (tag).
 const nameOf = (S) => (S.name === S.call ? S.tag : S.name);
 // Whether a week's catalog gives a station anything to play: Mission Control's tapes, a music station's records,
@@ -75,8 +78,7 @@ function buildWeek(S, week, P, soft, before) {
   // Fill up to T from the pools in order, each up to its count: whatever is next in rotation while
   // there's room, then the closest fit of one or two items for the last stretch, so nothing has to be
   // cut short to make the break. Whatever can't be filled plays the interval signal.
-  const packTo = (T, pools) => {
-    const used = new Set();
+  const packTo = (T, pools, used = new Set()) => { // used: the titles the stretch has had, which no other of its items may have
     const from = (pl, max, wide) => { // wide: the whole pool, not just the next pl.look in rotation
       for (let n = 0; T - t >= 15 && n < max; ) {
         if (T - t > 2 * pl.long) { const it = pl.pool.take(T - t, 1e9, used); if (!it) return; used.add(tkey(it)); push(it); n++; }
@@ -103,7 +105,16 @@ function buildWeek(S, week, P, soft, before) {
     // A block of the station's own records (blockSongs: the Gramophone's sacred records, Sundays 8 to 9 AM Eastern from
     // the week of 4 Jan 2027): an hour the week's snapshot names (P.blockHours) plays them, not the rotation.
     // From a crate (the week's, tools/ndlib.py sacred_crate) they play in the crate's order.
-    const BH = (P.blockHours && P.blockHours[S.key]) || [], blockPool = S.blockSongs && BH.length && (P[S.blockSongs] || []).length ? [poolOf(S.blockSongs, 1e9, 90, !!P[S.blockSongs][0].crate)] : null;
+    // Its sermon (SERMON), the one the week's crate carries, is due at the half hour, as a holiday's record is at its
+    // time (holHour), in the week's last block, Sunday's: one a week (Matt's call of 27 Dec 2026), so not in a week whose
+    // season has its own.
+    const BH = (P.blockHours && P.blockHours[S.key]) || [], own = BH.length && S.blockSongs ? P[S.blockSongs] || [] : [], sermon = own.find((x) => x.g === SERMON);
+    const blockPool = own.length ? [poolOf(own.filter((x) => x.g !== SERMON), 1e9, 90, !!own[0].crate)] : null;
+    if (sermon && !hol.some((x) => x.item && x.item.g === SERMON)) {
+      const [a, e] = BH[BH.length - 1];
+      hol.push({ at: a + HOUR / 2 - SERMON_LEAD, item: sermon, end: e });
+      hol.sort((x, y) => x.at - y.at);
+    }
     const poolFor = (h) => (blockPool && BH.some(([a, e]) => h * HOUR >= a && h * HOUR < e) ? blockPool : songs);
     let hi = 0;
     // Holiday records (holTargets) due before `end`, each at its time between records; one with no room left in
@@ -114,12 +125,12 @@ function buildWeek(S, week, P, soft, before) {
     // interval signal before some hours, their records being none shorter than 103 s).
     const shortest = Math.min(...(P[S.songs] || []).map((x) => x.d)), dead = (R) => Number.isFinite(shortest) && R > 60 && R < shortest + 30;
     const roomy = (x, end) => t < x.end && t + x.item.d <= end - 30 && !dead(end - t - x.item.d);
-    const holHour = (end, own) => { // own: the records between them, the rotation's, or the block's in its hours (Easter's play among the Gramophone's sacred ones)
+    const holHour = (end, own, used) => { // own: the records between them, the rotation's, or the block's in its hours (Easter's play among the Gramophone's sacred ones); used: packTo's
       while (hi < hol.length && hol[hi].at < end) {
         let x = hol[hi];
         if (t >= x.end) { hi++; continue; } // its day is over
         if (t + x.item.d > end - 30) return;
-        if (!dead(end - t - x.item.d)) while (t < x.at) { const s = own[0].pool.take(Math.min(x.at - t + 240, end - t - x.item.d - 30), 90); if (!s) break; push(s); }
+        if (!dead(end - t - x.item.d)) while (t < x.at) { const s = own[0].pool.take(Math.min(x.at - t + 240, end - t - x.item.d - 30), 90, used); if (!s) break; if (used) used.add(tkey(s)); push(s); }
         if (dead(end - t - x.item.d)) {
           let j = hi + 1;
           while (j < hol.length && j <= hi + 12 && hol[j].at < end && !roomy(hol[j], end)) j++;
@@ -137,13 +148,14 @@ function buildWeek(S, week, P, soft, before) {
     const lead = (P[S.songs][0] && P[S.songs][0].lead) || 0, sweep = P.brk ? PB - lead : 0;
     for (let h = 0; h < L / HOUR; h++) {
       brk('id', ID);
-      const pool = poolFor(h);
-      if (!sweep) { holHour((h + 1) * HOUR, pool); packTo((h + 1) * HOUR, pool); continue; }
+      // A block's pool is a few hours of records, so one played before a timed one would be back within the hour's reach.
+      const pool = poolFor(h), used = pool === blockPool ? new Set() : undefined;
+      if (!sweep) { holHour((h + 1) * HOUR, pool, used); packTo((h + 1) * HOUR, pool, used); continue; }
       // The hour's weather goes before the sweeper nearest the half hour, the hour packed short by its length too.
       let report = wx && wx(h * HOUR + 2 * QH, HOUR);
       const i0 = segs.length, t0 = t, end = (h + 1) * HOUR - 3 * sweep - (report ? report.d : 0);
-      holHour(end, pool);
-      packTo(end, pool);
+      holHour(end, pool, used);
+      packTo(end, pool, used);
       const hour = segs.splice(i0); t = t0;
       let q = 1;
       for (const g of hour) {
@@ -172,9 +184,9 @@ function buildWeek(S, week, P, soft, before) {
   // From noon on Christmas Eve to the end of Christmas Day the fills between programs are Christmas ones where the
   // station has them (78s, poems; HOL_FILL); on Easter Sunday a gap opens with one of Easter's, there being fewer. A
   // classic at a set time is none of them in its week: taken out of the pool once the pool is drawn, so the others come
-  // in the order they would have.
+  // in the order they would have. Nor is a sermon ever one, being the Gramophone's own, one a week.
   const few = P.holWin && P.holWin.fill, has = (name) => P['hol_' + name] && P['hol_' + name].length; // few: a season with its own rows, each [the day, its hour, how many open a gap]
-  const xpool = (name, max) => { const pl = poolOf(few ? P['hol_' + name].filter((x) => x.hk === P.holWin.k) : 'hol_' + name, max, 48); if (setKeys.size) { pl.pool.a = pl.pool.a.filter((x) => !setKeys.has(holKey(x))); pl.long = pl.pool.a.reduce((m, x) => Math.max(m, x.d), 0); } return pl; };
+  const xpool = (name, max) => { const pl = poolOf(P['hol_' + name].filter((x) => (!few || x.hk === P.holWin.k) && x.g !== SERMON), max, 48); if (setKeys.size) { pl.pool.a = pl.pool.a.filter((x) => !setKeys.has(holKey(x))); pl.long = pl.pool.a.reduce((m, x) => Math.max(m, x.d), 0); } return pl; };
   const xfill = !S.fill.some(([name]) => has(name)) ? null : few ? S.fill.flatMap(([name], i) => (has(name) && few.length ? [xpool(name, few[0][2]), pools[i]] : [pools[i]]))
     : S.fill.map(([name, max], i) => (has(name) ? xpool(name, max) : pools[i]));
   // Story Hour's children's hour (its nights of children's stories, from the week of 4 Jan 2027) has only children's

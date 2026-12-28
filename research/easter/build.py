@@ -82,8 +82,7 @@ def catalog(picks, year):
         if not by_day:
             continue
         mine = [(day, *DAYS[day]) for day in DAYS if day in by_day['hours'] and by_day.get(day)]
-        width = 7 if key == 'gramophone' else 8  # its line's own fields, before the kind of day
-        out[key] = {'e': ['|'.join([*e.split('|'), *[''] * width][:width] + [kind]) for day, _, kind in mine for e in by_day[day]]}
+        out[key] = {'e': [record_line(key, e, kind) for day, _, kind in mine for e in by_day[day]]}
         only[key] = [[md(n), md(n), kind, 0, *hours(by_day['hours'][day])] for day, n, kind in mine]
         days |= {n for _, n, _ in mine}
         if key == 'gramophone':  # its records of the day play in the hour of its sacred ones, which has the rest of it
@@ -94,6 +93,14 @@ def catalog(picks, year):
     every = [md(first), md(last), EASTER, 0, 0, 24]  # a station's day: its programs at set times, and nothing drawn
     return {'from': (sunday + datetime.timedelta(days=first)).isoformat(), 'to': (sunday + datetime.timedelta(days=last)).isoformat(), 'k': EASTER, 'note': NOTE,
             'days': [every], 'only': only, 'set': sets, 'fill': [[md(0), 0, picks.get('open', 1)]], 'sacred': sacred, **out}
+
+
+def record_line(key, e, kind):
+    """A record's line for the season's catalog: its station's own fields as far as its place in a set, the kind of day it
+    plays on, and, on the Gramophone, the mark its own catalog's line would end with: a sermon's, which makes it the
+    week's one (src/engine/05-rotation.js buildWeek)."""
+    width, p = 7 if key == 'gramophone' else 8, e.split('|')
+    return '|'.join([*p[:width], *[''] * (width - len(p)), kind, *p[width:]])
 
 
 def jukebox(p):

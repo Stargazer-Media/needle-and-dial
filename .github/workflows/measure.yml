@@ -10,9 +10,14 @@
 #
 # One workflow for every library (audit M4, 4 Dec 2026): it was four near-identical copies, one a station, and a fix
 # to one never reached the others. The Christmas picks' files are looked up first by christmas-details.yml.
+#
+# And every Tuesday, 87.9's and 558's coming weeks (the pirates library): some 300 hours a week, more than Saturday's
+# Archive check could measure in its hour. It looks three weeks ahead, so a run that GitHub skips loses nothing.
 name: Measure a library
 
 on:
+  schedule:
+    - cron: '53 8 * * 2' # Tuesdays 08:53 UTC (2:53 AM Central)
   # Started by hand (Actions, then Run workflow, on the branch it should commit to), audit O4.
   workflow_dispatch:
     inputs:
@@ -24,9 +29,9 @@ on:
           whole libraries, not only a week's crate; storytime: Story Hour's whole library; more: every copy of the series
           Matt asked for more of (research/library/more.json); spots: the commercials and announcements for WEMP's,
           KOTW's and the old-time radio stations' breaks; kotw: the recordings of the weeks being drafted for KOTW
-          (research/kotw/clocks_sample.json)
+          (research/kotw/clocks_sample.json); pirates: what 87.9 and 558 play in the next three weeks
         type: choice
-        options: [catalog, numbers, jukebox, gramophone, holiday, easter, otr, storytime, more, spots, kotw]
+        options: [catalog, numbers, jukebox, gramophone, holiday, easter, otr, storytime, more, spots, kotw, pirates]
         default: catalog
 
 permissions:
@@ -57,7 +62,7 @@ jobs:
       - name: What is left to measure
         id: plan
         env:
-          LIBRARY: ${{ inputs.library }}
+          LIBRARY: ${{ inputs.library || 'pirates' }}
         run: |
           python3 tools/measure_list.py "$LIBRARY"
           node tools/loudness_survey.js plan dist/measure-list.json catalog/measurements.json --retry-errors --redo-tapes
@@ -83,7 +88,7 @@ jobs:
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
       - name: Measure this machine's share
         env:
-          LIBRARY: ${{ inputs.library }}
+          LIBRARY: ${{ inputs.library || 'pirates' }}
           SHARE: ${{ strategy.job-index }}/${{ strategy.job-total }}
         run: |
           python3 tools/measure_list.py "$LIBRARY"
@@ -136,4 +141,4 @@ jobs:
     with:
       artifact: results
       files: catalog/measurements.json catalog/levels.json
-      message: 'Measure the ${{ inputs.library }} library (loudness, silence at the ends, pauses) [skip ci]'
+      message: 'Measure the ${{ inputs.library || ''pirates'' }} library (loudness, silence at the ends, pauses) [skip ci]'

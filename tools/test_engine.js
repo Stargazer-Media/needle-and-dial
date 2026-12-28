@@ -222,11 +222,12 @@ const fmtT = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 
 // A news and talk station (src/engine/06-talk.js) keeps each show's own clock, which tools/test_talk.js holds it to: here,
 // the legal ID at :00 exactly each hour it's on the air, none anywhere else, and no recording running past the end of
 // its stretch. A daytimer (sun 'day') is off the air from sunset to sunrise, and its sign-on and sign-off stand for the
-// hour's ID when they take its top (tools/test_sun.js frames its days).
+// hour's ID when they take its top (tools/test_sun.js frames its days). A pirate (S.free: 87.9, 558) owes no legal ID, and
+// a recording runs over any top of the hour.
 function talkAudit(label, S, segs, stats) {
   const fails = [], L = lenOf(segs), at = (x) => segs.find((g) => g.s <= x && x < g.s + g.d);
   const onAir = (x) => { const g = at(Math.min(Math.max(x, 0), L - 1)); return !!g && !['off', 'signon', 'signoff'].includes(g.k); };
-  for (let H = 0; H < L; H += HOUR) if (onAir(H - 1) && onAir(H) && !segs.some((g) => g.k === 'id' && g.s === H)) fails.push(`no legal ID at ${fmtT(H)}`);
+  for (let H = 0; H < (S.free ? 0 : L); H += HOUR) if (onAir(H - 1) && onAir(H) && !segs.some((g) => g.k === 'id' && g.s === H)) fails.push(`no legal ID at ${fmtT(H)}`);
   segs.forEach((g) => {
     if (g.k === 'id' && g.s % HOUR) fails.push(`legal ID away from the top of the hour at ${fmtT(g.s)}`);
     if (g.f && g.out != null && Math.ceil(g.out - (g.skip || 0) + (g.lead || 0)) < g.d - 1) fails.push(`${g.f} at ${fmtT(g.s)} is given ${g.d} s for ${Math.round(g.out - (g.skip || 0))} s of sound`);
@@ -344,7 +345,8 @@ function feedAudit(label, S, segs, stats, prev, week) {
       if (j >= 0 && !after && !(prev.f === g.f && prev.pi === g.pi - 1 && (Math.abs(prev.out - g.skip) < 1e-6 || across))) fails.push(`${g.f} at ${fmtT(g.s)} doesn't pick up where it stopped`);
       if (across && segs[i - 1].pi !== -1 && !g.jump) fails.push(`${g.f} at ${fmtT(g.s)} jumps over dead air without loading its file again`);
     }
-    if (g.jump && !(segs[i - 1] && segs[i - 1].f === g.f)) fails.push(`${g.f} at ${fmtT(g.s)} loads its file again for no jump`);
+    const was = i ? segs[i - 1] : last; // the week's first piece comes after the last of the week before, or is the rest of it
+    if (g.jump && !(was && was.f === g.f && was.pi === g.pi - 1)) fails.push(`${g.f} at ${fmtT(g.s)} loads its file again for no jump`);
     if (g.tape) for (const [a, b] of shut(g)) if (g.skip < b - 0.05 && g.out > a + 0.05) fails.push(`${g.f} at ${fmtT(g.s)} plays ${Math.round(Math.min(g.out, b) - Math.max(g.skip, a))} s of dead air it should close up (${a}–${b} s)`);
   });
   const starts = segs.filter((g) => g.tape && g.pi === 0 && !inBreak(g)), all = P.tapes.length; // each mission's tapes in order, the missions in order, round again
@@ -374,7 +376,10 @@ for (const S of STATIONS) {
 }
 // No filler runs past a minute: the interval signal is a station's dead air. A station still being built (BUILDING) is
 // let off, and says so; once it has none past a minute, the test says to take it off the list.
+// A pirate (S.free: 87.9, 558) has each week laid out to its own length, so a week's lineup played in November's long one, as
+// the checks below do, leaves its last hour empty (laidTo): what comes before that counts.
 const MAX_FILLER = 60;
+const laidTo = (S, segs) => (S.free && lenOf(segs) > WEEK ? Math.max(0, ...segs.filter((g) => g.k === 'prog').map((g) => g.s + g.d)) : Infinity);
 for (const S of STATIONS) {
   const long = [0, 1].flatMap((w) => (w ? build(S, 1, P) : all[S.key]).filter((g) => g.k === 'interval' && g.d > MAX_FILLER).map((g) => ({ w, g })));
   if (BUILDING[S.key]) { if (long.length) console.log(`NOTE ${S.call}: still being built (${BUILDING[S.key]}), so the interval signal takes the hours its grid leaves empty`); else bad(`${S.call} has no interval signal past a minute now: take it off BUILDING`); continue; }
@@ -410,7 +415,7 @@ for (const k of BOUNDS) for (const S of STATIONS) { const b = weekStart(k); cons
 // Snapshots: every frozen week builds a clean schedule for that week.
 const audit = (label, S, segs) => {
   if (segs[0].s !== 0) bad(label + ' first seg not at 0');
-  for (let i = 0; i < segs.length; i++) { const g = segs[i]; if (!(g.d > 0)) bad(`${label} seg ${i} non-positive d`); if (i && Math.abs(segs[i - 1].s + segs[i - 1].d - g.s) > 1e-6) bad(`${label} gap/overlap at ${i}`); if (g.k === 'interval' && g.d > MAX_FILLER && !BUILDING[S.key]) bad(`${label}: ${Math.round(g.d)} s of interval signal`); }
+  for (let i = 0; i < segs.length; i++) { const g = segs[i]; if (!(g.d > 0)) bad(`${label} seg ${i} non-positive d`); if (i && Math.abs(segs[i - 1].s + segs[i - 1].d - g.s) > 1e-6) bad(`${label} gap/overlap at ${i}`); if (g.k === 'interval' && g.d > MAX_FILLER && g.s < laidTo(S, segs) && !BUILDING[S.key]) bad(`${label}: ${Math.round(g.d)} s of interval signal`); }
   const last = segs[segs.length - 1]; if (Math.abs(last.s + last.d - lenOf(segs)) > 1e-6) bad(`${label} does not end at its week's end, ${lenOf(segs) / HOUR} hours`);
 };
 // The soft legal ID (src/stations.json schedule.softId: from the week of 7 Dec 2026, on the Taper's Section and
@@ -608,9 +613,10 @@ for (const n of snaps) {
   if (P2.vault.some((x) => gone.includes(x.id + '/' + x.f))) bad('excludeFiles: held-out tracks still in the vault pool');
   for (const S of STATIONS) { const segs = build(S, 0, P2); audit('excluded ' + S.key, S, segs); clockAudit('excluded ' + S.key, S, segs); if (segs.some((g) => g.f && gone.includes(g.id + '/' + g.f))) bad(`excludeFiles: ${S.key} still plays a held-out file`); }
   const two = makeScheduler((w) => (w < 1 ? P : P2)), t1 = weekStart(1) + 3600;
-  if (JSON.stringify(two.forWeek(STATIONS[0], 0)) !== JSON.stringify(all[STATIONS[0].key])) bad('makeScheduler: week 0 should use its own catalog');
-  if (two.forWeek(STATIONS[0], 1).some((g) => g.f && gone.includes(g.id + '/' + g.f))) bad('makeScheduler: week 1 should use the later catalog');
-  if (!two.at(STATIONS[0], t1).seg) bad('makeScheduler over two catalogs: no segment');
+  const W = STATIONS.find((x) => x.key === 'whodunit');
+  if (JSON.stringify(two.forWeek(W, 0)) !== JSON.stringify(all.whodunit)) bad('makeScheduler: week 0 should use its own catalog');
+  if (two.forWeek(W, 1).some((g) => g.f && gone.includes(g.id + '/' + g.f))) bad('makeScheduler: week 1 should use the later catalog');
+  if (!two.at(W, t1).seg) bad('makeScheduler over two catalogs: no segment');
 }
 // The page's form: a later snapshot listing only changed stations takes the rest from the one before.
 {
@@ -648,8 +654,10 @@ for (const n of snaps) {
     // and with the load gap, as weeks from 30 Nov have it
     const PG = applyGap(applyLevels(parseCatalog(CAT), T.items), 2);
     for (const S of STATIONS) for (const w of [0, 1, 2, 3]) { const segs = build(S, w, PG); audit(`levels and gap ${S.key} week ${w}`, S, segs); clockAudit(`levels and gap ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PG)); }
-    // Mission Control with its levels: how much dead air the tapes lose, and where the hourly IDs go.
+    // Mission Control with its levels: a year of weeks, each going on from the one before (from 1 Feb 2027 some start in
+    // a stretch after closed-up dead air), how much dead air the tapes lose, and where the hourly IDs go.
     const K = STATIONS.find((x) => x.key === 'mission');
+    if (K) for (let w = 4, prev = build(K, 3, PG); w < 60; w++) { const segs = build(K, w, PG); clockAudit(`levels and gap ${K.key} week ${w}`, K, segs, undefined, ID, prev, { week: w }); prev = segs; }
     if (K && PG.tapes.some((x) => x.gaps)) {
       const ls = require('./loudness_survey.js');
       if (ls.CLOSE_MIN !== api.CLOSE_MIN || ls.CLOSE_KEEP !== api.CLOSE_KEEP || ls.CLOSE_RUN !== api.CLOSE_RUN) bad(`the page closes up dead air over ${api.CLOSE_MIN} s to ${api.CLOSE_KEEP} s at each end, joined across ${api.CLOSE_RUN} s; the measuring lays the pauses for ${ls.CLOSE_MIN}, ${ls.CLOSE_KEEP} and ${ls.CLOSE_RUN} s`);
@@ -727,8 +735,12 @@ for (const n of snaps) {
     }
     return st;
   };
+  // A talk station's lineup in the catalog is one week's, the next by the clock (tools/ndlib.py head_catalog), so it's
+  // checked in that week. In another, KOTW's sun sets at another time and a stop can be cut to a second, as it never is on
+  // the air: with the weeks of 18 January and 8 February 2027 that would have failed here, the week before each.
+  const next = weekAt((process.env.ND_NOW ? Date.parse(process.env.ND_NOW) : Date.now()) / 1000) + 1, weeksOf = (S) => (S.type === 'talk' ? [next] : [0, 1, 2, 3]);
   const sweeps = Object.fromEntries(STATIONS.filter((x) => x.type === 'music').map((x) => [x.key, []]));
-  for (const S of STATIONS) for (const w of [0, 1, 2, 3]) {
+  for (const S of STATIONS) for (const w of weeksOf(S)) {
     const segs = build(S, w, PB12), label = `${PB} s breaks ${S.key} week ${w}`;
     const ck = {}; audit(label, S, segs); clockAudit(label, S, segs, ck, PB, S.type === 'feed' && w ? build(S, w - 1, PB12) : null);
     runOrder(label, segs);
@@ -745,8 +757,8 @@ for (const n of snaps) {
     if (!recs[S.key]) continue; // waiting for its announcer
     const st = fitStats(S, segs);
     if (st.none) bad(`${label}: ${st.none} breaks too short for any recording`);
-    if (st.skipped && w === 0) console.log(`${PB} s breaks ${S.call}: ${st.skipped} of ${st.breaks} breaks too short for the recording next in turn, so the next one that fits`);
-    if (w === 0) console.log(`${PB} s breaks ${S.call}: ${st.breaks} breaks, ${st.tight >= 0 ? `every recording fits every one of its kind (${st.tight.toFixed(2)} s to spare at the tightest${S.quindar ? ', between the Quindar tones' : ''})` : 'some too short for a recording'}, the chime after ${Math.round(st.chime / st.breaks * 100)}%${st.jingle ? `, a jingle at ${st.jingle}` : ''}${ck.kept ? `; ${ck.kept} programs keep their slot with ${ID} s` : ''}`);
+    if (st.skipped && w === weeksOf(S)[0]) console.log(`${PB} s breaks ${S.call}: ${st.skipped} of ${st.breaks} breaks too short for the recording next in turn, so the next one that fits`);
+    if (w === weeksOf(S)[0]) console.log(`${PB} s breaks ${S.call}: ${st.breaks} breaks, ${st.tight >= 0 ? `every recording fits every one of its kind (${st.tight.toFixed(2)} s to spare at the tightest${S.quindar ? ', between the Quindar tones' : ''})` : 'some too short for a recording'}, the chime after ${Math.round(st.chime / st.breaks * 100)}%${st.jingle ? `, a jingle at ${st.jingle}` : ''}${ck.kept ? `; ${ck.kept} programs keep their slot with ${ID} s` : ''}`);
     if (S.type === 'music') {
       // one sweeper before the first record at or after :15, :30 and :45, the k-th never before k quarter hours
       const per = new Map();
@@ -1051,6 +1063,9 @@ for (const S of STATIONS) {
   if (!it || it.id !== 'from-wkac+aired-2011+after-dial' || at0(it.parts[1].at) !== at0(2.8 + INTRO_JOIN - 0.2) || at0(it.parts[2].at) !== at0(it.parts[1].at + 2.1 + PROMO_JOIN - 0.2) || at0(it.end) !== at0(it.parts[2].at + 3)) bad(`introductions: the town, its year and what's after them, in turn (${it && it.id})`);
   if (says(['wkac', '', ''], 12) !== 'from-wkac+aired-archive') bad('introductions: a show with no year comes by way of the Archive');
   if (says(['wkac', '1999', ''], 12) !== 'sweeper-1' || says(['kdth', '2011', ''], 12) !== 'sweeper-1' || says(['wkac', '2011', 'other'], 12) !== 'sweeper-1' || says(['wkac', '2011', 'dial'], 7) !== 'sweeper-1') bad('introductions: the sweeper where one isn\'t recorded, or doesn\'t fit');
+  // A pirate's (87.9, 558) gives its own name first, its plain IDs in turn, where the break has room for one.
+  const pir = Object.assign({ legal: [{ id: 'legal-1', end: 2.4, v0: 0.2 }, { id: 'legal-2', end: 3, v0: 0.2 }] }, kn), led = (n, d) => (introTake(pir, { fr: ['wkac', '2011', '', 1], n, d }) || {}).id;
+  if (led(0, 12) !== 'legal-1+from-wkac+aired-2011' || led(1, 12) !== 'legal-2+from-wkac+aired-2011' || led(0, 6) !== 'from-wkac+aired-2011') bad(`introductions: a pirate's, its own name first where it fits: ${led(0, 12)}, ${led(1, 12)}, ${led(0, 6)}`);
   const t = (y, m, d) => Date.UTC(y, m - 1, d, 18) / 1000;
   const zones = [[t(2027, 1, 4), -360, 'ct'], [t(2027, 7, 4), -360, 'mt'], [t(2027, 7, 4), -420, 'pt'], [t(2027, 1, 4), -420, 'mt'], [t(2027, 1, 4), -600, 'et'], [t(2027, 1, 4), 0, 'et'], [t(2027, 7, 4), -240, 'et']];
   for (const [when, local, want] of zones) if (promoZone(when, local) !== want) bad(`promos: a clock ${local} minutes from UTC on ${new Date(when * 1000).toISOString().slice(0, 10)} should hear ${want}, not ${promoZone(when, local)}`);

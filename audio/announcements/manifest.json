@@ -2084,7 +2084,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -4235,6 +4235,105 @@
     },
     {
      "kind": "promo",
+     "promo": "more",
+     "text": "Fibber McGee and Molly, Burns and Allen, Bob Hope and Red Skelton, as they first aired. Laugh Line, twelve-forty.",
+     "id": "promo-more",
+     "spoken": "Fibber [McGee](/məɡˈi/) and Molly, Burns and Allen, Bob Hope and Red Skelton, as they first aired. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-more.mp3",
+     "seconds": 7.8,
+     "voice": [
+      0.43,
+      7.16
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "quarters",
+     "zone": "et",
+     "text": "Today from five to seven Eastern: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "id": "promo-quarters-et",
+     "spoken": "Today from five to seven Eastern: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-quarters-et.mp3",
+     "seconds": 7.55,
+     "voice": [
+      0.45,
+      6.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "quarters",
+     "zone": "ct",
+     "text": "Today from four to six: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "id": "promo-quarters-ct",
+     "spoken": "Today from four to six: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-quarters-ct.mp3",
+     "seconds": 6.85,
+     "voice": [
+      0.45,
+      6.22
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "quarters",
+     "zone": "mt",
+     "text": "Today from three to five: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "id": "promo-quarters-mt",
+     "spoken": "Today from three to five: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-quarters-mt.mp3",
+     "seconds": 6.8,
+     "voice": [
+      0.45,
+      6.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "quarters",
+     "zone": "pt",
+     "text": "Today from two to four: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "id": "promo-quarters-pt",
+     "spoken": "Today from two to four: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-quarters-pt.mp3",
+     "seconds": 6.78,
+     "voice": [
+      0.45,
+      6.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
      "promo": "saturday",
      "zone": "et",
      "text": "Laugh Line, twelve-forty. Saturday at one Eastern:",
@@ -4715,6 +4814,538 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "name",
+     "name": "fibber-mcgee-and-molly",
+     "text": "Three hours of Fibber McGee and Molly.",
+     "id": "name-fibber-mcgee-and-molly",
+     "spoken": "Three hours of Fibber [McGee](/məɡˈi/) and Molly.",
+     "file": "laugh/name-fibber-mcgee-and-molly.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.44,
+      2.32
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "bob-and-ray",
+     "text": "Three hours of Bob and Ray.",
+     "id": "name-bob-and-ray",
+     "spoken": "Three hours of Bob and Ray.",
+     "file": "laugh/name-bob-and-ray.mp3",
+     "seconds": 2.42,
+     "voice": [
+      0.43,
+      1.83
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "amos-n-andy",
+     "text": "Three hours of Amos 'n' Andy.",
+     "id": "name-amos-n-andy",
+     "spoken": "Three hours of [Amos 'n' Andy](/ˈAməs ən ˈændi/).",
+     "file": "laugh/name-amos-n-andy.mp3",
+     "seconds": 2.58,
+     "voice": [
+      0.47,
+      1.93
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-fred-allen-show",
+     "text": "Three hours of The Fred Allen Show.",
+     "id": "name-the-fred-allen-show",
+     "spoken": "Three hours of The Fred Allen Show.",
+     "file": "laugh/name-the-fred-allen-show.mp3",
+     "seconds": 2.67,
+     "voice": [
+      0.47,
+      2.06
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-burns-and-allen-show",
+     "text": "Three hours of The Burns and Allen Show.",
+     "id": "name-the-burns-and-allen-show",
+     "spoken": "Three hours of The Burns and Allen Show.",
+     "file": "laugh/name-the-burns-and-allen-show.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.47,
+      2.35
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-red-skelton-show",
+     "text": "Three hours of The Red Skelton Show.",
+     "id": "name-the-red-skelton-show",
+     "spoken": "Three hours of The Red Skelton Show.",
+     "file": "laugh/name-the-red-skelton-show.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.48,
+      2.3
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "edgar-bergen-and-charlie-mccarthy",
+     "text": "Three hours of Edgar Bergen and Charlie McCarthy.",
+     "id": "name-edgar-bergen-and-charlie-mccarthy",
+     "spoken": "Three hours of Edgar Bergen and Charlie McCarthy.",
+     "file": "laugh/name-edgar-bergen-and-charlie-mccarthy.mp3",
+     "seconds": 3.83,
+     "voice": [
+      0.44,
+      3.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-life-of-riley",
+     "text": "Three hours of The Life of Riley.",
+     "id": "name-the-life-of-riley",
+     "spoken": "Three hours of The Life of Riley.",
+     "file": "laugh/name-the-life-of-riley.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.47,
+      2.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "you-bet-your-life",
+     "text": "Two hours of You Bet Your Life.",
+     "id": "name-you-bet-your-life",
+     "spoken": "Two hours of You Bet Your Life.",
+     "file": "laugh/name-you-bet-your-life.mp3",
+     "seconds": 2.55,
+     "voice": [
+      0.44,
+      1.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-eddie-cantor-show",
+     "text": "Two hours of The Eddie Cantor Show.",
+     "id": "name-the-eddie-cantor-show",
+     "spoken": "Two hours of The Eddie Cantor Show.",
+     "file": "laugh/name-the-eddie-cantor-show.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.47,
+      2.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-bob-hope-show",
+     "text": "Two hours of The Bob Hope Show.",
+     "id": "name-the-bob-hope-show",
+     "spoken": "Two hours of The Bob Hope Show.",
+     "file": "laugh/name-the-bob-hope-show.mp3",
+     "seconds": 2.58,
+     "voice": [
+      0.45,
+      1.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-aldrich-family",
+     "text": "Two hours of The Aldrich Family.",
+     "id": "name-the-aldrich-family",
+     "spoken": "Two hours of The Aldrich Family.",
+     "file": "laugh/name-the-aldrich-family.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.47,
+      2.2
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "my-favorite-husband",
+     "text": "An hour of My Favorite Husband.",
+     "id": "name-my-favorite-husband",
+     "spoken": "An hour of My Favorite Husband.",
+     "file": "laugh/name-my-favorite-husband.mp3",
+     "seconds": 2.67,
+     "voice": [
+      0.46,
+      2.09
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-adventures-of-ozzie-and-harriet",
+     "text": "An hour of The Adventures of Ozzie and Harriet.",
+     "id": "name-the-adventures-of-ozzie-and-harriet",
+     "spoken": "An hour of The Adventures of Ozzie and Harriet.",
+     "file": "laugh/name-the-adventures-of-ozzie-and-harriet.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.46,
+      2.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-martin-and-lewis-show",
+     "text": "An hour of The Martin and Lewis Show.",
+     "id": "name-the-martin-and-lewis-show",
+     "spoken": "An hour of The Martin and Lewis Show.",
+     "file": "laugh/name-the-martin-and-lewis-show.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.46,
+      2.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-judy-canova-show",
+     "text": "An hour of The Judy Canova Show.",
+     "id": "name-the-judy-canova-show",
+     "spoken": "An hour of The Judy Canova Show.",
+     "file": "laugh/name-the-judy-canova-show.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.46,
+      2.19
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "it-pays-to-be-ignorant",
+     "text": "An hour of It Pays to Be Ignorant.",
+     "id": "name-it-pays-to-be-ignorant",
+     "spoken": "An hour of It Pays to Be Ignorant.",
+     "file": "laugh/name-it-pays-to-be-ignorant.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.46,
+      2.25
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "a-date-with-judy",
+     "text": "An hour of A Date with Judy.",
+     "id": "name-a-date-with-judy",
+     "spoken": "An hour of A Date with Judy.",
+     "file": "laugh/name-a-date-with-judy.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.46,
+      1.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-alan-young-show",
+     "text": "An hour of The Alan Young Show.",
+     "id": "name-the-alan-young-show",
+     "spoken": "An hour of The Alan Young Show.",
+     "file": "laugh/name-the-alan-young-show.mp3",
+     "seconds": 2.55,
+     "voice": [
+      0.46,
+      1.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-adventures-of-archie-andrews",
+     "text": "An hour of The Adventures of Archie Andrews.",
+     "id": "name-the-adventures-of-archie-andrews",
+     "spoken": "An hour of The Adventures of Archie Andrews.",
+     "file": "laugh/name-the-adventures-of-archie-andrews.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.47,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-henry-morgan-show",
+     "text": "An hour of The Henry Morgan Show.",
+     "id": "name-the-henry-morgan-show",
+     "spoken": "An hour of The Henry Morgan Show.",
+     "file": "laugh/name-the-henry-morgan-show.mp3",
+     "seconds": 2.73,
+     "voice": [
+      0.46,
+      2.09
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "blondie",
+     "text": "An hour of Blondie.",
+     "id": "name-blondie",
+     "spoken": "An hour of Blondie.",
+     "file": "laugh/name-blondie.mp3",
+     "seconds": 2.17,
+     "voice": [
+      0.5,
+      1.57
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-jimmy-durante-show",
+     "text": "An hour of The Jimmy Durante Show.",
+     "id": "name-the-jimmy-durante-show",
+     "spoken": "An hour of The Jimmy [Durante](/dəɹˈænti/) Show.",
+     "file": "laugh/name-the-jimmy-durante-show.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.46,
+      2.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "ethel-and-albert",
+     "text": "An hour of Ethel and Albert.",
+     "id": "name-ethel-and-albert",
+     "spoken": "An hour of Ethel and Albert.",
+     "file": "laugh/name-ethel-and-albert.mp3",
+     "seconds": 2.55,
+     "voice": [
+      0.46,
+      1.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-magnificent-montague",
+     "text": "An hour of The Magnificent Montague.",
+     "id": "name-the-magnificent-montague",
+     "spoken": "An hour of The Magnificent Montague.",
+     "file": "laugh/name-the-magnificent-montague.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.46,
+      2.42
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-milton-berle-show",
+     "text": "An hour of The Milton Berle Show.",
+     "id": "name-the-milton-berle-show",
+     "spoken": "An hour of The Milton Berle Show.",
+     "file": "laugh/name-the-milton-berle-show.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.46,
+      2.11
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "beulah",
+     "text": "An hour of Beulah.",
+     "id": "name-beulah",
+     "spoken": "An hour of Beulah.",
+     "file": "laugh/name-beulah.mp3",
+     "seconds": 2.08,
+     "voice": [
+      0.5,
+      1.47
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-bickersons",
+     "text": "An hour of The Bickersons.",
+     "id": "name-the-bickersons",
+     "spoken": "An hour of The [Bickersons](/bˈɪkəɹsənz/).",
+     "file": "laugh/name-the-bickersons.mp3",
+     "seconds": 2.4,
+     "voice": [
+      0.46,
+      1.81
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
     },
     {
      "kind": "promo",
@@ -8779,14 +9410,14 @@
     {
      "kind": "promo",
      "promo": "easter",
-     "text": "Easter Sunday: Radio Caroline's second day on the air, and a rabbit with a station of his own. Sixty-nine twenty-five.",
+     "text": "Easter Sunday: pirates heard on Easters past, and a rabbit with a station of his own. Sixty-nine twenty-five.",
      "id": "promo-easter",
-     "spoken": "Easter Sunday: Radio Caroline's second day on the air, and a rabbit with a station of his own. Sixty-nine twenty-five.",
+     "spoken": "Easter Sunday: pirates heard on Easters past, and a rabbit with a station of his own. Sixty-nine twenty-five.",
      "file": "numbers/promo-easter.mp3",
-     "seconds": 7.95,
+     "seconds": 7.35,
      "voice": [
       0.43,
-      7.1
+      6.5
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
@@ -12180,6 +12811,1684 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "key": "am558",
+   "call": "558",
+   "name": "558",
+   "band": "AM",
+   "f": "558",
+   "fmt": "Radio from ships in the North Sea, 1964 to 1990",
+   "voice": "bf_alice",
+   "freq": "five-five-eight",
+   "city": "",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "Five-five-eight. The pirate ships of the North Sea.",
+     "id": "legal-1",
+     "spoken": "Five-five-eight. The pirate ships of the North Sea.",
+     "file": "am558/legal-1.mp3",
+     "seconds": 3.55,
+     "voice": [
+      0.37,
+      2.91
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "legal",
+     "text": "This is five-five-eight, anchored just outside the three-mile limit.",
+     "id": "legal-2",
+     "spoken": "This is five-five-eight, anchored just outside the three-mile limit.",
+     "file": "am558/legal-2.mp3",
+     "seconds": 4.6,
+     "voice": [
+      0.42,
+      3.97
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "legal",
+     "text": "You're listening to five-five-eight. They've asked us to stop, but we can't hear them from out here.",
+     "id": "legal-3",
+     "spoken": "You're listening to five-five-eight. They've asked us to stop, but we can't hear them from out here.",
+     "file": "am558/legal-3.mp3",
+     "seconds": 5.85,
+     "voice": [
+      0.41,
+      5.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Rock and roll, at anchor. Five-five-eight.",
+     "id": "sweeper-1",
+     "spoken": "Rock and roll, at anchor. Five-five-eight.",
+     "file": "am558/sweeper-1.mp3",
+     "seconds": 3.45,
+     "voice": [
+      0.4,
+      2.84
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Caroline, Northsea, Laser and the rest, as they sounded at sea. Five-five-eight.",
+     "id": "sweeper-2",
+     "spoken": "Caroline, Northsea, Laser and the rest, as they sounded at sea. Five-five-eight.",
+     "file": "am558/sweeper-2.mp3",
+     "seconds": 5.5,
+     "voice": [
+      0.4,
+      4.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Three miles out, with a thousand records aboard. Five-five-eight.",
+     "id": "sweeper-3",
+     "spoken": "Three miles out, with a thousand records aboard. Five-five-eight.",
+     "file": "am558/sweeper-3.mp3",
+     "seconds": 4.62,
+     "voice": [
+      0.37,
+      4.0
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "If the record skips, blame the weather. Five-five-eight.",
+     "id": "sweeper-4",
+     "spoken": "If the record skips, blame the weather. Five-five-eight.",
+     "file": "am558/sweeper-4.mp3",
+     "seconds": 3.98,
+     "voice": [
+      0.4,
+      3.35
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "No license, no neighbors, no way to the shops. Five-five-eight.",
+     "id": "sweeper-5",
+     "spoken": "No license, no neighbors, no way to the shops. Five-five-eight.",
+     "file": "am558/sweeper-5.mp3",
+     "seconds": 4.5,
+     "voice": [
+      0.4,
+      3.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Force nine gales and number one hits. Five-five-eight.",
+     "id": "sweeper-6",
+     "spoken": "Force nine gales and number one hits. Five-five-eight.",
+     "file": "am558/sweeper-6.mp3",
+     "seconds": 4.15,
+     "voice": [
+      0.37,
+      3.51
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "trouble",
+     "text": "Five-five-eight. We're experiencing technical difficulties. Please stand by.",
+     "id": "trouble",
+     "spoken": "Five-five-eight. We're experiencing technical difficulties. Please stand by.",
+     "file": "am558/trouble.mp3",
+     "seconds": 5.45,
+     "voice": [
+      0.37,
+      4.78
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "caroline",
+     "text": "From Radio Caroline in the North Sea,",
+     "id": "from-caroline",
+     "spoken": "From Radio Caroline in the North Sea,",
+     "file": "am558/from-caroline.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.37,
+      2.56
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "north",
+     "text": "From Radio Caroline North, off the Isle of Man,",
+     "id": "from-north",
+     "spoken": "From Radio Caroline North, off the Isle of Man,",
+     "file": "am558/from-north.mp3",
+     "seconds": 3.75,
+     "voice": [
+      0.37,
+      3.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "south",
+     "text": "From Radio Caroline South, off the Essex coast,",
+     "id": "from-south",
+     "spoken": "From Radio Caroline South, off the Essex coast,",
+     "file": "am558/from-south.mp3",
+     "seconds": 3.8,
+     "voice": [
+      0.38,
+      3.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "atlanta",
+     "text": "From Radio Atlanta, aboard the Mi Amigo,",
+     "id": "from-atlanta",
+     "spoken": "From Radio Atlanta, aboard the [Mi](/mˈiː/) [Amigo](/əmˈiːɡQ/),",
+     "file": "am558/from-atlanta.mp3",
+     "seconds": 3.7,
+     "voice": [
+      0.37,
+      3.05
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "london",
+     "text": "From Radio London, aboard the Galaxy,",
+     "id": "from-london",
+     "spoken": "From Radio London, aboard the Galaxy,",
+     "file": "am558/from-london.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.36,
+      2.73
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "england",
+     "text": "From Swinging Radio England, aboard the Laissez Faire,",
+     "id": "from-england",
+     "spoken": "From Swinging Radio England, aboard the [Laissez](/lˈɛsA/) [Faire](/fˈɛː/),",
+     "file": "am558/from-england.mp3",
+     "seconds": 3.95,
+     "voice": [
+      0.37,
+      3.3
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "britain",
+     "text": "From Britain Radio, aboard the Laissez Faire,",
+     "id": "from-britain",
+     "spoken": "From Britain Radio, aboard the [Laissez](/lˈɛsA/) [Faire](/fˈɛː/),",
+     "file": "am558/from-britain.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.37,
+      2.83
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "355",
+     "text": "From Radio Three-Five-Five, aboard the Laissez Faire,",
+     "id": "from-355",
+     "spoken": "From Radio Three-Five-Five, aboard the [Laissez](/lˈɛsA/) [Faire](/fˈɛː/),",
+     "file": "am558/from-355.mp3",
+     "seconds": 4.05,
+     "voice": [
+      0.38,
+      3.37
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "scotland",
+     "text": "From Radio Scotland, aboard the Comet,",
+     "id": "from-scotland",
+     "spoken": "From Radio Scotland, aboard the Comet,",
+     "file": "am558/from-scotland.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.37,
+      2.75
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "270",
+     "text": "From Radio Two-Seven-Oh, off the Yorkshire coast,",
+     "id": "from-270",
+     "spoken": "From Radio Two-Seven-Oh, off the Yorkshire coast,",
+     "file": "am558/from-270.mp3",
+     "seconds": 3.8,
+     "voice": [
+      0.37,
+      3.18
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "sutch",
+     "text": "From Radio Sutch, on a fort in the Thames Estuary,",
+     "id": "from-sutch",
+     "spoken": "From Radio Sutch, on a fort in the Thames Estuary,",
+     "file": "am558/from-sutch.mp3",
+     "seconds": 3.95,
+     "voice": [
+      0.38,
+      3.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "invicta",
+     "text": "From Radio Invicta, on a fort in the Thames Estuary,",
+     "id": "from-invicta",
+     "spoken": "From Radio Invicta, on a fort in the Thames Estuary,",
+     "file": "am558/from-invicta.mp3",
+     "seconds": 4.25,
+     "voice": [
+      0.38,
+      3.59
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "king",
+     "text": "From King Radio, on a fort in the Thames Estuary,",
+     "id": "from-king",
+     "spoken": "From King Radio, on a fort in the Thames Estuary,",
+     "file": "am558/from-king.mp3",
+     "seconds": 3.98,
+     "voice": [
+      0.38,
+      3.31
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "city",
+     "text": "From Radio City, on a fort in the Thames Estuary,",
+     "id": "from-city",
+     "spoken": "From Radio City, on a fort in the Thames Estuary,",
+     "file": "am558/from-city.mp3",
+     "seconds": 4.12,
+     "voice": [
+      0.38,
+      3.46
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "essex",
+     "text": "From Radio Essex, on a fort in the Thames Estuary,",
+     "id": "from-essex",
+     "spoken": "From Radio Essex, on a fort in the Thames Estuary,",
+     "file": "am558/from-essex.mp3",
+     "seconds": 4.1,
+     "voice": [
+      0.38,
+      3.44
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "390",
+     "text": "From Radio Three-Nine-Oh, on a fort in the Thames Estuary,",
+     "id": "from-390",
+     "spoken": "From Radio Three-Nine-Oh, on a fort in the Thames Estuary,",
+     "file": "am558/from-390.mp3",
+     "seconds": 4.38,
+     "voice": [
+      0.38,
+      3.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "northsea",
+     "text": "From Radio Northsea International, aboard the Mebo Two,",
+     "id": "from-northsea",
+     "spoken": "From Radio Northsea International, aboard the [Mebo](/mˈiːbQ/) Two,",
+     "file": "am558/from-northsea.mp3",
+     "seconds": 4.38,
+     "voice": [
+      0.38,
+      3.71
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "seagull",
+     "text": "From Radio Seagull, aboard the Mi Amigo,",
+     "id": "from-seagull",
+     "spoken": "From Radio Seagull, aboard the [Mi](/mˈiː/) [Amigo](/əmˈiːɡQ/),",
+     "file": "am558/from-seagull.mp3",
+     "seconds": 3.58,
+     "voice": [
+      0.37,
+      2.93
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "atlantis",
+     "text": "From Radio Atlantis, aboard the Jeanine,",
+     "id": "from-atlantis",
+     "spoken": "From Radio Atlantis, aboard the Jeanine,",
+     "file": "am558/from-atlantis.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.37,
+      2.83
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "laser",
+     "text": "From Laser Five-Five-Eight, aboard the Communicator,",
+     "id": "from-laser",
+     "spoken": "From Laser Five-Five-Eight, aboard the Communicator,",
+     "file": "am558/from-laser.mp3",
+     "seconds": 3.95,
+     "voice": [
+      0.37,
+      3.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "hits",
+     "text": "From Laser Hot Hits, aboard the Communicator,",
+     "id": "from-hits",
+     "spoken": "From Laser Hot Hits, aboard the Communicator,",
+     "file": "am558/from-hits.mp3",
+     "seconds": 3.73,
+     "voice": [
+      0.37,
+      3.06
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "archive",
+     "text": "as a listener taped it.",
+     "id": "aired-archive",
+     "spoken": "as a listener taped it.",
+     "file": "am558/aired-archive.mp3",
+     "seconds": 2.55,
+     "voice": [
+      0.4,
+      2.0
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1964",
+     "text": "as it aired in nineteen sixty-four.",
+     "id": "aired-1964",
+     "spoken": "as it aired in nineteen sixty-four.",
+     "file": "am558/aired-1964.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.4,
+      2.67
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1965",
+     "text": "as it aired in nineteen sixty-five.",
+     "id": "aired-1965",
+     "spoken": "as it aired in nineteen sixty-five.",
+     "file": "am558/aired-1965.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.4,
+      2.66
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1966",
+     "text": "as it aired in nineteen sixty-six.",
+     "id": "aired-1966",
+     "spoken": "as it aired in nineteen sixty-six.",
+     "file": "am558/aired-1966.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.4,
+      2.8
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1967",
+     "text": "as it aired in nineteen sixty-seven.",
+     "id": "aired-1967",
+     "spoken": "as it aired in nineteen sixty-seven.",
+     "file": "am558/aired-1967.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.4,
+      2.64
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1968",
+     "text": "as it aired in nineteen sixty-eight.",
+     "id": "aired-1968",
+     "spoken": "as it aired in nineteen sixty-eight.",
+     "file": "am558/aired-1968.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.4,
+      2.6
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1969",
+     "text": "as it aired in nineteen sixty-nine.",
+     "id": "aired-1969",
+     "spoken": "as it aired in nineteen sixty-nine.",
+     "file": "am558/aired-1969.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.4,
+      2.57
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1970",
+     "text": "as it aired in nineteen seventy.",
+     "id": "aired-1970",
+     "spoken": "as it aired in nineteen seventy.",
+     "file": "am558/aired-1970.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.4,
+      2.44
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1971",
+     "text": "as it aired in nineteen seventy-one.",
+     "id": "aired-1971",
+     "spoken": "as it aired in nineteen seventy-one.",
+     "file": "am558/aired-1971.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.4,
+      2.56
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1972",
+     "text": "as it aired in nineteen seventy-two.",
+     "id": "aired-1972",
+     "spoken": "as it aired in nineteen seventy-two.",
+     "file": "am558/aired-1972.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.41,
+      2.75
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1973",
+     "text": "as it aired in nineteen seventy-three.",
+     "id": "aired-1973",
+     "spoken": "as it aired in nineteen seventy-three.",
+     "file": "am558/aired-1973.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.41,
+      2.66
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1974",
+     "text": "as it aired in nineteen seventy-four.",
+     "id": "aired-1974",
+     "spoken": "as it aired in nineteen seventy-four.",
+     "file": "am558/aired-1974.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.4,
+      2.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1975",
+     "text": "as it aired in nineteen seventy-five.",
+     "id": "aired-1975",
+     "spoken": "as it aired in nineteen seventy-five.",
+     "file": "am558/aired-1975.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.4,
+      2.74
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1976",
+     "text": "as it aired in nineteen seventy-six.",
+     "id": "aired-1976",
+     "spoken": "as it aired in nineteen seventy-six.",
+     "file": "am558/aired-1976.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.4,
+      2.8
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1977",
+     "text": "as it aired in nineteen seventy-seven.",
+     "id": "aired-1977",
+     "spoken": "as it aired in nineteen seventy-seven.",
+     "file": "am558/aired-1977.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.4,
+      2.71
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1978",
+     "text": "as it aired in nineteen seventy-eight.",
+     "id": "aired-1978",
+     "spoken": "as it aired in nineteen seventy-eight.",
+     "file": "am558/aired-1978.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.4,
+      2.57
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1979",
+     "text": "as it aired in nineteen seventy-nine.",
+     "id": "aired-1979",
+     "spoken": "as it aired in nineteen seventy-nine.",
+     "file": "am558/aired-1979.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.41,
+      2.59
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1980",
+     "text": "as it aired in nineteen eighty.",
+     "id": "aired-1980",
+     "spoken": "as it aired in nineteen eighty.",
+     "file": "am558/aired-1980.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.4,
+      2.28
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1983",
+     "text": "as it aired in nineteen eighty-three.",
+     "id": "aired-1983",
+     "spoken": "as it aired in nineteen eighty-three.",
+     "file": "am558/aired-1983.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.41,
+      2.59
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1984",
+     "text": "as it aired in nineteen eighty-four.",
+     "id": "aired-1984",
+     "spoken": "as it aired in nineteen eighty-four.",
+     "file": "am558/aired-1984.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.41,
+      2.58
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1985",
+     "text": "as it aired in nineteen eighty-five.",
+     "id": "aired-1985",
+     "spoken": "as it aired in nineteen eighty-five.",
+     "file": "am558/aired-1985.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.4,
+      2.65
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1986",
+     "text": "as it aired in nineteen eighty-six.",
+     "id": "aired-1986",
+     "spoken": "as it aired in nineteen eighty-six.",
+     "file": "am558/aired-1986.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.4,
+      2.61
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1987",
+     "text": "as it aired in nineteen eighty-seven.",
+     "id": "aired-1987",
+     "spoken": "as it aired in nineteen eighty-seven.",
+     "file": "am558/aired-1987.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.41,
+      2.57
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1988",
+     "text": "as it aired in nineteen eighty-eight.",
+     "id": "aired-1988",
+     "spoken": "as it aired in nineteen eighty-eight.",
+     "file": "am558/aired-1988.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.41,
+      2.54
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1989",
+     "text": "as it aired in nineteen eighty-nine.",
+     "id": "aired-1989",
+     "spoken": "as it aired in nineteen eighty-nine.",
+     "file": "am558/aired-1989.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.41,
+      2.54
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "1990",
+     "text": "as it aired in nineteen ninety.",
+     "id": "aired-1990",
+     "spoken": "as it aired in nineteen ninety.",
+     "file": "am558/aired-1990.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.4,
+      2.4
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "key": "fm879",
+   "call": "87.9",
+   "name": "87.9",
+   "band": "FM",
+   "f": "87.9",
+   "fmt": "San Francisco’s Pirate Cat Radio, and other cities’ pirates",
+   "voice": "af_kore",
+   "freq": "eighty-seven nine",
+   "city": "",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "Eighty-seven nine. Pirate radio, from the far left of the dial.",
+     "id": "legal-1",
+     "spoken": "Eighty-seven nine. Pirate radio, from the far left of the dial.",
+     "file": "fm879/legal-1.mp3",
+     "seconds": 4.42,
+     "voice": [
+      0.37,
+      3.62
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "legal",
+     "text": "This is eighty-seven nine, broadcasting from the back of a café in San Francisco.",
+     "id": "legal-2",
+     "spoken": "This is eighty-seven nine, broadcasting from the back of a café in San Francisco.",
+     "file": "fm879/legal-2.mp3",
+     "seconds": 6.08,
+     "voice": [
+      0.37,
+      5.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "legal",
+     "text": "You're listening to eighty-seven nine. The F C C would rather you didn't.",
+     "id": "legal-3",
+     "spoken": "You're listening to eighty-seven nine. The F C C would rather you didn't.",
+     "file": "fm879/legal-3.mp3",
+     "seconds": 5.03,
+     "voice": [
+      0.37,
+      4.2
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "No license, no playlist, no dress code. Eighty-seven nine.",
+     "id": "sweeper-1",
+     "spoken": "No license, no playlist, no dress code. Eighty-seven nine.",
+     "file": "fm879/sweeper-1.mp3",
+     "seconds": 4.58,
+     "voice": [
+      0.37,
+      3.78
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Punk, politics, and whoever walked in for coffee. Eighty-seven nine.",
+     "id": "sweeper-2",
+     "spoken": "Punk, politics, and whoever walked in for coffee. Eighty-seven nine.",
+     "file": "fm879/sweeper-2.mp3",
+     "seconds": 4.92,
+     "voice": [
+      0.37,
+      4.14
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Run by volunteers, fueled by espresso. Eighty-seven nine.",
+     "id": "sweeper-3",
+     "spoken": "Run by volunteers, fueled by espresso. Eighty-seven nine.",
+     "file": "fm879/sweeper-3.mp3",
+     "seconds": 4.62,
+     "voice": [
+      0.37,
+      3.83
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "San Francisco's pirates, and their friends from Boulder to Brooklyn. Eighty-seven nine.",
+     "id": "sweeper-4",
+     "spoken": "San Francisco's pirates, and their friends from Boulder to Brooklyn. Eighty-seven nine.",
+     "file": "fm879/sweeper-4.mp3",
+     "seconds": 6.1,
+     "voice": [
+      0.36,
+      5.27
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "If it sounds like they're making it up as they go, they are. Eighty-seven nine.",
+     "id": "sweeper-5",
+     "spoken": "If it sounds like they're making it up as they go, they are. Eighty-seven nine.",
+     "file": "fm879/sweeper-5.mp3",
+     "seconds": 4.9,
+     "voice": [
+      0.37,
+      4.09
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Small transmitter, big mouths. Eighty-seven nine.",
+     "id": "sweeper-6",
+     "spoken": "Small transmitter, big mouths. Eighty-seven nine.",
+     "file": "fm879/sweeper-6.mp3",
+     "seconds": 3.77,
+     "voice": [
+      0.36,
+      3.02
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "trouble",
+     "text": "Eighty-seven nine. We're experiencing technical difficulties. Please stand by.",
+     "id": "trouble",
+     "spoken": "Eighty-seven nine. We're experiencing technical difficulties. Please stand by.",
+     "file": "fm879/trouble.mp3",
+     "seconds": 5.67,
+     "voice": [
+      0.37,
+      4.83
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "glr",
+     "text": "From Green Light Radio in Boulder, Colorado,",
+     "id": "from-glr",
+     "spoken": "From Green Light Radio in Boulder, Colorado,",
+     "file": "fm879/from-glr.mp3",
+     "seconds": 3.5,
+     "voice": [
+      0.35,
+      2.72
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "kbfr",
+     "text": "From Boulder Free Radio in Colorado,",
+     "id": "from-kbfr",
+     "spoken": "From Boulder Free Radio in Colorado,",
+     "file": "fm879/from-kbfr.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.36,
+      2.41
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "frsc",
+     "text": "From Free Radio Santa Cruz in California,",
+     "id": "from-frsc",
+     "spoken": "From Free Radio Santa Cruz in California,",
+     "file": "fm879/from-frsc.mp3",
+     "seconds": 3.6,
+     "voice": [
+      0.37,
+      2.81
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "kaos",
+     "text": "From KAOS Radio in Austin, Texas,",
+     "id": "from-kaos",
+     "spoken": "From K [A](/ˈA/) O S Radio in Austin, Texas,",
+     "file": "fm879/from-kaos.mp3",
+     "seconds": 3.6,
+     "voice": [
+      0.37,
+      2.86
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "olympia",
+     "text": "From Free Radio Olympia in Washington,",
+     "id": "from-olympia",
+     "spoken": "From Free Radio Olympia in Washington,",
+     "file": "fm879/from-olympia.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.37,
+      2.44
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "from",
+     "name": "ny",
+     "text": "From the pirates of New York,",
+     "id": "from-ny",
+     "spoken": "From the pirates of New York,",
+     "file": "fm879/from-ny.mp3",
+     "seconds": 2.33,
+     "voice": [
+      0.36,
+      1.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "archive",
+     "text": "by way of the Internet Archive.",
+     "id": "aired-archive",
+     "spoken": "by way of the Internet Archive.",
+     "file": "fm879/aired-archive.mp3",
+     "seconds": 2.62,
+     "voice": [
+      0.38,
+      1.93
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2006",
+     "text": "as it aired in two thousand six.",
+     "id": "aired-2006",
+     "spoken": "as it aired in two thousand six.",
+     "file": "fm879/aired-2006.mp3",
+     "seconds": 2.58,
+     "voice": [
+      0.37,
+      1.88
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2007",
+     "text": "as it aired in two thousand seven.",
+     "id": "aired-2007",
+     "spoken": "as it aired in two thousand seven.",
+     "file": "fm879/aired-2007.mp3",
+     "seconds": 2.62,
+     "voice": [
+      0.37,
+      1.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2008",
+     "text": "as it aired in two thousand eight.",
+     "id": "aired-2008",
+     "spoken": "as it aired in two thousand eight.",
+     "file": "fm879/aired-2008.mp3",
+     "seconds": 2.48,
+     "voice": [
+      0.37,
+      1.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2009",
+     "text": "as it aired in two thousand nine.",
+     "id": "aired-2009",
+     "spoken": "as it aired in two thousand nine.",
+     "file": "fm879/aired-2009.mp3",
+     "seconds": 2.52,
+     "voice": [
+      0.37,
+      1.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2010",
+     "text": "as it aired in twenty-ten.",
+     "id": "aired-2010",
+     "spoken": "as it aired in twenty-ten.",
+     "file": "fm879/aired-2010.mp3",
+     "seconds": 2.23,
+     "voice": [
+      0.37,
+      1.54
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2011",
+     "text": "as it aired in twenty-eleven.",
+     "id": "aired-2011",
+     "spoken": "as it aired in twenty-eleven.",
+     "file": "fm879/aired-2011.mp3",
+     "seconds": 2.3,
+     "voice": [
+      0.37,
+      1.62
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2012",
+     "text": "as it aired in twenty-twelve.",
+     "id": "aired-2012",
+     "spoken": "as it aired in twenty-twelve.",
+     "file": "fm879/aired-2012.mp3",
+     "seconds": 2.33,
+     "voice": [
+      0.37,
+      1.65
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2013",
+     "text": "as it aired in twenty-thirteen.",
+     "id": "aired-2013",
+     "spoken": "as it aired in twenty-thirteen.",
+     "file": "fm879/aired-2013.mp3",
+     "seconds": 2.45,
+     "voice": [
+      0.37,
+      1.76
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2014",
+     "text": "as it aired in twenty-fourteen.",
+     "id": "aired-2014",
+     "spoken": "as it aired in twenty-fourteen.",
+     "file": "fm879/aired-2014.mp3",
+     "seconds": 2.48,
+     "voice": [
+      0.37,
+      1.78
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2015",
+     "text": "as it aired in twenty-fifteen.",
+     "id": "aired-2015",
+     "spoken": "as it aired in twenty-fifteen.",
+     "file": "fm879/aired-2015.mp3",
+     "seconds": 2.45,
+     "voice": [
+      0.37,
+      1.76
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2016",
+     "text": "as it aired in twenty-sixteen.",
+     "id": "aired-2016",
+     "spoken": "as it aired in twenty-sixteen.",
+     "file": "fm879/aired-2016.mp3",
+     "seconds": 2.45,
+     "voice": [
+      0.37,
+      1.76
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2017",
+     "text": "as it aired in twenty-seventeen.",
+     "id": "aired-2017",
+     "spoken": "as it aired in twenty-seventeen.",
+     "file": "fm879/aired-2017.mp3",
+     "seconds": 2.58,
+     "voice": [
+      0.37,
+      1.87
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2018",
+     "text": "as it aired in twenty-eighteen.",
+     "id": "aired-2018",
+     "spoken": "as it aired in twenty-eighteen.",
+     "file": "fm879/aired-2018.mp3",
+     "seconds": 2.33,
+     "voice": [
+      0.37,
+      1.65
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "aired",
+     "name": "2019",
+     "text": "as it aired in twenty-nineteen.",
+     "id": "aired-2019",
+     "spoken": "as it aired in twenty-nineteen.",
+     "file": "fm879/aired-2019.mp3",
+     "seconds": 2.45,
+     "voice": [
+      0.37,
+      1.75
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   }

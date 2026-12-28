@@ -4,14 +4,14 @@
 list for review, curate.md.
 
 Matt's picks (1 Dec 2026): pirate shows with numbers stations between them, and the extras: other numbers
-recordings, shortwave oddities, Sealord's pirate studio recordings and the 1960s British offshore stations.
+recordings, shortwave oddities and Sealord's pirate studio recordings. The 1960s British offshore stations, one of those
+extras, moved to 558 AM on 4 January 2027 ("Move 6925's ships to 558", 27 Dec 2026): research/pirates.
 
 Programs (p), each an Archive item's files, by group (g):
   n  North American shortwave pirates heard off the air: listeners' recordings, 15 minutes to 3 hours
   s  Sealord's studio recordings: the shows as the pirates made them
   o  the stations' own recordings: the shows as the pirates put them on the air, from their own copies (Kracker Radio's
      archive, Captain Ganja's, Radio Azteca's, Kirk Trummel's collections and others; Matt, 2 Dec)
-  u  1960s British offshore stations (Radio Caroline, Radio London, Radio 390 and the rest), heard off the air
 Fills (f), what plays between programs, by kind (k):
   num  numbers stations: The Conet Project (Irdial-Discs), and listeners' recordings of others, picked by hand (NUMBERS)
   odd  other signals heard on the band: fishermen, utility and military voice, data, the unidentified
@@ -68,20 +68,6 @@ NOT_PIRATE = re.compile(r"pirate'?s cove|wbcq|timtron|radio clandestine|allan we
 ODD = re.compile(r'pesk|fisher|utility|\bnet\b|military|\busaf\b|\beam\b|\bdata\b|\bfsk\b|\bsstv\b|\bft8\b|beacon|marker|jamm|buzzer|carrier|\bcw\b|morse|'
                  r'radar|over.?the.?horizon|\bhfgcs\b|skyking|aero|volmet|meteo|digital|\brtty\b|slider|croak|oddity|phonetics|tones?\b|unid_cw', re.I)
 NUM = re.compile(r'number|\bhm ?0?1\b|\buvb|\bmdzhb\b|\b[esvmg]\s?0?\d\d?[a-z]?\b.*station|poacher|rhapsody|cherry ripe', re.I)
-
-# 1960s British offshore stations: a keyword, and the name the page gives it (first match wins)
-OFFSHORE = [(r'caroline\s*north', 'Radio Caroline North'), (r'caroline\s*south', 'Radio Caroline South'), (r'caroline\s*int', 'Radio Caroline International'),
-            (r'caroline|\bcar\s?\d|spector', 'Radio Caroline'), (r'radio london|\blondon\b|\bbig l\b|perfumed garden|john peel', 'Radio London'),
-            (r'\b390\b', 'Radio 390'), (r'\b270\b', 'Radio 270'), (r'\b355\b', 'Radio 355'), (r'radio city|\bcity\b', 'Radio City'),
-            (r'scotland', 'Radio Scotland'), (r'swinging radio england|radio england|\bengland\b|\bsre\b', 'Swinging Radio England'),
-            (r'britain', 'Britain Radio'), (r'essex', 'Radio Essex'), (r'sutch', 'Radio Sutch'), (r'invicta', 'Radio Invicta'),
-            (r'\bking\b', 'KING Radio'), (r'atlanta', 'Radio Atlanta')]
-NOT_BRITISH = re.compile(r'veronica|noordzee|rem eiland|dolfijn|\b227\b|\bsyd\b|mercur|radio nord\b|laser|voice of peace|\bbbc\b|hendrix|royal albert|'
-                         r'pirate years|swinging 60|flashback|compilation|montage|tribute|years with|oldies|special with|jim.s diner|devlin|'
-                         r'radio daze|retro ?radio|beatles|interview|story|promos|ads and promos|commercial', re.I)
-OFFSHORE_FROM = {'sha256:03ec66b770ec', 'sha256:42a8cd12c96b', 'sha256:441a145a5dd9', 'sha256:47314479a2b5', 'sha256:48b6552c233d',
-                 'sha256:54d1c89dc4cd', 'sha256:7c6b1a97fdb1', 'sha256:983a7acfff7c', 'sha256:d1414d3a5ff0', 'sha256:d214778af7dd',
-                 'sha256:d5d5668df386'}
 
 # The stations' own recordings (Matt, 2 Dec: "include on-air recordings"): the shows as the pirates put them on the air,
 # from their own copies rather than a listener's receiver. Shortwave pirates' archives only, their stations mostly heard
@@ -240,52 +226,6 @@ def screen_terms():
 
 WEEKDAY = r'\b(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(day)?\b'
 FULLMONTH = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
-
-
-def uk_date(t):
-    """A British collector's date, day first (14.8.67, 16 07 1967), or year first (1967 08 14, 19670814), or US-style where the
-    day can't be a month (5 24 64); 00 for an unknown day or month. YYYY-MM-DD, YYYY-MM or YYYY."""
-    t = t or ''
-    m = re.search(r'spector(\d{2})(\d{2})(\d{2})', t, re.I)  # Jack Spector's tapes: MMDDYY
-    if m: return f'19{m.group(3)}-{m.group(1)}-{m.group(2)}'
-    m = re.search(r'(?<!\d)(196\d)[ ._-]?(0\d|1[0-2])[ ._-]?(0\d|[12]\d|3[01])(?!\d)', t)
-    if m:
-        y, mo, d = m.groups()
-        return y + ('' if mo == '00' else '-' + mo + ('' if d == '00' else '-' + d))
-    m = re.search(r'(?<![\d.])([0-3]?\d)[ ._/-]?([01]?\d)[ ._/-]?(196\d)(?!\d)', t)
-    if m and 0 <= int(m.group(2)) <= 12:
-        d, mo, y = int(m.group(1)), int(m.group(2)), m.group(3)
-        return y + ('' if mo == 0 else f'-{mo:02d}' + ('' if d == 0 or d > 31 else f'-{d:02d}'))
-    m = re.search(r'(?<![\d.])(\d{1,2})[ ./-](\d{1,2})[ ./-](6\d)(?![\d])', t)
-    if m:
-        a, b, y = int(m.group(1)), int(m.group(2)), '19' + m.group(3)
-        d, mo = (b, a) if b > 12 else (a, b)
-        if 1 <= mo <= 12 and 1 <= d <= 31: return f'{y}-{mo:02d}-{d:02d}'
-    m = re.search(r'(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s+(' + '|'.join(FULLMONTH) + r'|' + '|'.join(x.lower() for x in MONTHS) + r')\.?\s+(196\d)', t, re.I)
-    if m: return f'{m.group(3)}-{([x[:3] for x in FULLMONTH].index(m.group(2)[:3].lower()) + 1):02d}-{int(m.group(1)):02d}'
-    m = re.search(r'\b(' + '|'.join(FULLMONTH) + r'|' + '|'.join(x.lower() for x in MONTHS) + r')\.?\s+(196\d)', t, re.I)
-    if m: return f'{m.group(2)}-{([x[:3] for x in FULLMONTH].index(m.group(1)[:3].lower()) + 1):02d}'
-    m = re.search(r'(?<!\d)(196\d)(?!\d)', t)
-    return m.group(1) if m else None
-
-
-def uk_who(t):
-    """Who's on, as a collector's name for the tape gives it: 'Tony Blackburn, Fab 40'."""
-    s = t if ' ' in t.strip() else re.sub(r'[-_]+', ' ', t)
-    s = re.sub(r'\{.*?\}|\(.*?\)|\[.*?\]|\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\bsre\b', ' ', s)
-    s = re.sub(r'(?i)\bfab\s*40\b', 'Fab Forty', s)
-    s = re.sub(r'(?i)^#?\s*[\d.]+\s*-?\s*|\b(car|rni)\s*\d+(\s*[abc]\b)?', ' ', s)
-    s = re.sub(r'(?i)\b(radio|r)\b\.?|caroline|london|\bbig l\b|north|south|international|\bint\b|swinging|\b(390|270|355|227|city|scotland|england|britain|essex|'
-               r'sutch|invicta|king|atlanta)\b|\b\d{2,3}\s?m\b|aircheck|pirate|offshore|unscoped|scoped|tightly|copy|remastered|restore version|reconstruction|'
-               r'some edits|gaps|studio|superb|niet uitgezonden|\bpart\b|\bpt\b|\bmins?\b|\b\d+k\b|\buk\b|\bu\b|eap production|feat\.?', ' ', s)
-    s = re.sub(WEEKDAY, ' ', s, flags=re.I)
-    s = re.sub(r'(?i)\b(' + '|'.join(FULLMONTH) + r'|' + '|'.join(x.lower() for x in MONTHS) + r')\b\.?', ' ', s)
-    s = re.sub(r'\b\d+(st|nd|rd|th)?\b|[_/]+|\s-\s|\s-$|^-\s|!+|\.+(?=\s|$)', ' ', s)
-    s = re.sub(r'\s+', ' ', s).strip(' -&,.\'')
-    if s.isupper() or s.islower(): s = ' '.join(w.capitalize() if len(w) > 2 or s.islower() else w for w in s.split())
-    s = re.sub(r'(?i)(\s+(on|at|with|and|the|from|of|in|for|to))+$', '', s).replace('Fab Forty', 'Fab 40')
-    return s[:60]
-
 
 
 def own_parse(t, monthyear=False, dmy=False):
@@ -547,32 +487,6 @@ def main(no_screen=False):
                 report['duplicate'].append((ident, f['name'], st, line)); continue
             add_prog('o', ident, f, st, line, holiday_kind(' '.join([base, title if single else '']), date if date and len(date) == 10 else None))
 
-    # --- 1960s British offshore stations
-    offs = set(groups['offshore']) | {i for i in groups['pirates'] if items[i]['metadata'].get('uploader') in OFFSHORE_FROM}
-    uk_seen = set()
-    for ident in sorted(offs):
-        r = items[ident]
-        title = str(r['metadata'].get('title') or '')
-        if r['metadata'].get('uploader') not in OFFSHORE_FROM:
-            report['offshore: not from a listed collector'].append((ident, title[:70])); continue
-        fs = files(r)
-        for f in fs:
-            own = f.get('title') or re.sub(r'\.mp3$', '', f['name'].split('/')[-1])
-            name = title if len(fs) == 1 else own
-            text = name + ' ' + (title if len(fs) > 1 else '') + ' ' + ident
-            if NOT_BRITISH.search(name + ' ' + (title if len(fs) == 1 else '')): report['offshore: left out'].append((ident, name[:70])); continue
-            when = uk_date(name) or uk_date(title if len(fs) == 1 else '') or uk_date(ident.replace('-', ' '))
-            if not when or not when.startswith('196'): report['offshore: no 1960s date'].append((ident, name[:70])); continue
-            stn = next((n for pat, n in OFFSHORE if re.search(pat, text, re.I)), None)
-            if not stn: report['offshore: no station'].append((ident, name[:70])); continue
-            if not MIN <= f['secs'] <= MAX:
-                (report['short'] if f['secs'] < MIN else report['long']).append((ident, f['name'], round(f['secs'] / 60))); continue
-            who = uk_who(name if not re.match(r'^spector\d+$', name) else 'Jack Spector')
-            k = (stn, when, who.lower(), round(f['secs'] / 60))
-            if k in uk_seen: report['duplicate'].append((ident, f['name'], stn, when)); continue
-            uk_seen.add(k)
-            add_prog('u', ident, f, stn, ' · '.join(x for x in [date_text(when), who] if x), holiday_kind(name, when))
-
     # --- Numbers stations
     for f in files(items[CONET]):
         add_fill('num', CONET, f, conet_title(f.get('title') or f['name']), 'The Conet Project · Irdial-Discs')
@@ -664,8 +578,7 @@ def write_report(cat, report, hate):
     w('Screened: every name and title was checked against the private screen list.\n' if hate else
       '**Not screened**: built with --no-screen, so recordings new to this build were not checked for slurs '
       '(what held.json already held stays held). Run again with the list before this goes on the air.\n')
-    for g, label in [('n', 'North American pirates, off the air'), ('s', 'Studio tapes (Sealord)'), ('o', "The stations' own recordings"),
-                     ('u', '1960s British offshore stations')]:
+    for g, label in [('n', 'North American pirates, off the air'), ('s', 'Studio tapes (Sealord)'), ('o', "The stations' own recordings")]:
         ps = [p for p in cat['p'] if p['g'] == g]
         es = [e for p in ps for e in p['e']]
         w(f'## {label}: {len(es)} recordings, {hrs(es):.0f} hours, {len(ps)} Archive items\n')
@@ -702,7 +615,7 @@ def write_report(cat, report, hate):
 def measure_list():
     """The measuring machines' list (measure.yml, through tools/measure_list.py): every file in catalog/numbers.json as committed."""
     cat = json.load(open(os.path.join(ROOT, 'catalog', 'numbers.json')))
-    pool = {'n': 'pirates', 's': 'studio', 'o': 'own', 'u': 'offshore'}
+    pool = {'n': 'pirates', 's': 'studio', 'o': 'own'}
     files = [{'pool': pool[p['g']], 'id': p['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for p in cat['p'] for e in p['e']]
     files += [{'pool': x['k'], 'id': x['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for x in cat['f'] for e in x['e']]
     files += [{'pool': 'holiday', 'id': p['i'], 'f': e.split('|')[0], 'd': round(float(e.split('|')[1])), 't': e.split('|')[2]} for p in cat.get('h', []) for e in p['e']]

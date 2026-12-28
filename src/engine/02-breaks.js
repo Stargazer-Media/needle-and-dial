@@ -69,12 +69,16 @@ function annJoined(parts, gaps = []) {
 // commercials: "From WKAC in Athens, Alabama," "as it aired in 2011." seg.fr is [town, year, after]: the town's
 // recording (from), the year's (aired), INTRO_JOIN after it, or for a show with no date "by way of the Internet Archive"
 // (aired's archive); and what the show asks for after them (after: the swap shop's, not to call). Null if the station
-// lacks any of them.
+// lacks any of them. A pirate's, whose every recording is another station's (06-talk.js freeSlot), marks it with a fourth,
+// for its own name first ("Five fifty-eight. From Radio Caroline, as it aired in 1973."): its plain IDs in turn, where the
+// break (seg.d) has room for one.
 const INTRO_JOIN = 0.2;
 function introTake(a, seg) {
-  const [town, year, after] = seg.fr, find = (list, nm) => (a[list] || []).find((c) => c.nm === nm);
+  const [town, year, after, named] = seg.fr, find = (list, nm) => (a[list] || []).find((c) => c.nm === nm);
   const parts = [find('from', town), find('aired', year || 'archive'), ...(after ? [find('after', after)] : [])];
-  return parts.every(Boolean) ? annJoined(parts, [0, INTRO_JOIN]) : null;
+  if (!parts.every(Boolean)) return null;
+  const id = named ? annSoft(a, seg.n) : null, led = id && annJoined([id, ...parts], [0, PROMO_JOIN, INTRO_JOIN]);
+  return led && annFits(led, seg.d) ? led : annJoined(parts, [0, INTRO_JOIN]);
 }
 // Gives every other sweeper break in a station's week (segs, built) to the line that aired longest ago among those whose
 // windows hold its moment (P.pw for week `week`), none again within PROMO_SPACE: the break's pr is [line, name, opener].

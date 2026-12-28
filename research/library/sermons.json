@@ -1,0 +1,391 @@
+{
+ "note": "The Gramophone's sermons, picked by hand (Matt's calls of 27 Dec 2026: sermons back in its Sunday hour and on the holidays, one a week and no more). air: those that take turns in the hour, a week each, in this order, which keeps any one preacher's weeks apart. season: those kept for a holiday, by its name, which its own picks carry (research/easter, research/christmas). readings: a preacher's records, in the hour or a season's already, that read Scripture or hold a service and don't preach, so they aren't counted. songs: a preacher's records that are sung right through, in the hour as any of its songs are and not counted either. out: those left out, and why. i, f, d, y, t and a are a record's item, file, seconds, year (0 where nobody gives one), title and performer; heard, the day sermons.py heard it right through, before it airs; says, what it says, for the page to hear them on (listen.py). The years of the undated are the Discography of American Historical Recordings' (adp.library.ucsb.edu), but Bob Jones's: Rainbow 1025 is undated there too, and its label's 1019 and 1030 are of 1922. McPherson's was selling by 4 December 1926 (The Talking Machine World, 15 December 1926). Bryan's of 1923 is as of 1910 on the Archive. Burnett's song was recorded on 8 October 1926 and came out on 10 January 1927 (Columbia 14180-D: Discogs, 45worlds), so 1927 is its year.",
+ "air": [
+  {
+   "i": "78_the-man-christ-jesus_evangelist-biederwolf_gbia0549151b",
+   "f": "The Man Christ Jesus - EVANGELIST BIEDERWOLF.mp3",
+   "d": 223,
+   "y": 1922,
+   "t": "The Man Christ Jesus",
+   "a": "Rev. William E. Biederwolf",
+   "heard": "2026-12-28",
+   "says": "Why he holds that Jesus was more than a man; then a dream of heaven's gate, where a rich man, a moral man and a respectable man are turned away and a forgiven one goes in."
+  },
+  {
+   "i": "Rev.J.M.Gates-DeathsBlackTrainIsComing",
+   "f": "Rev_J_M_Gates-Deaths_Black_Train_Is_Coming-1926.mp3",
+   "d": 192,
+   "y": 1926,
+   "t": "Death's Black Train Is Coming",
+   "a": "Rev. J. M. Gates",
+   "heard": "2026-12-28",
+   "says": "Mostly sung: the little black train may come tonight, so set your house in order. One Atlanta shop sold 3,000 copies in three weeks."
+  },
+  {
+   "i": "SERMONINDEX_SID44986",
+   "f": "SID44986.mp3",
+   "d": 162,
+   "y": 1907,
+   "t": "Don't Forget",
+   "a": "General William Booth",
+   "heard": "2026-12-28",
+   "says": "The Salvation Army's founder, in his own voice: amid your joys, don't forget the hungry, the jobless and the drunkard's children. You don't ask a drowning man for a certificate of virtue before you pull him out."
+  },
+  {
+   "i": "Aimee-Semple-McPherson",
+   "f": "Come Unto Me.mp3",
+   "d": 179,
+   "y": 1926,
+   "t": "Come Unto Me",
+   "a": "Aimee Semple McPherson",
+   "heard": "2026-12-28",
+   "says": "“Come unto me, all ye that labor and are heavy laden”: lay your burdens down, and come just as you are."
+  },
+  {
+   "i": "78_three-reasons-why-i-am-a-christian_evangelist-bob-jones_gbia0060407b",
+   "f": "Three Reasons Why I Am a Christian - Evangelist Bob Jones.mp3",
+   "d": 196,
+   "y": 1922,
+   "t": "Three Reasons Why I Am a Christian",
+   "a": "Evangelist Bob Jones",
+   "heard": "2026-12-28",
+   "says": "Because it's right, because it's safe, and out of gratitude. He tells of his mother's death when he was 14."
+  },
+  {
+   "i": "Rev.J.C.Burnett-IveEvenHeardOfThee",
+   "f": "Rev_J_C_Burnett-Ive_Even_Heard_of_Thee-1926.mp3",
+   "d": 193,
+   "y": 1926,
+   "t": "I've Even Heard of Thee",
+   "a": "Rev. J. C. Burnett",
+   "heard": "2026-12-28",
+   "says": "Daniel 5: Belshazzar's feast, and the hand that wrote on the wall. Half chanted, with two women singing behind him."
+  },
+  {
+   "i": "WilliamBoothOfTheSalavationArmy-BroughtByBryanEdwinDeanOfLinden",
+   "f": "PleaseSirSaveMe-WilliamBoothsOwnVoice-WilliamBooth.mp3",
+   "d": 137,
+   "y": 1907,
+   "t": "Please, Sir, Save Me",
+   "a": "General William Booth",
+   "heard": "2026-12-28",
+   "says": "A miner on a sinking ship lets his gold go to save a little girl who asks whether he can swim. So throw yours overboard, and save the perishing."
+  },
+  {
+   "i": "78_the-atonement_biederwolf_gbia3011730a",
+   "f": "THE ATONEMENT - Biederwolf.mp3",
+   "d": 218,
+   "y": 1922,
+   "t": "The Atonement",
+   "a": "Rev. William E. Biederwolf",
+   "heard": "2026-12-28",
+   "says": "Five things a man flies in the face of when he denies the Atonement; and of a judge who saved a man's life one day and tried him the next."
+  },
+  {
+   "i": "Rev.J.M.Gates-NeedOfPrayer",
+   "f": "Rev_J_M_Gates-Need_Of_Prayer-1926.mp3",
+   "d": 192,
+   "y": 1926,
+   "t": "Need of Prayer",
+   "a": "Rev. J. M. Gates",
+   "heard": "2026-12-28",
+   "says": "Half a minute on prayer, then he and his congregation sing an old hymn, long and slow, with no instruments."
+  },
+  {
+   "i": "WilliamBoothOfTheSalavationArmy-BroughtByBryanEdwinDeanOfLinden",
+   "f": "RopeWantedByWilliamBoothsOwnVoiceIn1910-WilliamBooth.mp3",
+   "d": 135,
+   "y": 1907,
+   "t": "Rope Wanted",
+   "a": "General William Booth",
+   "heard": "2026-12-28",
+   "says": "A young woman goes back into a flood on the Gulf coast for the children, and is found drowned with seven of them tied to her by a rope. The Salvation Army is short of rope, he says: send some."
+  },
+  {
+   "i": "SermonOnTheMountByT.DeWittTalmage1898",
+   "f": "SermonOnTheMount1898.mp3",
+   "d": 58,
+   "y": 1898,
+   "t": "Sermon on the Mount",
+   "a": "Rev. T. De Witt Talmage",
+   "heard": "2026-12-28",
+   "says": "The Beatitudes, in under a minute, in the famous preacher's own voice: the oldest record in the hour."
+  },
+  {
+   "i": "78_who-is-a-christian_evangelist-bob-jones_gbia0060407a",
+   "f": "Who Is a Christian? - Evangelist Bob Jones.mp3",
+   "d": 214,
+   "y": 1922,
+   "t": "Who Is a Christian?",
+   "a": "Evangelist Bob Jones",
+   "heard": "2026-12-28",
+   "says": "Nicodemus, the best man of his day, had to be born again: salvation is a gift, and nobody earns it."
+  },
+  {
+   "i": "78_immortality_william-jennings-bryan_gbia0478552a",
+   "f": "IMMORTALITY - WILLIAM JENNINGS BRYAN.mp3",
+   "d": 183,
+   "y": 1923,
+   "t": "Immortality",
+   "a": "William Jennings Bryan",
+   "heard": "2026-12-28",
+   "says": "If God wakes the acorn and the rosebush, he won't forget us; and of grains of wheat 3,000 years old, from a tomb in Egypt."
+  },
+  {
+   "i": "WilliamBoothOfTheSalavationArmy-BroughtByBryanEdwinDeanOfLinden",
+   "f": "ThroughJordanByWilliamBoothsOwnVoiceIn1910-WilliamBooth.mp3",
+   "d": 153,
+   "y": 1907,
+   "t": "Through Jordan",
+   "a": "General William Booth",
+   "heard": "2026-12-28",
+   "says": "“How wilt thou do in the swelling of Jordan?” His answer is in verse: lean on Jesus, and on nothing else, when you come to cross the river."
+  }
+ ],
+ "season": [
+  {
+   "i": "78_resurrection-of-jesus_biederwolf_gbia3011730b",
+   "f": "RESURRECTION OF JESUS - Biederwolf.mp3",
+   "d": 204,
+   "y": 1922,
+   "t": "The Resurrection of Jesus",
+   "a": "Rev. William E. Biederwolf",
+   "heard": "2026-12-28",
+   "for": "Easter",
+   "says": "Three reasons why God raised Jesus from the dead, a verse for each, and why everything depends on it."
+  },
+  {
+   "i": "78_the-virgin-birth_william-jennings-bryan_gbia0478552b",
+   "f": "THE VIRGIN BIRTH - WILLIAM JENNINGS BRYAN.mp3",
+   "d": 199,
+   "y": 1923,
+   "t": "The Virgin Birth",
+   "a": "William Jennings Bryan",
+   "heard": "2026-12-28",
+   "for": "Christmas",
+   "says": "His answer to those who deny it: nobody in the Bible contradicts it, and the God who gives life can give it any way he likes."
+  }
+ ],
+ "readings": [
+  {
+   "i": "78_the-23rd-psalm_william-jennings-bryan_gbia0478554a",
+   "f": "The 23rd Psalm - William Jennings Bryan.mp3",
+   "d": 164,
+   "y": 1923,
+   "t": "The 23rd Psalm",
+   "a": "William Jennings Bryan",
+   "heard": "2026-12-28"
+  },
+  {
+   "i": "78_the-beatitudes-and-hymns_rev-wm-h-morgan-dd-and-the-calvary-choir_gbia0078180b",
+   "f": "The Beatitudes and Hymns - Rev. Wm. H. Morgan, D.D. and The Calvary Choir.mp3",
+   "d": 243,
+   "y": 1919,
+   "t": "The Beatitudes and Hymns",
+   "a": "Rev. Wm. H. Morgan, D.D. and The Calvary Choir",
+   "heard": "2026-12-28"
+  },
+  {
+   "i": "78_the-lords-prayer-doxology-responses-and-hymn_rev-wm-h-morgan-dd-and-the-ca_gbia0078180a",
+   "f": "The Lord' - Rev. Wm. H. Morgan, D.D. and The Calvary Choir.mp3",
+   "d": 266,
+   "y": 1919,
+   "t": "The Lord's Prayer, Doxology, Responses and Hymn",
+   "a": "Rev. Wm. H. Morgan, D.D. and The Calvary Choir",
+   "heard": "2026-12-28"
+  },
+  {
+   "i": "78_st-luke-2333-to-38-and-calvary_sweeney_gbia0023250b",
+   "f": "St. Luke 23:33 to 38 and Calvary - Sweeney.mp3",
+   "d": 297,
+   "y": 1914,
+   "t": "St. Luke 23:33 to 38 and Calvary",
+   "a": "Rev. J. Wilbur Chapman and Quartet",
+   "heard": "2026-12-28"
+  }
+ ],
+ "songs": [
+  {
+   "i": "Rev.J.C.BurnettTheGospelTrainIsLeaving",
+   "f": "Rev. J.C. Burnett - The Gospel train is leaving.mp3",
+   "d": 200,
+   "y": 1927,
+   "t": "The Gospel Train Is Leaving",
+   "a": "Rev. J. C. Burnett",
+   "heard": "2026-12-28",
+   "says": "How long has the train been gone? It’s good to have your ticket, and wait at the station till it comes. Sung right through by Burnett and two women, with an organ, though its label says “a sermon with singing”."
+  }
+ ],
+ "out": [
+  {
+   "i": "loc-jukebox-675180-the-prodigal-son",
+   "f": "jukebox-675180_the-prodigal-son.mp3",
+   "d": 182,
+   "y": 1925,
+   "t": "The Prodigal Son",
+   "a": "Rev. Calvin P. Dixon",
+   "heard": "2026-12-28",
+   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+  },
+  {
+   "i": "loc-jukebox-748153-mysteries",
+   "f": "jukebox-748153_mysteries.mp3",
+   "d": 183,
+   "y": 1908,
+   "t": "Mysteries",
+   "a": "William Jennings Bryan",
+   "heard": "2026-12-28",
+   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+  },
+  {
+   "i": "loc-jukebox-675178-as-an-eagle-stirreth-up-her-nest",
+   "f": "jukebox-675178_as-an-eagle-stirreth-up-her-nest.mp3",
+   "d": 183,
+   "y": 1925,
+   "t": "As an Eagle Stirreth Up Her Nest",
+   "a": "Rev. Calvin P. Dixon",
+   "heard": "2026-12-28",
+   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+  },
+  {
+   "i": "loc-jukebox-251246-talmage-on-infidelity",
+   "f": "jukebox-251246_talmage-on-infidelity.mp3",
+   "d": 169,
+   "y": 1908,
+   "t": "Talmage on Infidelity",
+   "a": "Len Spencer",
+   "heard": "2026-12-28",
+   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+  },
+  {
+   "i": "78_a-drumhead-service-part-1_rev-j-r-parkyn-professor-bennetts-temple-choir_gbia0539138a",
+   "f": "A DRUMHEAD SERVICE Part 1 - Rev. J. R. Parkyn.mp3",
+   "d": 188,
+   "y": 1915,
+   "t": "A Drumhead Service, Part 1",
+   "a": "Rev. J. R. Parkyn",
+   "heard": "2026-12-28",
+   "why": "A field service for soldiers, prayers and hymns over two sides, on a disc too worn to follow: the recognizer was sure of a third of what it heard"
+  },
+  {
+   "i": "78_a-drumhead-service-part-2_rev-j-r-parkyn-professor-bennetts-temple-choir_gbia0539138b",
+   "f": "A DRUMHEAD SERVICE Part 2 - Rev. J. R. Parkyn.mp3",
+   "d": 183,
+   "y": 1915,
+   "t": "A Drumhead Service, Part 2",
+   "a": "Rev. J. R. Parkyn",
+   "heard": "2026-12-28",
+   "why": "A field service for soldiers, prayers and hymns over two sides, on a disc too worn to follow: the recognizer was sure of a third of what it heard"
+  },
+  {
+   "i": "WilliamJenningsBryan",
+   "f": "WilliamJenningsBryan-Immortality.mp3",
+   "d": 129,
+   "y": 1908,
+   "t": "Immortality",
+   "a": "William Jennings Bryan",
+   "heard": "2026-12-28",
+   "why": "Bryan's Immortality again, as he spoke it in 1908: one record of a title by one performer plays, and the one of 1923 was in the hour already"
+  },
+  {
+   "i": "loc-jukebox-421857-immortality",
+   "f": "jukebox-421857_immortality.mp3",
+   "d": 161,
+   "y": 1908,
+   "t": "Immortality",
+   "a": "William Jennings Bryan",
+   "heard": "2026-12-28",
+   "why": "Bryan's Immortality again, as he spoke it in 1908: one record of a title by one performer plays, and the one of 1923 was in the hour already"
+  },
+  {
+   "i": "loc-jukebox-817712-immortality",
+   "f": "jukebox-817712_immortality.mp3",
+   "d": 168,
+   "y": 1908,
+   "t": "Immortality",
+   "a": "William Jennings Bryan",
+   "heard": "2026-12-28",
+   "why": "Bryan's Immortality again, as he spoke it in 1908: one record of a title by one performer plays, and the one of 1923 was in the hour already"
+  },
+  {
+   "i": "SchoolOfPrayer-DontForget-ByWilliamBoothsOwnVoice-SalvationArmy",
+   "f": "DontForgetByWilliamBooth_vbr.mp3",
+   "d": 161,
+   "y": 1907,
+   "t": "Don't Forget",
+   "a": "General William Booth",
+   "heard": "2026-12-28",
+   "why": "A copy of telephone quality: the hour has a better one"
+  },
+  {
+   "i": "SchoolOfPrayer-PleaseSirSaveMeByWilliamBoothsOwnVoice-Salvation",
+   "f": "PleaseSirSaveMeByWilliamBooth_vbr.mp3",
+   "d": 137,
+   "y": 1907,
+   "t": "Please, Sir, Save Me",
+   "a": "General William Booth",
+   "heard": "2026-12-28",
+   "why": "A copy of telephone quality: the hour has a better one"
+  },
+  {
+   "i": "SermonOnTheMountByT.DeWittTalmage1898ReclaimedAudio",
+   "f": "Sermon_On_The_Mount_1898_Reclaimed_Audio.mp3",
+   "d": 56,
+   "y": 1898,
+   "t": "Sermon on the Mount",
+   "a": "Rev. T. De Witt Talmage",
+   "heard": "2026-12-28",
+   "why": "The same record with its noise cleaned off, and some of the words with it: the one in the hour is easier to follow"
+  },
+  {
+   "i": "78_negro-sermon_gbia0319146a",
+   "f": "NEGRO SERMON.mp3",
+   "d": 188,
+   "y": 0,
+   "t": "Negro Sermon",
+   "a": "",
+   "heard": "2026-12-28",
+   "why": "A comic turn, a quartet playing at a Black church service: no sermon"
+  },
+  {
+   "i": "loc-jukebox-5660-negro-hymn-and-sermon",
+   "f": "jukebox-5660_negro-hymn-and-sermon.mp3",
+   "d": 163,
+   "y": 1901,
+   "t": "Negro Hymn and Sermon",
+   "a": "Silas Leachman",
+   "heard": "2026-12-28",
+   "why": "A comic turn, Leachman playing a Black preacher in dialect, with slurs: no sermon"
+  },
+  {
+   "i": "loc-jukebox-2606-a-negro-hymn-and-sermon",
+   "f": "jukebox-2606_a-negro-hymn-and-sermon.mp3",
+   "d": 166,
+   "y": 1902,
+   "t": "A Negro Hymn and Sermon",
+   "a": "Silas Leachman",
+   "heard": "2026-12-28",
+   "why": "A comic turn, Leachman playing a Black preacher in dialect, with slurs: no sermon"
+  },
+  {
+   "i": "loc-jukebox-239958-a-negro-hymn-and-sermon",
+   "f": "jukebox-239958_a-negro-hymn-and-sermon.mp3",
+   "d": 180,
+   "y": 1902,
+   "t": "A Negro Hymn and Sermon",
+   "a": "Silas Leachman",
+   "heard": "2026-12-28",
+   "why": "A comic turn, Leachman playing a Black preacher in dialect, with slurs: no sermon"
+  },
+  {
+   "i": "loc-jukebox-27672-brother-jones-sermon",
+   "f": "jukebox-27672_brother-jones-sermon.mp3",
+   "d": 192,
+   "y": 1918,
+   "t": "Brother Jones' Sermon",
+   "a": "Ralph Bingham",
+   "heard": "2026-12-28",
+   "why": "A comic turn, Bingham playing a Black preacher in dialect: no sermon"
+  }
+ ]
+}

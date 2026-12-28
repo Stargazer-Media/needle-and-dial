@@ -103,25 +103,27 @@ with tempfile.TemporaryDirectory() as tmp:
         pass
     check(ndlib.dump_snapshot({'from': 'x', 'exclude': [], 'catalog': {'a': 1, 'b': {'c': '|'}}}).count('\n') == 4, 'one station per line')
 
-    # A talk station on the air by a week with no lineup for it (WEMP's and KOTW's weeks are drafted one at a time) is
-    # said, and the week drafted all the same; not before its first week, nor with a lineup (audit O15, 21 Dec 2026).
+    # A talk station on the air by a week with no lineup for it (WEMP's and KOTW's weeks are drafted one at a time, the
+    # pirates' some ahead) is said, and the week drafted all the same; not before its first week, nor with a lineup (audit
+    # O15, 21 Dec 2026).
+    talkers = {s['key']: s['call'] for s in ndlib.TABLE['stations'] if s['type'] == 'talk'}
     def said(k, **lineups):
-        err, talk = io.StringIO(), {key: {'k': key, 'sl': lineups.get(key, [{'a': 0}])} for key in ('wemp', 'kotw')}
+        err, talk = io.StringIO(), {key: {'k': key, 'sl': lineups.get(key, [{'a': 0}])} for key in talkers}
         cat.update(talk)
         with contextlib.redirect_stderr(err):
-            made = run('--week', ndlib.week_date(k), now='2027-01-01T12:00Z')
+            made = run('--week', ndlib.week_date(k), now=f'{datetime.date.fromisoformat(ndlib.week_date(k)) - datetime.timedelta(days=4)}T12:00Z')
         for key in talk:
             del cat[key]
         (snapshot.SNAPSHOTS / f'{ndlib.week_date(k)}.json').unlink()
         return bool(made), err.getvalue()
-    for key in ('wemp', 'kotw'):
-        first, call = ndlib.date_week(ndlib.STARTS[key]), key.upper()
+    for key, call in talkers.items():
+        first = ndlib.date_week(ndlib.STARTS[key])
         made, text = said(first, **{key: []})
         check(made and f'{call} has no lineup for the week of {ndlib.week_date(first)}' in text and text.count('no lineup') == 1,
               f'a week with {call} on the air and no lineup says so, and is drafted: {made}, {text!r}')
         check(said(first) == (True, ''), f"{call}'s first week with its lineup says nothing: {said(first)}")
-    first = min(ndlib.date_week(ndlib.STARTS[key]) for key in ('wemp', 'kotw'))
-    check(said(first - 1, wemp=[], kotw=[]) == (True, ''), f'the week before their first says nothing: {said(first - 1, wemp=[], kotw=[])}')
+        before = said(first - 1, **{key: []})
+        check(before == (True, ''), f'the week before {call} starts says nothing of it: {before}')
 
 # Levels and the hold list in drafts: carried, compared, and written one Archive item per line.
 with tempfile.TemporaryDirectory() as tmp:
@@ -448,6 +450,21 @@ up = c['v']['avemaria']
 gone = ndlib.sacred_crate({**glib, 's': [e for e in glines if ndlib._sacred_key(e) != up]}, k + 1, None, c['v'])
 later = [x for x in sorted(order_av, key=ndlib._hash) if x != up and ndlib._hash(x) > ndlib._hash(up)]
 check(gone['v']['avemaria'] == (later[0] if later else order_av[0] if order_av[0] != up else order_av[1]), 'a version gone since: the next one in its order plays')
+# Its sermons (Matt's call of 27 Dec): one opens every crate, in the order they're listed, the next once one has aired; in
+# a week that doesn't air it (a season with its own, a week without the hour) it stays up next; and the other records come
+# as they would without it. One gone since: the first.
+talks = [sline(f'se{n}', 'a.mp3', 200, f'Sermon {n}', g='sermon') for n in (2, 0, 1)]
+wlib, first = {**glib, 's': glines + talks}, [ndlib._sacred_key(e) for e in talks]
+c, d, ok, got = ndlib.sacred_crate(wlib, 100), ndlib.sacred_crate(glib, 100), True, []
+for n in range(7):
+    lst, bare = [ndlib._sacred_key(e) for e in c['s']], [ndlib._sacred_key(e) for e in d['s']]
+    ok = ok and sum(e.endswith('|sermon') for e in c['s']) == 1 and bare[:len(lst) - 1] == lst[1:] and c['v']['sermon'] == lst[0]
+    got.append(lst[0])
+    c = ndlib.sacred_crate(wlib, 101 + n, {'crate': lst, 'aired': lst[1:15] if n in (2, 5) else lst[:15]}, c['v'])
+    d = ndlib.sacred_crate(glib, 101 + n, {'crate': bare, 'aired': bare[:14]}, d['v'])
+check(ok and got == [first[i] for i in (0, 1, 2, 2, 0, 1, 1)], f"the Gramophone's sermons: one at the head of every week's crate, in their order, one that didn't air up next again, the rest as without them ({got})")
+gone = ndlib.sacred_crate({**wlib, 's': glines + talks[:2]}, 200, None, {'sermon': first[2]})
+check(gone['v']['sermon'] == first[0], 'a sermon gone since: the first of them is up next')
 # Where a week left each series (tools/left_off.js, src/engine.js crateLeftOff): a week drafted from the crates as they
 # stand, played as the page plays it, gives each series of each station a mark, after the last of its episodes the week
 # played or at the first where it played none, and the next week's share of each starts there.

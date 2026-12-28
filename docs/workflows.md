@@ -41,6 +41,10 @@ workflow, it also runs on a branch that changes its script. A
 push to a branch named after one no longer starts it, so a stale branch can't set off a whole measuring run (audit
 O4).
 
+The measuring also starts by itself every Tuesday at 08:53 UTC, on `main`, for the recordings 87.9 and 558 play in the
+next three weeks: some 300 hours of sound a week, which is more than Saturday's Archive check has time to measure. A
+Tuesday that GitHub skips loses nothing, because each run takes whatever of the three weeks is still to measure.
+
 ## The count of who wrote what
 
 Who wrote what (`.github/workflows/credits.yml`) counts every night, at 08:23 UTC, how much of the project each Claude
@@ -56,8 +60,9 @@ CI runs the playback checks in Chrome on every push. Playback in other browsers 
 audit T4) runs them in Firefox on Linux and in WebKit on a Mac, every night at 09:17 UTC, on a pull request that
 changes the checks, and from the Actions tab. WebKit on Linux isn't run: it plays through GStreamer, which Safari never
 does. A check that can't pass in an engine is listed in `tools/test_playback.js` (`KNOWN`), with why; it runs and
-prints what it found, but doesn't fail the run. The Self-test in other browsers workflow, started by hand, measures the
-audio chain in Firefox and WebKit on both.
+prints what it found, but doesn't fail the run. The same run tries the pop-ups that say what's new
+(`tools/test_popups.js`), which are laid out by each browser's own rules. The Self-test in other browsers workflow,
+started by hand, measures the audio chain in Firefox and WebKit on both.
 
 Playback through the week (`.github/workflows/playback-sweep.yml`, audit T12, 14 Dec 2026) runs the same checks in
 Chrome at four moments of the week ahead, every night at 07:47 UTC, on a pull request that changes the checks, and from

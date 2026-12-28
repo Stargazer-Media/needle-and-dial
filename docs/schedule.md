@@ -49,15 +49,18 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - Every program has a minute of its own (`set`), as Christmas's classics do, and plays once. The day's other programs
     are the station's own.
   - Easter Sunday also has shows that first aired on an Easter Sunday and never mention it (Matt's call of 27 Dec 2026):
-    all of Jack Benny's in order on Laugh Line, and in the afternoon Gunsmoke on Prairie, Johnny Dollar on Whodunit and
-    Suspense on Midnight.
+    all of Jack Benny's in order on Laugh Line, in the afternoon Gunsmoke on Prairie, Johnny Dollar on Whodunit and
+    Suspense on Midnight, and on 6925 every pirate in its library heard on an Easter Sunday, 18 shows from 2009 to 2024.
+    6925's day is laid out in three runs, from midnight, 9 AM and 7 PM Eastern, each on the hour and each show a few
+    minutes after the last: a show has to end before a set time, so one set alone leaves up to half an hour to the fill.
   - One that falls in an evening's block takes its slot, and the evening goes on around it (`held` in
     `tools/blocks.py`, `setSpans` in the engine). A marathon, or a window of Story Hour's kinds of story, that it runs
     into gives way whole; the children's hour goes round it as an evening does, with children's stories, and children's
     poems between them.
   - The Gramophone and the Jukebox play the day's records through that day's hours (`only`): Palm Sunday's, Good
     Friday's and Easter Sunday's, each on its own day. On the Gramophone those hours are its sacred records' (`sacred`),
-    which fill what the day's own leave; Easter Sunday's have a sermon on a record too (Matt's call of 27 Dec 2026).
+    which fill what the day's own leave; Easter Sunday's have a sermon on a record too (Matt's call of 27 Dec 2026), the
+    week's one.
   - On Easter Sunday a gap between programs opens with one of the season's records, or on Story Hour one of its poems
     (`fill`), and the station's own fill takes the rest: there are too few of them to go round.
   - What's kept for the season stays out of the crates and the rotations for two weeks either side of it (`near_season`),
@@ -125,6 +128,11 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
 - The legal ID opens each hour.
 - From 7 December a sweeper plays between records about every quarter hour: before the first record to start at or
   after :15, :30 and :45.
+- The Gramophone plays a record from the first week of the 101st year after the one it came out in, when it's in the US
+  public domain (Matt's cutoff of 4 Dec 2026; `gramophone_crate` in `tools/ndlib.py`): 1926's from the week of 4 January
+  2027. Its catalog's years are the Archive's, which say when a record was made, and some made late in 1926 came out in
+  1927. So 23 that did, or that nothing shows out by the end of 1926, carry 1927 and join in January 2028
+  (`GRAMOPHONE_1927` in `research/library/build.py`, with how each is known; Matt's call of 27 Dec 2026).
 - From the week of 4 January 2027, in the weeks of the program blocks, the Gramophone gives Sunday mornings from 8 to 9
   Eastern to its sacred records (Matt's call of 6 Dec 2026; `schedule.blocks.sacred` in `src/stations.json`): hymns,
   sacred songs, spirituals and liturgical music from 1901 to 1926, which play only then. They are those it held as
@@ -134,22 +142,40 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   and performer, the most downloaded copy, and every version of a title (Matt's call of 7 Dec), the versions sharing a
   mark, a line's eighth field. Christmas's are left to the Christmas programming, and Easter's to Easter's;
   Thanksgiving's and the Jewish holidays' are reserved for their seasons; a national anthem, an opera's or a stage
-  work's aria, a sermon, a love song or a song that only names a hymn stays out.
+  work's aria, a love song or a song that only names a hymn stays out.
 - The hour goes round them as Story Hour goes round its stories (`sacred_crate` in `tools/ndlib.py`). Each week's
   snapshot carries a crate of them, two and a half hours' worth (`SACRED_CRATE`, room for the schedule to fill the hour
   to the second), in the order of a hash of each entry, so one added or taken out leaves the rest in order; the engine
   plays the crate in its order (`blockSongs` on the Gramophone's line), and the next week's starts with what the week
   before didn't play (`crateLeftOff` in `src/engine.js`, through `tools/left_off.js`). A title with versions is one
   entry, and each turn plays its next version (the snapshot's `v`), so no two versions air in a week. An entry comes
-  round about every 11 weeks: in a trial from 4 January, all 198 played before any came back. A block week's snapshot
-  also carries the hour (`w`, worked out in Eastern time by `tools/blocks.py sacred_hours`); a week without it (a holiday
-  week's) leaves the crate as it was. The measuring's `gramophone` library measures the records, every year's, with
-  the rest of the Gramophone's.
+  round about every 13 weeks, and 9 at the soonest, in a trial of 30 from 4 January. A block week's snapshot also
+  carries the hour (`w`, worked out in Eastern time by `tools/blocks.py sacred_hours`); a week without it (a holiday
+  week's) leaves the crate as it was. The measuring's `gramophone` library measures the records, every year's, with the
+  rest of the Gramophone's.
+- One record in the hour is a sermon: one a week and no more, on the holidays as in any other week (Matt's calls of 27
+  Dec 2026; the rules above had kept sermons out). They're of 1898 to 1926.
+  - The survey never looked for sermons, so they're picked by hand in `research/library/sermons.json`: `air`, those that
+    take turns in the hour, in the order they take them, which keeps each preacher's weeks apart; `season`, those kept
+    for a holiday; `readings`, a preacher's records that read Scripture or hold a service and don't preach, so they
+    aren't counted; `songs`, a preacher's that are sung right through, which are among the hour's songs, the one of 1927
+    from January 2028; `out`, those left out, each with why, the Jukebox's sides among them, which are left to that
+    station (Matt's call, the same day). A speech recognizer hears each one right through before it airs
+    (`research/library/sermons.py`, the survey workflow's `listen_sermons` part), and `heard` is the day it did.
+    `python3 tools/build.py --preview` makes a page that plays them all (`listen/sermons.html`).
+  - They share a mark, `sermon`, as a title's versions do. Every crate opens with the one up next (`sacred_crate`), and
+    the engine plays it at the first break between records after 8:27 AM Eastern (`SERMON` in
+    `src/engine/03-catalog.js`), so it falls about the half hour. Once it has aired, the next one listed is up.
+  - A season's catalog may have its own, a record of its Gramophone's whose line ends with the same mark. It's that
+    week's one, and the crate's waits a week: on Easter Sunday it's Easter's. Of several, one a week plays
+    (`holTargets`), and none fills a gap on another station.
+  - `tools/test_nights.js` counts them in every week of the year.
 
 ## The old-time radio stations
 
-- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026), from
-  143 hours on Rocket to about 1,950 on Whodunit: more than a week holds, and more than a page should carry.
+- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026, and Laugh
+  Line's classic comedies, 27 Dec), from about 220 hours on Rocket to about @HOURS@ on Laugh Line: more than a week holds,
+  and more than a page should carry.
 - So each week's snapshot takes a crate of each station's (`otr_crate` in `tools/ndlib.py`; `otrCrate` in
   `src/stations.json`): 180 hours of episodes, shared among its series by their hours on file, none more than a quarter
   of the 180 (its surplus shared among the others) and none less than an hour. A station whose whole library is less
@@ -180,13 +206,28 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     first (Measure a library, `more`), with the title and date of the first upload listed that has the episode.
   - A radio index's upload (an item a broadcast) goes by its catalogers' title and date: its files are named by
     hashes, and their tags sometimes name another show.
-- The classic series the OTRR has no set of (Matt's yes of 27 Dec 2026) come from everyone else's uploads, broadcast by
-  broadcast: Fibber McGee and Molly, Burns and Allen and 38 more on Laugh Line (`research/comedies/`), and The Shadow,
-  Superman, Sherlock Holmes, The Cisco Kid and 72 more on the others (`research/classics/`, whose `README.md` says what's
-  in and what was left out). Most broadcasts are there three or four times over. Every copy is put with its broadcast by the
-  date it aired, the best of them are measured and listened to on GitHub's servers, and the station plays the cleanest that
-  is the show it says; of two that sound nearly alike, the one that fits its half hour. The stations' catalogs take them
-  from `research/library/comedypicks.json.gz` and `classicpicks.json.gz`, less those for a holiday.
+- Laugh Line's classic comedies (Matt's yes of 27 Dec 2026) are the ones the first survey missed, because it read the
+  OTRR's sets alone: Fibber McGee and Molly, Burns and Allen, Bob Hope, Red Skelton, Fred Allen, Edgar Bergen and
+  Charlie McCarthy, The Life of Riley, Ozzie and Harriet, My Favorite Husband and @MORE@ more series, @COUNT@ broadcasts
+  from every uploader the Archive has. `research/comedies/` picks them:
+  - `series.json` gives each series its uploads, years and lengths, and `find.py` reads them
+    (`research/library/comedies.md` says what there is). `copies.py` puts every copy of a broadcast together by the
+    date it aired, and leaves out rehearsals, auditions, fragments, guest spots on other programs, podcasts, records
+    and TV soundtracks, and copies with no date where a series has dated ones.
+  - `hear.py`, on GitHub's servers (`library-survey.yml`'s `comedyheard_` parts), measures the best few copies of each
+    broadcast in three places and takes the one whose voices stand clearest of the noise. A speech recognizer then
+    hears its opening and a minute from its middle, to tell whether it's the show it says it is, whether somebody of our
+    own day introduces it, and whether two dates hold one recording (`alike.py`). It's run twice: the second time it
+    hears every copy of those, and the recording goes to the date most of its copies are under. The words stay in the
+    run's log.
+  - `pick.py` writes the recording of each (`research/library/comedypicks.json.gz`), and `research/library/build.py otr`
+    puts them in the catalog, less the holiday ones, which are kept for their seasons.
+- The classic series missing from Whodunit, Midnight, Rocket and Prairie (Matt's yes of 27 Dec 2026), The Shadow,
+  Superman, Sherlock Holmes, The Cisco Kid and 72 more, were found and picked the same way, by the same scripts run
+  with `--classics` (`library-survey.yml`'s `classicheard_` parts): `research/classics/series.json` has their uploads,
+  dates and titles, its `README.md` says what's in and what was left out, and `build.py otr` takes their recordings
+  from `research/library/classicpicks.json.gz`. Of two copies that sound nearly alike, the one kept is the one that
+  fits its half hour.
 
 ## Rocket's hour of science
 
@@ -218,36 +259,46 @@ places every one and every station's week ends when it should.
 - **Prime time** (Eastern; a window's `over` is how late a crowded night may run, a Sunday's no later than midnight,
   when its week ends: audit O16, 21 Dec 2026):
 
-  | Station | Evening | Earlier: children's shows and daily serials |
+  | Station | Evening | Earlier |
   |---|---|---|
-  | Whodunit | 6 to 11 PM | 5 to 6 PM: Perry Mason, I Love a Mystery, Dick Tracy, The Shadow of Fu Manchu |
+  | Whodunit | 6 to 11 PM | 5 to 6 PM, the daily serials: Perry Mason, I Love a Mystery, Dick Tracy, The Shadow of Fu Manchu |
   | Midnight | 9 PM to 1 AM | 5 to 6 PM: Chandu the Magician on weekdays, The Shadow on Sundays |
-  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM: Superman, Space Patrol, Tom Corbett, Buck Rogers, Flash Gordon, Planet Man, Magic Island, The Blue Beetle |
-  | Prairie | 8 to 11 PM | 5 to 8 PM: The Lone Ranger, Challenge of the Yukon, The Cisco Kid, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Red Ryder, Tom Mix, Tennessee Jed, Bobby Benson, Straight Arrow, Sky King, The Silver Eagle, Lightning Jim |
-  | Laugh Line | 7 to 10 PM | |
+  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM, for children: Superman, Space Patrol, Tom Corbett, Buck Rogers, Flash Gordon, Planet Man, Magic Island, The Blue Beetle |
+  | Prairie | 8 to 11 PM | 5 to 8 PM, for children: The Lone Ranger, Challenge of the Yukon, The Cisco Kid, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Red Ryder, Tom Mix, Tennessee Jed, Bobby Benson, Straight Arrow, Sky King, The Silver Eagle, Lightning Jim |
+  | Laugh Line | 7 to 10 PM | 5 to 7 PM, the daily fifteen-minute shows: Lum and Abner, Fibber McGee and Molly's daily run of 1953 to 1956, Vic and Sade, Easy Aces, The Goldbergs, The Couple Next Door, Bob and Ray, Beulah, Ethel and Albert |
 
 - A night plays each series' next week of its first run: the episodes of one week, each on the weekday it first aired
   (from its air date), a week of the run a week, in air-date order. A series that moved nights moves with them; one at
   the end of its run rests as many weeks as it ran, its slots going back to the rotation, then starts again. A night's
   order is by length of run, longest first, after the known original slots (`fixed`): the Jack Benny Program at 7 PM
-  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, Johnny Dollar's 1955 to 1956 serial at
-  8 on weeknights, and, of the classics added in January 2027, The Shadow at 5:30 on Sundays, Superman at 5:15 on
-  weekdays, Sherlock Holmes at 8:30 on Mondays and Gang Busters at 9 on Saturdays, their hours in Radio Mirror's
-  listings of 1940 to 1951. A run can start partway, at the broadcast `begin` names, where the show is on its known
-  night or its serial at a first chapter: Sherlock Holmes in May 1944, on Mondays, and I Love a Mystery with "The Thing
-  That Cries in the Night".
+  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, Johnny Dollar's 1955 to 1956 serial at 8 on
+  weeknights, and Laugh Line's at their network times of the 1946 to 1947 season: on Tuesdays, say, Amos 'n' Andy at
+  9, Fibber McGee and Molly at 9:30, Bob Hope at 10 and Red Skelton at 10:30 (Jimmy Durante's is 10 on Fridays, his
+  hour until 1946, since most of his recordings are too long to start at half past). Of the comedies added on 27 Dec,
+  those whose night came only later in their run start it there (`begin`), with their earlier years after their last:
+  Fibber McGee and Molly on 5 September 1939, with a season of Tuesdays at 9:30, not with two and a half years of
+  Mondays. So does the Jack Benny Program, on 14 October 1934, the first of its Sundays at 7 (28 Dec), for a Sunday
+  evening that's whole from the first week. The classics added to the other stations the same month have the hours of
+  Radio Mirror's listings of 1940 to 1951: The Shadow at 5:30 on Sundays, Superman at 5:15 on weekdays, Sherlock
+  Holmes at 8:30 on Mondays and Gang Busters at 9 on Saturdays; and some start partway, on the night or with the
+  chapter they're known for: Sherlock Holmes in May 1944, on Mondays, and I Love a Mystery with "The Thing That Cries
+  in the Night". A known slot that the show before it runs into, or that the clock's rules can't start it on, is given
+  up for that night, and the show goes in with the rest: a recording a few seconds over 29:50 can't start at half
+  past, as nearly all of Red Skelton's first season of Tuesdays are, so his run starts with the second, on 15
+  September 1942.
 - Whodunit alone has about 80 series, more than its evenings hold at once. So the big names start with the blocks, and
   the shortest runs join on Mondays spread through the year (`later`, a date a series), each when the ones before it
   have made room; until then their episodes play only in the rotation, a serial's or a short series' not at all.
-- A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so
-  no chapter turns up out of place; a serial without dates is a strip (`strips`), its chapters in order on
-  its days: Planet Man, Magic Island and Tennessee Jed on weekdays, The Blue Beetle on Wednesdays and Fridays. A series
-  without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call of
-  6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
+- A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so no chapter turns
+  up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day; Planet
+  Man, a serial without dates, is a strip (`strips`), its chapters in order on weeknights, and so are Easy Aces, whose
+  copies have numbers and no dates, Magic Island and Tennessee Jed, on weekdays, and The Blue Beetle, on Wednesdays
+  and Fridays. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call
+  of 6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
   Adventures of Frank Race, Box 13, Bold Venture, Mystery Is My Hobby and That Hammer Guy; Midnight's Obsession, The
   Devil and Mr. O, The Weird Circle, The Sealed Book, Chet Chetter's Tales from the Morgue and Dark Venture; Prairie's
   Frontier Town, Lightning Jim, Frontier Fighters, Dr. Sixgun and Melody Ranch, whose undated half follows its dated
-  one; Laugh Line's The Damon Runyon Theatre and Bright Star.
+  one; Laugh Line's The Damon Runyon Theatre, Bright Star and Meet Corliss Archer.
 - **Marathons.** Saturday and Sunday from 1 PM, each station plays one series for one to three hours by the length of
   its run (200 episodes or more, three; 100, two; 26, one), from where its last marathon ended, the series in turn,
   longest run first. A series' first marathon starts halfway through its run, so its marathons and its evenings don't
@@ -337,6 +388,49 @@ places every one and every station's week ends when it should.
   - Its library outlasts a week many times over, so each week's snapshot takes the next 180 hours of shows in a fixed
     order. Each show's place comes from a hash of its own Archive item and file, so a show added to the library or
     taken out of it moves the others by its length and leaves their order alone.
+
+## 87.9 and 558: the pirates on FM and AM
+
+Matt's calls of 27 Dec 2026: two stations, named by their frequencies as 6925 is, on the air from Monday 4 January 2027.
+87.9 FM is Pirate Cat Radio of San Francisco in its last year, with the pirates of other American cities. 558 AM is the
+pirate ships and sea forts of the North Sea, 1964 to 1990, and took over the 1960s ships that 6925 had. Nothing is left out
+of either for what is said on it. The British and Irish pirates on land aren't on 558: they're a station of their own for
+later, and so are the ships that spoke only Dutch, Radio Veronica, Radio Mi Amigo and Radio Monique ([the
+roadmap](../README.md#roadmap)). Radio Caroline, Radio Northsea and Radio Atlantis had a service in each language, and 558
+has both, so that each station is whole: a tape in Dutch says so in its title, and moves to the Dutch station once there is
+one (`nl` in `research/pirates/ships.py`).
+
+- **Each keeps its own place's clock.** 558 is on London's and 87.9 on San Francisco's, and each moves its clocks when its
+  place does: in 2027, 87.9 on 14 March and 7 November, 558 on 28 March and 31 October. The schedule week still turns at
+  midnight Eastern, so 558's starts at 5 AM on Monday in London (4 AM in the two weeks of March when only America has
+  moved) and 87.9's at 9 PM on Sunday in San Francisco. The page shows every time in the listener's own zone.
+- **558: a tape is on at the hour it was made.** Most tapes' names give their hours, so the time a DJ gives is the time it
+  is in London, except on the ships off Holland, which kept its time: an hour ahead in winter from 1971. Their tapes are set
+  back that hour, and so are Caroline's from after she crossed to England where a name goes by Holland's clock (`hollands`
+  in `ships.py`). A tape already under way when the one before it ends is joined in progress, as a listener turning the dial
+  would. A tape without hours fills in where none with them is left, near the hours its DJs kept. A tape of Christmas, of a
+  station's first or last day, or of the night a ship went down waits for its date.
+- **87.9: Pirate Cat's shows are on when they were**, by the day of the week and the hour. Its recordings run from 7 March
+  2010 to 16 February 2011, and 2010's days of the week are 2027's, so from 8 March each show is on on its own date;
+  January and February replay 2011's, and 18 February to 6 March, which nobody recorded, November's. The other cities' shows,
+  and Pirate Cat's from other seasons, have the hours it left. A computer made its recordings at its shows' hours whether
+  or not anybody was on the air: about 110 of them have next to nothing on them and aren't used, and the dead air on 220
+  more is left out (`quiet.json`, which `quiet.py` reads from the Archive's own pictures of each recording's sound).
+- **Easter** (Matt's ask of 27 Dec 2026; Easter Sunday is 28 March in 2027). 558 replays Radio Caroline's Top 500 of Easter
+  1984 from Good Friday to Easter Monday, each part at its own hour, with Friday's and Monday's on again that night, as
+  Caroline ran Friday's. On Easter Sunday every tape but two short ones was made on an Easter Sunday, from 1964 to 1984.
+  Those hours are laid out by hand (`opening.json`), and the countdown's second hearing is the one exception to the nine
+  weeks. 87.9 has Pirate Cat's own Easter weekend, 2 to 5 April 2010, a week early, and the weekend before it a week late
+  (`EASTER` in `plan879.py`), with two of Boulder's Easter shows. A show named for Easter waits for Easter Sunday.
+- **Their weeks are laid out ahead**, by `research/pirates/plan558.py` and `plan879.py`, and `research/pirates/build.py`
+  makes the two catalogs from them. What airs in a week doesn't come back for nine. A week that isn't laid out would be
+  silence, as on 840: [the runbook](runbook.md#when-a-talk-station-has-no-lineup) says how to lay out more.
+- **How a slot plays** (`free` on the stations' lines; `freeSlot` in `src/engine/06-talk.js`). Both are stations of type
+  `talk` whose shows have no program clock. Each slot opens with a 12-second station break, in which the announcer says whose
+  recording it is and when it aired; 87.9's own shows, Pirate Cat's, have the station's name instead. Then the recordings play
+  straight through, over the top of the hour too, with no legal ID. A recording longer than its slot stops at its last
+  pause in the slot's last two minutes (`TALK_FREE`). What's left over goes to the station's name, its short pieces (the
+  ships' jingles and commercials, Boulder's drops: `research/pirates/pieces.json`) and the interval signal.
 
 ## 840: the night station and the daytimer
 

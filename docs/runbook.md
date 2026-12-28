@@ -97,13 +97,13 @@ by the Live site check on Saturday night.
      lines, comma-separated in its items box; it checks only those, and drafts and files nothing. If it's more than a
      quarter, or happens week after week, the catalog has outgrown the two machines the check splits across (since
      6 Dec): give it a third part: a third entry in the check-part job's matrix in `.github/workflows/archive-check.yml`, and 3 for 2 in its `--part` and `--join`.
-   - **WEMP has no lineup**: see the next section.
+   - **A station has no lineup** (WEMP, KOTW, 87.9 or 558): see the next section.
    - **The snapshot is on `main` but not on the site**: CI failed after the commit. Fix it, or re-run it if a check
      was only flaky (Actions, CI, Re-run failed jobs); publishing follows, and the backstops see to the rest.
 3. If Monday comes with nothing drafted, nothing goes quiet: a week without a snapshot of its own keeps the one
    before, so the stations play on from last week's catalog. Next Saturday drafts the week after as usual.
 
-## When WEMP or KOTW has no lineup
+## When a talk station has no lineup
 
 WEMP's weeks are drafted one at a time, eight days ahead, by a run of their own every Sunday
 ([weekly.md](weekly.md#wemps-week)). A week without one plays nothing on 840 at night: static on a page opened that
@@ -128,6 +128,21 @@ KOTW is the same by day ([weekly.md](weekly.md#kotws-week)): the issue names it,
 WEMP's, and Saturday's step is "KOTW's next week, the same". Its commands are `python3 tools/kotw_week.py <Monday>`, then
 `python3 tools/snapshot.py --add kotw --week <Monday>` and the pin; commit `catalog/kotw.json`, `research/kotw/week.md`,
 the snapshot and its pin.
+
+**87.9 and 558**, the AM and FM pirates, have their weeks laid out some ahead, by hand: `research/pirates/weeks/` ends with
+the last of them, and the issue comes when it has run out. Lay out more, from the Monday after the last to the last wanted,
+and make the catalogs from them:
+
+```
+python3 research/pirates/plan879.py 2027-04-12 2027-06-28
+python3 research/pirates/plan558.py 2027-04-12 2027-06-28     # about 20 seconds a week
+python3 research/pirates/build.py
+```
+
+Then commit `research/pirates/weeks/` and the two catalogs. What's new in the next three weeks is measured every Tuesday
+([workflows.md](workflows.md#jobs-started-by-hand)); sooner, by Actions, Measure a library, `pirates`. If the week's
+snapshot is drafted already, run `python3 tools/snapshot.py --add am558 --week <Monday>` and `--add fm879` too, then the pin.
+What has to be on at a set hour goes into `research/pirates/opening.json` before all of this.
 
 ## When the build can't find a newscast
 

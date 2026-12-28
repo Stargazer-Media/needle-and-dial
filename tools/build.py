@@ -40,7 +40,8 @@ import subprocess
 import sys
 
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, load_snapshots, news_files, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_policy
+from site_pages import popups, write_pages  # noqa: E402
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -226,7 +227,7 @@ ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// =
 
 def page_html(weeks, build, debug=False, preview=None):
     """The page: the template with the engine, its weeks (inline_for: each written in, or its file's name, which the
-    head asks for as it is read), the announcements, the credits, the footer's links to the site's accounts, the build's name, whether the debug log is on, whether
+    head asks for as it is read), the announcements, the credits, the pop-ups, the footer's links to the site's accounts, the build's name, whether the debug log is on, whether
     the installed app keeps a copy of the site (offline, in src/site.json), and a preview's note (or none) written in. Search engines may list only the live page, and that only once src/site.json says so
     (audit C5): a preview or a debug copy, never. Last, the page's content policy, with its own script's hash (audit
     S4)."""
@@ -234,7 +235,7 @@ def page_html(weeks, build, debug=False, preview=None):
     listed = SITE['listed'] and preview is None and not debug
     files = [w['src'] for w in weeks if 'src' in w]
     assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # the head asks for each as it is
-    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css() + '\n' + page_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights, '__FOLLOW__': follow(),
+    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css() + '\n' + page_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights, '__POPUPS__': script_json(POPUPS), '__FOLLOW__': follow(),
                                        '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__KEEP__': 'true' if SITE['offline'] else 'false', '__PREVIEW__': script_json(preview)}))
 
 
@@ -387,7 +388,16 @@ def inline_for(weeks, files=False):
     return slim
 
 
+def on_air(t):
+    """The stations on the air at a moment (in seconds since 1970) by the weeks the page has: those whose first week has
+    come, a talk station only with a lineup."""
+    s = next((s for s in reversed(page) if week_start(date_week(s['from'])).timestamp() <= t), page[0])
+    w = date_week(s['from'])
+    return {st['key'] for st in TABLE['stations'] if st['key'] in s['catalog'] and on_dial(st, w)} - {st['key'] for st in no_lineup(s['catalog'], w)}
+
+
 BUILD = build_id()
+POPUPS = popups()
 catalog = inline_for(page, files=True)
 # Each week names its draft, the hash of its snapshot file (snap), which tools/site_check.py compares with main's: a
 # week drafted again reads as unpublished until the page carries the new draft (audit O11, 14 Dec 2026).
@@ -397,8 +407,10 @@ catalog = [dict(w, snap=DRAFTS[w['from']]) if w['from'] in DRAFTS else w for w i
 BRANCH = sys.argv[sys.argv.index('--branch') + 1] if '--branch' in sys.argv[1:-1] else None
 LABEL = {'note': f"A preview of the branch {BRANCH}, built {BUILD}: not the live site, and gone once the branch is.", 'limiter': False} if BRANCH else None
 html = page_html(catalog, BUILD, preview=LABEL)
-# Beside the page, its build: an open page asks for it every hour, and loads a newer one (audit A2, 3 Dec)
-(ROOT / 'dist' / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
+# Beside the page, its build: an open page asks for it every ten minutes, and loads a newer one (audit A2, 3 Dec). One
+# that's playing doesn't until it's turned off, so its pop-ups are here too, for it to show (src/page/19-popup.js): a
+# station's once this build has the week that puts it on the air.
+(ROOT / 'dist' / 'version.json').write_text(json.dumps({'build': BUILD, 'popups': [p for p in POPUPS if set(p['stations']) <= on_air(p['at'])]}, ensure_ascii=False) + '\n', encoding='utf-8')
 # The site's own domain (src/site.json), for GitHub Pages, which reads it from CNAME at the site's root. CI replaces
 # gh-pages whole on every publish, so the file comes with each build, or the domain would fall off at the next one.
 HOST = SITE['url'].split('/')[2]
@@ -406,7 +418,6 @@ if not HOST.endswith('.github.io'):
     (ROOT / 'dist' / 'CNAME').write_text(HOST + '\n', encoding='utf-8')
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 # Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Credits and What doesn't air.
-from site_pages import write_pages  # noqa: E402
 PAGE_BYTES = write_pages(ROOT / 'dist')
 # Last, what makes the site an app (tools/app.py), as it lists each file above that the installed app keeps.
 from app import write_app  # noqa: E402
@@ -436,19 +447,29 @@ if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'spots' / 'page.py').exi
 if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'easter' / 'picks.json').exists():
     # dist/listen/easter.html: Easter's programs (catalog/easter.json), to hear before they air
     subprocess.run([sys.executable, str(ROOT / 'research' / 'easter' / 'listen.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
+if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'library' / 'sermons.json').exists():
+    # dist/listen/sermons.html: the Gramophone's sermons, to hear before they air
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'library' / 'listen.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'kotw' / 'clips.py').exists():
     # dist/listen/kotw.html and wemp.html: short clips of the places 840's drafted weeks stop their shows, to spot-check by ear
     for station in ('kotw', 'wemp'):
         subprocess.run([sys.executable, str(ROOT / 'research' / 'kotw' / 'clips.py'), '--station', station, '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--next' in sys.argv[1:]:
-    # dist/next.html: the live page with the station the catalog has and the snapshots don't yet (a new station,
-    # before its first week) on the dial, with its levels, for trying it on a phone before it goes on the air.
-    new = [k for k in cat if all(k not in s['catalog'] for s in page)]
-    extra = catalog_levels({k: cat[k] for k in new})
-    weeks = [dict(s, catalog=dict(s['catalog'], **{k: cat[k] for k in new}), levels=dict(s.get('levels') or {}, **extra)) for s in page]
-    names = {'mission': 'Mission Control (KAPO, 1200 AM)', 'jukebox': 'The Jukebox (WJBX, 1170 AM)'}
-    note = (f"{', '.join(names.get(k, k) for k in new) or 'Nothing new'} isn't on the live site yet: this copy adds it to this week's schedule. "
-            "Everything else is the live schedule.")
+    # dist/next.html: the live page with the stations the catalog has and the snapshots don't yet (a new station,
+    # before its first week) on the dial, with their levels, for trying them on a phone before they go on the air. One whose
+    # weeks are laid out one by one (a talk station's: 87.9 and 558) plays its first, on the same days and hours.
+    table = {st['key']: st for st in TABLE['stations']}
+    new = {key: cat[key] for key in cat if all(key not in s['catalog'] for s in page)}
+    for key in new:
+        if table.get(key, {}).get('type') == 'talk':
+            lib = json.loads((ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))
+            new[key] = talk_week(lib, date_week(min(lib['weeks'])))
+    extra = catalog_levels(new)
+    weeks = [dict(s, catalog=dict(s['catalog'], **new), levels=dict(s.get('levels') or {}, **extra)) for s in page]
+    called = [f"{st['f']} {st['band']}" if st.get('free') else f"{st['name']} ({st['call']}, {st['f']} {st['band']})" for st in (table[key] for key in new if key in table)]
+    many = len(called) > 1
+    note = (f"{' and '.join(called)} {'aren’t' if many else 'isn’t'} on the live site yet: this copy adds {'their first weeks' if many else 'its first week'} to this week's schedule. "
+            if called else 'Nothing here is new. ') + 'Everything else is the live schedule.'
     (ROOT / 'dist' / 'next.html').write_text(page_html(inline_for(weeks), build_id() + ' next', preview={'note': note, 'limiter': False}), encoding='utf-8')
     print('next: adds', ', '.join(new) or 'nothing', 'with levels for', sum(len(v) for v in extra.values()), 'files')
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])

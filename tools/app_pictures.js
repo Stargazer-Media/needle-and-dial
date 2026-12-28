@@ -16,6 +16,7 @@ const os = require('os');
 const path = require('path');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+const noPopups = require('./no_popups.js');
 
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'pictures-'));
 const PHONE = { viewport: { width: 393, height: 830 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }, COMPUTER = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 };
@@ -25,7 +26,7 @@ const TYPES = { '.html': 'text/html', '.json': 'application/json', '.woff2': 'fo
 
 (async () => {
   const week = JSON.parse(fs.readFileSync(path.join(DIST, 'index.html'), 'utf8').split('<script id="catalog" type="application/json">')[1].split('</script>')[0])[0].from;
-  const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--enable-unsafe-swiftshader', '--mute-audio'] });
+  const browser = noPopups(await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--enable-unsafe-swiftshader', '--mute-audio'] }));
   for (const [name, device, key, at] of PICTURES) {
     const ctx = await browser.newContext({ ...device, timezoneId: 'America/New_York' });
     // The poster is the live one, as on a computer with a graphics chip: the page is kept from seeing that this one has none.
