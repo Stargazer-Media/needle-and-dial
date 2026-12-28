@@ -326,8 +326,11 @@ places every one and every station's week ends when it should.
 Matt's calls of 27 Dec 2026: two stations, named by their frequencies as 6925 is, on the air from Monday 4 January 2027.
 87.9 FM is Pirate Cat Radio of San Francisco in its last year, with the pirates of other American cities. 558 AM is the
 pirate ships and sea forts of the North Sea, 1964 to 1990, and took over the 1960s ships that 6925 had. Nothing is left out
-of either for what is said on it. The British and Irish pirates on land aren't on 558, and tapes in Dutch are left out: both
-are stations of their own for later ([the roadmap](../README.md#roadmap)).
+of either for what is said on it. The British and Irish pirates on land aren't on 558: they're a station of their own for
+later, and so are the ships that spoke only Dutch, Radio Veronica, Radio Mi Amigo and Radio Monique ([the
+roadmap](../README.md#roadmap)). Radio Caroline, Radio Northsea and Radio Atlantis had a service in each language, and 558
+has both, so that each station is whole: a tape in Dutch says so in its title, and moves to the Dutch station once there is
+one (`nl` in `research/pirates/ships.py`).
 
 - **Each keeps its own place's clock.** 558 is on London's and 87.9 on San Francisco's, and each moves its clocks when its
   place does: in 2027, 87.9 on 14 March and 7 November, 558 on 28 March and 31 October. The schedule week still turns at
