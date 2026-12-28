@@ -1,1 +1,111 @@
-{"note": "The short pieces for what the weeks leave between recordings: the ships’ jingles, commercials and promotions for 558, Green Light Radio’s drops for 87.9. Each run: its item (i), its kind (k), and its files (e), \"file|seconds|title|year\", or \"file|seconds|title|year|from|to\" for a stretch of one.", "fm879": [], "am558": []}
+{
+ "note": "The short pieces for what the weeks leave between recordings: the ships’ jingles, commercials and promotions for 558, Green Light Radio’s drops for 87.9. Each run: its item (i), its kind (k), and its files (e), \"file|seconds|title|year\", or \"file|seconds|title|year|from|to\" for a stretch of one.",
+ "fm879": [
+  {
+   "i": "KGLRDrops",
+   "k": "ad",
+   "e": [
+    "Drops/KGLR Drops/Basic Drops/Atmosphere/Slug drop 1 Keegle Arrrr.mp3|13|Green Light Radio: Slug of Atmosphere|",
+    "Drops/KGLR Drops/Basic Drops/Baachus/agent of chaos drop.mp3|16|Green Light Radio: an agent of chaos|",
+    "Drops/KGLR Drops/Basic Drops/Baachus/demon drop KGLR WARNING EVIL.mp3|43|Green Light Radio: a warning|",
+    "Drops/KGLR Drops/Basic Drops/Budo Drop.mp3|13|Green Light Radio: Budo|",
+    "Drops/KGLR Drops/Basic Drops/Doomtree/Cecil Otter and Paper Tiger/Cecil otter and paper tiger kglr drop longest ever.mp3|38|Green Light Radio: Cecil Otter and Paper Tiger|",
+    "Drops/KGLR Drops/Basic Drops/God Forbid/God Forbid_vocalist_drop KGLR.mp3|16|Green Light Radio: God Forbid|",
+    "Drops/KGLR Drops/Basic Drops/Grieves/grieves 2 in 1 drop.mp3|23|Green Light Radio: Grieves|",
+    "Drops/KGLR Drops/Basic Drops/Guru and Solar/Guru and Solar drop 1.mp3|16|Green Light Radio: Guru and Solar|",
+    "Drops/KGLR Drops/Basic Drops/Gwar/Gwar odereus drop.mp3|13|Green Light Radio: Oderus Urungus of Gwar|",
+    "Drops/KGLR Drops/Basic Drops/Hair/AudioMission.mp3|60|Green Light Radio: the audio mission|",
+    "Drops/KGLR Drops/Basic Drops/Homeboy Sandman/Homeboy Sandman Drop.mp3|13|Green Light Radio: Homeboy Sandman|",
+    "Drops/KGLR Drops/Basic Drops/Hot Soup/whole band in series.mp3|20|Green Light Radio: Hot Soup, the whole band|",
+    "Drops/KGLR Drops/Basic Drops/Lazyboy/Lazyboy expand consciousness drop.mp3|14|Green Light Radio: Lazyboy expands your consciousness|",
+    "Drops/KGLR Drops/Basic Drops/Reggie Watts/Reggie Watts drop.mp3|15|Green Light Radio: Reggie Watts|",
+    "Drops/KGLR Drops/Basic Drops/cedar/Cedar Drop Discontent cells.mp3|14|Green Light Radio: Cedar, discontent cells|",
+    "Drops/KGLR Drops/Basic Drops/cedar/Cedar drop  serving the wasteland.mp3|24|Green Light Radio: Cedar, serving the wasteland|",
+    "Drops/KGLR Drops/Basic Drops/cedar/Cedar drop Mad Whistling.mp3|23|Green Light Radio: Cedar, whistling|",
+    "Drops/KGLR Drops/Basic Drops/cedar/Cedar drop Represent Yourself.mp3|71|Green Light Radio: Cedar, represent yourself|",
+    "Drops/KGLR Drops/Basic Drops/cedar/Cedar drop WE ARE KGLR poem.mp3|31|Green Light Radio: Cedar, a poem|",
+    "Drops/KGLR Drops/Basic Drops/cedar/Cedar drop_landscape of fear.mp3|22|Green Light Radio: Cedar, landscape of fear|",
+    "Drops/KGLR Drops/Daily Drops/Breezy Underpants Weather Fri and Sat_jan 30 and 31 2009.mp3|42|Green Light Radio: Breezy Underpants with the weather|2009-01-30",
+    "Drops/KGLR Drops/Daily Drops/Cedar Weather Tue Feb 10.mp3|51|Green Light Radio: Cedar with the weather|2009-02-10",
+    "Drops/KGLR Drops/Daily Drops/Cedar Sun and Moon Tue Feb 10.mp3|87|Green Light Radio: Cedar, the sun and the moon|2009-02-10",
+    "Drops/KGLR Drops/Daily Drops/Cedar Stars Feb 02.mp3|74|Green Light Radio: Cedar, the stars|2009-02-02",
+    "Drops/KGLR Drops/Daily Drops/Cedar World Events Feb 02.mp3|75|Green Light Radio: Cedar, world events|2009-02-02",
+    "Drops/KGLR Drops/Daily Drops/Imbolc Cedar Feb 02.mp3|93|Green Light Radio: Cedar on Imbolc|2009-02-02",
+    "Drops/KGLR Drops/Fresher Drops/morgoth your listening to glr and calmly.mp3|74|Green Light Radio: Morgoth, calmly|",
+    "Drops/KGLR Drops/Glue Drops/953 king of the wasteland.mp3|18|Green Light Radio: king of the wasteland|",
+    "Drops/KGLR Drops/Glue Drops/A pirate day of reckoning.mp3|17|Green Light Radio: a pirate’s day of reckoning|",
+    "Drops/KGLR Drops/Glue Drops/Chunk tells a story of guilt.mp3|46|Green Light Radio: a story of guilt|",
+    "Drops/KGLR Drops/Glue Drops/The dude is called 953.mp3|14|Green Light Radio: the dude|",
+    "Drops/KGLR Drops/Glue Drops/Tv Turn Off-Adbusters.mp3|30|Green Light Radio: TV Turnoff|",
+    "Drops/KGLR Drops/Glue Drops/We are the universe of underground radio.mp3|12|Green Light Radio: the universe of underground radio|",
+    "Drops/KGLR Drops/Glue Drops/diary opf the dead radio drop.mp3|47|Green Light Radio: radio, after the end|",
+    "Drops/KGLR Drops/Phone Drops_/phone number 11 calm left mic on request line.mp3|38|Green Light Radio: the request line|",
+    "Drops/KGLR Drops/Qball and sox/Intro Announcer 012210.mp3|24|Green Light Radio: Qball and Sox, an announcer|",
+    "Drops/KGLR Drops/Qball and sox/Intro Evangelical 012210.mp3|23|Green Light Radio: Qball and Sox, a preacher|",
+    "Drops/KGLR Drops/Qball and sox/Intro Science 012210.mp3|58|Green Light Radio: Qball and Sox, for science|",
+    "Drops/KGLR Drops/Show Drops/Anything Goes with hush and Rocky/Intro, we are not here right now.mp3|22|Green Light Radio: Hush and Rocky aren’t here right now|",
+    "Drops/KGLR Drops/Show Drops/Anything Goes with hush and Rocky/away due to office gremlins.mp3|24|Green Light Radio: away, on account of gremlins|",
+    "Drops/KGLR Drops/Show Drops/Thursday Night Hanging Ivy/The Substitute/substitute thursday night hanging ivy poem.mp3|18|Green Light Radio: the Substitute, a poem|",
+    "Drops/KGLR Drops/Show Drops/Total Album Tuesday/substitute tuesday nights total album love.mp3|27|Green Light Radio: the Substitute, for the love of albums|",
+    "Drops/KGLR Drops/Show Drops/Wednesday Politics of Power/substitute wednesday night politics of power.mp3|26|Green Light Radio: the Substitute, the politics of power|",
+    "Drops/KGLR Drops/Website Drops/Triumph/Listen while you pee_Website drop.mp3|38|Green Light Radio: Triumph, listen anywhere|"
+   ]
+  }
+ ],
+ "am558": [
+  {
+   "i": "1977-00-00-stuart-russell-caroline",
+   "k": "ad",
+   "e": [
+    "1977 00 00 Robin's Records 'Janis Jopall' commercial 1976 (off-air, high bitrate).mp3|23|Robin’s Records: Janis Joplin|1976",
+    "1977 00 00 xxx - R Caroline - Ed Foster - Woody Word Competition promo.mp3|28|Radio Caroline: Ed Foster’s Woody Word competition|1977"
+   ]
+  },
+  {
+   "i": "1976-00-00-r-caroline-tony-allen-re-la-album-1-min",
+   "k": "ad",
+   "e": [
+    "1976 00 00  LA promo.mp3|118|Radio Caroline: Loving Awareness|1976",
+    "1976 00 00 xxx - R Caroline - Tony Allan - Loving Awareness Album commercial (off-air, high bitrate).mp3|134|Radio Caroline: Tony Allan on the Loving Awareness album|1976"
+   ]
+  },
+  {
+   "i": "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_202509",
+   "k": "ad",
+   "e": [
+    "RNI Jingle - Brian McKenzie turn on a smile 0675.mp3|23|Radio Northsea: Turn On a Smile, a jingle|"
+   ]
+  },
+  {
+   "i": "1971-02-21-sun-1400-1500-rni-100-fm-alan-west-stevie-merike-official-reopening",
+   "k": "ad",
+   "e": [
+    "1971 03 12 Fri 0200-0201 RNI (220m) - Tony Allan - closedown.mp3|93|Radio Northsea: Tony Allan closes down for the night|1971-03-12"
+   ]
+  },
+  {
+   "i": "1971-07-14-wed-0100-0200-rni-100-fm-david-rogers-crispian-st-john-news",
+   "k": "ad",
+   "e": [
+    "1971 07 14 Wed 0300-0305 RNI (100FM) - David Rogers, closedown.mp3|277|Radio Northsea: David Rogers closes down for the night|1971-07-14"
+   ]
+  },
+  {
+   "i": "laser-1987-02-03-0720-1400-various-djs",
+   "k": "ad",
+   "e": [
+    "Laser Audio Disk 2/2-04 - Laser 558 Birthday Promos.mp3|58|Laser 558: birthday promos|1985",
+    "Laser Audio Disk 1/1-09 - Laser 558 - 25051984 - Steve Masters With News.mp3|65|Laser 558: the news with Steve Masters|1984-05-25",
+    "Laser Audio Disk 2/2-24 - Laser 558 Promos [1].mp3|71|Laser 558: promos|",
+    "Laser Audio Disk 2/2-23 - Laser 558 Promos [2].mp3|116|Laser 558: more promos|",
+    "Laser Audio Disk 1/1-05 - Laser 730 Jingles.mp3|74|Laser 730: jingles from before it was 558|1984",
+    "Laser Audio Disk 2/2-22 - Laser 558 Jingles.mp3|90|Laser 558: jingles|",
+    "Laser Audio Disk 2/2-03 - Laser 558 - 24051985 - Aircheck - Laser 558 First Birthday.mp3|108|Laser 558: its first birthday|1985-05-24",
+    "Laser Audio Disk 2/2-12 - Laser 558 Eurosiege Promos.mp3|242|Laser 558: Eurosiege, the government’s ship alongside|1985",
+    "Laser 1986/Laser 576 1986.12.02 0000-0002 - John Anthony - closedown.mp3|136|Laser Hot Hits: John Anthony closes down for the night|1986-12-02",
+    "Laser disk 6/85.11.06  0000-0000  C576  Radio Caroline News Report.mp3|156|Radio Caroline: a news report|1985-11-06",
+    "Laser disk 8/Laser 558 Eurosiege spoof promo - DTI Photo Studios (from laughingpoliceman-com, edited into prop.mp3|76|Laser 558: DTI Photo Studios, a Eurosiege spoof|1985"
+   ]
+  }
+ ]
+}
