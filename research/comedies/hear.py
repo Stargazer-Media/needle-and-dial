@@ -257,13 +257,6 @@ def choose(cs, qs, slot, clock=None):
     if not ok:
         return None
     air, give = [airs(c, q) for c, q in zip(cs, qs, strict=True)], (clock or {}).get('give', GIVE)
-    ok = [n for n, q in enumerate(qs) if q]
-    if full := [n for n in whole(cs, slot) if qs[n]]:
-        most = max(score(cs[n], qs[n]) for n in full)
-        ok = [n for n in ok if n in full or cs[n]['s'] <= copies.OVER * slot and score(cs[n], qs[n]) >= most + CUT]
-    if not ok:
-        return None
-    air, give = [airs(c, q) for c, q in zip(cs, qs, strict=True)], (clock or {}).get('give', GIVE)
 
     def best(ns):
         top = max(score(cs[n], qs[n]) for n in ns)

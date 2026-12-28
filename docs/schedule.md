@@ -109,8 +109,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     Mission Control.
 - **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
   station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). Some
-  libraries are small (37 works on Nocturne, all of Rocket's 143 hours a week), and without it a work could come back
-  within the hour.
+  libraries are small (37 works on Nocturne, the 130 or so hours Rocket plays by day), and without it a work could come
+  back within the hour.
   - Each new round of a station's programs, or of a series' episodes, starts with half that weren't among the last
     round's final half.
   - It holds across the week boundary: the page's first week carries what each station started in the last 12 hours
@@ -173,21 +173,21 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
 
 ## The old-time radio stations
 
-- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026, and Laugh
-  Line's classic comedies, 27 Dec), from about 220 hours on Rocket to about @HOURS@ on Laugh Line: more than a week holds,
-  and more than a page should carry.
+- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026, and the
+  classics missing until then, 27 Dec), from about 530 hours on Rocket to about @HOURS@ on Laugh Line: more than a week
+  holds, and more than a page should carry.
 - So each week's snapshot takes a crate of each station's (`otr_crate` in `tools/ndlib.py`; `otrCrate` in
   `src/stations.json`): 180 hours of episodes, shared among its series by their hours on file, none more than a quarter
-  of the 180 (its surplus shared among the others) and none less than an hour. A station whose whole library is less
-  than 180 hours (Rocket) takes all of it. A series is a name across its Archive sets: the Jack Benny Program's ten
-  seasons, each a set, are one series.
+  of the 180 (its surplus shared among the others) and none less than an hour. A station with less than 180 hours to
+  share out (Rocket, whose serials keep to its evenings) takes all of it. A series is a name across its Archive sets: the
+  Jack Benny Program's ten seasons, each a set, are one series.
 - Each series' share is its next episodes in air-date order (undated ones after the dated), from where the week before
   left it, round from its last episode to its first. A week airs about 130 to 145 hours of programs, less than its
   crate, so when drafting a week the engine plays the week before as the page does (`tools/left_off.js`,
   `crateLeftOff` in `src/engine.js`) and finds, for each series, the last of its crate's episodes that week played:
   the week's share starts after it. A series the week before didn't reach starts where that week's share did. So no
   episode is skipped, a serial's chapters follow one another from week to week, and a series comes round again only
-  once it has played through: on Rocket, whose library is about what a week airs, about once a week.
+  once it has played through: on Rocket, where that's about what a week airs, about once a week.
 - Within the week each series plays its share in that order, its sets' episodes as one run, and the station spreads its
   series through the week: each next episode comes from a series drawn by how many it has left, not the series just
   drawn while another has some. Christmas and New Year's programs play beside the crate and aren't counted in it.
