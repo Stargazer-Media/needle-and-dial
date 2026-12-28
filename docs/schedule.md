@@ -677,12 +677,14 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     `research/kotw/heard.json`, each with why.
 - **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
   show talks of the season it's heard in; a holiday's own shows stay with the holiday; one dated later in the month is
-  kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); Today in
-  History, whose host says what day it is, airs on that date alone (`today`), so a day it has none for goes without; and
-  a set with no dates goes on in its order. What fills out an hour is from within 45 days of the day in the year
+  kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); Today
+  in History, whose host says what day it is, airs on that date alone (`today`), so a day it has none for goes without;
+  and a set with no dates goes on in its order. What fills out an hour is from within 45 days of the day in the year
   (`SEASON`), or it isn't played: an interview is about what's coming up. So is a farm report, and a Chamber of Commerce
   note (`TIMELY`): there are 40 of the one and 46 of the other, and noon goes without rather than hear one again within
-  four months. Five of WPXN's 23 tapes cover its afternoon at their own hours; between those, one from the middle of the
+  four months. An interview from another time of year can be put in by hand once what's said in it has been read and
+  none of it belongs to that season, as in the weeks of 15 and 22 February 2027, January having used up most of the
+  winter's. Five of WPXN's 23 tapes cover its afternoon at their own hours; between those, one from the middle of the
   day plays as records do (`MIDDAY`). A show heard on several days of a week has its episodes given out together
   (`strips()`). None airs again until all of its show has, and four months on. Many a recording is on the Archive two or
   more times over, under other names or in other items: `tools/kotw_shows.py` keeps one of each.
