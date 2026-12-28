@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
+"""Which of the ships' tapes are in Dutch, by what a speech recognizer makes of the voices on them.
+
+Radio Caroline, Radio Northsea and Radio Atlantis broadcast in Dutch for part of the day, some of it with DJs whose names
+are English (Ron Dolman and Dennis King, 7 January 1973), so a tape's name doesn't always tell (ships.py). 558 is in
+English; the Dutch tapes are for a station of their own one day (Matt, 27 Dec 2026).
+
+Of each of their tapes from 1970 to 1980 this takes stretches of WINDOW seconds spread evenly over it, finds the voices in
+them, and asks the recognizer which language each of the longest is in. The records are mostly sung in English on either
+service, so what tells a Dutch tape is how many of its voices are Dutch, not whether most are.
+
+    python3 research/pirates/tongue.py 2 6     # the second of six shares (library-survey.yml's pirates_tongue_ parts)
+
+Saved, in research/library/pirates_tongue_N.json.gz: by 'item/file', each voice asked about, as [the second it starts at, how
+long it is, its language, how sure of it in hundredths]. No words are written down. Runs on GitHub's servers, which can
+reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
+"""
+import concurrent.futures
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'kotw'))
+import listen  # noqa: E402  (the recognizer, and a stretch of a recording)
+import ships  # noqa: E402
+
+library = listen.library
+# Whisper base, which knows 99 languages (MIT licence), as faster-whisper reads it, at one commit of its repository
+MODEL, REVISION = 'Systran/faster-whisper-base', 'ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66'
+SPOKE_DUTCH = {'caroline', 'northsea', 'atlantis'}  # the stations with a service in it, between these years
+FIRST, LAST = 1970, 1980
+WINDOW, APART, FEWEST, MOST = 40, 450, 8, 16  # seconds of a stretch, seconds of tape for each, and how many a tape gets
+SHORTEST, VOICES = 3, 2  # seconds a voice must last to be asked about, and how many of a stretch's are
+AT_ONCE = 3  # stretches asked of the Archive at a time
+
+
+def doubtful():
+    """The tapes whose language their names may not say, in the order of the ships' list."""
+    return [t for t in ships.tapes() if t['st'] in SPOKE_DUTCH and (not t['when'] or FIRST <= int(t['when'][:4]) <= LAST)]
+
+
+def windows(secs):
+    """Where in a tape to listen: the start of each stretch, evenly spread, none in its first or last half minute."""
+    n = min(MOST, max(FEWEST, round(secs / APART)))
+    return [round(30 + (secs - 60 - WINDOW) * k / (n - 1)) for k in range(n)]
+
+
+def voices(x):
+    """The longest voices of a stretch, spoken or sung: (first sample, last), in the order they come."""
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
+    found = [(s['start'], min(s['end'], s['start'] + 30 * listen.SR)) for s in get_speech_timestamps(x, VadOptions(min_silence_duration_ms=700))]
+    long = sorted((s for s in found if s[1] - s[0] >= SHORTEST * listen.SR), key=lambda s: s[0] - s[1])[:VOICES]
+    return sorted(long)
+
+
+def main(k, of):
+    from faster_whisper import WhisperModel
+    todo = doubtful()[k - 1::of]
+    model, got, t0 = WhisperModel(MODEL, revision=REVISION, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4), {}, time.time()
+    with concurrent.futures.ThreadPoolExecutor(AT_ONCE) as pool:
+        for n, t in enumerate(todo, 1):
+            key, starts, heard, failed = f"{t['i']}/{t['f']}", windows(t['d']), [], 0
+            for at, took in [(at, pool.submit(listen.audio, t['i'], t['f'], at, WINDOW)) for at in starts]:
+                try:
+                    x = took.result()
+                except Exception as e:  # noqa: BLE001  (a stretch that won't come: the others will do)
+                    failed += 1
+                    print(f'  [{key} at {at}: {type(e).__name__}]', flush=True)
+                    continue
+                for a, b in voices(x):
+                    lang, sure, _ = model.detect_language(x[a:b])
+                    heard.append([round(at + a / listen.SR), round((b - a) / listen.SR), lang, round(100 * sure)])
+            got[key] = heard
+            dutch = [v for v in heard if v[2] == 'nl']
+            print(f"{n}/{len(todo)} {time.time() - t0:.0f} s | {len(dutch)} of {len(heard)} voices in Dutch{f', {failed} stretches failed' if failed else ''} | {t['st']} {t['when']} | {key}", flush=True)
+    library.write(f'pirates_tongue_{k}', {'tapes': got}, [f'# The ships’ tapes by language, share {k} of {of}', '', f'{len(got):,} tapes; {sum(any(v[2] == "nl" for v in h) for h in got.values()):,} with a voice in Dutch.'])
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3 or not all(a.isdigit() for a in sys.argv[1:]) or not 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
+        sys.exit('which share, and of how many? tongue.py 2 6')
+    main(int(sys.argv[1]), int(sys.argv[2]))

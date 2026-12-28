@@ -37,6 +37,7 @@ nothing here needs them once a show is known, so none of them is committed. Tele
 swap shop's callers give their own.
 
     python3 research/kotw/listen.py 2 6     # the second of six shares of the round (library-survey.yml's listen_ parts)
+    python3 research/kotw/listen.py 2 6 research/pirates/listen.json     # of another list's last round, the pirates' (pirates_heard_)
 
 Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
 """
@@ -417,8 +418,8 @@ def longest(md, named=''):
     return max(can, key=lambda f: (f['name'] == named, f['secs'])) if can else None
 
 
-def main(k, of):
-    with open(os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
+def main(k, of, rounds=None):
+    with open(rounds or os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
         todo = json.load(f)[-1][k - 1::of]
     listener, fine, speller, parter, t0 = None, None, None, None, time.time()
     for what, ident, *more in todo:
@@ -498,6 +499,6 @@ def main(k, of):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3 or not all(a.isdigit() for a in sys.argv[1:]) or not 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
+    if len(sys.argv) not in (3, 4) or not all(a.isdigit() for a in sys.argv[1:3]) or not 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
         sys.exit('which share, and of how many? listen.py 2 6')
-    main(int(sys.argv[1]), int(sys.argv[2]))
+    main(int(sys.argv[1]), int(sys.argv[2]), *sys.argv[3:])
