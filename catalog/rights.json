@@ -2,10 +2,10 @@
  "made": "2026-12-28",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 38,
+  "cc0": 36,
   "creative commons": 500,
-  "items": 8634,
-  "no licence stated": 5556,
+  "items": 8640,
+  "no licence stated": 5564,
   "public domain dedication": 245,
   "public domain mark": 2295
  },
