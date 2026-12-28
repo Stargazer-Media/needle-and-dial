@@ -31,7 +31,7 @@ from html.parser import HTMLParser
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from ndlib import ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
-from site_pages import ARCHIVE, PAGES, about as about_page, credits as credits_page, uploads  # noqa: E402
+from site_pages import ARCHIVE, IN_APP, PAGES, about as about_page, credits as credits_page, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -107,12 +107,13 @@ for name in [*(f for f, _ in PAGES), LOST]:
         check(len(re.findall(r'<script', text)) == len(scripts), f'{name}: a script that isn\'t inline')
         want = ' '.join(sha(s) for s in scripts) if scripts else "'none'"
         check(rules.get('script-src') == want, f'{name}: script-src {rules.get("script-src")!r}, its scripts {want!r}')
-        check(bool(scripts) == (name == 'updates.html'), f'{name}: {len(scripts)} scripts')
+        check(scripts[:1] == ([] if name == LOST else [IN_APP % name]) and len(scripts) == {LOST: 0, 'updates.html': 2}.get(name, 1), f'{name}: its scripts should be the line that puts it over the radio in the app, but on {LOST}, and one more on Updates: {[s[:60] for s in scripts]}')
         check(rules.get('font-src') == "'self'" and rules.get('img-src') == "'self'", f'{name}: fonts or pictures from elsewhere')
         check(rules.get('manifest-src') == "'self'" and '<link rel="manifest" href="app.webmanifest">' in text, f'{name}: doesn\'t name the app\'s details, or may not load them')
     check(icon_links() in text and icon_links() in (DIST / 'index.html').read_text(encoding='utf-8'), f'{name}: its icons aren\'t the radio page\'s, each named by what\'s in it')
     # 2. Navigation and links
     check(p.current == ([] if name == LOST else [name]), f'{name}: marks {p.current} as the page it is')
+    check(('target="radio"' in text) == (name != LOST), f'{name}: its links to the radio {"open a window of their own" if name == LOST else "don’t name the radio’s window"}')
     check(('<base href="/">' in text) == (name == LOST), f'{name}: its links start from {"where it is" if name == LOST else "the root"}')
     for f, _ in PAGES:
         check(f in p.links, f'{name}: no link to {f}')
@@ -238,7 +239,9 @@ jl = json.loads((ROOT / 'research' / 'jukebox' / 'left-out.json').read_text(enco
 check(jl['sides'] - jl['plays'] == sum(jl['left out'].values()), f"left-out.json: {jl['sides']} sides, {jl['plays']} play, {sum(jl['left out'].values())} left out")
 juke = json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))
 check(jl['plays'] == len(juke['e']), f"left-out.json: {jl['plays']} play, the Jukebox's catalog has {len(juke['e'])}")
-check(f"{jl['plays']:,} of them play" in lo, 'left-off.html: the Jukebox\'s count not there')
+season = ROOT / 'catalog' / 'easter.json'  # the sides kept for Easter play too, on its days
+kept = {e.split('|')[0] for e in json.loads(season.read_text(encoding='utf-8')).get('jukebox', {'e': []})['e']} - {e.split('|')[0] for e in juke['e']} if season.exists() else set()
+check(f"{jl['plays'] + len(kept):,} of them play" in lo, 'left-off.html: the Jukebox\'s count not there')
 held = set()
 for p in ('research/jukebox/held.json', 'research/gramophone/held.json', 'research/library/held.json'):
     h = json.loads((ROOT / p).read_text(encoding='utf-8'))

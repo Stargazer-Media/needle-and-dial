@@ -117,7 +117,7 @@ const LINKED = { b: null, vals: null };
 function takeSharedBank(hash = location.hash) {
   const m = /^#(AM|FM|SW)=([0-9.,]{0,80})$/.exec(hash);
   if (!m) return;
-  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   const b = m[1], parts = m[2].split(','), vals = [];
   if (parts.length > BANK) return;
   for (let k = 0; k < BANK; k++) {
