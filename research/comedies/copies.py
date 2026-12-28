@@ -162,6 +162,7 @@ def gathered(name, cfg, items):
     skip = {tuple(x) if isinstance(x, list) else x for x in cfg.get('skip', [])}
     fixed = cfg.get('dates', {})  # a date put right by hand: {"item/file" or an item: "YYYY-MM-DD", "#number" or ""}; a file's own beats its item's, and its name's title too
     named = cfg.get('named', {})  # a file's title by hand, where its name has none, or another's: {"item/file": title}; undated, it's a show of its own
+    longer = cfg.get('longer', {})  # an upload whose page has its files under a bit rate as shorter than they are: {item: [that kb/s, how many times as long they are]}
     years, whole = cfg['years'], re.compile(cfg.get('whole', r'(?!)'), re.I)
     for ident, x in items.items():
         by_index = bool(INDEX.match(ident))
@@ -187,6 +188,8 @@ def gathered(name, cfg, items):
             continue
         for f in x['files']:
             path, secs, kb = f[:3]
+            if ident in longer and kb < longer[ident][0]:
+                secs, kb = round(secs * longer[ident][1]), round(kb / longer[ident][1])
             by_hand = fixed.get(f'{ident}/{path}')
             d = date_of(f) if by_hand is None else by_hand
             if (ident, path) in skip:

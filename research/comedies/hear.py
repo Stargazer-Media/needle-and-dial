@@ -72,8 +72,10 @@ SPARE = 75  # seconds a copy may be shorter than another, or than the show's slo
 
 
 def tier(k):
-    """How much of the sound a copy's bit rate keeps: 2 from 96 kb/s, 1 from 48, 0 below."""
-    return 2 if k >= 96 else 1 if k >= 48 else 0
+    """How much of the sound a copy's bit rate keeps: 2 from 96 kb/s, 1 from 48, 0 from 24, and far less below, where a voice
+    turns to a warble, which score()'s other numbers don't show: a voice made into MP3s here was off by 2 decibels in every
+    pitch at 32 kb/s, by 11 to 15 at 16 to 18, and by 30 at 8, and measured as clean as the original in all of them."""
+    return 2 if k >= 96 else 1 if k >= 48 else 0 if k >= 24 else -3 if k >= 16 else -8
 
 
 def files(cs):

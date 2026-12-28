@@ -464,6 +464,9 @@ for what, two, want in CHOICES:
     cs = [{'i': 'a-set', 'f': f'{n}.mp3', 's': round(60 * minutes), 'k': 64, 'x': False} for n, (minutes, _) in enumerate(two)]
     got = hear.choose(cs, [{'voice': -12, 'floor': -12 - clear, 'top': 5, 'clip': 0} for _, clear in two], 1800)
     check(got == want, f'of two copies it should be {what}, not number {got}')
+for rates, clear, want in (((8, 96), (45, 27), 1), ((18, 32), (24, 20), 1), ((18, 32), (31, 20), 0)):
+    got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': k, 'x': False} for n, k in enumerate(rates)], [{'voice': -12, 'floor': -12 - x, 'top': 5, 'clip': 0} for x in clear], 1800)
+    check(got == want, f'of copies at {rates} kb/s, whose voices stand {clear} dB clear, it should be number {want}, not {got}')
 show = {'index': [], 'sets': {'a-set': None}, 'years': [1939, 1953], 'minutes': [['1939', 20, 40]], 'daily': '1939-01-01'}
 stray = {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1790, 64], ['Show xx-xx-xx Girl Trouble.mp3', 1790, 64]]}}
 named = {'a-set/Show xx-xx-xx Girl Trouble.mp3': 'Detention'}
@@ -472,6 +475,9 @@ for told, want in (({'undated': 'all'}, [('1952-09-28', 'Girl Trouble', 2)]),
                    ({'named': named}, [('1952-09-28', 'Girl Trouble', 1), ('', 'Detention', 1)])):
     got = [(b['d'], b['t'], len(b['c'])) for b in copies.kept('Show', {**show, **told}, stray)]
     check(got == want, f'two files of one title, with {told}: {got}')
+for told, want in (({}, (1700, 19)), ({'longer': {'a-set': [24, 1.05]}}, (1785, 18)), ({'longer': {'a-set': [19, 1.05]}}, (1700, 19))):
+    got = [(c['s'], c['k']) for b in copies.kept('Show', {**show, **told}, {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1700, 19]]}}) for c in b['c']]
+    check(got == [want], f"a file at 19 kb/s of an upload whose lengths are {told or 'as its page has them'}: {got}")
 sketches = [{'title': 'A set', 'files': [[f'Show 1948-05-{day} Sketch.mp3', 640, 64]]} for day in (14, 21, 28)]
 for told, want in (({}, 900), ({'slot': 30}, 1800)):
     got = {b['slot'] for b in copies.kept('Show', {**show, 'sets': {'0': None, '1': None, '2': None}, 'minutes': [['1939', 9, 40]], **told}, {str(n): x for n, x in enumerate(sketches)})}
@@ -481,7 +487,7 @@ apart = [('1945-09-08', [alike.sketch(words) for words in both]) for both in (('
 for one, want in (((), 2), (('1945-09-08',), 1)):
     got = len(set(alike.groups(apart, one=one)))
     check(got == want, f"two recordings of a date with no words in common, the date {'said' if one else 'not said'} to be one broadcast's: {got} broadcasts")
-print(f"the comedies' copies: {len(CHOICES) + 7} choices tried")
+print(f"the comedies' copies: {len(CHOICES) + 13} choices tried")
 
 # An episode that only its story keeps for a holiday (series.json's holiday) is off the year-round schedule, and one whose
 # title or day only seems to be a holiday's is on it (research/library/build.py, picked).
