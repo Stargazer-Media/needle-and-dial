@@ -218,7 +218,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     hashes, and their tags sometimes name another show.
 - Laugh Line's classic comedies (Matt's yes of 27 Dec 2026) are the ones the first survey missed, because it read the
   OTRR's sets alone: Fibber McGee and Molly, Burns and Allen, Bob Hope, Red Skelton, Fred Allen, Edgar Bergen and
-  Charlie McCarthy, The Life of Riley, Ozzie and Harriet, My Favorite Husband and 31 more series, 8,221 broadcasts
+  Charlie McCarthy, The Life of Riley, Ozzie and Harriet, My Favorite Husband and 31 more series, 8,228 broadcasts
   from every uploader the Archive has. `research/comedies/` picks them:
   - `series.json` gives each series its uploads, years and lengths, and `find.py` reads them
     (`research/library/comedies.md` says what there is). `copies.py` puts every copy of a broadcast together by the
@@ -244,8 +244,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - A copy's faults may lie between the places where it was measured, so what the measuring for loudness finds, from end
     to end, counts against it too (`hurt` in `hear.py`): bursts of noise from damaged spots, a file whose format changes
     partway, one that breaks off. After a measuring run, `hear.py` and `pick.py` are run again, and a sound copy takes
-    its place (28 Dec 2026: 194 of the 8,221, with 65 damaged ones left that have none). Not one under 24 kb/s that
-    wouldn't be the best otherwise, though: a burst is over in a moment, and a warble never is.
+    its place (28 Dec 2026: 194 of them). Not one under 24 kb/s that wouldn't be the best otherwise, though: a burst is
+    over in a moment, and a warble never is.
   - `doubles.py` reads those logs for the doubles that misses: a network's repeat, with a new opening, or a copy whose
     start is cut off. Kept once: NBC's repeats of Fibber McGee and Molly in 1955 and 1956, and a story told again every
     year in the same words (Lum and Abner's at Christmas).
@@ -262,6 +262,19 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   has their uploads, dates and titles, its `README.md` says what's in and what was left out, and `build.py otr` takes
   their recordings from `research/library/classicpicks.json.gz`. Of two copies that sound nearly alike, the one kept is
   the one that fits its half hour.
+- A damaged recording gives way to a sound copy of the same broadcast on all five stations, and where the Archive has
+  none it stays on the air as it is (Matt's yes, 28 Dec 2026). The measuring for loudness gives only a recording's
+  highest peak, and a very loud one's goes as far past full scale with nothing wrong with it. So
+  `research/comedies/damage.py` (`library-survey.yml`'s `damage_` parts) reads every copy of each suspect
+  (`research/library/damaged.json`) from one end to the other: how long and how far it's past full scale, and how often
+  the decoder could make nothing of a part. The one on the air and the best of the others are heard, and what's said in
+  them compared, to be sure they're one broadcast.
+  - The comedies' and the classics' picking goes by what it found (`faults` in `hear.py`). The other sets' swaps are in
+    `research/library/swaps.json`, each with what was wrong with the first, and `build.py otr` makes them.
+  - Of the comedies' 63 suspects 28 gave way, 13 only run loud or have one slight spot, and 22 are damaged in every copy
+    there is, nine of them The Alan Young Show's. Of the other sets' 39, 21 gave way, 14 only run loud, and four stay
+    damaged: The Weird Circle's "The Oblong Box" (one pop), The Six Shooter's "Revenge at Harness Creek" (its last
+    second), The Lone Ranger's "Stingaree", and Secrets of Scotland Yard's "Romantic Murderer", which breaks off.
 
 ## Rocket's hour of science
 
