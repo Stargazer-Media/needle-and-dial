@@ -53,17 +53,21 @@ PLACES, STRETCH = (0.22, 0.5, 0.78), 20  # where in a copy it's measured, and th
 OPENING, MIDDLE = 90, 60  # seconds heard of the one picked, from its start and from its middle
 EVERY = 8  # the most copies heard of a broadcast whose recording is another date's too
 HOURS = 4.6  # how long a share may run
-# A later station's, collector's or podcast's introduction; and a year said with its century, which one often gives, but so
-# does the government's own announcement about canning in 1945: enough to look at, not to pass a copy over.
-MODERN = re.compile(r"\b(?:podcasts?|web ?site|dot com|www|internet|old[- ]time radio|radio classics|classic radio|vintage radio|when radio was|golden (?:age|days|years)|days of radio|yesteryear|"
-                    r"radio's (?:best|past|greatest|golden)|best of (?:old |the )?radio|cassettes?|re-?broadcasts?|nostalgi\w+|collectors?|archives?|mp3|compact disc|public radio|brings? back|made possible|"
-                    r"originally (?:aired|broadcast|heard)|first (?:aired|heard|broadcast)|(?:program|episode|show|broadcast) (?:was|is|comes) from (?:19|the)|radio america|archie bunker|"
-                    r"the (?:19|nineteen )?(?:[5-8]0s|fifties|sixties|seventies|eighties)|i'm (?:stan fr\w+|art fleming|chuck schaden|john dunning|carl amari|greg bell)|"
-                    r"(?:january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}(?:st|nd|rd|th)?,? 19[345]\d)\b", re.I)
+# A later station's, collector's or podcast's introduction, by words that the programs themselves don't use: "it brings back
+# memories", a bill collector, a sponsor's golden years and a contest's "not later than midnight, November 8th, 1948" were
+# theirs. And a year said with its century, which one often gives, but so does the government's own announcement about canning
+# in 1945: enough to look at, not to pass a copy over.
+DATE = r"(?:january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}(?:st|nd|rd|th)?,? 19[345]\d"
+MODERN = re.compile(r"\b(?:podcasts?|web ?site|dot com|www|internet|old[- ]time radio|radio classics|classic radio|vintage radio|when radio was|golden (?:age|days)|days of radio|yesteryear|"
+                    r"radio's (?:best|past|greatest|golden)|best of (?:old |the )?radio|cassettes?|re-?broadcasts?|radio nostalgia|nostalgia (?:radio|theat|hour)\w*|archives?|mp3|compact disc|public radio|"
+                    r"brings? (?:you )?back (?:the )?(?:best|great|golden|good old|classic)|made possible|originally (?:aired|broadcast|heard)|first aired|"
+                    r"(?:program|episode|show|broadcast) (?:was|is|comes) from (?:19|the)|radio america|archie bunker|(?:the )?(?:19|nineteen[- ])(?:[3-8]0s|thirties|forties|fifties|sixties|seventies|eighties)|"
+                    r"the (?:70s|seventies)|i'm (?:stan fr\w+|art fleming|chuck schaden|john dunning|carl amari|greg bell)|(?:from|dated?|aired|broadcast|heard)(?: on)?(?: [a-z]+day,?)? " + DATE + r")\b", re.I)
 YEAR = re.compile(r"\b(?:(?:from|of|in|on|dated?) (?:[a-z]+ \d+(?:st|nd|rd|th)?,? |[a-z]+,? (?:of )?)?19[2-6]\d|nineteen (?:twenty|thirty|forty|fifty)[a-z -]*)\b", re.I)
 
 
 CLOCK = (890, 1790, 3590)  # seconds: the longest recording that can start on a quarter hour, a half hour and an hour
+CUT = 12  # by how much of score() a copy with a part of the broadcast cut out must sound better than the whole ones to be kept
 SPARE = 75  # seconds a copy may be shorter than another and still have the whole show: a tape's ends, or its speed
 
 
@@ -88,18 +92,27 @@ def step(secs):
     return sum(secs > most for most in CLOCK)
 
 
-def worth(ones):
-    """The files of a broadcast worth listening to: none much shorter than the rest; the best three there are by bit rate,
-    and the best of the next bit rates down; and if they all run a little past what the clock lets start on a half hour (a
-    quarter hour, an hour), the best of those that don't, for choose() to weigh."""
-    longest = sorted((c['s'] for c in ones), reverse=True)
-    usual = longest[min(1, len(longest) - 1)]  # the second longest: one alone may have something else on its end
-    by = [c for c in ones if c['s'] >= 0.9 * usual] or ones
+def whole(cs, slot):
+    """Those of a broadcast's copies that have all of it, by number: nine tenths as long, or more, as the longest that its slot
+    has room for (copies.slotted), and none longer than that, unless they all are. Some have the commercials cut out, as the
+    armed forces' do, or the songs; and some have another program on their ends. One that its uploader filled out to a round
+    length ("filled": Lum and Abner's set at 128 kb/s, at 12:30 or 14:45) doesn't say how long the rest should be."""
+    fits = [c['s'] for c in cs if c['s'] <= copies.OVER * slot and not c.get('filled')]
+    return [n for n, c in enumerate(cs) if not fits or 0.9 * min(max(fits), slot - 30) <= c['s'] <= copies.OVER * slot]
+
+
+def worth(ones, slot):
+    """The files of a broadcast worth listening to: of the whole ones, the best three there are by bit rate, and the best of
+    the next bit rates down; if those all run a little past what the clock lets start on a half hour (a quarter hour, an
+    hour), the best of those that don't; and the best of the shorter ones, if its bit rate keeps more of the sound."""
+    full = whole(ones, slot)
+    by, cut = [ones[n] for n in full], [c for n, c in enumerate(ones) if n not in full and c['s'] <= copies.OVER * slot]
     best = [c for c in by if tier(c['k']) == tier(by[0]['k'])]
     out = best[:3] + [c for c in by if tier(c['k']) < tier(by[0]['k'])][:1]
     most = max(c['s'] for c in out)
     fits = [c for c in by if step(c['s']) < step(most) and c['s'] >= most - SPARE]
-    return out if any(c in out for c in fits) else out + fits[:1]
+    out = out if any(c in out for c in fits) else out + fits[:1]
+    return out + [c for c in cut[:1] if tier(c['k']) > tier(by[0]['k'])]
 
 
 def stretch(ident, name, start, secs, rate):
@@ -157,12 +170,16 @@ def score(c, q):
     return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip'])
 
 
-def choose(cs, qs):
-    """The number of the copy to keep: the best by score(); a set's before an item of its own that's hardly better, so the
-    Archive is asked for fewer. But where that one runs a little past what the clock lets start on a half hour (or a
-    quarter hour, or an hour) and another that sounds nearly as good doesn't, that other: a show of 30 minutes and 5
-    seconds can't go on at 9:30, and leaves half an hour to fill. None if none could be measured."""
+def choose(cs, qs, slot):
+    """The number of the copy to keep, of a broadcast in a slot that long: the best by score(), of the whole ones (whole) and
+    of any others that sound far better (CUT); a set's before an item of its own that's hardly better, so the Archive is
+    asked for fewer. But where that one runs a little past what the clock lets start on a half hour (or a quarter hour, or an
+    hour) and another that sounds nearly as good doesn't, that other: a show of 30 minutes and 5 seconds can't go on at
+    9:30, and leaves half an hour to fill. None if none could be measured."""
     ok = [n for n, q in enumerate(qs) if q]
+    if full := [n for n in whole(cs, slot) if qs[n]]:
+        most = max(score(cs[n], qs[n]) for n in full)
+        ok = [n for n in ok if n in full or cs[n]['s'] <= copies.OVER * slot and score(cs[n], qs[n]) >= most + CUT]
     if not ok:
         return None
 
@@ -174,10 +191,10 @@ def choose(cs, qs):
     return best(fits) if fits else first
 
 
-def order(cs, qs):
-    """The copies to hear, by their numbers: the one to keep, then the rest, best first."""
-    first = choose(cs, qs)
-    return [] if first is None else [first] + sorted((n for n, q in enumerate(qs) if q and n != first), key=lambda n: -score(cs[n], qs[n]))
+def order(cs, qs, slot):
+    """The copies to hear, by their numbers: the one to keep, then the rest, whole ones first and the best first."""
+    first, full = choose(cs, qs, slot), whole(cs, slot)
+    return [] if first is None else [first] + sorted((n for n, q in enumerate(qs) if q and n != first), key=lambda n: (n not in full, -score(cs[n], qs[n])))
 
 
 def numbers(row):
@@ -206,7 +223,7 @@ def before():
             rows = json.load(f)['heard']
         own[int(re.search(r'_(\d+)\.', os.path.basename(p))[1])] = rows
         for r in rows:
-            said = {h['n']: h for h in r.get('heard', [])}
+            said = {h['n']: {**h, 'later': any(map(MODERN.search, h['modern']))} for h in r.get('heard', [])}  # by the words that count now
             for n, (c, q) in enumerate(zip(*numbers(r), strict=True)):
                 was, new = known.get((c['i'], c['f'])), {'q': q, 'h': said.get(n), 't': r.get('t', 0)}
                 if was:  # the later of two, less what it has nothing of and the other does
@@ -260,13 +277,13 @@ def wanted(known, only=()):
         for b in bs:
             what = [name, when(b), b['t']]
             every, ones = place(what) in again, files(b['c'])
-            cs = [measured_before(c, b['c'], known) for c in (ones[:EVERY] if every else worth(ones))]
+            cs = [measured_before(c, b['c'], known) for c in (ones[:EVERY] if every else worth(ones, b['slot']))]
             cs = list({(c['i'], c['f']): c for c in cs}.values())
             old = [known.get((c['i'], c['f'])) for c in cs]
             if all(old) and any(x['q'] for x in old):  # one that hasn't opened yet is tried again
-                if all(x['h'] for x in old if x['q']) if every else old[choose(cs, [x['q'] for x in old])]['h']:
+                if all(x['h'] for x in old if x['q']) if every else old[choose(cs, [x['q'] for x in old], b['slot'])]['h']:
                     continue
-            out.append({'b': what, 'c': cs, 'every': every, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
+            out.append({'b': what, 'slot': b['slot'], 'c': cs, 'every': every, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
     return out
 
 
@@ -290,7 +307,7 @@ def main():
     def fetched(w):
         """A broadcast's copies measured, the order to hear them in, and the first's opening and middle."""
         qs = [q or measured(c) for c, (q, _) in zip(w['c'], w['was'], strict=True)]
-        ns = order(w['c'], qs)
+        ns = order(w['c'], qs, w['slot'])
         return w, qs, ns, opening(w['c'][ns[0]]) if ns and not w['was'][ns[0]][1] else None
 
     def words(w, qs, ns, x):

@@ -76,7 +76,8 @@ def settled(rows, wrong=None, again=()):
     of (wrong: {a date: the dates that what's often under it is really of}); then to the one on a day of the week that the
     series aired on then; then to one where it names its series and nobody of our own day introduces it; then to a number,
     where a serial's give the story's order, before a date, and to either before neither; then to the one that more of its
-    copies are of, less those that aren't, then to the date with more copies, then to the better-sounding. The other date
+    copies are of, less those that aren't, then to the date with more copies, then to one where it's whole, then to the
+    better-sounding. The other date
     takes another recording heard under it, if there is one. It's played from the best copy of it, whichever date that was
     under: a wrong date, or a title with no date, may be on the best there is, and so may one where the recognizer missed
     the name that it made out in another. again has the pairs of dates that are two broadcasts of one script and not one
@@ -100,17 +101,15 @@ def settled(rows, wrong=None, again=()):
     def claim(at):
         r, hs = rows[at[0]], of[at]
         return (dates[at[1]].isdisjoint((wrong or {}).get(r['b']['d'], ())), aired(at[0]), max(map(hear.fit, hs)), bool(r['b']['n']), bool(r['b']['d']), 2 * len(hs) - len(r['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
-                max(hear.score(r['cs'][h['n']], r['qs'][h['n']]) for h in hs))
+                any(h['n'] in r['whole'] for h in hs), max(hear.score(r['cs'][h['n']], r['qs'][h['n']]) for h in hs))
 
-    def best(group):  # of those nobody of our own day introduces, and none with its start or its end cut off
+    def best(group, slot):  # of those nobody of our own day introduces
         its = [(n, h['n']) for n, h in copies_of[group] if not h['later']] or [(n, h['n']) for n, h in copies_of[group]]
-        most = max(rows[n]['cs'][k]['s'] for n, k in its)
-        its = [(n, k) for n, k in its if rows[n]['cs'][k]['s'] >= 0.9 * most]
-        return its[hear.choose([rows[n]['cs'][k] for n, k in its], [rows[n]['qs'][k] for n, k in its])]
+        return its[hear.choose([rows[n]['cs'][k] for n, k in its], [rows[n]['qs'][k] for n, k in its], slot)]
     out, taken = {}, {}
     for n, group in sorted(of, key=claim, reverse=True):
         if n not in out and group not in taken:
-            taken[group], out[n] = n, best(group)
+            taken[group], out[n] = n, best(group, rows[n]['b']['slot'])
     strays = defaultdict(set)
     for (n, group), hs in of.items():
         if taken.get(group) != n:
@@ -154,7 +153,7 @@ def picks(say=None):
                 why['too faint'] += 1
                 say.append(f"too faint ({qs[n]['voice'] - qs[n]['floor']:.0f} dB, {qs[n]['top']} kHz, {cs[n]['k']} kb/s): {what}")
                 continue
-            rows.append({'b': b, 'cs': cs, 'qs': qs, 'heard': heard, 'clear': clear, 'what': what})
+            rows.append({'b': b, 'cs': cs, 'qs': qs, 'heard': heard, 'clear': clear, 'whole': hear.whole(cs, b['slot']), 'what': what})
         chosen, twins, strays = settled(rows, cfg.get('wrong'), cfg.get('again', ()))
         for n, other in sorted(twins.items()):
             why['a recording again'] += 1

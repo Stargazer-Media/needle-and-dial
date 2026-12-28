@@ -24,6 +24,7 @@ import importlib.util
 import json
 import os
 import re
+import statistics
 import sys
 from collections import Counter, defaultdict
 
@@ -32,6 +33,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 FOUND = os.path.join(ROOT, 'research', 'library', 'comedies.json.gz')
 
 INDEX = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')  # the radio index's items are named by a UUID
+SLOTS = (900, 1800, 3600)  # seconds: a quarter hour, a half hour and an hour
+OVER = 1.08  # how much longer than its slot a recording may be and have nothing else on it, for a tape's speed and its ends
 MONTHS = {m: n + 1 for n, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
 MONTH = r'(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?'
 DATES = [  # (pattern, the groups that are year, month and day)
@@ -127,7 +130,7 @@ def library_build():
 def file_title(f, name):
     """A set's title of an episode, by the library build's rules (build.py episode_title), from its file's name, or its tag."""
     episode_title = library_build().episode_title
-    base = re.sub(r'\.mp3$', '', f[0].rsplit('/', 1)[-1], flags=re.I)
+    base = re.sub(r'\.mp3$', '', HASH.sub('', f[0].rsplit('/', 1)[-1]), flags=re.I)
     own = r'(?:the[\W_]+)?' + r'[\W_]*(?:and|n|&)?[\W_]*'.join(w for w in re.findall(r'[a-z0-9]+', name.lower()) if w not in ('the', 'and', 'show', 'program')) + r'(?:[\W_]+(?:show|program))?'
 
     def tidy(raw):
@@ -151,11 +154,12 @@ def file_title(f, name):
 
 def gathered(name, cfg, items):
     """A series' copies as the uploads give them: ({date: [copy]}, [copies with no date], {why: [left out]}). A copy is
-    {i: item, f: file, s: seconds, k: kb/s, t: title, x: whether the radio index has it, tag: its title tag}."""
+    {i: item, f: file, s: seconds, k: kb/s, t: title, x: whether the radio index has it, tag: its title tag}, with its number
+    if that's given by hand (n), and a mark on those of a set filled out to round lengths (filled: that set's kb/s)."""
     index = [(re.compile(rf'(?:{rx})(?!\w)[\s:,-]*', re.I), since, until) for rx, since, until in cfg['index']]
     dated, undated, out = defaultdict(list), [], defaultdict(list)
     skip = {tuple(x) if isinstance(x, list) else x for x in cfg.get('skip', [])}
-    fixed = cfg.get('dates', {})  # a date put right by hand: {"item/file" or an item: "YYYY-MM-DD" or ""}
+    fixed = cfg.get('dates', {})  # a date put right by hand: {"item/file" or an item: "YYYY-MM-DD", "#number" or ""}; a file's own beats its item's, and its name's title too
     years, whole = cfg['years'], re.compile(cfg.get('whole', r'(?!)'), re.I)
     for ident, x in items.items():
         by_index = bool(INDEX.match(ident))
@@ -181,8 +185,8 @@ def gathered(name, cfg, items):
             continue
         for f in x['files']:
             path, secs, kb = f[:3]
-            d = fixed.get(f'{ident}/{path}', None)
-            d = date_of(f) if d is None else d
+            by_hand = fixed.get(f'{ident}/{path}')
+            d = date_of(f) if by_hand is None else by_hand
             if (ident, path) in skip:
                 continue
             said = ' '.join([path.rsplit('/', 1)[-1], *f[3:4]])
@@ -192,7 +196,7 @@ def gathered(name, cfg, items):
             if ELSEWHERE.search(said.replace('_', ' ')) or re.search(cfg.get('not', r'(?!)'), said.replace('_', ' '), re.I):
                 out['not an episode'].append(said[:110])
                 continue
-            if by_index:
+            if by_index and by_hand is None:
                 tag = f[3] if len(f) > 3 else ''
                 if (d and its and d != its and ident not in fixed) or (not d and its and tag and title and not alike(tag, title, name) and not date_in(path)):
                     out["another broadcast's, in an index item"].append(f'{x["title"]}: {path[:60]} {tag[:40]}')
@@ -200,17 +204,18 @@ def gathered(name, cfg, items):
                 d = its or d
                 t = title
             else:
-                base = path.rsplit('/', 1)[-1]
-                if not only.search(base):
+                if only and not only.search(path.rsplit('/', 1)[-1]):
                     continue
                 t = file_title(f, name)
+            number = int(d[1:]) if d.startswith('#') else 0
+            d = '' if number else d
             if d and not years[0] <= int(d[:4]) <= years[1]:
                 out['another year'].append(f'{d} {path[:70]}')
                 continue
             if not length(cfg, d, secs):
                 out['length'].append(f'{d} {secs / 60:.0f} min {path[:70]}')
                 continue
-            c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index, 'tag': f[3] if len(f) > 3 else ''}
+            c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index, 'tag': f[3] if len(f) > 3 else '', **({'n': number} if number else {}), **({'filled': 1} if kb == cfg.get('filled') else {})}
             (dated[d] if d else undated).append(c)
     return dated, undated, out
 
@@ -232,8 +237,10 @@ def usual(dates):
 
 
 def numbered(cfg, c):
-    """The episode's number in a copy's file name or tag, for a series whose broadcasts go by one and not by a date (numbers,
-    a pattern with a group for it), or 0."""
+    """The episode's number, as given by hand or in a copy's file name or tag, for a series whose broadcasts go by one and not
+    by a date (numbers, a pattern with a group for it), or 0."""
+    if c.get('n'):
+        return c['n']
     m = next((m for t in (c['f'].rsplit('/', 1)[-1], c['tag']) if (m := re.search(cfg['numbers'], t))), None) if cfg.get('numbers') else None
     return int(next(g for g in m.groups() if g)) if m else 0
 
@@ -322,7 +329,7 @@ def by_length(name, cfg, byno):
     out, went = defaultdict(list), defaultdict(list)
     for n, c in sorted(((n, c) for n, cs in byno.items() for c in cs), key=lambda x: x[1]['x']):
         m = n
-        if c['i'] not in cfg['right'] and not any(abs(c['s'] - s) <= 2.5 for s in long.get(n, ())):
+        if c['i'] not in cfg['right'] and not c.get('n') and not any(abs(c['s'] - s) <= 2.5 for s in long.get(n, ())):
             along = [(1, 0, m) for m, s in went[n] if c['x'] and abs(c['s'] - s) <= 1.5]
             ones = [(max(alike(c['t'], t, usual) for t in called[m]), not c['x'] and abs(m - n) == 1, m) for m, ss in long.items() if m != n and any(abs(c['s'] - s) <= 1.5 for s in ss)]
             m = max(along or [x for x in ones if x[0] >= 0.6 or x[1]], default=(0, 0, n))[-1]
@@ -390,15 +397,28 @@ def broadcasts(name, cfg, items, say=None):
             + [{'d': '', 'n': 0, 't': best_title(cs), 'c': cs} for _, cs in sorted(loose.items())])
 
 
+def slotted(bs):
+    """The broadcasts, in order, each with how long its slot was ('slot', in seconds): the least that its copies fit, give or
+    take a tape's speed and ends; or what most of the dozen around it had, when hardly any of those were in one like that:
+    the half of an hour's show was in an hour."""
+    def least(b):
+        return next((s for s in SLOTS if statistics.median(c['s'] for c in b['c']) <= OVER * s), SLOTS[-1])
+    own = [least(b) for b in bs]
+    for n, b in enumerate(bs):
+        near = Counter(own[max(0, n - 6):n] + own[n + 1:n + 7])
+        b['slot'] = own[n] if near[own[n]] * 4 >= near.total() else near.most_common(1)[0][0]
+    return bs
+
+
 def kept(name, cfg, items):
     """The broadcasts of a series worth hearing: those with a date that holds, or a number; and, for a series with few of
     those (undated: "index", the ones a cataloger titled; "all"), the ones with neither, when no dated one has their title
-    or is as long to the second."""
+    or is as long to the second as half of their copies or more."""
     bs = broadcasts(name, cfg, items)
     sure = [b for b in bs if (b['d'] or b['n']) and not b.get('off')]
     more = [b for b in bs if not b['d'] and not b['n'] and (cfg.get('undated') == 'all' or (cfg.get('undated') == 'index' and any(c['x'] for c in b['c'])))]
     long = {(c['s'], c['k']) for b in sure for c in b['c']}
-    return sure + [b for b in more if not any((c['s'], c['k']) in long for c in b['c']) and max((alike(b['t'], o['t'], name) for o in sure), default=0) < 0.5]
+    return slotted(sure + [b for b in more if 2 * sum((c['s'], c['k']) in long for c in b['c']) < len(b['c']) and max((alike(b['t'], o['t'], name) for o in sure), default=0) < 0.5])
 
 
 def best_title(cs, right=None):
