@@ -447,6 +447,9 @@ if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'spots' / 'page.py').exi
 if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'easter' / 'picks.json').exists():
     # dist/listen/easter.html: Easter's programs (catalog/easter.json), to hear before they air
     subprocess.run([sys.executable, str(ROOT / 'research' / 'easter' / 'listen.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
+if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'library' / 'sermons.json').exists():
+    # dist/listen/sermons.html: the Gramophone's sermons, to hear before they air
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'library' / 'listen.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'kotw' / 'clips.py').exists():
     # dist/listen/kotw.html and wemp.html: short clips of the places 840's drafted weeks stop their shows, to spot-check by ear
     for station in ('kotw', 'wemp'):
