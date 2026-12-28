@@ -106,6 +106,9 @@ function thisWeek(extra) {
   for (const s of INLINE.slice(1)) { if (api.weekOf(s.from) > w) break; cat = s.partial ? Object.assign({}, cat, s.catalog) : s.catalog; ex = s.exclude || ex; }
   return [Object.assign({ from: new Date(weekStart(w) * 1000).toISOString().slice(0, 10), exclude: ex, catalog: JSON.parse(JSON.stringify(cat)) }, extra)];
 }
+// The FM presets as they come: 87.9 has the fourth key from the first week it's on the dial (4 January 2027); until then
+// that key holds no station.
+const FM_BANK = [CALL.nocturne, CALL.freeform, CALL.tapers, ((thisWeek()[0].catalog.fm879 || {}).sl || []).length ? CALL.fm879 : 4, 5, 6];
 // A check's own page: the built page with these weeks written in.
 const inlined = (snaps) => HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/</g, '\\u003c') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>');
 // The page's weeks, from beside it (dist/weeks/). The first `fails` requests for each file get that status (a 503,
@@ -368,7 +371,7 @@ async function presetBanks(browser) {
   if ((await page.evaluate(() => window.SKY.TUNED && window.SKY.TUNED.call)) !== CALL.rocket) problems.push('preset 3 did not tune ' + CALL.rocket);
   await page.click('#bFM'); await sleep(800);
   const fm = await bank();
-  if (fm.join() !== [CALL.nocturne, CALL.freeform, CALL.tapers, 4, 5, 6].join()) problems.push('FM bank is ' + fm.join());
+  if (fm.join() !== FM_BANK.join()) problems.push('FM bank is ' + fm.join());
   await page.click('#presets button[data-slot="1"]'); await sleep(1500); // the band switch left the pointer where it was: on to Free Form
   // The hold is a real press at the button's spot on screen: bring the bank to the top, above the debug
   // panel pinned to the bottom of the window (whether it covered the button depended on the card's height).
@@ -459,14 +462,14 @@ async function bankTools(browser) {
   const shown = (sel) => page.evaluate((x) => { const e = document.querySelector(x); return !!e && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0; }, sel);
   if (await shown('#presetReset')) problems.push('Reset shows while the AM bank is the one it came with');
   await page.click('#bFM'); await sleep(300); await page.click('#presets button[data-slot="1"]'); await sleep(1500);
-  await page.keyboard.press('Shift+Digit4'); await sleep(300);
+  await page.keyboard.press('Shift+Digit5'); await sleep(300); // a key that comes empty: a station saved over puts Undo where Reset and Share go, for 10 s
   const custom = await bank();
-  if (custom !== [CALL.nocturne, CALL.freeform, CALL.tapers, CALL.freeform, 5, 6].join()) problems.push('Shift+4 saved the FM bank as ' + custom);
+  if (custom !== [...FM_BANK.slice(0, 4), CALL.freeform, 6].join()) problems.push('Shift+5 saved the FM bank as ' + custom);
   if (!(await shown('#presetReset')) || !(await shown('#presetShare'))) problems.push('Reset and Share do not show once the FM bank is changed');
   const names = await page.evaluate(() => ['#presetReset', '#presetShare'].map((x) => document.querySelector(x).getAttribute('aria-label')));
   if (names.join() !== 'Reset the FM presets,Share the FM presets') problems.push('Reset and Share are named ' + names.join(' / '));
   const link = await page.evaluate(() => window.SKY.bankLink('FM')), fq = (k) => api.STATIONS.find((x) => x.key === k).f.toFixed(1);
-  if (!link.endsWith(`#FM=${fq('nocturne')},${fq('freeform')},${fq('tapers')},${fq('freeform')}`)) problems.push('the FM link is ' + link);
+  if (!link.endsWith(`#FM=${fq('nocturne')},${fq('freeform')},${fq('tapers')},${FM_BANK[3] === CALL.fm879 ? fq('fm879') : ''},${fq('freeform')}`)) problems.push('the FM link is ' + link);
   await page.click('#presetShare'); await sleep(400);
   const heard = () => page.evaluate(() => document.querySelector('#sr').textContent);
   if (!/Link copied|address bar/.test(await heard())) problems.push('Share did not say where the link went');
@@ -475,7 +478,7 @@ async function bankTools(browser) {
   if (!/Link copied|address bar/.test(await heard())) problems.push('the station’s name took the place of what Share said: ' + (await heard()));
   await page.click('#presetReset'); await sleep(300);
   const reset = await bank(), r = await page.evaluate(() => ({ undo: !document.querySelector('.undo-box').hidden, focus: document.activeElement.id }));
-  if (reset !== [CALL.nocturne, CALL.freeform, CALL.tapers, 4, 5, 6].join()) problems.push('Reset left the FM bank as ' + reset);
+  if (reset !== FM_BANK.join()) problems.push('Reset left the FM bank as ' + reset);
   if (!r.undo || r.focus !== 'undo') problems.push(`after Reset, Undo is ${r.undo ? '' : 'not '}offered and the focus is on #${r.focus}`);
   await page.keyboard.press('Control+z'); await sleep(300);
   if ((await bank()) !== custom) problems.push('Ctrl+Z after Reset left the FM bank as ' + (await bank()));

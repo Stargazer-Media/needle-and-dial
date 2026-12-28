@@ -22,7 +22,7 @@ function reportFields() {
   return {
     subject: ('Report: ' + S.call + ' · ' + (isMedia(seg) ? d.title : d.kick || d.title)).slice(0, 120),
     lines: [
-      ['Station', `${S.call} ${S.fLabel} · ${nameOf(S)}`],
+      ['Station', `${S.call} ${S.fRest} · ${nameOf(S)}`],
       ['Playing', said(S, seg) + (F ? ` (filler, in place of “${c.seg.t || 'the scheduled recording'}”, which wouldn’t play)` : '')],
       ['Recording', isMedia(seg) ? ia(seg.id, seg.f) : 'None: a station sound the page makes itself'],
       ['Time in the recording', fmtDur((seg.skip || 0) + Math.max(0, off - (seg.lead || 0))) + ' of ' + fmtDur((seg.skip || 0) + seg.d - (seg.lead || 0))], // in the Archive file

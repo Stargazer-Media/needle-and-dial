@@ -1,18 +1,24 @@
 # Measures every file of a library not yet measured, on GitHub's servers, which can reach the Archive: each file's
 # loudness and true peak, the silence at its ends and, for Mission Control's tapes, the pauses in the talk
 # (tools/loudness_survey.js). A plan works out what is left (tools/measure_list.py writes the library's list) and how
-# many machines to share it over, one for every ten hours of sound and twenty at most; the machines measure their
-# shares; a last job joins their results, derives the levels (tools/levels.js) and commits catalog/measurements.json
-# and catalog/levels.json to the branch the run is on. Files already measured are skipped, so a run resumes, and one
-# whose download failed is tried again (--retry-errors), as is a tape measured by an earlier rule (--redo-tapes).
+# many machines to share it over, one for every ten hours of sound and as many at most as a run has lanes
+# (tools/lanes.py); the machines measure their shares; a last job joins their results, derives the levels
+# (tools/levels.js) and commits catalog/measurements.json and catalog/levels.json to the branch the run is on. Files
+# already measured are skipped, so a run resumes, and one whose download failed is tried again (--retry-errors), as is a
+# tape measured by an earlier rule (--redo-tapes).
 # The machines that read the Archive and run ffmpeg hold a token that can only read; the commit is a job of its own
 # (save-results.yml). The weekly Archive check measures new and changed files the same way.
 #
 # One workflow for every library (audit M4, 4 Dec 2026): it was four near-identical copies, one a station, and a fix
 # to one never reached the others. The Christmas picks' files are looked up first by christmas-details.yml.
+#
+# And every Tuesday, 87.9's and 558's coming weeks (the pirates library): some 300 hours a week, more than Saturday's
+# Archive check could measure in its hour. It looks three weeks ahead, so a run that GitHub skips loses nothing.
 name: Measure a library
 
 on:
+  schedule:
+    - cron: '53 8 * * 2' # Tuesdays 08:53 UTC (2:53 AM Central)
   # Started by hand (Actions, then Run workflow, on the branch it should commit to), audit O4.
   workflow_dispatch:
     inputs:
@@ -24,9 +30,9 @@ on:
           whole libraries, not only a week's crate; storytime: Story Hour's whole library; more: every copy of the series
           Matt asked for more of (research/library/more.json); spots: the commercials and announcements for WEMP's,
           KOTW's and the old-time radio stations' breaks; kotw: the recordings of the weeks being drafted for KOTW
-          (research/kotw/clocks_sample.json)
+          (research/kotw/clocks_sample.json); pirates: what 87.9 and 558 play in the next three weeks
         type: choice
-        options: [catalog, numbers, jukebox, gramophone, holiday, easter, otr, storytime, more, spots, kotw]
+        options: [catalog, numbers, jukebox, gramophone, holiday, easter, otr, storytime, more, spots, kotw, pirates]
         default: catalog
 
 permissions:
@@ -35,17 +41,22 @@ permissions:
 # One run at a time, each from the branch as it stands when it starts (not the commit that queued it), so a run
 # queued behind another sees its results: on 1 Dec two runs both measured Apollo 12's 359-AAA, and the second
 # couldn't commit over the first.
+# Every run waits its turn, in order (queue: max): by default GitHub keeps one waiting, and cancels it when another queues.
 concurrency:
   group: measure
   cancel-in-progress: false
+  queue: max
 
 jobs:
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read # who is in which lane (tools/lanes.py)
     outputs:
       todo: ${{ steps.plan.outputs.todo }}
-      shards: ${{ steps.plan.outputs.shards }}
+      matrix: ${{ steps.lanes.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,18 +68,26 @@ jobs:
       - name: What is left to measure
         id: plan
         env:
-          LIBRARY: ${{ inputs.library }}
+          LIBRARY: ${{ inputs.library || 'pirates' }}
         run: |
           python3 tools/measure_list.py "$LIBRARY"
-          node tools/loudness_survey.js plan dist/measure-list.json catalog/measurements.json --retry-errors --redo-tapes
+          node tools/loudness_survey.js plan dist/measure-list.json catalog/measurements.json --retry-errors --redo-tapes --machines "$(python3 tools/lanes.py --count)"
+      # A lane for each share, which takes some minutes, so listening and measuring never hold every machine (tools/lanes.py)
+      - id: lanes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARDS: ${{ steps.plan.outputs.shards }}
+        run: python3 tools/lanes.py --short shard "$SHARDS"
 
   measure:
     needs: plan
     if: needs.plan.outputs.todo != '0'
     strategy:
       fail-fast: false
-      matrix:
-        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }} # each share and its lane
+    concurrency: # its turn in the lane (tools/lanes.py)
+      group: ${{ matrix.lane }}
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -83,7 +102,7 @@ jobs:
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
       - name: Measure this machine's share
         env:
-          LIBRARY: ${{ inputs.library }}
+          LIBRARY: ${{ inputs.library || 'pirates' }}
           SHARE: ${{ strategy.job-index }}/${{ strategy.job-total }}
         run: |
           python3 tools/measure_list.py "$LIBRARY"
@@ -136,4 +155,4 @@ jobs:
     with:
       artifact: results
       files: catalog/measurements.json catalog/levels.json
-      message: 'Measure the ${{ inputs.library }} library (loudness, silence at the ends, pauses) [skip ci]'
+      message: 'Measure the ${{ inputs.library || ''pirates'' }} library (loudness, silence at the ends, pauses) [skip ci]'

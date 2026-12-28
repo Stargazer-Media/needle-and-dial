@@ -1,0 +1,65 @@
+{
+ "note": "Five Christmas tapes of the ships that the search (amfm.py) didn’t read whole, from 6925’s survey (research/numbers/details.json.gz): the station had them until 558 went on the air (Matt, 27 Dec 2026: “Move 6925’s ships to 558.”).",
+ "items": {
+  "07-earl-richmond-radio-london-24-12-64": {
+   "title": "# 07 Earl Richmond Radio London 24 12 64",
+   "files": [
+    [
+     "#07 Earl Richmond Radio London 24 12 64.mp3",
+     1208,
+     "",
+     0
+    ]
+   ],
+   "about": "07 Earl Richmond Radio London 1964 A rare clip…. Earl Richmond Real name John Dienn, he was born in Highgate, north London, in December 1926. Earl first worked in radio in 1948 with British Forces Broadcasting in Trieste. He was also heard in Cyprus before moving to America to study television. In J"
+  },
+  "25.12.66-mike-a-and-dlt-part-1": {
+   "title": "Christmas Day on Caroline pt1",
+   "files": [
+    [
+     "25.12.66 Mike A and DLT part 1.mp3",
+     8505,
+     "",
+     0
+    ]
+   ],
+   "about": "Radio Caroline South. 25.12.66. Mike Ahern, DLT and Batman."
+  },
+  "25.12.66-mike-a-and-dlt-part-2": {
+   "title": "Christmas Day 1966 on Caroline part 2.",
+   "files": [
+    [
+     "25.12.66 Mike A and DLT part 2.mp3",
+     10079,
+     "",
+     0
+    ]
+   ],
+   "about": "Radio Caroline South. 25.12.66. Mike Ahern, DLT, and Batman part 2"
+  },
+  "aa-22-and-24.12.67": {
+   "title": "Christmas 67 on Caroline",
+   "files": [
+    [
+     "AA 22 and 24.12.67.mp3",
+     4259,
+     "",
+     0
+    ]
+   ],
+   "about": "Caroline South. Andy Archer. 22nd and 24th of December 1967."
+  },
+  "aa-25.12.67": {
+   "title": "Christmas 67 on Caroline part 2.",
+   "files": [
+    [
+     "AA 25.12.67.mp3",
+     4207,
+     "",
+     0
+    ]
+   ],
+   "about": "Caroline South. 25.12.67. Andy Archer and guest djs getting audibly pissed."
+  }
+ }
+}

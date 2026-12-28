@@ -31,12 +31,20 @@
 // before it (within TALK_HARD), the legal ID airs at :00 and the liner, and the recording goes on; one late on its due
 // plays after the liner alone; a show not over at the slot's end stops at the pause nearest before it, and a recording due at the
 // slot's end or after it (a short week clips the slot) doesn't air: the rest of the slot is fill.
+// A pirate (S.free: 87.9 and 558, Matt's calls of 27 Dec 2026) keeps no clock and owes no legal ID, as the stations it
+// replays gave none: a slot is the station break and then its recordings straight through, over any top of the hour. The
+// break introduces a recording of another station's by where it's from and the year it aired, the pirate's own name first
+// (02-breaks.js introTake); before one of its own it's the station's ID, on the hour, or a sweeper. A recording longer than
+// its slot stops at the last pause before the slot's end. Between slots, what the week's draft left over goes to a sweeper
+// and the station's short pieces (fl: jingles, drops, a ship's commercials).
 // A break is the week's fill (spots, PSAs and short features), as close to its length as they come, and the station's
 // liner as it ends, where the show comes back right after it: its sweeper, or a promo (promoPass). The interval signal
 // takes any seconds left. The week's draft picks each night's episode to fit its slot (tools/ndlib.py): one that runs
 // short leaves the rest of its slot to the fill, the legal ID at each top of the hour; one that runs long stops at its
 // last break in the slot. An hour the grid leaves empty is fill, the legal ID at its top.
 const TALK_HARD = 60, TALK_FLOAT = 180, TALK_EDGE = 30, TALK_TOP = [0, 360, 'top'];
+// How long before its slot's end a pirate's recording may stop (freeSlot): its pauses are measured one in every minute and a half.
+const TALK_FREE = 120;
 // The longest stretch of fill before the interval signal takes the rest: a slot whose show ran short, an empty hour.
 const TALK_FILL_MAX = 360;
 // The news (Matt's calls of 10 Dec 2026, in the doc "840: WEMP and KOTW, imaging and a sample news day"; the engine's
@@ -156,8 +164,10 @@ function buildTalk(S, week, P) {
     fillTo(Math.min(stop, B + need + NEWS_ADS) - took(keys[2], NEWS_WX), o, false); // the weather ends on its mark
     piece(keys[2], NEWS_WX);
   };
-  // The air with no show: fill, the legal ID and the news at each top of the hour.
+  // The air with no show: fill, the legal ID and the news at each top of the hour. A pirate's: a sweeper, and fill for as
+  // long as it takes, as its weeks leave no hour empty.
   const rest = (E) => {
+    if (S.free) { if (E - t >= 2 * PB) brk('imaging', PB); if (t < E) fillTo(E, {}, false); return; }
     while (t < E) {
       const h = Math.ceil(t / HOUR) * HOUR;
       if (h === t) { brk('id', Math.min(PB, E - t)); newsBlock('top', Math.min(E, h + HOUR), {}, false); continue; }
@@ -167,7 +177,7 @@ function buildTalk(S, week, P) {
   };
   // A night's show in its slot, from t to E, on its clock.
   const talkSlot = (sl, E, clock) => {
-    const recs = sl.items, endOf = (x) => (x.out != null ? x.out : (x.skip || 0) + x.d - (x.lead || 0)), T0 = t; // T0: the slot's start
+    const recs = sl.items, T0 = t; // the slot's start
     let ri = 0, pos = recs[0].skip || 0, pi = 0;
     const done = () => ri >= recs.length;
     const from = (k) => (k === ri ? pos : recs[k].skip || 0);
@@ -221,9 +231,31 @@ function buildTalk(S, week, P) {
     noNews = false; // a game over early: the news again
     rest(E);
   };
+  const endOf = (x) => (x.out != null ? x.out : (x.skip || 0) + x.d - (x.lead || 0)); // where a recording ends, in its file
+  // Where recording x, playing from position a now, stops before air time X: its pause nearest before X, within
+  // TALK_HARD of it (or within) and TALK_EDGE clear of where it picked up and of its end; else a second before X.
+  const stopBefore = (x, a, X, within = TALK_HARD) => {
+    const lead = x.lead || 0, b = endOf(x), w = (p) => t + lead + Math.ceil(p - a);
+    const pz = (x.pz || []).filter((y) => y > a + TALK_EDGE && y < b - TALK_EDGE && w(y) <= X - 1 && w(y) >= X - within);
+    return pz.length ? Math.max(...pz) : a + Math.max(0, X - 1 - t - lead);
+  };
+  // A pirate's slot, from t to E: the station break, then its recordings straight through.
+  const freeSlot = (sl, E) => {
+    const T0 = t, sh = shows[sl.sh] || {}, fr = sh.fr ? [sh.fr, (sl.dt || '').slice(0, 4), sh.af || '', 1] : null;
+    let pi = 0;
+    brk(fr || t % HOUR ? 'imaging' : 'id', Math.min(PB, E - t), fr ? { fr } : {});
+    for (const x of sl.items) {
+      const lead = x.lead || 0, a = x.skip || 0, b = endOf(x), left = E - t - lead;
+      if (left < Math.min(TALK_EDGE, b - a)) break; // too little of the slot to start it in
+      const p = Math.ceil(b - a) <= left ? b : stopBefore(x, a, E, TALK_FREE);
+      push(Object.assign({}, x, { skip: a, out: p, lead, pi, s0: a, e0: b }, pi++ ? {} : { at0: T0 }), lead + Math.ceil(p - a));
+      if (p < b) break; // the slot is over
+    }
+    rest(E);
+  };
   // A show on its own points, from t to E: each recording due at its point, the breaks between them.
   const ownSlot = (sl, E) => {
-    const recs = sl.items, T0 = t, endOf = (x) => (x.out != null ? x.out : (x.skip || 0) + x.d - (x.lead || 0));
+    const recs = sl.items, T0 = t;
     const sh = shows[sl.sh] || {}, from = sh.fr ? [sh.fr, (sl.dt || '').slice(0, 4), sh.af || ''] : null;
     let pi = 0;
     // A piece: recording x from position a to b, its load gap first. The liner before another town's show introduces it:
@@ -236,13 +268,6 @@ function buildTalk(S, week, P) {
       if (next > t) newsBlock('bottom', Math.min(U, next), o, liner && U <= next); // where the break is the half hour's
       for (let h = next; h <= U || h === t; h += HOUR) { if (t < h) fillTo(h, o, false); if (t === h) { brk('id', PB, o); newsBlock('top', Math.min(U, h + HOUR), o, liner && U <= h + HOUR); } }
       if (t < U) fillTo(U, o, liner); else if (liner && t + PB <= E) brk('imaging', PB, o);
-    };
-    // Where recording x, playing from position a now, stops before air time X: its pause nearest before X, within
-    // TALK_HARD of it and TALK_EDGE clear of where it picked up and of its end; else a second before X.
-    const stopBefore = (x, a, X) => {
-      const lead = x.lead || 0, b = endOf(x), w = (p) => t + lead + Math.ceil(p - a);
-      const pz = (x.pz || []).filter((y) => y > a + TALK_EDGE && y < b - TALK_EDGE && w(y) <= X - 1 && w(y) >= X - TALK_HARD);
-      return pz.length ? Math.max(...pz) : a + Math.max(0, X - 1 - t - lead);
     };
     for (const x of recs) {
       if (t >= E) break;
@@ -268,7 +293,8 @@ function buildTalk(S, week, P) {
     if (a >= e) continue;
     if (a > t) rest(a);
     noNews = !!(shows[sl.sh] || {}).nn;
-    if (sl.items.some((x) => x.due != null)) ownSlot(sl, e);
+    if (S.free) freeSlot(sl, e);
+    else if (sl.items.some((x) => x.due != null)) ownSlot(sl, e);
     else talkSlot(sl, e, talkClock(shows[sl.sh]));
   }
   if (t < L) rest(L);

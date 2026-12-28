@@ -8,7 +8,7 @@ const CALM = matchMedia('(prefers-reduced-motion: reduce)'); // asked for less m
 // A station reached from a button (a preset, seek, a list, the band switch, power) is announced with what's on, for
 // screen readers; on the dial or the knob their value already says where they are.
 let TUNE_SAY = 0;
-function sayTuned(S, now) { if (performance.now() - TUNE_SAY > 4000 || justTold()) return; TUNE_SAY = 0; const d = describe(S, SCH.at(S, now).seg); $('#sr').textContent = `${S.call} ${S.fLabel}, ${nameOf(S)}. ${d.kick ? d.kick + ': ' : ''}${d.title}`; }
+function sayTuned(S, now) { if (performance.now() - TUNE_SAY > 4000 || justTold()) return; TUNE_SAY = 0; const d = describe(S, SCH.at(S, now).seg); $('#sr').textContent = `${S.call} ${S.fRest}, ${nameOf(S)}. ${d.kick ? d.kick + ': ' : ''}${d.title}`; }
 // What a listener has just done to the presets is said at once, and stands a few seconds: the station they tuned a moment
 // before, naming itself or its program then, would take its place.
 let TOLD = -Infinity;

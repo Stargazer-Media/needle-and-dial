@@ -3,7 +3,10 @@
 
 const STATIONS = TABLE.stations; // src/stations.json, one station a line
 STATIONS.forEach(S => { S.fLabel = S.band === 'AM' ? String(S.f) + ' AM' : S.band === 'SW' ? (S.f / 1000).toFixed(3) + ' MHz' : S.f.toFixed(1) + ' FM'; });
-// A station named for its frequency (6925) has no call letters of its own to show beside it: where the page would
+// What's printed after its call letters: its frequency, or for a station named for it as the dial prints it (87.9, 558) the
+// band alone, "87.9 FM".
+STATIONS.forEach((S) => { S.fRest = S.fLabel.indexOf(S.call + ' ') === 0 ? S.fLabel.slice(S.call.length + 1) : S.fLabel; });
+// A station named for its frequency (6925, 87.9, 558) has no call letters of its own to show beside it: where the page would
 // give call letters and a name, it gives the name and what kind of station it is (tag).
 const nameOf = (S) => (S.name === S.call ? S.tag : S.name);
 // Whether a week's catalog gives a station anything to play: Mission Control's tapes, a music station's records,

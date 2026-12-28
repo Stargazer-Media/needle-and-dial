@@ -32,8 +32,12 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read # who is in which lane (tools/lanes.py)
     outputs:
       stations: ${{ steps.todo.outputs.stations }}
+      matrix: ${{ steps.lanes.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,14 +71,22 @@ jobs:
           name: weather-audio-rest
           path: rest/
           if-no-files-found: ignore
+      # A lane for each station: up to twelve machines, for some minutes each, beside whatever is listening (tools/lanes.py)
+      - id: lanes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATIONS: ${{ steps.todo.outputs.stations }}
+        run: python3 tools/lanes.py --short station "$STATIONS"
 
   record:
     needs: plan
     if: needs.plan.outputs.stations != '[]'
     strategy:
       fail-fast: false # a station that fails is run again by itself (Re-run failed jobs), and then the branch is saved
-      matrix:
-        station: ${{ fromJSON(needs.plan.outputs.stations) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }} # each station and its lane
+    concurrency: # its turn in the lane (tools/lanes.py)
+      group: ${{ matrix.lane }}
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
