@@ -122,15 +122,19 @@ function idFirst(B, items, pb = ID) {
   const t = B + pb - (items[0].lead || 0), top = (Math.floor(t / HOUR) + 1) * HOUR, end = t + items[0].d;
   return end > top && top - t <= end - top;
 }
-function startFor(S, b, t, least, pb = ID, soft = false, wins = null) {
+// late: whether the program may start a little after a mark that has just gone by, right behind the one before (lateStart).
+function startFor(S, b, t, least, pb = ID, soft = false, wins = null, late = false) {
   const bad = (g) => g > 60 && g < least, first = Math.ceil(t / 300) * 300;
+  const ends = (B) => { // whether it can end where it would: clear of the block hours, and of a gap before the top of the hour that nothing fills
+    const E = endOf(B, b.pg.items, pb, soft);
+    return !(wins && wins.some(([a, e]) => B < e && E > a)) && !bad(Math.ceil(E / HOUR) * HOUR - E);
+  };
+  if (late && lateStart(b.d, Math.ceil(t), pb) && ends(Math.ceil(t))) return Math.ceil(t);
   for (let B = first; B < first + 12 * HOUR; B += 300) {
     if (!canStart(S, b.d, B, pb) || bad(B - t)) continue;
     if (S.free) return B; // no top of the hour to reach
     if (!soft && idFirst(B, b.pg.items, pb)) continue;
-    const E = endOf(B, b.pg.items, pb, soft);
-    if (wins && wins.some(([a, e]) => B < e && E > a)) continue;
-    if (!bad(Math.ceil(E / HOUR) * HOUR - E)) return B;
+    if (ends(B)) return B;
   }
   let B = first; while (!canStart(S, b.d, B, pb)) B += 300; return B; // none avoids it: the audit will say so
 }

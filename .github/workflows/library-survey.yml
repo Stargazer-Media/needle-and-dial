@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows, the fifth pass mornings weekends features, the sixth deal imus limbaugh leykis hendrie downloads, and the seventh laporte and, WEMP's shows measured for their clocks, clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c, a show's sting under its host's voice, stings_limbaugh, copies of a recording the weekly check found gone, copies, the Christmas stories' writers against LibriVox, christmaswriters, KOTW's programs, the eighth pass, kotw_titles kotw_names kotw_podcasts, its shows read whole, kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks, the shows their makers post for any station, kotw_offered, one of them read whole, kotw_americana, and, in the log alone and run on their own, a few minutes of each of KOTW's shows, or the whole of one, listen_1 to listen_6 or to listen_12 (as many shares as are asked for), the Gramophone's sermon records, listen_sermons, and what the spots picked for the breaks say, spotwords_1 to spotwords_6, or WKLC's, to pick from, spotwklc_1 to spotwklc_6, or the old-time radio stations', to pick from, spotwold_1 to spotwold_12 (as many shares as are asked for), and the picked ones' cuts, spotwcut_1 to spotwcut_4, KOTW's recordings measured for its clocks, a group of its sample each, kotwclocks_1 on, and WEMP's listened through for where their hosts go to a break, wemptalk_1 on, and Easter's programs, easter, and the recordings heard for it, easterheard_1 on)
+        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows, the fifth pass mornings weekends features, the sixth deal imus limbaugh leykis hendrie downloads, and the seventh laporte and, WEMP's shows measured for their clocks, clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c, a show's sting under its host's voice, stings_limbaugh, copies of a recording the weekly check found gone, copies, the Christmas stories' writers against LibriVox, christmaswriters, KOTW's programs, the eighth pass, kotw_titles kotw_names kotw_podcasts, its shows read whole, kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks, the shows their makers post for any station, kotw_offered, one of them read whole, kotw_americana, and, in the log alone and run on their own, a few minutes of each of KOTW's shows, or the whole of one, listen_1 to listen_6 or to listen_12 (as many shares as are asked for), the Gramophone's sermon records, listen_sermons, and what the spots picked for the breaks say, spotwords_1 to spotwords_6, or WKLC's, to pick from, spotwklc_1 to spotwklc_6, or the old-time radio stations', to pick from, spotwold_1 to spotwold_12 (as many shares as are asked for), and the picked ones' cuts, spotwcut_1 to spotwcut_4, KOTW's recordings measured for its clocks, a group of its sample each, kotwclocks_1 on, and WEMP's listened through for where their hosts go to a break, wemptalk_1 on, and Easter's programs, easter, and the recordings heard for it, easterheard_1 on, and the comedies Laugh Line lacked, comedies, and their copies listened to, comedyheard_1 on)
         required: false
         default: ''
       week:
@@ -45,9 +45,10 @@ permissions:
 # waiting in a group, and cancels it when another queues.
 # Listening to KOTW's shows or to the spots asks the Archive for little and writes nothing down but its log, so no such run
 # waits for another.
-# The Easter survey and its listening (27 Dec 2026) don't wait either, nor do the pirates' parts: they write files no other part does.
+# The Easter survey and its listening (27 Dec 2026) don't wait either, nor do the pirates' parts, nor the comedies Laugh
+# Line lacked and theirs (28 Dec 2026): they write files no other part does.
 concurrency:
-  group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotw') || startsWith(inputs.parts, 'jumps_') || startsWith(inputs.parts, 'aired_') || startsWith(inputs.parts, 'played_') || startsWith(inputs.parts, 'late_') || startsWith(inputs.parts, 'easter') || startsWith(inputs.parts, 'pirates_')) && format('-listen-{0}', github.run_id) || '' }}
+  group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotw') || startsWith(inputs.parts, 'jumps_') || startsWith(inputs.parts, 'aired_') || startsWith(inputs.parts, 'played_') || startsWith(inputs.parts, 'late_') || startsWith(inputs.parts, 'easter') || startsWith(inputs.parts, 'pirates_') || startsWith(inputs.parts, 'comed')) && format('-listen-{0}', github.run_id) || '' }}
   cancel-in-progress: false
   queue: max
 
@@ -117,6 +118,7 @@ jobs:
           later += ['pirates_names', *(f'pirates_whole_{n}' for n in range(1, 21))]  # the AM and FM pirates: the searches, then a share each of the items worth a slot, read whole (research/pirates/amfm.py)
           later += [f'pirates_{x}_{n}' for x in ('heard', 'tongue') for n in range(1, 21)]  # a share each of their recordings heard before they air (research/pirates/listen.json), and of the ships' whose language their names may not say (tongue.py)
           later += ['easter'] + [f'easterheard_{n}' for n in range(1, 21)]  # what the Archive has for Easter (research/easter/find.py), and a share each of the recordings heard for it (research/easter/hear.py)
+          later += ['comedies'] + [f'comedyheard_{n}' for n in range(1, 21)]  # what the Archive has of the comedies Laugh Line lacked (research/comedies/find.py), and a share each of their copies, listened to for the best (research/comedies/hear.py)
           later += ['listen_sermons']  # what the preachers say on the Gramophone's sermon records (research/library/sermons.py)
           later += [f'late_{n}' for n in range(1, 5)]  # how late the sound comes out of Web Audio, in Safari itself on two versions of macOS, and in WebKit on a Mac and on Linux (research/kotw/late.js)
           asked = json.loads(os.environ['WEEKPARTS'] or '[]') + json.loads(os.environ['KOTWPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
@@ -160,7 +162,7 @@ jobs:
           path: .
       # The seventh pass's parts measure recordings (research/wemp/clocks.py): ffmpeg to decode them, numpy to measure.
       - name: Install ffmpeg and numpy
-        if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'marks_') || startsWith(matrix.part, 'easterheard_') || startsWith(matrix.part, 'pirates_heard_') || startsWith(matrix.part, 'pirates_tongue_') }}
+        if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'marks_') || startsWith(matrix.part, 'easterheard_') || startsWith(matrix.part, 'pirates_heard_') || startsWith(matrix.part, 'pirates_tongue_') || startsWith(matrix.part, 'comedyheard_') }}
         run: |
           # Ubuntu's servers left jobs hanging for a quarter of an hour (24 Dec 2026), so a try gets two and a half minutes. On 25 December
           # they were only slow, and three such tries weren't enough: apt keeps what it has fetched, and the last try gets ten minutes
@@ -173,11 +175,11 @@ jobs:
       # to pick KOTW's from (research/spots/listen.py), and where its recordings break (research/kotw/measure.py): a speech
       # recognizer, pinned by hash.
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'easterheard_') || startsWith(matrix.part, 'pirates_heard_') || startsWith(matrix.part, 'pirates_tongue_') }}
+        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'easterheard_') || startsWith(matrix.part, 'pirates_heard_') || startsWith(matrix.part, 'pirates_tongue_') || startsWith(matrix.part, 'comedyheard_') }}
         with:
           python-version: '3.12'
       - name: Install the speech recognizer
-        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'easterheard_') || startsWith(matrix.part, 'pirates_heard_') || startsWith(matrix.part, 'pirates_tongue_') }}
+        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'easterheard_') || startsWith(matrix.part, 'pirates_heard_') || startsWith(matrix.part, 'pirates_tongue_') || startsWith(matrix.part, 'comedyheard_') }}
         run: pip install -q --require-hashes -r requirements/listen.txt
       - shell: bash
         run: |
@@ -198,6 +200,8 @@ jobs:
           elif [[ "$PART" == late_* ]]; then B=$(cut -d" " -f"${PART#late_}" <<< "safari safari webkit webkit"); if [[ "$B" == safari ]]; then sudo safaridriver --enable; else npx playwright-core install --with-deps "$B"; fi; node research/kotw/late.js "$B"
           elif [[ "$PART" == easter ]]; then python3 research/easter/find.py
           elif [[ "$PART" == easterheard_* ]]; then python3 research/easter/hear.py "${PART#easterheard_}" "$SHARES"
+          elif [[ "$PART" == comedies ]]; then python3 research/comedies/find.py
+          elif [[ "$PART" == comedyheard_* ]]; then python3 research/comedies/hear.py "${PART#comedyheard_}" "$SHARES"
           elif [[ "$PART" == spotwords_* ]]; then python3 research/spots/listen.py "${PART#spotwords_}" 6
           elif [[ "$PART" == spotwklc_* ]]; then python3 research/spots/listen.py "${PART#spotwklc_}" 6 WKLC-WV-Radio-Spots
           elif [[ "$PART" == spotwold_* ]]; then python3 research/spots/old.py "${PART#spotwold_}" "$SHARES"
