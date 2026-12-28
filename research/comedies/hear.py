@@ -15,6 +15,7 @@ best of those below), a stretch of each at the same places, and measures
 and picks one (choose()). Of the one picked a speech recognizer then hears the opening and a stretch of the middle, to say
 whether its series is named there (series.json's "says"), whether somebody of our own day introduces it, and what's said,
 as a handful of numbers that tell one program from another without its words (sketch()), so two dates of one recording show.
+Where somebody of our own day does introduce it, the next best copy is heard, and taken if nobody does there.
 
     python3 research/comedies/hear.py 2 16     # the second of sixteen shares (library-survey.yml's comedyheard_ parts)
 
@@ -32,7 +33,7 @@ import re
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBRARY = os.path.join(os.path.dirname(HERE), 'library')
@@ -44,9 +45,12 @@ RATE = 32000  # samples a second to measure at: nothing here has a voice above 1
 PLACES, STRETCH = (0.22, 0.5, 0.78), 20  # where in a copy it's measured, and the seconds of each
 OPENING, MIDDLE = 110, 60  # seconds heard of the one picked, from its start and from its middle
 HOURS = 4.6  # how long a share may run
-MODERN = re.compile(r"\b(?:podcast|web ?site|dot com|www|internet|old[- ]time radio|radio classics|when radio was|golden (?:age|days)|cassette|re-?broadcast|nostalgi\w+|vintage|collectors?|"
-                    r"archives?|mp3|compact disc|years ago|originally (?:aired|broadcast|heard)|first (?:aired|heard|broadcast)|this (?:program|episode|show|broadcast) (?:was|is) from|"
-                    r"nineteen (?:thirty|forty|fifty)|armed forces radio)\b", re.I)
+# A later station's, collector's or podcast's introduction; and a year said with its century, which one often gives, but so
+# does the government's own announcement about canning in 1945: enough to look at, not to pass a copy over.
+MODERN = re.compile(r"\b(?:podcasts?|web ?site|dot com|www|internet|old[- ]time radio|radio classics|classic radio|vintage radio|when radio was|golden (?:age|days|years)|days of radio|yesteryear|"
+                    r"radio's (?:best|past|greatest|golden)|best of (?:old |the )?radio|cassettes?|re-?broadcasts?|nostalgi\w+|collectors?|archives?|mp3|compact disc|public radio|brings? back|made possible|"
+                    r"originally (?:aired|broadcast|heard)|first (?:aired|heard|broadcast)|(?:program|episode|show|broadcast) (?:was|is|comes) from (?:19|the))\b", re.I)
+YEAR = re.compile(r"\b(?:(?:from|of|in|on|dated?) (?:[a-z]+ \d+(?:st|nd|rd|th)?,? |[a-z]+,? (?:of )?)?19[2-6]\d|nineteen (?:twenty|thirty|forty|fifty)[a-z -]*)\b", re.I)
 
 
 def tier(k):
@@ -74,12 +78,12 @@ def stretch(ident, name, start, secs, rate):
     """A stretch of a recording as mono samples, asked of the Archive for that stretch alone."""
     import listen
     import numpy as np
-    for wait in (5, 20, 60, 0):
+    for pause in (5, 20, 60, 0):
         r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-user_agent', listen.UA, '-ss', f'{start:.1f}', '-t', str(secs), '-i', listen.archive.download_url(ident, name),
                             '-ac', '1', '-ar', str(rate), '-f', 's16le', '-'], capture_output=True, timeout=300)
-        if r.stdout or not wait:
+        if r.stdout or not pause:
             break
-        time.sleep(wait)
+        time.sleep(pause)
     if not r.stdout:
         raise OSError(r.stderr.decode('utf-8', 'replace').strip()[-160:] or 'no sound')
     return np.frombuffer(r.stdout, np.int16).astype(np.float32) / 32768
@@ -135,6 +139,12 @@ def choose(cs, qs):
     return min((n for n in ok if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (cs[n]['x'], -score(cs[n], qs[n])))
 
 
+def order(cs, qs):
+    """The copies to hear, by their numbers: the one to keep, then the rest, best first."""
+    first = choose(cs, qs)
+    return [] if first is None else [first] + sorted((n for n, q in enumerate(qs) if q and n != first), key=lambda n: -score(cs[n], qs[n]))
+
+
 def sketch(text, n=24):
     """What's said, as the least n of a number for each four words in a row: two hearings of one recording share most of
     them, two programs none."""
@@ -179,45 +189,65 @@ def main():
         """What a broadcast's copies measured in an earlier run, if they were these."""
         row = known.get(place(w['b']))
         return numbers(row)[1] if row and [(c[0], c[1]) for c in row['c']] == [(c['i'], c['f']) for c in w['c']] and any(len(c) > 4 for c in row['c']) else None
-    rows = [w for w in wanted(sys.argv[3:]) if not (over(w) and 'says' in known[place(w['b'])] and choose(w['c'], over(w)) == known[place(w['b'])]['n'])]
+
+    def heard(w):
+        """Whether an earlier run heard a broadcast, and today's rule still takes the copy it did, or one it passed over."""
+        row = known.get(place(w['b']), {})
+        return 'says' in row and over(w) and choose(w['c'], over(w)) in [row['n'], *row.get('past', [])]
+    rows = [w for w in wanted(sys.argv[3:]) if not heard(w)]
     mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
     sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)
 
-    def fetched(w):
-        """A broadcast's copies measured, one of them chosen, and its opening and middle."""
-        qs = over(w) or [measured(c) for c in w['c']]
-        n = choose(w['c'], qs)
-        if n is None:
-            return w, qs, n, None
-        c = w['c'][n]
+    def opening(c):
+        """A copy's opening and middle, or None."""
         try:
-            return w, qs, n, [stretch(c['i'], c['f'], 0, OPENING, listen.SR), stretch(c['i'], c['f'], c['s'] * 0.5, MIDDLE, listen.SR)]
+            return [stretch(c['i'], c['f'], 0, OPENING, listen.SR), stretch(c['i'], c['f'], c['s'] * 0.5, MIDDLE, listen.SR)]
         except Exception as e:  # noqa: BLE001
             print(f"FAILED {c['i']}/{c['f']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
-            return w, qs, n, None
+            return None
 
-    with ThreadPoolExecutor(4) as pool:
-        waiting = []
-        for w in mine + [None] * 6:  # a few broadcasts ahead of the recognizer
-            if w and time.time() - t0 < HOURS * 3600:
-                waiting.append(pool.submit(fetched, w))
-            if len(waiting) < 6 and w:
+    def fetched(w):
+        """A broadcast's copies measured, the order to hear them in, and the first's opening and middle."""
+        qs = over(w) or [measured(c) for c in w['c']]
+        ns = order(w['c'], qs)
+        return w, qs, ns, opening(w['c'][ns[0]]) if ns else None
+
+    def words(w, qs, ns, x):
+        """Hears a broadcast: its row, from the first of its copies that nobody of our own day introduces, or the best."""
+        row = {'b': w['b'], 'c': [[c['i'], c['f'], c['s'], c['k'], *([q['voice'], q['floor'], q['top'], q['clip']] if q else [])] for c, q in zip(w['c'], qs, strict=True)], 'n': ns[0] if ns else None}
+        print(f"\n## {' | '.join(w['b'])}", flush=True)
+        for k, (c, q) in enumerate(zip(w['c'], qs, strict=True)):
+            print(f"{'->' if k == row['n'] else '  '} {c['k']:3d} kb/s {c['s'] / 60:4.1f} min " + (f"clean {q['voice'] - q['floor']:4.1f} (voice {q['voice']}, floor {q['floor']}) top {q['top']} kHz clip {q['clip']} score {score(c, q):.1f}" if q else 'not measured')
+                  + f" {c['i']}/{c['f']}")
+        says, best = re.compile(sets[w['b'][0]]['says'], re.I), None
+        for k in ns:
+            x = x if k == ns[0] else opening(w['c'][k])
+            if not x:
                 continue
+            opens, middle = (listen.blot(ears.hear(y)[0]) for y in x)
+            later, year = ({m.lower() for m in rx.findall(opens)} for rx in (MODERN, YEAR))
+            print(('' if k == ns[0] else f"COPY {w['c'][k]['i']}/{w['c'][k]['f']}\n") + 'OPENS ' + ' '.join(opens.split()[:150]) + '\nMIDDLE ' + ' '.join(middle.split()[:60]), flush=True)
+            this = {'n': k, 'says': len(says.findall(opens + ' ' + middle)), 'words': [len(opens.split()), len(middle.split())], 'modern': sorted(later | year), 'sketch': sketch(middle)}
+            best = best or this
+            if not later:
+                best = this
+                break
+        row.update(best or {})
+        if best and best['n'] != ns[0]:
+            row['past'] = ns[:ns.index(best['n'])]
+            print(f"TAKEN {w['c'][best['n']]['i']}/{w['c'][best['n']]['f']}", flush=True)
+        return row
+
+    with ThreadPoolExecutor(6) as pool:
+        todo, waiting = iter(mine), set()
+        while True:  # a few broadcasts ahead of the recognizer, whichever comes first
+            while len(waiting) < 9 and time.time() - t0 < HOURS * 3600 and (w := next(todo, None)):
+                waiting.add(pool.submit(fetched, w))
             if not waiting:
                 break
-            w, qs, n, x = waiting.pop(0).result()
-            row = {'b': w['b'], 'c': [[c['i'], c['f'], c['s'], c['k'], *([q['voice'], q['floor'], q['top'], q['clip']] if q else [])] for c, q in zip(w['c'], qs, strict=True)], 'n': n}
-            print(f"\n## {' | '.join(w['b'])}", flush=True)
-            for k, (c, q) in enumerate(zip(w['c'], qs, strict=True)):
-                print(f"{'->' if k == n else '  '} {c['k']:3d} kb/s {c['s'] / 60:4.1f} min " + (f"clean {q['voice'] - q['floor']:4.1f} (voice {q['voice']}, floor {q['floor']}) top {q['top']} kHz clip {q['clip']} score {score(c, q):.1f}" if q else 'not measured')
-                      + f" {c['i']}/{c['f']}")
-            if x:
-                opens, middle = (listen.blot(ears.hear(y)[0]) for y in x)
-                says = re.compile(sets[w['b'][0]]['says'], re.I)
-                row.update(says=len(says.findall(opens + ' ' + middle)), words=[len(opens.split()), len(middle.split())], modern=sorted({m.lower() for m in MODERN.findall(opens)}), sketch=sketch(middle))
-                print('OPENS ' + ' '.join(opens.split()[:150]) + '\nMIDDLE ' + ' '.join(middle.split()[:60]), flush=True)
-            done.append(row)
+            ready, waiting = wait(waiting, return_when=FIRST_COMPLETED)
+            done += [words(*r.result()) for r in ready]
     again = {place(r['b']) for r in done}
     with gzip.open(os.path.join(LIBRARY, f'comedyheard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
         json.dump({'heard': [r for r in own.get(part, []) if place(r['b']) not in again] + done}, f, separators=(',', ':'), ensure_ascii=False)
