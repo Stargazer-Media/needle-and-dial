@@ -1394,18 +1394,21 @@ def picked(key):
     holiday; and why each that's left out is. The series with the most to play come first. A holiday's name in the title
     of an episode that aired out of its season (HOLIDAYS) keeps nothing back: a serial sells Christmas cards in August. Nor
     is a chapter of a story in parts kept back (a series' serial; elsewhere, one its title numbers, such as Charlie Chan's
-    "Part 7 of 39", unless it's named for the day), or the story would have a hole each December."""
+    "Part 7 of 39", unless it's named for the day), or the story would have a hole each December. What series.json says of
+    one by hand (holiday) goes before all of these: Sherlock Holmes' "The Blue Carbuncle" is a Christmas story, though it
+    aired in March, and the Madame Valentine of Mystery Is My Hobby isn't one for the 14th of February."""
     stem = 'comedypicks' if key == 'laugh' else 'classicpicks'
     of = {n: c for n, c in read('research', 'classics', 'series.json')['series'].items() if c['station'] == key} if key != 'laugh' else None
     out, why = {}, defaultdict(int)
     for name, rows in (load(stem)['series'] if os.path.exists(os.path.join(HERE, stem + '.json.gz')) else {}).items():
         if of is not None and name not in of:
             continue
-        runs, at, serial = [], {}, of is not None and of[name].get('serial')
+        cfg = of[name] if of is not None else {}
+        runs, at, serial, by_hand = [], {}, cfg.get('serial'), cfg.get('holiday', {})
         for i, f, secs, t, d in rows:
             if '|' in f:
                 why['a file name the catalogs can\'t hold'] += 1
-            elif not serial and (((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31' and not re.search(r', Part \d+ of \d+$', t))):
+            elif by_hand[d or t] if (d or t) in by_hand else not serial and (((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31' and not re.search(r', Part \d+ of \d+$', t))):
                 why['holiday'] += 1
             else:
                 # A set's episodes go together, but those without a date, which play in this order, one after another

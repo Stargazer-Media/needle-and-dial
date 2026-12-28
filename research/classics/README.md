@@ -59,7 +59,10 @@ the comedies', given `--classics`:
   there before adding a broadcast back. A series sent out on disc has no date of its own: each station played it when it liked.
 - A change to how copies are put together (`index`, `sets`, `skip`, `dates`, `one`, `same`, `aired`, `not`, `apart`, `undated`), or to `wrong`, `again`,
   `hear` or `clock`, can leave a broadcast with a recording that hasn't been heard yet: run the listening again, which takes only
-  those. `titles`, `rename`, `fine` and `out` change nothing heard.
+  those. `titles`, `rename`, `holiday`, `fine` and `out` change nothing heard.
+- An episode is kept for a holiday, off the year-round schedule, by its title or its date (`research/library/build.py`, `picked()`).
+  `holiday` keeps one that only its story tells, such as Sherlock Holmes' "The Blue Carbuncle", a Christmas tale broadcast in
+  March, and lets go of one whose title only seems to name a day.
 - The evenings run by the quarter hour, so a copy that fits one is played before a better one that runs a little past it, if it's nearly
   as good (`clock`): a serial's chapters often go about both whole and with their commercials cut.
 - `src/stations.json` has the evenings: which series have a night or an hour of their own, and the Mondays the shorter ones join on

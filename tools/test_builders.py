@@ -29,7 +29,8 @@
    would have 1926's, so records added to its catalog wait for the measuring's gramophone library before they merge.
 9. The comedies' titles, off their files and the radio index, read as titles do (research/comedies/pick.py, 28 Dec). Of a
    broadcast's copies a whole one airs before one with its commercials cut out, unless that one is far clearer (hear.py),
-   and a show filed under another's name stands by itself once it's titled by hand (copies.py).
+   and a show filed under another's name stands by itself once it's titled by hand (copies.py). An episode kept for a
+   holiday by hand is off the year-round schedule (28 Dec).
 """
 import collections
 import gzip
@@ -469,6 +470,17 @@ for named, want in (({}, [('1952-09-28', 'Girl Trouble', 2)]),
     got = [(b['d'], b['t'], len(b['c'])) for b in copies.kept('Show', {**show, 'undated': 'all', 'named': named}, stray)]
     check(got == want, f'two files of one title, {len(named)} of them titled by hand: {got}')
 print(f"the comedies' copies: {len(CHOICES) + 2} choices tried")
+
+# An episode that only its story keeps for a holiday (holiday, in research/classics/series.json) is off the year-round
+# schedule, and one whose title only seems to name a day is on it (research/library/build.py, picked).
+classics = json.loads((ROOT / 'research' / 'classics' / 'series.json').read_text(encoding='utf-8'))['series']
+recorded = json.loads(gzip.decompress((ROOT / 'research' / 'library' / 'classicpicks.json.gz').read_bytes()))['series']
+year_round = {(s['n'], p[3] or p[2]) for k in OTR for s in json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8'))['s'] for p in (e.split('|') for e in s['e'])}
+by_hand = [(n, which, day) for n, c in classics.items() for which, day in c.get('holiday', {}).items()]
+check(by_hand and all(which in {r[4] or r[3] for r in recorded[n]} for n, which, _ in by_hand), f'an episode kept for a holiday by hand that was never picked: {by_hand}')
+amiss = [f'{n} {which}' for n, which, day in by_hand if ((n, which) in year_round) == bool(day)]
+check(not amiss, f'kept for a holiday by hand yet on the year-round schedule, or the other way about: {amiss}')
+print(f'episodes kept for a holiday by hand, or let go by it: {len(by_hand)}')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
