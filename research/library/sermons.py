@@ -10,8 +10,9 @@ did the same for the old commercials).
 
     python3 research/library/sermons.py      # library-survey.yml's listen_sermons part
 
-The words go to the run's log and nowhere else. Runs on GitHub's servers, which can reach the Archive and the
-recognizer's model. Needs ffmpeg and requirements/listen.txt.
+It hears those with no date yet under "heard". Once they've been read, that's the day to put there. The words go to the
+run's log and nowhere else. Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs
+ffmpeg and requirements/listen.txt.
 """
 import json
 import os
@@ -22,10 +23,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'spots'))
 
 
 def records():
-    """Every record listed, those that air, those kept for a holiday and those left out: [(item, file, seconds), ...]."""
+    """Every record listed that nobody has heard yet, those that air, those kept for a holiday and those left out:
+    [(item, file, seconds), ...]."""
     with open(os.path.join(HERE, 'sermons.json'), encoding='utf-8') as f:
         lists = json.load(f)
-    return [(r['i'], r['f'], r['d']) for name in ('air', 'season', 'out') for r in lists[name]]
+    return [(r['i'], r['f'], r['d']) for name in ('air', 'season', 'out') for r in lists[name] if not r.get('heard')]
 
 
 if __name__ == '__main__':
