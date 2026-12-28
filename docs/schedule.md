@@ -142,7 +142,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   plays the crate in its order (`blockSongs` on the Gramophone's line), and the next week's starts with what the week
   before didn't play (`crateLeftOff` in `src/engine.js`, through `tools/left_off.js`). A title with versions is one
   entry, and each turn plays its next version (the snapshot's `v`), so no two versions air in a week. An entry comes
-  round about every 13 weeks, and 9 at the soonest, in a trial of 30 from 4 January. A block week's snapshot also
+  round about every 13 weeks, and 10 at the soonest, in a trial of 30 from 4 January. A block week's snapshot also
   carries the hour (`w`, worked out in Eastern time by `tools/blocks.py sacred_hours`); a week without it (a holiday
   week's) leaves the crate as it was. The measuring's `gramophone` library measures the records, every year's, with the
   rest of the Gramophone's.
@@ -150,8 +150,9 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   Dec 2026; the rules above had kept sermons out). They're of 1898 to 1926.
   - The survey never looked for sermons, so they're picked by hand in `research/library/sermons.json`: `air`, those that
     take turns in the hour, in the order they take them, which keeps each preacher's weeks apart; `season`, those kept
-    for a holiday; `out`, those left out, each with why. A speech recognizer hears each one right through before it airs
-    (`research/library/sermons.py`, the survey workflow's `listen_sermons` part), and `heard` is the day it did.
+    for a holiday; `readings`, a preacher's records that read Scripture or hold a service and don't preach, so they
+    aren't counted; `out`, those left out, each with why. A speech recognizer hears each one right through before it
+    airs (`research/library/sermons.py`, the survey workflow's `listen_sermons` part), and `heard` is the day it did.
   - They share a mark, `sermon`, as a title's versions do. Every crate opens with the one up next (`sacred_crate`), and
     the engine plays it at the first break between records after 8:27 AM Eastern (`SERMON` in
     `src/engine/03-catalog.js`), so it falls about the half hour. Once it has aired, the next one listed is up.
