@@ -148,7 +148,7 @@ def surveyed():
             else:
                 for v in o:
                     walk(v, item)
-    for name in ('otr', 'otrsets', 'easter', 'storytime', 'poems', 'sacred', 'gramophone', 'nocturne', 'classical'):
+    for name in ('otr', 'otrsets', 'easter', 'storytime', 'poems', 'sacred', 'gramophone', 'nocturne', 'classical', 'comedies', 'classics'):
         p = os.path.join(LIBRARY, name + '.json.gz')
         if os.path.exists(p):
             with gzip.open(p, 'rt', encoding='utf-8') as f:
