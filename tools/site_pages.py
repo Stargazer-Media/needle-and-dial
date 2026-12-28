@@ -630,6 +630,9 @@ def left_off():
            '<p>Whodunit, Midnight, Rocket, Prairie, Laugh Line and Story Hour play the series and collections a person picked, with no word list. '
            'Their Christmas, New Year\'s and Easter episodes wait for the holiday programs. Story Hour keeps to stories of 5 to 55 minutes; a story by a writer known '
            'for dialect stories waits for a listen before it airs; and where volunteers read the same story more than once, the cleanest reading plays.</p>',
+           '<p>Forty of Laugh Line\'s series, Fibber McGee and Molly and Bob Hope among them, have been posted by many people. Each of their broadcasts plays from its '
+           'clearest copy, by measurement. One with no copy clear enough to follow stays off, and so does a recording that turned out, when a speech recognizer heard it, '
+           'to be another show, or another day\'s under the wrong date.</p>',
            '<h2>Nocturne</h2>',
            '<p>A work plays only if it was published early enough to be in the US public domain, and the same goes for an arrangement or an orchestration, '
            'unless a US military band made it: a federal work, in the public domain from the start. '
