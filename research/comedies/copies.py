@@ -230,6 +230,12 @@ def numbered(cfg, c):
     return int(next(g for g in m.groups() if g)) if m else 0
 
 
+def halved(cs):
+    """A broadcast's copies, less the mistake in one the Archive gives as twice as long as it is, at half its bit rate: twice
+    as long as another copy, and under 20 kb/s. (find.py goes by the Ogg copy the Archive made; later uploads have none.)"""
+    return [{**c, 's': round(c['s'] / 2), 'k': 2 * c['k']} if c['k'] < 20 and any(1.97 <= c['s'] / o['s'] <= 2.03 for o in cs) else c for c in cs]
+
+
 def broadcasts(name, cfg, items, say=None):
     """A series' broadcasts, in order: [{'d': date or '', 'n': its number or 0, 't': title, 'c': [copy, ...]}], every copy
     of each under one; the dated ones, then the numbered, then those with neither. 'off' marks one dated off the days its
@@ -263,6 +269,9 @@ def broadcasts(name, cfg, items, say=None):
             (dated if isinstance(w, str) else byno)[w].append(c)
         elif c['t']:
             loose[key(c['t'])].append(c)
+    for them in (dated, byno, loose):
+        for w in them:
+            them[w] = halved(them[w])
     if say is not None:
         say.update(moved=moved, out=out, days=days)
     off = {d for d, cs in dated.items() if d < cfg.get('daily', '9999') and day(d).weekday() not in days.get(d, ()) and alone(cs)}
