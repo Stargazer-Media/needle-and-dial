@@ -200,7 +200,8 @@ for (const S of STATIONS) {
 // or, inside a program longer than an hour, in the break between its items nearest the hour, or read
 // over it at :00 exactly (the soft legal ID: a mark on the recording playing then, sid, from the week of
 // 7 Dec 2026 on a station marked softId), and there are no legal IDs anywhere else. Every program starts right after a station break on a
-// minute its station's clock allows for its length (canStart), and only programs longer than an
+// minute its station's clock allows for its length (canStart), or, on a station marked late, right behind
+// a program that ran up to two minutes past that minute (lateStart), and only programs longer than an
 // hour run through a top of the hour. Nothing is faded out to make a break. pb: the week's station
 // break before a program (ID, or a snapshot's brk), its load gap included; a program its extra seconds
 // would push out of its clock slot keeps ID (breakFor).
@@ -264,6 +265,15 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
   // but in a break that falls on the hour. Every other rule holds.
   const inLong = (s) => progs.find((p) => (p.long || S.free) && p.start < s && s < p.end);
   const timed = (p) => (opt.set || []).some((a) => p.start >= a - 3 && p.start < a + 60), inTimed = (s) => progs.find((p) => timed(p) && p.start < s && s < p.end);
+  // Right behind a program that ran past a mark this one could have started on, not a top of the hour, by two minutes at
+  // most, and over before the next such mark: from the week of 4 Jan 2027, on a station marked late.
+  const late = (p, B, bp) => {
+    if (!S.late || !api.lateWeek(builtFor.get(segs)) || (segs[p.i0 - 2] || {}).k !== 'prog') return false;
+    let mark = Math.floor(B / QH) * QH, next = mark + QH;
+    while (!canStart(S, p.d, mark, bp)) mark -= QH;
+    while (!canStart(S, p.d, next, bp)) next += QH;
+    return mark % HOUR !== 0 && B - mark <= 120 && p.end <= next;
+  };
   const legal = new Set(), worst = { dev: 0, at: 0 }, softs = [];
   segs.forEach((g, i) => { for (const [off, n] of g.sid || []) softs.push({ x: g.s + off, n, i }); });
   if (S.free) segs.forEach((g, i) => { if (g.k === 'id' && g.s % HOUR === 0) legal.add(i); });
@@ -296,7 +306,7 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
   for (const p of progs) {
     const br = segs[p.i0 - 1], bp = breakFor(S, p.d, pb);
     if (!br || (br.k !== 'id' && br.k !== 'imaging') || br.d !== bp - p.lead) fails.push(`program at ${fmtT(p.start)} has no station break before it`);
-    if (!canStart(S, p.d, p.start - bp, bp) && !(opt.exact || []).some((a) => Math.abs(p.start - a) <= bp + 3) && !timed(p)) fails.push(`${Math.round(p.d / 60)}-minute program starts at ${fmtT(p.start)}`);
+    if (!canStart(S, p.d, p.start - bp, bp) && !(opt.exact || []).some((a) => Math.abs(p.start - a) <= bp + 3) && !timed(p) && !late(p, p.start - bp, bp)) fails.push(`${Math.round(p.d / 60)}-minute program starts at ${fmtT(p.start)}`);
     if (!p.long && !S.free && !timed(p) && Math.floor((p.start - bp) / HOUR) !== Math.floor((p.end - 1) / HOUR)) fails.push(`program at ${fmtT(p.start)} runs through the top of the hour`);
     if (bp < pb && stats) stats.kept = (stats.kept || 0) + 1;
   }
@@ -477,6 +487,21 @@ const audit = (label, S, segs) => {
   }
   const on = (w) => new Date(weekStart(w) * 1000).toISOString().slice(0, 10);
   console.log(`spacing, the nine weeks of ${on(w0)} to ${on(end)} with their boundaries: ${report.join('; ')}`);
+}
+// Late starts (src/stations.json schedule.late: from the week of 4 Jan 2027, on Laugh Line): a program goes right behind
+// one that ran up to two minutes past its half hour, so less of the week is fill. Before then the week is as it was.
+{
+  const first = weekOf(TABLE.schedule.late.from), marked = STATIONS.filter((S) => S.late), S = marked[0], label = `late starts ${S && S.key} week ${first}`;
+  if (first !== 6 || api.lateWeek(5) || !api.lateWeek(6) || api.LATE_BY !== 120) bad('late starts: up to two minutes, from the week of 4 Jan 2027');
+  if (marked.map((x) => x.key).join() !== 'laugh') bad(`the stations marked for late starts: ${marked.map((x) => x.key).join(', ') || 'none'}; expected laugh`);
+  for (const [d, B, want, what] of [[1760, 1830, true, 'a half hour that ends on the hour'], [1761, 1830, false, 'one that would end after it'], [1700, 1921, false, 'one over two minutes late'],
+    [1700, 3630, false, 'one at the top of the hour'], [850, 920, true, 'a quarter hour'], [3000, 5500, false, 'an hour, which starts on the hour alone']]) if (api.lateStart(d, B) !== want) bad(`late starts: ${what} (${d} s at ${B}) should${want ? '' : "n't"} start late`);
+  const plain = { ...S, late: false }, fillOf = (segs) => segs.filter((g) => g.k === 'music').reduce((a, g) => a + g.d, 0) / HOUR;
+  if (JSON.stringify(build(S, first - 1, P)) !== JSON.stringify(build(plain, first - 1, P))) bad(`late starts: the week before their first has some`);
+  const segs = build(S, first, P), was = build(plain, first, P), behind = segs.filter((g, i) => g.k === 'imaging' && g.s % QH);
+  audit(label, S, segs); clockAudit(label, S, segs); runOrder(label, segs);
+  if (!behind.length || !(fillOf(segs) < fillOf(was))) bad(`${label}: ${behind.length} programs start late, and ${fillOf(segs).toFixed(1)} hours of records fill it, ${fillOf(was).toFixed(1)} without them`);
+  console.log(`late starts ${S.call}: ${behind.length} in week ${first}, whose fill is ${fillOf(segs).toFixed(1)} hours of records, not ${fillOf(was).toFixed(1)}`);
 }
 // The weeks (audit C4). Before 7 Dec 2026 a week starts at Monday 00:00 Central Standard Time, 06:00 UTC; from it, at
 // Monday 00:00 Eastern time as the time-zone database has it (America/New_York), daylight saving time and all, for

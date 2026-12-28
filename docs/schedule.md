@@ -82,6 +82,11 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - up to 14:50 long: on a quarter hour
   - up to 29:50: on :00 or :30
   - up to 59:50: on :00
+- On Laugh Line, from the week of 4 January 2027, a program also starts late: right behind one that ran up to two minutes
+  past its half hour or quarter hour, where it still ends before its own next mark (`schedule.late` in
+  `src/stations.json`, and `late` on the station's line; `lateStart` in `src/engine.js`). Many of the comedies run a few
+  seconds over thirty minutes, and each left half an hour of records behind it: 32 hours of the first week, and 9 with
+  this. The top of the hour is always on time, and so are the evenings' known marks.
 - The break is 10 seconds. From the week of 7 December it is 12 (a snapshot's `brk`), so the longest recorded
   announcements fit it with the load gap after them. Before a program those 2 seconds would push out of its slot (a
   29:49 episode would otherwise need a whole hour), it stays 10.
@@ -105,8 +110,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - Mission Control's sits between its Quindar tones, and the short pieces in its gap are packed again around it.
   - A station repeats the day's report all day, the day turning at midnight in its city.
   - In the week of 11 January that's all 168 hours on the Gramophone and the Jukebox, about 160 on Free Form, Story Hour,
-    Nocturne and Rocket, about 140 on Whodunit, Midnight, Laugh Line and Prairie, 68 on the Taper's Section and 41 on
-    Mission Control.
+    Nocturne and Rocket, about 140 on Whodunit, Midnight and Prairie, about 100 on Laugh Line, whose late starts leave
+    fewer gaps, 68 on the Taper's Section and 41 on Mission Control.
 - **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
   station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). Some
   libraries are small (37 works on Nocturne, all of Rocket's 143 hours a week), and without it a work could come back
