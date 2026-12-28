@@ -10,8 +10,8 @@ and in much of the night, a tape without hours plays from its start, near the ho
 Each week is laid out a day at a time: of all the ways to run tapes one after another from 5 AM to 5 AM, the one that scores
 best (WORTH), which favors tapes made at this time of the year, at this hour, on this day of the week, from another ship than
 the one before. Nothing said on a tape counts for or against it. What a week airs doesn't come back for REST weeks, or
-where no other tape is left for an hour, for fewer. A tape of
-Christmas or Easter, of a station's first or last day, or of the night a ship went down waits for its own date (KEPT).
+where no other tape is left for an hour, for fewer. A tape of Christmas, Easter or Whit Monday, of a station's first or last
+day, or of the night a ship went down waits for its own date (KEPT).
 
   python3 research/pirates/plan558.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
   python3 research/pirates/plan558.py --mend WEEK ITEM/FILE...   lay out only the stretches of a week that these tapes have
@@ -42,13 +42,14 @@ MOST = 6  # hours a day from one station in one place, past which its tapes coun
 SAME = 4 * 3600  # the most of one station's same day, tape after tape
 REST = 9  # weeks before a tape comes back
 SHORT = 4  # and the fewest, where no other tape is left for an hour
-KEPT = re.compile(r'Christmas|New Year|the last day|the first day|a last show|the closing|the opening|the ship in trouble|birthday|the raid|the hijack|back on the air|a storm|the Top 500|Easter|Good Friday', re.I)
+KEPT = re.compile(r'Christmas|New Year|the last day|the first day|a last show|the closing|the opening|the ship in trouble|birthday|the raid|the hijack|back on the air|a storm|the Top 500|Easter|Good Friday|Whit Monday|April Fool', re.I)
 # The days the ships are remembered for, whatever their tapes' names say: Caroline's first days (1964), the last of the
-# sixties stations (14 August 1967) and of Caroline's first ships (3 March 1968); Northsea's first day, the attempt to take
-# its ship, its close, its return and the bomb (1970 and 1971); the last day of the Dutch law's making (31 August 1974); the
-# raid and the sinking of the Mi Amigo (1975, 1980); Caroline's return (1983); Laser's first and last days (1984, 1985); the
-# raid on the Ross Revenge (1989) and Caroline's last hours at sea (5 November 1990). And Caroline's Easter Sundays.
-DAYS = {'1964-03-28', '1964-03-29', '1967-08-14', '1967-08-15', '1968-03-02', '1968-03-03', '1970-02-28', '1970-08-29', '1970-09-24', '1971-02-21', '1971-05-15', '1974-08-30', '1974-08-31', '1975-11-14', '1980-03-19', '1980-03-20',
+# sixties stations (14 August 1967), and Caroline's program about it ten years on, and of Caroline's first ships (3 March
+# 1968); Northsea's first day, the attempt to take its ship, its close, its return and the bomb (1970 and 1971); the last
+# day of the Dutch law's making (31 August 1974); the raid and the sinking of the Mi Amigo (1975, 1980); Caroline's return
+# (1983); Laser's first and last days (1984, 1985); the raid on the Ross Revenge (1989) and Caroline's last hours at sea
+# (5 November 1990). And Caroline's Easter Sundays.
+DAYS = {'1964-03-28', '1964-03-29', '1967-08-14', '1967-08-15', '1977-08-14', '1968-03-02', '1968-03-03', '1970-02-28', '1970-08-29', '1970-09-24', '1971-02-21', '1971-05-15', '1974-08-30', '1974-08-31', '1975-11-14', '1980-03-19', '1980-03-20',
         '1983-08-20', '1984-05-24', '1985-11-05', '1985-11-06', '1989-08-19', '1990-11-05', '1974-04-14', '1977-04-10', '1978-03-26', '1979-04-15'}
 ROUGH = re.compile(r'\bscoped|tele-?scoped|\bedits\b|\bpoor\b|\bbad\b|\bweak\b|distort|interfer|\bgaps\b|\bQRM\b|\bnoisy\b', re.I)
 

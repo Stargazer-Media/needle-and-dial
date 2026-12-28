@@ -73,7 +73,7 @@ DJS = {
     'Mike Ross': r'mike ?ross|mike and sh', 'Steve England': r'steve ?england', 'Tom Hardy': r'tom ?hardy', 'Simon Barrett': r'simon ?barr?[ea]tt?|\bbarratt\b|barrett owen', 'David Rogers': r'dav(?:e|id) ?rod?gers|\bmckenzie-rogers',
     'Brian McKenzie': r'brian ?ma?c ?kenzie|\bmckenzie\b', 'Robb Eden': r'robb? ?eden|\beden\b', 'Roger Day': r"roger ?'?(?:twiggy)?'? ?day", 'Bob Noakes': r'bob ?noakes|\bnoakes\b', 'Carl Mitchell': r'carl ?mitchell?|^RNI \d+ +MITCHELL',
     'Brian Anderson': r'brian ?anderson', 'Norman Barrington': r'norman ?barr?ington|(?<!mike )\bbarrington\b', 'Robin Banks': r'robin ?banks', 'Robin Adcroft': r'robin ?adcroft|\badcroft\b', 'Paul Dean': r'paul ?dean', 'Brandy Lee': r'brandy ?lee',
-    'Tom Anderson': r'tom ?anderson', 'Paul Alexander': r'paul ?alexander', 'David Lee Stone': r'david ?lee ?stone', 'Charlie Wolf': r'charlie ?wolfe?', 'Rick Harris': r'rick? ?harris', 'Martin Fisher': r'martin ?fis?c?her',
+    'Tom Anderson': r'tom ?anderson', 'Paul Alexander': r'paul ?alexander', 'David Lee Stone': r'dav(?:e|id) ?lee ?stone', 'Charlie Wolf': r'charlie ?wolfe?', 'Rick Harris': r'rick? ?harris', 'Martin Fisher': r'martin ?fis?c?her',
     'Stevie Gordon': r'steve?i?e? ?gordon', 'Stevi Merike': r'stevi?e? ?mer+i[ck]+e?|merrick', 'Mark Wesley': r'mark ?wesley|mark ?slate', 'Brian Martin': r'brian ?martin', 'Mike Stevens': r'mike ?stevens|(?<!gary )\bstevens\.|\.stevens\b', 'Dave Owen': r'dave ?owen',
     'Mike Hagler': r'mike ?hagg?ler', 'Andrew Turner': r'andrew ?turner', 'Paul Jackson': r'paul ?jackson', 'Jonathan Day': r'jonathan ?day', 'Tommy Rivers': r'to(?:mm|n)y *rivers', 'Robbie Dale': r'rob+ie ?d(?:a|u)[lk]e',
     'Spangles Muldoon': r'(?:spang[le]+s|sp\.) ?m[au]ldoon|muldoon|chris ?cary', 'Steve Kent': r'steve ?kent', 'Martin Kayne': r'martin ?kayne|\bkayne\b', 'Kenny Everett': r'kenny ?everett|kenny (?:&|and) cash', 'Dave Cash': r'(?:&|and) cash',
@@ -125,7 +125,7 @@ SHOWS = [
     (r'ship tour|tour round|tour of the ship', 'a tour of the ship'), (r'tenth birthday', 'the tenth birthday'), (r'(?:1|first) year celeb', 'the first birthday'), (r'new ?year', 'New Year’s Eve'),
     (r'x-?mas|christmas', 'Christmas'), (r'(?:first|1e) ?show ?back|first show back', 'back on the air'), (r'(?:first|1e) show', 'a first show'), (r'(?:final|last) (?:live )?show', 'a last show'),
     (r'first (?:day|evening)', 'the first day'), (r'(?:final|last) ?(?:day|hours?|broadcast)', 'the last day'), (r'sinking', 'the ship in trouble'), (r'closing due|force 1?\d', 'a storm'), (r'raid', 'the raid'), (r'hijack', 'the hijack'), (r'in trouble', 'the ship in trouble'), (r'stormy? weather|rough storm', 'stormy weather'), (r'on deck', 'live on deck'), (r'reopening', 'back on the air'), (r'opening|opens', 'the opening'), (r'clos(?:es|ing|e)\b', 'the closing'),
-    (r'news reports', 'in the news'), (r'roadshow', 'the Caroline Roadshow'), (r'true story', 'the true story'), (r'14th birthday', 'the fourteenth birthday'), (r'hitback', 'Hitback'),
+    (r'news reports', 'in the news'), (r'world service', 'the World Service'), (r'roadshow', 'the Caroline Roadshow'), (r'true story', 'the true story'), (r'14th birthday', 'the fourteenth birthday'), (r'hitback', 'Hitback'),
     (r'dinner ?at ?8', 'Dinner at Eight'), (r'saturday night at', 'Saturday Night at Nine'), (r'swing session', 'Swing Session'), (r'serenade', 'Serenade'), (r'lunchbreak', 'Lunchbreak'), (r'melody fair', 'Melody Fair'),
     (r'memory lane', 'Memory Lane'), (r'my kind of music', 'My Kind of Music'), (r'from me to you', 'From Me to You'), (r'jim reeves', 'the Jim Reeves show'), (r'spotlight', 'Spotlight'), (r'coffee', 'Request and Coffee'),
     (r'noon ?show', 'the noon show'), (r'late,? late show|latelateshow', 'the Late, Late Show'), (r'breakfast', 'the breakfast show'), (r'beatles', 'The Beatles'), (r'religious', 'a sermon'), (r'non ?-?stop|continuous', 'nonstop music'),
@@ -133,6 +133,9 @@ SHOWS = [
     (r'\btests?\b|test ?(?:trans|broad|met|uit|program)', 'a test transmission'),
 ]
 SHOWS = [(re.compile(p, re.I), n) for p, n in SHOWS]
+# and of one whose name gives neither a DJ nor a show
+LOOSE = [(re.compile(p, re.I), n) for p, n in ((r'various dj', 'The DJs in turn'), (r'\bassy dj', 'Assorted DJs'), (r'\bassy\b|assorted|\bvarious\b|masters from|airchecks|air checked', 'Assorted recordings'),
+                                               (r'maintenance', 'Maintenance on the ship'), (r'changeover', 'A change of DJs'), (r'silence', 'After thirteen days of silence'))]
 
 
 def whole():
@@ -302,7 +305,8 @@ def title(name, hours, day=None):
     if names and show:
         return names + ': ' + show
     metres = re.search(r'(?<!\d)(192|199|244|259|319|389|962)(?:m| ?gh|\)|\b)', n)
-    return names or (show[:1].upper() + show[1:]) or part_of_day(hours) or (f'On {metres.group(1)} meters' if metres and metres.group(1) != '962' else 'On the air')
+    loose = next((t for p, t in LOOSE if p.search(n)), '')
+    return names or (show[:1].upper() + show[1:]) or loose or part_of_day(hours) or (f'On {metres.group(1)} meters' if metres and metres.group(1) != '962' else 'On the air')
 
 
 def described(ident, path, secs, fix, item):
@@ -327,7 +331,7 @@ def described(ident, path, secs, fix, item):
     if hours and near and 'hours' not in fix and (fix['clock'] == 'Holland' if 'clock' in fix else hollands(key, name, near, nl)):
         day, hours = london(day, made, hours)
     called = title(name, hours, day)
-    if not (says := title(name, None, day)) or says.startswith('On '):  # it names nobody, and no show
+    if (says := title(name, None, day)).startswith('On ') or says in dict(LOOSE).values():  # it names nobody, and no show
         called = next((t for t in [title(page, None, day)] if not t.startswith('On ')), called)
     return {'st': key, 'i': ident, 'f': path, 'd': min(secs, fix.get('to', secs)), 'day': day.isoformat() if day else '', 'when': day.isoformat() if day else fix.get('when', more if more.startswith(when) else when), 'hours': hours,
             'nl': nl, 't': (fix.get('title') or called) + ('', ', partly in Dutch', ', in Dutch')[nl]}

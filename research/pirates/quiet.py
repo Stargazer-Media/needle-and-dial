@@ -75,7 +75,7 @@ def waves(png):
 def loudness(png):
     """The mean loudness of each column of a spectrogram from 300 Hz to 8 kHz, the louder channel's, by its bar of colors."""
     a = np.asarray(Image.open(io.BytesIO(png)).convert('RGB')).astype(int)
-    white = a.sum(2) > 740
+    white = a[:PLOTS[1][1]].sum(2) > 740  # above the recording's address, which can run under the bar
     x = next(x for x in range(a.shape[1] - 60, a.shape[1] - 20) if 2 < white[:, x].sum() < 12) + 3
     top = int(np.argmax(white[:, x]))
     end = next(y for y in range(top, a.shape[0]) if not a[y:y + 6, x].any())

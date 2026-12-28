@@ -259,7 +259,8 @@
    "station": "atlanta",
    "when": "1964-05",
    "title": "Mike Raven, Bob Scott and Johnny Jackson: Whit Monday",
-   "why": "its page says 25 May 1964, but Whit Monday was the 18th"
+   "why": "its page says 25 May 1964, but Whit Monday was the 18th",
+   "day": "1964-05-18"
   },
   "britain-00-06-1966-18min-johnny-dark-roger-day/Britain - 00-06 -1966 - 18min - Johnny Dark -  Roger Day.mp3": {
    "station": "britain",
@@ -281,7 +282,12 @@
    "title": "Guy Hamilton"
   },
   "jack-spector-on-radio-caroline-1965-and-1966/1966 02 10    Caroline Jack Spector (using WMCA chart from 1966-01-26).mp3": {
-   "station": "caroline"
+   "station": "caroline",
+   "hours": [
+    1080,
+    1135
+   ],
+   "why": "his program was on from 6 to 7 PM on weekdays: his own words, January 1966"
   },
   "jack-spector-on-radio-caroline-1965-and-1966/1966 06 10  Caroline Jack Spector (using WMCA chart from 1966-05-25).mp3": {
    "station": "caroline"
@@ -508,10 +514,20 @@
   },
   "spector-caroline/1966-01 Jack Spector.mp3": {
    "station": "caroline",
-   "when": "1966-01"
+   "when": "1966-01",
+   "hours": [
+    1080,
+    1133
+   ],
+   "why": "his program was on from 6 to 7 PM on weekdays: his own words on this tape"
   },
   "spector-caroline/1966-02-10 Jack Spector (using WMCA chart from 1966-01-26).mp3": {
-   "station": "caroline"
+   "station": "caroline",
+   "hours": [
+    1080,
+    1135
+   ],
+   "why": "his program was on from 6 to 7 PM on weekdays: his own words, January 1966"
   },
   "spector-caroline/1966-06-03 Jack Spector.mp3": {
    "station": "caroline"
@@ -583,7 +599,7 @@
   },
   "rni-50-mebo-from-libya-19.5.77/RNI 50 MEBO FROM LIBYA 19.5.77.MP3": {
    "out": true,
-   "why": "the Mebo II at work for Libya’s own radio, three years after Radio Northsea"
+   "why": "the ship in Tripoli, as Libya's own station"
   },
   "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 09 05  - 1974 09 01 - DJ links, jingles, etc. (72 mins).mp3": {
    "day": null,
@@ -591,11 +607,15 @@
    "title": "DJs and jingles, 1972 to 1974"
   },
   "caroline-389-03-06-1973-paul-alexander-paul-russling-test-389mtr_202501/Caroline 259 08-15-1975 Tony Allen.mp3": {
-   "day": "1975-08-15"
+   "day": "1975-08-15",
+   "out": true,
+   "why": "another copy has its hours, on 8 May 1975"
   },
   "rni-57-b-big-l/RNI 57B   BIG L.MP3": {
    "station": "london",
-   "when": "1966"
+   "when": "",
+   "title": "Paul Kaye, Simon Dee and others, in pieces",
+   "why": "heard: pieces of Radio London's, Caroline's and others' programs"
   },
   "rni-102-closedown-and-caroline/RNI 102  CLOSEDOWN AND CAROLINE.mp3": {
    "day": "1974-08-31",
@@ -627,11 +647,11 @@
   },
   "1977-03-24-samantha-dubois-radio-caroline-1200-1500/Hiro-DenHaag-19800608-53min-SamanthaDubois-RobOlthof-matig.mp3": {
    "out": true,
-   "why": "Radio Hiro, a pirate on land in The Hague"
+   "why": "a station on land, in The Hague, after the ship sank"
   },
   "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1980 06 08 Hiro-DenHaag-19800608-53min-SamanthaDubois-RobOlthof-matig.mp3": {
    "out": true,
-   "why": "Radio Hiro, a pirate on land in The Hague"
+   "why": "a station on land, in The Hague, after the ship sank"
   },
   "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1978 00 00 Caroline 78 Samatha drunk, tits at 121.mp3": {
    "out": true,
@@ -708,16 +728,22 @@
   },
   "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 08 04  Brian Martin {Rob Hudson Top 30}.mp3": {
    "dutch": 0,
-   "title": "Brian Martin: Rob Hudson’s Top 30"
+   "title": "Brian Martin: Rob Hudson’s Top 30",
+   "out": true,
+   "why": "8 April 1978 the other way round; another copy has its hours"
   },
   "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 09 16  - September 16 - Ed Foster - first day back on air after storm damage (some distortion).mp3": {
    "title": "Ed Foster: back on the air"
   },
   "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 03 03  {Switching from 259 to 319 (2)}.mp3": {
-   "title": "The move to 319 meters"
+   "title": "The move to 319 meters",
+   "out": true,
+   "why": "the last day of 259 meters was 3 March 1977; another copy says so"
   },
   "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 03 03  {Switching from 259 to 319 (3)}.mp3": {
-   "title": "The move to 319 meters"
+   "title": "The move to 319 meters",
+   "day": "1977-03-03",
+   "why": "Caroline moved to 319 meters on 3 March 1977"
   },
   "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 04 14 Sun 0000-0100 R Caroline (259m) - Bob Noakes - 10 Years.mp3": {
    "title": "Bob Noakes: Caroline’s tenth birthday"
@@ -738,16 +764,17 @@
    "title": "Chris Moore and Simon Dee: Easter Sunday"
   },
   "car-198-top-50-albums-26.3.78/CAR 198  TOP 50 ALBUMS 26.3.78.MP3": {
-   "title": "The Top 50 albums"
+   "title": "The Top 50 album tracks"
   },
   "car-118-a-top-50-albums-cont-26.3.78/CAR 118A TOP 50 ALBUMS CONT 26.3.78.MP3": {
-   "title": "The Top 50 albums, continued"
+   "title": "The Top 50 album tracks, continued"
   },
   "car-223-easter-tests-15.4.79/CAR 223 EASTER TESTS 15.4.79.MP3": {
    "title": "The Easter tests, before Caroline’s return"
   },
   "car-228-reopening-on-15.4.79-allen-and-degraff/CAR 228 REOPENING ON 15.4.79 ALLEN AND DEGRAFF.MP3": {
-   "title": "Tony Allan: back on the air"
+   "title": "Tony Allan and Herman de Graaf: back on the air",
+   "dutch": 1
   },
   "1977-00-00-stuart-russell-caroline/1977 02 14 Mon 0938-1000 R Caroline (259m) - James Ross.mp3": {
    "hours": [
@@ -827,11 +854,12 @@
   },
   "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 12 01 1973 2100-2234 BRIAN ANDERSON.MP3": {
    "out": true,
-   "why": "Radio Seagull wasn’t on the air until July 1973: it’s the show of 12 January 1974, which another tape has"
+   "why": "Seagull began in July 1973, and another copy has the right year"
   },
   "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 05 00 Tue 2257-2318 R Caroline (259m) - Johnny Jason - first show back on Caroline (with incorrect ID as Seagull).mp3": {
    "station": "caroline",
-   "why": "Radio Caroline’s: the name says Seagull was a slip"
+   "why": "Radio Caroline’s: the name says Seagull was a slip",
+   "day": "1974-05-21"
   },
   "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 05 21 Tue 2257-2318 R Caroline (259m) - Johnny Jason - first show back on Caroline (with incorrect ID as Seagull).mp3": {
    "station": "caroline",
@@ -858,7 +886,8 @@
     1360,
     1402
    ],
-   "why": "Radio Seagull was on in 1974 only until 23 February, so its month is wrong, and its hours are in Dutch time"
+   "why": "another copy has its month, January 1974, and Holland’s hours for these, London’s",
+   "out": true
   },
   "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 13 09 1974 2243-2250  Norman Barrington.mp3": {
    "day": "1973-09-13",
@@ -904,7 +933,7 @@
   },
   "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1969 03 02 Sun 0000-0100 R Andorra (428m) - 'Daffy' Don Allen - Caroline Revival Hour.mp3": {
    "out": true,
-   "why": "a program of Radio Andorra, a station on land, about Caroline"
+   "why": "Radio Andorra's program about Caroline, a year after her ships were towed away"
   },
   "car-173-28.7.80/CAR 173  28.7.80.mp3": {
    "out": true,
@@ -912,11 +941,11 @@
   },
   "car-90-a-dave-england-on-shortwave-16.11.80/CAR 90A DAVE ENGLAND ON SHORTWAVE 16.11.80.MP3": {
    "out": true,
-   "why": "a shortwave show from land, eight months after the ship sank"
+   "why": "on shortwave, eight months after the ship sank"
   },
   "rni-214-b-dave-cash-and-tommy-vance-on-radio-monte-carlo-12.12.70/RNI 214B DAVE CASH AND TOMMY VANCE ON RADIO MONTE CARLO 12.12.70.MP3": {
    "out": true,
-   "why": "Radio Monte Carlo International, a licensed station on land"
+   "why": "Radio Monte Carlo's, not a ship's"
   },
   "JimsDinerPresents-RadioCarolineSpecialWithAlanRich/825-radioCarolineSpecialWithAlanRich.mp3": {
    "out": true,
@@ -951,14 +980,14 @@
    "why": "a satellite program of Christmas 1992 about Caroline"
   },
   "g-0232-caroline-19790511-1600-1811-rob-hudson-ds-toornvliet-tom-hardy-gangboord-gemeente/G0139Caroline-19830414-1057-1130-DaveRichards.mp3": {
-   "day": "",
+   "day": "1984-04-14",
    "when": "",
-   "why": "Caroline came back on 19 August 1983, so its name’s date can’t be right"
+   "why": "Caroline was off the air in April 1983, and the other tape its name gives that day has the news of April 1984"
   },
   "g-0232-caroline-19790511-1600-1811-rob-hudson-ds-toornvliet-tom-hardy-gangboord-gemeente/G0140Caroline-19830414-1635-1701-BrianAllen.mp3": {
-   "day": "",
+   "day": "1984-04-14",
    "when": "",
-   "why": "Caroline came back on 19 August 1983, so its name’s date can’t be right"
+   "why": "heard: the news of the bus hijacked in Israel on Thursday 12 April 1984"
   },
   "g-0833-rni-19721224-2125-2350-mike-ross-mark-slate/G0834-RNI-19741224-2313-0000-DaveRodgers-XmasNightParty.mp3": {
    "day": "",
@@ -1010,7 +1039,9 @@
    "when": "1974-01"
   },
   "car-26-a-tony-allen-mid-78/CAR 26A  TONY ALLEN MID 78.MP3": {
-   "when": "1978"
+   "when": "1978",
+   "out": true,
+   "why": "a second copy"
   },
   "rni-129-a-segment-from-top-100-of-74/RNI 129A SEGMENT FROM  TOP 100 OF 74.MP3": {
    "when": "1974"
@@ -1220,7 +1251,7 @@
    "title": "Brian Anderson: the album Top 40, Easter Saturday"
   },
   "car-110-lawrence..-stevens-26.3.78/CAR 110 LAWRENCE..STEVENS 26.3.78.MP3": {
-   "title": "Mark Lawrence and Mike Stevens: Easter Sunday"
+   "title": "Mark Lawrence and Mike Stevens: the Top 50 album tracks"
   },
   "1974-04-14-graham-gill-request-show-on-rni/1974 04 14 Graham Gill Request Show on RNI.mp3": {
    "title": "Graham Gill: requests, Easter Sunday"
@@ -1247,6 +1278,365 @@
     542
    ],
    "why": "it’s the breakfast show: “good morning”, and 20 to 9 at the time that makes"
+  },
+  "Hairs_House_KGLRFM/Hair House/ProcessRebel - In The Gangsta Police Car.mp3": {
+   "out": true,
+   "why": "a record of Boulder's, not a ship's tape"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 7/86.02.01  1652-1655  L576  D L Bogart.mp3": {
+   "day": "1987-02-01",
+   "why": "it's on 576, which the ship used from December 1986, so its name's year is a slip"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1979 01 00  CAR 121A  ROGER MATHEWS INTERVIEW ON THAMESIDE RADIO 1.79.MP3": {
+   "out": true,
+   "why": "an interview on Thameside Radio, a pirate on land"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 09 - Anglia TV Interview with Geoffrey Pearl re Caroline coming back to UK coast (3 mins).mp3": {
+   "out": true,
+   "why": "television's"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 11 18 Fri - Anglia TV News - Caroline aerial loss & closedown (21 secs).mp3": {
+   "out": true,
+   "why": "television's"
+  },
+  "1975-00-00-car-21-assy-djs-mid-70-s/1975 11 14 Fri - ILR & TV News re Boarding by Essex Police (8 mins).mp3": {
+   "out": true,
+   "why": "other stations' news"
+  },
+  "car-232-a-radio-city-1966-ads-and-promos-inc-religious-program-clips/CAR 232A RADIO CITY 1966 ADS AND PROMOS INC RELIGIOUS PROGRAM CLIPS.MP3": {
+   "station": "city",
+   "title": "Commercials, promos and a sermon",
+   "why": "Radio City's, by its name"
+  },
+  "caroline-26-08-1974-2105-2215-graham-gill/390 00 06 1966 1203-1238 Graham Gill.mp3": {
+   "station": "390",
+   "why": "Radio 390's, by its name"
+  },
+  "caroline-26-08-1974-2105-2215-graham-gill_202509/390 00 06 1966 1203-1238 Graham Gill.mp3": {
+   "station": "390",
+   "why": "Radio 390's, by its name"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 11 00 - R Caroline (259m) - Axel John Burchanov (aka AJ Beirens) & Steve Klein - DX Party Time (STUDIO, 41 mins).mp3": {
+   "title": "A.J. Beirens and Steve Klein: DX Party Time"
+  },
+  "1972-11-00-r-caroline-259m-axel-john-burchanov-aka-aj-beirens-steve-klein-dx-par/1972 11 00 - R Caroline (259m) - Axel John Burchanov (aka AJ Beirens) & Steve Klein - DX Party Time (STUDIO, 41 mins).mp3": {
+   "title": "A.J. Beirens and Steve Klein: DX Party Time"
+  },
+  "car-109-a-easter-sunday-1979/CAR 109A  EASTER SUNDAY 1979.MP3": {
+   "day": "1979-04-15",
+   "title": "Easter Sunday"
+  },
+  "car-96-a-flashback-67-part-2/CAR 96A FLASHBACK 67 Part 2.MP3": {
+   "day": "1977-08-14",
+   "title": "Flashback 67, continued",
+   "why": "another copy has its day"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 01 20 _miamigo-caroline_962_1750-1900_includes_changeover_75_gh.mp3": {
+   "dutch": 1,
+   "title": "The changeover from Radio Mi Amigo",
+   "why": "heard: its first ten minutes are Mi Amigo's, in Dutch",
+   "clock": "London"
+  },
+  "rni-221-assorted-clips-from-frc/RNI 221 ASSORTED CLIPS FROM FRC.MP3": {
+   "title": "In pieces, to Mark Slade’s good night"
+  },
+  "1971-02-21-sun-1400-1500-rni-100-fm-alan-west-stevie-merike-official-reopening/1971 03 31 Wed 2315-0005 RNI (220m) - Crispian St John, Jan van Veen, Karel Prior - April Fool's Joke with VRPO, Hilversu~1.mp3": {
+   "title": "Crispian St. John, Jan van Veen and Karel Prior: an April Fool’s joke"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 05 00 - R Caroline (192m) - Launch of 192m Service (53 mins).mp3": {
+   "title": "The start on 192 meters"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 2.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 3.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 5.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 6.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 7.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 8.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 9.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 11.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "rni-117-top-100-of-1973-part-2/RNI 117 TOP 100 OF 1973 PART 2.MP3": {
+   "dutch": 2,
+   "why": "heard: in Dutch, as the name of part 1 says"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 03 26 Sun - R Mi Amigo (319m) - Celebrating Caroline's 14th Birthday (24 mins).mp3": {
+   "hours": [
+    1145,
+    1170
+   ]
+  },
+  "car-200-archer-barrett-1.10.83/CAR 200 ARCHER BARRETT 1.10.83.MP3": {
+   "title": "Andy Archer and Simon Barrett"
+  },
+  "car-29-a-barrett-owen-stevens-3.75/CAR 29A BARRETT OWEN STEVENS 3.75.MP3": {
+   "title": "Simon Barrett, Dave Owen and Don Stevens"
+  },
+  "1975-00-00-car-21-assy-djs-mid-70-s/1975 03 00  CAR 29A BARRETT OWEN STEVENS 3.75.MP3": {
+   "title": "Simon Barrett, Dave Owen and Don Stevens",
+   "out": true,
+   "why": "a second copy"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 03 00  1755-1847 R Caroline (259m) - Simon Barrett - Back after Drifting - 'We have felt your love' (52 mins).mp3": {
+   "day": "1975-11-13",
+   "why": "The program of 13 November 1975, when Caroline was back after stranding: the same words are in that day's tape, and she had left 259 meters by March 1977."
+  },
+  "390-03061967-2138-2247-edward-cole-saturday-night-at-9/390-03061967 - 2000-2100 - Lee Gilbert-Jonathan Hall - Dinner At8-Continental.mp3": {
+   "title": "Lee Gilbert and Jonathan Hall: Dinner at Eight"
+  },
+  "jack-spector-on-radio-caroline-1965-and-1966/1965 12 13  CAROLINEspector121365.mp3": {
+   "hours": [
+    1080,
+    1103
+   ],
+   "why": "his program was on from 6 to 7 PM on weekdays: his own words, January 1966"
+  },
+  "jack-spector-on-radio-caroline-1965-and-1966/1966 01 00  CAROLINEspector0166.mp3": {
+   "hours": [
+    1080,
+    1133
+   ],
+   "why": "his program was on from 6 to 7 PM on weekdays: his own words on this tape"
+  },
+  "jack-spector-on-radio-caroline-1965-and-1966/1966 02 15  London Radio Caroline 1966-02-15 1900 Jack Spector with Bryan Vaughan from NYC 60 Unscoped.mp3": {
+   "hours": [
+    1140,
+    1200
+   ],
+   "why": "its name gives 1900"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 03 27 Mon to 31 Fri - R Caroline & Mi Amigo (319m) - Easter Week (edits, 44 mins).mp3": {
+   "title": "Easter week, in pieces"
+  },
+  "car-139/CAR 139.mp3": {
+   "out": true,
+   "why": "another copy says what it is: 22 March 1977, then New Year’s Eve 1979"
+  },
+  "1970-06-12-2309-0300-alan-west-andy-archer-carl-mitchell-rni-became-caroline-on-244mtr/1970 06 13 Caroline Mebo 13 06 1970 1925-2100 Roger Day.mp3": {
+   "out": true,
+   "why": "another copy has its true hours: it’s the breakfast show"
+  },
+  "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1976 06 00  - Samantha Dubois - Radio Caroline - 1500-1622.mp3": {
+   "out": true,
+   "why": "a second copy"
+  },
+  "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1978 00 00  - Samantha Dubois (drunk) - Radio Caroline - studio quality (2).mp3": {
+   "out": true,
+   "why": "a second copy"
+  },
+  "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1978 00 00  - Samantha Dubois - Radio Caroline - studio quality (1).mp3": {
+   "out": true,
+   "why": "a second copy"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 08 30 Caroline with Graham Gill and Closedown of RNI.mp3": {
+   "out": true,
+   "why": "a second copy, a day early: Northsea closed on 31 August 1974"
+  },
+  "car-249-james-ross-part-2/CAR 249 JAMES ROSS PART 2.MP3": {
+   "out": true,
+   "why": "another copy has its day: Christmas Day 1975"
+  },
+  "car-250-james-ross-part-3/CAR 250 JAMES ROSS PART 3.MP3": {
+   "out": true,
+   "why": "another copy has its day: Christmas Day 1975"
+  },
+  "1975-00-00-car-21-assy-djs-mid-70-s/1975 12 06  Jeff Bolan SUPERB Quality!.mp3": {
+   "out": true,
+   "why": "the recording of 29 November 1975 again"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 00 00  R Caroline (259m) - Mark Lawrence, James Ross (final 75 minutes on 259, distortion on first 19 minutes only).mp3": {
+   "out": true,
+   "why": "another copy has its day and hours: 3 March 1977"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 00 00 ship tour  Mark Lawrence, James Ross (final 75 minutes on 259, distortion on first 19 minutes only).mp3": {
+   "out": true,
+   "why": "another copy has its day and hours: 3 March 1977"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 03 03  - 4-50 - 6-05PM - final 75 minutes on 259 - Mark Lawrence - James Ross (HEAVY distortion ).mp3": {
+   "hours": [
+    1010,
+    1085
+   ],
+   "title": "Mark Lawrence and James Ross: the last 75 minutes on 259 meters"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 10 12  After Drifting with Ed Foster + Stevie Gordon SUPERB Quality!.mp3": {
+   "out": true,
+   "why": "the recording of 22 September 1976 again"
+  },
+  "car-37-b-caroline-tests-12.72/CAR 37B CAROLINE TESTS 12.72.MP3": {
+   "out": true,
+   "why": "another copy names its DJ, Crispian St. John"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 03 09  James Ross + Mark Stevens 19.30 - 22.40 SUPERB Quality!.mp3": {
+   "out": true,
+   "why": "another copy says what it is: a listener’s Top 30, on 29 March 1978"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 05 22  CAR 35 ROGER MATHEWS 22.5.78 PART TWO STUDIO.MP3": {
+   "out": true,
+   "why": "a second copy: the tape says 12 May 1978"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_202509/RNI 30 08 1974 1000-1027 Brian McKenzie.mp3": {
+   "out": true,
+   "why": "another copy has it at 10 at night, on FM"
+  },
+  "rni-17-08-1974-2202-2300-brian-mckenzie-studio-128-kbs/RNI 30 08 1974 1000-1027 Brian McKenzie.mp3": {
+   "out": true,
+   "why": "another copy has it at 10 at night, on FM"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_202509/RNI 30 08 1974 1028-1057 Brian McKenzie.mp3": {
+   "out": true,
+   "why": "another copy has it at 10:31 at night, on FM"
+  },
+  "rni-17-08-1974-2202-2300-brian-mckenzie-studio-128-kbs/RNI 30 08 1974 1028-1057 Brian McKenzie.mp3": {
+   "out": true,
+   "why": "another copy has it at 10:31 at night, on FM"
+  },
+  "rni-22-side-2-carl-mitchell-part-1/RNI 22 SIDE 2 CARL MITCHELL PART 1.MP3": {
+   "out": true,
+   "why": "another copy has its day: 23 August 1970"
+  },
+  "rni-23-carl-mitchell-part-2-plus-caroline-clips/RNI 23 CARL MITCHELL PART 2 PLUS CAROLINE CLIPS.MP3": {
+   "when": "1970-08",
+   "why": "part 1 is of 23 August 1970"
+  },
+  "car-86-a-samantha-dubois-3.74-inc-clouds-suite/CAR 86A SAMANTHA DUBOIS 3.74 INC CLOUDS SUITE.MP3": {
+   "out": true,
+   "why": "another copy has its day: 12 March 1974"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 9/87.12.03  1157-1338  L576  Test Broadcast.mp3": {
+   "out": true,
+   "why": "another copy has the right year, 1986"
+  },
+  "1970-06-12-2309-0300-alan-west-andy-archer-carl-mitchell-rni-became-caroline-on-244mtr/1970 06 19 Caroline 20.06.70 Roger Day.mp3": {
+   "out": true,
+   "why": "a second copy: the tape says 20 June 1970"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 03 06  Andy Archer - Hans Parker {Club Request Hour (studio).mp3": {
+   "out": true,
+   "why": "3 June 1973, a Sunday, the other way round; another copy has its hours"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 03 06   Caroline Club Request Show - Andy Archer & Hans Parker 1973.mp3": {
+   "day": "1973-06-03",
+   "why": "3 June the other way round: the Club Request Hour was on Sundays"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 06 28  Dennis King 19.00-19.52 STUDIO!.mp3": {
+   "out": true,
+   "why": "the recording of 29 June 1973 again"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 05 00 Sun 0108-0200 R Caroline (259m) - Johnny Jason & Robb Eden.mp3": {
+   "out": true,
+   "why": "another copy has its day: 26 May 1974"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 05 00 xxx 2159-2224 R Caroline (259m) - Robb Eden.mp3": {
+   "out": true,
+   "why": "another copy has its day: 6 May 1974"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 05 00 xxx 2225-2303 R Caroline (259m) - Andy Archer.mp3": {
+   "out": true,
+   "why": "another copy has its day: 25 May 1974"
+  },
+  "04-johnnie-walker-show-radio-caroline-1968_202101/#04 Johnnie Walker Show Radio Caroline 1968.mp3": {
+   "out": true,
+   "why": "a second copy"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 00 01 1974 42 mins Tony Allen and Johnny Jason.mp3": {
+   "out": true,
+   "why": "another copy has its hours"
+  },
+  "caroline-1978/Caroline 1978.mp3": {
+   "out": true,
+   "why": "another copy has its day and hours: 19 February 1978"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 11 00 Radio Caroline Roger Mathews.mp3": {
+   "out": true,
+   "why": "another copy has its day and hours: 30 November 1977"
+  },
+  "laser-729-19-02-1984-1400-1600-blake-williams-john-lewis-test/Laser 729 - 16-02-1984 - Test Met Beatles And Stones.mp3": {
+   "out": true,
+   "why": "another copy has its hours"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 3/85.02.16  1205-1352  L730   Test with Beatles & Stones.mp3": {
+   "day": "1984-02-16",
+   "why": "Laser tested on 730 kHz in the winter of 1984, and another copy has that year"
+  },
+  "laser-558-1984-11-04-1000-1100-dave-chaney/Laser 558 - 1984-11-04 - 2336-0023 - Chuck Cannon.mp3": {
+   "out": true,
+   "why": "another copy has the year Chuck Cannon was aboard, 1985"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 07 17 Mon - R Caroline - Tom Hardy - part of listener's Personal Top 30.mp3": {
+   "out": true,
+   "why": "another copy has its hours, on 15 July 1978"
+  },
+  "caroline-south-19660716-1620-1800-emperor-rosko/CarolineSouth-19660716-1620-1800-EmperorRosko.mp3": {
+   "out": true,
+   "why": "the recording of 22 July 1966 again, whose hours fit it"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 05 22  Mark Lawrence 15.15-16 53 SUPERB Quality!.mp3": {
+   "out": true,
+   "why": "the recording of 15 May 1976 again, the first day on 192 meters"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 09 05  Caroline Johnny Jason -1974 09 05.mp3": {
+   "out": true,
+   "why": "another copy has its hours, on 7 September 1974"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 01 01  Mike Hagler 1977.mp3": {
+   "out": true,
+   "why": "another copy has its hours, on 14 May 1974"
+  },
+  "caroline-389-03-06-1973-paul-alexander-paul-russling-test-389mtr_202501/Caroline 259 03-03-1973 {Switching from 259 to 319 (2)}.mp3": {
+   "out": true,
+   "why": "the last day of 259 meters was 3 March 1977; another copy says so"
+  },
+  "caroline-389-03-06-1973-paul-alexander-paul-russling-test-389mtr_202501/Caroline 259 03-03-1973 {Switching from 259 to 319 (1)}.mp3": {
+   "out": true,
+   "why": "a second copy"
+  },
+  "rni-tape-7-robin-banks-12-73-johnny-scott-22-2-70-caroline-1978/RNI TAPE 7 robin banks 12 73 johnny scott 22 2 70 Caroline 1978.mp3": {
+   "when": "",
+   "day": "",
+   "title": "Robin Banks, Johnny Scott and Radio Caroline, in pieces",
+   "why": "December 1973, 22 February 1970 and 1978 on one tape"
+  },
+  "radio-north-sea-international-starts-in-dutch-7-25-70-andy-archer/Radio North Sea International Starts in Dutch 7-25-70 Andy Archer.mp3": {
+   "day": "1970-07-25"
+  },
+  "tony-allen-radio-northsea-international-may-14-1972-unscoped/Tony Allen Radio Northsea International May 14, 1972 (Unscoped).mp3": {
+   "day": "1972-05-14"
+  },
+  "radio-caroline-1-september-1974/Radio Caroline 259 offshore England  - 1 September 1974.mp3": {
+   "day": "1974-09-01"
+  },
+  "caroline-johnnie-walker-fiasco-17-18-mar.-1967-with-paul-kramer-then-steve-young/Caroline Johnnie Walker Fiasco 17-18 Mar. 1967 with Paul Kramer, then Steve Young.MP3": {
+   "day": "1967-03-17"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 7/86.12.05  0935-1020  L576  John Rock N Roll Anthony.mp3": {
+   "title": "John Anthony: a test transmission"
   }
  },
  "shows": {
