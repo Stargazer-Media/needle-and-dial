@@ -416,7 +416,7 @@ def broadcasts(name, cfg, items, say=None):
     known, bare = {r for right in wrong.values() for r in right}, {d for d, right in wrong.items() if d in dated and not any(r in dated for r in right)}
     for d in sorted(bare):  # a known mistake, where nothing is under the right date: what's there is of that one
         dated[wrong[d][0]] += dated.pop(d)
-    for d, e in [(d, first) for first, *others in cfg.get('one', []) for d in others if d in dated]:  # a recording that goes about under several dates, all its copies under the one it's kept by
+    for d, e in [(d, first) for first, *others in cfg.get('several', []) for d in others if d in dated]:  # a recording that goes about under several dates, all its copies under the one it's kept by
         dated[e] += dated.pop(d)
     title = lambda cs: next((c['t'] for c in sorted(cs, key=lambda c: (not c['x'], -len(c['t']))) if c['t']), '')  # noqa: E731
     days, moved = usual(dated), []

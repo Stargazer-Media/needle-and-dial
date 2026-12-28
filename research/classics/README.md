@@ -54,10 +54,10 @@ the comedies', given `--classics`:
 
 ## Before changing one
 
-- An upload's date is often wrong, or a rebroadcast's. `dates`, `wrong`, `one`, `same`, `aired` and `skip` have been worked out from the sets' own
+- An upload's date is often wrong, or a rebroadcast's. `dates`, `wrong`, `several`, `same`, `aired` and `skip` have been worked out from the sets' own
   logs, the collectors' list of misdated recordings (OTR Errors), the radio index's titles and what's said in the recordings, so look
   there before adding a broadcast back. A series sent out on disc has no date of its own: each station played it when it liked.
-- A change to how copies are put together (`index`, `sets`, `skip`, `dates`, `one`, `same`, `aired`, `not`, `apart`, `undated`), or to `wrong`, `again`,
+- A change to how copies are put together (`index`, `sets`, `skip`, `dates`, `several`, `same`, `aired`, `not`, `apart`, `undated`), or to `wrong`, `again`,
   `hear` or `clock`, can leave a broadcast with a recording that hasn't been heard yet: run the listening again, which takes only
   those. `titles`, `rename`, `holiday`, `fine` and `out` change nothing heard.
 - An episode is kept for a holiday, off the year-round schedule, by its title or its date (`research/library/build.py`, `picked()`).
