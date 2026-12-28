@@ -22,6 +22,7 @@ const path = require('path');
 const http = require('http');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+const noPopups = require('./no_popups.js');
 let PNG;
 try { ({ PNG } = require('pngjs')); } catch (e) { PNG = null; }
 const AXE = fs.readFileSync(path.join(path.dirname(require.resolve('axe-core/package.json')), 'axe.min.js'), 'utf8');
@@ -81,7 +82,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const types = { '.html': 'text/html', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.json': 'application/json' };
   const server = http.createServer((req, res) => { const f = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname === '/' ? '/' + path.basename(htmlPath) : new URL(req.url, 'http://x').pathname)); if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); }).listen(0);
   const base = `http://localhost:${server.address().port}/`;
-  const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+  const browser = noPopups(await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] }));
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await ctx.route(/archive\.org\/metadata/, (r) => r.fulfill({ status: 200, body: '{}' }));
   await ctx.route(/archive\.org\/download/, (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body: SILENCE }));

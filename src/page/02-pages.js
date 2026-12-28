@@ -11,6 +11,11 @@ const pageLinks = () => [...document.querySelectorAll('a[href$=".html"]:not([hre
 const fileOf = (href) => href.split(/[?#]/)[0].replace(/\.html$/, ''); // the site answers to either
 const pageLink = (href) => pageLinks().find((a) => fileOf(a.href) === fileOf(href)); // the radio's own link to it: only a page that has one opens here
 const plain = (e) => !(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey); // a press that asks for no window or tab of its own
+// Under a sheet that lies over it, the page can't scroll, and what its scrollbar took stays empty, so nothing on it moves.
+function holdPage() {
+  const { style, classList, clientWidth } = document.documentElement, on = !!$('dialog[open]');
+  if (on !== classList.contains('under')) { style.paddingRight = on ? innerWidth - clientWidth + 'px' : ''; classList.toggle('under', on); }
+}
 // Opens it, or goes to it from another that's open; true if it's one of the site's pages, and the browser can. again: it's
 // in the history already.
 function openPage(href, again) {
@@ -21,10 +26,9 @@ function openPage(href, again) {
   const note = (say) => { if ($('#overNote').textContent !== say) $('#overNote').textContent = say; };
   dlog(`${name}, over the radio`); note('');
   if (!OVER.open) {
-    const { style, classList, clientWidth } = document.documentElement;
     UNDER.y = scrollY; UNDER.at = null;
     if (!again) history.pushState({ over: link.href }, '');
-    style.paddingRight = innerWidth - clientWidth + 'px'; classList.add('under'); OVER.showModal(); // under it the page can't scroll, and what its scrollbar took stays empty, so nothing on it moves
+    OVER.showModal(); holdPage();
   } else if (!again) history.replaceState({ over: link.href }, '');
   if (frame) frame.contentWindow.location.replace(href); else { frame = document.createElement('iframe'); frame.src = href; OVER.append(frame); }
   frame.title = name; OVER.setAttribute('aria-label', name); OVER.dataset.key = key; // whose inks it's in while the page comes (page_css in tools/ndlib.py)
@@ -59,7 +63,7 @@ const putBack = () => scrollTo({ top: UNDER.y, behavior: 'instant' });
 OVER.addEventListener('close', () => { // however it came to: Back and Escape close it by themselves
   const { at } = UNDER;
   clearInterval(openPage.t); for (const f of OVER.querySelectorAll('iframe')) f.remove();
-  document.documentElement.classList.remove('under'); document.documentElement.style.paddingRight = ''; putBack();
+  holdPage(); putBack();
   if (at) { at.tabIndex = -1; at.focus({ preventScroll: true }); at.addEventListener('blur', () => at.removeAttribute('tabindex'), { once: true }); }
   if (history.state && history.state.over) history.back(); else UNDER.at = null;
 });
