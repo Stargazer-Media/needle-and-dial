@@ -192,7 +192,7 @@ def gathered(name, cfg, items):
     index = [(re.compile(rf'(?:{rx})(?!\w)[\s:,-]*', re.I), since, until) for rx, since, until in cfg['index']]
     dated, undated, out = defaultdict(list), [], defaultdict(list)
     skip = {tuple(x) if isinstance(x, list) else x for x in cfg.get('skip', [])}
-    fixed = cfg.get('dates', {})  # a date put right by hand: {"item/file" or an item: "YYYY-MM-DD" or ""}
+    fixed = cfg.get('dates', {})  # a date put right by hand: {"item/file" or an item: "YYYY-MM-DD", or "" for none}
     years, whole = cfg['years'], re.compile(cfg.get('whole', r'(?!)'), re.I)
     counted = [(re.compile(rx, re.I), n, day(d)) for rx, n, d in cfg.get('counted', [])]
     for ident, x in items.items():
@@ -213,7 +213,7 @@ def gathered(name, cfg, items):
                 continue
         only = re.compile(cfg['sets'][ident] or '', re.I) if not by_index else None
         dates = Counter(d for d in map(date_of, x['files']) if d) if by_index else {}
-        its = fixed.get(ident) or (dates.most_common(1)[0][0] if dates else '')
+        its = fixed.get(ident, dates.most_common(1)[0][0] if dates else '')
         if by_index and (since or until) and not (its and (since or '0') <= its <= (until or '9')):
             out["another star's, by its date"].append(f'{its} {x["title"]}')
             continue
@@ -235,10 +235,11 @@ def gathered(name, cfg, items):
                 d, t = d if f'{ident}/{path}' in fixed or not date_of(f) else '', others[path]  # a date in its tags is the item's
             elif by_index:
                 tag = f[3] if len(f) > 3 else ''
-                if (d and its and d != its and ident not in fixed) or (not d and its and tag and title and not alike(tag, title, name) and not date_in(path)):
+                own = f'{ident}/{path}' in fixed
+                if not own and ((d and its and d != its and ident not in fixed) or (not d and its and tag and title and not alike(tag, title, name) and not date_in(path))):
                     out["another broadcast's, in an index item"].append(f'{x["title"]}: {path[:60]} {tag[:40]}')
                     continue
-                d = its or d
+                d = d if own else its if ident in fixed else its or d
                 t = title
             else:
                 base = path.rsplit('/', 1)[-1]

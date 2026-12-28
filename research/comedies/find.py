@@ -31,12 +31,14 @@ TITLE = {'comedies': 'The comedies Laugh Line lacked', 'classics': 'The classics
 
 def seconds(f, files):
     """A file's length, in seconds. The Archive takes some for twice as long as they are, at half their bit rate: then the
-    length of the Ogg copy it made of the file says so, or half an hour's program is down as an hour's."""
-    secs, rate = library.secs_of(f.get('length')), re.match(r'(\d+)Kbps MP3$', str(f.get('format') or ''))
-    if not secs or not rate or not 1.8 < int(rate[1]) / (float(f.get('size') or 0) * 8 / secs / 1000 or 1) < 2.2:
-        return secs
+    length of the Ogg copy it made of the file says so, or half an hour's program is down as an hour's. Where it made none,
+    the bit rate the file's format names may, for one down as over 45 minutes."""
+    secs = library.secs_of(f.get('length'))
     ogg = next((library.secs_of(o.get('length')) for o in files if o.get('name') == str(f['name'])[:-4] + '.ogg'), 0)
-    return ogg if ogg and 1.9 < secs / ogg < 2.1 else secs / 2 if secs > 2700 else secs
+    if secs and ogg and 1.9 < secs / ogg < 2.1:
+        return ogg
+    rate = re.match(r'(\d+)Kbps MP3$', str(f.get('format') or ''))
+    return secs / 2 if secs > 2700 and rate and 1.8 < int(rate[1]) / (float(f.get('size') or 0) * 8 / secs / 1000 or 1) < 2.2 else secs
 
 
 def recordings(md):
