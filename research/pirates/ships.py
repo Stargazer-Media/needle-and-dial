@@ -198,7 +198,7 @@ HOURS = re.compile(r'(?<!\d)([0-2]?\d)[:.]?([0-5]\d)\s?[+ ]*(?:-|to|_|tot)\s?\+?
 AMSTERDAM, LONDON = zoneinfo.ZoneInfo('Europe/Amsterdam'), zoneinfo.ZoneInfo('Europe/London')
 OFF_HOLLAND = {'northsea', 'caroline', 'seagull', 'atlantis'}  # the stations whose ships lay off its coast
 CROSSED = datetime.date(1974, 8, 30)  # the day Caroline's ship came over to the English side
-DUTCH_CLOCK = re.compile(r'^G\d{4}|superb quality', re.I)  # how two collectors name tapes of Caroline's that go by Holland's clock, after that day too
+DUTCH_CLOCK = re.compile(r'superb quality', re.I), re.compile(r'^G\d{4}')  # how two collectors name tapes of Caroline's that go by Holland's clock after that day too, the second into 1979
 
 
 def clock(name, at, secs):
@@ -216,11 +216,11 @@ def clock(name, at, secs):
 def hollands(key, name, day, nl):
     """Whether the hours in a tape's name are Holland's. The ships off its coast kept its time: their DJs gave it, and their
     tapes are named by it. Caroline's English DJs went over to London's when the ship crossed (CROSSED), but not her
-    Dutch ones, nor two of the collectors. (Checked against the time the DJs give, and the shifts in the station's own
-    schedules of 1974 to 1980, offshoreradio.co.uk. fixes.json has the odd ones: "clock".)"""
+    Dutch ones, nor two of the collectors. (Checked against the time the DJs give, into 1984, and the shifts in the station's
+    own schedules of 1974 to 1980, offshoreradio.co.uk. fixes.json has the odd ones: "clock".)"""
     if key not in OFF_HOLLAND or day.year < 1971:
         return False
-    return key != 'caroline' or day < CROSSED or bool(nl) or day.year < 1980 and bool(DUTCH_CLOCK.search(name))
+    return key != 'caroline' or day < CROSSED or bool(nl) or any(p.search(name) for p in DUTCH_CLOCK[:1 if day.year > 1979 else 2])
 
 
 def london(day, when, hours):

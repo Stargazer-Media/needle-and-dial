@@ -248,7 +248,12 @@
    "station": "atlanta",
    "when": "1964-05",
    "title": "Bob Scott and Johnny Jackson",
-   "why": "its page: a Wednesday, probably 20 May 1964"
+   "why": "the DJs give the time, 6:01 and 8 o’clock; the day is the item’s",
+   "day": "1964-05-20",
+   "hours": [
+    1080,
+    1202
+   ]
   },
   "atlanta-whit-monday/Atlanta whit monday.mp3": {
    "station": "atlanta",
@@ -1228,6 +1233,20 @@
   },
   "rni-285-a-rob-eden-contempory-music-show-15.4.74/RNI 285A ROB EDEN CONTEMPORY MUSIC SHOW 15.4.74.MP3": {
    "title": "Robb Eden: the contemporary music show"
+  },
+  "radio-seagull-1973-08-03-1945-0300-norman-barrington-andy-archer-barry-everett/Radio Seagull - 1973-08-03 - 1945-0300 - Norman Barrington - Andy Archer - Barry Everett.mp3": {
+   "hours": [
+    1198,
+    1620
+   ],
+   "why": "three time checks, 10 o’clock on the pips among them, put its start at 7:58 PM, and its length agrees"
+  },
+  "caroline-mebo-19-06-1970-1312-1412-larry-tremaine/Caroline Mebo 13 06 1970 1925-2100 Roger Day.mp3": {
+   "hours": [
+    445,
+    542
+   ],
+   "why": "it’s the breakfast show: “good morning”, and 20 to 9 at the time that makes"
   }
  },
  "shows": {
@@ -1238,6 +1257,38 @@
   "pirate-cat-radio-pcrnewswednesday/PCRNewsWednesday-20110105.mp3": {
    "title": "Old-time radio mysteries",
    "why": "no news that day: old radio detective dramas, chewing-gum commercials and all"
+  },
+  "pirate-cat-radio-spacesinbetween/SpacesInBetween-20110113.mp3": {
+   "title": "Sonic Subversion",
+   "why": "a new show in Spaces In Between’s hour from 13 January 2011, as its host says"
+  },
+  "pirate-cat-radio-spacesinbetween/SpacesInBetween-20110120.mp3": {
+   "title": "Sonic Subversion",
+   "why": "a new show in Spaces In Between’s hour from 13 January 2011, as its host says"
+  },
+  "pirate-cat-radio-spacesinbetween/SpacesInBetween-20110127.mp3": {
+   "title": "Sonic Subversion",
+   "why": "a new show in Spaces In Between’s hour from 13 January 2011, as its host says"
+  },
+  "pirate-cat-radio-spacesinbetween/SpacesInBetween-20110203.mp3": {
+   "title": "Sonic Subversion",
+   "why": "a new show in Spaces In Between’s hour from 13 January 2011, as its host says"
+  },
+  "pirate-cat-radio-spacesinbetween/SpacesInBetween-20110210.mp3": {
+   "title": "Sonic Subversion",
+   "why": "a new show in Spaces In Between’s hour from 13 January 2011, as its host says"
+  },
+  "pirate-cat-radio-thephonographicfunhouse/ThePhonographicFunhouse-20110123.mp3": {
+   "title": "Sunday, 11 AM to 1 PM",
+   "why": "the Funhouse’s last Sunday was 16 January 2011, as its host says"
+  },
+  "pirate-cat-radio-thephonographicfunhouse/ThePhonographicFunhouse-20110130.mp3": {
+   "title": "Sunday, 11 AM to 1 PM",
+   "why": "the Funhouse’s last Sunday was 16 January 2011, as its host says"
+  },
+  "pirate-cat-radio-thephonographicfunhouse/ThePhonographicFunhouse-20110206.mp3": {
+   "title": "Sunday, 11 AM to 1 PM",
+   "why": "the Funhouse’s last Sunday was 16 January 2011, as its host says"
   }
  }
 }
