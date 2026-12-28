@@ -351,6 +351,7 @@ promo christmas-greeting: Merry Christmas from Laugh Line, twelve-forty. Our jok
 promo newyear-greeting: Happy New Year from Laugh Line, twelve-forty. New year, same old jokes.
 promo easter: An Easter show every evening this week, and on Easter Sunday, Jack Benny's Easters, one after another. Laugh Line, twelve-forty.
 promo easter-greeting: Happy Easter from Laugh Line, twelve-forty. We hid the eggs. We forget where.
+promo video-sunday: Sunday night, all times Eastern. At seven, Jack Benny. At seven-thirty, Phil Harris and Alice Faye. At eight, Edgar Bergen and Charlie McCarthy. And at eight-thirty, Fred Allen. Laugh Line, twelve-forty.
 
 == gramophone bf_isabella thirteen-forty
 legal: WGPN New York. The Gramophone, thirteen-forty.
@@ -620,6 +621,7 @@ sweeper: New York's news and talk, heard coast to coast after dark. News Talk ei
 sweeper: Fifty thousand watts from the heart of New York. News Talk eight-forty, WEMP.
 sweeper: News at the top and bottom of every hour. News Talk eight-forty, WEMP.
 sweeper: Up late? So are we. News Talk eight-forty, WEMP.
+promo video-bell: Art Bell, weeknights from one to five in the morning, Eastern time. News Talk eight-forty, WEMP.
 trouble: News Talk eight-forty, WEMP. We're experiencing technical difficulties. Please stand by.
 
 == kotw af_river eight-forty
