@@ -98,7 +98,7 @@ def catalog(picks, year):
 def record_line(key, e, kind):
     """A record's line for the season's catalog: its station's own fields as far as its place in a set, the kind of day it
     plays on, and, on the Gramophone, the mark its own catalog's line would end with: a sermon's, which makes it the
-    week's one (tools/ndlib.py sermon_at)."""
+    week's one (src/engine/05-rotation.js buildWeek)."""
     width, p = 7 if key == 'gramophone' else 8, e.split('|')
     return '|'.join([*p[:width], *[''] * (width - len(p)), kind, *p[width:]])
 

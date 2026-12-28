@@ -61,7 +61,7 @@ BUILDS = [
     ('research/jukebox/catalog.py', ['--no-screen'], ['research/jukebox', 'catalog/measurements.json', 'src/stations.json'],
      ['catalog/jukebox.json', 'research/jukebox/held.json', 'research/jukebox/left-out.json', 'research/jukebox/easter.json']),
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
-    ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),
+    ('research/christmas/curate.py', [], ['research/christmas', 'research/library/sermons.json'], ['research/christmas/picks.json']),
     # Matt's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).
     ('research/library/build.py', ['christmas'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/holiday.json',
@@ -327,6 +327,16 @@ left = [p[4] for p in sides if (p[0], p[1]) not in tried]
 check(not left, f"the Gramophone: {len(left)} sides not measured ({', '.join(left[:3])}): run the measuring's gramophone library")
 if not left:
     print(f"the Gramophone: all {len(sides)} sides measured, every year's and its Sunday hour's")
+# Its sermons (Matt's calls of 27 Dec 2026): those picked by hand, each with its mark, in the order they take their turns,
+# a week each: no preacher two weeks running, the last week of a round and the first of the next among them. One left out
+# says why.
+talks = json.loads((ROOT / 'research' / 'library' / 'sermons.json').read_text(encoding='utf-8'))
+marked, turns = [p for p in sides if p[7:] == ['sermon']], [r['a'] for r in talks['air']]
+check(marked == [[r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a'], '', 'sermon'] for r in talks['air']], "the Gramophone's sermons aren't sermons.json's, in its order, with their mark")
+close = [a for a, b in zip(turns, turns[1:] + turns[:1], strict=True) if a == b]
+check(not close, f"the Gramophone's sermons: {', '.join(close)} two weeks running")
+check(all(r.get('why') for r in talks['out']), 'a sermon left out without saying why (research/library/sermons.json)')
+print(f"the Gramophone's sermons: {len(marked)}, a week each, no preacher two weeks running")
 # So are the commercials and announcements for WEMP's breaks and KOTW's, which their weeks carry only once they're drafted,
 # and the old-time radio stations' commercials.
 for key, whose in (('wemp', "WEMP's breaks"), ('kotw', "KOTW's breaks"), ('ads', "the old-time stations' breaks")):

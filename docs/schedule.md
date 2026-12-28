@@ -142,10 +142,10 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   plays the crate in its order (`blockSongs` on the Gramophone's line), and the next week's starts with what the week
   before didn't play (`crateLeftOff` in `src/engine.js`, through `tools/left_off.js`). A title with versions is one
   entry, and each turn plays its next version (the snapshot's `v`), so no two versions air in a week. An entry comes
-  round about every 11 weeks: in a trial from 4 January, all 198 played before any came back. A block week's snapshot
-  also carries the hour (`w`, worked out in Eastern time by `tools/blocks.py sacred_hours`); a week without it (a holiday
-  week's) leaves the crate as it was. The measuring's `gramophone` library measures the records, every year's, with
-  the rest of the Gramophone's.
+  round about every 13 weeks, and 9 at the soonest, in a trial of 30 from 4 January. A block week's snapshot also
+  carries the hour (`w`, worked out in Eastern time by `tools/blocks.py sacred_hours`); a week without it (a holiday
+  week's) leaves the crate as it was. The measuring's `gramophone` library measures the records, every year's, with the
+  rest of the Gramophone's.
 - One record in the hour is a sermon: one a week and no more, on the holidays as in any other week (Matt's calls of 27
   Dec 2026; the rules above had kept sermons out).
   - The survey never looked for sermons, so they're picked by hand in `research/library/sermons.json`, each one heard
