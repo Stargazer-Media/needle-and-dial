@@ -3,7 +3,7 @@
 
 The collectors who posted them name a tape by its day, its hours and its DJs ("1977 03 22 Tue 1412-1514 R Caroline (259m) -
 Ed Foster, James Ross"), each collector in a way of their own. What the names get wrong, and what they leave out, is in
-fixes.json, by item and file. The hours are London's: Northsea's tapes, named by Dutch time, are set back in winter (london).
+fixes.json, by item and file. The hours are London's: names that go by Holland's clock are set to it (hollands, london).
 
 Read by build.py, from the items amfm.py read whole (research/library/pirates_whole_*.json.gz). Caroline, Northsea and
 Atlantis were in Dutch for part of the day; those programs stay with the rest of each ship's until they have a station of
@@ -16,6 +16,7 @@ import gzip
 import json
 import os
 import re
+import zoneinfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBRARY = os.path.join(os.path.dirname(HERE), 'library')
@@ -77,7 +78,7 @@ DJS = {
     'Mike Hagler': r'mike ?hagg?ler', 'Andrew Turner': r'andrew ?turner', 'Paul Jackson': r'paul ?jackson', 'Jonathan Day': r'jonathan ?day', 'Tommy Rivers': r'to(?:mm|n)y *rivers', 'Robbie Dale': r'rob+ie ?d(?:a|u)[lk]e',
     'Spangles Muldoon': r'(?:spang[le]+s|sp\.) ?m[au]ldoon|muldoon|chris ?cary', 'Steve Kent': r'steve ?kent', 'Martin Kayne': r'martin ?kayne|\bkayne\b', 'Kenny Everett': r'kenny ?everett|kenny (?:&|and) cash', 'Dave Cash': r'(?:&|and) cash',
     'Jessie Brandon': r'jess?ie ?brandon', 'Larry Tremaine': r'tr[ae]mai?y?n?e?', 'Steven Bishop': r'ste(?:v|ph)en ?bisc?hop', 'Dick Palmer': r'dick ?palmer', 'Chris Carson': r'chris ?carson', 'Richard Thompson': r'richard ?thompson',
-    'David Sinclair': r'david ?sin ?clair', 'Pete Hayes': r'peter? ?ha[yz]es?|\bhaze\b', 'Johnnie Walker': r'johnn?(?:y|ie) ?walker', 'John Lewis': r'john ?lewis', 'Johnny Lewis': r'johnny ?lewis', 'Jeremy Bender': r'jeremy ?bender',
+    'David Sinclair': r'david ?sin ?clair', 'Peter Haze': r'peter? ?ha[yz]es?|\bhaze\b', 'Johnnie Walker': r'johnn?(?:y|ie) ?walker', 'John Lewis': r'john ?lewis', 'Johnny Lewis': r'johnny ?lewis', 'Jeremy Bender': r'jeremy ?bender',
     'Erin Kelly': r'erin ?kelly', 'Tom Lodge': r'tom ?lodge', 'Roger Kent': r'roger ?kent', 'Terry Davis': r'terry ?davis', 'Craig Novack': r'craig ?nova[ck]+', 'John Leeds': r'john ?leeds', 'John Mair': r'john ?(?:b ?)?m[ea]i?y?[iy]?e?r',
     'Jeff Bolan': r'[gj]eo?ff ?bolan|bowland', 'Dennis King': r'dennis ?king', 'Paul Dubois': r'paul ?dubois', 'Chris Elliott': r'chris ?ell?iott?', 'Duncan Johnson': r'duncan ?johnson', 'Horst Reiner': r'horst ?reiner',
     'Steve Masters': r'steve ?masters', 'Liz West': r'liz *west', 'Tony Blackburn': r'tony ?blackbu?rn', 'Keith Hampshire': r'keith ?hampshire', 'Jay Jackson': r'jay ?jackson', 'Crispian St. John': r'crispian|\bCSJ\b',
@@ -194,7 +195,10 @@ def about(name):
 HOURS = re.compile(r'(?<!\d)([0-2]?\d)[:.]?([0-5]\d)\s?[+ ]*(?:-|to|_|tot)\s?\+?([0-2]?\d)[:.]?([0-5]\d)(?!\d)')
 
 
-BEHIND = [('1971-10-31', '1972-03-19'), ('1972-10-29', '1973-03-18'), ('1973-10-28', '1974-03-17')]  # the winters London was an hour behind Holland, while Northsea was on the air
+AMSTERDAM, LONDON = zoneinfo.ZoneInfo('Europe/Amsterdam'), zoneinfo.ZoneInfo('Europe/London')
+OFF_HOLLAND = {'northsea', 'caroline', 'seagull', 'atlantis'}  # the stations whose ships lay off its coast
+CROSSED = datetime.date(1974, 8, 30)  # the day Caroline's ship came over to the English side
+DUTCH_CLOCK = re.compile(r'^G\d{4}|superb quality', re.I)  # how two collectors name tapes of Caroline's that go by Holland's clock, after that day too
 
 
 def clock(name, at, secs):
@@ -209,13 +213,24 @@ def clock(name, at, secs):
     return None
 
 
-def london(day, hours):
-    """A day and hours of Northsea's by London's clock. Its ship lay off Holland, its DJs gave Central European Time, and its
-    tapes are named by it. London kept the same time until 31 October 1971, and after that in summer alone."""
-    if not any(a <= day.isoformat() < b for a, b in BEHIND):
+def hollands(key, name, day, nl):
+    """Whether the hours in a tape's name are Holland's. The ships off its coast kept its time: their DJs gave it, and their
+    tapes are named by it. Caroline's English DJs went over to London's when the ship crossed (CROSSED), but not her
+    Dutch ones, nor two of the collectors. (Checked against the time the DJs give, and the shifts in the station's own
+    schedules of 1974 to 1980, offshoreradio.co.uk. fixes.json has the odd ones: "clock".)"""
+    if key not in OFF_HOLLAND or day.year < 1971:
+        return False
+    return key != 'caroline' or day < CROSSED or bool(nl) or day.year < 1980 and bool(DUTCH_CLOCK.search(name))
+
+
+def london(day, when, hours):
+    """A tape's day and hours by London's clock, from Holland's: an hour ahead in winter from 31 October 1971, and from 1977
+    for most of the summer too, when Holland put its clocks forward as well."""
+    noon = datetime.datetime.combine(day or datetime.date.fromisoformat(when + '-15'), datetime.time(12))
+    if noon.replace(tzinfo=AMSTERDAM).utcoffset() == noon.replace(tzinfo=LONDON).utcoffset():
         return day, hours
     late = hours[0] < 60  # the hour after midnight there was the day before here
-    return day - datetime.timedelta(days=late), [h - 60 + 1440 * late for h in hours]
+    return day and day - datetime.timedelta(days=late), [h - 60 + 1440 * late for h in hours]
 
 
 def station(ident, name, day):
@@ -306,9 +321,11 @@ def described(ident, path, secs, fix, item):
     if not key:
         return None
     nl = fix.get('dutch', dutch(key, name, day, hours))
-    if key == 'northsea' and day and hours and 'hours' not in fix:
-        day, hours = london(day, hours)
     when, more = about(name), about(page)
+    made = fix.get('when', when)
+    near = day or (datetime.date.fromisoformat(made + '-15') if len(made) == 7 else None)
+    if hours and near and 'hours' not in fix and (fix['clock'] == 'Holland' if 'clock' in fix else hollands(key, name, near, nl)):
+        day, hours = london(day, made, hours)
     called = title(name, hours, day)
     if not (says := title(name, None, day)) or says.startswith('On '):  # it names nobody, and no show
         called = next((t for t in [title(page, None, day)] if not t.startswith('On ')), called)

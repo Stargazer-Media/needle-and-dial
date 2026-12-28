@@ -90,7 +90,7 @@ def cat():
     """Pirate Cat Radio's last year: a broadcast each, with its day and its hour (None where nothing has said it yet), and
     the stretches of its recording with something on them. A computer made the recordings at the shows' hours, whether or not
     anybody was on the air: one with less than SHORTEST left is left out."""
-    out, dead = [], quiet()
+    out, dead, fixed = [], quiet(), ships.fixes('shows')
     for ident, item in sorted(ships.whole().items()):
         show = ident[len(CAT):]
         if not ident.startswith(CAT) or show not in HOURS:
@@ -103,7 +103,7 @@ def cat():
             day, parts = datetime.date(*map(int, m.groups())), sounding(ident, name, secs, dead)
             on = MOVED[show][1] if show in MOVED and day >= MOVED[show][0] else hour.get(day.weekday()) if isinstance(hour, dict) else hour
             if lasts(parts) >= SHORTEST:
-                out.append({'src': 'cat', 'show': show, 't': title, 'day': day.isoformat(), 'on': on, 'parts': parts, 'd': lasts(parts), 'secs': secs})
+                out.append({'src': 'cat', 'show': show, 't': fixed.get(f'{ident}/{name}', {}).get('title', title), 'day': day.isoformat(), 'on': on, 'parts': parts, 'd': lasts(parts), 'secs': secs})
     return sorted(out, key=lambda x: (x['day'], x['on'] if x['on'] is not None else 99, x['show']))
 
 

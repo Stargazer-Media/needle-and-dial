@@ -337,7 +337,9 @@ one (`nl` in `research/pirates/ships.py`).
   midnight Eastern, so 558's starts at 5 AM on Monday in London (4 AM in the two weeks of March when only America has
   moved) and 87.9's at 9 PM on Sunday in San Francisco. The page shows every time in the listener's own zone.
 - **558: a tape is on at the hour it was made.** Most tapes' names give their hours, so the time a DJ gives is the time it
-  is in London. One already under way when the tape before it ends is joined in progress, as a listener turning the dial
+  is in London, except on the ships off Holland, which kept its time: an hour ahead in winter from 1971. Their tapes are set
+  back that hour, and so are Caroline's from after she crossed to England where a name goes by Holland's clock (`hollands`
+  in `ships.py`). A tape already under way when the one before it ends is joined in progress, as a listener turning the dial
   would. A tape without hours fills in where none with them is left, near the hours its DJs kept. A tape of Christmas, of a
   station's first or last day, or of the night a ship went down waits for its date.
 - **87.9: Pirate Cat's shows are on when they were**, by the day of the week and the hour. Its recordings run from 7 March
