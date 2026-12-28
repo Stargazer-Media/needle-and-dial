@@ -218,8 +218,10 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     (sites.google.com/site/otrerrors). `series.json` has the right date of each (`wrong`; `dates` for one file), and
     what else is put right by hand: a title (`titles`; `named` for one file), a daily serial dated by its episode's
     number, one a weekday (`counted`, The Goldbergs), or whose sets number it apart, matched by each recording's length
-    (`right`, Easy Aces), a script that was done again years later (`again`), and what stays out, with why (`out`):
-    a star's summer stand-ins and vacation weeks, and other programs filed under the show's name.
+    (`right`, Easy Aces), a script that was done again years later (`again`), a date whose recordings are all of one
+    broadcast though they share no words where they're heard (`one`), the slot a series had when most of its recordings
+    are a part of one (`slot`, The Bickersons), and what stays out, with why (`out`): a star's summer stand-ins and
+    vacation weeks, and other programs filed under the show's name.
   - `hear.py`, on GitHub's servers (`library-survey.yml`'s `comedyheard_` parts), measures the best few copies of each
     broadcast in three places and takes the one whose voices stand clearest of the noise. A whole broadcast goes before
     one with its commercials or its songs cut out, as the armed forces' copies have, unless the shorter one sounds far
