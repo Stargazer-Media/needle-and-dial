@@ -191,9 +191,9 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
 - Within the week each series plays its share in that order, its sets' episodes as one run, and the station spreads its
   series through the week: each next episode comes from a series drawn by how many it has left, not the series just
   drawn while another has some. Christmas and New Year's programs play beside the crate and aren't counted in it.
-- The episodes added on 5 Dec leave out those for a holiday (Christmas, New Year's, Easter, Thanksgiving, Halloween,
-  Valentine's, or anything broadcast from 20 to 31 December): the Christmas and New Year's ones are in the Christmas
-  programming, and those picked for Easter in Easter's. The few the stations already played stay on the year round, as
+- The episodes added on 5 Dec leave out those for a holiday (Christmas, New Year's, Easter with its Palm Sunday and Good
+  Friday, Thanksgiving, Halloween, Valentine's, or anything broadcast from 20 to 31 December): the Christmas and New
+  Year's ones are in the Christmas programming, and those picked for Easter in Easter's. The few the stations already played stay on the year round, as
   Matt asked.
 - A series Matt asked to have, or have more of, beyond the OTRR's sets (`research/library/more.json`, 5 Dec) comes from
   the uploads named there: on Rocket, more 2000 Plus; Exploring Tomorrow, Tales of Tomorrow, Beyond Tomorrow, Tom
