@@ -448,6 +448,21 @@ up = c['v']['avemaria']
 gone = ndlib.sacred_crate({**glib, 's': [e for e in glines if ndlib._sacred_key(e) != up]}, k + 1, None, c['v'])
 later = [x for x in sorted(order_av, key=ndlib._hash) if x != up and ndlib._hash(x) > ndlib._hash(up)]
 check(gone['v']['avemaria'] == (later[0] if later else order_av[0] if order_av[0] != up else order_av[1]), 'a version gone since: the next one in its order plays')
+# Its sermons (Matt's call of 27 Dec): one opens every crate, in the order they're listed, the next once one has aired; in
+# a week that doesn't air it (a season with its own, a week without the hour) it stays up next; and the other records come
+# as they would without it. One gone since: the first.
+talks = [sline(f'se{n}', 'a.mp3', 200, f'Sermon {n}', g='sermon') for n in (2, 0, 1)]
+wlib, first = {**glib, 's': glines + talks}, [ndlib._sacred_key(e) for e in talks]
+c, d, ok, got = ndlib.sacred_crate(wlib, 100), ndlib.sacred_crate(glib, 100), True, []
+for n in range(7):
+    lst, bare = [ndlib._sacred_key(e) for e in c['s']], [ndlib._sacred_key(e) for e in d['s']]
+    ok = ok and sum(e.endswith('|sermon') for e in c['s']) == 1 and bare[:len(lst) - 1] == lst[1:] and c['v']['sermon'] == lst[0]
+    got.append(lst[0])
+    c = ndlib.sacred_crate(wlib, 101 + n, {'crate': lst, 'aired': lst[1:15] if n in (2, 5) else lst[:15]}, c['v'])
+    d = ndlib.sacred_crate(glib, 101 + n, {'crate': bare, 'aired': bare[:14]}, d['v'])
+check(ok and got == [first[i] for i in (0, 1, 2, 2, 0, 1, 1)], f"the Gramophone's sermons: one at the head of every week's crate, in their order, one that didn't air up next again, the rest as without them ({got})")
+gone = ndlib.sacred_crate({**wlib, 's': glines + talks[:2]}, 200, None, {'sermon': first[2]})
+check(gone['v']['sermon'] == first[0], 'a sermon gone since: the first of them is up next')
 # Where a week left each series (tools/left_off.js, src/engine.js crateLeftOff): a week drafted from the crates as they
 # stand, played as the page plays it, gives each series of each station a mark, after the last of its episodes the week
 # played or at the first where it played none, and the next week's share of each starts there.

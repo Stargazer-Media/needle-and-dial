@@ -76,7 +76,7 @@ def records(picks):
         except Exception as e:
             print('record', p['item'], 'unreadable', e); continue
         md, files = meta.get('metadata', {}), meta.get('files', [])
-        y = year_of(md)
+        y = p['year'] if p.get('mark') else year_of(md)  # a sermon's is its list's: the Archive has Bryan's of 1923 as of 1910
         mp3 = sorted((f for f in files if f.get('name', '').lower().endswith('.mp3') and not f['name'].startswith('_')), key=lambda f: (len(f['name']), f['name']))
         if p.get('file'): mp3 = [f for f in mp3 if f['name'] == p['file']]  # one side of an album: that file
         if not mp3 or not y or y > 1925: continue
@@ -85,7 +85,7 @@ def records(picks):
         if not 60 <= d <= 420: continue
         t = re.sub(r'\s+', ' ', str((p['title'] if p.get('file') else first(md.get('title'))) or p.get('title') or '')).strip()
         a = re.sub(r'\s+', ' ', str((p['creator'] if p.get('file') else first(md.get('creator'))) or p.get('creator') or '')).strip()
-        out.append(f"{p['item']}|{f['name']}|{d}|{y}|{t}|{a}")
+        out.append(f"{p['item']}|{f['name']}|{d}|{y}|{t}|{a}" + (f"|||{p['mark']}" if p.get('mark') else ''))  # after its place in a set and its kind of day, which it has none of
         time.sleep(0.2)
     out = keep_records(out)
     print('gramophone', len(out), 'of', len(picks), 'records kept', flush=True)

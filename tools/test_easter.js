@@ -6,11 +6,13 @@
 //   - Easter's programs, records and poems on its own days and at its own hours only
 //   - the Gramophone's records for Palm Sunday and Easter in the hours of its sacred records those mornings, each once;
 //     the Jukebox's, from every year, on Easter Sunday, each once
+//   - one sermon a week on the Gramophone (Matt's call of 27 Dec 2026): on Easter Sunday Easter's own, the other weeks one
+//     of the year's; were several of a season's records sermons, still one; and on no other station, as a fill or otherwise
 //   - a poem or a record of Easter's opening the gaps on Easter Sunday, and no other day
 //   - the regular evenings and marathons as they'd be: an evening goes round Easter's programs, whole but for what they
 //     leave no room for, and a marathon one runs into gives way
 //   - Story Hour's children's hour round Easter's stories in it: children's stories, and only children's poems between
-//   - every station's weeks whole: segments end to end from Monday 00:00 Eastern to the next
+//   - every station's weeks whole: segments end to end from Monday 00:00 Eastern to the next, no fill through an hour
 //     node tools/test_easter.js
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), FILE = path.join(ROOT, 'catalog', 'easter.json');
@@ -50,6 +52,13 @@ for (const st of api.STATIONS) for (const w of W) {
 }
 ok('every station\'s weeks run end to end');
 
+// What fills a gap stops at the top of the hour for the station's break, up to a program at a set time too (28 Dec 2026:
+// a pirate's at 10:01 PM had a numbers station run through 10). tools/test_engine.js holds the drafted weeks to it.
+for (const st of api.STATIONS) if (!['feed', 'talk'].includes(st.type)) for (const g of all[st.key]) {
+  if (g.f && g.k !== 'prog' && clock(g.at).slice(0, 2) !== clock(g.at + g.d - 0.01).slice(0, 2)) bad(`${st.call} ${day(g.at)} ${clock(g.at)}: ${g.k} ${g.t || g.f} runs through the top of the hour`);
+}
+ok('no fill runs through the top of an hour');
+
 // The programs at set times: heard from their minute (on the hour, right after the legal ID), whole, once.
 const lengths = Object.fromEntries(Object.entries(H).filter(([, v]) => v && typeof v === 'object').map(([key, v]) => [key, new Map((v.w || []).concat(key === 'tapers' ? v.s || [] : []).map((x) => [x.i + '/' + x.t[0].split('|')[0], x.t.length]))]));
 let n = 0;
@@ -88,6 +97,26 @@ for (const key of ['gramophone', 'jukebox']) {
   const names = new Set(heard.map(keyOf)), missing = H[key].e.filter((e) => { const p = e.split('|'); return !names.has(p[0] + '/' + p[1]); });
   if (missing.length) bad(`${key}: ${missing.length} of its ${H[key].e.length} Easter records don't play: ${missing.slice(0, 3).map((e) => e.split('|')[4]).join('; ')}`);
   ok(`${S(key).call}: ${names.size} Easter records, each once a day`);
+}
+// One sermon a week, by the weeks' catalogs and by the same with every record of Easter Sunday's a sermon.
+const sermonsOf = (raw) => {
+  const from = api.loadSnapshots(raw), sch = api.schedulerFor(from);
+  return raw.map((s) => {
+    const lines = s.catalog.gramophone.s.concat((s.catalog.holiday && s.catalog.holiday.gramophone.e) || []).map((e) => e.split('|')), talks = new Set(lines.filter((p) => p[p.length - 1] === 'sermon').map((p) => p[0] + '/' + p[1]));
+    const on = (key) => sch.forWeek(S(key), api.weekOf(s.from)).filter((g) => (g.hk || key === 'gramophone') && talks.has(keyOf(g)));
+    return { own: on('gramophone'), others: api.STATIONS.filter((st) => st.key !== 'gramophone').flatMap((st) => on(st.key)) };
+  });
+};
+if (H.gramophone) {
+  const many = drafted.raw.map((s) => (s.catalog.holiday ? Object.assign({}, s, { catalog: Object.assign({}, s.catalog, { holiday: Object.assign({}, s.catalog.holiday, { gramophone: { e: H.gramophone.e.map((e) => (e.split('|')[7] === H.k ? e.split('|').slice(0, 8).join('|') + '|sermon' : e)) } }) }) }) : s));
+  for (const [what, got] of [['', sermonsOf(drafted.raw)], [', with a season of them', sermonsOf(many)]]) got.forEach(({ own, others }, i) => {
+    const here = `week of ${drafted.raw[i].from}${what}`, easter = day(api.weekStart(W[i] + 1) - 1) === H.to;
+    if (own.length !== 1 || !!own[0].hk !== easter) bad(`${here}: ${own.length || 'no'} sermons on the Gramophone, not one of ${easter ? "Easter's" : "the year's"}: ${own.map((g) => g.t).join('; ')}`);
+    if (others.length) bad(`${here}: ${others.length} sermons on other stations: ${others[0].t}`);
+  });
+  const own = new Set(H.gramophone.e.map((e) => e.split('|').slice(0, 2).join('/')));
+  for (const s of drafted.raw) for (const e of s.catalog.gramophone.s) if (own.has(e.split('|').slice(0, 2).join('/'))) bad(`week of ${s.from}: ${e.split('|')[4]}, one of Easter's, is among the year's sacred records too`);
+  ok('one sermon a week on the Gramophone, Easter\'s own on Easter Sunday, and none on another station');
 }
 for (const [key, kind] of [['storytime', 'poem'], ['laugh', 'music']]) {
   const own = all[key].filter((g) => g.hk && g.k === kind);

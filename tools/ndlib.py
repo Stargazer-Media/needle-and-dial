@@ -90,7 +90,10 @@ def head_catalog(week=None, left_off=True):
         if out['gramophone'].get('s'):
             import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
             w = blocks.sacred_hours(k, mine) if blocks.blocks_week(k) else []
-            out['gramophone'] = sacred_crate(out['gramophone'], k, left.get('gramophone'), sacred_versions_before(k) if left_off else None,
+            # one that a season plays too (Easter's four) waits, as an episode or a work of its does, that week and near it
+            theirs = {_sacred_key(e) for e in ((near_season(k) or {}).get('gramophone') or {}).get('e', [])}
+            lib = dict(out['gramophone'], s=[e for e in out['gramophone']['s'] if _sacred_key(e) not in theirs])
+            out['gramophone'] = sacred_crate(lib, k, left.get('gramophone'), sacred_versions_before(k) if left_off else None,
                                              sum(e - a for a, e in w) / 3600 if w else 1.0)
             if w:
                 out['gramophone']['w'] = w
@@ -147,7 +150,7 @@ def head_catalog(week=None, left_off=True):
         out['nocturne'] = dict(out['nocturne'], w=[w for w in out['nocturne']['w'] if work(w, out['nocturne']['i']) not in xmas])
     if 'numbers' in out:
         lib = out['numbers']
-        out['numbers'] = numbers_crate(lib, k)
+        out['numbers'] = without_shows(numbers_crate(lib, k), near_season(k))
         if 'holiday' in out and not mine and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
             out['numbers']['h'] = lib['h']  # its Christmas and New Year's shows, with the other stations' holiday programs
     return out
@@ -281,6 +284,14 @@ def without_works(lib, h, key):
     return dict(lib, **{kind: [w for w in lib[kind] if not mine(w)]}) if files else lib
 
 
+def without_shows(crate, h):
+    """6925's crate of a week (numbers_crate) without the shows a season plays at set times, for the weeks around it. They
+    leave the crate, not the library, so the rest keep their places in its rotation."""
+    mine = season_programs(h, 'numbers')
+    shows = [dict(p, e=[e for e in p['e'] if p['i'] + '/' + e.split('|')[0] not in mine]) for p in crate['p']] if mine else crate['p']
+    return dict(crate, p=[p for p in shows if p['e']])
+
+
 def countdown_only(h):
     """The holiday catalog of a week its countdown serials play in before the holiday's days: those alone."""
     return {k: v for k, v in h.items() if not isinstance(v, dict)} | {k: {'c': v['c']} for k, v in h.items() if isinstance(v, dict) and v.get('c')}
@@ -359,6 +370,7 @@ def gramophone_crate(lib, k):
 # Hours of the Gramophone's Sunday-hour records a week's crate holds for each hour of the block: room for the schedule
 # to fill the hour to the second from them, as it fills any hour; what it doesn't play leads the next week's crate.
 SACRED_CRATE = 2.5  # 1.5 left up to 41 s of an hour unfilled in a trial of 17 weeks; 2.5, 9 s at most
+SERMONS = 'g:sermon'  # the entry of the sermons among them: the mark they share (research/library/build.py), as a title's versions share one
 
 
 def _sacred_key(e):
@@ -373,15 +385,17 @@ def _hash(key):
 def sacred_entries(lines):
     """The Gramophone's Sunday-hour records as its rotation takes them, {key: lines}: a title with versions (their
     mark, a line's eighth field, research/library/build.py gramophone_sacred) one entry, 'g:' and the mark, its versions
-    in the order of a hash of each (as show_key orders 6925's shows); a record in parts one, 'r:' and its item, its parts
-    in order; any other record one, its item/file."""
+    in the order of a hash of each (as show_key orders 6925's shows); the sermons one (SERMONS), in the order they're
+    listed, which is by hand; a record in parts one, 'r:' and its item, its parts in order; any other record one, its
+    item/file."""
     ent = {}
     for e in lines:
         p = e.split('|')
         key = 'g:' + p[7] if len(p) > 7 and p[7] else 'r:' + p[0] if len(p) > 6 and p[6] else p[0] + '/' + p[1]
         ent.setdefault(key, []).append(e)
     for key, ls in ent.items():
-        ls.sort(key=lambda e: _hash(_sacred_key(e)) if key.startswith('g:') else int(e.split('|')[6].split('/')[0]) if key.startswith('r:') else 0)
+        if key != SERMONS:
+            ls.sort(key=lambda e: _hash(_sacred_key(e)) if key.startswith('g:') else int(e.split('|')[6].split('/')[0]) if key.startswith('r:') else 0)
     return ent
 
 
@@ -402,9 +416,13 @@ def sacred_crate(lib, k, left=None, prev=None, hours=1.0):
     as it was. A title with versions plays one a turn (Matt's call of 7 Dec 2026: every version kept, no two in a
     week): the one up next (prev: the week before's {mark: item/file}), and once it has played, the one after it in
     the title's order; a version gone since, the next one there. The catalog says so ('o': the week; 'v': each title's
-    version up next). Without a week before from a crate, from the order's start, each title at its first version."""
+    version up next). Without a week before from a crate, from the order's start, each title at its first version.
+
+    One sermon airs a week (Matt's call of 27 Dec 2026), so they have no turn in that order: every crate opens with the
+    one up next, as a title's version is, and the engine plays it halfway through the hour (buildWeek), or, in a week
+    whose season has a sermon of its own (Easter's), not at all, and it stays up next."""
     ent = sacred_entries(lib.get('s', []))
-    order = sorted(ent, key=_hash)
+    order = sorted((key for key in ent if key != SERMONS), key=_hash)
     of = {_sacred_key(e): key for key, ls in ent.items() for e in ls}
     aired = set(left.get('aired', [])) if left else set()
     v = {}
@@ -413,8 +431,8 @@ def sacred_crate(lib, k, left=None, prev=None, hours=1.0):
             continue
         vs = [_sacred_key(e) for e in ls]
         up = (prev or {}).get(key[2:])
-        if up not in vs:  # none yet, or one gone since: the next there after it
-            later = [x for x in vs if up and _hash(x) > _hash(up)]
+        if up not in vs:  # none yet, or one gone since: the next there after it (of the sermons, the first)
+            later = [x for x in vs if up and key != SERMONS and _hash(x) > _hash(up)]
             up = later[0] if later else vs[0]
         hit = [x for x in vs if x in aired]  # it played the week before: the one after the version it played
         if hit:
@@ -432,9 +450,11 @@ def sacred_crate(lib, k, left=None, prev=None, hours=1.0):
         have.add(key)
         t += sum(float(e.split('|')[2]) for e in lines_of(key))
 
+    if SERMONS in ent:
+        add(SERMONS)
     start = 0
     if left:
-        before = list(dict.fromkeys(of[x] for x in left.get('crate', []) if x in of))
+        before = [key for key in dict.fromkeys(of[x] for x in left.get('crate', []) if x in of) if key != SERMONS]
         played = {of[x] for x in aired if x in of}
         for key in before:
             if key not in played:

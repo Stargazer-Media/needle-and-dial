@@ -2084,7 +2084,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -8779,14 +8779,14 @@
     {
      "kind": "promo",
      "promo": "easter",
-     "text": "Easter Sunday: Radio Caroline's second day on the air, and a rabbit with a station of his own. Sixty-nine twenty-five.",
+     "text": "Easter Sunday: pirates heard on Easters past, and a rabbit with a station of his own. Sixty-nine twenty-five.",
      "id": "promo-easter",
-     "spoken": "Easter Sunday: Radio Caroline's second day on the air, and a rabbit with a station of his own. Sixty-nine twenty-five.",
+     "spoken": "Easter Sunday: pirates heard on Easters past, and a rabbit with a station of his own. Sixty-nine twenty-five.",
      "file": "numbers/promo-easter.mp3",
-     "seconds": 7.95,
+     "seconds": 7.35,
      "voice": [
       0.43,
-      7.1
+      6.5
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
