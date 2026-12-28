@@ -21,9 +21,10 @@ title), the next best copy is heard, and taken if it's better there.
     python3 research/comedies/hear.py 2 16     # the second of sixteen shares (library-survey.yml's comedyheard_ parts)
 
 It's run twice. An upload is often under the wrong date, so once every broadcast has been heard, the second run hears every
-copy there is of those whose recording turned up under another date too: most of the copies under a date have the right one,
-and pick.py goes by them. After that a run finds nothing left to hear, unless a broadcast's copies have changed, or the rule
-has and picks one that hasn't been heard.
+copy there is of those whose recording turned up under another date too, and of those on the dates that collectors have
+listed as mistaken for one another: most of the copies under a date have the right one, and pick.py goes by them. After
+that a run finds nothing left to hear, unless a broadcast's copies have changed, or the rule has and picks one that hasn't
+been heard.
 
 The words go to the run's log and nowhere else, as KOTW's do (research/kotw/listen.py); what's saved, in
 research/library/comedyheard_N.json.gz, is the numbers. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg
@@ -199,9 +200,10 @@ def before():
     return known, own
 
 
-def twice(known):
-    """The broadcasts, of those heard, whose recording another date has too (alike.py)."""
-    heard, out = defaultdict(list), set()
+def twice(known, sets):
+    """The broadcasts, of those heard, whose recording another date has too (alike.py), and those on the dates that
+    collectors have found mistaken for one another (series.json's "wrong")."""
+    heard, out = defaultdict(list), {(name, d) for name, cfg in sets.items() for was, right in cfg.get('wrong', {}).items() for d in (was, *right)}
     for at, row in known.items():
         heard[at[0]] += [(at, h['sketch']) for h in row.get('heard', [])]
     for its in heard.values():
@@ -220,7 +222,8 @@ def fit(h):
 def wanted(known, only=()):
     """Every broadcast of the series (series.json) with something left to hear, its copies to listen to, and what's known of
     each already (its numbers, and what was heard)."""
-    items, sets, again, out = copies.found(), copies.series(), twice(known), []
+    items, sets, out = copies.found(), copies.series(), []
+    again = twice(known, sets)
     for name, cfg in sets.items():
         for b in copies.kept(name, cfg, items) if not only or name in only else []:
             what = [name, b['d'] or (f"#{b['n']}" if b['n'] else ''), b['t']]

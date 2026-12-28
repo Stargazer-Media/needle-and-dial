@@ -79,8 +79,13 @@ def found():
 
 
 def series():
+    """The series and their settings (series.json), each mistaken date in "wrong" with a list of the right ones."""
     with open(os.path.join(HERE, 'series.json'), encoding='utf-8') as f:
-        return json.load(f)['series']
+        sets = json.load(f)['series']
+    for cfg in sets.values():
+        if 'wrong' in cfg:
+            cfg['wrong'] = {d: [right] if isinstance(right, str) else right for d, right in cfg['wrong'].items()}
+    return sets
 
 
 def key(t):
@@ -239,13 +244,18 @@ def halved(cs):
 def broadcasts(name, cfg, items, say=None):
     """A series' broadcasts, in order: [{'d': date or '', 'n': its number or 0, 't': title, 'c': [copy, ...]}], every copy
     of each under one; the dated ones, then the numbered, then those with neither. 'off' marks one dated off the days its
-    series aired then, by a single recording ("alone"): a slip of its uploader's, as a rule, that nothing else bears out."""
+    series aired then, by a single recording ("alone"): a slip of its uploader's, as a rule, that nothing else bears out,
+    unless it's a date the collectors have for a recording that's often under another (wrong)."""
     dated, undated, out = gathered(name, cfg, items)
+    wrong = cfg.get('wrong', {})
+    known, bare = {r for right in wrong.values() for r in right}, {d for d, right in wrong.items() if d in dated and not any(r in dated for r in right)}
+    for d in sorted(bare):  # a known mistake, where nothing is under the right date: what's there is of that one
+        dated[wrong[d][0]] += dated.pop(d)
     title = lambda cs: next((c['t'] for c in sorted(cs, key=lambda c: (not c['x'], -len(c['t']))) if c['t']), '')  # noqa: E731
     days, moved = usual(dated), []
     same = lambda d, e: max(alike(c['t'], b['t'], name) for c in dated[d] for b in dated[e])  # noqa: E731
     for d in sorted(dated):  # one dated off a weekly series' day, and the same as another a few days off: that one
-        if d not in dated or day(d).weekday() in days.get(d, ()) or d >= cfg.get('daily', '9999'):
+        if d not in dated or d in known or day(d).weekday() in days.get(d, ()) or d >= cfg.get('daily', '9999'):
             continue
         near = [e for e in dated if e != d and abs((day(e) - day(d)).days) <= 4 and day(e).weekday() in days.get(e, ())]
         best = max(near, key=lambda e: (same(d, e), -abs((day(e) - day(d)).days)), default=None)
@@ -274,7 +284,7 @@ def broadcasts(name, cfg, items, say=None):
             them[w] = halved(them[w])
     if say is not None:
         say.update(moved=moved, out=out, days=days)
-    off = {d for d, cs in dated.items() if d < cfg.get('daily', '9999') and day(d).weekday() not in days.get(d, ()) and alone(cs)}
+    off = {d for d, cs in dated.items() if d not in known and d < cfg.get('daily', '9999') and day(d).weekday() not in days.get(d, ()) and alone(cs)}
     return ([{'d': d, 'n': 0, 't': best_title(cs), 'c': cs, **({'off': 1} if d in off else {})} for d, cs in sorted(dated.items())]
             + [{'d': '', 'n': n, 't': best_title(cs), 'c': cs} for n, cs in sorted(byno.items())]
             + [{'d': '', 'n': 0, 't': best_title(cs), 'c': cs} for _, cs in sorted(loose.items())])

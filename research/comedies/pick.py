@@ -67,29 +67,34 @@ def faint(q, words):
     return clean < FAINT[0] or top < FAINT[1] or ((clean < DULL[0] or top < DULL[1]) and words[1] < 60)
 
 
-def settled(rows):
+def settled(rows, wrong=None):
     """Which copy each of a series' broadcasts is played from, {its place in rows: (the place of the broadcast the copy was
     under, the copy's number)}; and those with only another's recording, {its place: that other's}.
 
-    A recording heard under two dates (alike.groups) goes to the one that more of its copies are of, less those that
-    aren't, then to the date with more copies, then to the better-sounding; the other date takes another recording heard
-    under it, if there is one. A recording that names its series and that nobody of our own day introduces comes first.
-    It's played from the best copy of it, whichever date that was under: a wrong date, or a title with no date, may be on
-    the best there is."""
+    A recording heard under two dates (alike.groups) goes to the one that the collectors who listed such mistakes say it's
+    of (wrong: {a date: the dates that what's often under it is really of}); then to the one that more of its copies are of,
+    less those that aren't, then to the date with more copies, then to the better-sounding; the other date takes another
+    recording heard under it, if there is one. A recording that names its series and that nobody of our own day introduces
+    comes first. It's played from the best copy of it, whichever date that was under: a wrong date, or a title with no
+    date, may be on the best there is, and so may one where the recognizer missed the name that it made out in another."""
     heard = [(n, h) for n, r in enumerate(rows) for h in r['row']['heard'] if h['n'] in r['clear']]
     of, copies_of = defaultdict(list), defaultdict(list)  # {(a broadcast, a recording): what was heard of it there}, {a recording: [(a broadcast, what was heard of it there)]}
-    for (n, h), group in zip(heard, alike.groups([(n, h['sketch']) for n, h in heard]), strict=True):
+    on = {r['b']['d']: n for n, r in enumerate(rows) if r['b']['d']}
+    known = {(on[a], on[b]) for a, right in (wrong or {}).items() for b in right if a in on and b in on}
+    for (n, h), group in zip(heard, alike.groups([(n, h['sketch']) for n, h in heard], known), strict=True):
         of[n, group].append(h)
         copies_of[group].append((n, h))
+    dates = {group: {rows[n]['b']['d'] for n, _ in its} for group, its in copies_of.items()}
 
     def claim(at):
         r, hs = rows[at[0]], of[at]
-        return (max(map(hear.fit, hs)), bool(r['b']['d']), 2 * len(hs) - len(r['row']['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
+        return (dates[at[1]].isdisjoint((wrong or {}).get(r['b']['d'], ())), max(map(hear.fit, hs)), bool(r['b']['d']), 2 * len(hs) - len(r['row']['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
                 max(hear.score(r['cs'][h['n']], r['qs'][h['n']]) for h in hs))
 
-    def best(group):  # all of about one length, or their middles wouldn't match
-        good = max(hear.fit(h) for _, h in copies_of[group])
-        its = [(n, h['n']) for n, h in copies_of[group] if hear.fit(h) == good]
+    def best(group):  # of those nobody of our own day introduces, and none with its start or its end cut off
+        its = [(n, h['n']) for n, h in copies_of[group] if not h['later']] or [(n, h['n']) for n, h in copies_of[group]]
+        most = max(rows[n]['cs'][k]['s'] for n, k in its)
+        its = [(n, k) for n, k in its if rows[n]['cs'][k]['s'] >= 0.9 * most]
         return its[hear.choose([rows[n]['cs'][k] for n, k in its], [rows[n]['qs'][k] for n, k in its])]
     out, taken = {}, {}
     for n, group in sorted(of, key=claim, reverse=True):
@@ -124,7 +129,7 @@ def picks(say=None):
                 say.append(f"too faint ({q['voice'] - q['floor']:.0f} dB, {q['top']} kHz, {c['k']} kb/s): {what}")
                 continue
             rows.append({'b': b, 'row': row, 'cs': cs, 'qs': qs, 'clear': clear, 'what': what})
-        chosen, again = settled(rows)
+        chosen, again = settled(rows, cfg.get('wrong'))
         for n, other in sorted(again.items()):
             why['a recording again'] += 1
             say.append(f"again: {rows[n]['what']} = {rows[other]['b']['d']} {rows[other]['b']['t']}")
