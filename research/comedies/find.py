@@ -30,12 +30,14 @@ TITLE = {'comedies': 'The comedies Laugh Line lacked', 'classics': 'The classics
 
 
 def seconds(f, files):
-    """A file's length, in seconds. The Archive takes some for twice as long as they are, at half their bit rate: then the
-    length of the Ogg copy it made of the file says so, or half an hour's program is down as an hour's. Where it made none,
-    the bit rate the file's format names may, for one down as over 45 minutes."""
+    """A file's length, in seconds. The Archive works some out from the first bit rate in them, though it varies after that, and
+    counts the pictures in their tags as sound: a program of 29 minutes is down as 22, or as 15 seconds more. The Ogg copy it
+    made of the file says how long it is, unless that broke off: it's gone by where it's longer, a little shorter, or half as
+    long, for some are down as twice as long as they are, at half their bit rate. Where it made none, the bit rate the file's
+    format names may say that, for one down as over 45 minutes."""
     secs = library.secs_of(f.get('length'))
     ogg = next((library.secs_of(o.get('length')) for o in files if o.get('name') == str(f['name'])[:-4] + '.ogg'), 0)
-    if secs and ogg and 1.9 < secs / ogg < 2.1:
+    if secs and ogg and abs(ogg / secs - 1) > 0.01 and (ogg > 0.97 * secs or 1.9 < secs / ogg < 2.1):
         return ogg
     rate = re.match(r'(\d+)Kbps MP3$', str(f.get('format') or ''))
     return secs / 2 if secs > 2700 and rate and 1.8 < int(rate[1]) / (float(f.get('size') or 0) * 8 / secs / 1000 or 1) < 2.2 else secs
