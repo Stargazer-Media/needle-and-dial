@@ -1,16 +1,6 @@
 {
- "note": "The Gramophone's sermons, picked by hand (Matt's calls of 27 Dec 2026: sermons back in its Sunday hour and on the holidays, one a week and no more). air: those that take turns in the hour, a week each, in this order, which keeps any one preacher's weeks apart. season: those kept for a holiday, by its name, which its own picks carry (research/easter, research/christmas). readings: a preacher's records, in the hour or a season's already, that read Scripture or hold a service and don't preach, so they aren't counted. out: those left out, and why. i, f, d, y, t and a are a record's item, file, seconds, year (0 where nobody gives one), title and performer; heard, the day sermons.py heard it right through, before it airs; says, what it says, for the page to hear them on (listen.py). The years of the undated are the Discography of American Historical Recordings' (adp.library.ucsb.edu), but Bob Jones's: Rainbow 1025 is undated there too, and its label's 1019 and 1030 are of 1922. McPherson's was selling by 4 December 1926 (The Talking Machine World, 15 December 1926). Bryan's of 1923 is as of 1910 on the Archive.",
+ "note": "The Gramophone's sermons, picked by hand (Matt's calls of 27 Dec 2026: sermons back in its Sunday hour and on the holidays, one a week and no more). air: those that take turns in the hour, a week each, in this order, which keeps any one preacher's weeks apart. season: those kept for a holiday, by its name, which its own picks carry (research/easter, research/christmas). readings: a preacher's records, in the hour or a season's already, that read Scripture or hold a service and don't preach, so they aren't counted. songs: a preacher's records that are sung right through, in the hour as any of its songs are and not counted either. out: those left out, and why. i, f, d, y, t and a are a record's item, file, seconds, year (0 where nobody gives one), title and performer; heard, the day sermons.py heard it right through, before it airs; says, what it says, for the page to hear them on (listen.py). The years of the undated are the Discography of American Historical Recordings' (adp.library.ucsb.edu), but Bob Jones's: Rainbow 1025 is undated there too, and its label's 1019 and 1030 are of 1922. McPherson's was selling by 4 December 1926 (The Talking Machine World, 15 December 1926). Bryan's of 1923 is as of 1910 on the Archive. Burnett's song was recorded on 8 October 1926 and came out on 10 January 1927 (Columbia 14180-D: Discogs, 45worlds), so 1927 is its year.",
  "air": [
-  {
-   "i": "loc-jukebox-675180-the-prodigal-son",
-   "f": "jukebox-675180_the-prodigal-son.mp3",
-   "d": 182,
-   "y": 1925,
-   "t": "The Prodigal Son",
-   "a": "Rev. Calvin P. Dixon",
-   "heard": "2026-12-28",
-   "says": "Luke 15, the son who wasted everything and came home. Sin, he says, attacks the black as well as the white, the rich as well as the poor."
-  },
   {
    "i": "78_the-man-christ-jesus_evangelist-biederwolf_gbia0549151b",
    "f": "The Man Christ Jesus - EVANGELIST BIEDERWOLF.mp3",
@@ -52,16 +42,6 @@
    "says": "“Come unto me, all ye that labor and are heavy laden”: lay your burdens down, and come just as you are."
   },
   {
-   "i": "loc-jukebox-748153-mysteries",
-   "f": "jukebox-748153_mysteries.mp3",
-   "d": 183,
-   "y": 1908,
-   "t": "Mysteries",
-   "a": "William Jennings Bryan",
-   "heard": "2026-12-28",
-   "says": "Nobody can explain how a seed makes a watermelon, so don't be too sure what God can't do. He eats it all the same, and enjoys it."
-  },
-  {
    "i": "78_three-reasons-why-i-am-a-christian_evangelist-bob-jones_gbia0060407b",
    "f": "Three Reasons Why I Am a Christian - Evangelist Bob Jones.mp3",
    "d": 196,
@@ -82,16 +62,6 @@
    "says": "Daniel 5: Belshazzar's feast, and the hand that wrote on the wall. Half chanted, with two women singing behind him."
   },
   {
-   "i": "SermonOnTheMountByT.DeWittTalmage1898",
-   "f": "SermonOnTheMount1898.mp3",
-   "d": 58,
-   "y": 1898,
-   "t": "Sermon on the Mount",
-   "a": "Rev. T. De Witt Talmage",
-   "heard": "2026-12-28",
-   "says": "The Beatitudes, in under a minute, in the famous preacher's own voice: the oldest record in the hour."
-  },
-  {
    "i": "WilliamBoothOfTheSalavationArmy-BroughtByBryanEdwinDeanOfLinden",
    "f": "PleaseSirSaveMe-WilliamBoothsOwnVoice-WilliamBooth.mp3",
    "d": 137,
@@ -100,56 +70,6 @@
    "a": "General William Booth",
    "heard": "2026-12-28",
    "says": "A miner on a sinking ship lets his gold go to save a little girl who asks whether he can swim. So throw yours overboard, and save the perishing."
-  },
-  {
-   "i": "loc-jukebox-675178-as-an-eagle-stirreth-up-her-nest",
-   "f": "jukebox-675178_as-an-eagle-stirreth-up-her-nest.mp3",
-   "d": 183,
-   "y": 1925,
-   "t": "As an Eagle Stirreth Up Her Nest",
-   "a": "Rev. Calvin P. Dixon",
-   "heard": "2026-12-28",
-   "says": "God stirs up our nests as an eagle does hers, so that we'll move on, and spreads his wings under us when trouble comes."
-  },
-  {
-   "i": "78_immortality_william-jennings-bryan_gbia0478552a",
-   "f": "IMMORTALITY - WILLIAM JENNINGS BRYAN.mp3",
-   "d": 183,
-   "y": 1923,
-   "t": "Immortality",
-   "a": "William Jennings Bryan",
-   "heard": "2026-12-28",
-   "says": "If God wakes the acorn and the rosebush, he won't forget us; and of grains of wheat 3,000 years old, from a tomb in Egypt."
-  },
-  {
-   "i": "Rev.J.M.Gates-NeedOfPrayer",
-   "f": "Rev_J_M_Gates-Need_Of_Prayer-1926.mp3",
-   "d": 192,
-   "y": 1926,
-   "t": "Need of Prayer",
-   "a": "Rev. J. M. Gates",
-   "heard": "2026-12-28",
-   "says": "Half a minute on prayer, then he and his congregation sing an old hymn, long and slow, with no instruments."
-  },
-  {
-   "i": "78_who-is-a-christian_evangelist-bob-jones_gbia0060407a",
-   "f": "Who Is a Christian? - Evangelist Bob Jones.mp3",
-   "d": 214,
-   "y": 1922,
-   "t": "Who Is a Christian?",
-   "a": "Evangelist Bob Jones",
-   "heard": "2026-12-28",
-   "says": "Nicodemus, the best man of his day, had to be born again: salvation is a gift, and nobody earns it."
-  },
-  {
-   "i": "WilliamBoothOfTheSalavationArmy-BroughtByBryanEdwinDeanOfLinden",
-   "f": "RopeWantedByWilliamBoothsOwnVoiceIn1910-WilliamBooth.mp3",
-   "d": 135,
-   "y": 1907,
-   "t": "Rope Wanted",
-   "a": "General William Booth",
-   "heard": "2026-12-28",
-   "says": "A young woman goes back into a flood on the Gulf coast for the children, and is found drowned with seven of them tied to her by a rope. The Salvation Army is short of rope, he says: send some."
   },
   {
    "i": "78_the-atonement_biederwolf_gbia3011730a",
@@ -162,14 +82,54 @@
    "says": "Five things a man flies in the face of when he denies the Atonement; and of a judge who saved a man's life one day and tried him the next."
   },
   {
-   "i": "loc-jukebox-251246-talmage-on-infidelity",
-   "f": "jukebox-251246_talmage-on-infidelity.mp3",
-   "d": 169,
-   "y": 1908,
-   "t": "Talmage on Infidelity",
-   "a": "Len Spencer",
+   "i": "Rev.J.M.Gates-NeedOfPrayer",
+   "f": "Rev_J_M_Gates-Need_Of_Prayer-1926.mp3",
+   "d": 192,
+   "y": 1926,
+   "t": "Need of Prayer",
+   "a": "Rev. J. M. Gates",
    "heard": "2026-12-28",
-   "says": "One of Talmage's sermons, as the recording star Len Spencer performed it: unbelief has built no school and no hospital, and its kindnesses don't add up to one nun's."
+   "says": "Half a minute on prayer, then he and his congregation sing an old hymn, long and slow, with no instruments."
+  },
+  {
+   "i": "WilliamBoothOfTheSalavationArmy-BroughtByBryanEdwinDeanOfLinden",
+   "f": "RopeWantedByWilliamBoothsOwnVoiceIn1910-WilliamBooth.mp3",
+   "d": 135,
+   "y": 1907,
+   "t": "Rope Wanted",
+   "a": "General William Booth",
+   "heard": "2026-12-28",
+   "says": "A young woman goes back into a flood on the Gulf coast for the children, and is found drowned with seven of them tied to her by a rope. The Salvation Army is short of rope, he says: send some."
+  },
+  {
+   "i": "SermonOnTheMountByT.DeWittTalmage1898",
+   "f": "SermonOnTheMount1898.mp3",
+   "d": 58,
+   "y": 1898,
+   "t": "Sermon on the Mount",
+   "a": "Rev. T. De Witt Talmage",
+   "heard": "2026-12-28",
+   "says": "The Beatitudes, in under a minute, in the famous preacher's own voice: the oldest record in the hour."
+  },
+  {
+   "i": "78_who-is-a-christian_evangelist-bob-jones_gbia0060407a",
+   "f": "Who Is a Christian? - Evangelist Bob Jones.mp3",
+   "d": 214,
+   "y": 1922,
+   "t": "Who Is a Christian?",
+   "a": "Evangelist Bob Jones",
+   "heard": "2026-12-28",
+   "says": "Nicodemus, the best man of his day, had to be born again: salvation is a gift, and nobody earns it."
+  },
+  {
+   "i": "78_immortality_william-jennings-bryan_gbia0478552a",
+   "f": "IMMORTALITY - WILLIAM JENNINGS BRYAN.mp3",
+   "d": 183,
+   "y": 1923,
+   "t": "Immortality",
+   "a": "William Jennings Bryan",
+   "heard": "2026-12-28",
+   "says": "If God wakes the acorn and the rosebush, he won't forget us; and of grains of wheat 3,000 years old, from a tomb in Egypt."
   },
   {
    "i": "WilliamBoothOfTheSalavationArmy-BroughtByBryanEdwinDeanOfLinden",
@@ -244,16 +204,58 @@
    "heard": "2026-12-28"
   }
  ],
- "out": [
+ "songs": [
   {
    "i": "Rev.J.C.BurnettTheGospelTrainIsLeaving",
    "f": "Rev. J.C. Burnett - The Gospel train is leaving.mp3",
    "d": 200,
-   "y": 1926,
+   "y": 1927,
    "t": "The Gospel Train Is Leaving",
    "a": "Rev. J. C. Burnett",
    "heard": "2026-12-28",
-   "why": "Sung right through, with an organ: a gospel song, no sermon"
+   "says": "How long has the train been gone? It’s good to have your ticket, and wait at the station till it comes. Sung right through by Burnett and two women, with an organ, though its label says “a sermon with singing”."
+  }
+ ],
+ "out": [
+  {
+   "i": "loc-jukebox-675180-the-prodigal-son",
+   "f": "jukebox-675180_the-prodigal-son.mp3",
+   "d": 182,
+   "y": 1925,
+   "t": "The Prodigal Son",
+   "a": "Rev. Calvin P. Dixon",
+   "heard": "2026-12-28",
+   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+  },
+  {
+   "i": "loc-jukebox-748153-mysteries",
+   "f": "jukebox-748153_mysteries.mp3",
+   "d": 183,
+   "y": 1908,
+   "t": "Mysteries",
+   "a": "William Jennings Bryan",
+   "heard": "2026-12-28",
+   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+  },
+  {
+   "i": "loc-jukebox-675178-as-an-eagle-stirreth-up-her-nest",
+   "f": "jukebox-675178_as-an-eagle-stirreth-up-her-nest.mp3",
+   "d": 183,
+   "y": 1925,
+   "t": "As an Eagle Stirreth Up Her Nest",
+   "a": "Rev. Calvin P. Dixon",
+   "heard": "2026-12-28",
+   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+  },
+  {
+   "i": "loc-jukebox-251246-talmage-on-infidelity",
+   "f": "jukebox-251246_talmage-on-infidelity.mp3",
+   "d": 169,
+   "y": 1908,
+   "t": "Talmage on Infidelity",
+   "a": "Len Spencer",
+   "heard": "2026-12-28",
+   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
   },
   {
    "i": "78_a-drumhead-service-part-1_rev-j-r-parkyn-professor-bennetts-temple-choir_gbia0539138a",

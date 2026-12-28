@@ -151,8 +151,10 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - The survey never looked for sermons, so they're picked by hand in `research/library/sermons.json`: `air`, those that
     take turns in the hour, in the order they take them, which keeps each preacher's weeks apart; `season`, those kept
     for a holiday; `readings`, a preacher's records that read Scripture or hold a service and don't preach, so they
-    aren't counted; `out`, those left out, each with why. A speech recognizer hears each one right through before it
-    airs (`research/library/sermons.py`, the survey workflow's `listen_sermons` part), and `heard` is the day it did.
+    aren't counted; `songs`, a preacher's that are sung right through, which are among the hour's songs, the one of 1927
+    from January 2028; `out`, those left out, each with why, the Jukebox's sides among them, which are left to that
+    station (Matt's call, the same day). A speech recognizer hears each one right through before it airs
+    (`research/library/sermons.py`, the survey workflow's `listen_sermons` part), and `heard` is the day it did.
     `python3 tools/build.py --preview` makes a page that plays them all (`listen/sermons.html`).
   - They share a mark, `sermon`, as a title's versions do. Every crate opens with the one up next (`sacred_crate`), and
     the engine plays it at the first break between records after 8:27 AM Eastern (`SERMON` in

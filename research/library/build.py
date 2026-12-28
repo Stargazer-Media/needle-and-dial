@@ -630,8 +630,9 @@ SAME_SECS = 15
 # Sermons, which these rules kept out, are back in the hour, one a week (Matt's calls of 27 Dec 2026). They share a mark
 # as a title's versions do, and one of them airs every week. The survey never looked for any (a preacher's record is
 # seldom filed as sacred, or as a sermon), so they're picked by hand in sermons.json, each heard first (sermons.py):
-# air, those that take turns in the hour, in the order they take them; season, those kept for a holiday; out, the rest,
-# with why. One the survey finds that isn't listed there comes in by the rules, with the mark.
+# air, those that take turns in the hour, in the order they take them; season, those kept for a holiday; songs, a
+# preacher's records that are sung right through, which join the hour's songs, unmarked; out, the rest, with why. One the
+# survey finds that isn't listed there comes in by the rules, with the mark.
 SERMON, SERMONS = 'sermon', re.compile(r'\bsermons?\b', re.I)
 SERMON_KEPT = '{} only: a sermon kept for its season, not the year-round hour (Matt\'s calls of 27 Dec: sermons on the holidays too, one a week)'
 # Out of the hour by hand, with what a record held as sacred is reserved as instead, if one is: none now (Santa
@@ -710,11 +711,13 @@ def same_record(a, b):
 
 def gramophone_sacred(screen, H, ids, why, newly):
     """The lines of the Gramophone's Sunday-morning hour (cat['s']): its records reserved as SACRED, those of Easter
-    as EASTER_ONLY; one the word list catches held, as its other records are; the sermons last, in their order."""
+    as EASTER_ONLY; one the word list catches held, as its other records are; the preachers' songs among them, by the
+    year each came out, which may be one that joins later (tools/ndlib.py gramophone_crate); the sermons last, in their
+    order."""
     raw, out, per = dict(load('sacred')['records']), [], []
     with open(os.path.join(HERE, 'sermons.json'), encoding='utf-8') as f:
         talks = json.load(f)
-    listed = {r['i'] for name in ('air', 'season', 'out') for r in talks[name]}
+    listed = {r['i'] for name in ('air', 'season', 'songs', 'out') for r in talks[name]}
     g = load('gramophone')['records']  # a record reserved as sacred that the sacred survey didn't find: the Gramophone's survey's
     raw.update({i: dict(g[i], held=True) for i, w in GRAMOPHONE_RESERVED.items() if w == SACRED and i not in raw and i in g})
     # what an earlier run made of the survey's records, made again from these rules (so the result doesn't hang on it)
@@ -790,9 +793,11 @@ def gramophone_sacred(screen, H, ids, why, newly):
         if len(live) > 1:
             for r in live:
                 r.append(tk)
+    row = lambda r: [r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a'], '']  # noqa: E731
+    out += [[row(r)] for r in talks['songs']]
     out.sort(key=lambda o: (o[0][3], o[0][4].lower(), o[0][0]))
-    out.append([[r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a'], '', SERMON] for r in talks['air']])
-    H['reserved'].update({r['i']: SACRED for r in talks['air']} | {r['i']: SERMON_KEPT.format(r['for']) for r in talks['season']})
+    out.append([[*row(r), SERMON] for r in talks['air']])
+    H['reserved'].update({r['i']: SACRED for r in talks['air'] + talks['songs']} | {r['i']: SERMON_KEPT.format(r['for']) for r in talks['season']})
     return ['|'.join(r if len(r) > 7 else r[:6] + ([r[6]] if r[6] else [])) for o in out for r in o]
 
 
