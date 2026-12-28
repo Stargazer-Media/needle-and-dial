@@ -10,7 +10,8 @@
 #            station's name and frequency; call letters are optional, and mostly left out because the
 #            names are long already.
 #   promo:   a line about the station's programs (the program blocks' and the holidays', approved 7 Dec
-#            2026), or its holiday greetings (christmas-greeting and newyear-greeting, approved 9 Dec 2026). "promo NAME: text" for a line with no time in it; for one that names a time, "promo NAME
+#            2026), or its holiday greetings (christmas-greeting and newyear-greeting, approved 9 Dec 2026), and what it has for Easter and
+#            its greeting that day (easter and easter-greeting, approved 27 Dec 2026). "promo NAME: text" for a line with no time in it; for one that names a time, "promo NAME
 #            et: text" and then ct, mt and pt, the same line once for each mainland time zone, the Eastern one
 #            saying "Eastern": the page plays the one for the listener's clock, and the Eastern one to everyone
 #            outside the four zones. It gives the station's name and frequency, as a sweeper does.
@@ -108,6 +109,8 @@ name the-big-story: An hour of The Big Story.
 name crime-club: An hour of Crime Club.
 promo christmas-greeting: Merry Christmas from Whodunit, six-forty. Even private eyes take Christmas off.
 promo newyear-greeting: Happy New Year from Whodunit, six-forty. Another year, another case.
+promo easter: Easter Sunday, two cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.
+promo easter-greeting: Happy Easter from Whodunit, six-forty. Somebody hid the eggs, and we mean to find out who.
 
 == midnight af_nicole seven-sixty
 legal: WGHO New York. Midnight, seven-sixty.
@@ -153,6 +156,8 @@ name the-devil-and-mr-o: An hour of The Devil and Mister O.
 name the-sealed-book: An hour of The Sealed Book.
 promo christmas-greeting: Merry Christmas from Midnight, seven-sixty. Mind what's waiting under the tree.
 promo newyear-greeting: Happy New Year from Midnight, seven-sixty. Leave the old year behind, and don't look back.
+promo easter: Easter weekend: a sleepless night, and a snake loose at sea. Midnight, seven-sixty.
+promo easter-greeting: Happy Easter from Midnight, seven-sixty. Whatever's in the grass, leave it there.
 
 == rocket bm_daniel nine hundred
 city: Los Angeles
@@ -200,6 +205,7 @@ name dimension-x: An hour of Dimension X.
 name exploring-tomorrow: An hour of Exploring Tomorrow.
 promo christmas-greeting: Merry Christmas to Earth and points beyond, from Rocket, nine hundred.
 promo newyear-greeting: Happy New Year from Rocket, nine hundred. Next stop, the future.
+promo easter-greeting: Happy Easter to Earth and points beyond, from Rocket, nine hundred.
 
 == saddle am_michael ten-seventy
 city: Los Angeles
@@ -255,6 +261,8 @@ name the-six-shooter: An hour of The Six Shooter.
 name romance-of-the-ranchos: An hour of Romance of the Ranchos.
 promo christmas-greeting: Merry Christmas from Prairie, ten-seventy. Pull up a chair by the stove.
 promo newyear-greeting: Happy New Year from Prairie, ten-seventy. Here's to new trails.
+promo easter: Easter Sunday, James Stewart rides into a town called Easter Creek. Prairie, ten-seventy.
+promo easter-greeting: Happy Easter from Prairie, ten-seventy. Sunup's early, and so's the coffee.
 
 == laugh af_heart twelve-forty
 legal: WHAH New York. Laugh Line, twelve-forty.
@@ -302,6 +310,8 @@ name bright-star: An hour of Bright Star.
 name old-gold-comedy-theater: An hour of Old Gold Comedy Theater.
 promo christmas-greeting: Merry Christmas from Laugh Line, twelve-forty. Our jokes keep longer than the fruitcake.
 promo newyear-greeting: Happy New Year from Laugh Line, twelve-forty. New year, same old jokes.
+promo easter: An Easter show every evening this week, and on Easter Sunday, Jack Benny's Easters, one after another. Laugh Line, twelve-forty.
+promo easter-greeting: Happy Easter from Laugh Line, twelve-forty. We hid the eggs. We forget where.
 
 == gramophone bf_isabella thirteen-forty
 legal: WGPN New York. The Gramophone, thirteen-forty.
@@ -322,6 +332,8 @@ promo sacred mt: Sunday mornings from six to seven: hymns, spirituals and sacred
 promo sacred pt: Sunday mornings from five to six: hymns, spirituals and sacred songs, on seventy-eights. The Gramophone, thirteen-forty.
 promo christmas-greeting: A merry Christmas from The Gramophone, thirteen-forty.
 promo newyear-greeting: A happy New Year from The Gramophone, thirteen-forty.
+promo easter: Easter Sunday morning: hymns, carols, and the bells of Old Trinity, on seventy-eights. The Gramophone, thirteen-forty.
+promo easter-greeting: A happy Easter from The Gramophone, thirteen-forty.
 
 == storytime bf_emma fifteen hundred
 legal: WPGE New York. Story Hour, fifteen hundred.
@@ -418,6 +430,8 @@ name lafcadio-hearn: Lafcadio Hearn.
 name kate-chopin: Kate Chopin.
 promo christmas-greeting: Merry Christmas from Story Hour, fifteen hundred. Settle in, there's a story coming.
 promo newyear-greeting: Happy New Year from Story Hour, fifteen hundred, where the new year turns a page.
+promo easter: An Easter story every evening this week, and on Easter Sunday, Peter Rabbit and the Velveteen Rabbit. Story Hour, fifteen hundred.
+promo easter-greeting: Happy Easter from Story Hour, fifteen hundred. Hop in, there's a story coming.
 
 == nocturne bm_george eighty-nine point five
 legal: WNOT New York. Nocturne, eighty-nine point five.
@@ -433,6 +447,8 @@ trouble: Nocturne, eighty-nine point five. We're experiencing technical difficul
 promo season: Bach's chorales for Advent and Christmas, and his Magnificat, through the holidays. Nocturne, eighty-nine point five.
 promo christmas-greeting: Merry Christmas from Nocturne, eighty-nine point five.
 promo newyear-greeting: Happy New Year from Nocturne, eighty-nine point five.
+promo easter: Easter Sunday: the Russian Easter Overture, Bach's Easter chorales, and Mahler's Resurrection Symphony. Nocturne, eighty-nine point five.
+promo easter-greeting: Happy Easter from Nocturne, eighty-nine point five.
 
 == freeform af_bella ninety-three point three
 city: Los Angeles
@@ -447,6 +463,7 @@ sweeper: Turn it up. It's all yours. Free Form, ninety-three point three.
 trouble: Free Form, ninety-three point three. We're experiencing technical difficulties. Please stand by.
 promo christmas-greeting: Merry Christmas from Free Form, ninety-three point three.
 promo newyear-greeting: Happy New Year from Free Form, ninety-three point three.
+promo easter-greeting: Happy Easter from Free Form, ninety-three point three.
 
 == tapers bf_lily one-oh-one point nine
 city: Los Angeles
@@ -470,6 +487,8 @@ promo newyear mt: New Year's Day at six, one more New Year's concert. The Taper'
 promo newyear pt: New Year's Day at five, one more New Year's concert. The Taper's Section, one-oh-one point nine.
 promo christmas-greeting: Merry Christmas from The Taper's Section, one-oh-one point nine.
 promo newyear-greeting: Happy New Year from The Taper's Section, one-oh-one point nine. Mics up for another year.
+promo easter: Easter Sunday, the Grateful Dead at the Avalon Ballroom, on Easter Sunday, nineteen sixty-nine. The Taper's Section, one-oh-one point nine.
+promo easter-greeting: Happy Easter from The Taper's Section, one-oh-one point nine.
 
 == mission am_eric twelve hundred
 city: Houston
@@ -490,6 +509,7 @@ promo apollo mt: Christmas Eve from five-eleven: Apollo Eight in lunar orbit, as
 promo apollo pt: Christmas Eve from four-eleven: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
 promo christmas-greeting: Merry Christmas from Mission Control, twelve hundred, to all of you on the good Earth.
 promo newyear-greeting: Happy New Year from Mission Control, twelve hundred. All systems go for another year.
+promo easter-greeting: Happy Easter from Mission Control, twelve hundred, to all of you on the good Earth.
 
 == jukebox af_aoede eleven seventy
 city: Camden
@@ -526,6 +546,8 @@ year 1924-25: This week on the Jukebox, eleven seventy: nineteen twenty-four and
 promo season: Christmas Eve and Christmas Day, the Jukebox plays its Christmas records. The Jukebox, eleven seventy.
 promo christmas-greeting: Merry Christmas from The Jukebox, eleven seventy.
 promo newyear-greeting: Happy New Year from The Jukebox, eleven seventy. A new year of old records is on the way.
+promo easter: Easter Sunday, the Jukebox plays its Easter records, from every year it covers. The Jukebox, eleven seventy.
+promo easter-greeting: Happy Easter from The Jukebox, eleven seventy.
 
 == numbers bf_isabella sixty-nine twenty-five
 # Cast and approved 2 Dec: bf_isabella, all the audition's lines as written. A pirate named for its frequency: no
@@ -543,6 +565,8 @@ sweeper: Pirates, spies, and whatever else is out there. Sixty-nine twenty-five.
 trouble: Sixty-nine twenty-five. We're experiencing technical difficulties. Please stand by.
 promo christmas-greeting: Merry Christmas from sixty-nine twenty-five, wherever you are.
 promo newyear-greeting: Happy New Year from sixty-nine twenty-five. Still no license. Still here.
+promo easter: Easter Sunday: Radio Caroline's second day on the air, and a rabbit with a station of his own. Sixty-nine twenty-five.
+promo easter-greeting: Happy Easter from sixty-nine twenty-five. Still no license. Still hiding eggs.
 
 # 840 (Matt's calls of 9 and 10 Dec 2026): WEMP, News/Talk 840, New York, at night, and KOTW, Hometown Radio 840, a
 # daytimer in Ottumwa, Iowa, by day. Voices cast and every line kept on 10 Dec, from the voice audition

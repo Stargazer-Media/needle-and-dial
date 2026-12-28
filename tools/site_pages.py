@@ -455,33 +455,33 @@ def credits(k, pd):
     if weather_by(k):
         out.append('<h2 id="weather">The weather</h2><p>The weather reports are written for the site from the public-domain records of the '
                    '<a href="https://www.ncei.noaa.gov/">National Centers for Environmental Information</a>, part of NOAA: its Global Historical Climatology Network Daily and Integrated Surface Database.</p>')
-    hol = catalog('holiday') or {}
     seen = set()
     for s in listed:
         c = catalog(s['key'])
         if c and s['key'] != 'jukebox':
             seen.update(uploads(s['key'], c))
-    extra = {}
-    for key, v in hol.items():
-        if not isinstance(v, dict):
-            continue
-        if key == 'nocturne':
-            ups = uploads('nocturne', {'w': v['w'], 'i': '', 'fi': '', 'f': []})
-            ups.pop('', None)
-        elif key in ('gramophone', 'jukebox'):
-            ups = uploads('gramophone', v) if key == 'gramophone' else {}
-        elif key == 'tapers':
-            ups = uploads('tapers', v)
-        elif key == 'storytime':
-            ups = uploads('storytime', v)
-        else:
-            ups = uploads('whodunit', {'s': v.get('s', []) + v.get('c', [])})
-        for i, w in ups.items():
-            if i not in seen:
-                extra.setdefault(i, []).extend(w)
-    if extra:
-        out.append('<h2 id="holiday">Christmas and New Year\'s</h2><p>The holiday programs the stations add from 14 December to New Year\'s Day, beyond the uploads above.</p>'
-                   f'<details><summary>{len(extra):,} uploads</summary><ul class="plain">' + ''.join(credit_line(i, w, rights) for i, w in extra.items()) + '</ul></details>')
+    keys = {s['key'] for s in TABLE['stations']}
+    for name, head, lede in (('holiday', "Christmas and New Year's", "The holiday programs the stations add from 14 December to New Year's Day, beyond the uploads above."),
+                             ('easter', 'Easter', 'The programs, records and poems the stations add for Palm Sunday, Holy Week and Easter, beyond the uploads above.')):
+        extra = {}
+        for key, v in (catalog(name) or {}).items():
+            if key not in keys or key == 'jukebox':  # a season's own tables (its days, its set times); the Library of Congress's sides, credited as one
+                continue
+            if key == 'nocturne':
+                ups = uploads('nocturne', {'w': v['w'], 'i': '', 'fi': '', 'f': []})
+                ups.pop('', None)
+            elif key == 'numbers':
+                ups = uploads('numbers', {'p': v['p'], 'f': []})
+            elif key in ('gramophone', 'tapers', 'storytime'):
+                ups = uploads(key, v)
+            else:
+                ups = uploads('whodunit', {'s': v.get('s', []) + v.get('c', [])})
+            for i, w in ups.items():
+                if i not in seen:
+                    extra.setdefault(i, []).extend(w)
+        if extra:
+            out.append(f'<h2 id="{name}">{esc(typeset(head))}</h2><p>{esc(typeset(lede))}</p>'
+                       f'<details><summary>{len(extra):,} uploads</summary><ul class="plain">' + ''.join(credit_line(i, w, rights) for i, w in extra.items()) + '</ul></details>')
     faces = [f'{esc(s["call"])}\'s are {esc(s["face"])}' for s in listed]
     out.append('<h2>Voices and type</h2><p>The announcers are synthetic voices made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0).</p>'
                '<p>The site is set in Archivo. The call letters on each station\'s poster are drawn from a typeface of their own: ' + ', '.join(faces[:-1]) + f' and {faces[-1]}. '
@@ -519,9 +519,25 @@ def jukebox_xmas():
             "<p>Its one Christmas side plays only on Christmas Eve and Christmas Day.</p>")
 
 
+def easter_records(key):
+    """The Archive items of a record station's that Easter's programs play, and no other week does."""
+    kept = {e.split('|')[0] for e in read('research', 'jukebox', 'easter.json').get('e', [])} if key == 'jukebox' else set(read('research', 'gramophone', 'held.json').get('reserved') or {})
+    return kept & {e.split('|')[0] for e in ((catalog('easter') or {}).get(key) or {}).get('e', [])}
+
+
+def easter_days(key):
+    """The days a record station plays its Easter records on, as a sentence says them."""
+    rows = ((catalog('easter') or {}).get('only') or {}).get(key, [])
+    days = [name for kind, name in (('pa', 'Palm Sunday'), ('gf', 'Good Friday'), ('ea', 'Easter Sunday')) if any(r[2] == kind for r in rows)]
+    return ' and '.join([', '.join(days[:-1]), days[-1]]) if len(days) > 1 else ''.join(days)
+
+
 def left_off():
     jl, jh = read('research', 'jukebox', 'left-out.json'), read('research', 'jukebox', 'held.json')
-    jb = jl.get('left out', {})
+    jb, je, ge = dict(jl.get('left out', {})), easter_records('jukebox'), easter_records('gramophone')
+    if je:  # its Easter sides, on the air on Easter's days: those its builder didn't keep for them are parts without the rest
+        n = len(read('research', 'jukebox', 'easter.json')['e'])
+        jl, jb = {**jl, 'plays': jl['plays'] + len(je)}, {**jb, 'part alone': jb.get('part alone', 0) + jb.get('Easter', 0) - n, 'Easter': n - len(je)}
     gh, nh, lh = read('research', 'gramophone', 'held.json'), read('research', 'numbers', 'held.json'), read('research', 'library', 'held.json')
     hand = read('catalog', 'review', 'held.json').get('files', {})
     why = list((gh.get('why') or {}).values())
@@ -531,7 +547,9 @@ def left_off():
     k = {x: sum(1 for w in why if kind(w) == x) for x in ('copyright', 'parts', 'listen', 'copy', 'broken', 'content')}
     # Records kept for their season, by the season the reason names, and whether the holiday programs play them yet.
     hol = {e.split('|')[0] for e in ((catalog('holiday') or {}).get('gramophone') or {}).get('e', [])}
-    season = collections.Counter((w.split(':')[0], i.split('/')[0] in hol) for i, w in (gh.get('reserved') or {}).items())
+    season = collections.Counter((w.split(':')[0], i.split('/')[0] in hol) for i, w in (gh.get('reserved') or {}).items() if i.split('/')[0] not in ge)
+    if ge:  # Easter's records, on the air on its days: the rest of them are other copies of those
+        k['copy'] += season.pop(('Easter only', False), 0)
     sacred = sum(n for (w, h), n in season.items() if w == 'Sacred' and not h)
     xmas = sum(n for (w, h), n in season.items() if h)
     other = sorted(((n, w.replace(' only', '')) for (w, h), n in season.items() if w != 'Sacred' and not h), key=lambda x: (-x[0], x[1]))
@@ -558,6 +576,7 @@ def left_off():
               'file that is silent, missing, or too short or long to be a whole side.'),
            '</ul>',
            jukebox_xmas(),
+           f"<p>Its {len(je):,} Easter sides play only on {easter_days('jukebox')}.</p>" if je else '',
            also(li(len(jh.get('cleared') or {}), 'sides the word list or the genre would have held, cleared after a listen.',
                    'side the word list or the genre would have held, cleared after a listen.')),
            '<h2>The Gramophone</h2>',
@@ -579,7 +598,8 @@ def left_off():
            also(li(len(gh.get('cleared') or {}), 'records cleared after a listen, which the word list, or a likely dialect lyric, had held.',
                    'record cleared after a listen, which the word list, or a likely dialect lyric, had held.'),
                 li(xmas, "Christmas records that play only in the Christmas and New Year's programs, from 14 December to New Year's Day.",
-                   "Christmas record that plays only in the Christmas and New Year's programs, from 14 December to New Year's Day.")),
+                   "Christmas record that plays only in the Christmas and New Year's programs, from 14 December to New Year's Day."),
+                li(len(ge), f"Easter records that play only on {easter_days('gramophone')}.", 'Easter record that plays only at Easter.')),
            '<h2>6925</h2>',
            '<p>Nothing is held. 6925 plays pirate radio as it went out, offensive content included, under <a href="./#warnh">a warning on the radio\'s page</a>. '
            + (f"Recordings the word list flags get a listen first; {len(nh.get('cleared') or {}):,} have been heard and cleared." if nh.get('cleared') else '') + '</p>',
@@ -587,7 +607,7 @@ def left_off():
            '<p>Every title is checked against the same word list. ' + ('None is held.' if not lh.get('ids') else f"{len(lh.get('ids')):,} are held.") + '</p>',
            '<h2>The old-time radio stations and Story Hour</h2>',
            '<p>Whodunit, Midnight, Rocket, Prairie, Laugh Line and Story Hour play the series and collections a person picked, with no word list. '
-           'Their Christmas and New Year\'s episodes wait for the holiday programs. Story Hour keeps to stories of 5 to 55 minutes; a story by a writer known '
+           'Their Christmas, New Year\'s and Easter episodes wait for the holiday programs. Story Hour keeps to stories of 5 to 55 minutes; a story by a writer known '
            'for dialect stories waits for a listen before it airs; and where volunteers read the same story more than once, the cleanest reading plays.</p>',
            '<h2>Nocturne</h2>',
            '<p>A work plays only if it was published early enough to be in the US public domain, and the same goes for an arrangement or an orchestration, '
