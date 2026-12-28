@@ -1317,22 +1317,22 @@ def best_copies(key, cat, data, meas):
     return out, meta
 
 
+HOLIDAYS = (('01-01', '01-08'), ('02-07', '02-21'), ('03-15', '04-30'), ('10-20', '12-31'))  # New Year's, Valentine's Day, Easter, and from Halloween to Christmas
+
+
 def comedies(key):
     """Laugh Line's comedies beyond the OTRR's sets (Matt's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording
     of each broadcast that research/comedies picked (comedypicks.json.gz, in the order they aired), less those kept for a
-    holiday and the series its series.json holds ("held", with why: one Matt hasn't said yes to); and why each that's left
-    out is. The series with the most to play come first."""
+    holiday; and why each that's left out is. The series with the most to play come first. A holiday's name in the title
+    of an episode that aired out of its season (HOLIDAYS) keeps nothing back: a serial sells Christmas cards in August."""
     path = os.path.join(HERE, 'comedypicks.json.gz')
-    out, why, cfgs = {}, defaultdict(int), read('research', 'comedies', 'series.json')['series']
+    out, why = {}, defaultdict(int)
     for name, rows in (load('comedypicks')['series'] if key == 'laugh' and os.path.exists(path) else {}).items():
-        if cfgs[name].get('held'):
-            why[f'{name}, held'] += len(rows)
-            continue
         runs, at = [], {}
         for i, f, secs, t, d in rows:
             if '|' in f:
                 why['a file name the catalogs can\'t hold'] += 1
-            elif kind_of(t, d) or holiday_title(t) or (len(d) == 10 and d[5:7] == '12' and d[8:] >= '20'):
+            elif ((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31'):
                 why['holiday'] += 1
             else:
                 # A set's episodes go together, but those without a date, which play in this order, one after another

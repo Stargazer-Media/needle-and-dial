@@ -138,7 +138,8 @@
    "years": [1937, 1951],
    "minutes": [["1937-01-01", 20, 65]],
    "says": "\\bsn(?:oo|u)k|\\bbrice\\b|\\bdaddy\\b|frank morgan|baron munch",
-   "titles": {"1944-06-01": "Snooks' Screen Test", "1939-12-21": "Good News of 1940", "1943-11-04": "Baby Snooks Goes to Court", "1944-05-18": "Frank Morgan's Spanish Serenade", "1944-12-03": "Daddy Tries to Cure Snooks' Lying", "1945-11-25": "Shopping for the Higgins Family", "1945-12-16": "Baby Snooks Is Lost", "1947-11-28": "Attic Refuge", "1948-03-26": "Snooks Inherits a Million Dollars", "1951-05-01": "Snooks Signs Daddy's Name on Her Report Card"}
+   "titles": {"1944-06-01": "Snooks' Screen Test", "1939-12-21": "Good News of 1940", "1943-11-04": "Baby Snooks Goes to Court", "1944-05-18": "Frank Morgan's Spanish Serenade", "1944-12-03": "Daddy Tries to Cure Snooks' Lying", "1945-11-25": "Shopping for the Higgins Family", "1945-12-16": "Baby Snooks Is Lost", "1947-11-28": "Attic Refuge", "1948-03-26": "Snooks Inherits a Million Dollars", "1951-05-01": "Snooks Signs Daddy's Name on Her Report Card"},
+   "out": {"1939-12-21": "Good News of 1940, an hour of another program, in two halves under one date"}
   },
   "Blondie": {
    "search": ["Blondie"],
@@ -247,7 +248,6 @@
    "sets": {"bickersons_remastered": "", "bickersons_202103": ""},
    "years": [1946, 1951],
    "minutes": [["1946-01-01", 8, 65]],
-   "undated": "index",
    "not": "best of|two routines|round (?:i{2,3}|iv|three)\\b",
    "says": "bickerson|\\bblanche?\\b|\\bjohn\\b|\\bdrene|ameche|langford",
    "titles": {"1947-01-05": "Everybody Has a Baby", "1947-01-12": "Allergic to Dogs", "1947-02-23": "Brother Amos Wrecks John's New Car", "1947-03-16": "Blanche Bets on the Horses", "1948-12-19": "Christmas Eve", "1951-08-28": "John the Shoplifter", "Amos in Jail & the Drene Shampoo Show": "Amos in Jail"}
