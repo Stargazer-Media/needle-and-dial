@@ -2549,7 +2549,6 @@
 "L&A 1940-01-12 (243) Found in Mexico -- Missouri.mp3|833|Lum Flees to Mexico, Missouri|1940-01-12",
 "L&A 1940-01-24 (248) Quarantined in Cabins.mp3|850|Widow Beaumont Arrives with Seven Children|1940-01-24",
 "L&A 1940-03-08 (267) Lizabeth's Fame Grows.mp3|873|Elizabeth's Growing Celebrity|1940-03-08",
-"L&A 1940-03-15 (270) Squire Skimp Rents Store.mp3|824|Squire Rents the Store to Filmmakers|1940-03-15",
 "L&A 1940-03-29 (276) Store Closes to Make Movie.mp3|873|Rehanging the Old Harness|1940-03-29",
 "L&A 1941-05-26 (1) Lum and Abner Reopen Store.mp3|852|Reopening the Jot 'em Down Store|1941-05-26",
 "L&A 1941-05-29 (3) Abner Buys Mr. Dilbeck.mp3|865|Cedric Buys a Partnership Share|1941-05-29",
@@ -2645,7 +2644,6 @@
 "L&A 1947-08-12 (1270) 6,000 Gallons of Formula.mp3|701|6,000 Gallons of Formula|1947-08-12",
 "L&A 1947-08-19 (1274) Gave Formula to Wrong Man.mp3|655|Gave Formula to Wrong Man|1947-08-19",
 "L&A 1947-12-01 (41) Abner in Mount Ida Rodeo.mp3|658|Cactus Abner the Rodeo Cowboy|1947-12-01",
-"L&A 1948-06-02 (173) Lum and Abner Hire Squire to Be Ballyhoo Man.mp3|599|Hire Squire to Be Ballyhoo Man|1948-06-01",
 "L&A 1948-06-03 (174) Squire Assembles Freak Sideshow.mp3|616|Squire Assembles Freak Sideshow|1948-06-03",
 "L&A 1948-06-07 (176) Lum Gives up Trapeze Act.mp3|626|Lum Gives Up Trapeze Act|1948-06-07",
 "L&A 1948-06-16 (183) Zenora's Brother Suspected of Theft.mp3|594|Everyone Suspects Zenora's Brother|1948-06-16",
@@ -2774,6 +2772,7 @@
 "380401_15_April_Fools_Day_Jokes.mp3|879|April Fools' Day in Pine Ridge|1938-04-01",
 "380404_16_Matrimonial_Bureau_Reopens.mp3|886|Reopening the Matrimonial Bureau|1938-04-04",
 "380411_19_Benefits_of_Being_Married.mp3|815|The Benefits of Married Life|1938-04-11",
+"380415_21_Lum_Doesnt_Knowith_of_Photos.mp3|881|Lum Unaware of the Mailed Portraits|1938-04-15",
 "380606_43_Lum_English_Estate.mp3|826|Rumors of an English Estate|1938-06-06",
 "380610_45_Raising_Money_for_Trip.mp3|890|Lum Sells to Squire Skimp|1938-06-10",
 "380615_47_Lums_Ocean_Voyage.mp3|888|Lum Plans an Ocean Voyage|1938-06-15",
@@ -2788,11 +2787,8 @@
 "400216_258_Women_Lock_Men_out_of_Homes.mp3|846|Husbands Locked Out|1940-02-16",
 "400221_260_Women_Want_to_Take_Over.mp3|844|The Compromise Meeting|1940-02-21",
 "400223_261_Election_Will_Be_Held.mp3|872|Women Demand Civic Offices|1940-02-23",
-"410603_6_Cedric_Marketing_Director.mp3|872|Rabbits and a Broken-Down Mule|1941-06-03",
 "410605_7_Marketing_Scheme_Backfires.mp3|856|Marketing Scheme Backfires|1941-06-05",
 "410610_10_Abners_Rabbits_Worth_Money.mp3|884|Abner's Rabbits Worth Money|1941-06-10",
-"410612_11_Showdown_with_Lizabeth.mp3|860|Showdown with Lizabeth|1941-06-12",
-"410613_12_Abner_Stands_up_to_Wife.mp3|878|Abner Stands Up to Wife|1941-06-13",
 "410619_15_Buying_Property_for_Rabbits.mp3|692|Buying Property for Rabbits|1941-06-19",
 "410620_16_Cedric_Buys_the_Property.mp3|694|Cedric Buys the Property|1941-06-20",
 "410826_54_Lum_Buys_Bank_Guard_Uniform.mp3|777|Lum Buys a Bank Guard Uniform|1941-08-26",
@@ -3612,7 +3608,7 @@
 "540215_xx_Lum_Will_Open_Farm_and_Raise_Fishing_Worms.mp3|580|Plans for an Earthworm Farm|1954-02-15",
 "540216_xx_Everyone_Uses_Worm_Breeding_Stock_for_Bait.mp3|576|Worm Breeding Stock as Bait|1954-02-16",
 "540217_xx_Lum_and_Abner_and_Cedric_Go_Fishing_for_Moby_Dick.mp3|572|Fishing for Moby Dick|1954-02-17",
-"540218_xx_Squire_and_Grandpap_Play_Chess.mp3|579|Playing Checkers at the Counter|1954-02-18",
+"540218_xx_Squire_and_Grandpap_Play_Chess.mp3|579|Squire and Grandpap Play Chess|1954-02-18",
 "540222_xx_Everyone_Gets_Scholarship_to_Correspondence_School.mp3|584|Correspondence School Scholarships|1954-02-22",
 "540224_xx_Everyone_Frightened_of_Voice_Coming_from_Trunk.mp3|544|Curiosity Over the Unopened Trunk|1954-02-24",
 "540225_xx_Lum_and_Abner_Open_Trunk_Cant_Believe_Their_Eyes.mp3|605|The Talking Trunk Rumor|1954-02-25",
@@ -3791,8 +3787,6 @@
 "380323_Assembling_The_Bones - d845d2de8a21e71d.mp3|885|Trying to Assemble the Monster Skeleton|1938-03-23"]},
 {"i":"5f8e51b6-67d1-4644-aa68-34a79e265463","n":"Lum and Abner","e":[
 "380328_Punch_Board - b920b9f4e8edd4a9.mp3|885|The Punchboard at the Jot 'em Down Store|1938-03-28"]},
-{"i":"1a7cad24-f3b3-4691-b5d3-3dc92c4080aa","n":"Lum and Abner","e":[
-"380415_21_Lum_Doesnt_Knowith_of_Photos - 7eeee3438af81fd1.mp3|882|Lum Unaware of the Mailed Portraits|1938-04-15"]},
 {"i":"32c9503c-51d0-4cf5-b742-ed4aafcb1cc0","n":"Lum and Abner","e":[
 "380418_Mose_Moots_Wife - 43e1e52511933348.mp3|885|Mose Moots' Wife Intervenes|1938-04-18"]},
 {"i":"2ffdc9d4-0d0e-4ce2-a414-b7032de6e92c","n":"Lum and Abner","e":[
@@ -3842,28 +3836,36 @@
 {"i":"473713ec-691e-4dd5-bc03-8b3c48f95cf9","n":"Lum and Abner","e":[
 "400306_Lizabeth_Catches_Robbers - f5f49172bbf52775.mp3|885|Elizabeth's Heroic Arrest|1940-03-06"]},
 {"i":"5e11fb6e-2213-4cde-9a08-010d9a9c65d5","n":"Lum and Abner","e":[
-"400311_Mr.Volton_Decides_To_Make_A_Movie - 36480b00eb7ad5c9.mp3|885|Talent Scout Plans a Feature Film|1940-03-11"]},
+"Lum and Abner 40-03-11 Movie About Lum and Abner - 6b74d38dc9eeb774.mp3|786|Talent Scout Plans a Feature Film|1940-03-11"]},
 {"i":"8de09530-5dd2-4ddf-b826-e6179970d1ed","n":"Lum and Abner","e":[
-"400313_269_Movie_to_Be_Shot_on_Location - a7c8ad387fe93ba6.mp3|835|Filming on Location in Pine Ridge|1940-03-13"]},
+"400313_269_Movie_to_Be_Shot_on_Location - ae8424178b1f73f0.mp3|812|Filming on Location in Pine Ridge|1940-03-13"]},
+{"i":"1ef2574d-5843-4dd4-a771-98242f87d0e5","n":"Lum and Abner","e":[
+"400315_270_Squire_Skimp_Rents_Store - 6d0b0c590638a8e3.mp3|789|Squire Rents the Store to Filmmakers|1940-03-15"]},
 {"i":"29b217ba-f4e7-4a41-adb0-c373acfe3941","n":"Lum and Abner","e":[
 "400318_271_Lum_Learns_of_Renting_Store - 3b66642bca4ae568.mp3|767|Lum Objects to the Studio Lease|1940-03-18"]},
 {"i":"b4c16a8f-866e-4e60-9e30-aaa89326a3cd","n":"Lum and Abner","e":[
-"400320_Movie_Scripts_Arrive - dfedf58c565cb174.mp3|885|Movie Scripts Arrive|1940-03-20"]},
+"Lum and Abner 40-03-20 Movie Script Arrives - d904834349166c1f.mp3|798|Movie Scripts Arrive|1940-03-20"]},
 {"i":"54c2faf7-f7ba-414f-b431-997c2afcd845","n":"Lum and Abner","e":[
 "400322_273_Lum_and_New_Deal_with_Squire - bf23f8e31c9a96b9.mp3|784|Renegotiating with the Movie Studio|1940-03-22"]},
 {"i":"a20f6e60-d88f-4b05-9f36-0644e258abfb","n":"Lum and Abner","e":[
 "400325_274_Chickens_Come_Home_to_Roost - 430b0b431ab94dc3.mp3|812|Hollywood Cast Arrives in Town|1940-03-25"]},
-{"i":"069e26fe-7c95-4178-a56b-70b1d0f49919","n":"Lum and Abner","e":[
-"400327_Out_Dated_Merchandise - bbcc341626165f03.mp3|885|Crowds Descend on Pine Ridge|1940-03-27"]},
+{"i":"3fcd7350-1066-44e3-846f-fd19e432fd2c","n":"Lum and Abner","e":[
+"400327_275_Wants_Old_Fashioned_Store - 83d42b0665623ce4.mp3|752|Restoring the Vintage Storefront|1940-03-27"]},
 {"i":"60f92d0a-6152-42ce-9b3a-bc6b4c99456d","n":"Lum and Abner","e":[
 "410527_Borrowing_From_Cedric - ccdf4fb530c3f903.mp3|780|Cleaning Up and Seeking Capital|1941-05-27"]},
 {"i":"d27b0738-4f4a-4bdf-bd00-e9e2fb0249d1","n":"Lum and Abner","e":[
 "410530_Schoolhouse_Speech - 614812a9f9bfd5c4.mp3|885|Memorial Day Ceremonies|1941-05-30"]},
 {"i":"43282880-94a8-49bf-aec2-4b137f221f5c","n":"Lum and Abner","e":[
 "lum_and_abner_1941-06-02_grandpap_wants_to_buy_lum_and_abners_mule - 3c8ca41a3407b4d2.mp3|866|Grandpap to Buy Mule|1941-06-02"]},
+{"i":"059d6b9b-9eef-492a-8315-e02c47c9298e","n":"Lum and Abner","e":[
+"410603_Marketing_Manager - f426f7124113109a.mp3|885|Rabbits and a Broken-Down Mule|1941-06-03"]},
 {"i":"5e20d93e-d6e8-4df3-841f-e1a1ebdfcc83","n":"Lum and Abner","e":[
 "410616_13_The_Value_of_Rabbits - 3f907dc410941137.mp3|887|Dress Dummy Like Woman|1941-06-09",
 "410616_Lum_Brags_About_Rabbits - 15cc60b2a258a287.mp3|720|Bookkeeping for the Rabbits|1941-06-16"]},
+{"i":"39faa903-7bfa-49d7-b1ed-f91c97d8aede","n":"Lum and Abner","e":[
+"410612_11_Showdown_with_Lizabeth - 1cc501b5d4b0d57d.mp3|860|Showdown with Lizabeth|1941-06-12"]},
+{"i":"1670fd38-3cff-4d08-ba58-9e86b425171a","n":"Lum and Abner","e":[
+"410613_12_Abner_Stands_up_to_Wife - e76d76bd0ee9877e.mp3|878|Abner Stands Up to Wife|1941-06-13"]},
 {"i":"c2ee5b9e-7ac5-4ee3-9f6d-1e6a0d8e791b","n":"Lum and Abner","e":[
 "410617_Rabbit_Tax - 949bf614c85df942.mp3|720|Owe Taxes on Rabbits|1941-06-17"]},
 {"i":"54ac0474-3abe-4f30-86d0-b67f6b75ae11","n":"Lum and Abner","e":[
@@ -4041,7 +4043,7 @@
 {"i":"15e340cc-c977-43f4-bdb0-7a8c6cb1dba3","n":"Lum and Abner","e":[
 "420619_220_How_to_Boss_Your_Wife - 0c1e1fa56bbc8005.mp3|698|How to Boss Your Wife|1942-06-19"]},
 {"i":"76099baa-8c6a-410b-b120-9c30fe5a41ec","n":"Lum and Abner","e":[
-"420622_Abner_And_Lizabeth - bd67d7a24e98d5d3.mp3|720|Peace for Abner and Elizabeth|1942-06-22"]},
+"420622_221_Peace_for_Abner_Elizabeth - 24b0076c99158238.mp3|717|Peace for Abner and Elizabeth|1942-06-22"]},
 {"i":"958310d8-1636-4495-afa5-d3e4e60cb8fc","n":"Lum and Abner","e":[
 "420623_Lum_Starts_A_Rumor - 4bf3ba83fcc96270.mp3|720|Rumors to Help Abner|1942-06-23"]},
 {"i":"25b10a23-ccbb-435d-9a9f-683e84792af8","n":"Lum and Abner","e":[
@@ -4219,7 +4221,7 @@
 {"i":"87287e8d-2529-4cf5-8a3f-a85476d53113","n":"Lum and Abner","e":[
 "430615_More_Plans - ca4f61a397eaf47c.mp3|751|Lum's Poetic Enthusiasm|1943-06-15"]},
 {"i":"d282146f-9364-4207-bd30-1b2ea30c139b","n":"Lum and Abner","e":[
-"430616_Lum_Edwards_Surrealist - ea6ecb012183aadf.mp3|750|Playing Checkers at the Counter|1943-06-16"]},
+"430616_Lum_Edwards_Surrealist - ea6ecb012183aadf.mp3|750|Lum Edwards, Surrealist|1943-06-16"]},
 {"i":"8cd50d56-c0d2-40e2-9206-5ef96c1c35ca","n":"Lum and Abner","e":[
 "430617_Cedric_Balks_at_Saving - 986d80397e135ce6.mp3|750|Interrupted While Painting|1943-06-17"]},
 {"i":"0e7d7b1a-2b1a-4ebb-8219-11bfc4dce821","n":"Lum and Abner","e":[
@@ -4541,7 +4543,7 @@
 {"i":"6fcf55f9-40f6-4e3d-a829-78b4f3e7e6c7","n":"Lum and Abner","e":[
 "480304_Stranded_In_Pheonix_Arizona - 82b304011510e033.mp3|750|Stranded in Phoenix City|1948-03-04"]},
 {"i":"9208e188-1d76-483c-8ee3-2b4c255cb261","n":"Lum and Abner","e":[
-"480602_Hiring_Squire_To_Be_Ballyhoo_Man - d21a062b3056531b.mp3|750|Hiring Squire to Be Ballyhoo Man|1948-06-02"]},
+"480602_Hiring_Squire_To_Be_Ballyhoo_Man - d21a062b3056531b.mp3|750|Hiring Squire to Be Ballyhoo Man|1948-06-01"]},
 {"i":"1bc74abf-daa1-4804-8bb2-aec28d478228","n":"Lum and Abner","e":[
 "480608_Lum_Thinks_All_Circus_Jobs_Are_Too_Dangerous - 8579605b1eac1735.mp3|750|Lum Thinks Circus Jobs Too Dangerous|1948-06-08"]},
 {"i":"52389185-6370-4b63-9514-d2b9939475fc","n":"Lum and Abner","e":[
@@ -5004,14 +5006,14 @@
 "Fibber McGee and Molly 50-11-28 Parking Meter-Return Razor.mp3|1770|The Electric Razor Complaint|1950-11-28",
 "Fibber McGee and Molly 50-12-05 Dinner at Latrivia'sa.mp3|1770|Dinner Invitation to Mayor La Trivia's|1950-12-05",
 "Fibber McGee and Molly 50-12-12 Bank Night at the Movies.mp3|1770|Bank Night and the Casino Scheme|1950-12-12",
-"Fibber McGee and Molly 51-01-02 Fixing Teeny's Sled.mp3|1770|Dismantling the Mantle Clock|1951-01-02",
+"Fibber McGee and Molly 51-01-02 Fixing Teeny's Sled.mp3|1770|Fixing Teeny's Sled|1951-01-02",
 "Fibber McGee and Molly 51-01-09 Circular Mailers.mp3|1770|Folding Circulars for Five Percent|1951-01-09",
 "Fibber McGee and Molly 51-01-16 Fibber Fights A Ticket.mp3|1770|Cutting Across the City Hall Lawn|1951-01-16",
 "Fibber McGee and Molly 51-01-23 Fibber's Belongings.mp3|1770|Missing Possessions and Indian Clubs|1951-01-23",
 "Fibber McGee and Molly 51-01-30 Skating Party.mp3|1770|The Great Skating Party Idea|1951-01-30",
 "Fibber McGee and Molly 51-02-06 Breakfast in Bed for Molly.mp3|1770|Breakfast in Bed for Molly|1951-02-06",
 "Fibber McGee and Molly 51-02-13 Nasty Letter to Fred Nitney.mp3|1770|Nasty Letter to Fred Nittany|1951-02-13",
-"Fibber McGee and Molly 51-02-20 Express Company Robbers.mp3|1770|Helping Strangers with Car Trouble|1951-02-20",
+"Fibber McGee and Molly 51-02-20 Express Company Robbers.mp3|1770|The Express Company Bandits|1951-02-20",
 "Fibber McGee and Molly 51-02-27 Trip to Peoria.mp3|1770|Packing Novelties for the Peoria Convention|1951-02-27",
 "Fibber McGee and Molly 51-03-06 Molly's Checkup.mp3|1770|Ole's Medical Checkup and Bowling Fitness|1951-03-06",
 "Fibber McGee and Molly 51-03-13 Antique Vase.mp3|1770|Hunting for a Clerk in the Antique Shop|1951-03-13",
@@ -5122,7 +5124,7 @@
 "Fibber McGee and Molly 53-11-26 Fall Leaves.mp3|870|Hosting Mr. Wimple at 79 Wistful Vista|1953-11-25",
 "Fibber McGee and Molly 53-12-10 Waiting for War Dept Call.mp3|870|Party Line Tangles Stall the Washington Call|1953-12-10",
 "Fibber McGee and Molly 53-12-11 Army Want's Gas Mask Back.mp3|870|The War Department Phone Call Clears the Wires|1953-12-11",
-"Fibber McGee and Molly 53-12-14 Cleaning Lady.mp3|870|Hiring Help for Winter Housecleaning|1953-12-14",
+"Fibber McGee and Molly 53-12-14 Cleaning Lady.mp3|870|The McGees Hire a Cleaning Lady|1953-12-14",
 "Fibber McGee and Molly 53-12-15 Molly's Lost Earring.mp3|870|Molly Loses an Earring at the Cinema|1953-12-15",
 "Fibber McGee and Molly 53-12-18 Tax Check Down in Grating.mp3|870|Waiting for the Property Tax Refund Check|1953-12-18",
 "Fibber McGee and Molly 54-01-18 Citizen X Contest-Bonton.mp3|870|Deciphering Clues in the Citizen X Contest|1954-01-18",
@@ -5188,17 +5190,17 @@
 "FMM 1953-01-27 (718) McGee's Giant Icicle.mp3|1752|The Giant Icicle on the Eaves|1953-01-27",
 "FMM 1953-02-03 (719) Installing A Wall Safe.mp3|1715|Installing a Wall Safe for Valuables|1953-02-03",
 "FMM 1953-04-07 (728) Elks Club Vaudeville Show.mp3|1860|Rehearsing for the Elks Vaudeville Show|1953-04-07",
-"FMM 1953-04-14 (729) McGee's False Alarm.mp3|1832|Indoor Golf Driving Practice|1953-04-14",
+"FMM 1953-04-14 (729) McGee's False Alarm.mp3|1832|McGee's False Alarm|1953-04-14",
 "FMM 1953-06-30 (740) Fishing Trip (Last 30 Minute Show).mp3|1718|Fishing Trip|1953-06-30",
-"FMM 1954-06-14 (921) Clearing Out Fire Hazards.mp3|860|Fixing the Frayed Electric Iron Cord|1954-06-14",
+"FMM 1954-06-14 (921) Clearing Out Fire Hazards.mp3|860|Clearing Out Fire Hazards|1954-06-14",
 "FMM 1954-06-17 (924) Registering Hobby Entries.mp3|869|Supervising the Hobby Show Booth Construction|1954-06-17",
-"FMM 1954-06-18 (925) A Successful Show.mp3|862|Opening Preparations at the Elks Club|1954-06-18",
+"FMM 1954-06-18 (925) A Successful Show.mp3|862|A Successful Show|1954-06-18",
 "FMM 1954-06-22 (927) Umpire McGee.mp3|861|Outfitting a Baseball Umpire Uniform|1954-06-22",
 "FMM 1954-06-24 (929) Boating at Dugan's Lake.mp3|862|Motorboat Outing on Dugan's Lake|1954-06-24",
-"FMM 1954-07-02 (935) Bob Stanley's Trial Concludes.mp3|858|Waiting for the Missing Defendant in Court|1954-07-02",
-"FMM 1954-07-07 (938) Lemonade Stand.mp3|857|The FHA Mortgage Payment and Uncle's Gun|1954-07-07",
-"FMM 1954-07-08 (939) Mesmerizing Molly.mp3|856|Coin Toss Excuses to Avoid Washing Dishes|1954-07-08",
+"FMM 1954-07-07 (938) Lemonade Stand.mp3|857|The Lemonade Stand|1954-07-07",
+"FMM 1954-07-08 (939) Mesmerizing Molly.mp3|856|Mesmerizing Molly|1954-07-08",
 "FMM 1954-07-09 (940) Jaywalking is No Thrill.mp3|859|Buying Police Thrill Circus Tickets|1954-07-09",
+"FMM 1954-07-13 (942) Professor Analyzes Dinosaur Bone.mp3|854|Consulting Professor von Kleinmetz on a Fossil|1954-07-13",
 "FMM 1954-07-15 (944) Planning A Theater Party.mp3|858|Organizing a Drive-in Movie Party|1954-07-15",
 "FMM 1954-07-16 (945) World Premier.mp3|862|World Premiere of Lasso Law at the Drive-in|1954-07-16",
 "FMM 1954-07-19 (946) Visiting Stringbean Wilson.mp3|862|Visiting Amateur Radio Operator Stringbean Wilson|1954-07-19",
@@ -5219,13 +5221,13 @@
 "FMM 1954-09-01 (979) Executive McGee.mp3|857|Executive McGee|1954-09-01",
 "FMM 1954-09-02 (980) Fibber Repairs Radio.mp3|863|Fibber Repairs the Radio|1954-09-02",
 "FMM 1954-09-09 (985) Refund for Fibber's Shirt.mp3|862|Refund for Fibber's Shirt|1954-09-09",
-"FMM 1954-09-12 (986) McGee's Fortune.mp3|859|Rendezvous in a Blue Serge Suit|1954-09-12",
+"FMM 1954-09-12 (986) McGee's Fortune.mp3|859|McGee's Fortune|1954-09-12",
 "FMM 1954-09-14 (988) Molly's Parlimentary Procedure.mp3|864|Molly's Parliamentary Procedure|1954-09-14",
-"FMM 1954-09-15 (989) Thirsty McGee.mp3|861|Thirty McGee|1954-09-15",
+"FMM 1954-09-15 (989) Thirsty McGee.mp3|861|Thirsty McGee|1954-09-15",
 "FMM 1954-09-16 (990) Lost Library Book.mp3|860|Lost Library Book|1954-09-16",
 "FMM 1954-09-19 (991) Your Three Minutes Are Up.mp3|861|Your Three Minutes Are Up|1954-09-19",
 "FMM 1954-09-21 (993) Frog Hunting at Dugan's Lake.mp3|864|Frog Hunting at Dugan's Lake|1954-09-21",
-"FMM 1954-09-28 (998) Golden Gov.mp3|860|Golden Glove|1954-09-28",
+"FMM 1954-09-28 (998) Golden Gov.mp3|860|Golden Gov|1954-09-28",
 "FMM 1954-09-30 (1000) Advice And Content.mp3|857|Thoughtful McGee|1954-09-30",
 "FMM 1954-10-05 (1003) Old Vic.mp3|867|Old Vic|1954-10-05",
 "FMM 1954-10-06 (1004) Wedding Belle.mp3|858|Wedding Belle|1954-10-06",
@@ -5284,7 +5286,7 @@
 "FMM 1955-05-05 (1155) Doc's New Car.mp3|868|Doc's New Car|1955-05-05",
 "FMM 1955-05-08 (1156) McGee's Letter to Congress.mp3|867|McGee's Letter to Congress|1955-05-08",
 "FMM 1955-05-11 (1159) Fibber's 1000 Business Cards.mp3|861|Fibber's 1000 Business Cards|1955-05-11",
-"FMM 1955-05-16 (1162) McGee's Chili Recipe.mp3|872|McGee's Activity Guide|1955-05-16",
+"FMM 1955-05-16 (1162) McGee's Chili Recipe.mp3|872|McGee's Chili Recipe|1955-05-16",
 "FMM 1955-05-17 (1163) Fix-It Day.mp3|868|Fix-It Day|1955-05-17",
 "FMM 1955-05-18 (1164) Plans to Run Walt's Malt Shop.mp3|869|Plans to Run Walt's Malt Shop|1955-05-18",
 "FMM 1955-05-23 (1167) McGee's Corset.mp3|870|McGee's Corset|1955-05-23",
@@ -5311,7 +5313,7 @@
 "FMM 1956-01-31 (1282) The New Phone System.mp3|864|The New Phone System|1956-01-31",
 "FMM 1956-02-16 (1294) Deputy Sheriff, McGee.mp3|868|Deputy Sheriff, McGee|1956-02-16",
 "FMM 1956-02-21 (1297) Doc Gamble Looks For A New Office.mp3|870|Doc Gamble Looks for a New Office|1956-02-21",
-"FMM 1956-02-27 (1301) Molly's Beauty Shop Appointment.mp3|861|Frozen Two Thousand Dollar Bill|1956-02-27",
+"FMM 1956-02-27 (1301) Molly's Beauty Shop Appointment.mp3|861|Molly's Beauty Shop Appointment|1956-02-27",
 "FMM 1956-02-28 (1302) Mr. Wimple is Going to Chicago.mp3|861|Wimple Moving to Chicago|1956-02-28",
 "FMM 1956-03-06 (1307) Garbage Disposal.mp3|862|New Garbage Disposal Unit|1956-03-06",
 "FMM 1956-03-15 (1314) McGee Organizes the Women's Brigade.mp3|869|Preparation for Spring Cleaning|1956-03-15",
@@ -5517,19 +5519,19 @@
 "530303_Breakfast_In_Bed_For_Molly - 299772482b3a8243.mp3|1759|Serving Molly Hotcakes in Bed|1953-03-03"]},
 {"i":"fmm15minuteseries","n":"Fibber McGee and Molly","e":[
 "531111McgeeHuntsForHisHuntingLicense.mp3|868|Hunting for the Missing Duck License|1953-11-11",
-"531112ShoppingForTheHunt.mp3|866|Stocking Provisions for the Duck Blind|1953-11-12",
+"531112ShoppingForTheHunt.mp3|866|Buying Food for the Hunting Trip|1953-11-12",
 "531113ToTheHunt.mp3|868|Departure for Lake Wapahokie|1953-11-13",
 "531116ItsRaining.mp3|862|Duck Hunting Trapped in a Rainy Cabin|1953-11-16",
 "531117TheHuntBegins.mp3|864|Dawn in the Lake Wapahokie Duck Blind|1953-11-17",
 "531118McgeeReturnsHome.mp3|864|The Triumphant Hunter Returns Home|1953-11-18",
-"531119McgeeCantSleep.mp3|862|Eavesdropping on the Neighborhood Party Line|1953-11-19",
+"531119McgeeCantSleep.mp3|862|Fibber Goes to Bed at Seven O'Clock|1953-11-19",
 "531124SellingTheRingToDoc.mp3|872|Selling the Pawned Ring to Dr. Gamble|1953-11-24",
 "531130HallMirrorRe-silvered.mp3|872|Liberation from Fifty-Six Years of Bad Luck|1953-11-30",
 "531201PhotoContest.mp3|872|Investing the Club Fund in a Photo Contest|1953-12-01",
 "531202CandidCameraFiend.mp3|872|Stalking Unusual Shots as a Candid Camera Fiend|1953-12-02",
 "531203ProcessingTheFilm.mp3|868|Developing the Cat Scoop in the Darkroom|1953-12-03",
-"53120475PrizePhotograph.mp3|868|Searching for the Hidden Cat Tail Negative|1953-12-04",
-"531207TheMissingPicture.mp3|868|Sifting Ash for the Burned Traffic Negative|1953-12-07",
+"53120475PrizePhotograph.mp3|868|Fibber Loses a Photo Worth $75|1953-12-04",
+"531207TheMissingPicture.mp3|868|Fibber Finds the $75 Photo|1953-12-07",
 "531208ACallFromWashington.mp3|868|The Urgent Long-Distance Call from Washington|1953-12-08",
 "531209WaitingForTheCall.mp3|868|Waiting by the Phone for Washington, D.C.|1953-12-09",
 "540119WorkingOnTheToaster.mp3|866|Fixing the Kitchen Toaster Amid Contest Fever|1954-01-19",
@@ -5537,22 +5539,22 @@
 "540122McgeesBirthday.mp3|857|Celebrating Fibber's Birthday at Breakfast|1954-01-22",
 "540126CelebrityMolly.mp3|857|Molly Unmasked as the Secret Citizen X|1954-01-26",
 "540127InheritTheWinded.mp3|858|Studying Law Books for a Three-Dollar Lawsuit|1954-01-27",
-"540128SouthAtlantic.mp3|861|Reading Pulp Sci-Fi Western Adventures in Bed|1954-01-28",
+"540128SouthAtlantic.mp3|861|Going to See South Atlantic|1954-01-28",
 "540201BankingOnIt.mp3|859|Fibber's Bank Statement|1954-02-01",
 "540203InferiorDecorators.mp3|855|Painting the Servicemen's Center Lounge|1954-02-03",
-"540204CheckAndDoubleCheck.mp3|854|The Monthly Electric Light Bill|1954-02-04",
+"540204CheckAndDoubleCheck.mp3|854|Writing Checks with Teeny's Ink|1954-02-04",
 "540205AThingAsLovelyAsATree.mp3|858|Disposing of the Dead Christmas Tree|1954-02-05",
 "540208DialMForMyrt.mp3|856|The New Dial Telephone System|1954-02-08",
 "540209InAPickle.mp3|857|Reversed Shower Faucets and Neighbor Ingram|1954-02-09",
 "540212OpenHouse.mp3|855|Showing Ingram's House to Prospects|1954-02-12",
 "540215ThereGoesTheNeighborhood.mp3|856|Showing the House to Mrs. Potts|1954-02-15",
-"540216ClosetCase.mp3|854|Hunting for Fox Fur Earmuffs|1954-02-16",
+"540216ClosetCase.mp3|854|Installing a Light in Fibber's Closet|1954-02-16",
 "540217TheOldMasterPainter.mp3|863|Renting the House to New Tenants|1954-02-17",
 "540218NoisesInTheAttic.mp3|859|Molly Is Caught in the Attic|1954-02-18",
 "540219MoviesAreYourBestEntertainment.mp3|861|Movie Statistics and Matinee Outings|1954-02-19",
 "540222FatherOfOurCountry.mp3|864|Honoring Washington's Birthday|1954-02-22",
 "540223BigGameHunter.mp3|863|Embellishing the Frozen Water Pipe Tale|1954-02-23",
-"540225AllTheNewsThatsFitToPrint.mp3|864|McGee's Backward Snow Skis|1954-02-25",
+"540225AllTheNewsThatsFitToPrint.mp3|864|The Eight-Year-Old Newspaper|1954-02-25",
 "540226TrophyWife.mp3|862|Polishing the Old Athletic Trophy|1954-02-26",
 "540301PeaceInTheValet.mp3|861|Dispute with the Parking Attendant|1954-03-01",
 "540302ATaxingProblem.mp3|863|Calculating Medical Tax Deductions|1954-03-02",
@@ -5560,48 +5562,47 @@
 "540304AMotherOfAnInvention.mp3|862|The McGee Jet Ketchup Gun|1954-03-04",
 "540305Mr.MigginsGoesToWistfulVista.mp3|861|Awaiting the Condiment Company Representative|1954-03-05",
 "540308TheStung.mp3|865|The Envelope Confidence Trick|1954-03-08",
-"540309OpportunityKnocks.mp3|866|Practicing on Quilby's Cash Register|1954-03-09",
+"540309OpportunityKnocks.mp3|866|The Variety Store Opportunity|1954-03-09",
 "540310MissedManagement.mp3|863|Temporary Manager at Quilby's Store|1954-03-10",
 "540311HardSellCrab.mp3|862|Waiting for Customers at Quilby's|1954-03-11",
-"540312DeepFreeze.mp3|864|Drumming Up Trade for the Variety Store|1954-03-12",
+"540312DeepFreeze.mp3|864|Promoting Business|1954-03-12",
 "540315HotAir-waves.mp3|864|Evaluating Variety Store Profits|1954-03-15",
 "540407SleepwalkingMcgee.mp3|860|Nighttime Sleepwalking Commotion|1954-04-07",
-"540408ButtonButtonWhosGotTheButton.mp3|859|Rescued from the Front Yard Maple Tree|1954-04-08",
+"540408ButtonButtonWhosGotTheButton.mp3|859|Fibber Loses a Coat Button|1954-04-08",
 "540409BrandNewKey.mp3|859|The Missing Overcoat Button Mystery|1954-04-09",
-"540412IdRatherFightThanSwitch.mp3|861|Fearing Arrest for the Jewel Robbery|1954-04-12",
-"540413McgeeConsultsALawyer.mp3|863|Terrified of the Crime Laboratory|1954-04-13",
-"540414JewelryRobberySolved.mp3|858|Dr. Gamble's Mobile Car Telephone|1954-04-14",
-"540415FreewayRide.mp3|864|Spring Drive with Dr. Gamble|1954-04-15",
-"540416McgeeIsEasterEggChairman.mp3|860|Mabel and Molly Attend South Pacific|1954-04-16",
+"540412IdRatherFightThanSwitch.mp3|861|Turning Fibber In|1954-04-12",
+"540413McgeeConsultsALawyer.mp3|863|Hiring a Lawyer|1954-04-13",
+"540414JewelryRobberySolved.mp3|858|The Jewel Robbery Is Solved|1954-04-14",
+"540415FreewayRide.mp3|864|The Freeway Ride|1954-04-15",
 "540419HonestInjun.mp3|862|Boasting of Scouting Honors to Neighborhood Kids|1954-04-19",
 "540420GettumUpScout.mp3|864|Preparing to Lead a Woodland Nature Hike|1954-04-20",
 "540421BacksToNature.mp3|861|Nature Hike|1954-04-21",
 "54042240000CopiesOfPartlyTrue.mp3|857|Waiting for Partly True Detective Magazine|1954-04-22",
 "540423UnloadingTheMagazines.mp3|864|Forty Thousand Magazines on the Front Porch|1954-04-23",
-"540426ItSuitsYou.mp3|862|The Reversed Alarm Clock Hands|1954-04-26",
+"540426ItSuitsYou.mp3|862|Fibber's Old Suit|1954-04-26",
 "540427IGotStung.mp3|861|The Wasp Nest Over the Garage|1954-04-27",
 "540428TennisRacket.mp3|856|Restringing the Vintage Tennis Racket|1954-04-28",
 "540503BeyondRepair.mp3|860|Cobbler Refuses to Resole Worn-Out Shoes|1954-05-03",
 "540505TheMcgeesGiveDocAnOrchidPlant.mp3|857|Buying a Plant for Dr. Gamble|1954-05-05",
 "540506DontTouchThatDial.mp3|861|Babysitting Little Teeny for an Evening|1954-05-06",
-"540507CarversCoffeeSlogan.mp3|860|The Giant Monthly Grocery Shopping List|1954-05-07",
+"540507CarversCoffeeSlogan.mp3|860|Carver's Coffee Slogan Contest|1954-05-07",
 "540510YouAndYourEducation.mp3|857|Enrolling in Adult Night School|1954-05-10",
 "540517TheTrialOfFibberMcgee.mp3|859|Fibber on Trial in Municipal Court|1954-05-17",
 "540518QuickAsAFlash.mp3|859|Midnight Howls from Flash the Dog|1954-05-18",
-"540519ChimeOnMyHands.mp3|861|The Old Timer's Social Call|1954-05-19",
+"540519ChimeOnMyHands.mp3|861|Repairing the Door Chimes|1954-05-19",
 "540520DogDazed.mp3|858|Flash Returns to the Front Lawn|1954-05-20",
 "540521EditingTheTelephoneIndex.mp3|857|Organizing Names in the New Telephone Directory|1954-05-21",
 "540524ChemistMcgee.mp3|858|Explosions in the Garage Chemistry Lab|1954-05-24",
-"540525GarageAfire.mp3|865|Daydreaming Over Burned Chemistry Experiments|1954-05-25",
+"540525GarageAfire.mp3|865|Garage Afire|1954-05-25",
 "540526HoldingThingsTogether.mp3|861|Inventing McGee's Steel Seal Metal Glue|1954-05-26",
-"540527GluedToThePhone.mp3|859|Calling the White House with Steel Seal|1954-05-27",
+"540527GluedToThePhone.mp3|859|How to Market the Stickum|1954-05-27",
 "540531LeavingOnTheSecretMission.mp3|865|The Midnight Flight to Philadelphia|1954-05-31",
-"540601FoilingTheSpy.mp3|858|Suspecting a Secret Agent on the Airplane|1954-06-01",
+"540601FoilingTheSpy.mp3|858|The Stranger Could Be a Spy|1954-06-01",
 "540602ArrivingAtTheShipyard.mp3|857|Limousine Ride to the Naval Shipyard|1954-06-02",
 "540603PlentyOfMoneyAndYou.mp3|859|Successful Steel Seal Test|1954-06-03",
 "540604McgeeReceivesACollectTelegram.mp3|864|A Pricey Collect Telegram from Uncle Dennis|1954-06-04",
 "540607The350PoundCrate.mp3|860|Unloading the Three-Hundred-Pound Freight Box|1954-06-07",
-"540608McgeeIsLosingHisHair.mp3|858|Fretting Over Sudden Baldness|1954-06-08",
+"540608McgeeIsLosingHisHair.mp3|858|McGee Is Losing His Hair|1954-06-08",
 "540609FixingTheWashingMachine.mp3|864|Amateur Repairs on the Washing Machine|1954-06-09",
 "551202FeedingTheDog.mp3|861|Feed 'Em and Weep|1954-09-26",
 "541107ItsAGas.mp3|857|It's a Gas!|1954-11-07",
@@ -5620,11 +5621,13 @@
 "540616 Chairman of Elks Hobby Show.mp3|862|Appointed Chairman of the Elks Hobby Show|1954-06-16",
 "540621 Molly's Sewing Machine.mp3|856|Molly's Jammed Electric Sewing Machine|1954-06-21",
 "540623 Counterfeiters in Wistful Vista.mp3|856|Hunting Counterfeiters in Wistful Vista|1954-06-23",
-"540705 McGee's New Electric Mower.mp3|855|Dodging the Backyard Lawnmower Chore|1954-07-05",
-"540706 Building a Professional Lemonade Stand.mp3|858|Postponing Household Repairs in the Summer Heat|1954-07-06",
+"540702 Stranger Won Trial.mp3|855|The Stranger Won His Trial|1954-07-02",
+"540705 McGee's New Electric Mower.mp3|855|McGee's New Electric Mower|1954-07-05",
+"540706 Building a Professional Lemonade Stand.mp3|858|Building a Professional Lemonade Stand|1954-07-06",
 "540712 Spading the Flower Bed for Molly.mp3|861|Spading the Backyard Petunia Bed|1954-07-12",
 "540714 Dr Eichelberger Visits.mp3|857|Dr. Eichelberger Inspects the Dinosaur Bone|1954-07-14",
 "540727 Making Peach Preserves.mp3|859|Making Peach Preserves|1954-07-27",
+"540729 McGee Builds Air Conditioner.mp3|862|McGee Builds Own Air Conditioner|1954-07-29",
 "540805 The Big Star.mp3|861|Star of the Last of Magnolia Manor|1954-08-05",
 "540811 Checking Safe Deposit Box Holdings.mp3|860|Checking Safe Deposit Box Holdings|1954-08-11",
 "540812 Old Newsboy's Day.mp3|859|Old Newsboy's Day|1954-08-12",
@@ -5702,7 +5705,7 @@
 "560302 Molly Gets A New Dress.mp3|860|Whitney's Garden Party|1955-05-31",
 "560301 McGee Gets A Haircut.mp3|862|Haircut at Joe's|1955-06-02",
 "550605 Lawn Party at Toops'.mp3|871|Lawn Party at Toops|1955-06-05",
-"550606 McGee's Activity Guide.mp3|868|McGee's Chili Con Carne|1955-06-06",
+"550606 McGee's Activity Guide.mp3|868|McGee's Activity Guide|1955-06-06",
 "550608 A Dime's Worth.mp3|867|A Dime's Worth|1955-06-08",
 "550609 Night Clubbing.mp3|871|Nightclubbing|1955-06-09",
 "550612 The Strange Gopher.mp3|868|The Mechanical Gopher|1955-06-12",
@@ -5743,24 +5746,20 @@
 "560229 A Sendoff For Mr. Wimple.mp3|860|Send-Off Party|1956-02-29",
 "560305 McGee And Wimple Look At A New Car.mp3|861|Looking at New Cars|1956-03-05",
 "560307 The Found License Plate.mp3|866|Lost License Plates|1956-03-07",
-"560308 Out Of Postage Stamps.mp3|864|McGee Family Tree|1956-03-08",
+"560308 Out Of Postage Stamps.mp3|864|Out of Postage Stamps|1956-03-08",
 "560312 A Painting For the Elks.mp3|869|Portrait of Washington for Elks Club|1956-03-12",
 "560313 McGee Stops the Freeway.mp3|866|Freeway Through 79 Wistful Vista|1956-03-13",
 "560314 McGee Diverts the Freeway.mp3|873|McGee Diverts Freeway|1956-03-14",
 "560319 The Genuine Australian Boomerang.mp3|867|McGee's Boomerang|1956-03-19",
 "560321 McGee Shops For A Classic Book.mp3|867|Buying a Book|1956-03-21"]},
 {"i":"4854a185-3554-4045-8733-948fab55ae41","n":"Fibber McGee and Molly","e":[
-"540625TheCarWreck - 77068cbf6661db86.mp3|862|Repainting House Number Seventy-Nine on the Curb|1954-06-25"]},
+"540625TheCarWreck - 77068cbf6661db86.mp3|862|The Car Wreck|1954-06-25"]},
 {"i":"df39d080-8658-4926-a152-317f0d64349c","n":"Fibber McGee and Molly","e":[
-"540628BeingTruthfulInCourt - b5fc214bf2ba13d8.mp3|860|Refusing to Alter Traffic Accident Testimony|1954-06-28"]},
+"540628BeingTruthfulInCourt - b5fc214bf2ba13d8.mp3|860|Being Truthful in Court|1954-06-28"]},
 {"i":"b0de8c6d-5175-49ae-86a1-2b6819fa0dfa","n":"Fibber McGee and Molly","e":[
-"540629StrangerDuckedOutOfTown - d3a7ad555d677812.mp3|857|Visiting the Bailed-Out Accident Defendant|1954-06-29"]},
-{"i":"02d6fdab-8cf8-4eb9-83f1-7f66e48aabc9","n":"Fibber McGee and Molly","e":[
-"540713ProfessorAnalyzesDinosaurBone - 1882b2d3b1b3f9e1.mp3|852|Consulting Professor von Kleinmetz on a Fossil|1954-07-13"]},
+"540629StrangerDuckedOutOfTown - d3a7ad555d677812.mp3|857|Stranger Ducked Out of Town|1954-06-29"]},
 {"i":"99452d32-4954-427d-a622-d6cc4010d381","n":"Fibber McGee and Molly","e":[
 "540728 Heat Wave - 5748d74b4fa83463.mp3|856|Heat Wave|1954-07-28"]},
-{"i":"0a7bdccc-1b9e-4004-8619-c3ce648d4444","n":"Fibber McGee and Molly","e":[
-"540729McgeeBuildsAirConditioner - a30d6e15513b5f34.mp3|862|McGee Builds Own Air Conditioner|1954-07-29"]},
 {"i":"4e6c36d0-c17d-4707-96ce-37ff70b41561","n":"Fibber McGee and Molly","e":[
 "540730InTheCoolOfTheEvening - 3681e53a5a765952.mp3|857|In the Cool of the Evening|1954-07-30"]},
 {"i":"fc82cb2a-43a3-411c-a889-970e4035bc32","n":"Fibber McGee and Molly","e":[
@@ -5919,10 +5918,6 @@
 "The_Couple_Next_Door_-_066_Bathroom_Fixtures_58-03-31_(OTR) - e6fce0407f70ef8b.mp3|848|Colored Bathroom Fixtures|1958-03-31"]},
 {"i":"fe8977ac-a542-42c1-8a8e-64c86d6c1e3c","n":"The Couple Next Door","e":[
 "The Couple Next Door 1958-04-01 (067) April Fool's Day - c9c649be592c0d97.mp3|837|April Fool's Day|1958-04-01"]},
-{"i":"01950e71-07bd-4597-bd72-8db9c5752907","n":"The Couple Next Door","e":[
-"The Couple Next Door 1958-04-02 (068) Chickens And Rabbits - b76c13cf788d1e75.mp3|860|Chickens and Rabbits|1958-04-02"]},
-{"i":"98331064-44b1-4a55-8e23-8c7140f583a0","n":"The Couple Next Door","e":[
-"The Couple Next Door 1958-04-03 (069) Sick Rabbits - 29b4ed8590ff50fc.mp3|833|Sick Rabbits|1958-04-03"]},
 {"i":"2633d164-e5dc-47e7-90b7-d12959fba64b","n":"The Couple Next Door","e":[
 "The Couple Next Door 1958-04-07 (071) Truth About Betsy's Picture - ea9caaf3b5587c47.mp3|829|Truth About Betsy's Picture|1958-04-07"]},
 {"i":"4d6b7556-8220-4f91-a87f-61d0784da92c","n":"The Couple Next Door","e":[
@@ -6848,7 +6843,7 @@
 {"i":"bb972328-6e42-40f8-bfd3-432927a5990b","n":"The Couple Next Door","e":[
 "The Couple Next Door 1960-03-30 (586) Mr Piper's Thin Hair - 35e893371c2fba9a.mp3|825|Tax Examination Begins|1960-03-30"]},
 {"i":"cc469304-5b47-446a-b698-6df13ac827d4","n":"The Couple Next Door","e":[
-"The Couple Next Door 1960-03-31 (587) Toast-Master Of Reunion - e665b2d7c7710baa.mp3|821|Tax Man Gets a Surprise|1960-03-31"]},
+"The Couple Next Door 1960-03-31 (587) Toast-Master Of Reunion - e665b2d7c7710baa.mp3|821|Toastmaster of the Reunion|1960-03-31"]},
 {"i":"912c99cd-4f1a-40df-922f-ad3de9dc7284","n":"The Couple Next Door","e":[
 "The Couple Next Door 1960-04-01 (588) Betsy Plays April Fool's Joke - 258c4f4857665733.mp3|817|Betsy Plays April Fool's Joke|1960-04-01"]},
 {"i":"2a295b5d-dbfd-4c3c-887f-ca61a0aa4027","n":"The Couple Next Door","e":[
@@ -7281,7 +7276,7 @@
 "Goldbergs 1941-10-28 (1076) Bertha And Mr. Way.mp3|564|Bertha and Mr. Way|1941-10-27",
 "Goldbergs 1941-10-29 (1077) Mrs. Nolan's 1000.mp3|582|Mrs. Nolan's Thousand Dollars|1941-10-28",
 "Goldbergs 1941-10-30 (1078) Where Is Mr. Way.mp3|582|Where Is Mr. Way|1941-10-29",
-"Goldbergs 1941-10-31 (1079) Molly Milks A Cow.mp3|547|Dinner Begins|1941-10-30",
+"Goldbergs 1941-10-31 (1079) Molly Milks A Cow.mp3|547|Molly Milks a Cow|1941-10-30",
 "Goldbergs 1941-11-03 (1080) Dr. Cater And Sammy Talk.mp3|552|Dr. Cater and Sammy Talk|1941-10-31",
 "Goldbergs 1941-11-04 (1081) Molly Prepares For Meeting.mp3|571|Molly Attends a Meeting|1941-11-03",
 "Goldbergs 1941-11-05 (1082) Call After Meeting.mp3|510|Call Off Meeting|1941-11-04",
@@ -7721,6 +7716,8 @@
 "Bob and Ray 1949-09-03 How to Impress Your Waitress.mp3|1835|How to Impress the Waitress|1949-09-03",
 "Bob and Ray 1949-09-06 How To Change Horses In Midstream.mp3|1781|How to Change Horses in Midstream|1949-09-06",
 "Bob and Ray 1949-09-14 It's like sex, here to stay!.mp3|1720|It's Like Sex, Here to Stay|1949-09-14",
+"Bob and Ray 1949-09-17 Telegraphic Baseball.mp3|1697|The Question Man|1949-09-17",
+"Bob and Ray 1949-09-19 Just Fancy Bill.mp3|1688|Hum and Strum: Radio Vaudevillians|1949-09-19",
 "Bob and Ray 1949-09-20 Mystery Band Contest.mp3|1707|Satirizing Studio Themes and Sponsors|1949-09-20",
 "Bob and Ray 1949-09-24 Predictions of Things To Come.mp3|1728|Predictions of Things to Come|1949-09-24",
 "Bob and Ray 1949-09-26 Guest - Bandleader Morey Pearl.mp3|1727|The Mystery Band Leader Contest|1949-09-26",
@@ -7771,19 +7768,12 @@
 "Bob and Ray 1959-07-03 (5) Captain Cavalry.mp3|811|Captain Cavalry|1959-07-03",
 "Bob and Ray 1959-07-07 (7) Lawrence Fetchenberger.mp3|934|Lawrence Fechtenberger|1959-07-07",
 "Bob and Ray 1959-07-09 (9) At Home With The Voting Murchisons.mp3|905|At Home|1959-07-09",
-"Bob and Ray 1959-07-13 (11) Charlie Chu, famed oriental sleuth.mp3|791|Gracie's Relatives and Late Cases|1959-07-13",
-"Bob and Ray 1959-07-14 (12) Grand Motel.mp3|936|Grand Motel|1959-07-14",
 "Bob and Ray 1959-07-15 (13) The American League Green Book.mp3|907|The American League Green Book|1959-07-15",
 "Bob and Ray 1959-07-16 (14) Warm Down.mp3|919|Warm Down|1959-07-16",
 "Bob and Ray 1959-07-17 (15) Who's Had It.mp3|915|Who's Had It|1959-07-17",
 "Bob and Ray 1959-07-20 (16) Ingeman Johnson.mp3|842|Ingemar Johansson|1959-07-20",
-"Bob and Ray 1959-07-21 (17) Joe's Bar and Grill.mp3|945|Tex and the Harmony Singers|1959-07-21",
-"Bob and Ray 1959-07-23 (19) Flaming Bombadine.mp3|879|Flaming Bombadine|1959-07-23",
 "Bob and Ray 1959-07-24 (20) Smelly Dave.mp3|915|Smelly Dave|1959-07-24",
-"Bob and Ray 1959-07-27 (21) Planning for the Company Picnic.mp3|878|Planning for the Company Picnic|1959-07-27",
 "Bob and Ray 1959-07-28 (22) Moose Gap, Indiana.mp3|926|Moose Gap, Indiana|1959-07-28",
-"Bob and Ray 1959-07-29 (23) Biff Burns With a Fight Maniac.mp3|876|Biff Burns|1959-07-29",
-"Bob and Ray 1959-07-30 (24) Smelly Dave.mp3|929|Smelly Dave|1959-07-30",
 "Bob and Ray 1959-07-31 (25) Bob and Ray Employee Picnic.mp3|862|Employee Picnic|1959-07-31",
 "Bob and Ray 1959-08-03 (26) Gumshoe Flattery.mp3|915|Gumshoe Flattery|1959-08-03",
 "Bob and Ray 1959-08-04 (27) Who Wants to Know.mp3|916|Who Wants to Know|1959-08-04",
@@ -7799,79 +7789,51 @@
 "Bob and Ray 1959-08-21 (40) Bob and Ray Barber.mp3|855|Bob and Ray Barber|1959-08-21",
 "Bob and Ray 1959-08-24 (41) Arthur Sharp From Duluth.mp3|907|Arthur Schrank from Duluth|1959-08-24",
 "Bob and Ray 1959-08-25 (42) Steve Bosco.mp3|912|Steve Bosco|1959-08-25",
-"Bob and Ray 1959-08-26 (43) Elsie's Filling Station.mp3|910|Elsie's Filling Station|1959-08-26",
 "Bob and Ray 1959-08-27 (44) If Pain Persists.mp3|909|If Pain Persists|1959-08-27",
 "Bob and Ray 1959-08-31 (46) The Skinniest Man.mp3|832|The Skinniest Man|1959-08-31",
-"Bob and Ray 1959-09-04 (50) Wally Ballou On Coney Island.mp3|645|Wally Ballou on Coney Island|1959-09-04",
 "Bob and Ray 1959-09-07 (51) Dean Archer Armstead Report.mp3|903|Jimmy Feeler Welcomes You to Open House|1959-09-07",
-"Bob and Ray 1959-09-08 (52) Tex Blasdale.mp3|667|Tex Blaisdell|1959-09-08",
-"Bob and Ray 1959-09-10 (54) Smelly Dave Found.mp3|876|Smelly Dave Found|1959-09-10",
-"Bob and Ray 1959-09-11 (55) The CBS Wandering Accordionist.mp3|927|The CBS Wandering Accordionist|1959-09-11",
-"Bob and Ray 1959-09-14 (56) One Fella's Family - Going Like Sixty.mp3|924|One Fella's Family Going Like Sixty|1959-09-14",
 "Bob and Ray 1959-09-15 (57) Crooning - Its Origins and Place In The Modern World.mp3|736|Crooning: Its Origins and Place in the Modern World|1959-09-15",
 "Bob and Ray 1959-09-18 (60) Wally Ballou Watches A Boat Die.mp3|903|Wally Ballou Watches a Boat Die|1959-09-18",
-"Bob and Ray 1959-09-22 (62) One Fellas Family.mp3|827|One Fella's Family: By the Seawall|1959-09-22",
-"Bob and Ray 1959-09-23 (63) Public Lawyer.mp3|918|Public Lawyer|1959-09-23",
+"Bob and Ray 1959-09-21 (61) The Bob and Ray Trophy Train.mp3|627|The Bob and Ray Trophy Train|1959-09-21",
 "Bob and Ray 1959-09-24 (64) Grand Motel.mp3|910|Grand Motel|1959-09-24",
-"Bob and Ray 1959-09-29 (67) Wally Ballou in a Bathysphere.mp3|928|Wally Ballou in a Bathysphere|1959-09-29",
 "Bob and Ray 1959-10-01 (69) Jack Headstrong.mp3|945|Jack Headstrong, All-American American|1959-10-01",
 "Bob and Ray 1959-10-02 (70) Bob and Rays Trophy Train.mp3|909|Trophy Train|1959-10-02",
-"Bob and Ray 1959-10-05 (71) Jealousy.mp3|938|Jealousy|1959-10-05",
 "Bob and Ray 1959-10-07 (73) Old West Drama.mp3|888|Old West Drama|1959-10-07",
 "Bob and Ray 1959-10-08 (74) Campaign Microphones.mp3|896|Campaign Microphones|1959-10-08",
-"Bob and Ray 1959-10-09 (75) Wrap Up Time Detective.mp3|901|Wrap Up Time Detective|1959-10-09",
 "Bob and Ray 1959-10-13 (77) Celebrating Columbus Day.mp3|903|Celebrating Columbus Day|1959-10-13",
 "Bob and Ray 1959-10-14 (78) Chat With Champions.mp3|904|Chat with Champions|1959-10-14",
 "Bob and Ray 1959-10-15 (79) Up In The Morning With Winch.mp3|910|Up in the Morning|1959-10-15",
 "Bob and Ray 1959-10-16 (80) Natalie Attired.mp3|895|Natalie Attired|1959-10-16",
 "Bob and Ray 1959-10-19 (81) Weekly Fight With Biff Burns.mp3|885|Weekly Fight with Biff Burns|1959-10-19",
-"Bob and Ray 1959-10-20 (82) Clifford Fleming.mp3|902|Clifford Fleming|1959-10-20",
 "Bob and Ray 1959-10-21 (83) Nick Tinnys Birthday Time.mp3|901|Nick Tinney's Birthday Time|1959-10-21",
-"Bob and Ray 1959-10-22 (84) Setting The Record Straight.mp3|891|Setting the Record Straight|1959-10-22",
 "Bob and Ray 1959-10-23 (85) One Fellas Family.mp3|876|One Fella's Family: Putting Up the Storm Windows|1959-10-23",
-"Bob and Ray 1959-10-26 (86) Professor Graggins Space ship.mp3|881|Professor Groggins' Spaceship|1959-10-26",
 "Bob and Ray 1959-10-27 (87) Wally Ballou Visits A Mapmaker.mp3|885|Wally Ballou Visits a Mapmaker|1959-10-27",
-"Bob and Ray 1959-10-28 (88) Lawrence Fechtenberger.mp3|895|Lawrence Fechtenberger|1959-10-28",
 "Bob and Ray 1959-10-29 (89) Wally Westers Players.mp3|893|Wally Westers Players|1959-10-29",
 "Bob and Ray 1959-10-30 (90) Wally Ballou In New York.mp3|909|Wally Ballou in New York|1959-10-30",
 "Bob and Ray 1959-11-02 (91) Bones Bronson.mp3|912|Bones Bronson|1959-11-02",
 "Bob and Ray 1959-11-03 (92) Late Night with Hank Park.mp3|898|Late Night|1959-11-03",
-"Bob and Ray 1959-11-04 (93) Good Neighbor Award.mp3|879|The Good Neighbor Award|1959-11-04",
 "Bob and Ray 1959-11-05 (94) Charles the Poet.mp3|904|Charles the Poet|1959-11-05",
 "Bob and Ray 1959-11-06 (95) Visit With The Traffic Commissioner.mp3|913|Visit with the Traffic Commissioner|1959-11-06",
-"Bob and Ray 1959-11-09 (96) Gourmet Club.mp3|910|Gourmet Club|1959-11-09",
 "Bob and Ray 1959-11-10 (97) Clock Hospital.mp3|916|Clock Hospital|1959-11-10",
-"Bob and Ray 1959-11-11 (98) Wally Ballou At The Opera.mp3|908|Wally Ballou at the Opera|1959-11-11",
-"Bob and Ray 1959-11-12 (99) Dr. Howard Zickering, Child Expert.mp3|919|Dr. Howard Zickering, Child Expert|1959-11-12",
-"Bob and Ray 1959-11-13 (100) Natalie Attired.mp3|917|Natalie Attired|1959-11-13",
 "Bob and Ray 1959-11-16 (101) Professor Fallinger, Hypnotist.mp3|887|Professor Fallinger, Hypnotist|1959-11-16",
 "Bob and Ray 1959-11-17 (102) Arthur Srank With A Trophy.mp3|925|Arthur Schrank|1959-11-17",
 "Bob and Ray 1959-11-18 (103) Wally Ballou From Hollywood.mp3|910|Wally Ballou from Hollywood|1959-11-18",
 "Bob and Ray 1959-11-19 (104) Arthur Srank From Lansing.mp3|912|Arthur Schrank from Lansing|1959-11-19",
 "Bob and Ray 1959-11-20 (105) Nelson E Plummershatt, Truffle Picker.mp3|914|Nelson E Plummershatt, Truffle Picker|1959-11-20",
-"Bob and Ray 1959-11-24 (107) Shrunken World.mp3|904|Shrunken World|1959-11-24",
-"Bob and Ray 1959-11-25 (108) Lawrence Fetchenberger.mp3|927|Lawrence Fechtenberger: Postponing Rock and Roll|1959-11-25",
 "Bob and Ray 1959-11-27 (110) Steve Bosco, From Annapolis, MD.mp3|874|Steve Bosco, from Annapolis, MD|1959-11-27",
-"Bob and Ray 1959-11-30 (111) Dean Archer Armistead.mp3|870|Dean Archer Armstead and the P-Knuckles|1959-11-30",
 "Bob and Ray 1959-12-01 (112) Wally Ballou At An Invisible Glass Factory.mp3|887|Wally Ballou at an Invisible Glass Factory|1959-12-01",
 "Bob and Ray 1959-12-03 (114) One Fellas Family.mp3|901|One Fella's Family: The Smell of Moss|1959-12-03",
 "Bob and Ray 1959-12-25 (130) One Fella's Family.mp3|639|Al 'Bow Wow' Perthwait|1959-12-04",
 "Bob and Ray 1959-12-07 (116) Army Amateur Hour.mp3|895|Army Amateur Hour|1959-12-07",
 "Bob and Ray 1959-12-08 (117) Tips For Travel To Russia.mp3|998|Tips for Travel to Russia|1959-12-08",
 "Bob and Ray 1959-12-09 (118) Lawrence Fetchenberger.mp3|901|Lawrence Fechtenberger|1959-12-09",
-"Bob and Ray 1959-12-10 (119) Barry Campbell.mp3|893|Barry Campbell|1959-12-10",
-"Bob and Ray 1959-12-16 (123) Wally Ballou in Front Of CBS Studio.mp3|892|Wally Ballou in Front of CBS Studio|1959-12-16",
 "Bob and Ray 1960-01-01 (135) Sports-O-Phone.mp3|871|Sports-O-Phone|1960-01-01",
-"Bob and Ray 1960-01-04 (136) Mr Science.mp3|851|Mr. Science|1960-01-04",
 "Bob and Ray 1960-01-07 (139) The dirtiest town in the U. S. A..mp3|870|The Dirtiest Town in the U.S.A.|1960-01-07",
-"Bob and Ray 1960-01-08 (140) Bob And Ray Employment Agence.mp3|873|Employment Agency|1960-01-08",
-"Bob and Ray 1960-01-11 (141) Let's Take A Tour.mp3|865|Let's Take a Tour|1960-01-11",
 "Bob and Ray 1960-01-12 (142) Dean Archer Armistead.mp3|883|Dean Archer Armstead|1960-01-12",
 "Bob and Ray 1960-01-13 (143) I Know Where They Are.mp3|891|I Know Where They Are|1960-01-13",
 "Bob and Ray 1960-01-14 (144) Special Agent, Paul Delmonico.mp3|873|Special Agent, Paul Delmonico|1960-01-14",
 "Bob and Ray 1960-01-15 (145) One Shot.mp3|877|Sidney Cherise and One Shot|1960-01-15",
 "Bob and Ray 1960-01-19 (147) Good Neighbor Award.mp3|880|Good Neighbor Award|1960-01-19",
-"Bob and Ray 1960-01-20 (148) 1Johnny Crescendo.mp3|903|Johnny Crescendo|1960-01-20",
 "Bob and Ray 1960-01-22 (150) Bob And Ray Report.mp3|860|The Bob and Ray Mailing List|1960-01-22",
 "Bob and Ray 1960-01-25 (151) Wally Ballou At Idlewild Airport.mp3|875|Foggy Day at the Seawall|1960-01-25",
 "Bob and Ray 1960-01-26 (152) McBeattie Family Singers.mp3|881|McBeattie Family Singers|1960-01-26",
@@ -7882,22 +7844,18 @@
 "Bob and Ray 1960-02-03 (158) Concerto Of LIfe.mp3|641|Concerto of Life and Kiddie Menu|1960-02-03",
 "Bob and Ray 1960-02-04 (159) Bold Journeyman.mp3|708|Bold Journeyman|1960-02-04",
 "Bob and Ray 1960-02-05 (160) The Green Pickerel.mp3|647|The Green Pickerel|1960-02-05",
-"Bob and Ray 1960-02-08 (161) Ladies, Grab Your Seats.mp3|896|Ladies, Grab Your Seats|1960-02-08",
 "Bob and Ray 1960-02-09 (162) One Fellas Family.mp3|880|One Fella's Family|1960-02-09",
 "Bob and Ray 1960-02-10 (163) Lawrence Fechtenberger.mp3|938|Lawrence Fechtenberger: Radio Honors|1960-02-10",
 "Bob and Ray 1960-02-11 (164) Armed Forces Humor.mp3|886|Armed Forces Humor|1960-02-11",
-"Bob and Ray 1960-02-12 (165) Gourmet Club.mp3|863|Gourmet Club|1960-02-12",
 "Bob and Ray 1960-02-15 (166) Bif Burns Sports Room.mp3|1116|Biff Burns Sports Room|1960-02-15",
-"Bob and Ray 1960-02-16 (167) One Fellas Family.mp3|902|One Fella's Family: Raking|1960-02-16",
 "Bob and Ray 1960-02-17 (168) Mr. Science.mp3|649|Mr. Science|1960-02-17",
 "Bob and Ray 1960-02-18 (169) Ward Stoffer Reports.mp3|659|Ward Stuffer Reports|1960-02-18",
 "Bob and Ray 1960-02-23 (172) Anna Mae Studley Animal Lady.mp3|865|Anna Mae Studley, Animal Lady|1960-02-23",
-"Bob and Ray 1960-02-24 (173) Good Neighbor Award.mp3|879|Good Neighbor Award|1960-02-24",
 "Bob and Ray 1960-02-29 (176) Locking The Door Ceremony.mp3|868|Locking the Door Ceremony|1960-02-29",
 "Bob and Ray 1960-03-01 (177) Mr Trace Keener Than Most Persons.mp3|852|Mister Trace and Spelling Disputes|1960-03-01",
 "Bob and Ray 1960-03-04 (180) One Fellas Family.mp3|651|Comical Sneezes and Movie Disasters|1960-03-03",
 "Bob and Ray 1960-03-09 (183) World News Report.mp3|719|World News Report|1960-03-08",
-"Bob and Ray 1960-03-11 (185) Clarinet Comic.mp3|714|One Fella's Family and the Impersonator|1960-03-10",
+"Bob and Ray 1960-03-11 (185) Clarinet Comic.mp3|714|The Clarinet Comic|1960-03-10",
 "Bob and Ray 1960-03-12 (186) Kent Returns.mp3|619|Kent Returns|1960-03-11",
 "Bob and Ray 1960-03-23 (193) Lawrence Fechtenberger.mp3|879|Lawrence Fechtenberger|1960-03-23",
 "Bob and Ray 1960-03-24 (194) Biff Burns Sports Room.mp3|892|Biff Burns Sports Room|1960-03-24",
@@ -7916,12 +7874,10 @@
 "Bob and Ray 1960-05-10 (227) One Fellas Family.mp3|886|One Fella's Family: Moving Day|1960-05-10",
 "Bob and Ray 1960-05-23 (236) One Fellas Family.mp3|861|One Fella's Family: The Figure Problem|1960-05-23",
 "Bob and Ray 1960-05-24 (237) Lawrence Fechtenberge.mp3|869|Lawrence Fechtenberger: Tex Returns|1960-05-24",
-"Bob and Ray 1960-05-25 (238) Dean Archer Armstead.mp3|859|Dean Archer Armstead|1960-05-25",
 "Bob and Ray 1960-05-26 (239) Gourmet Club.mp3|849|Gourmet Club|1960-05-26",
 "Bob and Ray 1960-05-30 (241) Wally Ballou From East River.mp3|911|Wally Ballou from East River|1960-05-30",
 "Bob and Ray 1960-05-31 (242) One Fellas Family.mp3|869|One Fella's Family: Dampen the Spirits|1960-05-31",
 "Bob and Ray 1960-06-03 (235) Harlow Hicks House Hunter.mp3|867|Harlow Hicks, House Hunter|1960-06-03",
-"Bob and Ray 1960-06-06 (246) Dean Archer Armstead.mp3|875|Dean Archer Armstead|1960-06-06",
 "Bob and Ray 1960-06-09 (249) Audience Guests.mp3|863|Audience Guests|1960-06-09",
 "Bob and Ray 1960-06-10 (250) Wally Ballou From Salt Flats Vermont.mp3|863|Wally Ballou from Salt Flats, Vermont|1960-06-10"]},
 {"i":"bandrfall48","n":"Bob and Ray","e":[
@@ -7959,10 +7915,6 @@
 {"i":"MatineeWithBobRay","n":"Bob and Ray","e":[
 "Matineewithbobray-490901UsingOldArmyBlanks.mp3|1388|Carl Crumit, Vaudevillian|1949-09-02",
 "Matineewithbobray-480827AlMockleyReturns.mp3|1448|David Wong Visits|1951-02-06"]},
-{"i":"37df76f7-5085-493a-8c76-23e30c67ddae","n":"Bob and Ray","e":[
-"Bob and Ray 1949-09-17 Telegraphic Baseball - aaf6fec89d0531d3.mp3|1705|The Question Man|1949-09-17"]},
-{"i":"f800fc4f-46f1-4a3c-8cca-b08f0e1612a5","n":"Bob and Ray","e":[
-"bob_and_ray_xxxx-xx-xx_bob_and_ray_show_490919_bob_ray - 923cd473d081fac7.mp3|1696|Hum and Strum: Radio Vaudevillians|1949-09-19"]},
 {"i":"65e909d3-654a-4faf-8901-261c2a8322a5","n":"Bob and Ray","e":[
 "bob_and_ray_xxxx-xx-xx_bob_and_ray_show_491116_chief_warped_arrow - 935668876b14b47b.mp3|1757|Chief Warped Arrow|1949-11-16"]},
 {"i":"a1846709-32c9-4182-9635-6dcfb114a978","n":"Bob and Ray","e":[
@@ -7971,8 +7923,6 @@
 "Bob and Ray Present the CBS Radio Network 1949-12-13 Episode - 3d9b860a80e95b3b.mp3|1768|The Fourteen-Ton Baker Show|1949-12-15"]},
 {"i":"f3f7dac9-537b-4fc4-a87f-ddcb990d5e92","n":"Bob and Ray","e":[
 "Bob and Ray Present the CBS Radio Network 1950-08-17 The Origin Of The Word - Hamburger - 95f6c2da85c980e0.mp3|1703|O'Shaughnessy, Crime Photographer|1950-10-07"]},
-{"i":"5da01e22-37e3-426e-bec3-baf35b4fa056","n":"Bob and Ray","e":[
-"Bob and Ray Present the CBS Radio Network 1951-02-09 Episode - 1364e7fc363614bc.mp3|2112|Bill's Burgundy Jacket|1951-02-09"]},
 {"i":"6a2bb1ed-b620-4d38-ba2a-fe2f332d26e9","n":"Bob and Ray","e":[
 "Bob and Ray Present the CBS Radio Network 1951-09-15 Episode - f52058de6e53afd3.mp3|1816|Man-Eating Tiger Tester|1951-09-15"]},
 {"i":"80c3ab4f-0cd2-4091-9111-799431ea9bdc","n":"Bob and Ray","e":[
@@ -8036,55 +7986,131 @@
 {"i":"6a24a273-3cc6-4727-8fb5-628349665765","n":"Bob and Ray","e":[
 "bob_and_ray_xxxx-xx-xx_bob_and_ray_show_590706_home_affair_theater - 4e3fde113511eaa5.mp3|944|Price the Guest|1959-07-06"]},
 {"i":"c08bf32d-6a49-49a7-90c2-8f26e585de6b","n":"Bob and Ray","e":[
-"Bobray-590921BobRayGourmet - bbcd60c2581eb370.mp3|854|Do You Rate a Date|1959-07-08",
-"Bobray-590921BobRayGourmet - ec1744e635128f61.mp3|628|The Bob and Ray Trophy Train|1959-09-21"]},
+"Bobray-590921BobRayGourmet - bbcd60c2581eb370.mp3|854|Do You Rate a Date|1959-07-08"]},
 {"i":"d7f08399-5306-434c-99b1-88dcb0e58378","n":"Bob and Ray","e":[
 "bob_and_ray_xxxx-xx-xx_bob_and_ray_show_590710_pheffernick_stadium - 15d4cf398d195871.mp3|878|Whirling Birds|1959-07-10"]},
+{"i":"ab881471-0b9d-43f2-9c18-89c2f4a8c2e3","n":"Bob and Ray","e":[
+"985463422eb7c4362328669a98fb8165f91005f4b60e28c65bfa8878e46077be.mp3|747|Gracie's Relatives and Late Cases|1959-07-13"]},
+{"i":"c0c6adfa-cff3-409b-a1fc-1eb280040323","n":"Bob and Ray","e":[
+"Bobray-590714TheGrandMotel - d56c68c84825f868.mp3|936|Grand Motel|1959-07-14"]},
+{"i":"82a5ad08-56f9-437b-a7fa-28fa07b198a1","n":"Bob and Ray","e":[
+"bob_and_ray_xxxx-xx-xx_bob_and_ray_show_590721_barry_campbell_recor - 95401cc1a031d4d4.mp3|945|Tex and the Harmony Singers|1959-07-21"]},
 {"i":"7968ee15-16a0-414d-926b-cafaed65d46c","n":"Bob and Ray","e":[
 "Bobray-590722TourOfARoadSign - 67f8c5cec9706c47.mp3|882|Sharp Curve Ahead and the Sick Bird|1959-07-22"]},
+{"i":"1b6710fe-edd4-4b94-9a90-0fdcdaab2f3e","n":"Bob and Ray","e":[
+"bob_and_ray_show_1959-07-23_flaming_bombadine - 7695b451e42f6e06.mp3|880|Flaming Bombadine|1959-07-23"]},
+{"i":"853d9515-dbdc-4724-a38f-fd26d32daf12","n":"Bob and Ray","e":[
+"bob_and_ray_show_1959-07-27_planning_for_the_company_picnic - 16e15ca44949e54f.mp3|878|Planning for the Company Picnic|1959-07-27"]},
+{"i":"6a441710-c26c-4cd1-8e52-0803000e9e06","n":"Bob and Ray","e":[
+"Bobray-590729BiffBurnsWithAFightManager - f76ce2dfbbb172db.mp3|876|Biff Burns|1959-07-29"]},
+{"i":"10d2a14e-2412-48cb-9de6-d401a00c2764","n":"Bob and Ray","e":[
+"bob_and_ray_xxxx-xx-xx_bob_and_ray_show_590730_smelly_dave_at_alban - 86d8f9ba0d1ccbc0.mp3|929|Smelly Dave|1959-07-30"]},
 {"i":"163a68bb-f6a3-4b27-b093-76974ba5ca48","n":"Bob and Ray","e":[
 "Bobray-590811AfterHoursTelevision - 8d74ef2dab708a22.mp3|922|The After Hours Television Show|1959-08-11"]},
 {"i":"9c91eea8-fbb2-45ea-850f-817dee467f5f","n":"Bob and Ray","e":[
 "bob_and_ray_show_1959-08-19_smelly_dave - 08ae0cb4690ced24.mp3|911|Smelly Dave|1959-08-19"]},
+{"i":"c0ca47f4-d792-4a94-8aac-a6c023d7de91","n":"Bob and Ray","e":[
+"bob_and_ray_show_1959-08-26_elsies_filling_station - 18b5a15967343636.mp3|910|Elsie's Filling Station|1959-08-26"]},
 {"i":"1755e17c-1ab9-4a1e-ad45-315076430213","n":"Bob and Ray","e":[
 "Bobray-590828RansomCallForSmellyDave - 3610c7cf8295009f.mp3|841|Ransom Call for Smelly Dave|1959-08-28"]},
 {"i":"9084af57-eb0e-449d-8269-a618f4a805ec","n":"Bob and Ray","e":[
 "9f8f8b5c7adc589faa66e4bd614595a6be717ac202f42b88f9ffbba24a6a06e3.mp3|919|Courtroom of the Air|1959-09-01",
-"a38c968401a83bc69e8dc955ac4546023cfe2354dfdb1791c2b7803cd2c625b9.mp3|902|Lawrence Fechtenberger, Interstellar Officer Candidate|1959-09-02"]},
+"a38c968401a83bc69e8dc955ac4546023cfe2354dfdb1791c2b7803cd2c625b9.mp3|902|The Big Motor Race|1959-09-02"]},
 {"i":"356752ea-511b-457c-8d1c-d1cafbd9dfb6","n":"Bob and Ray","e":[
 "bob_and_ray_show_1959-09-03_ward_stuffer_reports - 1a43ef306a3a6c16.mp3|799|Ward Stuffer Reports|1959-09-03"]},
+{"i":"6b8ad937-15ae-4898-9e65-763ce0b106cd","n":"Bob and Ray","e":[
+"Bobray-590904WallyBallouOnConeyIsland - 6c78980088968cbf.mp3|645|Wally Ballou on Coney Island|1959-09-04"]},
+{"i":"265907bd-3bd6-4252-b0c3-0377665a2424","n":"Bob and Ray","e":[
+"Bobray-590908TexBlasedaleAndHisRopeTricks - 35d24ef1f1da3d5b.mp3|666|Tex Blaisdell|1959-09-08"]},
 {"i":"6a595cef-6306-4f57-863b-5bacec833eff","n":"Bob and Ray","e":[
 "bob_and_ray_xxxx-xx-xx_bob_and_ray_show_590909_bif_burns - 77cc98ab6776515a.mp3|895|Biff Burns|1959-09-09"]},
+{"i":"7fc020b1-bd9b-418c-b859-4ff4aa20cd6f","n":"Bob and Ray","e":[
+"Bobray-590910SmellyDaveFound - e3c0ef1597208f33.mp3|876|Smelly Dave Found|1959-09-10"]},
+{"i":"07e9b19b-4aaa-44b7-bf9c-f17656529856","n":"Bob and Ray","e":[
+"bob_and_ray_show_1959-09-11_the_cbs_wandering_accordionist - 67089acdf313eaaa.mp3|927|The CBS Wandering Accordionist|1959-09-11"]},
+{"i":"BobRay--bobRayPresentTheCbsRadioNetwork1959-60","n":"Bob and Ray","e":[
+"Bobray-590914OneFellasFamily-goingLikeSixty.mp3|908|One Fella's Family Going Like Sixty|1959-09-14",
+"Bobray-590930Mr.DistrictDefender.mp3|924|Mr. District Defender|1959-09-30",
+"Bobray-591112OneFellasFamily-theNeighboursDog.mp3|917|Dr. Howard Zickering, Child Expert|1959-11-12",
+"Bobray-600308WallyBallouWithProfessorGroggins.mp3|622|Professor Groggins' Spaceship|1960-03-07",
+"Bobray-600310OneFellasFamily-aQuietEveningAtHome.mp3|637|One Fella's Family|1960-03-09"]},
 {"i":"095f4b9a-ceeb-479a-83ee-e23c6c4546e5","n":"Bob and Ray","e":[
 "bob_and_ray_show_1959-09-16_lawrence_fechtenberger_interstellar_officer_candidte - d83e3c178f8966b9.mp3|917|Interstellar Officer Candidate|1959-09-16"]},
+{"i":"099b19bb-f431-472e-96a1-004a6a2a722d","n":"Bob and Ray","e":[
+"Bobray-590922OneFellasFamily-byTheSeawall - 58cbfe03e6fafcc6.mp3|826|One Fella's Family: By the Seawall|1959-09-22"]},
+{"i":"dc6e4609-46f3-4501-88ae-57610b1d4d6d","n":"Bob and Ray","e":[
+"Bobray-590923PublicLawyer - 7dc5913c5f1b3efb.mp3|918|Public Lawyer|1959-09-23"]},
 {"i":"2799e54f-66cb-4ecc-8100-78169b45b3c8","n":"Bob and Ray","e":[
 "Bobray-590925ProjectFarSight - 122b58605838b245.mp3|645|Project Farsight|1959-09-25"]},
 {"i":"7eab392c-74d3-42bf-846a-3354eb6ce95a","n":"Bob and Ray","e":[
 "bob_and_ray_xxxx-xx-xx_bob_and_ray_show_590928_fly_away_school_of_a - a46456ad798d246a.mp3|880|Flyaway School for Airline Hostesses|1959-09-28"]},
-{"i":"BobRay--bobRayPresentTheCbsRadioNetwork1959-60","n":"Bob and Ray","e":[
-"Bobray-590930Mr.DistrictDefender.mp3|924|Mr. District Defender|1959-09-30",
-"Bobray-600308WallyBallouWithProfessorGroggins.mp3|622|Professor Groggins' Spaceship|1960-03-07",
-"Bobray-600310OneFellasFamily-aQuietEveningAtHome.mp3|637|One Fella's Family|1960-03-09"]},
+{"i":"51b6ee0a-1775-4bca-98f6-b103d80ddebb","n":"Bob and Ray","e":[
+"Bobray-590929WallyBallouInABathysphere - 12f7b710e10f63aa.mp3|928|Wally Ballou in a Bathysphere|1959-09-29"]},
 {"i":"e5201473-69a5-4613-bb8b-c17382b6ce53","n":"Bob and Ray","e":[
 "Bob And Ray Show 1959.10.03 Cbs Show - 4153862693ae2627.mp3|710|Jealousy on the Studio Console|1959-10-03"]},
+{"i":"04e78fc7-ee11-4feb-ae56-6ee70e0232be","n":"Bob and Ray","e":[
+"bob_and_ray_xxxx-xx-xx_bob_and_ray_show_591005_one_fellas_family - 34aa5b37713f1b7e.mp3|938|Jealousy|1959-10-05"]},
 {"i":"00b87dec-c9d4-4089-823f-1a07321f90cc","n":"Bob and Ray","e":[
 "Bob and Ray 1959-10-06 Lawrence Fechtenberger, Interstellar Officer Candidate.mp3|916|Lawrence Fechtenberger, Interstellar Officer Candidate|1959-10-06"]},
+{"i":"14f32f66-fc58-4e94-bd4b-ea35ccd6708d","n":"Bob and Ray","e":[
+"bob_and_ray_show_1959-10-09_wrap_up_time_detective - a5024a45344b1701.mp3|901|Wrap Up Time Detective|1959-10-09"]},
 {"i":"8b20e6b3-519a-4797-9ea6-01e436b5f2d6","n":"Bob and Ray","e":[
 "Bobray-591012GuessTheNameOfThis - 5bf26130d8226e29.mp3|725|Guess the Name of the Tune|1959-10-12"]},
+{"i":"490e44de-cb4b-4a31-a63a-6f995da6e00f","n":"Bob and Ray","e":[
+"c2de665eb4454d26bf99c515ca443560ecd3b9f78153e7e1ca1f116fca5bddf3.mp3|786|Clifford Fleming|1959-10-20"]},
+{"i":"8875fdae-563d-42db-ade6-967cd238506b","n":"Bob and Ray","e":[
+"fe00fac6bf4e28d17a01bed40b2c9d8a9ab500202f55444fdedceded066d5844.mp3|891|Setting the Record Straight|1959-10-22",
+"18cc75b12587dfd6eaeab4bf92c8f23bff12869d47c94d023f629ea6fcee1982.mp3|831|Professor Groggins' Spaceship|1959-10-26"]},
+{"i":"12ae35e6-5731-4609-92a3-e9ba1c434c2d","n":"Bob and Ray","e":[
+"bob_and_ray_show_1959-10-28_lawrence_fechtenberge - a311dfb92dfcbf90.mp3|895|Lawrence Fechtenberger|1959-10-28"]},
+{"i":"09c5ddb2-a60e-4e4f-832b-e6a6f73ab4b9","n":"Bob and Ray","e":[
+"bob_and_ray_show_1959-11-04_good_neighbor_award - c0ffd924e747bedf.mp3|879|The Good Neighbor Award|1959-11-04"]},
+{"i":"ce059e16-2ac3-4a13-a96e-ef3e716bced2","n":"Bob and Ray","e":[
+"Bobray-591109TheBobRayGourmetClubagain - 0f8d64d1cce2554d.mp3|910|Gourmet Club|1959-11-09"]},
+{"i":"a2858f09-f24e-4b80-b4eb-a3ea6e712bb2","n":"Bob and Ray","e":[
+"bob_and_ray_xxxx-xx-xx_bob_and_ray_show_591111_wally_ballou_at_the - 8c2e036489c660ee.mp3|907|Wally Ballou at the Opera|1959-11-11"]},
+{"i":"621edc43-0568-4cec-b7f6-8bd2fedde6a9","n":"Bob and Ray","e":[
+"BaRPTCBSRN 59-11-13 (100) Natalie Attired - 32af3493d07bb562.mp3|918|Natalie Attired|1959-11-13"]},
+{"i":"27d6dd91-300e-4487-89f6-3402a77c40f7","n":"Bob and Ray","e":[
+"bob_and_ray_xxxx-xx-xx_bob_and_ray_show_591124_shrunken_world - 66ed7516560f04df.mp3|904|Shrunken World|1959-11-24"]},
+{"i":"ec3d22b1-a65d-4637-a459-8e17ed38f4b0","n":"Bob and Ray","e":[
+"bob_and_ray_show_1959-11-25_lawrence_fletchenberger - 00bbc88d5140dba1.mp3|927|Lawrence Fechtenberger: Postponing Rock and Roll|1959-11-25"]},
+{"i":"57449983-82dc-4f7e-ab52-1da404661d34","n":"Bob and Ray","e":[
+"bob_and_ray_show_1959-11-30_dean_archer_armistead - e042502837e56988.mp3|870|Dean Archer Armstead and the P-Knuckles|1959-11-30"]},
+{"i":"5e829766-6c74-41b2-87e2-d026123adfc3","n":"Bob and Ray","e":[
+"bob_and_ray_show_1959-12-10_barry_campbell - 896d10ef226336fb.mp3|893|Barry Campbell|1959-12-10"]},
 {"i":"b1696620-dca4-49d8-ae6d-add73d6ef5bf","n":"Bob and Ray","e":[
 "Bob and Ray 1959-12-14 (121) Dean Archer Armistead - 65c8628804fc3ba3.mp3|1015|Dean Archer Armstead|1959-12-14"]},
+{"i":"10249803-a8cb-495d-9ce8-1c29df3ed8ad","n":"Bob and Ray","e":[
+"bob_and_ray_xxxx-xx-xx_bob_and_ray_show_591216_wally_ballou_in_fron - b95a4c6cd889fab7.mp3|892|Wally Ballou in Front of CBS Studio|1959-12-16"]},
+{"i":"097b03b8-80e0-4f65-a062-0fc97cbc7e8f","n":"Bob and Ray","e":[
+"BaRPTCBSRN 60-01-04 (136) Mr Science - 160720c9980deb9d.mp3|852|Mr. Science|1960-01-04"]},
 {"i":"73480cf4-6ebd-4470-860b-261891f18720","n":"Bob and Ray","e":[
 "bob_and_ray_xxxx-xx-xx_bob_and_ray_show_600105_lawrence_fechtenberg - b06d7b19fa9aa2c7.mp3|856|The Bee|1960-01-05"]},
 {"i":"3cebb804-f419-4574-9705-d15c7b33095d","n":"Bob and Ray","e":[
 "Bob and Ray 1960-01-06 (138) Jesse Few, Toy Bomb Demolition Expert - 06befd5d76297112.mp3|864|Jesse Few, Toy Bomb Demolition Expert|1960-01-06"]},
+{"i":"5d427edb-890c-4017-adc0-a0c0238d55ec","n":"Bob and Ray","e":[
+"b586ffaa54a914dcb940e7e8867e11d5446fb6297e478f4ff52a2c1bb349de47.mp3|706|Employment Agency|1960-01-08"]},
+{"i":"473b0df6-0e59-4588-8f1e-6ac341b9eb11","n":"Bob and Ray","e":[
+"BaRPTCBSRN 60-01-11 (141) Let's Take A Tour - 92af4a3a63e5e65a.mp3|865|Let's Take a Tour|1960-01-11"]},
 {"i":"d98581b0-5e92-4549-8b14-7ccad99f2dc8","n":"Bob and Ray","e":[
 "Bob and Ray 1960-01-18 (146) Wally Ballou From A Party Favor Factory - 7885d5b58c9a800f.mp3|717|Wally Ballou from a Party Favor Factory|1960-01-18"]},
+{"i":"02b2b32b-907f-430f-ac90-673718a2386c","n":"Bob and Ray","e":[
+"Bob and Ray 1960-01-20 (148) 1Johnny Crescendo - 0194718f384dbdac.mp3|904|Johnny Crescendo|1960-01-20"]},
 {"i":"dca7dfd8-2059-4ae5-8083-d0feb4b20e79","n":"Bob and Ray","e":[
 "9edc3838d1bf50de1f9ecc702395d718ec3de0b92036a30f31debbcbc0a805d2.mp3|851|Lawrence Fechtenberger: The Musical|1960-01-21"]},
+{"i":"e362fc10-401f-4f46-b1ac-9c028b8d64f3","n":"Bob and Ray","e":[
+"Bob and Ray 1960-02-08 (161) Ladies, Grab Your Seats - 7a124aa10ff0a7dd.mp3|896|Ladies, Grab Your Seats|1960-02-08"]},
+{"i":"2e2f79e0-d77b-4816-981a-a71dfd7317d0","n":"Bob and Ray","e":[
+"bob_and_ray_show_1960-02-12_gourmet_club - b1829cbfba419b6a.mp3|863|Gourmet Club|1960-02-12"]},
+{"i":"82d711a2-84f8-460a-9b17-b4fb6cd8ac71","n":"Bob and Ray","e":[
+"Bobray-600216OneFellasFamily-raking - 3c2806987ac7a35a.mp3|902|One Fella's Family: Raking|1960-02-16"]},
 {"i":"02737696-e2fa-4d26-a1e6-4425430ba9ce","n":"Bob and Ray","e":[
 "Bob and Ray 1960-02-19 (170) I Remember It Well - 4f2d39cff0d4e73e.mp3|880|I Remember It Well|1960-02-19"]},
-{"i":"85afec43-5abc-4306-b62a-1d081f94548a","n":"Bob and Ray","e":[
-"4e2e4ccd74399a3663ddfd258f9153f9b28821ac3ad1eac1ca73e4cf3a326565.mp3|885|Grand Motel: Substituting for Ray|1960-02-22"]},
+{"i":"0687cc5e-16af-489a-a7ee-332582fd784d","n":"Bob and Ray","e":[
+"bob_and_ray_show_1960-02-22_grand_motel - fd7c24a1e336f0ef.mp3|885|Grand Motel: Substituting for Ray|1960-02-22"]},
+{"i":"b1edb006-7d14-4359-8a38-c585e4e14013","n":"Bob and Ray","e":[
+"Bob and Ray 1960-02-24 (173) Good Neighbor Award - 6b216236ed01261d.mp3|880|Good Neighbor Award|1960-02-24"]},
 {"i":"664729a1-19b7-4da0-9638-d4fe99a94572","n":"Bob and Ray","e":[
 "Bobray-600302OneFellasFamily-jacksFriends - 656333d9fdbc0e1b.mp3|870|One Fella's Family: New Business Suits|1960-03-02"]},
 {"i":"d966cddb-7e96-4494-9395-4f6f937b73c3","n":"Bob and Ray","e":[
@@ -8099,8 +8125,12 @@
 "Bobray-600511Mr - 51799ff99172e2fe.mp3|883|Mr. Science|1960-05-11"]},
 {"i":"6bb0639e-29ee-44d4-b65f-e26a80248919","n":"Bob and Ray","e":[
 "Bob and Ray 1960-05-18 (233) Project Farsight - 89b5370ae23e34ad.mp3|884|Project Farsight|1960-05-18"]},
+{"i":"6ea8e73a-ea61-4888-b3fb-8c5af32f057a","n":"Bob and Ray","e":[
+"Bobray-600525DeanArcherArmstead - 9e416b4ad238d2a0.mp3|858|Dean Archer Armstead|1960-05-25"]},
 {"i":"d8df92f4-e881-4720-a5b0-779c412bd670","n":"Bob and Ray","e":[
 "Bob and Ray 1960-06-02 (244) Lawrence Fechtenberge - 67c7f49c8bd1b425.mp3|882|Lawrence Fechtenberger|1960-06-02"]},
+{"i":"aead6b9c-afff-47d5-ab1d-0e96bccf5ee9","n":"Bob and Ray","e":[
+"bob_and_ray_show_1960-06-06_dean_archer_armstead - 5229899b8dfb82b4.mp3|874|Dean Archer Armstead|1960-06-06"]},
 {"i":"easy-aces-45-xx-xx-749-jane-is-serving-on-jury-duty","n":"Easy Aces","e":[
 "Easy Aces 37-08-03 (340) How Did Mr. Ace Meet Jane-8th Anniversary.mp3|864|How Did Mr. Ace Meet Jane?|1937-08-03",
 "Easy Aces 37-08-04 (341) Mr. Ace Falls For Marge.mp3|900|Mr. Ace Falls for Marge|1937-08-04",
@@ -8351,14 +8381,18 @@
 "Ea218CarlBettyBreakUp.mp3|671|Carl and Betty Break Up|1945",
 "Ea219BettyTalksToJaneAboutFight.mp3|724|Betty Talks to Jane About Fight|1945",
 "Ea220TheAcesDiscussBettyCarl.mp3|659|The Aces Discuss Betty and Carl|1945",
-"Ea221BettyWantsToMakeUpWCarl.mp3|691|Betty Wants to Make Up with Carl|1945",
-"Ea222BettyCarlAlmostMakeUp.mp3|684|Betty and Carl Almost Make Up|1945",
-"Ea223TheAcesPlanAFightForBettyCarl.mp3|668|The Aces Plan a Fight for Betty and Carl|1945",
-"Ea224TheAcesPretendToHaveArgument.mp3|693|The Aces Pretend to Have an Argument|1945"]},
+"Ea221BettyWantsToMakeUpWCarl.mp3|691|Betty Wants to Make Up with Carl|1945"]},
+{"i":"35fbf886-f128-4d3b-b8e7-56acddcd849c","n":"Easy Aces","e":[
+"Easy Aces Betty and Carl Almost Make Up - 54f5e4a35dd1f82f.mp3|695|Betty and Carl Almost Make Up|1945"]},
+{"i":"aa3ff967-5fbe-4f29-9a35-53338e7e92ea","n":"Easy Aces","e":[
+"Easy Aces The Aces Plan a Fight for Betty and Carl - c23e4a37649338f4.mp3|679|The Aces Plan a Fight for Betty and Carl|1945"]},
+{"i":"6eb81002-477f-41fb-ac35-540352e76307","n":"Easy Aces","e":[
+"a5d74fbec34921e26cf7770018aa9ed5184696c8d5cdd938d082da1220d13a89.mp3|704|The Aces Pretend to Have an Argument|1945"]},
 {"i":"3daf9d47-1f3e-4e58-bd7e-35c45dc92360","n":"Easy Aces","e":[
 "Easy Aces Carl and Betty Are Happy - 41202635e7b7bdd3.mp3|707|Carl and Betty Are Happy|1945"]},
+{"i":"3253a070-ec08-48e6-9a81-10e343dbbe24","n":"Easy Aces","e":[
+"Easy Aces Jane Wants a Mink Coat - bc9fa98e2db7b4eb.mp3|718|Jane Wants a Mink Coat|1945"]},
 {"i":"EasyAces291EpsMrAceJane17EpsCasesOfMr.Ace03EpsPg2","n":"Easy Aces","e":[
-"Ea226JaneWantsMinkCoat.mp3|706|Jane Wants a Mink Coat|1945",
 "Ea227JaneSellsTicketsToCharityPlay.mp3|648|Jane Sells Tickets to a Charity Play|1945"]},
 {"i":"41f502c5-2000-45c2-a4c7-48ddca4bec03","n":"Easy Aces","e":[
 "easy_aces_19xx-xx-xx_episode_228_ace_gets_neff_to_buy_a_bunch_of_tickets - dba8851d89edfe70.mp3|719|Ace Gets Neff to Buy a Bunch of Tickets|1945"]},
@@ -8691,7 +8725,7 @@
 "Vs1942-02-13ThePrizeClock.mp3|588|The Prize Clock|1942-02-13",
 "Vs1942-02-17HankGutstopHostess.mp3|630|Hank Gutstop, Hostess|1942-02-17",
 "Vs1942-02-24RawhideShoestrings.mp3|614|Rawhide Shoestrings|1942-02-24",
-"Vs1942-02-25DonahuesDoorbell.mp3|620|Donahues Doorbell|1942-02-25",
+"Vs1942-02-25DonahuesDoorbell.mp3|620|Donahue's Doorbell|1942-02-25",
 "Vs1942-02-26PuttingUpPorchSwing.mp3|623|First to Put Up the Porch Swing|1942-02-26",
 "Vs1942-03-03AccountingForSpondulicks.mp3|639|Accounting for Spondulicks|1942-03-03",
 "Vs1942-03-04RoomWarming.mp3|623|The Room Warming|1942-03-04",
@@ -8774,6 +8808,7 @@
 "A&A 1944-06-09 #036 (AFRS) Shirt Trail (4m 43s delay for news update).mp3|1576|Shirt Trail|1944-06-09",
 "A&A 1944-09-22 #038 (John Charles Thomas) Singing Contest.mp3|1615|Singing Contest|1944-09-22",
 "A&A 1944-11-03 #044 (AFRS) The Nieces.mp3|1571|Sapphire's Visiting Nieces|1944-11-03",
+"A&A 1945-01-05 #053 (AFRS) (Victor Moore) Andy the Witness (aka Honesty Ins Co).mp3|1782|Andy the Witness|1945-01-05",
 "A&A 1945-02-09 #058 Phony Soldier (aka Andy Plays Soldier).mp3|1863|Andy Plays Soldier|1945-02-09",
 "A&A 1947-09-02 (140) Insurance Plan.mp3|1757|Burial Insurance Plan|1946-03-05",
 "A&A 1947-02-18 #129 A Generous Boyfriend (aka Proposal to Nancy Simpson) (Pr Snd).mp3|1546|Proposal to Nancy Simpson|1947-02-18",
@@ -8784,7 +8819,7 @@
 "A&A 1947-03-11 #132 (AFRS) Adopting A Baby (aka Kingfish Adopts Andy) (aka #132 Adopting Andy) (1947-10-28 #148).mp3|1808|Adopting Andy|1947-10-28",
 "A&A 1947-11-11 #150 Getting Rid of Leroy (aka Leroy Strikes It Rich).mp3|1607|Leroy Strikes It Rich|1947-11-11",
 "A&A 1947-11-25 #152 Rejuvenation Beauty Salon Of Paris.mp3|1834|Rejuvenation Beauty Salon of Paris|1947-11-25",
-"A&A 1948-04-20 #173 Sapphire's Uncle.mp3|1732|The Breakfast Argument|1948-04-20",
+"A&A 1948-04-20 #173 Sapphire's Uncle.mp3|1732|Sapphire's Uncle|1948-04-20",
 "A&A 1948-05-04 #175 Andy Saves The Millionaire (aka 1950-08-14 Mary Demming Error).mp3|1720|Andy Saves the Millionaire|1948-05-04",
 "A&A 1948-10-10 #178 Kingfish the Marriage Broker (aka First of the 1948 Season (Slight Warble & Hissing).mp3|1764|Kingfish the Marriage Broker|1948-10-10",
 "A&A 1948-10-24 #180 The Hot Fur (20th Wedd Anniv).mp3|1801|The Hot Fur|1948-10-24",
@@ -8798,7 +8833,7 @@
 "A&A 1952-02-03 #301 The Piggy Bank.mp3|1773|The Piggy Bank|1952-02-03",
 "A&A 1953-10-11 #355 Pancake Mix Contest (aka Euriah Pancake Contest).mp3|1786|Pancake Mix Contest|1953-10-11",
 "A&A 1954-01-10 #368 Gold Bracelet for 25th Wedding Anniversary.mp3|1766|Gold Bracelet for 25th Wedding Anniversary|1954-01-10",
-"A&A 1954-01-31 #371 The Very Nervous Sanatorium.mp3|1759|Brother Leonard's Army Discharge|1954-01-31",
+"A&A 1954-01-31 #371 The Very Nervous Sanatorium.mp3|1759|The Very Nervous Sanatorium|1954-01-31",
 "A&A 1954-02-21 #374 At Home w Love Birds.mp3|1759|At Home|1954-02-21",
 "A&A 1954-03-07 #376 Fur Coat For Sapphires Birthday.mp3|1760|Fur Coat for Sapphire's Birthday|1954-03-07",
 "A&A 1954-03-21 #378 Construction Job in Guam.mp3|1760|Construction Job in Guam|1954-03-21",
@@ -8823,7 +8858,7 @@
 "The_Amos_n_Andy_Show_44-01-07_ep014_Making_Sapphire_Proud.mp3|1536|Making Sapphire Proud|1944-01-07",
 "The_Amos_n_Andy_Show_44-01-14_ep015_Violets.mp3|1533|Violets and Orchids|1944-01-14",
 "The_Amos_n_Andy_Show_44-01-21_ep016_Charles_Boyers_Valet.mp3|1568|Charles Boyer's Valet|1944-01-21",
-"The_Amos_n_Andy_Show_44-01-28_ep017_Windfall.mp3|1546|Divorce Incorporated|1944-01-28",
+"The_Amos_n_Andy_Show_44-01-28_ep017_Windfall.mp3|1546|The Thousand-Dollar Windfall|1944-01-28",
 "The_Amos_n_Andy_Show_44-02-04_ep018_Missing_Persons_Bureau.mp3|1542|Missing Persons Bureau|1944-02-04",
 "The_Amos_n_Andy_Show_44-02-11_ep019_Three_Times_and_Youre_Out.mp3|1488|Three Strikes and You're Out|1944-02-11",
 "The_Amos_n_Andy_Show_44-02-18_ep020_Rubys_Diamond.mp3|1573|Ruby's Diamond|1944-02-18",
@@ -8845,7 +8880,6 @@
 "The_Amos_n_Andy_Show_44-11-10_ep045_The_Employment_Agency.mp3|1582|The Employment Agency|1944-11-10",
 "The_Amos_n_Andy_Show_44-11-24_ep047_Spot_Removal_Formula.mp3|1632|Spot Removal Formula|1944-11-24",
 "The_Amos_n_Andy_Show_44-12-01_ep048_Ink_Flow_Fountain_Pen_Agency.mp3|1780|Ink Flow Fountain Pen Company|1944-12-01",
-"The_Amos_n_Andy_Show_45-01-05_ep053_Andy_the_Witness.mp3|1784|Andy the Witness|1945-01-05",
 "The_Amos_n_Andy_Show_45-01-19_ep055_Adoption_Woes.mp3|1630|Adoption Woes|1945-01-19",
 "The_Amos_n_Andy_Show_45-01-26_ep056_Advice_to_the_Lovelorn.mp3|1575|Advice to the Lovelorn|1945-01-26",
 "The_Amos_n_Andy_Show_45-02-02_ep057_Breach_of_Promise.mp3|1585|Lovelorn Lawsuit|1945-02-02",
@@ -8990,14 +9024,14 @@
 "Amos and Andy 50-03-26.mp3|1764|The Happy Stevens|1950-03-26",
 "Amos and Andy 50-04-02.mp3|1773|Attending the Elite Charm School|1950-04-02",
 "Amos and Andy 50-04-30.mp3|1733|Andy's Inheritance, Part 1 of 3|1950-04-30",
-"Amos and Andy 50-05-07.mp3|1843|Andys Inheritance, Part 2|1950-05-07",
+"Amos and Andy 50-05-07.mp3|1843|Andy's Inheritance, Part 2 of 3|1950-05-07",
 "Amos and Andy 50-05-14.mp3|1771|Andy's Inheritance, Part 3 of 3|1950-05-14",
 "Amos and Andy 50-10-08.mp3|1781|Kingfish's Enlistment Problem|1950-10-08",
 "Amos and Andy 50-12-17 Cracked OP.mp3|1838|Kingfish Suspects Foul Play|1950-12-17",
 "Amos and Andy 51-01-14.mp3|1838|The Car in the Garage on 134th Street|1951-01-14",
 "Amos and Andy 51-01-21.mp3|1771|Rekindling the Romance Between Mama and Mr. Smithers|1951-01-21",
-"Amos and Andy 51-02-04.mp3|1790|Leroy's Long Bathroom Visit|1951-02-04",
-"Amos and Andy 51-02-18.mp3|1789|Sapphire's New Slacks|1951-02-18",
+"Amos and Andy 51-02-04.mp3|1790|The Parking Lot|1951-02-04",
+"Amos and Andy 51-02-18.mp3|1789|The Lonely Hearts Club|1951-02-18",
 "Amos and Andy 51-03-04.mp3|1807|Kingfish Sees Sapphire on TV|1951-03-04",
 "Amos and Andy 51-03-18.mp3|1809|Uncle Sylvester to Marry|1951-03-18",
 "Amos and Andy 51-04-22.mp3|1780|Mama Stays with Kingfish|1951-04-22",
@@ -9038,7 +9072,7 @@
 "Amos and Andy 54-02-07.mp3|1747|The Advice Column|1954-02-07",
 "Amos and Andy 54-02-28.mp3|1763|Sapphire Is Assistant Buyer|1954-02-28",
 "Amos and Andy 54-03-14.mp3|1749|Andy Engaged to Florabell|1954-03-14",
-"Amos and Andy 54-03-28.mp3|1788|Sapphire and Mama Disappear|1954-03-28",
+"Amos and Andy 54-03-28.mp3|1788|Kingfish and Sapphire's Elopement|1954-03-28",
 "Amos and Andy 54-05-02.mp3|1774|Kingfish Finds a Pistol|1954-05-02",
 "Amos and Andy 54-09-26.mp3|1722|Trailer Trip to Florida|1954-09-26",
 "Amos and Andy 54-10-24.mp3|1716|Broadcast of October 24, 1954|1954-10-24",
@@ -9117,7 +9151,6 @@
 "Texaco Star Theater 1940-12-04 (322) Death Comes To The Mystery Story Writer.mp3|2483|Death Comes to the Mystery Story Writer|1940-12-04",
 "Texaco Star Theater 1940-12-11 (323) The Dentist's Plight.mp3|2571|The Dentist's Plight|1940-12-11",
 "Texaco Star Theater 1941-12-03 (361) How Clean Is My Valley.mp3|3432|How Clean Is My Valley|1941-12-03",
-"Texaco Star Theater 1944-01-23 (436) How Did The Fish Shortage Bother You.mp3|1890|With Jimmy Durante|1943-04-04",
 "Texaco Star Theater 1943-12-19 (431) What Are You Doing About the Waste Paper Drive.mp3|1665|What Are You Doing About the Waste Paper Drive|1943-12-19",
 "Fred Allen Show 1946-05-12 (489) Cairo.mp3|1504|Cairo|1946-05-12",
 "Fred Allen Show 1946-05-26 (491) King for a Day.mp3|1773|King for a Day (With Jack Benny)|1946-05-26",
@@ -9190,7 +9223,6 @@
 "1941-06-04 Who Plugged the Announcer While the Announcer Was Plugging.mp3|3567|One Long Pan, Ghost to Ghost Network|1941-06-04",
 "1941-11-19 Death Comes to Barnegie Hall For One Night Only.mp3|3444|Death Comes to Barnegie Hall|1941-11-19",
 "1941-12-10 Death Valley Takes a Holiday.mp3|3660|Death Valley Takes a Day Off|1941-12-10",
-"1942-04-05 Forum for the Forlorn.mp3|3216|Forum for the Forlorn|1942-04-05",
 "1942-05-03 The Great Side Show Mystery.mp3|3574|The Great Side Show Mystery|1942-05-03",
 "1942-05-24 Jack Haley Wants to Bring Back Vaudeville.mp3|3654|Vaudeville|1942-05-24",
 "1942-06-21 Mountain Justice.mp3|3527|Mountain Justice|1942-06-21",
@@ -9203,9 +9235,10 @@
 "1943-01-10 Jack Benny Fills In For Mishel Piastro.mp3|1860|Jack Benny|1943-01-10",
 "1943-03-21 The Great Goldfish Murder -- AFRS.mp3|1802|The Great Goldfish Murder|1943-03-21",
 "1943-05-09 Everyone Has An Idea For Fred's Next Movie.mp3|1700|Akim Tamiroff|1943-05-09",
+"1943-05-23 Georgie Jessel Wants to Write Fred's Autobiography.mp3|1734|George Jessel and Fred's Biography|1943-05-23",
 "1943-06-06 Ellery Queen Meets One Long Pan.mp3|1635|Pay-as-You-Go Tax|1943-06-06",
 "1944-01-09 Fred Gets Hit on the Head by a Barrel.mp3|1684|Fred Gets Hit on the Head by a Barrel from a Brewery Truck|1944-01-09",
-"1944-01-23 Fred Rents a Room to a Stranger.mp3|1677|Fred Rents a Room to a Stranger|1944-01-23",
+"1944-01-23 Fred Rents a Room to a Stranger.mp3|1677|Fred Rents a Room to a Stranger, with Jimmy Durante|1944-01-23",
 "1944-02-13 Louella's Last Stand -- AFRS.mp3|1791|How Is the Alarm Clock Shortage Going to Affect You|1944-02-13",
 "1944-02-27 Murder In Studio H.mp3|1800|Murder in Studio H, with the Quiz Kids|1944-02-27",
 "1944-03-05 Fred Dreams He's on Truth or Consequences.mp3|1708|Fred Dreams He's on Truth or Consequences|1944-03-05",
@@ -9232,7 +9265,7 @@
 "1946-06-30 Love, Honor and Obey -- AFRS.mp3|1784|Broadcast of June 30, 1946|1946-06-30",
 "1947-01-12 British Radio.mp3|1781|British Radio|1947-01-12",
 "1947-01-26 Law Busters.mp3|1786|Law Busters|1947-01-26",
-"1947-02-02 Fred Tries To Get Lauritz Melchior A Job In Radio.mp3|1740|Fred Tries to Get Lauritz Melchior a Job in Radio|1947-02-02",
+"1947-02-02 Fred Tries To Get Lauritz Melchior A Job In Radio.mp3|1740|Groundhog Day|1947-02-02",
 "1947-05-11 The Hollywood Mikado.mp3|1796|The Hollywood Mikado|1947-05-11",
 "1947-06-08 Rochester Wants to Be Fred's Summer Replacement.mp3|1747|Rochester Has His Own Radio Program|1947-06-08",
 "1948-01-11 Flanagan's Rainbow -- AFRS.mp3|1537|Shirley Booth and Bobby White|1948-01-11",
@@ -9240,6 +9273,7 @@
 "1948-04-18 The Author Meets His Match.mp3|1788|Author Meets His Match|1948-04-18",
 "1948-04-25 Scalping Baseball Tickets.mp3|1744|Leo Durocher and Ticket Scalping|1948-04-25",
 "1948-05-02 The John J Morgan Problem Clinic.mp3|1723|JP Morgan Court of Human Relations|1948-05-02",
+"1948-05-23 Fred Wants to Do Bing's Life Story.mp3|1858|Fred Wants to Do Bing's Life Story|1948-05-23",
 "1948-11-28 George Jessel Tries to Get in the Roxy Theater, Free.mp3|1794|George Jessel Tries to Get in the Roxy Theater, Free|1948-11-28",
 "1949-01-30 Convincing Rudy Vallee to Go Into Television.mp3|1790|Rudy Vallee|1949-01-30",
 "1949-03-06 Just Plain Fred -- AFRS.mp3|1542|Henry Morgan|1949-03-06",
@@ -9292,9 +9326,8 @@
 "Fredallen-400612TheFredAllenShowhourOfSmiles-hillbillySkitbettyJaneRhodesJackBoyleCattleCaster.mp3|3571|The Judge Was a Vegetarian so He Couldn't Meat Out|1940-06-12"]},
 {"i":"e08b8c85-7fdd-4dc3-9fc1-e584fad46de8","n":"The Fred Allen Show","e":[
 "1941-01-01 The Quiz Nippers - f87adab8a8d91a85.mp3|3546|Amateur of the Month|1941-01-01"]},
-{"i":"c3795bbe-0767-4e99-9358-7b8ef40303f7","n":"The Fred Allen Show","e":[
-"1941-01-08 All Is Not Gold That Glitters - 93c616d89fc7f528.mp3|3580|All Is Not Gold That Glitters|1941-01-08"]},
 {"i":"FredAllen-texacoStarTheater1941-1944","n":"The Fred Allen Show","e":[
+"Fredallen-410108TexacoStarTheater-allIsNotGoldThatGlitters.mp3|3652|All Is Not Gold That Glitters|1941-01-08",
 "Fredallen-410115TexacoStarTheater-theSpecialistsQuandary.mp3|3643|The Specialist's Quandary|1941-01-15",
 "Fredallen-410205TexacoStarTheater-mountainJusticeWithJuneBrady.mp3|3564|Mountain Justice|1941-02-05",
 "Fredallen-420510TexacoStarTheater-theCourtingOfNastyAndNellguestMarleneDietrich.mp3|3481|The Courtin' of Nasty and Nell|1942-05-10",
@@ -9309,7 +9342,6 @@
 "Fredallen-430228TexacoStarTheater-takeItOrLeaveItWithPhilBaker.mp3|1834|The Shot in the Penthouse|1943-02-28",
 "Fredallen-430307TexacoStarTheater-guestJudyCanova.mp3|1786|Judy Canova|1943-03-07",
 "Fredallen-430516TexacoStarTheater-chilefrankSinatra.mp3|1724|Are You Raising Chickens|1943-05-16",
-"Fredallen-430523TexacoStarTheater-fredsBiographyguestGeorgeJessel.mp3|1734|George Jessel and Fred's Biography|1943-05-23",
 "Fredallen-440102TexacoStarTheater-hillbillyBandviolinistAlbertSpaulding.mp3|1673|Loan Sharks|1944-01-02",
 "Fredallen-440402TexacoStarTheater-radioVs.TelevisionjackHaley.mp3|1704|Radio vs. Television|1944-04-02",
 "Fredallen-440423TexacoStarTheater-northDakotaWithOscarLevant.mp3|1782|North Dakota|1944-04-23"]},
@@ -9377,7 +9409,6 @@
 "Fredallen-471026TheFredAllenShow-sellingLifeStoriesWithJackHaley.mp3|1821|Jack Haley Selling Life Stories|1947-10-26",
 "Fredallen-480104TheFredAllenShow-psycopathicSpectacularguestJamesMason.mp3|1772|With James Mason|1948-01-04",
 "Fredallen-480509TheFredAllenShow-breakTheContestantguestDonMcneil.mp3|1726|Don McNeill Break the Contestant|1948-05-09",
-"Fredallen-480523TheFredAllenShow-fredWantsToDoBingCrosbysLifeStoryguestBingCrosby.mp3|1858|Fred Wants to Do Bing's Life Story|1948-05-23",
 "Fredallen-480606TheFredAllenShow-quizProgramAndSoapOperaguestJackEigen.mp3|1746|Quiz Program and Soap Opera|1948-06-06",
 "Fredallen-480627TheFredAllenShow-ceaseTheMelodyguestJackBenny.mp3|1746|Stop the Music|1948-06-27",
 "Fredallen-481024TheFredAllenShow-aPrizeForListenersMissingAnyContestguestDaleCarnegie.mp3|1729|Prize for Listeners Missing Contest|1948-10-24",
@@ -9426,15 +9457,16 @@
 "The Burns and Allen Show 1941-11-18 (7) Gracie's Old Boyfriend.mp3|1656|Gracie's Old Boyfriend|1941-11-18",
 "The Burns and Allen Show 1942-10-13 (2) Successful Marriage Manual.mp3|1764|Successful Marriage Manual|1942-10-13",
 "The Burns and Allen Show 1942-10-20 (3) Pooling Resources.mp3|1729|Pooling Resources|1942-10-20",
+"The Burns and Allen Show 1942-10-27 (4) 99-Year Lease.mp3|1692|Year Lease|1942-10-27",
 "The Burns and Allen Show 1942-11-17 (7) Hat Box Hostage.mp3|1774|Hat Box Hostage|1942-11-17",
 "The Burns and Allen Show 1942-11-24 (8) Hit by a Club.mp3|1737|Hit by a Club|1942-11-24",
 "The Burns and Allen Show 1942-12-01 (9) Messy Mechanics.mp3|1698|Messy Mechanics|1942-12-01",
+"The Burns and Allen Show 1942-12-08 (10) Being Neighborly.mp3|1723|Being Neighborly|1942-12-08",
 "The Burns and Allen Show 1942-12-15 (11) The Swami's Predictions.mp3|1776|The Swami's Predictions|1942-12-15",
 "The Burns and Allen Show 1943-01-05 (14) Dr Jekyll and Mr Burns.mp3|1698|Dr. Jekyll and Mr. Burns|1943-01-05",
 "The Burns and Allen Show 1943-01-26 (17) King George.mp3|1734|King George|1943-01-26",
 "The Burns and Allen Show 1943-02-02 (18) Good Help Is Hard to Find.mp3|1729|Good Help Is Hard to Find|1943-02-02",
 "The Burns and Allen Show 1943-02-16 (20) Beauty Mark.Mp3|1670|Beauty Mark|1943-02-16",
-"The Burns and Allen Show 1943-02-23 (21) Huckleberry Bucket.Mp3|1693|Curing the Hiccups with Bob Burns|1943-02-23",
 "The Burns and Allen Show 1943-03-09 (23) Playing Carnegie Hall Part 2.mp3|1660|Playing Carnegie Hall, Part 2 of 2|1943-03-09",
 "The Burns and Allen Show 1943-03-16 (24) Concerto For Index Finger.mp3|1817|Concerto for Index Finger|1943-03-16",
 "The Burns and Allen Show 1943-03-30 (26) Victory Garden.mp3|1739|Victory Garden|1943-03-30",
@@ -9473,7 +9505,6 @@
 "The Burns and Allen Show 1945-10-04 (3) Dating Advice.mp3|1752|Dating Advice|1945-10-04",
 "The Burns and Allen Show 1945-10-18 (5) Gracie Gives Meredith Dancing Lessons.mp3|1768|Gracie Plays Matchmaker for Meredith|1945-10-18",
 "The Burns and Allen Show 1945-11-01 (7) Gracie Pretends to Be Bill Goodwins Wife.mp3|1753|Gracie Pretends to Be Bill Goodwin's Wife|1945-11-01",
-"The Burns and Allen Show 1945-11-22 (10) George Inherits Five Thousand Dollars.mp3|1920|George Inherits Five Thousand Dollars|1945-11-22",
 "The Burns and Allen Show 1946-01-03 (16) Taking in a Veteran.mp3|1755|Taking in a Veteran|1946-01-03",
 "The Burns and Allen Show 1946-01-10 (17) Gracie's Club Takes In An Opera Singer.mp3|1743|Gracie's Club Takes in an Opera Singer|1946-01-10",
 "The Burns and Allen Show 1946-01-24 (19) George Wants To Kick Meredith Willson Out.mp3|1773|Evicting Meredith Willson|1946-01-24",
@@ -9499,7 +9530,7 @@
 "The Burns and Allen Show 1946-10-03 (5) Marrying off Eddie Cantor's Daughter.mp3|1796|Marrying Off Eddie Cantor's Daughter|1946-10-03",
 "The Burns and Allen Show 1946-10-17 (7) Gracie Wants George to Replace Clark Gable.mp3|1783|Gracie Wants George to Replace Clark Gable|1946-10-17",
 "The Burns and Allen Show 1946-10-31 (9) Jack Carson and George Have An Acting Job.mp3|1791|Jack Carson and George Have an Acting Job|1946-10-31",
-"The Burns and Allen Show 1946-11-07 (10) Getting Frank Sinatra To Leave Town.mp3|1792|Gracie Explains the Elections|1946-11-07",
+"The Burns and Allen Show 1946-11-07 (10) Getting Frank Sinatra To Leave Town.mp3|1792|Getting Frank Sinatra to Leave Town|1946-11-07",
 "The Burns and Allen Show 1946-11-14 (11) Guest - Louella Parsons.mp3|1792|Louella Parsons and Phil Baker|1946-11-14",
 "The Burns and Allen Show 1947-01-02 (18) Housewife's Guild.mp3|1632|Housewife's Guild|1947-01-02",
 "The Burns and Allen Show 1947-01-09 (19) Last Year's Christmas Bills.mp3|1781|Last Year's Christmas Bills|1947-01-09",
@@ -9520,6 +9551,7 @@
 "The Burns and Allen Show 1948-01-29 (22) Separate Vacations.mp3|1780|Separate Vacations|1948-01-29",
 "The Burns and Allen Show 1948-02-05 (23) New Mink Coat.mp3|1782|The Clearance Sale Mink Coat|1948-02-05",
 "The Burns and Allen Show 1948-04-15 (33) George Is Seeing The Green Eyed Monster.mp3|1767|George Sees the Green-Eyed Monster|1948-04-15",
+"The Burns and Allen Show 1948-04-29 (35) The 1918 Stutz Bearcat.mp3|1775|Buying a New Automobile|1948-04-29",
 "The Burns and Allen Show 1948-05-13 (37) Gracie's Problem With Salesmen.mp3|1686|Door-to-Door Salesmen|1948-05-13",
 "The Burns and Allen Show 1948-05-27 (39) Spiritualism.mp3|1757|Gracie and the Spiritualist Medium|1948-05-27",
 "The Burns and Allen Show 1948-09-30 (1) The New Neighbors.mp3|1738|The New Neighbors|1948-09-30",
@@ -9575,7 +9607,7 @@
 "Burns and Allen Show, The 43-10-05.mp3|1749|Cowboy Love Tales|1943-10-05",
 "Burns and Allen Show, The 43-10-12.mp3|1775|Eddie Cantor Stays for Dinner|1943-10-12",
 "Burns and Allen Show, The 43-10-19.mp3|1749|Pat O'Brien|1943-10-19",
-"Burns and Allen Show, The 43-11-09.mp3|1753|Jack Benny Beauty Shop Blackmail|1943-11-09",
+"Burns and Allen Show, The 43-11-09.mp3|1753|Gracie Collects Waste Paper|1943-11-09",
 "Burns and Allen Show, The 43-11-16.mp3|1727|Walter Pidgeon Moves in Next Door|1943-11-16",
 "Burns and Allen Show, The 43-11-23.mp3|1733|The Secret Love of Loretta Young|1943-11-23",
 "Burns and Allen Show, The 43-11-30.mp3|1726|Charles Boyer Movie Idol|1943-11-30",
@@ -9597,10 +9629,7 @@
 "The Burns and Allen Show 1940-08-19 (8) George Late For Show - c3f0b22c539b573f.mp3|1782|George Late for Show|1940-08-19"]},
 {"i":"burns-allen","n":"The Burns and Allen Show","e":[
 "1942/burns___allen_1942-10-06_pretending_to_be_single.mp3|1700|Married, but Single|1942-10-06",
-"1942/Burns_And_Allen_421027_004_Gracie_Wants_Geo.mp3|1696|Year Lease|1942-10-27",
-"1942/Burns_And_Allen_421208_010_A_Party_For_The_.mp3|1726|Being Neighborly|1942-12-08",
 "1946/burns___allen_1946-10-24_gracie_wants_george_to_replace_clark_gable.mp3|1750|Gracie Wants George to Replace Clark Gable, Part 2|1946-10-24",
-"1948/Burns_And_Allen_480429_035_George_Is_Finall.mp3|1771|Buying a New Automobile|1948-04-29",
 "1949/Maxwell House Coffee Time (Burns&Allen) 2-10-49.mp3|1709|Gracie Sends Sam Spade to Jail|1949-02-10",
 "1949/Burns_And_Allen_490317_025_Gracie_In_Pagean.mp3|1711|Marlene Dietrich|1949-03-17"]},
 {"i":"65980d54-61cc-4b16-b6e4-d0e299d04e45","n":"The Burns and Allen Show","e":[
@@ -9611,6 +9640,8 @@
 "The Burns and Allen Show 1943-01-19 (16) Making George Jealous - d783dbc12f89abd1.mp3|1697|Making George Jealous|1943-01-19"]},
 {"i":"9f451fbd-26bb-4e61-8ceb-d16de151b6b2","n":"The Burns and Allen Show","e":[
 "The Burns and Allen Show 1943-02-09 (19) Cast Your Ballot - be893caf5bcfa160.mp3|1704|Cast Your Ballot|1943-02-09"]},
+{"i":"26ea7bc7-2518-4138-a365-29f13cc55ded","n":"The Burns and Allen Show","e":[
+"The Burns and Allen Show 1943-02-23 (21) Huckleberry Bucket - 02a01e80e04c32a0.mp3|1694|Curing the Hiccups with Bob Burns|1943-02-23"]},
 {"i":"b86b7264-a8f3-4f1e-8e0f-e567f972c72a","n":"The Burns and Allen Show","e":[
 "The Burns and Allen Show 1943-03-02 (22) Playing Carnegie Hall Part 1 - cce263dcdad01657.mp3|1660|Playing Carnegie Hall, Part 1 of 2|1943-03-02"]},
 {"i":"1d29ac8f-24c1-4037-944d-7a017c75a6fb","n":"The Burns and Allen Show","e":[
@@ -9635,10 +9666,12 @@
 "The Burns and Allen Show 1945-09-27 (2) Sugar and the Prior Owner - 099fe116db12d759.mp3|1689|Dividing Closet Space|1945-09-27"]},
 {"i":"42aa7ad6-8771-440e-998b-0f83df814db0","n":"The Burns and Allen Show","e":[
 "ddfc68b78a28547c5e5d7512aa1d4ba360b78683566d64efdf5fb7cd94f6f61b.mp3|1378|George Lands Movie Role as a Wolf|1945-11-08"]},
+{"i":"ce8a1f8a-612b-42e5-a6ea-4f06902f0371","n":"The Burns and Allen Show","e":[
+"burns_and_allen_1945-11-22_george_inherits_five_thousand_dollars - 25e29652dc5f1610.mp3|1920|George Inherits Five Thousand Dollars|1945-11-22"]},
 {"i":"ad5e62d9-2d4b-424d-963a-37f4295cf0b3","n":"The Burns and Allen Show","e":[
 "The Burns and Allen Show 1945-11-29 (11) Gracie Goes Back To College - 1b1624b4b4fdd202.mp3|1784|Gracie Goes Back to College|1945-11-29"]},
 {"i":"1ec5805e-bc86-4c4f-8ca5-5a48458dc160","n":"The Burns and Allen Show","e":[
-"burns_and_allen_1946-02-28_george_and_the_dude_ranch - 44fd9d6bd018ce68.mp3|1785|Jack Haley's Missing Tooth|1946-02-28"]},
+"burns_and_allen_1946-02-28_george_and_the_dude_ranch - 44fd9d6bd018ce68.mp3|1785|George and the Dude Ranch|1946-02-28"]},
 {"i":"TheBurnsAndAllenShow062545-22650","n":"The Burns and Allen Show","e":[
 "BurnsAndAllen46-03-14GeorgeSellsChickenFarm.mp3|1319|George Sells Chicken Farm|1946-03-14",
 "BurnsAndAllen47-02-2015thAnniversaryInRadio.mp3|1760|Fifteen Years on the Radio|1947-02-20",
@@ -9985,7 +10018,7 @@
 "Lor1947-01-11139EfficiencyExpert.mp3|1793|Efficiency Expert|1947-01-11",
 "Lor1947-01-18140RileySimonBusinessPartners.mp3|1778|Riley and Simon, Business Partners|1947-01-18",
 "Lor1947-03-15148afrsSimonIsAdviceToTheLovelornColumnEditor.mp3|1787|Simon Is Advice to the Lovelorn Column Editor|1947-03-15",
-"Lor1948-10-22215ProblemChild.mp3|1736|Riley Campaigns|1948-10-22"]},
+"Lor1948-10-22215ProblemChild.mp3|1736|The Problem Child|1948-10-15"]},
 {"i":"life-of-riley-1944-04-23-15-proxy-wedding-part-2","n":"The Life of Riley","e":[
 "Life of Riley 1944-04-16 (14) Proxy Wedding Part 1.mp3|1781|Proxy Wedding, Part 1 of 2|1944-04-16",
 "Life of Riley 1944-04-23 (15) Proxy Wedding Part 2.mp3|1782|Proxy Wedding, Part 2 of 2|1944-04-23",
@@ -10021,6 +10054,7 @@
 "Life of Riley 1948-05-08 (200) Riley's Mother's Day Gift Is Explained.mp3|1724|Riley's Mother's Day Gift Is Explained|1948-05-08",
 "Life of Riley 1948-08-27 (208) Riley's Night Job.mp3|1778|Riley's Night Job|1948-08-27",
 "Life of Riley 1948-09-03 (209) Riley Meets Clem Kadiddlehopper.mp3|1609|Riley Meets Clem Kadiddlehopper|1948-09-03",
+"Life of Riley 1948-10-22 (216) Riley Campaigns.mp3|1743|Riley Campaigns|1948-10-22",
 "Life of Riley 1948-10-29 (217) Riley and the Aardvark.mp3|1540|Riley and the Aardvark|1948-10-29",
 "Life of Riley 1948-11-12 (219) Riley's Tonsillectomy.mp3|1467|Riley's Tonsillectomy|1948-11-12",
 "Life of Riley 1948-11-26 (221) Bab's Elderly Boyfriend.mp3|1764|Babs' Elderly Boyfriend|1948-11-26",
@@ -10157,8 +10191,6 @@
 "Life_of_Riley_480910_210_The_Household_Drudge_(OTR) - 4260f803d5a7728e.mp3|1773|The Household Drudge|1948-09-10"]},
 {"i":"e354085f-ef3c-45ea-ab33-715aaf2e380f","n":"The Life of Riley","e":[
 "Life of Riley 480917 211 Riley, Football Cheerleader (Mr. Stevenson Trains Junior) - b1eeb0fdeef6e489.mp3|1794|Riley, Football Cheerleader|1948-09-17"]},
-{"i":"c9cce25a-9357-4a67-bc45-a101e0458279","n":"The Life of Riley","e":[
-"37c44bd76759e03fa92b4ac20da251b9859d176d9fdf7238de4d3e1228d80262.mp3|1756|Flashback to Riley's Election Campaign|1948-10-15"]},
 {"i":"7398abd8-4115-48b5-bbcd-681b254e60a5","n":"The Life of Riley","e":[
 "Life of Riley 1948-11-05 (218) Comic Books - 745894d49f9a5db5.mp3|1796|Crusade Against the Bad Influence of Comic Books|1948-11-05"]},
 {"i":"e1e78d62-abfe-473a-bdc2-8270ecba83b0","n":"The Life of Riley","e":[
@@ -10278,6 +10310,7 @@
 "Edgar Bergen 1945-11-04 (380) Guest - Elsa Maxwell.mp3|1764|Elsa Maxwell|1945-11-04",
 "Edgar Bergen 1945-11-25 (383) Guest - Vera Vague.mp3|1781|Vera Vague|1945-11-25",
 "Edgar Bergen 1946-01-13 (390) Guest - Chester Morris.mp3|1726|Chester Morris|1946-01-13",
+"Edgar Bergen 1946-03-24 (400) Guest - W.C. Fields.mp3|1761|At the Barbershop with W.C. Fields|1946-03-24",
 "Edgar Bergen 1946-10-06 (415) Guest - Jack Benny.mp3|1794|Jack Benny|1946-10-06",
 "Edgar Bergen 1946-10-27 (418) From Medina Temple, Charlie the Chiropractor.mp3|1745|From Medina Temple, Charlie the Chiropractor|1946-10-27",
 "Edgar Bergen 1946-11-03 (419) Guest - Fred Allen.mp3|1795|Fred Allen|1946-11-03",
@@ -10380,13 +10413,13 @@
 "The Charlie McCarthy Show 1956-03-04 - Fugitives From the FBI.mp3|3442|Charlie McCarthy, Income Taxidermist|1956-03-04",
 "The Charlie McCarthy Show 1956-03-18 - McCarthy's Cavalcade of Flops.mp3|3523|McCarthy's Cavalcade of Flops|1956-03-18",
 "The Charlie McCarthy Show 1956-03-25 - Mortimer's Ups and Downs.mp3|3527|Mortimer's Ups and Downs|1956-03-25",
-"The Charlie McCarthy Show 1956-04-15 - Ben Him.mp3|3480|Ben Him|1956-04-15"]},
+"The Charlie McCarthy Show 1956-04-15 - Ben Him.mp3|3480|Roger Revelle and the Boar Hunt|1956-04-15"]},
 {"i":"2456513a-793d-475e-a61b-02ef77acf839","n":"Edgar Bergen and Charlie McCarthy","e":[
-"Chase and Sanborn Program 1940-01-14 Guest Charles Laughton 1st; 'Deedle Diddle Doe'. KFI Aircheck - c3a75d0332bb1828.mp3|1740|Deedle Diddle Doe|1940-01-14"]},
+"Chase and Sanborn Program 1940-01-14 Guest Charles Laughton 1st; 'Deedle Diddle Doe'. KFI Aircheck - c3a75d0332bb1828.mp3|1740|Charles Laughton|1940-01-14"]},
 {"i":"281fc243-cdf7-4d38-a727-3c8ffd4a8848","n":"Edgar Bergen and Charlie McCarthy","e":[
-"Edgar Bergen And Charlie McCarthy 1940-03-10 Guest - Carole Lombard 1st 'Tell Me That You Love Me Tonight' - f6e2ab09d95f5327.mp3|1739|Tell Me That You Love Me Tonight|1940-03-10"]},
+"Edgar Bergen And Charlie McCarthy 1940-03-10 Guest - Carole Lombard 1st 'Tell Me That You Love Me Tonight' - f6e2ab09d95f5327.mp3|1739|Carole Lombard|1940-03-10"]},
 {"i":"126e5002-3b2d-4f77-9459-69d4a79caa52","n":"Edgar Bergen and Charlie McCarthy","e":[
-"Edgar Bergen And Charlie McCarthy 1940-04-07 Guest - Deanna Durbin 1st 'Song of the Vagabonds' - b6a273d1f392c18d.mp3|1788|Song of the Vagabonds|1940-04-07"]},
+"Edgar Bergen And Charlie McCarthy 1940-04-07 Guest - Deanna Durbin 1st 'Song of the Vagabonds' - b6a273d1f392c18d.mp3|1788|Deanna Durbin|1940-04-07"]},
 {"i":"b5819d2c-6465-4854-a2ef-3b4c9b7819df","n":"Edgar Bergen and Charlie McCarthy","e":[
 "Edgar Bergen & Charlie McCarthy 400519 159 [C&SP] Guest - Jeanette McDonald 1st; 'Song of the Open'. KFI Aircheck - 03c747bb465c7a0d.mp3|1619|Jeanette MacDonald|1940-05-19"]},
 {"i":"8e71bad7-c2ac-4721-80fe-d15c4e0c5db0","n":"Edgar Bergen and Charlie McCarthy","e":[
@@ -10396,9 +10429,9 @@
 {"i":"17abfeac-d894-4f9f-ace5-a8b01e077fd0","n":"Edgar Bergen and Charlie McCarthy","e":[
 "Edgar Bergen And Charlie McCarthy 1941-01-05 Guest - The Andrews Sisters 1st 'Fantasy' - ff8c505651489eba.mp3|1746|The Andrews Sisters|1941-01-05"]},
 {"i":"91d7b5e7-aac7-48c8-b185-c34d0d97569a","n":"Edgar Bergen and Charlie McCarthy","e":[
-"Edgar Bergen & Charlie McCarthy 410112 185 [C&SP] Guest - Judy Garland 1st; 'Ezekiel Saw The Wheel'. KFI Aircheck - 12205fb9885f5354.mp3|1794|Ezekiel Saw the Wheel|1941-01-12"]},
+"Edgar Bergen & Charlie McCarthy 410112 185 [C&SP] Guest - Judy Garland 1st; 'Ezekiel Saw The Wheel'. KFI Aircheck - 12205fb9885f5354.mp3|1794|Judy Garland|1941-01-12"]},
 {"i":"747e7382-79ef-4112-bbcf-5020e2da215c","n":"Edgar Bergen and Charlie McCarthy","e":[
-"Chase and Sanborn Program 1941-03-16 Guest Carmen Miranda 1st; 'Hildock Springs'. KFI Aircheck - e15ce1a859aee423.mp3|1793|Hildock Springs|1941-03-16"]},
+"Chase and Sanborn Program 1941-03-16 Guest Carmen Miranda 1st; 'Hildock Springs'. KFI Aircheck - e15ce1a859aee423.mp3|1793|Carmen Miranda|1941-03-16"]},
 {"i":"4c3fb6e7-342e-45e7-b5e1-44592a9d9a26","n":"Edgar Bergen and Charlie McCarthy","e":[
 "Edgar Bergen 1941-09-21 (212) Guest - W.C. Fields - 501d943878b34904.mp3|1725|W.C. Fields|1941-09-21"]},
 {"i":"ChaseAndSanbornHour_201606","n":"Edgar Bergen and Charlie McCarthy","e":[
@@ -10432,8 +10465,6 @@
 "Afrs125-CharlieMccarthy-guestSusanHayward12-16-45 - f4f726c977afe5ce.mp3|1743|With Susan Hayward|1945-12-16"]},
 {"i":"2e3f74c5-d7f8-4c3d-a5e5-ac3b957e118e","n":"Edgar Bergen and Charlie McCarthy","e":[
 "Edgar Bergen & Charlie McCarthy 460120 389 [C&SP] Guest - Rita Hayworth in the _Brown Fedora_ - 1ead38e640b2dcce.mp3|1788|Rita Hayworth|1946-01-20"]},
-{"i":"1f722f2b-edfe-4c7b-aac3-c8a546c72e58","n":"Edgar Bergen and Charlie McCarthy","e":[
-"edgar_bergen_and_charlie_mccarthy_xxxx-xx-xx_460324_at_the_barbershop_with_w_c_fields - 1f2b42bb2a01c9b6.mp3|1800|At the Barbershop with W.C. Fields|1946-03-24"]},
 {"i":"b6075acd-319a-46b4-a938-c03e2e2959a9","n":"Edgar Bergen and Charlie McCarthy","e":[
 "471005 CHARLIEMCCARTHYSHOW DONAMECHE - 3967979dc5b893dd.mp3|1787|Don Ameche as Lawyer Gazzolo|1947-10-05"]},
 {"i":"f88209f9-da74-4ca8-935e-215baae3c72f","n":"Edgar Bergen and Charlie McCarthy","e":[
@@ -10529,7 +10560,7 @@
 "510307 123 Secret Word Cup.mp3|1722|Secret Word: Cup|1951-03-07",
 "510314 124 Secret Word Tree.mp3|1759|Secret Word: Tree|1951-03-14",
 "510321 125 Secret Word Coat.mp3|1750|Secret Word: Coat|1951-03-21",
-"510328 126 Secret Word Street.mp3|1748|Secret Word: Telephone|1951-03-28",
+"510328 126 Secret Word Street.mp3|1748|Secret Word: Street|1951-03-28",
 "510404 127 Secret Word Hand.mp3|1764|Secret Word: Hand|1951-04-04",
 "510411 128 Secret Word Room.mp3|1773|Secret Word: Room|1951-04-11",
 "510425 130 Secret Word Wall.mp3|1762|Secret Word: Wall|1951-04-25",
@@ -10639,7 +10670,7 @@
 "You Bet Your Life 1957-04-06 (363) Secret Word - Arm.mp3|1642|Secret Word: Arm|1957-04-06",
 "You Bet Your Life 1958-02-24 (396) Secret Word - Face.mp3|1370|Secret Word: Face|1958-02-24"]},
 {"i":"YouBetYourLifeFourFrom1950","n":"You Bet Your Life","e":[
-"You Bet Your Life #49-26 - 1950.03.29 (Stove).mp3|1797|Secret Word: Name|1950-03-29",
+"You Bet Your Life #49-26 - 1950.03.29 (Stove).mp3|1797|Secret Word: Stove|1950-03-29",
 "You Bet Your Life #49-37 - 1950.06.14 (Water).mp3|1797|Secret Word: Water|1950-06-14",
 "You Bet Your Life #49-38 - 1950.06.21 (Hand).mp3|1797|Secret Word: Hand|1950-06-21",
 "You Bet Your Life #49-39 - 1950.06.28 (Floor).mp3|1797|Secret Word: Floor|1950-06-28"]},
@@ -11216,7 +11247,7 @@
 "My Favorite Husband 1950-06-04 (90) George Is Messy.mp3|1784|George Is Messy|1950-06-04",
 "My Favorite Husband 1950-06-11 (91) Liz Learns To Swim.mp3|1765|Liz Learns to Swim|1950-06-11",
 "My Favorite Husband 1950-06-18 (92) Be A Pal.mp3|1692|Be a Pal|1950-06-18",
-"My Favorite Husband 1949-06-10 (47) Hair Dyed.mp3|1558|Gossip|1950-09-09",
+"My Favorite Husband 1950-09-09 (95) Gossip.mp3|1508|Gossip|1950-09-09",
 "My Favorite Husband 1950-10-07 (99) Liz Wants A Hobby.mp3|1775|Liz Becomes a Sculptress|1950-10-07",
 "My Favorite Husband 1950-10-14 (100) Liz Cooks Dinner For Twelve.mp3|1768|Liz Cooks Dinner for Twelve|1950-10-14",
 "My Favorite Husband 1950-10-21 (101) Safety Drive.mp3|1544|Safety Drive|1950-10-21",
@@ -11261,11 +11292,10 @@
 "MartinLewisShow490410_002_WilliamBendix.mp3|1725|William Bendix|1949-04-10",
 "MartinLewisShow490501_005_MadeleineCarroll.mp3|1731|Madeleine Carroll|1949-05-01",
 "MartinLewisShow490508_006_PeterLorrie.mp3|1742|Peter Lorre|1949-05-08",
-"MartinLewisShow490515_007_ArthurTreacher.mp3|1818|Arthur Treacher|1949-05-15",
-"MartinLewisShow490522_008_JohnGarfield.mp3|1791|John Garfield|1949-05-22",
-"MartinLewisShow490529_009_HenryFonda.mp3|1729|Henry Fonda|1949-05-29",
-"MartinLewisShow490605_010_MarilynMaxwell.mp3|1740|Marilyn Maxwell|1949-06-05",
-"MartinLewisShow490612_011_BurlIves.mp3|1790|Burl Ives|1949-06-12",
+"MartinLewisShow490612_011_BurlIves.mp3|1790|Burl Ives|1949-05-15",
+"MartinLewisShow490522_008_JohnGarfield.mp3|1791|John Garfield|1949-05-29",
+"MartinLewisShow490529_009_HenryFonda.mp3|1729|Henry Fonda|1949-06-05",
+"MartinLewisShow490605_010_MarilynMaxwell.mp3|1740|Marilyn Maxwell|1949-06-12",
 "MartinLewisShow490621_012_TonyMartin.mp3|1738|Tony Martin|1949-06-21",
 "MartinLewisShow490628_013_JohnCarradine.mp3|1741|John Carradine|1949-06-28",
 "MartinLewisShow490705_014_RalphBellamy.mp3|1736|Ralph Bellamy|1949-07-05",
@@ -11329,6 +11359,8 @@
 "MartinLewisShow530623_107_VeraEllen.mp3|1783|Vera-Ellen|1953-06-23",
 "MartinLewisShow530707_108_MarleneDietrich.mp3|1776|Marlene Dietrich|1953-07-07",
 "MartinLewisShow530714_109_GloriaGrahame.mp3|1769|Gloria Grahame|1953-07-14"]},
+{"i":"MartinLewisShow490517GuestArthurTreacher","n":"The Martin and Lewis Show","e":[
+"Martin & Lewis Show 49-05-17 Guest - Arthur Treacher.mp3|1818|Arthur Treacher|1949-05-22"]},
 {"i":"67e840a2-40e5-44a5-88fc-6621ce9da3b3","n":"The Martin and Lewis Show","e":[
 "Martin & Lewis Show 52-01-04 (054) Mona Freeman - 2c47a0af57c4c573.mp3|1445|Mona Freeman|1952-01-04"]},
 {"i":"AdventuresOfOzzie_Harriet","n":"The Adventures of Ozzie and Harriet","e":[
@@ -11822,7 +11854,7 @@
 {"i":"ffae293f-9c32-4dc9-949a-d2ee8ee4b7a3","n":"The Jimmy Durante Show","e":[
 "029a85f3a764a57284d104619425e980925ac4f044f087755cef71974ce8b337.mp3|1800|Swinging on a Star|1945-01-05"]},
 {"i":"f483f3a2-75b4-4550-9dcf-8db12d510ab7","n":"The Jimmy Durante Show","e":[
-"AFRS Collection 1945.02.16 0086 Comedy Caravan - 1f1285eaee5020db.mp3|1852|Broadcast of February 16, 1945|1945-02-16"]},
+"AFRS Collection 1945.02.16 0086 Comedy Caravan - 1f1285eaee5020db.mp3|1852|Exeter Acres Livery Stable|1945-02-16"]},
 {"i":"79da8354-c704-4046-8e7a-9c851f52f6d5","n":"The Jimmy Durante Show","e":[
 "Camel Comedy Caravan - 450427 - AFRS #096 - story of Balboa Flingeblister - 4cedf2e13549e003.mp3|1839|The Story of Balboa Flingeblister|1945-04-27"]},
 {"i":"90b1abe2-a679-42f6-9ee6-b131af2fd15b","n":"The Jimmy Durante Show","e":[
@@ -11870,8 +11902,6 @@
 "Jimmy Durante 500421 Guest - Vera Vague (80-44) - 3fb1b643e49fbbdc.mp3|1792|With Vera Vague|1950-04-21"]},
 {"i":"TheJimmyDuranteShow","n":"The Jimmy Durante Show","e":[
 "Jimmy_Durante_Show_-_Bond_Drive_From_Cleveland.mp3|1813|Bond Drive from Cleveland|"]},
-{"i":"86ed11c9-7ff4-44e3-84a2-2ed921905709","n":"The Jimmy Durante Show","e":[
-"985f8c8500cb7baa294ff5f5ee0096d7810a3c765e1cbe784af7bf794eeaa9b0.mp3|1511|Exeter Acres Livery Stable|"]},
 {"i":"2b1303d4-112c-40fc-9f2c-89d2ae1958f1","n":"Ethel and Albert","e":[
 "020a6c57097dcb34f7adaa60529cb62206024de8d6c1a90aaa184cbe0afd8b68.mp3|870|More Storage Space|1945-06-04"]},
 {"i":"9c7bdc1c-dc5b-4cdb-ae71-fddb63ddc567","n":"Ethel and Albert","e":[
@@ -11989,6 +12019,42 @@
 "7762548c2cba1ebd9c8582d4e721226f7985ab2b3f0e7052a277d3e2cd9cedd8.mp3|1695|Measles|1951-02-23"]},
 {"i":"e3dc8065-afad-48f5-8e53-4f5b4c53f6de","n":"The Magnificent Montague","e":[
 "c8c7de8b098b61d375db6f3a6a6cc38b88faa65cde5ca69d2f1b026c1ce737d5.mp3|1703|Gwendolyn Visits|1951-07-28"]},
+{"i":"495046d0-e7d4-4ab7-85b4-60d628025bc6","n":"The Milton Berle Show","e":[
+"0d1df13c27c339f111bb6aabc5a1ab63fd8bc1b3ea6c3a880788f60e16628ae7.mp3|1808|Salute to June Weddings with Al Jolson|1945-06-06"]},
+{"i":"Milton_Berle_47-48","n":"The Milton Berle Show","e":[
+"MiltonBerle47-08-05-22-SaluteToTheGreatOutdoors.mp3|1705|Salute to the Great Outdoors|1947-08-05",
+"MiltonBerle47-08-12-23-SaluteToSummerSports.mp3|1775|Salute to Summer Sports|1947-08-12",
+"MiltonBerle47-08-19-24-SaluteToRelaxation.mp3|1772|Salute to Relaxation|1947-08-19",
+"MiltonBerle47-08-26-25-SaluteToRailwaysOfAmerica.mp3|1763|Salute to the Railways of America|1947-08-26",
+"MiltonBerle47-09-02-26-SaluteToOurSouthAmericanNeig.mp3|1793|Salute to Our South American Neighbors|1947-09-02",
+"MiltonBerle47-09-09-27-SaluteToTheAmericanFarmer.mp3|1780|Salute to the American Farmer|1947-09-09",
+"MiltonBerle47-09-16-28-SaluteToRadio.mp3|1799|Salute to Radio|1947-09-16",
+"MiltonBerle47-09-23-29-SaluteToAutomobileIndustry.mp3|1775|Salute to Automobile Industry|1947-09-23",
+"MiltonBerle47-09-30-30-SaluteToBrooklyn.mp3|1797|Salute to Brooklyn|1947-09-30",
+"MiltonBerle47-10-07-31-SaluteTotheOldWest.mp3|1757|Salute to the Old West|1947-10-07",
+"MiltonBerle47-10-14-32-SaluteToNewYorkTheatre.mp3|1745|Salute to the New York Theater Season|1947-10-14",
+"MiltonBerle47-10-21-33-SaluteToGoodHealth.mp3|1803|Salute to Good Health|1947-10-21",
+"MiltonBerle47-10-28-34-SaluteToNavyDay.mp3|1765|Salute to Navy Day|1947-10-28",
+"MiltonBerle47-11-04-35-SaluteToFootball.mp3|1605|Salute to King Football|1947-11-04",
+"MiltonBerle47-11-11-36-SaluteToWashingtonDC.mp3|1776|Salute to Washington, D.C.|1947-11-11",
+"MiltonBerle47-11-18-37-SaluteToOpera.mp3|1722|Salute to Opera|1947-11-18",
+"MiltonBerle47-12-02-39-SaluteToPublicServants.mp3|1754|Salute to Public Servants|1947-12-02",
+"MiltonBerle47-12-09-40-SaluteToPrizeFighting.mp3|1794|Salute to Prize Fighting|1947-12-09",
+"MiltonBerle47-12-16-41-SaluteToDepartmentStores.mp3|1758|Salute to Department Stores|1947-12-16",
+"MiltonBerle48-01-06-44-SaluteToWinterSports.mp3|1752|Salute to Winter Sports|1948-01-06",
+"MiltonBerle48-01-20-46-SaluteToWallStreet.mp3|1725|Salute to Wall Street|1948-01-20",
+"MiltonBerle48-01-27-47-SaluteToNewYork.mp3|1713|Salute to New York City|1948-01-27",
+"MiltonBerle48-02-03-48-SaluteToGambling.mp3|1689|Salute to Gambling|1948-02-03",
+"MiltonBerle48-02-10-49-SaluteToCalifornia.mp3|1722|Salute to California|1948-02-10",
+"MiltonBerle48-02-17-50-SaluteToCommunications.mp3|1709|Salute to Communications|1948-02-17",
+"MiltonBerle48-02-24-51-SaluteToWomen.mp3|1679|Salute to Women|1948-02-24",
+"MiltonBerle48-03-02-52-SaluteToLiterature.mp3|1692|Salute to Literature|1948-03-02",
+"MiltonBerle48-03-09-53-SaluteToIncomeTax.mp3|1696|Salute to Income Tax|1948-03-09",
+"MiltonBerle48-03-16-54-SaluteToPolitics.mp3|1702|Salute to Politics|1948-03-16",
+"MiltonBerle48-03-23-55-SaluteToSpring.mp3|1686|Salute to Spring|1948-03-23",
+"MiltonBerle48-03-30-56-SaluteToHorseRacing.mp3|1688|Salute to Horse Racing|1948-03-30",
+"MiltonBerle48-04-06-57-SaluteToMotoring.mp3|1670|Salute to Motoring|1948-04-06",
+"MiltonBerle48-04-13-58-SalutetoHealth.mp3|1758|Salute to Vacation Season|1948-04-13"]},
 {"i":"43e43ad9-19bd-4652-b052-02e1a3612722","n":"Blondie","e":[
 "Blondie 39-10-30 (018) The Fashion Show For Men - b7a4125c0388063e.mp3|1778|The Fashion Show for Men|1939-10-30"]},
 {"i":"6ef9d77c-3a9d-4990-8397-4027795a337a","n":"Blondie","e":[
@@ -12001,20 +12067,17 @@
 "Blondie 40-04-22 (043) The Gypsy Queen - 2575f3777e991e5e.mp3|1784|The Gypsy Queen|1940-04-22"]},
 {"i":"7f62c3f4-65f8-4678-b352-a51b79915494","n":"Blondie","e":[
 "Blondie 40-05-13 (046) The Entertainment Committee - 45b953902bff695e.mp3|1778|The Entertainment Committee|1940-05-13"]},
-{"i":"Blondie_201712","n":"Blondie","e":[
-"1944-03-02 - Abbott & Costello with Blondie & Dagwood.mp3|1692|Snow White Blondie|1944-03-02",
-"1944-07-21 - 248) Plumbing Problems.mp3|1798|Plumbing Problems|1944-07-21",
-"1944-09-17 - 260) Dagwood Gets Amnesialets.mp3|1884|Dagwood Gets Amnesia|1944-09-17",
-"1950-01-12 - 014) Will Blondie Marry A Middle Easterner.mp3|1664|Arab in Love with Blondie|1950-01-05",
-"1950-02-16 - 019) Alexander The Actor.mp3|1752|Alexander the Actor|1950-02-16"]},
 {"i":"3805f32d-388c-44f3-b9a6-4978879674e2","n":"Blondie","e":[
 "Blondie 44-04-17 (238) Blondie Redecorates The Office - fec2b69461d61e23.mp3|1520|Mr. Dithers Gets Out of the Hospital|1944-04-17"]},
-{"i":"4e1989dc-f200-4e19-8133-18737c63a9b5","n":"Blondie","e":[
-"Blondie 44-06-12 246 Blondie Sits For Her Portrait - e8a3ebdcd4bbf500.mp3|1562|Blondie Sits for Her Portrait|1944-06-12"]},
 {"i":"322ed772-1fca-4a8e-bdab-49f0f7ec4aca","n":"Blondie","e":[
 "ae1531d474fa36be3d1e98eaac7e4815da26b82cc99398ecf8d6dd8daf714dab.mp3|1636|Dagwood Has a Dream|1944-06-19"]},
 {"i":"370e6840-c267-4858-88ce-253fd8cde718","n":"Blondie","e":[
 "d39b8053bb3c7b7b0cb9b464307f5cd4b108f6321d4ab6f8bc387fae277adc69.mp3|1780|Alexander and the Spooks|1944-06-26"]},
+{"i":"Blondie_201712","n":"Blondie","e":[
+"1944-07-21 - 248) Plumbing Problems.mp3|1798|Plumbing Problems|1944-07-21",
+"1944-09-17 - 260) Dagwood Gets Amnesialets.mp3|1884|Dagwood Gets Amnesia|1944-09-17",
+"1950-01-12 - 014) Will Blondie Marry A Middle Easterner.mp3|1664|Arab in Love with Blondie|1950-01-05",
+"1950-02-16 - 019) Alexander The Actor.mp3|1752|Alexander the Actor|1950-02-16"]},
 {"i":"6b4e600c-f183-424d-b98d-d28ce0cfb580","n":"Blondie","e":[
 "22700afcfec37b77a0a55c42e6052f3842b5e212427a10fadf3a51988523e45d.mp3|1766|Blondie Cracks an Alibi|1944-08-18"]},
 {"i":"ce209370-e1d9-4703-b22b-894c1a6c5ab4","n":"Blondie","e":[
@@ -12055,42 +12118,6 @@
 "Blondie xx-xx-xx (xxx) Fly Worth Two Thousand Dollars - 326d64e3a8c8dbe4.mp3|1577|The Fly Worth Two Thousand Dollars|"]},
 {"i":"4d5081ce-7b43-4b6c-8c66-07f46a6a5bb8","n":"Blondie","e":[
 "blondie_19xx-xx-xx_storm_in_a_teacup - a1e9fbebe89a056c.mp3|1391|Storm in a Teacup|"]},
-{"i":"495046d0-e7d4-4ab7-85b4-60d628025bc6","n":"The Milton Berle Show","e":[
-"0d1df13c27c339f111bb6aabc5a1ab63fd8bc1b3ea6c3a880788f60e16628ae7.mp3|1808|Salute to June Weddings with Al Jolson|1945-06-06"]},
-{"i":"Milton_Berle_47-48","n":"The Milton Berle Show","e":[
-"MiltonBerle47-08-05-22-SaluteToTheGreatOutdoors.mp3|1705|Salute to the Great Outdoors|1947-08-05",
-"MiltonBerle47-08-12-23-SaluteToSummerSports.mp3|1775|Salute to Summer Sports|1947-08-12",
-"MiltonBerle47-08-19-24-SaluteToRelaxation.mp3|1772|Salute to Relaxation|1947-08-19",
-"MiltonBerle47-08-26-25-SaluteToRailwaysOfAmerica.mp3|1763|Salute to the Railways of America|1947-08-26",
-"MiltonBerle47-09-02-26-SaluteToOurSouthAmericanNeig.mp3|1793|Salute to Our South American Neighbors|1947-09-02",
-"MiltonBerle47-09-09-27-SaluteToTheAmericanFarmer.mp3|1780|Salute to the American Farmer|1947-09-09",
-"MiltonBerle47-09-16-28-SaluteToRadio.mp3|1799|Salute to Radio|1947-09-16",
-"MiltonBerle47-09-23-29-SaluteToAutomobileIndustry.mp3|1775|Salute to Automobile Industry|1947-09-23",
-"MiltonBerle47-09-30-30-SaluteToBrooklyn.mp3|1797|Salute to Brooklyn|1947-09-30",
-"MiltonBerle47-10-07-31-SaluteTotheOldWest.mp3|1757|Salute to the Old West|1947-10-07",
-"MiltonBerle47-10-14-32-SaluteToNewYorkTheatre.mp3|1745|Salute to the New York Theater Season|1947-10-14",
-"MiltonBerle47-10-21-33-SaluteToGoodHealth.mp3|1803|Salute to Good Health|1947-10-21",
-"MiltonBerle47-10-28-34-SaluteToNavyDay.mp3|1765|Salute to Navy Day|1947-10-28",
-"MiltonBerle47-11-04-35-SaluteToFootball.mp3|1605|Salute to King Football|1947-11-04",
-"MiltonBerle47-11-11-36-SaluteToWashingtonDC.mp3|1776|Salute to Washington, D.C.|1947-11-11",
-"MiltonBerle47-11-18-37-SaluteToOpera.mp3|1722|Salute to Opera|1947-11-18",
-"MiltonBerle47-12-02-39-SaluteToPublicServants.mp3|1754|Salute to Public Servants|1947-12-02",
-"MiltonBerle47-12-09-40-SaluteToPrizeFighting.mp3|1794|Salute to Prize Fighting|1947-12-09",
-"MiltonBerle47-12-16-41-SaluteToDepartmentStores.mp3|1758|Salute to Department Stores|1947-12-16",
-"MiltonBerle48-01-06-44-SaluteToWinterSports.mp3|1752|Salute to Winter Sports|1948-01-06",
-"MiltonBerle48-01-20-46-SaluteToWallStreet.mp3|1725|Salute to Wall Street|1948-01-20",
-"MiltonBerle48-01-27-47-SaluteToNewYork.mp3|1713|Salute to New York City|1948-01-27",
-"MiltonBerle48-02-03-48-SaluteToGambling.mp3|1689|Salute to Gambling|1948-02-03",
-"MiltonBerle48-02-10-49-SaluteToCalifornia.mp3|1722|Salute to California|1948-02-10",
-"MiltonBerle48-02-17-50-SaluteToCommunications.mp3|1709|Salute to Communications|1948-02-17",
-"MiltonBerle48-02-24-51-SaluteToWomen.mp3|1679|Salute to Women|1948-02-24",
-"MiltonBerle48-03-02-52-SaluteToLiterature.mp3|1692|Salute to Literature|1948-03-02",
-"MiltonBerle48-03-09-53-SaluteToIncomeTax.mp3|1696|Salute to Income Tax|1948-03-09",
-"MiltonBerle48-03-16-54-SaluteToPolitics.mp3|1702|Salute to Politics|1948-03-16",
-"MiltonBerle48-03-23-55-SaluteToSpring.mp3|1686|Salute to Spring|1948-03-23",
-"MiltonBerle48-03-30-56-SaluteToHorseRacing.mp3|1688|Salute to Horse Racing|1948-03-30",
-"MiltonBerle48-04-06-57-SaluteToMotoring.mp3|1670|Salute to Motoring|1948-04-06",
-"MiltonBerle48-04-13-58-SalutetoHealth.mp3|1758|Salute to Vacation Season|1948-04-13"]},
 {"i":"Beulah","n":"Beulah","e":[
 "Beulah-450817HotSummerDay.mp3|1471|Summer Heat|1945-08-17",
 "Beulah-500627VacationTroubles.mp3|670|Vacation Troubles, Part 1 of 2|1950-06-27",
@@ -12295,6 +12322,7 @@
 "MrAceJane1948-02-2803HiringAMaid.mp3|1811|Hiring a Maid|1948-02-28",
 "MrAceJane1948-03-0604TalentHuntForRadioShow.mp3|1760|Talent Hunt for Radio Show|1948-03-06",
 "MrAceJane1948-03-1305JuryDuty.mp3|1737|Jury Duty|1948-03-13",
+"MrAceJane1948-03-2006TheMinkCoat.mp3|1757|The Mink Coat|1948-03-20",
 "MrAceJane1948-03-2707SallyIsFired.mp3|1749|Sally Is Fired|1948-03-27",
 "MrAceJane1948-04-0308CigaretteSlogan.mp3|1763|The Cigarette Slogan|1948-04-03",
 "MrAceJane1948-04-1009LawSuits.mp3|1766|Law Suits|1948-04-10",
@@ -12302,8 +12330,6 @@
 "MrAceJane1948-04-2411BridgeGame.mp3|1741|The Bridge Game|1948-04-24",
 "MrAceJane1948-05-0112EverSeeADreamWalking.mp3|1751|Did You Ever See a Dream Walking|1948-05-01",
 "MrAceJane1948-05-0813BabyFood.mp3|1792|Baby Food|1948-05-08"]},
-{"i":"Mr.AceAndJane","n":"Mr. Ace and Jane","e":[
-"mraceandJANE-480320-TheMinkCoat.mp3|1758|The Mink Coat|1948-03-20"]},
 {"i":"stan_freberg_show","n":"The Stan Freberg Show","e":[
 "01_1957-07-14_Musical_Sheep.mp3|1781|The Tuned Sheep, and Incident at Los Voraces|1957-07-14",
 "02_1957-07-21_Barbara_Frichie.mp3|1752|Interview with the Abominable Snowman|1957-07-21",

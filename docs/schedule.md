@@ -179,7 +179,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
 ## The old-time radio stations
 
 - Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026, and Laugh
-  Line's classic comedies, 27 Dec), from about 220 hours on Rocket to about @HOURS@ on Laugh Line: more than a week holds,
+  Line's classic comedies, 27 Dec), from about 220 hours on Rocket to about 3,960 on Laugh Line: more than a week holds,
   and more than a page should carry.
 - So each week's snapshot takes a crate of each station's (`otr_crate` in `tools/ndlib.py`; `otrCrate` in
   `src/stations.json`): 180 hours of episodes, shared among its series by their hours on file, none more than a quarter
@@ -213,7 +213,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     hashes, and their tags sometimes name another show.
 - Laugh Line's classic comedies (Matt's yes of 27 Dec 2026) are the ones the first survey missed, because it read the
   OTRR's sets alone: Fibber McGee and Molly, Burns and Allen, Bob Hope, Red Skelton, Fred Allen, Edgar Bergen and
-  Charlie McCarthy, The Life of Riley, Ozzie and Harriet, My Favorite Husband and @MORE@ more series, @COUNT@ broadcasts
+  Charlie McCarthy, The Life of Riley, Ozzie and Harriet, My Favorite Husband and 31 more series, 8,221 broadcasts
   from every uploader the Archive has. `research/comedies/` picks them:
   - `series.json` gives each series its uploads, years and lengths, and `find.py` reads them
     (`research/library/comedies.md` says what there is). `copies.py` puts every copy of a broadcast together by the
