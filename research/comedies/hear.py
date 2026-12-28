@@ -69,6 +69,7 @@ YEAR = re.compile(r"\b(?:(?:from|of|in|on|dated?) (?:[a-z]+ \d+(?:st|nd|rd|th)?,
 CLOCK = (890, 1790, 3590)  # seconds: the longest recording that can start on a quarter hour, a half hour and an hour
 CUT = 12  # by how much of score() a copy with a part of the broadcast cut out must sound better than the whole ones to be kept
 SPARE = 75  # seconds a copy may be shorter than another, or than the show's slot, and still have the whole show: a tape's ends, or its speed
+HARSH = 5  # samples in a thousand at full scale: louder than the recording can hold, so its loud words are distorted
 
 
 def tier(k):
@@ -168,8 +169,9 @@ def measured(c):
 
 def score(c, q):
     """How good a copy is: how far its voices stand above the quiet between them, in decibels, and a few more for each kHz
-    of their sound that's left and for a bit rate that keeps it, less for distortion."""
-    return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip'])
+    of their sound that's left and for a bit rate that keeps it, less for distortion: 6 by three samples in a thousand, and
+    up to 8 more by forty, where every loud word is harsh."""
+    return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip']) - min(8, max(0, q['clip'] - 3) / 5)
 
 
 def choose(cs, qs, slot):
@@ -280,12 +282,14 @@ def wanted(known, only=()):
         for b in bs:
             what = [name, when(b), b['t']]
             every, ones = place(what) in again, files(b['c'])
-            cs = [measured_before(c, b['c'], known) for c in (ones[:EVERY] if every else worth(ones, b['slot']))]
-            cs = list({(c['i'], c['f']): c for c in cs}.values())
-            old = [known.get((c['i'], c['f'])) for c in cs]
-            if all(old) and any(x['q'] for x in old):  # one that hasn't opened yet is tried again
-                if all(x['h'] for x in old if x['q']) if every else old[choose(cs, [x['q'] for x in old], b['slot'])]['h']:
-                    continue
+            for some in (ones[:EVERY] if every else worth(ones, b['slot']), ones[:EVERY]):
+                cs = list({(c['i'], c['f']): c for c in (measured_before(c, b['c'], known) for c in some)}.values())
+                old = [known.get((c['i'], c['f'])) for c in cs]
+                best = old[choose(cs, [x['q'] for x in old], b['slot'])] if all(old) and any(x['q'] for x in old) else None
+                if not best or best['q']['clip'] < HARSH:  # where even the best is that distorted, look at every other one
+                    break
+            if best and (all(x['h'] for x in old if x['q']) if every else best['h']):  # one that hasn't opened yet is tried again
+                continue
             out.append({'b': what, 'slot': b['slot'], 'c': cs, 'every': every, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
     return out
 
