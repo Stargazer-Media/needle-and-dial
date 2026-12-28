@@ -500,9 +500,10 @@ for what, two, want in CHOICES:
 for rates, clear, clip, want in (((8, 96), (45, 27), (0, 0), 1), ((18, 32), (24, 20), (0, 0), 1), ((18, 32), (31, 20), (0, 0), 0), ((32, 32), (24, 22), (40, 4), 1), ((32, 32), (24, 16), (8, 4), 0)):
     got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': k, 'x': False} for n, k in enumerate(rates)], [{'voice': -12, 'floor': -12 - x, 'top': 5, 'clip': y} for x, y in zip(clear, clip, strict=True)], 1800)
     check(got == want, f'of copies at {rates} kb/s, whose voices stand {clear} dB clear with {clip} samples in a thousand distorted, it should be number {want}, not {got}')
-whole = {'I': -16, 'prog': -20, 'TP': 2, 'dur': 1770, 'd': 1770}  # a copy as tools/loudness_survey.js measures it from end to end
+whole = {'I': -16, 'prog': -20, 'TP': 2, 'dur': 1770, 'd': 1770, 'bytes': 1770 * 125 * 64, 'kbps': 64}  # a copy as tools/loudness_survey.js measures it from end to end
 FAULTS = [('with nothing wrong', {}, 0), ('with a burst of noise 10 decibels over full scale', {'TP': 10}, 8), ('with one of 80', {'TP': 80}, 20),
           ('whose format changes partway', {'I': -45}, 10), ('that breaks off after 25 of its 29.5 minutes', {'dur': 1500}, 10),
+          ('whose page gives twice its length', {'d': 3540}, 0), ('whose page guesses at its length, and its size too', {'d': 2000, 'kbps': 56}, 0),
           ("that wouldn't download", {'error': 'HTTP 404'}, 0)]
 for what, fault, want in FAULTS:
     got = hear.hurt({**whole, **fault})
