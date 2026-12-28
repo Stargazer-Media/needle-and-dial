@@ -235,81 +235,260 @@
      "kind": "promo",
      "promo": "tonight",
      "zone": "et",
-     "text": "Tonight from seven to eleven Eastern: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
+     "text": "Tonight from six to eleven Eastern: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
      "id": "promo-tonight-et",
-     "spoken": "Tonight from seven to eleven Eastern: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
+     "spoken": "Tonight from six to eleven Eastern: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
      "file": "whodunit/promo-tonight-et.mp3",
-     "seconds": 8.18,
+     "seconds": 8.1,
      "voice": [
       0.44,
-      7.37
+      7.3
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": null
     },
     {
      "kind": "promo",
      "promo": "tonight",
      "zone": "ct",
-     "text": "Tonight from six to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
+     "text": "Tonight from five to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
      "id": "promo-tonight-ct",
-     "spoken": "Tonight from six to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
+     "spoken": "Tonight from five to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
      "file": "whodunit/promo-tonight-ct.mp3",
-     "seconds": 7.33,
+     "seconds": 7.35,
      "voice": [
       0.44,
-      6.52
+      6.55
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": null
     },
     {
      "kind": "promo",
      "promo": "tonight",
      "zone": "mt",
-     "text": "Tonight from five to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
+     "text": "Today from four to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
      "id": "promo-tonight-mt",
-     "spoken": "Tonight from five to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
+     "spoken": "Today from four to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
      "file": "whodunit/promo-tonight-mt.mp3",
-     "seconds": 7.33,
+     "seconds": 7.22,
      "voice": [
       0.44,
-      6.52
+      6.42
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": null
     },
     {
      "kind": "promo",
      "promo": "tonight",
      "zone": "pt",
-     "text": "Today from four to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
+     "text": "Today from three to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
      "id": "promo-tonight-pt",
-     "spoken": "Today from four to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
+     "spoken": "Today from three to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.",
      "file": "whodunit/promo-tonight-pt.mp3",
-     "seconds": 7.15,
+     "seconds": 7.17,
      "voice": [
       0.44,
-      6.35
+      6.37
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "more",
+     "text": "The Saint, Sherlock Holmes, The Green Hornet and Gang Busters, as they first aired. Whodunit, six-forty.",
+     "id": "promo-more",
+     "spoken": "The Saint, Sherlock Holmes, The Green Hornet and Gang Busters, as they first aired. Whodunit, six-forty.",
+     "file": "whodunit/promo-more.mp3",
+     "seconds": 6.85,
+     "voice": [
+      0.44,
+      6.04
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "chapters",
+     "zone": "et",
+     "text": "Today from five to six Eastern: the detective serials, a chapter at a time. Whodunit, six-forty.",
+     "id": "promo-chapters-et",
+     "spoken": "Today from five to six Eastern: the detective serials, a chapter at a time. Whodunit, six-forty.",
+     "file": "whodunit/promo-chapters-et.mp3",
+     "seconds": 6.92,
+     "voice": [
+      0.44,
+      6.13
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "chapters",
+     "zone": "ct",
+     "text": "Today from four to five: the detective serials, a chapter at a time. Whodunit, six-forty.",
+     "id": "promo-chapters-ct",
+     "spoken": "Today from four to five: the detective serials, a chapter at a time. Whodunit, six-forty.",
+     "file": "whodunit/promo-chapters-ct.mp3",
+     "seconds": 6.47,
+     "voice": [
+      0.44,
+      5.68
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "chapters",
+     "zone": "mt",
+     "text": "Today from three to four: the detective serials, a chapter at a time. Whodunit, six-forty.",
+     "id": "promo-chapters-mt",
+     "spoken": "Today from three to four: the detective serials, a chapter at a time. Whodunit, six-forty.",
+     "file": "whodunit/promo-chapters-mt.mp3",
+     "seconds": 6.42,
+     "voice": [
+      0.44,
+      5.63
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "chapters",
+     "zone": "pt",
+     "text": "Today from two to three: the detective serials, a chapter at a time. Whodunit, six-forty.",
+     "id": "promo-chapters-pt",
+     "spoken": "Today from two to three: the detective serials, a chapter at a time. Whodunit, six-forty.",
+     "file": "whodunit/promo-chapters-pt.mp3",
+     "seconds": 6.35,
+     "voice": [
+      0.44,
+      5.56
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "holmes",
+     "zone": "et",
+     "text": "Tonight at eight-thirty Eastern: Sherlock Holmes, as it first aired. Whodunit, six-forty.",
+     "id": "promo-holmes-et",
+     "spoken": "Tonight at eight-thirty Eastern: Sherlock Holmes, as it first aired. Whodunit, six-forty.",
+     "file": "whodunit/promo-holmes-et.mp3",
+     "seconds": 6.1,
+     "voice": [
+      0.44,
+      5.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "holmes",
+     "zone": "ct",
+     "text": "Tonight at seven-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.",
+     "id": "promo-holmes-ct",
+     "spoken": "Tonight at seven-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.",
+     "file": "whodunit/promo-holmes-ct.mp3",
+     "seconds": 5.75,
+     "voice": [
+      0.44,
+      4.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "holmes",
+     "zone": "mt",
+     "text": "Tonight at six-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.",
+     "id": "promo-holmes-mt",
+     "spoken": "Tonight at six-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.",
+     "file": "whodunit/promo-holmes-mt.mp3",
+     "seconds": 5.62,
+     "voice": [
+      0.44,
+      4.83
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "holmes",
+     "zone": "pt",
+     "text": "This evening at five-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.",
+     "id": "promo-holmes-pt",
+     "spoken": "This evening at five-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.",
+     "file": "whodunit/promo-holmes-pt.mp3",
+     "seconds": 6.0,
+     "voice": [
+      0.44,
+      5.18
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
     },
     {
      "kind": "promo",
@@ -1198,6 +1377,348 @@
      "approved": "2026-12-07"
     },
     {
+     "kind": "name",
+     "name": "the-green-hornet",
+     "text": "Three hours of The Green Hornet.",
+     "id": "name-the-green-hornet",
+     "spoken": "Three hours of The Green Hornet.",
+     "file": "whodunit/name-the-green-hornet.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.43,
+      2.11
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "sherlock-holmes",
+     "text": "Two hours of Sherlock Holmes.",
+     "id": "name-sherlock-holmes",
+     "spoken": "Two hours of Sherlock Holmes.",
+     "file": "whodunit/name-sherlock-holmes.mp3",
+     "seconds": 2.8,
+     "voice": [
+      0.45,
+      2.04
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "gang-busters",
+     "text": "An hour of Gang Busters.",
+     "id": "name-gang-busters",
+     "spoken": "An hour of Gang Busters.",
+     "file": "whodunit/name-gang-busters.mp3",
+     "seconds": 2.73,
+     "voice": [
+      0.44,
+      1.97
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "mystery-is-my-hobby",
+     "text": "An hour of Mystery Is My Hobby.",
+     "id": "name-mystery-is-my-hobby",
+     "spoken": "An hour of Mystery Is My Hobby.",
+     "file": "whodunit/name-mystery-is-my-hobby.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.44,
+      2.34
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-fbi-in-peace-and-war",
+     "text": "An hour of The FBI in Peace and War.",
+     "id": "name-the-fbi-in-peace-and-war",
+     "spoken": "An hour of The FBI in Peace and War.",
+     "file": "whodunit/name-the-fbi-in-peace-and-war.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.44,
+      2.56
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "rocky-jordan",
+     "text": "An hour of Rocky Jordan.",
+     "id": "name-rocky-jordan",
+     "spoken": "An hour of Rocky Jordan.",
+     "file": "whodunit/name-rocky-jordan.mp3",
+     "seconds": 2.67,
+     "voice": [
+      0.44,
+      1.91
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "night-beat",
+     "text": "An hour of Night Beat.",
+     "id": "name-night-beat",
+     "spoken": "An hour of Night Beat.",
+     "file": "whodunit/name-night-beat.mp3",
+     "seconds": 2.38,
+     "voice": [
+      0.43,
+      1.67
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "i-was-a-communist-for-the-fbi",
+     "text": "An hour of I Was a Communist for the FBI.",
+     "id": "name-i-was-a-communist-for-the-fbi",
+     "spoken": "An hour of I Was a Communist for the FBI.",
+     "file": "whodunit/name-i-was-a-communist-for-the-fbi.mp3",
+     "seconds": 3.7,
+     "voice": [
+      0.44,
+      2.91
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "michael-shayne",
+     "text": "An hour of Michael Shayne.",
+     "id": "name-michael-shayne",
+     "spoken": "An hour of Michael Shayne.",
+     "file": "whodunit/name-michael-shayne.mp3",
+     "seconds": 2.52,
+     "voice": [
+      0.44,
+      1.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-saint",
+     "text": "An hour of The Saint.",
+     "id": "name-the-saint",
+     "spoken": "An hour of The Saint.",
+     "file": "whodunit/name-the-saint.mp3",
+     "seconds": 2.23,
+     "voice": [
+      0.43,
+      1.51
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "charlie-chan",
+     "text": "An hour of Charlie Chan.",
+     "id": "name-charlie-chan",
+     "spoken": "An hour of Charlie Chan.",
+     "file": "whodunit/name-charlie-chan.mp3",
+     "seconds": 2.52,
+     "voice": [
+      0.44,
+      1.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "mr-chameleon",
+     "text": "An hour of Mister Chameleon.",
+     "id": "name-mr-chameleon",
+     "spoken": "An hour of Mister Chameleon.",
+     "file": "whodunit/name-mr-chameleon.mp3",
+     "seconds": 2.7,
+     "voice": [
+      0.44,
+      1.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "crime-does-not-pay",
+     "text": "An hour of Crime Does Not Pay.",
+     "id": "name-crime-does-not-pay",
+     "spoken": "An hour of Crime Does Not Pay.",
+     "file": "whodunit/name-crime-does-not-pay.mp3",
+     "seconds": 2.77,
+     "voice": [
+      0.44,
+      2.02
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "big-town",
+     "text": "An hour of Big Town.",
+     "id": "name-big-town",
+     "spoken": "An hour of Big Town.",
+     "file": "whodunit/name-big-town.mp3",
+     "seconds": 2.48,
+     "voice": [
+      0.44,
+      1.72
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "adventures-by-morse",
+     "text": "An hour of Adventures by Morse.",
+     "id": "name-adventures-by-morse",
+     "spoken": "An hour of Adventures by Morse.",
+     "file": "whodunit/name-adventures-by-morse.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.44,
+      2.16
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "bulldog-drummond",
+     "text": "An hour of Bulldog Drummond.",
+     "id": "name-bulldog-drummond",
+     "spoken": "An hour of Bulldog Drummond.",
+     "file": "whodunit/name-bulldog-drummond.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.44,
+      2.11
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-fat-man",
+     "text": "An hour of The Fat Man.",
+     "id": "name-the-fat-man",
+     "spoken": "An hour of The Fat Man.",
+     "file": "whodunit/name-the-fat-man.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.44,
+      1.76
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-avenger",
+     "text": "An hour of The Avenger.",
+     "id": "name-the-avenger",
+     "spoken": "An hour of The Avenger.",
+     "file": "whodunit/name-the-avenger.mp3",
+     "seconds": 2.45,
+     "voice": [
+      0.44,
+      1.71
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
      "kind": "promo",
      "promo": "christmas-greeting",
      "text": "Merry Christmas from Whodunit, six-forty. Even private eyes take Christmas off.",
@@ -1583,6 +2104,185 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "more",
+     "text": "The Shadow and Lights Out, as they first aired. Midnight, seven-sixty.",
+     "id": "promo-more",
+     "spoken": "The Shadow and Lights Out, as they first aired. Midnight, seven-sixty.",
+     "file": "midnight/promo-more.mp3",
+     "seconds": 7.55,
+     "voice": [
+      0.39,
+      6.72
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "shadow",
+     "zone": "et",
+     "text": "Today at five-thirty Eastern: The Shadow, as it first aired. Midnight, seven-sixty.",
+     "id": "promo-shadow-et",
+     "spoken": "Today at five-thirty Eastern: The Shadow, as it first aired. Midnight, seven-sixty.",
+     "file": "midnight/promo-shadow-et.mp3",
+     "seconds": 9.3,
+     "voice": [
+      0.4,
+      8.47
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "shadow",
+     "zone": "ct",
+     "text": "Today at four-thirty: The Shadow, as it first aired. Midnight, seven-sixty.",
+     "id": "promo-shadow-ct",
+     "spoken": "Today at four-thirty: The Shadow, as it first aired. Midnight, seven-sixty.",
+     "file": "midnight/promo-shadow-ct.mp3",
+     "seconds": 8.2,
+     "voice": [
+      0.4,
+      7.37
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "shadow",
+     "zone": "mt",
+     "text": "Today at three-thirty: The Shadow, as it first aired. Midnight, seven-sixty.",
+     "id": "promo-shadow-mt",
+     "spoken": "Today at three-thirty: The Shadow, as it first aired. Midnight, seven-sixty.",
+     "file": "midnight/promo-shadow-mt.mp3",
+     "seconds": 8.28,
+     "voice": [
+      0.41,
+      7.44
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "shadow",
+     "zone": "pt",
+     "text": "Today at two-thirty: The Shadow, as it first aired. Midnight, seven-sixty.",
+     "id": "promo-shadow-pt",
+     "spoken": "Today at two-thirty: The Shadow, as it first aired. Midnight, seven-sixty.",
+     "file": "midnight/promo-shadow-pt.mp3",
+     "seconds": 8.1,
+     "voice": [
+      0.4,
+      7.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "chandu",
+     "zone": "et",
+     "text": "Today at five Eastern: Chandu the Magician, as it first aired. Midnight, seven-sixty.",
+     "id": "promo-chandu-et",
+     "spoken": "Today at five Eastern: [Chandu](/ʃændˈu/) the Magician, as it first aired. Midnight, seven-sixty.",
+     "file": "midnight/promo-chandu-et.mp3",
+     "seconds": 9.68,
+     "voice": [
+      0.4,
+      8.84
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "chandu",
+     "zone": "ct",
+     "text": "Today at four: Chandu the Magician, as it first aired. Midnight, seven-sixty.",
+     "id": "promo-chandu-ct",
+     "spoken": "Today at four: [Chandu](/ʃændˈu/) the Magician, as it first aired. Midnight, seven-sixty.",
+     "file": "midnight/promo-chandu-ct.mp3",
+     "seconds": 8.75,
+     "voice": [
+      0.4,
+      7.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "chandu",
+     "zone": "mt",
+     "text": "Today at three: Chandu the Magician, as it first aired. Midnight, seven-sixty.",
+     "id": "promo-chandu-mt",
+     "spoken": "Today at three: [Chandu](/ʃændˈu/) the Magician, as it first aired. Midnight, seven-sixty.",
+     "file": "midnight/promo-chandu-mt.mp3",
+     "seconds": 8.75,
+     "voice": [
+      0.4,
+      7.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "chandu",
+     "zone": "pt",
+     "text": "Today at two: Chandu the Magician, as it first aired. Midnight, seven-sixty.",
+     "id": "promo-chandu-pt",
+     "spoken": "Today at two: [Chandu](/ʃændˈu/) the Magician, as it first aired. Midnight, seven-sixty.",
+     "file": "midnight/promo-chandu-pt.mp3",
+     "seconds": 8.5,
+     "voice": [
+      0.4,
+      7.67
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
     },
     {
      "kind": "promo",
@@ -2028,6 +2728,272 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "name",
+     "name": "the-shadow",
+     "text": "Three hours of The Shadow.",
+     "id": "name-the-shadow",
+     "spoken": "Three hours of The Shadow.",
+     "file": "midnight/name-the-shadow.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.41,
+      2.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-witchs-tale",
+     "text": "An hour of The Witch's Tale.",
+     "id": "name-the-witchs-tale",
+     "spoken": "An hour of The Witch's Tale.",
+     "file": "midnight/name-the-witchs-tale.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.39,
+      2.33
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "lights-out",
+     "text": "An hour of Lights Out.",
+     "id": "name-lights-out",
+     "spoken": "An hour of Lights Out.",
+     "file": "midnight/name-lights-out.mp3",
+     "seconds": 2.77,
+     "voice": [
+      0.38,
+      1.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "quiet-please",
+     "text": "An hour of Quiet, Please.",
+     "id": "name-quiet-please",
+     "spoken": "An hour of Quiet, Please.",
+     "file": "midnight/name-quiet-please.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.39,
+      2.13
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "murder-at-midnight",
+     "text": "An hour of Murder at Midnight.",
+     "id": "name-murder-at-midnight",
+     "spoken": "An hour of Murder at Midnight.",
+     "file": "midnight/name-murder-at-midnight.mp3",
+     "seconds": 3.58,
+     "voice": [
+      0.41,
+      2.74
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-hall-of-fantasy",
+     "text": "An hour of The Hall of Fantasy.",
+     "id": "name-the-hall-of-fantasy",
+     "spoken": "An hour of The Hall of Fantasy.",
+     "file": "midnight/name-the-hall-of-fantasy.mp3",
+     "seconds": 3.77,
+     "voice": [
+      0.4,
+      2.91
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-haunting-hour",
+     "text": "An hour of The Haunting Hour.",
+     "id": "name-the-haunting-hour",
+     "spoken": "An hour of The Haunting Hour.",
+     "file": "midnight/name-the-haunting-hour.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.41,
+      2.44
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-clock",
+     "text": "An hour of The Clock.",
+     "id": "name-the-clock",
+     "spoken": "An hour of The Clock.",
+     "file": "midnight/name-the-clock.mp3",
+     "seconds": 2.65,
+     "voice": [
+      0.38,
+      1.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-chase",
+     "text": "An hour of The Chase.",
+     "id": "name-the-chase",
+     "spoken": "An hour of The Chase.",
+     "file": "midnight/name-the-chase.mp3",
+     "seconds": 2.73,
+     "voice": [
+      0.39,
+      1.87
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "arch-obolers-plays",
+     "text": "An hour of Arch Oboler's Plays.",
+     "id": "name-arch-obolers-plays",
+     "spoken": "An hour of Arch [Oboler's](/ˈObələɹz/) Plays.",
+     "file": "midnight/name-arch-obolers-plays.mp3",
+     "seconds": 3.9,
+     "voice": [
+      0.39,
+      3.02
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-hermits-cave",
+     "text": "An hour of The Hermit's Cave.",
+     "id": "name-the-hermits-cave",
+     "spoken": "An hour of The Hermit's Cave.",
+     "file": "midnight/name-the-hermits-cave.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.39,
+      2.4
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-unexpected",
+     "text": "An hour of The Unexpected.",
+     "id": "name-the-unexpected",
+     "spoken": "An hour of The Unexpected.",
+     "file": "midnight/name-the-unexpected.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.39,
+      2.43
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "the-strange-dr-weird",
+     "text": "An hour of The Strange Doctor Weird.",
+     "id": "name-the-strange-dr-weird",
+     "spoken": "An hour of The Strange Doctor Weird.",
+     "file": "midnight/name-the-strange-dr-weird.mp3",
+     "seconds": 3.95,
+     "voice": [
+      0.41,
+      3.07
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "diary-of-fate",
+     "text": "An hour of Diary of Fate.",
+     "id": "name-diary-of-fate",
+     "spoken": "An hour of Diary of Fate.",
+     "file": "midnight/name-diary-of-fate.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.39,
+      2.36
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
     },
     {
      "kind": "promo",
@@ -2636,6 +3602,105 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "promo",
+     "promo": "more",
+     "text": "Superman, Flash Gordon and Buck Rogers, as they first aired. Rocket, nine hundred.",
+     "id": "promo-more",
+     "spoken": "Superman, Flash Gordon and Buck Rogers, as they first aired. Rocket, nine hundred.",
+     "file": "rocket/promo-more.mp3",
+     "seconds": 5.67,
+     "voice": [
+      0.39,
+      5.01
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "superman",
+     "zone": "et",
+     "text": "Today at five-fifteen Eastern: The Adventures of Superman, as it first aired. Rocket, nine hundred.",
+     "id": "promo-superman-et",
+     "spoken": "Today at five-fifteen Eastern: The Adventures of Superman, as it first aired. Rocket, nine hundred.",
+     "file": "rocket/promo-superman-et.mp3",
+     "seconds": 6.8,
+     "voice": [
+      0.43,
+      6.11
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "superman",
+     "zone": "ct",
+     "text": "Today at four-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.",
+     "id": "promo-superman-ct",
+     "spoken": "Today at four-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.",
+     "file": "rocket/promo-superman-ct.mp3",
+     "seconds": 6.2,
+     "voice": [
+      0.43,
+      5.51
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "superman",
+     "zone": "mt",
+     "text": "Today at three-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.",
+     "id": "promo-superman-mt",
+     "spoken": "Today at three-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.",
+     "file": "rocket/promo-superman-mt.mp3",
+     "seconds": 6.28,
+     "voice": [
+      0.43,
+      5.58
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "superman",
+     "zone": "pt",
+     "text": "Today at two-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.",
+     "id": "promo-superman-pt",
+     "spoken": "Today at two-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.",
+     "file": "rocket/promo-superman-pt.mp3",
+     "seconds": 6.12,
+     "voice": [
+      0.43,
+      5.43
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
     },
     {
      "kind": "promo",
@@ -3403,6 +4468,25 @@
     },
     {
      "kind": "promo",
+     "promo": "more",
+     "text": "The Cisco Kid, Red Ryder and Tom Mix, as they first aired. Prairie, ten-seventy.",
+     "id": "promo-more",
+     "spoken": "The Cisco Kid, Red Ryder and Tom Mix, as they first aired. Prairie, ten-seventy.",
+     "file": "saddle/promo-more.mp3",
+     "seconds": 6.62,
+     "voice": [
+      0.54,
+      5.91
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
      "promo": "saturday",
      "zone": "et",
      "text": "Prairie, ten-seventy. Saturday at one Eastern:",
@@ -3845,6 +4929,120 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "name",
+     "name": "the-cisco-kid",
+     "text": "Three hours of The Cisco Kid.",
+     "id": "name-the-cisco-kid",
+     "spoken": "Three hours of The Cisco Kid.",
+     "file": "saddle/name-the-cisco-kid.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.53,
+      2.26
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "red-ryder",
+     "text": "An hour of Red Ryder.",
+     "id": "name-red-ryder",
+     "spoken": "An hour of Red Ryder.",
+     "file": "saddle/name-red-ryder.mp3",
+     "seconds": 2.62,
+     "voice": [
+      0.55,
+      1.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "frontier-fighters",
+     "text": "An hour of Frontier Fighters.",
+     "id": "name-frontier-fighters",
+     "spoken": "An hour of Frontier Fighters.",
+     "file": "saddle/name-frontier-fighters.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.55,
+      2.32
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "frontier-gentleman",
+     "text": "An hour of Frontier Gentleman.",
+     "id": "name-frontier-gentleman",
+     "spoken": "An hour of Frontier Gentleman.",
+     "file": "saddle/name-frontier-gentleman.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.48,
+      2.42
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "tom-mix-and-his-ralston-straight-shooters",
+     "text": "An hour of Tom Mix and His Ralston Straight Shooters.",
+     "id": "name-tom-mix-and-his-ralston-straight-shooters",
+     "spoken": "An hour of Tom Mix and His [Ralston](/ɹˈɔlstən/) Straight Shooters.",
+     "file": "saddle/name-tom-mix-and-his-ralston-straight-shooters.mp3",
+     "seconds": 4.38,
+     "voice": [
+      0.48,
+      3.68
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "name",
+     "name": "dr-sixgun",
+     "text": "An hour of Doctor Sixgun.",
+     "id": "name-dr-sixgun",
+     "spoken": "An hour of Doctor Sixgun.",
+     "file": "saddle/name-dr-sixgun.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.55,
+      2.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
     },
     {
      "kind": "promo",
