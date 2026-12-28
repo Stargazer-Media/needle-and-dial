@@ -1,0 +1,37 @@
+{"note": "KOTW's days with programs chosen for them, Matt's OK of each (tools/kotw_week.py, CHOSEN): a day's blocks, from and to (Central), how each is laid out (its blocks()), and its shows, each with its episode's date or a part of its recording's name, or alone for the one the usual rules pick. They take their hours from the day's usual blocks, and no other day has their episodes first.",
+"days": {
+"2027-03-31": [
+ ["19:00", "20:00", "music", [["clay", "2010-03-31"]]]],
+"2027-04-01": [
+ ["10:00", "11:00", "hour", [["father", "2021-04-01"], ["father", "2022-04-14"], ["peeps", "2022-04-14"]]],
+ ["13:00", "16:00", "music", [["drjazz", "DJH_045"], ["drjazz", "DJH 268"], ["drjazz", "DJH_094"]]]],
+"2027-04-02": [
+ ["6:00", "8:33", "live", [["gmc", "2015-04-03"]]],
+ ["8:33", "9:00", "hour", [["campbell", "2015-04-03"]]],
+ ["9:00", "10:00", "hour", [["dial", "2011-04-22"]]],
+ ["10:00", "12:00", "live", [["wpxn", "2010-04-02"]]],
+ ["12:00", "13:00", "hour", [["farm"], ["history"], ["votts", "2018-03-30"], ["yourtown", "2011-04-18"], ["goodfriday", "2022-04-13"]]],
+ ["13:00", "16:00", "music", [["wgqr", "1999-04-02"]]],
+ ["16:00", "16:30", "hour", [["harvey", "TROTS_Easter_Parade"], ["kornsports"], ["science"]]],
+ ["16:20", "18:00", "music", [["wgqr"]]]],
+"2027-04-03": [
+ ["6:00", "9:00", "music", [["grassroots", "1999-04-03"]]],
+ ["9:00", "10:00", "hour", [["dialsat", "2011-04-23"]]],
+ ["10:00", "11:00", "hour", [["julia", "2012-04-07"]]],
+ ["11:00", "13:00", "hour", [["garden", "2012-04-07"]]],
+ ["13:00", "15:00", "hour", [["cir", "2015-04-04"]]],
+ ["15:00", "17:00", "music", [["edge", "2010-03-30"]]],
+ ["17:00", "18:00", "hour", [["genmills", "1977-04-10"]]],
+ ["18:00", "20:00", "music", [["twinetime", "1996-04-06"]]]],
+"2027-04-04": [
+ ["6:00", "8:00", "game", [["sunrise", "1981-04-19"], ["osceola", "1959-03-29"]]],
+ ["8:00", "9:28", "live", [["standard", "2010-04-04"]]],
+ ["9:28", "10:00", "hour", [["moll", "2023-04-09"]]],
+ ["10:00", "11:00", "music", [["appalachian", "2019-04-21"]]],
+ ["11:00", "13:00", "music", [["polka", "2011-04-24"]]],
+ ["13:00", "16:00", "game", [["sox", "1971-04-04"]]],
+ ["16:00", "17:15", "music", [["mellow", "1999-04-04"]]],
+ ["17:15", "20:00", "music", [["bigbroadcast", "2018-04-01"]]]],
+"2027-04-05": [
+ ["12:00", "13:00", "hour", [["farm"], ["history"], ["bugs"], ["votts", "2021-04-05"]]]]
+}}

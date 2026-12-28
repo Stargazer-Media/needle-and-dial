@@ -31,7 +31,8 @@ marathon's series, the writer of the week), '' for none; opener is 1 for a line 
 - Easter (catalog/easter.json, in the year it's built for): the line of each station that has one ("easter"), from the
   Monday before until the first of its Easter Sunday programs starts, or on Whodunit and Prairie, whose afternoon starts
   with shows the line doesn't name, the first it does (EASTER_NAMES); and every station's greeting ("easter-greeting")
-  from 6 AM Eastern on Easter Sunday to 3 AM on the Monday.
+  from 6 AM Eastern on Easter Sunday to 3 AM on the Monday. 840's two stations keep 1999's calendar, so theirs go by its
+  Easter, a week later in 2027: until the program each one's line names (EASTER_840).
 """
 import datetime
 import json
@@ -48,7 +49,7 @@ HOLIDAY = json.loads((ROOT / 'catalog' / 'holiday.json').read_text(encoding='utf
 EASTER = ROOT / 'catalog' / 'easter.json'
 STATION_KEYS = [x['key'] for x in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations']]
 # The stations with a voice: a section of their own in the scripts. One still waiting for its announcer has no lines
-# to air yet, so no greetings; nor have 840's two, voiced on 10 Dec 2026 with no greetings drafted for them.
+# to air yet, so no greetings; nor have 840's two, voiced on 10 Dec 2026, for Christmas or New Year's.
 SCRIPTS = (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8')
 VOICED = set(re.findall(r'^== (?!news )(\w+) ', SCRIPTS, re.M))  # a station's block, not a newscast's
 NO_GREETINGS = {'wemp', 'kotw'}
@@ -58,6 +59,9 @@ OPENED = {'whodunit': ['shows'], 'midnight': ['shows'], 'rocket': ['shows'], 'sa
           'storytime': ['kinds', 'children', 'scifi', 'ghosts']}
 APOLLO = (19, 11)  # Apollo 8's tape on Christmas Eve, Eastern (FEED_BREAKS)
 EASTER_NAMES = {'whodunit': 'Nick Carter 48-03-28', 'saddle': 'Crisis At Easter Creek'}  # the program a station's Easter line runs until, by its file's name
+# 840's Easter, and the hours from its midnight, Eastern, to the program each one's line names: KOTW's sign-on, the sunrise
+# service's (it's off the air from Saturday's sunset), and WEMP's Coast to Coast AM of Good Friday night, at 1 AM on Saturday
+EASTER_840 = {'kotw': (datetime.date(2027, 4, 4), 0), 'wemp': (datetime.date(2027, 4, 4), -23)}
 
 
 def slug(s):
@@ -113,10 +117,13 @@ def windows(k, cat):
         add(key, sec(et(y, 12, 31, 6)), sec(et(y + 1, 1, 2, 3)), 'newyear-greeting')
 
     if EASTER.exists():  # Easter's lines and greetings
-        for key, (day, h) in easter_firsts(json.loads(EASTER.read_text(encoding='utf-8'))).items():
+        firsts = easter_firsts(json.loads(EASTER.read_text(encoding='utf-8')))
+        theirs = next(iter(firsts.values()))[0]
+        for key, (day, h) in {**firsts, **EASTER_840}.items():
             if has_line(key, 'easter'):
                 add(key, sec(et(day.year, day.month, day.day)) - 6 * 86400, sec(et(day.year, day.month, day.day)) + h * 3600, 'easter')
         for key in [k for k in STATION_KEYS if has_line(k, 'easter-greeting')]:
+            day, _ = EASTER_840.get(key, (theirs, 0))
             add(key, sec(et(day.year, day.month, day.day, 6)), sec(et(day.year, day.month, day.day)) + 27 * 3600, 'easter-greeting')
 
     k0 = date_week(blocks.START)

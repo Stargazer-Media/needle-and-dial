@@ -571,7 +571,8 @@ promo easter-greeting: Happy Easter from sixty-nine twenty-five. Still no licens
 # 840 (Matt's calls of 9 and 10 Dec 2026): WEMP, News/Talk 840, New York, at night, and KOTW, Hometown Radio 840, a
 # daytimer in Ottumwa, Iowa, by day. Voices cast and every line kept on 10 Dec, from the voice audition
 # (tools/voices/840-draft.json). Ottumwa, Wapello and Des Moines are said as locals say them: Wapello is WAH-puh-lo, in the
-# University of Iowa's guide to Iowa's names and Iowa Public Radio's (it was wuh-PELL-oh until 25 Dec 2026).
+# University of Iowa's guide to Iowa's names and Iowa Public Radio's (it was wuh-PELL-oh until 25 Dec 2026). Their Easter
+# lines and greetings are for 4 April 2027, 1999's Easter, which these two keep (approved 28 Dec 2026; tools/promos.py).
 == wemp am_liam eight-forty
 legal: WEMP New York. News Talk eight-forty.
 legal: News Talk eight-forty. WEMP New York.
@@ -582,6 +583,8 @@ sweeper: Fifty thousand watts from the heart of New York. News Talk eight-forty,
 sweeper: News at the top and bottom of every hour. News Talk eight-forty, WEMP.
 sweeper: Up late? So are we. News Talk eight-forty, WEMP.
 trouble: News Talk eight-forty, WEMP. We're experiencing technical difficulties. Please stand by.
+promo easter: Good Friday night on Coast to Coast AM: Art Bell and the politics of the crucifixion. News Talk eight-forty, WEMP.
+promo easter-greeting: Happy Easter from News Talk eight-forty, WEMP. The Easter Bunny could not be reached for comment.
 
 == kotw af_river eight-forty
 city: Ottumwa
@@ -599,9 +602,12 @@ sweeper: From the banks of the Des Moines River: Hometown Radio, eight-forty, KO
 signon: Good morning. KOTW, Ottumwa, Iowa, now begins its broadcast day. KOTW is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. And now, our national anthem.
 signoff: The sun is setting over Ottumwa, and KOTW now concludes its broadcast day. KOTW is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. Join us again tomorrow at sunrise. Good night.
 trouble: Hometown Radio, eight-forty, KOTW. We're experiencing technical difficulties. Please stand by.
+promo easter: Easter Sunday, we sign on with the sun and a sunrise service. Hometown Radio, eight-forty, KOTW.
+promo easter-greeting: Happy Easter from Hometown Radio, eight-forty, KOTW. The ham's in the oven, and we're on till sundown.
 # Its introductions (Matt's call of 22 Dec 2026, in the doc "KOTW's daytime lineup"): "From WKAC in Athens, Alabama, as it aired
 # in 2011." before each show from another town, every time; the swap shop's adds not to call, as its callers gave their own
-# numbers. A year's line for every year those shows aired in (tools/test_kotw_week.py holds the two together).
+# numbers. A year's line for every year those shows aired in (tools/test_kotw_week.py holds the two together). Osceola is
+# OH-see-OH-luh, in the same two guides.
 pron: Barrington /bˈæɹɪŋtən/
 pron: Champaign /ʃæmpˈAn/
 pron: Chewelah /ʧəwˈilə/
@@ -609,12 +615,15 @@ pron: Claxton /klˈækstən/
 pron: Decorah /dəkˈɔɹə/
 pron: DeKalb /dəkˈælb/
 pron: Elizabethtown /əlˈɪzəbəθtˌWn/
+pron: Faribault /fˈɛɹbˌO/
 pron: Gassaway /ɡˈæsəwˌA/
 pron: Greer /ɡɹˈɪɹ/
 pron: Hensley /hˈɛnzli/
+pron: Kalamazoo /kˌæləməzˈu/
 pron: Lebanon /lˈɛbənən/
 pron: Luverne /luvˈɜɹn/
 pron: Oregon /ˈɔɹəɡən/
+pron: Osceola /ˌOsiˈOlə/
 pron: Paxton /pˈækstən/
 pron: Sturgis /stˈɜɹʤəs/
 from wjzm: From WJZM in Clarksville, Tennessee,
@@ -647,12 +656,19 @@ from kclc: From KCLC in Saint Charles, Missouri,
 from wlbk: From WLBK in DeKalb, Illinois,
 from wsbs: From WSBS in Great Barrington, Massachusetts,
 from kchw: From KCHW in Chewelah, Washington,
+from kdhl: From KDHL in Faribault, Minnesota,
+from wdnd: From WDND in South Bend, Indiana,
+from klbb: From KLBB in Minneapolis, Minnesota,
+from wmuk: From WMUK in Kalamazoo, Michigan,
+from kut: From KUT in Austin, Texas,
 from bps: From the Bluegrass Preservation Society in Gassaway, West Virginia,
 from jamboree: From Out of the Woods Radio in Berkeley, California,
 from hensley: From Danny Hensley in Claxton, Tennessee,
+from osceola: From the Christian Church in Osceola, Iowa,
 from farm: Farm news from Wisconsin,
 from sox: Chicago White Sox baseball,
 aired archive: by way of the Internet Archive.
+aired 1959: as it aired in nineteen fifty-nine.
 aired 1970: as it aired in nineteen seventy.
 aired 1971: as it aired in nineteen seventy-one.
 aired 1972: as it aired in nineteen seventy-two.
@@ -662,6 +678,7 @@ aired 1976: as it aired in nineteen seventy-six.
 aired 1977: as it aired in nineteen seventy-seven.
 aired 1978: as it aired in nineteen seventy-eight.
 aired 1979: as it aired in nineteen seventy-nine.
+aired 1981: as it aired in nineteen eighty-one.
 aired 1990: as it aired in nineteen ninety.
 aired 1991: as it aired in nineteen ninety-one.
 aired 1992: as it aired in nineteen ninety-two.

@@ -49,6 +49,9 @@ MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oc
 # or 'item', an item's; 'title', where its item's title or its file's name
 # has an episode's own (card()); 'nn', a ball game, which carries none of the hour's news (src/engine/06-talk.js); and
 # 'fr', its introduction's town where that isn't its station's call letters, or 'af', what's said after it (town()).
+# A show that's on only for a day chosen for it (research/kotw/days.json) has 'eps' in place of all that finds a show's
+# files: each episode's day, its item, and its files in order with their seconds.
+GOOD_FRIDAY = {'Classifieds04-23-1104-25-11DanWilliams04-25-11/Classifieds.mp3': '2011-04-22'}  # Dial a Deal's, posted again with the Saturday's
 GAME = r'(?i)^(?:(?:boys |girls )?(?:high school|[bg]?hs)[^:]*: *)?(.+)$'  # a ball game's title: its teams, after what it is
 SHOWS = {
     # Weekdays
@@ -56,7 +59,7 @@ SHOWS = {
                 on={'122413gmc.mp3': '2013-12-25',  # three hours of Christmas songs, and no talk: Christmas Day's
                     'wjzm092414gmc/wjzm092414gmc.mp3': '2014-03-24', 'wjzm0422116GMC.mp3': '2016-04-21', 'wjzm11913gmc.mp3': '2013-11-19',  # posted those days, mistyped
                     'wjzm110715gmc.mp3': '2015-01-07', 'wjzm010615gmc_201601/wjzm010615gmc.mp3': '2016-01-06'}),
-    'dial': dict(n='Dial a Deal', of=WKAC, src=[('wkac', ['Classifieds'])], f=r'^Classifieds', len=(50, 63), days=range(5), af='dial'),
+    'dial': dict(n='Dial a Deal', of=WKAC, src=[('wkac', ['Classifieds'])], f=r'^Classifieds', len=(50, 63), days=range(5), af='dial', on=GOOD_FRIDAY),
     'yourtown': dict(n='Your Town', of=KBND, src=[('kbnd', ['Your Town'])], f=r'.', up='yymmdd', len=(4, 32), days=range(5), join=True, yrs=(2010, 2014)),
     'takefive': dict(n='Take Five', of=KBND, src=[('kbnd', ['Take Five'])], f=r'.', len=(3, 8), days=range(5),
                      on={'TakeFive01-11-10/TakeFive_Daily29.mp3': '2011-01-11'}),  # posted that day, last year's date in its name
@@ -107,6 +110,7 @@ SHOWS = {
     'mintz': dict(n='Rock and Roll Memory Time', of='WHAI in Greenfield, Massachusetts', src=[('music', ['Aaron Mintz on WHAI'])], f=r'(?i)whai', len=(30, 100), join=r'(?:\d+[ -]+){2}\d\d[ -]+(\d)[ab]?\b', days=[6], title=r'(?i)^WHAI Aaron Mintz (.+?)(?: Unscoped)?$'),
     # The other Mondays' oldies: tapes of other small towns' stations, their own breaks in them
     'wlng': dict(n='Oldies and soft hits', of='WLNG in Sag Harbor, New York', src=[('airchecks', None)], f=r'(?i)wlng', len=(35, 185), join=r'(?:pt\.? ?|10-19-99-)(\d)\b',
+                 skip=r'April 4, 2015',  # the day before Easter's: he asks everyone about tomorrow
                  on={'Chris Buckhout, Brian Bannon, Scotty Hart, WLNG-FM Sag Harbor, NY June 2-6-15, 2015 (Unscoped).mp3': '2015-06-02',  # three days of a month
                      'Brian Bannon, Chuck Mackin, WLNG-FM Sag Harbor, NY June 23-24-30, 2015 (Unscoped).mp3': '2015-06-23'}),
     'maddaddy': dict(n='“Mad Daddy” Jack Corey', of='WKTX in Cortland, Ohio', src=[('airchecks', None)], f=r'(?i)mad daddy', len=(28, 95)),
@@ -136,7 +140,7 @@ SHOWS = {
     'clay': dict(n='Clay County Country Bluegrass', of='WNOI in Flora, Illinois', src=[('music', ['Clay County Country Bluegrass'])], f=r'.', len=(52, 68)),
     'coaches': dict(n='The Coaches Show', of=KDTH, src=[('kdth', ['Coaches Show and Key City College reports'])], f=r'(?i)^(?:HSCS|KCCS)|coach(?:es)? ?show', up=1, len=(48, 66),
                     on={'HSCS 08-27-2018.mp3': '2018-10-27', '1-8-21 COACH SHOW.mp3': '2022-01-08', '8-27-20COACHSHOW.mp3': '2022-08-27'}),  # posted the Monday after, mistyped
-    'dialsat': dict(n='Dial a Deal', of=WKAC, src=[('wkac', ['Classifieds'])], f=r'^SaturdayClassifieds|^Classifieds', len=(50, 63), days=[5], af='dial'),
+    'dialsat': dict(n='Dial a Deal', of=WKAC, src=[('wkac', ['Classifieds'])], f=r'^SaturdayClassifieds|^Classifieds', len=(50, 63), days=[5], af='dial', on=GOOD_FRIDAY),
     'julia': dict(n='Cooking with Julia', of=KBND, src=[('kbnd', ['Cooking with Julia'])], f=r'.', up=1, len=(34, 62),
                   on={'130713Sienkos.mp3': '2013-07-13', '140118 TIM GARLING.mp3': '2014-01-18'}),  # as Your Town's
     'garden': dict(n='Garden Talk', of=KBND, src=[('kbnd', ['Garden Talk with Doug Stott'])], f=r'.', up=1, len=(40, 90), yrs=(2009, 2014),
@@ -144,7 +148,8 @@ SHOWS = {
     'tailgate': dict(n='Tailgate Talk', of=WKAC, src=[('wkac', ['Tailgate Talk'])], f=r'(?i)^tailgate ?talk', len=(55, 66), days=[5]),
     'cir': dict(n='Clarksville in Review', of=WJZM, src=[('wjzm', None)], f=r'(?i)cir\d*\.mp3$|^CIR', len=(95, 125), days=[5],
                 on={'wjzm1211413cir.mp3': '2013-12-14'}),  # posted the Monday after, mistyped
-    'edge': dict(n='Edge of Americana', of='WRIR in Richmond, Virginia', src=[('americana', ['Edge of Americana, WRIR'])], f=r'.', up=1, len=(100, 125), yrs=(2009, 2012), title=r'(?i)^Edge of Americana - (.+)$'),
+    'edge': dict(n='Edge of Americana', of='WRIR in Richmond, Virginia', src=[('americana', ['Edge of Americana, WRIR'])], f=r'.', up=1, len=(100, 125), yrs=(2009, 2012), title=r'(?i)^Edge of Americana - (.+)$',
+                 on={'3782-1-edge_of_am_-_march_30_-_religious.mp3': '2010-03-30'}),  # posted the day after
     'quizbowl': dict(n='Quiz Bowl', of=KORN, src=[('korn', ['Quiz Bowl'])], f=r'.', len=(2, 13), order='name', title=r'(?i)(\w[\w ]* vs\.? [\w ]+?)(?= Q107| Quiz|$)'),
     'genmills': dict(n='General Mills Radio Adventure Theater', of='CBS', src=[('drama', ['General Mills (CBS) Radio Adventure Theater'])], f=r'.', len=(34, 50), yrs=(1977, 1978), title=r'(?:\d{4}-\d\d-\d\d|^\d{6} \d\d) (.+)$'),
     'riders': dict(n='Riders Radio Theater', of='Riders in the Sky', src=[('music', ['Riders Radio Theater'])], id=r'^riders-radio-theater$', f=r'.', skip=r'(?i)christmas', len=(24, 34), order='name',
@@ -187,6 +192,22 @@ SHOWS = {
     # before the last out, and a tape with halves of two games.
     'sox': dict(n='Chicago White Sox baseball', of='the 1970s', fr='sox', src=[('games', ['Chicago White Sox games, the 1970s'])], f=r'.', skip=r'1978 04-13|1974 09-20|1978 04-15|1972 08-20|1977 04-09', len=(95, 200), nn=1,
                 title=r'^\d{4} \d\d-\d\d (.+)\.mp3$'),
+    # Holy Week's and Easter's of 2027 (Matt's OK of 28 Dec 2026): on for those days alone, from stations KOTW has nothing else of
+    'sunrise': dict(n='Easter sunrise service', of='KDHL in Faribault, Minnesota', nn=1,  # an hour with nothing left out, as a ball game is
+                    eps=[('1981-04-19', 'easter-sunrise-kdhl-4-19-81', [('Easter Sunrise KDHL 4-19-81.mp3', 3441)])]),
+    'osceola': dict(n='Easter music', of='the Christian Church in Osceola, Iowa', fr='osceola',  # a record it had made in Des Moines
+                    eps=[('1959-03-29', 'easter-service-march-29-1959-osceola-christian-church',
+                          [('1.Prelude.mp3', 274), ('2.Christ Arose.mp3', 150), ('3.Were You There Quartet.mp3', 141), ('4.Organ Music.mp3', 388),
+                           ('5.Easter Service March 29, 1959 Osceola Christian Church Rest of side 2.mp3', 422)])]),
+    'polka': dict(n='Polka Party', of='WDND in South Bend, Indiana',
+                  eps=[('2011-04-24', 'polka-audycje-radiowe-2', [('Polka Audycje-Radiowe 2/POLKA PARTY SHOW - April 24, 2011 - HAPPY EASTER.mp3', 7147)])]),
+    'mellow': dict(n='Have You Never Been Mellow', of='KLBB in Minneapolis, Minnesota',
+                   eps=[('1999-04-04', 'hynbm-1999-04-04', [('hynbm-1999-04-04-a.mp3', 1902), ('hynbm-1999-04-04-b.mp3', 1918)])]),
+    'grassroots': dict(n='Grassroots', of='WMUK in Kalamazoo, Michigan', eps=[('1999-04-03', '1999-04-03-grass-roots', [('1999-04-03 Grassroots.mp3', 7281)])]),
+    'twinetime': dict(n='Twine Time', of='KUT in Austin, Texas', fr='kut',
+                      eps=[('1996-04-06', 'kut-full-african-american-gospel-on-twine-time-easter-eve-1996-paul-ray-unscoped', [('KUT Full Gospel Easter 1996 Unscoped.mp3', 5273)])]),
+    'goodfriday': dict(n='The Good Friday Experience', of=WQXE, eps=[('2022-04-13', 'good-friday-experience', [('Good-Friday-Experience.mp3', 438)])]),
+    'peeps': dict(n='Peeps, Cupcakes and Easter', of=WQXE, eps=[('2022-04-14', 'peeps-cupcakes-and-easter', [('PeepsCupcakesAndEaster.mp3', 228)])]),
 }
 
 
@@ -369,6 +390,8 @@ def day_of(s, it, file, day):
 def episodes(key, surveys=None):
     """A show's episodes, in order: {'dt': its day or None, 'p': [(item, file, seconds), ...], 'secs': their sum}."""
     s, surveys = SHOWS[key], {} if surveys is None else surveys
+    if 'eps' in s:
+        return [{'dt': day, 'p': [(item, f, secs) for f, secs in files], 'secs': sum(secs for _, secs in files)} for day, item, files in s['eps']]
     lo, hi = (60 * x for x in s['len'])
     days, loose, whole, posted = {}, [], [], {}
     for part, names in s['src']:
