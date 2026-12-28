@@ -1,1855 +1,307 @@
 [
  [
   [
-   "558 1AM",
-   "1971-02-21-sun-1400-1500-rni-100-fm-alan-west-stevie-merike-official-reopening",
+   "870 News 8 Mar",
+   "pirate-cat-radio-pcrnewsmonday",
    {
-    "file": "1971 03 20 Sat 0100-0146 RNI (220m) - David Rogers.mp3",
-    "every": 420
+    "file": "PCRNewsMonday-20100308.mp3",
+    "parts": [
+     [
+      120,
+      480
+     ],
+     [
+      6480,
+      7180
+     ]
+    ]
    }
   ],
   [
-   "558 5AM",
-   "laser-1987-02-03-0720-1400-various-djs",
+   "870 News 15 Mar",
+   "pirate-cat-radio-pcrnewsmonday",
    {
-    "file": "Laser 1987/Laser  1987 02 19  0500-0544 Johnny Lewis (Studio).mp3",
-    "every": 420
+    "file": "PCRNewsMonday-20100315.mp3",
+    "parts": [
+     [
+      0,
+      420
+     ],
+     [
+      6720,
+      7180
+     ]
+    ]
    }
   ],
   [
-   "558 6AM",
-   "1971-02-21-sun-1400-1500-rni-100-fm-alan-west-stevie-merike-official-reopening",
+   "870 News Wed 21 Apr",
+   "pirate-cat-radio-pcrnewswednesday",
    {
-    "file": "1971 02 28 Sun 0600-0700 RNI (220m) - Tony Allan.mp3",
-    "every": 600
+    "file": "PCRNewsWednesday-20100421.mp3",
+    "parts": [
+     [
+      0,
+      420
+     ],
+     [
+      6720,
+      7180
+     ]
+    ]
    }
   ],
   [
-   "558 7AM",
-   "1971-04-05-mon-2100-2254-rni-220m-david-rogers-edits-93-mins",
+   "870 News Fri 19 Mar",
+   "pirate-cat-radio-pcrnewsfriday",
    {
-    "file": "1971 04 09 Fri 0700-0800 RNI (220m) - Tony Allan - Breakfast Show.mp3",
-    "every": 600
+    "file": "PCRNewsFriday-20100319.mp3",
+    "parts": [
+     [
+      0,
+      420
+     ],
+     [
+      6720,
+      7180
+     ]
+    ]
    }
   ],
   [
-   "558 8AM",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser disk 4/85.03.25  0800-0900  L558  David Lee Stone.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 9AM a",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser disk 3/85.03.01  1000-1100  L558  Erin Kelly.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 9AM b",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser disk 4/85.03.19  0903-1110  L558  Erin Kelly.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 noon c",
-   "car-134-22.3.77-part-2",
-   {
-    "file": "CAR 134 22.3.77 PART 2.MP3",
-    "every": 600
-   }
-  ],
-  [
-   "558 noon d",
-   "car-133-18.3.77-plus-22.3.77-part-1",
-   {
-    "file": "CAR 133 18.3.77 PLUS 22.3.77 PART 1.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 Wed noon",
-   "1977-03-24-samantha-dubois-radio-caroline-1200-1500",
-   {
-    "file": "1977-03-24 - Samantha Dubois - Radio Caroline - 1200-1500.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 sixties a",
-   "35.3-1966-03-31-thu-1300-1400-r-caroline-north-199m-bob-stewart-incl-beatles-interview",
-   {
-    "file": "#35.3 1966 03 31 Thu 1300-1400 R Caroline North (199m) - Bob Stewart (incl Beatles Interview).mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 sixties b",
-   "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club",
-   {
-    "file": "London 19 03 1967 1614-1645 Kenny Everett.mp3",
-    "every": 420
-   }
-  ],
-  [
-   "558 sixties c",
-   "car-76-c-ian-macrae-15.3.67",
-   {
-    "file": "CAR 76C IAN MACRAE 15.3.67.MP3",
-    "every": 420
-   }
-  ],
-  [
-   "558 Easter 1964",
-   "53-1964-03-29-sun-1630-1800-r-caroline-199m-chris-moore-simon-dee-some-edits",
-   {
-    "file": "#53 1964 03 29 Sun 1630-1800 R Caroline (199m) - Chris Moore & Simon Dee (some edits).mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 4PM",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser disk 4/85.03.17  1627-1731  L558  David Lee Stone.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 7PM",
-   "1971-02-21-sun-1400-1500-rni-100-fm-alan-west-stevie-merike-official-reopening",
-   {
-    "file": "1971 03 21 Sun 1900-2000 RNI (220m) - Alan West.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 9PM",
-   "1973-00-00-car-190-tony-allen-73-inc-child-in-time",
-   {
-    "file": "1973 03 23 Fri 2100-2200 R Caroline (259m) - Andy Archer.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 10PM",
-   "1973-00-00-car-190-tony-allen-73-inc-child-in-time",
-   {
-    "file": "1973 03 23 Fri 2200-2300 R Caroline (259m) - Andy Archer.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 11PM",
-   "1973-00-00-car-190-tony-allen-73-inc-child-in-time",
-   {
-    "file": "1973 03 23 Fri 2300-2400 R Caroline (259m) - Andy Archer.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "879 Mon ShotInTheArm",
+   "870 Shot 8 Mar",
    "pirate-cat-radio-shotinthearm",
    {
     "file": "ShotInTheArm-20100308.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "879 Mon VoodooIdol",
-   "pirate-cat-radio-voodooidol",
-   {
-    "file": "VoodooIdol-20100308.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "879 Mon NotesFromTheUnderground",
-   "pirate-cat-radio-notesfromtheunderground",
-   {
-    "file": "NotesFromTheUnderground-20100308.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 6AM a",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser 1987/Laser  1987 02 26  0620-0900 Paul Jackson.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 6AM b",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser 1987/Laser  1987 04 15  0607-0711  Brandy Lee.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 6PM b",
-   "1971-02-21-sun-1400-1500-rni-100-fm-alan-west-stevie-merike-official-reopening",
-   {
-    "file": "1971 03 15 Mon 1800-1830 RNI (220m) - Alan West.mp3",
-    "every": 420
-   }
-  ],
-  [
-   "558 5PM",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser 1987/Laser  1987 03 22  1700-1830 John Anthony, Jim Perry.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 5AM b",
-   "1974-00-00-car-189-mi-amigo-74-and-tony-allen",
-   {
-    "file": "1974 04 14 Sun 0300-0350 R Caroline (259m) - Samantha Dubois .mp3",
-    "every": 600
-   }
-  ],
-  [
-   "879 Nox",
-   "noxslanding_kglrfm",
-   {
-    "file": "Nox's Landing 8-17-09.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "879 Rush Hour",
-   "RushHourOnTheEventHorizon06jan09",
-   {
-    "file": "RushHourOnTheEventHorizon06jan09.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "879 Canna-Culture",
-   "Cannaculture",
-   {
-    "file": "cannaculture w on the spot nad quinn2-27-12.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "879 Pagan Demons",
-   "PaganDemons_kglrfm",
-   {
-    "file": "Pagan Demons Show 9 060611.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "879 Rocky Flats",
-   "Rocky_Flats_Presents",
-   {
-    "file": "Rocky Flats presents whatever you want/rockypresents120213.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "879 Lotus and Rocky",
-   "LotusAndRockyApril232018wav",
-   {
-    "file": "lotus and rocky april 23 2018wav.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "879 The Network",
-   "TheNetwork_episode1",
-   {
-    "file": "Episode1 9_21_2015.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "PCR thisistheweekthatis 2010-05-10",
-   "pirate-cat-radio-thisistheweekthatis",
-   {
-    "file": "ThisIsTheWeekThatIs-20100510.mp3",
     "parts": [
      [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5408,
-      5468
-     ],
-     [
-      7121,
-      7211
+      165,
+      600
      ]
     ]
    }
   ],
   [
-   "PCR pcrnewsmonday 2010-08-30",
-   "pirate-cat-radio-pcrnewsmonday",
+   "870 Telepathic 7 Mar",
+   "pirate-cat-radio-telepathicopera",
    {
-    "file": "PCRNewsMonday-20100830.mp3",
+    "file": "TelepathicOpera-20100307.mp3",
     "parts": [
      [
       0,
-      170
-     ],
-     [
-      1794,
-      1854
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5383,
-      5443
-     ],
-     [
-      7088,
-      7178
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR pcrnewswednesday 2010-05-12",
-   "pirate-cat-radio-pcrnewswednesday",
-   {
-    "file": "PCRNewsWednesday-20100512.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5406,
-      5466
-     ],
-     [
-      7118,
-      7208
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR thejivehive 2010-05-10",
-   "pirate-cat-radio-thejivehive",
-   {
-    "file": "TheJiveHive-20100510.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1726,
-      1786
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5178,
-      5238
-     ],
-     [
-      6815,
-      6905
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR pcrinternsmonday 2010-08-09",
-   "pirate-cat-radio-pcrinternsmonday",
-   {
-    "file": "PCRInternsMonday-20100809.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5407,
-      5467
-     ],
-     [
-      7120,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR pcrinternsfriday 2010-08-20",
-   "pirate-cat-radio-pcrinternsfriday",
-   {
-    "file": "PCRInternsFriday-20100820.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5407,
-      5467
-     ],
-     [
-      7120,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR pixiesbordello 2010-09-17",
-   "pirate-cat-radio-pixiesbordello",
-   {
-    "file": "PixiesBordello-20100917.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5407,
-      5467
-     ],
-     [
-      7120,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR passerby 2010-05-19",
-   "pirate-cat-radio-passerby",
-   {
-    "file": "Passerby-20100519.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1801,
-      1861
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5404,
-      5464
-     ],
-     [
-      7116,
-      7206
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR thursday10to12pm 2010-07-15",
-   "pirate-cat-radio-thursday10to12pm",
-   {
-    "file": "Thursday10to12PM-20100715.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5408,
-      5468
-     ],
-     [
-      7121,
-      7211
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR tuesday6to8am 2011-01-11",
-   "pirate-cat-radio-tuesday6to8am",
-   {
-    "file": "Tuesday6to8AM-20110111.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5407,
-      5467
-     ],
-     [
-      7120,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR wednesday8to10am 2010-11-03",
-   "pirate-cat-radio-wednesday8to10am",
-   {
-    "file": "Wednesday8to10AM-20101103.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5408,
-      5468
-     ],
-     [
-      7121,
-      7211
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR prettygoodnotmuch 2010-08-26",
-   "pirate-cat-radio-prettygoodnotmuch",
-   {
-    "file": "PrettyGoodNotMuch-20100826.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      10806,
-      10866
-     ],
-     [
-      14318,
-      14408
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR nocturnavolume2 2010-08-29",
-   "pirate-cat-radio-nocturnavolume2",
-   {
-    "file": "NocturnaVolume2-20100829.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5407,
-      5467
-     ],
-     [
-      7120,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR theleaguesf 2010-09-03",
-   "pirate-cat-radio-theleaguesf",
-   {
-    "file": "TheLeagueSF-20100903.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5407,
-      5467
-     ],
-     [
-      7120,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR saturday10to12pm 2010-10-09",
-   "pirate-cat-radio-saturday10to12pm",
-   {
-    "file": "Saturday10to12PM-20101009.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5407,
-      5467
-     ],
-     [
-      7120,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR saturday10to12pm 2010-06-19",
-   "pirate-cat-radio-saturday10to12pm",
-   {
-    "file": "Saturday10to12PM-20100619.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1801,
-      1861
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5405,
-      5465
-     ],
-     [
-      7117,
-      7207
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR thursday6to8am 2010-10-21",
-   "pirate-cat-radio-thursday6to8am",
-   {
-    "file": "Thursday6to8AM-20101021.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5407,
-      5467
-     ],
-     [
-      7120,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR tuesday2to4pm 2010-12-14",
-   "pirate-cat-radio-tuesday2to4pm",
-   {
-    "file": "Tuesday2to4PM-20101214.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5408,
-      5468
-     ],
-     [
-      7121,
-      7211
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR tuesday4to6pm 2010-07-27",
-   "pirate-cat-radio-tuesday4to6pm",
-   {
-    "file": "Tuesday4to6PM-20100727.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1801,
-      1861
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5404,
-      5464
-     ],
-     [
-      7116,
-      7206
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR progressiveprogressions 2010-05-02",
-   "pirate-cat-radio-progressiveprogressions",
-   {
-    "file": "ProgressiveProgressions-20100502.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1652,
-      1712
-     ],
-     [
-      3214,
-      3304
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR saturday8to10pm 2010-07-03",
-   "pirate-cat-radio-saturday8to10pm",
-   {
-    "file": "Saturday8to10PM-20100703.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1802,
-      1862
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5408,
-      5468
-     ],
-     [
-      7121,
-      7211
-     ]
-    ]
-   }
-  ],
-  [
-   "PCR saturday12to2pm 2010-05-01",
-   "pirate-cat-radio-saturday12to2pm",
-   {
-    "file": "Saturday12to2PM-20100501.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1726,
-      1786
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5179,
-      5239
-     ],
-     [
-      6816,
-      6906
-     ]
-    ]
-   }
-  ],
-  [
-   "87.9 Stranger",
-   "stranger_mutiny_radio",
-   {
-    "file": "StrangerInAStrangeLand-20080913.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1781,
-      1841
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5343,
-      5403
-     ],
-     [
-      7034,
-      7124
-     ]
-    ]
-   }
-  ],
-  [
-   "87.9 Stranger",
-   "stranger_mutiny_radio",
-   {
-    "file": "StrangerInAStrangeLand-20090523.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1785,
-      1845
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5355,
-      5415
-     ],
-     [
-      7051,
-      7141
-     ]
-    ]
-   }
-  ],
-  [
-   "87.9 Psionic",
-   "stranger_mutiny_radio",
-   {
-    "file": "Psionic-20081213 Philip K Dick Tribute.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1805,
-      1865
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5415,
-      5475
-     ],
-     [
-      7130,
-      7220
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR Saturday Night Special",
-   "saturdaynightspecial_kglrfm",
-   {
-    "file": "Saturday Night Special/SNS - 05.22.2010.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1871,
-      1931
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5613,
-      5673
-     ],
-     [
-      7394,
-      7484
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR Nox",
-   "noxslanding_kglrfm",
-   {
-    "file": "Nox's Landing 9-30-09.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1814,
-      1874
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5442,
-      5502
-     ],
-     [
-      7167,
-      7257
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR Canna-Culture",
-   "Cannaculture",
-   {
-    "file": "Cannaculture_05_12.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1803,
-      1863
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5411,
-      5471
-     ],
-     [
-      7125,
-      7215
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR POL",
-   "P.O.L.Radio",
-   {
-    "file": "P.O.L. Radio - Episode 3 - Savior.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1798,
-      1858
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5396,
-      5456
-     ],
-     [
-      7105,
-      7195
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR Soundtrack Sundays",
-   "kglrsoundtracksundays",
-   {
-    "file": "The Hobbit 1977 Cartoon Version/The Hobbit 1977.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1645,
-      1705
-     ],
-     [
-      3200,
-      3290
-     ]
-    ]
-   }
-  ],
-  [
-   "KAOS McMercy",
-   "McmercyFamilyBand-liveOnKaosRadio08",
-   {
-    "file": "The_Smooth__Demented_Show_9pm_on_Oct_28th_2008.mp3",
-    "parts": [
-     [
-      0,
-      170
+      240
      ],
      [
       1800,
-      1860
+      1870
      ],
      [
       3600,
-      3660
+      3670
      ],
      [
       5400,
-      5460
+      5470
      ],
      [
-      7111,
-      7201
+      6660,
+      6900
      ]
     ]
    }
   ],
   [
-   "FRSC Earth First",
-   "EarthFirstRadio",
+   "870 Nocturna2 7 Mar",
+   "pirate-cat-radio-nocturnavolume2",
    {
-    "file": "EFR_2008-05-01.mp3",
+    "file": "NocturnaVolume2-20100307.mp3",
     "parts": [
      [
       0,
-      170
+      240
      ],
      [
-      1384,
-      1444
+      1800,
+      1870
      ],
      [
-      2678,
-      2768
-     ]
-    ]
-   }
-  ],
-  [
-   "FRSC 20 years",
-   "pdr-frsc.20.yr.pirate_01",
-   {
-    "file": "pdr-frsc.20.yr.pirate_01.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1386,
-      1446
-     ],
-     [
-      2772,
-      2832
-     ],
-     [
-      4158,
-      4218
-     ],
-     [
-      5454,
-      5544
-     ]
-    ]
-   }
-  ],
-  [
-   "FRSC Tangerine",
-   "radio4all-6056",
-   {
-    "file": "frscraidpsa.mp3",
-    "parts": [
-     [
-      0,
-      102
-     ]
-    ]
-   }
-  ],
-  [
-   "Big City Roxbury",
-   "88.5-big-city-radio-roxbury-ma-030820-2045-caribbean-pirate",
-   {
-    "file": "88.5 Big City Radio Roxbury MA 030820 2045 Caribbean pirate.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1500,
-      1560
-     ],
-     [
-      3001,
-      3061
-     ],
-     [
-      4502,
-      4562
-     ],
-     [
-      5913,
-      6003
-     ]
-    ]
-   }
-  ],
-  [
-   "Stereo 9",
-   "MarconiOnStereo9fm-1982StateOfTheUnion",
-   {
-    "file": "NineFM_19820127_Marconi_Part1.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1807,
-      1867
-     ],
-     [
-      3615,
-      3675
-     ],
-     [
-      5423,
-      5483
-     ],
-     [
-      7141,
-      7231
-     ]
-    ]
-   }
-  ],
-  [
-   "free103.9",
-   "free-103.9-2002-sound-collage-with-sound-effects-and-samples",
-   {
-    "file": "FREE 103.9 2002 - sound collage with sound effects and samples.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      2119,
-      2179
-     ],
-     [
-      4149,
-      4239
-     ]
-    ]
-   }
-  ],
-  [
-   "87.9 League",
-   "SfLeagueOfPissedOffVotersRadio109MelissaGriffinsElectionPreview",
-   {
-    "file": "TheLeagueSF-20091009.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1801,
-      1861
-     ],
-     [
-      3540,
+      3600,
       3670
      ],
      [
-      5403,
-      5463
+      5400,
+      5470
      ],
      [
-      7115,
-      7205
+      6660,
+      6900
      ]
     ]
    }
   ],
   [
-   "KAOS Sleepy Hollow",
-   "SmoothDementedShow-aGothicCountryTributeToTheLegendOfSleepyHollow",
+   "558 James Ross 14 Feb 77",
+   "1977-00-00-stuart-russell-caroline",
    {
-    "file": "HalloweenKaos07...cut1.mp3",
+    "file": "1977 02 14 Mon 0938-1000 R Caroline (259m) - James Ross.mp3",
     "parts": [
      [
       0,
-      170
+      180
      ],
      [
-      1841,
-      1901
+      600,
+      660
      ],
      [
-      3592,
-      3682
+      1180,
+      1366
      ]
     ]
    }
   ],
   [
-   "WSEX",
-   "WSEX1971",
+   "558 Johnny Jason 22 Mar 77",
+   "1977-00-00-stuart-russell-caroline",
    {
-    "file": "WSEX1971.mp3",
+    "file": "1977 03 22  Johnny Jason  rec. Clacton-Essex! SUPERB! VG!.mp3",
     "parts": [
      [
       0,
-      170
+      240
      ],
      [
-      864,
-      924
+      1800,
+      1870
      ],
      [
-      1638,
-      1728
-     ]
-    ]
-   }
-  ],
-  [
-   "RNI-NY 1987",
-   "RandiSteele-RadioNewyorkInternational-July241987",
-   {
-    "file": "Rado_NY_Intl_19870724.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1373,
-      1433
-     ],
-     [
-      3540,
+      3600,
       3670
      ],
      [
-      4119,
-      4179
+      5400,
+      5470
      ],
      [
-      5402,
-      5492
+      7330,
+      7580
      ]
     ]
    }
   ],
   [
-   "Caroline GLC 67",
-   "glc1967",
+   "558 James Ross 22 Mar 77",
+   "1977-00-00-stuart-russell-caroline",
    {
-    "file": "glc1967.mp3",
+    "file": "1977 03 22 James Ross.mp3",
     "parts": [
      [
       0,
-      170
+      240
      ],
      [
-      3540,
-      3670
+      1800,
+      1870
      ],
      [
-      5570,
-      5630
-     ],
-     [
-      16712,
-      16772
-     ],
-     [
-      22193,
-      22283
+      3500,
+      3715
      ]
     ]
    }
   ],
   [
-   "Caroline ads",
-   "ads_20250314",
+   "558 22 Mar 77 and NYE",
+   "1977-00-00-stuart-russell-caroline",
    {
-    "file": "Ads.mp3",
+    "file": "1977 03 22 and NY Eve 1979 12 31.mp3",
     "parts": [
      [
       0,
-      170
+      240
      ],
      [
-      1384,
-      1444
+      1300,
+      1370
      ],
      [
-      3540,
-      3670
+      2600,
+      2670
      ],
      [
-      4154,
-      4214
+      3900,
+      3970
      ],
      [
-      5449,
-      5539
+      5160,
+      5340
      ]
     ]
    }
   ],
   [
-   "Caroline overnight 67",
-   "steve-young-25.2.67",
+   "558 CAR 136 18 Mar 77",
+   "car-136-18.3.77",
    {
-    "file": "Steve Young 25.2.67.mp3",
+    "file": "CAR 136 18.3.77.MP3",
     "parts": [
      [
       0,
-      170
+      240
      ],
      [
-      2420,
-      2480
+      1200,
+      1270
      ],
      [
-      3540,
-      3670
+      2400,
+      2470
      ],
      [
-      7262,
-      7322
-     ],
-     [
-      9593,
-      9683
+      3440,
+      3628
      ]
     ]
    }
   ],
   [
-   "RNI 71",
-   "1971-02-21-sun-1400-1500-rni-100-fm-alan-west-stevie-merike-official-reopening",
+   "558 Samantha 10 Mar 77",
+   "1977-00-00-stuart-russell-caroline",
    {
-    "file": "1971 02 28 Sun 0900-1000 RNI (220m) - Martin Kayne.mp3",
+    "file": "1977 03 10 Thu 1215-1300 R Caroline (319m) - Samantha Dubois.mp3",
     "parts": [
      [
       0,
-      170
+      200
      ],
      [
-      1779,
-      1839
+      1200,
+      1270
      ],
      [
-      3469,
-      3559
+      2230,
+      2390
      ]
     ]
    }
   ],
   [
-   "RNI 72",
-   "ta-rni",
+   "558 Samantha 10 Mar 77 b",
+   "1977-00-00-stuart-russell-caroline",
    {
-    "file": "TA RNI.mp3",
+    "file": "1977 03 10 Thu 1300-1345 R Caroline (319m) - Samantha Dubois.mp3",
     "parts": [
      [
       0,
-      170
+      140
      ],
      [
-      1895,
-      1955
+      1400,
+      1470
      ],
      [
-      3540,
-      3670
-     ],
-     [
-      5687,
-      5747
-     ],
-     [
-      7493,
-      7583
-     ]
-    ]
-   }
-  ],
-  [
-   "Caroline 74 Archer",
-   "1974-00-00-car-189-mi-amigo-74-and-tony-allen",
-   {
-    "file": "1974 08 28 Wed 1900-2006 R Caroline (259m) - Andy Archer (one of his last shows).mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1998,
-      2058
-     ],
-     [
-      3907,
-      3997
-     ]
-    ]
-   }
-  ],
-  [
-   "Caroline 75",
-   "1975-00-00-car-21-assy-djs-mid-70-s",
-   {
-    "file": "1975 04 24  Johnny Jason 19.00-19.45 SUPERB Quality!.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1383,
-      1443
-     ],
-     [
-      2677,
-      2767
-     ]
-    ]
-   }
-  ],
-  [
-   "Caroline 76",
-   "1976-00-00-r-caroline-tony-allen-re-la-album-1-min",
-   {
-    "file": "1976 07 08  Tom Anderson 19.00-20.32 SUPERB Quality!.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1383,
-      1443
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      4149,
-      4209
-     ],
-     [
-      5443,
-      5533
-     ]
-    ]
-   }
-  ],
-  [
-   "Laser 85 Rivers",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser disk 6/85.07.28  1600-1700  L558  Tommy Rivers.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1871,
-      1931
-     ],
-     [
-      3653,
-      3743
-     ]
-    ]
-   }
-  ],
-  [
-   "Laser 85 Wolf",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser disk 4/85.03.13  0030-0112  L558  Michael Dean.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1238,
-      1298
-     ],
-     [
-      2387,
-      2477
-     ]
-    ]
-   }
-  ],
-  [
-   "Caroline 90 last",
-   "caroline-1990-11-04-0658-0903-paul-deckland-final-day-caroline",
-   {
-    "file": "Caroline - 1990-11-04 - 0658-0903 - Paul Deckland - Final day Caroline.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1883,
-      1943
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5649,
-      5709
-     ],
-     [
-      7442,
-      7532
-     ]
-    ]
-   }
-  ],
-  [
-   "Caroline 6210",
-   "caroline-6210-1988-02-26-0811-1435-robbie-jay-steve-conway-shortwave-6210",
-   {
-    "file": "Caroline 6210 - 1988-02-26 - 0811-1435 - Robbie Jay - Steve Conway - Shortwave 6210.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5835,
-      5895
-     ],
-     [
-      17505,
-      17565
-     ],
-     [
-      23250,
-      23340
-     ]
-    ]
-   }
-  ],
-  [
-   "Atlantis 74",
-   "atlantis-1974-07-14-1800-2235-240min-andy-anderson-steve-england",
-   {
-    "file": "Atlantis - 1974-07-14 - 1800-2235 (240min) - Andy Anderson - Steve England.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      3540,
-      3726
-     ],
-     [
-      11000,
-      11060
-     ],
-     [
-      14577,
-      14667
-     ]
-    ]
-   }
-  ],
-  [
-   "DBC",
-   "dbc-london",
-   {
-    "file": "DBC-93.9-London-Lepke-6-8-84.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      1411,
-      1471
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      4233,
-      4293
-     ],
-     [
-      5554,
-      5644
-     ]
-    ]
-   }
-  ],
-  [
-   "JFM 84",
-   "jfm_20250323",
-   {
-    "file": "JFM.mp3",
-    "parts": [
-     [
-      0,
-      170
-     ],
-     [
-      3540,
-      3670
-     ],
-     [
-      5201,
-      5291
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR drop",
-   "KGLRDrops",
-   {
-    "file": "Drops/RIOTFEST/tennage bottle rocket drop.mp3",
-    "parts": [
-     [
-      0,
-      8
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR drop",
-   "KGLRDrops",
-   {
-    "file": "Drops/KGLR Drops/Events/Desert Rocks Festival/Georgelife.com drop 2.mp3",
-    "parts": [
-     [
-      0,
-      7
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR drop",
-   "KGLRDrops",
-   {
-    "file": "Drops/KGLR Drops/Basic Drops/Chali 2na basic drop.mp3",
-    "parts": [
-     [
-      0,
-      10
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR drop",
-   "KGLRDrops",
-   {
-    "file": "Drops/KGLR Drops/Basic Drops/Interstate Stash Express/James_interstate stash express drop.mp3",
-    "parts": [
-     [
-      0,
-      6
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR drop",
-   "KGLRDrops",
-   {
-    "file": "Drops/KGLR Drops/Basic Drops/G girl/G girl touching you in the proper place.mp3",
-    "parts": [
-     [
-      0,
-      6
-     ]
-    ]
-   }
-  ],
-  [
-   "KGLR drop",
-   "KGLRDrops",
-   {
-    "file": "Drops/KGLR Drops/Basic Drops/Qball and Sox/Intro Enlightenment Short 012210.mp3",
-    "parts": [
-     [
-      0,
-      19
+      2680,
+      2820
      ]
     ]
    }
