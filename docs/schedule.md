@@ -82,11 +82,13 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - up to 14:50 long: on a quarter hour
   - up to 29:50: on :00 or :30
   - up to 59:50: on :00
-- On Laugh Line, from the week of 4 January 2027, a program also starts late: right behind one that ran up to two minutes
-  past its half hour or quarter hour, where it still ends before its own next mark (`schedule.late` in
-  `src/stations.json`, and `late` on the station's line; `lateStart` in `src/engine.js`). Many of the comedies run a few
-  seconds over thirty minutes, and each left half an hour of records behind it: 32 hours of the first week, and 9 with
-  this. The top of the hour is always on time, and so are the evenings' known marks.
+- On the five old-time radio stations, from the week of 4 January 2027, a program also starts late: right behind one that
+  ran up to two minutes past its half hour or quarter hour, where it still ends before its own next mark (`schedule.late`
+  in `src/stations.json`, and `late` on the station's line; `lateStart` in `src/engine.js`). It began with Laugh Line,
+  and Matt had it switched on for the other four too (28 Dec 2026). Many of the old recordings run a few seconds over
+  thirty minutes, and each left half an hour of records behind it: 33 hours of Laugh Line's first week, and 10
+  with this; on the other four, 78 hours in all, and 36. The top of the hour is always on time, and so are the
+  evenings' known marks.
 - The break is 10 seconds. From the week of 7 December it is 12 (a snapshot's `brk`), so the longest recorded
   announcements fit it with the load gap after them. Before a program those 2 seconds would push out of its slot (a
   29:49 episode would otherwise need a whole hour), it stays 10.
@@ -110,8 +112,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - Mission Control's sits between its Quindar tones, and the short pieces in its gap are packed again around it.
   - A station repeats the day's report all day, the day turning at midnight in its city.
   - In the week of 11 January that's all 168 hours on the Gramophone and the Jukebox, about 160 on Free Form, Story Hour,
-    Nocturne and Rocket, about 140 on Whodunit, Midnight and Prairie, about 100 on Laugh Line, whose late starts leave
-    fewer gaps, 68 on the Taper's Section and 41 on Mission Control.
+    Nocturne and Rocket, 130 to 140 on Whodunit, Midnight and Prairie, about 100 on Laugh Line, 68 on the
+    Taper's Section and 41 on Mission Control.
 - **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
   station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). Some
   libraries are small (37 works on Nocturne, the 130 or so hours Rocket plays by day), and without it a work could come
@@ -187,12 +189,15 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   share out (Rocket, whose serials keep to its evenings) takes all of it. A series is a name across its Archive sets: the
   Jack Benny Program's ten seasons, each a set, are one series.
 - Each series' share is its next episodes in air-date order (undated ones after the dated), from where the week before
-  left it, round from its last episode to its first. A week airs about 130 to 145 hours of programs, less than its
+  left it, round from its last episode to its first. A week airs about 145 to 153 hours of programs, less than its
   crate, so when drafting a week the engine plays the week before as the page does (`tools/left_off.js`,
   `crateLeftOff` in `src/engine.js`) and finds, for each series, the last of its crate's episodes that week played:
   the week's share starts after it. A series the week before didn't reach starts where that week's share did. So no
   episode is skipped, a serial's chapters follow one another from week to week, and a series comes round again only
-  once it has played through: on Rocket, where that's about what a week airs, about once a week.
+  once it has played through: on Rocket, where that's about what a week airs, about once a week. With late starts Rocket
+  plays all the science fiction in its crate some hours before the week ends and starts it over, so a few shows air twice,
+  six days apart; where the next week has no crate of its own, each series opens after what the week before ended on
+  (`programStream` in `src/engine/05-rotation.js`), so none is back within hours.
 - Within the week each series plays its share in that order, its sets' episodes as one run, and the station spreads its
   series through the week: each next episode comes from a series drawn by how many it has left, not the series just
   drawn while another has some. Christmas and New Year's programs play beside the crate and aren't counted in it.

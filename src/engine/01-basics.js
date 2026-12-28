@@ -181,10 +181,11 @@ const softWeek = (k) => k >= FIRST.softId;
 // could come back within the hour.
 const SPACE = TABLE.schedule.spacing.hours * HOUR;
 const spaceWeek = (k) => k >= FIRST.spacing;
-// Late starts (28 Dec 2026): from the Monday TABLE.schedule.late.from, on a station of shows marked late (Laugh Line), a
-// program whose mark the one before ran past, by LATE_BY at most, starts right behind it, where it still ends before the
-// next mark its length could have had. Many of the comedies run some seconds over their half hour, and each left thirty
-// minutes of records after it. The top of the hour, which nothing runs past, keeps its legal ID and its start.
+// Late starts (28 Dec 2026): from the Monday TABLE.schedule.late.from, on a station of shows marked late (the five
+// old-time radio stations), a program whose mark the one before ran past, by LATE_BY at most, starts right behind it,
+// where it still ends before the next mark its length could have had. Many of the old shows' recordings run some seconds
+// over their half hour, and each left thirty minutes of records after it. The top of the hour, which nothing runs past,
+// keeps its legal ID and its start.
 const LATE_BY = TABLE.schedule.late.seconds;
 const lateWeek = (k) => k >= FIRST.late;
 function lateStart(d, B, pb = ID) { // whether a program of length d may have its break at B, a little after a mark
