@@ -19,6 +19,7 @@
    "sets": {"BDP_BurnsAllen": "", "the-burns-and-allen-show-1934-09-26-2-leaving-for-america": "", "TheBurnsAndAllenShow062545-22650": "", "TheBurnsAllenShow": "", "burns-allen": "", "BurnsAllan": ""},
    "years": [1932, 1950],
    "minutes": [["1932-01-01", 20, 65]],
+   "not": "complete cbs",
    "says": "burns|allen|gracie|george",
    "titles": {"1943-12-14": "Kay Kyser's Blind Date", "1944-02-22": "Cecil B. DeMille", "1945-09-20": "The New House", "1948-01-15": "Income Tax Time"}
   },

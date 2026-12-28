@@ -5,7 +5,7 @@
     python3 research/comedies/pick.py            writes research/library/comedypicks.json.gz, and says what it left out
     python3 research/comedies/pick.py --flagged  lists the ones to look up in the runs' logs, and why, and writes nothing
 
-Left out, by what was heard: a broadcast none of whose copies would open; one too dull or noisy to follow (FAINT); one that
+Left out, by what was heard: a broadcast none of whose copies would open; one too noisy or muffled to follow (faint()); one that
 is another date's recording again (its sketch(), hear.py's, shares SAME of its numbers or more: of the two, the one whose date
 more copies bear out, then the better-sounding); and those series.json's "out" names, each with why, by hand, after the log
 was read. A series' holiday episodes are picked like the rest: the library's build (research/library/build.py, otr) keeps
@@ -28,7 +28,7 @@ import copies  # noqa: E402
 import hear  # noqa: E402
 
 OUT = os.path.join(hear.LIBRARY, 'comedypicks.json.gz')
-FAINT = (12, 2.5)  # decibels of voice over the quiet, and kHz of voice left, under either of which a program is hard to follow
+FAINT, DULL = (8, 1.5), (12, 2.5)  # decibels of voice over the quiet, and kHz of voice left: see faint()
 SMALL = 'A|An|The|Of|In|At|For|To|Or|On|And|By|With|From|As'  # words a title has in small letters
 SAME = 5  # numbers two sketches share when they're of one recording: two programs share none, or one or two of a slogan's
 
@@ -59,6 +59,13 @@ def titled(b, cfg):
         d = datetime.date.fromisoformat(b['d'])
         t = f'Broadcast of {d:%B} {d.day}, {d.year}'
     return t.replace('|', '/')
+
+
+def faint(q, words):
+    """Whether a recording is too noisy or muffled to follow: under either of FAINT's numbers; or under either of DULL's,
+    where the recognizer made out less than a word a second in the middle of it too."""
+    clean, top = q['voice'] - q['floor'], q['top']
+    return clean < FAINT[0] or top < FAINT[1] or ((clean < DULL[0] or top < DULL[1]) and words[1] < 60)
 
 
 def twins(rows):
@@ -102,7 +109,7 @@ def picks(say=None):
                 continue
             cs, qs = hear.numbers(row)
             c, q = cs[row['n']], qs[row['n']]
-            if q['voice'] - q['floor'] < FAINT[0] or q['top'] < FAINT[1]:
+            if faint(q, row.get('words', [0, 0])):
                 why['too faint'] += 1
                 say.append(f"too faint ({q['voice'] - q['floor']:.0f} dB, {q['top']} kHz, {c['k']} kb/s): {what}")
                 continue

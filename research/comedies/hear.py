@@ -15,7 +15,8 @@ best of those below), a stretch of each at the same places, and measures
 and picks one (choose()). Of the one picked a speech recognizer then hears the opening and a stretch of the middle, to say
 whether its series is named there (series.json's "says"), whether somebody of our own day introduces it, and what's said,
 as a handful of numbers that tell one program from another without its words (sketch()), so two dates of one recording show.
-Where somebody of our own day does introduce it, the next best copy is heard, and taken if nobody does there.
+Where somebody of our own day does introduce it, or its series isn't named (an upload with another program's file under its
+title), the next best copy is heard, and taken if it's better there.
 
     python3 research/comedies/hear.py 2 16     # the second of sixteen shares (library-survey.yml's comedyheard_ parts)
 
@@ -49,7 +50,9 @@ HOURS = 4.6  # how long a share may run
 # does the government's own announcement about canning in 1945: enough to look at, not to pass a copy over.
 MODERN = re.compile(r"\b(?:podcasts?|web ?site|dot com|www|internet|old[- ]time radio|radio classics|classic radio|vintage radio|when radio was|golden (?:age|days|years)|days of radio|yesteryear|"
                     r"radio's (?:best|past|greatest|golden)|best of (?:old |the )?radio|cassettes?|re-?broadcasts?|nostalgi\w+|collectors?|archives?|mp3|compact disc|public radio|brings? back|made possible|"
-                    r"originally (?:aired|broadcast|heard)|first (?:aired|heard|broadcast)|(?:program|episode|show|broadcast) (?:was|is|comes) from (?:19|the))\b", re.I)
+                    r"originally (?:aired|broadcast|heard)|first (?:aired|heard|broadcast)|(?:program|episode|show|broadcast) (?:was|is|comes) from (?:19|the)|radio america|archie bunker|"
+                    r"the (?:19|nineteen )?(?:[5-8]0s|fifties|sixties|seventies|eighties)|i'm (?:stan fr\w+|art fleming|chuck schaden|john dunning|carl amari|greg bell)|"
+                    r"(?:january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}(?:st|nd|rd|th)?,? 19[345]\d)\b", re.I)
 YEAR = re.compile(r"\b(?:(?:from|of|in|on|dated?) (?:[a-z]+ \d+(?:st|nd|rd|th)?,? |[a-z]+,? (?:of )?)?19[2-6]\d|nineteen (?:twenty|thirty|forty|fifty)[a-z -]*)\b", re.I)
 
 
@@ -214,7 +217,8 @@ def main():
         return w, qs, ns, opening(w['c'][ns[0]]) if ns else None
 
     def words(w, qs, ns, x):
-        """Hears a broadcast: its row, from the first of its copies that nobody of our own day introduces, or the best."""
+        """Hears a broadcast: its row, from the first of its copies that names its series and that nobody of our own day
+        introduces; failing that, from the first that names it, or the best."""
         row = {'b': w['b'], 'c': [[c['i'], c['f'], c['s'], c['k'], *([q['voice'], q['floor'], q['top'], q['clip']] if q else [])] for c, q in zip(w['c'], qs, strict=True)], 'n': ns[0] if ns else None}
         print(f"\n## {' | '.join(w['b'])}", flush=True)
         for k, (c, q) in enumerate(zip(w['c'], qs, strict=True)):
@@ -229,14 +233,15 @@ def main():
             later, year = ({m.lower() for m in rx.findall(opens)} for rx in (MODERN, YEAR))
             print(('' if k == ns[0] else f"COPY {w['c'][k]['i']}/{w['c'][k]['f']}\n") + 'OPENS ' + ' '.join(opens.split()[:150]) + '\nMIDDLE ' + ' '.join(middle.split()[:60]), flush=True)
             this = {'n': k, 'says': len(says.findall(opens + ' ' + middle)), 'words': [len(opens.split()), len(middle.split())], 'modern': sorted(later | year), 'sketch': sketch(middle)}
-            best = best or this
-            if not later:
-                best = this
+            fit = this['says'] > 0, not later
+            if best is None or fit > best[0]:
+                best = fit, this
+            if all(fit):
                 break
-        row.update(best or {})
-        if best and best['n'] != ns[0]:
-            row['past'] = ns[:ns.index(best['n'])]
-            print(f"TAKEN {w['c'][best['n']]['i']}/{w['c'][best['n']]['f']}", flush=True)
+        row.update(best[1] if best else {})
+        if best and row['n'] != ns[0]:
+            row['past'] = ns[:ns.index(row['n'])]
+            print(f"TAKEN {w['c'][row['n']]['i']}/{w['c'][row['n']]['f']}", flush=True)
         return row
 
     with ThreadPoolExecutor(6) as pool:
