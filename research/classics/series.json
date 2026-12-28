@@ -280,6 +280,7 @@
    "years": [1937, 1952],
    "minutes": [["1937-01-01", 18, 35]],
    "not": "interview",
+   "skip": [["ed53812a-64da-4129-a6fb-bd9136e3cb4f", "fe7a2c39fc1f094438b6dad027b65cee8c23751d1918e36426c4829ff5e893e7.mp3"]],
    "dates": {"BDP_BigTown/Big Town 40-00-00 Traffic Safety Campain.mp3": "1940-03-26"},
    "wrong": {"1942-09-01": "1942-05-14", "1942-09-05": "1942-05-14"},
    "again": [["1937-10-26", "1937-11-02"]],
