@@ -11,7 +11,7 @@ Each week is laid out a day at a time: of all the ways to run tapes one after an
 best (WORTH), which favors tapes made at this time of the year, at this hour, on this day of the week, from another ship than
 the one before. Nothing said on a tape counts for or against it. What a week airs doesn't come back for REST weeks, or
 where no other tape is left for an hour, for fewer. A tape of Christmas, Easter or Whit Monday, of a station's first or last
-day, or of the night a ship went down waits for its own date (KEPT).
+day, or of the night a ship went down waits for its own date (KEPT, DAYS, FEASTS).
 
   python3 research/pirates/plan558.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
   python3 research/pirates/plan558.py --mend WEEK ITEM/FILE...   lay out only the stretches of a week that these tapes have
@@ -51,6 +51,7 @@ KEPT = re.compile(r'Christmas|New Year|the last day|the first day|a last show|th
 # (5 November 1990). And Caroline's Easter Sundays.
 DAYS = {'1964-03-28', '1964-03-29', '1967-08-14', '1967-08-15', '1977-08-14', '1968-03-02', '1968-03-03', '1970-02-28', '1970-08-29', '1970-09-24', '1971-02-21', '1971-05-15', '1974-08-30', '1974-08-31', '1975-11-14', '1980-03-19', '1980-03-20',
         '1983-08-20', '1984-05-24', '1985-11-05', '1985-11-06', '1989-08-19', '1990-11-05', '1974-04-14', '1977-04-10', '1978-03-26', '1979-04-15'}
+FEASTS = {(12, 24), (12, 25), (12, 26), (12, 31), (1, 1)}  # days that a tape of theirs is about, whatever its name says
 NUMBER = re.compile(r'\b((?:CAR|RNI|SRE|TA)(?: TAPE)?) {0,2}\d{1,3}(?: ?[A-D])?\b(?![. ]\d\d?[. ](?:19)?\d\d\b(?!\.\d))', re.I)  # a collector's own (CAR 247A, RNI 149), not a date
 PART = re.compile(r'^(.*?)[ _-]*\b(?:part|pt)\.? ?\d|^(.*\S) [A-D]\.mp3$', re.I)
 ROUGH = re.compile(r'\bscoped|tele-?scoped|\bedits\b|\bpoor\b|\bbad\b|\bweak\b|distort|interfer|\bgaps\b|\bQRM\b|\bnoisy\b', re.I)
@@ -219,6 +220,8 @@ def way(tapes, used, start, t0, end, last, less, out_of_place, out_today, rest):
             continue
         if x['date'] and x['date'].month == 12 and x['date'].day > 10 and (here.month, here.day) < (12, 10):
             continue  # December's tapes are full of Christmas
+        if x['date'] and (x['date'].month, x['date'].day) in FEASTS and apart(x['date'], here) > 2:
+            continue
         if x['key'] in out_today:
             continue
         if x['on'] is not None:

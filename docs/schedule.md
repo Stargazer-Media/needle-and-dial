@@ -371,7 +371,7 @@ one (`nl` in `research/pirates/ships.py`).
   names that don't agree on its day. `copies.py` finds the copies by their sound, from the Archive's pictures of it: 395 of
   2,730 tapes were copies of others (28 Dec 2026), and 223 of the rest share a stretch with another. `ships.py` keeps the
   longest copy, or the one whose name says the most, with the day and the hours that most of them give, and two tapes that
-  share a stretch aren't on within nine weeks of each other.
+  share a stretch aren't on within nine weeks of each other. When tapes are added, `copies.py` has to run again.
 - **87.9: Pirate Cat's shows are on when they were**, by the day of the week and the hour. Its recordings run from 7 March
   2010 to 16 February 2011, and 2010's days of the week are 2027's, so from 8 March each show is on on its own date;
   January and February replay 2011's, and 18 February to 6 March, which nobody recorded, November's. The other cities' shows,
