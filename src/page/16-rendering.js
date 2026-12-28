@@ -2,25 +2,30 @@
 // SPDX-License-Identifier: MPL-2.0
 /* ---------- Rendering ---------- */
 // The tab's title: what's playing and where, or the site's name with the radio off. The app's window has the name on it already.
+// And the same on the bar over one of the site's other pages, in the app, or in their place what's wrong.
 const BASE_TITLE = document.title;
-function setTitle(t) { const full = (PREVIEW ? 'Preview · ' : '') + (t ? t + (APP.matches ? '' : ' — Needle & Dial') : BASE_TITLE); if (document.title !== full) document.title = full; }
+function setTitle(where, what, wrong) {
+  const t = [where, what].filter(Boolean).join(' · '), full = (PREVIEW ? 'Preview · ' : '') + (t ? t + (APP.matches ? '' : ' — Needle & Dial') : BASE_TITLE);
+  if (document.title !== full) document.title = full;
+  for (const [id, say] of [['#overCall', wrong ? '' : where || 'Off'], ['#overSay', wrong || what || '']]) if ($(id).textContent !== say) $(id).textContent = say;
+}
 function render() {
   const now = nowS(); $('#clock').textContent = new Date(now * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   if (markRow.k !== TUNED) { markRow(); markPresets(); } const card = $('#card');
-  if (!R.on) { setTitle(''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${((n) => COUNT[n] || n)(STATIONS.filter((S) => holds(S, nowS())).length)} stations are on the air right now.</span></div>${SLEEP.offAt ? `<div class="ptitle">The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.</div><div class="pline">Press power to listen again. <a href="#sleeph">The sleep timer</a> is under How it works.</div>` : navigator.onLine === false ? '<div class="ptitle">This device is offline.</div><div class="pline">The programs come over the internet, so they’ll be back when it is.</div>' : '<div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>'}`; return; }
+  if (!R.on) { setTitle('', '', SLEEP.offAt ? `The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.` : ''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${((n) => COUNT[n] || n)(STATIONS.filter((S) => holds(S, nowS())).length)} stations are on the air right now.</span></div>${SLEEP.offAt ? `<div class="ptitle">The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.</div><div class="pline">Press power to listen again. <a href="#sleeph">The sleep timer</a> is under How it works.</div>` : navigator.onLine === false ? '<div class="ptitle">This device is offline.</div><div class="pline">The programs come over the internet, so they’ll be back when it is.</div>' : '<div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>'}`; return; }
   const dialAt = fqOf(R.band, R.f[R.band]) + ' ' + (R.band === 'SW' ? 'MHz' : R.band); // as the poster has it
   if (nowS() - warmT < 1.2) { setTitle(dialAt); card.dataset.key = ''; card.dataset.state = 'warm'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span></div><div class="ptitle">Warming up…</div>`; return; }
   const { S, s } = strongest();
   let warn = (archiveDown() ? (OUTAGE.why === 'this device is offline' ? 'This device is offline, so nothing can play; the radio picks up when it’s back.' : 'The Internet Archive isn’t answering, so nothing can play; the radio keeps trying.') : TROUBLE) || (A.blocked ? 'Your browser stopped the radio. Tap anywhere on the page to start it again.' : A.held ? 'Paused by your phone or browser. Tap anywhere on the page to resume.' : '');
   const late = !S || s <= 0 ? [...LATE.values()].find((x) => x.band === R.band && signalOf(x, R.f[R.band]) > 0.5) : null; // a station still waiting for its records
-  if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fLabel}.` : late ? `${late.call} ${late.fLabel}: tuning in. Its schedule is on its way.` : 'Nothing on this frequency. Keep turning, or press a double arrow to seek.'; setTitle(dialAt + ' · Static'); card.dataset.key = ''; card.dataset.state = 'static'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
+  if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fLabel}.` : late ? `${late.call} ${late.fLabel}: tuning in. Its schedule is on its way.` : 'Nothing on this frequency. Keep turning, or press a double arrow to seek.'; setTitle(dialAt, 'Static', warn); card.dataset.key = ''; card.dataset.state = 'static'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
   const c = SCH.at(TUNED, now), F = filling() && PLAY.S === TUNED ? FILL.cur : null, seg = F ? F.it : c.seg, off = F ? now - F.at : c.off;
   const d = describe(TUNED, seg), el = A.kind === 'media' && isMedia(seg) ? A.el : null;
-  setTitle(TUNED.call + ' · ' + d.title);
   const nxt = SCH.upcoming(TUNED, now, 1, now + DAY)[0]; // "Next at" gives a time, so only within the day ahead
   const waiting = A.kind === 'loading' && now > c.start + (c.seg.lead || 0); // a stretch whose bytes aren't here yet (src/page/08-bytes.js)
   const buffering = !!((waiting || (el && (el.readyState < 3 || el.seeking))) && !warn);
   if (buffering && A.stalls[PLAY.key] > 2) warn = 'The Internet Archive is slow to send this recording. It plays as soon as it comes.'; // asked for again twice, to no answer (stallCheck)
+  setTitle(TUNED.call, d.title, warn);
   const key = [TUNED.key, c.week, c.i, F ? 'filler ' + FILL.i : '', warn, buffering, nxt ? nxt.at : 0].join('|');
   if (card.dataset.key !== key) {
     card.dataset.key = key; card.dataset.state = 'tuned';

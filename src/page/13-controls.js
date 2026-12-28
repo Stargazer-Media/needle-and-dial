@@ -53,12 +53,13 @@ function slide(el, { hold, waits, move, tap, drop, back }) {
   window.addEventListener('blur', () => end(drop));
 }
 // The site's other pages, opened while the set is on, take a tab of their own, as links off the site do, so the radio plays
-// on; and their way back finds this one by its name (tools/site_pages.py). In the app, one window, they open in it.
+// on; and their way back finds this one by its name (tools/site_pages.py). In the app they lie over it (src/page/02-pages.js).
 window.name = 'radio';
 function pagesApart(on) {
-  if (APP.matches) return;
-  for (const a of document.querySelectorAll('a[href$=".html"]:not([href*="//"])')) for (const [k, v] of [['target', '_blank'], ['rel', 'opener'], ['title', 'Opens in a tab of its own, so the radio plays on']]) if (on) a.setAttribute(k, v); else a.removeAttribute(k);
+  on = on && !APP.matches;
+  for (const a of pageLinks()) for (const [k, v] of [['target', '_blank'], ['rel', 'opener'], ['title', 'Opens in a tab of its own, so the radio plays on']]) if (on) a.setAttribute(k, v); else a.removeAttribute(k);
 }
+APP.addEventListener('change', () => pagesApart(R.on)); // a tab can move into the app's window, still playing
 let warmT = 0;
 function power(on) {
   on = on === undefined ? !R.on : on;
@@ -78,7 +79,7 @@ function power(on) {
     clearInterval(power.iv); softStop('the power off'); SLEEP.from = 0;
     if (A.ctx) { A.el.pause(); if (A.keep) A.keep.pause(); ramp(A.master.gain, 0, 0.05); setTimeout(() => { if (!R.on) A.ctx.suspend(); }, 300); }
     TUNED = null; PLAY = { key: '' }; FILL = null; A.retryAt = 0; dropBytes(); dlog('power off');
-    if (UPDATE.build) { dlog('loading the newer build'); setTimeout(() => { if (!R.on) location.reload(); }, 400); } // checkBuild
+    if (UPDATE.build) setTimeout(freshen, 400);
   }
   pagesApart(on); setPlaybackState(); drawDial(); drawEye(0); render();
 }

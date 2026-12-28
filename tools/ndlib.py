@@ -16,6 +16,7 @@ import os
 import pathlib
 import re
 import subprocess
+from functools import lru_cache
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
@@ -72,8 +73,14 @@ def head_catalog(week=None, left_off=True):
     (blocks.story_nights, picking up from the snapshots of the weeks before: story_past)."""
     out = {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER if (ROOT / 'catalog' / f'{k}.json').exists()}
     k = week_index(now()) + 1 if week is None else week
+    mine = season(k)
+    if mine:
+        out['holiday'] = mine  # Easter's week carries its programs where Christmas's carry theirs
     if 'jukebox' in out:
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
+    for key in ('nocturne', 'tapers'):
+        if key in out:
+            out[key] = without_works(out[key], near_season(k), key)
     crates = any(key in out for key in (*OTR, 'storytime')) or bool(out.get('gramophone', {}).get('s'))
     left = otr_left_off(k - 1) if left_off and crates else {}
     if 'gramophone' in out:
@@ -82,7 +89,7 @@ def head_catalog(week=None, left_off=True):
         # and in a week of program blocks their hours (w), as blocks.py works them out.
         if out['gramophone'].get('s'):
             import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
-            w = blocks.sacred_hours(k) if blocks.blocks_week(k) else []
+            w = blocks.sacred_hours(k, mine) if blocks.blocks_week(k) else []
             out['gramophone'] = sacred_crate(out['gramophone'], k, left.get('gramophone'), sacred_versions_before(k) if left_off else None,
                                              sum(e - a for a, e in w) / 3600 if w else 1.0)
             if w:
@@ -92,19 +99,25 @@ def head_catalog(week=None, left_off=True):
         # the evenings and the weekend marathons ('n'), and a crate without the series that play only in their slots
         # or the episodes the blocks play that week.
         import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
-        nights = blocks.on(k) and not ('holiday' in out and holiday_in(out['holiday'], k, countdown=False))
+        # An evening goes round a season's programs at set times (Easter's), a marathon that would run into one gives way,
+        # and the crate leaves out what they play, as it does the evenings', that week and in the two on either side.
+        nights, near = blocks.blocks_week(k), near_season(k)
         for key in OTR:
             if key in out:
                 lib = out[key]
-                n = blocks.nights(key, lib, k, break_for(k) or blocks.ID) + blocks.marathons(key, lib, k, break_for(k) or blocks.ID) if nights else []
-                aired = {(p['i'], p['e']) for nt in n for p in nt['p']}
+                pb = break_for(k) or blocks.ID
+                n = blocks.nights(key, lib, k, pb, blocks.set_spans(key, k, mine)) + blocks.clear_of(blocks.marathons(key, lib, k, pb), key, k, mine) if nights else []
+                aired = {(p['i'], p['e']) for nt in n for p in nt['p']} | season_lines(near, key, lib)
                 out[key] = otr_crate(blocks.crate_lib(key, lib, aired) if nights else lib, k, left.get(key))
                 if n:
                     out[key]['n'] = n
         if 'storytime' in out:
             # Story Hour's genre hours and author hour ('n'), and a crate without the stories they play.
             lib = out['storytime']
-            sn = blocks.story_nights(lib, k, story_past(k) if left_off else None) if nights else []
+            sn = blocks.clear_of(blocks.story_nights(lib, k, story_past(k) if left_off else None), 'storytime', k, mine) if nights else []
+            theirs = season_lines(near, 'storytime', lib)
+            if theirs:
+                lib = dict(lib, s=[dict(c, e=[e for e in c['e'] if (c['i'], e) not in theirs]) for c in lib['s']])
             out['storytime'] = story_crate(blocks.story_lib(lib, k, sn) if nights else lib, k, left.get('storytime'))
             if sn:
                 out['storytime']['n'] = sn
@@ -135,7 +148,7 @@ def head_catalog(week=None, left_off=True):
     if 'numbers' in out:
         lib = out['numbers']
         out['numbers'] = numbers_crate(lib, k)
-        if 'holiday' in out and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
+        if 'holiday' in out and not mine and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
             out['numbers']['h'] = lib['h']  # its Christmas and New Year's shows, with the other stations' holiday programs
     return out
 
@@ -210,6 +223,62 @@ def holiday_in(h, k, countdown=True):
     a countdown serial's, from its own first day (a station's c)."""
     start = min([h['from']] + ([c['from'] for v in h.values() if isinstance(v, dict) for c in v.get('c', [])] if countdown else []))
     return week_date(k) <= h['to'] and week_date(k + 1) > start
+
+
+SEASONS = ('easter',)  # the seasons' catalogs beside Christmas and New Year's (catalog/holiday.json), each with its own days
+
+
+@lru_cache(maxsize=None)
+def _season(name):
+    p = ROOT / 'catalog' / f'{name}.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
+
+
+def season(k):
+    """The catalog of the season whose days schedule week k meets, or None: Easter's (catalog/easter.json, which
+    research/easter/build.py writes), in the form of Christmas's with the tables the engine takes from it (its days, its
+    programs at set times, its kind: src/engine/04-holidays-blocks.js). No week meets two, nor one and Christmas."""
+    return next((h for h in map(_season, SEASONS) if h and holiday_in(h, k)), None)
+
+
+def season_programs(h, key):
+    """A station's programs in a season's catalog, by the name its set times give each (set: its first recording's
+    item/file, the engine's holKey), each its recordings in order: {name: [(item, line)]}. A work's or a concert's are
+    its movements or tracks."""
+    c, out = (h or {}).get(key) or {}, {}
+    for x in c.get('w', []) + (c.get('s', []) if key == 'tapers' else []):
+        out[x['i'] + '/' + x['t'][0].split('|')[0]] = [(x['i'], e) for e in x['t']]
+    for x in ([] if key == 'tapers' else c.get('s', [])) + c.get('p', []):
+        out.update({x['i'] + '/' + e.split('|')[0]: [(x['i'], e)] for e in x['e']})
+    return out
+
+
+def season_lines(h, key, lib):
+    """The lines of a station's library that a season's programs play, {(item, line)}: they leave its crates of the weeks
+    around it, so none plays again within days. Story Hour's go with every other reading of the same story."""
+    mine = season_programs(h, key)
+    told = {_told(e) for x in mine.values() for _, e in x} if key == 'storytime' else set()
+    return {(s['i'], e) for s in lib['s'] for e in s['e'] if s['i'] + '/' + e.split('|')[0] in mine or (told and _told(e) in told)} if mine else set()
+
+
+def _told(e):
+    """A story's title as its line gives it (file|seconds|title|writer), the same whoever reads it: no article, no case."""
+    return re.sub(r'^(?:the|an?) ', '', re.sub(r'\W+', ' ', e.split('|')[2].lower()).strip())
+
+
+def near_season(k):
+    """The catalog of the season whose days schedule week k meets, or that of one within blocks.NEAR weeks of it, or None."""
+    import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
+    return next((h for d in range(blocks.NEAR + 1) for h in (season(k - d), season(k + d)) if h), None)
+
+
+def without_works(lib, h, key):
+    """Nocturne's library (its works, w) or the Taper's Section's (its concerts, s) without any that shares a recording with
+    one a season plays at a set time, or that is the same work by another orchestra, for the weeks around it."""
+    files, kind = {f"{i}/{e.split('|')[0]}" for x in season_programs(h, key).values() for i, e in x}, 'w' if key == 'nocturne' else 's'
+    works = {(w['c'], w['n']) for w in h[key]['w']} if files and key == 'nocturne' else set()
+    mine = lambda w: (w['c'], w.get('n')) in works or any(f"{w.get('i') or lib.get('i')}/{e.split('|')[0]}" in files for e in w['t'])  # noqa: E731
+    return dict(lib, **{kind: [w for w in lib[kind] if not mine(w)]}) if files else lib
 
 
 def countdown_only(h):
@@ -823,6 +892,12 @@ def poster_css():
         + f'--cal:url(posters/{s["key"]}-call.svg)}}' for s in TABLE['stations']])
 
 
+def page_css():
+    """For the radio's page, the inks of each of the site's other pages (print, in src/stations.json), as poster_css has the
+    stations': in the app, one coming in over the radio has its own ground from the start (src/page/02-pages.js)."""
+    return '\n'.join(f'[data-key="{name}"]{{--g:{ground};--k:{key};--n:{lifted(ground)}}}' for name, (ground, _, _, key) in TABLE['print']['pages'].items())
+
+
 def versioned(path):
     """A picture's address, ending in what's in it as an announcement's does (tools/build.py). For the icons: a browser
     keeps a tab's for days, and an installed app's until its address changes (docs/app.md)."""
@@ -877,7 +952,8 @@ def content_policy(html):
     """The page's content policy (audit S4): its own inline scripts and style by their SHA-256 hashes, and nothing
     else that runs: no inline handler, no other inline script, no eval, no script from anywhere. Images and fonts from
     the site; media from the site, the page's own sounds and the Archive; connections to the site and the Archive. The
-    app's details and its worker (tools/app.py) from the site. No <base>, no form posts. Each built page has its own,
+    app's details and its worker (tools/app.py), and the site's other pages, which lie over the radio in the app
+    (src/page/02-pages.js), from the site. No <base>, no form posts. Each built page has its own,
     since each carries its own script."""
     sha = lambda text: "'sha256-%s'" % base64.b64encode(hashlib.sha256(text.encode('utf-8')).digest()).decode()  # noqa: E731
     scripts = [m.group(2) for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', html, re.S) if 'json' not in m.group(1)]
@@ -891,6 +967,7 @@ def content_policy(html):
         "font-src 'self'",
         f"media-src 'self' blob: {ARCHIVE}",
         f"connect-src 'self' {ARCHIVE}",
+        "frame-src 'self'",
         "manifest-src 'self'",
         "worker-src 'self'",
         "base-uri 'none'",

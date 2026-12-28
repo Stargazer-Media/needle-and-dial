@@ -150,11 +150,14 @@ SETS = [
 ]
 # Easter records wait for Easter programming, as the Gramophone's do (Matt's call, 9 Dec 2026): a title the Gramophone's
 # rule calls Easter's (research/library/build.py SACRED_EASTER, copied here as it stands: test_builders checks they
-# agree), and Cavalleria rusticana's Easter hymn by its first words, and the Easter antiphon. Not a patriotic song's
-# "resurrection" (the Gramophone reads the rule only among its sacred records; the Jukebox has no sacred list).
+# agree), and Cavalleria rusticana's Easter hymn by its first words, and the Easter antiphon; and, since 27 Dec, three by
+# their words in other languages (a Portuguese hymn, an Italian and a Polish family's Easter). Not a patriotic song's
+# "resurrection" (the Gramophone reads the rule only among its sacred records; the Jukebox has no sacred list). They are
+# listed in easter.json beside this, whole sets marked and a part alone left out as in the library, for
+# research/easter/build.py, which has them play on Easter Sunday.
 EASTER = re.compile(r"\beaster\b|^the palms\b|\(the palms\)|les rameaux|palm sunday|resurrection|\bis ris(e|en)\b|crucifix|stri[fv]e is o.er|"
                     r"jesus lives|christ arose|wsta[łl] pan|jezus [źż]yje|st\.? luke 23|^hosanna\W*$"
-                    r"|inneggiamo|regina c[ao]e?li", re.I)
+                    r"|inneggiamo|regina c[ao]e?li|\bresuscitou\b|\bpasqua\b|\bwielkanoc\b", re.I)
 NOT_EASTER = re.compile(r'resurrection of ukraine', re.I)
 
 
@@ -180,12 +183,13 @@ GONE = {
 # the same year. The work is the title's last comma-separated part once its number is off: "La gallina (Turkey-trot),
 # Turkey-trot dance medley (Part 2)" is part 2 of "Turkey-trot dance medley". A side whose other parts the library
 # doesn't have (Rhapsody in Blue's two are both here; the Mad Scene's part 2 is alone) is left as it is here.
-PART_OF = re.compile(r'(?:,\s*|\s*\(\s*|\s+)(?:part|pt\.?)\s*(\d+|[ivx]+)\s*\)?\s*\.?\s*$', re.I)
+PART_OF = re.compile(r'(?:,\s*|\s*\(\s*|\s+)(?:part|pt\.?|część)\s*(\d+|[ivx]+)(?:\s*-?ga)?\s*\)?\s*\.?\s*$', re.I)
 ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10}
 
 
 def part_of(title):
-    """(work, n) for a title ending in its part's number ("…, part 2", "… (Part 1)", "…, pt. 1", "…, part III"), else None."""
+    """(work, n) for a title ending in its part's number ("…, part 2", "… (Part 1)", "…, pt. 1", "…, part III", or in Polish
+    "…, część 1 ga."), else None."""
     m = PART_OF.search(title or '')
     if not m:
         return None
@@ -303,11 +307,16 @@ def main():
     # do with the first of those (one Archive item holds a whole set there, so its identifier is the key).
     kept = [(y, i, row) for y, i, row in e if not easter(row.split('|')[4])]
     why['Easter'] = len(e) - len(kept)
-    e = kept
-    sets = part_sets([row for _, _, row in e])
-    alone = lone_parts([row for _, _, row in e], sets)
+
+    def whole(sides):
+        """The sides that play, those of a set marked, and how many are parts alone."""
+        lines = [row for _, _, row in sides]
+        sets = part_sets(lines)
+        alone = lone_parts(lines, sets)
+        return [(y, i, row + ('|%d/%d|%s' % sets[i] if i in sets else '')) for y, i, row in sides if i not in alone], sets, alone
+    ea = whole([x for x in e if x not in kept])[0]
+    e, sets, alone = whole(kept)
     why['part alone'] = len(alone)
-    e = [(y, i, row + ('|%d/%d|%s' % sets[i] if i in sets else '')) for y, i, row in e if i not in alone]
     lib = {'k': 'jukebox', 'start': a.start,
            'note': "The Jukebox's library (research/jukebox/catalog.py): a year a week, from start; tools/ndlib.jukebox_crate gives a week's records.",
            'groups': [{'y': g, 'from': f, 'to': t} for g, f, t in GROUPS],
@@ -315,6 +324,10 @@ def main():
     with open(os.path.join(ROOT, 'catalog', 'jukebox.json'), 'w', encoding='utf-8') as f:
         f.write('{' + ','.join(f'"{k}":' + json.dumps(lib[k], ensure_ascii=False, separators=(',', ':')) for k in ('k', 'start', 'note', 'groups')))
         f.write(',"e":[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in lib['e']) + '\n]}\n')
+    with open(os.path.join(HERE, 'easter.json'), 'w', encoding='utf-8') as f:
+        json.dump({'note': "The Jukebox's Easter records (catalog.py), which wait for Easter Sunday: research/easter/build.py puts them on the air.",
+                   'e': [row for _, _, row in ea]}, f, ensure_ascii=False, indent=1)
+        f.write('\n')
     # What the build left out, and why, for the site's list of what doesn't air (tools/site_pages.py): counts only, so
     # no title the screen holds is written out.
     with open(os.path.join(HERE, 'left-out.json'), 'w', encoding='utf-8') as f:

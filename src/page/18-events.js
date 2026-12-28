@@ -74,6 +74,7 @@ for (const el of [$('#dial'), $('#tuneKnob')]) el.addEventListener('keydown', (e
   });
 }
 document.addEventListener('keydown', e => {
+  if (OVER.open) return; // a page lies over the radio, in the app
   if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'z' && UNDO.k >= 0 && !e.target.closest('input,textarea,select')) { undoPreset(); e.preventDefault(); return; }
   if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
   const onCtl = e.target.closest('.knob,#dial');
@@ -111,10 +112,11 @@ if (FIXED_VOL) {
 takeSharedBank();
 // The app, open already and asked to open again (launch_handler, in tools/app.py), by a press on its icon or on a link to
 // the site: it comes to the front as it is, the radio playing on. A link to a bank of presets is offered at its top,
-// as on a page just opened, and one to another of the site's pages is followed.
+// as on a page just opened, one to another of the site's pages opens over it, and any other is followed.
 if (window.launchQueue) launchQueue.setConsumer(({ targetURL }) => {
   const to = targetURL && new URL(targetURL);
-  if (to && to.pathname !== location.pathname) location.assign(to); else if (to) takeSharedBank(to.hash);
+  if (!to || openPage(to.href)) return;
+  if (to.pathname !== location.pathname) location.assign(to); else if (to.hash) { takeSharedBank(to.hash); if (LINKED.b) closePage(); }
 });
 setBand(R.band, true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === R.sleep); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
@@ -158,14 +160,16 @@ if (DBG.on) {
 // those it would keep scheduling from the last it has, missing every fix since it loaded. So every hour, and when it
 // comes back to the foreground, it asks for version.json, written beside it by tools/build.py. With a newer build
 // out, a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when
-// it's turned off. A preview page, or one opened from a file, doesn't ask.
+// it's turned off; and in the app, one with a page over it waits till that's closed. A preview page, or one opened from a
+// file, doesn't ask.
+function freshen() { if (UPDATE.build && !R.on && !OVER.open) { dlog(`loading the newer build (${UPDATE.build})`); location.reload(); } }
 async function checkBuild() {
   if (PREVIEW || !/^https?:$/.test(location.protocol)) return;
   let v;
   try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; v = await r.json(); } catch (e) { return; }
   if (!v || typeof v.build !== 'string' || !v.build || v.build === BUILD) return;
-  if (!R.on) { dlog(`a newer build is out (${v.build}): loading it`); location.reload(); return; }
-  if (UPDATE.build !== v.build) { UPDATE.build = v.build; dlog(`a newer build is out (${v.build}): it loads when the radio is turned off`); $('#upd').hidden = false; }
+  if (UPDATE.build !== v.build) { UPDATE.build = v.build; dlog(`a newer build is out (${v.build})` + (R.on ? ': it loads when the radio is turned off' : '')); $('#upd').hidden = !R.on; }
+  freshen();
 }
 setInterval(checkBuild, HOUR * 1000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkBuild(); });

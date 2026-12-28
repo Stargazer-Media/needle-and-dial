@@ -78,6 +78,8 @@ function parseCatalog(C) {
   P.poems = C.storytime.p.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a }; }));
   // Its children's poems (research/library/build.py CHILDREN_POEMS, Matt's call of 7 Dec 2026), for its children's hour.
   Object.defineProperty(P, 'kidPoems', { value: new Set(C.storytime.pk || []), enumerable: false }); // out of the way of what walks the lists, as brk is
+  // And the hours themselves, [start, end]: a week whose Easter stories leave one no room for its own has it all the same.
+  Object.defineProperty(P, 'kidHours', { value: (C.storytime.n || []).filter((nt) => nt.g === 'kids').map((nt) => [nt.a, nt.x]), enumerable: false });
   P.shows = C.tapers.s.map(s => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length }; }) }));
   P.vault = P.shows.flatMap(s => s.items.filter(t => t.d >= 150 && t.d <= 660 && !NO_FILL.test(t.t)).map(t => Object.assign({}, t, { k: 'music', vault: true })));
   // Nocturne's works, each from the catalog's upload (i) or, since its second round (5 Dec 2026), its own (w.i).
@@ -141,26 +143,34 @@ function parseCatalog(C) {
   P.nums = fillsOf('num'); P.odds = fillsOf('odd'); // a gap takes up to two numbers stations first, then one other signal
   // Its Christmas and New Year's shows (h, kind k: xm or ny), in the weeks of the holiday: holTargets says when they play.
   if (N.h && N.h.length) P.hol_numbers = N.h.flatMap((p) => p.e.map((e) => { const [f, d, a, x] = sp(e); return { k: 'prog', id: p.i, f, d: +d, t: a, a, x, g: p.g, hk: p.k }; }));
-  // Christmas and New Year's (catalog/holiday.json, in the snapshots of the weeks it covers): each station's holiday
-  // programs in its own pools' form, hk the kind: xm Christmas, ny New Year's. holTargets says when they play.
+  // Christmas and New Year's (catalog/holiday.json) or Easter (catalog/easter.json, tools/ndlib.py season), in the
+  // snapshots of the weeks each covers: each station's holiday programs in its own pools' form, hk the kind: xm
+  // Christmas, ny New Year's, or a season's own (its catalog's k: ea Easter). holTargets says when they play.
   const Hc = C.holiday;
   if (Hc) {
-    for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) if (Hc[key]) P['hol_' + key] = (Hc[key].s || []).flatMap((s) => s.e.map((e) => { const [f, d, t, y, k] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.n, y, hk: k === 'ny' ? 'ny' : 'xm' }; }));
+    const K = Hc.k || 'xm';
+    for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) if (Hc[key]) P['hol_' + key] = (Hc[key].s || []).flatMap((s) => s.e.map((e) => { const [f, d, t, y, k] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.n, y, hk: k === 'ny' ? 'ny' : K }; }));
     // A station's countdown serials (c: Rocket's two, Matt's call of 5 Dec 2026), a chapter a day to Christmas Eve: cdTargets.
     for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) if (Hc[key] && Hc[key].c) P['cd_' + key] = Hc[key].c.map((c) => ({ series: c.n, at: c.at, from: c.from, eps: c.e.map((e, i) => { const [f, d, t, y] = sp(e); return { k: 'prog', id: c.i, f, d: +d, t, a: c.n, y, hk: 'xm', cd: 1, n: i + 1, of: c.e.length }; }) }));
     if (Hc.storytime) {
       // A story read in parts (ser: A Christmas Carol) plays whole and in order, on Christmas Eve; each part carries the
       // book's name (bk), which the page shows for the whole program, its parts' own titles being the staves'.
-      P.hol_stories = Hc.storytime.s.flatMap((s) => s.e.map((e, i) => { const [f, d, t, a] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: a || s.a || '', x: 'LibriVox', hk: 'xm' }, s.serial ? { ser: s.i, n: i + 1, of: s.e.length, bk: s.n || '' } : {}); }));
-      P.hol_poems = Hc.storytime.p.flatMap((s) => s.e.map((e) => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a, hk: 'xm' }; }));
+      P.hol_stories = Hc.storytime.s.flatMap((s) => s.e.map((e, i) => { const [f, d, t, a] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: a || s.a || '', x: 'LibriVox', hk: K }, s.serial ? { ser: s.i, n: i + 1, of: s.e.length, bk: s.n || '' } : {}); }));
+      P.hol_poems = Hc.storytime.p.flatMap((s) => s.e.map((e) => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a, hk: K }; }));
     }
-    if (Hc.gramophone) P.hol_g78 = Hc.gramophone.e.map((e) => { const [id, f, d, y, t, a] = sp(e); return { k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record', hk: 'xm' }; });
-    if (Hc.jukebox) P.hol_juke = jukeItems(Hc.jukebox.e).map((x) => Object.assign(x, { hk: 'xm' }));
+    // Its records, in their stations' own lines (a record in parts marked as there), with a kind of day of their own, if
+    // they have one, in a field after (Palm Sunday's, pa, beside Easter's).
+    if (Hc.gramophone) P.hol_g78 = Hc.gramophone.e.map((e) => { const [id, f, d, y, t, a, pt, k] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record', hk: k || K }, pt ? { part: pt.split('/').map(Number) } : {}); });
+    if (Hc.jukebox) P.hol_juke = jukeItems(Hc.jukebox.e).map((x, i) => Object.assign(x, { hk: sp(Hc.jukebox.e[i])[8] || K }));
     // Nocturne's works of the season (Matt's call of 5 Dec 2026), each a program of its movements: holTargets plays a
     // work whole, as the regular rotation does.
-    if (Hc.nocturne && C.nocturne) P.hol_nocturne = Hc.nocturne.w.map((w) => Object.assign(workOf(w, 'xm'), { hk: 'xm', d: w.t.reduce((a, e) => a + +sp(e)[1], 0) }));
-    if (Hc.tapers) P.hol_shows = Hc.tapers.s.map((s) => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, nye: s.nye, hk: 'ny', items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length, hk: 'ny' }; }) }));
-    Object.defineProperty(P, 'holWin', { value: { from: Hc.from, to: Hc.to }, enumerable: false }); // out of the way of what walks the lists
+    if (Hc.nocturne && C.nocturne) P.hol_nocturne = Hc.nocturne.w.map((w) => Object.assign(workOf(w, K), { hk: K, d: w.t.reduce((a, e) => a + +sp(e)[1], 0) }));
+    if (Hc.tapers) P.hol_shows = Hc.tapers.s.map((s) => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, nye: s.nye, hk: Hc.k || 'ny', items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length, hk: Hc.k || 'ny' }; }) }));
+    // 6925's shows of a season whose catalog holds them (Easter's; its Christmas ones are in its own, h above).
+    if (Hc.numbers) P.hol_numbers = Hc.numbers.p.flatMap((p) => p.e.map((e) => { const [f, d, a, x] = sp(e); return { k: 'prog', id: p.i, f, d: +d, t: a, a, x, g: p.g, hk: K }; }));
+    // The season's days, and the tables of its own it carries (04-holidays-blocks.js: Easter's, a movable feast's), out
+    // of the way of what walks the lists.
+    Object.defineProperty(P, 'holWin', { value: { from: Hc.from, to: Hc.to, k: K, days: Hc.days, only: Hc.only, set: Hc.set, fill: Hc.fill }, enumerable: false });
     // What each station's holiday days before the season's one order played, in the order they aired (aired: "item/file"
     // by station): the order puts them last (holLists). Recorded, not drawn again, since a week whose programs differ
     // (one held out, one taken off) would draw those days otherwise.
