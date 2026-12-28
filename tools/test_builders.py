@@ -61,7 +61,7 @@ BUILDS = [
     ('research/jukebox/catalog.py', ['--no-screen'], ['research/jukebox', 'catalog/measurements.json', 'src/stations.json'],
      ['catalog/jukebox.json', 'research/jukebox/held.json', 'research/jukebox/left-out.json', 'research/jukebox/easter.json']),
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
-    ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),
+    ('research/christmas/curate.py', [], ['research/christmas', 'research/library/sermons.json'], ['research/christmas/picks.json']),
     # Matt's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).
     ('research/library/build.py', ['christmas'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/holiday.json',
@@ -330,6 +330,28 @@ left = [p[4] for p in sides if (p[0], p[1]) not in tried]
 check(not left, f"the Gramophone: {len(left)} sides not measured ({', '.join(left[:3])}): run the measuring's gramophone library")
 if not left:
     print(f"the Gramophone: all {len(sides)} sides measured, every year's and its Sunday hour's")
+# Its sermons (Matt's calls of 27 Dec 2026): those picked by hand, each with its mark, in the order they take their turns,
+# a week each: no preacher two weeks running, the last week of a round and the first of the next among them. One left out
+# says why, and the Jukebox's sides are left to it (Matt's call, the same day). A preacher's songs are in the hour, unmarked.
+talks = json.loads((ROOT / 'research' / 'library' / 'sermons.json').read_text(encoding='utf-8'))
+marked, turns = [p for p in sides if p[7:] == ['sermon']], [r['a'] for r in talks['air']]
+check(marked == [[r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a'], '', 'sermon'] for r in talks['air']], "the Gramophone's sermons aren't sermons.json's, in its order, with their mark")
+close = [a for a, b in zip(turns, turns[1:] + turns[:1], strict=True) if a == b]
+check(not close, f"the Gramophone's sermons: {', '.join(close)} two weeks running")
+airs = [r for name in ('air', 'season', 'readings', 'songs') for r in talks[name]]
+check(all(r.get('heard') for r in airs), 'a sermon, a reading or a song to air that has not been heard right through yet (heard in research/library/sermons.json; research/library/sermons.py)')
+check(not [r for r in airs if r['i'].startswith('loc-jukebox')], "one of the Jukebox's sides among the Gramophone's sermons (Matt's call of 27 Dec 2026: they stay the Jukebox's)")
+check(all([r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a']] in sides for r in talks['songs']), "a preacher's song that isn't among the hour's records, by its year, or is marked as a sermon")
+check(all(r.get('why') for r in talks['out']), 'a sermon left out without saying why (research/library/sermons.json)')
+for r in talks['season']:
+    check(r['i'] in (ROOT / 'research' / r['for'].lower() / 'picks.json').read_text(encoding='utf-8'), f"{r['t']}, a sermon kept for {r['for']}, isn't among its picks")
+# And the page they're heard on before they air (research/library/listen.py): each of them, with what it says or why it's out.
+with tempfile.TemporaryDirectory() as tmp:
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'library' / 'listen.py'), '--out', tmp], check=True, capture_output=True, timeout=120)
+    page = (pathlib.Path(tmp) / 'sermons.html').read_text(encoding='utf-8')
+    rows = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)[1])
+    check([(r['t'], r['d']) for r in rows] == [(r['t'], r['d']) for k in ('air', 'season', 'songs', 'out') for r in talks[k]] and all(r['n'] for r in rows), "the page of the Gramophone's sermons isn't sermons.json's, each with a line on it")
+print(f"the Gramophone's sermons: {len(marked)}, a week each, no preacher two weeks running")
 # So are the commercials and announcements for WEMP's breaks and KOTW's, which their weeks carry only once they're drafted,
 # and the old-time radio stations' commercials.
 for key, whose in (('wemp', "WEMP's breaks"), ('kotw', "KOTW's breaks"), ('ads', "the old-time stations' breaks")):

@@ -91,7 +91,13 @@ for st in ('jukebox', 'gramophone'):
     # among the holiday records. It's an item, or one file of an item ("item/file") whose other sides play all year.
     keys = lambda es: {k for p in (e.split('|') for e in es) for k in (p[0], p[0] + '/' + p[1])}
     year_round = keys(json.load(open(os.path.join(ROOT, 'catalog', f'{st}.json'), encoding='utf-8'))['e'])
-    hol = keys(json.load(open(os.path.join(ROOT, 'catalog', 'holiday.json'), encoding='utf-8')).get(st, {}).get('e', []))
+    holiday = json.load(open(os.path.join(ROOT, 'catalog', 'holiday.json'), encoding='utf-8'))
+    hol = keys(holiday.get(st, {}).get('e', []))
+    # The Gramophone's Christmas sermon was picked on 27 Dec 2026, after that season's records were looked up. Until the
+    # next season's are, it's among the picks they'll be made from, with its mark.
+    if st == 'gramophone' and holiday['from'] < '2027':
+        picks = json.load(open(os.path.join(ROOT, 'research', 'christmas', 'picks.json'), encoding='utf-8'))[st]
+        hol |= {p['item'] for p in picks if p.get('mark') == 'sermon'}
     for i, why in h.get('reserved', {}).items():
         if i in year_round:
             fails.append(f'{st}: {i[:40]} is kept for a season but is in the year-round catalog')

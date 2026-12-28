@@ -7,6 +7,11 @@
 // (research/jukebox/catalog.py part_sets: each Library of Congress side is its own item): see joinParts.
 const jukeItems = (e) => (e || []).map((x) => { const [id, f, d, y, t, a, pt, ps] = x.split('|'); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number), ps } : {}); });
 const OTR = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']; // the old-time radio stations, each a crate a week
+// The mark the Gramophone's sermons share (Matt's call of 27 Dec 2026: one a week, holidays included). Each week's crate of
+// its sacred records carries one (tools/ndlib.py sacred_crate), which buildWeek plays halfway through their hour, unless
+// the week's season has its own, of which holTargets plays one a week. It's due SERMON_LEAD s before the half hour, the
+// record before it running up to four minutes past that, and the hour's sweepers and weather coming in as well.
+const SERMON = 'sermon', SERMON_LEAD = 180;
 function parseCatalog(C) {
   const P = { pw: C.pw || null }; // the week's promo windows (tools/promos.py; promoPass)
   const sp = (e) => e.split('|');
@@ -30,8 +35,8 @@ function parseCatalog(C) {
   // The Gramophone's sacred records (s: its hymns, sacred songs and spirituals, Matt's call of 6 Dec 2026), which play
   // only in its Sunday-morning hour: the hours (w, seconds into the week, as tools/blocks.py works them out in Eastern
   // time) come in a week of program blocks, from the week of 4 Jan 2027. Out of the way of what walks the lists, as brk is.
-  // Its Sunday-hour records (s): a line's eighth field marks a title's versions (g), and a week's from a crate ('o',
-  // tools/ndlib.py sacred_crate, from the week of 14 Dec 2026) are marked so (crate), for crateLeftOff.
+  // Its Sunday-hour records (s): a line's eighth field marks a title's versions (g), or a sermon (SERMON), and a week's
+  // from a crate ('o', tools/ndlib.py sacred_crate, from the week of 14 Dec 2026) are marked so (crate), for crateLeftOff.
   P.g78_sacred = (C.gramophone.s || []).map(e => { const [id, f, d, y, t, a, pt, g] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}, g ? { g } : {}, C.gramophone.o != null ? { crate: 1 } : {}); });
   Object.defineProperty(P, 'blockHours', { value: { gramophone: C.gramophone.w || [] }, enumerable: false });
   // An old-time radio station's week from a crate ('o', tools/ndlib.py otr_crate, from the week of 7 Dec 2026): each
@@ -161,8 +166,8 @@ function parseCatalog(C) {
       P.hol_poems = Hc.storytime.p.flatMap((s) => s.e.map((e) => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a, hk: K }; }));
     }
     // Its records, in their stations' own lines (a record in parts marked as there), with a kind of day of their own, if
-    // they have one, in a field after (Palm Sunday's, pa, beside Easter's).
-    if (Hc.gramophone) P.hol_g78 = Hc.gramophone.e.map((e) => { const [id, f, d, y, t, a, pt, k] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record', hk: k || K }, pt ? { part: pt.split('/').map(Number) } : {}); });
+    // they have one, in a field after (Palm Sunday's, pa, beside Easter's), and a sermon's mark (g) in one after that.
+    if (Hc.gramophone) P.hol_g78 = Hc.gramophone.e.map((e) => { const [id, f, d, y, t, a, pt, k, g] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record', hk: k || K }, pt ? { part: pt.split('/').map(Number) } : {}, g ? { g } : {}); });
     if (Hc.jukebox) P.hol_juke = jukeItems(Hc.jukebox.e).map((x, i) => Object.assign(x, { hk: sp(Hc.jukebox.e[i])[8] || K }));
     // Nocturne's works of the season (Matt's call of 5 Dec 2026), each a program of its movements: holTargets plays a
     // work whole, as the regular rotation does.
