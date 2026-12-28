@@ -2,9 +2,9 @@
 // The pop-ups that say what's new (src/page/19-popup.js), on the built page in headless Chrome, with made-up ones in
 // place of its own: that one is over the page for whoever opens it once it's due, and comes up by itself on a page
 // that's open already; that it waits for its stations, for a hand on the radio, for a tab that's out of sight and for a
-// page that lies over the radio; that every way of closing it closes it for good; that the radio plays on under it; and
-// that one only a newer build has offers to load that build. Then that they fit, on eight screens: these, and the page's
-// own, whose words in src/updates.json are for a phone too.
+// page that lies over the radio; that every way of closing it closes it for good, and the end of its day too; that the
+// radio plays on under it; and that one only a newer build has offers to load that build. Then that they fit, on eight
+// screens: these, and the page's own, whose words in src/updates.json are for a phone too.
 //
 //   node tools/test_popups.js [words]     (only the checks whose names hold the words; build first with tools/build.py)
 //
@@ -30,8 +30,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(ask, ms = 8000) { const t = Date.now(); for (;;) { const v = await ask(); if (v || Date.now() - t > ms) return v; await sleep(50); } }
 const SILENCE = (() => { const sr = 8000, n = sr * 60, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); return b; })();
 
-// A made-up announcement, live from so many seconds from now, for four weeks.
-const pop = (id, stations, from = -60, more = {}) => { const at = Date.now() / 1000 + from; return { id, at, until: at + 28 * 86400, title: `The news of ${id}`, text: `What there is to say about ${id}.`, stations, ...more }; };
+// A made-up announcement, live from so many seconds from now, for a day.
+const DAY = 86400, pop = (id, stations, from = -60, more = {}) => { const at = Date.now() / 1000 + from; return { id, at, until: at + DAY, title: `The news of ${id}`, text: `What there is to say about ${id}.`, stations, ...more }; };
 // What's in the box: whether it's up and over the page, its titles and words, the posters in it and the presses under them,
 // what a screen reader calls it, where the keyboard is, and whether the page under it is held still.
 const box = (page) => page.evaluate(() => {
@@ -44,12 +44,13 @@ const radio = (page) => page.evaluate(() => { const { R, TUNED, A } = window.SKY
 const play = async (page, key = 'rocket') => { await page.evaluate((k) => { const S = window.SKY.STATIONS.find((x) => x.key === k); window.SKY.power(true); window.SKY.sweepTo(S.band, S.f, 1); }, key); return until(async () => { const r = await radio(page); return r.tuned === key && r.plays; }); };
 const ask = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); // as a tab brought back does: the page looks for a newer build, and for a pop-up
 const meant = () => sleep(700); // a press in a pop-up's first moment isn't for it
-// A page that's open and set up two seconds or more before its pop-up's minute. A slow machine is given twice as long, and
-// twice again, until it is: GitHub's Mac took more than five seconds to open one (28 Dec 2026), and it was up already.
-const early = async (v, station, set) => {
+// A page that's open and set up two seconds or more before its pop-up's minute, or before the end of its pop-up's day. A
+// slow machine is given twice as long, and twice again, until it is: GitHub's Mac took more than five seconds to open one
+// (28 Dec 2026), and it was up already.
+const early = async (v, station, set, end = false) => {
   for (let s = 5; s < 200; s *= 2) {
-    const news = pop('a', [station], s), page = await v.visit([news]), was = await set(page);
-    if (Date.now() / 1000 < news.at - 2) return { page, was, until: (more) => (news.at + more) * 1000 - Date.now() };
+    const news = pop('a', [station], end ? s - DAY : s), then = end ? news.until : news.at, page = await v.visit([news]), was = await set(page);
+    if (Date.now() / 1000 < then - 2) return { page, was, until: (more) => (then + more) * 1000 - Date.now() };
     await page.close();
   }
   throw new Error("the page never opened before its pop-up's minute");
@@ -59,7 +60,7 @@ const CUT_OFF = /Fetch API cannot load \S+ due to access control checks/; // how
 // ---- The checks: a name, and what it does as a visitor (visit, below). It returns what's wrong, or nothing.
 const CHECKS = [
   ["one that's due is over the page as it opens; one that's early or past, or whose stations aren't all on the dial, isn't", async (v) => {
-    const page = await v.visit([pop('due', ['rocket']), pop('early', ['rocket'], 3600), pop('past', ['rocket'], -29 * 86400), pop('waiting', ['rocket', 'nowhere'])]);
+    const page = await v.visit([pop('due', ['rocket']), pop('early', ['rocket'], 3600), pop('past', ['rocket'], -DAY - 60), pop('waiting', ['rocket', 'nowhere'])]);
     await comes(page);
     return differs(await box(page), { up: true, over: true, titles: ['The news of due'], words: ['What there is to say about due.'], posters: ['rocket'], tunes: 1, named: 'The news of due', told: 'What there is to say about due.', at: 'pop-h0', held: true });
   }],
@@ -89,6 +90,22 @@ const CHECKS = [
     const other = await v.tab(); if (!await comes(other)) return 'not in the second tab';
     await meant(); await other.click('#popShut');
     return !await goes(page) && 'still up in the first tab';
+  }],
+  ["its day over, one left up goes by itself, but not from under whoever is reading it, and isn't there at the next visit", async (v) => {
+    const minute = (page) => page.evaluate(() => { const now = performance.now.bind(performance); performance.now = () => now() + 61000; }); // the page's own clock, a minute on
+    const { page, was, until: left } = await early(v, 'rocket', async (page) => {
+      if (!await comes(page)) return 'not there on its day';
+      await minute(page); await sleep(600);
+      if (!await isUp(page)) return 'gone before its day was over';
+      return page.click('#pop-h0', { timeout: 2000 }).then(() => '', () => 'its words take no press');
+    }, true);
+    if (was) return was;
+    await sleep(left(1));
+    if (!await isUp(page)) return 'gone from under whoever was reading it';
+    await minute(page);
+    if (!await goes(page)) return 'still up after its day';
+    await page.evaluate(() => localStorage.clear()); await v.again(page); await sleep(600);
+    return await isUp(page) && 'there at the next visit, its day over';
   }],
   ["it comes up by itself on a page that's open, at its minute; the radio plays on, and no key gets to it", async (v) => {
     const { page, was, until: left } = await early(v, 'laugh', play), wrong = [];

@@ -1,15 +1,16 @@
 // src/page/19-popup.js, part of the page's own script (audit M9): the pop-up that says what's new, once: a new station or a feature, from the moment it goes live.
 // SPDX-License-Identifier: MPL-2.0
 /* What's new, in a box over the radio (Matt, 27 Dec 2026). An update in src/updates.json that has one (popup) shows it to
-   everyone who opens the page in the four weeks from its day (popups, in tools/site_pages.py), and to whoever has the page
-   open already as it goes live. It's there until it's closed, and once closed it never comes back in that browser. The
-   radio plays on under it.
+   everyone who opens the page on its day, and to whoever has the page open already as it goes live. A day is the most it
+   shows for (Matt, 28 Dec; POP_DAYS, in tools/site_pages.py): one left up after that goes by itself. Once closed, it never
+   comes back in that browser. The radio plays on under it.
    A station's waits until the station is on this page's dial, which it comes on by itself at its first minute: one whose
-   launch slips says nothing until then. A feature comes with a new build of the page, and to a page left open since before
-   its first week was drafted so does a station. A page that's playing hears of those from version.json (checkBuild, in
-   src/page/18-events.js), and its pop-up offers to load the new build; one that's off has loaded it by itself. */
+   launch slips says nothing until then, and nothing at all once its day is over. A feature comes with a new build of the
+   page, and to a page left open since before its first week was drafted so does a station. A page that's playing hears of
+   those from version.json (checkBuild, in src/page/18-events.js), and its pop-up offers to load the new build; one that's
+   off has loaded it by itself. */
 const POP = $('#pop'), POPUPS = JSON.parse($('#popups').textContent);
-const POP_QUIET = 5000, POP_MEANT = 600; // ms: how long nobody has touched the page before one comes up on it; and how soon after that a press was still meant for what it covered
+const POP_QUIET = 5000, POP_MEANT = 600, POP_READ = 60000; // ms: how long nobody has touched the page before one comes up on it; how soon after that a press was still meant for what it covered; and how long nobody has touched it before one whose day is over goes, as somebody may be reading it
 const POP_TRY = (QS.get('popup') || '').split(',').filter(Boolean); // ?popup=840 shows that one now, and ?popup=840,pirates both, whatever the date and as often as a new tab asks, to look it over before its day
 const POPPED = { up: [], at: 0, touched: -Infinity, beside: false }; // the ones in the box, when it opened, when the page was last touched, and whether that was beside the box
 // The names of those closed, kept in the browser. On a preview, whose storage is the live site's own, in a rehearsal by a
@@ -38,6 +39,7 @@ function popLong() { // whether there's more than the window has room for, asked
   POP.classList.toggle('long', POP.open && [...POP.querySelectorAll('#popIn,.pop-say')].some((e) => e.scrollHeight > e.clientHeight + 1));
 }
 function popUp() {
+  if (POP.open && !POP_TRY.length && POPPED.up.every((p) => p.until <= nowS()) && performance.now() - Math.max(POPPED.at, POPPED.touched) > POP_READ) { dlog('the pop-up: its day is over'); POP.close(); return; }
   if (POP.open || OVER.open || document.hidden || !POP.showModal || performance.now() - POPPED.touched < POP_QUIET || document.documentElement.matches(':active')) return;
   const due = popsDue();
   if (!due.length) return;
