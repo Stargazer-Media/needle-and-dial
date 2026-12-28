@@ -111,6 +111,7 @@ cat = {'whodunit': {'n': [night(d, '19:00', [jd(d)]) for d in days] + [night('20
                                                                           night('2027-01-10', '13:00', [{'i': 'x', 'n': "Mr. Keen, Tracer of Lost Persons", 'e': 'x'}])]},
        'saddle': {'n': [night('2027-01-05', '17:00', [{'i': 'x', 'n': 'Hopalong Cassidy', 'e': 'x'}]),
                         night('2027-01-08', '17:00', [{'i': 'x', 'n': 'The Lone Ranger', 'e': 'x', 'at': at(k, '2027-01-08', '19:30')}])]},
+       'laugh': {'n': [night('2027-01-06', '17:00', [{'i': 'x', 'n': 'Easy Aces', 'e': 'x'}]), night('2027-01-06', '19:00', [{'i': 'x', 'n': 'Duffy\'s Tavern', 'e': 'x'}])]},
        'storytime': {'n': [{'a': at(k, '2027-01-10', '21:00'), 'e': 0, 'x': 0, 'g': 'author', 'p': [{'i': 'x', 'n': 'Jacob & Wilhelm Grimm', 'e': 'x', 's': 0}]}]},
        'gramophone': {'w': [[at(k, '2027-01-10', '08:00'), at(k, '2027-01-10', '09:00')]]}}
 w = promos.windows(k, cat)
@@ -124,6 +125,9 @@ check(not wins(promos.windows(k, cat), 'whodunit', 'dollar'), 'no Johnny Dollar 
 check(wins(w, 'saddle', 'buckaroos') == [[at(k, d, '06:00'), at(k, d, '17:00'), 'buckaroos', '', 0] for d in ('2027-01-05', '2027-01-08')], 'the children\'s hours\' line on their days')
 check(wins(w, 'saddle', 'ranger') == [[at(k, '2027-01-08', '06:00'), at(k, '2027-01-08', '19:30'), 'ranger', '', 0]], 'the Lone Ranger\'s line on the days he rides, until 7:30')
 check(not wins(w, 'saddle', 'tonight'), 'no tonight line on a day its block plays nothing')
+check(wins(w, 'laugh', 'quarters') == [[at(k, '2027-01-06', '06:00'), at(k, '2027-01-06', '17:00'), 'quarters', '', 0]]
+      and wins(w, 'laugh', 'tonight') == [[at(k, '2027-01-06', '06:00'), at(k, '2027-01-06', '19:00'), 'tonight', '', 0]], 'the daily quarter hours\' line until 5 PM, and the evening\'s until 7')
+check([x[2] for x in wins(w, 'laugh') if x[:2] == [0, L]] == ['shows', 'more'] and not wins(w, 'saddle', 'more'), 'Laugh Line\'s two lines of its shows, all week')
 check(wins(w, 'storytime', 'writer') == [[0, at(k, '2027-01-10', '21:00'), 'writer', 'jacob-and-wilhelm-grimm', 0]], 'the writer of the week until Sunday\'s hour')
 check(wins(w, 'gramophone', 'sacred') == [[0, at(k, '2027-01-10', '08:00'), 'sacred', '', 1], [at(k, '2027-01-10', '09:00'), L, 'sacred', '', 0]],
       'the sacred hour\'s line opened until its first hour, then on its own')
@@ -141,9 +145,9 @@ for raw in (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8
         lines.setdefault(key, set()).add(m.group(1))
         if m.group(2):
             zoned.setdefault((key, m.group(1)), set()).add(m.group(2))
-    m = re.match(r'name ([a-z0-9-]+):', raw)
+    m = re.match(r'name ([a-z0-9-]+): (.*)', raw)
     if m:
-        names.setdefault(key, set()).add(m.group(1))
+        names.setdefault(key, {})[m.group(1)] = m.group(2)
     if raw.startswith('opener:'):
         opener.add(key)
 asked = {('whodunit', 'season'), ('whodunit', 'shows'), ('whodunit', 'tonight'), ('whodunit', 'dollar'), ('whodunit', 'saturday'), ('whodunit', 'sunday')}
@@ -153,7 +157,7 @@ for kk in (date_week('2026-12-14'), date_week('2026-12-21'), date_week('2026-12-
         if any(x[4] for x in ws):
             check(st in opener, f'{st}: an opened line but no opener in the scripts')
 for st, ln in sorted(asked | {(s, x) for s in ('midnight', 'rocket', 'saddle', 'laugh') for x in ('shows', 'tonight', 'saturday', 'sunday')}
-                     | {('rocket', 'cadets'), ('saddle', 'buckaroos'), ('saddle', 'ranger'), ('storytime', 'writer'), ('storytime', 'mysteries'), ('gramophone', 'sacred')}):
+                     | {('rocket', 'cadets'), ('saddle', 'buckaroos'), ('laugh', 'quarters'), ('saddle', 'ranger'), ('storytime', 'writer'), ('storytime', 'mysteries'), ('gramophone', 'sacred')}):
     check(ln in lines.get(st, set()), f'{st}: no "promo {ln}" line in the scripts')
 for (st, ln), zs in zoned.items():
     check(zs == {'et', 'ct', 'mt', 'pt'}, f'{st} promo-{ln}: a take for every zone ({sorted(zs)})')
@@ -161,11 +165,14 @@ for st in blocks.CFG['prime']:
     lib = json.loads((ROOT / 'catalog' / f'{st}.json').read_text(encoding='utf-8'))
     S = blocks.series(st, lib)
     keep = blocks.slot_only(st, S)
-    want = {promos.slug(S[n]['show']) for n, x in S.items() if n not in keep and blocks._marathon_hours(len(x['eps']))}
-    check(want <= names.get(st, set()), f'{st}: marathon series with no name recorded: {sorted(want - names.get(st, set()))[:5]}')
+    want = {promos.slug(S[n]['show']): blocks._marathon_hours(len(x['eps'])) for n, x in S.items() if n not in keep and blocks._marathon_hours(len(x['eps']))}
+    has = names.get(st, {})
+    check(set(want) <= set(has), f'{st}: marathon series with no name recorded: {sorted(set(want) - set(has))[:5]}')
+    short = [n for n, h in want.items() if n in has and not has[n].startswith(('An hour of ', 'Two hours of ', 'Three hours of ')[h - 1])]
+    check(not short, f'{st}: marathon series whose name gives other hours than it plays: {short[:5]}')
 lib = json.loads((ROOT / 'catalog' / 'storytime.json').read_text(encoding='utf-8'))
 want = {promos.slug(a) for a in blocks.writers(lib)}
-check(want <= names.get('storytime', set()), f'storytime: writers with no name recorded: {sorted(want - names.get("storytime", set()))[:5]}')
+check(want <= set(names.get('storytime', {})), f'storytime: writers with no name recorded: {sorted(want - set(names.get("storytime", {})))[:5]}')
 
 # Every promo fits a station break (7 Dec 2026: the Gramophone's opener and its sacred-hour line ran 9.8 to 10 s, so
 # the line would never have aired). A break holds BREAK - GAP seconds for the take and its tail (src/engine.js

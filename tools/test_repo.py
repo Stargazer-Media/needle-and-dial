@@ -10,9 +10,10 @@ checks the files themselves:
    replaces each time (save-results.yml's branch:), so they never pile up in the history.
 2. No file over 5 MB, but catalog/measurements.json, under 25 MB (12 MB for some 26,000 files on 4 Dec). Bulky
    research data goes in as .json.gz, as research/*/details.json.gz does.
-3. The files come to under 200 MB in all (120 MB until 8 Dec, when they were 88 MB: audit P4; each week's snapshot adds
-   about 3 MB. A week's snapshot keeps the tail of the week before, so old ones can move to a branch of their own:
-   tools/snapshot_archive.py, audit P7).
+3. The files come to under 300 MB in all (120 MB until 8 Dec, when they were 88 MB: audit P4; 200 MB until 28 Dec, when
+   Laugh Line's comedies took them to 192 MB, with the other old-time stations' series on their way). Each week's
+   snapshot adds about 3 MB. A week's snapshot keeps the tail of the week before, so old ones can move to a branch of
+   their own: tools/snapshot_archive.py, audit P7.
 4. catalog/measurements.json keeps a measured file a line (Matt's call, 5 Dec): 23 MB a field a line for 48,000
    files, 17.6 MB so, and a week's change still a few lines. Not gzipped: git can't diff a compressed file, so each
    change would store a whole new copy, 3.5 MB, where now it stores a few KB. tools/loudness_survey.js writes it so.
@@ -37,7 +38,7 @@ import snapshot_archive  # noqa: E402
 from ndlib import now  # noqa: E402
 MEDIA = ('.mp3', '.wav', '.flac', '.ogg', '.oga', '.m4a', '.aac', '.opus', '.mp4', '.mov', '.webm', '.mkv', '.aiff', '.aif')
 MB = 1024 * 1024
-LIMIT, TOTAL, WARN = 5 * MB, 200 * MB, 0.8
+LIMIT, TOTAL, WARN = 5 * MB, 300 * MB, 0.8
 BUDGET = {'catalog/measurements.json': 25 * MB, 'catalog/levels.json': 12 * MB}
 GHA = os.environ.get('GITHUB_ACTIONS') == 'true'
 

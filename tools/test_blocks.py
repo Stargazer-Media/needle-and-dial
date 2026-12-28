@@ -9,7 +9,8 @@ Over a year of block weeks, on every old-time radio station:
    air dates or, without them, on a night of its own.
 2. Every episode of a night is of that night's weekday, as it first aired (a strip's, of a day its strip names), and a
    known original slot's is on its mark.
-3. A series' episodes come week after week in air-date order, a week of its run a week, then rest as long as it ran.
+3. A series' episodes come week after week in air-date order, a week of its run a week, then rest as long as it ran; one
+   whose run starts partway (begin) goes round to its first after its last.
 4. Every episode due that a serial or a short series has is placed; what a crowded night sheds, the rotation plays.
 5. The rotation's crate holds none of the series that play only in their slots, nor a serial's episodes.
 6. A marathon picks up where the series' last one ended, passing over only what plays in prime time that week, and
@@ -55,6 +56,15 @@ def day_of(k, s):
     return datetime.datetime.fromtimestamp(week_start(k).timestamp() + s, blocks.EASTERN).weekday()
 
 
+def run_start(dates, y):
+    """Where a run that starts partway (begin) starts: the first broadcast of the week of the first one on or after y."""
+    monday = lambda d: (lambda x: x - datetime.timedelta(days=x.weekday()))(datetime.date.fromisoformat(d))  # noqa: E731
+    n = next((n for n, d in enumerate(dates) if y <= d < '9'), 0)
+    while n and monday(dates[n - 1]) == monday(dates[n]):
+        n -= 1
+    return n
+
+
 # 1. Settings
 cfg = blocks.CFG
 for key, wins in cfg['prime'].items():
@@ -65,7 +75,7 @@ for key, wins in cfg['prime'].items():
             check(len(w[t]) == 5 and w[t][2] == ':', f'prime {key}: {t} {w[t]!r}')
         for n in w.get('series', []):
             check(n in names, f'prime {key}: no series {n!r}')
-for part in ('fixed', 'slotOnly', 'strips', 'weekly'):
+for part in ('fixed', 'begin', 'slotOnly', 'strips', 'weekly'):
     for key, v in cfg.get(part, {}).items():
         names = set(blocks.series(key, LIBS[key]))
         for n in v:
@@ -80,7 +90,7 @@ for key in OTR:
         check(runs.get(name), f'{key}: {name} has no air dates and no night of its own: give it one in schedule.blocks.weekly')
     for name, day in cfg.get('weekly', {}).get(key, {}).items():
         check(day in blocks.DAYS, f'weekly {key}: {name} on {day!r}')
-        check(name not in S or not blocks._weeks(S[name]['eps']), f'weekly {key}: {name} has air dates, which give its nights')
+        check(name not in S or any(len(ndlib._air(e)) < 10 or ndlib._air(e).startswith('9999') for _i, e in S[name]['eps']), f'weekly {key}: {name} has air dates, which give its nights')
 
 # 2-4. Prime time, a year of it
 for key in OTR:
@@ -88,6 +98,7 @@ for key in OTR:
     keep = blocks.slot_only(key, S)
     strips = blocks.strips_of(key)
     fixed = cfg.get('fixed', {}).get(key, {})
+    first = {name: run_start([ndlib._air(e)[:10] for _i, e in S[name]['eps']], y) for name, y in cfg.get('begin', {}).get(key, {}).items()}
     where = {(i, e): (name, n) for name, x in S.items() for n, (i, e) in enumerate(x['eps'])}
     hist = {}
     for k in range(K0, K0 + WEEKS):
@@ -112,7 +123,7 @@ for key in OTR:
             for name, i, e in items:
                 if name in keep:
                     check((i, e) in placed, f'{key} {ndlib.week_date(k)}: {name} ({ndlib._air(e)[:10]}) due and not placed')
-                hist.setdefault(name, {}).setdefault(k, []).append(where[(i, e)][1])
+                hist.setdefault(name, {}).setdefault(k, []).append((where[(i, e)][1] - first.get(name, 0)) % len(S[name]['eps']))
     # 3. A series' episodes week after week in order; back to its start only after a week of rest
     for name, weeks in hist.items():
         last, last_k = -1, None
@@ -121,6 +132,14 @@ for key in OTR:
             if pos[0] <= last:
                 check(last_k is not None and k - last_k > 1, f'{key} {ndlib.week_date(k)}: {name} goes back in its run without a rest')
             last, last_k = pos[-1], k
+
+# Two known original slots that meet: the later one's program goes in with the rest of the night, as does one its mark
+# can't start (an hour's program at half past)
+half, hour = 1780, 3500
+marks = lambda *its: [it['at'] for it in blocks._marks([{'d': d, 'at': at} for d, at in its], PB)]  # noqa: E731
+check(marks((half, 5400), (half, 3600), (900, None)) == [5400, 3600, None], 'two known slots a half hour apart, each its own')
+check(marks((half, 5400), (hour, 3600)) == [None, 3600], 'an hour of a known slot, and the next slot in it')
+check(marks((hour, 5400), (half, 7200)) == [None, 7200], 'an hour\'s program at half past, which the clock can\'t start')
 
 # _turn: a run of n weeks, then n weeks of rest
 for n in (1, 3, 13, 52):

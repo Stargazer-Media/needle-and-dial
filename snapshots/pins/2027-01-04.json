@@ -2,7 +2,7 @@
   "week": "2027-01-04",
   "snapshot": {
     "from": "2027-01-04",
-    "sha256": "d8bbaebdcbeda16df45f94efe6133528e18bfea811c7316705fe86ead6742e86"
+    "sha256": "2ddc687d39ff930bafb86396b9d440af9823614d81c652a339eb6b0cf6dc3eed"
   },
   "stations": {
     "558": "971ad802f6dc 457",
@@ -13,7 +13,7 @@
     "KRIE": "3bc4210fb9b2 1656",
     "WJBX": "a02120f99191 3714",
     "KAPO": "a54c70240256 680",
-    "WHAH": "e8020e621b98 1366",
+    "WHAH": "c0358f6af6de 1253",
     "WGPN": "822a2760e4f2 3786",
     "WPGE": "3c7721b632bb 1864",
     "87.9": "d3bbc875164e 377",
