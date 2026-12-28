@@ -14,9 +14,9 @@
 //          and out, [start, end] seconds into the file
 //
 // Only silence is cut, not merely quiet passages, so a soft intro or a pianissimo opening is never
-// trimmed. An old radio show whose recording runs on for minutes of hiss after its last sound ends there
-// all the same. A program in parts (a work's movements, a concert's tracks, played in order) keeps its own
-// dynamics: one gain for the whole of it, from its parts' loudness together (as an album mode would),
+// trimmed. An old radio show whose recording runs on in hiss after its last sound, for HISS seconds or
+// more, ends there all the same. A program in parts (a work's movements, a concert's tracks, played in order)
+// keeps its own dynamics: one gain for the whole of it, from its parts' loudness together (as an album mode would),
 // and silence cut only at its very start and end, so the pauses between movements stay as recorded.
 // A file with no measurement plays as before. Also lists files worth a listen: peaks well over full
 // scale (damage, or heavy clipping), a length far from the catalog's, long dead air inside.
@@ -27,7 +27,7 @@ const fs = require('fs');
 const path = require('path');
 
 const TARGET = -20, PEAK = -1, PAD = 0.3, LIMIT = 6;
-const SHOWS = new Set(['laugh', 'whodunit', 'midnight', 'rocket', 'saddle']), HISS = 120; // the old-time radio stations, and the shortest such hiss (tail_quiet, tools/loudness_survey.js)
+const SHOWS = new Set(['laugh', 'whodunit', 'midnight', 'rocket', 'saddle']), HISS = 50; // the old-time radio stations, and the seconds of the shortest such hiss (tail_quiet, tools/loudness_survey.js)
 const GAP_MIN = 5; // the shortest dead air worth listing, as tools/loudness_survey.js measures it
 const r1 = (x) => Math.round(x * 10) / 10;
 

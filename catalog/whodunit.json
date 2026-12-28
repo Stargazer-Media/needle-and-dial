@@ -5000,7 +5000,6 @@
 "PM_520317_2220_Dorys_Testimony.mp3|634|Dorrie's Testimony|1952-03-17",
 "PM_520318_2221_Prosecutor_Exploits_Dory.mp3|628|Prosecutor Exploits Dorrie|1952-03-18",
 "PM_520319_2222_Dorys_Little_Bible.mp3|607|Dorrie's Little Bible|1952-03-19",
-"PM_520327_2228_Anna_is_Alerted_by_Kitty.mp3|614|The Martyred Mother, Part 11 of 30: Anna Alerted by Kitty|1952-03-27",
 "PM_520401_2231_A_False_Alibi_for_Kitty.mp3|607|The Martyred Mother, Part 14 of 30: False Alibi for Kitty|1952-04-01",
 "PM_520402_2232_Perry_Discredits_the_Witness.mp3|584|The Martyred Mother, Part 15 of 30: Perry Discredits Witness|1952-04-02",
 "PM_520414_2240_Tragg_Knows_Perry_Planned_Escape.mp3|633|The Martyred Mother, Part 23 of 30: Tragg Knows Perry Planned Escape|1952-04-14",
@@ -5235,6 +5234,8 @@
 "PM_520325_2226_Perrys_Strategy_Is_Working - 9c27a7438cb2bca6.mp3|931|Perry's Strategy Working|1952-03-25"]},
 {"i":"0a47fe75-f6e3-4746-860b-759979189cc1","n":"Perry Mason","e":[
 "PM_520326_2227_Perry_Demands_Kittys_Testimony - 25847f24be47d19d.mp3|591|The Martyred Mother, Part 10 of 30|1952-03-26"]},
+{"i":"8f971ccf-d7c2-4120-a60d-73a1dec20be3","n":"Perry Mason","e":[
+"PM_520327_2228_Anna_is_Alerted_by_Kitty - df2ac060ec21d49a.mp3|608|The Martyred Mother, Part 11 of 30: Anna Alerted by Kitty|1952-03-27"]},
 {"i":"aa35e6b2-1662-4953-9b47-8c6add4ae15c","n":"Perry Mason","e":[
 "perry_mason_1952-03-29_episode_2230_-_the_missing_witness - e6b030cd9dea2862.mp3|575|The Martyred Mother, Part 13 of 30: The Missing Witnesses|1952-03-31"]},
 {"i":"00091836-493f-47e3-b0a1-9b9280c1d663","n":"Perry Mason","e":[
@@ -5321,7 +5322,6 @@
 "411207TheAdventuresOfSherlockHolmes-TheMysteryOfMrs.WarrensKey.mp3|1758|Mrs. Warren's Key|1941-12-07",
 "440522TheNewAdventuresOfSherlockHolmes-TheAdventureOfTheSuperfluousPearl.mp3|1254|Adventure of the Superfluous Pearl|1944-05-22",
 "460225 The New Adventures of Sherlock Holmes - The Terrifying Cats.mp3|1689|The Terrifying Cats|1946-02-25",
-"460311 The New Adventures of Sherlock Holmes - The Living Doll.mp3|1693|The Living Doll|1946-03-11",
 "460318 The New Adventures of Sherlock Holmes - The Adventure of the Blarney Stone.mp3|1723|The Blarney Stone|1946-03-18",
 "460422TheNewAdventuresOfSherlockHolmes-TheTankervilleClubScandal.mp3|1727|The Tankerville Club Scandal|1946-04-22",
 "460506 The New Adventures of Sherlock Holmes - The Man with the Twisted Lip.mp3|1715|The Man with the Twisted Lip|1946-05-06",
@@ -5382,6 +5382,8 @@
 "e0a3305e7806a940cc7549be89694fab71abd6c4443e8aaa74c4a409b9c37d0d.mp3|1780|The Camberwell Poisoning Case|1946-02-18"]},
 {"i":"108dc568-86ef-40dc-aae7-6f845ddf1b20","n":"Sherlock Holmes","e":[
 "Sherlock Holmes 1946-03-04 (208) The Submarine Caves - 6777f34532d90be6.mp3|1789|The Submarine Caves|1946-03-04"]},
+{"i":"a826dbac-cb47-4387-b709-eb6d433367e9","n":"Sherlock Holmes","e":[
+"Sherlock Holmes 1946-03-11 (209) The Living Doll - f2b47eb2d0739c0c.mp3|1750|The Living Doll|1946-03-11"]},
 {"i":"c7fd77b3-591f-431f-9865-7906ed4d49a7","n":"Sherlock Holmes","e":[
 "Sherlock Holmes 46-03-25 Girl With Gazelle - aede70d447386fb9.mp3|1791|The Girl with the Gazelle|1946-03-25"]},
 {"i":"cc5ef34f-e90d-43e4-9e76-ad796a3160f7","n":"Sherlock Holmes","e":[
@@ -5631,6 +5633,10 @@
 "1941-11-10_MonsterInTheMansion_Pt11of16.mp3|895|The Monster in the Mansion, Part 11 of 16|1941-11-10",
 "1942-05-07_PirateLootOfIslandOfSkulls_Pt8of26.mp3|1684|The Pirate Loot of the Island of Skulls, Part 8 of 12|1942-06-01",
 "1944-05-12_IAmDestroyerOfWomen_Pt15of15.mp3|874|I Am the Destroyer of Women, Part 15 of 15|1944-05-12",
+"1949-12-05_BuryYourDeadArizona_Pt11of15.mp3|730|Bury Your Dead, Arizona, Part 11 of 15|1949-12-05",
+"1949-12-07_BuryYourDeadArizona_Pt13of15.mp3|574|Bury Your Dead, Arizona, Part 13 of 15|1949-12-07",
+"1949-12-08_BuryYourDeadArizona_Pt14of15.mp3|563|Bury Your Dead, Arizona, Part 14 of 15|1949-12-08",
+"1949-12-09_BuryYourDeadArizona_Pt15of15.mp3|681|Bury Your Dead, Arizona, Part 15 of 15|1949-12-09",
 "1950-01-03_TempleOfVampires_Pt2of20.mp3|799|The Temple of Vampires, Part 2 of 20|1950-01-03",
 "1950-01-06_TempleOfVampires_Pt5of20.mp3|865|The Temple of Vampires, Part 5 of 20|1950-01-06",
 "1950-01-09_TempleOfVampires_Pt6of20.mp3|864|The Temple of Vampires, Part 6 of 20|1950-01-09",
@@ -5673,10 +5679,6 @@
 "Ilam491108ThingThatCriesInTheNight07.mp3|691|The Thing That Cries in the Night, Part 7 of 15|1949-11-08",
 "Ilam491116ThingThatCriesInTheNight13.mp3|630|The Thing That Cries in the Night, Part 13 of 15|1949-11-16",
 "Ilam491118ThingThatCriesInTheNight15.mp3|760|The Thing That Cries in the Night, Part 15 of 15|1949-11-18",
-"Ilam491205BuryYourDeadArizona11.mp3|729|Bury Your Dead, Arizona, Part 11 of 15|1949-12-05",
-"Ilam491207BuryYourDeadArizona13.mp3|574|Bury Your Dead, Arizona, Part 13 of 15|1949-12-07",
-"Ilam491208BuryYourDeadArizona14.mp3|563|Bury Your Dead, Arizona, Part 14 of 15|1949-12-08",
-"Ilam491209BuryYourDeadArizona15.mp3|680|Bury Your Dead, Arizona, Part 15 of 15|1949-12-09",
 "Ilam491215TheMillionDollarCurse04.mp3|722|The Million Dollar Curse, Part 4 of 15|1949-12-15",
 "Ilam491221TheMillionDollarCurse08.mp3|753|The Million Dollar Curse, Part 8 of 15|1949-12-21",
 "Ilam491222TheMillionDollarCurse09.mp3|755|The Million Dollar Curse, Part 9 of 15|1949-12-22",
@@ -6193,7 +6195,6 @@
 "Gang Busters 1954-08-09 (854) The Case of the Half Lemon.mp3|1443|The Case of the Half Lemon|1954-08-09",
 "Gang Busters 1955-02-05 (877) The Case of the Lost Gun.mp3|1646|The Case of the Lost Gun|1955-02-05",
 "Gang Busters 1955-04-02 (885) The Case of the Mistreated Lady.mp3|1787|The Case of the Mistreated Lady|1955-04-02",
-"Gang Busters 1953-06-13 (793) Carlos Lajoya is Shot and Killed.mp3|1724|The Case of the Punchdrunk Soldier|1955-04-16",
 "Gang Busters 1955-05-14 (891) The Case of the Tapped Telephone.mp3|1787|The Case of the Tapped Telephone|1955-05-14"]},
 {"i":"56dda7c0-69da-478b-b4c3-533da855c24d","n":"Gang Busters","e":[
 "gangbusters_1945-04-22_the_story_of_juanita_hanson_and_the_red_dress - 96bc52f78d169727.mp3|1747|The Case of the Red Evening Dress|1945-09-22"]},
@@ -6213,6 +6214,8 @@
 "GangbustersIncorrigibleKiller.mp3|1765|The Incorrigible Killer|1948-10-08"]},
 {"i":"2baf90b7-b4df-4a62-b790-f42b92b4ddfd","n":"Gang Busters","e":[
 "gangbusters_19xx-xx-xx_a_date_with_death - 89550b150109321a.mp3|1496|The Case of the Date with Death|1949-06-04"]},
+{"i":"e1b02ecb-32fb-4722-a4d0-189740eccfee","n":"Gang Busters","e":[
+"6e035c9ffeba05bab9c744f71be81d9fa507d3ac8b23b0f22a0f2375e4d518c8.mp3|1723|The Case of the Punchdrunk Soldier|1955-04-16"]},
 {"i":"179ebf78-b1bf-4ec5-b918-58cad609f5da","n":"Gang Busters","e":[
 "gangbusters_19xx-xx-xx_frank_luston - f558ea0ab3f4a5be.mp3|1823|The Case of the Missing Detective|1955-04-30"]},
 {"i":"f22dfa5b-5082-4020-93b2-a59820ca723e","n":"Gang Busters","e":[
@@ -6789,7 +6792,6 @@
 {"i":"Michael_Shayne","n":"Michael Shayne","e":[
 "Michael_Shayne_47-10-14_The_Case_Of_The_Judge_Is_Shot.mp3|1763|Judge Shot, Motive Revenge|1947-01-14",
 "Michael_Shayne_48-07-22_ep05_The_Case_Of_The_Haunted_Bride.mp3|1579|The Case of the Hunted Bride|1948-07-22",
-"Michael_Shayne_48-09-04_ep10_The_Case_Of_The_Generous_Killer.mp3|1620|The Case of the Generous Killer|1948-09-04",
 "Michael_Shayne_53-04-03_Queen_Of_Narcotics_Heroin.mp3|1756|Queen of Narcotics: Heroin|1953-04-03"]},
 {"i":"71865781-ace5-4b0f-89c2-e6f267fbbbc2","n":"Michael Shayne","e":[
 "8fba7c814e1ecddc861022d66639d66c15c1f4b1ff54eb412e7ea2ada01ec696.mp3|1617|The Case of the Blood Stained Pearls|1948-07-29"]},
@@ -6799,6 +6801,8 @@
 "9d45b127afaa00df63f0e28acb7d71b72f3865e89d19be13c59b1180952b63e2.mp3|1608|The Case of the Hate That Killed|1948-08-13"]},
 {"i":"cca0f820-cd89-4341-8c14-c6bec212abc5","n":"Michael Shayne","e":[
 "40ca6b745dd52577f17cd8e71ef68dcb1fed7d790477d0d92130dcb87c1d850c.mp3|1603|The Case of the Grey Eyed Blonde|1948-08-20"]},
+{"i":"michael-shayne-detective","n":"Michael Shayne","e":[
+"Michael_Shayne_48-09-04_ep10_The_Case_Of_The_Generous_Killer.mp3|1620|The Case of the Generous Killer|1948-09-04"]},
 {"i":"MichaelShayne_456","n":"Michael Shayne","e":[
 "MichaelShayne1948-09-11ModelMurder.mp3|1565|The Case of the Model Murder|1948-09-11",
 "MichaelShayne1948-12-11BorrowedHeirloom.mp3|1643|The Case of the Borrowed Heirloom|1948-12-11"]},
@@ -7041,9 +7045,10 @@
 "Abym1944-05-27021TheCobraKingStrikesBackPt08ItWasNotCannibalism.mp3|1558|The Cobra King Strikes Back, Part 8 of 10|1944-05-27",
 "Abym1944-11-04044LandOfTheLivingDeadPt05.mp3|1556|The Land of the Living Dead, Part 5 of 10|1944-11-04",
 "Abym1944-11-11045LandOfTheLivingDeadPt06.mp3|1555|The Land of the Living Dead, Part 6 of 10|1944-11-11",
-"Abym1944-12-09049LandOfTheLivingDeadPt10TheConclusion.mp3|1555|The Land of the Living Dead, Part 10 of 10|1944-12-09",
 "Abym1944-12-23051ItsDismalToDiePt02TheAdventureContinues.mp3|1555|It's Dismal to Die, Part 2 of 3|1944-12-23",
 "Abym1944-12-30052ItsDismalToDiePt03BadMedicineForTheDoctor.mp3|1556|It's Dismal to Die, Part 3 of 3: Bad Medicine for the Doctor|1944-12-30"]},
+{"i":"Adventures_By_Morse","n":"Adventures by Morse","e":[
+"Adventures_by_Morse_441209_ep49.mp3|1556|The Land of the Living Dead, Part 10 of 10|1944-12-09"]},
 {"i":"d2e55207-3a09-4dc6-9af1-d2b6528925fa","n":"Big Town","e":[
 "637e4b37a7ada7bd8c1075c7b21937fb5c3e0d08d71b8ecbb218015a8f96b3d5.mp3|1781|Pittsburgh Lil|1937-10-19"]},
 {"i":"76289273-e324-41ec-ab23-4770ca4311fa","n":"Big Town","e":[
@@ -7345,17 +7350,18 @@
 "Mr. Moto - 1951-05-27 - The Smoke Screen - 7352fdff0831e71d.mp3|1781|The Smoke Screen|1951-05-27"]},
 {"i":"db9b33c2-6c45-4d7d-86fb-49f18c70480a","n":"Mr. I. A. Moto","e":[
 "11632a4350f057560d9ac1ea006066f0e8a32cd9ce26a6d7daa92727bcffbb6e.mp3|1770|Blackmail|1951-06-03"]},
+{"i":"806641c9-7fcd-441e-9141-18a372e9c0eb","n":"Mr. I. A. Moto","e":[
+"mr_moto_1951-06-13_the_kuriloff_papers - 1f4bdc7ff99c32d5.mp3|1852|The Kuriloff Papers|1951-06-13"]},
+{"i":"4bee8fde-7a4c-4216-b5d1-45c24d6efc02","n":"Mr. I. A. Moto","e":[
+"mr_moto_1951-06-17_the_bazaloff_papers - e07c3771f399a9cd.mp3|1725|The Bazaloff Papers|1951-06-17"]},
+{"i":"dcacf4ea-901c-4cda-868b-8a46f8dea4c9","n":"Mr. I. A. Moto","e":[
+"daf7ab2653e0a55d0cb72c08c7be93e9d3a5eadd6fdaa32e3539b3c79b8e27ba.mp3|1768|The Victim|1951-06-24"]},
 {"i":"MrMoto","n":"Mr. I. A. Moto","e":[
-"MM_51-06-13_ep05-The_Kuriloff_Papers_WestCoast.mp3|1849|The Kuriloff Papers|1951-06-13",
 "MM_51-07-01_ep07-Project_77.mp3|1763|Project 77|1951-07-01",
 "MM_51-07-08_ep08-Sabotage.mp3|1715|Sabotage|1951-07-08",
 "MM_51-10-01_ep20-The_Schraum_Method.mp3|1807|The Schraum Method|1951-10-01",
 "MM_51-10-07_ep21-The_Crooked_Log.mp3|1798|The Crooked Log|1951-10-07",
 "MM_51-10-13_ep22-The_Strange_Elopement_of_Professor_Sloane.mp3|1766|The Strange Elopement of Professor Sloane|1951-10-13"]},
-{"i":"4bee8fde-7a4c-4216-b5d1-45c24d6efc02","n":"Mr. I. A. Moto","e":[
-"mr_moto_1951-06-17_the_bazaloff_papers - e07c3771f399a9cd.mp3|1725|The Bazaloff Papers|1951-06-17"]},
-{"i":"dcacf4ea-901c-4cda-868b-8a46f8dea4c9","n":"Mr. I. A. Moto","e":[
-"daf7ab2653e0a55d0cb72c08c7be93e9d3a5eadd6fdaa32e3539b3c79b8e27ba.mp3|1768|The Victim|1951-06-24"]},
 {"i":"810ddc20-b9a5-4b2f-9fe2-637ce6eb720f","n":"Mr. I. A. Moto","e":[
 "MM_51-07-15_ep09-Escape - 42921d803f1581d2.mp3|1806|Escape|1951-07-15"]},
 {"i":"38911b15-6e37-47be-b1b8-839ec7b200f0","n":"Mr. I. A. Moto","e":[

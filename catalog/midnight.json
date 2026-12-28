@@ -2876,6 +2876,7 @@
 "The Shadow 1948-01-11 (430) The Bones of the Dragon.mp3|1783|The Bones of the Dragon|1948-01-11",
 "The Shadow 1948-01-18 (431) Death and the Black Fedora.mp3|1766|Death and the Black Fedora|1948-01-18",
 "The Shadow 1948-01-25 (432) The House That Death Built.mp3|1768|The House That Death Built|1948-01-25",
+"The Shadow 1948-03-07 (438) The Beast of Darrow House.mp3|1766|The Beast of Darrow House|1948-03-07",
 "The Shadow 1948-03-14 (439) Stake Out.mp3|1471|Stake Out|1948-03-14",
 "The Shadow 1948-03-21 (440) Death Coils to Strike.mp3|1758|Death Coils to Strike|1948-03-21",
 "The Shadow 1948-04-04 (442) The Ghost That Gleams.mp3|1767|The Ghost That Gleams|1948-04-04",
@@ -2904,10 +2905,10 @@
 "1943-12-19 - The Club Of Doom.mp3|1445|Club of Doom|1943-12-19",
 "1944-02-06 - A Pass To Death.mp3|1724|A Pass to Death|1944-02-06",
 "1947-01-12 - The Cat And The Killer.mp3|1469|The Cat and the Killer|1947-01-12",
+"1947-05-25 - Seance With Death.mp3|1798|Seance with Death|1947-05-25",
 "1947-09-07 - The Phantom Of The Lighthouse.mp3|1754|The Phantom of the Lighthouse|1947-09-07",
 "1947-09-21 - The Face.mp3|1697|The Face|1947-09-21",
 "1947-10-26 - The Death Hunt.mp3|1839|The Death Hunt|1947-10-26",
-"1948-03-07 - The Beast of Darrow House.MP3|1730|The Beast of Darrow House|1948-03-07",
 "1948-10-10 - A Mask For Murder.MP3|1622|A Mask for Murder|1948-10-10",
 "1948-10-17 - Dead Man's Ride.MP3|1763|Dead Man's Ride|1948-10-17",
 "1949-02-20 - Trail Of The Knifer.MP3|1745|Trail of the Knifer|1949-02-20",
@@ -2950,7 +2951,6 @@
 "The Shadow/Season 4 (1940-41)/1940.11.24 Green Man.mp3|1444|The Green Man|1940-11-24",
 "The Shadow/Season 6 (1942-43)/1942.12.06 Death Shoots an Arrow.mp3|1688|Death Shoots an Arrow|1942-12-06",
 "The Shadow/Season 8 (1944-45)/1945.04.08 Little Man Who Wasnt There.mp3|1784|The Little Man Who Wasn't There|1945-04-08",
-"The Shadow/Season 10 (1946-47)/1947.05.25 Seance With Death.mp3|1802|Seance with Death|1947-05-25",
 "The Shadow/Season 11 (1947-48)/1947.10.19 The Ruby of Karaval.mp3|1761|The Ruby of Karvahl|1947-10-19",
 "The Shadow/Season 11 (1947-48)/1948.02.29 Man Who Was Death.mp3|1668|The Man Who Was Death|1948-02-29"]},
 {"i":"b9032bda-3b39-4211-bbb7-41cb37cbfc0c","n":"The Shadow","e":[
@@ -3176,6 +3176,7 @@
 "Lights Out 430817 State Executioner (Official Killer).mp3|1318|State Executioner|1943-08-17",
 "Lights Out 430831 Immortal Gentleman (Live Forever).mp3|1425|Immortal Gentleman|1943-08-31",
 "Lights Out 370714 Lord Marley's Ghost.MP3|1741|Lord Marley's Guest|1943-09-07",
+"Lights Out 450825 Man in the Middle.mp3|1925|Man in the Middle|1945-08-25",
 "Lights Out 460720 Haunted Cell alt.mp3|1749|Haunted Cell|1946-07-20",
 "Lights Out 460727 Battle of the Magicians.mp3|1777|Battle of the Magicians|1946-07-27",
 "Lights Out 460824 The Signal Man.mp3|1725|The Signal Man|1946-08-24",
@@ -3231,8 +3232,6 @@
 "Lights Out 1943-08-24 (47) Sub-Basement (Going Down) - b53bd933b4c21715.mp3|1647|Sub Basement|1943-08-24"]},
 {"i":"e2d98067-33b8-48aa-a158-1db5efa356e5","n":"Lights Out","e":[
 "8987e8c212dcb2dcbc05c097b640714bc043b7b7e3ec4e2e266194628f3cbf8e.mp3|1781|Mirage|1943-09-21"]},
-{"i":"1416052b-ee8e-42a6-8ee4-652bba02a0db","n":"Lights Out","e":[
-"Lights_Out_1945-08-25_xx_Man_In_The_Middle - 037bed0a1b87fb5f.mp3|1916|Man in the Middle|1945-08-25"]},
 {"i":"lights-out-360617-cat-wife","n":"Lights Out","e":[
 "Lights Out African Story.mp3|1378|African Story|"]},
 {"i":"TheClock","n":"The Clock","e":[
