@@ -119,10 +119,10 @@ name whitehall-1212: An hour of Whitehall one-two-one-two.
 name the-big-story: An hour of The Big Story.
 name crime-club: An hour of Crime Club.
 name the-green-hornet: Three hours of The Green Hornet.
-name sherlock-holmes: Three hours of Sherlock Holmes.
-name gang-busters: Two hours of Gang Busters.
-name mystery-is-my-hobby: Two hours of Mystery Is My Hobby.
-name the-fbi-in-peace-and-war: Two hours of The FBI in Peace and War.
+name sherlock-holmes: Two hours of Sherlock Holmes.
+name gang-busters: An hour of Gang Busters.
+name mystery-is-my-hobby: An hour of Mystery Is My Hobby.
+name the-fbi-in-peace-and-war: An hour of The FBI in Peace and War.
 name rocky-jordan: An hour of Rocky Jordan.
 name night-beat: An hour of Night Beat.
 name i-was-a-communist-for-the-fbi: An hour of I Was a Communist for the FBI.
@@ -133,10 +133,8 @@ name mr-chameleon: An hour of Mister Chameleon.
 name crime-does-not-pay: An hour of Crime Does Not Pay.
 name big-town: An hour of Big Town.
 name adventures-by-morse: An hour of Adventures by Morse.
-name ellery-queen: An hour of Ellery Queen.
 name bulldog-drummond: An hour of Bulldog Drummond.
 name the-fat-man: An hour of The Fat Man.
-name true-detective-mysteries: An hour of True Detective Mysteries.
 name the-avenger: An hour of The Avenger.
 promo christmas-greeting: Merry Christmas from Whodunit, six-forty. Even private eyes take Christmas off.
 promo newyear-greeting: Happy New Year from Whodunit, six-forty. Another year, another case.
@@ -199,8 +197,8 @@ name dark-fantasy: An hour of Dark Fantasy.
 name the-devil-and-mr-o: An hour of The Devil and Mister O.
 name the-sealed-book: An hour of The Sealed Book.
 name the-shadow: Three hours of The Shadow.
-name the-witchs-tale: Two hours of The Witch's Tale.
-name lights-out: Two hours of Lights Out.
+name the-witchs-tale: An hour of The Witch's Tale.
+name lights-out: An hour of Lights Out.
 name quiet-please: An hour of Quiet, Please.
 name murder-at-midnight: An hour of Murder at Midnight.
 name the-hall-of-fantasy: An hour of The Hall of Fantasy.
@@ -285,6 +283,7 @@ trouble: Prairie, ten-seventy. We're experiencing technical difficulties. Please
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Ranchos /ɹˈænʧOz/
 pron: Hopalong /hˈɑpəlˌɔŋ/
+pron: Ralston /ɹˈɔlstən/
 promo season: Christmas on the range, with Gunsmoke, the Lone Ranger and the rest. Prairie, ten-seventy.
 opener: Starting January fourth.
 promo shows: Gunsmoke, Have Gun, Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.
@@ -317,9 +316,9 @@ name wild-bill-hickok: Three hours of Wild Bill Hickok.
 name have-gun-will-travel: Two hours of Have Gun, Will Travel.
 name hopalong-cassidy: Two hours of Hopalong Cassidy.
 name all-star-western-theatre: An hour of All Star Western Theatre.
-name the-roy-rogers-show: Two hours of The Roy Rogers Show.
+name the-roy-rogers-show: An hour of The Roy Rogers Show.
 name tales-of-the-texas-rangers: An hour of Tales of the Texas Rangers.
-name melody-ranch: Two hours of Melody Ranch.
+name melody-ranch: An hour of Melody Ranch.
 name frontier-town: An hour of Frontier Town.
 name lightning-jim: An hour of Lightning Jim.
 name fort-laramie: An hour of Fort Laramie.
