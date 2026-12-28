@@ -56,6 +56,15 @@ def day_of(k, s):
     return datetime.datetime.fromtimestamp(week_start(k).timestamp() + s, blocks.EASTERN).weekday()
 
 
+def run_start(dates, y):
+    """Where a run that starts partway (begin) starts: the first broadcast of the week of the first one on or after y."""
+    monday = lambda d: (lambda x: x - datetime.timedelta(days=x.weekday()))(datetime.date.fromisoformat(d))  # noqa: E731
+    n = next((n for n, d in enumerate(dates) if y <= d < '9'), 0)
+    while n and monday(dates[n - 1]) == monday(dates[n]):
+        n -= 1
+    return n
+
+
 # 1. Settings
 cfg = blocks.CFG
 for key, wins in cfg['prime'].items():
@@ -89,7 +98,7 @@ for key in OTR:
     keep = blocks.slot_only(key, S)
     strips = blocks.strips_of(key)
     fixed = cfg.get('fixed', {}).get(key, {})
-    first = {name: next((n for n, (_i, e) in enumerate(S[name]['eps']) if y <= ndlib._air(e)[:10]), 0) for name, y in cfg.get('begin', {}).get(key, {}).items()}
+    first = {name: run_start([ndlib._air(e)[:10] for _i, e in S[name]['eps']], y) for name, y in cfg.get('begin', {}).get(key, {}).items()}
     where = {(i, e): (name, n) for name, x in S.items() for n, (i, e) in enumerate(x['eps'])}
     hist = {}
     for k in range(K0, K0 + WEEKS):
