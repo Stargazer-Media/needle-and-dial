@@ -5,8 +5,8 @@
    byte: 6925's library, the Jukebox's, Mission Control's catalog, the Christmas picks and the library build's (Matt's
    picks of 5 Dec: the Christmas programming's additions and the programming made again with them; the Gramophone's,
    Free Form's, the Taper's Section's and Nocturne's additions, the last two stations' second round among them; the
-   old-time radio stations' and Story Hour's whole libraries; Easter's programs, with the page they're heard on
-   before they air). A change to a builder's
+   old-time radio stations' and Story Hour's whole libraries, Laugh Line's classic comedies picked from their copies
+   among them; Easter's programs, with the page they're heard on before they air). A change to a builder's
    parsing or rules then shows in this test until its catalog is built again and committed, so every change to what
    airs is a change someone reviews. The builders screened with a private list run without it (--no-screen), from
    the holds they recorded (held.json), as CI has no list.
@@ -27,8 +27,10 @@
 8. Every side of the Gramophone's catalog has been measured (6 Dec), every year's and its Sunday hour's: the measuring
    that goes by what plays now (its catalog library) would leave a year's records unmeasured until they air, as it
    would have 1926's, so records added to its catalog wait for the measuring's gramophone library before they merge.
+9. The comedies' titles, off their files and the radio index, read as titles do (research/comedies/pick.py, 28 Dec).
 """
 import collections
+import gzip
 import json
 import os
 import pathlib
@@ -75,6 +77,8 @@ BUILDS = [
       *[f'catalog/{k}.json' for k in ('gramophone', 'freeform', 'tapers', 'nocturne', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh')]],
      ['catalog/gramophone.json', 'research/gramophone/held.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json',
       'catalog/holiday.json']),
+    # The recording of each broadcast of Laugh Line's classic comedies (28 Dec), from what was heard of its copies.
+    ('research/comedies/pick.py', [], ['research/comedies', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py'], ['research/library/comedypicks.json.gz']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json', *[f'catalog/{k}.json' for k in OTR]],
@@ -117,8 +121,8 @@ for script, args, reads, writes in BUILDS:
             check(False, f'{script} stopped: {(run.stderr or run.stdout).strip()[-300:]}')
             continue
         for w in writes:
-            got = (tmp / w).read_text(encoding='utf-8') if (tmp / w).exists() else None
-            want = (ROOT / w).read_text(encoding='utf-8')
+            read = (lambda f: gzip.decompress(f.read_bytes())) if w.endswith('.gz') else (lambda f: f.read_text(encoding='utf-8'))
+            got, want = read(tmp / w) if (tmp / w).exists() else None, read(ROOT / w)
             if w.endswith('.md'):
                 got, want = (SCREEN_LINE.sub('', got) if got else got), SCREEN_LINE.sub('', want)
             check(got == want, f'{script} makes {w} other than committed: build it again and look at the difference')
@@ -399,6 +403,21 @@ in22 = {e.split('|')[0] for e in ndlib.jukebox_crate(jlib, k22)['e']} & mad
 in17 = {e.split('|')[0] for e in ndlib.jukebox_crate(jlib, k17)['e']} & mad
 check(in22 == mad and not in17, f"the Jukebox's crates: the Mad Scene's sides in 1922's week {sorted(in22)}, in 1917's {sorted(in17)}")
 print(f"the Jukebox: {len(sets)} records in parts marked, {sum(len(v) for v in sets.values())} sides; {left.get('part alone')} parts alone held")
+
+# 9. The comedies' titles, as their files and the radio index have them, and as they air.
+sys.path.insert(0, str(ROOT / 'research' / 'comedies'))
+import pick  # noqa: E402
+
+TITLES = {'A Dip In The Ocean': 'A Dip in the Ocean', 'McGee is a Radio Show Guest': 'McGee Is a Radio Show Guest', 'Guest: Victor Moore': 'With Victor Moore',
+          'Guest Dorothy Lamour': 'With Dorothy Lamour', 'Flash Magazine Part 2': 'Flash Magazine, Part 2', 'Andy Gets Married - Part 1': 'Andy Gets Married, Part 1',
+          'Playing Carnegie Hall, Part 1 of 2': 'Playing Carnegie Hall, Part 1 of 2', 'Wally Ballou & the Gunk Experiment (JD 1234)': 'Wally Ballou and the Gunk Experiment',
+          'The Hope Chest: The Missing Key': 'The Hope Chest: The Missing Key', 'Unknown': 'Broadcast of February 17, 1948', '': 'Broadcast of February 17, 1948'}
+for raw, want in TITLES.items():
+    got = pick.titled({'d': '1948-02-17', 'n': 0, 't': raw}, {})
+    check(got == want, f'a comedy titled {raw!r} airs as {got!r}, not {want!r}')
+byhand = pick.titled({'d': '', 'n': 31, 't': 'A Little Boy Named'}, {'titles': {'#31': 'The Runaway Boy'}, 'rename': [['Boy', 'Man']]})
+check(byhand == 'The Runaway Boy', f'a title put right by hand airs as {byhand!r}')
+print(f"the comedies' titles: {len(TITLES) + 1} read")
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
