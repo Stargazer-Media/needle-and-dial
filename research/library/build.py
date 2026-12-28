@@ -619,21 +619,28 @@ def record_lines(rid, r, x):
 # schedule.blocks.sacred, from the week of 4 Jan 2027): the 28 it holds as sacred, then every sacred record the survey
 # found (survey.py sacred) that these rules let in, by their subjects (sacred, religious, gospel, hymn, spiritual) or a
 # hymn's or sacred song's title; none of Christmas (the Christmas programming has its records) or of Easter (kept for
-# Easter programming, as the Easter Fantasia is), no national anthem, opera aria, sermon or song that only names a
-# hymn; one record of each title and performer (a performer named within the other's, the two within SAME_SECS of each
-# other, is the same record), the most downloaded copy; through the word list, as its other records are. Each is
-# reserved (SACRED): it plays only in the hour, and the rotation never has it. The catalog's s. Every version of a
-# title is kept (Matt's call of 7 Dec), and the versions of one (same_hymn) share a mark, an eighth field: the hour's
-# rotation (tools/ndlib.py sacred_crate) gives the title one turn and its versions take turns at it, so no two of
-# them air in a week.
+# Easter programming, as the Easter Fantasia is), no national anthem, opera aria or song that only names a hymn; one
+# record of each title and performer (a performer named within the other's, the two within SAME_SECS of each other, is
+# the same record), the most downloaded copy; through the word list, as its other records are. Each is reserved
+# (SACRED): it plays only in the hour, and the rotation never has it. The catalog's s. Every version of a title is kept
+# (Matt's call of 7 Dec), and the versions of one (same_hymn) share a mark, an eighth field: the hour's rotation
+# (tools/ndlib.py sacred_crate) gives the title one turn and its versions take turns at it, so no two of them air in a
+# week.
 SAME_SECS = 15
+# Sermons, which these rules kept out, are back in the hour, one a week (Matt's calls of 27 Dec 2026). They share a mark
+# as a title's versions do, and one of them airs every week. The survey never looked for any (a preacher's record is
+# seldom filed as sacred, or as a sermon), so they're picked by hand in sermons.json, each heard first (sermons.py):
+# air, those that take turns in the hour, in the order they take them; season, those kept for a holiday; out, the rest,
+# with why. One the survey finds that isn't listed there comes in by the rules, with the mark.
+SERMON, SERMONS = 'sermon', re.compile(r'\bsermons?\b', re.I)
+SERMON_KEPT = '{} only: a sermon kept for its season, not the year-round hour (Matt\'s calls of 27 Dec: sermons on the holidays too, one a week)'
 # Out of the hour by hand, with what a record held as sacred is reserved as instead, if one is: none now (Santa
 # Genoveffa, a spoken Sicilian drama in four parts, cleared for the hour by Matt on 7 Dec; Sahi al-Jufun held).
 SACRED_SKIP = {}
 SACRED_FIX = {'78_lead-kindly-love_geraldine-farrar-cardinal-j-h-newman-rev-j-b-dykes_gbia0051454a': 'Lead, Kindly Light'}  # the item's typo
 SACRED_COPY = ("Sacred: another copy of a record that plays in the Gramophone's Sunday-morning sacred hour, which plays one of each "
                "(Matt's principle: of duplicate recordings, only one)")
-SACRED_SUBJECTS = re.compile(r'\b(sacred|religious|gospel|hymns?|spirituals?|catholic hymn)\b', re.I)
+SACRED_SUBJECTS = re.compile(r'\b(sacred|religious|gospel|hymns?|spirituals?|catholic hymn|sermons?)\b', re.I)
 SACRED_TITLE = re.compile(
     r"rock of ages|abide with me|nearer,? my god|lead,? kindly light|holy city|onward,? christian|lost chord|lord'?s prayer|lord is my shepherd|"
     r"twenty.third psalm|\bpsalm|rugged cross|hour of prayer|^in the garden$|beautiful isle of somewhere|shall we gather|ninety and nine|"
@@ -648,7 +655,7 @@ SACRED_TITLE = re.compile(
     r"take my life|blest be the tie|old,? old story|sweet peace|angels ever bright|the holy|old ark|wandering boy|\bsacred\b(?! joy)|"
     r"\bgospel|\bhymn\b", re.I)
 NOT_SACRED = re.compile(r"national|fasci|garibaldi|hatikv|himno|soleil|hymn to the sun|rachel|\bbum\b|garden of my heart|among the palms|"
-                        r"beside the palms|palmar|funeral service|scripture lesson|sermon|battle hymn|star.spangled|marseillaise|god save|"
+                        r"beside the palms|palmar|funeral service|scripture lesson|battle hymn|star.spangled|marseillaise|god save|"
                         r"holy moses|old church choir|state song|garibald|jocelyn|^absent$|garden of romance|garden of to.?morrow|"
                         r"garden of the good|^none listed|way down south|degree dirge|master mason|degree hymn|milagro de la virgen|"
                         r"^the rosary$|home,? sweet home", re.I)
@@ -703,17 +710,20 @@ def same_record(a, b):
 
 def gramophone_sacred(screen, H, ids, why, newly):
     """The lines of the Gramophone's Sunday-morning hour (cat['s']): its records reserved as SACRED, those of Easter
-    as EASTER_ONLY; one the word list catches held, as its other records are."""
+    as EASTER_ONLY; one the word list catches held, as its other records are; the sermons last, in their order."""
     raw, out, per = dict(load('sacred')['records']), [], []
+    with open(os.path.join(HERE, 'sermons.json'), encoding='utf-8') as f:
+        talks = json.load(f)
+    listed = {r['i'] for name in ('air', 'season', 'out') for r in talks[name]}
     g = load('gramophone')['records']  # a record reserved as sacred that the sacred survey didn't find: the Gramophone's survey's
     raw.update({i: dict(g[i], held=True) for i, w in GRAMOPHONE_RESERVED.items() if w == SACRED and i not in raw and i in g})
     # what an earlier run made of the survey's records, made again from these rules (so the result doesn't hang on it)
-    for i in [i for i in H['reserved'] if i in raw and i not in GRAMOPHONE_RESERVED]:
+    for i in [i for i in H['reserved'] if i in listed or (i in raw and i not in GRAMOPHONE_RESERVED)]:
         del H['reserved'][i]
     for i in [i for i in ids if i in raw and why.get(i) == HEAR_SACRED]:
         ids.discard(i)
     for rid, x in sorted(raw.items(), key=lambda kv: (not kv[1].get('held'), -(kv[1].get('downloads') or 0), kv[0])):
-        if 'files' not in x or not x['files'] or (rid in ids and not x.get('held')) or rid in GRAMOPHONE_ROTATION:
+        if 'files' not in x or not x['files'] or (rid in ids and not x.get('held')) or rid in GRAMOPHONE_ROTATION or rid in listed:
             continue
         if rid in SACRED_SKIP:
             if x.get('held') and SACRED_SKIP[rid]:
@@ -760,7 +770,9 @@ def gramophone_sacred(screen, H, ids, why, newly):
             if not pt and hymn and any(same_record(me, o) for o in hymn[1]):
                 continue  # the same record
             row = [rid, f, str(round(secs)), year, title.replace('|', '/'), perf.replace('|', '/'), pt or '']
-            if not pt or pt.startswith('1/'):
+            if SERMONS.search(f'{t} {subj}'):
+                row.append(SERMON)
+            elif not pt or pt.startswith('1/'):
                 if hymn:
                     hymn[1].append(me)
                     hymn[2].append(row)
@@ -779,6 +791,8 @@ def gramophone_sacred(screen, H, ids, why, newly):
             for r in live:
                 r.append(tk)
     out.sort(key=lambda o: (o[0][3], o[0][4].lower(), o[0][0]))
+    out.append([[r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a'], '', SERMON] for r in talks['air']])
+    H['reserved'].update({r['i']: SACRED for r in talks['air']} | {r['i']: SERMON_KEPT.format(r['for']) for r in talks['season']})
     return ['|'.join(r if len(r) > 7 else r[:6] + ([r[6]] if r[6] else [])) for o in out for r in o]
 
 

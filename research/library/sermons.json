@@ -1,53 +1,89 @@
 {
- "note": "",
- "air": [],
- "season": [],
- "out": [
-  {
-   "i": "loc-jukebox-675178-as-an-eagle-stirreth-up-her-nest",
-   "f": "jukebox-675178_as-an-eagle-stirreth-up-her-nest.mp3",
-   "d": 183
-  },
+ "note": "trial",
+ "air": [
   {
    "i": "loc-jukebox-675180-the-prodigal-son",
    "f": "jukebox-675180_the-prodigal-son.mp3",
-   "d": 182
-  },
-  {
-   "i": "78_the-atonement_biederwolf_gbia3011730a",
-   "f": "THE ATONEMENT - Biederwolf.mp3",
-   "d": 218
-  },
-  {
-   "i": "78_the-man-christ-jesus_evangelist-biederwolf_gbia0549151b",
-   "f": "The Man Christ Jesus - EVANGELIST BIEDERWOLF.mp3",
-   "d": 223
+   "d": 182,
+   "y": 1925,
+   "t": "The Prodigal Son",
+   "a": "Rev. Calvin P. Dixon"
   },
   {
    "i": "78_who-is-a-christian_evangelist-bob-jones_gbia0060407a",
    "f": "Who Is a Christian? - Evangelist Bob Jones.mp3",
-   "d": 214
+   "d": 214,
+   "y": 1922,
+   "t": "Who Is a Christian?",
+   "a": "Evangelist Bob Jones"
   },
   {
-   "i": "78_three-reasons-why-i-am-a-christian_evangelist-bob-jones_gbia0060407b",
-   "f": "Three Reasons Why I Am a Christian - Evangelist Bob Jones.mp3",
-   "d": 196
-  },
-  {
-   "i": "Rev.J.M.Gates-DeathsBlackTrainIsComing",
-   "f": "Rev_J_M_Gates-Deaths_Black_Train_Is_Coming-1926.mp3",
-   "d": 192
+   "i": "78_the-atonement_biederwolf_gbia3011730a",
+   "f": "THE ATONEMENT - Biederwolf.mp3",
+   "d": 218,
+   "y": 1922,
+   "t": "The Atonement",
+   "a": "Rev. William E. Biederwolf"
   },
   {
    "i": "Rev.J.M.Gates-NeedOfPrayer",
    "f": "Rev_J_M_Gates-Need_Of_Prayer-1926.mp3",
-   "d": 192
+   "d": 192,
+   "y": 1926,
+   "t": "Need of Prayer",
+   "a": "Rev. J. M. Gates"
+  },
+  {
+   "i": "78_immortality_william-jennings-bryan_gbia0478552a",
+   "f": "IMMORTALITY - WILLIAM JENNINGS BRYAN.mp3",
+   "d": 183,
+   "y": 1923,
+   "t": "Immortality",
+   "a": "William Jennings Bryan"
   },
   {
    "i": "Rev.J.C.Burnett-IveEvenHeardOfThee",
    "f": "Rev_J_C_Burnett-Ive_Even_Heard_of_Thee-1926.mp3",
-   "d": 193
+   "d": 193,
+   "y": 1926,
+   "t": "I've Even Heard of Thee",
+   "a": "Rev. J. C. Burnett"
   },
+  {
+   "i": "loc-jukebox-675178-as-an-eagle-stirreth-up-her-nest",
+   "f": "jukebox-675178_as-an-eagle-stirreth-up-her-nest.mp3",
+   "d": 183,
+   "y": 1925,
+   "t": "As an Eagle Stirreth Up Her Nest",
+   "a": "Rev. Calvin P. Dixon"
+  },
+  {
+   "i": "78_three-reasons-why-i-am-a-christian_evangelist-bob-jones_gbia0060407b",
+   "f": "Three Reasons Why I Am a Christian - Evangelist Bob Jones.mp3",
+   "d": 196,
+   "y": 1922,
+   "t": "Three Reasons Why I Am a Christian",
+   "a": "Evangelist Bob Jones"
+  },
+  {
+   "i": "78_the-man-christ-jesus_evangelist-biederwolf_gbia0549151b",
+   "f": "The Man Christ Jesus - EVANGELIST BIEDERWOLF.mp3",
+   "d": 223,
+   "y": 1922,
+   "t": "The Man Christ Jesus",
+   "a": "Rev. William E. Biederwolf"
+  },
+  {
+   "i": "Rev.J.M.Gates-DeathsBlackTrainIsComing",
+   "f": "Rev_J_M_Gates-Deaths_Black_Train_Is_Coming-1926.mp3",
+   "d": 192,
+   "y": 1926,
+   "t": "Death's Black Train Is Coming",
+   "a": "Rev. J. M. Gates"
+  }
+ ],
+ "season": [],
+ "out": [
   {
    "i": "Rev.J.C.BurnettTheGospelTrainIsLeaving",
    "f": "Rev. J.C. Burnett - The Gospel train is leaving.mp3",
@@ -61,11 +97,6 @@
   {
    "i": "78_a-drumhead-service-part-2_rev-j-r-parkyn-professor-bennetts-temple-choir_gbia0539138b",
    "f": "A DRUMHEAD SERVICE Part 2 - Rev. J. R. Parkyn.mp3",
-   "d": 183
-  },
-  {
-   "i": "78_immortality_william-jennings-bryan_gbia0478552a",
-   "f": "IMMORTALITY - WILLIAM JENNINGS BRYAN.mp3",
    "d": 183
   },
   {

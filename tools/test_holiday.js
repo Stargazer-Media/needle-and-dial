@@ -92,6 +92,20 @@ for (const [d, r] of Object.entries(per.jukebox)) if (!['2026-12-24', '2026-12-2
 for (const d of ['2026-12-24', '2026-12-25']) if (n('jukebox', d) !== jx) bad(`WJBX ${d}: ${n('jukebox', d)} of its ${jx} Christmas records`);
 ok(`WJBX: its ${jx} Christmas records on Christmas Eve and on Christmas Day, none on other days`);
 
+// A sermon among its Christmas records (Matt's call of 27 Dec 2026: on the holidays too, one a week in all): with every
+// fourth of them a sermon, still one a week on the Gramophone, in the weeks it plays Christmas records, and no other
+// station's fill.
+{
+  const mark = (e, i) => (i % 4 ? e : e.split('|').concat(Array(8).fill('')).slice(0, 8).join('|') + '|sermon'), g78 = { e: H.gramophone.e.map(mark) };
+  const some = raw.map((s) => (s.catalog.holiday && s.catalog.holiday.gramophone ? Object.assign({}, s, { catalog: Object.assign({}, s.catalog, { holiday: Object.assign({}, s.catalog.holiday, { gramophone: g78 }) }) }) : s));
+  const talks = new Set(g78.e.filter((e) => e.endsWith('|sermon')).map((e) => e.split('|').slice(0, 2).join('/'))), sch = api.schedulerFor(api.loadSnapshots(some)), before = fail;
+  for (const w of W) for (const st of api.STATIONS) {
+    const on = sch.forWeek(st, w).filter((g) => g.hk && talks.has(g.id + '/' + g.f)).length, due = st.key === 'gramophone' && day(api.weekStart(w)) >= H.from.slice(0, 8) + '14' && day(api.weekStart(w)) <= '2026-12-28' ? 1 : 0;
+    if (on !== due) bad(`${st.call} week of ${day(api.weekStart(w))}: ${on} sermons among its Christmas records, not ${due}`);
+  }
+  if (fail === before) ok('sermons among the Christmas records: one a week on the Gramophone, none on another station');
+}
+
 // Fills: Christmas ones from noon on the 24th to the end of the 25th on a station of shows, none otherwise.
 for (const key of ['whodunit', 'laugh']) {
   const st = S(key);

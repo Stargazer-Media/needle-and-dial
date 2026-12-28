@@ -57,7 +57,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     poems between them.
   - The Gramophone and the Jukebox play the day's records through that day's hours (`only`): Palm Sunday's, Good
     Friday's and Easter Sunday's, each on its own day. On the Gramophone those hours are its sacred records' (`sacred`),
-    which fill what the day's own leave; Easter Sunday's have a sermon on a record too (Matt's call of 27 Dec 2026).
+    which fill what the day's own leave; Easter Sunday's have a sermon on a record too (Matt's call of 27 Dec 2026), the
+    week's one.
   - On Easter Sunday a gap between programs opens with one of the season's records, or on Story Hour one of its poems
     (`fill`), and the station's own fill takes the rest: there are too few of them to go round.
   - What's kept for the season stays out of the crates and the rotations for two weeks either side of it (`near_season`),
@@ -134,7 +135,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   and performer, the most downloaded copy, and every version of a title (Matt's call of 7 Dec), the versions sharing a
   mark, a line's eighth field. Christmas's are left to the Christmas programming, and Easter's to Easter's;
   Thanksgiving's and the Jewish holidays' are reserved for their seasons; a national anthem, an opera's or a stage
-  work's aria, a sermon, a love song or a song that only names a hymn stays out.
+  work's aria, a love song or a song that only names a hymn stays out.
 - The hour goes round them as Story Hour goes round its stories (`sacred_crate` in `tools/ndlib.py`). Each week's
   snapshot carries a crate of them, two and a half hours' worth (`SACRED_CRATE`, room for the schedule to fill the hour
   to the second), in the order of a hash of each entry, so one added or taken out leaves the rest in order; the engine
@@ -145,6 +146,19 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   also carries the hour (`w`, worked out in Eastern time by `tools/blocks.py sacred_hours`); a week without it (a holiday
   week's) leaves the crate as it was. The measuring's `gramophone` library measures the records, every year's, with
   the rest of the Gramophone's.
+- One record in the hour is a sermon: one a week and no more, on the holidays as in any other week (Matt's calls of 27
+  Dec 2026; the rules above had kept sermons out).
+  - The survey never looked for sermons, so they're picked by hand in `research/library/sermons.json`, each one heard
+    right through first by a speech recognizer (`research/library/sermons.py`, the survey workflow's `listen_sermons`
+    part): `air`, those that take turns in the hour, in the order they take them; `season`, those kept for a holiday;
+    `out`, those left out, each with why.
+  - They share a mark, `sermon`, as a title's versions do. Every crate opens with the one up next (`sacred_crate`), and
+    the engine plays it at the first break between records after 8:27 AM Eastern (`SERMON` in
+    `src/engine/03-catalog.js`), so it falls about the half hour. Once it has aired, the next one listed is up.
+  - A season's catalog may have its own, a record of its Gramophone's whose line ends with the same mark. It's that
+    week's one, and the crate's waits a week: on Easter Sunday it's Easter's. Of several, one a week plays
+    (`holTargets`), and none fills a gap on another station.
+  - `tools/test_nights.js` counts them in every week of the year.
 
 ## The old-time radio stations
 
