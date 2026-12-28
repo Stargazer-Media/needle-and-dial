@@ -187,40 +187,63 @@ def numbers(row):
             [dict(zip(('voice', 'floor', 'top', 'clip'), c[4:], strict=True)) if len(c) > 4 else None for c in row['c']])
 
 
+def when(b):
+    """How a broadcast goes in a row, after its series: its date, or its number, or neither."""
+    return b['d'] or (f"#{b['n']}" if b['n'] else '')
+
+
 def place(b):
     """Which broadcast a row is of, however its title is put: its series, and its date or number, or its title if it has neither."""
     return b[0], b[1] or b[2]
 
 
 def before():
-    """What earlier runs heard: {a broadcast (place): its row, the latest if two shares have it (t, when it was heard), which
-    keeps what the ones before it found}, and each share's own rows."""
+    """What earlier runs found of each copy, {(its item, its file): {'q': what was measured, or None if it wouldn't open, 'h':
+    what was heard of it, if it was, 't': when}}, and each share's own rows. It goes by the copy and not by the broadcast it
+    was under, for copies are put under other dates as their mistakes come to light, and needn't be heard again for that."""
     known, own = {}, {}
     for p in sorted(glob.glob(os.path.join(LIBRARY, copies.STEM + 'heard_*.json.gz'))):
         with gzip.open(p, 'rt', encoding='utf-8') as f:
             rows = json.load(f)['heard']
         own[int(re.search(r'_(\d+)\.', os.path.basename(p))[1])] = rows
         for r in rows:
-            if r.get('t', 0) >= known.get(place(r['b']), {}).get('t', 0):
-                known[place(r['b'])] = r
+            said = {h['n']: h for h in r.get('heard', [])}
+            for n, (c, q) in enumerate(zip(*numbers(r), strict=True)):
+                was, new = known.get((c['i'], c['f'])), {'q': q, 'h': said.get(n), 't': r.get('t', 0)}
+                if was:  # the later of two, less what it has nothing of and the other does
+                    late, early = (new, was) if new['t'] >= was['t'] else (was, new)
+                    new = {k: late[k] or early[k] for k in late}
+                known[c['i'], c['f']] = new
     return known, own
 
 
-def twice(known, sets):
-    """The broadcasts, of those heard, to hear every copy of: those whose recording another date has too (alike.py), those
-    on the dates that collectors have found mistaken for one another (series.json's "wrong"), and those that somebody of
-    our own day introduces on every copy heard so far."""
-    heard, out = defaultdict(list), {(name, d) for name, cfg in sets.items() for was, right in cfg.get('wrong', {}).items() for d in (was, *right)}
-    for at, row in known.items():
-        heard[at[0]] += [(at, h['sketch']) for h in row.get('heard', [])]
-        if row.get('heard') and not any(fit(h)[1] for h in row['heard']):
+def found(b, known):
+    """What earlier runs found of a broadcast's copies: those they tried, what was measured of each, and what was heard of
+    those heard, each with its number in the first."""
+    cs = [c for c in b['c'] if (c['i'], c['f']) in known]
+    its = [known[c['i'], c['f']] for c in cs]
+    return cs, [x['q'] for x in its], [{**x['h'], 'n': n} for n, x in enumerate(its) if x['h']]
+
+
+def twice(name, cfg, bs, known):
+    """The broadcasts of a series, of those heard, to hear every copy of: those whose recording another date has too
+    (alike.py), those on the dates that collectors have found mistaken for one another (series.json's "wrong"), and those
+    that somebody of our own day introduces on every copy heard so far."""
+    heard, out = [], {(name, d) for was, right in cfg.get('wrong', {}).items() for d in (was, *right)}
+    for b in bs:
+        at, hs = place([name, when(b), b['t']]), found(b, known)[2]
+        heard += [(at, h['sketch']) for h in hs]
+        if hs and not any(fit(h)[1] for h in hs):
             out.add(at)
-    for name, its in heard.items():
-        having, apart = defaultdict(set), {((name, a), (name, b)) for a, b in sets.get(name, {}).get('again', [])}
-        for (at, _), group in zip(its, alike.groups(its, apart=apart), strict=True):
-            having[group].add(at)
-        out.update(at for ats in having.values() if len(ats) > 1 for at in ats)
-    return out
+    having, apart = defaultdict(set), {((name, a), (name, b)) for a, b in cfg.get('again', [])}
+    for (at, _), group in zip(heard, alike.groups(heard, apart=apart), strict=True):
+        having[group].add(at)
+    return out | {at for ats in having.values() if len(ats) > 1 for at in ats}
+
+
+def measured_before(c, cs, known):
+    """A copy, or another upload of the same file that an earlier run has measured, if this one hasn't been."""
+    return next((o for o in [c, *cs] if known.get((o['i'], o['f']), {}).get('q') and abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1), c)
 
 
 def fit(h):
@@ -231,20 +254,20 @@ def fit(h):
 def wanted(known, only=()):
     """Every broadcast of the series (series.json) with something left to hear, its copies to listen to, and what's known of
     each already (its numbers, and what was heard)."""
-    items, sets, out = copies.found(), copies.series(), []
-    again = twice(known, sets)
-    for name, cfg in sets.items():
-        for b in copies.kept(name, cfg, items) if not only or name in only else []:
-            what = [name, b['d'] or (f"#{b['n']}" if b['n'] else ''), b['t']]
-            row, every, ones = known.get(place(what)), place(what) in again, files(b['c'])
-            cs = ones[:EVERY] if every else worth(ones)
-            was = {(c['i'], c['f']): (q, next((h for h in row.get('heard', []) if h['n'] == n), None)) for n, (c, q) in enumerate(zip(*numbers(row), strict=True))} if row else {}
-            old = [was.get((c['i'], c['f'])) for c in cs]
-            if all(old):
-                first = choose(cs, [q for q, _ in old])
-                if all(h for q, h in old if q) if every else first is not None and old[first][1]:
+    items, out = copies.found(), []
+    for name, cfg in copies.series().items():
+        bs = copies.kept(name, cfg, items) if not only or name in only else []
+        again = twice(name, cfg, bs, known)
+        for b in bs:
+            what = [name, when(b), b['t']]
+            every, ones = place(what) in again, files(b['c'])
+            cs = [measured_before(c, b['c'], known) for c in (ones[:EVERY] if every else worth(ones))]
+            cs = list({(c['i'], c['f']): c for c in cs}.values())
+            old = [known.get((c['i'], c['f'])) for c in cs]
+            if all(old) and any(x['q'] for x in old):  # one that hasn't opened yet is tried again
+                if all(x['h'] for x in old if x['q']) if every else old[choose(cs, [x['q'] for x in old])]['h']:
                     continue
-            out.append({'b': what, 'c': cs, 'every': every, 'was': [x or (None, None) for x in old]})
+            out.append({'b': what, 'c': cs, 'every': every, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
     return out
 
 
@@ -312,9 +335,9 @@ def main():
                     done.append(words(*r.result()))
                 except Exception as e:  # noqa: BLE001  (one broadcast mustn't lose the hours before it: it's left for the next run)
                     print(f'FAILED {type(e).__name__}: {str(e)[:300]}', flush=True)
-    again = {place(r['b']) for r in done}
+    again = {(c[0], c[1]) for r in done for c in r['c']}
     with gzip.open(os.path.join(LIBRARY, f'{copies.STEM}heard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
-        json.dump({'heard': [r for r in own.get(part, []) if place(r['b']) not in again] + done}, f, separators=(',', ':'), ensure_ascii=False)
+        json.dump({'heard': [r for r in own.get(part, []) if not all((c[0], c[1]) in again for c in r['c'])] + done}, f, separators=(',', ':'), ensure_ascii=False)
     print(f'\n{len(done)} heard in {(time.time() - t0) / 60:.0f} minutes', flush=True)
 
 
