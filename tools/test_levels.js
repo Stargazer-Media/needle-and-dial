@@ -50,6 +50,8 @@ eq([prune(st, { retryErrors: true, list: new Set(['a/1.mp3', 'a/2.mp3', 'b/3.mp3
 st = store(); eq([prune(st, { redo: new Set(['b/3.mp3']) }), st.files.map((x) => x.f)], [1, ['1.mp3', '2.mp3']], 'redo drops the changed one');
 st = store(); st.files.push({ id: 'b', f: '4.mp3', I: -21, gaps: [], tv: 2 }, { id: 'b', f: '5.mp3', I: -21, gaps: [] });
 eq([prune(st, { tapes: new Set(['a/1.mp3', 'a/2.mp3', 'b/4.mp3', 'b/5.mp3']) }), st.files.map((x) => x.f)], [2, ['2.mp3', '3.mp3', '4.mp3']], 'redo-tapes drops a tape measured by an earlier rule, not one by this rule, a failed one or a file that isn\'t a tape');
+st = { files: [{ id: 's', f: 'whole.mp3', I: -20 }, { id: 's', f: 'cut.mp3', I: -20, pz: [80] }, { id: 's', f: 'gone.mp3', error: 'HTTP 404' }] };
+eq([prune(st, { stops: new Set(['s/whole.mp3', 's/cut.mp3', 's/gone.mp3']) }), st.files.map((x) => x.f)], [1, ['cut.mp3', 'gone.mp3']], 'one a slot now stops, measured without its pauses, is measured again');
 
 // A tape's pauses for the hourly ID are laid on the tape as it plays, its long dead air closed up: 40 minutes of
 // talk with five minutes of dead air at 5 minutes in (closed to a second at each end) and two pauses, one a

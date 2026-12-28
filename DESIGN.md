@@ -169,6 +169,12 @@ components:
   tuning-knob:
     rounded: "{rounded.round}"
     size: "124px"
+  pop-up:
+    backgroundColor: "{colors.stock}"
+    textColor: "{colors.key}"
+    rounded: "{rounded.none}"
+    width: "864px"
+    padding: "32px"
   footer:
     backgroundColor: "{colors.key}"
     textColor: "{colors.stock}"
@@ -265,7 +271,7 @@ Everything hangs on one column, 1240px at most, with a gutter of max(2.4vw, 14px
 
 **The first screen** is the radio, top to bottom: the poster (the logo, the site's name and one line about it at the top left, the call letters filling the left half, the frequency and name under them, the picture on the right), the dial across the whole window, then the deck: Power over Volume, the ticket, the switches over the six presets, and the tuning knob. Its last line is the way down, links to On the dial, Radio Log, How it works and About: a poster that fills the window looks like the whole of the site. Together they fill the window's height, and the poster is what gives (to 320px, and to 132px on a phone).
 
-**Below it:** the keyboard's hint; **On the dial**, a wall of every station's poster, whole, five across, with its words under it, by band (AM's in fives; FM's three and shortwave's one share a row until shortwave has a second station, and then it takes a row of its own); the **Radio Log** on the station's ground, in columns 310px wide; **How it works** on plain stock in two columns; and the colophon on the key ink.
+**Below it:** the keyboard's hint; **On the dial**, a wall of every station's poster, whole, six across, with its words under it, by band (AM's twelve in two rows; FM's four and shortwave's one share a row until shortwave has a third station, and then it takes a row of its own); the **Radio Log** on the station's ground, in columns 310px wide; **How it works** on plain stock in two columns; and the colophon on the key ink.
 
 - Under **1240px** everything beside the ticket draws in, to leave its words room. Under **1080px** the ticket takes a row of its own over the controls, and the wall is three across.
 - On a **tablet held upright** the call letters run across the top of the poster, and the picture stands under them at the right, beside the frequency and the name.
@@ -342,6 +348,11 @@ A line across the top of the page, in the key ink, with its buttons in stock: a 
 In the installed app, About, Updates, Credits and What doesn't air lie over the radio, which plays on underneath (Matt, 27 December 2026; `src/page/02-pages.js`). A page comes up from the foot of the screen in a quarter of a second, on its own ground from the start, and goes at once. Along its top is a bar in the station's key ink, by day and by night: the call letters, what's on, and Close. It's 56px tall whatever it says, and when something is wrong it says that instead.
 
 Close, Escape, a phone's Back and a swipe from its edge all go back to where the radio's page was. A link on the page to the radio, or to a place on the radio's page, goes there; one to another of the pages opens it in the same place, and one off the site takes a window of its own.
+
+### The Pop-Up
+A new station, or a feature as big as one, says so once, on a sheet of stock over the radio, which plays on (Matt, 27 December 2026; `src/page/19-popup.js`): a title at 36px (27px on phones), a few sentences, the station's own poster with **Tune in** on a block of key ink under it, then **Close** and the way to Updates. The radio's page goes into the shade behind it, and a shade is a screen of dots, in the key ink by day and in the station's night ground by night, when the sheet has a line of the paper's color around it.
+
+In a wide window the words are on the left with the way out under them, and the posters, 200px wide, on the right. On a phone the posters go under the words, and in a low window they shrink, so Tune in shows without scrolling. Two announcements share the sheet, the newest first, with a 4px rule between them, and their posters are smaller, 150px down to 90px as the window gets lower, so a tablet or a computer shows both whole. On a phone they scroll, and the way out stays where it is under a rule of its own. Close is a tint of the key ink, and under the pointer a block of it: a deeper tint would take its lettering below 4.5:1 by night. It's simply there, with no entrance, and once it's closed it never comes back.
 
 ### The Footer
 The colophon, on the key ink: the fine print and, on the radio's page, the way to the other pages over it. Beside that on all five pages, or under it where there's no room, is **Follow Needle & Dial**: the site's accounts on other networks, by their logos (Matt, 27 December 2026), 36px each and spread as wide as the line over them. They're the one thing on the site in plain white, by day and by night, because they aren't the site's to ink: Facebook allows its logo in its own blue or in white and in no color of a site's own, X in black or in white, and Instagram in any one color. Each keeps at least half its width clear all around, as Facebook and Instagram ask. In colors the reader has set for every page they take the text's.

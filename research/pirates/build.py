@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
+"""The pirate stations' catalogs, from their weeks: catalog/fm879.json (87.9 FM) and catalog/am558.json (558 AM).
+
+plan879.py and plan558.py say which recording is on when (weeks/), each a second in the week and stretches of files. This
+adds what the page and the announcer say of each: the station it's from and where that was, the show or the DJs, the day it
+aired. A slot runs to the next one's start, and its last recording as far into it as it goes (src/engine/06-talk.js freeSlot):
+a recording longer than its slot stops at its last pause there. The short pieces for what's left over are in pieces.json.
+
+  python3 research/pirates/build.py           write both catalogs (tools/test_builders.py checks that they're what is committed)
+  python3 research/pirates/build.py --list 2027-01-04   print a week of each, by the clocks of its own place
+"""
+import datetime
+import json
+import math
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import plan558  # noqa: E402
+import plan879  # noqa: E402
+import ships  # noqa: E402
+import shows  # noqa: E402
+
+CATALOG = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'catalog')
+
+
+def load(name):
+    with open(os.path.join(HERE, name), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def length(week):
+    """The seconds of the schedule week that starts on a Monday (an hour off where New York's clocks change in it)."""
+    day = datetime.date.fromisoformat(week)
+    return int((plan558.monday(day + datetime.timedelta(days=7)) - plan558.monday(day)).total_seconds())
+
+
+def entry(ident, path, secs, title, start, end, cut):
+    """A recording in a slot, or its stretch from start to end where it isn't whole. cut: the slot is over before it is, so
+    it's measured with its pauses (cm, src/engine/03-catalog.js), to stop at one."""
+    title = title.replace('|', '/')
+    if '|' in path:
+        sys.exit(f'build: a | in the name of {ident}/{path}')
+    return {'i': ident, 'e': f'{path}|{secs}|{title}' + (f'|{start}|{end}' if start or end < secs else ''), **({'cut': 1} if cut else {})}
+
+
+def slots(week, rows, of, goes):
+    """A week's slots, each to the next one's start. of(first item/file) says what it is: show key, title, day; goes(item, file,
+    start, seconds) says which stretches of a file are played, from a start in it: [[item, file, from, to], ...]."""
+    out, whole = [], ships.whole()
+    for n, (at, parts) in enumerate(rows):
+        key, title, day = of(f'{parts[0][0]}/{parts[0][1]}')
+        p, t, until = [], at + plan558.BREAK, rows[n + 1][0] if n + 1 < len(rows) else length(week)
+        for ident, path, start, _ in parts:
+            secs = next(f[1] for f in whole[ident]['files'] if f[0] == path)
+            for _, _, a, z in goes(ident, path, round(start, 1) if start % 1 else int(start), secs):
+                t += plan558.LEAD + math.ceil(z - a)
+                p.append(entry(ident, path, secs, title, a, z, t > until))
+        out.append({'a': at, 'e': until, 'sh': key, 'dt': day, 'p': p})
+    return out
+
+
+def am558():
+    """558's: a ship's tape a slot, without its dead air. A show is a station in one place."""
+    known, fixed, sh, dead = ships.known(), ships.fixes('ships'), {}, shows.quiet()
+
+    def of(name):
+        x = known[name]
+        where = ships.place(x['st'], x['when'])
+        key = x['st'] if len(ships.STATIONS[x['st']][1]) == 1 else x['st'] + '-' + re.sub(r'\W', '', where.split(' ')[-1].lower())
+        sh[key] = {'n': ships.STATIONS[x['st']][0], 'a': where, 'fr': x['st']}
+        return key, x['t'], x['when']
+
+    def goes(ident, path, start, secs):
+        return shows.sounding(ident, path, min(secs, fixed.get(f'{ident}/{path}', {}).get('to', secs)), dead, start)
+    weeks = {w: slots(w, [[r[0], [[r[1], r[2], r[3], r[4]]]] for r in rows], of, goes) for w, rows in load('weeks/am558.json').items()}
+    return {'k': 'am558', 'sh': dict(sorted(sh.items())), 'fl': load('pieces.json')['am558'], 'weeks': weeks}
+
+
+def fm879():
+    """87.9's: a show, or a band's session, a slot."""
+    known, sh, dead = {f"{x['parts'][0][0]}/{x['parts'][0][1]}": x for x in (*shows.cat(), *shows.others(), *shows.sessions())}, {}, shows.quiet()
+
+    def of(name):
+        x = known[name]
+        n, a = shows.SOURCES[x['src']]
+        sh[x['src']] = {'n': n, 'a': a, **({} if x['src'] == 'cat' else {'fr': x['src']})}
+        return x['src'], x['t'], x['day']
+    weeks = {w: slots(w, rows, of, lambda *x: shows.sounding(x[0], x[1], x[3], dead, x[2])[:1]) for w, rows in load('weeks/fm879.json').items()}
+    return {'k': 'fm879', 'sh': dict(sorted(sh.items())), 'fl': load('pieces.json')['fm879'], 'weeks': weeks}
+
+
+def written(cat):
+    """A catalog as it's kept: a line a slot, for its changes to be read."""
+    def line(x):
+        return json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+    weeks = ',\n'.join(f'{line(w)}:[\n' + ',\n'.join(line(s) for s in rows) + '\n]' for w, rows in cat['weeks'].items())
+    fills = ',\n'.join(line(g) for g in cat['fl'])
+    return f'{{"k":{line(cat["k"])},\n"sh":{line(cat["sh"])},\n"fl":[' + (f'\n{fills}\n' if fills else '') + f'],\n"weeks":{{\n{weeks}\n}}}}\n'
+
+
+def listed(cat, week, zone):
+    """A week as its place's clocks have it, a line a slot."""
+    start, last = plan558.monday(datetime.date.fromisoformat(week)), None
+    for s in cat['weeks'][week]:
+        t = plan558.clock(start, s['a'], zone)
+        if t.date() != last:
+            print(f'\n{t:%A %-d %B}')
+            last = t.date()
+        show = cat['sh'][s['sh']]
+        print(f"  {t:%H:%M}  {(s['e'] - s['a']) / 60:4.0f} min  {show['n']}, {show['a']}: {s['p'][0]['e'].split('|')[2]}" + (f" ({s['dt']})" if s['dt'] else '') + (f", {len(s['p'])} files" if len(s['p']) > 1 else ''))
+
+
+if __name__ == '__main__':
+    for make, zone in ((fm879, plan879.PACIFIC), (am558, plan558.LONDON)):
+        catalog = make()
+        if sys.argv[1:2] == ['--list']:
+            listed(catalog, sys.argv[2], zone)
+            continue
+        with open(os.path.join(CATALOG, catalog['k'] + '.json'), 'w', encoding='utf-8') as f:
+            f.write(written(catalog))
+        print(catalog['k'], sum(len(w) for w in catalog['weeks'].values()), 'slots in', len(catalog['weeks']), 'weeks')
