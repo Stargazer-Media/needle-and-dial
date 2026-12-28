@@ -87,8 +87,9 @@ def add(run, store, today=None, catalog=None, snapshots=None):
 
 def fetch_branch(branch=BRANCH):
     """A branch from GitHub, as refs/remotes/origin/<branch> in this clone (a shallow fetch: one commit; the news-audio
-    branch holds no history)."""
-    r = subprocess.run(['git', '-C', REPO, 'fetch', '-q', '--depth=1', 'origin', f'+refs/heads/{branch}:refs/remotes/origin/{branch}'], capture_output=True, text=True)
+    branch holds no history). No tags: the newest site/ one would come along as a single commit too, and cut main's own
+    history short there, so the next merge of main would start from the wrong base."""
+    r = subprocess.run(['git', '-C', REPO, 'fetch', '-q', '--depth=1', '--no-tags', 'origin', f'+refs/heads/{branch}:refs/remotes/origin/{branch}'], capture_output=True, text=True)
     return r.returncode == 0, r.stderr.strip()
 
 
