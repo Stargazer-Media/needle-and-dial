@@ -80,7 +80,7 @@ for key in OTR:
         check(runs.get(name), f'{key}: {name} has no air dates and no night of its own: give it one in schedule.blocks.weekly')
     for name, day in cfg.get('weekly', {}).get(key, {}).items():
         check(day in blocks.DAYS, f'weekly {key}: {name} on {day!r}')
-        check(name not in S or not blocks._weeks(S[name]['eps']), f'weekly {key}: {name} has air dates, which give its nights')
+        check(name not in S or any(len(ndlib._air(e)) < 10 or ndlib._air(e).startswith('9999') for _i, e in S[name]['eps']), f'weekly {key}: {name} has air dates, which give its nights')
 
 # 2-4. Prime time, a year of it
 for key in OTR:
@@ -121,6 +121,14 @@ for key in OTR:
             if pos[0] <= last:
                 check(last_k is not None and k - last_k > 1, f'{key} {ndlib.week_date(k)}: {name} goes back in its run without a rest')
             last, last_k = pos[-1], k
+
+# Two known original slots that meet: the later one's program goes in with the rest of the night, as does one its mark
+# can't start (an hour's program at half past)
+half, hour = 1780, 3500
+marks = lambda *its: [it['at'] for it in blocks._marks([{'d': d, 'at': at} for d, at in its], PB)]  # noqa: E731
+check(marks((half, 5400), (half, 3600), (900, None)) == [5400, 3600, None], 'two known slots a half hour apart, each its own')
+check(marks((half, 5400), (hour, 3600)) == [None, 3600], 'an hour of a known slot, and the next slot in it')
+check(marks((hour, 5400), (half, 7200)) == [None, 7200], 'an hour\'s program at half past, which the clock can\'t start')
 
 # _turn: a run of n weeks, then n weeks of rest
 for n in (1, 3, 13, 52):

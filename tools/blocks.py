@@ -183,6 +183,20 @@ def _place(items, a, x, pb0):
     return starts
 
 
+def _marks(items, pb0):
+    """The night's items with the marks they can keep (at): one whose mark an earlier one's program runs into (an hour of
+    Edgar Bergen's at 8 on Sundays, and Fred Allen's at 8:30), or on which the clock can't start it (an hour's program at
+    half past), goes in with the rest of the night instead."""
+    held = []
+    for it in sorted((it for it in items if it.get('at') is not None), key=lambda it: it['at']):
+        pb = break_for(it['d'], pb0)
+        if can_start(it['d'], it['at'], pb) and all(it['at'] >= e for e in held):
+            held.append(it['at'] + pb + it['d'])
+        else:
+            it['at'] = None
+    return items
+
+
 def _fit(items, a, x, pb0, keep):
     """The night's items that fit before x: while one doesn't, the last-ranked item the rotation plays anyway (not in
     keep) leaves the night, and the rest are placed again. An item in keep that still doesn't fit is dropped too:
@@ -263,6 +277,7 @@ def nights(key, lib, k, pb0):
                 mark = at(k, d, f[1]) if f and DAYS[d] in f[0] and a <= at(k, d, f[1]) < x else None
                 items.append({'name': name, 'show': S[name]['show'], 'i': i, 'e': line, 'd': length(i, line), 'at': mark, 'run': len(S[name]['eps'])})
             # fixed first, then by length of run, longest first (a series' own episodes keep their order)
+            _marks(items, pb0)
             items.sort(key=lambda it: (it['at'] is None, -it['run'], it['name']))
             items = _fit(items, a, x, pb0, keep)
             out.append({'a': a, 'e': e, 'x': x, 'p': [{'i': it['i'], 'n': it['show'], 'e': it['e'], **({'at': it['at']} if it['at'] is not None else {})} for it in items]})

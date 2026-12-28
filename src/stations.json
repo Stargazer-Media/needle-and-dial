@@ -64,21 +64,28 @@
                   {"from": "20:00", "to": "22:00", "over": "00:00"}],
        "saddle": [{"from": "17:00", "to": "20:00", "over": "20:00", "series": ["The Lone Ranger", "Challenge of the Yukon", "Wild Bill Hickok", "Hopalong Cassidy", "The Roy Rogers Show", "Melody Ranch", "Lightning Jim"]},
                   {"from": "20:00", "to": "23:00", "over": "01:00"}],
-       "laugh": [{"from": "19:00", "to": "22:00", "over": "00:00"}]
+       "laugh": [{"from": "17:00", "to": "19:00", "over": "19:00", "series": ["Lum and Abner", "Fibber McGee and Molly, the daily show", "Vic and Sade", "Easy Aces", "The Goldbergs", "The Couple Next Door", "Bob and Ray", "Beulah", "Ethel and Albert"]},
+                 {"from": "19:00", "to": "22:00", "over": "01:00"}]
      },
      "fixed": {
-       "laugh": {"The Jack Benny Program": [["Sun"], "19:00"]},
+       "laugh": {"The Jack Benny Program": [["Sun"], "19:00"], "The Phil Harris–Alice Faye Show": [["Sun"], "19:30"], "Edgar Bergen and Charlie McCarthy": [["Sun"], "20:00"], "The Fred Allen Show": [["Sun"], "20:30"],
+                 "A Date with Judy": [["Tue"], "20:30"], "Amos 'n' Andy": [["Tue"], "21:00"], "Fibber McGee and Molly": [["Tue"], "21:30"], "The Bob Hope Show": [["Tue"], "22:00"], "The Red Skelton Show": [["Tue"], "22:30"],
+                 "A Day in the Life of Dennis Day": [["Wed"], "20:00"], "The Great Gildersleeve": [["Wed"], "20:30"], "Duffy's Tavern": [["Wed"], "21:00"],
+                 "The Aldrich Family": [["Thu"], "20:00"], "The Burns and Allen Show": [["Thu"], "20:30"], "The Abbott and Costello Show": [["Thu"], "22:00"], "The Eddie Cantor Show": [["Thu"], "22:30"],
+                 "The Baby Snooks Show": [["Fri"], "20:00"], "The Jimmy Durante Show": [["Fri"], "21:30"], "The Life of Riley": [["Sat"], "20:00"], "The Judy Canova Show": [["Sat"], "22:00"]},
        "saddle": {"The Lone Ranger": [["Mon", "Wed", "Fri"], "19:30"]},
        "whodunit": {"Johnny Dollar, the 1955–56 serial": [["Mon", "Tue", "Wed", "Thu", "Fri"], "20:00"]}
      },
      "serials": {
-       "whodunit": {"Johnny Dollar, the 1955–56 serial": {"of": "Yours Truly, Johnny Dollar", "from": "1955-10-03", "to": "1956-11-02"}}
+       "whodunit": {"Johnny Dollar, the 1955–56 serial": {"of": "Yours Truly, Johnny Dollar", "from": "1955-10-03", "to": "1956-11-02"}},
+       "laugh": {"Fibber McGee and Molly, the daily show": {"of": "Fibber McGee and Molly", "from": "1953-10-05", "to": "1956-03-23"}}
      },
      "slotOnly": {
        "whodunit": ["Johnny Dollar, the 1955–56 serial"],
-       "rocket": ["Planet Man", "Buck Rogers in the 25th Century", "Tom Corbett, Space Cadet"]
+       "rocket": ["Planet Man", "Buck Rogers in the 25th Century", "Tom Corbett, Space Cadet"],
+       "laugh": ["Lum and Abner", "Fibber McGee and Molly, the daily show", "Vic and Sade", "Easy Aces", "The Goldbergs", "The Couple Next Door"]
      },
-     "strips": {"rocket": {"Planet Man": ["Mon", "Tue", "Wed", "Thu", "Fri"]}},
+     "strips": {"rocket": {"Planet Man": ["Mon", "Tue", "Wed", "Thu", "Fri"]}, "laugh": {"Easy Aces": ["Mon", "Tue", "Wed", "Thu", "Fri"]}},
      "sacred": {
        "note": "The Gramophone's Sunday-morning hour of sacred records (Matt's call of 6 Dec 2026): its hymns, sacred songs and spirituals (s in catalog/gramophone.json, research/library/build.py), which play only here, in the weeks of the program blocks. tools/blocks.py sacred_hours works the hours out in Eastern time; the engine plays the station's blockSongs in them.",
        "station": "gramophone", "days": ["Sun"], "from": "08:00", "to": "09:00"
@@ -99,7 +106,7 @@
        "whodunit": {"Bold Venture": "Sat", "Secrets of Scotland Yard": "Mon", "Box 13": "Fri", "The Black Museum": "Tue", "The Adventures of Frank Race": "Wed"},
        "midnight": {"The Weird Circle": "Thu", "Obsession": "Mon", "The Devil and Mr. O": "Wed", "The Sealed Book": "Sat", "Chet Chetter's Tales from the Morgue": "Sun", "Murder at Midnight": "Fri"},
        "saddle": {"Frontier Town": "Mon", "Lightning Jim": "Tue"},
-       "laugh": {"The Damon Runyon Theatre": "Mon", "Bright Star": "Sat"}
+       "laugh": {"The Damon Runyon Theatre": "Mon", "Bright Star": "Sat", "Meet Corliss Archer": "Thu"}
      },
      "short": 26,
      "marathon": {"days": ["Sat", "Sun"], "from": "13:00", "hours": [[200, 3], [100, 2], [26, 1]]}
