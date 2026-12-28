@@ -345,7 +345,8 @@ function feedAudit(label, S, segs, stats, prev, week) {
       if (j >= 0 && !after && !(prev.f === g.f && prev.pi === g.pi - 1 && (Math.abs(prev.out - g.skip) < 1e-6 || across))) fails.push(`${g.f} at ${fmtT(g.s)} doesn't pick up where it stopped`);
       if (across && segs[i - 1].pi !== -1 && !g.jump) fails.push(`${g.f} at ${fmtT(g.s)} jumps over dead air without loading its file again`);
     }
-    if (g.jump && !(segs[i - 1] && segs[i - 1].f === g.f)) fails.push(`${g.f} at ${fmtT(g.s)} loads its file again for no jump`);
+    const was = i ? segs[i - 1] : last; // the week's first piece comes after the last of the week before, or is the rest of it
+    if (g.jump && !(was && was.f === g.f && was.pi === g.pi - 1)) fails.push(`${g.f} at ${fmtT(g.s)} loads its file again for no jump`);
     if (g.tape) for (const [a, b] of shut(g)) if (g.skip < b - 0.05 && g.out > a + 0.05) fails.push(`${g.f} at ${fmtT(g.s)} plays ${Math.round(Math.min(g.out, b) - Math.max(g.skip, a))} s of dead air it should close up (${a}–${b} s)`);
   });
   const starts = segs.filter((g) => g.tape && g.pi === 0 && !inBreak(g)), all = P.tapes.length; // each mission's tapes in order, the missions in order, round again
@@ -653,8 +654,10 @@ for (const n of snaps) {
     // and with the load gap, as weeks from 30 Nov have it
     const PG = applyGap(applyLevels(parseCatalog(CAT), T.items), 2);
     for (const S of STATIONS) for (const w of [0, 1, 2, 3]) { const segs = build(S, w, PG); audit(`levels and gap ${S.key} week ${w}`, S, segs); clockAudit(`levels and gap ${S.key} week ${w}`, S, segs, undefined, ID, before(S, w, PG)); }
-    // Mission Control with its levels: how much dead air the tapes lose, and where the hourly IDs go.
+    // Mission Control with its levels: a year of weeks, each going on from the one before (from 1 Feb 2027 some start in
+    // a stretch after closed-up dead air), how much dead air the tapes lose, and where the hourly IDs go.
     const K = STATIONS.find((x) => x.key === 'mission');
+    if (K) for (let w = 4, prev = build(K, 3, PG); w < 60; w++) { const segs = build(K, w, PG); clockAudit(`levels and gap ${K.key} week ${w}`, K, segs, undefined, ID, prev, { week: w }); prev = segs; }
     if (K && PG.tapes.some((x) => x.gaps)) {
       const ls = require('./loudness_survey.js');
       if (ls.CLOSE_MIN !== api.CLOSE_MIN || ls.CLOSE_KEEP !== api.CLOSE_KEEP || ls.CLOSE_RUN !== api.CLOSE_RUN) bad(`the page closes up dead air over ${api.CLOSE_MIN} s to ${api.CLOSE_KEEP} s at each end, joined across ${api.CLOSE_RUN} s; the measuring lays the pauses for ${ls.CLOSE_MIN}, ${ls.CLOSE_KEEP} and ${ls.CLOSE_RUN} s`);
@@ -732,8 +735,12 @@ for (const n of snaps) {
     }
     return st;
   };
+  // A talk station's lineup in the catalog is one week's, the next by the clock (tools/ndlib.py head_catalog), so it's
+  // checked in that week. In another, KOTW's sun sets at another time and a stop can be cut to a second, as it never is on
+  // the air: with the weeks of 18 January and 8 February 2027 that would have failed here, the week before each.
+  const next = weekAt((process.env.ND_NOW ? Date.parse(process.env.ND_NOW) : Date.now()) / 1000) + 1, weeksOf = (S) => (S.type === 'talk' ? [next] : [0, 1, 2, 3]);
   const sweeps = Object.fromEntries(STATIONS.filter((x) => x.type === 'music').map((x) => [x.key, []]));
-  for (const S of STATIONS) for (const w of [0, 1, 2, 3]) {
+  for (const S of STATIONS) for (const w of weeksOf(S)) {
     const segs = build(S, w, PB12), label = `${PB} s breaks ${S.key} week ${w}`;
     const ck = {}; audit(label, S, segs); clockAudit(label, S, segs, ck, PB, S.type === 'feed' && w ? build(S, w - 1, PB12) : null);
     runOrder(label, segs);
@@ -750,8 +757,8 @@ for (const n of snaps) {
     if (!recs[S.key]) continue; // waiting for its announcer
     const st = fitStats(S, segs);
     if (st.none) bad(`${label}: ${st.none} breaks too short for any recording`);
-    if (st.skipped && w === 0) console.log(`${PB} s breaks ${S.call}: ${st.skipped} of ${st.breaks} breaks too short for the recording next in turn, so the next one that fits`);
-    if (w === 0) console.log(`${PB} s breaks ${S.call}: ${st.breaks} breaks, ${st.tight >= 0 ? `every recording fits every one of its kind (${st.tight.toFixed(2)} s to spare at the tightest${S.quindar ? ', between the Quindar tones' : ''})` : 'some too short for a recording'}, the chime after ${Math.round(st.chime / st.breaks * 100)}%${st.jingle ? `, a jingle at ${st.jingle}` : ''}${ck.kept ? `; ${ck.kept} programs keep their slot with ${ID} s` : ''}`);
+    if (st.skipped && w === weeksOf(S)[0]) console.log(`${PB} s breaks ${S.call}: ${st.skipped} of ${st.breaks} breaks too short for the recording next in turn, so the next one that fits`);
+    if (w === weeksOf(S)[0]) console.log(`${PB} s breaks ${S.call}: ${st.breaks} breaks, ${st.tight >= 0 ? `every recording fits every one of its kind (${st.tight.toFixed(2)} s to spare at the tightest${S.quindar ? ', between the Quindar tones' : ''})` : 'some too short for a recording'}, the chime after ${Math.round(st.chime / st.breaks * 100)}%${st.jingle ? `, a jingle at ${st.jingle}` : ''}${ck.kept ? `; ${ck.kept} programs keep their slot with ${ID} s` : ''}`);
     if (S.type === 'music') {
       // one sweeper before the first record at or after :15, :30 and :45, the k-th never before k quarter hours
       const per = new Map();
