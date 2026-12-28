@@ -300,7 +300,7 @@ places every one and every station's week ends when it should.
 - Whodunit alone has about 80 series, more than its evenings hold at once. So the big names and the newest series start
   with the blocks, and the others with short runs join on Mondays spread through the year (`later`, a date a series),
   each when the ones before it have made room; until then the rotation plays them. Only a serial waits altogether: The
-  Shadow of Fu Manchu, until Dick Tracy's run is over.
+  Shadow of Fu Manchu, until the serials' hour has room for its three chapters a week.
 - A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so no chapter turns
   up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day; Planet
   Man, a serial without dates, is a strip (`strips`), its chapters in order on weeknights, and so are Easy Aces, whose
