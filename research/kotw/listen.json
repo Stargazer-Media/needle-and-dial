@@ -1,250 +1,115 @@
 [
  [
   [
-   "558 CAR 134 whole",
-   "car-134-22.3.77-part-2",
-   {
-    "through": true
-   }
-  ],
-  [
-   "558 James Ross 22 Mar whole",
+   "558 Caroline 2 Jul 77 1136",
    "1977-00-00-stuart-russell-caroline",
    {
-    "file": "1977 03 22 James Ross.mp3",
-    "through": true
-   }
-  ],
-  [
-   "558 Johnny Jason 22 Mar whole",
-   "1977-00-00-stuart-russell-caroline",
-   {
-    "file": "1977 03 22  Johnny Jason  rec. Clacton-Essex! SUPERB! VG!.mp3",
-    "through": true
-   }
-  ],
-  [
-   "558 CAR 133 end",
-   "car-133-18.3.77-plus-22.3.77-part-1",
-   {
-    "parts": [
-     [
-      3300,
-      5506
-     ]
-    ]
-   }
-  ],
-  [
-   "558 CAR 138 start",
-   "car-138-22.3.77-part-2",
-   {
+    "file": "1977 07 02 Caroline  1136-1313-TonyAllan-SteveKent.mp3",
     "parts": [
      [
       0,
-      2100
+      180
+     ],
+     [
+      600,
+      720
+     ],
+     [
+      1200,
+      1320
+     ],
+     [
+      1800,
+      1920
+     ],
+     [
+      2340,
+      2460
      ]
     ]
    }
   ],
   [
-   "558 22 Mar and NYE start",
+   "558 Caroline 4 Jun 77 1119",
    "1977-00-00-stuart-russell-caroline",
    {
-    "file": "1977 03 22 and NY Eve 1979 12 31.mp3",
+    "file": "1977 06 04 Caroline  1119-1432-MarkLawrence-JamesRoss.mp3",
     "parts": [
      [
-      0,
-      2700
+      780,
+      960
+     ],
+     [
+      1500,
+      1620
+     ],
+     [
+      2400,
+      2520
+     ],
+     [
+      3180,
+      3360
      ]
     ]
    }
   ],
   [
-   "558 Foster Ross end",
+   "558 Foster Ross jump",
    "1977-00-00-stuart-russell-caroline",
    {
     "file": "1977 03 22 Caroline  EdFoster-JamesRoss1012-1215.mp3",
     "parts": [
      [
-      4700,
-      7356
+      4200,
+      5100
      ]
     ]
    }
   ],
   [
-   "870 Unicorn 9 Mar",
-   "pirate-cat-radio-unicornuniverse",
+   "558 Radio 390 14 Jun 67 1135",
+   "caroline-26-08-1974-2105-2215-graham-gill",
    {
-    "file": "UnicornUniverse-20100309.mp3",
+    "file": "390 14 06 1967 1135-1238 David Sinclair & Graham Gill.mp3",
     "parts": [
      [
       0,
-      300
+      180
      ],
      [
-      6572,
-      6902
+      600,
+      720
+     ],
+     [
+      1200,
+      1320
+     ],
+     [
+      1800,
+      1920
+     ],
+     [
+      2340,
+      2460
      ]
     ]
    }
   ],
   [
-   "870 Passerby 10 Mar",
-   "pirate-cat-radio-passerby",
-   {
-    "file": "Passerby-20100310.mp3",
-    "parts": [
-     [
-      0,
-      300
-     ],
-     [
-      6573,
-      6903
-     ]
-    ]
-   }
-  ],
-  [
-   "870 Sounds 1 Apr",
+   "870 Sounds 15 Apr",
    "pirate-cat-radio-soundsfromthestreet",
    {
-    "file": "SoundsFromTheStreet-20100401.mp3",
-    "parts": [
-     [
-      0,
-      300
-     ],
-     [
-      6880,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "870 Pregame 9 Mar",
-   "pirate-cat-radio-thepregameritual",
-   {
-    "file": "ThePregameRitual-20100309.mp3",
-    "parts": [
-     [
-      0,
-      300
-     ],
-     [
-      6880,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "870 Punch 20 Apr",
-   "pirate-cat-radio-setuppunch",
-   {
-    "file": "SetUpPunch-20100420.mp3",
-    "parts": [
-     [
-      0,
-      300
-     ],
-     [
-      6881,
-      7211
-     ]
-    ]
-   }
-  ],
-  [
-   "870 Pixie 2 Jul",
-   "pirate-cat-radio-pixiesbordello",
-   {
-    "file": "PixiesBordello-20100702.mp3",
-    "parts": [
-     [
-      0,
-      300
-     ],
-     [
-      6880,
-      7210
-     ]
-    ]
-   }
-  ],
-  [
-   "870 Waiting 15 Apr",
-   "pirate-cat-radio-thewaitingroom",
-   {
-    "file": "TheWaitingRoom-20100415.mp3",
-    "parts": [
-     [
-      0,
-      300
-     ],
-     [
-      6881,
-      7211
-     ]
-    ]
-   }
-  ],
-  [
-   "skip",
-   "KGLRDrops",
-   {
-    "file": "Drops/KGLR Drops/Basic Drops/Chali 2na basic drop.mp3"
-   }
-  ],
-  [
-   "558 Laser 22 Mar 87 2PM",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser 1987/Laser  1987 03 22  1415-1555 Laser Hot Hits - Paul Jackson, John Anthony.mp3",
+    "file": "SoundsFromTheStreet-20100415.mp3",
     "every": 600
    }
   ],
   [
-   "558 Big L Dave Dennis 65",
-   "s-l1600_202509",
+   "558 Tour of the ship 13 Aug 77",
+   "caroline-13-08-1977-1110-1237-stuart-russell-roger-matthews-tour-round-ship-mi-a",
    {
-    "file": "1965 03 04  London 04.03.65 Dave Dennis 12.25 - 13.32 SUPERB Quality!.mp3",
+    "file": "Caroline - 13-08-1977 - 1110-1237 - Stuart Russell & Roger Matthews - Tour Round Ship Mi Amigo - uk time 1010-1137.mp3",
     "every": 600
-   }
-  ],
-  [
-   "558 Big L Everett 4 Feb 67",
-   "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club",
-   {
-    "file": "London 04 02 1967 1422-1454 Kenny Everett.mp3",
-    "every": 420
-   }
-  ],
-  [
-   "558 Laser 22 Mar 87 10AM",
-   "laser-1987-02-03-0720-1400-various-djs",
-   {
-    "file": "Laser 1987/Laser  1987 03 22  1000-1200 Bill Reeds, Paul Jackson.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 Atlantis Snap 5AM",
-   "atlantis-04-06-1974-1805-1950-debbie-england-blast-off",
-   {
-    "file": "Atlantis - 13-06-1974 - 0500-0600 - Steve England - Snack Crackle And Pop.mp3",
-    "every": 600
-   }
-  ],
-  [
-   "558 RNI 15 Mar 71 5:45PM",
-   "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie",
-   {
-    "file": "RNI 15 03 1971 1745-1830 Dave Rodgers & Alan West.mp3",
-    "every": 420
    }
   ]
  ]
