@@ -276,6 +276,10 @@ sweeper: Seventy-five years of timing, and it still kills. Laugh Line, twelve-fo
 trouble: Laugh Line, twelve-forty. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Blanc /blˈæŋk/ /blˈaŋk/
+pron: McGee /məɡˈi/
+pron: Amos 'n' Andy /ˈAməs ən ˈændi/
+pron: Durante /dəɹˈænti/
+pron: Bickersons /bˈɪkəɹsənz/
 promo season: Christmas with Jack Benny, Gildersleeve and the gang, all through the holidays. Laugh Line, twelve-forty.
 opener: Starting January fourth.
 promo shows: Jack Benny, Our Miss Brooks and Gildersleeve, as they first aired. Laugh Line, twelve-forty.
@@ -315,6 +319,34 @@ name the-mel-blanc-show: An hour of The Mel Blanc Show.
 name the-harold-peary-show: An hour of The Harold Peary Show.
 name bright-star: An hour of Bright Star.
 name old-gold-comedy-theater: An hour of Old Gold Comedy Theater.
+name fibber-mcgee-and-molly: Three hours of Fibber McGee and Molly.
+name bob-and-ray: Three hours of Bob and Ray.
+name amos-n-andy: Three hours of Amos 'n' Andy.
+name the-fred-allen-show: Three hours of The Fred Allen Show.
+name the-burns-and-allen-show: Three hours of The Burns and Allen Show.
+name the-red-skelton-show: Three hours of The Red Skelton Show.
+name edgar-bergen-and-charlie-mccarthy: Three hours of Edgar Bergen and Charlie McCarthy.
+name the-life-of-riley: Three hours of The Life of Riley.
+name you-bet-your-life: Two hours of You Bet Your Life.
+name the-eddie-cantor-show: Two hours of The Eddie Cantor Show.
+name the-bob-hope-show: Two hours of The Bob Hope Show.
+name the-aldrich-family: Two hours of The Aldrich Family.
+name my-favorite-husband: An hour of My Favorite Husband.
+name the-adventures-of-ozzie-and-harriet: An hour of The Adventures of Ozzie and Harriet.
+name the-martin-and-lewis-show: An hour of The Martin and Lewis Show.
+name the-judy-canova-show: An hour of The Judy Canova Show.
+name it-pays-to-be-ignorant: An hour of It Pays to Be Ignorant.
+name a-date-with-judy: An hour of A Date with Judy.
+name the-alan-young-show: An hour of The Alan Young Show.
+name the-adventures-of-archie-andrews: An hour of The Adventures of Archie Andrews.
+name the-henry-morgan-show: An hour of The Henry Morgan Show.
+name blondie: An hour of Blondie.
+name the-jimmy-durante-show: An hour of The Jimmy Durante Show.
+name ethel-and-albert: An hour of Ethel and Albert.
+name the-magnificent-montague: An hour of The Magnificent Montague.
+name the-milton-berle-show: An hour of The Milton Berle Show.
+name beulah: An hour of Beulah.
+name the-bickersons: An hour of The Bickersons.
 promo christmas-greeting: Merry Christmas from Laugh Line, twelve-forty. Our jokes keep longer than the fruitcake.
 promo newyear-greeting: Happy New Year from Laugh Line, twelve-forty. New year, same old jokes.
 promo easter: An Easter show every evening this week, and on Easter Sunday, Jack Benny's Easters, one after another. Laugh Line, twelve-forty.
