@@ -61,7 +61,7 @@ promo tonight et: Tonight from six to eleven Eastern: detective shows as they fi
 promo tonight ct: Tonight from five to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
 promo tonight mt: Today from four to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
 promo tonight pt: Today from three to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
-promo more: The Saint, Sherlock Holmes, Ellery Queen and Gang Busters, as they first aired. Whodunit, six-forty.
+promo more: The Saint, Sherlock Holmes, The Green Hornet and Gang Busters, as they first aired. Whodunit, six-forty.
 promo chapters et: Today from five to six Eastern: the detective serials, a chapter at a time. Whodunit, six-forty.
 promo chapters ct: Today from four to five: the detective serials, a chapter at a time. Whodunit, six-forty.
 promo chapters mt: Today from three to four: the detective serials, a chapter at a time. Whodunit, six-forty.

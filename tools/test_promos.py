@@ -118,6 +118,8 @@ cat = {'whodunit': {'n': [night(d, '18:00', [jd(d)] + [at_mark(d, '20:30', 'Sher
        'laugh': {'n': [night('2027-01-06', '17:00', [{'i': 'x', 'n': 'Easy Aces', 'e': 'x'}]), night('2027-01-06', '19:00', [{'i': 'x', 'n': 'Duffy\'s Tavern', 'e': 'x'}])]},
        'storytime': {'n': [{'a': at(k, '2027-01-10', '21:00'), 'e': 0, 'x': 0, 'g': 'author', 'p': [{'i': 'x', 'n': 'Jacob & Wilhelm Grimm', 'e': 'x', 's': 0}]}]},
        'gramophone': {'w': [[at(k, '2027-01-10', '08:00'), at(k, '2027-01-10', '09:00')]]}}
+for key, named in promos.MORE.items():  # the rotation's
+    cat[key]['s'] = [{'i': 'x', 'n': n, 'e': []} for n in named]
 w = promos.windows(k, cat)
 L = round((week_start(k + 1) - week_start(k)).total_seconds())
 check(wins(w, 'whodunit', 'tonight') == [[at(k, d, '06:00'), at(k, d, '18:00'), 'tonight', '', 0] for d in days], 'a tonight line from 6 AM until its block, on the days it plays')
@@ -137,8 +139,10 @@ check(wins(w, 'rocket', 'cadets') == [[at(k, d, '06:00'), at(k, d, '17:00'), 'ca
       and wins(w, 'rocket', 'superman') == [[at(k, days[0], '06:00'), at(k, days[0], '17:15'), 'superman', '', 0]], 'Superman\'s line on the days he\'s on, until 5:15')
 check(wins(w, 'laugh', 'quarters') == [[at(k, '2027-01-06', '06:00'), at(k, '2027-01-06', '17:00'), 'quarters', '', 0]]
       and wins(w, 'laugh', 'tonight') == [[at(k, '2027-01-06', '06:00'), at(k, '2027-01-06', '19:00'), 'tonight', '', 0]], 'the daily quarter hours\' line until 5 PM, and the evening\'s until 7')
-for key in ('whodunit', 'midnight', 'saddle', 'laugh'):
-    check([x[2] for x in wins(w, key) if x[:2] == [0, L]] == ['shows', 'more'], f'{key}: its two lines of its shows, all week')
+for key in promos.MORE:
+    check([x[2] for x in wins(w, key) if x[:2] == [0, L] and x[2] != 'science'] == ['shows', 'more'], f'{key}: its two lines of its shows, all week')
+    cat[key]['s'].pop()
+    check(not wins(promos.windows(k, cat), key, 'more'), f'{key}: no second line in a week without a show it names')
 check(wins(w, 'storytime', 'writer') == [[0, at(k, '2027-01-10', '21:00'), 'writer', 'jacob-and-wilhelm-grimm', 0]], 'the writer of the week until Sunday\'s hour')
 check(wins(w, 'gramophone', 'sacred') == [[0, at(k, '2027-01-10', '08:00'), 'sacred', '', 1], [at(k, '2027-01-10', '09:00'), L, 'sacred', '', 0]],
       'the sacred hour\'s line opened until its first hour, then on its own')
@@ -177,6 +181,7 @@ for (st, ln), zs in zoned.items():
 for st in blocks.CFG['prime']:
     lib = json.loads((ROOT / 'catalog' / f'{st}.json').read_text(encoding='utf-8'))
     S = blocks.series(st, lib)
+    check(set(promos.MORE[st]) <= {x['show'] for x in S.values()}, f'{st}: its second line of its shows names one it hasn\'t: {sorted(set(promos.MORE[st]) - {x["show"] for x in S.values()})}')
     keep = blocks.slot_only(st, S)
     want = {promos.slug(S[n]['show']): blocks._marathon_hours(len(x['eps'])) for n, x in S.items() if n not in keep and blocks._marathon_hours(len(x['eps']))}
     has = names.get(st, {})
