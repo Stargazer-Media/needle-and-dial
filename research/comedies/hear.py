@@ -202,10 +202,13 @@ def hurt(m):
     a stretch here and there misses. Damaged spots, which play as bursts of noise: they show as a peak further over full
     scale than a recording's own sound goes, and cost 6 at 6 decibels over and 20 at 34. A file whose format changes partway,
     which players and the meter lose hold of: its loudness comes out below the middle level of its talk. And one that breaks
-    off a tenth or more before the length its uploader's item gives."""
+    off, a tenth or more before the length its uploader's item gives and a twentieth before the end of its slot. That length
+    may be wrong itself, twice the show's or a guess: the file's size then makes it shorter."""
     if m.get('error') or m.get('prog') is None:
         return 0
-    return (min(20, 3 + m['TP'] / 2) if m['TP'] >= 6 else 0) + 10 * (m['I'] < m['prog'] - 5) + 10 * (m['dur'] < 0.9 * m['d'])
+    given, slot = min(m['d'], m['bytes'] / 125 / m['kbps']), min(copies.SLOTS, key=lambda s: abs(s - m['d']))
+    short = m['dur'] < 0.9 * given and m['dur'] < 0.95 * slot
+    return (min(20, 3 + m['TP'] / 2) if m['TP'] >= 6 else 0) + 10 * (m['I'] < m['prog'] - 5) + 10 * short
 
 
 def faults():
