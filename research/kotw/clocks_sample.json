@@ -1702,5 +1702,15 @@
 {"sh": "yourtown", "dt": "2013-08-30", "i": "1110KbndYourTown83013", "f": "Yt130830BizSales.mp3", "d": 584},
 {"sh": "yourtown", "dt": "2013-09-11", "i": "1110KbndYourTown91113", "f": "Yt130911LivingWell.mp3", "d": 611},
 {"sh": "yourtown", "dt": "2012-11-30", "i": "1110KbndYourTown113012", "f": "Yt121130PeterThePlanner.mp3", "d": 803}
+]},
+{"name":"Gassaway, West Virginia; KCHW in Chewelah, Washington; the United States Air Force","hours":4.1,"files":[
+{"sh": "bps", "dt": null, "i": "bluegrass-radio-show", "f": "Bluegrass_RadioShow_037.mp3", "d": 3634},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113538", "f": "DJH 122 Jazz French Horn.mp3", "d": 3516},
+{"sh": "drjazz", "dt": null, "i": "radio4all-113563", "f": "DJH 123 Hollywood Jazz.mp3", "d": 3509},
+{"sh": "cmt", "dt": null, "i": "4bfba4d0-8ad0-4a86-a592-250a9728b177", "f": "Country Music Time (Air Force) xx-xx-xx (098) First Song - Diamond Joe - 2266b73e5d37b7fe.mp3", "d": 782},
+{"sh": "cmt", "dt": null, "i": "2039a5c0-620c-465d-8108-20a16bdd6130", "f": "Country Music Time Rise And Shine (Tommy Cash) - 55e42bb6e5851da3.mp3", "d": 783},
+{"sh": "cmt", "dt": null, "i": "c62bc2e0-fe20-400a-b64a-e996319ed8ee", "f": "Country Music Time I'm Gonna Change Everything (Jim Reeves) - 7d46203684b274f2.mp3", "d": 812},
+{"sh": "cmt", "dt": null, "i": "66c6c4cd-d379-434b-907c-ff1a7cceaafb", "f": "Country Music Time Bimbo, Bimbo. Guest, Jim Reeves - 0ee452a48b6ad1a1.mp3", "d": 816},
+{"sh": "cmt", "dt": null, "i": "3d17763d-f7aa-4bc6-b9c1-5824dfce1c57", "f": "country_music_time_air_force_1959-xx-xx_first_song_oklahoma_hills_-_guest_jim_reeves - fb575ac16b3b0e7b.mp3", "d": 838}
 ]}
 ]}
