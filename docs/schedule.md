@@ -211,25 +211,36 @@ places every one and every station's week ends when it should.
 - **Prime time** (Eastern; a window's `over` is how late a crowded night may run, a Sunday's no later than midnight,
   when its week ends: audit O16, 21 Dec 2026):
 
-  | Station | Evening | Earlier, for children |
+  | Station | Evening | Earlier: children's shows and daily serials |
   |---|---|---|
-  | Whodunit | 7 to 11 PM | |
-  | Midnight | 9 PM to 1 AM | |
-  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM: Space Patrol, Tom Corbett, Buck Rogers, Planet Man |
-  | Prairie | 8 to 11 PM | 5 to 8 PM: The Lone Ranger, Challenge of the Yukon, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Lightning Jim |
+  | Whodunit | 6 to 11 PM | 5 to 6 PM: Perry Mason, I Love a Mystery, Dick Tracy, The Shadow of Fu Manchu |
+  | Midnight | 9 PM to 1 AM | 5 to 6 PM: Chandu the Magician on weekdays, The Shadow on Sundays |
+  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM: Superman, Space Patrol, Tom Corbett, Buck Rogers, Flash Gordon, Planet Man, Magic Island, The Blue Beetle, Captain Starr of Space |
+  | Prairie | 8 to 11 PM | 5 to 8 PM: The Lone Ranger, Challenge of the Yukon, The Cisco Kid, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Red Ryder, Tom Mix, Tennessee Jed, Bobby Benson, Straight Arrow, Sky King, The Silver Eagle, Lightning Jim |
   | Laugh Line | 7 to 10 PM | |
 
 - A night plays each series' next week of its first run: the episodes of one week, each on the weekday it first aired
   (from its air date), a week of the run a week, in air-date order. A series that moved nights moves with them; one at
   the end of its run rests as many weeks as it ran, its slots going back to the rotation, then starts again. A night's
   order is by length of run, longest first, after the known original slots (`fixed`): the Jack Benny Program at 7 PM
-  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, and Johnny Dollar's 1955 to 1956 serial at
-  8 on weeknights. A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so
-  no chapter turns up out of place; Planet Man, a serial without dates, is a strip (`strips`), its chapters in order on
-  weeknights. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call of
+  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, Johnny Dollar's 1955 to 1956 serial at
+  8 on weeknights, and, of the classics added in January 2027, The Shadow at 5:30 on Sundays, Superman at 5:15 on
+  weekdays, Sherlock Holmes at 8:30 on Mondays and Gang Busters at 9 on Saturdays, their hours in Radio Mirror's
+  listings of 1940 to 1951. A run can start partway, at the broadcast `begin` names, where the show is on its known
+  night or its serial at a first chapter: Sherlock Holmes in May 1944, on Mondays, and I Love a Mystery with "The Thing
+  That Cries in the Night".
+- Whodunit alone has about 80 series, more than its evenings hold at once. So the big names start with the blocks, and
+  the shortest runs join on Mondays spread through the year (`later`, a date a series), each when the ones before it
+  have made room; until then their episodes play only in the rotation, a serial's or a short series' not at all.
+- A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so
+  no chapter turns up out of place; a serial without dates is a strip (`strips`), its chapters in order on
+  its days: Planet Man, Magic Island and Tennessee Jed on weekdays, The Blue Beetle on Wednesdays and Fridays. A series
+  without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call of
   6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
-  Adventures of Frank Race, Box 13 and Bold Venture; Midnight's Obsession, The Devil and Mr. O, The Weird Circle, Murder
-  at Midnight, The Sealed Book and Chet Chetter's Tales from the Morgue; Prairie's Frontier Town and Lightning Jim;
+  Adventures of Frank Race, Box 13, Bold Venture, Mystery Is My Hobby and That Hammer Guy; Midnight's Obsession, The
+  Devil and Mr. O, The Weird Circle, Murder at Midnight, The Sealed Book, Chet Chetter's Tales from the Morgue and Dark
+  Venture; Rocket's Captain Starr of Space; Prairie's Frontier Town, Lightning Jim, Frontier Fighters, Dr. Sixgun,
+  Horizons West and Melody Ranch, whose undated half follows its dated one;
   Laugh Line's The Damon Runyon Theatre and Bright Star.
 - **Marathons.** Saturday and Sunday from 1 PM, each station plays one series for one to three hours by the length of
   its run (200 episodes or more, three; 100, two; 26, one), from where its last marathon ended, the series in turn,
@@ -764,9 +775,11 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   so a line names only what that week plays: the Christmas lines until their moments (A Christmas Carol's until 6 PM
   on Christmas Eve) and the seasonal ones until the Christmas programs end; in the week before the blocks, the lines
   with no day of their own, after the opener ("Starting January fourth."); in a block week, a "tonight" line from
-  6 AM until its block on the days the block plays, so "today" is one day in all four zones, the marathon lines until
+  6 AM until its block on the days the block plays, so "today" is one day in all four zones, and another the same way
+  for the earlier hours (`EARLY`: the children's shows, the daily serials, Chandu), the marathon lines until
   their start with the week's series, the writer of the week until Sunday's hour, Johnny Dollar's line in a week the
-  serial plays all five weeknights, the Lone Ranger's on the days he rides at 7:30.
+  serial plays all five weeknights, and a show's own on the days it plays at the hour it's known for (`KNOWN`): the
+  Lone Ranger's at 7:30, The Shadow's at 5:30 on Sundays, Superman's at 5:15, Sherlock Holmes's at 8:30 on Mondays.
 - `promoPass` in `src/engine.js` gives each such break to the line whose window holds it that aired longest ago, none
   again within four hours (`PROMO_SPACE`): the same for every listener.
 - The page plays the take for the listener's clock (`promoTake`, `promoZone`): a line that names a time was recorded
