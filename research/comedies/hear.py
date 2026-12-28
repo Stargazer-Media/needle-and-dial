@@ -62,6 +62,9 @@ MODERN = re.compile(r"\b(?:podcasts?|web ?site|dot com|www|internet|old[- ]time 
 YEAR = re.compile(r"\b(?:(?:from|of|in|on|dated?) (?:[a-z]+ \d+(?:st|nd|rd|th)?,? |[a-z]+,? (?:of )?)?19[2-6]\d|nineteen (?:twenty|thirty|forty|fifty)[a-z -]*)\b", re.I)
 
 
+CLOCK = (890, 1790, 3590)  # seconds: the longest recording that can start on a quarter hour, a half hour and an hour
+
+
 def tier(k):
     """How much of the sound a copy's bit rate keeps: 2 from 96 kb/s, 1 from 48, 0 below."""
     return 2 if k >= 96 else 1 if k >= 48 else 0
@@ -142,14 +145,27 @@ def score(c, q):
     return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip'])
 
 
+def step(secs):
+    """Which marks of the station's clock a recording can start on (tools/blocks.py step_for): 0 the quarter hours, 1 the
+    half hours, 2 the hours, 3 for one of over an hour."""
+    return sum(secs > most for most in CLOCK)
+
+
 def choose(cs, qs):
     """The number of the copy to keep: the best by score(); a set's before an item of its own that's hardly better, so the
-    Archive is asked for fewer. None if none could be measured."""
+    Archive is asked for fewer. But where that one runs a little past what the clock lets start on a half hour (or a
+    quarter hour, or an hour) and another that sounds nearly as good doesn't, that other: a show of 30 minutes and 5
+    seconds can't go on at 9:30, and leaves half an hour to fill. None if none could be measured."""
     ok = [n for n, q in enumerate(qs) if q]
     if not ok:
         return None
-    top = max(score(cs[n], qs[n]) for n in ok)
-    return min((n for n in ok if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (cs[n]['x'], -score(cs[n], qs[n])))
+
+    def best(ns):
+        top = max(score(cs[n], qs[n]) for n in ns)
+        return min((n for n in ns if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (cs[n]['x'], -score(cs[n], qs[n])))
+    first = best(ok)
+    fits = [n for n in ok if step(cs[n]['s']) < step(cs[first]['s']) and cs[n]['s'] >= cs[first]['s'] - 75 and score(cs[n], qs[n]) >= score(cs[first], qs[first]) - 4]
+    return best(fits) if fits else first
 
 
 def order(cs, qs):

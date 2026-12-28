@@ -9,7 +9,9 @@ of one week of the run, each on the weekday it first aired (from its air date), 
 air-date order. A series that moved nights moves with them. A series at the end of its run rests for as many weeks as
 it ran, then starts again, and its slots go back to the rotation meanwhile. A night's order is by length of run,
 longest first, after the known original slots (fixed: Jack Benny at 7 on Sundays, The Lone Ranger at 7:30, Johnny
-Dollar's 1955-56 serial at 8). A serial, or a series of fewer than `short` episodes, plays only there (slotOnly), and
+Dollar's 1955-56 serial at 8). A series named in `begin` starts its run with the week of that date, when it took the
+night and hour it's known for (Laugh Line's comedies of the 1946-47 season), and the weeks before it come at the run's
+end: Fibber McGee and Molly would otherwise have been two years on Mondays first. A serial, or a series of fewer than `short` episodes, plays only there (slotOnly), and
 leaves the rotation: no part of a serial turns up out of place. A serial with no dates (Planet Man) is a strip, its
 chapters in order on the days it names. Undated episodes of other series stay in the rotation alone.
 
@@ -142,6 +144,12 @@ def _weeks(eps):
     return [[(w, i, e) for w, _y, i, e in sorted(v, key=lambda z: z[1])] for _m, v in sorted(by.items())]
 
 
+def _begun(weeks, day):
+    """A run (_weeks) from the week of its first broadcast on or after `day`, the weeks before that at its end."""
+    n = next((w for w, wk in enumerate(weeks) if ndlib._air(wk[-1][2])[:10] >= day), 0)
+    return weeks[n:] + weeks[:n]
+
+
 def _turn(n, j):
     """Which of a run's n weeks plays in block week j: each in turn, then as many weeks of rest; None while resting."""
     r = j % (2 * n)
@@ -223,15 +231,16 @@ def strips_of(key):
 
 def _runs(key, S):
     """Each series' run as prime time plays it, week by week: [[(weekday, item, line)]]. A strip's (strips_of) are its
-    episodes in order, a week's worth to each week; the rest, the weeks they first aired (_weeks)."""
-    strips = strips_of(key)
+    episodes in order, a week's worth to each week; the rest, the weeks they first aired (_weeks), from the week the
+    settings start them at (begin) or their first."""
+    strips, begin = strips_of(key), CFG.get('begin', {}).get(key, {})
     out = {}
     for name, x in S.items():
         if name in strips:
             days, eps = [DAYS.index(d) for d in strips[name]], x['eps']
             out[name] = [[(d, i, e) for d, (i, e) in zip(days, eps[w * len(days):(w + 1) * len(days)], strict=False)] for w in range(math.ceil(len(eps) / len(days)))]
         else:
-            out[name] = _weeks(x['eps'])
+            out[name] = _begun(_weeks(x['eps']), begin.get(name, ''))
     return out
 
 
