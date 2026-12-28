@@ -40,8 +40,9 @@ on:
 permissions:
   contents: read
 
-# One survey at a time, on any branch; 840's weekly run waits in a line of its own (audit O15, 21 Dec 2026). GitHub keeps
-# one run waiting in a group and cancels it when another queues, so a survey elsewhere could hold the week up or cancel it.
+# One survey at a time, on any branch; 840's weekly run waits in a line of its own (audit O15, 21 Dec 2026), so a survey
+# elsewhere can't hold the week up. The rest wait their turn, in order (queue: max): by default GitHub keeps one run
+# waiting in a group, and cancels it when another queues.
 # Listening to KOTW's shows or to the spots asks the Archive for little and writes nothing down but its log, so no such run
 # waits for another.
 # The Easter survey and its listening (27 Dec 2026) don't wait either, nor do the pirates' parts, nor the comedies Laugh
@@ -49,18 +50,23 @@ permissions:
 concurrency:
   group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotw') || startsWith(inputs.parts, 'jumps_') || startsWith(inputs.parts, 'aired_') || startsWith(inputs.parts, 'played_') || startsWith(inputs.parts, 'late_') || startsWith(inputs.parts, 'easter') || startsWith(inputs.parts, 'pirates_') || startsWith(inputs.parts, 'comed') || startsWith(inputs.parts, 'classics') || startsWith(inputs.parts, 'classicheard_')) && format('-listen-{0}', github.run_id) || '' }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   parts:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read # who is in which lane (tools/lanes.py)
     outputs:
       parts: ${{ steps.parts.outputs.parts }}
+      matrix: ${{ steps.lanes.outputs.matrix }}
+      levels: ${{ steps.lanes.outputs.levels }}
       leykis_days: ${{ steps.week.outputs.leykis_days }}
       hendrie_days: ${{ steps.week.outputs.hendrie_days }}
     steps:
-      - if: ${{ inputs.week != '' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref }}
           persist-credentials: false
@@ -124,6 +130,14 @@ jobs:
               f.write('parts=' + json.dumps(asked) + '\n')
           print('parts:', ' '.join(asked))
           EOF
+      # The machines this run may hold: a lane for each part, and one for the levels (tools/lanes.py has the limit). 840's
+      # week goes as a short run, whatever is in it, so that no long one elsewhere holds it up
+      - id: lanes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARTS: ${{ steps.parts.outputs.parts }}
+          WEEK: ${{ inputs.week }}
+        run: python3 tools/lanes.py ${WEEK:+--short} part "$PARTS" ${WEEK:+levels}
 
   survey:
     needs: parts
@@ -132,8 +146,11 @@ jobs:
     timeout-minutes: 300 # a request an item: the Gramophone's 1,200 records take about 45 minutes, Art Bell's 5,200 items about two hours
     strategy:
       fail-fast: false # one part failing keeps the others' results
-      matrix:
-        part: ${{ fromJSON(needs.parts.outputs.parts) }}
+      matrix: ${{ fromJSON(needs.parts.outputs.matrix) }} # each part and its lane
+    # Its turn in the lane, so listening and measuring never hold every machine, whatever branches they're on (tools/lanes.py)
+    concurrency:
+      group: ${{ matrix.lane }}
+      queue: max
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -217,6 +234,12 @@ jobs:
     if: ${{ inputs.week != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      matrix:
+        lane: ['${{ needs.parts.outputs.levels }}']
+    concurrency: # its turn in the lane (tools/lanes.py)
+      group: ${{ matrix.lane }}
+      queue: max
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
