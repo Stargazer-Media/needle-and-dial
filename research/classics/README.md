@@ -70,8 +70,8 @@ the comedies', given `--classics`:
   March, and lets go of one whose title only seems to name a day.
 - The evenings run by the quarter hour, so a copy that fits one is played before a better one that runs a little past it, if it's nearly
   as good (`clock`): a serial's chapters often go about both whole and with their commercials cut.
-- Some copies are in `skip` though they're the right show, so that another stands in: twelve shows' have 20 to 55 seconds of silence
-  inside, left blank for a station's own commercials (I Was a Communist for the FBI, The Cisco Kid), where another copy has none. The
+- Some copies are in `skip` though they're the right show, so that another stands in: fourteen shows' have 20 to 55 seconds of silence
+  in them, most of it left blank for a station's own commercials (I Was a Communist for the FBI, The Cisco Kid), where another copy has none. The
   measuring that puts a show's loudness right (`catalog/measurements.json`) found them, as it does damaged spots (`hurt()`, `hear.py`).
 - `src/stations.json` has the evenings: which series have a night or an hour of their own, and the Mondays the shorter ones join on
   (`later`).
