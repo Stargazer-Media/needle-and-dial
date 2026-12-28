@@ -22,9 +22,9 @@ title), the next best copy is heard, and taken if it's better there.
 
 It's run twice. An upload is often under the wrong date, so once every broadcast has been heard, the second run hears every
 copy there is of those whose recording turned up under another date too, and of those on the dates that collectors have
-listed as mistaken for one another: most of the copies under a date have the right one, and pick.py goes by them. After
-that a run finds nothing left to hear, unless a broadcast's copies have changed, or the rule has and picks one that hasn't
-been heard.
+listed as mistaken for one another: most of the copies under a date have the right one, and pick.py goes by them. It hears
+every copy, too, of those that somebody of our own day introduces on all the ones heard so far. After that a run finds
+nothing left to hear, unless a broadcast's copies have changed, or the rule has and picks one that hasn't been heard.
 
 The words go to the run's log and nowhere else, as KOTW's do (research/kotw/listen.py); what's saved, in
 research/library/comedyheard_N.json.gz, is the numbers. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg
@@ -201,11 +201,14 @@ def before():
 
 
 def twice(known, sets):
-    """The broadcasts, of those heard, whose recording another date has too (alike.py), and those on the dates that
-    collectors have found mistaken for one another (series.json's "wrong")."""
+    """The broadcasts, of those heard, to hear every copy of: those whose recording another date has too (alike.py), those
+    on the dates that collectors have found mistaken for one another (series.json's "wrong"), and those that somebody of
+    our own day introduces on every copy heard so far."""
     heard, out = defaultdict(list), {(name, d) for name, cfg in sets.items() for was, right in cfg.get('wrong', {}).items() for d in (was, *right)}
     for at, row in known.items():
         heard[at[0]] += [(at, h['sketch']) for h in row.get('heard', [])]
+        if row.get('heard') and not any(fit(h)[1] for h in row['heard']):
+            out.add(at)
     for name, its in heard.items():
         having, apart = defaultdict(set), {((name, a), (name, b)) for a, b in sets.get(name, {}).get('again', [])}
         for (at, _), group in zip(its, alike.groups(its, apart=apart), strict=True):
