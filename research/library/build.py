@@ -1320,19 +1320,24 @@ def best_copies(key, cat, data, meas):
 HOLIDAYS = (('01-01', '01-08'), ('02-07', '02-21'), ('03-15', '04-30'), ('10-20', '12-31'))  # New Year's, Valentine's Day, Easter, and from Halloween to Christmas
 
 
-def comedies(key):
-    """Laugh Line's comedies beyond the OTRR's sets (Matt's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording
-    of each broadcast that research/comedies picked (comedypicks.json.gz, in the order they aired), less those kept for a
+def picked(key):
+    """A station's series beyond the OTRR's sets (Matt's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording of
+    each broadcast that research/comedies picked, in the order they aired (comedypicks.json.gz for Laugh Line, and
+    classicpicks.json.gz for the others, research/classics/series.json saying whose each series is), less those kept for a
     holiday; and why each that's left out is. The series with the most to play come first. A holiday's name in the title
-    of an episode that aired out of its season (HOLIDAYS) keeps nothing back: a serial sells Christmas cards in August."""
-    path = os.path.join(HERE, 'comedypicks.json.gz')
+    of an episode that aired out of its season (HOLIDAYS) keeps nothing back: a serial sells Christmas cards in August. Nor
+    is a chapter of a story in parts kept back (a series' serial), or the story would have a hole each December."""
+    stem = 'comedypicks' if key == 'laugh' else 'classicpicks'
+    of = {n: c for n, c in read('research', 'classics', 'series.json')['series'].items() if c['station'] == key} if key != 'laugh' else None
     out, why = {}, defaultdict(int)
-    for name, rows in (load('comedypicks')['series'] if key == 'laugh' and os.path.exists(path) else {}).items():
-        runs, at = [], {}
+    for name, rows in (load(stem)['series'] if os.path.exists(os.path.join(HERE, stem + '.json.gz')) else {}).items():
+        if of is not None and name not in of:
+            continue
+        runs, at, serial = [], {}, of is not None and of[name].get('serial')
         for i, f, secs, t, d in rows:
             if '|' in f:
                 why['a file name the catalogs can\'t hold'] += 1
-            elif ((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31'):
+            elif not serial and (((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31')):
                 why['holiday'] += 1
             else:
                 # A set's episodes go together, but those without a date, which play in this order, one after another
@@ -1357,7 +1362,7 @@ def otr(screen):
         # A series of more.json's is made again each time from its sources (its OTRR set too, where it has one), as
         # best_copies chooses them, so a second build makes the same catalog.
         cfgs = more().get(key, {})
-        added, kept_back = comedies(key)
+        added, kept_back = picked(key)
         cat['s'] = [x for x in cat['s'] if x['n'] not in cfgs and x['n'] not in added]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
@@ -1376,6 +1381,8 @@ def otr(screen):
             if sid in NOT_PICKED or sid in RESERVED_SERIES or sid not in data:
                 continue
             name = series_name(r, names)
+            if name in added:  # picked over in full, this set's copies with the rest
+                continue
             cfg = cfgs.get(name, {})
             have = by.get(sid, dict({'i': sid, 'n': name}, **({'b': cfg['block']} if cfg.get('block') else {}), e=[]))
             lines = list(have['e'])
