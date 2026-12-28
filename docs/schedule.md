@@ -197,8 +197,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   Matt asked.
 - A series Matt asked to have, or have more of, beyond the OTRR's sets (`research/library/more.json`, 5 Dec) comes from
   the uploads named there: on Rocket, more 2000 Plus; Exploring Tomorrow, Tales of Tomorrow, Beyond Tomorrow, Tom
-  Corbett, Space Cadet and Buck Rogers in the 25th Century; and its nonfiction (below). Uploads of the broadcasts
-  only: not copies mirrored from podcasts, which can carry a host's introduction, nor records or TV soundtracks.
+  Corbett and Space Cadet; and its nonfiction (below). Uploads of the broadcasts only: not copies mirrored from
+  podcasts, which can carry a host's introduction, nor records or TV soundtracks.
   - The copies of one episode are one episode however they name it: by its title, the names in its brackets or after
     an "aka", its part ("Part 1", "001", "p1"), its number where the series' titles number episodes, and the aliases
     `more.json` gives where an upload renamed one ("No Way Out" and "Overpopulation"). Of them it keeps one, the
