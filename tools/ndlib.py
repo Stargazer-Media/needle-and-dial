@@ -147,7 +147,7 @@ def head_catalog(week=None, left_off=True):
         out['nocturne'] = dict(out['nocturne'], w=[w for w in out['nocturne']['w'] if work(w, out['nocturne']['i']) not in xmas])
     if 'numbers' in out:
         lib = out['numbers']
-        out['numbers'] = numbers_crate(lib, k)
+        out['numbers'] = without_shows(numbers_crate(lib, k), near_season(k))
         if 'holiday' in out and not mine and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
             out['numbers']['h'] = lib['h']  # its Christmas and New Year's shows, with the other stations' holiday programs
     return out
@@ -279,6 +279,14 @@ def without_works(lib, h, key):
     works = {(w['c'], w['n']) for w in h[key]['w']} if files and key == 'nocturne' else set()
     mine = lambda w: (w['c'], w.get('n')) in works or any(f"{w.get('i') or lib.get('i')}/{e.split('|')[0]}" in files for e in w['t'])  # noqa: E731
     return dict(lib, **{kind: [w for w in lib[kind] if not mine(w)]}) if files else lib
+
+
+def without_shows(crate, h):
+    """6925's crate of a week (numbers_crate) without the shows a season plays at set times, for the weeks around it. They
+    leave the crate, not the library, so the rest keep their places in its rotation."""
+    mine = season_programs(h, 'numbers')
+    shows = [dict(p, e=[e for e in p['e'] if p['i'] + '/' + e.split('|')[0] not in mine]) for p in crate['p']] if mine else crate['p']
+    return dict(crate, p=[p for p in shows if p['e']])
 
 
 def countdown_only(h):
