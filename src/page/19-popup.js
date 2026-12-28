@@ -1,19 +1,20 @@
-// src/page/19-popup.js, part of the page's own script (audit M9): the pop-up that says what's new, once: a new station or a feature, from the moment it goes live.
+// src/page/19-popup.js, part of the page's own script (audit M9): the pop-up that says what's new, once: every new station and every major feature, from the moment it goes live.
 // SPDX-License-Identifier: MPL-2.0
-/* What's new, in a box over the radio (Matt, 27 Dec 2026). An update in src/updates.json that has one (popup) shows it to
-   whoever opens the page on its day, or has it open already as it goes live, if they knew the site before (Matt, 28 Dec):
-   not on a first visit (POP_FIRST), nor to anyone who first came once its day had begun, to whom it was never new. A day is
-   the most it shows for (Matt, 28 Dec; POP_DAYS, in tools/site_pages.py): one left up after that goes by itself. Once
-   closed, it never comes back in that browser. The radio plays on under it.
+/* What's new, in a box over the radio (Matt, 27 Dec 2026). An update in src/updates.json that has one (popup; which have
+   to is in docs/adding-a-station.md) shows it to whoever opens the page on its day, or has it open already as it goes
+   live, if they knew the site before (Matt, 28 Dec): not on a first visit (POP_FIRST), nor to anyone who first came once
+   its day had begun, to whom it was never new. A day is the most it shows for (Matt, 28 Dec; POP_DAYS, in
+   tools/site_pages.py): one left up after that goes by itself. Once closed, it never comes back in that browser. The
+   radio plays on under it.
    A station's waits until the station is on this page's dial, which it comes on by itself at its first minute: one whose
    launch slips says nothing until then, and nothing at all once its day is over. A feature comes with a new build of the
    page, and to a page left open since before its first week was drafted so does a station. A page that's playing hears of
    those from version.json (checkBuild, in src/page/18-events.js), and its pop-up offers to load the new build; one that's
    off has loaded it by itself. */
 const POP = $('#pop'), POPUPS = JSON.parse($('#popups').textContent);
-const POP_QUIET = 5000, POP_MEANT = 600, POP_READ = 60000, POP_FIRST = 12 * 3600; // ms: how long nobody has touched the page before one comes up on it; how soon after that a press was still meant for what it covered; and how long nobody has touched it before one whose day is over goes, as somebody may be reading it. And in seconds, how long after somebody first came it's still their first visit: a radio is left on for hours, and a phone keeps a page open for weeks
+const POP_QUIET = 5000, POP_MEANT = 600, POP_READ = 60000, POP_FIRST = 12 * 3600; // ms: how long nobody has touched the page before one comes up on it; how soon after it's drawn a press was still meant for what it covers; and how long nobody has touched it before one whose day is over goes, as somebody may be reading it. And in seconds, how long after somebody first came it's still their first visit: a radio is left on for hours, and a phone keeps a page open for weeks
 const POP_TRY = (QS.get('popup') || '').split(',').filter(Boolean); // ?popup=840 shows that one now, and ?popup=840,pirates both, whatever the date, to anyone and as often as a new tab asks, to look it over before its day
-const POPPED = { up: [], at: 0, touched: -Infinity, beside: false }; // the ones in the box, when it opened, when the page was last touched, and whether that was beside the box
+const POPPED = { up: [], at: 0, touched: -Infinity, beside: false }; // the ones in the box, when it was first drawn, when the page was last touched, and whether that was beside the box
 // The names of those closed, kept in the browser. On a preview, whose storage is the live site's own, in a rehearsal by a
 // clock moved on, and for one asked for by name, only while the tab is open: trying one out doesn't use it up.
 const POP_KEY = 'needle-dial.popups', CLOSED = new Set(), popStore = () => (PREVIEW || TEST_SHIFT || POP_TRY.length ? sessionStorage : localStorage);
@@ -25,15 +26,16 @@ function popsDue() {
   const newer = POP_TRY.length ? [] : UPDATE.popups.filter((p) => live(p) && !own.some((x) => x.id === p.id)).map((p) => ({ ...p, newer: true }));
   return [...own, ...newer].filter((p) => !shut.has(p.id)).sort((a, b) => b.at - a.at);
 }
+const popStamp = (S) => `<button type="button" data-tune="${S.key}" data-key="${S.key}"><span class="sr">Tune in to </span><b>${S.call}</b> <span class="kf1">${esc(S.fRest)}</span> <span class="kl">${esc(nameOf(S))}</span></button>`;
 // One's words, and under or beside them its stations' posters, a press on which tunes in (840's two share a frequency, and
-// so a press), or its link to the feature on this page.
+// so a press), or its link to the feature on this page. More than two are a sheet of stamps, as the presets are.
 function popHTML(p, i) {
   const at = new Map();
   for (const S of p.newer ? [] : p.stations.map((k) => STATIONS_ALL.find((x) => x.key === k))) at.set(S.fLabel, [...(at.get(S.fLabel) || []), S]);
-  const posters = [...at.values()].map((on) => `<button type="button" class="pop-tune near" data-tune="${on[0].key}"><span class="pop-on">${on.map((S) => `<span class="rp" data-key="${S.key}"><b>${S.call}</b> <i>${esc(S.fLabel)}</i></span>`).join(' ')}</span> <span class="pop-go">Tune in</span></button>`);
+  const many = at.size > 2, posters = [...at.values()].map((on) => (many ? popStamp(stationAt(on[0].band, on[0].f) || on[0]) : `<button type="button" class="pop-tune near" data-tune="${on[0].key}"><span class="pop-on">${on.map((S) => `<span class="rp" data-key="${S.key}"><b>${S.call}</b> <i>${esc(S.fLabel)}</i></span>`).join(' ')}</span> <span class="pop-go">Tune in</span></button>`));
   const more = p.newer ? '<p>This comes with a new version of the site, which loads when you next turn the radio off. Loading it now turns the radio off.</p><button type="button" class="pop-go" data-load>Load it now</button>'
     : p.link ? `<a class="pop-go" href="${esc(p.link[1])}">${esc(p.link[0])}</a>` : '';
-  return `<section><div class="pop-say"><h2 id="pop-h${i}" tabindex="-1">${esc(p.title)}</h2><p id="pop-p${i}">${esc(p.text)}</p>${more}</div>${posters.length ? `<div class="pop-st">${posters.join('')}</div>` : ''}</section>`;
+  return `<section><div class="pop-say"><h2 id="pop-h${i}" tabindex="-1">${esc(p.title)}</h2><p id="pop-p${i}">${esc(p.text)}</p>${more}</div>${posters.length ? `<div class="pop-st${many ? ' presets' : ''}">${posters.join('')}${many ? '<p class="pop-how">Press one to tune in.</p>' : ''}</div>` : ''}</section>`;
 }
 function popLong() { // whether there's more than the window has room for, asked without the room at the end that being long gives it
   POP.classList.remove('long');
@@ -44,11 +46,12 @@ function popUp() {
   if (POP.open || OVER.open || document.hidden || !POP.showModal || performance.now() - POPPED.touched < POP_QUIET || document.documentElement.matches(':active')) return;
   const due = popsDue();
   if (!due.length) return;
-  POPPED.up = due; POPPED.at = performance.now();
+  POPPED.up = due; POPPED.at = Infinity; // not drawn yet, which a slow phone can take longer over than POP_MEANT
   $('#popIn').innerHTML = due.map(popHTML).join('');
   POP.setAttribute('aria-labelledby', due.map((p, i) => 'pop-h' + i).join(' ')); POP.setAttribute('aria-describedby', due.map((p, i) => 'pop-p' + i).join(' '));
   POP.classList.toggle('many', due.length > 1);
   POP.showModal(); holdPage(); popLong(); $('#pop-h0').focus(); $('#popIn').scrollTop = 0; // on its title, not a button: a key meant for the radio presses nothing
+  requestAnimationFrame(() => setTimeout(() => { POPPED.at = performance.now(); }));
   dlog(`the pop-up: ${due.map((p) => p.title + (p.newer ? ' (in a newer build)' : '')).join('; ')}`);
 }
 // Keeps the ones in the box as closed. It's done on the press itself too, as the browser says the box has closed only with

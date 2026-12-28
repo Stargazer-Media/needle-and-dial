@@ -123,6 +123,7 @@ python3 tools/test_voice_model.py # the voice model's commit and kokoro's releas
 python3 tools/test_builders.py    # the catalog builders make what is committed; 6925's name parser, its rules, one name a station, no show twice
 python3 tools/test_site_check.py  # the live-site check, against saved pages
 python3 tools/test_pages.py       # branch previews: their folders' names, and which a publish keeps
+python3 tools/test_updates.py     # what's new says so: every new station and every major feature has its pop-up, on its first day
 python3 tools/test_lanes.py       # the machines that listening and measuring may hold: how a run's jobs are dealt to the lanes, and that every workflow takes them
 python3 tools/test_credits.py     # the count of who wrote what: its rules, on small histories made for it, and the threads' table
 python3 tools/site_check.py       # is next week's schedule on the live site?
