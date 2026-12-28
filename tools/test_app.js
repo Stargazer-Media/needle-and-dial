@@ -22,6 +22,7 @@ const os = require('os');
 const path = require('path');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+const noPopups = require('./no_popups.js');
 
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-app-'));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
@@ -89,6 +90,7 @@ async function chrome(name, ...args) {
   const home = path.join(TMP, 'chrome-' + name);
   const ctx = await pw.chromium.launchPersistentContext(path.join(home, 'profile'), { executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true, viewport: null, env: { ...process.env, HOME: home, XDG_DATA_HOME: path.join(home, 'data'), XDG_CONFIG_HOME: path.join(home, 'config') },
     args: ['--enable-devtools-pwa-handler', '--bypass-app-banner-engagement-checks', '--autoplay-policy=no-user-gesture-required', '--mute-audio', ...args] });
+  await noPopups.in(ctx);
   await ctx.addInitScript(() => { const wait = window.setTimeout; window.setTimeout = (f, ms, ...a) => wait(f, ms === 10000 ? 200 : ms, ...a); });
   const known = (page) => page.on('pageerror', (e) => errors.push(String(e)));
   ctx.pages().forEach(known); ctx.on('page', known);
@@ -161,7 +163,8 @@ async function pages() {
   const site = await serve(DIST), base = site.url; site.status['/sw.js'] = 404; // with no copy of the site, a page that can't be had can be tried
   const ctx = await chrome('pages', '--app=' + base), app = ctx.pages()[0];
   await ctx.route(/^https:\/\/archive\.org\//, (r) => (/\/download\//.test(r.request().url()) ? r.fulfill({ status: 200, contentType: 'audio/wav', body: SILENCE }) : r.fulfill({ status: 200, body: '{}' })));
-  await ready(app); await app.evaluate(() => { window.MARK = 1; window.SKY.power(true); }); await until('a station', () => app.evaluate(() => !!window.SKY.TUNED));
+  // This window's page is loaded before anything can be said to it (tools/no_popups.js), so a pop-up over it is closed here.
+  await ready(app); await app.evaluate(() => { document.querySelector('#pop').close(); window.MARK = 1; window.SKY.power(true); }); await until('a station', () => app.evaluate(() => !!window.SKY.TUNED));
   const radio = () => app.evaluate(() => ({ plays: window.MARK === 1 && window.SKY.R.on, y: Math.round(scrollY), dial: window.SKY.R.f.AM, focus: document.activeElement.getAttribute('href') || document.activeElement.id, left: !!(history.state || document.querySelector('#over iframe')) }));
   const comes = async (name) => { await until(name, async () => (await over(app)).page === name).catch(() => {}); return over(app); }, goes = async () => { await comes(''); await until('the radio', async () => !(await radio()).left).catch(() => {}); await sleep(300); return radio(); };
   const frame = () => app.frames().find((f) => f.parentFrame()), foot = (page) => app.click(`footer nav a[href="${page}.html"]`);

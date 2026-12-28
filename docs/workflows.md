@@ -60,8 +60,9 @@ CI runs the playback checks in Chrome on every push. Playback in other browsers 
 audit T4) runs them in Firefox on Linux and in WebKit on a Mac, every night at 09:17 UTC, on a pull request that
 changes the checks, and from the Actions tab. WebKit on Linux isn't run: it plays through GStreamer, which Safari never
 does. A check that can't pass in an engine is listed in `tools/test_playback.js` (`KNOWN`), with why; it runs and
-prints what it found, but doesn't fail the run. The Self-test in other browsers workflow, started by hand, measures the
-audio chain in Firefox and WebKit on both.
+prints what it found, but doesn't fail the run. The same run tries the pop-ups that say what's new
+(`tools/test_popups.js`), which are laid out by each browser's own rules. The Self-test in other browsers workflow,
+started by hand, measures the audio chain in Firefox and WebKit on both.
 
 Playback through the week (`.github/workflows/playback-sweep.yml`, audit T12, 14 Dec 2026) runs the same checks in
 Chrome at four moments of the week ahead, every night at 07:47 UTC, on a pull request that changes the checks, and from

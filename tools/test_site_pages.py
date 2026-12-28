@@ -12,7 +12,9 @@
 3. About lists every station on the dial, and one from the week before its first, with its date; its newscasts are among
    what's synthetic from then too, and so is the stations' weather from the week before its first. It links the code and
    its license, which the radio's page names at its top. Updates has every entry, once: what's coming soonest first, then
-   the rest newest first.
+   the rest newest first. A pop-up over the radio (popup, in src/updates.json) has a name no other has, words a phone has
+   room for, and stations that are on the air by its day; the radio's page has those still to show, each from 00:00
+   Eastern on its day, and version.json the ones whose stations this build's weeks put on the air.
 4. Credits links every upload a station on About's list plays (the Jukebox's by their collection) and every jingle's bed,
    and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
    shows that has a host, by the host or by name; one without has where it's from in the station's list.
@@ -21,17 +23,19 @@
    at an address on the network it names and in a tab of its own.
 """
 import base64
+import datetime
 import hashlib
 import json
 import pathlib
 import re
 import sys
 from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from ndlib import ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
-from site_pages import ARCHIVE, IN_APP, PAGES, about as about_page, credits as credits_page, uploads  # noqa: E402
+from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -187,13 +191,33 @@ for url in ('https://github.com/mattforney/needle-and-dial', 'https://mozilla.or
     check(f'href="{url}"' in about, f'about.html: no link to {url}')
     check(url in top, f'index.html: no {url} at its top')
 up = texts.get('updates.html', '')
-for e in json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']:
+entries = json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']
+for e in entries:
     check(re.fullmatch(r'\d{4}-\d\d-\d\d', e['date']) and e['title'] and e['text'], f'updates.json: an entry without a date, title or text ({e.get("title")})')
     check(up.count(f'<h3>{typeset(e["title"]).replace("&", "&amp;")}</h3>') == 1, f'updates.html: "{e["title"]}" not there once')
 soon = re.findall(r'data-date="([^"]+)"', up.split('id="soon"')[1].split('id="past"')[0]) if 'id="soon"' in up else []
 past = re.findall(r'data-date="([^"]+)"', up.split('id="past"')[1]) if 'id="past"' in up else []
 check(soon == sorted(soon) and past == sorted(past, reverse=True), f'updates.html: out of order ({soon} | {past})')
 check(not soon or not past or min(soon) > max(past), 'updates.html: something coming dated before an update')
+# The pop-ups, over the radio's page (src/page/19-popup.js). A browser keeps the names of those it has shown for good, so a
+# name used twice would hide the second.
+radio, by = (DIST / 'index.html').read_text(encoding='utf-8'), {s['key']: s for s in TABLE['stations']}
+pops, shown = {e['popup']['id']: e for e in entries if 'popup' in e}, json.loads(radio.split('<script id="popups" type="application/json">')[1].split('</script>')[0])
+check(len(pops) == sum('popup' in e for e in entries), 'updates.json: two pop-ups with one name (id)')
+for name, e in pops.items():
+    p, day, says = e['popup'], datetime.date.fromisoformat(e['date']), f'updates.json, the pop-up {name}'
+    check(re.fullmatch(r'[a-z0-9-]{1,30}', name) and set(p) <= {'id', 'text', 'stations', 'link'}, f'{says}: its name, or something else in it, is wrong')
+    check(0 < len(p['text']) <= 280, f"{says}: {len(p['text'])} letters, where a phone has room for 280")
+    week = date_week((day - datetime.timedelta(days=day.weekday())).isoformat())
+    check(all(k in by and on_dial(by[k], week) for k in p.get('stations', [])), f"{says}: a station of {p.get('stations')} isn't on the air by {e['date']}")
+    check('link' not in p or (len(p['link']) == 2 and p['link'][1].startswith('#') and f'id="{p["link"][1][1:]}"' in radio), f"{says}: its link goes to no place on the radio's page")
+    at = datetime.datetime.combine(day, datetime.time(), ZoneInfo('America/New_York')).timestamp()
+    due = [x for x in shown if x['id'] == name]
+    check(len(due) == (now().timestamp() < at + POP_DAYS * 86400), f'index.html: the pop-up {name} is there {len(due)} times')
+    check(all((x['at'], x['until'], x['title'], x['text'], x['stations']) == (at, at + POP_DAYS * 86400, typeset(e['title']), typeset(p['text']), p.get('stations', [])) for x in due), f"index.html: the pop-up {name} isn't as src/updates.json has it")
+check([x['at'] for x in shown] == sorted((x['at'] for x in shown), reverse=True) and all(x['id'] in pops for x in shown), "index.html: its pop-ups aren't the newest first, or aren't in src/updates.json")
+version = json.loads((DIST / 'version.json').read_text(encoding='utf-8'))
+check(f"const BUILD = '{version['build']}';" in radio and all(x in shown for x in version['popups']), "version.json: its build or its pop-ups aren't the page's")
 
 # 4. Credits
 cred = texts.get('credits.html', '')
