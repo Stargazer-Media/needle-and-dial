@@ -23,11 +23,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'spots'))
 
 
 def records():
-    """Every record listed that nobody has heard yet, those that air, those kept for a holiday and those left out:
-    [(item, file, seconds), ...]."""
+    """Every record listed that hasn't been heard yet, those that air, those kept for a holiday, the readings and those
+    left out: [(item, file, seconds), ...]."""
     with open(os.path.join(HERE, 'sermons.json'), encoding='utf-8') as f:
         lists = json.load(f)
-    return [(r['i'], r['f'], r['d']) for name in ('air', 'season', 'out') for r in lists[name] if not r.get('heard')]
+    return [(r['i'], r['f'], r['d']) for name in ('air', 'season', 'readings', 'out') for r in lists[name] if not r.get('heard')]
 
 
 if __name__ == '__main__':

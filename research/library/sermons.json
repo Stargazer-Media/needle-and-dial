@@ -1,5 +1,5 @@
 {
- "note": "The Gramophone's sermons, picked by hand (Matt's calls of 27 Dec 2026: sermons back in its Sunday hour and on the holidays, one a week and no more). air: those that take turns in the Sunday hour, a week each, in this order, which keeps any one preacher's weeks apart. season: those kept for a holiday, by its name; Easter's is in research/easter/picks.json. out: those left out, and why. i, f, d, y, t and a are a record's item, file, seconds, year, title and performer; heard, the day sermons.py heard it right through, before it airs. The years of the undated are the Discography of American Historical Recordings' (adp.library.ucsb.edu), but Bob Jones's: Rainbow 1025 is undated there too, and its label's 1019 and 1030 are of 1922. Bryan's of 1923 is as of 1910 on the Archive.",
+ "note": "The Gramophone's sermons, picked by hand (Matt's calls of 27 Dec 2026: sermons back in its Sunday hour and on the holidays, one a week and no more). air: those that take turns in the Sunday hour, a week each, in this order, which keeps any one preacher's weeks apart. season: those kept for a holiday, by its name; Easter's is in research/easter/picks.json. readings: a preacher's records in the hour, or a season's, already, that read Scripture or hold a service and don't preach, so they aren't counted. out: those left out, and why. i, f, d, y, t and a are a record's item, file, seconds, year, title and performer; heard, the day sermons.py heard it right through, before it airs. The years of the undated are the Discography of American Historical Recordings' (adp.library.ucsb.edu), but Bob Jones's: Rainbow 1025 is undated there too, and its label's 1019 and 1030 are of 1922. Bryan's of 1923 is as of 1910 on the Archive.",
  "air": [
   {
    "i": "loc-jukebox-675180-the-prodigal-son",
@@ -170,6 +170,40 @@
    "a": "William Jennings Bryan",
    "heard": "2026-12-28",
    "for": "Christmas"
+  }
+ ],
+ "readings": [
+  {
+   "i": "78_the-23rd-psalm_william-jennings-bryan_gbia0478554a",
+   "f": "The 23rd Psalm - William Jennings Bryan.mp3",
+   "d": 164,
+   "y": 1923,
+   "t": "The 23rd Psalm",
+   "a": "William Jennings Bryan"
+  },
+  {
+   "i": "78_the-beatitudes-and-hymns_rev-wm-h-morgan-dd-and-the-calvary-choir_gbia0078180b",
+   "f": "The Beatitudes and Hymns - Rev. Wm. H. Morgan, D.D. and The Calvary Choir.mp3",
+   "d": 243,
+   "y": 1919,
+   "t": "The Beatitudes and Hymns",
+   "a": "Rev. Wm. H. Morgan, D.D. and The Calvary Choir"
+  },
+  {
+   "i": "78_the-lords-prayer-doxology-responses-and-hymn_rev-wm-h-morgan-dd-and-the-ca_gbia0078180a",
+   "f": "The Lord' - Rev. Wm. H. Morgan, D.D. and The Calvary Choir.mp3",
+   "d": 266,
+   "y": 1919,
+   "t": "The Lord's Prayer, Doxology, Responses and Hymn",
+   "a": "Rev. Wm. H. Morgan, D.D. and The Calvary Choir"
+  },
+  {
+   "i": "78_st-luke-2333-to-38-and-calvary_sweeney_gbia0023250b",
+   "f": "St. Luke 23:33 to 38 and Calvary - Sweeney.mp3",
+   "d": 297,
+   "y": 1914,
+   "t": "St. Luke 23:33 to 38 and Calvary",
+   "a": "Rev. J. Wilbur Chapman and Quartet"
   }
  ],
  "out": [

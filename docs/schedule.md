@@ -147,11 +147,11 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   week's) leaves the crate as it was. The measuring's `gramophone` library measures the records, every year's, with the
   rest of the Gramophone's.
 - One record in the hour is a sermon: one a week and no more, on the holidays as in any other week (Matt's calls of 27
-  Dec 2026; the rules above had kept sermons out).
-  - The survey never looked for sermons, so they're picked by hand in `research/library/sermons.json`, each one heard
-    right through first by a speech recognizer (`research/library/sermons.py`, the survey workflow's `listen_sermons`
-    part): `air`, those that take turns in the hour, in the order they take them; `season`, those kept for a holiday;
-    `out`, those left out, each with why.
+  Dec 2026; the rules above had kept sermons out). They're of 1898 to 1926.
+  - The survey never looked for sermons, so they're picked by hand in `research/library/sermons.json`: `air`, those that
+    take turns in the hour, in the order they take them, which keeps each preacher's weeks apart; `season`, those kept
+    for a holiday; `out`, those left out, each with why. A speech recognizer hears each one right through before it airs
+    (`research/library/sermons.py`, the survey workflow's `listen_sermons` part), and `heard` is the day it did.
   - They share a mark, `sermon`, as a title's versions do. Every crate opens with the one up next (`sacred_crate`), and
     the engine plays it at the first break between records after 8:27 AM Eastern (`SERMON` in
     `src/engine/03-catalog.js`), so it falls about the half hour. Once it has aired, the next one listed is up.

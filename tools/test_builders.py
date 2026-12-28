@@ -335,6 +335,7 @@ marked, turns = [p for p in sides if p[7:] == ['sermon']], [r['a'] for r in talk
 check(marked == [[r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a'], '', 'sermon'] for r in talks['air']], "the Gramophone's sermons aren't sermons.json's, in its order, with their mark")
 close = [a for a, b in zip(turns, turns[1:] + turns[:1], strict=True) if a == b]
 check(not close, f"the Gramophone's sermons: {', '.join(close)} two weeks running")
+check(all(r.get('heard') for r in talks['air'] + talks['season']), 'a sermon to air that has not been heard right through yet (heard in research/library/sermons.json; research/library/sermons.py)')
 check(all(r.get('why') for r in talks['out']), 'a sermon left out without saying why (research/library/sermons.json)')
 print(f"the Gramophone's sermons: {len(marked)}, a week each, no preacher two weeks running")
 # So are the commercials and announcements for WEMP's breaks and KOTW's, which their weeks carry only once they're drafted,
