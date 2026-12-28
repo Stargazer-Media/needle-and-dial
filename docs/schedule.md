@@ -256,13 +256,15 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     hand those only their words tell: a turkey shoot kept for Thanksgiving, a show of 30 December that has nothing of
     the season let go.
 - The classic series missing from Whodunit, Midnight, Rocket and Prairie (Matt's yes of 27 Dec 2026), The Shadow,
-  Superman, Sherlock Holmes, The Cisco Kid and 67 more, were found and picked the same way, by the same scripts run
-  with `--classics` (`library-survey.yml`'s `classicheard_` parts), and so were five that were on already but not whole:
-  Challenge of the Yukon, Melody Ranch, The Roy Rogers Show, Buck Rogers and Murder at Midnight. `research/classics/series.json`
-  has their uploads, dates and titles, its `README.md` says what's in and what was left out, and `build.py otr` takes
-  their recordings from `research/library/classicpicks.json.gz`. Of two copies that sound nearly alike, the one kept is
-  the one that fits its half hour. Of the 6,109 broadcasts, 65 went to a sound copy once they were measured from end to
-  end, and 10 damaged ones stay, for want of a better.
+  Superman, Sherlock Holmes, The Cisco Kid and 67 more, were found and picked the same way, by the same scripts run with
+  `--classics` (`library-survey.yml`'s `classicheard_` parts), and so were five that were on already but not whole:
+  Challenge of the Yukon, Melody Ranch, The Roy Rogers Show, Buck Rogers and Murder at Midnight.
+  `research/classics/series.json` has their uploads, dates and titles, its `README.md` says what's in and what was left
+  out, and `build.py otr` takes their recordings from `research/library/classicpicks.json.gz`. Of two copies that sound
+  nearly alike, the one kept is the one that fits its half hour. Of the 6,109 broadcasts, 65 went to a sound copy once
+  they were measured from end to end, and 10 damaged ones stay, for want of a better. The measuring also says how long a
+  recording really is, where its page has it wrong (`lengths` in `hear.py`), and a sound copy goes before a damaged one
+  that's only a little clearer.
 - A damaged recording gives way to a sound copy of the same broadcast on all five stations, and where the Archive has
   none it stays on the air as it is (Matt's yes, 28 Dec 2026). The measuring for loudness gives only a recording's
   highest peak, and a very loud one's goes as far past full scale with nothing wrong with it. So
