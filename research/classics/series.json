@@ -11,7 +11,7 @@
    "minutes": [["1936-01-01", 20, 40]],
    "dates": {"8167841e-3587-4e56-9c3d-861ae2a78103": "1939-05-25", "00ba0fd9-da09-4464-bb11-bf77a685da3c": "1939-05-30"},
    "says": "\\bhornet|britt? re+[ia]?d|\\bre+i?d\\b|\\bk[ae]to\\b|sentinel|black beauty|axford|lowr[ye]|gunn?igan",
-   "titles": {"1940-06-17": "Witness a Murder", "1944-04-11": "When Fools Rush In", "1945-06-14": "Not So Smart", "1946-11-24": "Giuseppe's Secret", "1947-12-30": "Tickets to the Rose Bowl", "1945-10-25": "What Price Glamour?"}
+   "titles": {"1940-06-17": "Witness a Murder", "1944-04-11": "When Fools Rush In", "1945-06-14": "Not So Smart", "1946-11-24": "Giuseppe's Secret", "1947-12-30": "Tickets to the Rose Bowl", "1945-10-25": "What Price Glamour?", "1943-10-03": "The Green Hornet Goes Underground", "1940-05-22": "Sins of the Fathers"}
   },
   "Sherlock Holmes": {
    "station": "whodunit",
@@ -26,7 +26,7 @@
    "skip": ["c3e56e96-e8d7-44e1-bf3d-9285037daf97"],
    "dates": {"2e2b7485-ad04-4853-aa7f-340676918498": "1945-10-15", "BDP_SherlockHolmes/Sherlock Holmes 48-05-02 ILLUSTRIOUS CLIENT w-JOHN STANLEY, IAN MARTIN  (BB REEL SH03 TRACK 4-1) .mp3": "1948-05-09"},
    "says": "holmes|sherlock|watson|baker street|petri|clipper craft|kreml|sem+ler|conan doyle|lestrade|moriarty",
-   "titles": {"1940-12-08": "Black Peter", "1941-10-12": "The Six Napoleons", "1948-03-07": "The Adventure of the Six Napoleons", "1954-12-07": "The Six Napoleons", "1955-03-06": "The Six Napoleons", "1941-11-30": "A Case of Identity", "1948-05-30": "A Case of Identity", "1943-06-25": "The Adventure of Wisteria Lodge", "1945-10-15": "The Manor House Case", "1946-05-31": "The Adventure of the Uneasy Chair", "1948-03-28": "The Disappearance of Lady Frances Carfax", "1948-12-19": "The Speckled Band", "1955-05-01": "The Speckled Band", "1954-04-24": "Sherlock Holmes in America", "1955-01-02": "Dr. Watson Meets Sherlock Holmes", "1955-02-20": "The Norwood Builder", "1955-12-13": "The Dying Detective"}
+   "titles": {"1940-12-08": "Black Peter", "1941-10-12": "The Six Napoleons", "1948-03-07": "The Adventure of the Six Napoleons", "1954-12-07": "The Six Napoleons", "1955-03-06": "The Six Napoleons", "1941-11-30": "A Case of Identity", "1948-05-30": "A Case of Identity", "1943-06-25": "The Adventure of Wisteria Lodge", "1945-10-15": "The Manor House Case", "1946-05-31": "The Adventure of the Uneasy Chair", "1948-03-28": "The Disappearance of Lady Frances Carfax", "1948-12-19": "The Speckled Band", "1955-05-01": "The Speckled Band", "1954-04-24": "Sherlock Holmes in America", "1955-01-02": "Dr. Watson Meets Sherlock Holmes", "1955-02-20": "The Norwood Builder", "1955-12-13": "The Dying Detective", "1945-05-14": "In Flanders Fields"}
   },
   "I Love a Mystery": {
    "station": "whodunit",
@@ -97,7 +97,7 @@
    "not": "skips and repeats",
    "same": {"The 2 O'Clock Man": "The Two O'Clock Man", "Bakshish Boy": "Baksheesh Boy", "Barlochi": "Bar Lachi", "Cario Vendeta": "Cairo Vendetta", "The Coward Of Mutakahn": "The Coward of Mutah Kahn", "The Coward Of Mutakahn-1": "The Coward of Mutah Kahn", "Dr. Markon's Discovery": "Dr. Markoff's Discovery", "Everything Ship Shape": "Everything Shipshape", "Gold Faver": "Gold Fever", "The Gum Queen 2": "The Gum Queen", "Lady From Tangiers 2": "The Lady from Tangiers", "The Lotus Cup Of Ahmanrah": "The Lotus Cup of Amun-Ra", "The Man From Damascas": "The Man from Damascus", "The Man From Demaskas": "The Man from Damascus", "Pass Port For Vivi": "Passport for Vivi", "The Pharoh's Formula": "Pharaoh's Formula"},
    "says": "\\bjord[ao]n\\b|\\brocky\\b|tambourine|saba+y|\\bcairo\\b|istanbul|del monte",
-   "titles": {"1945-02-28": "Señor Chavez", "1949-10-23": "The Diorite Bowl", "The Dead Calim": "The Dead Claim"}
+   "titles": {"1945-02-28": "Señor Chavez", "1949-10-23": "The Diorite Bowl", "The Dead Calim": "The Dead Claim", "1949-05-22": "The Makeup Man"}
   },
   "Night Beat": {
    "station": "whodunit",
@@ -408,7 +408,7 @@
    "dates": {"87d81bb9-f588-4c63-a67e-9d1617e2874b": "1938-05-08", "2a45607f-cc5c-46ea-a859-a75cf6d3beb5/orson_welles_collection_1938-07-24_the_shadow_38_07_24_murders_in_wax - ce371a1b6a0a6517.mp3": "1938-05-15", "dc842372-f95b-43e7-afe1-4521ae1e2935/orson_welles_collection_1938-06-26_the_shadow_38_06_26_the_blind_beggar_dies - 48cd661f4fcfd0d5.mp3": "1938-04-17", "0a5950cc-6ec4-4d8d-9509-58d87b54c429/The Shadow 38-08-28 Tomb of Terror - 6a7d264d643bd15b.mp3": "1938-06-19", "the-shadow-radio-show-1937-1954-old-time-radio-all-available-episodes/1938-03-18 - The Silent Avenger.MP3": "1938-03-13", "a9b928d9-0a46-46b8-9e5b-2fc452f81e20": "1943-12-26"},
    "same": {"005 38Summer#05-ThePowerOfTheMind": "Power of the Mind"},
    "says": "\\bshadow\\b|lamont|cranston|\\bmargo\\b|blue coal|goodrich|evil lurks",
-   "titles": {"1938-06-26": "The Old People", "1938-07-17": "The Reincarnation of Michael", "1938-08-28": "Death Under the Chapel", "1939-03-19": "Can the Dead Talk?"}
+   "titles": {"1938-06-26": "The Old People", "1938-07-17": "The Reincarnation of Michael", "1938-08-28": "Death Under the Chapel", "1939-03-19": "Can the Dead Talk?", "1938-12-18": "Guest of Death"}
   },
   "Lights Out": {
    "station": "midnight",
@@ -461,7 +461,7 @@
    "dates": {"470213ThePerfectScript/530603_The_Hand_of_Botar.mp3": "1953-06-08"},
    "same": {"The Diamond of Death": "The Diamonds of Death", "The Maska of Ashor": "The Masks of Ashor"},
    "says": "fantasy|\\bthorne\\b",
-   "rename": [["^(?:The )?Temple of Hui\\w+", "The Temple of Huitzilopochtli"], ["^(?:The )?Treasure of Kub\\w+ Kha?a?h?n", "The Treasure of Kublai Khan"]]
+   "rename": [["(?i)^(?:the )?temple of hui\\w+", "The Temple of Huitzilopochtli"], ["(?i)^(?:the )?treasure of kub\\w+ k\\w+", "The Treasure of Kublai Khan"]]
   },
   "The Clock": {
    "station": "midnight",
@@ -556,7 +556,8 @@
    "sets": {"OTRR_Strange_Dr_Weird_Singles": "", "TheStrangeDrWeird450403TheDevilsCaverns": ""},
    "years": [1944, 1945],
    "minutes": [["1944-01-01", 9, 18]],
-   "says": "\\bweird\\b|\\badam\\b"
+   "says": "\\bweird\\b|\\badam\\b",
+   "titles": {"1945-04-03": "The Devil's Caverns"}
   },
   "Diary of Fate": {
    "station": "midnight",
@@ -632,7 +633,7 @@
    "undated": "",
    "says": "c?s?h?[ae]n ?d(?:u|oo|o|ew)|chandler|white king|\\bregent\\b|rox+or|\\bbob\\b|\\bbetty\\b",
    "rename": [[" \\(BB REEL \\d+\\)$", ""], ["Estanbens", "Estaben's"], ["^Frauds ", "Fraud's "]],
-   "titles": {"1948-01-03": "Talks to Chief", "1948-01-04": "Fate to Be Decided Soon", "1948-07-14": "Chandu Meets Nadji", "1932-11-16": "Will Chandu Save Dorothy?", "1934-12-19": "Will Chandu Save Dorothy?"}
+   "titles": {"1948-01-03": "Talks to Chief", "1948-01-04": "Fate to Be Decided Soon", "1948-07-14": "Chandu Meets Nadji", "1932-11-16": "Will Chandu Save Dorothy?", "1934-12-19": "Will Chandu Save Dorothy?", "1933-05-25": "Vitrius' Telescope Is a Radio"}
   },
   "The Adventures of Superman": {
    "station": "rocket",
@@ -722,7 +723,7 @@
    "same": {"THE ANGRY CONSTA": "The Angry Constable", "BATTLE OF WAGON": "Battle of Wagon Box Corral", "THE BUTTERFIELD": "The Butterfield Overland Mail", "Cisco Meets His Sis": "The Cisco Kid Meets His Sister", "EMERALD OF THE A": "Emerald of the Aztecs", "THE FLAGSTAFF DI": "The Flagstaff Diamonds", "HORSE RACE AT FO": "Horse Race at Fort Sumpter", "THE JOHNSON COUN": "Johnson County Raid", "Marshall Lassiter's Son": "Marshal Lassiter's Son", "Marshall Riker's Revenge": "Marshal Riker's Revenge", "MARSHALL OF GOLD": "The Marshal of Goldfield", "A Medal For Marksma": "A Medal for Marksmanship", "MORBID JONES AND": "Morbid Jones and the Water Rights", "MUCH ADO ABOUT MAVE": "Much Ado About Mavericks", "Night Before The Fa": "Night Before the Fair", "OLD DINAH IN DEA": "Old Dinah of Death Valley", "OPERA IN ALBUEQU": "Opera in Albuquerque", "Opera In Albuque": "Opera in Albuquerque", "A Part for Sheriff Fanton": "A Party for Sheriff Fanton", "THE PHINNESSE BO": "The Phineas Boys", "RESCUE OF RUSTY SIL": "Rescue of Rusty Silversmith", "THE RINGCON": "The Rincon", "THE RUN ON OKLAH": "The Run on Oklahoma Lands", "SCORP JUDSONS REVEN": "Scorp Judson's Revenge", "SHOWDOWN AT SHOWLOW": "Showdown at Show Low", "SLASH RB MYSTERY": "Slash R B Mystery", "SWINDLE AT STEAM": "Swindle at Steamboat Springs", "Westward To St J": "Westward to St. Joe", "WHEN KILLERS ESC": "When Killers Escape"},
    "says": "\\bc[iy]sco\\b|\\bpancho\\b",
    "rename": [["^And (?=[Tt]he )", "Cisco and "]],
-   "titles": {"Slash R B Mystery": "The Slash RB Mystery"}
+   "titles": {"Slash R B Mystery": "The Slash RB Mystery", "1953-01-01": "Cisco Brings the Law", "1958-03-18": "Raiders' Roundup"}
   },
   "Red Ryder": {
    "station": "saddle",
@@ -735,7 +736,7 @@
    "not": "shepherd|bb gun|birthday",
    "same": {"Brimstone": "Trouble Along Brimstone Way"},
    "says": "\\bred\\b|r[yi]der|little beaver|\\bbeaver\\b",
-   "titles": {"1942-03-03": "Trouble at Bullion Bend"}
+   "titles": {"1942-03-03": "Trouble at Bullion Bend", "1945-03-25": "Red Ryder Wants to Take Mary to the Dance"}
   },
   "Dr. Sixgun": {
    "station": "saddle",
@@ -766,7 +767,8 @@
    "sets": {"StraightArrow": ""},
    "years": [1948, 1951],
    "minutes": [["1948-01-01", 20, 35]],
-   "says": "straight arrow|steve adams|packy|nabisco|\\bfury\\b"
+   "says": "straight arrow|steve adams|packy|nabisco|\\bfury\\b",
+   "titles": {"1949-03-24": "Land of Our Fathers"}
   },
   "Bobby Benson and the B-Bar-B Riders": {
    "station": "saddle",
@@ -779,7 +781,8 @@
    "not": "interview",
    "same": {"The Face of Jabocco": "The Face of Jabaco", "Face of Jabaco": "The Face of Jabaco"},
    "aired": {"The Face of Jabaco": "1950-06-13"},
-   "says": "bobby|benson|b.?bar.?b"
+   "says": "bobby|benson|b.?bar.?b",
+   "titles": {"1953-12-21": "The Shadow of a Dead Man"}
   },
   "Tom Mix and His Ralston Straight Shooters": {
    "station": "saddle",
@@ -840,7 +843,7 @@
    "minutes": [["1953-01-01", 9, 20]],
    "dates": {"5cda9739-fd5c-468b-ba42-74624f62cf07": "1953-04-25"},
    "says": "american trail|ladies auxiliary|veterans of foreign",
-   "titles": {"1953-04-25": "The Blue Yonder"}
+   "titles": {"1953-04-25": "The Blue Yonder", "1953-03-07": "Samuel Slater's Machine"}
   },
   "Horizons West": {
    "station": "saddle",
@@ -898,7 +901,7 @@
    "daily": "1938-01-01",
    "skip": [["ChallengeOfTheYukon", "SgtPrestonAndHisWonderDogYukonKing1.mp3"], ["ChallengeOfTheYukon", "SgtPrestonHisWonderDogYukonKing2.mp3"]],
    "says": "yukon|preston|\\bking\\b|quaker",
-   "titles": {"1943-10-30": "Bank Robbery", "1943-11-06": "Old Man's Will", "1943-11-13": "Four Aces", "1951-12-02": "Cave-In", "1953-03-05": "SOS from Panamint"}
+   "titles": {"1943-10-30": "Bank Robbery", "1943-11-06": "Old Man's Will", "1943-11-13": "Four Aces", "1951-12-02": "Cave-In", "1953-03-05": "SOS from Panamint", "1949-02-09": "Sergeant Preston Faces Death", "1951-07-15": "Thieves' Congress", "1949-02-07": "Rogue's Progress"}
   },
   "The Roy Rogers Show": {
    "station": "saddle",
@@ -910,7 +913,7 @@
    "dates": {"The_Roy_Rogers_Show/Roy_Rogers_511228_The_DeBona_Gang.mp3": "1951-11-23"},
    "same": {"xx xx The Adopted Daughter": "The Adopted Daughter", "xx xx Diamond Smuggling": "Diamond Smuggling", "xx xx Matt Barlow Story": "Matt Barlow Story", "xx xx The Missing Atomic Scientist": "The Missing Atomic Scientist", "xx xx The Upside Down Liberty Stamp": "The Upside Down Liberty Stamp", "Roy Rogers 000000 New River Rodeo": "New River Rodeo"},
    "says": "\\broy\\b|rogers|\\bdale\\b|trigger|dodge|post",
-   "titles": {"1948-03-28": "The Case of the Mysterious Puppet", "Red River Valley AFRTS": "Red River Valley"}
+   "titles": {"1948-03-28": "The Case of the Mysterious Puppet", "Red River Valley AFRTS": "Red River Valley", "1954-04-22": "This Old House"}
   }
  }
 }
