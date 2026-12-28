@@ -14,37 +14,43 @@ best of those below), a stretch of each at the same places, and measures
 
 and picks one (choose()). Of the one picked a speech recognizer then hears the opening and a stretch of the middle, to say
 whether its series is named there (series.json's "says"), whether somebody of our own day introduces it, and what's said,
-as a handful of numbers that tell one program from another without its words (sketch()), so two dates of one recording show.
+as a handful of numbers that tell one program from another without its words (alike.py), so two dates of one recording show.
 Where somebody of our own day does introduce it, or its series isn't named (an upload with another program's file under its
 title), the next best copy is heard, and taken if it's better there.
 
     python3 research/comedies/hear.py 2 16     # the second of sixteen shares (library-survey.yml's comedyheard_ parts)
 
+It's run twice. An upload is often under the wrong date, so once every broadcast has been heard, the second run hears every
+copy there is of those whose recording turned up under another date too: most of the copies under a date have the right one,
+and pick.py goes by them. After that a run finds nothing left to hear, unless a broadcast's copies have changed, or the rule
+has and picks one that hasn't been heard.
+
 The words go to the run's log and nowhere else, as KOTW's do (research/kotw/listen.py); what's saved, in
-research/library/comedyheard_N.json.gz, is the numbers. A broadcast heard before isn't heard again, unless its copies have
-changed, or the rule has and picks another of them. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg and
-requirements/listen.txt.
+research/library/comedyheard_N.json.gz, is the numbers. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg
+and requirements/listen.txt.
 """
 import glob
 import gzip
-import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
 import time
+from collections import defaultdict
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBRARY = os.path.join(os.path.dirname(HERE), 'library')
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'kotw'))
+import alike  # noqa: E402
 import copies  # noqa: E402
 
 RATE = 32000  # samples a second to measure at: nothing here has a voice above 16 kHz
 PLACES, STRETCH = (0.22, 0.5, 0.78), 20  # where in a copy it's measured, and the seconds of each
 OPENING, MIDDLE = 90, 60  # seconds heard of the one picked, from its start and from its middle
+EVERY = 8  # the most copies heard of a broadcast whose recording is another date's too
 HOURS = 4.6  # how long a share may run
 # A later station's, collector's or podcast's introduction; and a year said with its century, which one often gives, but so
 # does the government's own announcement about canning in 1945: enough to look at, not to pass a copy over.
@@ -61,18 +67,22 @@ def tier(k):
     return 2 if k >= 96 else 1 if k >= 48 else 0
 
 
-def worth(cs):
-    """The copies of a broadcast worth listening to: one of each file, however many uploads have it (the same length and
-    bit rate), the sets' before the radio index's; none much shorter than the rest; the best three there are by bit rate,
-    and the best of the next bit rates down."""
-    ones = {}
+def files(cs):
+    """A broadcast's copies, one of each file however many uploads have it (the same length and bit rate, a set's before the
+    radio index's), the best bit rates first."""
+    ones = []
     for c in sorted(cs, key=lambda c: (c['x'], -c['k'], c['i'], c['f'])):
-        if not any(abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1 for o in ones.values()):
-            ones[(c['i'], c['f'])] = c
-    longest = sorted((c['s'] for c in ones.values()), reverse=True)
+        if not any(abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1 for o in ones):
+            ones.append(c)
+    return sorted(ones, key=lambda c: (-tier(c['k']), c['x'], -c['k'], c['i'], c['f']))
+
+
+def worth(ones):
+    """The files of a broadcast worth listening to: none much shorter than the rest; the best three there are by bit rate,
+    and the best of the next bit rates down."""
+    longest = sorted((c['s'] for c in ones), reverse=True)
     usual = longest[min(1, len(longest) - 1)]  # the second longest: one alone may have something else on its end
-    whole = [c for c in ones.values() if c['s'] >= 0.9 * usual] or list(ones.values())
-    by = sorted(whole, key=lambda c: (-tier(c['k']), c['x'], -c['k'], c['i'], c['f']))
+    by = [c for c in ones if c['s'] >= 0.9 * usual] or ones
     best = [c for c in by if tier(c['k']) == tier(by[0]['k'])]
     return best[:3] + [c for c in by if tier(c['k']) < tier(by[0]['k'])][:1]
 
@@ -148,13 +158,6 @@ def order(cs, qs):
     return [] if first is None else [first] + sorted((n for n, q in enumerate(qs) if q and n != first), key=lambda n: -score(cs[n], qs[n]))
 
 
-def sketch(text, n=24):
-    """What's said, as the least n of a number for each four words in a row: two hearings of one recording share most of
-    them, two programs none."""
-    ws = re.findall(r"[a-z0-9']+", text.lower())
-    return sorted({int(hashlib.blake2b(' '.join(ws[k:k + 4]).encode(), digest_size=5).hexdigest(), 16) for k in range(len(ws) - 3)})[:n]
-
-
 def numbers(row):
     """A saved row's copies as choose() takes them: their bit rates and whose they are, and what was measured of each."""
     return ([{'i': c[0], 'f': c[1], 's': c[2], 'k': c[3], 'x': bool(copies.INDEX.match(c[0]))} for c in row['c']],
@@ -167,37 +170,61 @@ def place(b):
 
 
 def before():
-    """What earlier runs heard: {a broadcast (place): its row}, and each share's own rows."""
+    """What earlier runs heard: {a broadcast (place): its row, the one more of its copies were heard for if two shares have
+    it}, and each share's own rows."""
     known, own = {}, {}
-    for p in glob.glob(os.path.join(LIBRARY, 'comedyheard_*.json.gz')):
+    for p in sorted(glob.glob(os.path.join(LIBRARY, 'comedyheard_*.json.gz'))):
         with gzip.open(p, 'rt', encoding='utf-8') as f:
             rows = json.load(f)['heard']
         own[int(re.search(r'_(\d+)\.', os.path.basename(p))[1])] = rows
-        known.update({place(r['b']): r for r in rows})
+        for r in rows:
+            if len(r.get('heard', [])) >= len(known.get(place(r['b']), {}).get('heard', [])):
+                known[place(r['b'])] = r
     return known, own
 
 
-def wanted(only=()):
-    """Every broadcast of the series (series.json), with the copies worth listening to."""
-    items, sets = copies.found(), copies.series()
-    return [{'b': [name, b['d'] or (f"#{b['n']}" if b['n'] else ''), b['t']], 'c': worth(b['c'])} for name, cfg in sets.items() if not only or name in only for b in copies.kept(name, cfg, items)]
+def twice(known):
+    """The broadcasts, of those heard, whose recording another date has too (alike.py)."""
+    heard, out = defaultdict(list), set()
+    for at, row in known.items():
+        heard[at[0]] += [(at, h['sketch']) for h in row.get('heard', [])]
+    for its in heard.values():
+        having = defaultdict(set)
+        for (at, _), group in zip(its, alike.groups(its), strict=True):
+            having[group].add(at)
+        out.update(at for ats in having.values() if len(ats) > 1 for at in ats)
+    return out
+
+
+def fit(h):
+    """Whether a copy, as heard, names its series, and whether nobody of our own day introduces it."""
+    return h['says'] > 0, not h['later']
+
+
+def wanted(known, only=()):
+    """Every broadcast of the series (series.json) with something left to hear, its copies to listen to, and what's known of
+    each already (its numbers, and what was heard)."""
+    items, sets, again, out = copies.found(), copies.series(), twice(known), []
+    for name, cfg in sets.items():
+        for b in copies.kept(name, cfg, items) if not only or name in only else []:
+            what = [name, b['d'] or (f"#{b['n']}" if b['n'] else ''), b['t']]
+            row, every, ones = known.get(place(what)), place(what) in again, files(b['c'])
+            cs = ones[:EVERY] if every else worth(ones)
+            was = {(c['i'], c['f']): (q, next((h for h in row.get('heard', []) if h['n'] == n), None)) for n, (c, q) in enumerate(zip(*numbers(row), strict=True))} if row else {}
+            old = [was.get((c['i'], c['f'])) for c in cs]
+            if all(old):
+                first = choose(cs, [q for q, _ in old])
+                if all(h for q, h in old if q) if every else first is not None and old[first][1]:
+                    continue
+            out.append({'b': what, 'c': cs, 'every': every, 'was': [x or (None, None) for x in old]})
+    return out
 
 
 def main():
     part, parts = int(sys.argv[1]), int(sys.argv[2])
     import listen
     known, own = before()
-
-    def over(w):
-        """What a broadcast's copies measured in an earlier run, if they were these."""
-        row = known.get(place(w['b']))
-        return numbers(row)[1] if row and [(c[0], c[1]) for c in row['c']] == [(c['i'], c['f']) for c in w['c']] and any(len(c) > 4 for c in row['c']) else None
-
-    def heard(w):
-        """Whether an earlier run heard a broadcast, and today's rule still takes the copy it did, or one it passed over."""
-        row = known.get(place(w['b']), {})
-        return 'says' in row and over(w) and choose(w['c'], over(w)) in [row['n'], *row.get('past', [])]
-    rows = [w for w in wanted(sys.argv[3:]) if not heard(w)]
+    rows = wanted(known, sys.argv[3:])
     mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
     sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)
@@ -212,35 +239,34 @@ def main():
 
     def fetched(w):
         """A broadcast's copies measured, the order to hear them in, and the first's opening and middle."""
-        qs = over(w) or [measured(c) for c in w['c']]
+        qs = [q or measured(c) for c, (q, _) in zip(w['c'], w['was'], strict=True)]
         ns = order(w['c'], qs)
-        return w, qs, ns, opening(w['c'][ns[0]]) if ns else None
+        return w, qs, ns, opening(w['c'][ns[0]]) if ns and not w['was'][ns[0]][1] else None
 
     def words(w, qs, ns, x):
-        """Hears a broadcast: its row, from the first of its copies that names its series and that nobody of our own day
-        introduces; failing that, from the first that names it, or the best."""
-        row = {'b': w['b'], 'c': [[c['i'], c['f'], c['s'], c['k'], *([q['voice'], q['floor'], q['top'], q['clip']] if q else [])] for c, q in zip(w['c'], qs, strict=True)], 'n': ns[0] if ns else None}
-        print(f"\n## {' | '.join(w['b'])}", flush=True)
+        """Hears a broadcast: its row, with what was heard of each of its copies up to the first that names its series and
+        that nobody of our own day introduces, or of all of them; and which is the best."""
+        row = {'b': w['b'], 'c': [[c['i'], c['f'], c['s'], c['k'], *([q['voice'], q['floor'], q['top'], q['clip']] if q else [])] for c, q in zip(w['c'], qs, strict=True)], 'n': ns[0] if ns else None, 'heard': []}
+        print(f"\n## {' | '.join(w['b'])}{' | every copy' if w['every'] else ''}", flush=True)
         for k, (c, q) in enumerate(zip(w['c'], qs, strict=True)):
             print(f"{'->' if k == row['n'] else '  '} {c['k']:3d} kb/s {c['s'] / 60:4.1f} min " + (f"clean {q['voice'] - q['floor']:4.1f} (voice {q['voice']}, floor {q['floor']}) top {q['top']} kHz clip {q['clip']} score {score(c, q):.1f}" if q else 'not measured')
                   + f" {c['i']}/{c['f']}")
-        says, best = re.compile(sets[w['b'][0]]['says'], re.I), None
+        says = re.compile(sets[w['b'][0]]['says'], re.I)
         for k in ns:
-            x = x if k == ns[0] else opening(w['c'][k])
-            if not x:
-                continue
-            opens, middle = (listen.blot(ears.hear(y)[0]) for y in x)
-            later, year = ({m.lower() for m in rx.findall(opens)} for rx in (MODERN, YEAR))
-            print(('' if k == ns[0] else f"COPY {w['c'][k]['i']}/{w['c'][k]['f']}\n") + 'OPENS ' + ' '.join(opens.split()[:150]) + '\nMIDDLE ' + ' '.join(middle.split()[:60]), flush=True)
-            this = {'n': k, 'says': len(says.findall(opens + ' ' + middle)), 'words': [len(opens.split()), len(middle.split())], 'modern': sorted(later | year), 'sketch': sketch(middle)}
-            fit = this['says'] > 0, not later
-            if best is None or fit > best[0]:
-                best = fit, this
-            if all(fit):
+            h = w['was'][k][1]
+            if not h:
+                x = x if k == ns[0] else opening(w['c'][k])
+                if not x:
+                    continue
+                opens, middle = (listen.blot(ears.hear(y)[0]) for y in x)
+                later, year = ({m.lower() for m in rx.findall(opens)} for rx in (MODERN, YEAR))
+                print(f"COPY {w['c'][k]['i']}/{w['c'][k]['f']}\nOPENS {' '.join(opens.split()[:150])}\nMIDDLE {' '.join(middle.split()[:100])}", flush=True)
+                h = {'says': len(says.findall(opens + ' ' + middle)), 'words': [len(opens.split()), len(middle.split())], 'later': bool(later), 'modern': sorted(later | year), 'sketch': [alike.sketch(opens), alike.sketch(middle)]}
+            row['heard'].append({**h, 'n': k})
+            if all(fit(h)) and not w['every']:
                 break
-        row.update(best[1] if best else {})
-        if best and row['n'] != ns[0]:
-            row['past'] = ns[:ns.index(row['n'])]
+        if row['heard']:
+            row['n'] = max(row['heard'], key=fit)['n']  # the first of the best
             print(f"TAKEN {w['c'][row['n']]['i']}/{w['c'][row['n']]['f']}", flush=True)
         return row
 
@@ -252,7 +278,11 @@ def main():
             if not waiting:
                 break
             ready, waiting = wait(waiting, return_when=FIRST_COMPLETED)
-            done += [words(*r.result()) for r in ready]
+            for r in ready:
+                try:
+                    done.append(words(*r.result()))
+                except Exception as e:  # noqa: BLE001  (one broadcast mustn't lose the hours before it: it's left for the next run)
+                    print(f'FAILED {type(e).__name__}: {str(e)[:300]}', flush=True)
     again = {place(r['b']) for r in done}
     with gzip.open(os.path.join(LIBRARY, f'comedyheard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
         json.dump({'heard': [r for r in own.get(part, []) if place(r['b']) not in again] + done}, f, separators=(',', ':'), ensure_ascii=False)

@@ -5,9 +5,8 @@
     python3 research/comedies/pick.py            writes research/library/comedypicks.json.gz, and says what it left out
     python3 research/comedies/pick.py --flagged  lists the ones to look up in the runs' logs, and why, and writes nothing
 
-Left out, by what was heard: a broadcast none of whose copies would open; one too noisy or muffled to follow (faint()); one that
-is another date's recording again (its sketch(), hear.py's, shares SAME of its numbers or more: of the two, the one whose date
-more copies bear out, then the better-sounding); and those series.json's "out" names, each with why, by hand, after the log
+Left out, by what was heard: a broadcast none of whose copies would open; one too noisy or muffled to follow (faint()); one
+with no recording but another date's (settled()); and those series.json's "out" names, each with why, by hand, after the log
 was read. A series' holiday episodes are picked like the rest: the library's build (research/library/build.py, otr) keeps
 them off the rotation, for their season.
 
@@ -24,13 +23,13 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import alike  # noqa: E402
 import copies  # noqa: E402
 import hear  # noqa: E402
 
 OUT = os.path.join(hear.LIBRARY, 'comedypicks.json.gz')
 FAINT, DULL = (8, 1.5), (12, 2.5)  # decibels of voice over the quiet, and kHz of voice left: see faint()
 SMALL = 'A|An|The|Of|In|At|For|To|Or|On|And|By|With|From|As'  # words a title has in small letters
-SAME = 5  # numbers two sketches share when they're of one recording: two programs share none, or one or two of a slogan's
 
 
 def cased(t):
@@ -68,25 +67,29 @@ def faint(q, words):
     return clean < FAINT[0] or top < FAINT[1] or ((clean < DULL[0] or top < DULL[1]) and words[1] < 60)
 
 
-def twins(rows):
-    """The rows whose recording is another row's: {row's place: the place of the one to keep}."""
-    by, near = defaultdict(list), Counter()
-    for n, r in enumerate(rows):
-        for h in r['row'].get('sketch') or []:
-            by[h].append(n)
-    for ns in by.values():
-        for a in range(len(ns)):
-            for b in range(a + 1, len(ns)):
-                near[ns[a], ns[b]] += 1
-    out = {}
-    for (a, b), shared in sorted(near.items()):
-        if shared < SAME or a in out or b in out:
-            continue
-        # the better date (more recordings of it), then the better sound
-        rank = lambda r: (bool(r['b']['d']), len({round(c['s'] / 3) for c in r['b']['c']}), r['score'])  # noqa: E731
-        worse, better = (a, b) if rank(rows[b]) > rank(rows[a]) else (b, a)
-        out[worse] = better
-    return out
+def settled(rows):
+    """Which copy each of a series' broadcasts is played from, {its place in rows: the copy's number}; and those with only
+    another's recording, {its place: that other's}.
+
+    A recording heard under two dates (alike.groups) goes to the one that more of its copies are of, less those that
+    aren't, then to the date with more copies, then to the better-sounding; the other date takes another recording heard
+    under it, if there is one. A recording that names its series and that nobody of our own day introduces comes first."""
+    heard = [(n, h) for n, r in enumerate(rows) for h in r['row']['heard'] if h['n'] in r['clear']]
+    of = defaultdict(list)  # {(a broadcast, a recording): what was heard of it there}
+    for (n, h), group in zip(heard, alike.groups([(n, h['sketch']) for n, h in heard]), strict=True):
+        of[n, group].append(h)
+
+    def claim(at):
+        r, hs = rows[at[0]], of[at]
+        return (max(map(hear.fit, hs)), bool(r['b']['d']), 2 * len(hs) - len(r['row']['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
+                max(hear.score(r['cs'][h['n']], r['qs'][h['n']]) for h in hs))
+    out, taken = {}, {}
+    for n, group in sorted(of, key=claim, reverse=True):
+        if n not in out and group not in taken:
+            r, best = rows[n], max(map(hear.fit, of[n, group]))
+            ns = {h['n'] for h in of[n, group] if hear.fit(h) == best}
+            taken[group], out[n] = n, hear.choose(r['cs'], [q if k in ns else None for k, q in enumerate(r['qs'])])
+    return out, {n: taken[group] for n, group in of if n not in out}
 
 
 def picks(say=None):
@@ -98,29 +101,34 @@ def picks(say=None):
         rows, why = [], Counter()
         for b in copies.kept(name, cfg, items):
             when = b['d'] or (f"#{b['n']}" if b['n'] else '')
-            row = known.get(hear.place([name, when, b['t']]))
+            row = known.get(hear.place([name, when, b['t']]), {})
             what = f"{name} | {when} | {b['t']}"
-            if not row or row['n'] is None:
-                why['not heard' if not row else 'none of its copies opens'] += 1
-                say.append(f'{"not heard" if not row else "none opens"}: {what}')
-                continue
             if when in cfg.get('out', {}) or b['t'] in cfg.get('out', {}):
                 why['by hand'] += 1
                 continue
+            if not row.get('heard'):
+                why['none of its copies opens' if row.get('heard') == [] else 'not heard'] += 1
+                say.append(f"{'none opens' if row.get('heard') == [] else 'not heard'}: {what}")
+                continue
             cs, qs = hear.numbers(row)
-            c, q = cs[row['n']], qs[row['n']]
-            if faint(q, row.get('words', [0, 0])):
+            clear = {h['n'] for h in row['heard'] if not faint(qs[h['n']], h['words'])}
+            if not clear:
+                q, c = qs[row['n']], cs[row['n']]
                 why['too faint'] += 1
                 say.append(f"too faint ({q['voice'] - q['floor']:.0f} dB, {q['top']} kHz, {c['k']} kb/s): {what}")
                 continue
-            rows.append({'b': b, 'row': row, 'c': c, 'score': hear.score(c, q)})
-            if when not in cfg.get('fine', []) and (row.get('modern') or not row.get('says') or sum(row.get('words', [0])) < 60):
-                flagged.append(f"{what} | says {row.get('says')} words {row.get('words')} {' '.join(row.get('modern') or [])}")
-        for worse, better in twins(rows).items():
+            rows.append({'b': b, 'row': row, 'cs': cs, 'qs': qs, 'clear': clear, 'what': what})
+        chosen, again = settled(rows)
+        for n, other in sorted(again.items()):
             why['a recording again'] += 1
-            say.append(f"again: {name} | {rows[worse]['b']['d']} {rows[worse]['b']['t']} = {rows[better]['b']['d']} {rows[better]['b']['t']}")
-            rows[worse]['again'] = 1
-        out[name] = [[r['c']['i'], r['c']['f'], r['c']['s'], titled(r['b'], cfg), r['b']['d'] or cfg.get('year', '')] for r in rows if not r.get('again')]
+            say.append(f"again: {rows[n]['what']} = {rows[other]['b']['d']} {rows[other]['b']['t']}")
+        out[name] = []
+        for n, k in sorted(chosen.items()):
+            r, c = rows[n], rows[n]['cs'][k]
+            h = next(h for h in r['row']['heard'] if h['n'] == k)
+            out[name].append([c['i'], c['f'], c['s'], titled(r['b'], cfg), r['b']['d'] or cfg.get('year', '')])
+            if r['what'].split(' | ')[1] not in cfg.get('fine', []) and (h['modern'] or not h['says'] or sum(h['words']) < 60):
+                flagged.append(f"{r['what']} | says {h['says']} words {h['words']} {' '.join(h['modern'])}")
         say.append(f"## {name}: {len(out[name])} picked" + (f" (left out: {', '.join(f'{k} {v}' for k, v in why.most_common())})" if why else ''))
     return {n: v for n, v in out.items() if v}, flagged
 

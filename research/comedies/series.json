@@ -20,8 +20,9 @@
    "years": [1932, 1950],
    "minutes": [["1932-01-01", 20, 65]],
    "not": "complete cbs",
+   "dates": {"TheBurnsAndAllenShow062545-22650/BurnsAndAllen48-09-03ImpressingTheNeighbors.mp3": "1949-02-17", "TheBurnsAndAllenShow062545-22650/BurnsAndAllenXx-xx-xxGuestJamesMason.mp3": "1949-02-17", "burns-allen/1948/Burns_And_Allen_480903_Guest_James_Mason.mp3": "1949-02-17", "fd543565-e9fc-4227-ad3a-86576c34e63f": "1949-02-17"},
    "says": "\\bburns\\b|\\ballen\\b|gracie|bill goodwin|maxwell house|\\bgeorge,? (?:we|you|i)\\b|(?:oh|it),? george\\b",
-   "titles": {"1943-12-14": "Kay Kyser's Blind Date", "1944-02-22": "Cecil B. DeMille", "1945-09-20": "The New House", "1948-01-15": "Income Tax Time"}
+   "titles": {"1943-12-14": "Kay Kyser's Blind Date", "1944-02-22": "Cecil B. DeMille", "1945-09-20": "The New House", "1948-01-15": "Income Tax Time", "1949-02-17": "George Collects Alley Cats"}
   },
   "The Adventures of Ozzie and Harriet": {
    "search": ["Ozzie and Harriet", "Ozzie Harriet", "Ozzie & Harriet"],

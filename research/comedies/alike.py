@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
+"""Which recordings are of one broadcast, by what's said in them.
+
+Uploaders guess at dates, so one broadcast turns up under two of them, or four: about one date in twenty of the first 727
+heard (28 Dec 2026). hear.py keeps a sketch() of the opening and of the middle of every recording it hears, numbers that
+tell one program from another without its words, and groups() puts together the recordings whose openings and middles both
+share what's rare in their series. What isn't rare is no sign: an announcer's opening is the same every week. Nor is one of
+the two alone: a sponsor's message halfway through runs for weeks, and a script played again two years later opens with the
+same words.
+"""
+import hashlib
+import re
+from collections import Counter, defaultdict
+
+NUMBERS = 40  # to a sketch
+RARE = 6  # a number is rare if this many of its series' dates have it, or fewer
+EACH, BOTH = 0.15, 0.5  # of the rare numbers: how many the opening must share and the middle too, and the two together
+
+
+def sketch(text):
+    """What's said in a stretch, as the least few of a number for each four words in a row."""
+    ws = re.findall(r"[a-z0-9']+", text.lower())
+    return sorted({int(hashlib.blake2b(' '.join(ws[k:k + 4]).encode(), digest_size=3).hexdigest(), 16) for k in range(len(ws) - 3)})[:NUMBERS]
+
+
+def shares(heard):
+    """How much two recordings share, for each two of a series' that share anything rare: {(one's place in heard, the
+    other's): (of their openings, of their middles)}, out of the rare numbers of whichever has fewer. heard is a list of
+    (its date, [its opening's sketch, its middle's])."""
+    dates = defaultdict(set)
+    for date, parts in heard:
+        for n in {n for part in parts for n in part}:
+            dates[n].add(date)
+    rare = [[{n for n in part if len(dates[n]) <= RARE} for part in parts] for _, parts in heard]
+    having = defaultdict(list)
+    for k, parts in enumerate(rare):
+        for which, part in enumerate(parts):
+            for n in part:
+                having[which, n].append(k)
+    both = defaultdict(Counter)
+    for (which, _), ks in having.items():
+        for at, a in enumerate(ks):
+            for b in ks[at + 1:]:
+                both[a, b][which] += 1
+    return {(a, b): tuple(got[which] / min(len(rare[a][which]), len(rare[b][which])) if got[which] else 0 for which in (0, 1)) for (a, b), got in both.items()}
+
+
+def groups(heard):
+    """A number for each recording of a series, the same for those of one broadcast (shares())."""
+    of = list(range(len(heard)))
+
+    def first(k):
+        while of[k] != k:
+            k = of[k]
+        return k
+    for (a, b), (opening, middle) in shares(heard).items():
+        if min(opening, middle) >= EACH and opening + middle >= BOTH:
+            a, b = sorted((first(a), first(b)))
+            of[b] = a
+    return [first(k) for k in range(len(heard))]
