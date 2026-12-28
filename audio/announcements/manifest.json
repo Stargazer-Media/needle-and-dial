@@ -8988,6 +8988,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-12"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Good Friday night on Coast to Coast AM: Art Bell and the politics of the crucifixion. News Talk eight-forty, WEMP.",
+     "id": "promo-easter",
+     "spoken": "Good Friday night on Coast to Coast AM: Art Bell and the politics of the crucifixion. News Talk eight-forty, W E M P .",
+     "file": "wemp/promo-easter.mp3",
+     "seconds": 8.45,
+     "voice": [
+      0.41,
+      7.76
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from News Talk eight-forty, WEMP. The Easter Bunny could not be reached for comment.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from News Talk eight-forty, W E M P . The Easter Bunny could not be reached for comment.",
+     "file": "wemp/promo-easter-greeting.mp3",
+     "seconds": 6.67,
+     "voice": [
+      0.39,
+      5.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
     }
    ]
   },
@@ -9199,6 +9237,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-12"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter Sunday, we sign on with the sun and a sunrise service. Hometown Radio, eight-forty, KOTW.",
+     "id": "promo-easter",
+     "spoken": "Easter Sunday, we sign on with the sun and a sunrise service. Hometown Radio, eight-forty, K O T W .",
+     "file": "kotw/promo-easter.mp3",
+     "seconds": 7.0,
+     "voice": [
+      0.4,
+      6.31
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from Hometown Radio, eight-forty, KOTW. The ham's in the oven, and we're on till sundown.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from Hometown Radio, eight-forty, K O T W . The ham's in the oven, and we're on till sundown.",
+     "file": "kotw/promo-easter-greeting.mp3",
+     "seconds": 6.97,
+     "voice": [
+      0.4,
+      6.27
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
     },
     {
      "kind": "from",
@@ -9772,6 +9848,101 @@
     },
     {
      "kind": "from",
+     "name": "kdhl",
+     "text": "From KDHL in Faribault, Minnesota,",
+     "id": "from-kdhl",
+     "spoken": "From K D H L in [Faribault](/fˈɛɹbˌO/), Minnesota,",
+     "file": "kotw/from-kdhl.mp3",
+     "seconds": 3.5,
+     "voice": [
+      0.38,
+      2.81
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "from",
+     "name": "wdnd",
+     "text": "From WDND in South Bend, Indiana,",
+     "id": "from-wdnd",
+     "spoken": "From W D N D in South Bend, Indiana,",
+     "file": "kotw/from-wdnd.mp3",
+     "seconds": 3.77,
+     "voice": [
+      0.37,
+      3.06
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "from",
+     "name": "klbb",
+     "text": "From KLBB in Minneapolis, Minnesota,",
+     "id": "from-klbb",
+     "spoken": "From K L B B in Minneapolis, Minnesota,",
+     "file": "kotw/from-klbb.mp3",
+     "seconds": 3.67,
+     "voice": [
+      0.38,
+      2.96
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "from",
+     "name": "wmuk",
+     "text": "From WMUK in Kalamazoo, Michigan,",
+     "id": "from-wmuk",
+     "spoken": "From W M U K in [Kalamazoo](/kˌæləməzˈu/), Michigan,",
+     "file": "kotw/from-wmuk.mp3",
+     "seconds": 3.7,
+     "voice": [
+      0.38,
+      2.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "from",
+     "name": "kut",
+     "text": "From KUT in Austin, Texas,",
+     "id": "from-kut",
+     "spoken": "From K U T in Austin, Texas,",
+     "file": "kotw/from-kut.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.37,
+      2.5
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "from",
      "name": "bps",
      "text": "From the Bluegrass Preservation Society in Gassaway, West Virginia,",
      "id": "from-bps",
@@ -9829,6 +10000,25 @@
     },
     {
      "kind": "from",
+     "name": "osceola",
+     "text": "From the Christian Church in Osceola, Iowa,",
+     "id": "from-osceola",
+     "spoken": "From the Christian Church in [Osceola](/ˌOsiˈOlə/), Iowa,",
+     "file": "kotw/from-osceola.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.38,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "from",
      "name": "farm",
      "text": "Farm news from Wisconsin,",
      "id": "from-farm",
@@ -9883,6 +10073,25 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1959",
+     "text": "as it aired in nineteen fifty-nine.",
+     "id": "aired-1959",
+     "spoken": "as it aired in nineteen fifty-nine.",
+     "file": "kotw/aired-1959.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.38,
+      2.35
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
     },
     {
      "kind": "aired",
@@ -10054,6 +10263,25 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-23"
+    },
+    {
+     "kind": "aired",
+     "name": "1981",
+     "text": "as it aired in nineteen eighty-one.",
+     "id": "aired-1981",
+     "spoken": "as it aired in nineteen eighty-one.",
+     "file": "kotw/aired-1981.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.38,
+      2.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
     },
     {
      "kind": "aired",
