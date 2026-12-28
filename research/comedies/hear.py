@@ -206,9 +206,9 @@ def twice(known, sets):
     heard, out = defaultdict(list), {(name, d) for name, cfg in sets.items() for was, right in cfg.get('wrong', {}).items() for d in (was, *right)}
     for at, row in known.items():
         heard[at[0]] += [(at, h['sketch']) for h in row.get('heard', [])]
-    for its in heard.values():
-        having = defaultdict(set)
-        for (at, _), group in zip(its, alike.groups(its), strict=True):
+    for name, its in heard.items():
+        having, apart = defaultdict(set), {((name, a), (name, b)) for a, b in sets.get(name, {}).get('again', [])}
+        for (at, _), group in zip(its, alike.groups(its, apart=apart), strict=True):
             having[group].add(at)
         out.update(at for ats in having.values() if len(ats) > 1 for at in ats)
     return out
