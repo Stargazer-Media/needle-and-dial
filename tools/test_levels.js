@@ -21,6 +21,8 @@ const m = { id: 'i', f: 'a.mp3', d: 100, dur: 100, lead_silent: 2, tail_silent: 
 eq(derive(m), [5, 1.7, 97.3], 'a single file: its own gain, both ends trimmed');
 eq(derive(Object.assign({}, m, { I: -30, TP: -5 })), [10, 1.7, 97.3, 4], 'a gain that needs the limiter carries the gain without it');
 eq(derive(Object.assign({}, m, { lead_silent: 0.2, tail_silent: 0 })), [5, 0, 100], 'less than 0.3 s of silence: nothing cut');
+eq(derive(Object.assign({}, m, { I: -46.1, TP: -15.3, prog: -21.3 })), [-2.5, 1.7, 97.3], 'a file whose format changes partway, metered over its last stretch alone: its gain by the level of all of it, not 20 dB up');
+eq(derive(Object.assign({}, m, { I: -30, TP: -20, prog: -26 })), [10, 1.7, 97.3], 'a loudness a little under the middle level: its own');
 // A program in parts: its gain for every part, trimmed only at its very start and end.
 eq(derive(m, { gain: -2, gain0: -2, first: true, last: false }), [-2, 1.7, 100], 'first part: start trimmed, end as recorded');
 eq(derive(m, { gain: 7, gain0: 3, first: true, last: false }), [7, 1.7, 100, 3], 'a program whose gain needs the limiter: both gains on every part');
