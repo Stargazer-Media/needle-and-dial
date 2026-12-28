@@ -68,7 +68,7 @@ YEAR = re.compile(r"\b(?:(?:from|of|in|on|dated?) (?:[a-z]+ \d+(?:st|nd|rd|th)?,
 
 CLOCK = (890, 1790, 3590)  # seconds: the longest recording that can start on a quarter hour, a half hour and an hour
 CUT = 12  # by how much of score() a copy with a part of the broadcast cut out must sound better than the whole ones to be kept
-SPARE = 75  # seconds a copy may be shorter than another and still have the whole show: a tape's ends, or its speed
+SPARE = 75  # seconds a copy may be shorter than another, or than the show's slot, and still have the whole show: a tape's ends, or its speed
 
 
 def tier(k):
@@ -110,7 +110,7 @@ def worth(ones, slot):
     best = [c for c in by if tier(c['k']) == tier(by[0]['k'])]
     out = best[:3] + [c for c in by if tier(c['k']) < tier(by[0]['k'])][:1]
     most = max(c['s'] for c in out)
-    fits = [c for c in by if step(c['s']) < step(most) and c['s'] >= most - SPARE]
+    fits = [c for c in by if step(c['s']) < step(most) and c['s'] >= min(most, slot) - SPARE]
     out = out if any(c in out for c in fits) else out + fits[:1]
     return out + [c for c in cut[:1] if tier(c['k']) > tier(by[0]['k'])]
 
@@ -175,7 +175,8 @@ def choose(cs, qs, slot):
     of any others that sound far better (CUT); a set's before an item of its own that's hardly better, so the Archive is
     asked for fewer. But where that one runs a little past what the clock lets start on a half hour (or a quarter hour, or an
     hour) and another that sounds nearly as good doesn't, that other: a show of 30 minutes and 5 seconds can't go on at
-    9:30, and leaves half an hour to fill. None if none could be measured."""
+    9:30, and leaves half an hour to fill. One of 31 minutes is a tape that runs slow, or has something on its ends, so the
+    other needn't be as long, only nearly as long as the slot. None if none could be measured."""
     ok = [n for n, q in enumerate(qs) if q]
     if full := [n for n in whole(cs, slot) if qs[n]]:
         most = max(score(cs[n], qs[n]) for n in full)
@@ -187,7 +188,7 @@ def choose(cs, qs, slot):
         top = max(score(cs[n], qs[n]) for n in ns)
         return min((n for n in ns if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (cs[n]['x'], -score(cs[n], qs[n])))
     first = best(ok)
-    fits = [n for n in ok if step(cs[n]['s']) < step(cs[first]['s']) and cs[n]['s'] >= cs[first]['s'] - SPARE and score(cs[n], qs[n]) >= score(cs[first], qs[first]) - 4]
+    fits = [n for n in ok if step(cs[n]['s']) < step(cs[first]['s']) and cs[n]['s'] >= min(cs[first]['s'], slot) - SPARE and score(cs[n], qs[n]) >= score(cs[first], qs[first]) - 4]
     return best(fits) if fits else first
 
 

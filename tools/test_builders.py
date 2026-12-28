@@ -454,6 +454,7 @@ import hear  # noqa: E402
 CHOICES = [('a whole copy before a clearer one with its commercials cut out', [(29.5, 20), (24, 28)], 0),
            ('one with its commercials cut out that sounds far better', [(29.5, 15), (24, 30)], 1),
            ('one that can start on the half hour before one that runs past it', [(30.2, 30), (29.6, 28)], 1),
+           ("one of the slot's length before one whose tape runs slow", [(31.5, 30), (29.5, 28)], 1),
            ("one without another program's half hour after it", [(29.5, 20), (59, 40)], 0)]
 for what, two, want in CHOICES:
     cs = [{'i': 'a-set', 'f': f'{n}.mp3', 's': round(60 * minutes), 'k': 64, 'x': False} for n, (minutes, _) in enumerate(two)]
