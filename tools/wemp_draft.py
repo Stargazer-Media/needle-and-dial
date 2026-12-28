@@ -16,7 +16,8 @@ fourth pass's artbell part):
   3. else the nearest date, up to three days off, in the year sharing the calendar, but not another drafted night's
      own date.
 A night counts if it is one recording of two hours or more (a shorter one is a fragment of a night; a night in
-several files isn't measured file by file yet), and no show airs twice in the draft.
+several files isn't measured file by file yet) and really is that night's (ANOTHER_NIGHT), and no show airs twice in
+the draft.
 
 Under Coast to Coast AM's clock an hour of air holds 43:40 of the show, so the block holds 2 h 55 min: a typical
 night (2.7 h) runs out about 13 minutes early. For what's left, the show plays again from the top, as the clock's own
@@ -50,6 +51,9 @@ SPARE = 900  # the first hour again runs this much past what the block holds, so
 SHOW_ORDER = ['Coast to Coast AM', 'Dreamland', 'Somewhere in Time']
 EASTERN = dt.timezone(dt.timedelta(hours=-5))  # the block's hours: standard time; a weeknight block never spans a change
 EDT = dt.timezone(dt.timedelta(hours=-4))
+# Never drafted, by the date the Archive has them under: the recording is another night's
+ANOTHER_NIGHT = {'1999-02-19': "30 March 1999's, as the network's announcer says four times in it",
+                 '1999-02-24': "24 November 1999's, the night before Thanksgiving, as it says itself: the Archive has it under that date too"}
 BELL_SHOWS = ('c2c', 'mitdbell')  # the catalog's shows from his nights here: weeknights and Saturdays, Sundays' Midnight in the Desert
 
 
@@ -77,7 +81,7 @@ def topic(fname):
 
 def usable(best, key, used):
     b = best.get(key)
-    return bool(b) and len(b['files']) == 1 and b['secs'] >= FULL and not b.get('stream') and key not in used
+    return bool(b) and len(b['files']) == 1 and b['secs'] >= FULL and not b.get('stream') and key not in used and key not in ANOTHER_NIGHT
 
 
 def own(night):
