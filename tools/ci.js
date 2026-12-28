@@ -50,6 +50,8 @@ const CHECKS = [
   ['The repository stays small', 'python3 tools/test_repo.py'],
   ['Licenses and credits for the cards', 'python3 tools/test_rights.py'],
   ['The pages beside the radio: About, Updates, Credits and What doesn\'t air', 'python3 tools/test_site_pages.py'],
+  ['Every new station and major feature has its pop-up', 'python3 tools/test_updates.py',
+    { warnOnly: ['push', 'workflow_dispatch'], why: 'a new station or a major feature has no pop-up (docs/adding-a-station.md, "Say it\'s new"); the site is whole without one, so the publish goes on' }],
   ['The Archive requests the station scripts make', 'python3 tools/test_archive_lib.py'],
   ["What the build writes into the page's scripts", 'python3 tools/test_page_data.py'],
   ['The review pages build', 'python3 tools/test_review.py'],
