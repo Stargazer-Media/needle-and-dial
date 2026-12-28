@@ -14,7 +14,8 @@ night and hour it's known for (Laugh Line's comedies of the 1946-47 season), and
 end: Fibber McGee and Molly would otherwise have been two years on Mondays first. A serial, or a series of fewer than
 `short` episodes, plays only there (slotOnly), and leaves the rotation: no part of a serial turns up out of place. A
 serial with no dates (Planet Man) is a strip, its chapters in order on the days it names. Undated episodes of other
-series stay in the rotation alone. A series named in `later` comes to the evenings on the Monday given, its run from its
+series stay in the rotation alone, or come after the run, one a week, where the rotation doesn't play the series. A
+series named in `later` comes to the evenings on the Monday given, its run from its
 start then, so the short runs take turns through the year: all of Whodunit's at once would crowd its nights, and what a
 crowded night sheds is the big names, as the rotation plays them too. Till its Monday the rotation plays it, one of
 fewer than `short` episodes too; only a serial waits.
@@ -37,6 +38,7 @@ import datetime
 import json
 import math
 import sys
+from collections import Counter
 from functools import lru_cache
 from zoneinfo import ZoneInfo
 
@@ -137,14 +139,19 @@ def crate_lib(key, lib, aired=(), k=None):
     return dict(lib, s=[s for s in sets if s['e']])
 
 
+def dated(e):
+    """Whether an episode line has its whole air date, not none or only the year."""
+    return len(ndlib._air(e)) >= 10
+
+
 def _weeks(eps):
     """A series' first run by its weeks: for each week of air dates with an episode, [(weekday, item, line)] in date
     order. Undated episodes have no place in it."""
     by = {}
     for i, e in eps:
-        y = ndlib._air(e)[:10]
-        if len(y) < 10 or y == '9999':
+        if not dated(e):
             continue
+        y = ndlib._air(e)[:10]
         d = datetime.date.fromisoformat(y)
         by.setdefault(d - datetime.timedelta(days=d.weekday()), []).append((d.weekday(), y, i, e))
     return [[(w, i, e) for w, _y, i, e in sorted(v, key=lambda z: z[1])] for _m, v in sorted(by.items())]
@@ -238,8 +245,9 @@ def strips_of(key):
 def _runs(key, S):
     """Each series' run as prime time plays it, week by week: [[(weekday, item, line)]]. A strip's (strips_of) are its
     episodes in order, a week's worth to each week; the rest, the weeks they first aired (_weeks), from the week the
-    settings start them at (begin) or their first."""
-    strips, begin = strips_of(key), CFG.get('begin', {}).get(key, {})
+    settings start them at (begin) or their first. One that plays only in its slots (slot_only) has its undated episodes
+    after those, one a week, on the weekday it aired most, as nothing else would play them."""
+    strips, begin, keep = strips_of(key), CFG.get('begin', {}).get(key, {}), slot_only(key, S)
     out = {}
     for name, x in S.items():
         if name in strips:
@@ -247,6 +255,9 @@ def _runs(key, S):
             out[name] = [[(d, i, e) for d, (i, e) in zip(days, eps[w * len(days):(w + 1) * len(days)], strict=False)] for w in range(math.ceil(len(eps) / len(days)))]
         else:
             out[name] = _begun(_weeks(x['eps']), begin.get(name, ''))
+            if out[name] and name in keep:
+                day = Counter(d for wk in out[name] for d, _i, _e in wk).most_common(1)[0][0]
+                out[name] += [[(day, i, e)] for i, e in x['eps'] if not dated(e)]
     return out
 
 

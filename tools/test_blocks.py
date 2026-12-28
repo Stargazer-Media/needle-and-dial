@@ -6,12 +6,12 @@
 
 Over a year of block weeks, on every old-time radio station:
 1. The settings name series the stations have, and windows that parse; every series has a run in prime time, by its
-   air dates or, without them, on a night of its own.
-2. Every episode of a night is of that night's weekday, as it first aired (a strip's, of a day its strip names), and a
-   known original slot's is on its mark.
+   air dates or, without them, on a night of its own, and one that plays only in its slots has every episode in it.
+2. Every episode of a night is of that night's weekday, as it first aired (a strip's, of a day its strip names; one
+   without a date, of the weekday its series aired most), and a known original slot's is on its mark.
 3. A series' episodes come week after week in air-date order, a week of its run a week, then rest as long as it ran; one
-   whose run starts partway (begin) goes round to its first after its last, and one that joins the evenings later
-   (later) starts its run on its Monday.
+   whose run starts partway (begin) goes round to its first after its last, those without a date come after the rest,
+   and a series that joins the evenings later (later) starts its run on its Monday.
 4. Every episode due that a serial or a short series has is placed; what a crowded night sheds, the rotation plays.
 5. The rotation's crate holds none of the series that play only in their slots, nor a serial's episodes; a short
    series that joins the evenings later is in it until its Monday.
@@ -28,6 +28,7 @@ Over a year of block weeks, on every old-time radio station:
    the genre hours play isn't in the author hour within four weeks, nor the other way round; the rest of the day plays
    no story of a writer whose hour is within blocks.NEAR weeks.
 """
+import collections
 import datetime
 import json
 import os
@@ -93,6 +94,8 @@ for key in OTR:
     runs = blocks._runs(key, S)
     for name in S:
         check(runs.get(name), f'{key}: {name} has no air dates and no night of its own: give it one in schedule.blocks.weekly')
+        if name in blocks.slot_only(key, S):
+            check({(i, e) for w in runs.get(name, []) for _d, i, e in w} == set(S[name]['eps']), f'{key}: {name} plays only in its slots, and some of its episodes have none')
     for name, day in cfg.get('weekly', {}).get(key, {}).items():
         check(day in blocks.DAYS, f'weekly {key}: {name} on {day!r}')
         check(name not in S or any(len(ndlib._air(e)) < 10 or ndlib._air(e).startswith('9999') for _i, e in S[name]['eps']), f'weekly {key}: {name} has air dates, which give its nights')
@@ -103,8 +106,16 @@ for key in OTR:
     keep = blocks.slot_only(key, S)
     strips = blocks.strips_of(key)
     fixed = cfg.get('fixed', {}).get(key, {})
-    first = {name: run_start([ndlib._air(e)[:10] for _i, e in S[name]['eps']], y) for name, y in cfg.get('begin', {}).get(key, {}).items()}
-    where = {(i, e): (name, n) for name, x in S.items() for n, (i, e) in enumerate(x['eps'])}
+    where, usual = {}, {}  # each episode's place in its series' run, and the weekday each series aired most
+    for name, x in S.items():
+        eps = x['eps']
+        if name not in strips:
+            known = [z for z in eps if blocks.dated(z[1])]
+            n = run_start([ndlib._air(e)[:10] for _i, e in known], cfg['begin'].get(key, {}).get(name, ''))
+            eps = known[n:] + known[:n] + [z for z in eps if not blocks.dated(z[1])]
+            days = collections.Counter(datetime.date.fromisoformat(ndlib._air(e)[:10]).weekday() for _i, e in known)
+            usual[name] = {d for d in days if days[d] == max(days.values())}
+        where.update({z: (name, n) for n, z in enumerate(eps)})
     hist = {}
     for k in range(K0, K0 + WEEKS):
         due = blocks.tonight(key, lib, k)
@@ -119,6 +130,8 @@ for key in OTR:
                 y = ndlib._air(p['e'])[:10]
                 if name in strips:
                     check(blocks.DAYS[d] in strips[name], f'{key}: {name} on {blocks.DAYS[d]}, not a strip day')
+                elif not blocks.dated(p['e']):
+                    check(name in keep and d in usual[name], f'{key}: an undated {name} on {blocks.DAYS[d]}')
                 else:
                     check(datetime.date.fromisoformat(y).weekday() == d, f'{key} {ndlib.week_date(k)}: {name} of {y} on a {blocks.DAYS[d]}')
                 if 'at' in p:
@@ -128,7 +141,7 @@ for key in OTR:
             for name, i, e in items:
                 if name in keep:
                     check((i, e) in placed, f'{key} {ndlib.week_date(k)}: {name} ({ndlib._air(e)[:10]}) due and not placed')
-                hist.setdefault(name, {}).setdefault(k, []).append((where[(i, e)][1] - first.get(name, 0)) % len(S[name]['eps']))
+                hist.setdefault(name, {}).setdefault(k, []).append(where[(i, e)][1])
     # 3. A series' episodes week after week in order; back to its start only after a week of rest
     for name, y in cfg.get('later', {}).get(key, {}).items():
         check(name not in S or date_week(y) >= K0 + WEEKS or min(hist.get(name, {0: 0})) == date_week(y), f"{key}: {name}'s run starts another week than {y}")

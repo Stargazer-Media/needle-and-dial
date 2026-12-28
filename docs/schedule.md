@@ -303,7 +303,8 @@ places every one and every station's week ends when it should.
   up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day; Planet
   Man, a serial without dates, is a strip (`strips`), its chapters in order on weeknights, and so are Easy Aces, whose
   copies have numbers and no dates, Magic Island and Tennessee Jed, on weekdays, and The Blue Beetle, on Wednesdays
-  and Fridays. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call
+  and Fridays. An episode without a date, of a series that plays only in its slots, comes after the rest of its run, on
+  the weekday the series aired most. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call
   of 6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
   Adventures of Frank Race, Box 13, Bold Venture, Mystery Is My Hobby and That Hammer Guy; Midnight's Obsession, The
   Devil and Mr. O, The Weird Circle, The Sealed Book, Chet Chetter's Tales from the Morgue and Dark Venture; Prairie's
