@@ -28,7 +28,7 @@
 //   node tools/test_talk.js
 'use strict';
 const api = require('../src/engine.js');
-const { parseCatalog, applyLevels, applyGap, withBreak, buildStation, fillerFor, makeScheduler, weekStart, weekLen, weekOf, HOUR, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, talkClock, SKELETON } = api;
+const { parseCatalog, applyLevels, applyGap, withBreak, buildStation, fillerFor, makeScheduler, weekStart, weekLen, weekOf, HOUR, TALK_HARD, TALK_FREE, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, talkClock, SKELETON } = api;
 let fail = 0;
 const bad = (m) => { fail++; console.log('FAIL', m); };
 const DAY = 86400;
@@ -514,6 +514,43 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
   // its own news: 6:45, 7:45 and 8:45 in the morning show's breaks, 12:15 in Tuesday's and in the empty noons, 4 and 5 PM
   if (owns !== 5 * 6) bad(`the daytimer: ${owns} of its own newscasts in the week, not 30`);
   if (tops < 7 * 24 - 8) bad(`the daytimer: news at ${tops} tops of the hour`);
+}
+// A pirate (a station marked free: 87.9 and 558, Matt's calls of 27 Dec 2026): a slot is its station break and then its
+// recordings straight through, over any top of the hour, the first at its slot's start plus the break, one program to the
+// schedule's lists. The break introduces a recording of another station's, the pirate's own name first (fr, its fourth
+// part); before its own it's the ID on the hour and a sweeper off it. A recording longer than its slot stops at the last
+// pause near the slot's end. What a slot leaves is a sweeper, where there's room, and the station's short pieces.
+{
+  const wkP = weekOf('2027-01-04'), Lw = weekLen(wkP), h = (day, x) => day * DAY + Math.round(x * HOUR);
+  const rec = (f, d) => ({ i: 'pirates', e: `${recording('pirates', f, d)}|${d}|Who's on` });
+  const sl = [
+    { a: 0, e: h(0, 3), sh: 'ship', dt: '1973-01-07', p: [rec('three-hours.mp3', 10780)] },
+    { a: h(0, 3), e: h(0, 5), sh: 'own', dt: '2011-01-03', p: [rec('too-long.mp3', 7190)] },
+    { a: h(0, 5), e: h(0, 6.5), sh: 'ship', dt: '1966', p: [rec('side-a.mp3', 1800), rec('side-b.mp3', 2400)] },
+    { a: h(0, 6.5), e: h(0, 7), sh: 'own', dt: '', p: [rec('half-past.mp3', 1770)] },
+    { a: h(0, 9.25), e: h(0, 11), sh: 'ship', dt: '', p: [rec('no-date.mp3', 5000)] },
+  ];
+  const CP = Object.assign({ ads: { e: [] } }, SKELETON, { free: { sh: { ship: { n: 'Radio Caroline', a: 'aboard the Mi Amigo', fr: 'caroline' }, own: { n: 'Pirate Cat Radio', a: 'San Francisco' } }, sl, fl: [{ i: 'drops', k: 'ad', e: spots.slice(0, 30) }] } });
+  const PP = withBreak(applyGap(applyLevels(parseCatalog(CP), LV), GAP), PB), SP = { key: 'free', type: 'talk', call: '558', name: '558', free: true, fill: [] }, got = buildStation(SP, wkP, PP);
+  let t = 0;
+  for (const g of got) { if (g.s !== t || !(g.d > 0) || g.d !== Math.round(g.d)) { bad(`the pirate: a segment of ${g.d} s at ${fmt(g.s)} where the last ended at ${fmt(t)}`); break; } t = g.s + g.d; }
+  if (t !== Lw) bad(`the pirate: the week ends at ${t} s, not ${Lw}`);
+  const ids = got.filter((g) => g.k === 'id').map((g) => g.s);
+  if (ids.join() !== String(h(0, 3))) bad(`the pirate: its ID at ${ids.map(fmt).join(', ') || 'no time'}, not before its own show on the hour alone`);
+  for (const x of sl) {
+    const i = got.findIndex((g) => g.s === x.a), br = got[i], pieces = got.filter((g) => g.k === 'prog' && g.s >= x.a && g.s < x.e), label = `the pirate, ${fmt(x.a)}`, ship = x.sh === 'ship';
+    if (!br || br.d !== PB || br.k !== (!ship && x.a % HOUR === 0 ? 'id' : 'imaging')) { bad(`${label}: its slot opens with ${br ? `${br.d} s of ${br.k}` : 'nothing'}`); continue; }
+    if (JSON.stringify(br.fr || null) !== JSON.stringify(ship ? ['caroline', x.dt.slice(0, 4), '', 1] : null)) bad(`${label}: its break introduces ${JSON.stringify(br.fr)}`);
+    if (pieces.length !== x.p.length || pieces[0].s !== x.a + PB || pieces[0].at0 !== x.a || pieces.some((g, k) => g.pi !== k || (k && g.s !== pieces[k - 1].s + pieces[k - 1].d))) bad(`${label}: ${pieces.map((g) => `${g.f} at ${fmt(g.s)} (${g.pi})`).join(', ')}`);
+    pieces.forEach((g, k) => {
+      const d = +x.p[k].e.split('|')[1], cut = PB + GAP + d > x.e - x.a;
+      if (!cut && (g.skip !== 0 || g.out !== d)) bad(`${label}: ${g.f} plays ${g.skip} to ${g.out} of its ${d} s`);
+      if (cut && !(LV.pirates[g.f][4].includes(g.out) && x.e - (g.s + g.d) >= 1 && x.e - (g.s + g.d) <= TALK_FREE)) bad(`${label}: ${g.f}, too long for its slot, stops at ${g.out}, ${x.e - (g.s + g.d)} s before the slot's end`);
+    });
+    const last = pieces[pieces.length - 1], left = got.filter((g) => g.s >= last.s + last.d && g.s < x.e), room = x.e - last.s - last.d;
+    if (left.some((g) => !isSpot(g) && g.k !== 'imaging' && g.k !== 'interval') || (left[0] && (left[0].k === 'imaging') !== (room >= 2 * PB))) bad(`${label}: the ${room} s it leaves are ${left.map((g) => g.k).join(', ')}`);
+    if (room > 300 && !left.some(isSpot)) bad(`${label}: ${room} s left, and none of the station's short pieces`);
+  }
 }
 // A run of spots with days of its own (w, a Christmas commercial's) airs on them alone, every one of them, soon after
 // they begin; the week's other spots air as they would, and nothing of the shows moves.

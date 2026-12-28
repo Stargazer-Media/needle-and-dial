@@ -18,9 +18,10 @@ function parseCatalog(C) {
   // Commercials and announcements for a station's breaks (fl), in runs from an item i: commercials, ad, and public service
   // announcements, psa, by their kind k, each "file|seconds|title|year", or "file|seconds|title|year|from|to" for a stretch of
   // its file (past the slate it opens with, say); its title opens with whose it is, then a colon, and g keeps two of one
-  // sponsor's out of a stretch of them; a run's w is the days it airs, its first and last, "MM-DD": Christmas commercials.
-  const spotsOf = (fl) => (fl || []).flatMap((g) => g.e.map((e) => {
-    const [f, d, t, y, r0, r1] = sp(e), n = t || adName(f), o = { k: g.k || 'ad', id: g.i, f, d: +d, t: n, y: y || '', g: n.split(': ')[0], ...(Array.isArray(g.w) && { days: g.w }) };
+  // sponsor's out of a stretch of them (not two of a pirate's own: free); a run's w is the days it airs, its first and
+  // last, "MM-DD": Christmas commercials.
+  const spotsOf = (fl, free) => (fl || []).flatMap((g) => g.e.map((e) => {
+    const [f, d, t, y, r0, r1] = sp(e), n = t || adName(f), o = { k: g.k || 'ad', id: g.i, f, d: +d, t: n, y: y || '', g: free ? n : n.split(': ')[0], ...(Array.isArray(g.w) && { days: g.w }) };
     return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1, d: Math.ceil(r1 - r0) }) : o;
   }));
   // The old-time commercials (catalog/ads.json). Its first ones (e), "file|seconds|title", or "file|seconds" in a week drafted
@@ -128,20 +129,21 @@ function parseCatalog(C) {
         const [f, d, t, r0, r1] = sp(q.e), o = { k: 'prog', id: q.i, f, d: +d, t: t || sh.n || '', a: sh.a || sh.n || '', x: sh.n || '', y: q.dt || x.dt || '' };
         if (Number.isFinite(q.due) && q.due >= 0) o.due = q.due; // a show on its own points: when its sound is due (06-talk.js)
         if (Array.isArray(q.by)) o.by = q.by; // which byte each half minute of its stretch starts at (tools/mp3_marks.py, src/page/08-bytes.js)
+        if (q.cut) o.cm = 'spread'; // its slot is over before it is, on a pirate station: measured with its pauses, to stop at one
         return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1 }) : o;
       });
       return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length };
     });
-    P['talkfill_' + key] = spotsOf(T.fl);
+    P['talkfill_' + key] = spotsOf(T.fl, (TABLE.stations.find((x) => x.key === key) || {}).free);
     // A daytimer's sign-on and sign-off (so, sf: its announcement, then the anthem), each "file|seconds|title" from item
     // i, n naming who reads or plays it.
     for (const [k, list] of [['signon_', T.so], ['signoff_', T.sf]]) if (Array.isArray(list)) P[k + key] = list.flatMap((g) => g.e.map((e) => { const [f, d, t] = sp(e); return { k: 'prog', id: g.i, f, d: +d, t: t || '', a: g.n || '' }; }));
     Object.defineProperty(P, 'talkshows_' + key, { value: shows, enumerable: false }); // out of the way of what walks the lists
   }
   // 6925: pirate radio, each recording "file|seconds|station|line" (line: when and where it was heard), by group g:
-  // n North American pirates off the air, s pirates' studio tapes, o the pirates' own recordings of their shows, u the
-  // 1960s British offshore stations. Between
-  // the shows, numbers stations (nums) and other signals on the band (odds), "file|seconds|title|line".
+  // n North American pirates off the air, s pirates' studio tapes, o the pirates' own recordings of their shows (u, in the
+  // weeks before 4 January 2027: the 1960s British offshore stations, since then on 558). Between the shows, numbers
+  // stations (nums) and other signals on the band (odds), "file|seconds|title|line".
   const N = C.numbers || { p: [], f: [] };
   P.pirates = N.p.flatMap((p) => p.e.map((e) => { const [f, d, a, x] = sp(e); return { k: 'prog', id: p.i, f, d: +d, t: a, a, x, g: p.g }; }));
   const fillsOf = (k) => N.f.filter((x) => x.k === k).flatMap((x) => x.e.map((e) => { const [f, d, t, l] = sp(e); return { k, id: x.i, f, d: +d, t, x: l }; }));

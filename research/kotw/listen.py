@@ -37,6 +37,7 @@ nothing here needs them once a show is known, so none of them is committed. Tele
 swap shop's callers give their own.
 
     python3 research/kotw/listen.py 2 6     # the second of six shares of the round (library-survey.yml's listen_ parts)
+    python3 research/kotw/listen.py 2 6 research/pirates/listen.json     # of another list's last round, the pirates' (pirates_heard_)
 
 Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
 """
@@ -78,6 +79,7 @@ ONCE, OVER = 75, 2  # the seconds of a stretch heard at once, since the speller'
 KINDS, NAMED, EACH = ('Speech', 'Singing', 'Music'), (5.76, 3.84), 0.24  # what a second may sound like; the seconds before an edge and after it that are named, 0.96 at a time; and how far apart those start
 DRAWN, BANDS, SHADES = 15, 32, '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-'  # seconds of a picture either side, its bands of pitch, and how loud each is: -92 dB below full scale and less, then 1.2 dB a step
 CHUNK, WORDS, HUSH = 600, 12, 6  # a recording heard through: seconds asked for at a time, words kept of each minute, and the seconds without words worth a line
+SILENT = 0.001  # the loudest sample of a stretch with nothing on it at all, of 1: 60 dB below full scale
 CUE = re.compile(r"\b(?:news|headlines|weather|forecast|o.?clock|welcome back|we.?re back|right back|be back|back (?:in|after|with|to)|break|pause|stay tuned|stay with us|coming up|brought to you|sponsor\w*|you.?re listening|time now|it.?s \w+[- ](?:after|past|till|before)|\d{1,2}:\d{2})\b", re.I)
 FULLSTOP = re.compile(r"[.?!][\"')\]\u2019\u201d]*$")
 SHORTENED = re.compile(r"[A-Z]\.|(?:[ap]\.m|[A-Z]\.[A-Z]|mr|mrs|ms|dr|st|jr|sr|vs|rev|sgt|capt|col|gen|lt|prof|sen|gov|rep|ft|mt|etc)\.|.*\.\.\.", re.I)  # a full stop that needn't end a sentence
@@ -151,11 +153,13 @@ class Listener:
 
 def outline(listener, ident, name, secs, start=0, every=False):
     """A recording heard through from start, a line at a time: [minutes:seconds] and the first words of each minute, a
-    sentence that marks a break, the time or what's next (starred), and each stretch without words; or every sentence."""
+    sentence that marks a break, the time or what's next (starred), and each stretch without words, or with no sound at
+    all; or every sentence."""
     stamp = lambda t: f'{int(t // 60)}:{t % 60:04.1f}' if every else f'{int(t // 60)}:{int(t % 60):02d}'  # noqa: E731
     minute, last = -1, float(start)
     for at in range(int(start), int(secs), CHUNK):
-        said, _ = listener.model.transcribe(audio(ident, name, at, min(CHUNK, secs - at)), language='en', beam_size=1, condition_on_previous_text=False, vad_filter=True, word_timestamps=True)
+        x = audio(ident, name, at, min(CHUNK, secs - at))
+        said, _ = listener.model.transcribe(x, language='en', beam_size=1, condition_on_previous_text=False, vad_filter=True, word_timestamps=True)
         for a, b, text, *_ in sentences(said):
             a, b, text = at + a, at + b, blot(text)
             if a - last >= HUSH:
@@ -167,6 +171,8 @@ def outline(listener, ident, name, secs, start=0, every=False):
             elif int(a // 60) > minute:
                 yield f'[{stamp(a)}] {" ".join(text.split()[:WORDS])}'
             minute, last = max(minute, int(a // 60)), b
+        if len(x) and abs(x).max() < SILENT:
+            yield f'[{stamp(at)} to {stamp(at + len(x) / SR)}, silent]'
     if secs - last >= HUSH:
         yield f'[{stamp(last)} to {stamp(secs)}, no words]'
 
@@ -417,8 +423,8 @@ def longest(md, named=''):
     return max(can, key=lambda f: (f['name'] == named, f['secs'])) if can else None
 
 
-def main(k, of):
-    with open(os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
+def main(k, of, rounds=None):
+    with open(rounds or os.path.join(HERE, 'listen.json'), encoding='utf-8') as f:
         todo = json.load(f)[-1][k - 1::of]
     listener, fine, speller, parter, t0 = None, None, None, None, time.time()
     for what, ident, *more in todo:
@@ -498,6 +504,6 @@ def main(k, of):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3 or not all(a.isdigit() for a in sys.argv[1:]) or not 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
+    if len(sys.argv) not in (3, 4) or not all(a.isdigit() for a in sys.argv[1:3]) or not 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
         sys.exit('which share, and of how many? listen.py 2 6')
-    main(int(sys.argv[1]), int(sys.argv[2]))
+    main(int(sys.argv[1]), int(sys.argv[2]), *sys.argv[3:])
