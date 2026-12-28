@@ -1234,6 +1234,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter Sunday, two cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.",
+     "id": "promo-easter",
+     "spoken": "Easter Sunday, two cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.",
+     "file": "whodunit/promo-easter.mp3",
+     "seconds": 7.28,
+     "voice": [
+      0.45,
+      6.47
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from Whodunit, six-forty. Somebody hid the eggs, and we mean to find out who.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from Whodunit, six-forty. Somebody hid the eggs, and we mean to find out who.",
+     "file": "whodunit/promo-easter-greeting.mp3",
+     "seconds": 6.1,
+     "voice": [
+      0.43,
+      5.29
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -2028,6 +2066,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter weekend: a sleepless night, and a snake loose at sea. Midnight, seven-sixty.",
+     "id": "promo-easter",
+     "spoken": "Easter weekend: a sleepless night, and a snake loose at sea. Midnight, seven-sixty.",
+     "file": "midnight/promo-easter.mp3",
+     "seconds": 9.05,
+     "voice": [
+      0.42,
+      8.23
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": null
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from Midnight, seven-sixty. Whatever's in the grass, leave it there.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from Midnight, seven-sixty. Whatever's in the grass, leave it there.",
+     "file": "midnight/promo-easter-greeting.mp3",
+     "seconds": 8.28,
+     "voice": [
+      0.4,
+      7.44
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -2834,6 +2910,25 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter to Earth and points beyond, from Rocket, nine hundred.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter to Earth and points beyond, from Rocket, nine hundred.",
+     "file": "rocket/promo-easter-greeting.mp3",
+     "seconds": 4.85,
+     "voice": [
+      0.38,
+      4.19
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -3788,6 +3883,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter Sunday, James Stewart rides into a town called Easter Creek. Prairie, ten-seventy.",
+     "id": "promo-easter",
+     "spoken": "Easter Sunday, James Stewart rides into a town called Easter Creek. Prairie, ten-seventy.",
+     "file": "saddle/promo-easter.mp3",
+     "seconds": 7.28,
+     "voice": [
+      0.56,
+      6.57
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from Prairie, ten-seventy. Sunup's early, and so's the coffee.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from Prairie, ten-seventy. Sunup's early, and so's the coffee.",
+     "file": "saddle/promo-easter-greeting.mp3",
+     "seconds": 6.03,
+     "voice": [
+      0.51,
+      5.3
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -4620,6 +4753,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "An Easter show every evening this week, and on Easter Sunday, Jack Benny's Easters, one after another. Laugh Line, twelve-forty.",
+     "id": "promo-easter",
+     "spoken": "An Easter show every evening this week, and on Easter Sunday, Jack Benny's Easters, one after another. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-easter.mp3",
+     "seconds": 8.95,
+     "voice": [
+      0.46,
+      8.31
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from Laugh Line, twelve-forty. We hid the eggs. We forget where.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from Laugh Line, twelve-forty. We hid the eggs. We forget where.",
+     "file": "laugh/promo-easter-greeting.mp3",
+     "seconds": 5.6,
+     "voice": [
+      0.45,
+      4.98
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -4950,6 +5121,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter Sunday morning: hymns, carols, and the bells of Old Trinity, on seventy-eights. The Gramophone, thirteen-forty.",
+     "id": "promo-easter",
+     "spoken": "Easter Sunday morning: hymns, carols, and the bells of Old Trinity, on seventy-eights. The Gramophone, thirteen-forty.",
+     "file": "gramophone/promo-easter.mp3",
+     "seconds": 7.85,
+     "voice": [
+      0.43,
+      6.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "A happy Easter from The Gramophone, thirteen-forty.",
+     "id": "promo-easter-greeting",
+     "spoken": "A happy Easter from The Gramophone, thirteen-forty.",
+     "file": "gramophone/promo-easter-greeting.mp3",
+     "seconds": 4.08,
+     "voice": [
+      0.41,
+      3.18
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -6478,6 +6687,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "An Easter story every evening this week, and on Easter Sunday, Peter Rabbit and the Velveteen Rabbit. Story Hour, fifteen hundred.",
+     "id": "promo-easter",
+     "spoken": "An Easter story every evening this week, and on Easter Sunday, Peter Rabbit and the Velveteen Rabbit. Story Hour, fifteen hundred.",
+     "file": "storytime/promo-easter.mp3",
+     "seconds": 8.68,
+     "voice": [
+      0.43,
+      7.81
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from Story Hour, fifteen hundred. Hop in, there's a story coming.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from Story Hour, fifteen hundred. Hop in, there's a story coming.",
+     "file": "storytime/promo-easter-greeting.mp3",
+     "seconds": 5.6,
+     "voice": [
+      0.41,
+      4.72
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -6710,6 +6957,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter Sunday: the Russian Easter Overture, Bach's Easter chorales, and Mahler's Resurrection Symphony. Nocturne, eighty-nine point five.",
+     "id": "promo-easter",
+     "spoken": "Easter Sunday: the Russian Easter Overture, [Bach](/bˈɑːk/)'s Easter chorales, and Mahler's Resurrection Symphony. Nocturne, eighty-nine point five.",
+     "file": "nocturne/promo-easter.mp3",
+     "seconds": 9.97,
+     "voice": [
+      0.42,
+      9.33
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from Nocturne, eighty-nine point five.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from Nocturne, eighty-nine point five.",
+     "file": "nocturne/promo-easter-greeting.mp3",
+     "seconds": 4.3,
+     "voice": [
+      0.4,
+      3.65
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -6923,6 +7208,25 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from Free Form, ninety-three point three.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from Free Form, ninety-three point three.",
+     "file": "freeform/promo-easter-greeting.mp3",
+     "seconds": 4.28,
+     "voice": [
+      0.56,
+      3.54
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -7296,6 +7600,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter Sunday, the Grateful Dead at the Avalon Ballroom, on Easter Sunday, nineteen sixty-nine. The Taper's Section, one-oh-one point nine.",
+     "id": "promo-easter",
+     "spoken": "Easter Sunday, the Grateful Dead at the Avalon Ballroom, on Easter Sunday, nineteen sixty-nine. The Taper's Section, one-oh-one point nine.",
+     "file": "tapers/promo-easter.mp3",
+     "seconds": 8.8,
+     "voice": [
+      0.43,
+      8.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from The Taper's Section, one-oh-one point nine.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from The Taper's Section, one-oh-one point nine.",
+     "file": "tapers/promo-easter-greeting.mp3",
+     "seconds": 4.38,
+     "voice": [
+      0.39,
+      3.75
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -7589,6 +7931,25 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from Mission Control, twelve hundred, to all of you on the good Earth.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from Mission Control, twelve hundred, to all of you on the good Earth.",
+     "file": "mission/promo-easter-greeting.mp3",
+     "seconds": 4.9,
+     "voice": [
+      0.41,
+      4.22
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -8145,6 +8506,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter Sunday, the Jukebox plays its Easter records, from every year it covers. The Jukebox, eleven seventy.",
+     "id": "promo-easter",
+     "spoken": "Easter Sunday, the Jukebox plays its Easter records, from every year it covers. The Jukebox, eleven seventy.",
+     "file": "jukebox/promo-easter.mp3",
+     "seconds": 7.97,
+     "voice": [
+      0.38,
+      7.08
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from The Jukebox, eleven seventy.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from The Jukebox, eleven seventy.",
+     "file": "jukebox/promo-easter-greeting.mp3",
+     "seconds": 3.77,
+     "voice": [
+      0.36,
+      2.96
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -8376,6 +8775,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-09"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter Sunday: Radio Caroline's second day on the air, and a rabbit with a station of his own. Sixty-nine twenty-five.",
+     "id": "promo-easter",
+     "spoken": "Easter Sunday: Radio Caroline's second day on the air, and a rabbit with a station of his own. Sixty-nine twenty-five.",
+     "file": "numbers/promo-easter.mp3",
+     "seconds": 7.95,
+     "voice": [
+      0.43,
+      7.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from sixty-nine twenty-five. Still no license. Still hiding eggs.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from sixty-nine twenty-five. Still no license. Still hiding eggs.",
+     "file": "numbers/promo-easter-greeting.mp3",
+     "seconds": 5.95,
+     "voice": [
+      0.41,
+      5.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-27"
     }
    ]
   },

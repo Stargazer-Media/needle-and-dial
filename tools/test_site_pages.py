@@ -240,7 +240,9 @@ jl = json.loads((ROOT / 'research' / 'jukebox' / 'left-out.json').read_text(enco
 check(jl['sides'] - jl['plays'] == sum(jl['left out'].values()), f"left-out.json: {jl['sides']} sides, {jl['plays']} play, {sum(jl['left out'].values())} left out")
 juke = json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))
 check(jl['plays'] == len(juke['e']), f"left-out.json: {jl['plays']} play, the Jukebox's catalog has {len(juke['e'])}")
-check(f"{jl['plays']:,} of them play" in lo, 'left-off.html: the Jukebox\'s count not there')
+season = ROOT / 'catalog' / 'easter.json'  # the sides kept for Easter play too, on its days
+kept = {e.split('|')[0] for e in json.loads(season.read_text(encoding='utf-8')).get('jukebox', {'e': []})['e']} - {e.split('|')[0] for e in juke['e']} if season.exists() else set()
+check(f"{jl['plays'] + len(kept):,} of them play" in lo, 'left-off.html: the Jukebox\'s count not there')
 held = set()
 for p in ('research/jukebox/held.json', 'research/gramophone/held.json', 'research/library/held.json'):
     h = json.loads((ROOT / p).read_text(encoding='utf-8'))
