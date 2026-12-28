@@ -10768,5 +10768,30 @@
 ["yourtown", "1110KbndYourTown043012DrugDisposal", {"file": "120430RxDrugDisposal.mp3", "spelled": [[401.98, "stop"]]}],
 ["yourtown", "1110KbndYourTown41612Parts12-OsuCascadesYouthConcussion", {"file": "Yt1204161and2ForPodcast.mp3", "spelled": [[417.0, "stop"]]}],
 ["yourtown", "1110KbndYourTown42012JohnStaffordcentralOregonMagazine", {"file": "Yt120420JohnStafford.mp3", "spelled": [[413.45, "stop"]]}]
+],
+[
+["drjazz", "radio4all-113538", {"file": "DJH 122 Jazz French Horn.mp3", "around": [[0, 14], [28, 47], [778, 797], [1784, 1803], [2629, 2648], [2664, 2683], [3479, 3498], [3501.9, 3539.9]]}],
+["drjazz", "radio4all-113563", {"file": "DJH 123 Hollywood Jazz.mp3", "around": [[0, 14], [27, 46], [884, 903], [1663, 1682], [1820, 1839], [2674, 2693], [3472, 3491], [3495.2, 3533.2]]}],
+["bps", "bluegrass-radio-show", {"file": "Bluegrass_RadioShow_037.mp3", "around": [[1859, 1878], [1930, 1949], [2177, 2207], [2591, 2610], [2616, 2635], [2724, 2743], [3049, 3068], [3096, 3115]]}],
+["bps", "bluegrass-radio-show", {"file": "Bluegrass_RadioShow_037.mp3", "around": [[0, 14], [112, 131], [460, 479], [661, 680], [841, 860], [876, 909], [1120, 1139], [1598, 1617]]}],
+["drjazz", "radio4all-113538", {"file": "DJH 122 Jazz French Horn.mp3", "around": [[774.0, 798.0], [1780.0, 1804.0], [2626.0, 2650.0], [3478.0, 3514.0]]}],
+["bps", "bluegrass-radio-show", {"file": "Bluegrass_RadioShow_037.mp3", "around": [[50.0, 80.0], [1100.0, 1120.0], [1620.0, 1640.0], [2188.0, 2210.0], [2720.0, 2750.0]]}],
+["drjazz", "radio4all-113563", {"file": "DJH 123 Hollywood Jazz.mp3", "around": [[881.0, 905.0], [1818.0, 1842.0], [2672.0, 2696.0], [3474.0, 3508.0]]}],
+["yourtown", "1110KbndYourTown51713", {"file": "Yt130517Debate.mp3", "around": [[0, 26], [142, 161], [269, 288], [567, 604.7]]}],
+["yourtown", "1110KbndYourTown82713", {"file": "Yt130827CarrieRealtor.mp3", "around": [[0, 26], [230, 264], [429, 466.9]]}],
+["yourtown", "1110KbndYourTown62813", {"file": "YourTownFriday0628DrugCartelsRuralAreasX.mp3", "around": [[0, 14], [35, 54], [524, 562], [560, 572.2]]}],
+["yourtown", "1110KbndYourTown51013", {"file": "Yt130510Drugs.mp3", "around": [[0, 32], [503, 541]]}],
+["yourtown", "1110KbndYourTown71913", {"file": "Yt130719Lottery.mp3", "around": [[0, 14], [107, 126], [491, 529]]}],
+["cmt", "4bfba4d0-8ad0-4a86-a592-250a9728b177", {"file": "Country Music Time (Air Force) xx-xx-xx (098) First Song - Diamond Joe - 2266b73e5d37b7fe.mp3", "around": [[0.0, 30.0], [744.0, 781.0]]}],
+["cmt", "66c6c4cd-d379-434b-907c-ff1a7cceaafb", {"file": "Country Music Time Bimbo, Bimbo. Guest, Jim Reeves - 0ee452a48b6ad1a1.mp3", "around": [[0.0, 30.0], [778.0, 816.0]]}],
+["cmt", "c62bc2e0-fe20-400a-b64a-e996319ed8ee", {"file": "Country Music Time I'm Gonna Change Everything (Jim Reeves) - 7d46203684b274f2.mp3", "around": [[0.0, 30.0], [774.0, 811.0]]}],
+["cmt", "2039a5c0-620c-465d-8108-20a16bdd6130", {"file": "Country Music Time Rise And Shine (Tommy Cash) - 55e42bb6e5851da3.mp3", "around": [[0.0, 30.0], [744.0, 781.0]]}],
+["yourtown", "1110KbndYourTown80213", {"file": "Yt130802Oath.mp3", "around": [[0, 18], [569, 607], [605, 613.0]]}],
+["cmt", "3d17763d-f7aa-4bc6-b9c1-5824dfce1c57", {"file": "country_music_time_air_force_1959-xx-xx_first_song_oklahoma_hills_-_guest_jim_reeves - fb575ac16b3b0e7b.mp3", "around": [[0.0, 30.0], [800.0, 837.0]]}],
+["bps", "bluegrass-radio-show", {"file": "Bluegrass_RadioShow_037.mp3", "around": [[3471, 3490], [3620.2, 3658.2]]}],
+["yourtown", "1110KbndYourTown062413", {"file": "Yt130624SteveBuckstein.mp3", "around": [[0, 14], [596, 634], [632, 638.5]]}],
+["yourtown", "1110KbndYourTown81922", {"file": "Yt130819Culinary.mp3", "around": [[0, 14], [609, 646.1]]}],
+["yourtown", "1110KbndYourTown7913", {"file": "Yt130709JohnSullivan.mp3", "around": [[0, 14], [522, 559.6]]}],
+["yourtown", "YourTown05-28-13", {"file": "AuthorOnSufferingPart1X.mp3", "around": [[0, 14], [651, 685.0]]}]
 ]
 ]
