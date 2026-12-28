@@ -474,9 +474,9 @@ FAULTS = [('with nothing wrong', {}, 0), ('with a burst of noise 10 decibels ove
 for what, fault, want in FAULTS:
     got = hear.hurt({**whole, **fault})
     check(got == want, f'a copy {what} loses {got} of its score, not {want}')
-for clear, want in ((14, 1), (10, 0)):
-    got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': 64, 'x': False} for n in (0, 1)], [{'voice': -12, 'floor': -32, 'top': 5, 'clip': 0, 'hurt': 8}, {'voice': -12, 'floor': -12 - clear, 'top': 5, 'clip': 0}], 1800)
-    check(got == want, f"of a damaged copy 20 decibels clear and a sound one {clear} clear, it should be number {want}, not {got}")
+for rate, clear, want in ((64, 14, 1), (64, 10, 0), (16, 22, 0), (16, 40, 1)):
+    got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': k, 'x': False} for n, k in enumerate((64, rate))], [{'voice': -12, 'floor': -32, 'top': 5, 'clip': 0, 'hurt': 8}, {'voice': -12, 'floor': -12 - clear, 'top': 5, 'clip': 0}], 1800)
+    check(got == want, f"of a damaged copy 20 decibels clear at 64 kb/s and a sound one {clear} clear at {rate}, it should be number {want}, not {got}")
 show = {'index': [], 'sets': {'a-set': None}, 'years': [1939, 1953], 'minutes': [['1939', 20, 40]], 'daily': '1939-01-01'}
 stray = {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1790, 64], ['Show xx-xx-xx Girl Trouble.mp3', 1790, 64]]}}
 named = {'a-set/Show xx-xx-xx Girl Trouble.mp3': 'Detention'}

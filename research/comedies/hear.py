@@ -207,6 +207,9 @@ def choose(cs, qs, slot):
         ok = [n for n in ok if n in full or cs[n]['s'] <= copies.OVER * slot and score(cs[n], qs[n]) >= most + CUT]
     if not ok:
         return None
+    # a burst of noise is over in a moment, and a low bit rate's warble never is: damage alone is no reason to go to one
+    if any(qs[n].get('hurt') for n in ok) and tier(cs[max(ok, key=lambda n: score(cs[n], {**qs[n], 'hurt': 0}))]['k']) >= 0:
+        ok = [n for n in ok if tier(cs[n]['k']) >= 0]
 
     def best(ns):
         top = max(score(cs[n], qs[n]) for n in ns)
