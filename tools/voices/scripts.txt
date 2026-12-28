@@ -565,7 +565,7 @@ sweeper: Pirates, spies, and whatever else is out there. Sixty-nine twenty-five.
 trouble: Sixty-nine twenty-five. We're experiencing technical difficulties. Please stand by.
 promo christmas-greeting: Merry Christmas from sixty-nine twenty-five, wherever you are.
 promo newyear-greeting: Happy New Year from sixty-nine twenty-five. Still no license. Still here.
-promo easter: Easter Sunday: Radio Caroline's second day on the air, and a rabbit with a station of his own. Sixty-nine twenty-five.
+promo easter: Easter Sunday: pirates heard on Easters past, and a rabbit with a station of his own. Sixty-nine twenty-five.
 promo easter-greeting: Happy Easter from sixty-nine twenty-five. Still no license. Still hiding eggs.
 
 # 840 (Matt's calls of 9 and 10 Dec 2026): WEMP, News/Talk 840, New York, at night, and KOTW, Hometown Radio 840, a
