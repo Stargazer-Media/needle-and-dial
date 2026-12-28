@@ -2645,10 +2645,10 @@
 "Chandu the Magician 143 49-01-13 DOROTHY SAFE (JD REEL 1903).mp3|907|Dorothy Safe|1949-01-13",
 "Chandu the Magician 144 49-01-14 PLANNING TIGER HUNT (JD REEL 1903).mp3|923|Visitor from Bangkok|1949-01-14",
 "Chandu the Magician 145 49-01-17 TIGER KILLED (JD REEL 1903).mp3|932|Tiger Hunt|1949-01-17",
-"Chandu the Magician 146 49-01-18 SAVES LAO SING (JD REEL 1903).mp3|963|The Captive Prince|1949-01-18",
 "Chandu the Magician 148 49-01-20 DINNER INVITATION (JD REEL 1903).mp3|930|Dinner Invitation|1949-01-20",
 "Chandu the Magician 49-03-03 Spell of DiMitri (BB REEL 0042).mp3|1839|Spell of Dimitri|1949-03-03",
 "Chandu the Magician 49-03-10 Framed For Smuggling (BB REEL 0042).mp3|1808|Framed for Drug Smuggling|1949-03-10",
+"Chandu the Magician 49-03-17 Temple At Karnak (BB REEL 0042).mp3|1902|Temple at Karnak|1949-03-17",
 "Chandu the Magician 49-04-14 Voice of Fear (BB REEL 0042).mp3|1935|The Voice of Darkness|1949-04-14",
 "Chandu the Magician 49-04-28 Fog of Forgotten Valley (BB REEL 0042).mp3|1932|The Fog on the Forgotten Valley|1949-04-28"]},
 {"i":"8f1d0e66-0288-45e8-8898-e5fa96643939","n":"Chandu the Magician","e":[
@@ -2729,8 +2729,8 @@
 "c0df5da25c16669ceec1c5315506280871fe636ff300746acd0b54a4e5eb68db.mp3|868|Letter Arrives|1948-08-24"]},
 {"i":"80a7ae0a-fa46-4e96-8845-06ab4ba57186","n":"Chandu the Magician","e":[
 "48-10-18_THE_INTRUDER - b30e33a156be66de.mp3|846|Gypsy Coming After Betty and Bob|1948-10-18"]},
-{"i":"cfb9d2b8-dcaa-492a-a0f9-54dfea06f213","n":"Chandu the Magician","e":[
-"49-03-17_TEMPLE_AT_KARNAK - a9c6c63be3cf1c88.mp3|1789|The Temple at Karnak|1949-03-17"]},
+{"i":"fd9eaed7-adc3-402a-a233-94536074211b","n":"Chandu the Magician","e":[
+"Chandu 49-01-19 (148) Saves Lao Sing - 7c87861858520dd9.mp3|869|The Captive Prince|1949-01-18"]},
 {"i":"ChanduHalfHourJHMC","n":"Chandu the Magician","e":[
 "Chandu 490324 Temple Under the Sea.mp3|1802|Temple Under the Sea|1949-03-24"]},
 {"i":"c49dfeb5-b20a-4973-8cfe-6e864626f83a","n":"Chandu the Magician","e":[
@@ -3277,7 +3277,6 @@
 "CLOCK_47_10_09ep49_Lefty_and_Delilah.mp3|1389|Lefty and Delilah|1956-08-07",
 "CLOCK_47_10_16ep50_Hazel.mp3|1509|Hazel|1956-08-14",
 "CLOCK_47_10_23ep51_Natalie.mp3|1467|Beauty and the Beast|1956-08-21",
-"CLOCK_47_05_25ep29_Angel_With_Two_Faces.mp3|1458|The Angel with Two Faces|1956-09-11",
 "CLOCK_48_01_01ep61_Gertrude.mp3|1391|Gertrude|1956-09-18"]},
 {"i":"e318d20e-3342-4b5a-b881-29bf9a6a54db","n":"The Clock","e":[
 "the_clock_1948-05-02_bank_holiday - 6f885b087e692f0c.mp3|1721|Bank Holiday|1948-05-02"]},
@@ -3291,7 +3290,8 @@
 "Clk1947-06-15032IslandParadiseakaPrestonReagan.mp3|1442|The Island Paradise|1956-04-17",
 "Clk1947-06-22033ThouShaltNotKillakaManWhoCounldntLose.mp3|1421|Gambler's Luck|1956-04-24",
 "Clk1947-07-28038FlamingFrances.mp3|1508|Flaming Frances|1956-05-22",
-"Clk1947-11-06053ConsueloakaSweetCheat.mp3|1523|The Sweet Cheat|1956-09-04"]},
+"Clk1947-11-06053ConsueloakaSweetCheat.mp3|1523|The Sweet Cheat|1956-09-04",
+"Clk1947-05-25029AngelWTwoFacesaka054Eddie.mp3|1542|The Angel with Two Faces|1956-09-11"]},
 {"i":"62759ab5-c578-4fbc-9aa8-24683bfd7956","n":"The Clock","e":[
 "the_clock_1946-12-01_the_one_eyed_cat - f989b1c92da01aa2.mp3|1455|The One-Eyed Cat|1955-11-01"]},
 {"i":"2168d837-d529-427e-85aa-3fb20c0b3488","n":"The Chase","e":[

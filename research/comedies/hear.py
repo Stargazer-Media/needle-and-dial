@@ -289,8 +289,8 @@ def score(c, q):
 
 def choose(cs, qs, slot, clock=None):
     """The number of the copy to keep, of a broadcast in a slot that long: the best by score(), of the whole ones (whole) and
-    of any others that sound far better (CUT); a set's before an item of its own that's hardly better, so the Archive is
-    asked for fewer. But where that one runs a little past what the clock lets start on a half hour (or a quarter hour, or an
+    of any others that sound far better (CUT); a sound one before a damaged one that's hardly better, and a set's before an
+    item of its own that is, so the Archive is asked for fewer. But where that one runs a little past what the clock lets start on a half hour (or a quarter hour, or an
     hour) and another that sounds nearly as good can stand in for it (stands_in()), that other: a show of 30 minutes and 5
     seconds can't go on at 9:30, and leaves half an hour to fill. How nearly is GIVE, or series.json's "clock", {"give"}.
     None if none could be measured."""
@@ -308,7 +308,7 @@ def choose(cs, qs, slot, clock=None):
 
     def best(ns):
         top = max(score(cs[n], qs[n]) for n in ns)
-        return min((n for n in ns if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (cs[n]['x'], -score(cs[n], qs[n])))
+        return min((n for n in ns if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: ('hurt' in qs[n], cs[n]['x'], -score(cs[n], qs[n])))
     first = best(ok)
     fits = [n for n in known if stands_in(air[n], air[first], slot, clock) and score(cs[n], qs[n]) >= score(cs[first], qs[first]) - give]
     return best(fits) if fits else first
@@ -432,11 +432,11 @@ def wanted(known, only=()):
 def main():
     part, parts, *only = copies.asked()
     part, parts = int(part), int(parts)
-    if part in (18, 20):  # for one run (28 Dec 2026): the copies named in research/classics/whole.json, measured from end to end, four at a time
+    if part in (18, 20):  # for one run (28 Dec 2026): the copies named in research/classics/whole.json, measured from end to end, half of them each and four at a time
         root = os.path.dirname(os.path.dirname(HERE))
-        runs = [subprocess.Popen(['node', 'tools/loudness_survey.js', 'measure', os.path.join(root, 'research', 'classics', 'whole.json'), f'/tmp/whole-{n}.json', '--shard', f'{n}/4'], cwd=root) for n in range(4)]
+        runs = [subprocess.Popen(['node', 'tools/loudness_survey.js', 'measure', os.path.join(root, 'research', 'classics', 'whole.json'), f'/tmp/whole-{n}.json', '--shard', f'{n}/8'], cwd=root) for n in range(*((0, 4) if part == 18 else (4, 8)))]
         print('ended with', [r.wait() for r in runs], flush=True)
-        whole = [x for n in range(4) if os.path.exists(f'/tmp/whole-{n}.json') for x in json.load(open(f'/tmp/whole-{n}.json', encoding='utf-8'))['files']]
+        whole = [x for n in range(8) if os.path.exists(f'/tmp/whole-{n}.json') for x in json.load(open(f'/tmp/whole-{n}.json', encoding='utf-8'))['files']]
         with gzip.open(os.path.join(LIBRARY, f'{copies.STEM}heard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
             json.dump({'heard': [], 'whole': whole}, f, separators=(',', ':'), ensure_ascii=False)
         return
