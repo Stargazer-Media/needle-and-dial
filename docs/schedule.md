@@ -588,7 +588,7 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     tape of a country station's first, 1991 to 2012); The Rest of the Story, KORN's sports (Mitchell, South Dakota) and
     60-Second Science at 4; Sports Talk (WJZM) on Monday and Thursday, the day's records on the others; and as the days
     lengthen, a radio play at 6, or an Iowa ball game on summer Tuesdays and Fridays.
-  - *Saturday:* bluegrass, KDTH's high school coaches at 8 while their teams play (late August to mid-February), the
+  - *Saturday:* bluegrass, KDTH's high school coaches at 8 while their teams play (late August to 20 February), the
     swap shop, the kitchen, the garden, Tailgate Talk, the season's high school game at 1, and records after it.
     *Sunday:* Standard Time, church and gospel records from 8 to 10, old records, a game at 1 (from April to early
     October a White Sox broadcast of the 1970s, near the date it was played: Matt's call of 22 Dec 2026), then a
