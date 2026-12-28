@@ -164,9 +164,10 @@ function buildTalk(S, week, P) {
     fillTo(Math.min(stop, B + need + NEWS_ADS) - took(keys[2], NEWS_WX), o, false); // the weather ends on its mark
     piece(keys[2], NEWS_WX);
   };
-  // The air with no show: fill, the legal ID and the news at each top of the hour. A pirate's: a sweeper, and fill.
+  // The air with no show: fill, the legal ID and the news at each top of the hour. A pirate's: a sweeper, and fill for as
+  // long as it takes, as its weeks leave no hour empty.
   const rest = (E) => {
-    if (S.free) { if (E - t >= 2 * PB) brk('imaging', PB); if (t < E) fillTo(E, {}, false, TALK_FILL_MAX); return; }
+    if (S.free) { if (E - t >= 2 * PB) brk('imaging', PB); if (t < E) fillTo(E, {}, false); return; }
     while (t < E) {
       const h = Math.ceil(t / HOUR) * HOUR;
       if (h === t) { brk('id', Math.min(PB, E - t)); newsBlock('top', Math.min(E, h + HOUR), {}, false); continue; }

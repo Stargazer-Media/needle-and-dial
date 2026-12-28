@@ -375,7 +375,10 @@ for (const S of STATIONS) {
 }
 // No filler runs past a minute: the interval signal is a station's dead air. A station still being built (BUILDING) is
 // let off, and says so; once it has none past a minute, the test says to take it off the list.
+// A pirate (S.free: 87.9, 558) has each week laid out to its own length, so a week's lineup played in November's long one, as
+// the checks below do, leaves its last hour empty (laidTo): what comes before that counts.
 const MAX_FILLER = 60;
+const laidTo = (S, segs) => (S.free && lenOf(segs) > WEEK ? Math.max(0, ...segs.filter((g) => g.k === 'prog').map((g) => g.s + g.d)) : Infinity);
 for (const S of STATIONS) {
   const long = [0, 1].flatMap((w) => (w ? build(S, 1, P) : all[S.key]).filter((g) => g.k === 'interval' && g.d > MAX_FILLER).map((g) => ({ w, g })));
   if (BUILDING[S.key]) { if (long.length) console.log(`NOTE ${S.call}: still being built (${BUILDING[S.key]}), so the interval signal takes the hours its grid leaves empty`); else bad(`${S.call} has no interval signal past a minute now: take it off BUILDING`); continue; }
@@ -411,7 +414,7 @@ for (const k of BOUNDS) for (const S of STATIONS) { const b = weekStart(k); cons
 // Snapshots: every frozen week builds a clean schedule for that week.
 const audit = (label, S, segs) => {
   if (segs[0].s !== 0) bad(label + ' first seg not at 0');
-  for (let i = 0; i < segs.length; i++) { const g = segs[i]; if (!(g.d > 0)) bad(`${label} seg ${i} non-positive d`); if (i && Math.abs(segs[i - 1].s + segs[i - 1].d - g.s) > 1e-6) bad(`${label} gap/overlap at ${i}`); if (g.k === 'interval' && g.d > MAX_FILLER && !BUILDING[S.key]) bad(`${label}: ${Math.round(g.d)} s of interval signal`); }
+  for (let i = 0; i < segs.length; i++) { const g = segs[i]; if (!(g.d > 0)) bad(`${label} seg ${i} non-positive d`); if (i && Math.abs(segs[i - 1].s + segs[i - 1].d - g.s) > 1e-6) bad(`${label} gap/overlap at ${i}`); if (g.k === 'interval' && g.d > MAX_FILLER && g.s < laidTo(S, segs) && !BUILDING[S.key]) bad(`${label}: ${Math.round(g.d)} s of interval signal`); }
   const last = segs[segs.length - 1]; if (Math.abs(last.s + last.d - lenOf(segs)) > 1e-6) bad(`${label} does not end at its week's end, ${lenOf(segs) / HOUR} hours`);
 };
 // The soft legal ID (src/stations.json schedule.softId: from the week of 7 Dec 2026, on the Taper's Section and
@@ -707,7 +710,7 @@ for (const n of snaps) {
   for (const st of MAN.stations) for (const x of st.clips) if (!(Array.isArray(x.voice) && x.voice[0] > 0 && x.voice[0] < x.voice[1] && x.voice[1] <= x.seconds + 0.1)) bad(`${st.call} ${x.id}: where its voice is (${JSON.stringify(x.voice)}) should lie inside its ${x.seconds} s`);
   // A new station waits for its announcer: until its takes are approved its breaks play its own sound (Mission
   // Control's, the Quindar tones alone). Once it has takes it comes off this list, or the test says so.
-  const AWAITING = {};
+  const AWAITING = { am558: 'Matt is picking its voice (28 Dec 2026)', fm879: 'Matt is picking its voice (28 Dec 2026)' };
   for (const S of STATIONS) {
     const has = !!(recs[S.key] && recs[S.key].legal.length && recs[S.key].sweeper.length);
     if (AWAITING[S.key]) { if (has) bad(`${S.call} has recorded announcements now: take it off AWAITING`); else console.log(`NOTE ${S.call}: no recorded announcements yet (${AWAITING[S.key]}), so its breaks play its own sound`); }

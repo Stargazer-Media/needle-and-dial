@@ -13,9 +13,10 @@ function parseCatalog(C) {
   // Commercials and announcements for a station's breaks (fl), in runs from an item i: commercials, ad, and public service
   // announcements, psa, by their kind k, each "file|seconds|title|year", or "file|seconds|title|year|from|to" for a stretch of
   // its file (past the slate it opens with, say); its title opens with whose it is, then a colon, and g keeps two of one
-  // sponsor's out of a stretch of them; a run's w is the days it airs, its first and last, "MM-DD": Christmas commercials.
-  const spotsOf = (fl) => (fl || []).flatMap((g) => g.e.map((e) => {
-    const [f, d, t, y, r0, r1] = sp(e), n = t || adName(f), o = { k: g.k || 'ad', id: g.i, f, d: +d, t: n, y: y || '', g: n.split(': ')[0], ...(Array.isArray(g.w) && { days: g.w }) };
+  // sponsor's out of a stretch of them (not two of a pirate's own: free); a run's w is the days it airs, its first and
+  // last, "MM-DD": Christmas commercials.
+  const spotsOf = (fl, free) => (fl || []).flatMap((g) => g.e.map((e) => {
+    const [f, d, t, y, r0, r1] = sp(e), n = t || adName(f), o = { k: g.k || 'ad', id: g.i, f, d: +d, t: n, y: y || '', g: free ? n : n.split(': ')[0], ...(Array.isArray(g.w) && { days: g.w }) };
     return +r1 > +r0 ? Object.assign(o, { rng: [+r0, +r1], skip: +r0, out: +r1, d: Math.ceil(r1 - r0) }) : o;
   }));
   // The old-time commercials (catalog/ads.json). Its first ones (e), "file|seconds|title", or "file|seconds" in a week drafted
@@ -128,7 +129,7 @@ function parseCatalog(C) {
       });
       return { a: x.a, e: x.e, sh: x.sh, dt: x.dt || '', items, whole: items.length };
     });
-    P['talkfill_' + key] = spotsOf(T.fl);
+    P['talkfill_' + key] = spotsOf(T.fl, (TABLE.stations.find((x) => x.key === key) || {}).free);
     // A daytimer's sign-on and sign-off (so, sf: its announcement, then the anthem), each "file|seconds|title" from item
     // i, n naming who reads or plays it.
     for (const [k, list] of [['signon_', T.so], ['signoff_', T.sf]]) if (Array.isArray(list)) P[k + key] = list.flatMap((g) => g.e.map((e) => { const [f, d, t] = sp(e); return { k: 'prog', id: g.i, f, d: +d, t: t || '', a: g.n || '' }; }));

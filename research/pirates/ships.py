@@ -256,7 +256,7 @@ def described(ident, path, secs, fix):
     key = fix.get('station') or station(ident, name, day, hours)
     if not key:
         return None
-    return {'st': key, 'i': ident, 'f': path, 'd': secs, 'day': day.isoformat() if day else '', 'when': day.isoformat() if day else fix.get('when', about(name)), 'hours': hours,
+    return {'st': key, 'i': ident, 'f': path, 'd': min(secs, fix.get('to', secs)), 'day': day.isoformat() if day else '', 'when': day.isoformat() if day else fix.get('when', about(name)), 'hours': hours,
             't': fix.get('title') or title(name, hours, day)}
 
 
