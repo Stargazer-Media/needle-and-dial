@@ -21,6 +21,7 @@ import zoneinfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBRARY = os.path.join(os.path.dirname(HERE), 'library')
 SHORTEST = 1200  # seconds: a shorter tape isn't a program
+WITHIN, MOSTLY = 0.85, 0.6  # how much of a tape has to be in another for that one to stand for both, and for one to speak for the other
 
 # Each station: its name, where it broadcast from by the years it did (the last year of each), and the line that introduces
 # it on the air (tools/voices/scripts.txt, from).
@@ -56,7 +57,7 @@ OTHERS = re.compile(r'\bbbc\b|\brsl\b|capital|luxembourg|\bnord\b|mercur|\bsyd\b
 ALL_DUTCH = re.compile(r'mi[ _]?-?amigo|\b819\b', re.I)  # stations of the same ships with no service in English
 # The Dutch services of the same ships, by their DJs and their words: Caroline's and Atlantis's, then Northsea's
 DUTCH = re.compile(r'ad ?roberts|luikinga|de ?vries|hudson|de ?wit\b|hoogland|herman[ _]?de|schipper|wekker|scheepsplaat|expresso|toorn ?vliet|baken|boolen|gangboord|tussen|keuken|laatste|van ?dam|verhoof|'
-                   r'van landschoot|nederlands|mi ?-?amigo.*(joop|bart|frans|norbert|peter van)|gerard|vd zee|loonstra|paul severs|keezer|maasbach|oud en nieuw|sinterklaas|jeremy bennet|erik ?beekman|ferry|test nl|\bton |theo|'
+                   r'van landschoot|nederlands|mi ?-?amigo.*(joop|bart|frans|norbert|peter van)|gerard|vd zee|loonstra|paul severs|keezer|maasbach|oud en nieuw|sinterklaas|jeremy ?ben|mike ?storm|paul ?dubois|jan ?[pt]ro+st|erik ?beekman|ferry|test nl|\bton |theo|'
                    r'leo |dutch|belg|vlaams|ronny|gijs|nl time|verzoek|eli prins|van kapellen', re.I)
 NORTHSEA_DUTCH = re.compile(r'ferry|maat|steenbergen|goot|berk\b|ten hooge|holland\b|de graaf|draa?i?y?er|van veen|jacobs|leo |nico|joost|gerard|gerritsen|hans |lex |tineke|\bjan\b|vd |van d|de vries|nederlands|dutch|smulders|'
                             r'hogendoorn|harmsen|noordzee|zuidema|kees|mulder|pierre|luikinga|klaas|vaessen|rob out|chiel|montagne|bart van|hugo|meyer|wegman|mosterd|johan maasbach|toporkest|driesen|arno\b|ton |haico|piet|cor |'
@@ -78,11 +79,11 @@ DJS = {
     'Mike Hagler': r'mike ?hagg?ler', 'Andrew Turner': r'andrew ?turner', 'Paul Jackson': r'paul ?jackson', 'Jonathan Day': r'jonathan ?day', 'Tommy Rivers': r'to(?:mm|n)y *rivers', 'Robbie Dale': r'rob+ie ?d(?:a|u)[lk]e',
     'Spangles Muldoon': r'(?:spang[le]+s|sp\.) ?m[au]ldoon|muldoon|chris ?cary', 'Steve Kent': r'steve ?kent', 'Martin Kayne': r'martin ?kayne|\bkayne\b', 'Kenny Everett': r'kenny ?everett|kenny (?:&|and) cash', 'Dave Cash': r'(?:&|and) cash',
     'Jessie Brandon': r'jess?ie ?brandon', 'Larry Tremaine': r'tr[ae]mai?y?n?e?', 'Steven Bishop': r'ste(?:v|ph)en ?bisc?hop', 'Dick Palmer': r'dick ?palmer', 'Chris Carson': r'chris ?carson', 'Richard Thompson': r'richard ?thompson',
-    'David Sinclair': r'david ?sin ?clair', 'Peter Haze': r'peter? ?ha[yz]es?|\bhaze\b', 'Johnnie Walker': r'johnn?(?:y|ie) ?walker', 'John Lewis': r'john ?lewis', 'Johnny Lewis': r'johnny ?lewis', 'Jeremy Bender': r'jeremy ?bender',
+    'David Sinclair': r'david ?sin ?clair', 'Peter Haze': r'peter? ?ha[yz]es?|\bhaze\b', 'Johnnie Walker': r'johnn?(?:y|ie) ?walker', 'John Lewis': r'john ?lewis', 'Johnny Lewis': r'johnny ?lewis',
     'Erin Kelly': r'erin ?kelly', 'Tom Lodge': r'tom ?lodge', 'Roger Kent': r'roger ?kent', 'Terry Davis': r'terry ?davis', 'Craig Novack': r'craig ?nova[ck]+', 'John Leeds': r'john ?leeds', 'John Mair': r'john ?(?:b ?)?m[ea]i?y?[iy]?e?r',
-    'Jeff Bolan': r'[gj]eo?ff ?bolan|bowland', 'Dennis King': r'dennis ?king', 'Paul Dubois': r'paul ?dubois', 'Chris Elliott': r'chris ?ell?iott?', 'Duncan Johnson': r'duncan ?johnson', 'Horst Reiner': r'horst ?reiner',
+    'Jeff Bolan': r'[gj]eo?ff ?bolan|bowland', 'Dennis King': r'dennis ?king', 'Chris Elliott': r'chris ?ell?iott?', 'Duncan Johnson': r'duncan ?johnson', 'Horst Reiner': r'horst ?reiner',
     'Steve Masters': r'steve ?masters', 'Liz West': r'liz *west', 'Tony Blackburn': r'tony ?blackbu?rn', 'Keith Hampshire': r'keith ?hampshire', 'Jay Jackson': r'jay ?jackson', 'Crispian St. John': r'crispian|\bCSJ\b',
-    'Mike Storm': r'mike ?storm', 'John Peel': r'john ?peel', 'Paul May': r'paul ?may', 'Jim Perry': r'jim ?perry', 'Blake Williams': r'blake ?williams', 'Barry Everitt': r'barry ?ever[ei]tt', 'Andy Anderson': r'andy ?anderson',
+    'John Peel': r'john ?peel', 'Paul May': r'paul ?may', 'Jim Perry': r'jim ?perry', 'Blake Williams': r'blake ?williams', 'Barry Everitt': r'barry ?ever[ei]tt', 'Andy Anderson': r'andy ?anderson',
     'Emperor Rosko': r'rosko|the emperor', 'Bob Stewart': r'bob ?stewart', 'Tommy Vance': r'tommy ?vance', 'Dave Dennis': r'dave ?dennis', 'Steve Young': r'steve ?young', 'Peter Chicago': r'peter ?chicago', 'Graham Webb': r'graham ?webb',
     'Nick Richards': r'nick ?richards', 'Hans Parker': r'hans ?parker', 'Dave Asher': r'dave ?asher', 'Grant Benson': r'grant ?benson', 'Robin Ross': r'robin ?ross', 'Ron Dolman': r'ron ?dolman', 'Nigel Elgin': r'nigel ?elgin',
     'David Brown': r'david ?brown', 'Val Stark': r'val ?stark', 'Caroline Simmons': r'caroline ?simmons', 'Steve Conway': r'steve ?conway', 'Neil Francis': r'neil ?francis', 'John Denny': r'john ?denny', 'Ian Anderson': r'\bian ?anderson',
@@ -95,15 +96,15 @@ DJS = {
     'D.L. Bogart': r'd\.? ?l\.? ?bogart', 'Jane Ballantyne': r'jane ?ball', 'Rob Day': r'rob ?day', 'Debbie England': r'debbie', 'Derek Jones': r'derek ?jones', 'John Harding': r'john ?harding', 'Tina Richardson': r'tina ?rich',
     'Susan Woodcock': r'susan ?wood', 'Lesley Smith': r'lesley ?smith', 'Ann Smithson': r'ann ?smith', 'Steve Mitchell': r'steve ?mitchell', 'Bob Scott': r'bob ?scott', 'Paul Kramer': r'paul ?kramer', 'Glenn Adams': r'glenn? ?adams',
     'John Tyler': r'john ?tyler', 'Kevin Turner': r'kevin ?turner', 'Judy Murphy': r'judy ?murphy', 'Chris Kennedy': r'chris ?kennedy', 'Ian Palmer': r'ian ?palmer', 'Rob Harrison': r'rob ?harrison', 'Dave Farrell': r'dave ?farrell',
-    'Susan Charles': r'susan ?charles', 'Peter Philips': r'peter ?phill?ips', 'Tony Peters': r'tony ?peters', 'K.C.': r'- KC\b', 'Dave Windsor': r'dave ?windsor', 'Brian Allen': r'brian ?allen', 'Peter King': r'peter ?king', 'Michael Dean': r'michael ?dean',
-    'Chuck Cannon': r'chuck ?cannon', 'Graham Kaye': r'gra(?:ha|e)me? ?kaye?\b', 'Peter Bryan': r'peter ?bryan', 'Peter Zonneveld': r'peter ?zonneveld', 'Micky Mercer': r'mick(?:e?y)? ?m[eö]r[cs]+e[ry]', 'Keith Skues': r'keith ?skues', 'Ricky Jones': r'ricky ?jones', 'Hannibal': r'hannibal', 'A.J. Beirens': r'b(?:ei|ie)rens|axel john|\brni aj\b', 'David Andrews': r'david ?andrews',
-    'Dave England': r'dave ?england', 'Jim Murphy': r'jim ?murphy', 'Mike Lennox': r'mike ?lennox', 'Mark Roman': r'mark ?roman', 'Arnold Layne': r'\blayne\b', 'Louise Quirk': r'louise ?quirk', 'Steve King': r'steve ?king\b', 'Roger Kirk': r'roger ?kirk', 'Carl Kingston': r'\bkingston\b', 'Mark Stuart': r'mark ?stuart', 'Ray Cooper': r'ray ?cooper', 'Mike Barrington': r'mike ?barrington', 'Jan Troost': r'jan ?tro+st', 'Scott Shannon': r'scott ?shannon',
+    'Susan Charles': r'su[sz]an(?:ne)? ?charles', 'Marti Wright': r'mart[iy] ?wright', 'Peter Philips': r'peter ?phill?ips', 'Tony Peters': r'tony ?peters', 'K.C.': r'- KC\b', 'Dave Windsor': r'dave ?windsor', 'Brian Allen': r'brian ?allen', 'Peter King': r'peter ?king', 'Michael Dean': r'michael ?dean',
+    'Chuck Cannon': r'chuck ?cannon', 'Graham Kaye': r'gra(?:ha|e)me? ?kaye?\b', 'Peter Zonneveld': r'peter ?zonneveld', 'Micky Mercer': r'mick(?:e?y)? ?m[eö]r[cs]+e[ry]', 'Keith Skues': r'keith ?skues', 'Ricky Jones': r'ricky ?jones', 'Hannibal': r'hannibal', 'A.J. Beirens': r'b(?:ei|ie)rens|axel john|\brni aj\b', 'David Andrews': r'david ?andrews',
+    'Dave England': r'dave ?england', 'Jim Murphy': r'jim ?murphy', 'Mike Lennox': r'mike ?lennox', 'Mark Roman': r'mark ?roman', 'Arnold Layne': r'\blayne\b', 'Louise Quirk': r'louise ?quirk', 'Steve King': r'steve ?king\b', 'Roger Kirk': r'roger ?kirk', 'Carl Kingston': r'\bkingston\b', 'Mark Stuart': r'mark ?stuart', 'Ray Cooper': r'ray ?cooper', 'Mike Barrington': r'mike ?barrington', 'Scott Shannon': r'scott ?shannon',
     'Brian Richards': r'brian ?richards', 'Greg Warren': r'greg ?warren', 'Dave Gilbee': r'dave ?gilbee', 'Bud Ballou': r'bud ?ballou', 'Freddie Beare': r'fredd?ie ?bear', 'Tom Edwards': r'tom ?edwards', 'Screaming Lord Sutch': r'lord ?sutch',
     'Dixie Peach': r'dixie ?peach', 'Tony Gareth': r'tony ?gareth', 'Bryan Vaughan': r'bryan ?vaughan', 'Guy Hamilton': r'guy ?hamilton', 'Larry Dean': r'larry ?dean', 'Jerry Smithwick': r'jerry ?smithwick',
-    'Phil Mitchell': r'phil ?mitchell', 'Dave Simmons': r'dave ?simmons', 'Dave Gregory': r'dave ?gregory', 'Johnny Dwyer': r'johnny ?dwyer', 'Ray Warner': r'ray ?warner', 'Suzanne Charles': r'suzanne ?charles', 'Alan Simons': r'alan ?simons', 'Michael Benjamin': r'michael ?benn?jamin|michael ?bejamin', 'Jonell Pernula': r'jonell', 'Rick Dane': r'rick ?dane', 'Christopher Moore': r'christopher ?moore',
+    'Phil Mitchell': r'phil ?mitchell', 'Dave Simmons': r'dave ?simmons', 'Dave Gregory': r'dave ?gregory', 'Johnny Dwyer': r'johnny ?dwyer', 'Ray Warner': r'ray ?warner', 'Alan Simons': r'alan ?simons', 'Michael Benjamin': r'michael ?benn?jamin|michael ?bejamin', 'Jonell Pernula': r'jonell', 'Rick Dane': r'rick ?dane', 'Christopher Moore': r'christopher ?moore',
     'Carl Conway': r'carl ?conway', 'Dianne': r'\bdianne\b', 'Ian MacRae': r'ian ?macrae', 'Richard Park': r'richard ?park', 'Paul McKenna': r'paul ?mckenna', 'Paul Graham': r'paul ?graham', 'Steve Phillips': r'steve ?phillips',
     'Stewart Ross': r'stewart ?ross', 'Mighty Joe Young': r'mighty ?joe', 'Jeff Davis': r'jeff ?davis', 'Johnny Flux': r'johnny ?flux', 'Alexander Dee': r'alexander ?dee', 'Simon West': r'simon ?west', 'Mark Summers': r'mark ?summers',
-    'Jerry Blavat': r'geeter', 'Johnny Jackson': r'johnny ?jackson', 'Tom the Cook': r"tom the cook|'Tom'", 'Peter Brian': r'peter ?brian', 'Dennis Jason': r'dennis ?jason', 'Mike Lloyd': r'mike ?lloyd', 'Gary Courtney': r'gary ?courtney', 'Mike Raven': r'mike ?raven', 'Phil Hayton': r'phil ?hayton', 'Bill Reid': r'bill ?re[ei]ds?\b', 'Stephen Ladd': r'ste(?:ph|v)en ?ladd', 'Roger Keene': r'roger ?keene', 'Ed Moreno': r'ed ?moreno',
+    'Jerry Blavat': r'geeter', 'Johnny Jackson': r'johnny ?jackson', 'Tom the Cook': r"tom the cook|'Tom'", 'Peter Brian': r'peter ?br[iy]an', 'Dennis Jason': r'dennis ?jason', 'Mike Lloyd': r'mike ?lloyd', 'Gary Courtney': r'gary ?courtney', 'Mike Raven': r'mike ?raven', 'Phil Hayton': r'phil ?hayton', 'Bill Reid': r'bill ?re[ei]ds?\b', 'Stephen Ladd': r'ste(?:ph|v)en ?ladd', 'Roger Keene': r'roger ?keene', 'Ed Moreno': r'ed ?moreno',
 }
 # And those of the Dutch services
 IN_DUTCH = {
@@ -113,7 +114,9 @@ IN_DUTCH = {
     'Paul de Wit': r'paul ?de ?wit', 'Johan Visser': r'johan ?visser', 'Marc Jacobs': r'marc ?jacobs', 'Herman de Graaf': r'herman[ _]?de[ _]?graaf', 'Peter de Vries': r'peter ?de ?vries', 'Tom van der Velde': r'tom ?v(?:d|an ?der) ?velde',
     'René van Elst': r'van ?elst', 'Dominee Toornvliet': r'toorn ?vliet', 'Joop Verhoof': r'joop ?verhoof', 'Gerard van der Zee': r'(?:vd|van ?der) ?zee\b', 'Lion Keezer': r'l(?:eo|io)n ?keezer', 'Peter van Dam': r'peter ?van ?dam',
     'Tony Houston': r'tony ?houston', 'Adriaan van Landschoot': r'landschoot', 'Mike Moorkens': r'moorkens', 'Luk van Kapellen': r'kapellen', 'Rob Ronder': r'rob ?ronder', 'Eli Prins': r'eli ?prins',
+    'Mike Storm': r'mike ?storm', 'Jeremy Bender': r'jeremy ?bender', 'Paul Dubois': r'paul ?dubois', 'Jan Troost': r'jan ?[pt]ro+st',
 }
+IN_BOTH = {'Tom Hardy', 'Richard Thompson', 'Steven Bishop', 'Stevie Gordon'}  # Caroline's DJs of 1979 who had shows in either language
 DJS = {who: re.compile(p, re.I) for who, p in (DJS | IN_DUTCH).items()}
 # What a tape is of, where its name says: the first two that match go in its title
 SHOWS = [
@@ -202,6 +205,8 @@ AMSTERDAM, LONDON = zoneinfo.ZoneInfo('Europe/Amsterdam'), zoneinfo.ZoneInfo('Eu
 OFF_HOLLAND = {'northsea', 'caroline', 'seagull', 'atlantis'}  # the stations whose ships lay off its coast
 CROSSED = datetime.date(1974, 8, 30)  # the day Caroline's ship came over to the English side
 DUTCH_CLOCK = re.compile(r'superb quality', re.I), re.compile(r'^G\d{4}')  # how two collectors name tapes of Caroline's that go by Holland's clock after that day too, the second into 1979
+WEEKDAY = re.compile(r'\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b')  # a name with it is a careful collector's
+PIECES = re.compile(r'\bplus\b|\bassy\b|assorted|various', re.I)  # a tape of several shows, whose day and hours say little of a copy's
 
 
 def clock(name, at, secs):
@@ -271,7 +276,8 @@ def shelved(ident, name, day, item):
 
 def dutch(key, name, day, hours):
     """How much of a tape is in Dutch, as its name has it: 2 where it is, 1 where it names DJs of both of its ship's
-    services, 0 where it's in English or doesn't say. Northsea's Dutch service had its days from 6 March 1971."""
+    services, 0 where it's in English or doesn't say. Northsea's Dutch service had its days from 6 March 1971, and
+    Caroline's from her return at Easter 1979 until she sank."""
     name = name.replace('_', ' ')
     if re.search(r'\(dutch\)', name, re.I):
         return 2
@@ -282,9 +288,10 @@ def dutch(key, name, day, hours):
         if NORTHSEA_DUTCH.search(name):
             return 1 if ours else 2
         return 2 if not ours and (re.search(r'top ?50', name, re.I) or hours and 5 * 60 <= hours[0] < 19 * 60) else 0
-    if key not in ('caroline', 'atlantis') or not DUTCH.search(name):
-        return 0
-    return 1 if any(p.search(name) for dj, p in DJS.items() if dj not in IN_DUTCH) else 2
+    others = [dj for dj, p in DJS.items() if dj not in IN_DUTCH and p.search(name)]
+    if key == 'caroline' and day and hours and datetime.date(1979, 4, 16) <= day <= datetime.date(1980, 3, 19) and 6 * 60 <= hours[0] < 18 * 60:
+        return 1 if set(others) - IN_BOTH else 2
+    return 0 if key not in ('caroline', 'atlantis') or not DUTCH.search(name) else 1 if others else 2
 
 
 def part_of_day(hours):
@@ -337,9 +344,16 @@ def described(ident, path, secs, fix, item):
             'nl': nl, 't': (fix.get('title') or called) + ('', ', partly in Dutch', ', in Dutch')[nl]}
 
 
-def tapes():
+def djs(x):
+    """The DJs a tape's own name gives."""
+    name = x['f'].split('/')[-1]
+    return {dj for dj, p in DJS.items() if p.search(name)}
+
+
+def tapes(copies=False):
     """Every tape of the ships, once: its station, item, file, length, day, hours and title. Of a tape posted
-    twice, the copy whose name says the more: its hours, then its DJs, then its show."""
+    twice, the copy whose name says the more: its hours, then its DJs, then its show. copies: with those that only their
+    sound shows to be one recording (copies.py), which are otherwise joined (unlike)."""
     fixed, best = fixes('ships'), {}
     for ident, item in whole().items():
         for path, secs, _, private in item['files']:
@@ -347,19 +361,93 @@ def tapes():
             if secs < SHORTEST or private or fix.get('out') or not (row := described(ident, path, secs, fix, item)):
                 continue
             day, hours = row['day'], row['hours']
-            says = (bool(hours), bool(fix), sum(bool(p.search(name)) for p in DJS.values()), len(row['t']))
+            says = (bool(hours), bool(fix), len(djs(row)), len(row['t']))
             once = (round(secs / 3), day, hours and hours[0] // 20) if day else (secs, re.sub(r'^19\d\d 00 00 +', '', name)[:14], None)
             if once not in best or says > best[once][0]:
                 best[once] = (says, row)
     timed = {k[:2] for k in best if k[2] is not None}
-    return [row for k, (_, row) in best.items() if k[2] is not None or k[:2] not in timed]
+    rows = [row for k, (_, row) in best.items() if k[2] is not None or k[:2] not in timed]
+    return rows if copies else unlike(rows, fixed)
+
+
+def unlike(rows, fixed):
+    """The tapes without those that lie in another of them (copies.json): the longest stays, or of two as long the one whose
+    name says the more; but a short one with its hours isn't lost to a long one without. What stays has its day and its hours
+    from the most of its copies (settled). twins: the tapes it still shares a stretch with."""
+    with open(os.path.join(HERE, 'copies.json'), encoding='utf-8') as f:
+        found = json.load(f)
+    by, near = {f"{x['i']}/{x['f']}": x for x in rows}, {}
+    for a, b, start, minutes, _ in found:
+        if a in by and b in by:
+            near.setdefault(a, []).append((b, start, minutes * 60))
+            near.setdefault(b, []).append((a, -start, minutes * 60))
+
+    def says(key):
+        x = by[key]
+        return bool(x['hours']), len(x['when']), len(djs(x)), x['d'], key
+
+    stays, whose = {}, {}  # each tape that stays, with those it stands for; and of each of those, which it is
+    for y in sorted(near, key=lambda k: (-by[k]['d'], k)):
+        secs = by[y]['d']
+        host = next((x for x, _, both in near[y] if x in stays and both > WITHIN * secs
+                     and (by[x]['hours'] or not by[y]['hours'] or secs > WITHIN * by[x]['d'])), None)
+        if host is None:
+            stays[y] = []
+        elif secs > WITHIN * by[host]['d'] and says(y) > says(host):
+            stays[y] = [*stays.pop(host), host]
+            whose.update(dict.fromkeys(stays[y], y))
+        else:
+            stays[host].append(y)
+            whose[y] = host
+    out = {k: x for k, x in by.items() if k not in whose}
+    for k, copies in stays.items():
+        same = [(by[y], start, both, fixed.get(y, {})) for y, start, both in near[k] if both > MOSTLY * min(by[k]['d'], by[y]['d'])]
+        twins = {whose.get(n, n) for y in (k, *copies) for n, _, _ in near[y]} - {k}
+        out[k] = settled(by[k], fixed.get(k, {}), same) | {'twins': sorted(twins)}
+    return list(out.values())
+
+
+def settled(x, fix, copies):
+    """A tape with the day and the hours that the most of its copies give, itself one of them; and where its name gives no DJ,
+    a copy's title. copies: each a tape, the seconds into this one that it starts, those they share, and its corrections. One
+    heard counts for five, one named with its weekday for two, and the hours of a collector who isn't always on Holland's
+    clock (DUTCH_CLOCK) for a half."""
+    if PIECES.search(x['f']):
+        return x
+    days, starts = [], []  # each copy's word on when this tape starts: its day, and its minutes from that day's midnight, which can be under 0
+    for y, start, _, heard in [(x, 0, 0, fix), *(c for c in copies if not PIECES.search(c[0]['f']))]:
+        name, on = y['f'].split('/')[-1], y['hours'][0] - round(start / 60) if y['hours'] else None
+        trust = 2 if WEEKDAY.search(name) else 1
+        if on is not None:
+            starts.append((on % 1440, 5 if 'hours' in heard or 'clock' in heard else 0.5 if y['st'] == 'caroline' and any(p.search(name) for p in DUTCH_CLOCK) else trust))
+        if y['day']:
+            days.append((datetime.date.fromisoformat(y['day']), on, 5 if 'day' in heard else trust))
+
+    def near(a, b):
+        return min(abs(a - b), 1440 - abs(a - b)) <= 12
+
+    x, own = dict(x), x['hours'][0] % 1440 if x['hours'] else None
+    if starts:
+        on = max(starts, key=lambda a: sum(n for b, n in starts if near(a[0], b)))[0]  # its own, where as many say so
+        if own is None or not near(own, on):
+            own = max((a for a in starts if near(a[0], on)), key=lambda a: a[1])[0]
+            x['hours'] = [own, own + round(x['d'] / 60)]
+    if days:
+        days = [((day + datetime.timedelta(days=round((on - own) / 1440) if on is not None else 0)).isoformat(), n) for day, on, n in days]
+        x['day'] = x['when'] = max(days, key=lambda a: sum(n for b, n in days if a[0] == b))[0]
+    elif not x['when']:
+        x['when'] = max((y['when'] for y, *_ in copies), key=len, default='')
+    named = [y for y, _, both, heard in sorted(copies, key=lambda c: -c[2]) if both > MOSTLY * x['d'] and ('title' in heard or djs(y) and not djs(x))]
+    if named and 'title' not in fix:
+        x['t'], x['nl'] = named[0]['t'], named[0]['nl']
+    return x
 
 
 def known():
     """Every file of the ships', by 'item/file': what build.py makes of a row, whichever copy it names and however short."""
     fixed = fixes('ships')
     return {f'{ident}/{path}': row for ident, item in whole().items() for path, secs, _, _ in item['files']
-            if (row := described(ident, path, secs, fixed.get(f'{ident}/{path}', {}), item))}
+            if (row := described(ident, path, secs, fixed.get(f'{ident}/{path}', {}), item))} | {f"{x['i']}/{x['f']}": x for x in tapes()}
 
 
 def place(key, day):

@@ -9,9 +9,12 @@ of one week of the run, each on the weekday it first aired (from its air date), 
 air-date order. A series that moved nights moves with them. A series at the end of its run rests for as many weeks as
 it ran, then starts again, and its slots go back to the rotation meanwhile. A night's order is by length of run,
 longest first, after the known original slots (fixed: Jack Benny at 7 on Sundays, The Lone Ranger at 7:30, Johnny
-Dollar's 1955-56 serial at 8). A serial, or a series of fewer than `short` episodes, plays only there (slotOnly), and
-leaves the rotation: no part of a serial turns up out of place. A serial with no dates (Planet Man) is a strip, its
-chapters in order on the days it names. Undated episodes of other series stay in the rotation alone.
+Dollar's 1955-56 serial at 8). A series named in `begin` starts its run with the week of that date, when it took the
+night and hour it's known for (Laugh Line's comedies of the 1946-47 season), and the weeks before it come at the run's
+end: Fibber McGee and Molly would otherwise have been two years on Mondays first. A serial, or a series of fewer than
+`short` episodes, plays only there (slotOnly), and leaves the rotation: no part of a serial turns up out of place. A
+serial with no dates (Planet Man) is a strip, its chapters in order on the days it names. Undated episodes of other
+series stay in the rotation alone.
 
 Marathons. Saturday and Sunday afternoons each hold one series for one to three hours by the length of its run, from
 where its last marathon ended, the stations' series in turn, longest run first. A series' first marathon starts
@@ -142,6 +145,12 @@ def _weeks(eps):
     return [[(w, i, e) for w, _y, i, e in sorted(v, key=lambda z: z[1])] for _m, v in sorted(by.items())]
 
 
+def _begun(weeks, day):
+    """A run (_weeks) from the week of its first broadcast on or after `day`, the weeks before that at its end."""
+    n = next((w for w, wk in enumerate(weeks) if ndlib._air(wk[-1][2])[:10] >= day), 0)
+    return weeks[n:] + weeks[:n]
+
+
 def _turn(n, j):
     """Which of a run's n weeks plays in block week j: each in turn, then as many weeks of rest; None while resting."""
     r = j % (2 * n)
@@ -184,6 +193,20 @@ def _place(items, a, x, pb0, held=()):
     return starts
 
 
+def _marks(items, pb0):
+    """The night's items with the marks they can keep (at): one whose mark an earlier one's program runs into (an hour of
+    Edgar Bergen's at 8 on Sundays, and Fred Allen's at 8:30), or on which the clock can't start it (an hour's program at
+    half past), goes in with the rest of the night instead."""
+    held = []
+    for it in sorted((it for it in items if it.get('at') is not None), key=lambda it: it['at']):
+        pb = break_for(it['d'], pb0)
+        if can_start(it['d'], it['at'], pb) and all(it['at'] >= e for e in held):
+            held.append(it['at'] + pb + it['d'])
+        else:
+            it['at'] = None
+    return items
+
+
 def _fit(items, a, x, pb0, keep, held=()):
     """The night's items that fit before x: while one doesn't, the last-ranked item the rotation plays anyway (not in
     keep) leaves the night, and the rest are placed again. An item in keep that still doesn't fit is dropped too:
@@ -209,15 +232,16 @@ def strips_of(key):
 
 def _runs(key, S):
     """Each series' run as prime time plays it, week by week: [[(weekday, item, line)]]. A strip's (strips_of) are its
-    episodes in order, a week's worth to each week; the rest, the weeks they first aired (_weeks)."""
-    strips = strips_of(key)
+    episodes in order, a week's worth to each week; the rest, the weeks they first aired (_weeks), from the week the
+    settings start them at (begin) or their first."""
+    strips, begin = strips_of(key), CFG.get('begin', {}).get(key, {})
     out = {}
     for name, x in S.items():
         if name in strips:
             days, eps = [DAYS.index(d) for d in strips[name]], x['eps']
             out[name] = [[(d, i, e) for d, (i, e) in zip(days, eps[w * len(days):(w + 1) * len(days)], strict=False)] for w in range(math.ceil(len(eps) / len(days)))]
         else:
-            out[name] = _weeks(x['eps'])
+            out[name] = _begun(_weeks(x['eps']), begin.get(name, ''))
     return out
 
 
@@ -265,6 +289,7 @@ def nights(key, lib, k, pb0, held=()):
                 mark = at(k, d, f[1]) if f and DAYS[d] in f[0] and a <= at(k, d, f[1]) < x else None
                 items.append({'name': name, 'show': S[name]['show'], 'i': i, 'e': line, 'd': length(i, line), 'at': mark, 'run': len(S[name]['eps'])})
             # fixed first, then by length of run, longest first (a series' own episodes keep their order)
+            _marks(items, pb0)
             items.sort(key=lambda it: (it['at'] is None, -it['run'], it['name']))
             items = _fit(items, a, x, pb0, keep, held)
             if held and not items:

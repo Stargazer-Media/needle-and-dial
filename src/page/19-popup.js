@@ -51,6 +51,12 @@ function popUp() {
   POP.showModal(); holdPage(); popLong(); $('#pop-h0').focus(); $('#popIn').scrollTop = 0; // on its title, not a button: a key meant for the radio presses nothing
   dlog(`the pop-up: ${due.map((p) => p.title + (p.newer ? ' (in a newer build)' : '')).join('; ')}`);
 }
+// Keeps the ones in the box as closed. It's done on the press itself too, as the browser says the box has closed only with
+// its next frame, and a link's page may have opened by then.
+function keepClosed() {
+  closedPops(); for (const p of POPPED.up) CLOSED.add(p.id);
+  try { popStore().setItem(POP_KEY, JSON.stringify([...CLOSED])); } catch (e) {} // a browser that keeps nothing: closed until the page is next loaded
+}
 const besidePop = (e) => { const r = POP.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
 POP.addEventListener('pointerdown', (e) => { POPPED.beside = besidePop(e); });
 POP.addEventListener('click', (e) => {
@@ -58,12 +64,11 @@ POP.addEventListener('click', (e) => {
   const b = e.target.closest('button,a');
   if (!b) { if (POPPED.beside && besidePop(e)) POP.close(); return; } // a press beside the box closes it, but not the end of a drag that began in it
   if ('load' in b.dataset) { location.reload(); return; } // it's up again on the new page, with its stations to tune in
-  POP.close();
+  keepClosed(); POP.close();
   if (b.dataset.tune) tuneIn(STATIONS_ALL.find((S) => S.key === b.dataset.tune));
 });
 POP.addEventListener('close', () => { // however it came to: Escape and a phone's Back close it by themselves
-  holdPage(); closedPops(); for (const p of POPPED.up) CLOSED.add(p.id);
-  try { popStore().setItem(POP_KEY, JSON.stringify([...CLOSED])); } catch (e) {} // a browser that keeps nothing: closed until the page is next loaded
+  holdPage(); keepClosed();
   dlog('the pop-up: closed'); freshen();
 });
 addEventListener('storage', (e) => { if (POP.open && e.key === POP_KEY && closedPops() && POPPED.up.every((p) => CLOSED.has(p.id))) POP.close(); }); // closed in another tab

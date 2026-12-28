@@ -432,12 +432,13 @@ def at_label(at):
     """A newscast line's time, "702", as the page shows it: "7:02"."""
     return f'{int(at[:-2])}:{at[-2:]}' if at else ''
 PROMOS = {'season': 'The season', 'serials': 'Christmas serials', 'science': 'Hour of science', 'carol': 'A Christmas Carol',
-          'apollo': 'Apollo Eight', 'nye': "New Year's Eve", 'newyear': "New Year's Day", 'opener': 'Opener', 'shows': 'The shows',
-          'tonight': 'Tonight', 'dollar': 'Johnny Dollar', 'cadets': 'Young space cadets', 'buckaroos': 'Young buckaroos',
-          'ranger': 'The Lone Ranger', 'kinds': 'Every kind of story', 'children': "Children's stories", 'scifi': 'Science fiction',
-          'ghosts': 'Ghost stories', 'mysteries': 'Mysteries', 'writer': 'Writer of the week', 'sacred': 'Sacred hour',
-          'saturday': 'Saturday marathon', 'sunday': 'Sunday marathon', 'name': 'Names', 'trouble': 'Please stand by',
-          'legal': 'Legal IDs', 'sweeper': 'Sweepers', 'signon': 'Sign-on', 'signoff': 'Sign-off'}
+          'apollo': 'Apollo Eight', 'nye': "New Year's Eve", 'newyear': "New Year's Day", 'opener': 'Opener',
+          'shows': 'The shows', 'more': 'More of the shows', 'tonight': 'Tonight', 'dollar': 'Johnny Dollar',
+          'cadets': 'Young space cadets', 'buckaroos': 'Young buckaroos', 'quarters': 'Daily quarter hours',
+          'ranger': 'The Lone Ranger', 'kinds': 'Every kind of story', 'children': "Children's stories",
+          'scifi': 'Science fiction', 'ghosts': 'Ghost stories', 'mysteries': 'Mysteries', 'writer': 'Writer of the week',
+          'sacred': 'Sacred hour', 'saturday': 'Saturday marathon', 'sunday': 'Sunday marathon', 'name': 'Names',
+          'trouble': 'Please stand by', 'legal': 'Legal IDs', 'sweeper': 'Sweepers', 'signon': 'Sign-on', 'signoff': 'Sign-off'}
 OPENED = ('shows', 'kinds', 'children', 'scifi', 'ghosts', 'sacred')  # the lines an opener goes before
 JOIN = 0.35  # seconds between two recordings played as one line, as the page joins them
 PROMO_SEARCH = ("A listening page for a radio site's recorded promo announcements, station by station. "

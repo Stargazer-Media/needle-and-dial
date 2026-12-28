@@ -1201,7 +1201,11 @@ async function lockWhileLoading(browser, ua) {
 // schedule. Both stations' files load slowly here (the first request for each waits 2.5 s).
 const MIDNIGHT = api.STATIONS.find((s) => s.key === 'midnight');
 async function tuneInLead(browser) {
-  const sc = { at: end(a.c), first: a.c, lead: 60, len: {} };
+  // The page opens when both are well into a recording and stay in it: one that has just begun plays from its start point, with
+  // nothing to aim at.
+  const amid = (S2, t) => { const c = SCH.at(S2, t); return media(c) && t - c.start > 10 && SCH.at(S2, t + 12).start === c.start; };
+  const lead = [60, 52, 44, 36, 28, 20].find((s) => amid(WHODUNIT, end(a.c) - s) && amid(MIDNIGHT, end(a.c) - s)) || 60;
+  const sc = { at: end(a.c), first: a.c, lead, len: {} };
   for (const S2 of [WHODUNIT, MIDNIGHT]) for (let t = sc.at - 65; t < sc.at + 5; t++) { const c = SCH.at(S2, t); if (media(c)) sc.len[url(c.seg)] = c.seg.nd || c.seg.d; }
   sc.slow = new Set(Object.keys(sc.len));
   const t = await open(browser, sc, { strict: false, timers: 'slow' });

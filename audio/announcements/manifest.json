@@ -4235,6 +4235,105 @@
     },
     {
      "kind": "promo",
+     "promo": "more",
+     "text": "Fibber McGee and Molly, Burns and Allen, Bob Hope and Red Skelton, as they first aired. Laugh Line, twelve-forty.",
+     "id": "promo-more",
+     "spoken": "Fibber [McGee](/məɡˈi/) and Molly, Burns and Allen, Bob Hope and Red Skelton, as they first aired. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-more.mp3",
+     "seconds": 7.8,
+     "voice": [
+      0.43,
+      7.16
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "quarters",
+     "zone": "et",
+     "text": "Today from five to seven Eastern: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "id": "promo-quarters-et",
+     "spoken": "Today from five to seven Eastern: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-quarters-et.mp3",
+     "seconds": 7.55,
+     "voice": [
+      0.45,
+      6.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "quarters",
+     "zone": "ct",
+     "text": "Today from four to six: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "id": "promo-quarters-ct",
+     "spoken": "Today from four to six: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-quarters-ct.mp3",
+     "seconds": 6.85,
+     "voice": [
+      0.45,
+      6.22
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "quarters",
+     "zone": "mt",
+     "text": "Today from three to five: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "id": "promo-quarters-mt",
+     "spoken": "Today from three to five: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-quarters-mt.mp3",
+     "seconds": 6.8,
+     "voice": [
+      0.45,
+      6.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "quarters",
+     "zone": "pt",
+     "text": "Today from two to four: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "id": "promo-quarters-pt",
+     "spoken": "Today from two to four: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.",
+     "file": "laugh/promo-quarters-pt.mp3",
+     "seconds": 6.78,
+     "voice": [
+      0.45,
+      6.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
      "promo": "saturday",
      "zone": "et",
      "text": "Laugh Line, twelve-forty. Saturday at one Eastern:",
@@ -4715,6 +4814,538 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-07"
+    },
+    {
+     "kind": "name",
+     "name": "fibber-mcgee-and-molly",
+     "text": "Three hours of Fibber McGee and Molly.",
+     "id": "name-fibber-mcgee-and-molly",
+     "spoken": "Three hours of Fibber [McGee](/məɡˈi/) and Molly.",
+     "file": "laugh/name-fibber-mcgee-and-molly.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.44,
+      2.32
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "bob-and-ray",
+     "text": "Three hours of Bob and Ray.",
+     "id": "name-bob-and-ray",
+     "spoken": "Three hours of Bob and Ray.",
+     "file": "laugh/name-bob-and-ray.mp3",
+     "seconds": 2.42,
+     "voice": [
+      0.43,
+      1.83
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "amos-n-andy",
+     "text": "Three hours of Amos 'n' Andy.",
+     "id": "name-amos-n-andy",
+     "spoken": "Three hours of [Amos 'n' Andy](/ˈAməs ən ˈændi/).",
+     "file": "laugh/name-amos-n-andy.mp3",
+     "seconds": 2.58,
+     "voice": [
+      0.47,
+      1.93
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-fred-allen-show",
+     "text": "Three hours of The Fred Allen Show.",
+     "id": "name-the-fred-allen-show",
+     "spoken": "Three hours of The Fred Allen Show.",
+     "file": "laugh/name-the-fred-allen-show.mp3",
+     "seconds": 2.67,
+     "voice": [
+      0.47,
+      2.06
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-burns-and-allen-show",
+     "text": "Three hours of The Burns and Allen Show.",
+     "id": "name-the-burns-and-allen-show",
+     "spoken": "Three hours of The Burns and Allen Show.",
+     "file": "laugh/name-the-burns-and-allen-show.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.47,
+      2.35
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-red-skelton-show",
+     "text": "Three hours of The Red Skelton Show.",
+     "id": "name-the-red-skelton-show",
+     "spoken": "Three hours of The Red Skelton Show.",
+     "file": "laugh/name-the-red-skelton-show.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.48,
+      2.3
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "edgar-bergen-and-charlie-mccarthy",
+     "text": "Three hours of Edgar Bergen and Charlie McCarthy.",
+     "id": "name-edgar-bergen-and-charlie-mccarthy",
+     "spoken": "Three hours of Edgar Bergen and Charlie McCarthy.",
+     "file": "laugh/name-edgar-bergen-and-charlie-mccarthy.mp3",
+     "seconds": 3.83,
+     "voice": [
+      0.44,
+      3.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-life-of-riley",
+     "text": "Three hours of The Life of Riley.",
+     "id": "name-the-life-of-riley",
+     "spoken": "Three hours of The Life of Riley.",
+     "file": "laugh/name-the-life-of-riley.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.47,
+      2.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "you-bet-your-life",
+     "text": "Two hours of You Bet Your Life.",
+     "id": "name-you-bet-your-life",
+     "spoken": "Two hours of You Bet Your Life.",
+     "file": "laugh/name-you-bet-your-life.mp3",
+     "seconds": 2.55,
+     "voice": [
+      0.44,
+      1.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-eddie-cantor-show",
+     "text": "Two hours of The Eddie Cantor Show.",
+     "id": "name-the-eddie-cantor-show",
+     "spoken": "Two hours of The Eddie Cantor Show.",
+     "file": "laugh/name-the-eddie-cantor-show.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.47,
+      2.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-bob-hope-show",
+     "text": "Two hours of The Bob Hope Show.",
+     "id": "name-the-bob-hope-show",
+     "spoken": "Two hours of The Bob Hope Show.",
+     "file": "laugh/name-the-bob-hope-show.mp3",
+     "seconds": 2.58,
+     "voice": [
+      0.45,
+      1.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-aldrich-family",
+     "text": "Two hours of The Aldrich Family.",
+     "id": "name-the-aldrich-family",
+     "spoken": "Two hours of The Aldrich Family.",
+     "file": "laugh/name-the-aldrich-family.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.47,
+      2.2
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "my-favorite-husband",
+     "text": "An hour of My Favorite Husband.",
+     "id": "name-my-favorite-husband",
+     "spoken": "An hour of My Favorite Husband.",
+     "file": "laugh/name-my-favorite-husband.mp3",
+     "seconds": 2.67,
+     "voice": [
+      0.46,
+      2.09
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-adventures-of-ozzie-and-harriet",
+     "text": "An hour of The Adventures of Ozzie and Harriet.",
+     "id": "name-the-adventures-of-ozzie-and-harriet",
+     "spoken": "An hour of The Adventures of Ozzie and Harriet.",
+     "file": "laugh/name-the-adventures-of-ozzie-and-harriet.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.46,
+      2.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-martin-and-lewis-show",
+     "text": "An hour of The Martin and Lewis Show.",
+     "id": "name-the-martin-and-lewis-show",
+     "spoken": "An hour of The Martin and Lewis Show.",
+     "file": "laugh/name-the-martin-and-lewis-show.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.46,
+      2.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-judy-canova-show",
+     "text": "An hour of The Judy Canova Show.",
+     "id": "name-the-judy-canova-show",
+     "spoken": "An hour of The Judy Canova Show.",
+     "file": "laugh/name-the-judy-canova-show.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.46,
+      2.19
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "it-pays-to-be-ignorant",
+     "text": "An hour of It Pays to Be Ignorant.",
+     "id": "name-it-pays-to-be-ignorant",
+     "spoken": "An hour of It Pays to Be Ignorant.",
+     "file": "laugh/name-it-pays-to-be-ignorant.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.46,
+      2.25
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "a-date-with-judy",
+     "text": "An hour of A Date with Judy.",
+     "id": "name-a-date-with-judy",
+     "spoken": "An hour of A Date with Judy.",
+     "file": "laugh/name-a-date-with-judy.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.46,
+      1.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-alan-young-show",
+     "text": "An hour of The Alan Young Show.",
+     "id": "name-the-alan-young-show",
+     "spoken": "An hour of The Alan Young Show.",
+     "file": "laugh/name-the-alan-young-show.mp3",
+     "seconds": 2.55,
+     "voice": [
+      0.46,
+      1.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-adventures-of-archie-andrews",
+     "text": "An hour of The Adventures of Archie Andrews.",
+     "id": "name-the-adventures-of-archie-andrews",
+     "spoken": "An hour of The Adventures of Archie Andrews.",
+     "file": "laugh/name-the-adventures-of-archie-andrews.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.47,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-henry-morgan-show",
+     "text": "An hour of The Henry Morgan Show.",
+     "id": "name-the-henry-morgan-show",
+     "spoken": "An hour of The Henry Morgan Show.",
+     "file": "laugh/name-the-henry-morgan-show.mp3",
+     "seconds": 2.73,
+     "voice": [
+      0.46,
+      2.09
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "blondie",
+     "text": "An hour of Blondie.",
+     "id": "name-blondie",
+     "spoken": "An hour of Blondie.",
+     "file": "laugh/name-blondie.mp3",
+     "seconds": 2.17,
+     "voice": [
+      0.5,
+      1.57
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-jimmy-durante-show",
+     "text": "An hour of The Jimmy Durante Show.",
+     "id": "name-the-jimmy-durante-show",
+     "spoken": "An hour of The Jimmy [Durante](/dəɹˈænti/) Show.",
+     "file": "laugh/name-the-jimmy-durante-show.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.46,
+      2.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "ethel-and-albert",
+     "text": "An hour of Ethel and Albert.",
+     "id": "name-ethel-and-albert",
+     "spoken": "An hour of Ethel and Albert.",
+     "file": "laugh/name-ethel-and-albert.mp3",
+     "seconds": 2.55,
+     "voice": [
+      0.46,
+      1.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-magnificent-montague",
+     "text": "An hour of The Magnificent Montague.",
+     "id": "name-the-magnificent-montague",
+     "spoken": "An hour of The Magnificent Montague.",
+     "file": "laugh/name-the-magnificent-montague.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.46,
+      2.42
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-milton-berle-show",
+     "text": "An hour of The Milton Berle Show.",
+     "id": "name-the-milton-berle-show",
+     "spoken": "An hour of The Milton Berle Show.",
+     "file": "laugh/name-the-milton-berle-show.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.46,
+      2.11
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "beulah",
+     "text": "An hour of Beulah.",
+     "id": "name-beulah",
+     "spoken": "An hour of Beulah.",
+     "file": "laugh/name-beulah.mp3",
+     "seconds": 2.08,
+     "voice": [
+      0.5,
+      1.47
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "name",
+     "name": "the-bickersons",
+     "text": "An hour of The Bickersons.",
+     "id": "name-the-bickersons",
+     "spoken": "An hour of The [Bickersons](/bˈɪkəɹsənz/).",
+     "file": "laugh/name-the-bickersons.mp3",
+     "seconds": 2.4,
+     "voice": [
+      0.46,
+      1.81
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
     },
     {
      "kind": "promo",
@@ -12357,6 +12988,44 @@
      "approved": "2026-12-27"
     },
     {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter weekend, Radio Caroline counts down its Top Five Hundred, as it did in nineteen eighty-four. Five-five-eight.",
+     "id": "promo-easter",
+     "spoken": "Easter weekend, Radio Caroline counts down its Top Five Hundred, as it did in nineteen eighty-four. Five-five-eight.",
+     "file": "am558/promo-easter.mp3",
+     "seconds": 7.72,
+     "voice": [
+      0.41,
+      7.09
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from five-five-eight. No rabbits aboard, just gulls.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from five-five-eight. No rabbits aboard, just gulls.",
+     "file": "am558/promo-easter-greeting.mp3",
+     "seconds": 4.88,
+     "voice": [
+      0.39,
+      4.22
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
      "kind": "trouble",
      "text": "Five-five-eight. We're experiencing technical difficulties. Please stand by.",
      "id": "trouble",
@@ -13441,6 +14110,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter weekend, the way Pirate Cat Radio spent it in twenty-ten, with an Easter show from Boulder. Eighty-seven nine.",
+     "id": "promo-easter",
+     "spoken": "Easter weekend, the way Pirate Cat Radio spent it in twenty-ten, with an Easter show from Boulder. Eighty-seven nine.",
+     "file": "fm879/promo-easter.mp3",
+     "seconds": 8.38,
+     "voice": [
+      0.39,
+      7.49
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from eighty-seven nine. The café's open, and so is the microphone.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from eighty-seven nine. The café's open, and so is the microphone.",
+     "file": "fm879/promo-easter-greeting.mp3",
+     "seconds": 5.9,
+     "voice": [
+      0.37,
+      5.07
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
     },
     {
      "kind": "trouble",
