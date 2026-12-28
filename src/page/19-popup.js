@@ -29,11 +29,14 @@ function popHTML(p, i) {
   const at = new Map();
   for (const S of p.newer ? [] : p.stations.map((k) => STATIONS_ALL.find((x) => x.key === k))) at.set(S.fLabel, [...(at.get(S.fLabel) || []), S]);
   const posters = [...at.values()].map((on) => `<button type="button" class="pop-tune near" data-tune="${on[0].key}"><span class="pop-on">${on.map((S) => `<span class="rp" data-key="${S.key}"><b>${S.call}</b> <i>${esc(S.fLabel)}</i></span>`).join(' ')}</span> <span class="pop-go">Tune in</span></button>`);
-  const more = p.newer ? '<p>It comes with a new version of the site, which loads when you next turn the radio off.</p><button type="button" class="pop-go" data-load>Load it now</button>'
+  const more = p.newer ? '<p>This comes with a new version of the site, which loads when you next turn the radio off. Loading it now turns the radio off.</p><button type="button" class="pop-go" data-load>Load it now</button>'
     : p.link ? `<a class="pop-go" href="${esc(p.link[1])}">${esc(p.link[0])}</a>` : '';
   return `<section><div class="pop-say"><h2 id="pop-h${i}" tabindex="-1">${esc(p.title)}</h2><p id="pop-p${i}">${esc(p.text)}</p>${more}</div>${posters.length ? `<div class="pop-st">${posters.join('')}</div>` : ''}</section>`;
 }
-const popLong = () => POP.classList.toggle('long', POP.open && [...POP.querySelectorAll('#popIn,.pop-say')].some((e) => e.scrollHeight > e.clientHeight + 1)); // whether there's more than the window has room for
+function popLong() { // whether there's more than the window has room for, asked without the room at the end that being long gives it
+  POP.classList.remove('long');
+  POP.classList.toggle('long', POP.open && [...POP.querySelectorAll('#popIn,.pop-say')].some((e) => e.scrollHeight > e.clientHeight + 1));
+}
 function popUp() {
   if (POP.open || OVER.open || document.hidden || !POP.showModal || performance.now() - POPPED.touched < POP_QUIET || document.documentElement.matches(':active')) return;
   const due = popsDue();

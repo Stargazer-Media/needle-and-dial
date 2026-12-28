@@ -3,7 +3,7 @@
 // place of its own: that one is over the page for whoever opens it once it's due, and comes up by itself on a page
 // that's open already; that it waits for its stations, for a hand on the radio, for a tab that's out of sight and for a
 // page that lies over the radio; that every way of closing it closes it for good; that the radio plays on under it; and
-// that one only a newer build has offers to load that build. Then that they fit, on six screens: these, and the page's
+// that one only a newer build has offers to load that build. Then that they fit, on eight screens: these, and the page's
 // own, whose words in src/updates.json are for a phone too.
 //
 //   node tools/test_popups.js [words]     (only the checks whose names hold the words; build first with tools/build.py)
@@ -24,7 +24,7 @@ if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BRO
 const root = path.join(__dirname, '..', 'dist');
 const TYPES = { '.html': 'text/html', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.js': 'text/javascript' };
 const AXE = fs.readFileSync(path.join(path.dirname(require.resolve('axe-core/package.json')), 'axe.min.js'), 'utf8');
-const SCREENS = [[375, 553], [360, 640], [390, 664], [844, 390], [768, 1024], [1440, 900]]; // the first is an iPhone SE's, with Safari's bars
+const SCREENS = [[375, 553], [360, 640], [390, 664], [844, 390], [700, 560], [768, 1024], [1280, 720], [1440, 900]]; // the first is an iPhone SE's, with Safari's bars
 const HTML = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), [BLOCK, OWN] = /<script id="popups" type="application\/json">([^]*?)<\/script>/.exec(HTML);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(ask, ms = 8000) { const t = Date.now(); for (;;) { const v = await ask(); if (v || Date.now() - t > ms) return v; await sleep(50); } }
@@ -44,6 +44,16 @@ const radio = (page) => page.evaluate(() => { const { R, TUNED, A } = window.SKY
 const play = async (page, key = 'rocket') => { await page.evaluate((k) => { const S = window.SKY.STATIONS.find((x) => x.key === k); window.SKY.power(true); window.SKY.sweepTo(S.band, S.f, 1); }, key); return until(async () => { const r = await radio(page); return r.tuned === key && r.plays; }); };
 const ask = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); // as a tab brought back does: the page looks for a newer build, and for a pop-up
 const meant = () => sleep(700); // a press in a pop-up's first moment isn't for it
+// A page that's open and set up two seconds or more before its pop-up's minute. A slow machine is given twice as long, and
+// twice again, until it is: GitHub's Mac took more than five seconds to open one (28 Dec 2026), and it was up already.
+const early = async (v, station, set) => {
+  for (let s = 5; s < 200; s *= 2) {
+    const news = pop('a', [station], s), page = await v.visit([news]), was = await set(page);
+    if (Date.now() / 1000 < news.at - 2) return { page, was, until: (more) => (news.at + more) * 1000 - Date.now() };
+    await page.close();
+  }
+  throw new Error("the page never opened before its pop-up's minute");
+};
 const CUT_OFF = /Fetch API cannot load \S+ due to access control checks/; // how WebKit puts a request of the page's that a reload cut off, though the page caught it
 
 // ---- The checks: a name, and what it does as a visitor (visit, below). It returns what's wrong, or nothing.
@@ -81,11 +91,11 @@ const CHECKS = [
     return !await goes(page) && 'still up in the first tab';
   }],
   ["it comes up by itself on a page that's open, at its minute; the radio plays on, and no key gets to it", async (v) => {
-    const news = pop('a', ['laugh'], 5), page = await v.visit([news]), wrong = [];
-    if (!await play(page)) return 'the radio never played';
+    const { page, was, until: left } = await early(v, 'laugh', play), wrong = [];
+    if (!was) return 'the radio never played';
     const before = await radio(page); if (await isUp(page)) return 'up before its time';
-    if (!await comes(page, 12000)) return 'it never came';
-    const early = news.at - Date.now() / 1000; if (early > 0) wrong.push(`${early} s early`);
+    if (!await comes(page, left(10))) return 'it never came';
+    if (left(0) > 0) wrong.push(`${left(0) / 1000} s early`);
     for (const key of ['Space', 'Enter', 'ArrowRight', '2', 'b']) await page.keyboard.press(key);
     await sleep(300);
     if (!await isUp(page)) wrong.push('a key meant for the radio closed it');
@@ -95,16 +105,20 @@ const CHECKS = [
     return wrong.filter(Boolean).join('; ');
   }],
   ["it waits for a hand that's on the radio, and five seconds more", async (v) => {
-    const page = await v.visit([pop('a', ['rocket'], 2.5)]), k = await page.locator('#tuneKnob').boundingBox();
-    await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2); await page.mouse.down(); await sleep(4000);
+    const { page, until: left } = await early(v, 'rocket', async (page) => {
+      await page.evaluate(() => { const b = document.querySelector('#pop'); addEventListener('pointerup', () => { window.LEFT = performance.now(); }, true); new MutationObserver(() => { if (b.open) window.CAME = performance.now(); }).observe(b, { attributes: true }); });
+      const k = await page.locator('#tuneKnob').boundingBox(); await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2); await page.mouse.down();
+    });
+    await sleep(left(1.5));
     if (await isUp(page)) return 'up under a hand';
-    await page.mouse.up(); await sleep(3500);
-    if (await isUp(page)) return 'up as soon as the hand let go';
-    return !await comes(page) && 'it never came';
+    await page.mouse.up();
+    if (!await comes(page, 15000)) return 'it never came';
+    const waited = await page.evaluate(() => (window.CAME - window.LEFT) / 1000);
+    return !(waited > 4.9) && `up ${waited} s after the hand let go`;
   }],
   ["it waits for a tab that's out of sight, and for a page that lies over the radio", async (v) => {
-    const page = await v.visit([pop('a', ['rocket'], 1.5)]);
-    await page.evaluate(() => { window.HID = true; Object.defineProperty(Document.prototype, 'hidden', { configurable: true, get: () => window.HID }); }); await sleep(2500);
+    const { page, until: left } = await early(v, 'rocket', (page) => page.evaluate(() => { window.HID = true; Object.defineProperty(Document.prototype, 'hidden', { configurable: true, get: () => window.HID }); }));
+    await sleep(left(1));
     if (await isUp(page)) return 'up where nobody sees it';
     await page.evaluate(() => { document.querySelector('#over').showModal(); window.HID = false; }); await ask(page); await sleep(700);
     if (await isUp(page)) return 'up over a page';
@@ -167,8 +181,9 @@ const CHECKS = [
     await meant(); await page.click('#popShut'); await goes(page); await sleep(900);
     return await isUp(page) && 'back on the same page, in a browser that keeps nothing';
   }],
-  // One by itself shows whole, on each screen, with nothing over anything else and room for a thumb on each press. Several
-  // may scroll, but the way out stays, and the second's title shows on a phone, to say there's more.
+  // One by itself shows whole, on each screen, with nothing over anything else and room for a thumb on each press. Two show
+  // every Tune in on a tablet and a computer. On a phone they scroll, but the way out stays, and the first's Tune in shows,
+  // and the second's title, to say there's more. The last Tune in ends clear of the rule over the way out.
   ['the longest there may be, and each of the page’s own, fits a small phone, a phone on its side, a tablet and a computer', async (v) => {
     const long = { title: 'Two new stations on 1240', text: 'Words of the usual length, as many of them as there may be. '.repeat(5).slice(0, 279) + '.' }, wrong = [];
     const own = JSON.parse(OWN), made = [pop('one', ['rocket'], -60, long), pop('two', ['rocket', 'laugh'], -60, long), pop('fact', [], -60, { ...long, link: ['See the Radio Log', '#log'] })];
@@ -183,6 +198,12 @@ const CHECKS = [
           if (B.top < 0 || B.left < 0 || B.right > innerWidth || B.bottom > innerHeight || document.documentElement.scrollWidth > innerWidth) out.push('the box is wider or taller than the window');
           for (const x of alone ? parts : [...of('.pop-foot button'), ...of('.pop-foot a'), ...(innerWidth === 390 ? of('#pop-h1').map(([t, r]) => [t, { ...r.toJSON(), bottom: r.top + 24 }]) : [])]) if (!inside(x) || (!alone && x[1].bottom > document.querySelector('.pop-foot').getBoundingClientRect().top && b.querySelector('#pop-h1').textContent.startsWith(x[0]))) out.push(`“${x[0]}” is out of it`);
           if (alone) for (const [i, [s, p]] of parts.entries()) for (const [t, q] of parts.slice(i + 1)) if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push(`“${s}” is over “${t}”`);
+          if (!alone) {
+            const words = b.querySelector('#popIn'), room = () => { const top = b.querySelector('.pop-foot').getBoundingClientRect().top; return of('.pop-tune').map(([, r]) => Math.round(top - r.bottom)); };
+            const show = innerWidth >= 768 && innerHeight >= 720 ? room() : innerWidth === 390 ? room().slice(0, 1) : [];
+            if (show.some((px) => px < 0)) out.push(`a Tune in is cut off (${show} px to spare)`);
+            words.scrollTop = 1e6; if (b.classList.contains('long') && room().pop() < 10) out.push(`scrolled to the end, the last Tune in is ${room().pop()} px from the rule`); words.scrollTop = 0;
+          }
           for (const [t, r] of [...of('.pop-tune'), ...of('a.pop-go'), ...of('.pop-foot button'), ...of('.pop-foot a')]) if (r.height < 44) out.push(`“${t}” is ${Math.round(r.height)} px tall`);
           if (alone && b.classList.contains('long')) out.push('it scrolls');
           let to = B.top, bare = 0; for (const [, r] of of('h2,section p,.rp,.pop-go,.pop-foot button,.pop-foot a').sort((x, y) => x[1].top - y[1].top)) { bare = Math.max(bare, r.top - to); to = Math.max(to, r.bottom); }
@@ -198,7 +219,7 @@ const CHECKS = [
     const pops = [pop('a', ['rocket', 'laugh']), pop('b', [], -120, { link: ['See the Radio Log', '#log'] })], wrong = [];
     for (const [width, height] of [[390, 664], [1440, 900]]) for (const colorScheme of ['light', 'dark']) {
       const page = await v.visit(pops, { viewport: { width, height }, colorScheme }); await comes(page);
-      await page.evaluate(() => document.documentElement.style.setProperty('--grain', 'none')); await page.evaluate(AXE); // run as the test's own code, and on flat inks, as in Gate C
+      await page.hover('#popShut'); await page.evaluate(() => document.documentElement.style.setProperty('--grain', 'none')); await page.evaluate(AXE); // run as the test's own code, and on flat inks, as in Gate C
       const found = await page.evaluate(async () => (await window.axe.run('#pop', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] })).violations.map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')}`));
       if (found.length) wrong.push(`${width} px, ${colorScheme}: ${found.join('; ')}`);
     }
