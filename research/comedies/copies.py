@@ -155,11 +155,13 @@ def file_title(f, name):
 def gathered(name, cfg, items):
     """A series' copies as the uploads give them: ({date: [copy]}, [copies with no date], {why: [left out]}). A copy is
     {i: item, f: file, s: seconds, k: kb/s, t: title, x: whether the radio index has it, tag: its title tag}, with its number
-    if that's given by hand (n), and a mark on those of a set filled out to round lengths (filled: that set's kb/s)."""
+    if that's given by hand (n), and a mark on those of a set filled out to round lengths (filled: that set's kb/s) and on
+    those titled by hand (own)."""
     index = [(re.compile(rf'(?:{rx})(?!\w)[\s:,-]*', re.I), since, until) for rx, since, until in cfg['index']]
     dated, undated, out = defaultdict(list), [], defaultdict(list)
     skip = {tuple(x) if isinstance(x, list) else x for x in cfg.get('skip', [])}
     fixed = cfg.get('dates', {})  # a date put right by hand: {"item/file" or an item: "YYYY-MM-DD", "#number" or ""}; a file's own beats its item's, and its name's title too
+    named = cfg.get('named', {})  # a file's title by hand, where its name has none, or another's: {"item/file": title}; undated, it's a show of its own
     years, whole = cfg['years'], re.compile(cfg.get('whole', r'(?!)'), re.I)
     for ident, x in items.items():
         by_index = bool(INDEX.match(ident))
@@ -206,7 +208,7 @@ def gathered(name, cfg, items):
             else:
                 if only and not only.search(path.rsplit('/', 1)[-1]):
                     continue
-                t = file_title(f, name)
+                t = named.get(f'{ident}/{path}') or file_title(f, name)
             number = int(d[1:]) if d.startswith('#') else 0
             d = '' if number else d
             if d and not years[0] <= int(d[:4]) <= years[1]:
@@ -215,7 +217,8 @@ def gathered(name, cfg, items):
             if not length(cfg, d, secs):
                 out['length'].append(f'{d} {secs / 60:.0f} min {path[:70]}')
                 continue
-            c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index, 'tag': f[3] if len(f) > 3 else '', **({'n': number} if number else {}), **({'filled': 1} if kb == cfg.get('filled') else {})}
+            c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index, 'tag': f[3] if len(f) > 3 else '', **({'n': number} if number else {}), **({'filled': 1} if kb == cfg.get('filled') else {}),
+                 **({'own': 1} if f'{ident}/{path}' in named else {})}
             (dated[d] if d else undated).append(c)
     return dated, undated, out
 
@@ -380,7 +383,7 @@ def broadcasts(name, cfg, items, say=None):
                 names[key(c['t'])].add(w)
     loose = defaultdict(list)
     for c in rest:  # one with no date or number: the broadcast of its title, if one has it, or a broadcast of its own
-        ws = names.get(key(c['t']), set()) if c['t'] else set()
+        ws = names.get(key(c['t']), set()) if c['t'] and not c.get('own') else set()
         if len(ws) == 1:
             w = next(iter(ws))
             (dated if isinstance(w, str) else byno)[w].append(c)
@@ -413,12 +416,13 @@ def slotted(bs):
 def kept(name, cfg, items):
     """The broadcasts of a series worth hearing: those with a date that holds, or a number; and, for a series with few of
     those (undated: "index", the ones a cataloger titled; "all"), the ones with neither, when no dated one has their title
-    or is as long to the second as half of their copies or more."""
+    or is as long to the second as half of their copies or more, or when they're titled by hand."""
     bs = broadcasts(name, cfg, items)
     sure = [b for b in bs if (b['d'] or b['n']) and not b.get('off')]
     more = [b for b in bs if not b['d'] and not b['n'] and (cfg.get('undated') == 'all' or (cfg.get('undated') == 'index' and any(c['x'] for c in b['c'])))]
     long = {(c['s'], c['k']) for b in sure for c in b['c']}
-    return slotted(sure + [b for b in more if 2 * sum((c['s'], c['k']) in long for c in b['c']) < len(b['c']) and max((alike(b['t'], o['t'], name) for o in sure), default=0) < 0.5])
+    fresh = lambda b: 2 * sum((c['s'], c['k']) in long for c in b['c']) < len(b['c']) and max((alike(b['t'], o['t'], name) for o in sure), default=0) < 0.5  # noqa: E731
+    return slotted(sure + [b for b in more if any(c.get('own') for c in b['c']) or fresh(b)])
 
 
 def best_title(cs, right=None):
