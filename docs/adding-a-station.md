@@ -116,7 +116,8 @@ To write one:
   that's hours late holds it back, but one that slips by a day or more needs the date moved, or nobody sees it.
 - Two of the same day share the box, in the order they have in the file: put the bigger news first.
 - Look it over with `?popup=840` after the page's address (`?popup=pirates,classics` for two), by day and by night, on
-  a phone too. `tools/test_popups.js` opens each on eight screens, and those of a day together.
+  a phone too. `tools/test_popups.js` opens each on nine screens, and those of a day together. It asks for a line to
+  spare, since Safari may take one more for the same words than Chrome does.
 
 Before it goes on the site:
 

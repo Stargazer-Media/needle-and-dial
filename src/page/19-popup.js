@@ -12,9 +12,9 @@
    those from version.json (checkBuild, in src/page/18-events.js), and its pop-up offers to load the new build; one that's
    off has loaded it by itself. */
 const POP = $('#pop'), POPUPS = JSON.parse($('#popups').textContent);
-const POP_QUIET = 5000, POP_MEANT = 600, POP_READ = 60000, POP_FIRST = 12 * 3600; // ms: how long nobody has touched the page before one comes up on it; how soon after that a press was still meant for what it covered; and how long nobody has touched it before one whose day is over goes, as somebody may be reading it. And in seconds, how long after somebody first came it's still their first visit: a radio is left on for hours, and a phone keeps a page open for weeks
+const POP_QUIET = 5000, POP_MEANT = 600, POP_READ = 60000, POP_FIRST = 12 * 3600; // ms: how long nobody has touched the page before one comes up on it; how soon after it's drawn a press was still meant for what it covers; and how long nobody has touched it before one whose day is over goes, as somebody may be reading it. And in seconds, how long after somebody first came it's still their first visit: a radio is left on for hours, and a phone keeps a page open for weeks
 const POP_TRY = (QS.get('popup') || '').split(',').filter(Boolean); // ?popup=840 shows that one now, and ?popup=840,pirates both, whatever the date, to anyone and as often as a new tab asks, to look it over before its day
-const POPPED = { up: [], at: 0, touched: -Infinity, beside: false }; // the ones in the box, when it opened, when the page was last touched, and whether that was beside the box
+const POPPED = { up: [], at: 0, touched: -Infinity, beside: false }; // the ones in the box, when it was first drawn, when the page was last touched, and whether that was beside the box
 // The names of those closed, kept in the browser. On a preview, whose storage is the live site's own, in a rehearsal by a
 // clock moved on, and for one asked for by name, only while the tab is open: trying one out doesn't use it up.
 const POP_KEY = 'needle-dial.popups', CLOSED = new Set(), popStore = () => (PREVIEW || TEST_SHIFT || POP_TRY.length ? sessionStorage : localStorage);
@@ -46,11 +46,12 @@ function popUp() {
   if (POP.open || OVER.open || document.hidden || !POP.showModal || performance.now() - POPPED.touched < POP_QUIET || document.documentElement.matches(':active')) return;
   const due = popsDue();
   if (!due.length) return;
-  POPPED.up = due; POPPED.at = performance.now();
+  POPPED.up = due; POPPED.at = Infinity; // not drawn yet, which a slow phone can take longer over than POP_MEANT
   $('#popIn').innerHTML = due.map(popHTML).join('');
   POP.setAttribute('aria-labelledby', due.map((p, i) => 'pop-h' + i).join(' ')); POP.setAttribute('aria-describedby', due.map((p, i) => 'pop-p' + i).join(' '));
   POP.classList.toggle('many', due.length > 1);
   POP.showModal(); holdPage(); popLong(); $('#pop-h0').focus(); $('#popIn').scrollTop = 0; // on its title, not a button: a key meant for the radio presses nothing
+  requestAnimationFrame(() => setTimeout(() => { POPPED.at = performance.now(); }));
   dlog(`the pop-up: ${due.map((p) => p.title + (p.newer ? ' (in a newer build)' : '')).join('; ')}`);
 }
 // Keeps the ones in the box as closed. It's done on the press itself too, as the browser says the box has closed only with
