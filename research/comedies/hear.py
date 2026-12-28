@@ -80,11 +80,11 @@ def tier(k):
     return 2 if k >= 96 else 1 if k >= 48 else 0 if k >= 24 else -3 if k >= 16 else -8
 
 
-def files(cs):
+def files(cs, off=None):
     """A broadcast's copies, one of each file however many uploads have it (the same length and bit rate, a set's before the
-    radio index's), the best bit rates first."""
+    radio index's, and before either a sound one, where off, from faults(), has one of them damaged), the best bit rates first."""
     ones = []
-    for c in sorted(cs, key=lambda c: (c['x'], -c['k'], c['i'], c['f'])):
+    for c in sorted(cs, key=lambda c: ((off or {}).get((c['i'], c['f']), 0), c['x'], -c['k'], c['i'], c['f'])):
         if not any(abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1 for o in ones):
             ones.append(c)
     return sorted(ones, key=lambda c: (-tier(c['k']), c['x'], -c['k'], c['i'], c['f']))
@@ -179,6 +179,13 @@ def hurt(m):
     return (min(20, 3 + m['TP'] / 2) if m['TP'] >= 6 else 0) + 10 * (m['I'] < m['prog'] - 5) + 10 * (m['dur'] < 0.9 * m['d'])
 
 
+def faults():
+    """What hurt() takes off each copy that has been measured from end to end and found with something wrong, {(its item, its
+    file): how much}. The measuring's records are the catalog's, and stay when another copy goes on the air."""
+    with open(MEASURED, encoding='utf-8') as f:
+        return {(m['id'], m['f']): off for m in json.load(f)['files'] if (off := hurt(m))}
+
+
 def score(c, q):
     """How good a copy is: how far its voices stand above the quiet between them, in decibels, and a few more for each kHz
     of their sound that's left and for a bit rate that keeps it, less for distortion: 6 by three samples in a thousand, and
@@ -249,10 +256,9 @@ def before():
                     late, early = (new, was) if new['t'] >= was['t'] else (was, new)
                     new = {k: late[k] or early[k] for k in late}
                 known[c['i'], c['f']] = new
-    with open(MEASURED, encoding='utf-8') as f:
-        for m in json.load(f)['files']:
-            if (x := known.get((m['id'], m['f']))) and x['q'] and (off := hurt(m)):
-                x['q'] = {**x['q'], 'hurt': off}
+    for at, off in faults().items():
+        if (x := known.get(at)) and x['q']:
+            x['q'] = {**x['q'], 'hurt': off}
     return known, own
 
 
@@ -280,9 +286,11 @@ def twice(name, cfg, bs, known):
     return out | {at for ats in having.values() if len(ats) > 1 for at in ats}
 
 
-def measured_before(c, cs, known):
-    """A copy, or another upload of the same file that an earlier run has measured, if this one hasn't been."""
-    return next((o for o in [c, *cs] if known.get((o['i'], o['f']), {}).get('q') and abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1), c)
+def measured_before(c, cs, known, off):
+    """A copy, or another upload of the same file that an earlier run has measured, if this one hasn't been: not one that's
+    damaged (off, from faults()), where this one is sound."""
+    return next((o for o in [c, *cs] if known.get((o['i'], o['f']), {}).get('q') and abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1
+                 and off.get((o['i'], o['f']), 0) <= off.get((c['i'], c['f']), 0)), c)
 
 
 def fit(h):
@@ -293,18 +301,18 @@ def fit(h):
 def wanted(known, only=()):
     """Every broadcast of the series (series.json) with something left to hear, its copies to listen to, and what's known of
     each already (its numbers, and what was heard)."""
-    items, out = copies.found(), []
+    items, off, out = copies.found(), faults(), []
     for name, cfg in copies.series().items():
         bs = copies.kept(name, cfg, items) if not only or name in only else []
         again = twice(name, cfg, bs, known)
         for b in bs:
             what = [name, when(b), b['t']]
-            every, ones = place(what) in again, files(b['c'])
+            every, ones = place(what) in again, files(b['c'], off)
             for some in (ones[:EVERY] if every else worth(ones, b['slot']), ones[:EVERY]):
-                cs = list({(c['i'], c['f']): c for c in (measured_before(c, b['c'], known) for c in some)}.values())
+                cs = list({(c['i'], c['f']): c for c in (measured_before(c, b['c'], known, off) for c in some)}.values())
                 old = [known.get((c['i'], c['f'])) for c in cs]
                 best = old[choose(cs, [x['q'] for x in old], b['slot'])] if all(old) and any(x['q'] for x in old) else None
-                if not best or best['q']['clip'] < HARSH:  # where even the best is that distorted, look at every other one
+                if not best or best['q']['clip'] < HARSH and 'hurt' not in best['q']:  # where even the best is that distorted, or damaged, look at every other one
                     break
             if best and (all(x['h'] for x in old if x['q']) if every else best['h']):  # one that hasn't opened yet is tried again
                 continue
