@@ -5,10 +5,11 @@
 // (npx playwright-core install firefox webkit). CI runs the same checks in Chrome (tools/test_playback.js).
 const fs = require('fs'), path = require('path');
 const pw = require('playwright-core');
+const noPopups = require('./no_popups.js');
 const engine = process.argv[2] || 'firefox', file = process.argv[3] || path.join(__dirname, '..', 'dist', 'index.html');
 const html = fs.readFileSync(file, 'utf8');
 (async () => {
-  const browser = await pw[engine].launch(), ctx = await browser.newContext();
+  const browser = noPopups(await pw[engine].launch()), ctx = await browser.newContext();
   await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
   await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: html }));
   // the stations' recordings (audio/announcements, audio/jingles), from the build beside the page

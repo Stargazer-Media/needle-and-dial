@@ -197,11 +197,11 @@ check(not any('n' in cat[key] for key in OTR), f'head_catalog: blocks in the wee
 cat = ndlib.head_catalog(week=K0, left_off=False)
 check(all('n' in cat[key] for key in OTR), f'head_catalog: no blocks in the week of {blocks.START}')
 # the Gramophone's Sunday-morning hour of sacred records: its hours in a block week, none before, a crate of its records
-# every week (ndlib.sacred_crate), SACRED_CRATE hours of them, one version of a title
+# every week (ndlib.sacred_crate), SACRED_CRATE hours of them, one version of a title and one sermon
 g = cat['gramophone']
 marks = [e.split('|')[7] for e in g.get('s', []) if len(e.split('|')) > 7]
 check(g.get('s') and g.get('o') == K0 and g.get('w') == blocks.sacred_hours(K0) and len(blocks.sacred_hours(K0)) == 1
-      and ndlib.SACRED_CRATE * 3600 <= sum(int(e.split('|')[2]) for e in g['s']) < ndlib.SACRED_CRATE * 3600 + 900 and len(marks) == len(set(marks)) and set(marks) <= set(g.get('v', {})),
+      and ndlib.SACRED_CRATE * 3600 <= sum(int(e.split('|')[2]) for e in g['s']) < ndlib.SACRED_CRATE * 3600 + 900 and len(marks) == len(set(marks)) and 'sermon' in marks and set(marks) <= set(g.get('v', {})),
       f'head_catalog: the Gramophone\'s sacred hour, or its crate, not as it should be in the week of {blocks.START}')
 before = ndlib.head_catalog(week=K0 - 1, left_off=False)['gramophone']
 check('w' not in before and before.get('s') and before.get('o') == K0 - 1,

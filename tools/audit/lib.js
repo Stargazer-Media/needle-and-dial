@@ -7,6 +7,7 @@ const path = require('path');
 const zlib = require('zlib');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+const noPopups = require('../no_popups.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const DIST = path.join(ROOT, 'dist');
@@ -38,7 +39,7 @@ function serve(root = DIST) {
   return new Promise((resolve) => server.listen(0, () => resolve({ base: `http://localhost:${server.address().port}/`, close: () => server.close() })));
 }
 
-const launch = () => pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+const launch = async () => noPopups(await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] }));
 
 // Silence as a WAV file, `secs` long (8 kHz, 8-bit, mono: 8 KB a second).
 function silence(secs) {
