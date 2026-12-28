@@ -412,7 +412,7 @@ def main():
     part, parts = int(part), int(parts)
     import listen
     known, own = before()
-    rows = wanted(known, only)
+    rows = [w for w in wanted(known, only) if (None, None) in w['was']]  # FOR ONE RUN (28 Dec 2026): those with a copy that no run has tried; the silence at the ends of the others can wait
     mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
     sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)
