@@ -3,9 +3,9 @@
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 35,
-  "creative commons": 501,
-  "items": 6856,
-  "no licence stated": 3603,
+  "creative commons": 502,
+  "items": 6904,
+  "no licence stated": 3650,
   "public domain dedication": 212,
   "public domain mark": 2505
  },
@@ -1324,10 +1324,6 @@
    "by-nc-nd/3.0",
    "Diversion Voice"
   ],
-  "caroline-6-hrs": [
-   "by-nd/4.0",
-   "Rob Chapman"
-  ],
   "cocacola125thvarious1980sradiospots": [
    "by-nc-nd/4.0",
    "Mccann Erickson Ltd"
@@ -1491,6 +1487,10 @@
    "by-nc-nd/2.0",
    "[frec007]"
   ],
+  "glc1967": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
   "halloween-radiospots": [
    "by-nc-nd/4.0",
    "Demolition Kitchen Video"
@@ -1597,6 +1597,10 @@
   "nivel_del_mar_vol1": [
    "by-nc-nd/3.0",
    "Various Artists"
+  ],
+  "north-1965": [
+   "by-nd/4.0",
+   "Rob Chapman"
   ],
   "north-american-shortwave-pirates-v1": [
    "by-nd/4.0"
@@ -1835,6 +1839,10 @@
    "by-nc-nd/3.0/us",
    "Eric Pancer"
   ],
+  "rni-ray-cooper": [
+   "by-nd/4.0",
+   "Buster Pearson"
+  ],
   "rocky-horror-picture-show-radiospots": [
    "by-nc-nd/4.0",
    "Demolition Kitchen Video"
@@ -1934,10 +1942,6 @@
    "The Commander"
   ],
   "therogueunit82907": [
-   "by-nc-nd/4.0",
-   "The Commander"
-  ],
-  "therogueunitfinalshow10-22-08": [
    "by-nc-nd/4.0",
    "The Commander"
   ],

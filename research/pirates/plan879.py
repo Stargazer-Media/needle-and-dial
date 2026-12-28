@@ -41,6 +41,8 @@ TURNS = [(datetime.date(2027, 2, 18), 835), (datetime.date(2027, 3, 7), 850), (d
 EASTER = {friday + datetime.timedelta(days=n): on for friday, on in ((datetime.date(2027, 3, 26), 7), (datetime.date(2027, 4, 2), -7)) for n in range(4)}
 AGAIN = 12  # weeks between a Pirate Cat show's own day on the schedule and another it fills in on
 WAIT = 200  # the most seconds between one show and the next: short pieces and the announcer fill them
+STOPS = 420  # the most seconds a show's own recording can stop before its hours do (spring 2010's ran 115 minutes)
+APART = 900  # seconds of dead air inside a show past which the rest of it waits for its own time
 TAIL = 150  # seconds of a show's end that can go without a loss: the next one's DJ is mostly heard there
 HOLD = 21  # days before its own date that a show is held back
 BEAM, NEAR = 48, 110  # how many ways are kept at each step, and how many shows are looked at for a stretch
@@ -98,24 +100,45 @@ def may(x, day):
     return not kept or shows.within((day.month, day.day), kept)
 
 
+def later(parts, secs):
+    """What's left of a recording's stretches when `secs` seconds of them have gone by."""
+    out = []
+    for i, f, a, z in parts:
+        gone = min(secs, z - a)
+        secs -= gone
+        if z - a - gone >= shows.LEAST:
+            out.append([i, f, a + gone, z])
+    return out
+
+
 def letters(title):
     return re.sub(r'\W', '', title.lower())
 
 
 def cats(start, end, cat):
-    """Pirate Cat's rows of a week: each broadcast from its hour to its next hour's start, cut where the week turns."""
+    """Pirate Cat's rows of a week: each broadcast from its hour to its next hour's start, cut where the week turns. Dead air
+    at its start or for longer than APART is time for other shows, so that what's left is on when it was; shorter, it's
+    skipped."""
     out, first = [], clock(start, 0, PACIFIC).date()
     for n in range(-1, 9):
         day = first + datetime.timedelta(days=n)
         for x in cat.get(back(day).isoformat(), []):
             if x['on'] is None:
                 continue
-            a, (ident, name, secs) = at(start, day, x['on']), x['parts'][0]
-            z = a + max(3600, round(secs / 3600) * 3600)
-            if z <= 0 or a >= end:
-                continue
-            into = max(0, -a)
-            out.append([a + into, [[ident, name, into, secs]], min(z, end)])  # whole: it stops at the slot's end, at a pause (freeSlot)
+            a, runs = at(start, day, x['on']), []
+            z = a + max(3600, round(x['secs'] / 3600) * 3600)
+            for p in x['parts']:
+                if runs and p[2] - runs[-1][-1][3] <= APART:
+                    runs[-1].append(p)
+                else:
+                    runs.append([p])
+            for run in runs:
+                on = a + (run[0][2] if run is not runs[0] or run[0][2] > WAIT else 0)
+                if on < 0:  # it's under way as the week turns
+                    on, run = 0, later(run, -on)
+                if run and on < end:
+                    done = over([on, run])
+                    out.append([on, run, min(z if z - done <= STOPS else done, end)])  # whole: it stops at the slot's end, at a pause (freeSlot)
     out.sort(key=lambda r: r[0])
     for r, s in itertools.pairwise(out):
         if s[0] < r[2]:
@@ -200,13 +223,14 @@ def fill(pool, sessions, start, t0, end, before, aired, wide=1, wait=WAIT):
 def rows_of(run):
     out = []
     for t, x, cut in run:
-        parts = [[i, f, 0, secs] for i, f, secs in x['parts']]
+        parts = [list(p) for p in x['parts']]
         while cut and parts:  # the end that runs over goes
-            if parts[-1][3] > cut + 30:
+            if parts[-1][3] - parts[-1][2] > cut + 30:
                 parts[-1][3] -= cut
                 cut = 0
             else:
-                cut = max(0, cut - parts.pop()[3] - 2)
+                p = parts.pop()
+                cut = max(0, cut - (p[3] - p[2]) - 2)
         out.append([t, parts])
     return out
 

@@ -343,7 +343,9 @@ one (`nl` in `research/pirates/ships.py`).
 - **87.9: Pirate Cat's shows are on when they were**, by the day of the week and the hour. Its recordings run from 7 March
   2010 to 16 February 2011, and 2010's days of the week are 2027's, so from 8 March each show is on on its own date;
   January and February replay 2011's, and 18 February to 6 March, which nobody recorded, November's. The other cities' shows,
-  and Pirate Cat's from other seasons, have the hours it left.
+  and Pirate Cat's from other seasons, have the hours it left. A computer made its recordings at its shows' hours whether
+  or not anybody was on the air: about 110 of them have next to nothing on them and aren't used, and the dead air on 220
+  more is left out (`quiet.json`, which `quiet.py` reads from the Archive's own pictures of each recording's sound).
 - **Easter** (Matt's ask of 27 Dec 2026; Easter Sunday is 28 March in 2027). 558 replays Radio Caroline's Top 500 of Easter
   1984 from Good Friday to Easter Monday, each part at its own hour, with Friday's and Monday's on again that night, as
   Caroline ran Friday's. On Easter Sunday every tape but two short ones was made on an Easter Sunday, from 1964 to 1984.

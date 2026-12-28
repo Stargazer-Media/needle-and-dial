@@ -16,12 +16,16 @@ and the hours that suit it. Nothing is left out for what is said on it (Matt, 27
 Read by plan879.py and build.py, from the items amfm.py read whole (research/library/pirates_whole_*.json.gz).
 """
 import datetime
+import json
+import os
 import re
 
 import ships
 
 CAT = 'pirate-cat-radio-'
 SHORTEST = 1500  # seconds: a shorter recording of a show isn't the show
+LEAST = 60  # and a shorter stretch between two of dead air isn't kept
+QUIET = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'quiet.json')
 
 # Where each show is from: its station, and where that was
 SOURCES = {
@@ -51,7 +55,7 @@ HOURS = {
     'scooterstalin': ('Opiates for the Masses', 14), 'soundsfromthestreet': ('Sounds From the Street', 16), 'thursday10to12pm': ('Thursday, 10 PM to midnight', 22), 'spacesinbetween': ('Spaces In Between', 22),
     'theleaguesf': ('The League of Pissed Off Voters', 18), 'pixiesbordello': ('Pixie’s Bordello', 20),
     'psionic': ('Psionic Dehiscence', 0), 'stranger': ('Stranger in a Strange Land', 2), 'saturday12to2pm': ('Saturday, noon to 2 PM', 12), 'saturday2to4pm': ('Saturday, 2 to 4 PM', 14),
-    'torrentialdissonance': ('Torrential Dissonance', 16), 'torrentialdissonance2': ('Torrential Dissonance', 18), 'torrentialdissonance3': ('Torrential Dissonance', 14),
+    'torrentialdissonance': ('Torrential Dissonance', 16), 'torrentialdissonance2': ('Torrential Dissonance', 18), 'torrentialdissonance3': ('Torrential Dissonance', 18),
     'saturday8to10pm': ('Saturday, 8 to 10 PM', 20), 'sanguine': ('Sanguine Soul', {5: 20, 6: 15}), 'saturday10to12pm': ('Saturday, 10 PM to midnight', 22),
     'sunday12to2am': ('Sunday, midnight to 2 AM', 0), 'welcometolalaland': ('Welcome to La La Land', 8), 'officehours': ('Office Hours', 9), 'sunday9to11am': ('Sunday, 9 to 11 AM', 9), 'radiogravy': ('Radio Gravy', 8),
     'sunday10to11am': ('Sunday, 10 to 11 AM', 10), 'sunday11to1pm': ('Sunday, 11 AM to 1 PM', 11), 'thephonographicfunhouse': ('The Phonographic Funhouse', 11), 'newmusicshowcase': ('New Music Showcase', None),
@@ -59,13 +63,34 @@ HOURS = {
     'telepathicopera': ('Telepathic Opera', 18), 'nocturnavolume2': ('Nocturna, Volume 2', 20),
 }
 
+# A show that moved: its hour from a day on. Torrential Dissonance ran from 4 to 8 PM until it had two hours more, from 2 PM.
+MOVED = {'torrentialdissonance': (datetime.date(2010, 5, 29), 14), 'torrentialdissonance2': (datetime.date(2010, 5, 29), 16)}
+
 # Where nothing gives a show's hour, those that are free on its day and likely for it
 LIKELY = {'newmusicshowcase': (22, 6, 4)}
 
 
+def quiet():
+    """The recordings with dead air on them, and from which second to which: {'item/file': [[from, to], ...]} (quiet.py)."""
+    with open(QUIET, encoding='utf-8') as f:
+        return json.load(f)['dead']
+
+
+def sounding(ident, name, secs, dead, start=0):
+    """The stretches of a recording with something on them, from a start in it to `secs`: [[item, file, from, to], ...]."""
+    out, t = [], start
+    for a, z in [*dead.get(f'{ident}/{name}', []), [secs, secs]]:
+        if min(a, secs) - t >= LEAST or not out and a >= secs > t:
+            out.append([ident, name, t, min(a, secs)])
+        t = max(t, min(z, secs))
+    return out
+
+
 def cat():
-    """Pirate Cat Radio's last year: a broadcast each, with its day and its hour (None where nothing has said it yet)."""
-    out = []
+    """Pirate Cat Radio's last year: a broadcast each, with its day and its hour (None where nothing has said it yet), and
+    the stretches of its recording with something on them. A computer made the recordings at the shows' hours, whether or not
+    anybody was on the air: one with less than SHORTEST left is left out."""
+    out, dead = [], quiet()
     for ident, item in sorted(ships.whole().items()):
         show = ident[len(CAT):]
         if not ident.startswith(CAT) or show not in HOURS:
@@ -75,8 +100,10 @@ def cat():
             m = re.search(r'-(20\d\d)(\d\d)(\d\d)\.mp3$', name)
             if private or secs < SHORTEST or not m:
                 continue
-            day = datetime.date(*map(int, m.groups()))
-            out.append({'src': 'cat', 'show': show, 't': title, 'day': day.isoformat(), 'on': hour.get(day.weekday()) if isinstance(hour, dict) else hour, 'parts': [[ident, name, secs]], 'd': secs})
+            day, parts = datetime.date(*map(int, m.groups())), sounding(ident, name, secs, dead)
+            on = MOVED[show][1] if show in MOVED and day >= MOVED[show][0] else hour.get(day.weekday()) if isinstance(hour, dict) else hour
+            if lasts(parts) >= SHORTEST:
+                out.append({'src': 'cat', 'show': show, 't': title, 'day': day.isoformat(), 'on': on, 'parts': parts, 'd': lasts(parts), 'secs': secs})
     return sorted(out, key=lambda x: (x['day'], x['on'] if x['on'] is not None else 99, x['show']))
 
 
@@ -174,10 +201,14 @@ def waits(x):
     return next((on for p, _, on in HOLIDAYS if p.search(words)), None) or next((on for _, days, on in HOLIDAYS if made and days and within(made, days)), None)
 
 
+def lasts(parts):
+    return sum(p[3] - p[2] for p in parts)
+
+
 def others():
     """The other shows' broadcasts, once each: like Pirate Cat's, with the hours that suit them ('suits') and, where it's
     known, the day of the week they were on ('wd'), and 'own' for one whose name says the day."""
-    taken, out = set(), []
+    taken, out, dead = set(), [], quiet()
     for items, files, title, source, suits, weekday, whole in OTHERS:
         for ident, item in sorted(ships.whole().items()):
             if not re.match(items, ident):
@@ -190,11 +221,13 @@ def others():
                 taken.add(f'{ident}/{name}')
                 m = re.search(whole, base) if whole else None
                 key = m.group(0).lower() if m else base
-                if not any(p[1].split('/')[-1] == base and abs(p[2] - secs) < 5 for p in groups.get(key, [])):  # some are there twice, in two folders
-                    groups.setdefault(key, []).append([ident, name, secs])
-            for parts in groups.values():
+                if not any(b == base and abs(d - secs) < 5 for b, d, _ in groups.get(key, [])):  # some are there twice, in two folders
+                    groups.setdefault(key, []).append((base, secs, sounding(ident, name, secs, dead)))
+            for parts in ([p for _, _, stretches in files_ for p in stretches] for files_ in groups.values()):
+                if not parts:
+                    continue
                 day = dated(parts[0][1].split('/')[-1]) or (named if len(groups) == 1 or whole else None)
-                out.append({'src': source, 'show': re.sub(r'\W', '', title.lower()), 't': title, 'day': day.isoformat() if day else '', 'wd': weekday if weekday is not None and re.search('Saturday|Sunday', title) else day.weekday() if day else weekday, 'suits': tuple(suits), 'parts': parts, 'd': sum(p[2] for p in parts), 'own': re.search('Saturday|Sunday', title) is not None})
+                out.append({'src': source, 'show': re.sub(r'\W', '', title.lower()), 't': title, 'day': day.isoformat() if day else '', 'wd': weekday if weekday is not None and re.search('Saturday|Sunday', title) else day.weekday() if day else weekday, 'suits': tuple(suits), 'parts': parts, 'd': lasts(parts), 'own': re.search('Saturday|Sunday', title) is not None})
     kept = {}
     for x in out:
         if x['d'] < SHORTEST:
@@ -218,9 +251,9 @@ def sessions():
     for ident, item in sorted(ships.whole().items()):
         if not re.search(r'(?i)kaos', ident + item['title']) or not item['uploaded'] or item['uploaded'] >= '2010-10-28' or 'pirate-cat' in ident:
             continue
-        parts = [[ident, name, secs] for name, secs, _, private in item['files'] if not private and secs >= 20]
+        parts = [[ident, name, 0, secs] for name, secs, _, private in item['files'] if not private and secs >= 20]
         if not parts:
             continue
         band = re.sub(r'\s*(?:\.\.\.|-|–|:)?\s*\(?\b(?:l+ive|interview\w*)?\s*(?:on|from|at|for)?\s*(?:free radio )?KAOS\b.*$', '', item['title'], flags=re.I).strip(' -.…')
-        out.append({'src': 'kaos', 'show': 'kaossessions', 't': band, 'day': '', 'posted': item['uploaded'], 'wd': None, 'suits': tuple(ANY), 'parts': parts, 'd': sum(p[2] for p in parts)})
+        out.append({'src': 'kaos', 'show': 'kaossessions', 't': band, 'day': '', 'posted': item['uploaded'], 'wd': None, 'suits': tuple(ANY), 'parts': parts, 'd': lasts(parts)})
     return out
