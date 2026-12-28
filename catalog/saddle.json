@@ -3517,6 +3517,7 @@
 "COTY 45-02-13 (0368) Guilty by Proxy.mp3|896|Guilty by Proxy|1945-02-13",
 "COTY 45-02-20 (0369) Wilderness Girl.mp3|890|Wilderness Girl|1945-02-20",
 "COTY 45-02-27 (0370) Colinns Canyon.mp3|896|Glynn's Canyon|1945-02-27",
+"COTY 45-03-06 (0371) Trail Scent.mp3|880|Trail Scent|1945-03-06",
 "COTY 45-03-20 (0373) Silver Point Renegades.mp3|869|Silver Point Renegades|1945-03-20",
 "COTY 45-03-27 (0374) Landslide.mp3|893|Landslide|1945-03-27",
 "COTY 45-04-03 (0375) Blizzard in the Yukon.mp3|877|Blizzard in the Yukon|1945-04-03",
@@ -3997,8 +3998,6 @@
 "ecdf6902cd5db0d6b46ad3bcffe0025c60d7dac9b1741985d376b98e287269d6.mp3|880|Revenge in the Yukon|1944-01-06"]},
 {"i":"998a1938-f139-42c8-ad36-070fae7af585","n":"Challenge of the Yukon","e":[
 "challenge_of_the_yukon_1944-07-06_unscheduled_escape - 64326885376e194c.mp3|887|Unscheduled Escape|1944-07-06"]},
-{"i":"efc25da0-2374-43be-b934-5f74a233cd0b","n":"Challenge of the Yukon","e":[
-"COTY 45-03-06 (0371) Trail Scent - 9cfb18d3c959b94d.mp3|884|Trail Scent|1945-03-06"]},
 {"i":"e4457d73-8543-4801-bf17-bd4518ff3dd7","n":"Challenge of the Yukon","e":[
 "COTY 45-03-13 (0372) The Dog-Head Nugget - 877a4d935517cbb5.mp3|888|The Dog Head Nugget|1945-03-13"]},
 {"i":"c177a0c3-7a27-4195-846f-5471fd157517","n":"Challenge of the Yukon","e":[
@@ -4291,6 +4290,8 @@
 "Cisco_Kid_531110_137_The_Angry_Uncles.mp3|1654|The Angry Uncles|1953-11-10",
 "Cisco_Kid_531208_145_Pattern_of_Crime.mp3|1603|Pattern of Crime|1953-12-08",
 "Cisco_Kid_540302_169_Cross_Examinatio.mp3|1608|Cross Examination|1954-03-02",
+"Cisco_Kid_540323_175_Shoot_to_Kill.mp3|1637|Shoot to Kill|1954-03-23",
+"Cisco_Kid_540325_176_Sheriff_Phantom.mp3|1618|Sheriff Phantom|1954-03-25",
 "Cisco_Kid_540408_180_Waters_of_the_Fl.mp3|1637|Waters of the Flood|1954-04-08",
 "Cisco_Kid_540415_182_To_Stop_A_Killer.mp3|1594|To Stop a Killer|1954-04-15",
 "Cisco_Kid_5XXXXX__SHOWDOWN_AT_SHOWLOW.mp3|1483|Showdown at Show Low|1954-06-03",
@@ -4356,8 +4357,6 @@
 "CiscoKid_540126_claim_jumpers.mp3|1613|The Claim Jumpers|1954-01-26",
 "CiscoKid_540204_cisco_takes_the_trail.mp3|1622|Cisco Takes the Trail|1954-02-04",
 "CiscoKid_540304_the_law_at_rocky_creek.mp3|1588|The Law at Rocky Creek|1954-03-04",
-"CiscoKid_540323_shoot_to_kill.mp3|1629|Shoot to Kill|1954-03-23",
-"CiscoKid_540325_sheriff_phantom.mp3|1610|Sheriff Phantom|1954-03-25",
 "CiscoKid_540330_avalanche_in_arrow_pass.mp3|1627|Avalanche in Arrow Pass|1954-03-30",
 "CiscoKid_540401_the_return_of_the_laughing_bandit.mp3|1640|Return of the Laughing Bandit|1954-04-01",
 "CiscoKid_540406_killers_at_large.mp3|1615|Killers at Large|1954-04-06",
@@ -5171,8 +5170,8 @@
 "860fddc49cf2d029336ed6a8f8483d5b190a6d20157eb81f996d20436c49a931.mp3|1733|Human Merchandise|"]},
 {"i":"3f73ab72-a568-4393-a936-97072a0efeee","n":"Dr. Sixgun","e":[
 "dr_sixgun_19xx-xx-xx_newspaper_arrives_in_frenchmans_ford - 5623c901c3f10d8e.mp3|1656|I Will Be Heard|"]},
-{"i":"beff97aa-78c3-425c-bdf6-77c86a5aa715","n":"Dr. Sixgun","e":[
-"dr_sixgun_19xx-xx-xx_judge_parsons_12_man_gallows - f1f73d98b3f53c7a.mp3|1712|Judge Parsons' 12-Man Gallows|"]},
+{"i":"16bb7c50-6049-4167-af7e-a43f0bedf3d7","n":"Dr. Sixgun","e":[
+"d37366362e8be5006d315a73d6ce831066e2a48452d3a3e50a557f0756158b5e.mp3|1712|Judge Parsons' 12-Man Gallows|"]},
 {"i":"3ad792d4-4628-4b34-8af0-ee4950fc5e5e","n":"Dr. Sixgun","e":[
 "290ca6e88b27d7f30ffb1d5fc58b9289c7713ba83c6c756c04e7e7894e6e88d2.mp3|1771|Mark Corning's Mail Order Bride|"]},
 {"i":"c9ca9257-a234-492f-8b46-1df75e2d82aa","n":"Dr. Sixgun","e":[
@@ -5301,20 +5300,21 @@
 {"i":"OtrHorizonsWest13Of13Eps","n":"Horizons West","e":[
 "Hw001MrJeffersonsDream.mp3|1840|Mr. Jefferson's Dream|1965-11-14",
 "Hw002TheConfrontation.mp3|1843|The Confrontation|1965-11-21",
-"Hw005TheGreatFalls.mp3|1851|The Great Falls|1965-12-12"]},
+"Hw005TheGreatFalls.mp3|1851|The Great Falls|1965-12-12",
+"Hw012LewisTheBlackfeet.mp3|1835|Lewis and the Blackfeet|1966-01-30"]},
 {"i":"da1d9785-4413-4b6d-a5ff-25881528cbb8","n":"Horizons West","e":[
 "horizons_west_19xx_xx_xx_dakota_winter - 423791eb0ccbff3d.mp3|1844|Dakota Winter|1965-11-28"]},
 {"i":"54b007d3-0f98-42f5-b7e8-631e5a0511d0","n":"Horizons West","e":[
 "horizons_west_19xx_xx_xx_into_the_unknown - 2366a72400cce42b.mp3|1843|Into the Unknown|1965-12-05"]},
-{"i":"HorizonsWest","n":"Horizons West","e":[
-"Horizons_West_06_Shoshone_Country.mp3|1851|Shoshone Country|1965-12-19",
-"Horizons_West_10_Decision_at_Traveler_s_R.mp3|1837|Decision at Traveler's Rest|1966-01-16",
-"Horizons_West_11_Clark_and_the_Horse_Thie.mp3|1840|Clark and the Horse Thieves|1966-01-23",
-"Horizons_West_12_Lewis_and_the_Blackfeet.mp3|1843|Lewis and the Blackfeet|1966-01-30"]},
+{"i":"a4513603-62a8-49b5-8566-8cc78aafcc5b","n":"Horizons West","e":[
+"08a474245b27e99e45e0c2b1106906c432667c8bd2546bc91a2ffc32aedae9bd.mp3|1842|Shoshone Country|1965-12-19"]},
 {"i":"048743ec-a76d-459e-a631-cae2376fa757","n":"Horizons West","e":[
 "d3806ad8ef771290c5c06ef3cb8c8a84e16b6bc8b663d56ac6196ae9061cb561.mp3|1827|Fort on the Columbia|1966-01-02"]},
 {"i":"6244e092-f017-4bcb-9322-e5b9a689e779","n":"Horizons West","e":[
 "43195d69cab018489303b3f683fb9af0678face30222feff9adf472d93802836.mp3|1834|Homeward Bound|1966-01-09"]},
+{"i":"HorizonsWest","n":"Horizons West","e":[
+"Horizons_West_10_Decision_at_Traveler_s_R.mp3|1837|Decision at Traveler's Rest|1966-01-16",
+"Horizons_West_11_Clark_and_the_Horse_Thie.mp3|1840|Clark and the Horse Thieves|1966-01-23"]},
 {"i":"5b372b05-9706-4956-8804-3a1885203b52","n":"Horizons West","e":[
 "bddb3882fce2024389bd139ff407b4808bd6baaf5bbaa0c1344d862ba9c5300e.mp3|1840|Down the Missouri to St. Louis|1966-02-06"]},
 {"i":"7c63cfa1-6e62-4ae5-acec-240d6a54247b","n":"Straight Arrow","e":[

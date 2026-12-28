@@ -2844,6 +2844,7 @@
 "The Shadow 1942-10-25 (255) The Mystery of Madman's Deep.mp3|1556|The Mystery of Madman's Deep|1942-10-25",
 "The Shadow 1942-11-01 (256) Death Keeps a Deadline.mp3|1779|Death Keeps a Deadline|1942-11-01",
 "The Shadow 1942-11-08 (257) The Wailing Corpse.mp3|1719|The Wailing Corpse|1942-11-08",
+"The Shadow 1942-11-22 (259) The Lady In Black.mp3|1709|The Lady in Black|1942-11-22",
 "The Shadow 1943-09-26 (277) The Gibbering Things.mp3|1709|The Gibbering Things|1943-09-26",
 "The Shadow 1943-10-03 (278) Crystal Globe.mp3|1732|The Crystal Globe|1943-10-03",
 "The Shadow 1944-03-19 (302) Drums of Doom.mp3|1768|Drums of Doom|1944-03-19",
@@ -2889,16 +2890,28 @@
 "The Shadow 1949-02-27 (475) Collectors of Death.mp3|1776|The Collectors of Death|1949-02-27",
 "The Shadow 1949-03-13 (477) The Ring of Mahlalayee.mp3|1785|The Ring of Mahlalayee|1949-03-13",
 "The Shadow 1949-05-29 (488) Monkey Woman.mp3|1784|Monkey Woman|1949-05-29"]},
-{"i":"1937.10.31-the-three-ghosts_202011","n":"The Shadow","e":[
-"The Shadow/Season 1 (1937-38)/1937.10.17 Murder By the Dead.mp3|1753|Murder by the Dead|1937-10-17",
-"The Shadow/Season 1 (1937-38)/1938.03.06 The Bride of Death.mp3|1760|The Bride of Death|1938-03-06",
-"The Shadow/Season 4 (1940-41)/1940.11.24 Green Man.mp3|1444|The Green Man|1940-11-24",
-"The Shadow/Season 6 (1942-43)/1942.11.22 The Lady in Black.mp3|1750|The Lady in Black|1942-11-22",
-"The Shadow/Season 6 (1942-43)/1942.12.06 Death Shoots an Arrow.mp3|1688|Death Shoots an Arrow|1942-12-06",
-"The Shadow/Season 8 (1944-45)/1945.04.08 Little Man Who Wasnt There.mp3|1784|The Little Man Who Wasn't There|1945-04-08",
-"The Shadow/Season 10 (1946-47)/1947.05.25 Seance With Death.mp3|1802|Seance with Death|1947-05-25",
-"The Shadow/Season 11 (1947-48)/1947.10.19 The Ruby of Karaval.mp3|1761|The Ruby of Karvahl|1947-10-19",
-"The Shadow/Season 11 (1947-48)/1948.02.29 Man Who Was Death.mp3|1668|The Man Who Was Death|1948-02-29"]},
+{"i":"the-shadow-radio-show-1937-1954-old-time-radio-all-available-episodes","n":"The Shadow","e":[
+"1937-10-17 - Murder By The Dead.MP3|1775|Murder by the Dead|1937-10-17",
+"1938-05-01 - The White God.MP3|1714|The White God|1938-05-01",
+"1938-05-08 - Aboard The Steamship Amazon.MP3|1748|Aboard the Steamship Amazon|1938-05-08",
+"1938-06-05 - The Tenor with the Broken Voice.MP3|1742|The Tenor with the Broken Voice|1938-06-05",
+"1938-11-20 - Death Is Blind.MP3|1729|Death Is Blind|1938-11-20",
+"1939-01-08 - Island Of The Devil.MP3|1757|Island of the Devil|1939-01-08",
+"1940-03-17 - Murderer's Vanity.MP3|1440|Murderer's Vanity|1940-03-17",
+"1941-02-09 - The Man Who Lived Twice.mp3|1395|The Man Who Lived Twice|1941-02-09",
+"1941-02-16 - The Phantom Voyage.mp3|1489|The Phantom Voyage|1941-02-16",
+"1943-12-05 -  Bubbling Death.mp3|1523|Bubbling Death|1943-12-05",
+"1943-12-19 - The Club Of Doom.mp3|1445|Club of Doom|1943-12-19",
+"1944-02-06 - A Pass To Death.mp3|1724|A Pass to Death|1944-02-06",
+"1947-01-12 - The Cat And The Killer.mp3|1469|The Cat and the Killer|1947-01-12",
+"1947-09-07 - The Phantom Of The Lighthouse.mp3|1754|The Phantom of the Lighthouse|1947-09-07",
+"1947-09-21 - The Face.mp3|1697|The Face|1947-09-21",
+"1947-10-26 - The Death Hunt.mp3|1839|The Death Hunt|1947-10-26",
+"1948-03-07 - The Beast of Darrow House.MP3|1730|The Beast of Darrow House|1948-03-07",
+"1948-10-10 - A Mask For Murder.MP3|1622|A Mask for Murder|1948-10-10",
+"1948-10-17 - Dead Man's Ride.MP3|1763|Dead Man's Ride|1948-10-17",
+"1949-02-20 - Trail Of The Knifer.MP3|1745|Trail of the Knifer|1949-02-20",
+"1949-03-06 - Unto Death Do Us Part.MP3|1764|Unto Death Do Us Part|1949-03-06"]},
 {"i":"04add566-e81b-475b-b3f7-62b9c8b58790","n":"The Shadow","e":[
 "Shadow 371212 098 The Death Triangle (80-44) - 89be28765757bbb9.mp3|1702|The Death Triangle|1937-12-12"]},
 {"i":"TheShadow_29","n":"The Shadow","e":[
@@ -2932,29 +2945,16 @@
 "1948-05-09 - Reflection of Death.mp3|1784|Reflection of Death|1948-05-09",
 "1948-05-16 - The Giant of Madras.mp3|1443|The Giant of Madras|1948-05-16",
 "1948-09-19 - Revenge is Murder!.mp3|1776|Revenge Is Murder!|1948-09-19"]},
+{"i":"1937.10.31-the-three-ghosts_202011","n":"The Shadow","e":[
+"The Shadow/Season 1 (1937-38)/1938.03.06 The Bride of Death.mp3|1760|The Bride of Death|1938-03-06",
+"The Shadow/Season 4 (1940-41)/1940.11.24 Green Man.mp3|1444|The Green Man|1940-11-24",
+"The Shadow/Season 6 (1942-43)/1942.12.06 Death Shoots an Arrow.mp3|1688|Death Shoots an Arrow|1942-12-06",
+"The Shadow/Season 8 (1944-45)/1945.04.08 Little Man Who Wasnt There.mp3|1784|The Little Man Who Wasn't There|1945-04-08",
+"The Shadow/Season 10 (1946-47)/1947.05.25 Seance With Death.mp3|1802|Seance with Death|1947-05-25",
+"The Shadow/Season 11 (1947-48)/1947.10.19 The Ruby of Karaval.mp3|1761|The Ruby of Karvahl|1947-10-19",
+"The Shadow/Season 11 (1947-48)/1948.02.29 Man Who Was Death.mp3|1668|The Man Who Was Death|1948-02-29"]},
 {"i":"b9032bda-3b39-4211-bbb7-41cb37cbfc0c","n":"The Shadow","e":[
 "1938-04-17 - The Blind Beggar Dies - 6b6ea82af8fe2e0b.mp3|1721|The Blind Beggar Dies|1938-04-17"]},
-{"i":"the-shadow-radio-show-1937-1954-old-time-radio-all-available-episodes","n":"The Shadow","e":[
-"1938-05-01 - The White God.MP3|1714|The White God|1938-05-01",
-"1938-05-08 - Aboard The Steamship Amazon.MP3|1748|Aboard the Steamship Amazon|1938-05-08",
-"1938-06-05 - The Tenor with the Broken Voice.MP3|1742|The Tenor with the Broken Voice|1938-06-05",
-"1938-11-20 - Death Is Blind.MP3|1729|Death Is Blind|1938-11-20",
-"1939-01-08 - Island Of The Devil.MP3|1757|Island of the Devil|1939-01-08",
-"1940-03-17 - Murderer's Vanity.MP3|1440|Murderer's Vanity|1940-03-17",
-"1941-02-09 - The Man Who Lived Twice.mp3|1395|The Man Who Lived Twice|1941-02-09",
-"1941-02-16 - The Phantom Voyage.mp3|1489|The Phantom Voyage|1941-02-16",
-"1943-12-05 -  Bubbling Death.mp3|1523|Bubbling Death|1943-12-05",
-"1943-12-19 - The Club Of Doom.mp3|1445|Club of Doom|1943-12-19",
-"1944-02-06 - A Pass To Death.mp3|1724|A Pass to Death|1944-02-06",
-"1947-01-12 - The Cat And The Killer.mp3|1469|The Cat and the Killer|1947-01-12",
-"1947-09-07 - The Phantom Of The Lighthouse.mp3|1754|The Phantom of the Lighthouse|1947-09-07",
-"1947-09-21 - The Face.mp3|1697|The Face|1947-09-21",
-"1947-10-26 - The Death Hunt.mp3|1839|The Death Hunt|1947-10-26",
-"1948-03-07 - The Beast of Darrow House.MP3|1730|The Beast of Darrow House|1948-03-07",
-"1948-10-10 - A Mask For Murder.MP3|1622|A Mask for Murder|1948-10-10",
-"1948-10-17 - Dead Man's Ride.MP3|1763|Dead Man's Ride|1948-10-17",
-"1949-02-20 - Trail Of The Knifer.MP3|1745|Trail of the Knifer|1949-02-20",
-"1949-03-06 - Unto Death Do Us Part.MP3|1764|Unto Death Do Us Part|1949-03-06"]},
 {"i":"a29fbe9f-38bf-49ec-8133-4a5b6cb314a6","n":"The Shadow","e":[
 "4ac41f72f3eff6797646b0b0e3b13eebab50c7ffb1dcdc8c760ed5af72ecfb55.mp3|1751|The Creeper|1938-05-29"]},
 {"i":"39919400-b75c-41fc-8041-160bb6d6a518","n":"The Shadow","e":[
@@ -3198,6 +3198,7 @@
 "Lights Out 1943-08-10 (45) Sakhalin.mp3|1641|Sakhalin|1943-08-10",
 "Lights Out 1943-09-14 (50) The Word.mp3|1553|The Word|1943-09-14",
 "Lights Out 1943-09-28 (52) The Author and the Thing.mp3|1736|The Author and the Thing|1943-09-28",
+"Lights Out 1945-07-21 (xx) Reunion After Death.mp3|1621|Reunion After Death|1945-07-21",
 "Lights Out 1946-07-13 (2) The Coffin in Studio B.mp3|1672|The Coffin in Studio B|1946-07-13",
 "Lights Out 1946-08-03 (5) Revenge of India.mp3|1721|The Revenge of India|1946-08-03",
 "Lights Out 1946-08-10 (6) Ghost on the Newsreel Negative.mp3|1764|Ghost on the Newsreel Negative|1946-08-10"]},
@@ -3223,15 +3224,15 @@
 "4abf63317a6df238b13fbaf44e7559ff4318fb72ca0ff77541a0c10dd91ff241.mp3|1781|The Ball|1943-03-09"]},
 {"i":"LightsOutoldTimeRadio","n":"Lights Out","e":[
 "LightsOut-1943-03-16TheDream.mp3|1715|The Dream|1943-03-16",
-"LightsOut-1943-06-01UgliestManInTheWorld.mp3|1400|Ugliest Man in the World|1943-06-01",
-"LightsOut-1945-07-21ReunionAfterDeath.mp3|1621|Reunion After Death|1945-07-21",
-"LightsOut-1945-08-25ManInTheMiddle.mp3|1925|Man in the Middle|1945-08-25"]},
+"LightsOut-1943-06-01UgliestManInTheWorld.mp3|1400|Ugliest Man in the World|1943-06-01"]},
 {"i":"3db652d0-df7b-4c9c-bdb6-3b1a1be7aeeb","n":"Lights Out","e":[
 "7c0cb34f36e49be63162a4201a73d57500722e43485867155bf5cab0359871e9.mp3|1672|Money Money Money|1943-03-30"]},
 {"i":"18e0976e-24a8-462e-805c-58db877ab4f0","n":"Lights Out","e":[
 "Lights Out 1943-08-24 (47) Sub-Basement (Going Down) - b53bd933b4c21715.mp3|1647|Sub Basement|1943-08-24"]},
 {"i":"e2d98067-33b8-48aa-a158-1db5efa356e5","n":"Lights Out","e":[
 "8987e8c212dcb2dcbc05c097b640714bc043b7b7e3ec4e2e266194628f3cbf8e.mp3|1781|Mirage|1943-09-21"]},
+{"i":"1416052b-ee8e-42a6-8ee4-652bba02a0db","n":"Lights Out","e":[
+"Lights_Out_1945-08-25_xx_Man_In_The_Middle - 037bed0a1b87fb5f.mp3|1916|Man in the Middle|1945-08-25"]},
 {"i":"lights-out-360617-cat-wife","n":"Lights Out","e":[
 "Lights Out African Story.mp3|1378|African Story|"]},
 {"i":"the-clock-old-time-radio","n":"The Clock","e":[
@@ -3369,7 +3370,6 @@
 "450901_19_No_Escape.mp3|1500|No Escape|1945-09-01",
 "450908_20_Death_By_Request.mp3|1500|Death by Request|1945-09-08",
 "450915_21_Nocturne.mp3|1500|Nocturne|1945-09-15",
-"450922_22_The_Skyscraper_Mystery.mp3|1500|The Skyscraper Mystery|1945-09-22",
 "450929_23_The Mystery Of The Southern_Star.mp3|1500|Mystery of the Southern Star|1945-09-29",
 "451006_24_Murder_Is_My_Business.mp3|1500|Murder Is My Business|1945-10-06",
 "451013_25_The Cat_Man.mp3|1500|The Cat Man|1945-10-13",
@@ -3384,6 +3384,7 @@
 {"i":"the-haunting-hour-1945-1949-radio-program-all-episodes-with-known-airdates","n":"The Haunting Hour","e":[
 "17 Revenge (08-11-1945).mp3|1499|Revenge|1945-08-11",
 "19 Occupation Murder (08-25-1945).mp3|1500|Occupation: Murder|1945-08-25",
+"23 Skyscraper Mystery (09-22-1945).mp3|1500|The Skyscraper Mystery|1945-09-22",
 "31 Sinister Estate (12-07-1948).mp3|1860|Sinister Estate|1948-12-07"]},
 {"i":"the-haunting-hour-1945-1949-radio-program-all-episodes-without-unknown-airdates","n":"The Haunting Hour","e":[
 "Dark Tower.mp3|1860|Dark Tower|",
@@ -3482,10 +3483,10 @@
 "540215_Treasure_Of_Kubla_Kahn.mp3|1647|The Treasure of Kublai Khan|1953-07-20",
 "540208_Automaton.mp3|1606|The Automaton|1953-07-27",
 "540301_Golden_Bracelet_Of_Amoniris.mp3|1402|The Golden Bracelet of Amoniris|1953-08-03",
-"530810_The_Man_From_The_Second_Earth.mp3|1362|The Man from the Second Earth|1953-08-10",
 "531130_Diamonds_Of_Death.mp3|1374|The Diamonds of Death|1953-08-31"]},
 {"i":"hall_of_famtasy","n":"The Hall of Fantasy","e":[
-"Hall_Of_Fantasy_470501_Mark_Of_Shame.mp3|1625|The Mark of Shame|1947-05-01"]},
+"Hall_Of_Fantasy_470501_Mark_Of_Shame.mp3|1625|The Mark of Shame|1947-05-01",
+"Hall_Of_Fantasy_530810_Man_Form_Second_Earth.mp3|1363|The Man from the Second Earth|1953-08-10"]},
 {"i":"german_202606","n":"The Hall of Fantasy","e":[
 "The Shadow People.mp3|1567|The Shadow People|1952-09-05",
 "The Night the Fog Came (The Hall of Fantasy.mp3|1528|The Night the Fog Came|1953-03-23",

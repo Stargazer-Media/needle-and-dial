@@ -4480,7 +4480,7 @@
 {"i":"fa12ccba-6070-495c-a588-3b6858b80dce","n":"The Green Hornet","e":[
 "55e927542c8c256dc776d6d0ff3aa5f39b8b80c6df0b5aa65c8ee99f8f7f778c.mp3|1700|A Friend in Need Makes Trouble|1942-04-25"]},
 {"i":"461020MrBigsDrugstoreRacket","n":"The Green Hornet","e":[
-"420519_Invasion_Plans_For_Victory.mp3|1898|Invasion Plans for Victory|1942-05-23"]},
+"420516_Invasion_Plans_For_Victory.mp3|1906|Invasion Plans for Victory|1942-05-23"]},
 {"i":"2325f4cc-44a5-44ab-9770-70448d2ebed7","n":"The Green Hornet","e":[
 "420530  558 A Slip of the Lip - cf3579c85bdc4e55.mp3|1805|A Slip of the Lip|1942-05-30"]},
 {"i":"bae1453b-c1f3-4118-ba66-fb576e51eb81","n":"The Green Hornet","e":[
@@ -4493,9 +4493,6 @@
 "6918526692c38a1a040ff65dbc92dbfd1287e50f8a97370f6775c52c756e699b.mp3|1766|Sabotage Finds a Name|1942-11-28"]},
 {"i":"TheGreenHornet","n":"The Green Hornet","e":[
 "Thegreenhornet-430418TheCorpseThatWasntThere.mp3|1781|The Corpse That Wasn't There|1943-03-07",
-"Thegreenhornet-451101BallotsAndBluff.mp3|1657|Ballots and Bluff|1945-11-01",
-"Thegreenhornet-451122SuperhighwayRobbery.mp3|1522|Superhighway Robbery|1945-11-22",
-"Thegreenhornet-460101TheTurbanOfJaipur.mp3|1442|Turban of Jarpur|1946-01-01",
 "Thegreenhornet-460212TheWomanInTheCase.mp3|1542|Woman in the Case|1946-02-12",
 "Thegreenhornet-460219ASoldierAndHisDog.mp3|1547|A Soldier and His Dog|1946-02-16",
 "Thegreenhornet-460528PolarisedGlasses.mp3|1594|Polarized Glasses|1946-05-25",
@@ -4706,14 +4703,20 @@
 "Green Hornet 45-10-18 (0725) Murder and the Dope Racket - 8dc9be6712b777f1.mp3|1698|Murder and the Dope Racket|1945-10-18"]},
 {"i":"ac990bdc-8d27-4e5a-83ff-ef864ff68023","n":"The Green Hornet","e":[
 "Green Hornet 45-10-25 (0726) What Price Glamour - e33ea06e8c19034d.mp3|1583|What Price Glamour?|1945-10-25"]},
+{"i":"731c17fd-b8dc-4021-bbbd-7471ce7c931e","n":"The Green Hornet","e":[
+"Thegreenhornet-451101BallotsAndBluff - cf4cf6181175f094.mp3|1655|Ballots and Bluff|1945-11-01"]},
 {"i":"ae40e59e-47ff-49fa-8c01-78d98848bfe4","n":"The Green Hornet","e":[
 "Green Hornet 45-11-08 (0728) The Hornet Drops a Hint (aka-Smoothy Lawrence) - 847a9042ca63b2ba.mp3|1624|The Hornet Drops a Hint|1945-11-08"]},
+{"i":"d35f8d62-4358-42c5-be74-cbf7de59dee2","n":"The Green Hornet","e":[
+"Thegreenhornet-451122SuperhighwayRobbery - bef7fb7054a07e51.mp3|1528|Superhighway Robbery|1945-11-22"]},
 {"i":"8668e427-2b0f-4436-9461-5bb4866f855a","n":"The Green Hornet","e":[
 "Green Hornet 45-11-29 (0731) Protection Incorporated - c3ecb5501b197d3e.mp3|1617|Protection Incorporated|1945-11-29"]},
 {"i":"1fc52455-9462-4e12-8542-203586e8eace","n":"The Green Hornet","e":[
 "the_green_hornet_1945-12-06_the_voice - c0160aebfa22bcde.mp3|1536|The Voice|1945-12-06"]},
 {"i":"605a6439-f414-49bd-8da2-f653a6832e9e","n":"The Green Hornet","e":[
 "Green Hornet 45-12-13 (0733) Paid in Full - f896d95057a6eb91.mp3|1561|Paid in Full|1945-12-13"]},
+{"i":"5049155a-ab11-4657-b755-619f9ea5c121","n":"The Green Hornet","e":[
+"460101  736 Turban of Jarpur - 676d0db1c620effe.mp3|1442|Turban of Jarpur|1946-01-01"]},
 {"i":"2c35fcdb-e1a2-4e2f-afb0-d2ee598c66f5","n":"The Green Hornet","e":[
 "Green Hornet 460122 0739 George Haven's Secret - 6e7a3bc2d10ddc2e.mp3|1572|George Haven's Secret|1946-01-22"]},
 {"i":"c492ebe3-7687-4e95-86a0-aa6054b51023","n":"The Green Hornet","e":[
@@ -4998,7 +5001,6 @@
 "PM_520317_2220_Dorys_Testimony.mp3|634|Dorrie's Testimony|1952-03-17",
 "PM_520318_2221_Prosecutor_Exploits_Dory.mp3|628|Prosecutor Exploits Dorrie|1952-03-18",
 "PM_520319_2222_Dorys_Little_Bible.mp3|607|Dorrie's Little Bible|1952-03-19",
-"PM_520324_2225_Mac_Heals_Dorys_Hurt.mp3|603|Mae Heals Dorrie's Hurt|1952-03-24",
 "PM_520327_2228_Anna_is_Alerted_by_Kitty.mp3|614|Anna Alerted by Kitty|1952-03-27",
 "PM_520401_2231_A_False_Alibi_for_Kitty.mp3|607|False Alibi for Kitty|1952-04-01",
 "PM_520402_2232_Perry_Discredits_the_Witness.mp3|584|Perry Discredits Witness|1952-04-02",
@@ -5229,6 +5231,8 @@
 "Perry Mason #2963z.mp3|583|Broadcast of January 19, 1955|1955-01-19",
 "Perry Mason #2964z.mp3|604|Broadcast of January 20, 1955|1955-01-20",
 "Perry Mason #2965 Boland Blackmailing Lois Monahan.mp3|570|Boland Blackmailing Lois Monahan|1955-01-21"]},
+{"i":"3093d063-a0fd-4f69-bca9-02744dc591fb","n":"Perry Mason","e":[
+"PM_520324_2225_Mac_Heals_Dorys_Hurt - f798c9c57b509ee3.mp3|598|Mae Heals Dorrie's Hurt|1952-03-24"]},
 {"i":"fbdf1ed3-f6a6-4cba-9a4d-cc5217b56054","n":"Perry Mason","e":[
 "PM_520325_2226_Perrys_Strategy_Is_Working - 9c27a7438cb2bca6.mp3|931|Perry's Strategy Working|1952-03-25"]},
 {"i":"aa35e6b2-1662-4953-9b47-8c6add4ae15c","n":"Perry Mason","e":[
@@ -6172,8 +6176,6 @@
 "Gangbusters 421023 Clyde William Buchanan.mp3|1776|The Case of Clyde William Buchanan|1942-10-23"]},
 {"i":"gang-busters-1955-04-02-885-the-case-of-the-mistreated-lady","n":"Gang Busters","e":[
 "Gang Busters 1942-03-20 (256) The Case of Earl Joiner.mp3|1499|The Case of Earl Joiner|1942-03-20",
-"Gang Busters 1948-03-13 (520) The Case of the Mound City Safecrackers.mp3|1305|The Case of the Mound City Safecrackers|1948-03-13",
-"Gang Busters 1948-03-27 (522) The Case of the Cumberland Safecracker.mp3|1404|The Case of the Cumberland Safecracker|1948-03-27",
 "Gang Busters 1950-01-21 (616) The Case of the Four Feathers.mp3|1451|The Case of the Four Feathers|1950-01-21",
 "Gang Busters 1950-06-10 (636) The Case of the Inside Track.mp3|1452|The Case of the Inside Track|1950-06-10",
 "Gang Busters 1950-09-23 (651) The Case of Mendos, Carter & Henderson.mp3|1421|The Case of Mendos, Carter and Henderson|1950-09-23",
@@ -6199,6 +6201,10 @@
 "80935287f716416004cac61e6b07f2048d311e3153557f1c65b591a6a864f2f9.mp3|1382|The Case of Bugs Moran, Part 2 of 3|1947-10-18"]},
 {"i":"5ae46fe2-c3ab-49ab-921f-cc54067fa8da","n":"Gang Busters","e":[
 "gangbusters_19xx-xx-xx_horse_race_hijackers - 5ea380ba5170082f.mp3|1409|The Case of the Horse Race Hijackers|1948-01-24"]},
+{"i":"2a1dce91-e4f0-4388-9c2f-a53e8b8b3ce1","n":"Gang Busters","e":[
+"gangbusters_19xx-xx-xx_the_mound_city_safecracker - 30a6338b66197d12.mp3|1378|The Case of the Mound City Safecrackers|1948-03-13"]},
+{"i":"2c379717-24b2-460e-bf05-cd404dc23111","n":"Gang Busters","e":[
+"bd135a89cb2fb5e304f87f8b6cf926ec1451080213a9d4780e6751401d645e4e.mp3|1484|The Case of the Cumberland Safecracker|1948-03-27"]},
 {"i":"4c0b3197-25e4-4656-af13-a5e053c17325","n":"Gang Busters","e":[
 "gangbusters_19xx-xx-xx_the_collector_who_robbed_supermarkets - 3956df2068cfdeac.mp3|1340|The Case of the Collector Who Robbed Supermarkets|1948-09-04"]},
 {"i":"04b73e1c-47b7-4dbb-9502-16ec1812a240","n":"Gang Busters","e":[
