@@ -231,11 +231,12 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - `pick.py` writes the recording of each (`research/library/comedypicks.json.gz`), and `research/library/build.py otr`
     puts them in the catalog, less the holiday ones, which are kept for their seasons.
 - The classic series missing from Whodunit, Midnight, Rocket and Prairie (Matt's yes of 27 Dec 2026), The Shadow,
-  Superman, Sherlock Holmes, The Cisco Kid and 72 more, were found and picked the same way, by the same scripts run
-  with `--classics` (`library-survey.yml`'s `classicheard_` parts): `research/classics/series.json` has their uploads,
-  dates and titles, its `README.md` says what's in and what was left out, and `build.py otr` takes their recordings
-  from `research/library/classicpicks.json.gz`. Of two copies that sound nearly alike, the one kept is the one that
-  fits its half hour.
+  Superman, Sherlock Holmes, The Cisco Kid and 67 more, were found and picked the same way, by the same scripts run
+  with `--classics` (`library-survey.yml`'s `classicheard_` parts), and so were five that were on already but not whole:
+  Challenge of the Yukon, Melody Ranch, The Roy Rogers Show, Buck Rogers and Murder at Midnight. `research/classics/series.json`
+  has their uploads, dates and titles, its `README.md` says what's in and what was left out, and `build.py otr` takes
+  their recordings from `research/library/classicpicks.json.gz`. Of two copies that sound nearly alike, the one kept is
+  the one that fits its half hour.
 
 ## Rocket's hour of science
 
