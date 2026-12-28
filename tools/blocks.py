@@ -11,9 +11,13 @@ it ran, then starts again, and its slots go back to the rotation meanwhile. A ni
 longest first, after the known original slots (fixed: Jack Benny at 7 on Sundays, The Lone Ranger at 7:30, Johnny
 Dollar's 1955-56 serial at 8). A series named in `begin` starts its run with the week of that date, when it took the
 night and hour it's known for (Laugh Line's comedies of the 1946-47 season), and the weeks before it come at the run's
-end: Fibber McGee and Molly would otherwise have been two years on Mondays first. A serial, or a series of fewer than `short` episodes, plays only there (slotOnly), and
-leaves the rotation: no part of a serial turns up out of place. A serial with no dates (Planet Man) is a strip, its
-chapters in order on the days it names. Undated episodes of other series stay in the rotation alone.
+end: Fibber McGee and Molly would otherwise have been two years on Mondays first. A serial, or a series of fewer than
+`short` episodes, plays only there (slotOnly), and leaves the rotation: no part of a serial turns up out of place. A
+serial with no dates (Planet Man) is a strip, its chapters in order on the days it names. Undated episodes of other
+series stay in the rotation alone. A series named in `later` comes to the evenings on the Monday given, its run from its
+start then, so the short runs take turns through the year: all of Whodunit's at once would crowd its nights, and what a
+crowded night sheds is the big names, as the rotation plays them too. Till its Monday the rotation plays it, unless it
+plays only in its slots.
 
 Marathons. Saturday and Sunday afternoons each hold one series for one to three hours by the length of its run, from
 where its last marathon ended, the stations' series in turn, longest run first. A series' first marathon starts
@@ -252,10 +256,11 @@ def tonight(key, lib, k, S=None, runs=None):
         return {}
     S = S if S is not None else series(key, lib)
     runs = runs if runs is not None else _runs(key, S)
-    j = k - date_week(START)
+    later = CFG.get('later', {}).get(key, {})
     out = {d: [] for d in range(7)}
     for name, weeks in runs.items():
-        w = _turn(len(weeks), j) if weeks else None
+        j = k - date_week(later.get(name, START))
+        w = _turn(len(weeks), j) if weeks and j >= 0 else None
         if w is not None:
             for d, i, e in weeks[w]:
                 out[d].append((name, i, e))

@@ -10,7 +10,8 @@ Over a year of block weeks, on every old-time radio station:
 2. Every episode of a night is of that night's weekday, as it first aired (a strip's, of a day its strip names), and a
    known original slot's is on its mark.
 3. A series' episodes come week after week in air-date order, a week of its run a week, then rest as long as it ran; one
-   whose run starts partway (begin) goes round to its first after its last.
+   whose run starts partway (begin) goes round to its first after its last, and one that joins the evenings later
+   (later) starts its run on its Monday.
 4. Every episode due that a serial or a short series has is placed; what a crowded night sheds, the rotation plays.
 5. The rotation's crate holds none of the series that play only in their slots, nor a serial's episodes.
 6. A marathon picks up where the series' last one ended, passing over only what plays in prime time that week, and
@@ -75,11 +76,14 @@ for key, wins in cfg['prime'].items():
             check(len(w[t]) == 5 and w[t][2] == ':', f'prime {key}: {t} {w[t]!r}')
         for n in w.get('series', []):
             check(n in names, f'prime {key}: no series {n!r}')
-for part in ('fixed', 'begin', 'slotOnly', 'strips', 'weekly'):
+for part in ('fixed', 'begin', 'later', 'slotOnly', 'strips', 'weekly'):
     for key, v in cfg.get(part, {}).items():
         names = set(blocks.series(key, LIBS[key]))
         for n in v:
             check(n in names, f'{part} {key}: no series {n!r}')
+for key, v in cfg.get('later', {}).items():
+    for n, y in v.items():
+        check(y > blocks.START and datetime.date.fromisoformat(y).weekday() == 0, f'later {key}: {n} from {y}, which is no Monday after {blocks.START}')
 
 # Every series has a run in prime time: a series without dates a night of its own (weekly) or a strip, so none is
 # left out of the evenings, nor gone from the station altogether where it plays only in its slots (a short one).
@@ -125,6 +129,8 @@ for key in OTR:
                     check((i, e) in placed, f'{key} {ndlib.week_date(k)}: {name} ({ndlib._air(e)[:10]}) due and not placed')
                 hist.setdefault(name, {}).setdefault(k, []).append((where[(i, e)][1] - first.get(name, 0)) % len(S[name]['eps']))
     # 3. A series' episodes week after week in order; back to its start only after a week of rest
+    for name, y in cfg.get('later', {}).get(key, {}).items():
+        check(name not in S or date_week(y) >= K0 + WEEKS or min(hist.get(name, {0: 0})) == date_week(y), f"{key}: {name}'s run starts another week than {y}")
     for name, weeks in hist.items():
         last, last_k = -1, None
         for k in sorted(weeks):
