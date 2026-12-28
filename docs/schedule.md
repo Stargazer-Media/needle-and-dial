@@ -48,13 +48,16 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   tables of its own in place of Christmas's (`P.holWin` in `src/engine/04-holidays-blocks.js`):
   - Every program has a minute of its own (`set`), as Christmas's classics do, and plays once. The day's other programs
     are the station's own.
+  - Easter Sunday also has shows that first aired on an Easter Sunday and never mention it (Matt's call of 27 Dec 2026):
+    all of Jack Benny's in order on Laugh Line, and in the afternoon Gunsmoke on Prairie, Johnny Dollar on Whodunit and
+    Suspense on Midnight.
   - One that falls in an evening's block takes its slot, and the evening goes on around it (`held` in
     `tools/blocks.py`, `setSpans` in the engine). A marathon, or a window of Story Hour's kinds of story, that it runs
     into gives way whole; the children's hour goes round it as an evening does, with children's stories, and children's
     poems between them.
   - The Gramophone and the Jukebox play the day's records through that day's hours (`only`): Palm Sunday's, Good
     Friday's and Easter Sunday's, each on its own day. On the Gramophone those hours are its sacred records' (`sacred`),
-    which fill what the day's own leave.
+    which fill what the day's own leave; Easter Sunday's have a sermon on a record too (Matt's call of 27 Dec 2026).
   - On Easter Sunday a gap between programs opens with one of the season's records, or on Story Hour one of its poems
     (`fill`), and the station's own fill takes the rest: there are too few of them to go round.
   - What's kept for the season stays out of the crates and the rotations for two weeks either side of it (`near_season`),

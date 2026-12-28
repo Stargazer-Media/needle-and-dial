@@ -114,7 +114,21 @@
    {
     "at": [
      0,
-     "13:00"
+     "09:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1932-1934",
+    "f": "JB 1934-04-01 Guest Alois Havrilla - The Eternal Triangle.mp3",
+    "d": 1160,
+    "t": "Guest Alois Havrilla: The Eternal Triangle",
+    "n": "The Jack Benny Program",
+    "y": "1934-04-01",
+    "say": "His oldest Easter to survive, in his Chevrolet days, missing its opening: a new suit, and Mary off looking for colored eggs. First aired Easter Sunday 1934.",
+    "j": 46
+   },
+   {
+    "at": [
+     0,
+     "09:30"
     ],
     "i": "OTRR_Jack_Benny_Singles_1935-1936",
     "f": "JB 1936-04-12 From Cleveland - Ah, Wilderness.mp3",
@@ -128,7 +142,7 @@
    {
     "at": [
      0,
-     "13:30"
+     "10:00"
     ],
     "i": "OTRR_Jack_Benny_Singles_1936-1937",
     "f": "JB 1937-03-28 The Train Ride To Hollywood.mp3",
@@ -142,7 +156,7 @@
    {
     "at": [
      0,
-     "14:00"
+     "10:30"
     ],
     "i": "OTRR_Jack_Benny_Singles_1937-1938",
     "f": "JB 1938-04-17 Easter Show.mp3",
@@ -156,7 +170,7 @@
    {
     "at": [
      0,
-     "14:30"
+     "11:00"
     ],
     "i": "OTRR_Jack_Benny_Singles_1938-1939",
     "f": "JB 1939-04-09 Easter Show - 'Four Girls In White'.mp3",
@@ -170,7 +184,7 @@
    {
     "at": [
      0,
-     "15:00"
+     "11:30"
     ],
     "i": "OTRR_Jack_Benny_Singles_1939-1940",
     "f": "JB 1940-03-24 Trailer Of Pinocchio.mp3",
@@ -184,7 +198,20 @@
    {
     "at": [
      0,
-     "15:30"
+     "12:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1940-1941",
+    "f": "JB 1941-04-13 Jack Prepares For Appearance On The Quiz Kids.mp3",
+    "d": 1770,
+    "t": "Jack Prepares for The Quiz Kids",
+    "n": "The Jack Benny Program",
+    "y": "1941-04-13",
+    "say": "The day before his trip to The Quiz Kids. First aired Easter Sunday 1941, and never mentions it."
+   },
+   {
+    "at": [
+     0,
+     "12:30"
     ],
     "i": "OTRR_Jack_Benny_Singles_1941-1942",
     "f": "JB 1942-04-05 Don Won't Read Jack's Jell-O Commercial.mp3",
@@ -198,7 +225,7 @@
    {
     "at": [
      0,
-     "16:00"
+     "13:00"
     ],
     "i": "OTRR_Jack_Benny_Singles_1942-1943",
     "f": "JB 1943-04-25 Jack's swimming pool - Rochester's horse is in the Kentucky Derby.mp3",
@@ -212,7 +239,34 @@
    {
     "at": [
      0,
-     "16:30"
+     "13:30"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1943-1944",
+    "f": "JB 1944-04-09 Repairing Jack's sidewalk.mp3",
+    "d": 1605,
+    "t": "Repairing Jack's Sidewalk",
+    "n": "The Jack Benny Program",
+    "y": "1944-04-09",
+    "say": "Jack can’t settle on what to wear in the Easter parade, and there’s the sidewalk to fix. First aired Easter Sunday 1944.",
+    "j": 80
+   },
+   {
+    "at": [
+     0,
+     "14:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1944-1945",
+    "f": "JB 1945-04-01 How Jack Met Phil Harris (AFRS).mp3",
+    "d": 1770,
+    "t": "How Jack Met Phil Harris",
+    "n": "The Jack Benny Program",
+    "y": "1945-04-01",
+    "say": "First aired Easter Sunday 1945, and never mentions it. This is the Armed Forces’ copy."
+   },
+   {
+    "at": [
+     0,
+     "14:30"
     ],
     "i": "OTRR_Jack_Benny_Singles_1945-1946",
     "f": "JB 1946-04-21 Aboard the Saratoga (4 days before it sank).mp3",
@@ -226,7 +280,7 @@
    {
     "at": [
      0,
-     "17:00"
+     "15:00"
     ],
     "i": "OTRR_Jack_Benny_Singles_1946-1947",
     "f": "JB 1947-04-06 Jack Asks Goldwyn To Do Jack's Life.mp3",
@@ -240,7 +294,7 @@
    {
     "at": [
      0,
-     "17:30"
+     "15:30"
     ],
     "i": "OTRR_Jack_Benny_Singles_1948-1949",
     "f": "JB 1949-04-17 A Walk Through The Easter Parade.mp3",
@@ -254,7 +308,20 @@
    {
     "at": [
      0,
-     "18:00"
+     "16:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1949-1950",
+    "f": "JB 1950-04-09 Jack gives 50 cents to a bum.mp3",
+    "d": 1937,
+    "t": "Jack Gives 50 Cents to a Bum",
+    "n": "The Jack Benny Program",
+    "y": "1950-04-09",
+    "say": "With Frank Fontaine. First aired Easter Sunday 1950."
+   },
+   {
+    "at": [
+     0,
+     "16:32"
     ],
     "i": "OTRR_Jack_Benny_Singles_1950-1951",
     "f": "JB 1951-03-25 Sunset Boulevard.mp3",
@@ -264,6 +331,48 @@
     "y": "1951-03-25",
     "say": "“Jack Bunny” opens the show, and then it’s Sunset Boulevard.",
     "j": 111
+   },
+   {
+    "at": [
+     0,
+     "17:02"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1951-1952",
+    "f": "JB 1952-04-13 Jack and Mary walk in the Easter parade.mp3",
+    "d": 1770,
+    "t": "Jack and Mary Walk in the Easter Parade",
+    "n": "The Jack Benny Program",
+    "y": "1952-04-13",
+    "say": "The stroll down Wilshire Boulevard again, and a boy with an Easter bunny. First aired Easter Sunday 1952.",
+    "j": 127
+   },
+   {
+    "at": [
+     0,
+     "17:32"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1952-1953",
+    "f": "JB 1953-04-05 Easter parade.mp3",
+    "d": 1620,
+    "t": "Easter Parade",
+    "n": "The Jack Benny Program",
+    "y": "1953-04-05",
+    "say": "What to wear for the walk, and a theater showing Easter Parade again. First aired Easter Sunday 1953.",
+    "j": 8
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1953-1954",
+    "f": "JB 1954-04-18 Easter parade.mp3",
+    "d": 1770,
+    "t": "Easter Parade",
+    "n": "The Jack Benny Program",
+    "y": "1954-04-18",
+    "say": "Jack’s in a white suit this time, and the boy still has his rabbit. First aired Easter Sunday 1954.",
+    "j": 93
    },
    {
     "at": [
@@ -382,6 +491,71 @@
    {
     "at": [
      0,
+     "16:00"
+    ],
+    "i": "OTRR_YoursTrulyJohnnyDollar_Singles",
+    "f": "YTJD 1958-04-06 581 The Eastern-Western Matter [AFRTS].mp3",
+    "d": 1438,
+    "t": "The Eastern-Western Matter",
+    "n": "Yours Truly, Johnny Dollar",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "16:30"
+    ],
+    "i": "OTRR_YoursTrulyJohnnyDollar_Singles",
+    "f": "YTJD 1959-03-29 630 The Jimmy Carter Matter.mp3",
+    "d": 1467,
+    "t": "The Jimmy Carter Matter",
+    "n": "Yours Truly, Johnny Dollar",
+    "y": "1959-03-29",
+    "say": "First aired Easter Sunday 1959. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "17:00"
+    ],
+    "i": "OTRR_YoursTrulyJohnnyDollar_Singles",
+    "f": "YTJD 1960-04-17 684 The Deadly Swamp Matter.mp3",
+    "d": 1514,
+    "t": "The Deadly Swamp Matter",
+    "n": "Yours Truly, Johnny Dollar",
+    "y": "1960-04-17",
+    "say": "First aired Easter Sunday 1960. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "17:30"
+    ],
+    "i": "OTRR_YoursTrulyJohnnyDollar_Singles",
+    "f": "YTJD 1961-04-02 732 The Wrong Sign Matter.mp3",
+    "d": 1429,
+    "t": "The Wrong Sign Matter",
+    "n": "Yours Truly, Johnny Dollar",
+    "y": "1961-04-02",
+    "say": "First aired Easter Sunday 1961. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "OTRR_YoursTrulyJohnnyDollar_Singles",
+    "f": "YTJD 1962-04-22 786 The Skidmore Matter.mp3",
+    "d": 1477,
+    "t": "The Skidmore Matter",
+    "n": "Yours Truly, Johnny Dollar",
+    "y": "1962-04-22",
+    "say": "First aired Easter Sunday 1962. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
      "18:30"
     ],
     "i": "OTRR_Nick_Carter_Master_Detective_Singles",
@@ -438,6 +612,72 @@
    {
     "at": [
      0,
+     "16:30"
+    ],
+    "i": "OTRR_Suspense_Singles",
+    "f": "Suspense 570421 695 Chicken Feed (64-44) 13243 27m34s.mp3",
+    "d": 1654,
+    "t": "Chicken Feed",
+    "n": "Suspense",
+    "y": "1957-04-21",
+    "say": "First aired Easter Sunday 1957. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "17:00"
+    ],
+    "i": "OTRR_Suspense_Singles",
+    "f": "Suspense 580406 745 Just One Happy Little Family (128-44) 22868  23m42s AFRS.mp3",
+    "d": 1443,
+    "t": "Just One Happy Little Family",
+    "n": "Suspense",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "17:30"
+    ],
+    "i": "OTRR_Suspense_Singles",
+    "f": "Suspense 590329 796 John Barbey and Son (64-44) 12276 24m49s.mp3",
+    "d": 1530,
+    "t": "John Barbey and Son",
+    "n": "Suspense",
+    "y": "1959-03-29",
+    "say": "First aired Easter Sunday 1959. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "OTRR_Suspense_Singles",
+    "f": "Suspense 600417 849 Tonight at 5 -55 (64-32) 16059 32m53s.mp3",
+    "d": 2014,
+    "t": "Tonight at 5:55",
+    "n": "Suspense",
+    "y": "1960-04-17",
+    "say": "First aired Easter Sunday 1960, and off the air in Albany, New York, with that evening’s CBS news after it.",
+    "j": 1567
+   },
+   {
+    "at": [
+     0,
+     "18:35"
+    ],
+    "i": "OTRR_Suspense_Singles",
+    "f": "Suspense 620422 922 The Curse of Kamoshek (64-44) 11093 22m17s.mp3",
+    "d": 1378,
+    "t": "The Curse of Kamoshek",
+    "n": "Suspense",
+    "y": "1962-04-22",
+    "say": "First aired Easter Sunday 1962. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
      "22:00"
     ],
     "i": "OTRR_Escape_Singles",
@@ -463,6 +703,84 @@
     "y": "1951-03-25",
     "say": "The case opens on Good Friday, March 26, 1937, ninety years ago to the day, and runs to the eve of Easter.",
     "j": 58
+   },
+   {
+    "at": [
+     0,
+     "14:00"
+    ],
+    "i": "OTRR_Gunsmoke_Singles",
+    "f": "Gunsmoke 56-04-01 (208) How to Sell a Ranch.mp3",
+    "d": 1491,
+    "t": "How to Sell a Ranch",
+    "n": "Gunsmoke",
+    "y": "1956-04-01",
+    "say": "First aired Easter Sunday 1956. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "14:30"
+    ],
+    "i": "OTRR_Gunsmoke_Singles",
+    "f": "Gunsmoke 57-04-21 (263) Bear Trap.mp3",
+    "d": 1481,
+    "t": "Bear Trap",
+    "n": "Gunsmoke",
+    "y": "1957-04-21",
+    "say": "First aired Easter Sunday 1957. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "15:00"
+    ],
+    "i": "OTRR_Gunsmoke_Singles",
+    "f": "Gunsmoke 58-04-06 (313) Yorky.mp3",
+    "d": 1284,
+    "t": "Yorky",
+    "n": "Gunsmoke",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "OTRR_Gunsmoke_Singles",
+    "f": "Gunsmoke 59-03-29 (364) Laurie's Suitor.mp3",
+    "d": 1797,
+    "t": "Laurie's Suitor",
+    "n": "Gunsmoke",
+    "y": "1959-03-29",
+    "say": "First aired Easter Sunday 1959. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "16:00"
+    ],
+    "i": "OTRR_Gunsmoke_Singles",
+    "f": "Gunsmoke 60-04-17 (419) Solomon River.mp3",
+    "d": 1729,
+    "t": "Solomon River",
+    "n": "Gunsmoke",
+    "y": "1960-04-17",
+    "say": "First aired Easter Sunday 1960. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "16:30"
+    ],
+    "i": "OTRR_Gunsmoke_Singles",
+    "f": "Gunsmoke 61-04-02 (469) Chester's Inheritance.mp3",
+    "d": 1453,
+    "t": "Chester's Inheritance",
+    "n": "Gunsmoke",
+    "y": "1961-04-02",
+    "say": "First aired Easter Sunday 1961. It never mentions the day."
    },
    {
     "at": [
@@ -911,6 +1229,20 @@
   "numbers": [
    {
     "at": [
+     -2,
+     "20:00"
+    ],
+    "i": "WBNY2010",
+    "f": "BADFRIDAY.mp3",
+    "d": 1037.0,
+    "t": "WBNY",
+    "a": "WBNY",
+    "x": "Bad Friday",
+    "g": "o",
+    "say": "Commander Bunny’s station, on Good Friday."
+   },
+   {
+    "at": [
      0,
      "11:00"
     ],
@@ -926,7 +1258,35 @@
    {
     "at": [
      0,
+     "13:00"
+    ],
+    "i": "WBNY2009",
+    "f": "WBNYEASTEREXPLAINED09.mp3",
+    "d": 2586.8,
+    "t": "WBNY",
+    "a": "WBNY",
+    "x": "Easter Explained · 2009",
+    "g": "o",
+    "say": "Commander Bunny explains Easter."
+   },
+   {
+    "at": [
+     0,
      "14:00"
+    ],
+    "i": "WBNY2010",
+    "f": "WBNYEASTER2010.mp3",
+    "d": 1647.0,
+    "t": "WBNY",
+    "a": "WBNY",
+    "x": "Easter · 2010",
+    "g": "o",
+    "say": "The rabbit station’s own holiday."
+   },
+   {
+    "at": [
+     0,
+     "14:30"
     ],
     "i": "WBNY2010",
     "f": "WBNYEASTER2012.mp3",
@@ -935,7 +1295,21 @@
     "a": "WBNY",
     "x": "Easter · 2012",
     "g": "o",
-    "say": "Commander Bunny, a rabbit with a shortwave station of his own, is live from a bar in Lansing, Michigan."
+    "say": "And again two years on, live from a bar in Lansing, Michigan."
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "kracker-radio",
+    "f": "2009-0411 rji club 32 easter show.mp3",
+    "d": 1908.0,
+    "t": "Radio Jamba International",
+    "a": "Radio Jamba International",
+    "x": "Club 32 Easter Show · 11 Apr 2009",
+    "g": "o",
+    "say": "A pirate’s Easter dance party, from the night before Easter 2009."
    },
    {
     "at": [
@@ -1001,6 +1375,7 @@
    "78_christ-the-lord-is-risen-to-day_louise-homer-charles-wesley_gbia0051823a|Christ the Lord is Risen To-day - Louise Homer.mp3|202|1922|Christ the Lord Is Risen To-Day|Louise Homer",
    "78_alleluja-jezus-yje_karol-dembek-wincenty-czerwiski_gbia0377329a|ALLELUJA! JEZUS ŹYJE! - Karol Dembek - Wincenty Czerwiński.mp3|198|1922|Alleluja! Jezus żyje!|Karol Dembek",
    "78_wstal-pan-chrystus_karol-dembek-wincenty-czerwiski_gbia0377329b|WSTAL PAN CHRYSTUS - Karol Dembek - Wincenty Czerwiński.mp3|193|1922|Wstał Pan Chrystus|Karol Dembek",
+   "78_resurrection-of-jesus_biederwolf_gbia3011730b|RESURRECTION OF JESUS - Biederwolf.mp3|204|1922|The Resurrection of Jesus|Rev. William E. Biederwolf",
    "sigrid-onegin-alleluja-brunswick-15070-1923|Sigrid Onégin - Alleluja (Brunswick15070) (1923).mp3|182|1923|Alleluja|Sigrid Onégin",
    "78_the-resurrection_charles-harrison-harry-rowe-shelley_gbia3018191b|THE RESURRECTION - CHARLES HARRISON - HARRY ROWE SHELLEY.mp3|207|1924|The Resurrection|Charles Harrison",
    "alleluiada676|Alleluia DA 676.mp3|154|1924|Alleluia: A Joyous Easter Hymn|Frieda Hempel",
@@ -1245,6 +1620,13 @@
    "spc275_easter_lcw_64kb.mp3",
    134,
    "Easter",
+   "Margaret E. Sangster"
+  ],
+  [
+   "spc262_2504_librivox",
+   "spc262_easterchords_lcw_64kb.mp3",
+   170,
+   "Easter Chords",
    "Margaret E. Sangster"
   ],
   [

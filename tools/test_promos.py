@@ -83,7 +83,7 @@ check(opened == sorted([(k2, ln) for k2, lines in promos.OPENED.items() for ln i
 check(not wins(w, 'whodunit', 'tonight') and not wins(w, 'storytime', 'mysteries'), 'no line with a day of its own before the blocks')
 
 # Easter, in the year its catalog is built for: each station's line from the Monday before until the first of its Easter
-# Sunday programs, and every station's greeting from 6 AM Eastern on Easter Sunday to midnight Pacific
+# Sunday programs, or the one it names, and every station's greeting from 6 AM Eastern on Easter Sunday to midnight Pacific
 if promos.EASTER.exists():
     firsts = promos.easter_firsts(json.loads(promos.EASTER.read_text(encoding='utf-8')))
     day = next(iter(firsts.values()))[0]
@@ -91,6 +91,7 @@ if promos.EASTER.exists():
     w, before, after = (promos.windows(k + n, {}) for n in (0, -1, 1))
     L = round((week_start(k + 1) - week_start(k)).total_seconds())
     check(monday.weekday() == 0 and w['from'] == monday.isoformat(), f'Easter Sunday ends its week: {day}')
+    check(set(promos.EASTER_NAMES) <= set(firsts), f'the programs those lines name are on Easter Sunday: {sorted(set(promos.EASTER_NAMES) - set(firsts))}')
     for key in promos.STATION_KEYS:
         want = [[0, round(at(k, day.isoformat()) + firsts[key][1] * 3600), 'easter', '', 0]] if key in firsts and promos.has_line(key, 'easter') and firsts[key][1] < 24 else []
         check(wins(w, key, 'easter') == want, f'{key}: its Easter line from Monday until the first of its Easter Sunday programs: {wins(w, key, "easter")}')
@@ -177,6 +178,11 @@ ROOM = ndlib.BREAK - ndlib.GAP
 page = ROOT / 'dist' / 'index.html'
 check(page.exists(), 'dist/index.html: build the page first (python3 tools/build.py)')
 ann = json.loads(page.read_text(encoding='utf-8').split('<script id="announcements"', 1)[1].split('>', 1)[1].split('</script>', 1)[0]) if page.exists() else {}
+# A take waiting to be heard is measured too, so one too long to air is recorded again before anyone's asked to approve it.
+for x in json.loads((ROOT / 'audio' / 'announcements' / 'manifest.json').read_text(encoding='utf-8'))['stations']:
+    for c in x['clips']:
+        if c['kind'] == 'promo' and not c.get('approved'):
+            ann.setdefault(x['key'], {}).setdefault('promo', []).append({'id': c['id'], 'p': c['promo'], 'v0': c['voice'][0], 'end': c['voice'][1]})
 colon, key = set(), None
 for raw in (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8').split('\n'):
     m = re.match(r'== (\w+) ', raw)

@@ -10,7 +10,8 @@
 #            station's name and frequency; call letters are optional, and mostly left out because the
 #            names are long already.
 #   promo:   a line about the station's programs (the program blocks' and the holidays', approved 7 Dec
-#            2026), or its holiday greetings (christmas-greeting and newyear-greeting, approved 9 Dec 2026). "promo NAME: text" for a line with no time in it; for one that names a time, "promo NAME
+#            2026), or its holiday greetings (christmas-greeting and newyear-greeting, approved 9 Dec 2026), and what it has for Easter and
+#            its greeting that day (easter and easter-greeting, approved 27 Dec 2026). "promo NAME: text" for a line with no time in it; for one that names a time, "promo NAME
 #            et: text" and then ct, mt and pt, the same line once for each mainland time zone, the Eastern one
 #            saying "Eastern": the page plays the one for the listener's clock, and the Eastern one to everyone
 #            outside the four zones. It gives the station's name and frequency, as a sweeper does.

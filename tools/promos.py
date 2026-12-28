@@ -29,7 +29,8 @@ marathon's series, the writer of the week), '' for none; opener is 1 for a line 
   Eve to 3 AM Eastern on the 26th, and its New Year's from 6 AM on New Year's Eve to 3 AM on 2 January (midnight
   Pacific), so each is heard on its two days, and only then, in all four mainland zones.
 - Easter (catalog/easter.json, in the year it's built for): the line of each station that has one ("easter"), from the
-  Monday before until the first of its Easter Sunday programs starts; and every station's greeting ("easter-greeting")
+  Monday before until the first of its Easter Sunday programs starts, or on Whodunit and Prairie, whose afternoon starts
+  with shows the line doesn't name, the first it does (EASTER_NAMES); and every station's greeting ("easter-greeting")
   from 6 AM Eastern on Easter Sunday to 3 AM on the Monday.
 """
 import datetime
@@ -56,6 +57,7 @@ KIDS = {'rocket': 'cadets', 'saddle': 'buckaroos'}  # the line for an evening wi
 OPENED = {'whodunit': ['shows'], 'midnight': ['shows'], 'rocket': ['shows'], 'saddle': ['shows'], 'laugh': ['shows'],
           'storytime': ['kinds', 'children', 'scifi', 'ghosts']}
 APOLLO = (19, 11)  # Apollo 8's tape on Christmas Eve, Eastern (FEED_BREAKS)
+EASTER_NAMES = {'whodunit': 'Nick Carter 48-03-28', 'saddle': 'Crisis At Easter Creek'}  # the program a station's Easter line runs until, by its file's name
 
 
 def slug(s):
@@ -71,11 +73,12 @@ def has_line(key, line):
 
 
 def easter_firsts(cat):
-    """When each station's Easter Sunday programs begin, from the season's catalog: {station: (Easter Sunday, hours from its midnight)}."""
+    """When each station's Easter Sunday programs begin, or the one its line names (EASTER_NAMES), from the season's
+    catalog: {station: (Easter Sunday, hours from its midnight)}."""
     md = cat['fill'][0][0]
     day, out = datetime.date.fromisoformat(cat['from'][:5] + md), {}
     for key, rows in cat['set'].items():
-        out[key] = [int(at[:2]) + int(at[3:]) / 60 for d, at, _ in rows if d == md]
+        out[key] = [int(at[:2]) + int(at[3:]) / 60 for d, at, name in rows if d == md and EASTER_NAMES.get(key, '') in name]
     for key, rows in cat['only'].items():
         out[key] = out.get(key, []) + [r[4] for r in rows if r[0] == md]
     return {key: (day, min(v)) for key, v in out.items() if v}

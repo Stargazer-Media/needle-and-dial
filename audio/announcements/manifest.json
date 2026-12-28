@@ -1252,7 +1252,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -1271,7 +1271,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -2070,14 +2070,14 @@
     {
      "kind": "promo",
      "promo": "easter",
-     "text": "Easter weekend: a sleepless night before Easter morning, and a snake loose at sea. Midnight, seven-sixty.",
+     "text": "Easter weekend: a sleepless night, and a snake loose at sea. Midnight, seven-sixty.",
      "id": "promo-easter",
-     "spoken": "Easter weekend: a sleepless night before Easter morning, and a snake loose at sea. Midnight, seven-sixty.",
+     "spoken": "Easter weekend: a sleepless night, and a snake loose at sea. Midnight, seven-sixty.",
      "file": "midnight/promo-easter.mp3",
-     "seconds": 11.3,
+     "seconds": 9.05,
      "voice": [
-      0.43,
-      10.48
+      0.42,
+      8.23
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
@@ -2103,7 +2103,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -2928,7 +2928,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -3901,7 +3901,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -3920,7 +3920,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -4771,7 +4771,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -4790,7 +4790,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -5139,7 +5139,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -5158,7 +5158,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -6705,7 +6705,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -6724,7 +6724,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -6975,7 +6975,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -6994,7 +6994,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -7226,7 +7226,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -7618,7 +7618,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -7637,7 +7637,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -7949,7 +7949,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -8524,7 +8524,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -8543,7 +8543,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
@@ -8793,7 +8793,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     },
     {
      "kind": "promo",
@@ -8812,7 +8812,7 @@
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": null
+     "approved": "2026-12-27"
     }
    ]
   },
