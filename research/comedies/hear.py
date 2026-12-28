@@ -211,11 +211,30 @@ def hurt(m):
     return (min(20, 3 + m['TP'] / 2) if m['TP'] >= 6 else 0) + 10 * (m['I'] < m['prog'] - 5) + 10 * short
 
 
+def spoiled(w):
+    """What a copy loses of its score() for the noise that reading it from end to end found (damage.py), which goes before
+    what hurt() makes of its highest peak. A file with broken spots, where the decoder found one part after another that made
+    no sense: 10, and 1 for every ten of those, to 20 (a sound file has up to four, at its start or its end). A burst of noise
+    10 decibels past full scale or more, however few, by how far, to 20. And a recording that only runs past full scale where
+    it's loudest, with nothing broken: 1 for each second it does, to 8."""
+    torn = 10 + min(10, w['broken'] / 10) if w['broken'] > 4 else 0
+    burst = min(20, 3 + w['peak'] / 2) if w['bursts'] and w['peak'] >= 10 else 0
+    return max(torn, burst, min(8, w['noise']))
+
+
 def faults():
-    """What hurt() takes off each copy that has been measured from end to end and found with something wrong, {(its item, its
-    file): how much}. The measuring's records are the catalog's, and stay when another copy goes on the air."""
+    """What's taken off each copy that has been measured from end to end and found with something wrong, {(its item, its
+    file): how much}: by hurt(), and for its noise by spoiled() where damage.py has read it. The measuring's records are the
+    catalog's, and stay when another copy goes on the air."""
     with open(MEASURED, encoding='utf-8') as f:
-        return {(m['id'], m['f']): off for m in json.load(f)['files'] if (off := hurt(m))}
+        whole = {(m['id'], m['f']): m for m in json.load(f)['files']}
+    off = {at: hurt(m) for at, m in whole.items()}
+    for p in glob.glob(os.path.join(LIBRARY, 'damage_*.json.gz')):
+        with gzip.open(p, 'rt', encoding='utf-8') as f:
+            for i, name, _secs, _rate, w in (c for x in json.load(f)['shows'] for c in x['c']):
+                if 'failed' not in w:
+                    off[i, name] = spoiled(w) + (hurt({**whole[i, name], 'TP': 0}) if (i, name) in whole else 10 * w['format'])
+    return {at: much for at, much in off.items() if much}
 
 
 def silent(x, rate):
@@ -415,7 +434,7 @@ def main():
     part, parts = int(part), int(parts)
     import listen
     known, own = before()
-    rows = [w for w in wanted(known, only) if (None, None) in w['was']]  # FOR ONE RUN (28 Dec 2026): those with a copy that no run has tried; the silence at the ends of the others can wait
+    rows = wanted(known, only)
     mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
     sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)

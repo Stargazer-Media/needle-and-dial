@@ -22,9 +22,11 @@ and nowhere else, the words.
     python3 research/comedies/damage.py 1 3     the first of three shares (library-survey.yml's damage_ parts)
     python3 research/comedies/damage.py --file RECORDING...   what's wrong with these files, on this machine
 
-Writes research/library/damage_N.json.gz: each recording's copies, the one on the air first, with what was found of each.
-Runs on GitHub's servers, which can reach the Archive's files. Needs ffmpeg, numpy and requirements/listen.txt.
+Writes research/library/damage_N.json.gz: each recording's copies, the one on the air first, with what was found of each. A
+later run reads only the copies that no run has, and adds them. hear.py goes by all of it (faults()). Runs on GitHub's
+servers, which can reach the Archive's files. Needs ffmpeg, numpy and requirements/listen.txt.
 """
+import glob
 import gzip
 import json
 import os
@@ -153,8 +155,15 @@ def main():
             print(os.path.basename(path), json.dumps(whole(path)))
         return
     part, parts = map(int, sys.argv[1:3])
+    out, own, known = os.path.join(hear.LIBRARY, f'damage_{part}.json.gz'), [], set()
+    for p in glob.glob(os.path.join(hear.LIBRARY, 'damage_*.json.gz')):
+        with gzip.open(p, 'rt', encoding='utf-8') as f:
+            rows = json.load(f)['shows']
+        known |= {tuple(c[:2]) for x in rows for c in x['c'] if 'failed' not in c[4]}
+        own = rows if p == out else own
     with open(LIST, encoding='utf-8') as f:
-        shows = json.load(f)['shows'][part - 1::parts]
+        left = [{**x, 'air': x['c'][0][:2], 'c': [c for n, c in enumerate(x['c']) if tuple(c[:2]) not in known or (not n and x.get('hear'))]} for x in json.load(f)['shows'] if any(tuple(c[:2]) not in known for c in x['c'])]
+    shows = left[part - 1::parts]
     import listen
     ears, t0, done = listen.Listener(), time.time(), []
     with ThreadPoolExecutor(5) as pool:
@@ -164,7 +173,7 @@ def main():
             print(f"\n## {x['s']} | {x['n']} | {x['d']} | {x['t']}", flush=True)
             order = sorted(range(1, len(got)), key=lambda k: rank(x['c'][k], got[k][0]), reverse=True)
             for k in [0, *order]:
-                print(line(x['c'][k], got[k][0], '*' if k == 0 else ' '), flush=True)
+                print(line(x['c'][k], got[k][0], '*' if x['c'][k][:2] == x['air'] else ' '), flush=True)
             row = {**{k: x[k] for k in 'sndt'}, 'c': [[*c, found] for c, (found, _) in zip(x['c'], got, strict=True)]}
             if x.get('hear'):
                 said = {}
@@ -177,8 +186,8 @@ def main():
             done.append(row)
             its.clear()
             got.clear()
-    with gzip.open(os.path.join(hear.LIBRARY, f'damage_{part}.json.gz'), 'wt', encoding='utf-8') as f:
-        json.dump({'shows': done}, f, separators=(',', ':'), ensure_ascii=False)
+    with gzip.open(out, 'wt', encoding='utf-8') as f:
+        json.dump({'shows': own + done}, f, separators=(',', ':'), ensure_ascii=False)
     print(f'\n{len(done)} recordings, {sum(len(r["c"]) for r in done)} copies, in {(time.time() - t0) / 60:.0f} minutes', flush=True)
 
 
