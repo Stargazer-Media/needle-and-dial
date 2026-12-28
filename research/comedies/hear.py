@@ -162,7 +162,7 @@ def before():
 def wanted(only=()):
     """Every broadcast of the series (series.json), with the copies worth listening to."""
     items, sets = copies.found(), copies.series()
-    return [{'b': [name, b['d'], b['t']], 'c': worth(b['c'])} for name, cfg in sets.items() if not only or name in only for b in copies.broadcasts(name, cfg, items)]
+    return [{'b': [name, b['d'] or (f"#{b['n']}" if b['n'] else ''), b['t']], 'c': worth(b['c'])} for name, cfg in sets.items() if not only or name in only for b in copies.kept(name, cfg, items)]
 
 
 def main():
@@ -175,7 +175,7 @@ def main():
         row = known.get(tuple(w['b']))
         return numbers(row)[1] if row and [(c[0], c[1]) for c in row['c']] == [(c['i'], c['f']) for c in w['c']] and any(len(c) > 4 for c in row['c']) else None
     rows = [w for w in wanted(sys.argv[3:]) if not (over(w) and 'says' in known[tuple(w['b'])] and choose(w['c'], over(w)) == known[tuple(w['b'])]['n'])]
-    mine = rows[part - 1::parts]
+    mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
     sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)
 

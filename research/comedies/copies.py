@@ -124,7 +124,17 @@ def file_title(f, name):
 
     def tidy(raw):
         t = episode_title(raw, base, name)
-        return re.sub(r'\s+', ' ', re.sub(rf'^{own}\s*[-:_.]+\s*', '', t, flags=re.I)).strip(' -_.,')
+        t = re.sub(rf'^{own}\s*[-:_.]+\s*', '', t, flags=re.I)
+        # its number, a year with one, or a date the American way before it: "221) Guest Albert E. Wiggam", "010Income Tax", "Ea014Everett", "43 1108 x"
+        t = re.sub(r'^(?:#?\d{1,4}\)|(?:Ea)?\d{2,4}(?=[A-Z]|\d(?:st|nd|rd|th)\b)|\d{3} (?=[A-Z][a-z]+[A-Z])|\d\d \d{4} x\b|\d\d-(?=[A-Z])|x{2,4}\b)\s*', '', t)
+        t = re.sub(r'(?<=[a-z])aka\s.*$|\s*starts ?At ?\d+.*$', '', t)  # "Egyptaka Edna Stillwell Joins Cast"
+        t = re.sub(r'(?<=[a-z])(?=1[6-9]\d\d\b)', ' ', re.sub(r'\b(A|I)(?=[A-Z][a-z])', r'\1 ', t))  # "Plans To Build AHouse", "What Happened In1776"
+        m = re.fullmatch(r'The Pepsodent Show\s*(?:\(Guests? - ([^)]*)\))?\s*(?:\((?:USO -|Broadcast from)\s*([^)]*)\)|\([^)]*\))?', t)
+        if m:  # "The Pepsodent Show (Guest - Cass Daley) (USO - Army Ground Forces, Ontario, California)"
+            t = ', from '.join(x for x in (m[1] and 'With ' + re.sub(r'[,;] ([^,;]+)$', r' and \1', m[1]), m[2]) if x)
+            t = 'From ' + t if m[2] and not m[1] else t
+        t = re.sub(r'\s*\(JD(?: REEL)? #?\d+\)|\s*\(OTR\)', '', t)
+        return re.sub(r'\s+', ' ', t).strip(' -_.,')
     t = tidy(base)
     if (not t or DATES[1][0].search(t)) and len(f) > 3 and f[3]:
         t = tidy(f[3])
@@ -133,12 +143,12 @@ def file_title(f, name):
 
 def gathered(name, cfg, items):
     """A series' copies as the uploads give them: ({date: [copy]}, [copies with no date], {why: [left out]}). A copy is
-    {i: item, f: file, s: seconds, k: kb/s, t: title, x: whether the radio index has it}."""
+    {i: item, f: file, s: seconds, k: kb/s, t: title, x: whether the radio index has it, tag: its title tag}."""
     index = [(re.compile(rf'(?:{rx})(?!\w)[\s:,-]*', re.I), since, until) for rx, since, until in cfg['index']]
     dated, undated, out = defaultdict(list), [], defaultdict(list)
     skip = {tuple(x) if isinstance(x, list) else x for x in cfg.get('skip', [])}
     fixed = cfg.get('dates', {})  # a date put right by hand: {"item/file" or an item: "YYYY-MM-DD" or ""}
-    years = cfg['years']
+    years, whole = cfg['years'], re.compile(cfg.get('whole', r'(?!)'), re.I)
     for ident, x in items.items():
         by_index = bool(INDEX.match(ident))
         if ident in skip or (not by_index and ident not in cfg['sets']):
@@ -152,7 +162,7 @@ def gathered(name, cfg, items):
             if ELSEWHERE.search(title) or re.search(cfg.get('not', r'(?!)'), title, re.I):
                 out['not an episode'].append(x['title'])
                 continue
-            if PART.search(title):
+            if PART.search(title) and not whole.search(title):
                 out['a part of one, or a rehearsal'].append(x['title'])
                 continue
         only = re.compile(cfg['sets'][ident] or '', re.I) if not by_index else None
@@ -168,7 +178,7 @@ def gathered(name, cfg, items):
             if (ident, path) in skip:
                 continue
             said = ' '.join([path.rsplit('/', 1)[-1], *f[3:4]])
-            if PART.search(path.rsplit('/', 1)[-1]) or any(PART.search(t) for t in f[3:4]):
+            if any(PART.search(t) and not whole.search(t.replace('_', ' ')) for t in [path.rsplit('/', 1)[-1], *f[3:4]]):
                 out['a part of one, or a rehearsal'].append(f'{d} {path[:70]}')
                 continue
             if ELSEWHERE.search(said.replace('_', ' ')) or re.search(cfg.get('not', r'(?!)'), said.replace('_', ' '), re.I):
@@ -192,7 +202,7 @@ def gathered(name, cfg, items):
             if not length(cfg, d, secs):
                 out['length'].append(f'{d} {secs / 60:.0f} min {path[:70]}')
                 continue
-            c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index}
+            c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index, 'tag': f[3] if len(f) > 3 else ''}
             (dated[d] if d else undated).append(c)
     return dated, undated, out
 
@@ -213,8 +223,17 @@ def usual(dates):
     return out
 
 
+def numbered(cfg, c):
+    """The episode's number in a copy's file name or tag, for a series whose broadcasts go by one and not by a date (numbers,
+    a pattern with a group for it), or 0."""
+    m = next((m for t in (c['f'].rsplit('/', 1)[-1], c['tag']) if (m := re.search(cfg['numbers'], t))), None) if cfg.get('numbers') else None
+    return int(next(g for g in m.groups() if g)) if m else 0
+
+
 def broadcasts(name, cfg, items, say=None):
-    """A series' broadcasts, in order: [{'d': date or '', 't': title, 'c': [copy, ...]}], every copy of each under one."""
+    """A series' broadcasts, in order: [{'d': date or '', 'n': its number or 0, 't': title, 'c': [copy, ...]}], every copy
+    of each under one; the dated ones, then the numbered, then those with neither. 'off' marks one dated off the days its
+    series aired then, by a single recording ("alone"): a slip of its uploader's, as a rule, that nothing else bears out."""
     dated, undated, out = gathered(name, cfg, items)
     title = lambda cs: next((c['t'] for c in sorted(cs, key=lambda c: (not c['x'], -len(c['t']))) if c['t']), '')  # noqa: E731
     days, moved = usual(dated), []
@@ -227,21 +246,40 @@ def broadcasts(name, cfg, items, say=None):
         if best and same(d, best) >= 0.5:
             moved.append((d, best, title(dated[d]), title(dated[best])))
             dated[best] += dated.pop(d)
+    byno, rest = defaultdict(list), []
+    for c in undated:
+        n = numbered(cfg, c)
+        (byno[n] if n else rest).append(c)
     names = defaultdict(set)
-    for d, cs in dated.items():
+    for w, cs in [*dated.items(), *byno.items()]:
         for c in cs:
             if c['t']:
-                names[key(c['t'])].add(d)
+                names[key(c['t'])].add(w)
     loose = defaultdict(list)
-    for c in undated:  # one with no date: the broadcast of its title, if one has it, or a broadcast of its own
-        ds = names.get(key(c['t']), set()) if c['t'] else set()
-        if len(ds) == 1:
-            dated[next(iter(ds))].append(c)
+    for c in rest:  # one with no date or number: the broadcast of its title, if one has it, or a broadcast of its own
+        ws = names.get(key(c['t']), set()) if c['t'] else set()
+        if len(ws) == 1:
+            w = next(iter(ws))
+            (dated if isinstance(w, str) else byno)[w].append(c)
         elif c['t']:
             loose[key(c['t'])].append(c)
     if say is not None:
         say.update(moved=moved, out=out, days=days)
-    return [{'d': d, 't': best_title(cs), 'c': cs} for d, cs in sorted(dated.items())] + [{'d': '', 't': best_title(cs), 'c': cs} for _, cs in sorted(loose.items())]
+    off = {d for d, cs in dated.items() if d < cfg.get('daily', '9999') and day(d).weekday() not in days.get(d, ()) and alone(cs)}
+    return ([{'d': d, 'n': 0, 't': best_title(cs), 'c': cs, **({'off': 1} if d in off else {})} for d, cs in sorted(dated.items())]
+            + [{'d': '', 'n': n, 't': best_title(cs), 'c': cs} for n, cs in sorted(byno.items())]
+            + [{'d': '', 'n': 0, 't': best_title(cs), 'c': cs} for _, cs in sorted(loose.items())])
+
+
+def kept(name, cfg, items):
+    """The broadcasts of a series worth hearing: those with a date that holds, or a number; and, for a series with few of
+    those (undated: "index", the ones a cataloger titled; "all"), the ones with neither, when no dated one has their title
+    or is as long to the second."""
+    bs = broadcasts(name, cfg, items)
+    sure = [b for b in bs if (b['d'] or b['n']) and not b.get('off')]
+    more = [b for b in bs if not b['d'] and not b['n'] and (cfg.get('undated') == 'all' or (cfg.get('undated') == 'index' and any(c['x'] for c in b['c'])))]
+    long = {(c['s'], c['k']) for b in sure for c in b['c']}
+    return sure + [b for b in more if not any((c['s'], c['k']) in long for c in b['c']) and max((alike(b['t'], o['t'], name) for o in sure), default=0) < 0.5]
 
 
 def best_title(cs):

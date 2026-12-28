@@ -1316,6 +1316,31 @@ def best_copies(key, cat, data, meas):
     return out, meta
 
 
+def comedies(key):
+    """Laugh Line's comedies beyond the OTRR's sets (Matt's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording
+    of each broadcast that research/comedies picked (comedypicks.json.gz, in the order they aired), less those kept for a
+    holiday; and why each that's left out is. The series with the most to play come first."""
+    path = os.path.join(HERE, 'comedypicks.json.gz')
+    out, why = {}, defaultdict(int)
+    for name, rows in (load('comedypicks')['series'] if key == 'laugh' and os.path.exists(path) else {}).items():
+        runs, at = [], {}
+        for i, f, secs, t, d in rows:
+            if '|' in f:
+                why['a file name the catalogs can\'t hold'] += 1
+            elif kind_of(t, d) or holiday_title(t) or (len(d) == 10 and d[5:7] == '12' and d[8:] >= '20'):
+                why['holiday'] += 1
+            else:
+                # A set's episodes go together, but those without a date, which play in this order, one after another
+                run = at.get(i) if len(d) == 10 else runs[-1] if runs and runs[-1]['i'] == i else None
+                if not run:
+                    run = at[i] = {'i': i, 'n': name, 'e': []}
+                    runs.append(run)
+                run['e'].append(f'{f}|{secs}|{t}|{d}')
+        if runs:
+            out[name] = runs
+    return dict(sorted(out.items(), key=lambda x: -sum(len(r['e']) for r in x[1]))), why
+
+
 def otr(screen):
     cand, data, names = load('candidates'), otr_data(), series_names()
     meas = {(x['id'], x['f']): x for x in read('catalog', 'measurements.json')['files']}
@@ -1327,7 +1352,8 @@ def otr(screen):
         # A series of more.json's is made again each time from its sources (its OTRR set too, where it has one), as
         # best_copies chooses them, so a second build makes the same catalog.
         cfgs = more().get(key, {})
-        cat['s'] = [x for x in cat['s'] if x['n'] not in cfgs]
+        added, kept_back = comedies(key)
+        cat['s'] = [x for x in cat['s'] if x['n'] not in cfgs and x['n'] not in added]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]
@@ -1384,10 +1410,12 @@ def otr(screen):
                 order.append(sid)
         old = [i for i in order if i in {s['i'] for s in cat['s']}]
         new = sorted((i for i in order if i not in old), key=lambda i: -len(by[i]['e']))
-        cat['s'] = [by[i] for i in old + new]
+        cat['s'] = [by[i] for i in old + new] + [run for runs in added.values() for run in runs]
+        for k, v in kept_back.items():
+            why[k] += v
         dump_catalog(cat, 'catalog', key + '.json')
         hours = sum(int(e.split('|')[1]) for s in cat['s'] for e in s['e']) / 3600
-        report.append(f"{key}: {len(cat['s'])} series, {sum(len(s['e']) for s in cat['s'])} episodes, {hours:.0f} hours "
+        report.append(f"{key}: {len({s['n'] for s in cat['s']})} series, {sum(len(s['e']) for s in cat['s'])} episodes, {hours:.0f} hours "
                       f"(left out: {', '.join(f'{k} {v}' for k, v in sorted(why.items()))})")
     for line in report:
         print(line)

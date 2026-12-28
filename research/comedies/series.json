@@ -1,107 +1,368 @@
 {
- "note": "The comedies Laugh Line lacked: series the Old Time Radio Researchers have no set of (research/library/otr.md), whose recordings other people posted (Matt's yes, 27 Dec 2026). For each: search, the names that find its uploads; index, how the radio index's titles of it open (a pattern); sets, the uploads read whole, each with a pattern its files' names must match, or none; years, its first and last; minutes, how long its programs ran, from a date on; daily, when it became one; not, titles that are no episode of it; skip, an item, or one file of one, that isn't it; dates, one put right; says, what names it when it's heard.",
+ "note": "The comedies Laugh Line lacked: series the Old Time Radio Researchers have no set of (research/library/otr.md), whose recordings other people posted (Matt's yes, 27 Dec 2026). For each: search, the names that find its uploads; index, how the radio index's titles of it open, a pattern, and the first and last dates it's this series', where another star had the program before or after; sets, the uploads read whole, each with a pattern its files' names must match, or none; years, its first and last; minutes, how long its programs ran, from a date on; daily, when it became one (a date on any weekday is as good as another from then on); numbers, how a file's name gives an episode's number, for a series known by those and not by dates, and year, the year of those; undated, whether the ones with neither are kept (index: those a cataloger titled); whole, titles that name a rehearsal and are whole programs; not, titles that are no episode of it; skip, an item, or one file of one, that isn't it; dates, one put right; says, what names it when it's heard; rename, patterns its titles are put right by, and what they become; titles, one put right, by its date; and, once they've been heard, fine, the dates of those looked up in the log and good, and out, the dates left out, with why.",
  "series": {
-  "My Favorite Husband": {
-   "search": [
-    "My Favorite Husband"
-   ],
-   "index": [
-    [
-     "My Favorite Husband",
-     "",
-     ""
-    ]
-   ],
-   "sets": {
-    "my-favorite-husband-1949-09-30-55-womens-club-election": "",
-    "MyFavoriteHusbandOTR1948-1951": "",
-    "my-favorite-husband-high-quality": "",
-    "MyFavoriteHusband": "",
-    "MyFavoriteHusband_201708": "",
-    "MyFavoriteHusband_866": ""
-   },
-   "years": [
-    1948,
-    1951
-   ],
-   "minutes": [
-    [
-     "1948-01-01",
-     20,
-     65
-    ]
-   ],
-   "says": "favorite husband|lucille ball|cooper|cugat|\\bliz\\b|jell-?o"
+  "Fibber McGee and Molly": {
+   "search": ["Fibber McGee", "Fibber Mc Gee", "FibberMcGee"],
+   "index": [["Fibber McGee and Molly", "", ""]],
+   "sets": {"BDP_FibberMcGee": "", "fmm15minuteseries": "", "FMM360928077AtTheRaceTrackIncomplete": "", "fibber-mc-gee-and-molly": "", "fibber-mc-gee-molly-collection": "", "FibberMcGeeAndMolly_201610": "", "FibberMcgeeAndMollyHq": "", "35-10-07-fibber-mc-gee-and-molly-how-to-ride-abicycle": "", "crf_20260113": "", "fmm15min": "", "FibberMcgeeMolly_203": ""},
+   "years": [1935, 1956],
+   "minutes": [["1935-01-01", 20, 65], ["1953-10-01", 11, 20]],
+   "daily": "1953-10-01",
+   "not": "good old days|series clips|rebroadcast of|\\(rerun|\\(repeat",
+   "says": "fibber|mc ?gee|molly|johnson.?s? wax|wistful vista"
   },
   "The Burns and Allen Show": {
-   "search": [
-    "Burns and Allen",
-    "Burns Allen",
-    "George Burns Gracie Allen",
-    "Burns & Allen"
-   ],
-   "index": [
-    [
-     "(?:The )?Burns and Allen(?: Show)?",
-     "",
-     ""
-    ]
-   ],
-   "sets": {
-    "BDP_BurnsAllen": "",
-    "the-burns-and-allen-show-1934-09-26-2-leaving-for-america": "",
-    "TheBurnsAndAllenShow062545-22650": "",
-    "TheBurnsAllenShow": "",
-    "burns-allen": "",
-    "BurnsAllan": ""
-   },
-   "years": [
-    1932,
-    1950
-   ],
-   "minutes": [
-    [
-     "1932-01-01",
-     20,
-     65
-    ]
-   ],
+   "search": ["Burns and Allen", "Burns Allen", "George Burns Gracie Allen", "Burns & Allen"],
+   "index": [["(?:The )?Burns and Allen(?: Show)?", "", ""]],
+   "sets": {"BDP_BurnsAllen": "", "the-burns-and-allen-show-1934-09-26-2-leaving-for-america": "", "TheBurnsAndAllenShow062545-22650": "", "TheBurnsAllenShow": "", "burns-allen": "", "BurnsAllan": ""},
+   "years": [1932, 1950],
+   "minutes": [["1932-01-01", 20, 65]],
    "says": "burns|allen|gracie|george"
   },
+  "The Adventures of Ozzie and Harriet": {
+   "search": ["Ozzie and Harriet", "Ozzie Harriet", "Ozzie & Harriet"],
+   "index": [["The Adventures of Ozzie and Harriet", "", ""]],
+   "sets": {"ozzie-and-harriet-1945-08-12-37-antique-vase": "", "OzzieHarriet": "", "AdventuresOfOzzie_Harriet": "", "OzzieHarriet1948-12-26-willThereBeSnowForChristmas": ""},
+   "years": [1944, 1954],
+   "minutes": [["1944-01-01", 20, 65]],
+   "says": "ozzie|harriet|nelson|ricky|david"
+  },
   "The Life of Riley": {
-   "search": [
-    "Life of Riley",
-    "Life of Reilly"
-   ],
-   "index": [
-    [
-     "(?:The )?Life of Riley",
-     "",
-     ""
-    ]
-   ],
-   "sets": {
-    "BDP_LifeOfRiley": "",
-    "life-of-riley-1944-04-23-15-proxy-wedding-part-2": "",
-    "TheLifeOfRiley": "",
-    "TheLifeOfRiley_1949": "",
-    "TheLifeOfRiley19501951": "",
-    "LifeOfRiley19450908TwoWeeksVacation": "",
-    "LifeOfRiley480619FathersDayBathrobes": "",
-    "LifeOfRiley500616TwoTVsForFathersDay": ""
-   },
-   "years": [
-    1941,
-    1951
-   ],
-   "minutes": [
-    [
-     "1941-01-01",
-     20,
-     65
-    ]
-   ],
+   "search": ["Life of Riley", "Life of Reilly"],
+   "index": [["(?:The )?Life of Riley", "", ""]],
+   "sets": {"BDP_LifeOfRiley": "", "life-of-riley-1944-04-23-15-proxy-wedding-part-2": "", "TheLifeOfRiley": "", "TheLifeOfRiley_1949": "", "TheLifeOfRiley19501951": "", "LifeOfRiley19450908TwoWeeksVacation": "", "LifeOfRiley480619FathersDayBathrobes": "", "LifeOfRiley500616TwoTVsForFathersDay": ""},
+   "years": [1941, 1951],
+   "minutes": [["1941-01-01", 20, 65]],
    "says": "riley|bendix|junior|babs|peg\\b"
+  },
+  "My Favorite Husband": {
+   "search": ["My Favorite Husband"],
+   "index": [["My Favorite Husband", "", ""]],
+   "sets": {"my-favorite-husband-1949-09-30-55-womens-club-election": "", "MyFavoriteHusbandOTR1948-1951": "", "my-favorite-husband-high-quality": "", "MyFavoriteHusband": "", "MyFavoriteHusband_201708": "", "MyFavoriteHusband_866": ""},
+   "years": [1948, 1951],
+   "minutes": [["1948-01-01", 20, 65]],
+   "says": "favorite husband|lucille ball|cooper|cugat|\\bliz\\b|jell-?o",
+   "titles": {"1948-07-05": "The Cugats' Tenth Wedding Anniversary"}
+  },
+  "The Fred Allen Show": {
+   "search": ["Fred Allen", "Texaco Star Theater", "Texaco Star Theatre", "Town Hall Tonight"],
+   "index": [["(?:The )?Fred Allen Show", "", ""], ["Town Hall Tonight", "", ""], ["Texaco Star Theat(?:er|re)", "1940-10-01", "1944-06-30"]],
+   "sets": {"fred-allen-radio-show": "", "town-hall-tonight-1938-06-08-232-music-publisher-needs-a-tune": "", "otr_fredallen": "^Fred_Allen_-_\\d{6}", "FredAllen--theFredAllenShow1945-1949": "", "FredAllen-texacoStarTheater1941-1944": "", "Fred_Allen_Show": "", "FredAllen-theFredAllenShowhourOfSmiles1939-40": "", "FredAllen--townHallTonight1935-1939": "", "tht-01-06": "", "FredAllenTownHallTonight": ""},
+   "years": [1932, 1949],
+   "minutes": [["1932-01-01", 20, 65]],
+   "not": "summer show|^jack benny 19|the jack benny program|with bing crosby|^jb\\d",
+   "dates": {"tht-01-06/THT 01-01.mp3": "1936-01-01", "tht-01-06/THT 01-06.mp3": "1937-01-06", "tht-01-06/THT 01-20.mp3": "1937-01-20", "tht-01-06/THT 02-10.mp3": "1937-02-10", "tht-01-06/THT 02-24.mp3": "1937-02-24", "tht-01-06/THT 05-12.mp3": "1937-05-12"},
+   "says": "allen|portland|texaco|town hall"
+  },
+  "The Bob Hope Show": {
+   "search": ["Bob Hope", "Pepsodent Show"],
+   "index": [["(?:The )?Bob Hope Show", "", ""], ["(?:The )?Pepsodent Show", "1938-09-01", "1948-06-30"]],
+   "sets": {"The_Bob_Hope_Program": "", "the-pepsodent-show-01-23-1945-guest-marilyn-maxwell-uso-naval-air-station-quonse": "", "PDP_BobHopeShow": "", "otr_bobhope": "", "otr_bobhopeshow": "", "BobHope_501": ""},
+   "years": [1935, 1955],
+   "minutes": [["1935-01-01", 20, 65]],
+   "not": "preview|showboat",
+   "says": "hope|colonna|pepsodent|swan|chesterfield"
+  },
+  "The Red Skelton Show": {
+   "search": ["Red Skelton", "Raleigh Cigarette Program", "Avalon Time"],
+   "index": [["(?:The )?Red Skelton Show", "", ""], ["(?:The )?Raleigh Cigarette Program", "1941-10-01", "1948-12-31"], ["Avalon Time", "", ""]],
+   "sets": {"red-skelton-show_202008": "", "The_Red_Skelton_Show": "", "AvalonTimeRedSkelton": "", "RaleighCigaretteProgramStarringRedSkelton": "", "RedSkeltonJuniorsSecret": ""},
+   "years": [1939, 1953],
+   "minutes": [["1939-01-01", 20, 65]],
+   "says": "skelton|raleigh|avalon|tide",
+   "titles": {"1939-01-07": "Red's First Broadcast", "1943-03-30": "Swindling Rackets", "1939-07-08": "Fourth of July Picnic"}
+  },
+  "Edgar Bergen and Charlie McCarthy": {
+   "search": ["Edgar Bergen", "Charlie McCarthy", "Chase and Sanborn", "Chase Sanborn"],
+   "index": [["(?:The New )?Edgar Bergen Hour", "", ""], ["(?:The )?Edgar Bergen and Charlie McCarthy(?: Show)?", "", ""], ["(?:The )?Charlie McCarthy Show", "", ""], ["(?:The )?Chase (?:and|&) Sanborn (?:Hour|Program)", "1937-05-09", "1948-12-31"]],
+   "sets": {"edgar-bergen-1937-12-12-32-guest-mae-west": "", "ChaseAndSanbornHour_201606": "", "ChaseAndSanbornHour": ""},
+   "years": [1937, 1956],
+   "minutes": [["1937-01-01", 20, 65]],
+   "not": "remembers radio|retrospective",
+   "says": "bergen|mccarthy|charlie|mortimer|chase"
+  },
+  "The Eddie Cantor Show": {
+   "search": ["Eddie Cantor"],
+   "index": [["(?:The )?Eddie Cantor Show", "", ""], ["(?:The )?Chase (?:and|&) Sanborn (?:Hour|Program)", "1931-09-01", "1934-12-31"]],
+   "sets": {"chaseandsanbornhour1931122015firstsongcarolinamoon": "", "TheEddieCantorShow": "", "EddieCantorEddieCantorShowPabst481001079GuestWilliamPowell": "", "otr_eddiecantor": "", "TexacoTowneddieCantor": ""},
+   "years": [1931, 1954],
+   "minutes": [["1931-01-01", 20, 65]],
+   "not": "condon|duffy.s tavern",
+   "says": "cantor|eddie|ida"
+  },
+  "The Martin and Lewis Show": {
+   "search": ["Martin and Lewis", "Martin & Lewis", "Martin Lewis Show"],
+   "index": [["(?:The )?Martin and Lewis(?: Show)?", "", ""]],
+   "sets": {"MartinAndLewis_OldTimeRadio": "", "MartinLewisShow490512BurlIves": "", "MartinLewisShow490517GuestArthurTreacher": ""},
+   "years": [1948, 1953],
+   "minutes": [["1948-01-01", 20, 65]],
+   "says": "martin|lewis|dean|jerry"
+  },
+  "The Milton Berle Show": {
+   "search": ["Milton Berle"],
+   "index": [["(?:The )?Milton Berle Show", "", ""]],
+   "sets": {"Milton_Berle_47-48": "", "MiltonBerleShowopeningEndingSongsCommercialsDeleted": ""},
+   "years": [1939, 1949],
+   "minutes": [["1939-01-01", 20, 65]],
+   "says": "berle|philip morris"
+  },
+  "The Aldrich Family": {
+   "search": ["Aldrich Family", "Aldrich Famly", "Henry Aldrich"],
+   "index": [["(?:The )?Aldrich Family", "", ""]],
+   "sets": {"BDP_AldrichFamily": "", "the-aldrich-famly-otr": "", "TheAldrichFamily_201606": "", "TheAldrichFamily": "", "aldrich-family": "", "AldrichFamily": "", "AldrichFamilyJHMC": "", "aldrich-family-510215-531-henry-gets-a-job-in-swansons-supermarket-160-44-otrrpg": ""},
+   "years": [1939, 1953],
+   "minutes": [["1939-01-01", 20, 65]],
+   "undated": "index",
+   "says": "aldrich|henry|homer|jell-?o"
+  },
+  "The Baby Snooks Show": {
+   "search": ["Baby Snooks", "Fanny Brice", "Maxwell House Coffee Time"],
+   "index": [["(?:The )?Baby Snooks(?: Show)?", "", ""], ["Fanny Brice Frank Morgan", "", ""], ["Maxwell House Coffee Time", "", ""]],
+   "sets": {"OTR_Baby-Snooks": "", "BabySnooks_316": "", "BabySnooksOldTimeRadio": "", "BabySnooks": "", "TheBestOfFannieBriceSide2._20170704": ""},
+   "years": [1937, 1951],
+   "minutes": [["1937-01-01", 20, 65]],
+   "says": "snooks|daddy|fanny brice|jell-?o|sanka|tums",
+   "titles": {"1944-06-01": "Snooks's Screen Test"}
+  },
+  "Blondie": {
+   "search": ["Blondie"],
+   "index": [["Blondie(?: and Dagwood)?", "", ""]],
+   "sets": {"OtrBlondie": "", "Blondie_201712": ""},
+   "years": [1939, 1950],
+   "minutes": [["1939-01-01", 20, 65]],
+   "undated": "index",
+   "says": "blondie|dagwood|bumstead|dithers",
+   "titles": {"1950-01-05": "An Arab in Love with Blondie"}
+  },
+  "The Adventures of Archie Andrews": {
+   "search": ["Archie Andrews", "Adventures of Archie"],
+   "index": [["(?:The )?(?:Adventures of )?Archie Andrews", "", ""]],
+   "sets": {"480612ArchieHasACold": "", "Archie-Andrews": "", "ArchieAndrewsOTR": "", "OtrArchieAndrews50Episodes": "", "ArchieAndrews": "", "bdc_archie-andrews": ""},
+   "years": [1943, 1953],
+   "minutes": [["1943-01-01", 11, 65]],
+   "says": "archie|jughead|veronica|betty|riverdale"
+  },
+  "Lum and Abner": {
+   "search": ["Lum and Abner", "Lum & Abner"],
+   "index": [["Lum and Abner", "", ""]],
+   "sets": {"l-a-1953-11-20-xx-thanksgiving-in-pine-ridge": "", "Lum-and-Abner-OTR": "", "LumAbner1": ""},
+   "years": [1932, 1954],
+   "minutes": [["1932-01-01", 9, 35]],
+   "daily": "1932-01-01",
+   "whole": "sabotage rehearsal",
+   "says": "lum|abner|jot ?'?em|pine ridge|dick huddleston|grandpap|cedric|squire"
+  },
+  "Vic and Sade": {
+   "search": ["Vic and Sade", "Vic & Sade", "Vic Sade"],
+   "index": [["Vic and Sade", "", ""]],
+   "sets": {"vicandsadeotr": "", "VicSade1937-1939": "", "VicSade1940-1941": "", "VicSade1942-1947": "", "vicandsade1": "", "vicandsade2": "", "vicandsade3": "", "vicandsade4": "", "vicandsade5": "", "vic-sade-nbc-4-episodes-from-second-generation-reels": ""},
+   "years": [1932, 1947],
+   "minutes": [["1932-01-01", 8, 32]],
+   "daily": "1932-01-01",
+   "whole": "lodge speech",
+   "says": "vic|sade|rush|uncle fletcher|crisco|gook"
+  },
+  "Easy Aces": {
+   "search": ["Easy Aces"],
+   "index": [["Easy Aces", "", ""]],
+   "sets": {"easy-aces-45-xx-xx-749-jane-is-serving-on-jury-duty": "", "otr_easyaces": "", "EasyAces-MrAceJane-CasesOfMr.Ace": "^Ea\\d", "EasyAces291EpsMrAceJane17EpsCasesOfMr.Ace03EpsPg2": "^Ea\\d"},
+   "years": [1930, 1945],
+   "minutes": [["1930-01-01", 9, 16]],
+   "daily": "1930-01-01",
+   "numbers": "\\((\\d{2,4})\\)|(?:^|[ _])[Ee]pisode[ _](\\d{1,4})|^Ea(\\d{3})(?!\\d)|^EasyAces[-_](\\d{3})(?!\\d)",
+   "year": "1945",
+   "whole": "audition|rehears",
+   "says": "ace|jane|marge|anacin",
+   "titles": {"1937-08-03": "How Did Mr. Ace Meet Jane?"}
+  },
+  "Mr. Ace and Jane": {
+   "search": ["Mr Ace and Jane", "Mr. Ace and Jane", "Mr. Ace & Jane"],
+   "index": [["Mr\\.? Ace (?:and|&) Jane", "", ""]],
+   "sets": {"EasyAces-MrAceJane-CasesOfMr.Ace": "^MrAce", "ma-j-48-02-28-3-hiring-a-maid": "", "Mr.AceAndJane": "", "PublicDomainmr.aceandJANE": ""},
+   "years": [1948, 1949],
+   "minutes": [["1948-01-01", 20, 35]],
+   "says": "ace|jane"
+  },
+  "The Couple Next Door": {
+   "search": ["Couple Next Door"],
+   "index": [["(?:The )?Couple Next Door", "", ""]],
+   "sets": {},
+   "years": [1957, 1960],
+   "minutes": [["1957-01-01", 8, 32]],
+   "daily": "1957-01-01",
+   "whole": "dance recital",
+   "says": "couple|betsy|aunt effie|peg lynch|next door"
+  },
+  "The Goldbergs": {
+   "search": ["The Goldbergs", "Goldbergs"],
+   "index": [["(?:The )?Goldbergs", "", ""]],
+   "sets": {"goldbergs-1950-03-11-xx-income-tax-time": "", "the-goldbergs-otr": "", "Goldbergs": ""},
+   "years": [1929, 1950],
+   "minutes": [["1929-01-01", 8, 35]],
+   "daily": "1929-01-01",
+   "says": "goldberg|molly|jake|sammy|rosie|uncle david|oxydol|sanka"
+  },
+  "Bob and Ray": {
+   "search": ["Bob and Ray", "Bob & Ray"],
+   "index": [["Bob and Ray(?: Show)?", "", ""]],
+   "sets": {"bob-and-ray-1948-08-26-roving-reporter-ray-goulding": "", "otr_bobandray": "", "BobRay--bobRayPresentTheCbsRadioNetwork1959-60": "", "bandrfall48": "", "bob-ray-1956-mutual-from-wip-philadelphia-discs": "", "MatineeWithBobRay": "", "BobAndRayEarlyShows": ""},
+   "years": [1946, 1960],
+   "minutes": [["1946-01-01", 10, 65]],
+   "daily": "1946-01-01",
+   "whole": "ghostly rehearsal",
+   "says": "bob|ray|wally ballou|mary mcgoon|matinee",
+   "rename": [["^(?:Present the CBS Radio Network\\W*|Matinee with Bob and Ray\\W*)+", ""], ["^\\d\\d - [A-Z][a-z]+ \\d+,? \\d{4} - WIP.*$", ""]]
+  },
+  "The Bickersons": {
+   "search": ["Bickersons"],
+   "index": [["(?:The )?Bickersons", "", ""]],
+   "sets": {"bickersons_remastered": "", "bickersons_202103": ""},
+   "years": [1946, 1951],
+   "minutes": [["1946-01-01", 8, 65]],
+   "undated": "index",
+   "not": "best of",
+   "says": "bickerson|blanche|john|drene|ameche|langford"
+  },
+  "A Date with Judy": {
+   "search": ["A Date with Judy", "Date with Judy"],
+   "index": [["A Date with Judy", "", ""]],
+   "sets": {"a-date-with-judy-horse-races-aka-judy-goes-to-the-race-track-aka-the-evils-of-be": "", "a-date-with-judy-46-04-16-158-father-invests-in-a-race-horse-256-44": "", "ADateWithJudy": "", "A_Date_With_Judy": "", "ADateWithJudy14Eps": "", "a-date-with-judy": "", "a-date-with-judy-47-02-18-mr-foster-tries-to-rest-otr": ""},
+   "years": [1941, 1950],
+   "minutes": [["1941-01-01", 20, 65]],
+   "says": "judy|foster|oogie|randolph|tums"
+  },
+  "Meet Corliss Archer": {
+   "search": ["Corliss Archer"],
+   "index": [["Meet Corliss Archer", "", ""]],
+   "sets": {"MeetCorlissArcher_14": "", "Meet_corliss_archer_part1": "", "Meet_Corliss_Archer_Part-2": ""},
+   "years": [1943, 1956],
+   "minutes": [["1943-01-01", 20, 65]],
+   "undated": "index",
+   "not": "wbai|interview with",
+   "says": "corliss|archer|dexter|campbell"
+  },
+  "My Little Margie": {
+   "search": ["My Little Margie"],
+   "index": [["My Little Margie", "", ""]],
+   "sets": {"my-little-margie-otr": "", "MyLittleMargie550612CampingTripToTheLake": "", "MyLittleMargie550612TripToSilverLakeakaSpendingTheNightOnTheRoof": "", "MyLittleMargie_201712": "", "BDP_MyLittleMargie": "", "MyLittleMargie": ""},
+   "years": [1952, 1955],
+   "minutes": [["1952-01-01", 20, 65]],
+   "undated": "index",
+   "says": "margie|albright|philip morris|honeywell"
+  },
+  "Mr. and Mrs. Blandings": {
+   "search": ["Mr. and Mrs. Blandings", "Mrs Blandings", "Mrs. Blandings"],
+   "index": [["Mr\\.? and Mrs\\.? Blandings", "", ""]],
+   "sets": {"MrMrsBlandingsOtrSitcomOldTimeRadioComedy.caryGrantBetsyDrake": ""},
+   "years": [1950, 1951],
+   "minutes": [["1950-01-01", 20, 65]],
+   "undated": "index",
+   "says": "blandings|cary grant|betsy"
+  },
+  "Amos 'n' Andy": {
+   "search": ["Amos n Andy", "Amos and Andy", "Amos & Andy", "Amos 'n' Andy"],
+   "index": [["(?:The )?Amos 'n' Andy(?: Show)?", "", ""], ["(?:The )?Amos (?:and|&|n) Andy(?: Show)?", "", ""]],
+   "sets": {"BJP_AmosAndAndy": "", "Amos_N_Andy": "", "a-a-1948-11-14-183-tourist-sightseeing-agency-aka-ny-sightseeing-agency-aka-andy": "", "AmosnAndy_201608": "", "OTR_Amos_Andy_172_Episodes": "", "amosandy1": ""},
+   "years": [1943, 1955],
+   "minutes": [["1943-01-01", 20, 65]],
+   "not": "music hall",
+   "says": "amos|andy|kingfish|sapphire|rinso|lightnin"
+  },
+  "Beulah": {
+   "search": ["Beulah Show", "Beulah"],
+   "index": [["(?:The )?Beulah(?: Show)?", "", ""]],
+   "sets": {"TheBeulahShow_201606": "", "TheBeulahShow": "", "Beulah": "", "Beulah_932": "", "BDP_TheBeulahShow": ""},
+   "years": [1945, 1954],
+   "minutes": [["1945-01-01", 20, 65], ["1947-11-01", 10, 35]],
+   "daily": "1947-11-01",
+   "says": "beulah|henderson|oriole|bill jackson"
+  },
+  "The Jimmy Durante Show": {
+   "search": ["Jimmy Durante"],
+   "index": [["(?:The )?Jimmy Durante(?: and Garry Moore)?(?: Show)?", "", ""]],
+   "sets": {"TheJimmyDuranteShow_201802": "", "TheJimmyDuranteShow": "", "Jimmy_Durante_And_Garry_Moore_Show": ""},
+   "years": [1943, 1950],
+   "minutes": [["1943-01-01", 20, 65]],
+   "says": "durante|jimmy|garry moore|rexall|camel"
+  },
+  "The Judy Canova Show": {
+   "search": ["Judy Canova"],
+   "index": [["(?:The )?Judy Canova Show", "", ""]],
+   "sets": {"The.Judy.Canova.Show": ""},
+   "years": [1943, 1953],
+   "minutes": [["1943-01-01", 20, 65]],
+   "says": "canova|judy|pedro|geranium"
+  },
+  "It Pays to Be Ignorant": {
+   "search": ["It Pays to Be Ignorant", "Pays to be Ignorant", "ItPaysToBeIgnorant"],
+   "index": [["It Pays to Be Ignorant", "", ""]],
+   "sets": {"ItPaysToBeIgnorant": "", "ItPaysToBeIgnorant_383": "", "ItPaysToBeIgnorantOtr": ""},
+   "years": [1942, 1951],
+   "minutes": [["1942-01-01", 20, 65]],
+   "undated": "index",
+   "says": "ignorant|howard|shelton|mcconnell|lulu"
+  },
+  "You Bet Your Life": {
+   "search": ["You Bet Your Life"],
+   "index": [["You Bet Your Life", "", ""]],
+   "sets": {"you-bet-your-life-1952-02-20-160-secret-word-heart": "", "you_bet_your_life_05162024": "", "YouBetYourLife1947to1949": "", "YouBetYourLifeFourFrom1950": "", "YouBetYourLife_530": ""},
+   "years": [1947, 1960],
+   "minutes": [["1947-01-01", 20, 40]],
+   "not": "\\btv\\b|television|unedited|best of",
+   "says": "groucho|secret word|de ?soto|fenneman|elgin|marx",
+   "rename": [["^\\W*(?:Secret Word\\W*)?(\\w.*?)\\W*$", "Secret Word: \\1"]]
+  },
+  "The Alan Young Show": {
+   "search": ["Alan Young Show", "Alan Young"],
+   "index": [["(?:The )?Alan Young Show", "", ""]],
+   "sets": {"AlanYoungShow_259": "", "otr_alanyoung": ""},
+   "years": [1944, 1949],
+   "minutes": [["1944-01-01", 20, 65]],
+   "says": "alan young|alan|dittenfeffer|ipana|tums"
+  },
+  "The Jack Carson Show": {
+   "search": ["Jack Carson"],
+   "index": [["(?:The )?(?:New )?Jack Carson Show", "", ""]],
+   "sets": {},
+   "years": [1943, 1956],
+   "minutes": [["1943-01-01", 20, 65]],
+   "says": "carson|campbell|treacher"
+  },
+  "Ethel and Albert": {
+   "search": ["Ethel and Albert", "Ethel & Albert"],
+   "index": [["Ethel and Albert", "", ""], ["(?:The )?Private Lives of Ethel and Albert", "", ""]],
+   "sets": {"EthelAlbertJHMC": ""},
+   "years": [1944, 1950],
+   "minutes": [["1944-01-01", 10, 35]],
+   "daily": "1944-01-01",
+   "undated": "index",
+   "says": "ethel|albert|susy|arbuckle"
+  },
+  "The Stan Freberg Show": {
+   "search": ["Stan Freberg"],
+   "index": [["(?:The )?Stan Freberg Show", "", ""]],
+   "sets": {"stan_freberg_show": ""},
+   "years": [1957, 1957],
+   "minutes": [["1957-01-01", 20, 35]],
+   "says": "freberg|billy may|daws"
+  },
+  "The Henry Morgan Show": {
+   "search": ["Henry Morgan", "Here's Morgan"],
+   "index": [["(?:The )?Henry Morgan Show", "", ""], ["Here'?s Morgan", "", ""]],
+   "sets": {"henrymorganshowotr": "", "TheHenryMorganShowPartOne": "", "TheHenryMorganShowPartTwo": "", "TheHenryMorganShowPartThree": "", "heres-morgan-1-march-26-1942-starring-henry-morgan-wor-ny": ""},
+   "years": [1940, 1950],
+   "minutes": [["1940-01-01", 11, 65]],
+   "not": "afloat",
+   "says": "morgan|gerard|arnold stang|eversharp",
+   "rename": [["^Here's Morgan - \\d+ - .*$", ""]]
+  },
+  "The Magnificent Montague": {
+   "search": ["Magnificent Montague"],
+   "index": [["(?:The )?Magnificent Montague", "", ""]],
+   "sets": {"magnificent-montague-1951-03-30-21-cuckoo-clock": "", "MagnificentMontague": "", "The_Magnificent_Montague": ""},
+   "years": [1950, 1951],
+   "minutes": [["1950-01-01", 20, 65]],
+   "says": "montague|woolley|agnes|lily"
   }
  }
 }
