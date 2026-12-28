@@ -503,7 +503,8 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   begins at 5 AM): Monday to Friday nights, each block the morning after its night's date. `tools/wemp_draft.py` drafts them from
   the fourth survey's every night of Bell (`research/library/artbell.json.gz`): the show of the same date in the year
   sharing the calendar; else the same date in the nearest year; else the nearest date, up to three days off, that
-  isn't another drafted night's own. A night counts if it is one recording of two hours or more, and none airs twice.
+  isn't another drafted night's own. A night counts if it is one recording of two hours or more, and none airs twice;
+  one the Archive has under another night's date is left out (`ANOTHER_NIGHT`).
   Under Coast to Coast AM's clock the block holds 2 h 55 min of the show, so a typical night (2.7 h) runs about 13
   minutes short: it plays again from the top for what's left, as the clock's own repeated hour did, a stretch of its file
   (`"file|seconds|title|from|to"`, which `applyLevels` keeps within the recording's sound), and stops at its last
@@ -664,7 +665,7 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     tape of a country station's first, 1991 to 2012); The Rest of the Story, KORN's sports (Mitchell, South Dakota) and
     60-Second Science at 4; Sports Talk (WJZM) on Monday and Thursday, the day's records on the others; and as the days
     lengthen, a radio play at 6, or an Iowa ball game on summer Tuesdays and Fridays.
-  - *Saturday:* bluegrass, KDTH's high school coaches at 8 while their teams play (late August to mid-February), the
+  - *Saturday:* bluegrass, KDTH's high school coaches at 8 while their teams play (late August to 20 February), the
     swap shop, the kitchen, the garden, Tailgate Talk, the season's high school game at 1, and records after it.
     *Sunday:* Standard Time, church and gospel records from 8 to 10, old records, a game at 1 (from April to early
     October a White Sox broadcast of the 1970s, near the date it was played: Matt's call of 22 Dec 2026), then a
@@ -685,12 +686,14 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     `research/kotw/heard.json`, each with why.
 - **Which episode airs** (`pick()`). The one dated nearest the day in the year, on its own weekday where it can be, so a
   show talks of the season it's heard in; a holiday's own shows stay with the holiday; one dated later in the month is
-  kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); Today in
-  History, whose host says what day it is, airs on that date alone (`today`), so a day it has none for goes without; and
-  a set with no dates goes on in its order. What fills out an hour is from within 45 days of the day in the year
+  kept for its own week, and one from before Christmas isn't played after it, where there's another (`apart()`); Today
+  in History, whose host says what day it is, airs on that date alone (`today`), so a day it has none for goes without;
+  and a set with no dates goes on in its order. What fills out an hour is from within 45 days of the day in the year
   (`SEASON`), or it isn't played: an interview is about what's coming up. So is a farm report, and a Chamber of Commerce
   note (`TIMELY`): there are 40 of the one and 46 of the other, and noon goes without rather than hear one again within
-  four months. Five of WPXN's 23 tapes cover its afternoon at their own hours; between those, one from the middle of the
+  four months. An interview from another time of year can be put in by hand once what's said in it has been read and
+  none of it belongs to that season, as in the weeks of 15 and 22 February 2027, January having used up most of the
+  winter's. Five of WPXN's 23 tapes cover its afternoon at their own hours; between those, one from the middle of the
   day plays as records do (`MIDDAY`). A show heard on several days of a week has its episodes given out together
   (`strips()`). None airs again until all of its show has, and four months on. Many a recording is on the Archive two or
   more times over, under other names or in other items: `tools/kotw_shows.py` keeps one of each.
