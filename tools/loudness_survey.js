@@ -13,8 +13,8 @@
 //       measured by an earlier rule (TAPE_V). OUT is rewritten only if something changed. Each record keeps the
 //       SHA-1 of the file it measured, which the weekly check compares with the Archive's (audit S7); a record from
 //       before takes the Archive's, from the check named by --redo-from, if the size still matches.
-//   node tools/loudness_survey.js plan LIST OUT [--retry-errors] [--redo-tapes]
-//       says what measure would measure, and on how many machines; for the measuring workflow (measure.yml)
+//   node tools/loudness_survey.js plan LIST OUT [--retry-errors] [--redo-tapes] [--machines N]
+//       says what measure would measure, and on how many machines, N at most; for the measuring workflow (measure.yml)
 //   node tools/loudness_survey.js report OUT        prints a summary by pool, as Markdown
 //
 // archive.org can't be reached from every machine, so the weekly Archive check workflow runs measure on
@@ -259,15 +259,15 @@ function dumpRecord(out) {
 // their results after).
 // What a measuring run would measure, worked out as survey() works it out but measuring nothing (audit M4): the list's
 // files OUT holds no record of, once those to measure again are set aside. And how many machines to share them over,
-// one for every ten hours of sound and twenty at most: a machine measures many times that in its five and a half
-// hours, so a run of a few new files doesn't wait for twenty machines to start.
-function plan(samplePath, outPath, { retryErrors = false, redoTapes = false } = {}) {
+// one for every ten hours of sound, which take it ten minutes or so, and no more than `most`: so a run of a few new
+// files doesn't wait for a dozen machines to start.
+function plan(samplePath, outPath, { retryErrors = false, redoTapes = false, most = Infinity } = {}) {
   const sample = JSON.parse(fs.readFileSync(samplePath, 'utf8')), out = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : { files: [] };
   const tapes = redoTapes ? new Set(sample.files.filter((s) => s.cm === 'grid').map((s) => s.id + '/' + s.f)) : null;
   prune(out, { retryErrors, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)), voice: wantsVoice(sample), stops: wantsPauses(sample) });
   const done = new Set(out.files.map((x) => x.id + '/' + x.f)), todo = sample.files.filter((s) => !done.has(s.id + '/' + s.f));
   const hours = todo.reduce((h, s) => h + (s.d || 0), 0) / 3600;
-  return { files: sample.files.length, todo: todo.length, hours, machines: todo.length ? Math.min(20, Math.max(1, Math.ceil(hours / 10))) : 0 };
+  return { files: sample.files.length, todo: todo.length, hours, machines: todo.length ? Math.min(most, Math.max(1, Math.ceil(hours / 10))) : 0 };
 }
 
 // The record written whole or not at all: a run stopped while it writes (a step's time limit) keeps the one before.
@@ -380,7 +380,7 @@ const run = { pick: () => pick(args[0] === 'all', args[0] === 'all' ? args[1] : 
   measure: () => survey(args[0], args[1], { max: opt('--max') ? +opt('--max') : Infinity, retryErrors: args.includes('--retry-errors'), redoFrom: opt('--redo-from'), redoTapes: args.includes('--redo-tapes'), shard: opt('--shard') }),
   merge: () => merge(args[0], args.slice(1)),
   plan: () => {
-    const p = plan(args[0], args[1], { retryErrors: args.includes('--retry-errors'), redoTapes: args.includes('--redo-tapes') });
+    const p = plan(args[0], args[1], { retryErrors: args.includes('--retry-errors'), redoTapes: args.includes('--redo-tapes'), most: +opt('--machines') || undefined });
     console.log(`${p.todo} of ${p.files} files to measure, ${Math.round(p.hours)} hours of sound, on ${p.machines} machine${p.machines === 1 ? '' : 's'}`);
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `todo=${p.todo}\nshards=${JSON.stringify([...Array(p.machines).keys()])}\n`);
   } }[cmd];
