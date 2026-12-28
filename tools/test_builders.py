@@ -447,7 +447,9 @@ check(byhand == 'The Runaway Boy', f'a title put right by hand airs as {byhand!r
 print(f"the comedies' titles: {len(TITLES) + 1} read")
 
 # Which of a broadcast's copies airs, by how long each is and how clear (research/comedies/hear.py), and a show filed under
-# another's name, apart from it once it has a title by hand (copies.py).
+# another's name, apart from it once it has a title by hand (copies.py); and the two settings that say by hand what the
+# recordings don't: how long a series' slot was, and a date whose recordings are all of one broadcast (alike.py).
+import alike  # noqa: E402
 import copies  # noqa: E402
 import hear  # noqa: E402
 
@@ -462,11 +464,22 @@ for what, two, want in CHOICES:
     check(got == want, f'of two copies it should be {what}, not number {got}')
 show = {'index': [], 'sets': {'a-set': None}, 'years': [1939, 1953], 'minutes': [['1939', 20, 40]], 'daily': '1939-01-01'}
 stray = {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1790, 64], ['Show xx-xx-xx Girl Trouble.mp3', 1790, 64]]}}
-for named, want in (({}, [('1952-09-28', 'Girl Trouble', 2)]),
-                    ({'a-set/Show xx-xx-xx Girl Trouble.mp3': 'Detention'}, [('1952-09-28', 'Girl Trouble', 1), ('', 'Detention', 1)])):
-    got = [(b['d'], b['t'], len(b['c'])) for b in copies.kept('Show', {**show, 'undated': 'all', 'named': named}, stray)]
-    check(got == want, f'two files of one title, {len(named)} of them titled by hand: {got}')
-print(f"the comedies' copies: {len(CHOICES) + 2} choices tried")
+named = {'a-set/Show xx-xx-xx Girl Trouble.mp3': 'Detention'}
+for told, want in (({'undated': 'all'}, [('1952-09-28', 'Girl Trouble', 2)]),
+                   ({'undated': 'all', 'named': named}, [('1952-09-28', 'Girl Trouble', 1), ('', 'Detention', 1)]),
+                   ({'named': named}, [('1952-09-28', 'Girl Trouble', 1), ('', 'Detention', 1)])):
+    got = [(b['d'], b['t'], len(b['c'])) for b in copies.kept('Show', {**show, **told}, stray)]
+    check(got == want, f'two files of one title, with {told}: {got}')
+sketches = [{'title': 'A set', 'files': [[f'Show 1948-05-{day} Sketch.mp3', 640, 64]]} for day in (14, 21, 28)]
+for told, want in (({}, 900), ({'slot': 30}, 1800)):
+    got = {b['slot'] for b in copies.kept('Show', {**show, 'sets': {'0': None, '1': None, '2': None}, 'minutes': [['1939', 9, 40]], **told}, {str(n): x for n, x in enumerate(sketches)})}
+    check(got == {want}, f'ten minutes out of a show, {told or "no slot given"}: a slot of {got} seconds, not {want}')
+apart = [('1945-09-08', [alike.sketch(words) for words in both]) for both in (('Prell shampoo leaves your hair radiantly clean', 'Peg says the car needs a new tire today'),
+                                                                              ('What a revolting development this is said Riley', 'Junior broke his bicycle on the way home from school'))]
+for one, want in (((), 2), (('1945-09-08',), 1)):
+    got = len(set(alike.groups(apart, one=one)))
+    check(got == want, f"two recordings of a date with no words in common, the date {'said' if one else 'not said'} to be one broadcast's: {got} broadcasts")
+print(f"the comedies' copies: {len(CHOICES) + 7} choices tried")
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

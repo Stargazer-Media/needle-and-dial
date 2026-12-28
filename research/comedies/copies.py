@@ -400,29 +400,30 @@ def broadcasts(name, cfg, items, say=None):
             + [{'d': '', 'n': 0, 't': best_title(cs), 'c': cs} for _, cs in sorted(loose.items())])
 
 
-def slotted(bs):
+def slotted(bs, minutes=None):
     """The broadcasts, in order, each with how long its slot was ('slot', in seconds): the least that its copies fit, give or
     take a tape's speed and ends; or what most of the dozen around it had, when hardly any of those were in one like that:
-    the half of an hour's show was in an hour."""
+    the half of an hour's show was in an hour. A series that says how long its slot was (slot, in minutes) had that one:
+    most of The Bickersons' recordings are ten minutes out of a half hour's show."""
     def least(b):
         return next((s for s in SLOTS if statistics.median(c['s'] for c in b['c']) <= OVER * s), SLOTS[-1])
     own = [least(b) for b in bs]
     for n, b in enumerate(bs):
         near = Counter(own[max(0, n - 6):n] + own[n + 1:n + 7])
-        b['slot'] = own[n] if near[own[n]] * 4 >= near.total() else near.most_common(1)[0][0]
+        b['slot'] = 60 * minutes if minutes else own[n] if near[own[n]] * 4 >= near.total() else near.most_common(1)[0][0]
     return bs
 
 
 def kept(name, cfg, items):
-    """The broadcasts of a series worth hearing: those with a date that holds, or a number; and, for a series with few of
-    those (undated: "index", the ones a cataloger titled; "all"), the ones with neither, when no dated one has their title
-    or is as long to the second as half of their copies or more, or when they're titled by hand."""
+    """The broadcasts of a series worth hearing: those with a date that holds, or a number, or a title by hand; and, for a
+    series with few of those (undated: "index", the ones a cataloger titled; "all"), the ones with none of them, when no
+    dated one has their title or is as long to the second as half of their copies or more."""
     bs = broadcasts(name, cfg, items)
     sure = [b for b in bs if (b['d'] or b['n']) and not b.get('off')]
-    more = [b for b in bs if not b['d'] and not b['n'] and (cfg.get('undated') == 'all' or (cfg.get('undated') == 'index' and any(c['x'] for c in b['c'])))]
+    more = [b for b in bs if not b['d'] and not b['n'] and (cfg.get('undated') == 'all' or any(c.get('own') or (c['x'] and cfg.get('undated') == 'index') for c in b['c']))]
     long = {(c['s'], c['k']) for b in sure for c in b['c']}
     fresh = lambda b: 2 * sum((c['s'], c['k']) in long for c in b['c']) < len(b['c']) and max((alike(b['t'], o['t'], name) for o in sure), default=0) < 0.5  # noqa: E731
-    return slotted(sure + [b for b in more if any(c.get('own') for c in b['c']) or fresh(b)])
+    return slotted(sure + [b for b in more if any(c.get('own') for c in b['c']) or fresh(b)], cfg.get('slot'))
 
 
 def best_title(cs, right=None):

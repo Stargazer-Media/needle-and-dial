@@ -47,11 +47,13 @@ def shares(heard):
     return {(a, b): tuple(got[which] / min(len(rare[a][which]), len(rare[b][which])) if got[which] else 0 for which in (0, 1)) for (a, b), got in both.items()}
 
 
-def groups(heard, known=(), apart=()):
+def groups(heard, known=(), apart=(), one=()):
     """A number for each recording of a series, the same for those of one broadcast (shares()). Of two under one date, or
     under two that are one broadcast's by somebody else's word (known, pairs of dates), the opening alone is sign enough, or
     the middle: a copy with its start cut off has the same words at another place, and a noisy one half of them misheard.
-    apart has pairs of dates that aren't one, however alike: a script the show did again."""
+    apart has pairs of dates that aren't one, however alike: a script the show did again. one has dates whose recordings are
+    all of one broadcast, by hand: a copy with the opening commercial and one without can have no words in common there, nor
+    in their middles, which come two minutes apart."""
     of = list(range(len(heard)))
 
     def first(k):
@@ -66,4 +68,8 @@ def groups(heard, known=(), apart=()):
         if (min(opening, middle) >= EACH and opening + middle >= BOTH) or (said and max(opening, middle) >= ALONE):
             a, b = sorted((first(a), first(b)))
             of[b] = a
+    for date in one:
+        its = sorted({first(k) for k, (d, _) in enumerate(heard) if d == date})
+        for k in its[1:]:
+            of[k] = its[0]
     return [first(k) for k in range(len(heard))]
