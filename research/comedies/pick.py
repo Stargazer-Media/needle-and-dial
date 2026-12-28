@@ -68,27 +68,33 @@ def faint(q, words):
 
 
 def settled(rows):
-    """Which copy each of a series' broadcasts is played from, {its place in rows: the copy's number}; and those with only
-    another's recording, {its place: that other's}.
+    """Which copy each of a series' broadcasts is played from, {its place in rows: (the place of the broadcast the copy was
+    under, the copy's number)}; and those with only another's recording, {its place: that other's}.
 
     A recording heard under two dates (alike.groups) goes to the one that more of its copies are of, less those that
     aren't, then to the date with more copies, then to the better-sounding; the other date takes another recording heard
-    under it, if there is one. A recording that names its series and that nobody of our own day introduces comes first."""
+    under it, if there is one. A recording that names its series and that nobody of our own day introduces comes first.
+    It's played from the best copy of it, whichever date that was under: a wrong date, or a title with no date, may be on
+    the best there is."""
     heard = [(n, h) for n, r in enumerate(rows) for h in r['row']['heard'] if h['n'] in r['clear']]
-    of = defaultdict(list)  # {(a broadcast, a recording): what was heard of it there}
+    of, copies_of = defaultdict(list), defaultdict(list)  # {(a broadcast, a recording): what was heard of it there}, {a recording: [(a broadcast, what was heard of it there)]}
     for (n, h), group in zip(heard, alike.groups([(n, h['sketch']) for n, h in heard]), strict=True):
         of[n, group].append(h)
+        copies_of[group].append((n, h))
 
     def claim(at):
         r, hs = rows[at[0]], of[at]
         return (max(map(hear.fit, hs)), bool(r['b']['d']), 2 * len(hs) - len(r['row']['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
                 max(hear.score(r['cs'][h['n']], r['qs'][h['n']]) for h in hs))
+
+    def best(group):  # all of about one length, or their middles wouldn't match
+        good = max(hear.fit(h) for _, h in copies_of[group])
+        its = [(n, h['n']) for n, h in copies_of[group] if hear.fit(h) == good]
+        return its[hear.choose([rows[n]['cs'][k] for n, k in its], [rows[n]['qs'][k] for n, k in its])]
     out, taken = {}, {}
     for n, group in sorted(of, key=claim, reverse=True):
         if n not in out and group not in taken:
-            r, best = rows[n], max(map(hear.fit, of[n, group]))
-            ns = {h['n'] for h in of[n, group] if hear.fit(h) == best}
-            taken[group], out[n] = n, hear.choose(r['cs'], [q if k in ns else None for k, q in enumerate(r['qs'])])
+            taken[group], out[n] = n, best(group)
     return out, {n: taken[group] for n, group in of if n not in out}
 
 
@@ -123,9 +129,9 @@ def picks(say=None):
             why['a recording again'] += 1
             say.append(f"again: {rows[n]['what']} = {rows[other]['b']['d']} {rows[other]['b']['t']}")
         out[name] = []
-        for n, k in sorted(chosen.items()):
-            r, c = rows[n], rows[n]['cs'][k]
-            h = next(h for h in r['row']['heard'] if h['n'] == k)
+        for n, (m, k) in sorted(chosen.items()):
+            r, c = rows[n], rows[m]['cs'][k]
+            h = next(h for h in rows[m]['row']['heard'] if h['n'] == k)
             out[name].append([c['i'], c['f'], c['s'], titled(r['b'], cfg), r['b']['d'] or cfg.get('year', '')])
             if r['what'].split(' | ')[1] not in cfg.get('fine', []) and (h['modern'] or not h['says'] or sum(h['words']) < 60):
                 flagged.append(f"{r['what']} | says {h['says']} words {h['words']} {' '.join(h['modern'])}")
