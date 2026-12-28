@@ -226,9 +226,9 @@ def found(b, known):
 
 def twice(name, cfg, bs, known):
     """The broadcasts of a series, of those heard, to hear every copy of: those whose recording another date has too
-    (alike.py), those on the dates that collectors have found mistaken for one another (series.json's "wrong"), and those
-    that somebody of our own day introduces on every copy heard so far."""
-    heard, out = [], {(name, d) for was, right in cfg.get('wrong', {}).items() for d in (was, *right)}
+    (alike.py), those on the dates that collectors have found mistaken for one another (series.json's "wrong"), those named
+    there for some other doubt ("hear"), and those that somebody of our own day introduces on every copy heard so far."""
+    heard, out = [], {(name, d) for d in [*cfg.get('hear', []), *(d for was, right in cfg.get('wrong', {}).items() for d in (was, *right))]}
     for b in bs:
         at, hs = place([name, when(b), b['t']]), found(b, known)[2]
         heard += [(at, h['sketch']) for h in hs]
