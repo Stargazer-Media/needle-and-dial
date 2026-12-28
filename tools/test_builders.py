@@ -92,6 +92,9 @@ BUILDS = [
     ('research/spots/build.py', [], ['research/spots', 'research/library/spots.json.gz', 'tools/wemp_week.py', 'tools/wemp_points.py', 'tools/mp3_marks.py', 'tools/ndlib.py',
                                      'src/stations.json', 'src/site.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json'],
      ['catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json']),
+    # And the AM and FM pirates' weeks (Matt's go of 27 Dec 2026), from what plan558.py and plan879.py laid out.
+    ('research/pirates/build.py', [], ['research/pirates', *[f'research/library/{p.name}' for p in sorted((ROOT / 'research' / 'library').glob('pirates_whole_*.json.gz'))]],
+     ['catalog/fm879.json', 'catalog/am558.json']),
     # And Easter's programs, on the dates of the year they stand for.
     ('research/easter/build.py', ['--year', json.loads((ROOT / 'catalog' / 'easter.json').read_text(encoding='utf-8'))['from'][:4]],
      ['research/easter', 'research/library', 'research/archive.py', 'research/scrub.py', 'research/jukebox/easter.json',

@@ -44,6 +44,18 @@ A week the catalog already has is left as it is, because the best weeks are read
 
 A tape's dead air is left out by itself, at its start and end and where a break was wiped, but not a hole in the middle of a song: there, take out the song, from the end of the one before it to the first of the host's words that don't look back on it. And where a tape cuts its own host off at its end, end it at the last finished sentence: a last pair in `set`, from the quiet after that to the tape's length. `--kotw look --all` shows how each tape's last words were heard.
 
+## 87.9's and 558's weeks
+
+The AM and FM pirates' weeks aren't made in the Sunday run. They're laid out some months ahead, by hand
+([schedule.md](schedule.md#879-and-558-the-pirates-on-fm-and-am)), and wait in the two stations' catalogs until Saturday's
+draft takes each one. When the last of them is near, lay out more: [the runbook](runbook.md#when-a-talk-station-has-no-lineup)
+has the commands.
+
+A recording that turns out not to be what its name says (another day, another station, in Dutch) goes into
+`research/pirates/fixes.json`, with what it is, or with why it's out. If a week that hasn't been drafted yet airs it, `python3 research/pirates/plan558.py
+--mend <Monday> <item>/<file>` lays out just the hours it had, the rest of the week as it stands. Then
+`python3 research/pirates/build.py` makes the catalogs again.
+
 ## Weekly snapshots
 
 Each week's schedule comes from a frozen copy of the catalog, so the program guide never shifts mid-week. `snapshots/2026-11-30.json` is the catalog in effect from Monday 30 November, 00:00 Central, until the next snapshot's Monday, which from 7 December starts at 00:00 Eastern ([schedule.md](schedule.md#the-week)); a week without a file of its own keeps the one before. Edits to `catalog/` therefore reach the air the following Monday.

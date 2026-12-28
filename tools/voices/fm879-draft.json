@@ -1,0 +1,78 @@
+{
+ "note": "87.9's draft lines, for the voice audition (tools/voices/audition.py --lines). The FM pirates' station, named for its frequency as 6925 is: no call letters or city of license, so its lines on the hour (legal) give the name. The last two show how a recording from another city, or another year, is introduced: the station's line, then the year's. Once the voice and the lines are approved they move to scripts.txt.",
+ "station": {
+  "key": "fm879",
+  "band": "FM",
+  "f": "87.9",
+  "call": "87.9",
+  "name": "87.9",
+  "fmt": "Pirate radio from San Francisco and other cities",
+  "say": "Eighty-seven nine.",
+  "city": ""
+ },
+ "calls": [
+  "87.9"
+ ],
+ "lines": [
+  {
+   "id": "legal-1",
+   "kind": "legal",
+   "text": "Eighty-seven nine. Pirate radio, from the far left of the dial."
+  },
+  {
+   "id": "legal-2",
+   "kind": "legal",
+   "text": "This is eighty-seven nine, broadcasting from the back of a café in San Francisco."
+  },
+  {
+   "id": "legal-3",
+   "kind": "legal",
+   "text": "You're listening to eighty-seven nine. The F C C would rather you didn't."
+  },
+  {
+   "id": "sweeper-1",
+   "kind": "sweeper",
+   "text": "No license, no playlist, no dress code. Eighty-seven nine."
+  },
+  {
+   "id": "sweeper-2",
+   "kind": "sweeper",
+   "text": "Punk, politics, and whoever walked in for coffee. Eighty-seven nine."
+  },
+  {
+   "id": "sweeper-3",
+   "kind": "sweeper",
+   "text": "Run by volunteers, fueled by espresso. Eighty-seven nine."
+  },
+  {
+   "id": "sweeper-4",
+   "kind": "sweeper",
+   "text": "San Francisco's pirates, and their friends from Boulder to Brooklyn. Eighty-seven nine."
+  },
+  {
+   "id": "sweeper-5",
+   "kind": "sweeper",
+   "text": "If it sounds like they're making it up as they go, they are. Eighty-seven nine."
+  },
+  {
+   "id": "sweeper-6",
+   "kind": "sweeper",
+   "text": "Small transmitter, big mouths. Eighty-seven nine."
+  },
+  {
+   "id": "trouble-1",
+   "kind": "trouble",
+   "text": "Eighty-seven nine. We're experiencing technical difficulties. Please stand by."
+  },
+  {
+   "id": "intro-1",
+   "kind": "intro",
+   "text": "From Pirate Cat Radio in San Francisco, as it aired in twenty eleven."
+  },
+  {
+   "id": "intro-2",
+   "kind": "intro",
+   "text": "From Green Light Radio in Boulder, Colorado, as it aired in twenty fourteen."
+  }
+ ]
+}

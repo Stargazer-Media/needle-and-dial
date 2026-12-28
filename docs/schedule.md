@@ -371,6 +371,49 @@ places every one and every station's week ends when it should.
     order. Each show's place comes from a hash of its own Archive item and file, so a show added to the library or
     taken out of it moves the others by its length and leaves their order alone.
 
+## 87.9 and 558: the pirates on FM and AM
+
+Matt's calls of 27 Dec 2026: two stations, named by their frequencies as 6925 is, on the air from Monday 4 January 2027.
+87.9 FM is Pirate Cat Radio of San Francisco in its last year, with the pirates of other American cities. 558 AM is the
+pirate ships and sea forts of the North Sea, 1964 to 1990, and took over the 1960s ships that 6925 had. Nothing is left out
+of either for what is said on it. The British and Irish pirates on land aren't on 558: they're a station of their own for
+later, and so are the ships that spoke only Dutch, Radio Veronica, Radio Mi Amigo and Radio Monique ([the
+roadmap](../README.md#roadmap)). Radio Caroline, Radio Northsea and Radio Atlantis had a service in each language, and 558
+has both, so that each station is whole: a tape in Dutch says so in its title, and moves to the Dutch station once there is
+one (`nl` in `research/pirates/ships.py`).
+
+- **Each keeps its own place's clock.** 558 is on London's and 87.9 on San Francisco's, and each moves its clocks when its
+  place does: in 2027, 87.9 on 14 March and 7 November, 558 on 28 March and 31 October. The schedule week still turns at
+  midnight Eastern, so 558's starts at 5 AM on Monday in London (4 AM in the two weeks of March when only America has
+  moved) and 87.9's at 9 PM on Sunday in San Francisco. The page shows every time in the listener's own zone.
+- **558: a tape is on at the hour it was made.** Most tapes' names give their hours, so the time a DJ gives is the time it
+  is in London, except on the ships off Holland, which kept its time: an hour ahead in winter from 1971. Their tapes are set
+  back that hour, and so are Caroline's from after she crossed to England where a name goes by Holland's clock (`hollands`
+  in `ships.py`). A tape already under way when the one before it ends is joined in progress, as a listener turning the dial
+  would. A tape without hours fills in where none with them is left, near the hours its DJs kept. A tape of Christmas, of a
+  station's first or last day, or of the night a ship went down waits for its date.
+- **87.9: Pirate Cat's shows are on when they were**, by the day of the week and the hour. Its recordings run from 7 March
+  2010 to 16 February 2011, and 2010's days of the week are 2027's, so from 8 March each show is on on its own date;
+  January and February replay 2011's, and 18 February to 6 March, which nobody recorded, November's. The other cities' shows,
+  and Pirate Cat's from other seasons, have the hours it left. A computer made its recordings at its shows' hours whether
+  or not anybody was on the air: about 110 of them have next to nothing on them and aren't used, and the dead air on 220
+  more is left out (`quiet.json`, which `quiet.py` reads from the Archive's own pictures of each recording's sound).
+- **Easter** (Matt's ask of 27 Dec 2026; Easter Sunday is 28 March in 2027). 558 replays Radio Caroline's Top 500 of Easter
+  1984 from Good Friday to Easter Monday, each part at its own hour, with Friday's and Monday's on again that night, as
+  Caroline ran Friday's. On Easter Sunday every tape but two short ones was made on an Easter Sunday, from 1964 to 1984.
+  Those hours are laid out by hand (`opening.json`), and the countdown's second hearing is the one exception to the nine
+  weeks. 87.9 has Pirate Cat's own Easter weekend, 2 to 5 April 2010, a week early, and the weekend before it a week late
+  (`EASTER` in `plan879.py`), with two of Boulder's Easter shows. A show named for Easter waits for Easter Sunday.
+- **Their weeks are laid out ahead**, by `research/pirates/plan558.py` and `plan879.py`, and `research/pirates/build.py`
+  makes the two catalogs from them. What airs in a week doesn't come back for nine. A week that isn't laid out would be
+  silence, as on 840: [the runbook](runbook.md#when-a-talk-station-has-no-lineup) says how to lay out more.
+- **How a slot plays** (`free` on the stations' lines; `freeSlot` in `src/engine/06-talk.js`). Both are stations of type
+  `talk` whose shows have no program clock. Each slot opens with a 12-second station break, in which the announcer says whose
+  recording it is and when it aired; 87.9's own shows, Pirate Cat's, have the station's name instead. Then the recordings play
+  straight through, over the top of the hour too, with no legal ID. A recording longer than its slot stops at its last
+  pause in the slot's last two minutes (`TALK_FREE`). What's left over goes to the station's name, its short pieces (the
+  ships' jingles and commercials, Boulder's drops: `research/pirates/pieces.json`) and the interval signal.
+
 ## 840: the night station and the daytimer
 
 Matt's calls of 9 Dec 2026. Both stations come on the dial on Monday 11 January 2027, the public beta's first day: WEMP by
