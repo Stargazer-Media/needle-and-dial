@@ -269,10 +269,11 @@ places every one and every station's week ends when it should.
   8 on weeknights, and Laugh Line's at their network times of the 1946 to 1947 season: on Tuesdays, say, Amos 'n' Andy
   at 9, Fibber McGee and Molly at 9:30, Bob Hope at 10 and Red Skelton at 10:30. Of the comedies added on 27 Dec, those
   whose night came only later in their run start it there (`begin`), with their earlier years after their last: Fibber
-  McGee and Molly on 15 March 1938, the first of its Tuesdays at 9:30, not with two and a half years of Mondays. A known
-  slot that the show before it runs into, or that the clock's rules can't start it on, is given up for that night, and
-  the show goes in with the rest. A serial, or a
-  series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so no chapter turns up out of
+  McGee and Molly on 15 March 1938, the first of its Tuesdays at 9:30, not with two and a half years of Mondays. So does
+  the Jack Benny Program, on 14 October 1934, the first of its Sundays at 7 (28 Dec), for a Sunday evening that's whole
+  from the first week. A known slot that the show before it runs into, or that the clock's rules can't start it on, is
+  given up for that night, and the show goes in with the rest. A serial, or a series of fewer than 26 episodes
+  (`short`), plays only in its slots (`slotOnly`), so no chapter turns up out of
   place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day; Planet Man, a serial
   without dates, is a strip (`strips`), its chapters in order on weeknights, and so is Easy Aces, whose copies have
   numbers and no dates. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`,
