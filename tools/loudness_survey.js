@@ -13,8 +13,8 @@
 //       measured by an earlier rule (TAPE_V). OUT is rewritten only if something changed. Each record keeps the
 //       SHA-1 of the file it measured, which the weekly check compares with the Archive's (audit S7); a record from
 //       before takes the Archive's, from the check named by --redo-from, if the size still matches.
-//   node tools/loudness_survey.js plan LIST OUT [--retry-errors] [--redo-tapes]
-//       says what measure would measure, and on how many machines; for the measuring workflow (measure.yml)
+//   node tools/loudness_survey.js plan LIST OUT [--retry-errors] [--redo-tapes] [--machines N]
+//       says what measure would measure, and on how many machines, N at most; for the measuring workflow (measure.yml)
 //   node tools/loudness_survey.js report OUT        prints a summary by pool, as Markdown
 //
 // archive.org can't be reached from every machine, so the weekly Archive check workflow runs measure on
@@ -227,13 +227,15 @@ async function download(url, to) {
 // 6925 builders leave out a file that failed, so it isn't on the weekly list, and without the record the next
 // build would put it back (on 3 Dec the weekly check dropped three, one a Jukebox side that wouldn't play).
 // A file the list wants the voice and floor of (vo: Story Hour's, which choose among readings of a story), measured
-// before they were kept, is measured again.
-function prune(out, { retryErrors, redo, tapes, list, voice } = {}) {
+// before they were kept, is measured again; so is one it wants the pauses of (cm), measured without them: a pirate ship's
+// tape that played whole in one week, and that a later week's slot stops short.
+function prune(out, { retryErrors, redo, tapes, list, voice, stops } = {}) {
   const before = out.files.length, key = (x) => x.id + '/' + x.f;
-  out.files = out.files.filter((x) => !(retryErrors && x.error && (!list || list.has(key(x)))) && !(redo && redo.has(key(x))) && !(tapes && !x.error && (x.tv || 1) < TAPE_V && tapes.has(key(x))) && !(voice && !x.error && x.voice === undefined && voice.has(key(x))));
+  out.files = out.files.filter((x) => !(retryErrors && x.error && (!list || list.has(key(x)))) && !(redo && redo.has(key(x))) && !(tapes && !x.error && (x.tv || 1) < TAPE_V && tapes.has(key(x))) && !(voice && !x.error && x.voice === undefined && voice.has(key(x))) && !(stops && !x.error && !Array.isArray(x.pz) && stops.has(key(x))));
   return before - out.files.length;
 }
 const wantsVoice = (sample) => new Set(sample.files.filter((s) => s.vo).map((s) => s.id + '/' + s.f));
+const wantsPauses = (sample) => new Set(sample.files.filter((s) => s.cm === 'spread').map((s) => s.id + '/' + s.f));
 const changedLength = (checkPath) => new Set(JSON.parse(fs.readFileSync(checkPath, 'utf8')).results.filter((r) => r.status === 'length' || r.status === 'changed').map((r) => r.id + '/' + r.f));
 // The SHA-1 of a downloaded file, read as it streams (a Mission Control tape runs to hundreds of MB).
 const sha1Of = (file) => new Promise((ok, no) => { const h = crypto.createHash('sha1'); fs.createReadStream(file).on('data', (d) => h.update(d)).on('end', () => ok(h.digest('hex'))).on('error', no); });
@@ -257,15 +259,15 @@ function dumpRecord(out) {
 // their results after).
 // What a measuring run would measure, worked out as survey() works it out but measuring nothing (audit M4): the list's
 // files OUT holds no record of, once those to measure again are set aside. And how many machines to share them over,
-// one for every ten hours of sound and twenty at most: a machine measures many times that in its five and a half
-// hours, so a run of a few new files doesn't wait for twenty machines to start.
-function plan(samplePath, outPath, { retryErrors = false, redoTapes = false } = {}) {
+// one for every ten hours of sound, which take it ten minutes or so, and no more than `most`: so a run of a few new
+// files doesn't wait for a dozen machines to start.
+function plan(samplePath, outPath, { retryErrors = false, redoTapes = false, most = Infinity } = {}) {
   const sample = JSON.parse(fs.readFileSync(samplePath, 'utf8')), out = fs.existsSync(outPath) ? JSON.parse(fs.readFileSync(outPath, 'utf8')) : { files: [] };
   const tapes = redoTapes ? new Set(sample.files.filter((s) => s.cm === 'grid').map((s) => s.id + '/' + s.f)) : null;
-  prune(out, { retryErrors, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)), voice: wantsVoice(sample) });
+  prune(out, { retryErrors, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)), voice: wantsVoice(sample), stops: wantsPauses(sample) });
   const done = new Set(out.files.map((x) => x.id + '/' + x.f)), todo = sample.files.filter((s) => !done.has(s.id + '/' + s.f));
   const hours = todo.reduce((h, s) => h + (s.d || 0), 0) / 3600;
-  return { files: sample.files.length, todo: todo.length, hours, machines: todo.length ? Math.min(20, Math.max(1, Math.ceil(hours / 10))) : 0 };
+  return { files: sample.files.length, todo: todo.length, hours, machines: todo.length ? Math.min(most, Math.max(1, Math.ceil(hours / 10))) : 0 };
 }
 
 // The record written whole or not at all: a run stopped while it writes (a step's time limit) keeps the one before.
@@ -276,7 +278,7 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
   const out = existed ? JSON.parse(fs.readFileSync(outPath, 'utf8'))
     : { started: new Date().toISOString(), ffmpeg: execFileSync('ffmpeg', ['-version']).toString().split('\n')[0], method: { block_ms: 100, rate: RATE, silent_dbfs: SILENT, quiet_db_below_program: QUIET, highpass_hz: HP }, files: [] };
   const tapes = redoTapes ? new Set(sample.files.filter((s) => s.cm === 'grid').map((s) => s.id + '/' + s.f)) : null;
-  const dropped = prune(out, { retryErrors, redo: redoFrom ? changedLength(redoFrom) : null, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)), voice: wantsVoice(sample) });
+  const dropped = prune(out, { retryErrors, redo: redoFrom ? changedLength(redoFrom) : null, tapes, list: new Set(sample.files.map((s) => s.id + '/' + s.f)), voice: wantsVoice(sample), stops: wantsPauses(sample) });
   if (dropped) console.log(`measuring ${dropped} again`);
   const adopted = redoFrom ? adoptSha1(out, redoFrom) : 0;
   if (adopted) console.log(`${adopted} measured before SHA-1s were kept take the Archive's`);
@@ -378,7 +380,7 @@ const run = { pick: () => pick(args[0] === 'all', args[0] === 'all' ? args[1] : 
   measure: () => survey(args[0], args[1], { max: opt('--max') ? +opt('--max') : Infinity, retryErrors: args.includes('--retry-errors'), redoFrom: opt('--redo-from'), redoTapes: args.includes('--redo-tapes'), shard: opt('--shard') }),
   merge: () => merge(args[0], args.slice(1)),
   plan: () => {
-    const p = plan(args[0], args[1], { retryErrors: args.includes('--retry-errors'), redoTapes: args.includes('--redo-tapes') });
+    const p = plan(args[0], args[1], { retryErrors: args.includes('--retry-errors'), redoTapes: args.includes('--redo-tapes'), most: +opt('--machines') || undefined });
     console.log(`${p.todo} of ${p.files} files to measure, ${Math.round(p.hours)} hours of sound, on ${p.machines} machine${p.machines === 1 ? '' : 's'}`);
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `todo=${p.todo}\nshards=${JSON.stringify([...Array(p.machines).keys()])}\n`);
   } }[cmd];

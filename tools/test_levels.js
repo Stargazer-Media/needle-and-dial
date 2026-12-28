@@ -50,6 +50,8 @@ eq([prune(st, { retryErrors: true, list: new Set(['a/1.mp3', 'a/2.mp3', 'b/3.mp3
 st = store(); eq([prune(st, { redo: new Set(['b/3.mp3']) }), st.files.map((x) => x.f)], [1, ['1.mp3', '2.mp3']], 'redo drops the changed one');
 st = store(); st.files.push({ id: 'b', f: '4.mp3', I: -21, gaps: [], tv: 2 }, { id: 'b', f: '5.mp3', I: -21, gaps: [] });
 eq([prune(st, { tapes: new Set(['a/1.mp3', 'a/2.mp3', 'b/4.mp3', 'b/5.mp3']) }), st.files.map((x) => x.f)], [2, ['2.mp3', '3.mp3', '4.mp3']], 'redo-tapes drops a tape measured by an earlier rule, not one by this rule, a failed one or a file that isn\'t a tape');
+st = { files: [{ id: 's', f: 'whole.mp3', I: -20 }, { id: 's', f: 'cut.mp3', I: -20, pz: [80] }, { id: 's', f: 'gone.mp3', error: 'HTTP 404' }] };
+eq([prune(st, { stops: new Set(['s/whole.mp3', 's/cut.mp3', 's/gone.mp3']) }), st.files.map((x) => x.f)], [1, ['cut.mp3', 'gone.mp3']], 'one a slot now stops, measured without its pauses, is measured again');
 
 // A tape's pauses for the hourly ID are laid on the tape as it plays, its long dead air closed up: 40 minutes of
 // talk with five minutes of dead air at 5 minutes in (closed to a second at each end) and two pauses, one a
@@ -77,13 +79,14 @@ merge(out, [put('p0.json', [old[0], { id: 'a', f: '2.mp3', I: -19, gaps: [[5, 9]
 console.log = log;
 eq(JSON.parse(fs.readFileSync(out, 'utf8')).files, [old[0], { id: 'a', f: '2.mp3', I: -19, gaps: [[5, 9]] }, { id: 'a', f: '3.mp3', I: -22 }, { id: 'b', f: '9.mp3', I: -18 }], 'merge: measured again replaces, a new failure doesn\'t, a mended one does, a new one joins');
 // plan (audit M4): what a measuring run would measure, worked out as measure works it out, and over how many
-// machines, one for every ten hours of sound and twenty at most.
+// machines, one for every ten hours of sound and as many at most as it's told.
 {
   const { plan } = require('./loudness_survey.js');
   const list = put('list.json', [{ id: 'a', f: '1.mp3', d: 600 }, { id: 'a', f: '3.mp3', d: 1200 }, { id: 'b', f: '9.mp3', d: 60 }, { id: 't', f: 'tape.mp3', d: 30 * 3600, cm: 'grid' }]);
   fs.writeFileSync(out, JSON.stringify({ files: [{ id: 'a', f: '1.mp3', I: -20 }, { id: 'a', f: '3.mp3', error: 'HTTP 503' }, { id: 't', f: 'tape.mp3', I: -30, tv: 1 }] }));
   eq(plan(list, out), { files: 4, todo: 1, hours: 60 / 3600, machines: 1 }, 'plan: only the file never measured');
   eq(plan(list, out, { retryErrors: true, redoTapes: true }), { files: 4, todo: 3, hours: (1200 + 60 + 30 * 3600) / 3600, machines: 4 }, 'plan: and the failed one, and a tape measured by an earlier rule, over four machines for 30 hours');
+  eq(plan(list, out, { retryErrors: true, redoTapes: true, most: 3 }).machines, 3, 'plan: no more machines than it may have');
   eq(plan(list, put('none.json', [{ id: 'a', f: '1.mp3', I: -20 }, { id: 'a', f: '3.mp3', I: -21 }, { id: 'b', f: '9.mp3', I: -22 }, { id: 't', f: 'tape.mp3', I: -30, tv: 2 }])).machines, 0, 'plan: nothing left, no machines');
 }
 fs.rmSync(tmp, { recursive: true, force: true });
