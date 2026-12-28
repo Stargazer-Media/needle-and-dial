@@ -4,14 +4,15 @@
 # WebKit plays through GStreamer, which Safari never does, and 17 checks failed there on its seeking and start times
 # (4 Dec 2026). A check that needs Chrome's own tools (its accessibility tree, its count of style recalculations) runs
 # what it can without them, and says so; one that can't pass in an engine is listed in tools/test_playback.js (KNOWN),
-# with why, and doesn't fail the run.
+# with why, and doesn't fail the run. The pop-ups that say what's new (tools/test_popups.js) are tried there too: WebKit
+# drew their box as tall as the window where Chrome had it right (28 Dec 2026).
 name: Playback in other browsers
 
 on:
   schedule:
     - cron: '17 9 * * *' # 3:17 AM Central Standard Time
   pull_request:
-    paths: [tools/test_playback.js, .github/workflows/playback-browsers.yml]
+    paths: [tools/test_playback.js, tools/test_popups.js, .github/workflows/playback-browsers.yml]
   workflow_dispatch:
 
 permissions:
@@ -50,3 +51,8 @@ jobs:
           ND_BROWSER: ${{ matrix.engine }}
           ND_PAR: '3'
         run: node tools/test_playback.js
+      - name: The pop-ups that say what's new
+        if: success() || failure() # whatever the playback checks found
+        env:
+          ND_BROWSER: ${{ matrix.engine }}
+        run: node tools/test_popups.js

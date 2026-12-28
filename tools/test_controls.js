@@ -14,6 +14,7 @@ const http = require('http');
 const path = require('path');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+const noPopups = require('./no_popups.js');
 
 const root = path.join(__dirname, '..', 'dist');
 const TYPES = { '.html': 'text/html', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.js': 'text/javascript' };
@@ -235,7 +236,7 @@ const CHECKS = [
     res.writeHead(have ? 200 : 404, { 'content-type': have ? TYPES[path.extname(f)] || 'application/octet-stream' : 'text/html' }); fs.createReadStream(have ? f : path.join(root, '404.html')).pipe(res);
   }).listen(0);
   const base = `http://localhost:${server.address().port}/`;
-  const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+  const browser = noPopups(await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] }));
   const runs = CHECKS.flatMap(([name, screens, go]) => screens.map((screen) => ({ name: `${screen}: ${name}`, screen, go }))).filter((r) => r.name.toLowerCase().includes(words));
   const one = async ({ screen, go }) => {
     const [width, height] = SCREENS[screen], finger = screen !== 'desk', errors = [];
