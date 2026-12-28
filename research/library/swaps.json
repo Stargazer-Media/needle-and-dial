@@ -1,0 +1,3 @@
+{
+ "note": "The older sets' recordings that are damaged, each with the sound copy of the same broadcast that plays in its place (Matt's yes of 28 Dec 2026 to looking for them; one with no sound copy stays on the air as it is). By station: n, the series; t and d, the title and date it airs under; was, the set and file it took the place of; now, the copy's item, file and seconds; why, what was wrong and how the copy was told to be the same broadcast. research/comedies/damage.py finds what's damaged and what's sound, and build.py otr puts these on."
+}
