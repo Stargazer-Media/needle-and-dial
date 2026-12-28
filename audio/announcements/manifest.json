@@ -1238,21 +1238,21 @@
     {
      "kind": "promo",
      "promo": "easter",
-     "text": "Easter Sunday, two cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.",
+     "text": "Easter Sunday, three cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.",
      "id": "promo-easter",
-     "spoken": "Easter Sunday, two cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.",
+     "spoken": "Easter Sunday, three cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.",
      "file": "whodunit/promo-easter.mp3",
-     "seconds": 7.28,
+     "seconds": 7.33,
      "voice": [
       0.45,
-      6.47
+      6.52
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-27"
+     "approved": null
     },
     {
      "kind": "promo",
