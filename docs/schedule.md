@@ -214,12 +214,20 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     (`research/library/comedies.md` says what there is). `copies.py` puts every copy of a broadcast together by the
     date it aired, and leaves out rehearsals, auditions, fragments, guest spots on other programs, podcasts, records
     and TV soundtracks, and copies with no date where a series has dated ones.
+  - About one upload in twenty is under another day's date, and collectors keep a list of them
+    (sites.google.com/site/otrerrors). `series.json` has the right date of each (`wrong`; `dates` for one file), and
+    what else is put right by hand: a title (`titles`), a daily serial dated by its episode's number, one a weekday
+    (`counted`, The Goldbergs), or whose sets number it apart, matched by each recording's length (`right`, Easy Aces),
+    a script that was done again years later (`again`), and what stays out, with why (`out`).
   - `hear.py`, on GitHub's servers (`library-survey.yml`'s `comedyheard_` parts), measures the best few copies of each
     broadcast in three places and takes the one whose voices stand clearest of the noise. A speech recognizer then
     hears its opening and a minute from its middle, to tell whether it's the show it says it is, whether somebody of our
     own day introduces it, and whether two dates hold one recording (`alike.py`). It's run twice: the second time it
-    hears every copy of those, and the recording goes to the date most of its copies are under. The words stay in the
-    run's log.
+    hears every copy of those, and of the dates named in `hear`, and the recording goes to the date most of its copies
+    are under. The words stay in the run's log.
+  - `doubles.py` reads those logs for the doubles that misses: a network's repeat, with a new opening, or a copy whose
+    start is cut off. Kept once: NBC's repeats of Fibber McGee and Molly in 1955 and 1956, and a story told again every
+    year in the same words (Lum and Abner's at Christmas).
   - `pick.py` writes the recording of each (`research/library/comedypicks.json.gz`), and `research/library/build.py otr`
     puts them in the catalog, less the holiday ones, which are kept for their seasons.
 
