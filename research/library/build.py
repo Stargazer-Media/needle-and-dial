@@ -1254,7 +1254,7 @@ def nocturne(screen):
 # episodes. Ranger Bill is reserved for Christmas or a block of its own (his note), so it stays off the rotation.
 RESERVED_SERIES = {'OTRR_Ranger_Bill_Singles'}
 SERIAL_SETS = {'OTRR_Planet_Man_Ver2_Singles'}  # chapters of a quarter hour, as now
-OTHER_HOLIDAYS = re.compile(r"\beaster\b|thanksgiving|hallowe.?en|valentine|\bnew year", re.I)
+OTHER_HOLIDAYS = re.compile(r"\beaster\b|good friday|palm sunday|thanksgiving|hallowe.?en|valentine|\bnew year", re.I)
 
 
 def holiday_title(title):
