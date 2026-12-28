@@ -230,6 +230,22 @@
     "file": "Laser 1987/Laser  1987 03 22  1000-1200 Bill Reeds, Paul Jackson.mp3",
     "every": 600
    }
+  ],
+  [
+   "558 Atlantis Snap 5AM",
+   "atlantis-04-06-1974-1805-1950-debbie-england-blast-off",
+   {
+    "file": "Atlantis - 13-06-1974 - 0500-0600 - Steve England - Snack Crackle And Pop.mp3",
+    "every": 600
+   }
+  ],
+  [
+   "558 RNI 15 Mar 71 5:45PM",
+   "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie",
+   {
+    "file": "RNI 15 03 1971 1745-1830 Dave Rodgers & Alan West.mp3",
+    "every": 420
+   }
   ]
  ]
 ]
