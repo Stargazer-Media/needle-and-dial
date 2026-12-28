@@ -7,7 +7,7 @@
    a link from elsewhere, sends it here to do the same (tools/site_pages.py). */
 const OVER = $('#over'), UNDER = { y: 0, at: null }; // the sheet they're on; and the radio's page: how far down it was, and the place on it to go to
 const PAGE_SAY = 700, PAGE_WAIT = 20000; // ms before it says it's getting one, and that it couldn't
-const pageLinks = () => [...document.querySelectorAll('a[href$=".html"]:not([href*="//"])')];
+const pageLinks = () => [...document.querySelectorAll('a[href*=".html"]:not([href*="//"])')];
 const fileOf = (href) => href.split(/[?#]/)[0].replace(/\.html$/, ''); // the site answers to either
 const pageLink = (href) => pageLinks().find((a) => fileOf(a.href) === fileOf(href)); // the radio's own link to it: only a page that has one opens here
 const plain = (e) => !(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey); // a press that asks for no window or tab of its own
