@@ -3621,7 +3621,6 @@
 "COTY 47-08-09 (0493) Derelict Dog.mp3|1669|Derelict Dog|1947-08-09",
 "COTY 47-08-23 (0494) The Revenge of Steve Carlton.mp3|1778|The Revenge of Steve Carlton|1947-08-23",
 "COTY 47-08-30 (0495) Clue to a Killer.mp3|1766|Clue to a Killer|1947-08-30",
-"COTY 47-09-06 (0496) The Stolen Pups.mp3|1708|The Stolen Pups|1947-09-06",
 "COTY 47-09-11 (0497) The Northern Pursuit.mp3|1693|The Northern Pursuit|1947-09-11",
 "COTY 47-09-18 (0498) The Fraud.mp3|1758|The Fraud|1947-09-18",
 "COTY 47-09-25 (0499) Reprisal.mp3|1763|Reprisal|1947-09-25",
@@ -3804,7 +3803,6 @@
 "COTY 50-01-27 (0736) The Ghost Raider.mp3|2001|The Ghost Raider|1950-01-27",
 "COTY 50-01-30 (0737) Casper Mott's Adventure.mp3|1764|Casper Mott's Adventure|1950-01-30",
 "COTY 50-02-01 (0738) Circumstantial Evidence.mp3|1758|Circumstantial Evidence|1950-02-01",
-"COTY 50-02-03 (0739) Blind Man's Buff.mp3|1760|Blind Man's Buff|1950-02-03",
 "COTY 50-02-06 (0740) Jailbreak.mp3|1768|Jailbreak|1950-02-06",
 "COTY 50-02-08 (0741) The Runaway Heir.mp3|1771|The Runaway Heir|1950-02-08",
 "COTY 50-02-10 (0742) Flaming Valley.mp3|1767|Flaming Valley|1950-02-10",
@@ -4014,6 +4012,8 @@
 "COTY 46-07-04 (0438) The Pup That Ate Too Much - 57c74ddb1d2b8591.mp3|900|The Pup That Ate Too Much|1946-07-04"]},
 {"i":"f0931927-1bc5-4533-9e78-c88b047d8108","n":"Challenge of the Yukon","e":[
 "COTY 46-07-11 (0439) Flash - 8dbef6def8d63800.mp3|889|Flash|1946-07-11"]},
+{"i":"e68b16fe-d0c5-4faf-8f6a-c2dedb9260c1","n":"Challenge of the Yukon","e":[
+"challenge_of_the_yukon_1947-09-04_the_stolen_pups - 487d480c6bc95f71.mp3|1716|The Stolen Pups|1947-09-06"]},
 {"i":"becd9825-f0a9-425d-9f48-ce92d7f070e3","n":"Challenge of the Yukon","e":[
 "challenge_of_the_yukon_1947-12-13_white_mans_law - afe1a2c67010544d.mp3|1728|White Man's Law|1947-12-13"]},
 {"i":"6665cfa0-ca9c-4312-b073-352d215f9c95","n":"Challenge of the Yukon","e":[
@@ -4062,6 +4062,8 @@
 "COTY 50-01-11 (0729) Red Devil - c45eb55705a88dd7.mp3|1780|Red Devil|1950-01-11"]},
 {"i":"2623da62-4bd8-404f-943c-66ff3551799b","n":"Challenge of the Yukon","e":[
 "COTY 50-01-20 (0733) No Epitaph for Tombstone - 97bcdccc1a0b6645.mp3|1777|No Epitaph for Tombstone|1950-01-20"]},
+{"i":"0a28f6d6-d589-4ef9-bbe0-fb186284d1af","n":"Challenge of the Yukon","e":[
+"8dcc3d8ee2f0604255c37b3a4fe9516cda6598692f2c1861e8a079b4580287b4.mp3|1760|Blind Man's Buff|1950-02-03"]},
 {"i":"726569f0-db6f-4ffd-8492-cee31563933c","n":"Challenge of the Yukon","e":[
 "COTY 50-02-13 (0743) The Haunted Mine - 498a57980257f02c.mp3|1775|The Haunted Mine|1950-02-13"]},
 {"i":"8e109993-7f75-4adf-b885-09d39e1fbd3a","n":"Challenge of the Yukon","e":[

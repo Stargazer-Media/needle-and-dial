@@ -2,12 +2,12 @@
  "made": "2026-12-28",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 39,
-  "creative commons": 506,
-  "items": 8514,
-  "no licence stated": 5437,
-  "public domain dedication": 250,
-  "public domain mark": 2282
+  "cc0": 36,
+  "creative commons": 538,
+  "items": 9209,
+  "no licence stated": 6088,
+  "public domain dedication": 251,
+  "public domain mark": 2296
  },
  "other licences": {},
  "licences": {
@@ -173,9 +173,53 @@
    "by-nc-nd/4.0",
    "The Commander"
   ],
+  "1110KbndRadioNews05-07-10TakeFiveBethlehemInnUpdate": [
+   "by-nd/3.0/us",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNews10-14-10TakeFivePhysiciansAgreement": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNews10-19-10TakeFiveHydroVolt": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNews11-11-10TakeFiveParkwaySafety": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNews11-12-10TakeFiveHomelessness": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNews11-4-10TakeFiveRepresentativeGeneWhisnantOnSplit": [
+   "by-nd/3.0",
+   "1110 KBND Radio News"
+  ],
+  "1110KbndRadioNews7-20-10RegionalHealthAuthority": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
+  ],
   "1110KbndRadioNewsTakeFive03-15-10OregonCongressmanGregWaldenOn": [
    "by-nd/3.0/us",
    "1110 KBND Radio News"
+  ],
+  "1110KbndRadioNewsTakeFive03-16-10CougarHunting": [
+   "by-nd/3.0/us",
+   "1110 KBND Radio News"
+  ],
+  "1110KbndRadioNewsTakeFive05-10-10PartnersInProsecution": [
+   "by-nd/3.0/us",
+   "1110 KBND Radio News"
+  ],
+  "1110KbndRadioNewsTakeFive06-04-10LoanRefinance": [
+   "by-nd/3.0/us",
+   "1110 KBND Radio News"
+  ],
+  "1110KbndRadioNewsTakeFive09-23-10Agewise": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
   ],
   "12rec.024": [
    "by-nc-sa/2.5",
@@ -748,10 +792,6 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
-  "OTRR_Blue_Beetle_Singles": [
-   "by-nc-nd/2.5",
-   "Old Time Radio Researchers Group"
-  ],
   "OTRR_Boston_Blackie_Singles": [
    "by-nc-sa/3.0",
    "Old Time Radio Researchers Group"
@@ -890,10 +930,6 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
-  "OTRR_Magic_Island_Singles": [
-   "by-nc-nd/2.5",
-   "Old Time Radio Researchers Group"
-  ],
   "OTRR_Mel_Blanc_Singles": [
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
@@ -982,10 +1018,6 @@
    "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
   ],
-  "OTRR_Strange_Dr_Weird_Singles": [
-   "by-nc-nd/3.0",
-   "Old Time Radio Researchers Group"
-  ],
   "OTRR_Suspense_Singles": [
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
@@ -1013,9 +1045,6 @@
   "OTRR_YoursTrulyJohnnyDollar_Singles": [
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
-  ],
-  "OTR_DICKTRACY": [
-   "by-nc-nd/3.0/us"
   ],
   "OtherSideOfTheTracksAcidWesterns": [
    "by-nc-nd/3.0"
@@ -1112,10 +1141,6 @@
    "by-nc-sa/3.0",
    "Mastertoaster Recordings"
   ],
-  "TheClock": [
-   "by-nc-sa/2.5",
-   "The Clock"
-  ],
   "TheCrystalShip6.925504MHz26Feb130": [
    "by-nc-sa/3.0",
    "swling.com"
@@ -1136,15 +1161,16 @@
    "by-nc-nd/4.0",
    "The Commander"
   ],
-  "TheThinManOTR": [
-   "by-nd/3.0"
-  ],
   "The_Four_Seasons_Vivaldi-10361": [
    "by-sa/3.0",
    "John Harrison with the Wichita State University Chamber Players, John Harriso…"
   ],
   "ThereminsInFilm": [
    "by-nc-nd/3.0"
+  ],
+  "TodayInHistoryFriFeb192016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
   ],
   "TodayInHistoryFriJan222016": [
    "by-nc-sa/4.0",
@@ -1170,7 +1196,15 @@
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
+  "TodayInHistoryTueFeb232016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
   "TodayInHistoryTueJan122016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryWedFeb172016": [
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
@@ -1205,6 +1239,10 @@
   "Vkrsnl039IshtarOmbre": [
    "by-nc-nd/3.0",
    "Ishtar"
+  ],
+  "aa-13.12.67": [
+   "by-nd/4.0",
+   "Buster Pearson"
   ],
   "aa-14.12.67": [
    "by-nd/4.0",
@@ -1345,6 +1383,14 @@
   "ca485_dv": [
    "by-nc-nd/3.0",
    "Diversion Voice"
+  ],
+  "caroline-6-hrs": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
+  "christmas-caroline": [
+   "by-nd/4.0",
+   "Rob Chapman"
   ],
   "cocacola125thvarious1980sradiospots": [
    "by-nc-nd/4.0",
@@ -1753,6 +1799,14 @@
    "by-nc-sa/3.0",
    "Danny Hensley"
   ],
+  "radio4all-107944": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
+  "radio4all-111704": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
   "radio4all-113517": [
    "by-nc-nd/3.0",
    "KCHW FM"
@@ -1809,11 +1863,47 @@
    "by-nc-nd/3.0",
    "KCHW FM"
   ],
+  "radio4all-113531": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113532": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113533": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113534": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113535": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113536": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113537": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113538": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
   "radio4all-113561": [
    "by-nc-nd/3.0",
    "KCHW FM"
   ],
   "radio4all-113562": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113563": [
    "by-nc-nd/3.0",
    "KCHW FM"
   ],
@@ -1849,6 +1939,18 @@
    "by-nc-nd/3.0",
    "Out of the Woods Radio"
   ],
+  "radio4all-97543": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97642": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97843": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
   "rain014": [
    "by-nc-nd/2.5",
    "Martin Dot"
@@ -1860,6 +1962,10 @@
   "rco20101205": [
    "by-nc-nd/3.0/us",
    "Eric Pancer"
+  ],
+  "rni-raid-sunday-1": [
+   "by-nd/4.0",
+   "Rob Chapman/Buster Pearson"
   ],
   "rni-ray-cooper": [
    "by-nd/4.0",
@@ -1967,6 +2073,10 @@
    "by-nc-nd/4.0",
    "The Commander"
   ],
+  "therogueunitfinalshow10-22-08": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
   "tihpodcastFriFeb052021": [
    "by-nc-sa/4.0",
    "Matt Greene"
@@ -1980,6 +2090,14 @@
    "Matt Greene"
   ],
   "tihpodcastMonFeb012021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastMonFeb152021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastMonFeb262018": [
    "by-nc-sa/4.0",
    "Matt Greene"
   ],
@@ -2000,6 +2118,18 @@
    "Matt Greene"
   ],
   "tihpodcastSunFeb092020": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastSunFeb252018": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastThuFeb242022": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastTueFeb162021": [
    "by-nc-sa/4.0",
    "Matt Greene"
   ],

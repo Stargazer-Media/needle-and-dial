@@ -827,6 +827,8 @@ sweeper: Three miles out, with a thousand records aboard. Five-five-eight.
 sweeper: If the record skips, blame the weather. Five-five-eight.
 sweeper: No license, no neighbors, no way to the shops. Five-five-eight.
 sweeper: Force nine gales and number one hits. Five-five-eight.
+promo easter: Easter weekend, Radio Caroline counts down its Top Five Hundred, as it did in nineteen eighty-four. Five-five-eight.
+promo easter-greeting: Happy Easter from five-five-eight. No rabbits aboard, just gulls.
 trouble: Five-five-eight. We're experiencing technical difficulties. Please stand by.
 # Its introductions, as KOTW's: the ship's or the fort's line, then the year's, before every tape.
 # A tape with no year ends with the archive's line.
@@ -889,6 +891,8 @@ sweeper: Run by volunteers, fueled by espresso. Eighty-seven nine.
 sweeper: San Francisco's pirates, and their friends from Boulder to Brooklyn. Eighty-seven nine.
 sweeper: If it sounds like they're making it up as they go, they are. Eighty-seven nine.
 sweeper: Small transmitter, big mouths. Eighty-seven nine.
+promo easter: Easter weekend, the way Pirate Cat Radio spent it in twenty-ten, with an Easter show from Boulder. Eighty-seven nine.
+promo easter-greeting: Happy Easter from eighty-seven nine. The café's open, and so is the microphone.
 trouble: Eighty-seven nine. We're experiencing technical difficulties. Please stand by.
 # Its introductions, before a show from another city. Pirate Cat's own have the station's name instead.
 from glr: From Green Light Radio in Boulder, Colorado,

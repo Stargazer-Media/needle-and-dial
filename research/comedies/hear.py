@@ -50,6 +50,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBRARY = os.path.join(os.path.dirname(HERE), 'library')
+MEASURED = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'catalog', 'measurements.json')
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'kotw'))
 import alike  # noqa: E402
@@ -76,7 +77,7 @@ YEAR = re.compile(r"\b(?:(?:from|of|in|on|dated?) (?:[a-z]+ \d+(?:st|nd|rd|th)?,
 
 CLOCK = (890, 1790, 3590)  # seconds: the longest recording that can start on a quarter hour, a half hour and an hour
 CUT = 12  # by how much of score() a copy with a part of the broadcast cut out must sound better than the whole ones to be kept
-SPARE = 75  # seconds a copy may be shorter than another and still have the whole show: a tape's ends, or its speed
+SPARE = 75  # seconds a copy may be shorter than another, or than the show's slot, and still have the whole show: a tape's ends, or its speed
 HARSH = 5  # samples in a thousand at full scale: louder than the recording can hold, so its loud words are distorted
 GIVE = 4  # how much less clean (score()) a copy that fits the clock may be than a better one that doesn't
 HUSH = 200  # seconds past one of CLOCK's, at most, that a copy may be brought back from by the silence at its ends
@@ -90,11 +91,11 @@ def tier(k):
     return 2 if k >= 96 else 1 if k >= 48 else 0 if k >= 24 else -3 if k >= 16 else -8
 
 
-def files(cs):
+def files(cs, off=None):
     """A broadcast's copies, one of each file however many uploads have it (the same length and bit rate, a set's before the
-    radio index's), the best bit rates first."""
+    radio index's, and before either a sound one, where off, from faults(), has one of them damaged), the best bit rates first."""
     ones = []
-    for c in sorted(cs, key=lambda c: (c['x'], -c['k'], c['i'], c['f'])):
+    for c in sorted(cs, key=lambda c: ((off or {}).get((c['i'], c['f']), 0), c['x'], -c['k'], c['i'], c['f'])):
         if not any(abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1 for o in ones):
             ones.append(c)
     return sorted(ones, key=lambda c: (-tier(c['k']), c['x'], -c['k'], c['i'], c['f']))
@@ -122,13 +123,14 @@ def whole(cs, slot, qs=None):
     return [n for n, secs in enumerate(air) if not fits or 0.9 * min(max(fits), slot - 30) <= secs <= copies.OVER * slot]
 
 
-def stands_in(secs, most, clock=None):
+def stands_in(secs, most, slot, clock=None):
     """Whether a copy may stand in for one that runs past a mark of the station's clock (most, the seconds of that one): it
-    doesn't, and has the whole show still, being no more than SPARE shorter; or, by series.json's "clock", that much of its
-    length ("quarter" for one of a quarter hour, "half" for a longer one): a serial's chapter whose commercials are cut is
-    whole too, and four of them make an hour."""
+    doesn't, and has the whole show still, being no more than SPARE shorter, or than the show's slot (one of 31 minutes is a
+    tape that runs slow, or has something on its ends); or, by series.json's "clock", that much of its length ("quarter" for
+    one of a quarter hour, "half" for a longer one): a serial's chapter whose commercials are cut is whole too, and four of
+    them make an hour."""
     least = (clock or {}).get('quarter' if most < 1200 else 'half')
-    return step(secs) < step(most) and secs >= (most * least if least else most - SPARE)
+    return step(secs) < step(most) and secs >= (most * least if least else min(most, slot) - SPARE)
 
 
 def worth(ones, slot, clock=None):
@@ -141,7 +143,7 @@ def worth(ones, slot, clock=None):
     best = [c for c in by if tier(c['k']) == tier(by[0]['k'])]
     out = best[:3] + [c for c in by if tier(c['k']) < tier(by[0]['k'])][:1]
     most = max(c['s'] for c in out)
-    fits = [c for c in (ones if clock else by) if stands_in(c['s'], most, clock)]
+    fits = [c for c in (ones if clock else by) if stands_in(c['s'], most, slot, clock)]
     out = out if any(c in out for c in fits) else out + fits[:1]
     return out + [c for c in cut[:1] if tier(c['k']) > tier(by[0]['k']) and c not in out]
 
@@ -195,6 +197,24 @@ def measured(c):
         return None
 
 
+def hurt(m):
+    """What a copy loses of its score() for the faults that measuring it from end to end finds (tools/loudness_survey.js) and
+    a stretch here and there misses. Damaged spots, which play as bursts of noise: they show as a peak further over full
+    scale than a recording's own sound goes, and cost 6 at 6 decibels over and 20 at 34. A file whose format changes partway,
+    which players and the meter lose hold of: its loudness comes out below the middle level of its talk. And one that breaks
+    off a tenth or more before the length its uploader's item gives."""
+    if m.get('error') or m.get('prog') is None:
+        return 0
+    return (min(20, 3 + m['TP'] / 2) if m['TP'] >= 6 else 0) + 10 * (m['I'] < m['prog'] - 5) + 10 * (m['dur'] < 0.9 * m['d'])
+
+
+def faults():
+    """What hurt() takes off each copy that has been measured from end to end and found with something wrong, {(its item, its
+    file): how much}. The measuring's records are the catalog's, and stay when another copy goes on the air."""
+    with open(MEASURED, encoding='utf-8') as f:
+        return {(m['id'], m['f']): off for m in json.load(f)['files'] if (off := hurt(m))}
+
+
 def silent(x, rate):
     """The seconds of silence a sound opens with, by the rule the station cuts it by (tools/loudness_survey.js): tenths of a
     second under -50 dBFS, up to the first of three in five that aren't."""
@@ -220,7 +240,7 @@ def looked(c, b, clock=None):
     where another copy could stand in for it, or as many as it runs past all the others, and a few more; none, where silence
     makes no difference."""
     over = overrun(c, b)
-    past = next((c['s'] - most for most in CLOCK if most < c['s'] <= most + HUSH), 0) if any(stands_in(o['s'], c['s'], clock) for o in b['c']) else 0
+    past = next((c['s'] - most for most in CLOCK if most < c['s'] <= most + HUSH), 0) if any(stands_in(o['s'], c['s'], b['slot'], clock) for o in b['c']) else 0
     secs = max(past, over if over > SPARE else 0)
     return secs + 10 if secs else 0
 
@@ -242,8 +262,9 @@ def hushed(c, q, secs):
 def score(c, q):
     """How good a copy is: how far its voices stand above the quiet between them, in decibels, and a few more for each kHz
     of their sound that's left and for a bit rate that keeps it, less for distortion: 6 by three samples in a thousand, and
-    up to 8 more by forty, where every loud word is harsh."""
-    return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip']) - min(8, max(0, q['clip'] - 3) / 5)
+    up to 8 more by forty, where every loud word is harsh; and less for what the measuring of the whole of it found, if it's
+    been done (hurt())."""
+    return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip']) - min(8, max(0, q['clip'] - 3) / 5) - q.get('hurt', 0)
 
 
 def choose(cs, qs, slot, clock=None):
@@ -260,13 +281,16 @@ def choose(cs, qs, slot, clock=None):
         ok = [n for n in known if n in full or airs(cs[n], qs[n]) <= copies.OVER * slot and score(cs[n], qs[n]) >= most + CUT]
     if not ok:
         return None
+    # a burst of noise is over in a moment, and a low bit rate's warble never is: damage alone is no reason to go to one
+    if any(qs[n].get('hurt') for n in ok) and tier(cs[max(ok, key=lambda n: score(cs[n], {**qs[n], 'hurt': 0}))]['k']) >= 0:
+        ok, known = ([n for n in ns if tier(cs[n]['k']) >= 0] for ns in (ok, known))
     air, give = [airs(c, q) for c, q in zip(cs, qs, strict=True)], (clock or {}).get('give', GIVE)
 
     def best(ns):
         top = max(score(cs[n], qs[n]) for n in ns)
         return min((n for n in ns if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (cs[n]['x'], -score(cs[n], qs[n])))
     first = best(ok)
-    fits = [n for n in known if stands_in(air[n], air[first], clock) and score(cs[n], qs[n]) >= score(cs[first], qs[first]) - give]
+    fits = [n for n in known if stands_in(air[n], air[first], slot, clock) and score(cs[n], qs[n]) >= score(cs[first], qs[first]) - give]
     return best(fits) if fits else first
 
 
@@ -295,7 +319,8 @@ def place(b):
 def before():
     """What earlier runs found of each copy, {(its item, its file): {'q': what was measured, or None if it wouldn't open, 'h':
     what was heard of it, if it was, 't': when}}, and each share's own rows. It goes by the copy and not by the broadcast it
-    was under, for copies are put under other dates as their mistakes come to light, and needn't be heard again for that."""
+    was under, for copies are put under other dates as their mistakes come to light, and needn't be heard again for that.
+    Those that have been measured from end to end carry what that takes off their score (hurt())."""
     known, own = {}, {}
     for p in sorted(glob.glob(os.path.join(LIBRARY, copies.STEM + 'heard_*.json.gz'))):
         with gzip.open(p, 'rt', encoding='utf-8') as f:
@@ -309,6 +334,9 @@ def before():
                     late, early = (new, was) if new['t'] >= was['t'] else (was, new)
                     new = {k: late[k] or early[k] for k in late}
                 known[c['i'], c['f']] = new
+    for at, off in faults().items():
+        if (x := known.get(at)) and x['q']:
+            x['q'] = {**x['q'], 'hurt': off}
     return known, own
 
 
@@ -336,9 +364,11 @@ def twice(name, cfg, bs, known):
     return out | {at for ats in having.values() if len(ats) > 1 for at in ats}
 
 
-def measured_before(c, cs, known):
-    """A copy, or another upload of the same file that an earlier run has measured, if this one hasn't been."""
-    return next((o for o in [c, *cs] if known.get((o['i'], o['f']), {}).get('q') and abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1), c)
+def measured_before(c, cs, known, off):
+    """A copy, or another upload of the same file that an earlier run has measured, if this one hasn't been: not one that's
+    damaged (off, from faults()), where this one is sound."""
+    return next((o for o in [c, *cs] if known.get((o['i'], o['f']), {}).get('q') and abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1
+                 and off.get((o['i'], o['f']), 0) <= off.get((c['i'], c['f']), 0)), c)
 
 
 def trailing(c, q, h, over):
@@ -354,19 +384,19 @@ def fit(h):
 def wanted(known, only=()):
     """Every broadcast of the series (series.json) with something left to hear, its copies to listen to, and what's known of
     each already (its numbers, and what was heard)."""
-    items, out = copies.found(), []
+    items, off, out = copies.found(), faults(), []
     for name, cfg in copies.series().items():
         bs = copies.kept(name, cfg, items) if not only or name in only else []
         again = twice(name, cfg, bs, known)
         for b in bs:
             what = [name, when(b), b['t']]
-            every, ones, slot, clock = place(what) in again, files(b['c']), b['slot'], cfg.get('clock')
+            every, ones, slot, clock = place(what) in again, files(b['c'], off), b['slot'], cfg.get('clock')
             for some in (ones[:EVERY] if every else worth(ones, slot, clock), ones[:EVERY]):
-                cs = list({(c['i'], c['f']): c for c in (measured_before(c, b['c'], known) for c in some)}.values())
+                cs = list({(c['i'], c['f']): c for c in (measured_before(c, b['c'], known, off) for c in some)}.values())
                 old = [known.get((c['i'], c['f'])) for c in cs]
                 qs = [x and x['q'] for x in old]
                 best = choose(cs, qs, slot, clock) if all(old) else None  # one that hasn't opened yet is tried again
-                if best is None or qs[best]['clip'] < HARSH:  # where even the best is that distorted, look at every other one
+                if best is None or (qs[best]['clip'] < HARSH and 'hurt' not in qs[best]):  # where even the best is that distorted, or damaged, look at every other one
                     break
             over, look = [overrun(c, b) for c in cs], [looked(c, b, clock) for c in cs]
             if best is not None:
@@ -380,14 +410,6 @@ def wanted(known, only=()):
 def main():
     part, parts, *only = copies.asked()
     part, parts = int(part), int(parts)
-    if part == 20:  # for one run (28 Dec 2026): the copies named in research/classics/whole.json, measured from end to end, four at a time
-        root = os.path.dirname(os.path.dirname(HERE))
-        runs = [subprocess.Popen(['node', 'tools/loudness_survey.js', 'measure', os.path.join(root, 'research', 'classics', 'whole.json'), f'/tmp/whole-{n}.json', '--shard', f'{n}/4'], cwd=root) for n in range(4)]
-        print('ended with', [r.wait() for r in runs], flush=True)
-        whole = [x for n in range(4) if os.path.exists(f'/tmp/whole-{n}.json') for x in json.load(open(f'/tmp/whole-{n}.json', encoding='utf-8'))['files']]
-        with gzip.open(os.path.join(LIBRARY, copies.STEM + 'heard_20.json.gz'), 'wt', encoding='utf-8') as f:
-            json.dump({'heard': [], 'whole': whole}, f, separators=(',', ':'), ensure_ascii=False)
-        return
     import listen
     known, own = before()
     rows = wanted(known, only)

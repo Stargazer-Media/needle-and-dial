@@ -209,6 +209,7 @@ def gathered(name, cfg, items):
     named = cfg.get('named', {})  # a file's title by hand, where its name has none, or another's: {"item/file": title}; undated, it's a show of its own
     known_as = {key(a): b for a, b in cfg.get('same', {}).items()}  # a title misspelled, run together or cut off: the one its broadcast goes by
     aired = {key(a): b for a, b in cfg.get('aired', {}).items()}  # and the one date it goes by, where a series went out on disc and each station played it on its own day
+    longer = cfg.get('longer', {})  # an upload whose page has its files under a bit rate as shorter than they are: {item: [that kb/s, how many times as long they are]}
     years, whole = cfg['years'], re.compile(cfg.get('whole', r'(?!)'), re.I)
     tally = [(re.compile(rx, re.I), n, day(d)) for rx, n, d in cfg.get('tally', [])]  # a serial's dates by its chapters' numbers, for names with a pattern: [pattern, a number, its day]
     for ident, x in items.items():
@@ -236,6 +237,8 @@ def gathered(name, cfg, items):
         others = apart(name, title, its, x['files']) if by_index and cfg.get('apart') and len(x['files']) > 1 else {}
         for f in x['files']:
             path, secs, kb = f[:3]
+            if ident in longer and kb < longer[ident][0]:
+                secs, kb = round(secs * longer[ident][1]), round(kb / longer[ident][1])
             by_hand = fixed.get(f'{ident}/{path}')
             d = (date_of(f) or next((weekday(since, int(m[1]) - n) for rx, n, since in tally if (m := rx.search(path.rsplit('/', 1)[-1]))), '')) if by_hand is None else by_hand
             if (ident, path) in skip:
@@ -458,33 +461,34 @@ def broadcasts(name, cfg, items, say=None):
             + [{'d': '', 'n': 0, 't': best_title(cs), 'c': cs} for _, cs in sorted(loose.items())])
 
 
-def slotted(bs):
+def slotted(bs, minutes=None):
     """The broadcasts, in order, each with how long its slot was ('slot', in seconds): the least that its copies fit, give or
     take a tape's speed and ends; or what most of the dozen around it had, when hardly any of those were in one like that:
-    the half of an hour's show was in an hour."""
+    the half of an hour's show was in an hour. A series that says how long its slot was (slot, in minutes) had that one:
+    most of The Bickersons' recordings are ten minutes out of a half hour's show."""
     def least(b):
         return next((s for s in SLOTS if statistics.median(c['s'] for c in b['c']) <= OVER * s), SLOTS[-1])
     own = [least(b) for b in bs]
     for n, b in enumerate(bs):
         near = Counter(own[max(0, n - 6):n] + own[n + 1:n + 7])
-        b['slot'] = own[n] if near[own[n]] * 4 >= near.total() else near.most_common(1)[0][0]
+        b['slot'] = 60 * minutes if minutes else own[n] if near[own[n]] * 4 >= near.total() else near.most_common(1)[0][0]
     return bs
 
 
 def kept(name, cfg, items):
-    """The broadcasts of a series worth hearing: those with a date that holds, or a number, and those dated off its days too
-    where few are left of it (off); and, for a series with few of those (undated: "index", the ones a cataloger titled;
-    "all"), the ones with neither, when no dated one has their title or is as long to the second as half of their copies or
-    more, or when they're titled by hand. Or all of them ("every"): hearing them tells which are a dated one's, under a title
-    put another way (pick.py)."""
+    """The broadcasts of a series worth hearing: those with a date that holds, or a number, or a title by hand, and those dated
+    off its days too where few are left of it (off); and, for a series with few of those (undated: "index", the ones a
+    cataloger titled; "all"), the ones with none of them, when no dated one has their title or is as long to the second as
+    half of their copies or more. Or all of them ("every"): hearing them tells which are a dated one's, under a title put
+    another way (pick.py)."""
     bs = broadcasts(name, cfg, items)
     sure = [b for b in bs if (b['d'] or b['n']) and (cfg.get('off') or not b.get('off'))]
     if cfg.get('undated') == 'every':
-        return slotted(sure + [b for b in bs if not b['d'] and not b['n']])
-    more = [b for b in bs if not b['d'] and not b['n'] and (cfg.get('undated') == 'all' or (cfg.get('undated') == 'index' and any(c['x'] for c in b['c'])))]
+        return slotted(sure + [b for b in bs if not b['d'] and not b['n']], cfg.get('slot'))
+    more = [b for b in bs if not b['d'] and not b['n'] and (cfg.get('undated') == 'all' or any(c.get('own') or (c['x'] and cfg.get('undated') == 'index') for c in b['c']))]
     long = {(c['s'], c['k']) for b in sure for c in b['c']}
     fresh = lambda b: 2 * sum((c['s'], c['k']) in long for c in b['c']) < len(b['c']) and max((alike(b['t'], o['t'], name) for o in sure), default=0) < 0.5  # noqa: E731
-    return slotted(sure + [b for b in more if any(c.get('own') for c in b['c']) or fresh(b)])
+    return slotted(sure + [b for b in more if any(c.get('own') for c in b['c']) or fresh(b)], cfg.get('slot'))
 
 
 def best_title(cs, right=None):

@@ -27,10 +27,14 @@
 8. Every side of the Gramophone's catalog has been measured (6 Dec), every year's and its Sunday hour's: the measuring
    that goes by what plays now (its catalog library) would leave a year's records unmeasured until they air, as it
    would have 1926's, so records added to its catalog wait for the measuring's gramophone library before they merge.
-9. The comedies' titles, off their files and the radio index, read as titles do (research/comedies/pick.py, 28 Dec). Of a
+9. 558's weeks air one tape of each show (28 Dec 2026): none that another tape stands for (research/pirates/copies.py), and
+   none that comes back, itself or as a tape with a stretch of the same recording, in less than plan558.py's fewest weeks,
+   but for the hours laid out by hand. And a day that a ship is remembered for has that ship's tapes of it, each on its own
+   date: John Peel's last night on Radio London starts at midnight on 14 August, not a night later.
+10. The comedies' titles, off their files and the radio index, read as titles do (research/comedies/pick.py, 28 Dec). Of a
    broadcast's copies a whole one airs before one with its commercials cut out, unless that one is far clearer (hear.py),
-   and a show filed under another's name stands by itself once it's titled by hand (copies.py). An episode kept for a
-   holiday by hand is off the year-round schedule (28 Dec).
+   and a show filed under another's name stands by itself once it's titled by hand (copies.py). An episode that series.json
+   keeps for a holiday by hand is off the year-round schedule, and one it lets go is on it.
 """
 import collections
 import gzip
@@ -81,13 +85,14 @@ BUILDS = [
      ['catalog/gramophone.json', 'research/gramophone/held.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json',
       'catalog/holiday.json']),
     # The recording of each broadcast of Laugh Line's classic comedies (28 Dec), from what was heard of its copies.
-    ('research/comedies/pick.py', [], ['research/comedies', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py'], ['research/library/comedypicks.json.gz']),
+    ('research/comedies/pick.py', [], ['research/comedies', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json'], ['research/library/comedypicks.json.gz']),
     # And of the classic series of Whodunit, Midnight, Rocket and Prairie, by the same scripts.
-    ('research/comedies/pick.py', ['--classics'], ['research/comedies', 'research/classics', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py'],
+    ('research/comedies/pick.py', ['--classics'], ['research/comedies', 'research/classics', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json'],
      ['research/library/classicpicks.json.gz']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
-     ['research/library', 'research/classics', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json', *[f'catalog/{k}.json' for k in OTR]],
+     ['research/library', 'research/comedies', 'research/classics', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
+      *[f'catalog/{k}.json' for k in OTR]],
      [f'catalog/{k}.json' for k in OTR]),
     # And Story Hour's whole library (Matt's picks of 5 Dec), one reading of each story by the measuring.
     ('research/library/build.py', ['storytime'],
@@ -435,7 +440,33 @@ in17 = {e.split('|')[0] for e in ndlib.jukebox_crate(jlib, k17)['e']} & mad
 check(in22 == mad and not in17, f"the Jukebox's crates: the Mad Scene's sides in 1922's week {sorted(in22)}, in 1917's {sorted(in17)}")
 print(f"the Jukebox: {len(sets)} records in parts marked, {sum(len(v) for v in sets.values())} sides; {left.get('part alone')} parts alone held")
 
-# 9. The comedies' titles, as their files and the radio index have them, and as they air.
+# And 558's weeks: one tape a show, and none back before its time (9 above).
+sys.path.insert(0, str(ROOT / 'research' / 'pirates'))
+import plan558  # noqa: E402
+tapes = {x['key']: x for x in plan558.Tapes().all}
+by_hand = json.loads((ROOT / 'research' / 'pirates' / 'opening.json').read_text(encoding='utf-8'))['am558']
+laid_out, last = json.loads((ROOT / 'research' / 'pirates' / 'weeks' / 'am558.json').read_text(encoding='utf-8')), {}
+kept_days, EASTERS = set(), {'03-26', '03-28', '03-29', '04-10', '04-14', '04-15'}  # Easter's are laid out by hand
+for n, (week, rows) in enumerate(sorted(laid_out.items())):
+    hands = {(r[1], r[2]) for r in by_hand.get(week, [])}
+    on = {f'{i}/{f}' for _, i, f, *_ in rows if (i, f) not in hands}
+    gone = sorted(on - set(tapes))
+    check(not gone, f'558: the week of {week} airs {len(gone)} tapes that are out, or copies of others: {gone[:3]}')
+    again = sorted(k for k in on & set(tapes) if any(n - last.get(t, -99) < plan558.SHORT for t in (k, *tapes[k]['twins'])))
+    check(not again, f'558: in the week of {week}, {len(again)} tapes are back in less than {plan558.SHORT} weeks: {again[:3]}')
+    last.update(dict.fromkeys(on, n))
+    start = plan558.monday(plan558.datetime.date.fromisoformat(week))
+    for at, i, f, a, _ in rows:
+        x = tapes.get(f'{i}/{f}')
+        if x and x['event'] and x['hours'] and (i, f) not in hands:
+            began = plan558.clock(start, at + plan558.BREAK + plan558.LEAD - a)
+            check((began.month, began.day) == (x['date'].month, x['date'].day), f"558: a tape of {x['day']} is on as of {began:%Y-%m-%d %H:%M}: {x['t']}")
+            kept_days.add(f'{began:%m-%d}')
+timed_days = {x['day'][5:] for x in tapes.values() if x['day'] in plan558.DAYS and x['event'] and x['hours']}
+check(timed_days <= kept_days | EASTERS, f'558: remembered days with nothing of their own on: {sorted(timed_days - kept_days - EASTERS)}')
+print(f'558: {len(laid_out)} weeks, one tape of each show; {len(timed_days)} remembered days')
+
+# 10. The comedies' titles, as their files and the radio index have them, and as they air.
 sys.path.insert(0, str(ROOT / 'research' / 'comedies'))
 import pick  # noqa: E402
 
@@ -451,36 +482,70 @@ check(byhand == 'The Runaway Boy', f'a title put right by hand airs as {byhand!r
 print(f"the comedies' titles: {len(TITLES) + 1} read")
 
 # Which of a broadcast's copies airs, by how long each is and how clear (research/comedies/hear.py), and a show filed under
-# another's name, apart from it once it has a title by hand (copies.py).
+# another's name, apart from it once it has a title by hand (copies.py); and the two settings that say by hand what the
+# recordings don't: how long a series' slot was, and a date whose recordings are all of one broadcast (alike.py).
+import alike  # noqa: E402
 import copies  # noqa: E402
 import hear  # noqa: E402
 
 CHOICES = [('a whole copy before a clearer one with its commercials cut out', [(29.5, 20), (24, 28)], 0),
            ('one with its commercials cut out that sounds far better', [(29.5, 15), (24, 30)], 1),
            ('one that can start on the half hour before one that runs past it', [(30.2, 30), (29.6, 28)], 1),
+           ("one of the slot's length before one whose tape runs slow", [(31.5, 30), (29.5, 28)], 1),
            ("one without another program's half hour after it", [(29.5, 20), (59, 40)], 0)]
 for what, two, want in CHOICES:
     cs = [{'i': 'a-set', 'f': f'{n}.mp3', 's': round(60 * minutes), 'k': 64, 'x': False} for n, (minutes, _) in enumerate(two)]
     got = hear.choose(cs, [{'voice': -12, 'floor': -12 - clear, 'top': 5, 'clip': 0} for _, clear in two], 1800)
     check(got == want, f'of two copies it should be {what}, not number {got}')
+for rates, clear, clip, want in (((8, 96), (45, 27), (0, 0), 1), ((18, 32), (24, 20), (0, 0), 1), ((18, 32), (31, 20), (0, 0), 0), ((32, 32), (24, 22), (40, 4), 1), ((32, 32), (24, 16), (8, 4), 0)):
+    got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': k, 'x': False} for n, k in enumerate(rates)], [{'voice': -12, 'floor': -12 - x, 'top': 5, 'clip': y} for x, y in zip(clear, clip, strict=True)], 1800)
+    check(got == want, f'of copies at {rates} kb/s, whose voices stand {clear} dB clear with {clip} samples in a thousand distorted, it should be number {want}, not {got}')
+whole = {'I': -16, 'prog': -20, 'TP': 2, 'dur': 1770, 'd': 1770}  # a copy as tools/loudness_survey.js measures it from end to end
+FAULTS = [('with nothing wrong', {}, 0), ('with a burst of noise 10 decibels over full scale', {'TP': 10}, 8), ('with one of 80', {'TP': 80}, 20),
+          ('whose format changes partway', {'I': -45}, 10), ('that breaks off after 25 of its 29.5 minutes', {'dur': 1500}, 10),
+          ("that wouldn't download", {'error': 'HTTP 404'}, 0)]
+for what, fault, want in FAULTS:
+    got = hear.hurt({**whole, **fault})
+    check(got == want, f'a copy {what} loses {got} of its score, not {want}')
+for rate, clear, want in ((64, 14, 1), (64, 10, 0), (16, 22, 0), (16, 40, 1)):
+    got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': k, 'x': False} for n, k in enumerate((64, rate))], [{'voice': -12, 'floor': -32, 'top': 5, 'clip': 0, 'hurt': 8}, {'voice': -12, 'floor': -12 - clear, 'top': 5, 'clip': 0}], 1800)
+    check(got == want, f"of a damaged copy 20 decibels clear at 64 kb/s and a sound one {clear} clear at {rate}, it should be number {want}, not {got}")
 show = {'index': [], 'sets': {'a-set': None}, 'years': [1939, 1953], 'minutes': [['1939', 20, 40]], 'daily': '1939-01-01'}
 stray = {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1790, 64], ['Show xx-xx-xx Girl Trouble.mp3', 1790, 64]]}}
-for named, want in (({}, [('1952-09-28', 'Girl Trouble', 2)]),
-                    ({'a-set/Show xx-xx-xx Girl Trouble.mp3': 'Detention'}, [('1952-09-28', 'Girl Trouble', 1), ('', 'Detention', 1)])):
-    got = [(b['d'], b['t'], len(b['c'])) for b in copies.kept('Show', {**show, 'undated': 'all', 'named': named}, stray)]
-    check(got == want, f'two files of one title, {len(named)} of them titled by hand: {got}')
-print(f"the comedies' copies: {len(CHOICES) + 2} choices tried")
+named = {'a-set/Show xx-xx-xx Girl Trouble.mp3': 'Detention'}
+for told, want in (({'undated': 'all'}, [('1952-09-28', 'Girl Trouble', 2)]),
+                   ({'undated': 'all', 'named': named}, [('1952-09-28', 'Girl Trouble', 1), ('', 'Detention', 1)]),
+                   ({'named': named}, [('1952-09-28', 'Girl Trouble', 1), ('', 'Detention', 1)])):
+    got = [(b['d'], b['t'], len(b['c'])) for b in copies.kept('Show', {**show, **told}, stray)]
+    check(got == want, f'two files of one title, with {told}: {got}')
+for told, want in (({}, (1700, 19)), ({'longer': {'a-set': [24, 1.05]}}, (1785, 18)), ({'longer': {'a-set': [19, 1.05]}}, (1700, 19))):
+    got = [(c['s'], c['k']) for b in copies.kept('Show', {**show, **told}, {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1700, 19]]}}) for c in b['c']]
+    check(got == [want], f"a file at 19 kb/s of an upload whose lengths are {told or 'as its page has them'}: {got}")
+sketches = [{'title': 'A set', 'files': [[f'Show 1948-05-{day} Sketch.mp3', 640, 64]]} for day in (14, 21, 28)]
+for told, want in (({}, 900), ({'slot': 30}, 1800)):
+    got = {b['slot'] for b in copies.kept('Show', {**show, 'sets': {'0': None, '1': None, '2': None}, 'minutes': [['1939', 9, 40]], **told}, {str(n): x for n, x in enumerate(sketches)})}
+    check(got == {want}, f'ten minutes out of a show, {told or "no slot given"}: a slot of {got} seconds, not {want}')
+apart = [('1945-09-08', [alike.sketch(words) for words in both]) for both in (('Prell shampoo leaves your hair radiantly clean', 'Peg says the car needs a new tire today'),
+                                                                              ('What a revolting development this is said Riley', 'Junior broke his bicycle on the way home from school'))]
+for one, want in (((), 2), (('1945-09-08',), 1)):
+    got = len(set(alike.groups(apart, one=one)))
+    check(got == want, f"two recordings of a date with no words in common, the date {'said' if one else 'not said'} to be one broadcast's: {got} broadcasts")
+print(f"the comedies' copies: {len(CHOICES) + len(FAULTS) + 17} choices tried")
 
-# An episode that only its story keeps for a holiday (holiday, in research/classics/series.json) is off the year-round
-# schedule, and one whose title only seems to name a day is on it (research/library/build.py, picked).
-classics = json.loads((ROOT / 'research' / 'classics' / 'series.json').read_text(encoding='utf-8'))['series']
-recorded = json.loads(gzip.decompress((ROOT / 'research' / 'library' / 'classicpicks.json.gz').read_bytes()))['series']
+# An episode that only its story keeps for a holiday (series.json's holiday) is off the year-round schedule, and one whose
+# title or day only seems to be a holiday's is on it (research/library/build.py, picked).
 year_round = {(s['n'], p[3] or p[2]) for k in OTR for s in json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8'))['s'] for p in (e.split('|') for e in s['e'])}
-by_hand = [(n, which, day) for n, c in classics.items() for which, day in c.get('holiday', {}).items()]
-check(by_hand and all(which in {r[4] or r[3] for r in recorded[n]} for n, which, _ in by_hand), f'an episode kept for a holiday by hand that was never picked: {by_hand}')
-amiss = [f'{n} {which}' for n, which, day in by_hand if ((n, which) in year_round) == bool(day)]
-check(not amiss, f'kept for a holiday by hand yet on the year-round schedule, or the other way about: {amiss}')
-print(f'episodes kept for a holiday by hand, or let go by it: {len(by_hand)}')
+for kind, stem in (('comedies', 'comedypicks'), ('classics', 'classicpicks')):
+    if not (ROOT / 'research' / 'library' / f'{stem}.json.gz').exists():
+        continue
+    of = json.loads((ROOT / 'research' / kind / 'series.json').read_text(encoding='utf-8'))['series']
+    recorded = json.loads(gzip.decompress((ROOT / 'research' / 'library' / f'{stem}.json.gz').read_bytes()))['series']
+    by_hand = [(n, which, day) for n, c in of.items() for which, day in c.get('holiday', {}).items()]
+    never = [f'{n} {which}' for n, which, _ in by_hand if which not in {r[4] or r[3] for r in recorded.get(n, [])}]
+    check(by_hand and not never, f'the {kind}: an episode kept for a holiday by hand that was never picked: {never or "none is kept by hand"}')
+    amiss = [f'{n} {which}' for n, which, day in by_hand if ((n, which) in year_round) == bool(day)]
+    check(not amiss, f'the {kind}: kept for a holiday by hand yet on the year-round schedule, or the other way about: {amiss}')
+    print(f'the {kind}: {len(by_hand)} episodes kept for a holiday by hand, or let go by it')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

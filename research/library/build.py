@@ -1389,22 +1389,23 @@ HOLIDAYS = (('01-01', '01-08'), ('02-07', '02-21'), ('03-15', '04-30'), ('10-20'
 
 def picked(key):
     """A station's series beyond the OTRR's sets (Matt's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording of
-    each broadcast that research/comedies picked, in the order they aired (comedypicks.json.gz for Laugh Line, and
-    classicpicks.json.gz for the others, research/classics/series.json saying whose each series is), less those kept for a
-    holiday; and why each that's left out is. The series with the most to play come first. A holiday's name in the title
-    of an episode that aired out of its season (HOLIDAYS) keeps nothing back: a serial sells Christmas cards in August. Nor
-    is a chapter of a story in parts kept back (a series' serial; elsewhere, one its title numbers, such as Charlie Chan's
-    "Part 7 of 39", unless it's named for the day), or the story would have a hole each December. What series.json says of
-    one by hand (holiday) goes before all of these: Sherlock Holmes' "The Blue Carbuncle" is a Christmas story, though it
-    aired in March, and the Madame Valentine of Mystery Is My Hobby isn't one for the 14th of February."""
-    stem = 'comedypicks' if key == 'laugh' else 'classicpicks'
-    of = {n: c for n, c in read('research', 'classics', 'series.json')['series'].items() if c['station'] == key} if key != 'laugh' else None
+    each broadcast that research/comedies picked, in the order they aired (Laugh Line's comedypicks.json.gz, with
+    research/comedies/series.json, and the other stations' classicpicks.json.gz, with research/classics/series.json, which
+    says whose each series is), less those kept for a holiday; and why each that's left out is. The series with the most to
+    play come first. A holiday's name in the title of an episode that aired out of its season (HOLIDAYS) keeps nothing
+    back: a serial sells Christmas cards in August. Nor is a chapter of a story in parts kept back (a series' serial;
+    elsewhere, one its title numbers, such as "Part 7 of 39", unless it's named for the day), or the story would have a hole
+    each December. What series.json says of one by hand (holiday) goes before all of these: a turkey shoot is a
+    Thanksgiving story whatever its title, and a chapter of late December that has nothing of Christmas isn't kept for it."""
+    kind, stem = ('comedies', 'comedypicks') if key == 'laugh' else ('classics', 'classicpicks')
+    if not os.path.exists(os.path.join(HERE, stem + '.json.gz')):
+        return {}, defaultdict(int)
+    of = {n: c for n, c in read('research', kind, 'series.json')['series'].items() if c.get('station', 'laugh') == key}
     out, why = {}, defaultdict(int)
-    for name, rows in (load(stem)['series'] if os.path.exists(os.path.join(HERE, stem + '.json.gz')) else {}).items():
-        if of is not None and name not in of:
+    for name, rows in load(stem)['series'].items():
+        if name not in of:
             continue
-        cfg = of[name] if of is not None else {}
-        runs, at, serial, by_hand = [], {}, cfg.get('serial'), cfg.get('holiday', {})
+        runs, at, serial, by_hand = [], {}, of[name].get('serial'), of[name].get('holiday', {})
         for i, f, secs, t, d in rows:
             if '|' in f:
                 why['a file name the catalogs can\'t hold'] += 1

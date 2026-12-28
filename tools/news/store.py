@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """Where the news's recordings are kept: the news-audio branch, not main. A day's news is some 3 MB, every day of the
-year, which main's 200 MB (tools/test_repo.py) couldn't hold for long, nor its history (audit P2: clips go to a branch
+year, which main's 300 MB (tools/test_repo.py) couldn't hold for long, nor its history (audit P2: clips go to a branch
 that holds only what it needs, replaced each time). So the branch holds the recordings of the days still to air and
 the last KEEP_DAYS days, those a week drafted and not yet over names, and their manifest (tools/news/record.py's, a day
 at a time); catalog/news.json on main names the files a day airs (tools/news/approve.py), and the build fetches those
