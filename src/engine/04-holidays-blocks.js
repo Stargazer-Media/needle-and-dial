@@ -242,6 +242,7 @@ function holTargets(S, week, P) {
   const pool = holPool(S, P), out = cdTargets(S, week, P).concat(blockTargets(S, week, P), nightTargets(S, week, P)), music = S.type === 'music';
   if (!pool || !pool.length) return out.sort((a, b) => a.at - b.at);
   const lists = holLists(S, P, pool, dayOf(week, 6)), set = holSet(S, P);
+  let preached = false; // a sermon is due already this week: the next one gives its place to the station's own records
   for (let d = 0; d < 7; d++) {
     const ymd = dayOf(week, d), day = holDay(S, P, ymd);
     if (!day) continue;
@@ -269,6 +270,7 @@ function holTargets(S, week, P) {
     const list = lists.get(ymd) || [], span = (day.h1 - day.h0) * HOUR - (P.holWin.days ? 600 : 0), n = list.length ? holCount(day, list, music) : 0;
     for (let i = 0; i < n && i < list.length; i++) {
       const at = D + day.h0 * HOUR + Math.floor((i * span) / n), x = list[i];
+      if (x.g === SERMON) { if (preached) continue; preached = true; }
       out.push(x.items ? { at, pg: { meta: x.meta, items: x.items }, end } : { at, item: x, end }); // a work: its movements, one program
     }
   }
