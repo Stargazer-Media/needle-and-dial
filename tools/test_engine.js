@@ -243,8 +243,10 @@ function talkAudit(label, S, segs, stats) {
 }
 // prev: for a feed, the week before's schedule (the hour a week opens with may have had its ID just before it)
 // opt.exact: the times of the week's holiday programs with an exact time (holTargets), which keep to it, not the clock:
-// the Taper's Section's New Year's Eve concert starts so the track with midnight in it starts a minute before. opt.week:
-// the feed's week, for its breaks (FEED_BREAKS).
+// the Taper's Section's New Year's Eve concert starts so the track with midnight in it starts a minute before. opt.set:
+// those with a minute of their own (Easter's, Christmas's classics). One of these starts within its minute, late where
+// another runs past it, and may run through the top of the hour, whose legal ID is then in the break right after it
+// (NBC's hour of Easter Sunday 1948 on Laugh Line). opt.week: the feed's week, for its breaks (FEED_BREAKS).
 function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
   if (S.type === 'feed') return feedAudit(label, S, segs, stats, prev, opt.week);
   if (S.type === 'talk') return talkAudit(label, S, segs, stats);
@@ -260,6 +262,7 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
   // A pirate (6925, S.free) keeps no clock: a program may run through any top of the hour, and it gives no legal ID
   // but in a break that falls on the hour. Every other rule holds.
   const inLong = (s) => progs.find((p) => (p.long || S.free) && p.start < s && s < p.end);
+  const timed = (p) => (opt.set || []).some((a) => p.start >= a - 3 && p.start < a + 60), inTimed = (s) => progs.find((p) => timed(p) && p.start < s && s < p.end);
   const legal = new Set(), worst = { dev: 0, at: 0 }, softs = [];
   segs.forEach((g, i) => { for (const [off, n] of g.sid || []) softs.push({ x: g.s + off, n, i }); });
   if (S.free) segs.forEach((g, i) => { if (g.k === 'id' && g.s % HOUR === 0) legal.add(i); });
@@ -268,7 +271,8 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
     if (exact >= 0) { legal.add(exact); continue; }
     const over = softs.find((m) => Math.abs(m.x - H) < 1e-6);
     if (over) { over.used = true; continue; }
-    const p = inLong(H);
+    const p = inLong(H), q = p ? null : inTimed(H), after = q ? q.ids.find((i) => segs[i].s >= H) : undefined;
+    if (after != null) { legal.add(after); continue; }
     if (!p) { fails.push(`no legal ID at ${fmtT(H)}`); continue; }
     const j = p.ids.reduce((b, k) => (b < 0 || Math.abs(segs[k].s - H) < Math.abs(segs[b].s - H) ? k : b), -1);
     if (j < 0) { fails.push(`no legal ID in the program running through ${fmtT(H)}`); continue; }
@@ -291,14 +295,14 @@ function clockAudit(label, S, segs, stats, pb = ID, prev = null, opt = {}) {
   for (const p of progs) {
     const br = segs[p.i0 - 1], bp = breakFor(S, p.d, pb);
     if (!br || (br.k !== 'id' && br.k !== 'imaging') || br.d !== bp - p.lead) fails.push(`program at ${fmtT(p.start)} has no station break before it`);
-    if (!canStart(S, p.d, p.start - bp, bp) && !(opt.exact || []).some((a) => Math.abs(p.start - a) <= bp + 3)) fails.push(`${Math.round(p.d / 60)}-minute program starts at ${fmtT(p.start)}`);
-    if (!p.long && !S.free && Math.floor((p.start - bp) / HOUR) !== Math.floor((p.end - 1) / HOUR)) fails.push(`program at ${fmtT(p.start)} runs through the top of the hour`);
+    if (!canStart(S, p.d, p.start - bp, bp) && !(opt.exact || []).some((a) => Math.abs(p.start - a) <= bp + 3) && !timed(p)) fails.push(`${Math.round(p.d / 60)}-minute program starts at ${fmtT(p.start)}`);
+    if (!p.long && !S.free && !timed(p) && Math.floor((p.start - bp) / HOUR) !== Math.floor((p.end - 1) / HOUR)) fails.push(`program at ${fmtT(p.start)} runs through the top of the hour`);
     if (bp < pb && stats) stats.kept = (stats.kept || 0) + 1;
   }
   segs.forEach((g, i) => {
     if (g.k === 'imaging' && !(segs[i + 1] && (S.type === 'music' ? segs[i + 1].k === 'music' : segs[i + 1].pi === 0))) fails.push(`station break at ${fmtT(g.s)} without a ${S.type === 'music' ? 'record' : 'program'} after it`);
     if (g.cut) fails.push(`faded out at ${fmtT(g.s)}`);
-    if (g.f && Math.floor(g.s / HOUR) !== Math.floor((g.s + g.d - 1e-6) / HOUR) && !inLong(g.s + g.d / 2)) fails.push(`${g.k} at ${fmtT(g.s)} runs through the top of the hour`);
+    if (g.f && Math.floor(g.s / HOUR) !== Math.floor((g.s + g.d - 1e-6) / HOUR) && !inLong(g.s + g.d / 2) && !inTimed(g.s + g.d / 2)) fails.push(`${g.k} at ${fmtT(g.s)} runs through the top of the hour`);
   });
   if (stats) {
     // the longest run of filler between two programs, and how much of the week is filler
@@ -388,9 +392,11 @@ for (const S of STATIONS) { const c = SCH.at(S, now); const up = SCH.upcoming(S,
 // the two weeks' schedules have in it. The boundaries: into the short last Central week, into the first Eastern one
 // (7 Dec 2026), and into and out of the weeks the clocks change in, March's (167 hours) and November's (169).
 const BOUNDS = [1, 2, 15, 16, 49, 50];
+// Its time: a talk show's its slot's start; a program's its own, or the minute it's heard from, the load gap ahead of it over.
+const listed = (g) => { if (g.at0 != null && !g.joined) return g.at0; const m = Math.ceil(g.s / 60) * 60; return g.k === 'prog' && g.s + (g.lead || 0) >= m ? m : g.s; };
 for (const k of BOUNDS) for (const S of STATIONS) {
   const b = weekStart(k), from = b - 3 * 3600, to = b + 3 * 3600, list = SCH.between(S, from, to);
-  const want = [k - 1, k].flatMap((w) => SCH.forWeek(S, w).filter((g) => (S.type === 'music' ? g.k === 'music' : (g.k === 'prog' && (!g.pi || g.joined)) || ((g.k === 'signon' || g.k === 'signoff') && !g.n))).map((g) => weekStart(w) + (g.at0 != null && !g.joined ? g.at0 : g.s))).filter((t) => t >= from && t < to); // a talk show from its slot's start
+  const want = [k - 1, k].flatMap((w) => SCH.forWeek(S, w).filter((g) => (S.type === 'music' ? g.k === 'music' : (g.k === 'prog' && (!g.pi || g.joined)) || ((g.k === 'signon' || g.k === 'signoff') && !g.n))).map((g) => weekStart(w) + listed(g))).filter((t) => t >= from && t < to);
   if (!list.length && !BUILDING[S.key]) bad(S.key + ' between: nothing listed'); // a station still being built may have nothing in a stretch
   if (list.some((u, i) => u.at < from || u.at >= to || !(u.end > u.at) || (i && u.at < list[i - 1].end - 1e-6))) bad(`${S.key} between, at week ${k}: out of order, out of range, or overlapping`);
   if (list.map((u) => u.at).join() !== want.join()) bad(`${S.key} between, at week ${k}: lists ${list.length} starts, where its two weeks have ${want.length}`);
@@ -542,7 +548,7 @@ for (const n of snaps) {
   if (n !== s.from + '.json') bad(`${n} says it starts ${s.from}`);
   if (!Number.isInteger(w)) { bad(`${n}: ${s.from} is not a schedule Monday`); continue; }
   const Ps = withBreak(excludeFiles(applyGap(applyLevels(parseCatalog(s.catalog), s.levels || {}), s.gap || 0), s.exclude), s.brk || 0);
-  for (const S of STATIONS) { if (!onAir(S, Ps)) continue; const segs = build(S, w, Ps); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? build(S, w - 1, Ps) : null, { week: w, exact: api.holTargets(S, w, Ps).filter((h) => h.exact).map((h) => h.at) }); } // a feed or a music station with no records that week isn't on the air
+  for (const S of STATIONS) { if (!onAir(S, Ps)) continue; const segs = build(S, w, Ps), at = (k) => api.holTargets(S, w, Ps).filter((h) => h[k]).map((h) => h.at); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? build(S, w - 1, Ps) : null, { week: w, exact: at('exact'), set: at('set') }); } // a feed or a music station with no records that week isn't on the air
   console.log(`snapshot ${s.from} (week ${w}): ${s.exclude.length} files held out, levels for ${Object.values(s.levels || {}).reduce((k, o) => k + Object.keys(o || {}).length, 0)} files, ${s.gap ? s.gap + ' s load gap' : 'no load gap'}, ${s.brk ? s.brk + ' s station breaks' : 'station breaks of ' + ID + ' s'}`);
 }
 // The old-time commercials (catalog/ads.json; Matt's call of 10 Dec 2026): its first ones (e) are WEMP's too, and those the

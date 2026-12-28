@@ -114,12 +114,12 @@ function buildWeek(S, week, P, soft, before) {
     // interval signal before some hours, their records being none shorter than 103 s).
     const shortest = Math.min(...(P[S.songs] || []).map((x) => x.d)), dead = (R) => Number.isFinite(shortest) && R > 60 && R < shortest + 30;
     const roomy = (x, end) => t < x.end && t + x.item.d <= end - 30 && !dead(end - t - x.item.d);
-    const holHour = (end) => {
+    const holHour = (end, own) => { // own: the records between them, the rotation's, or the block's in its hours (Easter's play among the Gramophone's sacred ones)
       while (hi < hol.length && hol[hi].at < end) {
         let x = hol[hi];
         if (t >= x.end) { hi++; continue; } // its day is over
         if (t + x.item.d > end - 30) return;
-        if (!dead(end - t - x.item.d)) while (t < x.at) { const s = songs[0].pool.take(Math.min(x.at - t + 240, end - t - x.item.d - 30), 90); if (!s) break; push(s); }
+        if (!dead(end - t - x.item.d)) while (t < x.at) { const s = own[0].pool.take(Math.min(x.at - t + 240, end - t - x.item.d - 30), 90); if (!s) break; push(s); }
         if (dead(end - t - x.item.d)) {
           let j = hi + 1;
           while (j < hol.length && j <= hi + 12 && hol[j].at < end && !roomy(hol[j], end)) j++;
@@ -138,11 +138,11 @@ function buildWeek(S, week, P, soft, before) {
     for (let h = 0; h < L / HOUR; h++) {
       brk('id', ID);
       const pool = poolFor(h);
-      if (!sweep) { if (pool === songs) holHour((h + 1) * HOUR); packTo((h + 1) * HOUR, pool); continue; }
+      if (!sweep) { holHour((h + 1) * HOUR, pool); packTo((h + 1) * HOUR, pool); continue; }
       // The hour's weather goes before the sweeper nearest the half hour, the hour packed short by its length too.
       let report = wx && wx(h * HOUR + 2 * QH, HOUR);
       const i0 = segs.length, t0 = t, end = (h + 1) * HOUR - 3 * sweep - (report ? report.d : 0);
-      if (pool === songs) holHour(end);
+      holHour(end, pool);
       packTo(end, pool);
       const hour = segs.splice(i0); t = t0;
       let q = 1;
@@ -170,18 +170,21 @@ function buildWeek(S, week, P, soft, before) {
   const wins = blockWindows(S, week, P); // the block's hours (blockTargets fills them), out of bounds to the rest
   const nightsOn = !!(P['night_' + S.key] && P['night_' + S.key].length); // a week of program blocks' nights (from 4 Jan 2027)
   // From noon on Christmas Eve to the end of Christmas Day the fills between programs are Christmas ones where the
-  // station has them (78s, poems). A classic at a set time is none of them in its week: taken out of the pool once the
-  // pool is drawn, so the others come in the order they would have.
-  const xpool = (name, max) => { const pl = poolOf('hol_' + name, max, 48); if (setKeys.size) { pl.pool.a = pl.pool.a.filter((x) => !setKeys.has(holKey(x))); pl.long = pl.pool.a.reduce((m, x) => Math.max(m, x.d), 0); } return pl; };
-  const xfill = S.fill.some(([name]) => P['hol_' + name] && P['hol_' + name].length) ? S.fill.map(([name, max], i) => (P['hol_' + name] && P['hol_' + name].length ? xpool(name, max) : pools[i])) : null;
+  // station has them (78s, poems; HOL_FILL); on Easter Sunday a gap opens with one of Easter's, there being fewer. A
+  // classic at a set time is none of them in its week: taken out of the pool once the pool is drawn, so the others come
+  // in the order they would have.
+  const few = P.holWin && P.holWin.fill, has = (name) => P['hol_' + name] && P['hol_' + name].length; // few: a season with its own rows, each [the day, its hour, how many open a gap]
+  const xpool = (name, max) => { const pl = poolOf(few ? P['hol_' + name].filter((x) => x.hk === P.holWin.k) : 'hol_' + name, max, 48); if (setKeys.size) { pl.pool.a = pl.pool.a.filter((x) => !setKeys.has(holKey(x))); pl.long = pl.pool.a.reduce((m, x) => Math.max(m, x.d), 0); } return pl; };
+  const xfill = !S.fill.some(([name]) => has(name)) ? null : few ? S.fill.flatMap(([name], i) => (has(name) && few.length ? [xpool(name, few[0][2]), pools[i]] : [pools[i]]))
+    : S.fill.map(([name, max], i) => (has(name) ? xpool(name, max) : pools[i]));
   // Story Hour's children's hour (its nights of children's stories, from the week of 4 Jan 2027) has only children's
   // poems between its stories (Matt, 7 Dec 2026): the poems the catalog lists as its children's (P.kidPoems), and only in
   // a week that has such a night, so no other week's draws change.
-  const kidsNights = S.key === 'storytime' && P.kidPoems && P.kidPoems.size ? (P['night_' + S.key] || []).filter((nt) => nt.g === 'kids') : [];
-  const kidsList = kidsNights.length ? (P.poems || []).filter((x) => P.kidPoems.has(x.id + '/' + x.f)) : [];
+  const kidsHours = S.key === 'storytime' && P.kidPoems && P.kidPoems.size ? P.kidHours || [] : [];
+  const kidsList = kidsHours.length ? (P.poems || []).filter((x) => P.kidPoems.has(x.id + '/' + x.f)) : [];
   const kfill = kidsList.length ? S.fill.map(([name, max], i) => (name === 'poems' ? poolOf(kidsList, max, 48) : pools[i])) : null;
-  const holFill = (x) => { if (!xfill) return null; const d = Math.floor(x / 86400), ymd = dayOf(week, d), md = ymd.slice(5); return holDay(S, P, ymd) && (md === '12-25' || (md === '12-24' && x - d * 86400 >= 12 * HOUR)) ? xfill : null; };
-  const fillsAt = (x) => holFill(x) || (kfill && kidsNights.some((nt) => x >= nt.a && x < nt.x) ? kfill : pools);
+  const holFill = (x) => { if (!xfill) return null; const d = Math.floor(x / 86400), ymd = dayOf(week, d), md = ymd.slice(5); return holDay(S, P, ymd) && (few || HOL_FILL).some(([day, h]) => day === md && x - d * 86400 >= h * HOUR) ? xfill : null; };
+  const fillsAt = (x) => (kfill && kidsHours.some(([a, e]) => x >= a && x < e) ? kfill : holFill(x) || pools);
   // the shortest gap a fill can count on: the 20th-percentile item of its finest pool
   const least = Math.min(...pools.map((pl) => pl.pool.a.map((x) => x.d).sort((x, y) => x - y)[Math.floor(pl.pool.a.length / 5)]));
   let last = null;
