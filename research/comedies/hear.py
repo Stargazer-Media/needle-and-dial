@@ -43,6 +43,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBRARY = os.path.join(os.path.dirname(HERE), 'library')
+MEASURED = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'catalog', 'measurements.json')
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'kotw'))
 import alike  # noqa: E402
@@ -167,11 +168,23 @@ def measured(c):
         return None
 
 
+def hurt(m):
+    """What a copy loses of its score() for the faults that measuring it from end to end finds (tools/loudness_survey.js) and
+    a stretch here and there misses. Damaged spots, which play as bursts of noise: they show as a peak further over full
+    scale than a recording's own sound goes, and cost 6 at 6 decibels over and 20 at 34. A file whose format changes partway,
+    which players and the meter lose hold of: its loudness comes out below the middle level of its talk. And one that breaks
+    off a tenth or more before the length its uploader's item gives."""
+    if m.get('error') or m.get('prog') is None:
+        return 0
+    return (min(20, 3 + m['TP'] / 2) if m['TP'] >= 6 else 0) + 10 * (m['I'] < m['prog'] - 5) + 10 * (m['dur'] < 0.9 * m['d'])
+
+
 def score(c, q):
     """How good a copy is: how far its voices stand above the quiet between them, in decibels, and a few more for each kHz
     of their sound that's left and for a bit rate that keeps it, less for distortion: 6 by three samples in a thousand, and
-    up to 8 more by forty, where every loud word is harsh."""
-    return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip']) - min(8, max(0, q['clip'] - 3) / 5)
+    up to 8 more by forty, where every loud word is harsh; and less for what the measuring of the whole of it found, if it's
+    been done (hurt())."""
+    return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip']) - min(8, max(0, q['clip'] - 3) / 5) - q.get('hurt', 0)
 
 
 def choose(cs, qs, slot):
@@ -221,7 +234,8 @@ def place(b):
 def before():
     """What earlier runs found of each copy, {(its item, its file): {'q': what was measured, or None if it wouldn't open, 'h':
     what was heard of it, if it was, 't': when}}, and each share's own rows. It goes by the copy and not by the broadcast it
-    was under, for copies are put under other dates as their mistakes come to light, and needn't be heard again for that."""
+    was under, for copies are put under other dates as their mistakes come to light, and needn't be heard again for that.
+    Those that have been measured from end to end carry what that takes off their score (hurt())."""
     known, own = {}, {}
     for p in sorted(glob.glob(os.path.join(LIBRARY, 'comedyheard_*.json.gz'))):
         with gzip.open(p, 'rt', encoding='utf-8') as f:
@@ -235,6 +249,10 @@ def before():
                     late, early = (new, was) if new['t'] >= was['t'] else (was, new)
                     new = {k: late[k] or early[k] for k in late}
                 known[c['i'], c['f']] = new
+    with open(MEASURED, encoding='utf-8') as f:
+        for m in json.load(f)['files']:
+            if (x := known.get((m['id'], m['f']))) and x['q'] and (off := hurt(m)):
+                x['q'] = {**x['q'], 'hurt': off}
     return known, own
 
 
@@ -296,14 +314,6 @@ def wanted(known, only=()):
 
 def main():
     part, parts = int(sys.argv[1]), int(sys.argv[2])
-    if part == 20:  # for one run (28 Dec 2026): the copies named in whole.json, measured from end to end, four at a time
-        import subprocess
-        runs = [subprocess.Popen(['node', 'tools/loudness_survey.js', 'measure', os.path.join(HERE, 'whole.json'), f'/tmp/whole-{n}.json', '--shard', f'{n}/4'], cwd=os.path.dirname(os.path.dirname(HERE))) for n in range(4)]
-        print('ended with', [r.wait() for r in runs], flush=True)
-        whole = [x for n in range(4) if os.path.exists(f'/tmp/whole-{n}.json') for x in json.load(open(f'/tmp/whole-{n}.json', encoding='utf-8'))['files']]
-        with gzip.open(os.path.join(LIBRARY, 'comedyheard_20.json.gz'), 'wt', encoding='utf-8') as f:
-            json.dump({'heard': [], 'whole': whole}, f, separators=(',', ':'), ensure_ascii=False)
-        return
     import listen
     known, own = before()
     rows = wanted(known, sys.argv[3:])

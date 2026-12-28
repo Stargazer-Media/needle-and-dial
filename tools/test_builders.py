@@ -81,7 +81,7 @@ BUILDS = [
      ['catalog/gramophone.json', 'research/gramophone/held.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json',
       'catalog/holiday.json']),
     # The recording of each broadcast of Laugh Line's classic comedies (28 Dec), from what was heard of its copies.
-    ('research/comedies/pick.py', [], ['research/comedies', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py'], ['research/library/comedypicks.json.gz']),
+    ('research/comedies/pick.py', [], ['research/comedies', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json'], ['research/library/comedypicks.json.gz']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
      ['research/library', 'research/comedies', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
@@ -467,6 +467,16 @@ for what, two, want in CHOICES:
 for rates, clear, clip, want in (((8, 96), (45, 27), (0, 0), 1), ((18, 32), (24, 20), (0, 0), 1), ((18, 32), (31, 20), (0, 0), 0), ((32, 32), (24, 22), (40, 4), 1), ((32, 32), (24, 16), (8, 4), 0)):
     got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': k, 'x': False} for n, k in enumerate(rates)], [{'voice': -12, 'floor': -12 - x, 'top': 5, 'clip': y} for x, y in zip(clear, clip, strict=True)], 1800)
     check(got == want, f'of copies at {rates} kb/s, whose voices stand {clear} dB clear with {clip} samples in a thousand distorted, it should be number {want}, not {got}')
+whole = {'I': -16, 'prog': -20, 'TP': 2, 'dur': 1770, 'd': 1770}  # a copy as tools/loudness_survey.js measures it from end to end
+FAULTS = [('with nothing wrong', {}, 0), ('with a burst of noise 10 decibels over full scale', {'TP': 10}, 8), ('with one of 80', {'TP': 80}, 20),
+          ('whose format changes partway', {'I': -45}, 10), ('that breaks off after 25 of its 29.5 minutes', {'dur': 1500}, 10),
+          ("that wouldn't download", {'error': 'HTTP 404'}, 0)]
+for what, fault, want in FAULTS:
+    got = hear.hurt({**whole, **fault})
+    check(got == want, f'a copy {what} loses {got} of its score, not {want}')
+for clear, want in ((14, 1), (10, 0)):
+    got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': 64, 'x': False} for n in (0, 1)], [{'voice': -12, 'floor': -32, 'top': 5, 'clip': 0, 'hurt': 8}, {'voice': -12, 'floor': -12 - clear, 'top': 5, 'clip': 0}], 1800)
+    check(got == want, f"of a damaged copy 20 decibels clear and a sound one {clear} clear, it should be number {want}, not {got}")
 show = {'index': [], 'sets': {'a-set': None}, 'years': [1939, 1953], 'minutes': [['1939', 20, 40]], 'daily': '1939-01-01'}
 stray = {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1790, 64], ['Show xx-xx-xx Girl Trouble.mp3', 1790, 64]]}}
 named = {'a-set/Show xx-xx-xx Girl Trouble.mp3': 'Detention'}
@@ -487,7 +497,7 @@ apart = [('1945-09-08', [alike.sketch(words) for words in both]) for both in (('
 for one, want in (((), 2), (('1945-09-08',), 1)):
     got = len(set(alike.groups(apart, one=one)))
     check(got == want, f"two recordings of a date with no words in common, the date {'said' if one else 'not said'} to be one broadcast's: {got} broadcasts")
-print(f"the comedies' copies: {len(CHOICES) + 15} choices tried")
+print(f"the comedies' copies: {len(CHOICES) + len(FAULTS) + 17} choices tried")
 
 # An episode that only its story keeps for a holiday (series.json's holiday) is off the year-round schedule, and one whose
 # title or day only seems to be a holiday's is on it (research/library/build.py, picked).
