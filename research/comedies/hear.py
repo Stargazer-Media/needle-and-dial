@@ -77,6 +77,7 @@ YEAR = re.compile(r"\b(?:(?:from|of|in|on|dated?) (?:[a-z]+ \d+(?:st|nd|rd|th)?,
 CLOCK = (890, 1790, 3590)  # seconds: the longest recording that can start on a quarter hour, a half hour and an hour
 CUT = 12  # by how much of score() a copy with a part of the broadcast cut out must sound better than the whole ones to be kept
 SPARE = 75  # seconds a copy may be shorter than another and still have the whole show: a tape's ends, or its speed
+HARSH = 5  # samples in a thousand at full scale: louder than the recording can hold, so its loud words are distorted
 GIVE = 4  # how much less clean (score()) a copy that fits the clock may be than a better one that doesn't
 HUSH = 200  # seconds past one of CLOCK's, at most, that a copy may be brought back from by the silence at its ends
 END = 60  # seconds heard of the end of a copy that runs well past its broadcast's others
@@ -240,8 +241,9 @@ def hushed(c, q, secs):
 
 def score(c, q):
     """How good a copy is: how far its voices stand above the quiet between them, in decibels, and a few more for each kHz
-    of their sound that's left and for a bit rate that keeps it, less for distortion."""
-    return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip'])
+    of their sound that's left and for a bit rate that keeps it, less for distortion: 6 by three samples in a thousand, and
+    up to 8 more by forty, where every loud word is harsh."""
+    return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip']) - min(8, max(0, q['clip'] - 3) / 5)
 
 
 def choose(cs, qs, slot, clock=None):
@@ -359,12 +361,16 @@ def wanted(known, only=()):
         for b in bs:
             what = [name, when(b), b['t']]
             every, ones, slot, clock = place(what) in again, files(b['c']), b['slot'], cfg.get('clock')
-            cs = [measured_before(c, b['c'], known) for c in (ones[:EVERY] if every else worth(ones, slot, clock))]
-            cs = list({(c['i'], c['f']): c for c in cs}.values())
-            old, over, look = [known.get((c['i'], c['f'])) for c in cs], [overrun(c, b) for c in cs], [looked(c, b, clock) for c in cs]
-            if all(old) and any(x['q'] for x in old):  # one that hasn't opened yet is tried again
-                qs = [x['q'] for x in old]
-                ns = [n for n, q in enumerate(qs) if q] if every else [choose(cs, qs, slot, clock)]
+            for some in (ones[:EVERY] if every else worth(ones, slot, clock), ones[:EVERY]):
+                cs = list({(c['i'], c['f']): c for c in (measured_before(c, b['c'], known) for c in some)}.values())
+                old = [known.get((c['i'], c['f'])) for c in cs]
+                qs = [x and x['q'] for x in old]
+                best = choose(cs, qs, slot, clock) if all(old) else None  # one that hasn't opened yet is tried again
+                if best is None or qs[best]['clip'] < HARSH:  # where even the best is that distorted, look at every other one
+                    break
+            over, look = [overrun(c, b) for c in cs], [looked(c, b, clock) for c in cs]
+            if best is not None:
+                ns = [n for n, q in enumerate(qs) if q] if every else [best]
                 if all(old[n]['h'] and not trailing(cs[n], qs[n], old[n]['h'], over[n]) for n in ns) and not any(q and secs and 'airs' not in q for q, secs in zip(qs, look, strict=True)):
                     continue
             out.append({'b': what, 'slot': slot, 'c': cs, 'every': every, 'clock': clock, 'over': over, 'look': look, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
