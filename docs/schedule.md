@@ -238,8 +238,9 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     date most of its copies are under. The words stay in the run's log.
   - A copy's faults may lie between the places where it was measured, so what the measuring for loudness finds, from end
     to end, counts against it too (`hurt` in `hear.py`): bursts of noise from damaged spots, a file whose format changes
-    partway, one that breaks off. After a measuring run, `pick.py` and `hear.py` are run again, and the next best copy
-    takes its place (28 Dec 2026: NNN of the 8,221).
+    partway, one that breaks off. After a measuring run, `hear.py` and `pick.py` are run again, and a sound copy takes
+    its place (28 Dec 2026: 194 of the 8,221, with 59 damaged ones left that have none). Not one under 24 kb/s that
+    wouldn't be the best otherwise, though: a burst is over in a moment, and a warble never is.
   - `doubles.py` reads those logs for the doubles that misses: a network's repeat, with a new opening, or a copy whose
     start is cut off. Kept once: NBC's repeats of Fibber McGee and Molly in 1955 and 1956, and a story told again every
     year in the same words (Lum and Abner's at Christmas).
