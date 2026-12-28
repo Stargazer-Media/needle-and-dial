@@ -83,7 +83,7 @@ class Tapes:
             name = x['f'].split('/')[-1]
             x['date'] = datetime.date.fromisoformat(x['day']) if x['day'] else None
             x['on'] = x['hours'][0] * 60 if x['hours'] else None  # seconds after midnight
-            x['who'] = [dj for dj, p in ships.DJS.items() if p.search(name)]
+            x['who'] = ships.djs(x)
             x['kept'] = bool(KEPT.search(x['t'])) or x['day'] in DAYS or (x['date'] is not None and x['date'].month == 1 and x['date'].day == 1)
             x['rough'] = bool(ROUGH.search(name))
             x['of'] = m[1].upper() if (m := NUMBER.search(name)) else re.sub(r'\W+', ' ', m[1] or m[2]).strip().lower() if (m := PART.match(name)) else ''  # whose tape, or what, it's one of
@@ -96,6 +96,9 @@ class Tapes:
                     for m in range(x['hours'][0], x['hours'][1], 60):
                         n[m // 60 % 24] += 1
         self.usual = {dj: [k / max(n) for k in n] for dj, n in hours.items()}
+        by = {x['key']: x for x in self.all}
+        for x in self.all:  # those that share a stretch with it; two of one day with their hours are told apart by those
+            x['twins'] = {k for k in x.get('twins', ()) if k in by and not (x['hours'] and by[k]['hours'] and x['day'] == by[k]['day'] != '')}
 
     def suits(self, x, hour):
         """How well an hour suits a tape without its hours: 1 where its DJs were most often on, 0 where never."""
@@ -138,13 +141,14 @@ def alike(x, y):
     have a DJ in common, or one names none, and they aren't two tapes of one collector's or two parts of one."""
     if x['on'] is None and y['on'] is None and x['of'] and x['of'] == y['of']:
         return x['key'] == y['key']
-    return not x['who'] or not y['who'] or bool(set(x['who']) & set(y['who']))
+    return not x['who'] or not y['who'] or bool(x['who'] & y['who'])
 
 
 def free(x, used, rest, a=0, b=None):
-    """Whether seconds a to b of a tape are clear of what has aired in the last `rest` weeks (used): the tape itself, another
-    recording of the same hours, or, where either has no hours, one that may be of the same show."""
-    if used['keys'].get(x['key'], REST + 1) <= rest:
+    """Whether seconds a to b of a tape are clear of what has aired in the last `rest` weeks (used): the tape itself, one that
+    has a stretch of the same recording (its twins), another recording of the same hours, or, where either has no hours, one
+    that may be of the same show."""
+    if any(used['keys'].get(k, REST + 1) <= rest for k in (x['key'], *x['twins'])):
         return False
     if not x['day']:
         return True
@@ -171,9 +175,9 @@ def lay(tapes, used, start, t0, end, last):
         if (twice := {k for k in keys if keys.count(k) > 1}):
             loose |= twice
             continue
-        on = [x for _, x, _, _ in out if x['day']]  # two that may be one show, both today: not the one without hours
-        if (again := next(((y if y['on'] is None else x) for n, x in enumerate(on) for y in on[n + 1:] if x['key'] != y['key'] and (x['st'], x['day']) == (y['st'], y['day'])
-                           and None in (x['on'], y['on']) and alike(x, y)), None)):
+        on = [x for _, x, _, _ in out]  # two that may be one show, both today: not the one without hours
+        if (again := next(((y if y['on'] is None else x) for n, x in enumerate(on) for y in on[n + 1:] if y['key'] in x['twins'] or x['key'] != y['key'] and x['day']
+                           and (x['st'], x['day']) == (y['st'], y['day']) and None in (x['on'], y['on']) and alike(x, y)), None)):
             out_today.add(again['key'])
             continue
         tries += 1

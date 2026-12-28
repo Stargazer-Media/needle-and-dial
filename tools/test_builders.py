@@ -27,6 +27,9 @@
 8. Every side of the Gramophone's catalog has been measured (6 Dec), every year's and its Sunday hour's: the measuring
    that goes by what plays now (its catalog library) would leave a year's records unmeasured until they air, as it
    would have 1926's, so records added to its catalog wait for the measuring's gramophone library before they merge.
+9. 558's weeks air one tape of each show (28 Dec 2026): none that another tape stands for (research/pirates/copies.py), and
+   none that comes back, itself or as a tape with a stretch of the same recording, in less than plan558.py's fewest weeks,
+   but for the hours laid out by hand.
 """
 import collections
 import json
@@ -424,6 +427,22 @@ in22 = {e.split('|')[0] for e in ndlib.jukebox_crate(jlib, k22)['e']} & mad
 in17 = {e.split('|')[0] for e in ndlib.jukebox_crate(jlib, k17)['e']} & mad
 check(in22 == mad and not in17, f"the Jukebox's crates: the Mad Scene's sides in 1922's week {sorted(in22)}, in 1917's {sorted(in17)}")
 print(f"the Jukebox: {len(sets)} records in parts marked, {sum(len(v) for v in sets.values())} sides; {left.get('part alone')} parts alone held")
+
+# And 558's weeks: one tape a show, and none back before its time (9 above).
+sys.path.insert(0, str(ROOT / 'research' / 'pirates'))
+import plan558  # noqa: E402
+tapes = {x['key']: x for x in plan558.Tapes().all}
+by_hand = json.loads((ROOT / 'research' / 'pirates' / 'opening.json').read_text(encoding='utf-8'))['am558']
+laid_out, last = json.loads((ROOT / 'research' / 'pirates' / 'weeks' / 'am558.json').read_text(encoding='utf-8')), {}
+for n, (week, rows) in enumerate(sorted(laid_out.items())):
+    hands = {(r[1], r[2]) for r in by_hand.get(week, [])}
+    on = {f'{i}/{f}' for _, i, f, *_ in rows if (i, f) not in hands}
+    gone = sorted(on - set(tapes))
+    check(not gone, f'558: the week of {week} airs {len(gone)} tapes that are out, or copies of others: {gone[:3]}')
+    again = sorted(k for k in on & set(tapes) if any(n - last.get(t, -99) < plan558.SHORT for t in (k, *tapes[k]['twins'])))
+    check(not again, f'558: in the week of {week}, {len(again)} tapes are back in less than {plan558.SHORT} weeks: {again[:3]}')
+    last.update(dict.fromkeys(on, n))
+print(f'558: {len(laid_out)} weeks, one tape of each show')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

@@ -15,6 +15,7 @@ left over, and where the others run short, a Pirate Cat show from another season
 yet. Nothing said in a show counts for or against it. What a week airs doesn't come back for REST weeks.
 
   python3 research/pirates/plan879.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
+  python3 research/pirates/plan879.py --mend WEEK ITEM/FILE...   lay out only the stretches of a week that these recordings have
 
 It writes research/pirates/weeks/fm879.json, the weeks before FIRST as they stand: {monday: [[seconds into the week, [[item,
 file, from, to], ...]], ...]}. build.py makes the catalog from it. Hours laid out by hand are in opening.json.
@@ -276,6 +277,35 @@ def over(row):
     return int(row[0] + BREAK + LEAD + sum(p[3] - p[2] for p in row[1]) + 2 * (len(row[1]) - 1) + 0.999)
 
 
+def sources():
+    """What there is to air: Pirate Cat's shows by the day they were made, the other shows, and Austin's sessions."""
+    cat, pool, sessions = {}, shows.others(), shows.sessions()
+    for x in shows.cat():
+        cat.setdefault(x['day'], []).append(x)
+    for x in (*pool, *sessions, *(x for rows in cat.values() for x in rows)):
+        x['key'] = f"{x['parts'][0][0]}/{x['parts'][0][1]}"
+        x['tie'] = int(hashlib.sha1(x['key'].encode()).hexdigest()[:8], 16) / 2 ** 32
+    return cat, pool, sessions
+
+
+def aired_in(weeks):
+    return {f'{p[0]}/{p[1]}' for rows in weeks.values() for r in rows for p in r[1]}
+
+
+def mend(first, bad):
+    """A week laid out again only where the recordings named are, the rest as it stands, with nothing from the weeks near it on
+    either side."""
+    with open(WEEKS, encoding='utf-8') as f:
+        weeks = json.load(f)
+    day = datetime.date.fromisoformat(first)
+    if (lost := set(bad) - aired_in({first: weeks[first]})):
+        sys.exit(f'plan879: not in the week of {first}: {sorted(lost)}')
+    kept = [r for r in weeks[first] if not {f'{p[0]}/{p[1]}' for p in r[1]} & set(bad)]
+    near = [r for w, rows in weeks.items() if w != first and abs((day - datetime.date.fromisoformat(w)).days) <= 7 * REST for r in rows]
+    weeks[first] = week(day, near, aired_in(weeks), kept, *sources())
+    save(WEEKS, weeks)
+
+
 def main(first, last):
     weeks = {}
     if os.path.exists(WEEKS):
@@ -284,23 +314,19 @@ def main(first, last):
     with open(OPENING, encoding='utf-8') as f:
         given = json.load(f)['fm879']
     weeks = {k: v for k, v in weeks.items() if k < first}
-    cat, pool, sessions = {}, shows.others(), shows.sessions()
-    for x in shows.cat():
-        cat.setdefault(x['day'], []).append(x)
-    for x in (*pool, *sessions, *(x for rows in cat.values() for x in rows)):
-        x['key'] = f"{x['parts'][0][0]}/{x['parts'][0][1]}"
-        x['tie'] = int(hashlib.sha1(x['key'].encode()).hexdigest()[:8], 16) / 2 ** 32
-    k = datetime.date.fromisoformat(first)
+    found, k = sources(), datetime.date.fromisoformat(first)
     while k.isoformat() <= last:
         lately = [r for w, rows in weeks.items() if (k - datetime.date.fromisoformat(w)).days <= 7 * REST for r in rows]
-        ever = {f'{p[0]}/{p[1]}' for rows in weeks.values() for r in rows for p in r[1]}
-        weeks[k.isoformat()] = week(k, lately, ever, given.get(k.isoformat(), []), cat, pool, sessions)
+        weeks[k.isoformat()] = week(k, lately, aired_in(weeks), given.get(k.isoformat(), []), *found)
         k += datetime.timedelta(days=7)
         save(WEEKS, weeks)
     return weeks
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
+    if sys.argv[1:2] == ['--mend'] and len(sys.argv) > 3:
+        mend(sys.argv[2], sys.argv[3:])
+    elif len(sys.argv) == 3:
+        main(*sys.argv[1:])
+    else:
         sys.exit(__doc__)
-    main(*sys.argv[1:])

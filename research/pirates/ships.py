@@ -21,6 +21,7 @@ import zoneinfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIBRARY = os.path.join(os.path.dirname(HERE), 'library')
 SHORTEST = 1200  # seconds: a shorter tape isn't a program
+WITHIN, MOSTLY = 0.85, 0.6  # how much of a tape has to be in another for that one to stand for both, and for one to speak for the other
 
 # Each station: its name, where it broadcast from by the years it did (the last year of each), and the line that introduces
 # it on the air (tools/voices/scripts.txt, from).
@@ -202,6 +203,8 @@ AMSTERDAM, LONDON = zoneinfo.ZoneInfo('Europe/Amsterdam'), zoneinfo.ZoneInfo('Eu
 OFF_HOLLAND = {'northsea', 'caroline', 'seagull', 'atlantis'}  # the stations whose ships lay off its coast
 CROSSED = datetime.date(1974, 8, 30)  # the day Caroline's ship came over to the English side
 DUTCH_CLOCK = re.compile(r'superb quality', re.I), re.compile(r'^G\d{4}')  # how two collectors name tapes of Caroline's that go by Holland's clock after that day too, the second into 1979
+WEEKDAY = re.compile(r'\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b')  # a name with it is a careful collector's
+PIECES = re.compile(r'\bplus\b|\bassy\b|assorted|various', re.I)  # a tape of several shows, whose day and hours say little of a copy's
 
 
 def clock(name, at, secs):
@@ -337,9 +340,16 @@ def described(ident, path, secs, fix, item):
             'nl': nl, 't': (fix.get('title') or called) + ('', ', partly in Dutch', ', in Dutch')[nl]}
 
 
-def tapes():
+def djs(x):
+    """The DJs a tape's own name gives."""
+    name = x['f'].split('/')[-1]
+    return {dj for dj, p in DJS.items() if p.search(name)}
+
+
+def tapes(copies=False):
     """Every tape of the ships, once: its station, item, file, length, day, hours and title. Of a tape posted
-    twice, the copy whose name says the more: its hours, then its DJs, then its show."""
+    twice, the copy whose name says the more: its hours, then its DJs, then its show. copies: with those that only their
+    sound shows to be one recording (copies.py), which are otherwise joined (unlike)."""
     fixed, best = fixes('ships'), {}
     for ident, item in whole().items():
         for path, secs, _, private in item['files']:
@@ -347,19 +357,93 @@ def tapes():
             if secs < SHORTEST or private or fix.get('out') or not (row := described(ident, path, secs, fix, item)):
                 continue
             day, hours = row['day'], row['hours']
-            says = (bool(hours), bool(fix), sum(bool(p.search(name)) for p in DJS.values()), len(row['t']))
+            says = (bool(hours), bool(fix), len(djs(row)), len(row['t']))
             once = (round(secs / 3), day, hours and hours[0] // 20) if day else (secs, re.sub(r'^19\d\d 00 00 +', '', name)[:14], None)
             if once not in best or says > best[once][0]:
                 best[once] = (says, row)
     timed = {k[:2] for k in best if k[2] is not None}
-    return [row for k, (_, row) in best.items() if k[2] is not None or k[:2] not in timed]
+    rows = [row for k, (_, row) in best.items() if k[2] is not None or k[:2] not in timed]
+    return rows if copies else unlike(rows, fixed)
+
+
+def unlike(rows, fixed):
+    """The tapes without those that lie in another of them (copies.json): the longest stays, or of two as long the one whose
+    name says the more; but a short one with its hours isn't lost to a long one without. What stays has its day and its hours
+    from the most of its copies (settled). twins: the tapes it still shares a stretch with."""
+    with open(os.path.join(HERE, 'copies.json'), encoding='utf-8') as f:
+        found = json.load(f)
+    by, near = {f"{x['i']}/{x['f']}": x for x in rows}, {}
+    for a, b, start, minutes, _ in found:
+        if a in by and b in by:
+            near.setdefault(a, []).append((b, start, minutes * 60))
+            near.setdefault(b, []).append((a, -start, minutes * 60))
+
+    def says(key):
+        x = by[key]
+        return bool(x['hours']), len(x['when']), len(djs(x)), x['d'], key
+
+    stays, whose = {}, {}  # each tape that stays, with those it stands for; and of each of those, which it is
+    for y in sorted(near, key=lambda k: (-by[k]['d'], k)):
+        secs = by[y]['d']
+        host = next((x for x, _, both in near[y] if x in stays and both > WITHIN * secs
+                     and (by[x]['hours'] or not by[y]['hours'] or secs > WITHIN * by[x]['d'])), None)
+        if host is None:
+            stays[y] = []
+        elif secs > WITHIN * by[host]['d'] and says(y) > says(host):
+            stays[y] = [*stays.pop(host), host]
+            whose.update(dict.fromkeys(stays[y], y))
+        else:
+            stays[host].append(y)
+            whose[y] = host
+    out = {k: x for k, x in by.items() if k not in whose}
+    for k, copies in stays.items():
+        same = [(by[y], start, both, fixed.get(y, {})) for y, start, both in near[k] if both > MOSTLY * min(by[k]['d'], by[y]['d'])]
+        twins = {whose.get(n, n) for y in (k, *copies) for n, _, _ in near[y]} - {k}
+        out[k] = settled(by[k], fixed.get(k, {}), same) | {'twins': sorted(twins)}
+    return list(out.values())
+
+
+def settled(x, fix, copies):
+    """A tape with the day and the hours that the most of its copies give, itself one of them; and where its name gives no DJ,
+    a copy's title. copies: each a tape, the seconds into this one that it starts, those they share, and its corrections. One
+    heard counts for five, one named with its weekday for two, and the hours of a collector who isn't always on Holland's
+    clock (DUTCH_CLOCK) for a half."""
+    if PIECES.search(x['f']):
+        return x
+    days, starts = [], []  # each copy's word on when this tape starts: its day, and its minutes from that day's midnight, which can be under 0
+    for y, start, _, heard in [(x, 0, 0, fix), *(c for c in copies if not PIECES.search(c[0]['f']))]:
+        name, on = y['f'].split('/')[-1], y['hours'][0] - round(start / 60) if y['hours'] else None
+        trust = 2 if WEEKDAY.search(name) else 1
+        if on is not None:
+            starts.append((on % 1440, 5 if 'hours' in heard or 'clock' in heard else 0.5 if y['st'] == 'caroline' and any(p.search(name) for p in DUTCH_CLOCK) else trust))
+        if y['day']:
+            days.append((datetime.date.fromisoformat(y['day']), on, 5 if 'day' in heard else trust))
+
+    def near(a, b):
+        return min(abs(a - b), 1440 - abs(a - b)) <= 12
+
+    x, own = dict(x), x['hours'][0] % 1440 if x['hours'] else None
+    if starts:
+        on = max(starts, key=lambda a: sum(n for b, n in starts if near(a[0], b)))[0]  # its own, where as many say so
+        if own is None or not near(own, on):
+            own = max((a for a in starts if near(a[0], on)), key=lambda a: a[1])[0]
+            x['hours'] = [own, own + round(x['d'] / 60)]
+    if days:
+        days = [((day + datetime.timedelta(days=round((on - own) / 1440) if on is not None else 0)).isoformat(), n) for day, on, n in days]
+        x['day'] = x['when'] = max(days, key=lambda a: sum(n for b, n in days if a[0] == b))[0]
+    elif not x['when']:
+        x['when'] = max((y['when'] for y, *_ in copies), key=len, default='')
+    named = [y for y, _, both, heard in sorted(copies, key=lambda c: -c[2]) if both > MOSTLY * x['d'] and ('title' in heard or djs(y) and not djs(x))]
+    if named and 'title' not in fix:
+        x['t'], x['nl'] = named[0]['t'], named[0]['nl']
+    return x
 
 
 def known():
     """Every file of the ships', by 'item/file': what build.py makes of a row, whichever copy it names and however short."""
     fixed = fixes('ships')
     return {f'{ident}/{path}': row for ident, item in whole().items() for path, secs, _, _ in item['files']
-            if (row := described(ident, path, secs, fixed.get(f'{ident}/{path}', {}), item))}
+            if (row := described(ident, path, secs, fixed.get(f'{ident}/{path}', {}), item))} | {f"{x['i']}/{x['f']}": x for x in tapes()}
 
 
 def place(key, day):

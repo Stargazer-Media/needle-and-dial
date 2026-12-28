@@ -172,7 +172,7 @@ SAME = 90  # seconds: two files of one show and day this near in length are the 
 # them is taken to be about it, and the days it can be on
 HOLIDAYS = [(re.compile(p, re.I), made, on) for p, made, on in (
     (r'hallow', ((10, 28), (10, 31)), ((10, 25), (11, 1))), (r'thanksgiv', ((11, 22), (11, 28)), ((11, 20), (11, 28))),
-    (r'x-?mas|christmas', ((12, 14), (12, 25)), ((12, 10), (12, 26))), (r'new.?year', ((12, 26), (1, 1)), ((12, 26), (1, 3))),
+    (r'x-?mas|christmas|stockingful', ((12, 14), (12, 25)), ((12, 10), (12, 26))), (r'new.?year', ((12, 26), (1, 1)), ((12, 26), (1, 3))),
     (r'(?:july|jul).?4(?:th)?(?!\d)|KAOS7409', ((7, 2), (7, 5)), ((7, 1), (7, 7))), (r'final show', None, ((10, 15), (10, 29))))]
 
 

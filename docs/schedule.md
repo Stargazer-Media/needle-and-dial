@@ -367,6 +367,11 @@ one (`nl` in `research/pirates/ships.py`).
   in `ships.py`). A tape already under way when the one before it ends is joined in progress, as a listener turning the dial
   would. A tape without hours fills in where none with them is left, near the hours its DJs kept. A tape of Christmas, of a
   station's first or last day, or of the night a ship went down waits for its date.
+- **558: one show, one tape.** The collectors copied each other's tapes, and a show can be on the Archive five times, under
+  names that don't agree on its day. `copies.py` finds the copies by their sound, from the Archive's pictures of it: 395 of
+  2,730 tapes were copies of others (28 Dec 2026), and 223 of the rest share a stretch with another. `ships.py` keeps the
+  longest copy, or the one whose name says the most, with the day and the hours that most of them give, and two tapes that
+  share a stretch aren't on within nine weeks of each other.
 - **87.9: Pirate Cat's shows are on when they were**, by the day of the week and the hour. Its recordings run from 7 March
   2010 to 16 February 2011, and 2010's days of the week are 2027's, so from 8 March each show is on on its own date;
   January and February replay 2011's, and 18 February to 6 March, which nobody recorded, November's. The other cities' shows,
