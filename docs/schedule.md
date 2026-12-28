@@ -180,6 +180,13 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     first (Measure a library, `more`), with the title and date of the first upload listed that has the episode.
   - A radio index's upload (an item a broadcast) goes by its catalogers' title and date: its files are named by
     hashes, and their tags sometimes name another show.
+- The classic series the OTRR has no set of (Matt's yes of 27 Dec 2026) come from everyone else's uploads, broadcast by
+  broadcast: Fibber McGee and Molly, Burns and Allen and 38 more on Laugh Line (`research/comedies/`), and The Shadow,
+  Superman, Sherlock Holmes, The Cisco Kid and 72 more on the others (`research/classics/`, whose `README.md` says what's
+  in and what was left out). Most broadcasts are there three or four times over. Every copy is put with its broadcast by the
+  date it aired, the best of them are measured and listened to on GitHub's servers, and the station plays the cleanest that
+  is the show it says; of two that sound nearly alike, the one that fits its half hour. The stations' catalogs take them
+  from `research/library/comedypicks.json.gz` and `classicpicks.json.gz`, less those for a holiday.
 
 ## Rocket's hour of science
 
