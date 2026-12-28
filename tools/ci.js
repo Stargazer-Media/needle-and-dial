@@ -59,6 +59,7 @@ const CHECKS = [
   ["The catalog builders make what is committed, and 6925's rules hold", 'python3 tools/test_builders.py', { warnOnly: 'workflow_dispatch' }],
   ['The live-site check', 'python3 tools/test_site_check.py'],
   ['Branch previews', 'python3 tools/test_pages.py'],
+  ['The machines that listening and measuring may hold', 'python3 tools/test_lanes.py'],
   ["Who wrote what: the count's rules, and the threads' table", 'python3 tools/test_credits.py',
     { warnOnly: ['push', 'workflow_dispatch'], why: "the count of who wrote what needs a look (credits/README.md); the site doesn't use it, so the publish goes on" }],
   ['Log checker', 'node tools/test_check_log.js'],
