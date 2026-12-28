@@ -274,7 +274,7 @@ Everything hangs on one column, 1240px at most, with a gutter of max(2.4vw, 14px
 
 **The Radio First Rule.** The poster, the dial and the controls come first and fill the window. Only one line about the site shares the poster with the station.
 
-**The Keep Playing Rule.** Only Power and the sleep timer turn the radio off. While it plays, a link to one of the site's own pages opens it in a tab of its own, and that page's way back goes to the radio that's playing, never to a second one. (The installed app has one window, so there a page still takes the radio's place.) A new version of the site waits until the radio is off.
+**The Keep Playing Rule.** Only Power and the sleep timer turn the radio off. While it plays, a link to one of the site's own pages opens it in a tab of its own, and that page's way back goes to the radio that's playing, never to a second one. In the installed app, which has one window, the page lies over the radio instead, under a bar that says what's on. A new version of the site waits until the radio is off, and until nobody is reading a page over it.
 **The One Height Rule.** The ticket keeps its height whatever it says: a credit line, a warning or a long title takes room from another line, never from the page. A line is there whole or not at all: none is cut through its middle.
 
 ## Elevation & Depth
@@ -338,6 +338,11 @@ Today opens at the present hour, on what's on now, and another day at 7 PM. Some
 ### The Bar
 A line across the top of the page, in the key ink, with its buttons in stock: a newer version of the site, the presets in a link somebody shared, a preview's name. It says one thing in a sentence or two, names stations by their call letters, and its buttons say what they do (Use them, Keep mine).
 
+### The Page over the Radio
+In the installed app, About, Updates, Credits and What doesn't air lie over the radio, which plays on underneath (Matt, 27 December 2026; `src/page/02-pages.js`). A page comes up from the foot of the screen in a quarter of a second, on its own ground from the start, and goes at once. Along its top is a bar in the station's key ink, by day and by night: the call letters, what's on, and Close. It's 56px tall whatever it says, and when something is wrong it says that instead.
+
+Close, Escape, a phone's Back and a swipe from its edge all go back to where the radio's page was. A link on the page to the radio, or to a place on the radio's page, goes there; one to another of the pages opens it in the same place, and one off the site takes a window of its own.
+
 ### The Footer
 The colophon, on the key ink: the fine print and, on the radio's page, the way to the other pages over it. Beside that on all five pages, or under it where there's no room, is **Follow Needle & Dial**: the site's accounts on other networks, by their logos (Matt, 27 December 2026), 36px each and spread as wide as the line over them. They're the one thing on the site in plain white, by day and by night, because they aren't the site's to ink: Facebook allows its logo in its own blue or in white and in no color of a site's own, X in black or in white, and Instagram in any one color. Each keeps at least half its width clear all around, as Facebook and Instagram ask. In colors the reader has set for every page they take the text's.
 
@@ -361,6 +366,6 @@ The **icon** is the logo (above), printed by `tools/logo.py`; the one Android cu
 - **Don't** draw a radio: no walnut, brass, bakelite, glass or glowing dial.
 - **Don't** round a corner, add a gradient or a glow, or put a shadow under anything but a stamp.
 - **Don't** set anything but call letters in a station's face, or anything the site says in anything but Archivo.
-- **Don't** animate for show. The press moves because the dial did, or the power.
+- **Don't** animate for show. The press moves because the dial did, or the power. In the app, a page comes up over the radio because that's where it lies.
 - **Don't** put a small line of capitals over a heading, or a card inside a card.
 - **Don't** show a station without its poster, or a poster in another station's inks.
