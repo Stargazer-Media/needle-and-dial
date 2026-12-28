@@ -106,7 +106,7 @@ node tools/test_levels.js         # the rules for per-file levels
 node tools/limiter_check.js selftest  # the limiter check, on synthetic recordings (needs ffmpeg and Chrome)
 node tools/test_report_form.js    # the Report link's issue form
 node tools/test_app.js       # the site as an app, in headless Chrome: installing it, the site's other pages over the radio, its copy of the site, opening offline, new builds (docs/app.md)
-node tools/test_popups.js    # the pop-ups that say what's new, in headless Chrome: shown once, by themselves on a page that's open, gone for good once closed, and fitting eight screens
+node tools/test_popups.js    # the pop-ups that say what's new, in headless Chrome: shown once, to those who knew the site before, by themselves on a page that's open, gone for good once closed, and fitting eight screens
 node tools/test_controls.js  # the radio in the hand, in headless Chrome: a finger, a mouse and a wheel on its controls, the ways around the site while it plays, and how the first screen and the ticket fit
 node tools/test_playback.js  # playback checks in headless Chrome (set CHROME_PATH if Chrome is elsewhere)
 node tools/gate_c.js         # Gate C: keyboard, screen reader and axe-core checks in headless Chrome

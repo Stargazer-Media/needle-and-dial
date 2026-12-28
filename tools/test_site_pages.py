@@ -214,7 +214,8 @@ for name, e in pops.items():
     check('link' not in p or (len(p['link']) == 2 and p['link'][1].startswith('#') and f'id="{p["link"][1][1:]}"' in radio), f"{says}: its link goes to no place on the radio's page")
     at = datetime.datetime.combine(day, datetime.time(), ZoneInfo('America/New_York')).timestamp()
     due = [x for x in shown if x['id'] == name]
-    check(len(due) == (now().timestamp() < at + POP_DAYS * 86400), f'index.html: the pop-up {name} is there {len(due)} times')
+    left = at + POP_DAYS * 86400 - now().timestamp()  # of its day, which can end between the build and this check
+    check(len(due) == (left > 0) or (len(due) == 1 and left > -3600), f'index.html: the pop-up {name} is there {len(due)} times')
     check(all((x['at'], x['until'], x['title'], x['text'], x['stations']) == (at, at + POP_DAYS * 86400, typeset(e['title']), typeset(p['text']), p.get('stations', [])) for x in due), f"index.html: the pop-up {name} isn't as src/updates.json has it")
 check([x['at'] for x in shown] == sorted((x['at'] for x in shown), reverse=True) and all(x['id'] in pops for x in shown), "index.html: its pop-ups aren't the newest first, or aren't in src/updates.json")
 version = json.loads((DIST / 'version.json').read_text(encoding='utf-8'))
