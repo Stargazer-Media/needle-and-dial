@@ -737,6 +737,75 @@
   },
   "car-228-reopening-on-15.4.79-allen-and-degraff/CAR 228 REOPENING ON 15.4.79 ALLEN AND DEGRAFF.MP3": {
    "title": "Tony Allan: back on the air"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 02 14 Mon 0938-1000 R Caroline (259m) - James Ross.mp3": {
+   "hours": [
+    518,
+    540
+   ],
+   "why": "its name is in Dutch time: the DJ gives nine o’clock at its end"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 02 14 Mon 1000-1100 R Caroline (259m) - James Ross.mp3": {
+   "hours": [
+    540,
+    600
+   ],
+   "why": "its name is in Dutch time, as the tape before it"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 02 14 Mon 1100-1200 R Caroline (259m) - James Ross.mp3": {
+   "hours": [
+    600,
+    660
+   ],
+   "why": "its name is in Dutch time, as the tapes before it"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 12 31  2236-0141-Stuart Russel-Roger Matthews.mp3": {
+   "hours": [
+    1296,
+    1481
+   ],
+   "why": "its name is in Dutch time: another copy gives its hours in Britain’s"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 30 09 1973 0334-0442 Norman Barington.mp3": {
+   "hours": [
+    246,
+    314
+   ],
+   "why": "the DJ’s time checks"
+  },
+  "RadioCaroline_201712/Radio Caroline.mp3": {
+   "out": true,
+   "why": "an Italian program about the station, from about 2007"
+  },
+  "caroline-1972-12-22-1332-1545-jeremy-bender-paul-dubois-test-en-zender-uitval/Caroline - 1972-12-25 - 0900-1000 - Crispian St John.mp3": {
+   "hours": [
+    480,
+    540
+   ],
+   "why": "its name is in Dutch time: the DJ gives nine o’clock, Central European Time, on a copy named 0800"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_202509/RNI  31 12 1973  0000-0125  Rob Eden - Brian McKenzie  OudEnNieuwjaar.mp3": {
+   "day": "1973-12-31",
+   "hours": [
+    1380,
+    1465
+   ],
+   "why": "New Year’s first hour in Holland, eleven at night in London"
+  },
+  "rni-17-08-1974-2202-2300-brian-mckenzie-studio-128-kbs/RNI  31 12 1973  0000-0125  Rob Eden - Brian McKenzie  OudEnNieuwjaar.mp3": {
+   "day": "1973-12-31",
+   "hours": [
+    1380,
+    1465
+   ],
+   "why": "New Year’s first hour in Holland, eleven at night in London"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 25  0900-1000  CARO  Crispian St John.mp3": {
+   "hours": [
+    480,
+    540
+   ],
+   "why": "its name is in Dutch time, as another copy of the hour"
   }
  },
  "shows": {}

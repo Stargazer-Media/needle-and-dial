@@ -3,7 +3,7 @@
 
 The collectors who posted them name a tape by its day, its hours and its DJs ("1977 03 22 Tue 1412-1514 R Caroline (259m) -
 Ed Foster, James Ross"), each collector in a way of their own. What the names get wrong, and what they leave out, is in
-fixes.json, by item and file. The hours are the ship's own clock, London's.
+fixes.json, by item and file. The hours are London's: Northsea's tapes, named by Dutch time, are set back in winter (london).
 
 Read by build.py, from the items amfm.py read whole (research/library/pirates_whole_*.json.gz). Caroline, Northsea and
 Atlantis were in Dutch for part of the day; those programs stay with the rest of each ship's until they have a station of
@@ -194,6 +194,9 @@ def about(name):
 HOURS = re.compile(r'(?<!\d)([0-2]?\d)[:.]?([0-5]\d)\s?[+ ]*(?:-|to|_|tot)\s?\+?([0-2]?\d)[:.]?([0-5]\d)(?!\d)')
 
 
+BEHIND = [('1971-10-31', '1972-03-19'), ('1972-10-29', '1973-03-18'), ('1973-10-28', '1974-03-17')]  # the winters London was an hour behind Holland, while Northsea was on the air
+
+
 def clock(name, at, secs):
     """The hours a name gives after its day, minutes from midnight, where they fit the tape's length; the end can be past 24:00."""
     for m in HOURS.finditer(name[at:]):
@@ -204,6 +207,15 @@ def clock(name, at, secs):
         if abs((b - a) - secs / 60) <= max(15, 0.3 * (b - a)):
             return [a, b]
     return None
+
+
+def london(day, hours):
+    """A day and hours of Northsea's by London's clock. Its ship lay off Holland, its DJs gave Central European Time, and its
+    tapes are named by it. London kept the same time until 31 October 1971, and after that in summer alone."""
+    if not any(a <= day.isoformat() < b for a, b in BEHIND):
+        return day, hours
+    late = hours[0] < 60  # the hour after midnight there was the day before here
+    return day - datetime.timedelta(days=late), [h - 60 + 1440 * late for h in hours]
 
 
 def station(ident, name, day):
@@ -293,12 +305,15 @@ def described(ident, path, secs, fix, item):
     key = fix.get('station') or station(ident, name, day) or shelved(ident, name, day, item)
     if not key:
         return None
+    nl = fix.get('dutch', dutch(key, name, day, hours))
+    if key == 'northsea' and day and hours and 'hours' not in fix:
+        day, hours = london(day, hours)
     when, more = about(name), about(page)
     called = title(name, hours, day)
     if not (says := title(name, None, day)) or says.startswith('On '):  # it names nobody, and no show
         called = next((t for t in [title(page, None, day)] if not t.startswith('On ')), called)
     return {'st': key, 'i': ident, 'f': path, 'd': min(secs, fix.get('to', secs)), 'day': day.isoformat() if day else '', 'when': day.isoformat() if day else fix.get('when', more if more.startswith(when) else when), 'hours': hours,
-            'nl': (nl := fix.get('dutch', dutch(key, name, day, hours))), 't': (fix.get('title') or called) + ('', ', partly in Dutch', ', in Dutch')[nl]}
+            'nl': nl, 't': (fix.get('title') or called) + ('', ', partly in Dutch', ', in Dutch')[nl]}
 
 
 def tapes():
