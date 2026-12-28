@@ -2,12 +2,12 @@
  "made": "2026-12-28",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 35,
-  "creative commons": 502,
-  "items": 6904,
-  "no licence stated": 3650,
-  "public domain dedication": 212,
-  "public domain mark": 2505
+  "cc0": 38,
+  "creative commons": 500,
+  "items": 8634,
+  "no licence stated": 5556,
+  "public domain dedication": 245,
+  "public domain mark": 2295
  },
  "other licences": {},
  "licences": {
@@ -317,10 +317,6 @@
    "by-nc-sa/3.0",
    "SWLing.com"
   ],
-  "BOCHF6.92MHz01SEP130220Z": [
-   "by-nc-sa/3.0",
-   "SWLing.com"
-  ],
   "BSMX0047": [
    "by-nc-nd/3.0",
    "Sebastian Nuszbaum"
@@ -375,10 +371,6 @@
   "COMPLETE_MOZART_PIANO_SONATAS": [
    "by-nc-nd/2.5",
    "Mr. S D Rodrian"
-  ],
-  "ChannelZ6.925MHz29NOV130940Z": [
-   "by-nc-sa/3.0",
-   "SWLing.com"
   ],
   "Complete_Chopin_Nocturnes": [
    "by-nc-nd/2.5",
@@ -585,6 +577,10 @@
   ],
   "Liebestraum": [
    "by/2.0/uk"
+  ],
+  "LiquidRadio-ShortwavePirateRadio-16December2012": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
   ],
   "LovelyBallet001": [
    "by-nc-nd/3.0",
@@ -1060,8 +1056,8 @@
    "by-nc-nd/3.0",
    "Poodleplay Arkestra"
   ],
-  "RadioPaisano6.925MHz11OCT132330Z": [
-   "by-sa/3.0",
+  "RadioRoninShortwave-Friday10-06-2012": [
+   "by-nc-sa/3.0",
    "SWLing.com"
   ],
   "Ray_Garrido_-_Tropicotrip": [
@@ -1096,6 +1092,10 @@
   "ThatCroonerfromNowhere_Cummingsoon_EP": [
    "by-nc-sa/3.0",
    "Mastertoaster Recordings"
+  ],
+  "TheCrystalShip6.925504MHz26Feb130": [
+   "by-nc-sa/3.0",
+   "swling.com"
   ],
   "TheDangerGirlStarship-Teenager": [
    "by-nc-nd/3.0",
@@ -1164,6 +1164,10 @@
    "by/2.5",
    "1984"
   ],
+  "UnidPirateRadioStation-6925KhzAm-08dec12": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
   "Vkrsnl037CandlegravityAMomentForMyself": [
    "by-nc-nd/3.0",
    "Candlegravity"
@@ -1175,10 +1179,6 @@
   "Vkrsnl039IshtarOmbre": [
    "by-nc-nd/3.0",
    "Ishtar"
-  ],
-  "WolverineRadio-ShortwavePirateRadio-6.925Mhz-17Feb13": [
-   "by-nc-sa/3.0",
-   "SWLing.com"
   ],
   "aa-14.12.67": [
    "by-nd/4.0",
@@ -2096,9 +2096,6 @@
   "uso20101204": [
    "by-nc-nd/3.0",
    "Eric Pancer"
-  ],
-  "voiceofcommunism": [
-   "by-nd/4.0"
   ],
   "waag_rel149": [
    "by-nc-nd/4.0",
