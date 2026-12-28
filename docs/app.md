@@ -28,6 +28,19 @@ the site's name, which the window has already. Pressing its icon while it's open
 playing (`launch_handler`); a link to a bank of presets, opened from elsewhere, is offered at its top as in a
 browser.
 
+**About, Updates, Credits and What doesn't air lie over the radio** (Matt, 27 December 2026; `src/page/02-pages.js`).
+The app has one window, and a page that took the radio's place in it turned the radio off. Each opens in a frame over
+it instead, under a bar with the station, what's on and Close, and the radio plays on. In a browser they still take a
+tab of their own while it plays.
+
+- **The way back** is Close, Escape, a phone's Back or a swipe from its edge, and it goes to where the radio's page was.
+  The page is one step in the browser's history however many of the four are read, so one Back is always the radio.
+- **A page the app is opened on**, by a link from elsewhere, puts itself over the radio (`IN_APP` in
+  `tools/site_pages.py`). With the app open already, the link's page opens over the radio that's playing.
+- **What's done on the page counts as done to the radio**: a press, a key or a scroll holds the sleep timer off, and a
+  press starts a radio the phone has paused.
+- A new version of the site, which a radio that's off loads at once, waits until the page is closed.
+
 ## Its copy of the site
 
 The installed app keeps a copy of the site on the device, about 150 files and 8 MB (5 MB to download), so that it opens
@@ -95,23 +108,26 @@ copy: take it off the phone.
 ## Checking it
 
 `node tools/test_app.js` checks the built site in Chrome, in under a minute: that it can be installed, the install
-button, what's said in the app and out of it, that the copy is whole and only the app's, that nothing the radio plays or
-asks for while it plays goes through the worker or waits for one that's asleep, that the app opens with the site down,
-slow or failing, that a new build comes whole or not at all, a preview's app beside the site's, and the switch in
-`src/site.json`. CI runs it.
+button, what's said in the app and out of it, the pages over the radio and every way back from them, that the copy is
+whole and only the app's, that nothing the radio plays or asks for while it plays goes through the worker or waits for
+one that's asleep, that the app opens with the site down, slow or failing, that a new build comes whole or not at all, a
+preview's app beside the site's, and the switch in `src/site.json`. CI runs it, and `ND_ONLY=pages` runs one part of it.
 
 A real phone has the last word on the sound. Put a branch's preview on it, turn on the event log (How it works, The
 app), and:
 
 1. Play a station, lock the phone, and listen through a change of program and a station break.
 2. Tune from the lock screen's buttons, pause there, and play again.
-3. Switch the phone to airplane mode and open the app: it should open, and say that the device is offline.
+3. With a station playing, open About from the line under the presets, go on to Credits, and scroll. The sound should
+   never stop. Then press Back, or swipe from the left edge on an iPhone: the radio should be there as it was.
+4. Switch the phone to airplane mode and open the app: it should open, and say that the device is offline.
 
 The log says how the copy is doing. `tools/check_log.js` reads the rest of the log, as for the page in a browser.
 
 | The log says | What it means |
 |---|---|
 | `running as an app` | It was opened from its icon |
+| `About, over the radio` | That page was opened, with the radio playing on under it |
 | `the app has its copy of the site` | It had one already as it opened |
 | `the app is taking a copy of the site`, then `the app has its new copy of the site` | The first copy, or a new build's, came whole |
 | `the copy of the site didn’t come whole` | A file didn't come, or wasn't this build's. It tries again when the app next opens |
