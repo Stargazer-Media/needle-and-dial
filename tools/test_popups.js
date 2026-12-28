@@ -38,7 +38,7 @@ const came = (hours) => ({ 'needle-dial.came': String(Math.floor(Date.now() / 10
 // what a screen reader calls it, where the keyboard is, and whether the page under it is held still.
 const box = (page) => page.evaluate(() => {
   const b = document.querySelector('#pop'), all = (s) => [...b.querySelectorAll(s)], said = (a) => (b.getAttribute(a) || '').split(' ').map((id) => (document.getElementById(id) || { textContent: '' }).textContent).join(' ');
-  return !b.open ? { up: false } : { up: true, over: b.matches(':modal'), titles: all('h2').map((x) => x.textContent), words: all('section p:first-of-type').map((x) => x.textContent), posters: all('.rp').map((x) => x.dataset.key), tunes: all('.pop-tune').length, named: said('aria-labelledby'), told: said('aria-describedby'), at: document.activeElement.id, held: document.documentElement.classList.contains('under') };
+  return !b.open ? { up: false } : { up: true, over: b.matches(':modal'), titles: all('h2').map((x) => x.textContent), words: all('section p:first-of-type').map((x) => x.textContent), posters: all('.rp').map((x) => x.dataset.key), stamps: all('.presets button').map((x) => x.textContent), tunes: all('[data-tune]').length, named: said('aria-labelledby'), told: said('aria-describedby'), at: document.activeElement.id, held: document.documentElement.classList.contains('under') };
 });
 const isUp = async (page) => (await box(page)).up, comes = (page, ms) => until(() => isUp(page), ms), goes = (page) => until(async () => !(await isUp(page)), 2000);
 const differs = (got, want) => Object.entries(want).filter(([k, v]) => JSON.stringify(got[k]) !== JSON.stringify(v)).map(([k, v]) => `${k} is ${JSON.stringify(got[k])}, not ${JSON.stringify(v)}`).join('; ');
@@ -160,6 +160,14 @@ const CHECKS = [
     const two = await v.tab('?popup=840', [pop('840', ['kotw', 'wemp'], 3600)]); await comes(two);
     return differs(await box(two), { up: true, posters: ['kotw', 'wemp'], tunes: 1 });
   }],
+  ['more than two stations are stamps, as the presets are: each says what a press does, and tunes in and closes it', async (v) => {
+    const page = await v.visit([pop('a', ['laugh', 'rocket', 'nocturne'])]); await comes(page);
+    const off = differs(await box(page), { up: true, posters: [], tunes: 3, stamps: ['Tune in to WHAH 1240 AM Laugh Line', 'Tune in to KRCT 900 AM Rocket', 'Tune in to WNOT 89.5 FM Nocturne'] });
+    if (off) return off;
+    await meant(); await page.click('.pop [data-tune="nocturne"]');
+    if (!await goes(page)) return 'still up after the press';
+    return !await until(async () => { const r = await radio(page); return r.on && r.band === 'FM' && r.tuned === 'nocturne'; }) && `the radio is at ${JSON.stringify(await radio(page))}`;
+  }],
   ["a feature's has a press that goes to it", async (v) => {
     const page = await v.visit([pop('a', [], -60, { link: ['See the Radio Log', '#log'] })]);
     await comes(page); await meant(); await page.click('.pop-go'); await goes(page);
@@ -218,27 +226,28 @@ const CHECKS = [
   // and the second's title, to say there's more. The last Tune in ends clear of the rule over the way out.
   ['the longest there may be, and each of the page’s own, fits a small phone, a phone on its side, a tablet and a computer', async (v) => {
     const long = { title: 'Two new stations on 1240', text: 'Words of the usual length, as many of them as there may be. '.repeat(5).slice(0, 279) + '.' }, wrong = [];
-    const own = JSON.parse(OWN), made = [pop('one', ['rocket'], -60, long), pop('two', ['rocket', 'laugh'], -60, long), pop('fact', [], -60, { ...long, link: ['See the Radio Log', '#log'] })];
+    const own = JSON.parse(OWN), made = [pop('one', ['rocket'], -60, long), pop('two', ['rocket', 'laugh'], -60, long), pop('fact', [], -60, { ...long, link: ['See the Radio Log', '#log'] }), pop('six', ['laugh', 'whodunit', 'midnight', 'rocket', 'saddle', 'jukebox'], -60, long)];
     const page = await v.visit([...own, ...made], { at: '?popup=none' });
-    for (const ids of [...[...own, ...made].map((p) => [p.id]), ['one', 'two'], ...(own.length > 1 ? [own.map((p) => p.id)] : [])]) {
+    const days = [...new Set(own.map((p) => p.at))].map((at) => own.filter((p) => p.at === at).map((p) => p.id)).filter((ids) => ids.length > 1); // the page's own that come on the same day, so in one box
+    for (const ids of [...[...own, ...made].map((p) => [p.id]), ['one', 'two'], ['two', 'six'], ...days]) {
       await v.fresh(page, `?popup=${ids}`); await comes(page);
       for (const [width, height] of SCREENS) {
         await page.setViewportSize({ width, height }); await page.evaluate(() => new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); }));
         const off = await page.evaluate((alone) => {
           const b = document.querySelector('#pop'), of = (s) => [...b.querySelectorAll(s)].map((e) => [e.textContent.trim().slice(0, 24), e.getBoundingClientRect()]), out = [], B = b.getBoundingClientRect();
-          const parts = [...of('h2'), ...of('section p'), ...of('.pop-tune'), ...of('a.pop-go'), ...of('.pop-foot button'), ...of('.pop-foot a')], inside = ([, r]) => r.top >= B.top && r.bottom <= B.bottom && r.left >= B.left && r.right <= B.right;
+          const parts = [...of('h2'), ...of('section p'), ...of('[data-tune]'), ...of('a.pop-go'), ...of('.pop-foot button'), ...of('.pop-foot a')], inside = ([, r]) => r.top >= B.top && r.bottom <= B.bottom && r.left >= B.left && r.right <= B.right;
           if (B.top < 0 || B.left < 0 || B.right > innerWidth || B.bottom > innerHeight || document.documentElement.scrollWidth > innerWidth) out.push('the box is wider or taller than the window');
           for (const x of alone ? parts : [...of('.pop-foot button'), ...of('.pop-foot a'), ...(innerWidth === 390 ? of('#pop-h1').map(([t, r]) => [t, { ...r.toJSON(), bottom: r.top + 24 }]) : [])]) if (!inside(x) || (!alone && x[1].bottom > document.querySelector('.pop-foot').getBoundingClientRect().top && b.querySelector('#pop-h1').textContent.startsWith(x[0]))) out.push(`“${x[0]}” is out of it`);
           if (alone) for (const [i, [s, p]] of parts.entries()) for (const [t, q] of parts.slice(i + 1)) if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push(`“${s}” is over “${t}”`);
           if (!alone) {
-            const words = b.querySelector('#popIn'), room = () => { const top = b.querySelector('.pop-foot').getBoundingClientRect().top; return of('.pop-tune').map(([, r]) => Math.round(top - r.bottom)); };
+            const words = b.querySelector('#popIn'), room = () => { const top = b.querySelector('.pop-foot').getBoundingClientRect().top; return of('[data-tune]').map(([, r]) => Math.round(top - r.bottom)); };
             const show = innerWidth >= 768 && innerHeight >= 720 ? room() : innerWidth === 390 ? room().slice(0, 1) : [];
             if (show.some((px) => px < 0)) out.push(`a Tune in is cut off (${show} px to spare)`);
             words.scrollTop = 1e6; if (b.classList.contains('long') && room().pop() < 10) out.push(`scrolled to the end, the last Tune in is ${room().pop()} px from the rule`); words.scrollTop = 0;
           }
-          for (const [t, r] of [...of('.pop-tune'), ...of('a.pop-go'), ...of('.pop-foot button'), ...of('.pop-foot a')]) if (r.height < 44) out.push(`“${t}” is ${Math.round(r.height)} px tall`);
+          for (const [t, r] of [...of('[data-tune]'), ...of('a.pop-go'), ...of('.pop-foot button'), ...of('.pop-foot a')]) if (r.height < 44) out.push(`“${t}” is ${Math.round(r.height)} px tall`);
           if (alone && b.classList.contains('long')) out.push('it scrolls');
-          let to = B.top, bare = 0; for (const [, r] of of('h2,section p,.rp,.pop-go,.pop-foot button,.pop-foot a').sort((x, y) => x[1].top - y[1].top)) { bare = Math.max(bare, r.top - to); to = Math.max(to, r.bottom); }
+          let to = B.top, bare = 0; for (const [, r] of of('h2,section p,.rp,.presets button,.pop-go,.pop-foot button,.pop-foot a').sort((x, y) => x[1].top - y[1].top)) { bare = Math.max(bare, r.top - to); to = Math.max(to, r.bottom); }
           if (alone && Math.max(bare, B.bottom - to) > 48) out.push(`${Math.round(Math.max(bare, B.bottom - to))} px of it are bare`);
           return out;
         }, ids.length === 1);

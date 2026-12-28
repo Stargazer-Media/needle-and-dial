@@ -253,18 +253,18 @@ POP_DAYS = 1  # how long an update's pop-up goes on showing, from its day: a day
 
 
 def popups():
-    """The updates that show themselves in a box over the radio, once each (popup, in src/updates.json; the page's part of
-    it is src/page/19-popup.js), newest first, those past showing left out. Each has its name (id), which a browser keeps
-    once its box has been closed; when it shows from and until, in seconds since 1970, from 00:00 Eastern on its day, as a
-    week starts and a new station with it; its title and its words; its stations; and its link, words and a place on the
-    page, if it has one."""
+    """The updates that show themselves in a box over the radio, once each (popup, in src/updates.json; the page's
+    part of it is src/page/19-popup.js), newest first, those past showing left out. Each has its name (id), which a
+    browser keeps once its box has been closed; when it shows from and until, in seconds since 1970, from 00:00
+    Eastern on its day, as a week starts and a new station with it; its title, the update's unless it has its own, and
+    its words; its stations; and its link, words and a place on the page, if it has one."""
     out = []
     for e in json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']:
-        if 'popup' in e:
+        if isinstance(e.get('popup'), dict):  # one of its own; a name there is another update's, which speaks for this one too
             p, day = e['popup'], datetime.date.fromisoformat(e['date'])
             into = datetime.timedelta(days=day.weekday())  # its week's Monday to it: the clocks change after a Sunday's midnight
             at = int((week_start(date_week((day - into).isoformat())) + into).timestamp())
-            out.append({'id': p['id'], 'at': at, 'until': at + POP_DAYS * 86400, 'title': typeset(e['title']), 'text': typeset(p['text']),
+            out.append({'id': p['id'], 'at': at, 'until': at + POP_DAYS * 86400, 'title': typeset(p.get('title', e['title'])), 'text': typeset(p['text']),
                         'stations': p.get('stations', []), **({'link': p['link']} if 'link' in p else {})})
     return sorted((p for p in out if p['until'] > now().timestamp()), key=lambda p: -p['at'])
 

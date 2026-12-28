@@ -13,7 +13,7 @@
    what's synthetic from then too, and so is the stations' weather from the week before its first. It links the code and
    its license, which the radio's page names at its top. Updates has every entry, once: what's coming soonest first, then
    the rest newest first. A pop-up over the radio (popup, in src/updates.json) has a name no other has, words a phone has
-   room for, and stations that are on the air by its day; the radio's page has those still to show, each from 00:00
+   room for, and six stations at most, all on the air by its day; the radio's page has those still to show, each from 00:00
    Eastern on its day, and version.json the ones whose stations this build's weeks put on the air.
 4. Credits links every upload a station on About's list plays (the Jukebox's by their collection) and every jingle's bed,
    and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
@@ -202,12 +202,14 @@ check(not soon or not past or min(soon) > max(past), 'updates.html: something co
 # The pop-ups, over the radio's page (src/page/19-popup.js). A browser keeps the names of those it has shown for good, so a
 # name used twice would hide the second.
 radio, by = (DIST / 'index.html').read_text(encoding='utf-8'), {s['key']: s for s in TABLE['stations']}
-pops, shown = {e['popup']['id']: e for e in entries if 'popup' in e}, json.loads(radio.split('<script id="popups" type="application/json">')[1].split('</script>')[0])
-check(len(pops) == sum('popup' in e for e in entries), 'updates.json: two pop-ups with one name (id)')
+own = [e for e in entries if isinstance(e.get('popup'), dict)]  # one of its own, not the name of another's (tools/test_updates.py)
+pops, shown = {e['popup']['id']: e for e in own}, json.loads(radio.split('<script id="popups" type="application/json">')[1].split('</script>')[0])
+check(len(pops) == len(own), 'updates.json: two pop-ups with one name (id)')
 for name, e in pops.items():
     p, day, says = e['popup'], datetime.date.fromisoformat(e['date']), f'updates.json, the pop-up {name}'
-    check(re.fullmatch(r'[a-z0-9-]{1,30}', name) and set(p) <= {'id', 'text', 'stations', 'link'}, f'{says}: its name, or something else in it, is wrong')
+    check(re.fullmatch(r'[a-z0-9-]{1,30}', name) and set(p) <= {'id', 'title', 'text', 'stations', 'link'}, f'{says}: its name, or something else in it, is wrong')
     check(0 < len(p['text']) <= 280, f"{says}: {len(p['text'])} letters, where a phone has room for 280")
+    check(len(p.get('stations', [])) <= 6, f"{says}: {len(p.get('stations', []))} stations, where its sheet of stamps has room for six")
     week = date_week((day - datetime.timedelta(days=day.weekday())).isoformat())
     check(all(k in by and on_dial(by[k], week) for k in p.get('stations', [])), f"{says}: a station of {p.get('stations')} isn't on the air by {e['date']}")
     check('link' not in p or (len(p['link']) == 2 and p['link'][1].startswith('#') and f'id="{p["link"][1][1:]}"' in radio), f"{says}: its link goes to no place on the radio's page")
@@ -215,7 +217,7 @@ for name, e in pops.items():
     due = [x for x in shown if x['id'] == name]
     left = at + POP_DAYS * 86400 - now().timestamp()  # of its day, which can end between the build and this check
     check(len(due) == (left > 0) or (len(due) == 1 and left > -3600), f'index.html: the pop-up {name} is there {len(due)} times')
-    check(all((x['at'], x['until'], x['title'], x['text'], x['stations']) == (at, at + POP_DAYS * 86400, typeset(e['title']), typeset(p['text']), p.get('stations', [])) for x in due), f"index.html: the pop-up {name} isn't as src/updates.json has it")
+    check(all((x['at'], x['until'], x['title'], x['text'], x['stations']) == (at, at + POP_DAYS * 86400, typeset(p.get('title', e['title'])), typeset(p['text']), p.get('stations', [])) for x in due), f"index.html: the pop-up {name} isn't as src/updates.json has it")
 check([x['at'] for x in shown] == sorted((x['at'] for x in shown), reverse=True) and all(x['id'] in pops for x in shown), "index.html: its pop-ups aren't the newest first, or aren't in src/updates.json")
 version = json.loads((DIST / 'version.json').read_text(encoding='utf-8'))
 check(f"const BUILD = '{version['build']}';" in radio and all(x in shown for x in version['popups']), "version.json: its build or its pop-ups aren't the page's")
