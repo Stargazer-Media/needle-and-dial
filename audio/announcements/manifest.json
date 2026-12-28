@@ -3145,21 +3145,21 @@
     {
      "kind": "promo",
      "promo": "shows",
-     "text": "Gunsmoke, Have Gun, Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.",
+     "text": "Gunsmoke, Have Gun Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.",
      "id": "promo-shows",
-     "spoken": "Gunsmoke, Have Gun, Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.",
+     "spoken": "Gunsmoke, Have Gun Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.",
      "file": "saddle/promo-shows.mp3",
-     "seconds": 7.35,
+     "seconds": 7.25,
      "voice": [
       0.55,
-      6.64
+      6.53
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-28"
     },
     {
      "kind": "promo",
@@ -3640,21 +3640,21 @@
     {
      "kind": "name",
      "name": "have-gun-will-travel",
-     "text": "Two hours of Have Gun, Will Travel.",
+     "text": "Two hours of Have Gun Will Travel.",
      "id": "name-have-gun-will-travel",
-     "spoken": "Two hours of Have Gun, Will Travel.",
+     "spoken": "Two hours of Have Gun Will Travel.",
      "file": "saddle/name-have-gun-will-travel.mp3",
-     "seconds": 3.33,
+     "seconds": 3.23,
      "voice": [
-      0.52,
-      2.6
+      0.54,
+      2.5
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-28"
     },
     {
      "kind": "name",
