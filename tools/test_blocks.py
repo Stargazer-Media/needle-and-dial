@@ -13,7 +13,8 @@ Over a year of block weeks, on every old-time radio station:
    whose run starts partway (begin) goes round to its first after its last, and one that joins the evenings later
    (later) starts its run on its Monday.
 4. Every episode due that a serial or a short series has is placed; what a crowded night sheds, the rotation plays.
-5. The rotation's crate holds none of the series that play only in their slots, nor a serial's episodes.
+5. The rotation's crate holds none of the series that play only in their slots, nor a serial's episodes; a short
+   series that joins the evenings later is in it until its Monday.
 6. A marathon picks up where the series' last one ended, passing over only what plays in prime time that week, and
    meets no prime time.
 7. Before the first block week, and in a week with Christmas or New Year's programs, no blocks.
@@ -162,6 +163,11 @@ for key in OTR:
     for name, c in cfg.get('serials', {}).get(key, {}).items():
         check(not any(c['from'] <= ndlib._air(e)[:10] <= c['to'] for i, e in lines if i in {x[0] for x in S[name]['eps']} and (i, e) in set(S[name]['eps'])),
               f'{key}: the crate has a part of {name}')
+    for name, y in cfg.get('later', {}).get(key, {}).items():
+        if name in S and len(S[name]['eps']) < cfg['short'] and name not in cfg.get('slotOnly', {}).get(key, []):
+            for k, waits in ((date_week(y) - 1, True), (date_week(y), False)):
+                there = {(s['i'], e) for s in blocks.crate_lib(key, lib, k=k)['s'] for e in s['e']}
+                check(bool(there & set(S[name]['eps'])) == waits, f"{key}: {name} joins the evenings on {y}, and the week of {ndlib.week_date(k)} {'lacks' if waits else 'still has'} it in the rotation")
     check(lines, f'{key}: an empty crate')
 
 # 6. Marathons

@@ -16,8 +16,8 @@ end: Fibber McGee and Molly would otherwise have been two years on Mondays first
 serial with no dates (Planet Man) is a strip, its chapters in order on the days it names. Undated episodes of other
 series stay in the rotation alone. A series named in `later` comes to the evenings on the Monday given, its run from its
 start then, so the short runs take turns through the year: all of Whodunit's at once would crowd its nights, and what a
-crowded night sheds is the big names, as the rotation plays them too. Till its Monday the rotation plays it, unless it
-plays only in its slots.
+crowded night sheds is the big names, as the rotation plays them too. Till its Monday the rotation plays it, one of
+fewer than `short` episodes too; only a serial waits.
 
 Marathons. Saturday and Sunday afternoons each hold one series for one to three hours by the length of its run, from
 where its last marathon ended, the stations' series in turn, longest run first. A series' first marathon starts
@@ -117,18 +117,20 @@ def series(key, lib):
     return out
 
 
-def slot_only(key, S):
-    """The series that play only in their slots: the serials named, and every series of fewer than `short` episodes."""
-    return set(CFG.get('slotOnly', {}).get(key, [])) | {n for n, x in S.items() if len(x['eps']) < CFG['short']}
+def slot_only(key, S, k=None):
+    """The series that play only in their slots: the serials named, and every series of fewer than `short` episodes; of
+    those, in schedule week k if it's given, only the ones that have joined the evenings by then (later)."""
+    waiting = {n for n, y in CFG.get('later', {}).get(key, {}).items() if k is not None and k < date_week(y)}
+    return set(CFG.get('slotOnly', {}).get(key, [])) | ({n for n, x in S.items() if len(x['eps']) < CFG['short']} - waiting)
 
 
-def crate_lib(key, lib, aired=()):
-    """A station's library for the rotation's crate in a block week: without the series that play only in their
-    slots, without a serial's episodes in the series it was a run of, and without the episodes the week's prime time
-    and marathons play (aired: (item, line) pairs), so nothing plays twice in the week. The crate's series pick up
-    after an episode left out this way as after any other gone from the library (ndlib._otr_start)."""
+def crate_lib(key, lib, aired=(), k=None):
+    """A station's library for the rotation's crate in a block week, week k: without the series that play only in their
+    slots (slot_only), without a serial's episodes in the series it was a run of, and without the episodes the week's
+    prime time and marathons play (aired: (item, line) pairs), so nothing plays twice in the week. The crate's series
+    pick up after an episode left out this way as after any other gone from the library (ndlib._otr_start)."""
     S = series(key, lib)
-    out = {(i, e) for n in slot_only(key, S) for i, e in S.get(n, {'eps': []})['eps']} | set(aired)
+    out = {(i, e) for n in slot_only(key, S, k) for i, e in S.get(n, {'eps': []})['eps']} | set(aired)
     for name in CFG.get('serials', {}).get(key, {}):
         out |= set(S.get(name, {'eps': []})['eps'])
     sets = [dict(s, e=[e for e in s['e'] if (s['i'], e) not in out]) for s in lib['s']]
