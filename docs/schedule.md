@@ -49,11 +49,13 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - Every program has a minute of its own (`set`), as Christmas's classics do, and plays once. The day's other programs
     are the station's own.
   - Easter Sunday also has shows that first aired on an Easter Sunday and never mention it (Matt's call of 27 Dec 2026):
-    all of Jack Benny's on Laugh Line, in order from 9:06 AM; in the afternoon Gunsmoke on Prairie, Johnny Dollar on
-    Whodunit and The Shadow and Suspense on Midnight; and on 6925 every pirate in its library heard on an Easter Sunday,
-    18 shows from 2009 to 2024. 6925's day is laid out in three runs, from midnight, 9 AM and 7 PM Eastern, each on the
-    hour and each show a few minutes after the last: a show has to end before a set time, so one set alone leaves up to
-    half an hour to the fill.
+    all of Jack Benny's on Laugh Line, in order from 9:06 AM; from the afternoon on, Gunsmoke, Challenge of the Yukon and
+    Frontier Gentleman on Prairie, Johnny Dollar and The Saint on Whodunit, and The Shadow, Suspense and The Chase on
+    Midnight; and on 6925 every pirate in its library heard on an Easter Sunday, 18 shows from 2009 to 2024. 6925's day
+    is laid out in three runs, from midnight, 9 AM and 7 PM Eastern, each on the hour and each show a few minutes after
+    the last: a show has to end before a set time, so one set alone leaves up to half an hour to the fill.
+  - From Palm Sunday to the Saturday, each of Laugh Line's evenings has three to seven Easter comedies, many at the hours
+    their networks gave them, and from Wednesday to Good Friday its afternoons have The Couple Next Door's.
   - Laugh Line's Easter Sunday is comedies from other Easters nearly all day (Matt's ask of 27 Dec 2026, for the series
     added in January 2027): the night's by year from midnight, 1934 to 1955; the morning's, from 7, and the evening's,
     after Benny, all about the day; and Fred Allen's full hour of 1942 to close it.
