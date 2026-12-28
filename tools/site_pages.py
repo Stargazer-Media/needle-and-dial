@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: MPL-2.0
 """The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates, Credits and What doesn't air. Each
 opens on a poster of its own, the logo's building in the page's inks (DESIGN.md; "print", in
-src/stations.json), over its text on plain paper, and each is static: its content policy lets nothing run but, on
-Updates, a few lines that move an entry from Coming up to the updates on its day. tools/build.py writes them into dist/
+src/stations.json), over its text on plain paper, and each is static: its content policy lets nothing run but the line
+that puts it over the radio in the app (IN_APP) and, on Updates, a few that move an entry from Coming up to the updates
+on its day. tools/build.py writes them into dist/
 beside the radio's page.
 
   about.html      what Needle & Dial is, its stations, how the schedule works, where the sound comes from, what is
@@ -154,6 +155,11 @@ def sections(body):
     return '\n'.join(f'<section>{head}\n<div>{text}</div></section>' for head, text in parts if head or text)
 
 
+# In the app a page lies over the radio (src/page/02-pages.js), so one the app is opened on, by a link from elsewhere, gives
+# way to the radio, which puts it there. Without that the app would have no radio in it: its links back open another window.
+IN_APP = "if(top===self&&matchMedia('(display-mode: standalone)').matches)location.replace('./#%s')"
+
+
 def page(name, title, desc, body, listed, inks=None):
     """One page: its poster, with its title and the first paragraph (.lede) on it, then its text. One that isn't among PAGES
     (404.html) takes another's inks, and is shown for an address at any depth, so its links start at the site's root."""
@@ -171,7 +177,7 @@ def page(name, title, desc, body, listed, inks=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{'<base href="/">' if lost else ''}<title>{esc(typeset(dict(PAGES).get(name, title)))} · Needle &amp; Dial</title>
+{'<base href="/">' if lost else f'<script>{IN_APP % name}</script>{chr(10)}'}<title>{esc(typeset(dict(PAGES).get(name, title)))} · Needle &amp; Dial</title>
 <meta name="description" content="{esc(typeset(desc))}">
 <meta name="theme-color" content="{ground}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{ink}" media="(prefers-color-scheme: dark)">
@@ -194,7 +200,8 @@ def page(name, title, desc, body, listed, inks=None):
 </body>
 </html>
 """
-    out = out.replace('href="./#', 'target="radio" href="./#')
+    if not lost:  # which no radio opened, so its links stay in its own window
+        out = out.replace('href="./#', 'target="radio" href="./#')
     charset = '<meta charset="utf-8">\n'
     return out.replace(charset, charset + f'<meta http-equiv="Content-Security-Policy" content="{policy(out)}">\n', 1)
 

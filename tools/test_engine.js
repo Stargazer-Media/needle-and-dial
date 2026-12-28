@@ -169,6 +169,7 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
     if ((pol['style-src'] || []).join(' ') !== styles.join(' ')) bad("style-src isn't the hash of the page's style");
     if (/unsafe-|data:|(^|\s)\*(\s|;|$)|\*\.(?!archive\.org)/.test(m[1])) bad('unsafe-inline, unsafe-eval, data: or a wildcard in the policy: ' + m[1]);
     for (const k of ['img-src', 'font-src', 'media-src', 'connect-src', 'base-uri', 'form-action']) if (!pol[k]) bad(`no ${k} in the policy`);
+    if ((pol['frame-src'] || []).join(' ') !== "'self'") bad(`frame-src is ${pol['frame-src']}, not 'self': in the app the site's other pages lie over the radio in a frame`);
     if (!(pol['connect-src'] || []).includes("'self'")) bad("connect-src without 'self': the page couldn't fetch its weeks (audit A3)");
     if (html.indexOf(m[0]) > Math.min(html.indexOf('<link'), html.indexOf('<style>'), html.indexOf('<script'))) bad('the policy comes after something it governs');
   }
