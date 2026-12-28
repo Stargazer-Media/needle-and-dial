@@ -888,14 +888,16 @@
     1140,
     1200
    ],
-   "why": "in Dutch time: Radio Seagull was on in 1974 only until 23 February"
+   "why": "in Dutch time: Radio Seagull was on in 1974 only until 23 February; the Archive says it lasts 3,548 seconds, but it ends at 3,519",
+   "to": 3519
   },
   "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 00 00 1974 2100-2200 Andy Archer {Schools Out 2}.mp3": {
    "hours": [
     1200,
     1260
    ],
-   "why": "in Dutch time: Radio Seagull was on in 1974 only until 23 February"
+   "why": "in Dutch time: Radio Seagull was on in 1974 only until 23 February; the Archive says it lasts 3,557 seconds, but it ends at 3,528",
+   "to": 3528
   },
   "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 24 06 1974 2340-0022 Tony Allan & Johnny Jason  Various time checks.mp3": {
    "day": "",
