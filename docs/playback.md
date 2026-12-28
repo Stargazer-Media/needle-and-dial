@@ -11,14 +11,20 @@
 - A page left open asks for `version.json` every ten minutes and whenever it comes back to the front. With a newer build
   out, a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when switched
   off (audit A2).
-- A new station or feature is announced in a pop-up over the radio, once to each listener and for a day at most (Matt,
-  27 and 28 December 2026; `src/page/19-popup.js`). It's there for whoever opens the page on its day, from midnight
-  Eastern to midnight, and comes up by itself on a page that's already open: a station's when the station comes on the
+- A new station or feature is announced in a pop-up over the radio, to those who knew the site before, once each and
+  for a day at most (Matt, 27 and 28 December 2026; `src/page/19-popup.js`). It's there for any of them who opens the
+  page on its day, from midnight Eastern to midnight, and comes up by itself on a page that's already open: a station's when the station comes on the
   dial, and a feature's with the build that brings it, which a page that's playing hears of from `version.json`. It
   waits until nobody has touched the page for five seconds, and until the tab is in view. The radio plays on under it.
   However it's closed (Close, Escape, a press beside it, tuning in, its link to Updates), that browser never shows it
   again. Left up, it's there at the next visit that day, and once the day is over it goes by itself, when nobody has
   touched the page for a minute.
+- Who knew the site before: the browser keeps when it first came (`needle-dial.came`, in `src/page/03-dial-memory.js`),
+  and one that has the dial's memory from before that was kept (28 December 2026) counts as having been here. The first
+  visit lasts twelve hours from then, however often the page is opened. Whoever first came once an announcement's day had
+  begun never sees that one: it was there when they came. A browser that keeps nothing is always on its first visit, and
+  so is Safari's after [seven days without a press on the site](https://webkit.org/tracking-prevention/), when it clears
+  what a site has kept; the site put on an iPhone as an app is spared that.
   [adding-a-station.md](adding-a-station.md) says how to write one.
 - The site put on a device as an app takes the weeks and their records from its own copy of the site, and everything
   it plays from the network, as a browser does: [docs/app.md](app.md) says how, and why.

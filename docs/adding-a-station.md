@@ -76,8 +76,8 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
   The label `preview` on the pull request puts it, and the branch's page, on the site for a phone (see
   [workflows.md](workflows.md)).
 - [ ] Its update in `src/updates.json`, dated its first day: the Updates page has it under Coming up until then. With it
-  goes a `popup`, which the radio's page shows everyone once on that day, from midnight Eastern to midnight, over the
-  radio, with the station's poster to press ([playback.md](playback.md)):
+  goes a `popup`, which the radio's page shows once on that day, from midnight Eastern to midnight, to everyone who knew
+  the site before, over the radio, with the station's poster to press ([playback.md](playback.md)):
   `"popup": {"id": "840", "stations": ["kotw", "wemp"], "text": "By day it's KOTW, …"}`. Its `id` is a name no other has
   had, since a browser keeps the ones it has closed. Its title is the update's, short enough for two lines on a phone,
   and its `text` has 280 letters at most: what the station is, for someone who has never heard of it. It waits by

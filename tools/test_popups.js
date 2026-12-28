@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 // The pop-ups that say what's new (src/page/19-popup.js), on the built page in headless Chrome, with made-up ones in
 // place of its own: that one is over the page for whoever opens it once it's due, and comes up by itself on a page
-// that's open already; that it waits for its stations, for a hand on the radio, for a tab that's out of sight and for a
-// page that lies over the radio; that every way of closing it closes it for good, and the end of its day too; that the
-// radio plays on under it; and that one only a newer build has offers to load that build. Then that they fit, on eight
-// screens: these, and the page's own, whose words in src/updates.json are for a phone too.
+// that's open already, but not for anyone new to the site; that it waits for its stations, for a hand on the radio, for a
+// tab that's out of sight and for a page that lies over the radio; that every way of closing it closes it for good, and
+// the end of its day too; that the radio plays on under it; and that one only a newer build has offers to load that
+// build. Then that they fit, on eight screens: these, and the page's own, whose words in src/updates.json are for a phone
+// too.
 //
 //   node tools/test_popups.js [words]     (only the checks whose names hold the words; build first with tools/build.py)
 //
@@ -32,6 +33,7 @@ const SILENCE = (() => { const sr = 8000, n = sr * 60, b = Buffer.alloc(44 + n *
 
 // A made-up announcement, live from so many seconds from now, for a day.
 const DAY = 86400, pop = (id, stations, from = -60, more = {}) => { const at = Date.now() / 1000 + from; return { id, at, until: at + DAY, title: `The news of ${id}`, text: `What there is to say about ${id}.`, stations, ...more }; };
+const came = (hours) => ({ 'needle-dial.came': String(Math.floor(Date.now() / 1000 - hours * 3600)) }); // what the browser of somebody who first came so many hours ago has
 // What's in the box: whether it's up and over the page, its titles and words, the posters in it and the presses under them,
 // what a screen reader calls it, where the keyboard is, and whether the page under it is held still.
 const box = (page) => page.evaluate(() => {
@@ -187,16 +189,27 @@ const CHECKS = [
     const real = await v.tab(); await comes(real); wrong.push(differs(await box(real), { titles: ['The news of a'] }));
     return wrong.filter(Boolean).join('; ');
   }],
-  ['with what the browser kept damaged, or a browser that keeps nothing, it shows and closes', async (v) => {
+  ["only those who knew the site before see it: not on a first visit, nor if it was there when they first came", async (v) => {
+    const wrong = [], look = async (page, up, who) => { if (!up) await sleep(600); if ((up ? await comes(page) : await isUp(page)) !== up) wrong.push(`${up ? 'not ' : ''}up for ${who}`); };
+    const visitors = [ // who they are, what their browser has, the hours since the pop-up's day began, and whether they see it
+      ['somebody who came 13 hours ago, before it', came(13), 10, true], ['somebody who came 11 hours ago, before it', came(11), 10, false], ['somebody who came 13 hours ago, after it', came(13), 14, false],
+      ['somebody who came before that was kept', { 'needle-dial.v1': '{}' }, 1, true], ['somebody whose clock was ahead', came(-48), 1, true],
+    ];
+    for (const [who, had, hours, up] of visitors) await look(await v.visit([pop('a', ['rocket'], -hours * 3600)], { had }), up, who);
+    const page = await v.visit([pop('a', ['rocket'])], { had: {} });
+    await look(page, false, 'a newcomer'); await v.again(page); await look(page, false, 'a newcomer, the page loaded again'); await look(await v.tab(), false, 'a newcomer, in another tab');
+    const kept = await page.evaluate(() => Date.now() / 1000 - localStorage.getItem('needle-dial.came')); if (!(kept >= 0 && kept < 120)) wrong.push(`a newcomer's browser has them down as here since ${kept} s ago`);
+    await look(await v.tab('?popup=a'), true, 'a newcomer who asks for it');
+    return wrong.join('; ');
+  }],
+  ['with what the browser kept damaged, it shows and closes; to a browser that keeps nothing, every visit is the first', async (v) => {
     const page = await v.visit([pop('a', ['rocket'])]);
     await page.evaluate(() => localStorage.setItem('needle-dial.popups', '{"a')); await v.again(page);
     if (!await comes(page)) return 'not shown over damaged storage';
     await meant(); await page.click('#popShut'); await goes(page); await v.again(page); await sleep(600);
     if (await isUp(page)) return 'back, after damaged storage';
-    await page.addInitScript(() => { for (const f of ['getItem', 'setItem']) Storage.prototype[f] = () => { throw new DOMException('refused', 'SecurityError'); }; }); await v.again(page);
-    if (!await comes(page)) return 'not shown in a browser that keeps nothing';
-    await meant(); await page.click('#popShut'); await goes(page); await sleep(900);
-    return await isUp(page) && 'back on the same page, in a browser that keeps nothing';
+    await page.addInitScript(() => { for (const f of ['getItem', 'setItem']) Storage.prototype[f] = () => { throw new DOMException('refused', 'SecurityError'); }; }); await v.again(page); await sleep(600);
+    return await isUp(page) && 'shown in a browser that keeps nothing';
   }],
   // One by itself shows whole, on each screen, with nothing over anything else and room for a thumb on each press. Two show
   // every Tune in on a tablet and a computer. On a phone they scroll, but the way out stays, and the first's Tune in shows,
@@ -254,8 +267,9 @@ const CHECKS = [
   const browser = await (ENGINE === 'chromium' ? pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] })
     : ENGINE === 'firefox' ? pw.firefox.launch({ firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'media.volume_scale': '0.0' } }) : pw.webkit.launch());
   // A visitor, with a browser of their own: visit opens the page with these pop-ups in place of its own, tab opens it again
-  // beside that, again loads it again, and fresh does so with nothing kept in the tab. version is what the site says of
-  // its newest build. The page looks for one that's due every quarter of a second here, not every five.
+  // beside that, again loads it again, and fresh does so with nothing kept in the tab. They first came a week ago, unless
+  // had says what else their browser has of the site's: nothing, for a newcomer. version is what the site says of its
+  // newest build. The page looks for one that's due every quarter of a second here, not every five.
   const visitor = () => {
     const v = { ctxs: [], errors: [], pops: [], version: null };
     const ready = async (page, at = '') => { await page.goto(base + at); await page.waitForFunction(() => window.SKY); return page; };
@@ -264,13 +278,14 @@ const CHECKS = [
       const page = await v.ctxs[v.ctxs.length - 1].newPage(); page.on('pageerror', (e) => { if (!CUT_OFF.test(String(e))) v.errors.push(String(e)); }); page.on('console', (m) => { if (m.type() === 'error' && ENGINE === 'chromium') v.errors.push(m.text()); });
       return ready(page, at);
     };
-    v.visit = async (pops, { at, first, ...how } = {}) => {
+    v.visit = async (pops, { at, first, had = came(7 * 24), ...how } = {}) => {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...how }); v.ctxs.push(ctx); v.pops = pops;
       await ctx.route(/archive\.org\/metadata/, (r) => r.fulfill({ status: 200, body: '{}' }));
       await ctx.route(/archive\.org\/download/, (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body: SILENCE }));
       await ctx.route((u) => u.origin + '/' === base && u.pathname === '/', (r) => (r.request().method() === 'HEAD' ? r.continue() : r.fulfill({ status: 200, contentType: 'text/html', body: HTML.replace(BLOCK, () => `<script id="popups" type="application/json">${JSON.stringify(v.pops)}</script>`) })));
       await ctx.route('**/version.json*', (r) => (v.version ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(v.version) }) : r.continue()));
       await ctx.addInitScript(() => { const every = window.setInterval; window.setInterval = (f, ms, ...a) => every(f, ms === 5000 ? 250 : ms, ...a); });
+      await ctx.addInitScript((had) => { try { for (const [k, x] of Object.entries(had)) if (localStorage.getItem(k) === null) localStorage.setItem(k, x); } catch (e) {} }, had);
       if (first) await ctx.addInitScript(first);
       return v.tab(at);
     };
