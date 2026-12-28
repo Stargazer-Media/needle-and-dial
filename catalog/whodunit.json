@@ -4354,16 +4354,8 @@
 "Green Hornet 390509 0339 Not A Drop Worth Drinking (2) - 97425c2ea98dadac.mp3|1756|Not a Drop Worth Drinking|1939-05-09"]},
 {"i":"8167841e-3587-4e56-9c3d-861ae2a78103","n":"The Green Hornet","e":[
 "the_green_hornet_1939-05-30_the_ghost_who_talked_too_much - 18f69bc30abcb950.mp3|1773|The Ghost Who Talked Too Much|1939-05-30"]},
-{"i":"TheGreenHornet","n":"The Green Hornet","e":[
-"Thegreenhornet-390530WordsAndMusic.mp3|1762|Words and Music|1939-06-01",
-"Thegreenhornet-430418TheCorpseThatWasntThere.mp3|1781|The Corpse That Wasn't There|1943-03-07",
-"Thegreenhornet-451101BallotsAndBluff.mp3|1657|Ballots and Bluff|1945-11-01",
-"Thegreenhornet-451122SuperhighwayRobbery.mp3|1522|Superhighway Robbery|1945-11-22",
-"Thegreenhornet-460101TheTurbanOfJaipur.mp3|1442|Turban of Jarpur|1946-01-01",
-"Thegreenhornet-460212TheWomanInTheCase.mp3|1542|Woman in the Case|1946-02-12",
-"Thegreenhornet-460219ASoldierAndHisDog.mp3|1547|A Soldier and His Dog|1946-02-16",
-"Thegreenhornet-460528PolarisedGlasses.mp3|1594|Polarized Glasses|1946-05-25",
-"Thegreenhornet-400717PoorSubstitutes.mp3|1454|Poor Substitutes for a Prison|1949-02-01"]},
+{"i":"89df54f5-b1a4-49f9-8704-2729056afa42","n":"The Green Hornet","e":[
+"481028  887 Song Racket - ce3fe7f2ad7ad458.mp3|1759|Words and Music|1939-06-01"]},
 {"i":"51443523-e2f5-433e-8317-ab5ae21bae37","n":"The Green Hornet","e":[
 "Thegreenhornet-420221CharityTakesItOnTheChin - e193474649937550.mp3|1696|Charity Takes It on the Chin|1939-06-06"]},
 {"i":"6c058434-6e6a-4d17-9453-1ad75e1f9589","n":"The Green Hornet","e":[
@@ -4499,6 +4491,15 @@
 "7ef8a7512454d098c2c849ef3b66edbd30c231f007db5385b2da4814e530163d.mp3|1524|Torpedo on Wheels|1942-11-21"]},
 {"i":"4f8447ef-b24a-41ca-9648-deab18ee6c21","n":"The Green Hornet","e":[
 "6918526692c38a1a040ff65dbc92dbfd1287e50f8a97370f6775c52c756e699b.mp3|1766|Sabotage Finds a Name|1942-11-28"]},
+{"i":"TheGreenHornet","n":"The Green Hornet","e":[
+"Thegreenhornet-430418TheCorpseThatWasntThere.mp3|1781|The Corpse That Wasn't There|1943-03-07",
+"Thegreenhornet-451101BallotsAndBluff.mp3|1657|Ballots and Bluff|1945-11-01",
+"Thegreenhornet-451122SuperhighwayRobbery.mp3|1522|Superhighway Robbery|1945-11-22",
+"Thegreenhornet-460101TheTurbanOfJaipur.mp3|1442|Turban of Jarpur|1946-01-01",
+"Thegreenhornet-460212TheWomanInTheCase.mp3|1542|Woman in the Case|1946-02-12",
+"Thegreenhornet-460219ASoldierAndHisDog.mp3|1547|A Soldier and His Dog|1946-02-16",
+"Thegreenhornet-460528PolarisedGlasses.mp3|1594|Polarized Glasses|1946-05-25",
+"Thegreenhornet-490201PoorSubstitutesForAPrison.mp3|1454|Poor Substitutes for a Prison|1949-02-01"]},
 {"i":"813271c9-372b-4982-83b6-761b0b879397","n":"The Green Hornet","e":[
 "5fbfc7575030a4daa92ab9e67c3c60b2903b629306fe2676fa135b97c2e47daa.mp3|1759|The Unseen Watchman|1943-05-30"]},
 {"i":"fdd75088-27bf-4679-adca-392712233e38","n":"The Green Hornet","e":[
@@ -7058,7 +7059,8 @@
 {"i":"BDP_BigTown","n":"Big Town","e":[
 "Big Town 40-00-00 Traffic Safety Campain.mp3|1801|Death Rides the Highway|1940-03-26",
 "Big Town 48-10-19 The Angle Of The Street.mp3|1801|Angel of the Street|1948-10-19",
-"Big Town 49-04-19 The Iron Fist.mp3|1435|Iron Fist|1949-04-19"]},
+"Big Town 49-04-19 The Iron Fist.mp3|1435|Iron Fist|1949-04-19",
+"Big Town 49-05-03 The Fatal Alibi.mp3|1801|Fatal Alibi|1949-05-03"]},
 {"i":"65a7e227-b9ab-4292-bf6e-3790efd829c1","n":"Big Town","e":[
 "big_town_1940-12-11_every_18_hours - 0eb4055df923efb0.mp3|1459|Every 18 Hours|1940-12-11"]},
 {"i":"51b6723a-6372-4b3f-a2e0-a7dde3376d77","n":"Big Town","e":[
@@ -7117,8 +7119,6 @@
 "93c0b1018d5b0606f2484f0b423bc21aafa772af0a60816afbae4bb0049219ec.mp3|1724|The Lonely Heart|1949-04-12"]},
 {"i":"d21f1053-fc4a-4217-b6c0-7c0282ad1a7c","n":"Big Town","e":[
 "2a1992e43fdb9ce94ccfb0229ee1dcf1b590b4c043442970e063a8d419e80566.mp3|1710|Death Stalks the Hunter|1949-04-26"]},
-{"i":"bb766f1a-e2da-42e8-82cd-f46709002d59","n":"Big Town","e":[
-"924c348ff151300aa8a7d143739ab206a8850da104c50059d01e95cb5990bb11.mp3|1790|Fatal Alibi|1949-05-03"]},
 {"i":"ed53812a-64da-4129-a6fb-bd9136e3cb4f","n":"Big Town","e":[
 "fe7a2c39fc1f094438b6dad027b65cee8c23751d1918e36426c4829ff5e893e7.mp3|1761|Confession|1949-05-10"]},
 {"i":"17c543bd-0732-4197-9b7b-f18bac025551","n":"Big Town","e":[
@@ -7199,9 +7199,8 @@
 "ab28f100b91763d15ff8a20bb664d8ac30ac24893e45b650a20aca9e47b4fab5.mp3|1758|Escape into Death|1945-09-24"]},
 {"i":"201d29b1-0590-40eb-adbd-1095c9a0644a","n":"Bulldog Drummond","e":[
 "0dbf1a0477361023233703c419457cbc6926ae747994ec416666383cf43b07d5.mp3|1790|Murder in the Ring|1946-10-14"]},
-{"i":"f8962658-e10a-49b7-bc3d-df2db4b56853","n":"Bulldog Drummond","e":[
-"1f19ddad76721fd1c6c8c41995fb22db988417beb5c43d1118bc1ada138b277a.mp3|1624|White Star and the Ringer|1948-03-03"]},
 {"i":"7d3f5330-1748-4fb4-917d-eeb737ea8c6f","n":"Bulldog Drummond","e":[
+"37a0799b3b616cc5f1f624fca502508c5e75ba5f794100227a417b2d148871c1.mp3|1764|White Star and the Ringer|1948-03-03",
 "cd359ab9ae287d0f140c75f80853f51024f864d238b2f21babefd57156eeea09.mp3|1646|Death Loops the Loop|1948-03-10"]},
 {"i":"7fa8b8f1-43d8-4e5d-adeb-72a13d040032","n":"Bulldog Drummond","e":[
 "e63fcea73a66171cb8e20a3819d7ad3c7151547953ba7e1bed02552ded4894b9.mp3|1563|Death Uses Disappearing Ink|1948-06-09"]},
