@@ -45,15 +45,16 @@
   [563110, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "008 Caroline Top-500 128-120 19840423 0321-0400-40.mp3", 526, 2366],
   [564964, "53-1964-03-29-sun-1630-1800-r-caroline-199m-chris-moore-simon-dee-some-edits", "#53 1964 03 29 Sun 1630-1800 R Caroline (199m) - Chris Moore & Simon Dee (some edits).mp3", 0, 4135],
   [569113, "1978-01-01-1827-2107-stuart-russel-roger-matthews", "1978 03 26 Sun - R Mi Amigo (319m) - Celebrating Caroline's 14th Birthday (24 mins).mp3", 0, 1496],
-  [570623, "car-110-lawrence..-stevens-26.3.78", "CAR 110 LAWRENCE..STEVENS 26.3.78.MP3", 0, 3666],
-  [574303, "car-198-top-50-albums-26.3.78", "CAR 198  TOP 50 ALBUMS 26.3.78.MP3", 0, 5168],
-  [579485, "car-118-a-top-50-albums-cont-26.3.78", "CAR 118A TOP 50 ALBUMS CONT 26.3.78.MP3", 0, 1732],
-  [581231, "1974-04-14-graham-gill-request-show-on-rni", "1974 04 14 Graham Gill Request Show on RNI.mp3", 0, 6586],
-  [587831, "car-228-reopening-on-15.4.79-allen-and-degraff", "CAR 228 REOPENING ON 15.4.79 ALLEN AND DEGRAFF.MP3", 0, 4611],
-  [592456, "59-caroline-aaf-imported", "#59 caroline_AAF_Imported.mp3", 0, 3323],
-  [595793, "47-790415-caroline-319-1930-2013-tom-hardy", "#47 790415_caroline_319_1930-2013_tom_hardy_+.mp3", 0, 2994],
-  [598801, "car-39-b-rob-hudson-15.4.79", "CAR 39B ROB HUDSON 15.4.79.MP3", 0, 3637],
-  [602452, "g-0232-caroline-19790511-1600-1811-rob-hudson-ds-toornvliet-tom-hardy-gangboord-gemeente", "G0144Caroline-19790415-1056-1200-TonyAllan-NonStopTest.mp3", 0, 2334]
+  [570623, "car-110-lawrence..-stevens-26.3.78", "CAR 110 LAWRENCE..STEVENS 26.3.78.MP3", 1829, 3666],
+  [572474, "car-198-top-50-albums-26.3.78", "CAR 198  TOP 50 ALBUMS 26.3.78.MP3", 0, 5168],
+  [577656, "car-118-a-top-50-albums-cont-26.3.78", "CAR 118A TOP 50 ALBUMS CONT 26.3.78.MP3", 0, 1732],
+  [579518, "1974-04-14-graham-gill-request-show-on-rni", "1974 04 14 Graham Gill Request Show on RNI.mp3", 0, 6586],
+  [586118, "car-85-c-roger-kent-on-rni-14.4.74", "CAR 85C ROGER KENT ON RNI 14.4.74.MP3", 0, 633],
+  [586786, "rni-285-a-rob-eden-contempory-music-show-15.4.74", "RNI 285A ROB EDEN CONTEMPORY MUSIC SHOW 15.4.74.MP3", 0, 3314],
+  [590114, "car-228-reopening-on-15.4.79-allen-and-degraff", "CAR 228 REOPENING ON 15.4.79 ALLEN AND DEGRAFF.MP3", 0, 4611],
+  [594739, "59-caroline-aaf-imported", "#59 caroline_AAF_Imported.mp3", 0, 3323],
+  [598076, "47-790415-caroline-319-1930-2013-tom-hardy", "#47 790415_caroline_319_1930-2013_tom_hardy_+.mp3", 0, 2994],
+  [601084, "car-39-b-rob-hudson-15.4.79", "CAR 39B ROB HUDSON 15.4.79.MP3", 0, 3637]
 ],
 "2027-03-29": [
   [14386, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "009 Caroline Top-500 119-115 19840423 1000-1023-40.mp3", 0, 1418],
@@ -61,8 +62,7 @@
   [31306, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "011 Caroline Top-500 054-001 19840423 1442-1905-40.mp3", 0, 15651],
   [46971, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "009 Caroline Top-500 119-115 19840423 1000-1023-40.mp3", 0, 1418],
   [48403, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "010 Caroline Top-500 115-055 19840423 1024-1436-40.mp3", 0, 15158],
-  [63575, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "011 Caroline Top-500 054-001 19840423 1442-1905-40.mp3", 0, 15651],
-  [79240, "rni-285-a-rob-eden-contempory-music-show-15.4.74", "RNI 285A ROB EDEN CONTEMPORY MUSIC SHOW 15.4.74.MP3", 0, 3314]
+  [63575, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "011 Caroline Top-500 054-001 19840423 1442-1905-40.mp3", 0, 15651]
 ]},
 "fm879": {"2027-01-04": [
   [0, [["stranger_mutiny_radio", "StrangerInAStrangeLand-20080913.mp3", 0, 7124]]]

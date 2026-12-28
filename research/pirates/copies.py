@@ -10,7 +10,7 @@ the same moments. Each tape's wave is slid along every other's, as it is and at 
   python3 research/pirates/copies.py      every tape ships.py lists; about half an hour, most of it at the speeds
 
 It writes copies.json: each pair, how many seconds into the first the second starts, how many minutes they have in common, and
-how alike they are (1 for the same file). How alike is enough (one) was settled on 28 Dec 2026, when 395 of 2,730 tapes were
+how alike they are (1 for the same file). How alike is enough (one) was settled on 28 Dec 2026, when 394 of 2,729 tapes were
 copies of others: by chance half of all pairs would be two tapes of one ship, and of those kept here nearly all are. ships.py
 keeps the best of each. It reads archive.org alone, and needs numpy and Pillow.
 """

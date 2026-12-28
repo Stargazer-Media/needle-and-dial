@@ -497,7 +497,12 @@
   "glc1967/glc1967.mp3": {
    "station": "south",
    "title": "London’s election, with Johnnie Walker, Steve Young and Tommy Vance",
-   "why": "its page: the Greater London Council election special"
+   "why": "“Six minutes to midnight” as it starts, on election night",
+   "day": "1967-04-13",
+   "hours": [
+    1434,
+    1805
+   ]
   },
   "north-1965/North 1965.mp3": {
    "station": "north",
@@ -1275,7 +1280,12 @@
    "title": "Mark Lawrence and Mike Stevens: the Top 50 album tracks"
   },
   "1974-04-14-graham-gill-request-show-on-rni/1974 04 14 Graham Gill Request Show on RNI.mp3": {
-   "title": "Graham Gill: requests, Easter Sunday"
+   "title": "Graham Gill: requests, Easter Sunday",
+   "hours": [
+    1319,
+    1429
+   ],
+   "why": "“Ten seconds to ten” a minute in, as the show opens"
   },
   "47-790415-caroline-319-1930-2013-tom-hardy/#47 790415_caroline_319_1930-2013_tom_hardy_+.mp3": {
    "title": "Tom Hardy: Easter Sunday"
@@ -1284,7 +1294,12 @@
    "title": "Rob Hudson: Easter Sunday"
   },
   "rni-285-a-rob-eden-contempory-music-show-15.4.74/RNI 285A ROB EDEN CONTEMPORY MUSIC SHOW 15.4.74.MP3": {
-   "title": "Robb Eden: the contemporary music show"
+   "title": "Robb Eden: the contemporary music show",
+   "hours": [
+    0,
+    55
+   ],
+   "why": "“Central Europe is 12 midnight” as it starts, with the news of Easter Sunday"
   },
   "radio-seagull-1973-08-03-1945-0300-norman-barrington-andy-archer-barry-everett/Radio Seagull - 1973-08-03 - 1945-0300 - Norman Barrington - Andy Archer - Barry Everett.mp3": {
    "hours": [
@@ -2044,6 +2059,39 @@
   "laser-1987-02-03-0720-1400-various-djs/Laser disk 2/84.09.12  1110-1158  L558  Jessie Brandon.mp3": {
    "clock": "Holland",
    "why": "named as that month’s others are, whose DJs give the time"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie/RNI 03 04 1971 59 mins Dave Rodgers for Stevie Merike STUDIO!.mp3": {
+   "hours": [
+    1320,
+    1379
+   ],
+   "why": "“It’s 10 o’clock” as it starts; both had the late evening that spring"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_20250914/RNI 03 04 1971 59 mins Dave Rodgers for Stevie Merike STUDIO!.mp3": {
+   "hours": [
+    1320,
+    1379
+   ],
+   "why": "“It’s 10 o’clock” as it starts; both had the late evening that spring"
+  },
+  "car-231-a-brian-allen-16.9.84/CAR 231A  BRIAN ALLEN 16.9.84.MP3": {
+   "hours": [
+    1260,
+    1305
+   ],
+   "why": "“9 o’clock” as it starts, and “tonight”"
+  },
+  "rni-77-arnold-layne-15.6.73/RNI 77 ARNOLD LAYNE 15.6.73.MP3": {
+   "day": "1973-06-13",
+   "hours": [
+    7,
+    99
+   ],
+   "why": "“One o’clock” 53 minutes in, and its news is of the bombs in Coleraine “tonight”, 12 June"
+  },
+  "car-85-c-roger-kent-on-rni-14.4.74/CAR 85C ROGER KENT ON RNI 14.4.74.MP3": {
+   "title": "Roger Kent: Easter Sunday",
+   "why": "its name’s day"
   }
  },
  "shows": {

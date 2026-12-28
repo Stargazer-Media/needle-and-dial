@@ -368,8 +368,8 @@ one (`nl` in `research/pirates/ships.py`).
   would. A tape without hours fills in where none with them is left, near the hours its DJs kept. A tape of Christmas, of a
   station's first or last day, or of the night a ship went down waits for its date.
 - **558: one show, one tape.** The collectors copied each other's tapes, and a show can be on the Archive five times, under
-  names that don't agree on its day. `copies.py` finds the copies by their sound, from the Archive's pictures of it: 395 of
-  2,730 tapes were copies of others (28 Dec 2026), and 223 of the rest share a stretch with another. `ships.py` keeps the
+  names that don't agree on its day. `copies.py` finds the copies by their sound, from the Archive's pictures of it: 394 of
+  2,729 tapes were copies of others (28 Dec 2026), and 219 of the rest share a stretch with another. `ships.py` keeps the
   longest copy, or the one whose name says the most, with the day and the hours that most of them give, and two tapes that
   share a stretch aren't on within nine weeks of each other. When tapes are added, `copies.py` has to run again.
 - **87.9: Pirate Cat's shows are on when they were**, by the day of the week and the hour. Its recordings run from 7 March
