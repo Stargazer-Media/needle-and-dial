@@ -413,6 +413,19 @@ def wanted(known, only=()):
 def main():
     part, parts, *only = copies.asked()
     part, parts = int(part), int(parts)
+    if part == 19:  # for one run (28 Dec 2026): the finished shares of the classics' measuring run, whose last one takes hours
+        subprocess.run(['gh', 'run', 'download', '52348801431', '-R', 'mattforney/needle-and-dial', '-p', 'measurements-*', '-D', '/tmp/shares'], check=True)
+        with open(MEASURED, encoding='utf-8') as f:
+            had = {(m['id'], m['f']) for m in json.load(f)['files'] if not m.get('error')}
+        new = {}
+        for name in sorted(glob.glob('/tmp/shares/*/part.json')):
+            with open(name, encoding='utf-8') as f:
+                mine = {(m['id'], m['f']): m for m in json.load(f)['files'] if (m['id'], m['f']) not in had}
+            print(name, len(mine), 'new records,', sum('error' in m for m in mine.values()), 'failed', flush=True)
+            new.update({k: m for k, m in mine.items() if k not in new or 'error' in new[k]})
+        with gzip.open(os.path.join(LIBRARY, copies.STEM + 'heard_19.json.gz'), 'wt', encoding='utf-8') as f:
+            json.dump({'heard': [], 'whole': list(new.values())}, f, separators=(',', ':'), ensure_ascii=False)
+        return
     if part == 20:  # for one run (28 Dec 2026): the copies named in research/classics/whole.json, measured from end to end, four at a time
         root = os.path.dirname(os.path.dirname(HERE))
         runs = [subprocess.Popen(['node', 'tools/loudness_survey.js', 'measure', os.path.join(root, 'research', 'classics', 'whole.json'), f'/tmp/whole-{n}.json', '--shard', f'{n}/4'], cwd=root) for n in range(4)]

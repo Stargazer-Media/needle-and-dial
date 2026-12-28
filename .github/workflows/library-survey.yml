@@ -142,6 +142,9 @@ jobs:
   survey:
     needs: parts
     if: ${{ needs.parts.outputs.parts != '[]' }} # a week with nothing new to measure
+    permissions: # for one run (28 Dec 2026): classicheard_19 fetches the measuring run's finished shares
+      contents: read
+      actions: read
     runs-on: ${{ (matrix.part == 'aired_3' || matrix.part == 'aired_7' || matrix.part == 'played_6' || matrix.part == 'played_12' || matrix.part == 'played_18' || matrix.part == 'played_24' || matrix.part == 'played_30' || matrix.part == 'late_1' || matrix.part == 'late_3') && 'macos-latest' || matrix.part == 'late_2' && 'macos-15' || (matrix.part == 'played_2' || matrix.part == 'played_3' || matrix.part == 'played_8' || matrix.part == 'played_9' || matrix.part == 'played_14' || matrix.part == 'played_15' || matrix.part == 'played_20' || matrix.part == 'played_21' || matrix.part == 'played_26' || matrix.part == 'played_27') && 'windows-latest' || 'ubuntu-latest' }} # Safari's engine as a Mac has it, with Apple's own player; Edge and Chrome as Windows has them
     timeout-minutes: 300 # a request an item: the Gramophone's 1,200 records take about 45 minutes, Art Bell's 5,200 items about two hours
     strategy:
@@ -213,6 +216,7 @@ jobs:
         env:
           PART: ${{ matrix.part }}
           SHARES: ${{ strategy.job-total }} # a listening round is dealt out over the parts asked for
+          GH_TOKEN: ${{ matrix.part == 'classicheard_19' && github.token || '' }} # for one run, too
       - name: Gather the results
         shell: bash
         env:
