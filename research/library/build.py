@@ -500,6 +500,39 @@ GRAMOPHONE_HOLDS = {
     '78_sahil-guefoun-i_cheikh-youssef-el-menialawi-caire_gbia0299355a': LOVE_POEM,
     '78_sahil-guefoun-ii_cheikh-youssef-el-menialawi-caire_gbia0299355b': LOVE_POEM,
 }
+# Records dated 1926 at the Archive that wait for January 2028 with 1927's (Matt's call, 27 Dec 2026), each with how it's
+# known. The Archive's date is when a record was made; the Gramophone's cutoff goes by when it came out (tools/ndlib.py
+# gramophone_crate), and what was recorded late in 1926 often came out in 1927. Each of 1926's was looked up by its
+# catalog number, which the Archive gives, in three things to be read there: the trade paper's lists of new records (TMW,
+# The Talking Machine World: talkingmachinewo22bill, talkingmachinewo23bill), a reviewers' monthly (PMR, the Phonograph
+# Monthly Review: PMR_1_1 on), and Victor's catalog printed in January 1927 (catalogueofvicto00rcav_2).
+IN_CATALOG = "nothing shows it out by the end of 1926: first found in Victor's catalog printed in January 1927"
+GRAMOPHONE_1927 = {
+    '78_vieni-sul-mar-come-to-the-sea_tito-schipa-vergine_gbia0040459b': "Victor 1204: Victor's list for 28 Jan 1927 (TMW)",
+    '78_manon-lescaut-donna-non-vidi-mai-maiden-so-fair_beniamino-gigli-puccini_gbia0016550b': "Victor 1213: Victor's list for 25 Feb 1927 (TMW)",
+    '78_the-far-away-bells_john-mccormack-furber-gordon_gbia7025670b': "Victor 1215: Victor's list for 25 Feb 1927 (TMW)",
+    '78_at-dawning-i-love-you_mary-garden-eberhart-cadman-jean-h.-dansereau_gbia0010086a': "Victor 1216: Victor's list for 25 Feb 1927 (TMW)",
+    '78_auld-scotch-sangs-o-sing-to-me-the-auld-scotch-sangs_sir-harry-lauder-rev-dr-be_gbia0016611b': "Victor 4002: Victor's list for 25 Feb 1927 (TMW)",
+    '78_ive-got-the-girl-ya-la-tengo_george-olsen-and-his-music-walter-donaldson-fran-f_gbia0047150b': "Victor 20359: Victor's list for 7 Jan 1927 (TMW)",
+    '78_barbiere-di-siviglia-se-il-mio-nome-barber-of-seville-if-my-name-you-would-kno_gbia0284313b': "Victor 1180: reviewed in December 1927 (PMR), and not in Victor's catalog of January 1927",
+    '78_quartet-no-2-in-g-major-part-8_flonzaley-quartet-beethoven-adolfo-betti-alfred_gbia0016549': 'Victor 1220 and 1221: out about 15 Mar 1927 (TMW)',
+    '78_a-rose-for-every-heart_john-mccormack-nelle-r-eberhart-charles-w-cadman_gbia0016548b': 'Victor 1229: reviewed in May 1927 (PMR)',
+    '78_lead-kindly-light_reinald-werrenrath-john-h-newman-john-b-dykes_gbia0058340a': 'Victor 1279: reviewed in December 1927 (PMR)',
+    '78_abide-with-me_reinald-werrenrath-h-f-lyte-w-h-monk_gbia0058340b': 'Victor 1279, its other side',
+    '78_beautiful-ohio_olive-kline-elsie-baker-ballard-macdonald-mary-earl_gbia0016613a': 'Victor 4019: reviewed in November 1927 (PMR)',
+    '78_mamma-mia-che-v-sapete-if-my-mother-only-knew_tito-schipa-emanuele-nutile_gbia7028623b': 'Victor 6629: reviewed in May 1927 (PMR)',
+    '78_pomp-and-circumstance_chicago-symphony-orchestra-sir-edward-elgar-frederick-stock_gbia7035420b': "Victor 6648: Victor's list for 1 July 1927 (TMW)",
+    '78_pomp-and-circumstance-march-no-1-in-d-pompa-y-circumstancia-marcha-no-1_c_gbia0295275b': 'Victor 6648, another copy',
+    '78_moonlight-sonata-adagio-sostenuto_ignace-jan-paderewski-beethoven_gbia7041594b': 'Victor 6690: reviewed in September 1927 (PMR)',
+    '78_sweet-adeline-youre-the-flower-of-my-heart_metropolitan-mixed-chorus-richard-h-gera_gbia0527332b': "Edison 51922: Edison's list in the issue of March 1927 (TMW)",
+    '78_quiereme-mucho-serenata-criolla_tito-schipa-gonzalo-roig_gbia0038706a': 'Victor 1181: ' + IN_CATALOG,
+    '78_a-la-orilla-de-un-palmar_tito-schipa-m-m-ponce_gbia0038706b': 'Victor 1181, its other side',
+    '78_princesita_tito-schipa-m-f-palomero-jose-padilla_gbia0038709a': 'Victor 1182: ' + IN_CATALOG,
+    '78_1-le-tambourin-2-le-coucou-rondo_wanda-landowska-jean-philippe-rameau-claude-daqu_gbia0297820b': 'Victor 1199: ' + IN_CATALOG,
+    '78_breakfast-in-bed-on-sunday-morning_sir-harry-lauder-grafton-lauder_gbia0520918b': 'Victor 9021: ' + IN_CATALOG,
+    '78_schultz-is-back-again-with-his-boom-boom-boom_billy-jones-harry-pease-ed-g-nelson-s_gbia0527441b':
+        'Edison 51884: out between 15 Dec 1926 and 15 Jan 1927 (TMW), and nothing says on which side of the new year',
+}
 SACRED = ("Sacred: plays only in the Gramophone's Sunday-morning sacred hour (catalog/gramophone.json's s, Matt's call of 6 Dec), "
           "not the year-round catalog (Matt's principle: hymns play in season)")
 GRAMOPHONE_RESERVED = {i: SACRED for i in (
@@ -594,6 +627,12 @@ def part_of(t):
         return None
     v = m.group(1).lower()
     return int(v) if v.isdigit() else ROMAN.get(v)
+
+
+def gramophone_year(rid, date):
+    """The year a record's catalog line gives, which decides when it may play: its date's at the Archive, or 1927 for one
+    of GRAMOPHONE_1927."""
+    return '1927' if rid in GRAMOPHONE_1927 else (date or '')[:4]
 
 
 def record_lines(rid, r, x):
@@ -754,6 +793,7 @@ def gramophone_sacred(screen, H, ids, why, newly):
         year = (x.get('date') or '')[:4]
         if not year.isdigit() or int(year) > 1926:
             continue
+        year = gramophone_year(rid, year)
         lines = record_lines(rid, None, x)
         if len(lines) == 1 and ONE_OF.search(x['title']):
             continue  # one part of a set, the rest not in the item
@@ -818,7 +858,12 @@ def gramophone(screen):
     H['cleared'].update(GRAMOPHONE_CLEARED)
     H['reserved'].update(GRAMOPHONE_RESERVED)
     cat = read('catalog', 'gramophone.json')
-    keep = [e for e in cat['e'] if e.split('|')[0] not in ids and e.split('|')[0] not in H['reserved']]
+    keep = []
+    for e in cat['e']:
+        p = e.split('|')
+        if p[0] not in ids and p[0] not in H['reserved']:
+            p[3] = gramophone_year(p[0], raw[p[0]].get('date') if p[0] in raw else p[3])
+            keep.append('|'.join(p))
     have = {e.split('|')[0] for e in keep}
     seen = {(compact(e.split('|')[4]), compact(e.split('|')[5])) for e in keep}
     new, newly = [], []
@@ -827,7 +872,7 @@ def gramophone(screen):
         if rid in have or rid in ids or rid in H['reserved'] or rid not in raw:
             continue
         x = raw[rid]
-        year = (x.get('date') or '')[:4]
+        year = gramophone_year(rid, x.get('date'))
         lines = record_lines(rid, r, x)
         if len(lines) == 1 and ONE_OF.search(x['title']):
             ids.add(rid)
@@ -852,6 +897,9 @@ def gramophone(screen):
     new.sort(key=lambda o: (o[0].split('|')[3], o[0].split('|')[4].lower(), o[0]))
     cat['e'] = keep + [e for o in new for e in o]
     cat['s'] = gramophone_sacred(screen, H, ids, why, newly)
+    gone = set(GRAMOPHONE_1927) - {e.split('|')[0] for e in cat['e'] + cat['s']}
+    if gone:
+        raise SystemExit(f"GRAMOPHONE_1927 names records that aren't the Gramophone's: {sorted(gone)}")
     H['ids'] = sorted(ids)
     H['why'] = {i: why[i] for i in sorted(why) if i in ids}
     H['cleared'] = dict(sorted(H['cleared'].items()))

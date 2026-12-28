@@ -126,6 +126,11 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
 - The legal ID opens each hour.
 - From 7 December a sweeper plays between records about every quarter hour: before the first record to start at or
   after :15, :30 and :45.
+- The Gramophone plays a record from the first week of the 101st year after the one it came out in, when it's in the US
+  public domain (Matt's cutoff of 4 Dec 2026; `gramophone_crate` in `tools/ndlib.py`): 1926's from the week of 4 January
+  2027. Its catalog's years are the Archive's, which say when a record was made, and some made late in 1926 came out in
+  1927. So 23 that did, or that nothing shows out by the end of 1926, carry 1927 and join in January 2028
+  (`GRAMOPHONE_1927` in `research/library/build.py`, with how each is known; Matt's call of 27 Dec 2026).
 - From the week of 4 January 2027, in the weeks of the program blocks, the Gramophone gives Sunday mornings from 8 to 9
   Eastern to its sacred records (Matt's call of 6 Dec 2026; `schedule.blocks.sacred` in `src/stations.json`): hymns,
   sacred songs, spirituals and liturgical music from 1901 to 1926, which play only then. They are those it held as
