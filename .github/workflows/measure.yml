@@ -24,7 +24,7 @@ on:
           whole libraries, not only a week's crate; storytime: Story Hour's whole library; more: every copy of the series
           Matt asked for more of (research/library/more.json); spots: the commercials and announcements for WEMP's,
           KOTW's and the old-time radio stations' breaks; kotw: the recordings of the weeks being drafted for KOTW
-          (research/kotw/clocks_sample.json)
+          (research/kotw/clocks_sample.json), and those chosen for 840's Easter
         type: choice
         options: [catalog, numbers, jukebox, gramophone, holiday, easter, otr, storytime, more, spots, kotw]
         default: catalog

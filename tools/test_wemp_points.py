@@ -147,7 +147,7 @@ clips = known | {('c', 'a.mp3'): (1600, [[700, 710]]), ('c', 'b.mp3'): (400, [])
 pc = P.on_breaks([('c', 'a.mp3', 'a show'), ('c', 'b.mp3', 'a clip')], clips, 1)
 check([x['e'].split('|')[2:] for x in pc] == [['a show', '0', '700'], ['a show', '710', '1600'], ['a clip', '0', '400']] and all(x['due'] < 3600 for x in pc), f"a show and a clip in one hour, once: {[(x['due'], x['e']) for x in pc]}")
 pl = P.on_breaks([('n', 'n.mp3', 'x'), ('it', 'h1.mp3', 'y')], clips, 4)
-check([x['e'].split('|')[2] for x in pl] == ['x'] * 6 + ['y'] * 3 and sorted({x['due'] // 3600 for x in pl}) == [0, 1, 2, 3], f"a night of two recordings, the second from where the first ends: {[(x['due'], x['e']) for x in pl]}")
+check([x['e'].split('|')[2] for x in pl] == ['x'] * 6 + ['y'] * 3 + ['x (again, from the top)'] and sorted({x['due'] // 3600 for x in pl}) == [0, 1, 2, 3], f"a night of two recordings, the second from where the first ends: {[(x['due'], x['e']) for x in pl]}")
 check(P.on_breaks([('it', 'h1.mp3', 'x'), ('it', 'h3.mp3', 'x')], known, 2) is None and P.on_breaks([], known, 2) is None, 'a recording not checked: the day as it was')
 # A week's slots laid out on them: a weekday's hours, a station's air in its own time, a night split between Sunday and Monday
 known |= {('k', 'k.mp3'): (7200, [[0, 360], [1000.25, 1200], [3300, 4000]]), ('m', 'm.mp3'): (8400, [[1300, 1310], [2800, 2800], [4100, 4110], [5600, 5600], [7000, 7010]])}

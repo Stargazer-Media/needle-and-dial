@@ -575,6 +575,13 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   is in the catalog. `research/wemp/week.md` is the last week drafted, for reading. Drafted one week at a time, a week's
   choices can differ from what one run over several weeks gives: the run picks the first week's Monday midnight hour
   after its own Sundays, and a week drafted alone picks it first, so its Sundays keep clear of it.
+- **Nights with programs chosen for them** (`research/wemp/days.json`, `tools/wemp_days.py`): Holy Thursday to Easter Monday
+  of 2027, by 1999's calendar, whose Easter is 4 April (Matt's OK of the lineup, 28 Dec 2026). Each is an hour or more of a
+  day, in Eastern time, with its show, the date it aired and its recordings, one or several that follow one another; one
+  with a date of its own has it on its card. They go over whatever was drafted for their hours, whole slots of it, once a
+  week is drafted, so they can come from any year, and no other week is given one of their days, before them or after. One
+  from 10 PM on a Sunday has its third hour in the next week, in place of Midnight in the Desert's. `tools/test_wemp_week.py`
+  holds every one to its hours, and to having its breaks read.
 - **Where WEMP's shows stop** (24 Dec 2026). Matt's marks on KOTW's clips, that day and the night before, gave the rule: a
   show never stops or comes back in the middle of a segment, a sentence, a song or a commercial. Of 56 of WEMP's stops
   heard that afternoon, 22 did. A show on a clock stops at the pause nearest a mark, often in the middle of a word, and
@@ -586,8 +593,8 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
     and followed by silence. [How they're found](weekly.md#where-its-shows-stop) is part of making the week.
   - A day whose recordings all have theirs is laid out on them, whatever its draft above made of it (`relaid()` in
     `tools/wemp_points.py`). The stretches between are shared out to the slot's hours, in order: an hour of the show to an
-    hour where its recordings come an hour at a time, or else as near 43:40 of talk to each as they come, and from the top
-    again where the show runs short. In each hour the first is due at :06 and the last ends by :59. The breaks between are
+    hour where its recordings come an hour at a time, or else (one recording of a whole night, more of them than hours, or one
+    longer than an hour) as near 43:40 of talk to each as they come, and from the top again where the show runs short. In each hour the first is due at :06 and the last ends by :59. The breaks between are
     a minute or more and as near alike as they can be with one at the half hour that holds its news, unless that one would
     then last over 12 minutes. The stretch before that break ends by :30:00 where the breaks before it can be shortened for
     it, none to under a minute and a half (Matt heard one of Hendrie's run to :30:40 on the 840 preview, 25 Dec 2026).
