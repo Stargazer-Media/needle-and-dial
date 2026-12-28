@@ -320,7 +320,10 @@ def works_label(ws):
 
 
 def taped(d):
+    """A recording's date in words, or its month where the day isn't known ("1998-04-00")."""
     try:
+        if d and re.fullmatch(r'\d{4}-(?!00)\d\d-00', d):
+            return datetime.date.fromisoformat(d[:8] + '01').strftime('%B %Y')
         return datetime.date.fromisoformat(d).strftime('%-d %B %Y')
     except (TypeError, ValueError):
         return d
@@ -375,7 +378,7 @@ def uploads(key, c):
             show = c['sh'][slot['sh']]
             by = ', ' + show['of'] if 'a' not in show else '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
             for p in slot['p']:
-                days.setdefault((p['i'], show['n'] + by), set()).add(slot.get('dt') or '')
+                days.setdefault((p['i'], show['n'] + by), set()).add(p.get('dt') or slot.get('dt') or '')  # a recording may have a date of its own
         for (i, show), ds in days.items():
             on = short([taped(d) for d in sorted(ds)])
             add(i, show + (': ' + on if on else ''))
