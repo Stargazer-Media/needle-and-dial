@@ -2560,6 +2560,7 @@
 "L&A 1941-09-30 (70) Salesmanship Book Arrives.mp3|673|Salesmanship Book Arrives|1941-09-30",
 "L&A 1941-12-05 (109) Putting up the Stove Pipe.mp3|684|Putting up the Stove Pipe|1941-12-05",
 "L&A 1941-12-09 (111) To Mena for Bread Orders.mp3|644|To Mena for Bread Orders|1941-12-09",
+"L&A 1941-12-15 (114) Locket Found by Gussie.mp3|676|Locket Found by Gussie|1941-12-15",
 "L&A 1942-01-30 (140) To Be Ventriloquists.mp3|697|To Be Ventriloquists|1942-01-30",
 "L&A 1942-02-17 (150) Clock to War Savings Time.mp3|680|Clock to War Savings Time|1942-02-17",
 "L&A 1942-02-19 (151) Lum Is Circulation Manager.mp3|890|Lum Is Circulation Manager|1942-02-19",
@@ -2790,8 +2791,6 @@
 "411103_89_Squire_Cheating_Prince.mp3|677|Squire Cheating Prince|1941-11-03",
 "411111_94_Cedric_Delivers_Books.mp3|679|Cedric Delivers Books|1941-11-11",
 "411124_101_Setting_a_Trap_for_Ervin.mp3|700|Setting a Trap for Ervin|1941-11-24",
-"411215_114_Locket_Found_by_Gussie.mp3|676|Locket Found by Gussie|1941-12-15",
-"411218_116_Mousey_Gray_Is_Mad_at_Lum.mp3|672|Mousey Gray Is Mad at Lum|1941-12-18",
 "420105_125_Marketing_Lucky_Loaf_Bread.mp3|689|Marketing Lucky Loaf Bread|1942-01-05",
 "420115_131_Mousey_as_Delivery_Boy.mp3|708|Mousey as Delivery Boy|1942-01-15",
 "420116_132_Lum_Fakes_Nervous_Breakdown.mp3|661|Lum Fakes Nervous Breakdown|1942-01-16",
@@ -3833,6 +3832,8 @@
 "411212_The_Special_Loaf_Of_Bread_For_Gets_Lost - fa90c0e207582e7d.mp3|885|Miss Frederick's Lost Locket|1941-12-12"]},
 {"i":"77668457-f783-476e-b460-04efc777497f","n":"Lum and Abner","e":[
 "411215_114_Locket_Found_by_Gussie - 22075f536c857c0d.mp3|661|Lum Forced to Marry Gussie|1941-12-16"]},
+{"i":"75208722-231a-468e-ade7-dc3fe678ba0a","n":"Lum and Abner","e":[
+"dc445adaa0ab0282ee3496d95a7ab9f4a3a99aec45673fe7b1a3d5a8c63dc431.mp3|657|Mousey Gray Is Mad at Lum|1941-12-18"]},
 {"i":"d5aa9db4-e8a8-49b1-9d36-c52eff35c93b","n":"Lum and Abner","e":[
 "411219_Dinner_With_Gussie - 17091c41ab13452e.mp3|885|Lum to Dine|1941-12-19"]},
 {"i":"a8b4dfde-efb0-4513-96cd-33f2e42c0ae6","n":"Lum and Abner","e":[
@@ -3934,8 +3935,8 @@
 "420416_More_Spending_Ideas - 5b8fd857cbba9fa5.mp3|885|Quincy's Toll Bridge Demands|1942-04-16"]},
 {"i":"4f863942-a0a5-49d4-8cf3-1445d36ae8cd","n":"Lum and Abner","e":[
 "420420_Grandpaps_Apartment - 45291377f840adf4.mp3|885|Grandpap Is Ready to Move|1942-04-20"]},
-{"i":"371e14c4-2a99-4972-85b1-a06908100982","n":"Lum and Abner","e":[
-"420421_186_Mousey_Wants_Mother_to_Move - 627ed737f099d1e4.mp3|687|Cedric Can't Get Apartment|1942-04-23"]},
+{"i":"5b1805e5-ee31-47fe-bdc0-fa27cff2971c","n":"Lum and Abner","e":[
+"420423_187_Cedric_Cant_Get_Apartment - e860c945bffb486e.mp3|687|Cedric Can't Get Apartment|1942-04-23"]},
 {"i":"e6cabc33-e6d6-436e-8f6c-dff0b054b4e1","n":"Lum and Abner","e":[
 "420427_189_Squire_Knows_Contractor - 5bbeca7f2681fecc.mp3|703|Squire Knows Contractor|1942-04-27"]},
 {"i":"c2a9c9aa-6c08-40d8-a052-eede518239fa","n":"Lum and Abner","e":[
@@ -4468,8 +4469,8 @@
 "431129_521_Squire_Injured_in_Fall - abe4df3d63278304.mp3|787|Squire Injured in Fall|1943-11-29"]},
 {"i":"6028827a-4f91-4d33-90b3-91cdd413c2e0","n":"Lum and Abner","e":[
 "431215_Lum_And_Abner_Ask_For_Squires_X-Rays - e8dc345ede06d733.mp3|750|Wanting Squire's X Rays|1943-12-15"]},
-{"i":"a849ff3e-0511-4e9c-a3e7-6f3515026811","n":"Lum and Abner","e":[
-"431206_525_Incriminating_Evidence - f5e63787fb56e656.mp3|733|Doctor Miller Called to Testify|1943-12-20"]},
+{"i":"816622f2-af75-451f-9bc8-cbca393c797f","n":"Lum and Abner","e":[
+"431220_533_Lum_Leaves_During_Trial - d4fbfea259d640ad.mp3|733|Doctor Miller Called to Testify|1943-12-20"]},
 {"i":"1af1691e-ea75-4516-ace9-ca9451ae329d","n":"Lum and Abner","e":[
 "431222_Abner_Grandpap_And_Cedric_Wander_The_Streets - 233b560c76725d69.mp3|750|Pacing the Courthouse Streets|1943-12-22"]},
 {"i":"adeecc97-4b74-4423-a1d7-97cde93e2996","n":"Lum and Abner","e":[
@@ -7840,6 +7841,8 @@
 "Bob and Ray 1949-12-12 Professor Crumlet Speaks.mp3|1769|Professor Crumlet Speaks|1949-12-12",
 "Bob and Ray 1949-12-14 So You Wanna Be a Krolnik.mp3|1684|So You Want to Be a Krolnik|1949-12-14",
 "Bob and Ray 1949-12-16 Song - You Told a Lie.mp3|1749|Sing You Told a Lie|1949-12-16",
+"Bob and Ray 1949-12-17 Bill Green reads an Xmas Poem.mp3|1851|Arthur Sturdley's Good Scouts|1949-12-17",
+"Bob and Ray 1949-12-19 Matinee with Ken and Bill.mp3|1784|The Answer Man|1949-12-19",
 "Bob and Ray 1951-01-16 How To Make Money At Home.mp3|1417|How to Make Money at Home|1951-01-16",
 "Bob and Ray 1951-01-17 Tommy Dorsey Visits.mp3|1260|Tommy Dorsey Visits|1951-01-17",
 "Bob and Ray 1951-03-19 Mr Know It All.mp3|1099|Mister Know-It-All|1951-03-19",
@@ -8035,10 +8038,6 @@
 "bob_and_ray_xxxx-xx-xx_bob_and_ray_show_491209_more_lawrence_mcgafi - 45b8d2084e1744c0.mp3|1830|All Star Orchestra of 1949|1949-12-08"]},
 {"i":"c87af0da-e1d9-4602-90e4-d8624b125eb2","n":"Bob and Ray","e":[
 "Bob and Ray Present the CBS Radio Network 1949-12-13 Episode - 3d9b860a80e95b3b.mp3|1768|The Fourteen-Ton Baker Show|1949-12-15"]},
-{"i":"7945668b-7eba-47b8-893a-dafad9f2a6b0","n":"Bob and Ray","e":[
-"Bob and Ray Present the CBS Radio Network 1949-12-17 Bill Green reads an Xmas Poem - 5eef84678c1784a1.mp3|1851|Arthur Sturdley's Good Scouts|1949-12-17"]},
-{"i":"62da4d0e-3e0c-4fc8-a822-840463f7445c","n":"Bob and Ray","e":[
-"Bob and Ray 1949-12-19 Matinee with Ken and Bill - d32d6e3abd333384.mp3|1784|The Answer Man|1949-12-19"]},
 {"i":"f3f7dac9-537b-4fc4-a87f-ddcb990d5e92","n":"Bob and Ray","e":[
 "Bob and Ray Present the CBS Radio Network 1950-08-17 The Origin Of The Word - Hamburger - 95f6c2da85c980e0.mp3|1703|O'Shaughnessy, Crime Photographer|1950-10-07"]},
 {"i":"6a2bb1ed-b620-4d38-ba2a-fe2f332d26e9","n":"Bob and Ray","e":[
