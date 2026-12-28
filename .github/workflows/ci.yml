@@ -20,10 +20,10 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    # A run took 11 to 14 minutes in the week of 7 Dec 2026, and grows with the libraries: tools/ci.js prints each check's
-    # seconds beside its usual (tools/ci-seconds.json). 30 leaves room; a hung browser still can't hold a runner for six
-    # hours (audit O3, O9).
-    timeout-minutes: 30
+    # A run took 11 to 14 minutes in the week of 7 Dec 2026, and 20 to 25 at the month's end: it grows with the libraries,
+    # and tools/ci.js prints each check's seconds beside its usual (tools/ci-seconds.json). 40 leaves room; a hung browser
+    # still can't hold a runner for six hours (audit O3, O9).
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

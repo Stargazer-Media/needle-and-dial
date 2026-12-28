@@ -14,9 +14,10 @@
 //          and out, [start, end] seconds into the file
 //
 // Only silence is cut, not merely quiet passages, so a soft intro or a pianissimo opening is never
-// trimmed. A program in parts (a work's movements, a concert's tracks, played in order) keeps its own
-// dynamics: one gain for the whole of it, from its parts' loudness together (as an album mode would),
-// and silence cut only at its very start and end, so the pauses between movements stay as recorded.
+// trimmed. Hiss before or after an old radio show, for HISS seconds or more, is cut all the same. A
+// program in parts (a work's movements, a concert's tracks, played in order) keeps its own dynamics: one
+// gain for the whole of it, from its parts' loudness together (as an album mode would), and silence cut
+// only at its very start and end, so the pauses between movements stay as recorded.
 // A file with no measurement plays as before. Also lists files worth a listen: peaks well over full
 // scale (damage, or heavy clipping), a length far from the catalog's, long dead air inside.
 //
@@ -26,6 +27,7 @@ const fs = require('fs');
 const path = require('path');
 
 const TARGET = -20, PEAK = -1, PAD = 0.3, LIMIT = 6;
+const SHOWS = new Set(['laugh', 'whodunit', 'midnight', 'rocket', 'saddle']), HISS = 50; // the old-time radio stations, and the seconds of the shortest such hiss (lead_quiet and tail_quiet, tools/loudness_survey.js)
 const GAP_MIN = 5; // the shortest dead air worth listing, as tools/loudness_survey.js measures it
 const r1 = (x) => Math.round(x * 10) / 10;
 
@@ -48,8 +50,9 @@ const entry = (g, g0, skip, out) => (g0 === g ? [g, r1(skip), r1(out)] : [g, r1(
 function derive(m, part) {
   if (m.error || m.dur == null || m.lead_silent == null) return null;
   const head = !part || part.first, tail = !part || part.last;
-  const skip = head ? Math.floor(Math.max(0, m.lead_silent - PAD) * 10) / 10 : 0;
-  const out = tail ? Math.min(m.dur, Math.ceil((m.dur - Math.max(0, m.tail_silent - PAD)) * 10) / 10) : r1(m.dur);
+  const still = (silent, quiet) => (SHOWS.has(m.pool) && quiet - silent >= HISS ? quiet : silent);
+  const skip = head ? Math.floor(Math.max(0, still(m.lead_silent, m.lead_quiet) - PAD) * 10) / 10 : 0;
+  const out = tail ? Math.min(m.dur, Math.ceil((m.dur - Math.max(0, still(m.tail_silent, m.tail_quiet) - PAD)) * 10) / 10) : r1(m.dur);
   if (out - skip < Math.min(5, m.dur - 1)) return null; // all but silent (a sound bite of a few seconds isn't): leave it alone and list it
   const { I, TP } = metered(m), e = part ? entry(part.gain, part.gain0, skip, out) : entry(gainFor(I, TP), gainFor(I, TP, 0), skip, out);
   if (Array.isArray(m.pz) || Array.isArray(m.gaps)) { if (e.length === 3) e.push(e[0]); e.push((m.pz || []).filter((t) => t > skip && t < out)); } // pauses for station breaks: a fifth number, after the gain without the limiter

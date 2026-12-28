@@ -1453,6 +1453,8 @@ def otr(screen):
             if sid in NOT_PICKED or sid in RESERVED_SERIES or sid not in data:
                 continue
             name = series_name(r, names)
+            if name in added:  # picked over in full, this set's copies with the rest
+                continue
             cfg = cfgs.get(name, {})
             have = by.get(sid, dict({'i': sid, 'n': name}, **({'b': cfg['block']} if cfg.get('block') else {}), e=[]))
             lines = list(have['e'])
