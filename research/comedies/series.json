@@ -9,7 +9,8 @@
    "minutes": [["1935-01-01", 20, 65], ["1953-10-01", 11, 20]],
    "daily": "1953-10-01",
    "not": "good old days|series clips|rebroadcast of|\\(rerun|\\(repeat",
-   "says": "fibber|mc ?gee|molly|johnson.?s? wax|wistful vista"
+   "says": "fibber|mc ?gee|molly|johnson.?s? wax|wistful vista",
+   "titles": {"1939-11-07": "Hiawatha", "1953-06-30": "Fishing Trip"}
   },
   "The Burns and Allen Show": {
    "search": ["Burns and Allen", "Burns Allen", "George Burns Gracie Allen", "Burns & Allen"],
@@ -52,7 +53,8 @@
    "minutes": [["1932-01-01", 20, 65]],
    "not": "summer show|^jack benny 19|the jack benny program|with bing crosby|^jb\\d",
    "dates": {"tht-01-06/THT 01-01.mp3": "1936-01-01", "tht-01-06/THT 01-06.mp3": "1937-01-06", "tht-01-06/THT 01-20.mp3": "1937-01-20", "tht-01-06/THT 02-10.mp3": "1937-02-10", "tht-01-06/THT 02-24.mp3": "1937-02-24", "tht-01-06/THT 05-12.mp3": "1937-05-12"},
-   "says": "allen|portland|texaco|town hall"
+   "says": "allen|portland|texaco|town hall",
+   "titles": {"1939-10-18": "Edgar Rice Burroughs", "1947-04-06": "The Shoshlik Shanty, with Gregory Ratoff"}
   },
   "The Bob Hope Show": {
    "search": ["Bob Hope", "Pepsodent Show"],
@@ -88,7 +90,8 @@
    "years": [1931, 1954],
    "minutes": [["1931-01-01", 20, 65]],
    "not": "condon|duffy.s tavern",
-   "says": "cantor|eddie|ida"
+   "says": "cantor|eddie|ida",
+   "titles": {"1940-10-09": "Eddie's Ninth Year in Radio"}
   },
   "The Martin and Lewis Show": {
    "search": ["Martin and Lewis", "Martin & Lewis", "Martin Lewis Show"],
@@ -248,7 +251,8 @@
    "years": [1952, 1955],
    "minutes": [["1952-01-01", 20, 65]],
    "undated": "index",
-   "says": "margie|albright|philip morris|honeywell"
+   "says": "margie|albright|philip morris|honeywell",
+   "titles": {"1953-01-25": "Dad's Birthday"}
   },
   "Mr. and Mrs. Blandings": {
    "search": ["Mr. and Mrs. Blandings", "Mrs Blandings", "Mrs. Blandings"],

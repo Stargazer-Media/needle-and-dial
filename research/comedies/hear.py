@@ -148,14 +148,19 @@ def numbers(row):
             [dict(zip(('voice', 'floor', 'top', 'clip'), c[4:], strict=True)) if len(c) > 4 else None for c in row['c']])
 
 
+def place(b):
+    """Which broadcast a row is of, however its title is put: its series, and its date or number, or its title if it has neither."""
+    return b[0], b[1] or b[2]
+
+
 def before():
-    """What earlier runs heard: {(series, date, title): its row}, and each share's own rows."""
+    """What earlier runs heard: {a broadcast (place): its row}, and each share's own rows."""
     known, own = {}, {}
     for p in glob.glob(os.path.join(LIBRARY, 'comedyheard_*.json.gz')):
         with gzip.open(p, 'rt', encoding='utf-8') as f:
             rows = json.load(f)['heard']
         own[int(re.search(r'_(\d+)\.', os.path.basename(p))[1])] = rows
-        known.update({tuple(r['b']): r for r in rows})
+        known.update({place(r['b']): r for r in rows})
     return known, own
 
 
@@ -172,9 +177,9 @@ def main():
 
     def over(w):
         """What a broadcast's copies measured in an earlier run, if they were these."""
-        row = known.get(tuple(w['b']))
+        row = known.get(place(w['b']))
         return numbers(row)[1] if row and [(c[0], c[1]) for c in row['c']] == [(c['i'], c['f']) for c in w['c']] and any(len(c) > 4 for c in row['c']) else None
-    rows = [w for w in wanted(sys.argv[3:]) if not (over(w) and 'says' in known[tuple(w['b'])] and choose(w['c'], over(w)) == known[tuple(w['b'])]['n'])]
+    rows = [w for w in wanted(sys.argv[3:]) if not (over(w) and 'says' in known[place(w['b'])] and choose(w['c'], over(w)) == known[place(w['b'])]['n'])]
     mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
     sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)
@@ -213,9 +218,9 @@ def main():
                 row.update(says=len(says.findall(opens + ' ' + middle)), words=[len(opens.split()), len(middle.split())], modern=sorted({m.lower() for m in MODERN.findall(opens)}), sketch=sketch(middle))
                 print('OPENS ' + ' '.join(opens.split()[:150]) + '\nMIDDLE ' + ' '.join(middle.split()[:60]), flush=True)
             done.append(row)
-    again = {tuple(r['b']) for r in done}
+    again = {place(r['b']) for r in done}
     with gzip.open(os.path.join(LIBRARY, f'comedyheard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
-        json.dump({'heard': [r for r in own.get(part, []) if tuple(r['b']) not in again] + done}, f, separators=(',', ':'), ensure_ascii=False)
+        json.dump({'heard': [r for r in own.get(part, []) if place(r['b']) not in again] + done}, f, separators=(',', ':'), ensure_ascii=False)
     print(f'\n{len(done)} heard in {(time.time() - t0) / 60:.0f} minutes', flush=True)
 
 

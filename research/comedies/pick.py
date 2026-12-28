@@ -39,6 +39,7 @@ def titled(b, cfg):
     t = next((by_hand[k] for k in (b['d'] or f"#{b['n']}", b['t']) if k in by_hand), None)
     if t is None:
         t = re.sub(r'\s*\((?:OTR|JD[ #]?\d+|x+)\)|\s*\[(?:OTR|x+)\]', '', b['t']).strip(' -_')
+        t = re.sub(r'^First Song - ', 'First Song: ', re.sub(r'^Guests? - ', 'With ', t))
         for rx, to in cfg.get('rename', []):
             t = re.sub(rx, to, t)
     if (not t or re.fullmatch(r'(?:unknown|untitled)(?: title| episode| show)?', t, re.I)) and b['d']:
@@ -77,7 +78,7 @@ def picks(say=None):
         rows, why = [], Counter()
         for b in copies.kept(name, cfg, items):
             when = b['d'] or (f"#{b['n']}" if b['n'] else '')
-            row = known.get((name, when, b['t']))
+            row = known.get(hear.place([name, when, b['t']]))
             what = f"{name} | {when} | {b['t']}"
             if not row or row['n'] is None:
                 why['not heard' if not row else 'none of its copies opens'] += 1
