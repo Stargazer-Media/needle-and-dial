@@ -8,9 +8,16 @@
   waiting for it.
 - The Jukebox's records for each week come in a file of their own, in `jukebox/`, fetched once the page is up. Until
   this week's arrive, WJBX waits off the dial.
-- A page left open asks for `version.json` every hour and whenever it comes back to the front. With a newer build out,
-  a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when switched off
-  (audit A2).
+- A page left open asks for `version.json` every ten minutes and whenever it comes back to the front. With a newer build
+  out, a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when switched
+  off (audit A2).
+- A new station or feature is announced in a pop-up over the radio, once to each listener (Matt, 27 December 2026;
+  `src/page/19-popup.js`). It's there for whoever opens the page in the four weeks from its day, and comes up by itself
+  on a page that's already open: a station's when the station comes on the dial, and a feature's with the build that
+  brings it, which a page that's playing hears of from `version.json`. It waits until nobody has touched the page for
+  five seconds, and until the tab is in view. The radio plays on under it. However it's closed (Close, Escape, a press
+  beside it, tuning in, its link to Updates), that browser never shows it again; left up, it's there at the next visit.
+  [adding-a-station.md](adding-a-station.md) says how to write one.
 - The site put on a device as an app takes the weeks and their records from its own copy of the site, and everything
   it plays from the network, as a browser does: [docs/app.md](app.md) says how, and why.
 

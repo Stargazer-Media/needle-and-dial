@@ -23,7 +23,7 @@ import html
 import json
 import re
 
-from ndlib import ROOT, SITE, TABLE, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, weather_week, week_date, week_index
+from ndlib import ROOT, SITE, TABLE, date_week, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, weather_week, week_date, week_index, week_start
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -247,6 +247,26 @@ MOVE = """(() => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'A
   if (!soon || !past) return;
   [...soon.querySelectorAll('article')].filter((a) => a.dataset.date <= today).forEach((a) => past.prepend(a));
   if (!soon.querySelector('article')) document.getElementById('soonh').closest('section').hidden = true; })();"""
+
+
+POP_DAYS = 28  # how long an update's pop-up goes on showing, from its day
+
+
+def popups():
+    """The updates that show themselves in a box over the radio, once each (popup, in src/updates.json; the page's part of
+    it is src/page/19-popup.js), newest first, those past showing left out. Each has its name (id), which a browser keeps
+    once its box has been closed; when it shows from and until, in seconds since 1970, from 00:00 Eastern on its day, as a
+    week starts and a new station with it; its title and its words; its stations; and its link, words and a place on the
+    page, if it has one."""
+    out = []
+    for e in json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']:
+        if 'popup' in e:
+            p, day = e['popup'], datetime.date.fromisoformat(e['date'])
+            into = datetime.timedelta(days=day.weekday())  # its week's Monday to it: the clocks change after a Sunday's midnight
+            at = int((week_start(date_week((day - into).isoformat())) + into).timestamp())
+            out.append({'id': p['id'], 'at': at, 'until': at + POP_DAYS * 86400, 'title': typeset(e['title']), 'text': typeset(p['text']),
+                        'stations': p.get('stations', []), **({'link': p['link']} if 'link' in p else {})})
+    return sorted((p for p in out if p['until'] > now().timestamp()), key=lambda p: -p['at'])
 
 
 def updates(today):

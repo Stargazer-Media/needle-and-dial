@@ -169,6 +169,12 @@ components:
   tuning-knob:
     rounded: "{rounded.round}"
     size: "124px"
+  pop-up:
+    backgroundColor: "{colors.stock}"
+    textColor: "{colors.key}"
+    rounded: "{rounded.none}"
+    width: "864px"
+    padding: "32px"
   footer:
     backgroundColor: "{colors.key}"
     textColor: "{colors.stock}"
@@ -342,6 +348,11 @@ A line across the top of the page, in the key ink, with its buttons in stock: a 
 In the installed app, About, Updates, Credits and What doesn't air lie over the radio, which plays on underneath (Matt, 27 December 2026; `src/page/02-pages.js`). A page comes up from the foot of the screen in a quarter of a second, on its own ground from the start, and goes at once. Along its top is a bar in the station's key ink, by day and by night: the call letters, what's on, and Close. It's 56px tall whatever it says, and when something is wrong it says that instead.
 
 Close, Escape, a phone's Back and a swipe from its edge all go back to where the radio's page was. A link on the page to the radio, or to a place on the radio's page, goes there; one to another of the pages opens it in the same place, and one off the site takes a window of its own.
+
+### The Pop-Up
+A new station, or a feature as big as one, says so once, on a sheet of stock over the radio, which plays on (Matt, 27 December 2026; `src/page/19-popup.js`): a title at 36px (27px on phones), a few sentences, the station's own poster with **Tune in** on a block of key ink under it, then **Close** and the way to Updates. The radio's page goes into the shade behind it, and a shade is a screen of dots, in the key ink by day and in the station's night ground by night, when the sheet has a line of the paper's color around it.
+
+In a wide window the words are on the left with the way out under them, and the posters, 200px wide, on the right. On a phone the posters go under the words, and in a low window they shrink, so Tune in shows without scrolling. Two announcements share the sheet, the newest first, with a 4px rule between them and smaller posters; if they scroll, the way out stays where it is under a rule of its own. It's simply there, with no entrance, and once it's closed it never comes back.
 
 ### The Footer
 The colophon, on the key ink: the fine print and, on the radio's page, the way to the other pages over it. Beside that on all five pages, or under it where there's no room, is **Follow Needle & Dial**: the site's accounts on other networks, by their logos (Matt, 27 December 2026), 36px each and spread as wide as the line over them. They're the one thing on the site in plain white, by day and by night, because they aren't the site's to ink: Facebook allows its logo in its own blue or in white and in no color of a site's own, X in black or in white, and Instagram in any one color. Each keeps at least half its width clear all around, as Facebook and Instagram ask. In colors the reader has set for every page they take the text's.
