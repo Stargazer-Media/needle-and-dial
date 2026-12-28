@@ -92,6 +92,7 @@ import argparse, datetime as dt, gzip, json, os, re, statistics, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
+import wemp_days  # noqa: E402  (what a catalog has aired, and the programs chosen for a day)
 import wemp_draft as WN  # noqa: E402  (Bell's weeknights: his nights' titles, clock and calendar twins)
 import wemp_weekdays as WD  # noqa: E402  (the weekdays' matching rules and clocks)
 import wemp_points as WP  # noqa: E402  (a show on its own points)
@@ -393,7 +394,7 @@ def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, c
     Heather Wade's nights' breaks, as wemp_points.pods_load() finds them ({(item, file): cuts or None}); wade_joins:
     where Matt heard her breaks in a recording that has them cut out ({(item, file): [seconds, ...]}); maxa_pts: RM
     World Travel's hours' cuts and joins, as maxa_points() finds them; history, sunday: what the weeks before played, and
-    the Midnight in the Desert the week before played on its Sunday ('' none, None no week before), wemp_points.aired()'s."""
+    the Midnight in the Desert the week before played on its Sunday ('' none, None no week before), wemp_days.aired()'s."""
     wade, maxa = wade_days(survey), maxa_days(survey)
     history = history or {}
     used = {d for k in WADE_SHOWS for d in history.get(k, ())}
@@ -675,7 +676,7 @@ def main():
     monday = dt.date.fromisoformat(a.monday)
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
-    history, sunday = WP.aired(a.aired, monday, MITD[0])
+    history, sunday = wemp_days.aired(a.aired, monday, MITD[0])
     with gzip.open(os.path.join(a.data, 'weekends.json.gz'), 'rt', encoding='utf-8') as f:
         survey = json.load(f)
     more = {}

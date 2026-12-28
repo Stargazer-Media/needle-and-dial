@@ -37,7 +37,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, os.path.join(ROOT, 'research', 'wemp'))
 import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
 import c2c_find  # noqa: E402  (Art Bell's breaks, measured)
-import wemp_points as WP  # noqa: E402  (what a catalog has aired)
+import wemp_days  # noqa: E402  (what a catalog has aired, and the programs chosen for a day)
 
 # Coast to Coast AM's clock (Premiere Networks, effective 12 Oct 2011; Matt's upload of 9 Dec 2026), [at, len, kind]
 # in seconds after the hour, as src/engine/06-talk.js reads a clock.
@@ -149,7 +149,7 @@ def own_pieces(item, f, title, breaks, secs, hours):
 
 
 def draft(monday, weeks, best, measured=None, history=None):
-    """history: {show: {date, ...}}, what the weeks before have played (wemp_points.aired()): Bell's nights among them
+    """history: {show: {date, ...}}, what the weeks before have played (wemp_days.aired()): Bell's nights among them
     aren't drafted again."""
     used, out, rows = {d for k in BELL_SHOWS for d in (history or {}).get(k, ())}, {}, []
     nights = [monday + dt.timedelta(days=7 * w + n) for w in range(weeks) for n in range(5)]
@@ -216,7 +216,7 @@ def main():
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
     best = json.load(gzip.open(a.data, 'rt', encoding='utf-8'))['best']
-    cat, rows = draft(monday, a.weeks, best, own_breaks(a.clocks), WP.aired(a.aired, monday, BELL_SHOWS[1])[0])
+    cat, rows = draft(monday, a.weeks, best, own_breaks(a.clocks), wemp_days.aired(a.aired, monday, BELL_SHOWS[1])[0])
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weeknights.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)

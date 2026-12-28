@@ -142,6 +142,12 @@ check([x['e'].split('|')[3:] for x in pd] == [['0', '600.25'], ['604', '1500'], 
 check([x['due'] // 3600 for x in pd] == [0] * 3 + [1] * 2 + [2] * 3 and pd[5]['e'].split('|')[2] == 'Monday, part 1 of 2 (again, from the top)', 'an hour of it to an hour, the third the first again')
 pn = P.on_breaks([('n', 'n.mp3', 'x')], known, 4)
 check([x['due'] // 3600 for x in pn] == [0, 0, 1, 1, 2, 2, 3, 3] and [x['e'].split('|')[3] for x in pn[::2]] == ['0', '2500', '5000', '0'], f"a night on its breaks: {[(x['due'], x['e']) for x in pn]}")
+# Recordings that follow one another: more of them than hours, or one longer than an hour, share the slot's hours in a row
+clips = known | {('c', 'a.mp3'): (1600, [[700, 710]]), ('c', 'b.mp3'): (400, [])}
+pc = P.on_breaks([('c', 'a.mp3', 'a show'), ('c', 'b.mp3', 'a clip')], clips, 1)
+check([x['e'].split('|')[2:] for x in pc] == [['a show', '0', '700'], ['a show', '710', '1600'], ['a clip', '0', '400']] and all(x['due'] < 3600 for x in pc), f"a show and a clip in one hour, once: {[(x['due'], x['e']) for x in pc]}")
+pl = P.on_breaks([('n', 'n.mp3', 'x'), ('it', 'h1.mp3', 'y')], clips, 4)
+check([x['e'].split('|')[2] for x in pl] == ['x'] * 6 + ['y'] * 3 and sorted({x['due'] // 3600 for x in pl}) == [0, 1, 2, 3], f"a night of two recordings, the second from where the first ends: {[(x['due'], x['e']) for x in pl]}")
 check(P.on_breaks([('it', 'h1.mp3', 'x'), ('it', 'h3.mp3', 'x')], known, 2) is None and P.on_breaks([], known, 2) is None, 'a recording not checked: the day as it was')
 # A week's slots laid out on them: a weekday's hours, a station's air in its own time, a night split between Sunday and Monday
 known |= {('k', 'k.mp3'): (7200, [[0, 360], [1000.25, 1200], [3300, 4000]]), ('m', 'm.mp3'): (8400, [[1300, 1310], [2800, 2800], [4100, 4110], [5600, 5600], [7000, 7010]])}
@@ -168,6 +174,12 @@ check(P.long_breaks(straight) == [(960, 1440)] and P.long_breaks(straight, 1500)
 check([x['e'].split('|')[3] for x in slots[4]['p']] == ['0', '1310', '2800', '4110'] and all(0 <= x['due'] < 2 * H for x in slots[4]['p']), f"Sunday's two hours: {[(x['due'], x['e']) for x in slots[4]['p']]}")
 check([x['due'] // H for x in slots[5]['p']] == [0, 0, 1, 1, 2, 2, 3, 3] and [x['e'].split('|')[2] for x in slots[5]['p']] == ['x (replay)'] * 6 + ['x (replay) (again, from the top)'] * 2, f"a replay whose piece from the top was titled another way: one recording all the same: {[(x['due'], x['e']) for x in slots[5]['p']]}")
 check([x['e'].split('|')[3] for x in slots[0]['p']] == ['5600', '7010'] and slots[0]['p'][0]['due'] == 360, f"and Monday's first, the night's third: {[(x['due'], x['e']) for x in slots[0]['p']]}")
+# Coast to Coast AM on a Sunday from 10 PM, chosen for its day: its third hour the Monday's first; and a clip keeps its own date
+easter = [{'a': 6 * 24 * H + 22 * H, 'e': 7 * 24 * H, 'sh': 'c2c', 'dt': 'd', 'p': [{'i': 'm', 'e': 'm.mp3|8400|x'}]}, {'a': 0, 'e': H, 'sh': 'c2c', 'dt': 'd', 'p': [{'i': 'm', 'e': 'm.mp3|8400|x'}]},
+          {'a': 22 * H, 'e': 23 * H, 'sh': 'hendrie', 'dt': 'd6', 'p': [{'i': 'c', 'e': 'a.mp3|1600|a show'}, {'i': 'c', 'e': 'b.mp3|400|a clip', 'dt': 'd7'}]}]
+P.relaid(easter, known | clips)
+check([[x['e'].split('|')[3] for x in s['p']] for s in easter[:2]] == [['0', '1310', '2800', '4110'], ['5600', '7010']], f"a Sunday night of Coast to Coast AM, and its Monday hour: {[[(x['due'], x['e']) for x in s['p']] for s in easter[:2]]}")
+check([x.get('dt') for x in easter[2]['p']] == [None, None, 'd7'], f"a clip's own date: {easter[2]['p']}")
 # Imus as KCAA carried it: KCAA's breaks found from what Matt heard (research/wemp/imus_heard.json) and cut
 
 

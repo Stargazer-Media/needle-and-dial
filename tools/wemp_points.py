@@ -306,9 +306,10 @@ def dues_of(lens, news=True):
 def in_hours(lens, hours):
     """A night's segments shared out to its slot's hours, in order, and again from the top once it's over: each hour as near
     TALK as they come, none more than an hour takes with its breaks, and the night's end not lost if the hours can hold it.
-    [[index, ...], ...], an index past the last segment's one heard again. None where a segment is too long for an hour."""
+    [[index, ...], ...], an index past the last segment's one heard again (not in a slot of one hour). None where a segment is
+    too long for an hour."""
     most, n = LAST_END - TOP_BACK, len(lens)
-    again = lens * (1 + hours * (most // max(1, int(sum(lens))) + 1))
+    again = lens * (1 + hours * (most // max(1, int(sum(lens))) + 1)) if hours > 1 else lens
     best = {0: (0.0, [])}  # segments used: (the cost, each hour's)
     for _ in range(hours):
         then = {}
@@ -329,14 +330,15 @@ def in_hours(lens, hours):
 
 def on_breaks(files, breaks, hours):
     """A day's recordings stopped only at the show's own breaks: files [(item, file, title)] in order, an hour of the show
-    each, or one that is the whole of it; breaks as load_breaks() gives them; hours the slot's. An hour of the show to an hour
-    of the slot, laid out by dues_of(); the slot's hours past the show's play it again, from the top. The catalog's pieces,
-    or None where a recording's breaks haven't been checked, or leave a segment longer than an hour holds."""
+    each, or one that is the whole of it, or, where there are more of them than hours or one holds more than an hour, pieces
+    that follow one another; breaks as load_breaks() gives them; hours the slot's. An hour of the show to an hour of the slot,
+    laid out by dues_of(); the slot's hours past the show's play it again, from the top. The catalog's pieces, or None where a
+    recording's breaks haven't been checked, or leave a segment longer than an hour holds."""
     if not files or any((i, f) not in breaks for i, f, _title in files):
         return None
     kept = [[(i, f, secs, t, a, b) for a, b in kept_of(cut, secs)] for i, f, t in files for secs, cut in [breaks[i, f]]]
-    if len(files) == 1 and hours > 1:
-        night = kept[0]
+    if hours > 1 and len(files) == 1 or len(files) > hours or len(files) > 1 and any(sum(b - a for *_, a, b in k) > HOUR for k in kept):
+        night = [x for k in kept for x in k]
         shared = in_hours([b - a for *_, a, b in night], hours)
         if not shared:
             return None
@@ -351,7 +353,8 @@ def on_breaks(files, breaks, hours):
 
 
 IN_TIME = ('imus', 'nye')  # a station's air as it was, its breaks in it: what's left once they're cut keeps its place in the hour (spaced())
-NIGHT_OF = {'mitdbell': 3}  # a night split between two slots, Sunday's from 10 PM and Monday's first hour: its hours
+NIGHT_OF = {'mitdbell': 3, 'c2c': 3}  # a night split between two slots, Sunday's from 10 PM and Monday's first hour: its hours
+SUNDAY_NIGHT = (6 * 24 + 20) * HOUR  # a slot from here on, or from the week's first second, is part of one
 
 
 def spaced(pieces):
@@ -373,22 +376,25 @@ def relaid(slots, breaks):
     of what it was drafted with: in the slots themselves. Returns the slots so laid."""
     done = []
     for s in slots:
-        titles = {}
+        titles, dated = {}, {}  # dated: a recording's own date, where it isn't the slot's
         for p in s['p']:
             f, _, t, *_ = p['e'].split('|')
             titles.setdefault((p['i'], f), t.replace(AGAIN, ''))
+            if 'dt' in p:
+                dated[p['i'], f] = p['dt']
         files = [(*k, t) for k, t in titles.items()]
         hours = round((s['e'] - s['a']) / HOUR)
+        night = NIGHT_OF.get(s['sh']) if s['a'] == 0 or s['a'] >= SUNDAY_NIGHT else None
         if s['sh'] in IN_TIME:
             (i, f, title), known = files[0], len(files) == 1 and breaks.get(files[0][:2])
             own = spaced(cut_pieces(i, f, known[0], title, known[1], hours) or []) if known else None
         else:
-            own = on_breaks(files, breaks, NIGHT_OF.get(s['sh'], hours))
-        if own and s['sh'] in NIGHT_OF:
-            first = (NIGHT_OF[s['sh']] - hours) * HOUR if s['a'] == 0 else 0
+            own = on_breaks(files, breaks, night or hours)
+        if own and night:
+            first = (night - hours) * HOUR if s['a'] == 0 else 0
             own = [dict(x, due=x['due'] - first) for x in own if first <= x['due'] < first + hours * HOUR]
         if own:
-            s['p'] = own
+            s['p'] = [dict(x, dt=dated[k]) if (k := (x['i'], x['e'].split('|')[0])) in dated else x for x in own]
             done.append(s)
     return done
 

@@ -13,6 +13,9 @@ of its own in a scratch folder:
     left as they were, and the commercials and announcements for its breaks, which a drafted week carries and no other
     (ndlib.talk_week); each piece of a marked recording with the bytes it's loaded by; drafting the last week again
     changes nothing;
+  - the programs chosen for a day (research/wemp/days.json, tools/wemp_days.py): each in its hours, whatever was drafted for
+    them gone, a slot's hours that they leave empty said; no week's draft takes one of their days; and Easter's two weeks
+    drafted whole, each of its programs on, every one's breaks read, Sunday night's last hour in the week after it;
   - what it won't draft: a week before WEMP's first, one with its snapshot (but with --force), one with a later week in
     the catalog, any week with no first week set; --next says why and does nothing, with no error; --missing drafts a
     week only where the catalog hasn't it, one whose snapshot went without it included; --check writes nothing and keeps
@@ -25,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import mp3_marks as MM  # noqa: E402
 import ndlib  # noqa: E402
+import wemp_days as WD  # noqa: E402
 import wemp_points as WP  # noqa: E402
 import wemp_week as WW  # noqa: E402
 
@@ -95,6 +99,27 @@ try:
     bad = WW.checks('2027-03-15', ok, sh, {}, '')
     check(any('aired no Midnight' in b for b in bad), f'a Monday midnight hour after a Sunday with none: {say(bad)}')
 
+    # Programs chosen for a day
+    path = os.path.join(tmp, 'days.json')
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump({'_': 'x', '2027-03-16': [[22, 23, 'hendrie', '1998-04-09', [['a', 'a.mp3', 2000, 'A'], ['a', 'b.mp3', 300, 'B', '1998-04-00']]], [23, 25, 'hendrie', '2001-04-12', [['c', 'c.mp3', 7000, 'C']]]],
+                   '2027-03-20': [[1, 5, 'c2c', '1999-04-02', [['n', 'n.mp3', 9000, 'N']]], [5, 9, 'c2c', '1999-04-02', []]], '2027-03-21': [[22, 25, 'c2c', '2006-04-16', [['m', 'm.mp3', 8000, 'M']]]]}, f)
+    days, h = WD.read(path), 3600
+    drafted = [slot(46 * h, 49 * h, 'hendrie', '2010-03-16'), slot(49 * h, 53 * h, 'c2c', '1999-03-16'), slot(121 * h, 125 * h, 'c2c', '1999-03-19'), slot(125 * h, 129 * h, 'c2c', '1999-03-19'), slot(166 * h, week, 'mitdbell', '2016-03-20')]
+    got, chosen, gone = WD.over(drafted, dt.date(2027, 3, 15), days)
+    check([(s['a'] // h, s['e'] // h, s['sh'], s['dt']) for s in got] == [(46, 47, 'hendrie', '1998-04-09'), (47, 49, 'hendrie', '2001-04-12'), (49, 53, 'c2c', '1999-03-16'), (121, 125, 'c2c', '1999-04-02'), (125, 129, 'c2c', '1999-04-02'), (166, 168, 'c2c', '2006-04-16')]
+          and len(gone) == 4 and WD.empty(chosen, gone) == [], f'a week with its chosen programs: {got}')
+    check([p.get('dt') for p in got[0]['p']] == [None, '1998-04-00'] and [s['p'][0]['e'] for s in got[3:5]] == ['n.mp3|9000|N', 'n.mp3|9000|N (replay)'], f"a recording's own date, and a night again: {got[0]['p']}, {got[4]['p']}")
+    after = WD.over([slot(0, h, 'mitdbell', '2016-03-20'), slot(h, 5 * h, 'mitd', '2018-03-21')], dt.date(2027, 3, 22), days)
+    check([(s['a'], s['e'], s['sh']) for s in after[0]] == [(0, h, 'c2c'), (h, 5 * h, 'mitd')], f"Sunday night's last hour, the next week's first: {after[0]}")
+    check(WD.over(drafted, dt.date(2027, 3, 8), days)[1:] == ([], []), 'another week, as it was drafted')
+    part = {'2027-03-16': days['2027-03-16'][:1]}
+    bad = WW.checks('2027-03-15', *(lambda s, c, g: (s, dict(sh, hendrie={}), {}, '', c, g))(*WD.over(drafted[:1], dt.date(2027, 3, 15), part)))
+    check(any('nothing, where a chosen' in b for b in bad), f'an hour of three filled, and the rest of its slot not: {say(bad)}')
+    used, _ = WD.aired(None, dt.date(2027, 3, 1), 'mitdbell', days)
+    check(used == {'hendrie': {'1998-04-09': '2027-03-15', '1998-04-00': '2027-03-15', '2001-04-12': '2027-03-15'}, 'c2c': {'1999-04-02': '2027-03-15', '2006-04-16': '2027-03-15'}}, f'their days, not for another week: {used}')
+    check(WW.checks('2027-03-15', [dict(s) for s in got], dict(sh, hendrie={}), {'c2c': {'1999-04-02': '2027-03-08'}}, '', got[3:5]) == [], 'a chosen program that aired before may air again')
+
     # The recordings to listen through: a day's together, as many days as a job takes at once, and none twice
     day = lambda a, sh, d, files, h: dict(slot(a, a + 3600, sh, d), p=[{'i': 'it', 'e': f'{f_}|{h * 3600}|x'} for f_ in files])  # noqa: E731
     heard = {'note': 'x', 'groups': [{'name': 'old', 'hours': 1, 'files': [{'sh': 'imus', 'dt': '', 'i': 'it', 'f': 'heard.mp3', 'd': 3600}]}]}
@@ -103,17 +128,17 @@ try:
     got = [[r['f'] for r in g['files']] for g in heard['groups']]
     check(groups == [2, 3, 4] and got == [['heard.mp3'], ['long.mp3'], ['a.mp3', 'b.mp3', 'c.mp3', 'd.mp3'], ['e.mp3']], f'the recordings to listen through, by show and day: {groups}, {got}')
     check(week_plan.talk(slots, heard) == [] and json.loads(week_plan.talk_dumps(heard)) == heard, 'nothing new to listen through the second time, and the list written as it is')
-    # ... from WEMP's first week on: the one before it is measured, but it never airs. And clips are made for Matt to mark
-    # only of a day whose recordings' breaks haven't all been read
+    # ... from WEMP's first week on: the one before it is measured, but it never airs. A recording whose breaks have been read
+    # needs none of it, nor clips for Matt to mark
     first, (item, f_) = ndlib.STARTS['wemp'], next(iter(WP.load_breaks()))
     week = [slots[3], dict(slot(400000, 403600, 'maxa', 'd5'), p=[{'i': item, 'e': f_ + '|3600|x'}])]
-    for monday, more in ((str(dt.date.fromisoformat(first) - dt.timedelta(7)), []), (first, ['wemptalk_1', 'wemptalk_2'])):
+    for monday, more in ((str(dt.date.fromisoformat(first) - dt.timedelta(7)), []), (first, ['wemptalk_1'])):
         told = {n: os.path.join(tmp, n + '.json') for n in (*WW.DRAFTS, 'sample', 'talk')}
         for n, path in told.items():
             with open(path, 'w', encoding='utf-8') as f:
                 json.dump({'sample': {'note': '', 'shows': {}}, 'talk': {'note': '', 'groups': []}}.get(n, {'weeks': {monday: week if n == WW.DRAFTS[0] else []}}), f)
         ran = subprocess.run([sys.executable, week_plan.__file__, '--week', monday, '--drafts', tmp, '--sample', told['sample'], '--talk', told['talk'], '--days'], capture_output=True, text=True, check=False)
-        check(ran.stdout.splitlines()[-3:] == ['parts=' + json.dumps(['clocks_c2c', 'clocks_maxa', *more]), 'c2c_days=d4', 'maxa_days='], f'what the week of {monday} gives the run to do: {ran.stdout}{ran.stderr}')
+        check(ran.stdout.splitlines()[-3:] == ['parts=' + json.dumps(['clocks_c2c', *more]), 'c2c_days=d4', 'maxa_days='], f'what the week of {monday} gives the run to do: {ran.stdout}{ran.stderr}')
 
     # Three weeks drafted one after another, on the surveys, into a catalog of their own
     with open(os.path.join(os.path.dirname(HERE), 'catalog', 'wemp.json'), encoding='utf-8') as f:
@@ -168,6 +193,24 @@ try:
     code, out = run(weeks[-1], '--first', weeks[0])
     with open(catp, encoding='utf-8') as f:
         check(code == 0 and f.read() == before, f'the last week drafted again: the catalog unchanged ({out[-300:]})')
+
+    shutil.copyfile(catp, catp + '.easter')
+    # Easter by 1999's calendar: its programs in their hours, and Sunday night's last hour in the week after
+    aired = {(s['sh'], s['dt']) for sl in kept.values() for s in sl}
+    easter = {(sh_, d) for xs in WD.read().values() for _a, _e, sh_, d, _r in xs}
+    check(not aired & easter, f'chosen programs drafted before their day: {aired & easter}')
+    for w in ('2027-03-29', '2027-04-05'):
+        code, out = run(w, '--first', weeks[0])
+        check(code == 0 and 'written' in out and 'chosen for their days' in out, f'the week of {w}: {out[-600:]}')
+    with open(catp, encoding='utf-8') as f:
+        got = json.load(f)['weeks']
+    for w in ('2027-03-29', '2027-04-05'):
+        want = [(s['a'], s['e'], s['sh'], s['dt'], [p['e'].split('|')[2] for p in s['p']]) for s in WD.slots(dt.date.fromisoformat(w), WD.read())]
+        there = [(s['a'], s['e'], s['sh'], s['dt'], list(dict.fromkeys(p['e'].split('|')[2].replace(WP.AGAIN, '') for p in s['p']))) for s in got[w] if (s['sh'], s['dt']) in easter]
+        check(want and there == want, f'the week of {w}, its chosen programs: {there}, not {want}')
+    unread = sorted({r[1] for xs in WD.read().values() for *_, recs in xs for r in recs if (r[0], r[1]) not in WP.load_breaks()})
+    check(not unread, f"chosen recordings whose breaks haven't been read: {unread}")
+    shutil.copyfile(catp + '.easter', catp)
 
     # What it won't draft
     code, out = run('2027-02-22', '--first', weeks[0])

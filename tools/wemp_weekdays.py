@@ -74,6 +74,7 @@ import argparse, datetime as dt, gzip, json, os, statistics, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
+import wemp_days  # noqa: E402  (what a catalog has aired, and the programs chosen for a day)
 import wemp_points as WP  # noqa: E402  (a show on its own points)
 
 # key, name, host, first and last hour (Eastern; past 24 is the next morning), FULL: the least of a day that counts (s)
@@ -223,7 +224,7 @@ def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None,
     on its own points (deal_points()'s, heard_hours()'s); lengths: {(item, file): seconds}, each file's measured length,
     which it plays to in place of the length listed (load_lengths()'s); cuts: {key: {(item, file): [[from, to], ...]}}, the
     commercials cut from a day that plays on WEMP's clock (load_cuts()'s); history: {key: {date: week}}, the days of each show
-    the weeks before have played and the last week that played each (wemp_points.aired()), not drafted again but by a show
+    the weeks before have played and the last week that played each (wemp_days.aired()), not drafted again but by a show
     that starts over."""
     sh, out, rows, said, points, kcaa, hours, lengths, cuts = ({}, {}, [], {}, points or {}, kcaa or {}, hours or {}, lengths or {},
                                                               cuts or {})
@@ -539,7 +540,7 @@ def main():
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
     cat, rows, said = draft(monday, a.weeks, load(a.data), load_points(a.data), load_kcaa(a.data), load_hours(a.data), load_lengths(a.data),
-                            load_cuts(a.data), WP.aired(a.aired, monday, 'mitdbell')[0])
+                            load_cuts(a.data), wemp_days.aired(a.aired, monday, 'mitdbell')[0])
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weekdays.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)
