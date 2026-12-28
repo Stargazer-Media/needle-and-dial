@@ -232,7 +232,7 @@ def about(k, pd, last):
 <p>Every program and every record streams from its page on the Internet Archive, and the radio links each one to its page: the site itself serves only the stations' announcements, jingles{', newscasts and weather' if wx else ' and newscasts'}. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
 <h2>What plays</h2>
 <p>Recordings their uploaders shared, under the license each gives where there is one: the radio names it, with the credit it asks for. On the Jukebox and the Gramophone, records published in {pd} or earlier, which are out of copyright in the US. On Nocturne, works published in {pd + 5} or earlier, in recordings their performers put in the public domain or under Creative Commons.</p>
-<p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 6925 plays pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
+<p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 558, 87.9 and 6925 play pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
 <h2>What's synthetic</h2>
 <p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written} Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
 <h2>When something's wrong</h2>
@@ -370,10 +370,10 @@ def uploads(key, c):
             for e in x['e']:
                 add(x['i'], e.split('|')[2])
     elif 'weeks' in c:  # a talk station's (ndlib.talk_week): each show, by its name and its host or where it's from, and the days of it that air
-        days = {}
+        days, free = {}, any(s.get('free') for s in TABLE['stations'] if s['key'] == key)  # a pirate's shows (87.9, 558) are other pirates', each with where it was
         for slot in (x for _, w in sorted(c['weeks'].items()) for x in w):
             show = c['sh'][slot['sh']]
-            by = ', ' + show['of'] if 'a' not in show else '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
+            by = ', ' + show['a'] if free else ', ' + show['of'] if 'a' not in show else '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
             for p in slot['p']:
                 days.setdefault((p['i'], show['n'] + by), set()).add(slot.get('dt') or '')
         for (i, show), ds in days.items():
@@ -382,7 +382,7 @@ def uploads(key, c):
         for x in c.get('so', []) + c.get('sf', []):  # a daytimer's sign-on and sign-off
             for e in x['e']:
                 add(x['i'], e.split('|')[2])
-        for i, whose in spots(c.get('fl', [])):  # and what its breaks play
+        for i, whose in spots(c.get('fl', []), 'short piece' if free else 'commercial'):  # and what its breaks play
             add(i, whose)
     elif key == 'ads':  # the old-time radio stations' commercials
         for i, whose in spots([{'i': c['i'], 'k': 'ad', 'e': c['e']}] + c.get('fl', [])):
@@ -390,7 +390,7 @@ def uploads(key, c):
     return out
 
 
-def spots(runs):
+def spots(runs, ad='commercial'):
     """A line for each upload of the commercials and announcements for a station's breaks: whose they are, and of which
     years where that's known."""
     by = {}
@@ -398,7 +398,7 @@ def spots(runs):
         by.setdefault((g['i'], g['k']), []).extend(e.split('|') for e in g['e'])
     out = []
     for (i, k), es in by.items():
-        what = {'ad': 'commercial', 'psa': 'public service announcement'}[k]
+        what = {'ad': ad, 'psa': 'public service announcement'}[k]
         ys = sorted({p[3] for p in es if len(p) > 3 and p[3]})
         when = f", {' to '.join(dict.fromkeys((ys[0], ys[-1])))}" if ys else ''
         whose = [p[2].split(': ')[0] for p in es if len(p) > 2]
@@ -620,9 +620,10 @@ def left_off():
                 li(xmas, "Christmas records that play only in the Christmas and New Year's programs, from 14 December to New Year's Day.",
                    "Christmas record that plays only in the Christmas and New Year's programs, from 14 December to New Year's Day."),
                 li(len(ge), f"Easter records that play only on {easter_days('gramophone')}.", 'Easter record that plays only at Easter.')),
-           '<h2>6925</h2>',
-           '<p>Nothing is held. 6925 plays pirate radio as it went out, offensive content included, under <a href="./#warnh">a warning on the radio\'s page</a>. '
-           + (f"Recordings the word list flags get a listen first; {len(nh.get('cleared') or {}):,} have been heard and cleared." if nh.get('cleared') else '') + '</p>',
+           '<h2>The pirate stations</h2>',
+           '<p>Nothing is held for what it says. 558, 87.9 and 6925 play pirate radio as it went out, offensive content included, under <a href="./#warnh">a warning on the radio\'s page</a>. '
+           '558 leaves out the ships\' programs in Dutch and the pirates who broadcast from land, which may get stations of their own. '
+           + (f"Recordings of 6925's that the word list flags get a listen first; {len(nh.get('cleared') or {}):,} have been heard and cleared." if nh.get('cleared') else '') + '</p>',
            '<h2>Free Form and the Taper\'s Section</h2>',
            '<p>Every title is checked against the same word list. ' + ('None is held.' if not lh.get('ids') else f"{len(lh.get('ids')):,} are held.") + '</p>',
            '<h2>The old-time radio stations and Story Hour</h2>',

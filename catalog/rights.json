@@ -1,14 +1,13 @@
 {
- "made": "2026-12-27",
+ "made": "2026-12-28",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 34,
-  "creative commons": 443,
-  "items": 6040,
-  "no licence stated": 2849,
-  "not found": 1,
-  "public domain dedication": 209,
-  "public domain mark": 2504
+  "cc0": 35,
+  "creative commons": 502,
+  "items": 6904,
+  "no licence stated": 3650,
+  "public domain dedication": 212,
+  "public domain mark": 2505
  },
  "other licences": {},
  "licences": {
@@ -166,6 +165,10 @@
    "by-nc-nd/3.0",
    "Claudio Perez P. 001 Records Netlabel"
   ],
+  "0707TheRogueUnitNov.92006": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
   "1110KbndRadioNewsTakeFive03-15-10OregonCongressmanGregWaldenOn": [
    "by-nd/3.0/us",
    "1110 KBND Radio News"
@@ -222,6 +225,10 @@
    "Rob Chapman"
   ],
   "25.12.66-mike-a-and-dlt-part-2": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
+  "390_20240203": [
    "by-nd/4.0",
    "Rob Chapman"
   ],
@@ -468,6 +475,9 @@
    "by-nc-nd/4.0",
    "Jazz One Beats"
   ],
+  "DavidLynchSoundtracks": [
+   "by-nc-nd/3.0"
+  ],
   "Delta050664S1T3X": [
    "by/3.0"
   ],
@@ -488,6 +498,10 @@
    "by-nc-nd/2.0",
    "East Island"
   ],
+  "EarthFirstRadio": [
+   "by-nc-nd/3.0/us",
+   "Earth First! Radio"
+  ],
   "EnglishManShortwaveNumbersStation27May2012": [
    "by-nc-sa/3.0",
    "SWLing.com"
@@ -495,6 +509,9 @@
   "EntertainmentForTheBraindead-Roadkillaaahh.009": [
    "by-nc-sa/3.0",
    "Julia Kotowski"
+  ],
+  "FolkHorror": [
+   "by-nc-nd/3.0"
   ],
   "HILIV003": [
    "by-nc-nd/3.0",
@@ -615,6 +632,14 @@
    "by-nc/3.0",
    "Melcher Tschiemer"
   ],
+  "MindsEar001Headcheese": [
+   "by-nc/3.0",
+   "Ernestus Jiminy Chald"
+  ],
+  "MindsEar041Skinless": [
+   "by-nc/4.0",
+   "Ernestus Jiminy Chald"
+  ],
   "NS019": [
    "by-nc-sa/4.0",
    "pEACEFANg"
@@ -638,6 +663,78 @@
   "NS057": [
    "by-nc-sa/4.0",
    "Art Sonic"
+  ],
+  "NightRide-V100-PoliceSpying": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V101-UrbanExploration": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V102-JunkDrawer": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V103-ThatTimeIAlmostDied": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V104-ResistanceRedux": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V13-PlayingWithFire": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V26-RisingWater": [
+   "by-nc-sa/3.0/us",
+   "Night Ride"
+  ],
+  "NightRide-V30-Trainhopping": [
+   "by-nc-sa/3.0",
+   "Night Ride - Wes Modes"
+  ],
+  "NightRide-V35-Security": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V42-Numbers": [
+   "by-nc-sa/3.0/us",
+   "Night Ride"
+  ],
+  "NightRide-V47-MadScientist": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V55-PointOfView": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V57-Resistance": [
+   "by-nc-sa/3.0/us",
+   "Night Ride"
+  ],
+  "NightRide-V59-Fight": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V64-Watts": [
+   "by-nc-sa/3.0/us",
+   "Night Ride"
+  ],
+  "NightRide-V84-Homeless": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V99-TheAirbornToxicEvent": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "Nightride-V29-TheImpossibleReallyExists": [
+   "by-sa/3.0/us",
+   "Night Ride"
   ],
   "NumbersStation--6949Khz": [
    "by-nc-sa/3.0",
@@ -909,6 +1006,45 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OtherSideOfTheTracksAcidWesterns": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksAngeloBadalamenti": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksEightiesElectro": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksFellini": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksGiallo": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksIrokeKayokyoku": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksKrautrockFilmScores": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksOnFrscMysticalAustralia": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksPianoThemes": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksVintageSurfSoundtracks": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksZdenekLiska": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideoftheTracksOuterSpace": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideoftheTracksonFRSCAlainGoraguer": [
+   "by-nc-nd/3.0"
+  ],
   "Otrr_Dangerous_Assignment_Singles": [
    "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
@@ -919,6 +1055,10 @@
   ],
   "PL007": [
    "by-nc-nd/2.5/ch"
+  ],
+  "PirateCatRadio-theBlurtAndErnoShow": [
+   "by-nc-nd/3.0",
+   "Paul Arensburg"
   ],
   "PoodleplayArkestra-TheoryOfColour": [
    "by-nc-nd/3.0",
@@ -936,7 +1076,22 @@
    "by-nc-nd/3.0",
    "Koan"
   ],
+  "SfLeagueOfPissedOffVotersRadio109MelissaGriffinsElectionPreview": [
+   "by-nc-sa/3.0/us",
+   "SF League of Pissed off Voters on Pirate Cat Radio"
+  ],
+  "SfLeagueOfPissedOffVotersRadioAshrafCassiemWesternCape": [
+   "by-nc-sa/3.0/us",
+   "SF League of Pissed off Voters on Pirate Cat Radio"
+  ],
+  "SfLeagueOfPissedOffVotersRadioWriterStephenElliotMayorAgnos": [
+   "by-nc-sa/3.0/us",
+   "SF League of Pissed off Voters on Pirate Cat Radio"
+  ],
   "SixtySixNorth_ConvergenceVol1": [
+   "by-nc-nd/3.0"
+  ],
+  "SpyFilmSamples": [
    "by-nc-nd/3.0"
   ],
   "Starfrosch-DubLife": [
@@ -954,9 +1109,24 @@
    "by-nc-nd/3.0",
    "The Danger Girl Starship"
   ],
+  "TheRogueUnit3-2-07": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "TheRogueUnit5-4-07": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "TheRogueUnit6-1-07": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
   "The_Four_Seasons_Vivaldi-10361": [
    "by-sa/3.0",
    "John Harrison with the Wichita State University Chamber Players, John Harriso…"
+  ],
+  "ThereminsInFilm": [
+   "by-nc-nd/3.0"
   ],
   "TodayInHistoryFriJan222016": [
    "by-nc-sa/4.0",
@@ -1321,6 +1491,10 @@
    "by-nc-nd/2.0",
    "[frec007]"
   ],
+  "glc1967": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
   "halloween-radiospots": [
    "by-nc-nd/4.0",
    "Demolition Kitchen Video"
@@ -1428,6 +1602,10 @@
    "by-nc-nd/3.0",
    "Various Artists"
   ],
+  "north-1965": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
   "north-american-shortwave-pirates-v1": [
    "by-nd/4.0"
   ],
@@ -1451,7 +1629,23 @@
    "by-nd/3.0/de",
    "E. Davydov"
   ],
+  "perfumed-garden-19.7.67-plus-2": [
+   "by-nd/4.0",
+   "Monni Aldous/Andy Lewis"
+  ],
   "perfumed-garden-22-jul-67": [
+   "by-nd/4.0",
+   "Monni Aldous/Andy Lewis"
+  ],
+  "pg-12-july": [
+   "by-nd/4.0",
+   "Monni Aldous/Andy Lewis"
+  ],
+  "pg-14-july": [
+   "by-nd/4.0",
+   "Monni Aldous/Andy Lewis"
+  ],
+  "pg-18-july": [
    "by-nd/4.0",
    "Monni Aldous/Andy Lewis"
   ],
@@ -1649,6 +1843,10 @@
    "by-nc-nd/3.0/us",
    "Eric Pancer"
   ],
+  "rni-ray-cooper": [
+   "by-nd/4.0",
+   "Buster Pearson"
+  ],
   "rocky-horror-picture-show-radiospots": [
    "by-nc-nd/4.0",
    "Demolition Kitchen Video"
@@ -1715,6 +1913,10 @@
    "by-nc-sa/3.0",
    "Zero Call"
   ],
+  "stranger_mutiny_radio": [
+   "by-nc-sa/4.0",
+   "The Stranger"
+  ],
   "sub048": [
    "by-nd-nc/1.0",
    "Zen Savauge"
@@ -1734,6 +1936,18 @@
   "the-captains-bags": [
    "by-nd/4.0",
    "Captain Ganja"
+  ],
+  "the-rogue-unit-4-6-2007": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "therogueunit61808": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "therogueunit82907": [
+   "by-nc-nd/4.0",
+   "The Commander"
   ],
   "tihpodcastFriFeb052021": [
    "by-nc-sa/4.0",
