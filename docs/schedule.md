@@ -148,8 +148,9 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
 
 ## The old-time radio stations
 
-- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026), from
-  143 hours on Rocket to about 1,950 on Whodunit: more than a week holds, and more than a page should carry.
+- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026, and Laugh
+  Line's classic comedies, 27 Dec), from about 220 hours on Rocket to about @HOURS@ on Laugh Line: more than a week holds,
+  and more than a page should carry.
 - So each week's snapshot takes a crate of each station's (`otr_crate` in `tools/ndlib.py`; `otrCrate` in
   `src/stations.json`): 180 hours of episodes, shared among its series by their hours on file, none more than a quarter
   of the 180 (its surplus shared among the others) and none less than an hour. A station whose whole library is less
@@ -180,6 +181,22 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     first (Measure a library, `more`), with the title and date of the first upload listed that has the episode.
   - A radio index's upload (an item a broadcast) goes by its catalogers' title and date: its files are named by
     hashes, and their tags sometimes name another show.
+- Laugh Line's classic comedies (Matt's yes of 27 Dec 2026) are the ones the first survey missed, because it read the
+  OTRR's sets alone: Fibber McGee and Molly, Burns and Allen, Bob Hope, Red Skelton, Fred Allen, Edgar Bergen and
+  Charlie McCarthy, The Life of Riley, Ozzie and Harriet, My Favorite Husband and @MORE@ more series, @COUNT@ broadcasts
+  from every uploader the Archive has. `research/comedies/` picks them:
+  - `series.json` gives each series its uploads, years and lengths, and `find.py` reads them
+    (`research/library/comedies.md` says what there is). `copies.py` puts every copy of a broadcast together by the
+    date it aired, and leaves out rehearsals, auditions, fragments, guest spots on other programs, podcasts, records
+    and TV soundtracks, and copies with no date where a series has dated ones.
+  - `hear.py`, on GitHub's servers (`library-survey.yml`'s `comedyheard_` parts), measures the best few copies of each
+    broadcast in three places and takes the one whose voices stand clearest of the noise. A speech recognizer then
+    hears its opening and a minute from its middle, to tell whether it's the show it says it is, whether somebody of our
+    own day introduces it, and whether two dates hold one recording (`alike.py`). It's run twice: the second time it
+    hears every copy of those, and the recording goes to the date most of its copies are under. The words stay in the
+    run's log.
+  - `pick.py` writes the recording of each (`research/library/comedypicks.json.gz`), and `research/library/build.py otr`
+    puts them in the catalog, less the holiday ones, which are kept for their seasons.
 
 ## Rocket's hour of science
 
@@ -211,26 +228,33 @@ places every one and every station's week ends when it should.
 - **Prime time** (Eastern; a window's `over` is how late a crowded night may run, a Sunday's no later than midnight,
   when its week ends: audit O16, 21 Dec 2026):
 
-  | Station | Evening | Earlier, for children |
+  | Station | Evening | Earlier |
   |---|---|---|
   | Whodunit | 7 to 11 PM | |
   | Midnight | 9 PM to 1 AM | |
-  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM: Space Patrol, Tom Corbett, Buck Rogers, Planet Man |
-  | Prairie | 8 to 11 PM | 5 to 8 PM: The Lone Ranger, Challenge of the Yukon, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Lightning Jim |
-  | Laugh Line | 7 to 10 PM | |
+  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM, for children: Space Patrol, Tom Corbett, Buck Rogers, Planet Man |
+  | Prairie | 8 to 11 PM | 5 to 8 PM, for children: The Lone Ranger, Challenge of the Yukon, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Lightning Jim |
+  | Laugh Line | 7 to 10 PM | 5 to 7 PM, the daily fifteen-minute shows: Lum and Abner, Fibber McGee and Molly's daily run of 1953 to 1956, Vic and Sade, Easy Aces, The Goldbergs, The Couple Next Door, Bob and Ray, Beulah, Ethel and Albert |
 
 - A night plays each series' next week of its first run: the episodes of one week, each on the weekday it first aired
   (from its air date), a week of the run a week, in air-date order. A series that moved nights moves with them; one at
   the end of its run rests as many weeks as it ran, its slots going back to the rotation, then starts again. A night's
   order is by length of run, longest first, after the known original slots (`fixed`): the Jack Benny Program at 7 PM
-  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, and Johnny Dollar's 1955 to 1956 serial at
-  8 on weeknights. A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so
-  no chapter turns up out of place; Planet Man, a serial without dates, is a strip (`strips`), its chapters in order on
-  weeknights. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call of
-  6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
+  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, Johnny Dollar's 1955 to 1956 serial at
+  8 on weeknights, and Laugh Line's at their network times of the 1946 to 1947 season: on Tuesdays, say, Amos 'n' Andy
+  at 9, Fibber McGee and Molly at 9:30, Bob Hope at 10 and Red Skelton at 10:30. Of the comedies added on 27 Dec, those
+  whose night came only later in their run start it there (`begin`), with their earlier years after their last: Fibber
+  McGee and Molly on 15 March 1938, the first of its Tuesdays at 9:30, not with two and a half years of Mondays. A known
+  slot that the show before it runs into, or that the clock's rules can't start it on, is given up for that night, and
+  the show goes in with the rest. A serial, or a
+  series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so no chapter turns up out of
+  place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day; Planet Man, a serial
+  without dates, is a strip (`strips`), its chapters in order on weeknights, and so is Easy Aces, whose copies have
+  numbers and no dates. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`,
+  Matt's call of 6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
   Adventures of Frank Race, Box 13 and Bold Venture; Midnight's Obsession, The Devil and Mr. O, The Weird Circle, Murder
   at Midnight, The Sealed Book and Chet Chetter's Tales from the Morgue; Prairie's Frontier Town and Lightning Jim;
-  Laugh Line's The Damon Runyon Theatre and Bright Star.
+  Laugh Line's The Damon Runyon Theatre, Bright Star and Meet Corliss Archer.
 - **Marathons.** Saturday and Sunday from 1 PM, each station plays one series for one to three hours by the length of
   its run (200 episodes or more, three; 100, two; 26, one), from where its last marathon ended, the series in turn,
   longest run first. A series' first marathon starts halfway through its run, so its marathons and its evenings don't
