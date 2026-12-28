@@ -193,6 +193,8 @@ def gathered(name, cfg, items):
     dated, undated, out = defaultdict(list), [], defaultdict(list)
     skip = {tuple(x) if isinstance(x, list) else x for x in cfg.get('skip', [])}
     fixed = cfg.get('dates', {})  # a date put right by hand: {"item/file" or an item: "YYYY-MM-DD", or "" for none}
+    known_as = {key(a): b for a, b in cfg.get('same', {}).items()}  # a title misspelled, run together or cut off: the one its broadcast goes by
+    aired = {key(a): b for a, b in cfg.get('aired', {}).items()}  # and the one date it goes by, where a series went out on disc and each station played it on its own day
     years, whole = cfg['years'], re.compile(cfg.get('whole', r'(?!)'), re.I)
     counted = [(re.compile(rx, re.I), n, day(d)) for rx, n, d in cfg.get('counted', [])]
     for ident, x in items.items():
@@ -247,6 +249,9 @@ def gathered(name, cfg, items):
                     continue
                 t = file_title(f, name)
                 t = re.sub(cfg['strip'], '', t, flags=re.I).strip(' -') if cfg.get('strip') else t
+            t = known_as.get(key(t), t)
+            if key(t) in aired and ident not in fixed and f'{ident}/{path}' not in fixed:
+                d = aired[key(t)]
             if d and not years[0] <= int(d[:4]) <= years[1]:
                 out['another year'].append(f'{d} {path[:70]}')
                 continue

@@ -1,5 +1,5 @@
 {
- "note": "The classic series Whodunit, Midnight, Rocket and Prairie lacked: big names the Old Time Radio Researchers have no set of (research/library/otr.md), whose recordings other people posted, and five that were on the air already with episodes missing (Challenge of the Yukon, Melody Ranch, The Roy Rogers Show, Buck Rogers and Murder at Midnight), picked over again in full (Matt's yes, 27 Dec 2026). Worked by the scripts of research/comedies, given --classics. every has what holds for all of them. For each: station, whose it is; search, the names that find its uploads; index, how the radio index's titles of it open, a pattern, and the first and last dates it's this series'; sets, the uploads read whole, each with a pattern its files' names must match, or none; years, its first and last; minutes, how long its programs ran, from a date on; daily, when it became one (a date on any weekday is as good as another from then on); serial, one told in chapters, so a chapter that names a holiday stays in its place; numbers, how a file's name gives an episode's number, for a series known by those and not by dates, and year, the year of those; counted, for a daily one whose files have its chapters' numbers and no date: a pattern for the number, and a chapter whose date is known, the rest being so many weekdays from it; undated, whether the ones with neither are kept (every: all of them, as hearing them tells which are a dated one's by another name); off, whether one dated off the series' days is kept too, as few are left of most; apart, whether a recording filed with another in the radio index is taken by its own file's name; strip, what a set's files have before or after their titles; not, titles that are no episode of it; skip, an item, or one file of one, that isn't it; dates, one put right, or none where it's a repeat's; says, what names it when it's heard; rename, patterns its titles are put right by, and what they become; titles, one put right, by its date; and, once they've been heard, fine, the dates of those looked up in the log and good, and out, the dates left out, with why.",
+ "note": "The classic series Whodunit, Midnight, Rocket and Prairie lacked: big names the Old Time Radio Researchers have no set of (research/library/otr.md), whose recordings other people posted, and five that were on the air already with episodes missing (Challenge of the Yukon, Melody Ranch, The Roy Rogers Show, Buck Rogers and Murder at Midnight), picked over again in full (Matt's yes, 27 Dec 2026). Worked by the scripts of research/comedies, given --classics. every has what holds for all of them. For each: station, whose it is; search, the names that find its uploads; index, how the radio index's titles of it open, a pattern, and the first and last dates it's this series'; sets, the uploads read whole, each with a pattern its files' names must match, or none; years, its first and last; minutes, how long its programs ran, from a date on; daily, when it became one (a date on any weekday is as good as another from then on); serial, one told in chapters, so a chapter that names a holiday stays in its place; numbers, how a file's name gives an episode's number, for a series known by those and not by dates, and year, the year of those; counted, for a daily one whose files have its chapters' numbers and no date: a pattern for the number, and a chapter whose date is known, the rest being so many weekdays from it; undated, whether the ones with neither are kept (every: all of them, as hearing them tells which are a dated one's by another name); off, whether one dated off the series' days is kept too, as few are left of most; apart, whether a recording filed with another in the radio index is taken by its own file's name; strip, what a set's files have before or after their titles; not, titles that are no episode of it; skip, an item, or one file of one, that isn't it; dates, one put right, or none where it's a repeat's; same, a title that's a broadcast's by another name, misspelled, run together or cut off, and the one it goes by; aired, for a series sent to the stations on disc, whose uploads each go by another station's dates, the one date each title goes by; says, what names it when it's heard; rename, patterns its titles are put right by, and what they become; titles, one put right, by its date; and, once they've been heard, fine, the dates of those looked up in the log and good, and out, the dates left out, with why.",
  "every": {"undated": "every", "off": 1, "apart": 1},
  "series": {
   "The Green Hornet": {
@@ -9,6 +9,7 @@
    "sets": {"TheGreenHornet": "", "461020MrBigsDrugstoreRacket": "", "410628-510-walkout-for-profit-mr-x-1of-4": "", "trouble-hits-the-trolleys": "", "the-lone-ranger-42-12-14-heading-north": "hornet"},
    "years": [1936, 1952],
    "minutes": [["1936-01-01", 20, 40]],
+   "dates": {"8167841e-3587-4e56-9c3d-861ae2a78103": "1939-05-25", "00ba0fd9-da09-4464-bb11-bf77a685da3c": "1939-05-30"},
    "says": "\\bhornet|britt? re+[ia]?d|\\bre+i?d\\b|\\bk[ae]to\\b|sentinel|black beauty|axford|lowr[ye]|gunn?igan"
   },
   "Sherlock Holmes": {
@@ -22,7 +23,7 @@
    "strip": "^The Adventures of Sherlock Holmes - Ep \\d\\d ",
    "not": "pekingese",
    "skip": ["c3e56e96-e8d7-44e1-bf3d-9285037daf97"],
-   "dates": {"2e2b7485-ad04-4853-aa7f-340676918498": "1945-10-15"},
+   "dates": {"2e2b7485-ad04-4853-aa7f-340676918498": "1945-10-15", "BDP_SherlockHolmes/Sherlock Holmes 48-05-02 ILLUSTRIOUS CLIENT w-JOHN STANLEY, IAN MARTIN  (BB REEL SH03 TRACK 4-1) .mp3": "1948-05-09"},
    "says": "holmes|sherlock|watson|baker street|petri|clipper craft|kreml|sem+ler|conan doyle|lestrade|moriarty"
   },
   "I Love a Mystery": {
@@ -61,6 +62,7 @@
    "years": [1944, 1958],
    "minutes": [["1944-01-01", 18, 35]],
    "strip": "^xx - xxxx - The FBI In Peace And War - ",
+   "same": {"The 80 Grand Exit": "The Eighty Grand Exit"},
    "says": "peace and war|\\bf\\.? ?b\\.? ?i\\b|\\blava\\b|collins"
   },
   "Gang Busters": {
@@ -72,6 +74,7 @@
    "minutes": [["1935-01-01", 20, 45]],
    "strip": "^Gang ?busters ?(?=[A-Z0-9])",
    "skip": [["gang-busters-1955-04-02-885-the-case-of-the-mistreated-lady", "Gang Busters 1945-12-08 (411) The Case of Blackie Thompson.mp3"], ["gang-busters-1955-04-02-885-the-case-of-the-mistreated-lady", "Gang Busters 1945-12-22 (413) The Case of Al Simeone.mp3"]],
+   "same": {"3Million Dollar Robbery": "Three Million Dollar Robbery", "3 million dollar robbery": "Three Million Dollar Robbery", "Al Simioni": "The Case of Al Simeone", "Bilanski Tillitson Gang": "The Case of Bielanski and Tillotson", "Carnival Caper": "The Case of the Carnival Caper", "Chicago Tunnel Gang": "The Case of the Chicago Tunnel Gang", "Cincinnati Narcotics Ring": "The Case of the Cincinnati Narcotics Ring", "Collector Who Robbed Supermarkets": "The Case of the Collector Who Robbed Supermarkets", "Three Safe Crackers": "The Case of the Three Safecrackers", "Costume Killer": "The Case of the Costumed Killer", "Dakota Bad Man": "Dakota Badman", "The Death Mask Killer": "The Case of the Death Mask Killer", "Golf Course Murders": "The Case of the Golf Course Murder", "Henry Red Beaver": "The Case of Harry 'Red' Bever", "The Mound City Safecracker": "The Case of the Mound City Safecrackers", "The Nickle And Dime Bandits": "The Nickel and Dime Bandits"},
    "says": "gang ?busters?|gang buster"
   },
   "Rocky Jordan": {
@@ -82,6 +85,8 @@
    "years": [1945, 1955],
    "minutes": [["1945-01-01", 10, 35]],
    "strip": "^(?:\\d\\d-\\d{3}|\\d{4}|\\d\\d) (?=[A-Z])",
+   "not": "skips and repeats",
+   "same": {"The 2 O'Clock Man": "The Two O'Clock Man", "Bakshish Boy": "Baksheesh Boy", "Barlochi": "Bar Lachi", "Cario Vendeta": "Cairo Vendetta", "The Coward Of Mutakahn": "The Coward of Mutah Kahn", "The Coward Of Mutakahn-1": "The Coward of Mutah Kahn", "Dr. Markon's Discovery": "Dr. Markoff's Discovery", "Everything Ship Shape": "Everything Shipshape", "Gold Faver": "Gold Fever", "The Gum Queen 2": "The Gum Queen", "Lady From Tangiers 2": "The Lady from Tangiers", "The Lotus Cup Of Ahmanrah": "The Lotus Cup of Amun-Ra", "The Man From Damascas": "The Man from Damascus", "The Man From Demaskas": "The Man from Damascus", "Pass Port For Vivi": "Passport for Vivi", "The Pharoh's Formula": "Pharaoh's Formula"},
    "says": "\\bjord[ao]n\\b|\\brocky\\b|tambourine|saba+y|\\bcairo\\b|istanbul|del monte"
   },
   "Night Beat": {
@@ -93,6 +98,7 @@
    "minutes": [["1949-01-01", 20, 35]],
    "not": "\\(re-?creation\\)",
    "skip": ["5ff33ff5-7773-4508-94d7-ac186b496be0", ["Nightbeat_otr", "500113_Elevator_Caper.mp3"]],
+   "same": {"1952-xx-xx (xx) Gusher James (date approximate)": "Gusher James", "GUNTER JAMES": "Gusher James"},
    "says": "night ?beat|randy|lucky stone|\\bstone\\b|chicago star|wheaties|general mills"
   },
   "Michael Shayne": {
@@ -103,6 +109,8 @@
    "years": [1944, 1953],
    "minutes": [["1944-01-01", 20, 35]],
    "not": "daytime radio",
+   "same": {"michael shayne xxxxxx xx corresponding corpse": "The Case of the Corresponding Corpse", "The Eager Victim": "The Case of the Eager Victim", "The Corresponding Corpse": "The Case of the Corresponding Corpse", "Mail Order Murders": "The Case of the Mail Order Murders", "The Phantom Neighbor": "The Case of the Phantom Neighbor", "Tahlani's Tears": "The Case of Tahlani's Tears", "Tahlanis Tears": "The Case of Tahlani's Tears", "The Phantom Gun": "The Case of the Phantom Gun", "The Hate That Killed": "The Case of the Hate That Killed", "The Man Who Lived Forever": "The Case of the Man Who Lived Forever", "The Crooked Wheel": "The Case of the Crooked Wheel", "Model Murder": "The Case of the Model Murder", "The Case of the Borrowed Heirlooms": "The Case of the Borrowed Heirloom", "The Case of the Shot Judge": "Judge Shot, Motive Revenge", "The Wandering Fingerprints": "The Case of the Wandering Fingerprints", "The Case of the Judge Is Shot": "Judge Shot, Motive Revenge"},
+   "aired": {"Judge Shot, Motive Revenge": "1947-01-14", "The Case of the Phantom Gun": "1948-08-06", "The Case of the Hate That Killed": "1948-08-13", "The Case of the Model Murder": "1948-09-11", "The Case of the Crooked Wheel": "1948-09-25", "The Case of the Wandering Fingerprints": "1948-10-02", "The Case of the Left-Handed Fan": "1948-10-16", "The Case of the Bayou Monster": "1948-11-06", "The Case of the Borrowed Heirloom": "1948-12-11", "The Case of the Eager Victim": "1948-12-18", "The Case of the Corresponding Corpse": "1948-12-25", "The Case of the Mail Order Murders": "1949-01-01", "The Case of the Phantom Neighbor": "1949-01-08", "The Case of Tahlani's Tears": "1949-01-15", "The Case of the Man Who Lived Forever": "1949-05-07"},
    "says": "\\bsh(?:ay|a|ai)n(?:e|n|es)?\\b|\\bmike\\b|phyl"
   },
   "The Saint": {
@@ -114,16 +122,19 @@
    "minutes": [["1945-01-01", 20, 35]],
    "not": "petersburg|capella",
    "dates": {"TheSaintVincentPriceOTR/The_Saint_450121_MonkeyBusiness.mp3": ""},
+   "same": {"The Carnival Murder": "The Carnival"},
    "says": "\\bsaints?\\b|templ[ae]r|charteris"
   },
   "Mystery Is My Hobby": {
    "station": "whodunit",
    "search": ["Mystery Is My Hobby"],
    "index": [["Mystery Is My Hobby", "", ""]],
-   "sets": {"Mystery_is_My_Hobby": "", "MysteryIsMyHobby2": "", "MysteryIsMyHobbyGoldProspector": ""},
+   "sets": {"Mystery_is_My_Hobby": "", "MysteryIsMyHobbyGoldProspector": ""},
    "years": [1945, 1951],
    "minutes": [["1945-01-01", 18, 35]],
    "strip": "^(?:\\d{3}|\\d) (?=[A-Z])|^Mystery Is My Hobby ?\\d ?|^\\d{3}\\d{6}(?=[A-Z])",
+   "dates": {"35660f36-e94d-4cc7-b923-0194cb846523": "", "3388eaf3-d1aa-4635-8a19-65408dd195e2": "1947-10-22", "5fbe7315-016e-4b7a-9403-33418d57fbb3": "1947-10-29", "e8b74982-250b-4054-bf4e-a61c95afcfaf": "1947-12-17"},
+   "same": {"Andrew Bradford Runs for Gov": "Andrew Bradford Runs for Governor", "Body in the Trunk": "John Crain Murder Aka the Body in the Trunk", "John Crain Murder": "John Crain Murder Aka the Body in the Trunk", "Case of 65 Women": "The Case of the Sixty-Five Women", "Excon Candidate": "Ex Con Candidate", "Kid Brown is Ko d": "Kid Brown Is KO'd", "Stephanie Brett Murdered": "Stephanie Brent Murdered", "Tobe Morelli": "Tom Torelli", "Wife Thinks Husband Trying Kill Her": "Wife Thinks Husband Is Trying to Kill Her"},
    "says": "my hobby|\\bdrake\\b|barton"
   },
   "I Was a Communist for the FBI": {
@@ -135,6 +146,7 @@
    "minutes": [["1952-01-01", 20, 35]],
    "strip": "^\\d{3} ",
    "skip": ["7de09515-f18d-438b-b9f5-2151f40148ad"],
+   "same": {"Abby, As In Abagail": "Abby as in Abigail"},
    "says": "communis|cvetic|\\bmatt\\b|dana andrews|comrade"
   },
   "Mr. Chameleon": {
@@ -144,6 +156,7 @@
    "sets": {"mr-chameleon_202203": "", "mr-chameleon": "", "Mr_Chameleon": ""},
    "years": [1948, 1953],
    "minutes": [["1948-01-01", 20, 35]],
+   "same": {"513131The Dream House Murder Case": "The Dream House Murder Case", "XXXXXX The Case of Murder and the Million Dollar Smile": "Murder and the Million Dollar Smile"},
    "says": "c[ha]+meleon|came?lion"
   },
   "Crime Does Not Pay": {
@@ -153,6 +166,8 @@
    "sets": {"CrimeDoesNotPay": ""},
    "years": [1949, 1952],
    "minutes": [["1949-01-01", 20, 35]],
+   "dates": {"482ac287-4366-4600-91d5-1cbf85dd8ca6": "1950-10-30", "86f499a4-3ba1-4f11-8fd0-070ad5bed89c/crime_does_not_pay_1951-01-03_death_on_the_up_grade - 44420e036ad0ffed.mp3": "1950-12-27", "d9791840-6e38-4703-8b34-80f3eadb621b/crime_does_not_pay_1951-01-10_edge_of_the_desert - c61c12223c2aa362.mp3": "1951-01-03", "3b23f339-ade6-40e7-913d-786ed711892b": "1951-01-24", "40514786-d5a9-4161-b6d5-7b2321188db3": "1951-01-24", "dcee4922-d2ce-48e6-a338-dc1fc496e254": "1951-01-31", "47822748-9e9d-431e-9f40-45f57992bcca": "1951-02-14", "5c134bdf-0239-4b37-b7d5-8595918882b2/crime_does_not_pay_1951-03-14_diamonds_trumped - 91684414a85a8b7c.mp3": "1951-03-07", "972da055-148b-421b-b443-7d9adff98970/crime_does_not_pay_1950-11-29_kid_shive - a53a0f9ce3b9f914.mp3": "1950-11-22", "024ab6b3-c6f5-413f-8536-51124fde4991": "1950-11-22", "5b19d34a-2ed4-414e-b24f-5de8dfc072cf": "1950-12-05", "64b55b7c-96b8-4659-8462-0015a02f7daf": "1950-12-27", "97cdf3bf-55d4-428c-ac10-0de998536383": "1951-01-10", "41b066e2-ddb8-4ba0-9db5-5fb713a416c3": "1951-03-14"},
+   "same": {"Dead Pigeons": "Dead Pigeon"},
    "says": "crime does not pay|\\bm\\.? ?g\\.? ?m\\b|metro.goldwyn"
   },
   "Charlie Chan": {
@@ -163,6 +178,7 @@
    "years": [1932, 1948],
    "minutes": [["1932-01-01", 9, 35]],
    "strip": "^Charlie Chan (?=The |In )",
+   "same": {"The Case of the Marching Ants: Charlie Ambushed": "The Case of the Marching Ants", "Marching Ants Charlie Ambushed": "The Case of the Marching Ants", "The Romantic Engineer": "The Case of the Romantic Engineer", "Eye Of Budda 8": "The Eye of Buddha, Part 8 of 8", "Eye of Buddha 8: Return to Honolulu": "The Eye of Buddha, Part 8 of 8", "The Frightened Sharaf": "The Frightened Shroff", "The Landini Murder Case, Part 9 of 39": "The Landini Murder Case, Part 9 of 39: The Premature Corpse", "The Landini Murder Case, Part 16 of 39": "The Landini Murder Case, Part 16 of 39: Fear in the Night", "The Landini Murder Case, Part 25 of 39": "The Landini Murder Case, Part 25 of 39: The Gun Taken from Cecile", "The Landini Murder Case, Part 37 of 39": "A Test of Color", "Murder of Colonel Willowby": "Murder of Colonel Willoughby", "Deacon Jessup Murder Case": "The Murder of Deacon Jessup"},
    "says": "\\bchan\\b|charlie|number (?:one|two) son"
   },
   "Adventures by Morse": {
@@ -206,6 +222,8 @@
    "sets": {"bulldog-drummond": "", "bulldog-drummond-1941-09-28-14-hijackers": ""},
    "years": [1941, 1954],
    "minutes": [["1941-01-01", 20, 35]],
+   "dates": {"2aee6e30-1f0b-4462-b2ba-aee2f129080d": "", "bulldog-drummond/Ride In Moonlight.mp3": "", "bulldog-drummond-1941-09-28-14-hijackers/Bulldog Drummond 19xx-xx-xx (xx) Ride In The Moonlight.mp3": "", "7d3f5330-1748-4fb4-917d-eeb737ea8c6f/37a0799b3b616cc5f1f624fca502508c5e75ba5f794100227a417b2d148871c1.mp3": "1948-03-03", "ae5b25f5-da7f-4894-abbe-cc0b416c3488": ""},
+   "same": {"Drummond's Deadly Stand-in": "The Deadly Stand In", "Drummond Highjacker": "Hijackers"},
    "says": "drumm?ond|bull ?dog|\\bdenny\\b|out of the fog"
   },
   "The Fat Man": {
@@ -215,6 +233,8 @@
    "sets": {"TheFatMan_319": "", "fat-man-us": "", "TheFatMan": "", "TheFatMan490722MurderIsTheMedium": "", "TheFatMan510523OrderForMurder": "", "the-fat-man-september-6-1946-the-crooked-horse-from-the-abc": ""},
    "years": [1946, 1955],
    "minutes": [["1946-01-01", 20, 35]],
+   "dates": {"8b4fc6d4-59e2-497f-8cc6-6817bd8b696a": "", "7baa9ea2-35b7-4c87-aaa2-6b9d3001bbb4": "", "cf744cd3-88ca-4a1b-ba3c-7fcee1800a8b": "", "7c79ed4d-635e-4d22-8e8d-4657f8987869/the_fat_man_19xx-xx-xx_murder_sends_a_christmas_card - 19066a12ef2623d9.mp3": ""},
+   "same": {"fat man 15 murder and the peacock": "Murder and the Peacock", "fat man xx order for murder": "Order for Murder", "nineteenth-pearl": "The 19th Pearl"},
    "says": "fat man|run+y[oa]n|\\bbrad\\b|pepto"
   },
   "True Detective Mysteries": {
@@ -234,6 +254,7 @@
    "years": [1941, 1950],
    "minutes": [["1941-01-01", 20, 35]],
    "not": "leo is on the air|lux radio",
+   "same": {"Thin42xxxx The Strange Case Of Professor Wainger": "The Strange Case of Professor Wainger"},
    "says": "thin man|\\bnora\\b|nick charles|\\bnicky?\\b"
   },
   "Mr. I. A. Moto": {
@@ -272,6 +293,8 @@
    "years": [1953, 1954],
    "minutes": [["1953-01-01", 20, 35]],
    "strip": "^1954-xx-xx-|\\s*(?:1953)?\\s*(?:Ted de Cor\\w*|Larry Haines)?$",
+   "dates": {"ThatHammerGuy_385/18ContractOnADeadManmay51953.mp3": "1953-04-21"},
+   "same": {"1953.xx.xx Faye Durando": "Faye Durando", "BABYSITS JOLIE": "Laura Fenton and Jolie", "Jolly": "Laura Fenton and Jolie", "Mike Hammer-laura Fenton Case": "Laura Fenton and Jolie", "Dead Dame in the Park akaHammer Framed for Murder": "Dead Dame in the Park", "Hammer Framed For Murder": "Dead Dame in the Park"},
    "says": "\\bhammer\\b|spillane"
   },
   "Pete Kelly's Blues": {
@@ -303,6 +326,7 @@
    "serial": 1,
    "skip": ["17841444-ffba-4469-ba38-846cc5ee2c70", "b5ef2a95-5e05-4b33-add9-675140c5ca15", "4ee544ba-7fe4-431a-a8c6-39006b150227", "2bc56e2d-87b0-49d9-892f-3b51c542478d", "444f7135-18a1-4584-8485-21e38f19d8ae"],
    "dates": {"d8bc81cb-7101-4549-b4e8-713dcc17ca6e": "1946-02-16", "DickTracy_201808/1938-03-07 - 0046) Case Of The Firebug Murders.mp3": "1946-02-16", "Dick_Tracy_20161023/380307_Case_of_the_Firebug_Murders.mp3": "1946-02-16"},
+   "same": {"Doc Benson": "Doc Benson Is Released by the DA and Escapes"},
    "says": "trac(?:y|ey)|\\bjunior\\b|pat patton|tootsie|quaker"
   },
   "The Avenger": {
@@ -322,6 +346,7 @@
    "years": [1956, 1958],
    "minutes": [["1956-01-01", 20, 35]],
    "strip": "^(?:Xx-Xx \\d{4}|0000|Xxxx) - It s a Crime Mr\\.? Collins - ",
+   "same": {"Blue Steel Fountain": "The Blue Steel Fountain Pen", "Bullet Gray Cottage": "The Bullet Grey Cottage", "Dead White Life Boat": "The Death White Lifeboat", "Dead White Lifeboat": "The Death White Lifeboat", "Fabulous Redhead": "The Murder and the Fabulous Redhead", "The Ivory Thread": "The Clue of the Ivory Thread", "Rockaby Murder": "The Rockabye Murder", "Yellow Strear": "The Yellow Streak"},
    "says": "col+ins|\\bgail\\b"
   },
   "The Man from Homicide": {
@@ -342,6 +367,7 @@
    "minutes": [["1939-01-01", 9, 20]],
    "daily": "1939-01-01",
    "serial": 1,
+   "same": {"Deadly Gas in Venice": "Deadly Gas"},
    "says": "manchu|nayland|petrie|rohmer|\\bfu\\b"
   },
   "The Shadow": {
@@ -352,6 +378,9 @@
    "years": [1932, 1954],
    "minutes": [["1932-01-01", 20, 35]],
    "not": "recreation|australian|documentary|sherlock|retro-radio|goodbye 1938",
+   "skip": ["78d44242-7e30-401f-a0f5-7800e2981100"],
+   "dates": {"87d81bb9-f588-4c63-a67e-9d1617e2874b": "1938-05-08", "2a45607f-cc5c-46ea-a859-a75cf6d3beb5/orson_welles_collection_1938-07-24_the_shadow_38_07_24_murders_in_wax - ce371a1b6a0a6517.mp3": "1938-05-15", "dc842372-f95b-43e7-afe1-4521ae1e2935/orson_welles_collection_1938-06-26_the_shadow_38_06_26_the_blind_beggar_dies - 48cd661f4fcfd0d5.mp3": "1938-04-17", "0a5950cc-6ec4-4d8d-9509-58d87b54c429/The Shadow 38-08-28 Tomb of Terror - 6a7d264d643bd15b.mp3": "1938-06-19", "the-shadow-radio-show-1937-1954-old-time-radio-all-available-episodes/1938-03-18 - The Silent Avenger.MP3": "1938-03-13", "a9b928d9-0a46-46b8-9e5b-2fc452f81e20": "1943-12-26"},
+   "same": {"005 38Summer#05-ThePowerOfTheMind": "Power of the Mind"},
    "says": "\\bshadow\\b|lamont|cranston|\\bmargo\\b|blue coal|goodrich|evil lurks"
   },
   "Lights Out": {
@@ -363,7 +392,8 @@
    "minutes": [["1935-01-01", 18, 35]],
    "not": "special to hollywood|lady macbeth",
    "skip": [["lights-out-360617-cat-wife", "Lights Out 391216 Nobody Died.mp3"]],
-   "dates": {"15ddf73b-09ad-4479-9dbe-da82514b53bd": "", "8cafac2c-e585-4831-80e2-30cf1a1cde52": "", "d187ae39-e6ed-4d8a-82cf-76e005fd02e7": ""},
+   "dates": {"15ddf73b-09ad-4479-9dbe-da82514b53bd": "", "8cafac2c-e585-4831-80e2-30cf1a1cde52": "", "d187ae39-e6ed-4d8a-82cf-76e005fd02e7": "", "LightsOutoldTimeRadio/LightsOut-1936-08-5MoneyMoneyMoney.mp3": "1936-08-05", "325a63fc-a427-4959-be30-f690ca05ce94/LightsOut-1936-08-5MoneyMoneyMoney - 36c77bed393f442a.mp3": "1936-08-05"},
+   "same": {"1935-xx-xx - Strange Couple Stays Overnight": "Strange Couple Stays Overnight", "1935-xx-xx (xx) Strange Couple Stays Overnight": "Strange Couple Stays Overnight"},
    "says": "lights? out|oboler|everybody|\\barch\\b|later than you|ironized"
   },
   "Quiet, Please": {
@@ -374,16 +404,21 @@
    "years": [1947, 1949],
    "minutes": [["1947-01-01", 20, 35]],
    "dates": {"BDP_QuietPlease/Quiet, Please #028 02-15-47 LITTLE FELLOW.mp3": "1947-12-15"},
+   "same": {"3000 Words": "Three Thousand Words", "Sketch for a Screen Play": "Sketch for a Screenplay"},
    "says": "quiet,? please|chapp?ell?|cooper"
   },
   "The Witch's Tale": {
    "station": "midnight",
    "search": ["Witch's Tale", "Witchs Tale"],
-   "index": [["(?:The )?Witch's Tale", "", ""]],
+   "index": [["(?:The )?Witch's Tale(?:\\s+AU\\b)?", "", ""]],
    "sets": {"TheWitchsTale": "", "witchs-tale-au-episode-all-hallows": ""},
    "years": [1931, 1938],
    "minutes": [["1931-01-01", 15, 35]],
+   "strip": "^Witch's Tale \\(AU\\) +Episode +(?:\\(\\d+\\)|-+) *",
    "not": "interview",
+   "skip": ["93e3f278-2df8-4f4a-adae-d32dcf9e86d2", "3a2177bb-78fc-42fa-9305-9921978433f7", "66b11b17-9dd1-4f36-94e3-1118a0bdb966", ["40f6e28f-49df-4eb4-9a3c-0703d7fe5d84", "881651531ac2921609f3a772a42e15b585a845425ea8c209094903e6e1f99292.mp3"]],
+   "dates": {"7662652c-1bf6-4bf1-92c3-fbb9d4b8389d": "", "c02c25a1-cdd5-4287-8928-275bcc1cee20": "", "06fe2c7e-afd2-4233-b9c2-0720e1435587": "1933-03-06", "5a763398-830e-4898-9995-297d324dfa6a": "1933-03-06"},
+   "same": {"All Hallows": "All Hallows Eve", "Rats in a Trap": "Rat in a Trap", "Witch's Tale Late Priest of Sep-Thet": "The Priest of Sekhet", "The Bronze Venus, Part 2 of 2": "The Bronze Venus"},
    "says": "\\bwitch|\\bnancy\\b|\\bsatan\\b|hunn?e?r|yarn"
   },
   "The Hall of Fantasy": {
@@ -393,6 +428,7 @@
    "sets": {"german_202606": "", "TheHallOfFantasy": "", "470213ThePerfectScript": "", "the-hall-of-fantasy": "", "hall_of_famtasy": ""},
    "years": [1946, 1954],
    "minutes": [["1946-01-01", 18, 35]],
+   "same": {"The Diamond of Death": "The Diamonds of Death", "The Maska of Ashor": "The Masks of Ashor"},
    "says": "fantasy|\\bthorne\\b"
   },
   "The Clock": {
@@ -414,6 +450,7 @@
    "minutes": [["1944-01-01", 18, 35]],
    "strip": "^450000 ",
    "dates": {"732baeba-2ec1-4260-8ba9-0df53ceb7058": "1945-03-24", "the-haunting-hour-1945-1949-radio-program-all-episodes-with-known-airdates/01 Murder Wears A Strange Mask (03-04-1945).mp3": "1945-03-24"},
+   "same": {"Ecclesiastes (xx-xx-1945)": "Ecclesiastes", "A Likely Murder Story (xx-xx-1946)": "A Likely Murder Story", "The Sixth Button (xx-xx-1946)": "The Sixth Button", "31 Sinister Estate": "Sinister Estate"},
    "says": "haunting|\\bhaunt"
   },
   "Arch Oboler's Plays": {
@@ -442,6 +479,9 @@
    "years": [1945, 1950],
    "minutes": [["1945-01-01", 18, 35]],
    "strip": "^47-01=27 ep19 ",
+   "dates": {"1754e579-d329-49b1-8c80-20ab1037d2a6": "1946-11-04", "7776d298-2371-4619-9987-6bf73aa58a54": "1946-11-04", "0150edd4-566f-46af-8c04-062171b1fa45": "1946-11-18", "178759fd-a39a-46b2-901e-a39dd3630678": "1946-11-18", "06c2c769-ad87-4a13-ac1a-a11b1e72b4f1": "1947-02-10", "cacb94b2-606d-4dad-8a27-ffb905d54f7d": "1946-11-04"},
+   "same": {"The Kabalah": "The Kabbala", "The Cabala": "The Kabbala", "The Kabala": "The Kabbala", "Kabalah": "The Kabbala", "Deaths Worshipper": "Death's Worshipper", "Deaths Worshiper": "Death's Worshipper", "Death's Worshiper": "Death's Worshipper", "The 13th Floor": "The Thirteenth Floor", "The Secret Of XR3": "The Secret of XR-3", "Murder Across the Board Never Broadcast": "Death Across the Board", "Murder Out Of Mind Never Broadcast": "Murder Out of Mind", "The13th Floor": "The Thirteenth Floor"},
+   "aired": {"The Dead Hand": "1946-09-16", "The Man Who Was Death": "1946-09-23", "The Secret of XR-3": "1946-09-30", "Wherever I Go": "1946-10-07", "Death's Goblet": "1946-10-21", "Trigger Man": "1946-10-28", "The Heavy Death": "1946-11-04", "Nightmare": "1946-11-11", "The Dead Come Back": "1946-11-18", "The Creeper": "1946-11-25", "The Man Who Died Yesterday": "1946-12-02", "Till Death Do Us Part": "1946-12-09", "Murder Is a Lonely Business": "1946-12-16", "The House Where Death Lived": "1946-12-23", "The Kabbala": "1946-12-30", "The Ace of Death": "1947-01-06", "The House That Time Forgot": "1947-01-13", "Death Tolls a Requiem": "1947-01-20", "The Thirteenth Floor": "1947-01-27", "The Man with the Black Beard": "1947-02-03", "The Black Curtain": "1947-02-10", "Terror Out of Space": "1947-02-24", "Death's Worshipper": "1947-03-10", "Red Wheels": "1947-03-24", "The Ape Song": "1947-03-31", "The Line Is Dead": "1947-04-07", "Island of the Dead": "1947-05-05", "The Black Swan": "1947-08-18", "The Mark of Cain": "1947-09-08", "Death Across the Board": "1947-09-15", "Murder Out of Mind": "1947-09-22"},
    "says": "midnight|raymond morgan"
   },
   "The Hermit's Cave": {
@@ -452,6 +492,7 @@
    "years": [1930, 1947],
    "minutes": [["1930-01-01", 18, 35]],
    "strip": "^1940-xx-xx - (?:\\(?\\d+\\)? )?|^Hermits Cave\\d{4}",
+   "same": {"House On Lost Land's Bluff": "House on Lost Man's Bluff", "The Nameless": "The Nameless Day", "Reflected Image of the Desert": "Reflected Image", "The Spirits Of Vengeance": "Spirit Vengeance", "Without Ending": "Without End", "You Only Die Twice": "Without End"},
    "says": "hermit|ghost stor|weird stor|hounds"
   },
   "The Chase": {
@@ -470,6 +511,7 @@
    "sets": {"TheUnexpected_201902": "", "TheUnexpected": ""},
    "years": [1947, 1949],
    "minutes": [["1947-01-01", 10, 18]],
+   "dates": {"1cb09114-714a-44d7-b590-2316848d2e26": "", "bf537251-1797-4600-821d-d89f5305763c": ""},
    "says": "unexpected"
   },
   "The Strange Dr. Weird": {
@@ -488,6 +530,7 @@
    "sets": {"DiaryOfFate": "", "DiaryOfFateJHMC": ""},
    "years": [1947, 1949],
    "minutes": [["1947-01-01", 20, 35]],
+   "same": {"The Joe Mattock Entry": "Joe Mattuck"},
    "says": "\\bfate\\b|diary"
   },
   "Dark Venture": {
@@ -497,6 +540,9 @@
    "sets": {"DarkVenture": "", "DarkVenture461118TheOnlyInhabitant": "", "DarkVenture461202TheManIn206": ""},
    "years": [1945, 1947],
    "minutes": [["1945-01-01", 20, 35]],
+   "skip": [["12bd3356-a62e-4f2c-a233-4b306d73c0c3", "Dark Venture 1946.xx.xx Lucky Conners - 6ca550bc4de0014b.mp3"]],
+   "dates": {"9904b324-dcb7-44c9-86da-77a59029e4bd": "1945-08-07", "48f138ad-a889-456c-aee4-5f38ff76caf6": "1945-08-07", "38cf7a11-a358-470c-9373-7a12ce05b382": "1945-08-07", "4842bb6d-3447-4287-9f08-37eee380120c": "1945-08-07", "0ac58656-b979-41c9-85eb-6dc29ee05a08": "1945-07-31", "011410d7-7256-43d6-8bf8-dab7a53c75ed": "1946-08-24"},
+   "same": {"1946-xx-xx Impulse": "Impulse", "1946-xx-xx Lucky Connors": "Lucky Conners", "Turn About": "Turnabout"},
    "says": "dark venture|\\bventure\\b|wild ?root"
   },
   "Sleep No More": {
@@ -515,6 +561,7 @@
    "sets": {"creeps-by-night": "", "Creeps_By_Night": "", "CreepsByNight440523TheStrangeBurialOfAlexanderJordan": "", "CreepsByNight440620ThoseWhoWalkInDarkness": "", "CreepsByNight44051613WalkingDead": ""},
    "years": [1944, 1944],
    "minutes": [["1944-01-01", 18, 35]],
+   "dates": {"creeps-by-night/creeps-by-night-44-06-20-16-the-three-sisters.mp3": "1944-06-06", "creeps-by-night/creeps-by-night-44-04-25-10-those-who-walk-in-darkness.mp3": "1944-06-20"},
    "says": "creeps by|karlof+|doctor x|dr\\.? x"
   },
   "Mystery in the Air": {
@@ -533,6 +580,7 @@
    "sets": {"nightmare-peter-lorre-otr": ""},
    "years": [1953, 1954],
    "minutes": [["1953-01-01", 18, 35]],
+   "same": {"Chance of a Ghost (Sonya, a phony medium comes to believe in ghosts)": "Chance of a Ghost"},
    "says": "nightmare|lorr[ei]e?"
   },
   "Chandu the Magician": {
@@ -581,6 +629,8 @@
    "minutes": [["1932-01-01", 8, 20]],
    "daily": "1932-01-01",
    "serial": 1,
+   "skip": ["566a4b9c-0d97-487a-ba99-7fce5849350f"],
+   "same": {"episode-733": "Dr. Huer's Secret Laboratory", "episode-736": "The City of Or", "episode-737": "Trapped by the Black Substance", "the-mechanical-mole-is-trapped-underground-by-a-black-substance": "Trapped by the Black Substance", "The Mechanical Mole Underground, Part 1 of 2": "Trapped by the Black Substance"},
    "says": "\\bbuck\\b|wilma|huer|killer kane|ardala"
   },
   "The Blue Beetle": {
@@ -595,16 +645,6 @@
    "numbers": "\\((\\d{3})\\)",
    "year": "1940",
    "says": "beetle|dan garrett?|garrett"
-  },
-  "Captain Starr of Space": {
-   "station": "rocket",
-   "search": ["Captain Starr"],
-   "index": [["Captain Starr of Space", "", ""]],
-   "sets": {"CaptainStarrOfSpace1953": "", "Captain_Starr": ""},
-   "years": [1953, 1954],
-   "minutes": [["1953-01-01", 18, 35]],
-   "strip": "^1953\\.xx\\.xx - xx - |^Xxxx - Captain Starr of Space - Starr of Space 530000 ",
-   "says": "\\bstarr?\\b"
   },
   "Magic Island": {
    "station": "rocket",
@@ -627,6 +667,7 @@
    "minutes": [["1942-01-01", 20, 35]],
    "strip": "^(?:\\d{4}xx-)?Cisco ?Kid[- ](?:\\d\\w{5} (?:\\d{3} )?|Ep\\d{4}-)|-\\d\\d-19\\d\\d$",
    "not": "lone ranger",
+   "same": {"THE ANGRY CONSTA": "The Angry Constable", "BATTLE OF WAGON": "Battle of Wagon Box Corral", "THE BUTTERFIELD": "The Butterfield Overland Mail", "Cisco Meets His Sis": "The Cisco Kid Meets His Sister", "EMERALD OF THE A": "Emerald of the Aztecs", "THE FLAGSTAFF DI": "The Flagstaff Diamonds", "HORSE RACE AT FO": "Horse Race at Fort Sumpter", "THE JOHNSON COUN": "Johnson County Raid", "Marshall Lassiter's Son": "Marshal Lassiter's Son", "Marshall Riker's Revenge": "Marshal Riker's Revenge", "MARSHALL OF GOLD": "The Marshal of Goldfield", "A Medal For Marksma": "A Medal for Marksmanship", "MORBID JONES AND": "Morbid Jones and the Water Rights", "MUCH ADO ABOUT MAVE": "Much Ado About Mavericks", "Night Before The Fa": "Night Before the Fair", "OLD DINAH IN DEA": "Old Dinah of Death Valley", "OPERA IN ALBUEQU": "Opera in Albuquerque", "Opera In Albuque": "Opera in Albuquerque", "A Part for Sheriff Fanton": "A Party for Sheriff Fanton", "THE PHINNESSE BO": "The Phineas Boys", "RESCUE OF RUSTY SIL": "Rescue of Rusty Silversmith", "THE RINGCON": "The Rincon", "THE RUN ON OKLAH": "The Run on Oklahoma Lands", "SCORP JUDSONS REVEN": "Scorp Judson's Revenge", "SHOWDOWN AT SHOWLOW": "Showdown at Show Low", "SLASH RB MYSTERY": "Slash R B Mystery", "SWINDLE AT STEAM": "Swindle at Steamboat Springs", "Westward To St J": "Westward to St. Joe", "WHEN KILLERS ESC": "When Killers Escape"},
    "says": "\\bc[iy]sco\\b|\\bpancho\\b"
   },
   "Red Ryder": {
@@ -638,6 +679,7 @@
    "minutes": [["1942-01-01", 20, 35]],
    "strip": "^1945-xx-xx ",
    "not": "shepherd|bb gun|birthday",
+   "same": {"Brimstone": "Trouble Along Brimstone Way"},
    "says": "\\bred\\b|r[yi]der|little beaver|\\bbeaver\\b"
   },
   "Dr. Sixgun": {
@@ -647,7 +689,8 @@
    "sets": {"otr_drsixgun": "", "DrSixgun_718": "", "DrSixgun": ""},
    "years": [1954, 1955],
    "minutes": [["1954-01-01", 20, 35]],
-   "dates": {"c9ca9257-a234-492f-8b46-1df75e2d82aa": "", "f663c611-9764-4f5c-b4d4-42438186e8e4": "", "16bb7c50-6049-4167-af7e-a43f0bedf3d7": "", "99ef68d6-4173-46c0-9a3c-0f35e1c3dfd7": "", "b591a5ae-2f98-478d-b90d-cc91031998d8": "", "ac1581c7-343a-436c-a0e1-7dc01e4c2dd1": "", "b6792cf1-73c6-479c-af81-3aa77d6699dd": "", "8af83225-ea0d-40b0-8641-7807ee91ed20": ""},
+   "dates": {"c9ca9257-a234-492f-8b46-1df75e2d82aa": "", "f663c611-9764-4f5c-b4d4-42438186e8e4": "", "16bb7c50-6049-4167-af7e-a43f0bedf3d7": "", "99ef68d6-4173-46c0-9a3c-0f35e1c3dfd7": "", "b591a5ae-2f98-478d-b90d-cc91031998d8": "", "ac1581c7-343a-436c-a0e1-7dc01e4c2dd1": "", "b6792cf1-73c6-479c-af81-3aa77d6699dd": "", "8af83225-ea0d-40b0-8641-7807ee91ed20": "", "13f2374e-d80e-442a-a081-d7afea7c90da": "1954-09-09"},
+   "same": {"Baseball at Frenchmen's Ford": "Baseball Comes to Frenchmens Ford", "A Condemned Man Marries": "Condemned Man's Marriage", "Dr. Matson's Heart Problem: Mark Comings' Mail Order Bride": "Mark Corning's Mail Order Bride", "A Matter of Honor": "Captain Langdon's Honor", "The Hanging Judge": "Judge Parsons' 12-Man Gallows", "Baby Lillie and Belle": "Samantha Rigsby and Bert Cain", "The Resurection of Bert Cain": "Samantha Rigsby and Bert Cain"},
    "says": "six ?-?gun|ray matson|matson|pablo"
   },
   "Frontier Gentleman": {
@@ -683,7 +726,7 @@
   "Tom Mix and His Ralston Straight Shooters": {
    "station": "saddle",
    "search": ["Tom Mix"],
-   "index": [["(?:The )?Tom Mix", "", ""]],
+   "index": [["(?:The )?Tom Mix(?: (?:and His )?Ralston Straight ?Shooters)?", "", ""]],
    "sets": {"the-tom-mix-ralston-straightshooters-august-14-1945-mutual-the-mystery-of-the-vanishing-village": "", "TomMixRalstonStraightShooters": ""},
    "years": [1933, 1950],
    "minutes": [["1933-01-01", 9, 32]],
@@ -691,6 +734,9 @@
    "serial": 1,
    "strip": "^Ralston Straight Shooters |^Tm(?:\\d{4})? ?",
    "not": "recreation|discussion",
+   "skip": [["074be498-9408-47f1-9632-1b6f6d8d2675", "7131e92fe36c0cfc4f8bffe60ebb361212c02a15429fe60df67a45baac7018d2.mp3"]],
+   "dates": {"e4775cda-17fb-45af-92e0-2585c89c7720": "1948-04-30", "1fea5ee4-37bd-4868-9683-21b455685abe": "1948-04-28"},
+   "same": {"The Mystery of the Twisted Trail": "Twisted Trail", "The Mystery of Whispering Canyon": "Whispering Canyon", "The Mystery of the Raven": "The Raven"},
    "says": "tom mix|\\bmix\\b|ralston|straight ?shooter|dobie"
   },
   "Tennessee Jed": {
@@ -703,6 +749,7 @@
    "daily": "1945-01-01",
    "serial": 1,
    "strip": "^Sloane?-\\d{6}-",
+   "same": {"4512xx xxx The White Stallion": "The White Stallion", "Captured By I": "Captured by Indians", "Dalton Troubl": "Dalton Trouble"},
    "says": "tennessee|\\bjed\\b|sloan|tip ?top"
   },
   "Hawk Larabee": {
@@ -721,6 +768,7 @@
    "sets": {"OTRR_Frontier_Fighters_Singles": ""},
    "years": [1935, 1935],
    "minutes": [["1935-01-01", 9, 20]],
+   "same": {"1843 frontier fighters - oregon 54 40": "Oregon 54-40 or Fight", "Oregon": "Oregon 54-40 or Fight", "Oregon 54-40": "Oregon 54-40 or Fight", "Captain George E Pickett": "The Story of Captain George E. Pickett", "Colorado Territory": "Pike's Peak Rush - Colorado Territory", "The Comstock Lode": "Nevada and the Comstock Lode", "I. Burton Perrine": "Ira Burton Perrine", "Wild Bill Hickok": "James B. 'Wild Bill' Hickok", "Jedediah Strong Smith": "The Trail of Jedediah Strong Smith", "Steven Austin": "Stephen F. Austin", "The Taos Revolt of 1847 in New Mexico": "Massacre at Taos, New Mexico"},
    "says": "frontier fighter|frontier"
   },
   "The American Trail": {
@@ -740,6 +788,8 @@
    "years": [1950, 1966],
    "minutes": [["1950-01-01", 18, 35]],
    "strip": "^(?:Hw)?\\d{2,3} ?",
+   "dates": {"HorizonsWest/Horizons_West_10_Decision_at_Traveler_s_R.mp3": "1966-01-16", "HorizonsWest/Horizons_West_11_Clark_and_the_Horse_Thie.mp3": "1966-01-23", "HorizonsWest/Horizons_West_12_Lewis_and_the_Blackfeet.mp3": "1966-01-30", "OtrHorizonsWest13Of13Eps/Hw012LewisTheBlackfeet.mp3": "1966-01-30"},
+   "same": {"Down the Missouri to St": "Down the Missouri to St. Louis", "Mr Jefferson s Dream": "Mr. Jefferson's Dream"},
    "says": "horizons west|\\blewis\\b|\\bclark\\b"
   },
   "Sky King": {
@@ -770,6 +820,7 @@
    "strip": "\\s*\\(?First Song - .*$",
    "not": "\\bga-?\\d\\d\\b|miscellaneous radio",
    "skip": [["657d639e-bc10-4f7e-850e-34aa032751be", "american_forces_radio_vietnam_19xx-xx-xx_317077a-melody_ranch_radio_shows_gene_autry - 464d36d7d0a86f1e.mp3"], "58bfc3e6-1084-492c-8675-76b16088fa60"],
+   "same": {"Aunt Martha": "Aunt Martha's Visit", "Aunt Martha When Youre Smiling": "Aunt Martha's Visit", "Genes Friend Carol Is Kidnapped": "Carol Is Kidnapped", "Cowhand Johnny Bond Sioux City Sue": "Cowhand Johnny Bond", "Dan Furgeson Gang El Rancho Grande": "Dan Furgeson Gang", "Final Show Gene on Record": "The Final Broadcast", "Gene Accused of Murder": "Gene Is Accused of Murdering Chet Simmons", "Gene Helps Sheriff Dobb's Down Yonder": "Gene Helps Sheriff Dobbs", "Hoof and Mouth Disease Epidemic": "Hoof and Mouth Disease", "Infected Cattle Four Leaf Clover": "Infected Cattle", "Marshall Jackson": "Marshal Bart Jackson", "Mike Carter Out on the Texas Plain": "Mike Carter", "Mike Connors 1st Song - Dear Hearts different one": "Mike Connors", "No Water Dixie Cannonball": "No Water", "Old Time Cow Puncher Dear Hearts": "Old Time Cow Puncher", "Poisoned Cattle Idaho": "Poisoned Cattle", "Red Madder's Story": "Red Meadows' Story", "Red Medders": "Red Meadows' Story", "Robbed and Shot Old Fashioned Hoedown": "Robbed and Shot", "Sally Fulton / Bloom Is on the Sage": "Sally Fulton", "Smuggling of X 25 Medicine": "Smuggling of X25 Medicine", "The Vanishing Honey I'm in Love with You": "The Vanishing"},
    "says": "autry|\\bgene\\b|melody ranch|wrigley|doublemint"
   },
   "Challenge of the Yukon": {
@@ -780,6 +831,7 @@
    "years": [1938, 1955],
    "minutes": [["1938-01-01", 9, 35]],
    "daily": "1938-01-01",
+   "skip": [["ChallengeOfTheYukon", "SgtPrestonAndHisWonderDogYukonKing1.mp3"], ["ChallengeOfTheYukon", "SgtPrestonHisWonderDogYukonKing2.mp3"]],
    "says": "yukon|preston|\\bking\\b|quaker"
   },
   "The Roy Rogers Show": {
@@ -789,6 +841,8 @@
    "sets": {"The_Roy_Rogers_Show": ""},
    "years": [1944, 1955],
    "minutes": [["1944-01-01", 18, 35]],
+   "dates": {"The_Roy_Rogers_Show/Roy_Rogers_511228_The_DeBona_Gang.mp3": "1951-11-23"},
+   "same": {"xx xx The Adopted Daughter": "The Adopted Daughter", "xx xx Diamond Smuggling": "Diamond Smuggling", "xx xx Matt Barlow Story": "Matt Barlow Story", "xx xx The Missing Atomic Scientist": "The Missing Atomic Scientist", "xx xx The Upside Down Liberty Stamp": "The Upside Down Liberty Stamp", "Roy Rogers 000000 New River Rodeo": "New River Rodeo"},
    "says": "\\broy\\b|rogers|\\bdale\\b|trigger|dodge|post"
   }
  }

@@ -62,7 +62,7 @@
                     {"from": "18:00", "to": "23:00", "over": "01:00"}],
        "midnight": [{"from": "17:00", "to": "18:00", "over": "18:00", "series": ["Chandu the Magician", "The Shadow"]},
                     {"from": "21:00", "to": "01:00", "over": "03:00"}],
-       "rocket": [{"from": "17:00", "to": "19:00", "over": "19:00", "series": ["The Adventures of Superman", "Space Patrol", "Tom Corbett, Space Cadet", "Buck Rogers in the 25th Century", "Flash Gordon", "Planet Man", "Magic Island", "The Blue Beetle", "Captain Starr of Space"]},
+       "rocket": [{"from": "17:00", "to": "19:00", "over": "19:00", "series": ["The Adventures of Superman", "Space Patrol", "Tom Corbett, Space Cadet", "Buck Rogers in the 25th Century", "Flash Gordon", "Planet Man", "Magic Island", "The Blue Beetle"]},
                   {"from": "20:00", "to": "22:00", "over": "00:00"}],
        "saddle": [{"from": "17:00", "to": "20:00", "over": "20:00", "series": ["The Lone Ranger", "Challenge of the Yukon", "The Cisco Kid", "Wild Bill Hickok", "Hopalong Cassidy", "The Roy Rogers Show", "Melody Ranch", "Red Ryder", "Tom Mix and His Ralston Straight Shooters", "Tennessee Jed", "Bobby Benson and the B-Bar-B Riders", "Straight Arrow", "Sky King", "The Silver Eagle", "Lightning Jim"]},
                   {"from": "20:00", "to": "23:00", "over": "01:00"}],
@@ -117,9 +117,8 @@
      },
      "weekly": {
        "whodunit": {"Bold Venture": "Sat", "Secrets of Scotland Yard": "Mon", "Box 13": "Fri", "The Black Museum": "Tue", "The Adventures of Frank Race": "Wed", "Mystery Is My Hobby": "Thu", "That Hammer Guy": "Tue"},
-       "midnight": {"The Weird Circle": "Thu", "Obsession": "Mon", "The Devil and Mr. O": "Wed", "The Sealed Book": "Sat", "Chet Chetter's Tales from the Morgue": "Sun", "Murder at Midnight": "Fri", "Dark Venture": "Mon"},
-       "rocket": {"Captain Starr of Space": "Thu"},
-       "saddle": {"Frontier Town": "Mon", "Lightning Jim": "Tue", "Frontier Fighters": "Wed", "Dr. Sixgun": "Thu", "Melody Ranch": "Sun", "Horizons West": "Sat"},
+       "midnight": {"The Weird Circle": "Thu", "Obsession": "Mon", "The Devil and Mr. O": "Wed", "The Sealed Book": "Sat", "Chet Chetter's Tales from the Morgue": "Sun", "Dark Venture": "Mon"},
+       "saddle": {"Frontier Town": "Mon", "Lightning Jim": "Tue", "Frontier Fighters": "Wed", "Dr. Sixgun": "Thu", "Melody Ranch": "Sun"},
        "laugh": {"The Damon Runyon Theatre": "Mon", "Bright Star": "Sat", "Meet Corliss Archer": "Thu"}
      },
      "short": 26,

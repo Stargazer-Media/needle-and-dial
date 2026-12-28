@@ -215,7 +215,7 @@ places every one and every station's week ends when it should.
   |---|---|---|
   | Whodunit | 6 to 11 PM | 5 to 6 PM: Perry Mason, I Love a Mystery, Dick Tracy, The Shadow of Fu Manchu |
   | Midnight | 9 PM to 1 AM | 5 to 6 PM: Chandu the Magician on weekdays, The Shadow on Sundays |
-  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM: Superman, Space Patrol, Tom Corbett, Buck Rogers, Flash Gordon, Planet Man, Magic Island, The Blue Beetle, Captain Starr of Space |
+  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM: Superman, Space Patrol, Tom Corbett, Buck Rogers, Flash Gordon, Planet Man, Magic Island, The Blue Beetle |
   | Prairie | 8 to 11 PM | 5 to 8 PM: The Lone Ranger, Challenge of the Yukon, The Cisco Kid, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Red Ryder, Tom Mix, Tennessee Jed, Bobby Benson, Straight Arrow, Sky King, The Silver Eagle, Lightning Jim |
   | Laugh Line | 7 to 10 PM | |
 
@@ -238,10 +238,9 @@ places every one and every station's week ends when it should.
   without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call of
   6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
   Adventures of Frank Race, Box 13, Bold Venture, Mystery Is My Hobby and That Hammer Guy; Midnight's Obsession, The
-  Devil and Mr. O, The Weird Circle, Murder at Midnight, The Sealed Book, Chet Chetter's Tales from the Morgue and Dark
-  Venture; Rocket's Captain Starr of Space; Prairie's Frontier Town, Lightning Jim, Frontier Fighters, Dr. Sixgun,
-  Horizons West and Melody Ranch, whose undated half follows its dated one;
-  Laugh Line's The Damon Runyon Theatre and Bright Star.
+  Devil and Mr. O, The Weird Circle, The Sealed Book, Chet Chetter's Tales from the Morgue and Dark Venture; Prairie's
+  Frontier Town, Lightning Jim, Frontier Fighters, Dr. Sixgun and Melody Ranch, whose undated half follows its dated
+  one; Laugh Line's The Damon Runyon Theatre and Bright Star.
 - **Marathons.** Saturday and Sunday from 1 PM, each station plays one series for one to three hours by the length of
   its run (200 episodes or more, three; 100, two; 26, one), from where its last marathon ended, the series in turn,
   longest run first. A series' first marathon starts halfway through its run, so its marathons and its evenings don't
