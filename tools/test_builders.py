@@ -29,7 +29,8 @@
    would have 1926's, so records added to its catalog wait for the measuring's gramophone library before they merge.
 9. 558's weeks air one tape of each show (28 Dec 2026): none that another tape stands for (research/pirates/copies.py), and
    none that comes back, itself or as a tape with a stretch of the same recording, in less than plan558.py's fewest weeks,
-   but for the hours laid out by hand.
+   but for the hours laid out by hand. And a day that a ship is remembered for has that ship's tapes of it, each on its own
+   date: John Peel's last night on Radio London starts at midnight on 14 August, not a night later.
 """
 import collections
 import json
@@ -434,6 +435,7 @@ import plan558  # noqa: E402
 tapes = {x['key']: x for x in plan558.Tapes().all}
 by_hand = json.loads((ROOT / 'research' / 'pirates' / 'opening.json').read_text(encoding='utf-8'))['am558']
 laid_out, last = json.loads((ROOT / 'research' / 'pirates' / 'weeks' / 'am558.json').read_text(encoding='utf-8')), {}
+kept_days, EASTERS = set(), {'03-26', '03-28', '03-29', '04-10', '04-14', '04-15'}  # Easter's are laid out by hand
 for n, (week, rows) in enumerate(sorted(laid_out.items())):
     hands = {(r[1], r[2]) for r in by_hand.get(week, [])}
     on = {f'{i}/{f}' for _, i, f, *_ in rows if (i, f) not in hands}
@@ -442,7 +444,16 @@ for n, (week, rows) in enumerate(sorted(laid_out.items())):
     again = sorted(k for k in on & set(tapes) if any(n - last.get(t, -99) < plan558.SHORT for t in (k, *tapes[k]['twins'])))
     check(not again, f'558: in the week of {week}, {len(again)} tapes are back in less than {plan558.SHORT} weeks: {again[:3]}')
     last.update(dict.fromkeys(on, n))
-print(f'558: {len(laid_out)} weeks, one tape of each show')
+    start = plan558.monday(plan558.datetime.date.fromisoformat(week))
+    for at, i, f, a, _ in rows:
+        x = tapes.get(f'{i}/{f}')
+        if x and x['event'] and x['hours'] and (i, f) not in hands:
+            began = plan558.clock(start, at + plan558.BREAK + plan558.LEAD - a)
+            check((began.month, began.day) == (x['date'].month, x['date'].day), f"558: a tape of {x['day']} is on as of {began:%Y-%m-%d %H:%M}: {x['t']}")
+            kept_days.add(f'{began:%m-%d}')
+timed_days = {x['day'][5:] for x in tapes.values() if x['day'] in plan558.DAYS and x['event'] and x['hours']}
+check(timed_days <= kept_days | EASTERS, f'558: remembered days with nothing of their own on: {sorted(timed_days - kept_days - EASTERS)}')
+print(f'558: {len(laid_out)} weeks, one tape of each show; {len(timed_days)} remembered days')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

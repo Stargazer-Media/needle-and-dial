@@ -365,8 +365,12 @@ one (`nl` in `research/pirates/ships.py`).
   is in London, except on the ships off Holland, which kept its time: an hour ahead in winter from 1971. Their tapes are set
   back that hour, and so are Caroline's from after she crossed to England where a name goes by Holland's clock (`hollands`
   in `ships.py`). A tape already under way when the one before it ends is joined in progress, as a listener turning the dial
-  would. A tape without hours fills in where none with them is left, near the hours its DJs kept. A tape of Christmas, of a
-  station's first or last day, or of the night a ship went down waits for its date.
+  would. A tape without hours fills in where none with them is left, near the hours its DJs kept.
+- **558: the days the ships are remembered for.** A tape of a station's first or last day, of the night a ship went down or
+  of Christmas waits for its own date (`KEPT`, `DAYS` and `FEASTS` in `plan558.py`), and on that day it comes before any
+  other. So 24 May is Laser 558's, with what survives of its first day, in 1984, and its birthday a year later for the rest;
+  and John Peel's last night on Radio London starts at midnight on 14 August. The small hours count as the night before's,
+  as the schedule's day goes from 5 AM to 5 AM in London. The same day's other tapes aren't on in the nine weeks before it.
 - **558: one show, one tape.** The collectors copied each other's tapes, and a show can be on the Archive five times, under
   names that don't agree on its day. `copies.py` finds the copies by their sound, from the Archive's pictures of it: 394 of
   2,729 tapes were copies of others (28 Dec 2026), and 219 of the rest share a stretch with another. `ships.py` keeps the

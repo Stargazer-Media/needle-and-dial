@@ -11,7 +11,7 @@ Each week is laid out a day at a time: of all the ways to run tapes one after an
 best (WORTH), which favors tapes made at this time of the year, at this hour, on this day of the week, from another ship than
 the one before. Nothing said on a tape counts for or against it. What a week airs doesn't come back for REST weeks, or
 where no other tape is left for an hour, for fewer. A tape of Christmas, Easter or Whit Monday, of a station's first or last
-day, or of the night a ship went down waits for its own date (KEPT, DAYS, FEASTS).
+day, or of the night a ship went down waits for its own date (KEPT, DAYS, FEASTS), and there it comes before any other.
 
   python3 research/pirates/plan558.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
   python3 research/pirates/plan558.py --mend WEEK ITEM/FILE...   lay out only the stretches of a week that these tapes have
@@ -38,7 +38,7 @@ WAIT = 240  # the most seconds a tape with its hours may be waited for: the ship
 LEFT = 2100  # the least of a tape left when it's joined in progress
 PLACED = 200  # how many of the tapes without hours are looked at for a day
 LONG = 4 * 3600  # the most of one tape
-MOST = 6  # hours a day from one station in one place, past which its tapes count for less
+MOST = 6  # hours a day from one station in one place, past which its tapes count for less; a day the ship is remembered for is its own, as long as its tapes last
 SAME = 4 * 3600  # the most of one station's same day, tape after tape
 REST = 9  # weeks before a tape comes back
 SHORT = 4  # and the fewest, where no other tape is left for an hour
@@ -84,8 +84,11 @@ class Tapes:
             name = x['f'].split('/')[-1]
             x['date'] = datetime.date.fromisoformat(x['day']) if x['day'] else None
             x['on'] = x['hours'][0] * 60 if x['hours'] else None  # seconds after midnight
+            # the day of the schedule it was made on, which goes from 5 AM to 5 AM: the small hours are the night before's
+            x['eve'] = x['date'] - datetime.timedelta(days=1) if x['date'] and x['on'] is not None and x['on'] < 5 * 3600 else x['date']
             x['who'] = ships.djs(x)
             x['kept'] = bool(KEPT.search(x['t'])) or x['day'] in DAYS or (x['date'] is not None and x['date'].month == 1 and x['date'].day == 1)
+            x['event'] = x['kept'] and not (x['date'] and (x['date'].month, x['date'].day) in FEASTS)  # its ship's own day, not everybody's
             x['rough'] = bool(ROUGH.search(name))
             x['of'] = m[1].upper() if (m := NUMBER.search(name)) else re.sub(r'\W+', ' ', m[1] or m[2]).strip().lower() if (m := PART.match(name)) else ''  # whose tape, or what, it's one of
             x['part'] = [int(n) if n.isdigit() else n for n in re.split(r'(\d+)', name.upper())]
@@ -97,6 +100,7 @@ class Tapes:
                     for m in range(x['hours'][0], x['hours'][1], 60):
                         n[m // 60 % 24] += 1
         self.usual = {dj: [k / max(n) for k in n] for dj, n in hours.items()}
+        self.remembered = {(x['st'], x['day']) for x in self.all if x['event'] and x['date']}
         by = {x['key']: x for x in self.all}
         for x in self.all:  # those that share a stretch with it; two of one day with their hours are told apart by those
             x['twins'] = {k for k in x.get('twins', ()) if k in by and not (x['hours'] and by[k]['hours'] and x['day'] == by[k]['day'] != '')}
@@ -107,15 +111,25 @@ class Tapes:
         return max(known) if known else (0.5 if hour < 6 else 0.25)
 
 
+def until(x, day):
+    """The days from a day to a tape's own date, the next time that comes round: 0 on the date itself."""
+    return (x['eve'].replace(year=2000) - day.replace(year=2000)).days % 366
+
+
+def on_its_date(x, at):
+    """Whether a moment is on the date a tape was made, of any year."""
+    return (at.month, at.day) == (x['date'].month, x['date'].day)
+
+
 def season(x, day):
     """What its date adds to a tape's worth on a day: the most on its own date, less for four weeks after it; and it's held
     back in the weeks before it, so that it can come on the day itself."""
     if not x['date']:
         return 0
-    since = (day.replace(year=2000) - x['date'].replace(year=2000)).days % 366
-    if since == 0:
-        return 0.9
-    ahead = 366 - since
+    ahead = until(x, day)
+    if ahead == 0:
+        return 1.6 if x['day'] in DAYS else 1.2 if x['kept'] else 0.9  # a remembered day's own first, and the day itself before its anniversaries
+    since = 366 - ahead
     if ahead <= 7 * REST:
         return -0.5
     return 0.45 * max(0, 1 - since / 35) - 0.15 * max(0, min(since, ahead) - 90) / 93
@@ -186,7 +200,8 @@ def lay(tapes, used, start, t0, end, last):
             break
         hours = {}
         for _, x, _, run in out:
-            hours[x['place']] = hours.get(x['place'], 0) + run / 3600
+            if not x['event']:
+                hours[x['place']] = hours.get(x['place'], 0) + run / 3600
         over = {k: h - MOST for k, h in hours.items() if h > MOST}
         if not over:
             break
@@ -216,12 +231,14 @@ def way(tapes, used, start, t0, end, last, less, out_of_place, out_today, rest):
     here = clock(start, t0 + 3600).date()
     timed, loose = [], []
     for x in tapes.all:
-        if x['kept'] and (not x['date'] or apart(x['date'], here) > (1 if x['date'].month == 12 else 0)):
+        if x['kept'] and (not x['date'] or apart(x['eve'], here) > (1 if x['date'].month == 12 and x['date'].day in (24, 25, 26) else 0)):
             continue
         if x['date'] and x['date'].month == 12 and x['date'].day > 10 and (here.month, here.day) < (12, 10):
             continue  # December's tapes are full of Christmas
-        if x['date'] and (x['date'].month, x['date'].day) in FEASTS and apart(x['date'], here) > 2:
-            continue
+        if x['date'] and (x['date'].month, x['date'].day) in FEASTS and apart(x['eve'], here) > (2 if x['date'].day in (24, 25, 26) else 0):
+            continue  # Christmas lasts a few days, New Year's Eve one
+        if not x['kept'] and (x['st'], x['day']) in tapes.remembered and 0 < until(x, here) < 7 * (REST + 1):
+            continue  # it may be of the same show as those that wait for that day, which would then rest on it
         if x['key'] in out_today:
             continue
         if x['on'] is not None:
@@ -258,6 +275,8 @@ def way(tapes, used, start, t0, end, last, less, out_of_place, out_today, rest):
                     continue
                 into = 0 if into < 60 else into
             run = min(x['d'] - into, LONG)
+            if x['event'] and not on_its_date(x, now + datetime.timedelta(seconds=wait - into)):
+                continue  # the day's last hour may be the next one's first
             if free(x, used, rest, into, into + run):
                 moves.append((x, into, run, wait))
         for x, at in places:
@@ -275,12 +294,12 @@ def way(tapes, used, start, t0, end, last, less, out_of_place, out_today, rest):
             run -= over
             if run < (300 if over else 1200):
                 continue
-            v = run / 60 * (worth(x, tapes, now, here, before) - less.get(x['place'], 0)) - 14 - 0.12 * into / 60 - 0.5 * wait / 60 + 6 * x['tie']
+            v = run / 60 * (worth(x, tapes, now, here, before) - (0 if x['event'] else less.get(x['place'], 0))) - 14 - 0.12 * into / 60 - 0.5 * wait / 60 + 6 * x['tie']
             on = run_on + run if follows(x, before) else run
             if spare:
                 v -= 0.5 * run / 60
             if on > run:
-                v += 0.15 * run / 60 + 12 if on <= SAME or season(x, here) == 0.9 else -0.4 * run / 60
+                v += 0.15 * run / 60 + 12 if on <= SAME or season(x, here) >= 0.9 else -0.4 * run / 60
             to = int(t + wait + BREAK + LEAD + run + 0.999)
             k = to // 60
             if k not in node or score + v > node[k][0]:
