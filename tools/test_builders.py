@@ -27,7 +27,9 @@
 8. Every side of the Gramophone's catalog has been measured (6 Dec), every year's and its Sunday hour's: the measuring
    that goes by what plays now (its catalog library) would leave a year's records unmeasured until they air, as it
    would have 1926's, so records added to its catalog wait for the measuring's gramophone library before they merge.
-9. The comedies' titles, off their files and the radio index, read as titles do (research/comedies/pick.py, 28 Dec).
+9. The comedies' titles, off their files and the radio index, read as titles do (research/comedies/pick.py, 28 Dec). Of a
+   broadcast's copies a whole one airs before one with its commercials cut out, unless that one is far clearer (hear.py),
+   and a show filed under another's name stands by itself once it's titled by hand (copies.py).
 """
 import collections
 import gzip
@@ -443,6 +445,27 @@ for raw, want in TITLES.items():
 byhand = pick.titled({'d': '', 'n': 31, 't': 'A Little Boy Named'}, {'titles': {'#31': 'The Runaway Boy'}, 'rename': [['Boy', 'Man']]})
 check(byhand == 'The Runaway Boy', f'a title put right by hand airs as {byhand!r}')
 print(f"the comedies' titles: {len(TITLES) + 1} read")
+
+# Which of a broadcast's copies airs, by how long each is and how clear (research/comedies/hear.py), and a show filed under
+# another's name, apart from it once it has a title by hand (copies.py).
+import copies  # noqa: E402
+import hear  # noqa: E402
+
+CHOICES = [('a whole copy before a clearer one with its commercials cut out', [(29.5, 20), (24, 28)], 0),
+           ('one with its commercials cut out that sounds far better', [(29.5, 15), (24, 30)], 1),
+           ('one that can start on the half hour before one that runs past it', [(30.2, 30), (29.6, 28)], 1),
+           ("one without another program's half hour after it", [(29.5, 20), (59, 40)], 0)]
+for what, two, want in CHOICES:
+    cs = [{'i': 'a-set', 'f': f'{n}.mp3', 's': round(60 * minutes), 'k': 64, 'x': False} for n, (minutes, _) in enumerate(two)]
+    got = hear.choose(cs, [{'voice': -12, 'floor': -12 - clear, 'top': 5, 'clip': 0} for _, clear in two], 1800)
+    check(got == want, f'of two copies it should be {what}, not number {got}')
+show = {'index': [], 'sets': {'a-set': None}, 'years': [1939, 1953], 'minutes': [['1939', 20, 40]], 'daily': '1939-01-01'}
+stray = {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1790, 64], ['Show xx-xx-xx Girl Trouble.mp3', 1790, 64]]}}
+for named, want in (({}, [('1952-09-28', 'Girl Trouble', 2)]),
+                    ({'a-set/Show xx-xx-xx Girl Trouble.mp3': 'Detention'}, [('1952-09-28', 'Girl Trouble', 1), ('', 'Detention', 1)])):
+    got = [(b['d'], b['t'], len(b['c'])) for b in copies.kept('Show', {**show, 'undated': 'all', 'named': named}, stray)]
+    check(got == want, f'two files of one title, {len(named)} of them titled by hand: {got}')
+print(f"the comedies' copies: {len(CHOICES) + 2} choices tried")
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

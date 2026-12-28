@@ -287,8 +287,8 @@ promo tonight et: Tonight from seven to ten Eastern: the comedies, as they first
 promo tonight ct: Tonight from six to nine: the comedies, as they first aired. Laugh Line, twelve-forty.
 promo tonight mt: Tonight from five to eight: the comedies, as they first aired. Laugh Line, twelve-forty.
 promo tonight pt: Today from four to seven: the comedies, as they first aired. Laugh Line, twelve-forty.
-# The classic comedies added in January 2027, waiting for Matt to hear them: the shows, the daily quarter hours, and the
-# marathons' names below.
+# The classic comedies added in January 2027, approved 28 Dec 2026: the shows, the daily quarter hours, and the marathons'
+# names below.
 promo more: Fibber McGee and Molly, Burns and Allen, Bob Hope and Red Skelton, as they first aired. Laugh Line, twelve-forty.
 promo quarters et: Today from five to seven Eastern: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.
 promo quarters ct: Today from four to six: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.
