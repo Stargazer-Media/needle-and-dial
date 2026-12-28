@@ -172,7 +172,7 @@ SAME = 90  # seconds: two files of one show and day this near in length are the 
 # them is taken to be about it, and the days it can be on
 HOLIDAYS = [(re.compile(p, re.I), made, on) for p, made, on in (
     (r'hallow', ((10, 28), (10, 31)), ((10, 25), (11, 1))), (r'thanksgiv', ((11, 22), (11, 28)), ((11, 20), (11, 28))),
-    (r'x-?mas|christmas', ((12, 14), (12, 25)), ((12, 10), (12, 26))), (r'new.?year', ((12, 26), (1, 1)), ((12, 26), (1, 3))),
+    (r'x-?mas|christmas|stockingful', ((12, 14), (12, 25)), ((12, 10), (12, 26))), (r'new.?year', ((12, 26), (1, 1)), ((12, 26), (1, 3))),
     (r'(?:july|jul).?4(?:th)?(?!\d)|KAOS7409', ((7, 2), (7, 5)), ((7, 1), (7, 7))), (r'final show', None, ((10, 15), (10, 29))))]
 
 
@@ -244,6 +244,21 @@ def _letters(x):
     return re.sub(r'\W|_', '', x['parts'][0][1].split('/')[-1].lower())
 
 
+# The sessions whose names don't come out right from their uploads' titles
+BANDS = {
+    '': 'Interviews from the Old Settler’s Music Festival, 2009',
+    'Clyde & Clems Whiskey Business': 'Clyde & Clem’s Whiskey Business',
+    'Down Here Band 1-1-08': 'Down Here Band',
+    'Fat Man and Little Boy:The Atomic Duo': 'Fat Man and Little Boy: the Atomic Duo',
+    'JAH ROOTS - Live In Austin': 'Jah Roots',
+    'Mike and The Moonpies': 'Mike & The Moonpies',
+    'Smooth & Demented-The Early': 'Smooth & Demented: the early recordings',
+    'Sons of Perdition-live from Hole in the Wall': 'Sons of Perdition, live from the Hole in the Wall',
+    'South Austin Jug Band 2008': 'South Austin Jug Band',
+    'The Down Here Band': 'Down Here Band',
+}
+
+
 def sessions():
     """The bands who played for Austin's KAOS while it was on 95.9 FM, until the FCC took its transmitter on 28 October 2010:
     a session each, its songs in the order they were played. Each fills what a show leaves of its hours."""
@@ -255,5 +270,5 @@ def sessions():
         if not parts:
             continue
         band = re.sub(r'\s*(?:\.\.\.|-|–|:)?\s*\(?\b(?:l+ive|interview\w*)?\s*(?:on|from|at|for)?\s*(?:free radio )?KAOS\b.*$', '', item['title'], flags=re.I).strip(' -.…')
-        out.append({'src': 'kaos', 'show': 'kaossessions', 't': band, 'day': '', 'posted': item['uploaded'], 'wd': None, 'suits': tuple(ANY), 'parts': parts, 'd': lasts(parts)})
+        out.append({'src': 'kaos', 'show': 'kaossessions', 't': BANDS.get(band, band).replace("'", '’'), 'day': '', 'posted': item['uploaded'], 'wd': None, 'suits': tuple(ANY), 'parts': parts, 'd': lasts(parts)})
     return out

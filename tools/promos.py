@@ -30,7 +30,8 @@ marathon's series, the writer of the week), '' for none; opener is 1 for a line 
   Pacific), so each is heard on its two days, and only then, in all four mainland zones.
 - Easter (catalog/easter.json, in the year it's built for): the line of each station that has one ("easter"), from the
   Monday before until the first of its Easter Sunday programs starts, or on Whodunit and Prairie, whose afternoon starts
-  with shows the line doesn't name, the first it does (EASTER_NAMES); and every station's greeting ("easter-greeting")
+  with shows the line doesn't name, the first it does (EASTER_NAMES), and on the pirates, whose Easter is in their own
+  weeks, EASTER_PIRATES; and every station's greeting ("easter-greeting")
   from 6 AM Eastern on Easter Sunday to 3 AM on the Monday.
 """
 import datetime
@@ -59,6 +60,9 @@ OPENED = {'whodunit': ['shows'], 'midnight': ['shows'], 'rocket': ['shows'], 'sa
           'storytime': ['kinds', 'children', 'scifi', 'ghosts']}
 APOLLO = (19, 11)  # Apollo 8's tape on Christmas Eve, Eastern (FEED_BREAKS)
 EASTER_NAMES = {'whodunit': 'Nick Carter 48-03-28', 'saddle': 'Crisis At Easter Creek'}  # the program a station's Easter line runs until, by its file's name
+# The pirates' Easter is in their own weeks (research/pirates), not the season's catalog. What each one's line runs until, in
+# hours from Easter Sunday's midnight: 558's Top 500 starts on Good Friday at 5 AM, and Boulder's Easter show on Sunday at 2 PM.
+EASTER_PIRATES = {'am558': 5 - 48, 'fm879': 14}
 
 
 def slug(s):
@@ -82,7 +86,7 @@ def easter_firsts(cat):
         out[key] = [int(at[:2]) + int(at[3:]) / 60 for d, at, name in rows if d == md and EASTER_NAMES.get(key, '') in name]
     for key, rows in cat['only'].items():
         out[key] = out.get(key, []) + [r[4] for r in rows if r[0] == md]
-    return {key: (day, min(v)) for key, v in out.items() if v}
+    return {key: (day, min(v)) for key, v in out.items() if v} | {key: (day, h) for key, h in EASTER_PIRATES.items()}
 
 
 def windows(k, cat):
