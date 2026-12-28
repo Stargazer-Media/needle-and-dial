@@ -11,6 +11,7 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   gramophone the Gramophone's whole library (catalog/gramophone.json): its rotation and its Sunday hour's sacred records,
             every year's, not only those that play now (6 Dec 2026: its records of 1926 play from 1 January)
   holiday   the Christmas and New Year's programs (research/christmas/details.py --list)
+  easter    Easter's programs, records and poems (research/easter/build.py --list)
   otr       the old-time radio stations' whole libraries (catalog/), not only a week's crate: every episode of
             their series (5 Dec 2026), to measure ahead of the weeks that play them
   storytime Story Hour's whole library (catalog/storytime.json), not only a week's crate: every story, every reading
@@ -33,7 +34,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'otr', 'storytime', 'more', 'spots', 'kotw')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'easter', 'otr', 'storytime', 'more', 'spots', 'kotw')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 
 
@@ -52,6 +53,9 @@ def write(library):
     elif library == 'holiday':
         run('python3', 'research/christmas/details.py', '--list')
         shutil.copy(os.path.join(ROOT, 'dist', 'holiday-all.json'), OUT)
+    elif library == 'easter':
+        run('python3', 'research/easter/build.py', '--list')
+        shutil.copy(os.path.join(ROOT, 'dist', 'easter-all.json'), OUT)
     elif library == 'jukebox':
         lib = json.load(open(os.path.join(ROOT, 'catalog', 'jukebox.json'), encoding='utf-8'))
         files = [{'pool': 'juke', 'id': p[0], 'f': p[1], 'd': int(p[2]), 't': p[4]} for p in (e.split('|') for e in lib['e'])]

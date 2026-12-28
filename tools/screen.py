@@ -8,8 +8,9 @@
   gramophone   catalog/gramophone.json   ~/screen/gramophone.txt   ND_GRAMOPHONE_SCREEN  built in the browser, 25 Nov
   commercials  catalog/ads.json          ~/screen/commercials.txt  ND_COMMERCIALS_SCREEN built in the browser, 25 Nov
 
-with their Christmas and New Year's records (catalog/holiday.json) for the Jukebox and the Gramophone. The other
-stations' catalogs were never screened by a word list, and 840's (WEMP and KOTW) have none either (Matt, 20 Dec 2026). The lists stay outside the repository; Matt keeps them.
+with their Christmas and New Year's records (catalog/holiday.json) for the Jukebox and the Gramophone, and Easter's for
+those two and 6925 (catalog/easter.json). The other stations' catalogs were never screened by a word list, and 840's (WEMP
+and KOTW) have none either (Matt, 20 Dec 2026). The lists stay outside the repository; Matt keeps them.
 
 The Jukebox and the Gramophone share one list since 2 Dec, word for word; this warns when the two files differ (above
 a "# Gramophone only" line, should the Gramophone ever need a section of its own again). That list reads titles, not
@@ -97,6 +98,12 @@ def shared(path):
     return out
 
 
+def season(name):
+    """The catalog of a season's programs: Christmas and New Year's (holiday) or Easter's; empty where there is none."""
+    p = ROOT / 'catalog' / f'{name}.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
+
+
 def entries(station):
     """(item, file, text to screen, key, performers) for each recording in a station's catalogs. The text is what that
     station's own screen reads: 6925's, a recording's station or title, its card line and its file name; the
@@ -105,8 +112,8 @@ def entries(station):
     commercials', the file name and the title."""
     if station == '6925':
         cat = json.loads((ROOT / 'catalog' / 'numbers.json').read_text(encoding='utf-8'))
-        for group in ('p', 'f', 'h'):
-            for x in cat.get(group, []):
+        for group in ('p', 'f', 'h', 'easter'):
+            for x in season('easter').get('numbers', {}).get('p', []) if group == 'easter' else cat.get(group, []):
                 for e in x['e']:
                     f, _, name, line = (e.split('|') + ['', '', '', ''])[:4]
                     yield x['i'], f, ' '.join([name, line, f]), x['i'] + '#' + hashlib.sha1((x['i'] + '/' + f).encode()).hexdigest()[:12], ''
@@ -118,8 +125,7 @@ def entries(station):
                 yield item, f, ' '.join([f.replace('_', ' ').replace('--', ' '), title]), None, ''
     else:
         sources = [json.loads((ROOT / 'catalog' / f'{station}.json').read_text(encoding='utf-8'))['e']]
-        holiday = json.loads((ROOT / 'catalog' / 'holiday.json').read_text(encoding='utf-8'))
-        sources.append(holiday.get(station, {}).get('e', []))
+        sources += [season(name).get(station, {}).get('e', []) for name in ('holiday', 'easter')]
         for es in sources:
             for e in es:
                 p = (e.split('|') + [''] * 6)[:6]

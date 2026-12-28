@@ -94,6 +94,7 @@ NAMES = {
 TITLES = {('OTRR_Dragnet_Singles', '22 Rifle for Christmas'): '.22 Rifle for Christmas',
           ('OTRR_Dragnet_Singles', 'The Big New Years'): "The Big New Year's",
           ('OTRR_Romance_Ranchos_Singles', 'Christmas at Misson San Gabriel'): 'Christmas at Mission San Gabriel',
+          ('OTRR_Jack_Benny_Singles_1945-1946', 'Aboard the Saratoga (4 days before it sank)'): 'Aboard the USS Saratoga',  # she sank on 25 July 1946, three months after
           ('csw_2019_1912_librivox', 'In Memorium'): 'In Memoriam'}
 CHRISTMAS_BOOKS = ['csw_2019_1912_librivox', 'christmasshortworks2025_2512_librivox']
 TRACK_NO = re.compile(r'^\d{1,3}\s*[-–.]\s*')

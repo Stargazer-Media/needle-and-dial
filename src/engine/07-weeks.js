@@ -246,8 +246,10 @@ function makeScheduler(P, opt = {}) {
   // the listing before it, or a break inside it.
   const isStart = (S, g) => S.type === 'music' ? (g.k === 'music') : (g.k === 'prog' && (!g.pi || !!g.joined)) || ((g.k === 'signon' || g.k === 'signoff') && !g.n);
   const goesOn = (g) => (g.pi > 0 && !g.joined) || g.pi === -1 || ((g.k === 'signon' || g.k === 'signoff') && g.n > 0);
-  // A listing's time: a talk show's from its slot's start, its opening break with it (at0, 06-talk.js); else its start.
-  const listAt = (g) => (g.at0 != null && !g.joined ? g.at0 : g.s);
+  // A listing's time: a talk show's from its slot's start, its opening break with it (at0, 06-talk.js); else its start, or
+  // the minute it's heard from, when only the load gap ahead of its recording (lead) comes before that minute: a season's
+  // program set for 6:30 (holSet) is listed at 6:30, not at 6:29.
+  const listAt = (g) => { if (g.at0 != null && !g.joined) return g.at0; const m = Math.ceil(g.s / 60) * 60; return g.k === 'prog' && g.lead && m - g.s <= g.lead ? m : g.s; };
   // In a talk show's opening break: the show it opens, which is on now.
   const opening = (c) => { for (let j = c.i + 1; j < c.segs.length && j <= c.i + 80; j++) { const g = c.segs[j]; if (g.k === 'prog') return !g.pi && g.at0 != null && !g.joined && g.at0 <= c.segs[c.i].s ? g : null; } return null; };
   // The next n program starts after now, before until if given: a list of what's next that names only a time stops a day
@@ -263,7 +265,7 @@ function makeScheduler(P, opt = {}) {
   // the next week (13 Dec 2026); a day that runs past the turn of the week, west of Eastern, does.
   const between = (S, from, to) => {
     const out = []; let { segs, i, base, week } = at(S, from), cur = null;
-    if (base + segs[i].s < from) i++;
+    if (base + Math.max(segs[i].s, listAt(segs[i])) < from) i++;
     for (let guard = 0; guard < 200000; guard++, i++) {
       if (i >= segs.length) { week++; base = weekStart(week); if (base >= to) break; segs = forWeek(S, week); i = 0; }
       const g = segs[i], t = base + g.s;

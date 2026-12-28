@@ -5,7 +5,8 @@
    byte: 6925's library, the Jukebox's, Mission Control's catalog, the Christmas picks and the library build's (Matt's
    picks of 5 Dec: the Christmas programming's additions and the programming made again with them; the Gramophone's,
    Free Form's, the Taper's Section's and Nocturne's additions, the last two stations' second round among them; the
-   old-time radio stations' and Story Hour's whole libraries). A change to a builder's
+   old-time radio stations' and Story Hour's whole libraries; Easter's programs, with the page they're heard on
+   before they air). A change to a builder's
    parsing or rules then shows in this test until its catalog is built again and committed, so every change to what
    airs is a change someone reviews. The builders screened with a private list run without it (--no-screen), from
    the holds they recorded (held.json), as CI has no list.
@@ -36,6 +37,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'research' / 'numbers'))
@@ -57,7 +59,7 @@ BUILDS = [
     ('research/numbers/curate.py', ['--no-screen'], ['research/numbers', 'catalog/measurements.json', 'src/stations.json'],
      ['catalog/numbers.json', 'research/numbers/held.json', 'research/numbers/curate.md']),
     ('research/jukebox/catalog.py', ['--no-screen'], ['research/jukebox', 'catalog/measurements.json', 'src/stations.json'],
-     ['catalog/jukebox.json', 'research/jukebox/held.json', 'research/jukebox/left-out.json']),
+     ['catalog/jukebox.json', 'research/jukebox/held.json', 'research/jukebox/left-out.json', 'research/jukebox/easter.json']),
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
     ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),
     # Matt's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).
@@ -86,6 +88,11 @@ BUILDS = [
     ('research/spots/build.py', [], ['research/spots', 'research/library/spots.json.gz', 'tools/wemp_week.py', 'tools/wemp_points.py', 'tools/mp3_marks.py', 'tools/ndlib.py',
                                      'src/stations.json', 'src/site.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json'],
      ['catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json']),
+    # And Easter's programs, on the dates of the year they stand for.
+    ('research/easter/build.py', ['--year', json.loads((ROOT / 'catalog' / 'easter.json').read_text(encoding='utf-8'))['from'][:4]],
+     ['research/easter', 'research/library', 'research/archive.py', 'research/scrub.py', 'research/jukebox/easter.json',
+      *[f'catalog/{k}.json' for k in ('whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'nocturne', 'tapers', 'numbers', 'jukebox')]],
+     ['catalog/easter.json']),
 ]
 # What a build without the list says about it differs from what a screened one says: the line that says so is left
 # out of the comparison.
@@ -116,6 +123,21 @@ for script, args, reads, writes in BUILDS:
                 got, want = (SCREEN_LINE.sub('', got) if got else got), SCREEN_LINE.sub('', want)
             check(got == want, f'{script} makes {w} other than committed: build it again and look at the difference')
         print(f'{script}: {", ".join(writes)} as committed')
+
+# And the page Easter's programs are heard on before they air: a row for every recording picked, each with a file, a
+# length and, where it has a place to jump to, a list of them (the page's script stops at anything else).
+with tempfile.TemporaryDirectory() as tmp:
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'easter' / 'listen.py'), '--out', tmp], check=True, capture_output=True, timeout=120)
+    page = (pathlib.Path(tmp) / 'easter.html').read_text(encoding='utf-8')
+    rows = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)[1])
+    H = json.loads((ROOT / 'catalog' / 'easter.json').read_text(encoding='utf-8'))
+    easters = {f"{x['i']}/{e.split('|')[0]}" for c in H.values() if isinstance(c, dict) for x in [*c.get('s', []), *c.get('p', []), *c.get('w', [])] for e in x.get('e') or x['t']}
+    easters |= {'/'.join(e.split('|')[:2]) for k in ('gramophone', 'jukebox') for e in H.get(k, {}).get('e', [])}
+    got = {urllib.parse.unquote(r['u'].split('/download/')[1]) for r in rows if '/download/' in r['u']}
+    check(got == easters, f"the page of Easter's programs: {len(easters - got)} of the catalog's not on it, {len(got - easters)} not in the catalog: {sorted(easters ^ got)[:3]}")
+    odd = [r['t'] for r in rows if not r['d'] > 0 or not isinstance(r.get('j', []), list) or ('/download/' not in r['u'] and not (pathlib.Path(tmp) / r['u']).exists())]
+    check(not odd, f"the page of Easter's programs: {len(odd)} rows it can't play: {odd[:3]}")
+    print(f"the page of Easter's programs: {len(rows)} rows, every one of the catalog's {len(easters)} recordings on it")
 
 # 2. 6925's name parser, case by case.
 cases = json.loads((ROOT / 'tools' / 'fixtures' / 'aircheck-names.json').read_text(encoding='utf-8'))['cases']
@@ -313,6 +335,11 @@ for key, whose in (('wemp', "WEMP's breaks"), ('kotw', "KOTW's breaks"), ('ads',
     check(not left, f"{whose}: {len(left)} spots not measured ({', '.join(left[:3])}): run the measuring's spots library")
     if not left:
         print(f"{whose}: all {len(spots)} commercials and announcements measured")
+# And Easter's programs, each of which has one day to play: one the measuring couldn't fetch would be a silence there.
+sound = {f"{m['id']}/{m['f']}" for m in json.loads((ROOT / 'catalog' / 'measurements.json').read_text(encoding='utf-8'))['files'] if not m.get('error')}
+check(easters <= sound, f"Easter's programs: {len(easters - sound)} not measured, or not there to be ({', '.join(sorted(easters - sound)[:3])}): run the measuring's easter library")
+if easters <= sound:
+    print(f"Easter's programs: all {len(easters)} recordings measured")
 
 # The Jukebox's records in parts (research/jukebox/catalog.py part_sets; Matt's principle, 3 Dec: a record in parts plays
 # whole): a title's part however the Library writes it, and only whole sets, one performer's in one year, marked.
@@ -357,7 +384,10 @@ check(jbc.EASTER.pattern.startswith(lib.SACRED_EASTER.pattern), "the Jukebox's E
 titles = [line.split('|')[4] for line in json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))['e']]
 check(not any(jbc.easter(t) for t in titles), f"the Jukebox: Easter records play all year: {[t for t in titles if jbc.easter(t)][:5]}")
 check('Resurrection of Ukraine' in titles and 'Inneggiamo il signor' not in titles, "the Jukebox: a patriotic song held for Easter, or Cavalleria's Easter hymn playing")
-check(left.get('Easter') == 38, f"the Jukebox: {left.get('Easter')} Easter sides kept for Easter, not 38")
+kept = [line.split('|') for line in json.loads((ROOT / 'research' / 'jukebox' / 'easter.json').read_text(encoding='utf-8'))['e']]
+hymn = [f for f in kept if len(f) > 6]  # Cavalleria's Easter hymn, a set of two; a Polish family's Easter, a part alone, plays no more than the others do
+check(left.get('Easter') == 41 and len(kept) == 40 and all(jbc.easter(f[4]) for f in kept) and [f[6] for f in sorted(hymn, key=lambda f: f[6])] == ['1/2', '2/2'],
+      f"the Jukebox: {left.get('Easter')} Easter sides kept for Easter, not 41, or {len(kept)} to play, not 40")
 # A set of two years' sides plays in its later year's week, whole: the Mad Scene (1917 and 1922) in 1922's, not 1917's.
 import ndlib  # noqa: E402
 k0 = ndlib.date_week(jlib['start'])
