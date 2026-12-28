@@ -117,5 +117,15 @@ To write one:
 - Two of the same day share the box, in the order they have in the file: put the bigger news first.
 - Look it over with `?popup=840` after the page's address (`?popup=pirates,classics` for two), by day and by night, on
   a phone too. `tools/test_popups.js` opens each on eight screens, and those of a day together.
+
+Before it goes on the site:
+
 - **Show Matt pictures of it, on a computer and on a phone, as soon as it's made** (Matt, 28 December 2026: "show me
   pop-ups when you generate them").
+- **Go over it with [Impeccable](https://github.com/pbakaus/impeccable), and adjust what that finds** (Matt, the same
+  day: "check each pop-up with Impeccable and make adjustments if necessary before they are pushed to the site"). Its
+  scan and its measures run on the built page with the pop-up up, at 1280x800 and at 390x844: `impeccable detect
+  --viewport 390x844 ADDRESS`, and `impeccable measure align --selector '#pop' --viewport 390x844 ADDRESS`. Its
+  `clarify` pass is for the words and its `polish` pass for the whole. A new layout, or two that share a box for the
+  first time, gets its `critique` too, whose reviewer comes to them fresh: the first one saw that on a phone held
+  sideways nothing showed there was a second announcement, which every check here had passed.

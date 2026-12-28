@@ -70,7 +70,7 @@ const CHECKS = [
   // 2026). So on the way to Updates it never says so here.
   ['however it is closed, it never comes back; a press on its words, or a drag that ends beside it, leaves it up', async (v) => {
     const wrong = [], page = await v.visit([pop('a', ['rocket'])]);
-    const ways = { Close: () => page.click('#popShut'), Escape: () => page.keyboard.press('Escape'), 'a press beside it': () => page.mouse.click(8, 8), 'Tune in': () => page.click('.pop-tune'), 'More in Updates': async () => { await page.evaluate(() => addEventListener('close', (e) => e.stopImmediatePropagation(), true)); await page.click('.pop-foot a'); await page.waitForURL(/updates\.html$/); } };
+    const ways = { Close: () => page.click('#popShut'), Escape: () => page.keyboard.press('Escape'), 'a press beside it': () => page.mouse.click(8, 8), 'Tune in': () => page.click('.pop-tune'), 'More in Updates': async () => { await page.evaluate(() => addEventListener('close', (e) => e.stopImmediatePropagation(), true)); await page.click('.pop-foot a'); await page.waitForURL(/updates\.html#past$/); } };
     for (const [way, close] of Object.entries(ways)) {
       if (!await comes(page)) { wrong.push(`not there to close by ${way}`); break; }
       await meant();
@@ -223,7 +223,8 @@ const CHECKS = [
   }],
   // One by itself shows whole, on each screen, with nothing over anything else and room for a thumb on each press. Two show
   // every Tune in on a tablet and a computer. On a phone they scroll, but the way out stays, and the first's Tune in shows,
-  // and the second's title, to say there's more. The last Tune in ends clear of the rule over the way out.
+  // and the second's title, to say there's more: the longest there may be on one phone, and the page's own on every screen,
+  // as closing the box closes both. The last Tune in ends clear of the rule over the way out.
   ['the longest there may be, and each of the page’s own, fits a small phone, a phone on its side, a tablet and a computer', async (v) => {
     const long = { title: 'Two new stations on 1240', text: 'Words of the usual length, as many of them as there may be. '.repeat(5).slice(0, 279) + '.' }, wrong = [];
     const own = JSON.parse(OWN), made = [pop('one', ['rocket'], -60, long), pop('two', ['rocket', 'laugh'], -60, long), pop('fact', [], -60, { ...long, link: ['See the Radio Log', '#log'] }), pop('six', ['laugh', 'whodunit', 'midnight', 'rocket', 'saddle', 'jukebox'], -60, long)];
@@ -233,11 +234,12 @@ const CHECKS = [
       await v.fresh(page, `?popup=${ids}`); await comes(page);
       for (const [width, height] of SCREENS) {
         await page.setViewportSize({ width, height }); await page.evaluate(() => new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); }));
-        const off = await page.evaluate((alone) => {
+        const off = await page.evaluate(([alone, own]) => {
           const b = document.querySelector('#pop'), of = (s) => [...b.querySelectorAll(s)].map((e) => [e.textContent.trim().slice(0, 24), e.getBoundingClientRect()]), out = [], B = b.getBoundingClientRect();
           const parts = [...of('h2'), ...of('section p'), ...of('[data-tune]'), ...of('a.pop-go'), ...of('.pop-foot button'), ...of('.pop-foot a')], inside = ([, r]) => r.top >= B.top && r.bottom <= B.bottom && r.left >= B.left && r.right <= B.right;
+          const peek = own ? 16 : innerWidth === 390 ? 24 : 0; // px of the second's title that have to show
           if (B.top < 0 || B.left < 0 || B.right > innerWidth || B.bottom > innerHeight || document.documentElement.scrollWidth > innerWidth) out.push('the box is wider or taller than the window');
-          for (const x of alone ? parts : [...of('.pop-foot button'), ...of('.pop-foot a'), ...(innerWidth === 390 ? of('#pop-h1').map(([t, r]) => [t, { ...r.toJSON(), bottom: r.top + 24 }]) : [])]) if (!inside(x) || (!alone && x[1].bottom > document.querySelector('.pop-foot').getBoundingClientRect().top && b.querySelector('#pop-h1').textContent.startsWith(x[0]))) out.push(`“${x[0]}” is out of it`);
+          for (const x of alone ? parts : [...of('.pop-foot button'), ...of('.pop-foot a'), ...(peek ? of('#pop-h1').map(([t, r]) => [t, { ...r.toJSON(), bottom: r.top + peek }]) : [])]) if (!inside(x) || (!alone && x[1].bottom > document.querySelector('.pop-foot').getBoundingClientRect().top && b.querySelector('#pop-h1').textContent.startsWith(x[0]))) out.push(`“${x[0]}” is out of it`);
           if (alone) for (const [i, [s, p]] of parts.entries()) for (const [t, q] of parts.slice(i + 1)) if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push(`“${s}” is over “${t}”`);
           if (!alone) {
             const words = b.querySelector('#popIn'), room = () => { const top = b.querySelector('.pop-foot').getBoundingClientRect().top; return of('[data-tune]').map(([, r]) => Math.round(top - r.bottom)); };
@@ -250,9 +252,31 @@ const CHECKS = [
           let to = B.top, bare = 0; for (const [, r] of of('h2,section p,.rp,.presets button,.pop-go,.pop-foot button,.pop-foot a').sort((x, y) => x[1].top - y[1].top)) { bare = Math.max(bare, r.top - to); to = Math.max(to, r.bottom); }
           if (alone && Math.max(bare, B.bottom - to) > 48) out.push(`${Math.round(Math.max(bare, B.bottom - to))} px of it are bare`);
           return out;
-        }, ids.length === 1);
+        }, [ids.length === 1, days.includes(ids)]);
         if (off.length) wrong.push(`${ids} at ${width} by ${height}: ${off.join(', ')}`);
       }
+    }
+    return wrong.join('; ');
+  }],
+  // Updates has the day's entries under Coming up until the day, and a script of its own moves them (MOVE, in
+  // tools/site_pages.py). So its clock is set to noon on each day still to come that has a pop-up, and to today. Its headings
+  // stay in sight beside what they head, in a wide window, so the first entry itself has to be in the window, date and all.
+  ['More in Updates opens on what it announced, the first of the day at the top, and in a tab of its own while the radio plays', async (v) => {
+    const page = await v.visit([pop('a', ['rocket'])]); await comes(page);
+    const link = await page.evaluate(() => { const a = document.querySelector('.pop-foot a'), off = a.target; window.SKY.power(true); return { to: a.getAttribute('href'), off, on: a.target }; }), wrong = [];
+    if (link.off || link.on !== '_blank') wrong.push(`the link's target is “${link.off}” with the radio off and “${link.on}” with it on`);
+    const { entries } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'updates.json'), 'utf8')), today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    const flat = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s/g, ' ');
+    for (const day of new Set([today, ...entries.filter((e) => e.popup && e.date > today).map((e) => e.date)])) {
+      const news = await v.ctxs[0].newPage(); let got; await news.clock.setFixedTime(new Date(`${day}T17:00:00Z`));
+      for (const [width, height] of [[390, 664], [1280, 800]]) {
+        await news.setViewportSize({ width, height }); await news.goto('about:blank'); await news.goto(new URL(link.to, page.url()).href); await news.evaluate(() => document.fonts.ready);
+        got = await news.evaluate(() => { const first = document.querySelector('#past article'), top = (e) => e.getBoundingClientRect().top; return { titles: [...document.querySelectorAll('#past h3')].map((x) => x.textContent), seen: top(first) >= 0 && top(first.closest('section').querySelector('h2')) >= 0 && first.querySelector('h3').getBoundingClientRect().bottom <= innerHeight }; });
+        if (!got.seen) wrong.push(`on ${day} it doesn't open on them, ${width} px wide`);
+      }
+      const want = entries.filter((e) => e.date <= day).sort((a, b) => b.date.localeCompare(a.date)).map((e) => flat(e.title)), at = want.findIndex((t, i) => t !== flat(got.titles[i] || ''));
+      if (at >= 0 || got.titles.length !== want.length) wrong.push(`on ${day}, number ${at + 1} is “${got.titles[at]}”, not “${want[at]}”`);
+      await news.close();
     }
     return wrong.join('; ');
   }],

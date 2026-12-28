@@ -62,7 +62,7 @@ h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92
 .lede{margin:0;font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;text-wrap:pretty}
 /* Its text, on plain paper: each part's heading beside what it heads */
 .text{position:relative;background:var(--grain) var(--paper)}
-.text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}
+.text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}#past{scroll-margin-top:56px}
 h2{align-self:start;position:sticky;top:18px;margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}@media(min-width:1200px){h2{font-size:30px}}
 h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0 0 14px;max-width:54ch}p,li{text-wrap:pretty}@media(display-mode:standalone){.app-out{display:none}}
@@ -245,7 +245,7 @@ def about(k, pd, last):
 MOVE = """(() => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
   const soon = document.getElementById('soon'), past = document.getElementById('past');
   if (!soon || !past) return;
-  [...soon.querySelectorAll('article')].filter((a) => a.dataset.date <= today).forEach((a) => past.prepend(a));
+  past.prepend(...[...soon.querySelectorAll('article')].filter((a) => a.dataset.date <= today).sort((a, b) => b.dataset.date.localeCompare(a.dataset.date)));
   if (!soon.querySelector('article')) document.getElementById('soonh').closest('section').hidden = true; })();"""
 
 
@@ -270,8 +270,9 @@ def popups():
 
 
 def updates(today):
-    """src/updates.json's entries: those dated after `today` under Coming up, soonest first, the rest newest first.
-    MOVE keeps it so after the build, on the reader's day."""
+    """src/updates.json's entries: those dated after `today` under Coming up, soonest first, the rest newest first, those of
+    a day in the file's own order. MOVE keeps it so after the build, on the reader's day. A pop-up's More in Updates goes to
+    past, so on the day it opens on what the pop-up announced."""
     entries = json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']
     fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %B %Y')  # noqa: E731
     item = lambda e: (f'<article data-date="{e["date"]}"><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
