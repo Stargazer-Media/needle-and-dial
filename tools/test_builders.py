@@ -5,8 +5,8 @@
    byte: 6925's library, the Jukebox's, Mission Control's catalog, the Christmas picks and the library build's (Matt's
    picks of 5 Dec: the Christmas programming's additions and the programming made again with them; the Gramophone's,
    Free Form's, the Taper's Section's and Nocturne's additions, the last two stations' second round among them; the
-   old-time radio stations' and Story Hour's whole libraries, Laugh Line's classic comedies picked from their copies
-   among them; Easter's programs, with the page they're heard on before they air). A change to a builder's
+   old-time radio stations' and Story Hour's whole libraries, Laugh Line's classic comedies and the other stations'
+   classic series picked from their copies among them; Easter's programs, with the page they're heard on before they air). A change to a builder's
    parsing or rules then shows in this test until its catalog is built again and committed, so every change to what
    airs is a change someone reviews. The builders screened with a private list run without it (--no-screen), from
    the holds they recorded (held.json), as CI has no list.
@@ -86,9 +86,12 @@ BUILDS = [
       'catalog/holiday.json']),
     # The recording of each broadcast of Laugh Line's classic comedies (28 Dec), from what was heard of its copies.
     ('research/comedies/pick.py', [], ['research/comedies', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json'], ['research/library/comedypicks.json.gz']),
+    # And of the classic series of Whodunit, Midnight, Rocket and Prairie, by the same scripts.
+    ('research/comedies/pick.py', ['--classics'], ['research/comedies', 'research/classics', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json'],
+     ['research/library/classicpicks.json.gz']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
-     ['research/library', 'research/comedies', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
+     ['research/library', 'research/comedies', 'research/classics', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
       *[f'catalog/{k}.json' for k in OTR]],
      [f'catalog/{k}.json' for k in OTR]),
     # And Story Hour's whole library (Matt's picks of 5 Dec), one reading of each story by the measuring.
@@ -497,16 +500,20 @@ for what, two, want in CHOICES:
 for rates, clear, clip, want in (((8, 96), (45, 27), (0, 0), 1), ((18, 32), (24, 20), (0, 0), 1), ((18, 32), (31, 20), (0, 0), 0), ((32, 32), (24, 22), (40, 4), 1), ((32, 32), (24, 16), (8, 4), 0)):
     got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': k, 'x': False} for n, k in enumerate(rates)], [{'voice': -12, 'floor': -12 - x, 'top': 5, 'clip': y} for x, y in zip(clear, clip, strict=True)], 1800)
     check(got == want, f'of copies at {rates} kb/s, whose voices stand {clear} dB clear with {clip} samples in a thousand distorted, it should be number {want}, not {got}')
-whole = {'I': -16, 'prog': -20, 'TP': 2, 'dur': 1770, 'd': 1770}  # a copy as tools/loudness_survey.js measures it from end to end
+whole = {'I': -16, 'prog': -20, 'TP': 2, 'dur': 1770, 'd': 1770, 'bytes': 1770 * 125 * 64, 'kbps': 64}  # a copy as tools/loudness_survey.js measures it from end to end
 FAULTS = [('with nothing wrong', {}, 0), ('with a burst of noise 10 decibels over full scale', {'TP': 10}, 8), ('with one of 80', {'TP': 80}, 20),
           ('whose format changes partway', {'I': -45}, 10), ('that breaks off after 25 of its 29.5 minutes', {'dur': 1500}, 10),
+          ('whose page gives twice its length', {'d': 3540}, 0), ('whose page guesses at its length, and its size too', {'d': 2000, 'kbps': 56}, 0),
           ("that wouldn't download", {'error': 'HTTP 404'}, 0)]
 for what, fault, want in FAULTS:
     got = hear.hurt({**whole, **fault})
     check(got == want, f'a copy {what} loses {got} of its score, not {want}')
-for rate, clear, want in ((64, 14, 1), (64, 10, 0), (16, 22, 0), (16, 40, 1)):
+for rate, clear, want in ((64, 14, 1), (64, 11, 1), (64, 10, 0), (16, 22, 0), (16, 40, 1)):
     got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': k, 'x': False} for n, k in enumerate((64, rate))], [{'voice': -12, 'floor': -32, 'top': 5, 'clip': 0, 'hurt': 8}, {'voice': -12, 'floor': -12 - clear, 'top': 5, 'clip': 0}], 1800)
     check(got == want, f"of a damaged copy 20 decibels clear at 64 kb/s and a sound one {clear} clear at {rate}, it should be number {want}, not {got}")
+hear.records = lambda: [{**whole, 'id': 'a-set', 'f': what, 'lead_silent': 2.3, 'tail_silent': 0, **m} for what, m in (('a page near enough', {'d': 1790}), ('a page far off', {'d': 2010}), ('damaged, and a page far off', {'d': 1950, 'TP': 10}))]
+got = hear.lengths()
+check(got == {('a-set', 'a page far off'): 1768}, f'of three copies measured from end to end, the one whose page is far off, and not the damaged one, goes by the length it was measured at: {got}')
 show = {'index': [], 'sets': {'a-set': None}, 'years': [1939, 1953], 'minutes': [['1939', 20, 40]], 'daily': '1939-01-01'}
 stray = {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1790, 64], ['Show xx-xx-xx Girl Trouble.mp3', 1790, 64]]}}
 named = {'a-set/Show xx-xx-xx Girl Trouble.mp3': 'Detention'}

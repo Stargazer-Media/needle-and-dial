@@ -5,6 +5,8 @@
     python3 research/comedies/pick.py            writes research/library/comedypicks.json.gz, and says what it left out
     python3 research/comedies/pick.py --flagged  lists the ones to look up in the runs' logs, and why, and writes nothing
 
+With --classics, the series the other old-time radio stations lacked (research/classics/series.json): classicpicks.json.gz.
+
 Left out, by what was heard: a broadcast none of whose copies would open; one too noisy or muffled to follow (faint()); one
 with no recording but another date's (settled()); and those series.json's "out" names, each with why, by hand, after the log
 was read. A series' holiday episodes are picked like the rest: the library's build (research/library/build.py, otr) keeps
@@ -27,7 +29,7 @@ import alike  # noqa: E402
 import copies  # noqa: E402
 import hear  # noqa: E402
 
-OUT = os.path.join(hear.LIBRARY, 'comedypicks.json.gz')
+OUT = os.path.join(hear.LIBRARY, copies.STEM + 'picks.json.gz')
 FAINT, DULL = (8, 1.5), (12, 2.5)  # decibels of voice over the quiet, and kHz of voice left: see faint()
 SMALL = 'A|An|The|Of|In|At|For|To|Or|On|And|By|With|From|As|Via'  # words a title has in small letters
 
@@ -67,7 +69,7 @@ def faint(q, words):
     return clean < FAINT[0] or top < FAINT[1] or ((clean < DULL[0] or top < DULL[1]) and words[1] < 60)
 
 
-def settled(rows, wrong=None, again=(), one=()):
+def settled(rows, wrong=None, again=(), one=(), clock=None):
     """Which copy each of a series' broadcasts is played from, {its place in rows: (the place of the broadcast the copy was
     under, the copy's number)}; those with only another's recording, {its place: that other's}; and the copies under each
     that turned out to be another's, {its place: {the copy's number}}.
@@ -77,14 +79,14 @@ def settled(rows, wrong=None, again=(), one=()):
     series aired on then; then to one where it names its series and nobody of our own day introduces it; then to a number,
     where a serial's give the story's order, before a date, and to either before neither; then to the one that more of its
     copies are of, less those that aren't, then to the date with more copies, then to one where it's whole, then to the
-    better-sounding. The other date
-    takes another recording heard under it, if there is one. It's played from the best copy of it, whichever date that was
-    under: a wrong date, or a title with no date, may be on the best there is, and so may one where the recognizer missed
-    the name that it made out in another. again has the pairs of dates that are two broadcasts of one script and not one
-    recording, and one the dates (or numbers) whose recordings are all of one broadcast, though they don't sound it."""
+    better-sounding. The other date takes another recording heard under it, if there is one. It's played from the best copy of
+    it, whichever date that was under: a wrong date, or a title with no date, may be on the best there is, and so may one where
+    the recognizer missed the name that it made out in another. again has the pairs of dates (or of the titles of those with
+    none) that are two broadcasts of one script and not one recording, and one the dates (or numbers) whose recordings are all
+    of one broadcast, though they don't sound it."""
     heard = [(n, h) for n, r in enumerate(rows) for h in r['heard'] if h['n'] in r['clear']]
     of, copies_of = defaultdict(list), defaultdict(list)  # {(a broadcast, a recording): what was heard of it there}, {a recording: [(a broadcast, what was heard of it there)]}
-    on = {r['b']['d']: n for n, r in enumerate(rows) if r['b']['d']}
+    on = {hear.when(r['b']) or r['b']['t']: n for n, r in enumerate(rows)}
     known, apart = {(on[a], on[b]) for a, right in (wrong or {}).items() for b in right if a in on and b in on}, {(on[a], on[b]) for a, b in again if a in on and b in on}
     same = [n for n, r in enumerate(rows) if hear.when(r['b']) in one]
     for (n, h), group in zip(heard, alike.groups([(n, h['sketch']) for n, h in heard], known, apart, same), strict=True):
@@ -106,7 +108,7 @@ def settled(rows, wrong=None, again=(), one=()):
 
     def best(group, slot):  # of those nobody of our own day introduces
         its = [(n, h['n']) for n, h in copies_of[group] if not h['later']] or [(n, h['n']) for n, h in copies_of[group]]
-        return its[hear.choose([rows[n]['cs'][k] for n, k in its], [rows[n]['qs'][k] for n, k in its], slot)]
+        return its[hear.choose([rows[n]['cs'][k] for n, k in its], [rows[n]['qs'][k] for n, k in its], slot, clock)]
     out, taken = {}, {}
     for n, group in sorted(of, key=claim, reverse=True):
         if n not in out and group not in taken:
@@ -155,8 +157,8 @@ def picks(say=None):
                 why['too faint'] += 1
                 say.append(f"too faint ({qs[n]['voice'] - qs[n]['floor']:.0f} dB, {qs[n]['top']} kHz, {cs[n]['k']} kb/s): {what}")
                 continue
-            rows.append({'b': b, 'cs': cs, 'qs': qs, 'heard': heard, 'clear': clear, 'whole': hear.whole(cs, b['slot']), 'what': what})
-        chosen, twins, strays = settled(rows, cfg.get('wrong'), cfg.get('again', ()), cfg.get('one', ()))
+            rows.append({'b': b, 'cs': cs, 'qs': qs, 'heard': heard, 'clear': clear, 'whole': hear.whole(cs, b['slot'], qs), 'what': what})
+        chosen, twins, strays = settled(rows, cfg.get('wrong'), cfg.get('again', ()), cfg.get('one', ()), cfg.get('clock'))
         for n, other in sorted(twins.items()):
             why['a recording again'] += 1
             say.append(f"again: {rows[n]['what']} = {rows[other]['what'].split(' | ', 1)[1]}")
@@ -164,7 +166,8 @@ def picks(say=None):
         for n, (m, k) in sorted(chosen.items()):
             r, c = rows[n], rows[m]['cs'][k]
             h = next(h for h in rows[m]['heard'] if h['n'] == k)
-            out[name].append([c['i'], c['f'], c['s'], titled(own(r, strays[n], cfg.get('right')) if strays[n] else r['b'], cfg), r['b']['d'] or cfg.get('year', '')])
+            date = '' if r['b']['d'] in cfg.get('remade', ()) else r['b']['d']  # another country's production of the script first heard that day has no date we know
+            out[name].append([c['i'], c['f'], c['s'], titled(own(r, strays[n], cfg.get('right')) if strays[n] else r['b'], cfg), date or cfg.get('year', '')])
             if r['what'].split(' | ')[1] not in cfg.get('fine', []) and (h['modern'] or not h['says'] or sum(h['words']) < 60):
                 flagged.append(f"{r['what']} | says {h['says']} words {h['words']} {' '.join(h['modern'])}")
         say.append(f"## {name}: {len(out[name])} picked" + (f" (left out: {', '.join(f'{k} {v}' for k, v in why.most_common())})" if why else ''))

@@ -2,12 +2,12 @@
  "made": "2026-12-28",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 36,
-  "creative commons": 538,
-  "items": 9209,
-  "no licence stated": 6088,
-  "public domain dedication": 251,
-  "public domain mark": 2296
+  "cc0": 40,
+  "creative commons": 544,
+  "items": 11086,
+  "no licence stated": 7892,
+  "public domain dedication": 288,
+  "public domain mark": 2322
  },
  "other licences": {},
  "licences": {
@@ -792,6 +792,10 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Blue_Beetle_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Boston_Blackie_Singles": [
    "by-nc-sa/3.0",
    "Old Time Radio Researchers Group"
@@ -930,6 +934,10 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Magic_Island_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Mel_Blanc_Singles": [
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
@@ -1018,6 +1026,10 @@
    "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Strange_Dr_Weird_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Suspense_Singles": [
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
@@ -1045,6 +1057,9 @@
   "OTRR_YoursTrulyJohnnyDollar_Singles": [
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
+  ],
+  "OTR_DICKTRACY": [
+   "by-nc-nd/3.0/us"
   ],
   "OtherSideOfTheTracksAcidWesterns": [
    "by-nc-nd/3.0"
@@ -1141,6 +1156,10 @@
    "by-nc-sa/3.0",
    "Mastertoaster Recordings"
   ],
+  "TheClock": [
+   "by-nc-sa/2.5",
+   "The Clock"
+  ],
   "TheCrystalShip6.925504MHz26Feb130": [
    "by-nc-sa/3.0",
    "swling.com"
@@ -1160,6 +1179,9 @@
   "TheRogueUnit6-1-07": [
    "by-nc-nd/4.0",
    "The Commander"
+  ],
+  "TheThinManOTR": [
+   "by-nd/3.0"
   ],
   "The_Four_Seasons_Vivaldi-10361": [
    "by-sa/3.0",
