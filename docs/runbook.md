@@ -129,13 +129,13 @@ WEMP's, and Saturday's step is "KOTW's next week, the same". Its commands are `p
 `python3 tools/snapshot.py --add kotw --week <Monday>` and the pin; commit `catalog/kotw.json`, `research/kotw/week.md`,
 the snapshot and its pin.
 
-**87.9 and 558**, the AM and FM pirates, have their weeks laid out some ahead, by hand: `research/pirates/weeks/` ends with
-the last of them, and the issue comes when it has run out. Lay out more, from the Monday after the last to the last wanted,
+**87.9 and 558**, the AM and FM pirates, have their weeks laid out some ahead, by hand, to the end of 2027 so far:
+`research/pirates/weeks/` ends with the last of them, and the issue comes when it has run out. Lay out more, from the Monday after the last to the last wanted,
 and make the catalogs from them:
 
 ```
-python3 research/pirates/plan879.py 2027-04-12 2027-06-28
-python3 research/pirates/plan558.py 2027-04-12 2027-06-28     # about 20 seconds a week
+python3 research/pirates/plan879.py 2028-01-03 2028-06-26
+python3 research/pirates/plan558.py 2028-01-03 2028-06-26     # about 20 seconds a week
 python3 research/pirates/build.py
 ```
 

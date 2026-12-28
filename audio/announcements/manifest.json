@@ -12988,6 +12988,44 @@
      "approved": "2026-12-27"
     },
     {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter weekend, Radio Caroline counts down its Top Five Hundred, as it did in nineteen eighty-four. Five-five-eight.",
+     "id": "promo-easter",
+     "spoken": "Easter weekend, Radio Caroline counts down its Top Five Hundred, as it did in nineteen eighty-four. Five-five-eight.",
+     "file": "am558/promo-easter.mp3",
+     "seconds": 7.72,
+     "voice": [
+      0.41,
+      7.09
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from five-five-eight. No rabbits aboard, just gulls.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from five-five-eight. No rabbits aboard, just gulls.",
+     "file": "am558/promo-easter-greeting.mp3",
+     "seconds": 4.88,
+     "voice": [
+      0.39,
+      4.22
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
      "kind": "trouble",
      "text": "Five-five-eight. We're experiencing technical difficulties. Please stand by.",
      "id": "trouble",
@@ -14072,6 +14110,44 @@
       "kokoro": "0.9.4"
      },
      "approved": "2026-12-27"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter weekend, the way Pirate Cat Radio spent it in twenty-ten, with an Easter show from Boulder. Eighty-seven nine.",
+     "id": "promo-easter",
+     "spoken": "Easter weekend, the way Pirate Cat Radio spent it in twenty-ten, with an Easter show from Boulder. Eighty-seven nine.",
+     "file": "fm879/promo-easter.mp3",
+     "seconds": 8.38,
+     "voice": [
+      0.39,
+      7.49
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from eighty-seven nine. The café's open, and so is the microphone.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from eighty-seven nine. The café's open, and so is the microphone.",
+     "file": "fm879/promo-easter-greeting.mp3",
+     "seconds": 5.9,
+     "voice": [
+      0.37,
+      5.07
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2026-12-28"
     },
     {
      "kind": "trouble",

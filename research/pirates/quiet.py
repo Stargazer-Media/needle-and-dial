@@ -37,7 +37,7 @@ LEAST = 45  # seconds
 FLAT, FLATTER = 10, 3  # the wave's height, of 200, that has the spectrogram read, and that is dead air where there's none
 SMALL = 215000  # bytes: a spectrogram with less has little on it
 FLOOR = -78  # dBFS: the recorder's own noise is near -100, and a quiet voice -60
-WIDE, PLOT, PLOTS = 800, 58, ((32, 286), (290, 544))  # both pictures' columns; where the spectrogram's plots are, a channel each
+PLOT, SIDE, PLOTS = 58, 86, ((32, 286), (290, 544))  # where the spectrogram's plots are: the columns left and right of them, and the rows of each channel's
 
 
 def fetch(path):
@@ -61,7 +61,7 @@ def fetch(path):
 def runs(dead, secs):
     """The stretches of LEAST seconds or more in a row of columns that are each dead air or not."""
     out, edge = [], np.flatnonzero(np.diff(np.concatenate(([0], dead.astype(int), [0]))))
-    for a, z in edge.reshape(-1, 2) * secs / WIDE:
+    for a, z in edge.reshape(-1, 2) * secs / len(dead):
         if z - a >= LEAST:
             out.append([round(float(a)), round(float(z))])
     return out
@@ -80,12 +80,12 @@ def loudness(png):
     top = int(np.argmax(white[:, x]))
     end = next(y for y in range(top, a.shape[0]) if not a[y:y + 6, x].any())
     colors, at = np.unique(a[top:end, x], axis=0, return_index=True)
-    decibels, out = np.linspace(0, -120, end - top)[at], []
+    decibels, right, out = np.linspace(0, -120, end - top)[at], a.shape[1] - SIDE, []  # 800 columns between, or fewer
     for y0, y1 in PLOTS:
         def row(khz, y0=y0, y1=y1):
             return y0 + int((y1 - y0) * (1 - khz / 22.05))
-        seen, which = np.unique(a[row(8):row(.3), PLOT:PLOT + WIDE].reshape(-1, 3), axis=0, return_inverse=True)
-        near = decibels[((seen[:, None] - colors[None]) ** 2).sum(2).argmin(1)][which.ravel()].reshape(-1, WIDE)
+        seen, which = np.unique(a[row(8):row(.3), PLOT:right].reshape(-1, 3), axis=0, return_inverse=True)
+        near = decibels[((seen[:, None] - colors[None]) ** 2).sum(2).argmin(1)][which.ravel()].reshape(-1, right - PLOT)
         out.append(10 * np.log10((10 ** (near / 10)).mean(0)))
     return np.maximum(*out)
 
