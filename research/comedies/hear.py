@@ -215,11 +215,12 @@ def spoiled(w):
     """What a copy loses of its score() for the noise that reading it from end to end found (damage.py), which goes before
     what hurt() makes of its highest peak. A file with broken spots, where the decoder found one part after another that made
     no sense: 10, and 1 for every ten of those, to 20 (a sound file has up to four, at its start or its end). A burst of noise
-    10 decibels past full scale or more, however few, by how far, to 20. And a recording that only runs past full scale where
-    it's loudest, with nothing broken: 1 for each second it does, to 8."""
+    10 decibels past full scale or more, however few, by how far, to 20. A recording that only runs past full scale where it's
+    loudest, with nothing broken, was made at the top of the scale, and a low bit rate overshoots it: that's hardly heard, and
+    costs 1 for every three seconds of it, to 3."""
     torn = 10 + min(10, w['broken'] / 10) if w['broken'] > 4 else 0
     burst = min(20, 3 + w['peak'] / 2) if w['bursts'] and w['peak'] >= 10 else 0
-    return max(torn, burst, min(8, w['noise']))
+    return max(torn, burst, min(3, w['noise'] / 3))
 
 
 def faults():
@@ -429,12 +430,19 @@ def wanted(known, only=()):
     return out
 
 
+def sets_hear():  # FOR ONE RUN
+    return copies.series()['The Red Skelton Show']['hear']
+
+
 def main():
     part, parts, *only = copies.asked()
     part, parts = int(part), int(parts)
     import listen
     known, own = before()
     rows = wanted(known, only)
+    some = {('The Fred Allen Show', '1947-05-11'), *(('Lum and Abner', d) for d in ('1942-02-03', '1942-03-03', '1943-02-09', '1943-02-15', '1943-02-22', '1943-08-26')),  # FOR ONE RUN
+            *(('The Red Skelton Show', d) for d in ('1946-02-26', '1939-04-29', *sets_hear()))}
+    rows = [r for r in rows if tuple(r['b'][:2]) in some]
     mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
     sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)

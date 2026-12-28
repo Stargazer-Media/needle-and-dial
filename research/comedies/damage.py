@@ -150,6 +150,9 @@ def line(copy, found, mark=' '):
 
 
 def main():
+    import pace  # FOR ONE RUN
+    pace.main()
+    return
     if '--file' in sys.argv:
         for path in sys.argv[sys.argv.index('--file') + 1:]:
             print(os.path.basename(path), json.dumps(whole(path)))
