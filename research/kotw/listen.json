@@ -1,307 +1,193 @@
 [
  [
   [
-   "870 News 8 Mar",
-   "pirate-cat-radio-pcrnewsmonday",
+   "558 CAR 134 whole",
+   "car-134-22.3.77-part-2",
    {
-    "file": "PCRNewsMonday-20100308.mp3",
-    "parts": [
-     [
-      120,
-      480
-     ],
-     [
-      6480,
-      7180
-     ]
-    ]
+    "through": true
    }
   ],
   [
-   "870 News 15 Mar",
-   "pirate-cat-radio-pcrnewsmonday",
-   {
-    "file": "PCRNewsMonday-20100315.mp3",
-    "parts": [
-     [
-      0,
-      420
-     ],
-     [
-      6720,
-      7180
-     ]
-    ]
-   }
-  ],
-  [
-   "870 News Wed 21 Apr",
-   "pirate-cat-radio-pcrnewswednesday",
-   {
-    "file": "PCRNewsWednesday-20100421.mp3",
-    "parts": [
-     [
-      0,
-      420
-     ],
-     [
-      6720,
-      7180
-     ]
-    ]
-   }
-  ],
-  [
-   "870 News Fri 19 Mar",
-   "pirate-cat-radio-pcrnewsfriday",
-   {
-    "file": "PCRNewsFriday-20100319.mp3",
-    "parts": [
-     [
-      0,
-      420
-     ],
-     [
-      6720,
-      7180
-     ]
-    ]
-   }
-  ],
-  [
-   "870 Shot 8 Mar",
-   "pirate-cat-radio-shotinthearm",
-   {
-    "file": "ShotInTheArm-20100308.mp3",
-    "parts": [
-     [
-      165,
-      600
-     ]
-    ]
-   }
-  ],
-  [
-   "870 Telepathic 7 Mar",
-   "pirate-cat-radio-telepathicopera",
-   {
-    "file": "TelepathicOpera-20100307.mp3",
-    "parts": [
-     [
-      0,
-      240
-     ],
-     [
-      1800,
-      1870
-     ],
-     [
-      3600,
-      3670
-     ],
-     [
-      5400,
-      5470
-     ],
-     [
-      6660,
-      6900
-     ]
-    ]
-   }
-  ],
-  [
-   "870 Nocturna2 7 Mar",
-   "pirate-cat-radio-nocturnavolume2",
-   {
-    "file": "NocturnaVolume2-20100307.mp3",
-    "parts": [
-     [
-      0,
-      240
-     ],
-     [
-      1800,
-      1870
-     ],
-     [
-      3600,
-      3670
-     ],
-     [
-      5400,
-      5470
-     ],
-     [
-      6660,
-      6900
-     ]
-    ]
-   }
-  ],
-  [
-   "558 James Ross 14 Feb 77",
-   "1977-00-00-stuart-russell-caroline",
-   {
-    "file": "1977 02 14 Mon 0938-1000 R Caroline (259m) - James Ross.mp3",
-    "parts": [
-     [
-      0,
-      180
-     ],
-     [
-      600,
-      660
-     ],
-     [
-      1180,
-      1366
-     ]
-    ]
-   }
-  ],
-  [
-   "558 Johnny Jason 22 Mar 77",
-   "1977-00-00-stuart-russell-caroline",
-   {
-    "file": "1977 03 22  Johnny Jason  rec. Clacton-Essex! SUPERB! VG!.mp3",
-    "parts": [
-     [
-      0,
-      240
-     ],
-     [
-      1800,
-      1870
-     ],
-     [
-      3600,
-      3670
-     ],
-     [
-      5400,
-      5470
-     ],
-     [
-      7330,
-      7580
-     ]
-    ]
-   }
-  ],
-  [
-   "558 James Ross 22 Mar 77",
+   "558 James Ross 22 Mar whole",
    "1977-00-00-stuart-russell-caroline",
    {
     "file": "1977 03 22 James Ross.mp3",
+    "through": true
+   }
+  ],
+  [
+   "558 Johnny Jason 22 Mar whole",
+   "1977-00-00-stuart-russell-caroline",
+   {
+    "file": "1977 03 22  Johnny Jason  rec. Clacton-Essex! SUPERB! VG!.mp3",
+    "through": true
+   }
+  ],
+  [
+   "558 CAR 133 end",
+   "car-133-18.3.77-plus-22.3.77-part-1",
+   {
     "parts": [
      [
-      0,
-      240
-     ],
-     [
-      1800,
-      1870
-     ],
-     [
-      3500,
-      3715
+      3300,
+      5506
      ]
     ]
    }
   ],
   [
-   "558 22 Mar 77 and NYE",
+   "558 CAR 138 start",
+   "car-138-22.3.77-part-2",
+   {
+    "parts": [
+     [
+      0,
+      2100
+     ]
+    ]
+   }
+  ],
+  [
+   "558 22 Mar and NYE start",
    "1977-00-00-stuart-russell-caroline",
    {
     "file": "1977 03 22 and NY Eve 1979 12 31.mp3",
     "parts": [
      [
       0,
-      240
-     ],
-     [
-      1300,
-      1370
-     ],
-     [
-      2600,
-      2670
-     ],
-     [
-      3900,
-      3970
-     ],
-     [
-      5160,
-      5340
+      2700
      ]
     ]
    }
   ],
   [
-   "558 CAR 136 18 Mar 77",
-   "car-136-18.3.77",
-   {
-    "file": "CAR 136 18.3.77.MP3",
-    "parts": [
-     [
-      0,
-      240
-     ],
-     [
-      1200,
-      1270
-     ],
-     [
-      2400,
-      2470
-     ],
-     [
-      3440,
-      3628
-     ]
-    ]
-   }
-  ],
-  [
-   "558 Samantha 10 Mar 77",
+   "558 Foster Ross end",
    "1977-00-00-stuart-russell-caroline",
    {
-    "file": "1977 03 10 Thu 1215-1300 R Caroline (319m) - Samantha Dubois.mp3",
+    "file": "1977 03 22 Caroline  EdFoster-JamesRoss1012-1215.mp3",
     "parts": [
      [
-      0,
-      200
-     ],
-     [
-      1200,
-      1270
-     ],
-     [
-      2230,
-      2390
+      4700,
+      7356
      ]
     ]
    }
   ],
   [
-   "558 Samantha 10 Mar 77 b",
-   "1977-00-00-stuart-russell-caroline",
+   "870 Unicorn 9 Mar",
+   "pirate-cat-radio-unicornuniverse",
    {
-    "file": "1977 03 10 Thu 1300-1345 R Caroline (319m) - Samantha Dubois.mp3",
+    "file": "UnicornUniverse-20100309.mp3",
     "parts": [
      [
       0,
-      140
+      300
      ],
      [
-      1400,
-      1470
+      6572,
+      6902
+     ]
+    ]
+   }
+  ],
+  [
+   "870 Passerby 10 Mar",
+   "pirate-cat-radio-passerby",
+   {
+    "file": "Passerby-20100310.mp3",
+    "parts": [
+     [
+      0,
+      300
      ],
      [
-      2680,
-      2820
+      6573,
+      6903
+     ]
+    ]
+   }
+  ],
+  [
+   "870 Sounds 1 Apr",
+   "pirate-cat-radio-soundsfromthestreet",
+   {
+    "file": "SoundsFromTheStreet-20100401.mp3",
+    "parts": [
+     [
+      0,
+      300
+     ],
+     [
+      6880,
+      7210
+     ]
+    ]
+   }
+  ],
+  [
+   "870 Pregame 9 Mar",
+   "pirate-cat-radio-thepregameritual",
+   {
+    "file": "ThePregameRitual-20100309.mp3",
+    "parts": [
+     [
+      0,
+      300
+     ],
+     [
+      6880,
+      7210
+     ]
+    ]
+   }
+  ],
+  [
+   "870 Punch 20 Apr",
+   "pirate-cat-radio-setuppunch",
+   {
+    "file": "SetUpPunch-20100420.mp3",
+    "parts": [
+     [
+      0,
+      300
+     ],
+     [
+      6881,
+      7211
+     ]
+    ]
+   }
+  ],
+  [
+   "870 Pixie 2 Jul",
+   "pirate-cat-radio-pixiesbordello",
+   {
+    "file": "PixiesBordello-20100702.mp3",
+    "parts": [
+     [
+      0,
+      300
+     ],
+     [
+      6880,
+      7210
+     ]
+    ]
+   }
+  ],
+  [
+   "870 Waiting 15 Apr",
+   "pirate-cat-radio-thewaitingroom",
+   {
+    "file": "TheWaitingRoom-20100415.mp3",
+    "parts": [
+     [
+      0,
+      300
+     ],
+     [
+      6881,
+      7211
      ]
     ]
    }
