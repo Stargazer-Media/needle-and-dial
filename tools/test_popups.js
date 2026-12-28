@@ -66,9 +66,11 @@ const CHECKS = [
     await comes(page);
     return differs(await box(page), { up: true, over: true, titles: ['The news of due'], words: ['What there is to say about due.'], posters: ['rocket'], tunes: 1, named: 'The news of due', told: 'What there is to say about due.', at: 'pop-h0', held: true });
   }],
+  // The browser says the box has closed with its next frame, and a link's page may open before that (once in CI, 28 Dec
+  // 2026). So on the way to Updates it never says so here.
   ['however it is closed, it never comes back; a press on its words, or a drag that ends beside it, leaves it up', async (v) => {
     const wrong = [], page = await v.visit([pop('a', ['rocket'])]);
-    const ways = { Close: () => page.click('#popShut'), Escape: () => page.keyboard.press('Escape'), 'a press beside it': () => page.mouse.click(8, 8), 'Tune in': () => page.click('.pop-tune'), 'More in Updates': async () => { await page.click('.pop-foot a'); await page.waitForURL(/updates\.html$/); } };
+    const ways = { Close: () => page.click('#popShut'), Escape: () => page.keyboard.press('Escape'), 'a press beside it': () => page.mouse.click(8, 8), 'Tune in': () => page.click('.pop-tune'), 'More in Updates': async () => { await page.evaluate(() => addEventListener('close', (e) => e.stopImmediatePropagation(), true)); await page.click('.pop-foot a'); await page.waitForURL(/updates\.html$/); } };
     for (const [way, close] of Object.entries(ways)) {
       if (!await comes(page)) { wrong.push(`not there to close by ${way}`); break; }
       await meant();
