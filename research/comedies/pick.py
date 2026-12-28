@@ -74,12 +74,14 @@ def settled(rows, wrong=None, again=()):
 
     A recording heard under two dates (alike.groups) goes to the one that the collectors who listed such mistakes say it's
     of (wrong: {a date: the dates that what's often under it is really of}); then to the one on a day of the week that the
-    series aired on then; then to the one that more of its copies are of, less those that aren't, then to the date with more
-    copies, then to the better-sounding; the other date takes another recording heard under it, if there is one. A recording that names its series and that nobody of our own day introduces
-    comes first. It's played from the best copy of it, whichever date that was under: a wrong date, or a title with no
-    date, may be on the best there is, and so may one where the recognizer missed the name that it made out in another.
-    again has the pairs of dates that are two broadcasts of one script and not one recording."""
-    heard = [(n, h) for n, r in enumerate(rows) for h in r['row']['heard'] if h['n'] in r['clear']]
+    series aired on then; then to one where it names its series and nobody of our own day introduces it; then to a number,
+    where a serial's give the story's order, before a date, and to either before neither; then to the one that more of its
+    copies are of, less those that aren't, then to the date with more copies, then to the better-sounding. The other date
+    takes another recording heard under it, if there is one. It's played from the best copy of it, whichever date that was
+    under: a wrong date, or a title with no date, may be on the best there is, and so may one where the recognizer missed
+    the name that it made out in another. again has the pairs of dates that are two broadcasts of one script and not one
+    recording."""
+    heard = [(n, h) for n, r in enumerate(rows) for h in r['heard'] if h['n'] in r['clear']]
     of, copies_of = defaultdict(list), defaultdict(list)  # {(a broadcast, a recording): what was heard of it there}, {a recording: [(a broadcast, what was heard of it there)]}
     on = {r['b']['d']: n for n, r in enumerate(rows) if r['b']['d']}
     known, apart = {(on[a], on[b]) for a, right in (wrong or {}).items() for b in right if a in on and b in on}, {(on[a], on[b]) for a, b in again if a in on and b in on}
@@ -97,7 +99,7 @@ def settled(rows, wrong=None, again=()):
 
     def claim(at):
         r, hs = rows[at[0]], of[at]
-        return (dates[at[1]].isdisjoint((wrong or {}).get(r['b']['d'], ())), aired(at[0]), max(map(hear.fit, hs)), bool(r['b']['d']), 2 * len(hs) - len(r['row']['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
+        return (dates[at[1]].isdisjoint((wrong or {}).get(r['b']['d'], ())), aired(at[0]), max(map(hear.fit, hs)), bool(r['b']['n']), bool(r['b']['d']), 2 * len(hs) - len(r['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
                 max(hear.score(r['cs'][h['n']], r['qs'][h['n']]) for h in hs))
 
     def best(group):  # of those nobody of our own day introduces, and none with its start or its end cut off
@@ -122,7 +124,7 @@ def own(r, strays):
     def near(c, ks):
         return any(abs(c['s'] - r['cs'][k]['s']) <= 1 for k in ks)
     theirs = {(r['cs'][k]['i'], r['cs'][k]['f']) for k in strays}
-    mine = {h['n'] for h in r['row']['heard']} - strays
+    mine = {h['n'] for h in r['heard']} - strays
     cs = [c for c in r['b']['c'] if (c['i'], c['f']) not in theirs and (near(c, mine) or not near(c, strays))]
     return {**r['b'], 't': copies.best_title(cs) or r['b']['t']}
 
@@ -135,32 +137,32 @@ def picks(say=None):
     for name, cfg in copies.series().items():
         rows, why = [], Counter()
         for b in copies.kept(name, cfg, items):
-            when = b['d'] or (f"#{b['n']}" if b['n'] else '')
-            row = known.get(hear.place([name, when, b['t']]), {})
+            when = hear.when(b)
             what = f"{name} | {when} | {b['t']}"
             if when in cfg.get('out', {}) or b['t'] in cfg.get('out', {}):
                 why['by hand'] += 1
                 continue
-            if not row.get('heard'):
-                why['none of its copies opens' if row.get('heard') == [] else 'not heard'] += 1
-                say.append(f"{'none opens' if row.get('heard') == [] else 'not heard'}: {what}")
+            cs, qs, heard = hear.found(b, known)
+            if not heard:
+                none = cs and not any(qs)
+                why['none of its copies opens' if none else 'not heard'] += 1
+                say.append(f"{'none opens' if none else 'not heard'}: {what}")
                 continue
-            cs, qs = hear.numbers(row)
-            clear = {h['n'] for h in row['heard'] if not faint(qs[h['n']], h['words'])}
+            clear = {h['n'] for h in heard if not faint(qs[h['n']], h['words'])}
             if not clear:
-                q, c = qs[row['n']], cs[row['n']]
+                n = max((h['n'] for h in heard), key=lambda n: hear.score(cs[n], qs[n]))
                 why['too faint'] += 1
-                say.append(f"too faint ({q['voice'] - q['floor']:.0f} dB, {q['top']} kHz, {c['k']} kb/s): {what}")
+                say.append(f"too faint ({qs[n]['voice'] - qs[n]['floor']:.0f} dB, {qs[n]['top']} kHz, {cs[n]['k']} kb/s): {what}")
                 continue
-            rows.append({'b': b, 'row': row, 'cs': cs, 'qs': qs, 'clear': clear, 'what': what})
+            rows.append({'b': b, 'cs': cs, 'qs': qs, 'heard': heard, 'clear': clear, 'what': what})
         chosen, twins, strays = settled(rows, cfg.get('wrong'), cfg.get('again', ()))
         for n, other in sorted(twins.items()):
             why['a recording again'] += 1
-            say.append(f"again: {rows[n]['what']} = {rows[other]['b']['d']} {rows[other]['b']['t']}")
+            say.append(f"again: {rows[n]['what']} = {rows[other]['what'].split(' | ', 1)[1]}")
         out[name] = []
         for n, (m, k) in sorted(chosen.items()):
             r, c = rows[n], rows[m]['cs'][k]
-            h = next(h for h in rows[m]['row']['heard'] if h['n'] == k)
+            h = next(h for h in rows[m]['heard'] if h['n'] == k)
             out[name].append([c['i'], c['f'], c['s'], titled(own(r, strays[n]) if strays[n] else r['b'], cfg), r['b']['d'] or cfg.get('year', '')])
             if r['what'].split(' | ')[1] not in cfg.get('fine', []) and (h['modern'] or not h['says'] or sum(h['words']) < 60):
                 flagged.append(f"{r['what']} | says {h['says']} words {h['words']} {' '.join(h['modern'])}")

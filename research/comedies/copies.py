@@ -68,9 +68,12 @@ def date_in(text):
     return min(found)[1] if found else ''
 
 
+HASH = re.compile(r'(?:^|\s-\s)(?:[0-9a-f]{16}|[0-9a-f]{64})(?=\.\w+$)')  # what the radio index puts at the end of a name, or in its place
+
+
 def date_of(f):
-    """A file's date: by its name, or its tags (title, performer, album, comment)."""
-    return next((d for d in (date_in(t) for t in [f[0].rsplit('/', 1)[-1], *f[3:]]) if d), '')
+    """A file's date: by its name, or its tags (title, performer, album, comment). Six digits of a hash can look like one."""
+    return next((d for d in (date_in(t) for t in [HASH.sub('', f[0].rsplit('/', 1)[-1]), *f[3:]]) if d), '')
 
 
 def found():
@@ -235,6 +238,72 @@ def numbered(cfg, c):
     return int(next(g for g in m.groups() if g)) if m else 0
 
 
+def counted(cfg, n):
+    """The day a weekday serial's episode aired, by its number: one each weekday since the first (counted: [its day, a set])."""
+    weeks, days = divmod(n - 1, 5)
+    return (day(cfg['counted'][0]) + datetime.timedelta(days=7 * weeks + days)).isoformat()
+
+
+def by_count(name, cfg, dated, undated):
+    """A weekday serial's copies, each under the day its number says it aired (counted), whatever day its uploader gave it:
+    ({date: [copy]}, [copies with neither]).
+
+    Two sets of The Goldbergs date one episode a week apart, and both up to three weeks late, but give it one number; and the
+    numbers, a weekday each from its first on 13 September 1937, put the Thanksgivings of 1941 and 1942 and New Year's Day of
+    1943 where they were, and the last a few days before it left the air on 30 March 1945 (28 Dec 2026). The other set's
+    files are one number off their names over most of December 1941 to March 1942, where it has six recordings twice, each
+    time at the start of such a stretch: so a copy goes by its length, where the named set (counted) has none as long under
+    its number but has one, to the second, under the number before or after. A copy with no number is the episode of a
+    numbered one as long to the second, of its day or one within three; with none, it keeps its own (eight of 1935 to 1950
+    that no set numbers). A day given by hand (dates) is the day; and an item given one has its title too.
+
+    The index put what the two sets date the same under one title: that's the title of the number it's most like, or of
+    the one in the files' names."""
+    first, fixed = day(cfg['counted'][0]), cfg.get('dates', {})
+    every, long = [], defaultdict(list)
+    for d, c in [(d, c) for d, cs in [*dated.items(), ('', undated)] for c in cs]:
+        named, by_hand = numbered(cfg, c), bool(d) and (f"{c['i']}/{c['f']}" in fixed or c['i'] in fixed)
+        weeks, days = divmod((day(d) - first).days, 7) if by_hand else (0, 0)
+        n = 5 * weeks + min(days, 4) + 1 if by_hand else named
+        every.append((d, c, n if c['i'] in fixed else named, n, by_hand))
+        if n and c['i'] == cfg['counted'][1]:
+            long[n].append(c['s'])
+
+    def right(c, n):
+        if any(abs(c['s'] - s) <= 2.5 for s in long[n]):  # a set made at another bit rate is a second or two shorter
+            return n
+        return next((m for m in (n - 1, n + 1, n - 2) if any(abs(c['s'] - s) <= 2 for s in long[m])), n)
+
+    every = [(d, c, named, n if by_hand or not n else right(c, n)) for d, c, named, n, by_hand in every]
+    placed, rest = [], []
+    for d, c, named, n in every:
+        if not n:
+            near = [(abs(o['s'] - c['s']), o['k'] != c['k'], abs((day(e) - day(d)).days) if d and e else 9, m) for e, o, _, m in every
+                    if m and abs(o['s'] - c['s']) <= 1 and (not d or not e or abs((day(e) - day(d)).days) <= 3) and (d or alike(o['t'], c['t'], name) >= 0.5)]
+            n = min(near)[-1] if near else 0
+        if n:
+            placed.append((c, named or n, n))
+        else:
+            rest.append((d, c))
+    called, of = defaultdict(list), defaultdict(set)  # what the sets call each number; the numbers in each index item
+    for c, named, n in placed:
+        if c['x']:
+            of[c['i']] |= {named, n}
+        else:
+            called[named].append(c['t'])
+    days = defaultdict(list)
+    for c, named, n in placed:
+        whose = named
+        if c['x']:
+            like, whose = max((max((alike(c['t'], t, name) for t in called[m]), default=0), m == named, m) for m in of[c['i']])[::2]
+            whose = whose if like >= 0.5 else named
+        days[counted(cfg, n)].append(c if whose == n else {**c, 't': ''})
+    for d, c in rest:
+        if d:
+            days[d].append(c)
+    return days, [c for d, c in rest if not d]
+
+
 def halved(cs):
     """A broadcast's copies, less the mistake in one the Archive gives as twice as long as it is, at half its bit rate: twice
     as long as another copy, and under 20 kb/s. (find.py goes by the Ogg copy the Archive made; later uploads have none.)"""
@@ -247,6 +316,8 @@ def broadcasts(name, cfg, items, say=None):
     series aired then, by a single recording ("alone"): a slip of its uploader's, as a rule, that nothing else bears out,
     unless it's a date the collectors have for a recording that's often under another (wrong)."""
     dated, undated, out = gathered(name, cfg, items)
+    if cfg.get('counted'):
+        dated, undated = by_count(name, cfg, dated, undated)
     wrong = cfg.get('wrong', {})
     known, bare = {r for right in wrong.values() for r in right}, {d for d, right in wrong.items() if d in dated and not any(r in dated for r in right)}
     for d in sorted(bare):  # a known mistake, where nothing is under the right date: what's there is of that one
