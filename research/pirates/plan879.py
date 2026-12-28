@@ -11,8 +11,8 @@ one that's likely for it.
 The hours nobody recorded at Pirate Cat go to the other shows (shows.py, OTHERS): of all the ways to run some of them between
 one Pirate Cat show and the next, the one that scores best (worth), which favors a show on its own day of the week, at an hour
 that suits it, near its date in the year, and not the one that was on yesterday. A band's session from Austin fills what's
-left over, and where the others run short, a Pirate Cat show from another season (AGAIN). Nothing said in a show counts for or
-against it. What a week airs doesn't come back for REST weeks.
+left over, and where the others run short, a Pirate Cat show from another season (AGAIN), if it can be one that hasn't been on
+yet. Nothing said in a show counts for or against it. What a week airs doesn't come back for REST weeks.
 
   python3 research/pirates/plan879.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
 
@@ -243,7 +243,9 @@ def week(monday_, lately, ever, given, cat, pool, sessions):
     used = {f'{p[0]}/{p[1]}' for r in lately + given for p in r[1]}
     hand = [[r[0], r[1], over(r)] for r in given]
     set_ = sorted(hand + [r for r in cats(start, end, cat) if not any(r[0] < h[2] and h[0] < r[2] for h in hand)], key=lambda r: r[0])
-    pool = pool + guests(start, cat) + [x for x in again(monday_, cat) if x['key'] not in ever]
+    spare = again(monday_, cat)
+    pool = pool + guests(start, cat) + [x for x in spare if x['key'] not in ever]
+    more = pool + [x for x in spare if x['key'] in ever]  # for when nothing else is left
     out, t, aired, before = [], 0, [], None
     named = {f"{x['parts'][0][0]}/{x['parts'][0][1]}": letters(x['t']) for L in (*cat.values(), pool, sessions) for x in L}
     for r in set_:  # what's on that day at its own hour counts too
@@ -251,8 +253,9 @@ def week(monday_, lately, ever, given, cat, pool, sessions):
     for fixed in set_ + [[end, None, end]]:
         while fixed[0] - t > WAIT:  # a long stretch in parts, each to the hour
             stop = fixed[0] if fixed[0] - t <= 10 * 3600 else (t // 3600 + 8) * 3600
-            free = [[x for x in L if x['key'] not in used] for L in (pool, sessions)]
-            run = next((r for wide, wait in ((1, WAIT), (4, WAIT), (4, 5 * WAIT)) if (r := fill(*free, start, t, stop, before, aired, wide, wait))), ())
+            free, wider, short = ([x for x in L if x['key'] not in used] for L in (pool, more, sessions))
+            tries = (free, 1, WAIT), (free, 4, WAIT), (wider, 1, WAIT), (wider, 4, WAIT), (wider, 4, 5 * WAIT)
+            run = next((r for L, wide, wait in tries if (r := fill(L, short, start, t, stop, before, aired, wide, wait))), ())
             if not run:
                 print(f'plan879: nothing fits {clock(start, t, PACIFIC):%a %H:%M} to {clock(start, stop, PACIFIC):%a %H:%M}, {(stop - t) / 60:.0f} min', file=sys.stderr)
             for a, x, _ in run:

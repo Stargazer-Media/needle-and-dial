@@ -244,6 +244,21 @@ def _letters(x):
     return re.sub(r'\W|_', '', x['parts'][0][1].split('/')[-1].lower())
 
 
+# The sessions whose names don't come out right from their uploads' titles
+BANDS = {
+    '': 'Interviews from the Old Settler’s Music Festival, 2009',
+    'Clyde & Clems Whiskey Business': 'Clyde & Clem’s Whiskey Business',
+    'Down Here Band 1-1-08': 'Down Here Band',
+    'Fat Man and Little Boy:The Atomic Duo': 'Fat Man and Little Boy: the Atomic Duo',
+    'JAH ROOTS - Live In Austin': 'Jah Roots',
+    'Mike and The Moonpies': 'Mike & The Moonpies',
+    'Smooth & Demented-The Early': 'Smooth & Demented: the early recordings',
+    'Sons of Perdition-live from Hole in the Wall': 'Sons of Perdition, live from the Hole in the Wall',
+    'South Austin Jug Band 2008': 'South Austin Jug Band',
+    'The Down Here Band': 'Down Here Band',
+}
+
+
 def sessions():
     """The bands who played for Austin's KAOS while it was on 95.9 FM, until the FCC took its transmitter on 28 October 2010:
     a session each, its songs in the order they were played. Each fills what a show leaves of its hours."""
@@ -255,5 +270,5 @@ def sessions():
         if not parts:
             continue
         band = re.sub(r'\s*(?:\.\.\.|-|–|:)?\s*\(?\b(?:l+ive|interview\w*)?\s*(?:on|from|at|for)?\s*(?:free radio )?KAOS\b.*$', '', item['title'], flags=re.I).strip(' -.…')
-        out.append({'src': 'kaos', 'show': 'kaossessions', 't': band, 'day': '', 'posted': item['uploaded'], 'wd': None, 'suits': tuple(ANY), 'parts': parts, 'd': lasts(parts)})
+        out.append({'src': 'kaos', 'show': 'kaossessions', 't': BANDS.get(band, band).replace("'", '’'), 'day': '', 'posted': item['uploaded'], 'wd': None, 'suits': tuple(ANY), 'parts': parts, 'd': lasts(parts)})
     return out

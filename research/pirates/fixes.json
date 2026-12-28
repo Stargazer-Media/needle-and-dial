@@ -1637,6 +1637,30 @@
   },
   "laser-1987-02-03-0720-1400-various-djs/Laser disk 7/86.12.05  0935-1020  L576  John Rock N Roll Anthony.mp3": {
    "title": "John Anthony: a test transmission"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 25 12 1973 62 mins Andy Archer (CHRISTMAS SHOW).MP3": {
+   "out": true,
+   "why": "there’s nothing on the tape after its first two and a half minutes"
+  },
+  "1967-08-14-mon-2100-2400-r-caroline-south-259m-johnnie-walker-restored/1967 08 14 Mon 2100-2400 R Caroline South (259m) - Johnnie Walker (RESTORED).mp3": {
+   "to": 9918,
+   "why": "the tape is silent from there on"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 26  Caroline 26.12.72 Test with Crispian St. John Part 1.mp3": {
+   "to": 1899,
+   "why": "the tape is silent from there on"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 26  Caroline 26.12.72 Test with Crispian St. John Part 2.mp3": {
+   "to": 1892,
+   "why": "the tape is silent from there on"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 03 26  Listeners Top 50 Part 1.mp3": {
+   "to": 2611,
+   "why": "the tape is silent from there on"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 03 26  Listeners Top 50 Part 2.mp3": {
+   "to": 2642,
+   "why": "the tape is silent from there on"
   }
  },
  "shows": {

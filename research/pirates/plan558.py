@@ -51,6 +51,8 @@ KEPT = re.compile(r'Christmas|New Year|the last day|the first day|a last show|th
 # (5 November 1990). And Caroline's Easter Sundays.
 DAYS = {'1964-03-28', '1964-03-29', '1967-08-14', '1967-08-15', '1977-08-14', '1968-03-02', '1968-03-03', '1970-02-28', '1970-08-29', '1970-09-24', '1971-02-21', '1971-05-15', '1974-08-30', '1974-08-31', '1975-11-14', '1980-03-19', '1980-03-20',
         '1983-08-20', '1984-05-24', '1985-11-05', '1985-11-06', '1989-08-19', '1990-11-05', '1974-04-14', '1977-04-10', '1978-03-26', '1979-04-15'}
+NUMBER = re.compile(r'\b((?:CAR|RNI|SRE|TA)(?: TAPE)?) {0,2}\d{1,3}(?: ?[A-D])?\b(?![. ]\d\d?[. ](?:19)?\d\d\b(?!\.\d))', re.I)  # a collector's own (CAR 247A, RNI 149), not a date
+PART = re.compile(r'^(.*?)[ _-]*\b(?:part|pt)\.? ?\d|^(.*\S) [A-D]\.mp3$', re.I)
 ROUGH = re.compile(r'\bscoped|tele-?scoped|\bedits\b|\bpoor\b|\bbad\b|\bweak\b|distort|interfer|\bgaps\b|\bQRM\b|\bnoisy\b', re.I)
 
 
@@ -84,6 +86,8 @@ class Tapes:
             x['who'] = [dj for dj, p in ships.DJS.items() if p.search(name)]
             x['kept'] = bool(KEPT.search(x['t'])) or x['day'] in DAYS or (x['date'] is not None and x['date'].month == 1 and x['date'].day == 1)
             x['rough'] = bool(ROUGH.search(name))
+            x['of'] = m[1].upper() if (m := NUMBER.search(name)) else re.sub(r'\W+', ' ', m[1] or m[2]).strip().lower() if (m := PART.match(name)) else ''  # whose tape, or what, it's one of
+            x['part'] = [int(n) if n.isdigit() else n for n in re.split(r'(\d+)', name.upper())]
             x['place'] = (x['st'], ships.place(x['st'], x['when']))
             x['tie'] = int(hashlib.sha1(x['key'].encode()).hexdigest()[:8], 16) / 2 ** 32  # settles equals, the same every time
             if x['hours']:
@@ -129,27 +133,35 @@ def follows(x, before):
     return before is not None and x['on'] is not None and before['on'] is not None and x['st'] == before['st'] and x['day'] == before['day'] and x['day'] != ''
 
 
+def alike(x, y):
+    """Whether two tapes of a station's same day, one of them at least without hours, may be two recordings of one show: they
+    have a DJ in common, or one names none, and they aren't two tapes of one collector's or two parts of one."""
+    if x['on'] is None and y['on'] is None and x['of'] and x['of'] == y['of']:
+        return x['key'] == y['key']
+    return not x['who'] or not y['who'] or bool(set(x['who']) & set(y['who']))
+
+
 def free(x, used, rest, a=0, b=None):
     """Whether seconds a to b of a tape are clear of what has aired in the last `rest` weeks (used): the tape itself, another
-    recording of the same hours, or, for a tape without hours, another of the same DJ's that day."""
+    recording of the same hours, or, where either has no hours, one that may be of the same show."""
     if used['keys'].get(x['key'], REST + 1) <= rest:
         return False
     if not x['day']:
         return True
     same = [r[:3] for r in used['days'].get((x['st'], x['day']), []) if r[3] <= rest]
     if x['on'] is None:
-        return not any(set(x['who']) & set(y['who']) or not x['who'] for y, _, _ in same)
+        return not any(alike(x, y) for y, _, _ in same)
     a, b = x['on'] + a, x['on'] + (b if b is not None else x['d'])
-    return not any((y['on'] is None and (set(x['who']) & set(y['who']))) or (y['on'] is not None and min(b, q) - max(a, p) > 300) for y, p, q in same)
+    return not any(alike(x, y) if y['on'] is None else min(b, q) - max(a, p) > 300 for y, p, q in same)
 
 
 def lay(tapes, used, start, t0, end, last):
     """The tapes from t0 to end (seconds into the week), a day's or less: the best way through it, laid out again while one
     station in one place has more than its share (MOST), or with a week less between one airing and the next where nothing
     else gets there. last: what comes after is set, so the last tape stops there."""
-    less, loose, tries, rest = {}, set(), 0, REST
+    less, loose, out_today, tries, rest = {}, set(), set(), 0, REST
     while True:
-        out, at = way(tapes, used, start, t0, end, last, less, loose, rest)
+        out, at = way(tapes, used, start, t0, end, last, less, loose, out_today, rest)
         if out is None:
             rest -= 1
             if rest < SHORT:
@@ -158,6 +170,11 @@ def lay(tapes, used, start, t0, end, last):
         keys = [x['key'] for _, x, _, _ in out if x['on'] is None]  # a long one with hours may well be joined again
         if (twice := {k for k in keys if keys.count(k) > 1}):
             loose |= twice
+            continue
+        on = [x for _, x, _, _ in out if x['day']]  # two that may be one show, both today: not the one without hours
+        if (again := next(((y if y['on'] is None else x) for n, x in enumerate(on) for y in on[n + 1:] if x['key'] != y['key'] and (x['st'], x['day']) == (y['st'], y['day'])
+                           and None in (x['on'], y['on']) and alike(x, y)), None)):
+            out_today.add(again['key'])
             continue
         tries += 1
         if tries == 6:
@@ -170,13 +187,27 @@ def lay(tapes, used, start, t0, end, last):
             break
         for k, h in over.items():
             less[k] = less.get(k, 0) + 0.06 * h + 0.04
-    return out, at
+    return in_order(out), at
 
 
-def way(tapes, used, start, t0, end, last, less, out_of_place, rest):
+def in_order(out):
+    """A run of tapes with a collector's own put in their order where they follow each other: 247A before 247B, part 1
+    before part 2."""
+    k = 1
+    while k < len(out):
+        (t, x, a, r), (_, y, b, s) = out[k - 1:k + 1]
+        if x['on'] is None and y['on'] is None and x['of'] and x['of'] == y['of'] and (x['st'], x['day']) == (y['st'], y['day']) and y['part'] < x['part'] and s > y['d'] - 60:
+            out[k - 1:k + 1] = [(t, y, b, s), (int(t + BREAK + LEAD + s + 0.999), x, a, r - 1)]
+            k = max(1, k - 1)
+        else:
+            k += 1
+    return out
+
+
+def way(tapes, used, start, t0, end, last, less, out_of_place, out_today, rest):
     """The best run of tapes from t0 to end, with some stations counting for less. Where no tape can follow another, any
     without hours may, out of its own place in the day: those in out_of_place only so, as they came twice when they had
-    both. None where no run gets there."""
+    both. Those in out_today, not at all. None where no run gets there."""
     here = clock(start, t0 + 3600).date()
     timed, loose = [], []
     for x in tapes.all:
@@ -184,6 +215,8 @@ def way(tapes, used, start, t0, end, last, less, out_of_place, rest):
             continue
         if x['date'] and x['date'].month == 12 and x['date'].day > 10 and (here.month, here.day) < (12, 10):
             continue  # December's tapes are full of Christmas
+        if x['key'] in out_today:
+            continue
         if x['on'] is not None:
             timed.append(x)
         elif free(x, used, rest):
