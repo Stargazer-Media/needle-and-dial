@@ -87,7 +87,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   in `src/stations.json`, and `late` on the station's line; `lateStart` in `src/engine.js`). It began with Laugh Line,
   and Matt had it switched on for the other four too (28 Dec 2026). Many of the old recordings run a few seconds over
   thirty minutes, and each left half an hour of records behind it: 33 hours of Laugh Line's first week, and 10
-  with this; on the other four, 76 hours in all, and 36. The top of the hour is always on time, and so are the
+  with this; on the other four, 77 hours in all, and 35. The top of the hour is always on time, and so are the
   evenings' known marks.
 - The break is 10 seconds. From the week of 7 December it is 12 (a snapshot's `brk`), so the longest recorded
   announcements fit it with the load gap after them. Before a program those 2 seconds would push out of its slot (a
