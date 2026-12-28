@@ -264,23 +264,25 @@ places every one and every station's week ends when it should.
 - A night plays each series' next week of its first run: the episodes of one week, each on the weekday it first aired
   (from its air date), a week of the run a week, in air-date order. A series that moved nights moves with them; one at
   the end of its run rests as many weeks as it ran, its slots going back to the rotation, then starts again. A night's
-  order is by length of run, longest first, after the known original slots (`fixed`): the Jack Benny Program at 7 PM
-  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, Johnny Dollar's 1955 to 1956 serial at
-  8 on weeknights, and Laugh Line's at their network times of the 1946 to 1947 season: on Tuesdays, say, Amos 'n' Andy
-  at 9, Fibber McGee and Molly at 9:30, Bob Hope at 10 and Red Skelton at 10:30. Of the comedies added on 27 Dec, those
+  order is by length of run, longest first, after the known original slots (`fixed`): the Jack Benny Program at 7 PM on
+  Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, Johnny Dollar's 1955 to 1956 serial at 8 on
+  weeknights, and Laugh Line's at their network times of the 1946 to 1947 season: on Tuesdays, say, Amos 'n' Andy at 9,
+  Fibber McGee and Molly at 9:30, Bob Hope at 10 and Red Skelton at 10:30 (Jimmy Durante's is 10 on Fridays, his hour
+  until 1946, since most of his recordings are too long to start at half past). Of the comedies added on 27 Dec, those
   whose night came only later in their run start it there (`begin`), with their earlier years after their last: Fibber
-  McGee and Molly on 15 March 1938, the first of its Tuesdays at 9:30, not with two and a half years of Mondays. So does
-  the Jack Benny Program, on 14 October 1934, the first of its Sundays at 7 (28 Dec), for a Sunday evening that's whole
-  from the first week. A known slot that the show before it runs into, or that the clock's rules can't start it on, is
-  given up for that night, and the show goes in with the rest. A serial, or a series of fewer than 26 episodes
-  (`short`), plays only in its slots (`slotOnly`), so no chapter turns up out of
-  place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day; Planet Man, a serial
-  without dates, is a strip (`strips`), its chapters in order on weeknights, and so is Easy Aces, whose copies have
-  numbers and no dates. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`,
-  Matt's call of 6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
-  Adventures of Frank Race, Box 13 and Bold Venture; Midnight's Obsession, The Devil and Mr. O, The Weird Circle, Murder
-  at Midnight, The Sealed Book and Chet Chetter's Tales from the Morgue; Prairie's Frontier Town and Lightning Jim;
-  Laugh Line's The Damon Runyon Theatre, Bright Star and Meet Corliss Archer.
+  McGee and Molly on 5 September 1939, with a season of Tuesdays at 9:30, not with two and a half years of Mondays. So
+  does the Jack Benny Program, on 14 October 1934, the first of its Sundays at 7 (28 Dec), for a Sunday evening that's
+  whole from the first week. A known slot that the show before it runs into, or that the clock's rules can't start it
+  on, is given up for that night, and the show goes in with the rest: a recording a few seconds over 29:50 can't start
+  at half past, as nearly all of Red Skelton's first season of Tuesdays are, so his run starts with the second, on 15
+  September 1942. A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so no
+  chapter turns up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the
+  day; Planet Man, a serial without dates, is a strip (`strips`), its chapters in order on weeknights, and so is Easy
+  Aces, whose copies have numbers and no dates. A series without dates, most of them syndicated on disc, has a night of
+  its own (`weekly`, Matt's call of 6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland
+  Yard, The Black Museum, The Adventures of Frank Race, Box 13 and Bold Venture; Midnight's Obsession, The Devil and Mr.
+  O, The Weird Circle, Murder at Midnight, The Sealed Book and Chet Chetter's Tales from the Morgue; Prairie's Frontier
+  Town and Lightning Jim; Laugh Line's The Damon Runyon Theatre, Bright Star and Meet Corliss Archer.
 - **Marathons.** Saturday and Sunday from 1 PM, each station plays one series for one to three hours by the length of
   its run (200 episodes or more, three; 100, two; 26, one), from where its last marathon ended, the series in turn,
   longest run first. A series' first marathon starts halfway through its run, so its marathons and its evenings don't

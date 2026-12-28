@@ -11,9 +11,10 @@ it ran, then starts again, and its slots go back to the rotation meanwhile. A ni
 longest first, after the known original slots (fixed: Jack Benny at 7 on Sundays, The Lone Ranger at 7:30, Johnny
 Dollar's 1955-56 serial at 8). A series named in `begin` starts its run with the week of that date, when it took the
 night and hour it's known for (Laugh Line's comedies of the 1946-47 season), and the weeks before it come at the run's
-end: Fibber McGee and Molly would otherwise have been two years on Mondays first. A serial, or a series of fewer than `short` episodes, plays only there (slotOnly), and
-leaves the rotation: no part of a serial turns up out of place. A serial with no dates (Planet Man) is a strip, its
-chapters in order on the days it names. Undated episodes of other series stay in the rotation alone.
+end: Fibber McGee and Molly would otherwise have been two years on Mondays first. A serial, or a series of fewer than
+`short` episodes, plays only there (slotOnly), and leaves the rotation: no part of a serial turns up out of place. A
+serial with no dates (Planet Man) is a strip, its chapters in order on the days it names. Undated episodes of other
+series stay in the rotation alone.
 
 Marathons. Saturday and Sunday afternoons each hold one series for one to three hours by the length of its run, from
 where its last marathon ended, the stations' series in turn, longest run first. A series' first marathon starts

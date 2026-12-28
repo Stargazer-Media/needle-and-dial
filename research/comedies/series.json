@@ -4,7 +4,7 @@
   "Fibber McGee and Molly": {
    "search": ["Fibber McGee", "Fibber Mc Gee", "FibberMcGee"],
    "index": [["Fibber McGee and Molly", "", ""]],
-   "sets": {"BDP_FibberMcGee": "", "fmm15minuteseries": "", "FMM360928077AtTheRaceTrackIncomplete": "", "fibber-mc-gee-and-molly": "", "fibber-mc-gee-molly-collection": "", "FibberMcGeeAndMolly_201610": "", "FibberMcgeeAndMollyHq": "", "35-10-07-fibber-mc-gee-and-molly-how-to-ride-abicycle": "", "crf_20260113": "", "fmm15min": "", "FibberMcgeeMolly_203": ""},
+   "sets": {"BDP_FibberMcGee": "", "fmm15minuteseries": "", "FMM360928077AtTheRaceTrackIncomplete": "", "fibber-mc-gee-and-molly": "", "fibber-mc-gee-molly-collection": "", "FibberMcGeeAndMolly_201610": "", "FibberMcgeeAndMollyHq": "", "35-10-07-fibber-mc-gee-and-molly-how-to-ride-abicycle": "", "fmm15min": "", "FibberMcgeeMolly_203": ""},
    "years": [1935, 1956],
    "minutes": [["1935-01-01", 20, 65], ["1953-10-01", 11, 20]],
    "daily": "1953-10-01",
