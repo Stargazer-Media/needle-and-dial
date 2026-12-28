@@ -18,7 +18,9 @@ else's (Lux Radio Theatre's "Fibber McGee and Molly"), a podcast's copy with its
     python3 research/comedies/copies.py [SERIES]     lists a series' broadcasts with their copies, to look over
 """
 import datetime
+import functools
 import gzip
+import importlib.util
 import json
 import os
 import re
@@ -27,7 +29,6 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, os.path.join(ROOT, 'research', 'library'))
 FOUND = os.path.join(ROOT, 'research', 'library', 'comedies.json.gz')
 
 INDEX = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')  # the radio index's items are named by a UUID
@@ -40,10 +41,16 @@ DATES = [  # (pattern, the groups that are year, month and day)
     (re.compile(rf'\b{MONTH}\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(19[2-6]\d)\b', re.I), (3, 1, 2)),
     (re.compile(rf'(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?\s+{MONTH},?\s+(19[2-6]\d)\b', re.I), (3, 2, 1)),
 ]
-# Another program's, by its name in the file's: the series' stars as its guests, or the series done there
-ELSEWHERE = re.compile(r"\b(?:lux|screen ?guild|screen ?directors|magic key|suspense|command performance|mail call|gi journal|g\.i\. journal|jubilee|sealtest|dragnet|guest star|family theat(?:er|re)|"
-                       r"treasury star|stage door canteen|big show|kraft music hall|birds ?eye open house|radio hall of fame|philco radio time|bing crosby|dinah shore|biography in sound|"
-                       r"golden days of radio|return with us|same time,? same station|interview|theme|promo|clips?|tribute|recollections|whatever became|hollywood star)\b", re.I)
+# Another program's, by its name in the file's: the series' stars as its guests, or the series done there. The names are
+# whole ones, since a title may have a word of theirs ("Gracie Wants Bing Crosby to Retire").
+ELSEWHERE = re.compile(r"\b(?:lux radio|lux presents|screen ?guild|screen ?directors|magic key|command performance|mail call|gi journal|g\.i\. journal|family theat(?:er|re)|treasury star parade|"
+                       r"stage door canteen|kraft music hall|birds ?eye open house|radio hall of fame|philco radio (?:time|hall)|biography in sound|golden days of radio|return with us now|"
+                       r"same time,? same station|recollections at|whatever became|hollywood star (?:time|playhouse|theat))\b", re.I)
+
+# Not a whole broadcast: a part of one, or a rehearsal, or the program made to sell the series ("Audition", not "Cedric Auditions
+# to Be Radio Announcer")
+PART = re.compile(r"(?:^|[\W_])(?:incomplete|partial|fragments?|excerpts?|rehearsals?|reh|(?:part|pt)[\W_]\d[\W_]only|bloopers|(?:first|second|last|1st|2nd)[\W_]half(?:[\W_]only)?)(?![a-z])|"
+                  r"[\W_]clips?(?:\.mp3|[\W_]*$)|various[\W_]clips|[(\[][\W_]*aud(?:ition)?[\W_]|(?:^|[\W_])audition(?=[\W_]*(?:$|\d|[)\]]|\.mp3|-[\W_][0-9a-f]{8}|show|program|recording|disc|episode))", re.I)
 
 
 def date_in(text):
@@ -100,9 +107,18 @@ def day(d):
     return datetime.date.fromisoformat(d)
 
 
+@functools.cache
+def library_build():
+    """research/library/build.py, by its path: the site's own build.py has the same name."""
+    spec = importlib.util.spec_from_file_location('library_build', os.path.join(ROOT, 'research', 'library', 'build.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 def file_title(f, name):
     """A set's title of an episode, by the library build's rules (build.py episode_title), from its file's name, or its tag."""
-    from build import episode_title
+    episode_title = library_build().episode_title
     base = re.sub(r'\.mp3$', '', f[0].rsplit('/', 1)[-1], flags=re.I)
     own = r'(?:the[\W_]+)?' + r'[\W_]*(?:and|n|&)?[\W_]*'.join(w for w in re.findall(r'[a-z0-9]+', name.lower()) if w not in ('the', 'and', 'show', 'program')) + r'(?:[\W_]+(?:show|program))?'
 
@@ -118,7 +134,8 @@ def file_title(f, name):
 def gathered(name, cfg, items):
     """A series' copies as the uploads give them: ({date: [copy]}, [copies with no date], {why: [left out]}). A copy is
     {i: item, f: file, s: seconds, k: kb/s, t: title, x: whether the radio index has it}."""
-    index, dated, undated, out = re.compile(rf'(?:{cfg["index"]})[\s:,-]*', re.I), defaultdict(list), [], defaultdict(list)
+    index = [(re.compile(rf'(?:{rx})(?!\w)[\s:,-]*', re.I), since, until) for rx, since, until in cfg['index']]
+    dated, undated, out = defaultdict(list), [], defaultdict(list)
     skip = {tuple(x) if isinstance(x, list) else x for x in cfg.get('skip', [])}
     fixed = cfg.get('dates', {})  # a date put right by hand: {"item/file" or an item: "YYYY-MM-DD" or ""}
     years = cfg['years']
@@ -128,21 +145,34 @@ def gathered(name, cfg, items):
             continue
         title = ''
         if by_index:
-            m = index.match(x['title'])
+            m, since, until = next(((m, a, b) for rx, a, b in index if (m := rx.match(x['title']))), (None, '', ''))
             if not m:
                 continue
             title = x['title'][m.end():].strip(' -_.,')
-            if not title or ELSEWHERE.search(title) or re.search(cfg.get('not', r'(?!)'), title, re.I):
+            if ELSEWHERE.search(title) or re.search(cfg.get('not', r'(?!)'), title, re.I):
                 out['not an episode'].append(x['title'])
+                continue
+            if PART.search(title):
+                out['a part of one, or a rehearsal'].append(x['title'])
                 continue
         only = re.compile(cfg['sets'][ident] or '', re.I) if not by_index else None
         dates = Counter(d for d in map(date_of, x['files']) if d) if by_index else {}
         its = fixed.get(ident) or (dates.most_common(1)[0][0] if dates else '')
+        if by_index and (since or until) and not (its and (since or '0') <= its <= (until or '9')):
+            out["another star's, by its date"].append(f'{its} {x["title"]}')
+            continue
         for f in x['files']:
             path, secs, kb = f[:3]
             d = fixed.get(f'{ident}/{path}', None)
             d = date_of(f) if d is None else d
             if (ident, path) in skip:
+                continue
+            said = ' '.join([path.rsplit('/', 1)[-1], *f[3:4]])
+            if PART.search(path.rsplit('/', 1)[-1]) or any(PART.search(t) for t in f[3:4]):
+                out['a part of one, or a rehearsal'].append(f'{d} {path[:70]}')
+                continue
+            if ELSEWHERE.search(said.replace('_', ' ')) or re.search(cfg.get('not', r'(?!)'), said.replace('_', ' '), re.I):
+                out['not an episode'].append(said[:110])
                 continue
             if by_index:
                 tag = f[3] if len(f) > 3 else ''
@@ -156,9 +186,6 @@ def gathered(name, cfg, items):
                 if not only.search(base):
                     continue
                 t = file_title(f, name)
-                if ELSEWHERE.search(base) or re.search(cfg.get('not', r'(?!)'), base, re.I):
-                    out['not an episode'].append(base)
-                    continue
             if d and not years[0] <= int(d[:4]) <= years[1]:
                 out['another year'].append(f'{d} {path[:70]}')
                 continue
@@ -168,6 +195,12 @@ def gathered(name, cfg, items):
             c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index}
             (dated[d] if d else undated).append(c)
     return dated, undated, out
+
+
+def alone(cs):
+    """Whether a broadcast's copies all come of one: under one file name, or as long as each other to the second or so."""
+    names = {re.sub(r'[^a-z0-9]+', '', re.sub(r'\s-\s[0-9a-f]{8,}$', '', c['f'].rsplit('/', 1)[-1].rsplit('.', 1)[0].lower())) for c in cs}
+    return len(names) < 2 or max(c['s'] for c in cs) - min(c['s'] for c in cs) <= 1
 
 
 def usual(dates):

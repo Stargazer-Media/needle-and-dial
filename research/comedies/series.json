@@ -5,7 +5,13 @@
    "search": [
     "My Favorite Husband"
    ],
-   "index": "My Favorite Husband",
+   "index": [
+    [
+     "My Favorite Husband",
+     "",
+     ""
+    ]
+   ],
    "sets": {
     "my-favorite-husband-1949-09-30-55-womens-club-election": "",
     "MyFavoriteHusbandOTR1948-1951": "",
@@ -34,7 +40,13 @@
     "George Burns Gracie Allen",
     "Burns & Allen"
    ],
-   "index": "(?:The )?Burns and Allen(?: Show)?",
+   "index": [
+    [
+     "(?:The )?Burns and Allen(?: Show)?",
+     "",
+     ""
+    ]
+   ],
    "sets": {
     "BDP_BurnsAllen": "",
     "the-burns-and-allen-show-1934-09-26-2-leaving-for-america": "",
@@ -61,7 +73,13 @@
     "Life of Riley",
     "Life of Reilly"
    ],
-   "index": "(?:The )?Life of Riley",
+   "index": [
+    [
+     "(?:The )?Life of Riley",
+     "",
+     ""
+    ]
+   ],
    "sets": {
     "BDP_LifeOfRiley": "",
     "life-of-riley-1944-04-23-15-proxy-wedding-part-2": "",

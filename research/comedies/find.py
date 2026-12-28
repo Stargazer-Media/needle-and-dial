@@ -59,7 +59,7 @@ def main():
         for q in cfg['search']:
             for d in library.search(f'title:("{q}") AND mediatype:audio', 'identifier,title,collection', rows=1000, pages=3):
                 found[d['identifier']] = library.text(d.get('title'))
-        opens = re.compile(cfg['index'], re.I)
+        opens = re.compile('|'.join(f'(?:{x[0]})' for x in cfg['index']), re.I)
         want = [i for i, t in found.items() if copies.INDEX.match(i) and opens.match(t)] + list(cfg['sets'])
         got = library.fetch([i for i in dict.fromkeys(want) if i not in items], name, recordings)
         items.update({i: x for i, x in got.items() if x.get('files')})
