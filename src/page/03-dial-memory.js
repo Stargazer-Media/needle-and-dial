@@ -1,4 +1,4 @@
-// src/page/03-dial-memory.js, part of the page's own script (audit M9): the bands, and the dial as the listener left it.
+// src/page/03-dial-memory.js, part of the page's own script (audit M9): the bands, the dial as the listener left it, and when they first came.
 // SPDX-License-Identifier: MPL-2.0
 // The bands: AM and SW in kHz, FM in MHz. Shortwave runs from the 49-meter band to 10 MHz, past the pirates' 43
 // meters, 40 and 41 (the hams, more broadcasters) and 31 (the world's broadcasters).
@@ -20,6 +20,20 @@ try {
     if (SLEEP_MODES.includes(s.sleep)) R.sleep = s.sleep;
   }
 } catch (e) {}
+// When this browser first came here, in seconds since 1970, for the pop-ups that say what's new, which only those who knew
+// the site before see (src/page/19-popup.js). It's asked before the page keeps anything, as a look at the page is enough
+// to keep the dial: a browser with that, or anything else of the site's, from before this was kept (28 Dec 2026) came
+// before (0). In one that keeps nothing, every visit is the first. A preview's storage is the live site's own, so a
+// preview only reads it.
+const CAME = (() => {
+  try {
+    const kept = (k) => localStorage.getItem('needle-dial.' + k), was = kept('came'), t = Math.floor(Date.now() / 1000);
+    if (was !== null) return Number(was) <= t ? Number(was) : 0; // damaged, or by a clock that was ahead: somebody came
+    const first = ['v1', 'presets', 'loads', 'popups'].every((k) => kept(k) === null) ? t : 0;
+    if (!PREVIEW) localStorage.setItem('needle-dial.came', first);
+    return first;
+  } catch (e) { return Infinity; }
+})();
 const save = () => { try { localStorage.setItem('needle-dial.v1', JSON.stringify({ band: R.band, f: R.f, vol: R.vol, tone: R.tone, sleep: R.sleep })); } catch (e) {} };
 const MUTE = !!window.__SKY_TEST_MUTE__;
 const fmtTime = (sec) => new Date(sec * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });

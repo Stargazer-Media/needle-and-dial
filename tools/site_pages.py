@@ -249,7 +249,7 @@ MOVE = """(() => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'A
   if (!soon.querySelector('article')) document.getElementById('soonh').closest('section').hidden = true; })();"""
 
 
-POP_DAYS = 28  # how long an update's pop-up goes on showing, from its day
+POP_DAYS = 1  # how long an update's pop-up goes on showing, from its day: a day at most (Matt, 28 Dec 2026)
 
 
 def popups():
