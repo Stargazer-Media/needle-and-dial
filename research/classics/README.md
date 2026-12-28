@@ -47,10 +47,13 @@ the comedies', given `--classics`:
 
 ## Before changing one
 
-- An upload's date is often wrong, or a rebroadcast's. `dates`, `same`, `aired` and `skip` have been worked out from the sets' own logs, the
-  radio index's titles and what's said in the recordings, so look there before adding a broadcast back. A series sent out on disc has no
-  date of its own: each station played it when it liked.
-- A change to how copies are put together (`index`, `sets`, `skip`, `dates`, `same`, `aired`, `not`, `apart`, `undated`) can leave a broadcast with no
-  recording heard yet: run the listening again, which takes only those. `titles`, `rename`, `fine` and `out` change nothing heard.
+- An upload's date is often wrong, or a rebroadcast's. `dates`, `wrong`, `one`, `same`, `aired` and `skip` have been worked out from the sets' own
+  logs, the collectors' list of misdated recordings (OTR Errors), the radio index's titles and what's said in the recordings, so look
+  there before adding a broadcast back. A series sent out on disc has no date of its own: each station played it when it liked.
+- A change to how copies are put together (`index`, `sets`, `skip`, `dates`, `one`, `same`, `aired`, `not`, `apart`, `undated`), or to `wrong`, `again`,
+  `hear` or `clock`, can leave a broadcast with a recording that hasn't been heard yet: run the listening again, which takes only
+  those. `titles`, `rename`, `fine` and `out` change nothing heard.
+- The evenings run by the quarter hour, so a copy that fits one is played before a better one that runs a little past it, if it's nearly
+  as good (`clock`): a serial's chapters often go about both whole and with their commercials cut.
 - `src/stations.json` has the evenings: which series have a night or an hour of their own, and the Mondays the shorter ones join on
   (`later`).
