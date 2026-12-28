@@ -535,8 +535,13 @@
    ],
    [
     "03-28",
+    "08:31",
+    "ShortwavePirateRadio/Wldj6925Usb1231z-1300z04-04-10.mp3"
+   ],
+   [
+    "03-28",
     "11:00",
-    "car-109-a-easter-sunday-1979/CAR 109A  EASTER SUNDAY 1979.MP3"
+    "kracker-radio/2011-0424 rji .mp3"
    ],
    [
     "03-28",
@@ -561,7 +566,42 @@
    [
     "03-28",
     "16:30",
-    "53-1964-03-29-sun-1630-1800-r-caroline-199m-chris-moore-simon-dee-some-edits/#53 1964 03 29 Sun 1630-1800 R Caroline (199m) - Chris Moore & Simon Dee (some edits).mp3"
+    "kracker-radio/2009-0412 rji.mp3"
+   ],
+   [
+    "03-28",
+    "17:30",
+    "kracker-radio/2010-0404 rji.mp3"
+   ],
+   [
+    "03-28",
+    "18:51",
+    "kipm-via-undercover-radio-6960-am-2251.42-utc-9-apr-2023/KIPM via Undercover Radio 6960 AM 2251.42 UTC 9 APR 2023.mp3"
+   ],
+   [
+    "03-28",
+    "19:34",
+    "damn-skippy-6925-usb-2334.43-utc-9-apr-2023/Damn Skippy 6925 USB 2334.43 UTC 9 APR 2023.mp3"
+   ],
+   [
+    "03-28",
+    "20:04",
+    "xerox-6935-am-0004.18-utc-1-apr-2024-k-1-vl/XEROX 6935 AM 0004.18 UTC 1 APR 2024 (K1VL).mp3"
+   ],
+   [
+    "03-28",
+    "21:12",
+    "ShortwavePirateRadio/DeadCatRadio6925Usb0112z-0155z04-13-09.mp3"
+   ],
+   [
+    "03-28",
+    "22:01",
+    "ShortwavePirateRadioCont/RenegadeRadio6925Usb0201z-0251z04-09-12.mp3"
+   ],
+   [
+    "03-28",
+    "23:19",
+    "foxy-am-6880-am-0319.33-utc-10-apr-2023/Foxy AM 6880 AM 0319.33 UTC 10 APR 2023.mp3"
    ]
   ]
  },
@@ -1354,10 +1394,21 @@
     ]
    },
    {
-    "i": "car-109-a-easter-sunday-1979",
-    "g": "u",
+    "i": "ShortwavePirateRadio",
+    "g": "n",
     "e": [
-     "CAR 109A  EASTER SUNDAY 1979.MP3|2658.5|Radio Caroline|15 Apr 1979 · Easter Sunday, back on the air"
+     "Wldj6925Usb1231z-1300z04-04-10.mp3|1790.0|WLDJ|Easter Sunday 2010 · 6925 kHz USB",
+     "DeadCatRadio6925Usb0112z-0155z04-13-09.mp3|2597.0|Dead Cat Radio|Easter Sunday 2009 · 6925 kHz USB"
+    ]
+   },
+   {
+    "i": "kracker-radio",
+    "g": "o",
+    "e": [
+     "2011-0424 rji .mp3|3612.0|Radio Jamba International|Easter Sunday · 24 Apr 2011",
+     "2009-0411 rji club 32 easter show.mp3|1908.0|Radio Jamba International|Club 32 Easter Show · 11 Apr 2009",
+     "2009-0412 rji.mp3|2079.0|Radio Jamba International|Easter Sunday · 12 Apr 2009",
+     "2010-0404 rji.mp3|3744.0|Radio Jamba International|Easter Sunday · 4 Apr 2010"
     ]
    },
    {
@@ -1368,17 +1419,38 @@
     ]
    },
    {
-    "i": "kracker-radio",
-    "g": "o",
+    "i": "kipm-via-undercover-radio-6960-am-2251.42-utc-9-apr-2023",
+    "g": "n",
     "e": [
-     "2009-0411 rji club 32 easter show.mp3|1908.0|Radio Jamba International|Club 32 Easter Show · 11 Apr 2009"
+     "KIPM via Undercover Radio 6960 AM 2251.42 UTC 9 APR 2023.mp3|1697.0|KIPM via Undercover Radio|Easter Sunday 2023 · 6960 kHz AM"
     ]
    },
    {
-    "i": "53-1964-03-29-sun-1630-1800-r-caroline-199m-chris-moore-simon-dee-some-edits",
-    "g": "u",
+    "i": "damn-skippy-6925-usb-2334.43-utc-9-apr-2023",
+    "g": "n",
     "e": [
-     "#53 1964 03 29 Sun 1630-1800 R Caroline (199m) - Chris Moore & Simon Dee (some edits).mp3|4755.0|Radio Caroline|29 Mar 1964 · Chris Moore & Simon Dee"
+     "Damn Skippy 6925 USB 2334.43 UTC 9 APR 2023.mp3|1689.0|Damn Skippy|Easter Sunday 2023 · 6925 kHz USB"
+    ]
+   },
+   {
+    "i": "xerox-6935-am-0004.18-utc-1-apr-2024-k-1-vl",
+    "g": "n",
+    "e": [
+     "XEROX 6935 AM 0004.18 UTC 1 APR 2024 (K1VL).mp3|2082.0|XEROX|Easter Sunday 2024 · 6935 kHz AM"
+    ]
+   },
+   {
+    "i": "ShortwavePirateRadioCont",
+    "g": "n",
+    "e": [
+     "RenegadeRadio6925Usb0201z-0251z04-09-12.mp3|2963.0|Renegade Radio|Easter Sunday 2012 · 6925 kHz USB"
+    ]
+   },
+   {
+    "i": "foxy-am-6880-am-0319.33-utc-10-apr-2023",
+    "g": "n",
+    "e": [
+     "Foxy AM 6880 AM 0319.33 UTC 10 APR 2023.mp3|1247.0|Foxy AM|Easter Sunday 2023 · 6880 kHz AM"
     ]
    }
   ]

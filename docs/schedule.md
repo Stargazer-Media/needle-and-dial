@@ -49,8 +49,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - Every program has a minute of its own (`set`), as Christmas's classics do, and plays once. The day's other programs
     are the station's own.
   - Easter Sunday also has shows that first aired on an Easter Sunday and never mention it (Matt's call of 27 Dec 2026):
-    all of Jack Benny's in order on Laugh Line, and in the afternoon Gunsmoke on Prairie, Johnny Dollar on Whodunit and
-    Suspense on Midnight.
+    all of Jack Benny's in order on Laugh Line, in the afternoon Gunsmoke on Prairie, Johnny Dollar on Whodunit and
+    Suspense on Midnight, and on 6925 shortwave pirates, each at the hour it was heard.
   - One that falls in an evening's block takes its slot, and the evening goes on around it (`held` in
     `tools/blocks.py`, `setSpans` in the engine). A marathon, or a window of Story Hour's kinds of story, that it runs
     into gives way whole; the children's hour goes round it as an evening does, with children's stories, and children's
