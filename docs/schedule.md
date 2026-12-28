@@ -297,6 +297,8 @@ places every one and every station's week ends when it should.
   up for that night, and the show goes in with the rest: a recording a few seconds over 29:50 can't start at half
   past, as nearly all of Red Skelton's first season of Tuesdays are, so his run starts with the second, on 15
   September 1942.
+- Whodunit's early hour may run on to 6:30, and the evening then starts when it ends. That takes a day with four serials,
+  one of them too long for its quarter hour, or with one of I Love a Mystery's half hours: two in all of 2027.
 - Whodunit alone has about 80 series, more than its evenings hold at once. So the big names and the newest series start
   with the blocks, and the others with short runs join on Mondays spread through the year (`later`, a date a series),
   each when the ones before it have made room; until then the rotation plays them. Only a serial waits altogether: The

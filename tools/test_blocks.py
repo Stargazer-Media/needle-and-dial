@@ -121,10 +121,13 @@ for key in OTR:
         due = blocks.tonight(key, lib, k)
         sent = blocks.nights(key, lib, k, PB)
         placed = {(p['i'], p['e']) for n in sent for p in n['p']}
+        end = 0
         for n in sent:
             d = day_of(k, n['a'])
             starts = blocks._place([{'d': blocks.length(p['i'], p['e']), 'at': p.get('at'), 'name': ''} for p in n['p']], n['a'], n['x'], PB)
             check(all(s is not None for s in starts), f'{key} {ndlib.week_date(k)}: a night it sends that does not fit')
+            check(n['a'] >= end, f'{key} {ndlib.week_date(k)}: {blocks.DAYS[d]}\'s evening starts before its early hours end')
+            end = max((s + blocks.break_for(ln, PB) + ln for p, s in zip(n['p'], starts, strict=True) if s is not None for ln in [blocks.length(p['i'], p['e'])]), default=end)
             for p in n['p']:
                 name = where[(p['i'], p['e'])][0]
                 y = ndlib._air(p['e'])[:10]

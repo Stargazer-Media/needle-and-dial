@@ -29,7 +29,8 @@ them as the engine will (the engine's clock rules: a program of up to 14:50 on a
 :30, up to 59:50 on :00): the fixed ones on their marks, a quarter-hour show in the quarter hour after a fixed one of
 that length (Johnny Dollar's serial, then a 15-minute show of the night), and the rest in order, each in the first slot
 it fits from the night's start. So a crowded night sheds its least-run series that the rotation plays anyway, never a
-serial or a short series, before it would run past the window's 'over'.
+serial or a short series, before it would run past the window's 'over'. Where an early window runs over, the day's next
+starts when it ends.
 
     python3 tools/blocks.py --week 2027-01-04 [--station whodunit]   # a week's nights and marathons, as text
 """
@@ -294,11 +295,13 @@ def nights(key, lib, k, pb0, held=()):
     named = {n for w in wins for n in w.get('series', [])}
     out = []
     for d in range(7):
+        end = 0  # where the window before this one ended: later than this one starts, on a day it runs over
         for w in wins:
             mine = [z for z in due[d] if z[0] in w['series']] if 'series' in w else [z for z in due[d] if z[0] not in named]
             if not mine:
                 continue
             a, e = _span(k, d, w['from'], w['to'])
+            a = max(a, math.ceil(end / 60) * 60)
             x = min(max(e, _span(k, d, w['from'], w['over'])[1]), int((week_start(k + 1) - week_start(k)).total_seconds()))  # a night ends with its week
             items = []
             for name, i, line in mine:
@@ -311,6 +314,7 @@ def nights(key, lib, k, pb0, held=()):
             items = _fit(items, a, x, pb0, keep, held)
             if held and not items:
                 continue  # the season's have the whole evening
+            end = max((B + break_for(it['d'], pb0) + it['d'] for it, B in zip(items, _place(items, a, x, pb0, held), strict=True) if B is not None), default=0)
             out.append({'a': a, 'e': e, 'x': x, 'p': [{'i': it['i'], 'n': it['show'], 'e': it['e'], **({'at': it['at']} if it['at'] is not None else {})} for it in items]})
     return out
 
