@@ -5,6 +5,8 @@
     python3 research/comedies/pick.py            writes research/library/comedypicks.json.gz, and says what it left out
     python3 research/comedies/pick.py --flagged  lists the ones to look up in the runs' logs, and why, and writes nothing
 
+With --classics, the series the other old-time radio stations lacked (research/classics/series.json): classicpicks.json.gz.
+
 Left out, by what was heard: a broadcast none of whose copies would open; one too noisy or muffled to follow (faint()); one
 with no recording but another date's (settled()); and those series.json's "out" names, each with why, by hand, after the log
 was read. A series' holiday episodes are picked like the rest: the library's build (research/library/build.py, otr) keeps
@@ -27,7 +29,7 @@ import alike  # noqa: E402
 import copies  # noqa: E402
 import hear  # noqa: E402
 
-OUT = os.path.join(hear.LIBRARY, 'comedypicks.json.gz')
+OUT = os.path.join(hear.LIBRARY, copies.STEM + 'picks.json.gz')
 FAINT, DULL = (8, 1.5), (12, 2.5)  # decibels of voice over the quiet, and kHz of voice left: see faint()
 SMALL = 'A|An|The|Of|In|At|For|To|Or|On|And|By|With|From|As'  # words a title has in small letters
 

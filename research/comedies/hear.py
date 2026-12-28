@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Which copy of each comedy's broadcast sounds best, and whether it is that broadcast.
+"""Which copy of each comedy's broadcast sounds best, and whether it is that broadcast; with --classics, of each of the
+series the other old-time radio stations lacked (research/classics/series.json).
 
 copies.py puts every copy of a broadcast together; most have three or four. Matt's rule for one recording posted many
 times is to keep the best of them, so this listens to the copies worth it (worth(): the best bit rates there are, and the
@@ -18,7 +19,7 @@ as a handful of numbers that tell one program from another without its words (al
 Where somebody of our own day does introduce it, or its series isn't named (an upload with another program's file under its
 title), the next best copy is heard, and taken if it's better there.
 
-    python3 research/comedies/hear.py 2 16     # the second of sixteen shares (library-survey.yml's comedyheard_ parts)
+    python3 research/comedies/hear.py 2 16     # the second of sixteen shares (library-survey.yml's comedyheard_ parts, and classicheard_ with --classics)
 
 It's run twice. An upload is often under the wrong date, so once every broadcast has been heard, the second run hears every
 copy there is of those whose recording turned up under another date too: most of the copies under a date have the right one,
@@ -26,7 +27,7 @@ and pick.py goes by them. After that a run finds nothing left to hear, unless a 
 has and picks one that hasn't been heard.
 
 The words go to the run's log and nowhere else, as KOTW's do (research/kotw/listen.py); what's saved, in
-research/library/comedyheard_N.json.gz, is the numbers. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg
+research/library/comedyheard_N.json.gz (classicheard_N), is the numbers. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg
 and requirements/listen.txt.
 """
 import glob
@@ -173,7 +174,7 @@ def before():
     """What earlier runs heard: {a broadcast (place): its row, the one more of its copies were heard for if two shares have
     it}, and each share's own rows."""
     known, own = {}, {}
-    for p in sorted(glob.glob(os.path.join(LIBRARY, 'comedyheard_*.json.gz'))):
+    for p in sorted(glob.glob(os.path.join(LIBRARY, copies.STEM + 'heard_*.json.gz'))):
         with gzip.open(p, 'rt', encoding='utf-8') as f:
             rows = json.load(f)['heard']
         own[int(re.search(r'_(\d+)\.', os.path.basename(p))[1])] = rows
@@ -221,10 +222,11 @@ def wanted(known, only=()):
 
 
 def main():
-    part, parts = int(sys.argv[1]), int(sys.argv[2])
+    part, parts, *only = copies.asked()
+    part, parts = int(part), int(parts)
     import listen
     known, own = before()
-    rows = wanted(known, sys.argv[3:])
+    rows = wanted(known, only)
     mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
     sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)
@@ -284,7 +286,7 @@ def main():
                 except Exception as e:  # noqa: BLE001  (one broadcast mustn't lose the hours before it: it's left for the next run)
                     print(f'FAILED {type(e).__name__}: {str(e)[:300]}', flush=True)
     again = {place(r['b']) for r in done}
-    with gzip.open(os.path.join(LIBRARY, f'comedyheard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
+    with gzip.open(os.path.join(LIBRARY, f'{copies.STEM}heard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
         json.dump({'heard': [r for r in own.get(part, []) if place(r['b']) not in again] + done}, f, separators=(',', ':'), ensure_ascii=False)
     print(f'\n{len(done)} heard in {(time.time() - t0) / 60:.0f} minutes', flush=True)
 

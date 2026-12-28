@@ -16,8 +16,12 @@ title with one a few days off is that one. What isn't the series' own program is
 else's (Lux Radio Theatre's "Fibber McGee and Molly"), a podcast's copy with its host's introduction, a record.
 
     python3 research/comedies/copies.py [SERIES]     lists a series' broadcasts with their copies, to look over
+
+The other old-time radio stations lacked as many (The Shadow, Sherlock Holmes, Superman, The Cisco Kid): each of these
+scripts, given --classics, works on those instead (research/classics/series.json; Matt's yes, 27 Dec 2026).
 """
 import datetime
+import difflib
 import functools
 import gzip
 import importlib.util
@@ -29,7 +33,9 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-FOUND = os.path.join(ROOT, 'research', 'library', 'comedies.json.gz')
+WHICH, STEM = ('classics', 'classic') if '--classics' in sys.argv else ('comedies', 'comedy')  # and the files' names: comedies.json.gz, comedyheard_1.json.gz, comedypicks.json.gz
+SERIES = os.path.join(ROOT, 'research', WHICH, 'series.json')
+FOUND = os.path.join(ROOT, 'research', 'library', WHICH + '.json.gz')
 
 INDEX = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')  # the radio index's items are named by a UUID
 MONTHS = {m: n + 1 for n, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
@@ -79,8 +85,15 @@ def found():
 
 
 def series():
-    with open(os.path.join(HERE, 'series.json'), encoding='utf-8') as f:
-        return json.load(f)['series']
+    """The collection's series: {name: its row}, each with what every one of them has (every) where its own row doesn't say."""
+    with open(SERIES, encoding='utf-8') as f:
+        x = json.load(f)
+    return {n: {**x.get('every', {}), **cfg} for n, cfg in x['series'].items()}
+
+
+def asked():
+    """The command line's words, less its options."""
+    return [a for a in sys.argv[1:] if not a.startswith('--')]
 
 
 def key(t):
@@ -105,6 +118,15 @@ def length(cfg, date, secs):
 
 def day(d):
     return datetime.date.fromisoformat(d)
+
+
+def weekday(since, n):
+    """The date n weekdays after another (before it, if n is less than 0), as YYYY-MM-DD."""
+    d, step = since, 1 if n > 0 else -1
+    while n:
+        d += datetime.timedelta(step)
+        n -= step * (d.weekday() < 5)
+    return d.isoformat()
 
 
 @functools.cache
@@ -134,11 +156,34 @@ def file_title(f, name):
             t = ', from '.join(x for x in (m[1] and 'With ' + re.sub(r'[,;] ([^,;]+)$', r' and \1', m[1]), m[2]) if x)
             t = 'From ' + t if m[2] and not m[1] else t
         t = re.sub(r'\s*\(JD(?: REEL)? #?\d+\)|\s*\(OTR\)', '', t)
+        t = re.sub(rf'(?<=\w)\s*\({own}\)?$', '', t, flags=re.I)  # "The Crawling Thing (The Hall of Fantasy)"
         return re.sub(r'\s+', ' ', t).strip(' -_.,')
     t = tidy(base)
     if (not t or DATES[1][0].search(t)) and len(f) > 3 and f[3]:
         t = tidy(f[3])
     return t
+
+
+def apart(name, title, its, files):
+    """{file: its title}, for the recordings in one of the radio index's items that aren't its broadcast (apart): beside "The
+    80 Grand Exit" of The FBI in Peace and War it has six more of the series, each in its file's name ("..._1952-xx-xx_dumb_luck").
+    One with no date of its own, another title, and a length of its own, where the item has one that is its broadcast."""
+    def bare(f):
+        return re.sub(r'(?:^|\s-\s)[0-9a-f]{8,}$', '', re.sub(r'\.mp3$', '', f[0].rsplit('/', 1)[-1], flags=re.I))
+
+    def own(f):  # by its name, or by its tag where the index has put a number for the name
+        t = bare(f) or (f[3] if len(f) > 3 else '')
+        cut = re.sub(r'^.*?(?<![0-9a-z])(?:19\d[\dx]|19xx|xxxx)-(?:\d\d|xx)-xx[_ -]+', '', t, flags=re.I)  # "lights_out_19xx-xx-xx_mirage"
+        t = cut.replace('_', ' ').strip() if cut != t else file_title([t], name) if t else ''
+        return '' if re.fullmatch(r'(?:session ?\d+ ?)?(?:track|title unknown|unknown title)[\W\d]*|[\W\d]*|qp\d+', t, re.I) else t
+
+    def same(a, b):
+        a, b = (key(t).replace(' ', '') for t in (a, b))
+        return a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.6
+
+    titles, dates = {f[0]: own(f) for f in files}, {f[0]: date_in(bare(f)) if bare(f) else date_of(f) for f in files}
+    ours = [f for f in files if (its and dates[f[0]] == its) or same(title, titles[f[0]]) or alike(title, titles[f[0]], name) >= 0.5]
+    return {f[0]: titles[f[0]] for f in files if f not in ours and not dates[f[0]] and all(abs(f[1] - o[1]) > 2 for o in ours)} if ours else {}
 
 
 def gathered(name, cfg, items):
@@ -149,6 +194,7 @@ def gathered(name, cfg, items):
     skip = {tuple(x) if isinstance(x, list) else x for x in cfg.get('skip', [])}
     fixed = cfg.get('dates', {})  # a date put right by hand: {"item/file" or an item: "YYYY-MM-DD" or ""}
     years, whole = cfg['years'], re.compile(cfg.get('whole', r'(?!)'), re.I)
+    counted = [(re.compile(rx, re.I), n, day(d)) for rx, n, d in cfg.get('counted', [])]
     for ident, x in items.items():
         by_index = bool(INDEX.match(ident))
         if ident in skip or (not by_index and ident not in cfg['sets']):
@@ -171,10 +217,11 @@ def gathered(name, cfg, items):
         if by_index and (since or until) and not (its and (since or '0') <= its <= (until or '9')):
             out["another star's, by its date"].append(f'{its} {x["title"]}')
             continue
+        others = apart(name, title, its, x['files']) if by_index and cfg.get('apart') and len(x['files']) > 1 else {}
         for f in x['files']:
             path, secs, kb = f[:3]
             d = fixed.get(f'{ident}/{path}', None)
-            d = date_of(f) if d is None else d
+            d = (date_of(f) or next((weekday(since, int(m[1]) - n) for rx, n, since in counted if (m := rx.search(path.rsplit('/', 1)[-1]))), '')) if d is None else d
             if (ident, path) in skip:
                 continue
             said = ' '.join([path.rsplit('/', 1)[-1], *f[3:4]])
@@ -184,7 +231,9 @@ def gathered(name, cfg, items):
             if ELSEWHERE.search(said.replace('_', ' ')) or re.search(cfg.get('not', r'(?!)'), said.replace('_', ' '), re.I):
                 out['not an episode'].append(said[:110])
                 continue
-            if by_index:
+            if path in others:
+                d, t = d if f'{ident}/{path}' in fixed or not date_of(f) else '', others[path]  # a date in its tags is the item's
+            elif by_index:
                 tag = f[3] if len(f) > 3 else ''
                 if (d and its and d != its and ident not in fixed) or (not d and its and tag and title and not alike(tag, title, name) and not date_in(path)):
                     out["another broadcast's, in an index item"].append(f'{x["title"]}: {path[:60]} {tag[:40]}')
@@ -196,13 +245,14 @@ def gathered(name, cfg, items):
                 if not only.search(base):
                     continue
                 t = file_title(f, name)
+                t = re.sub(cfg['strip'], '', t, flags=re.I).strip(' -') if cfg.get('strip') else t
             if d and not years[0] <= int(d[:4]) <= years[1]:
                 out['another year'].append(f'{d} {path[:70]}')
                 continue
             if not length(cfg, d, secs):
                 out['length'].append(f'{d} {secs / 60:.0f} min {path[:70]}')
                 continue
-            c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index, 'tag': f[3] if len(f) > 3 else ''}
+            c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index and path not in others, 'tag': f[3] if len(f) > 3 else ''}
             (dated[d] if d else undated).append(c)
     return dated, undated, out
 
@@ -258,8 +308,8 @@ def broadcasts(name, cfg, items, say=None):
     loose = defaultdict(list)
     for c in rest:  # one with no date or number: the broadcast of its title, if one has it, or a broadcast of its own
         ws = names.get(key(c['t']), set()) if c['t'] else set()
-        if len(ws) == 1:
-            w = next(iter(ws))
+        if len(ws) == 1 or (ws and cfg.get('undated') == 'every'):  # of a script done twice, the one nearest its length
+            w = min(sorted(ws, key=str), key=lambda w: (min(abs(o['s'] - c['s']) for o in (dated if isinstance(w, str) else byno)[w]) // 5, -len((dated if isinstance(w, str) else byno)[w])))
             (dated if isinstance(w, str) else byno)[w].append(c)
         elif c['t']:
             loose[key(c['t'])].append(c)
@@ -272,11 +322,14 @@ def broadcasts(name, cfg, items, say=None):
 
 
 def kept(name, cfg, items):
-    """The broadcasts of a series worth hearing: those with a date that holds, or a number; and, for a series with few of
-    those (undated: "index", the ones a cataloger titled; "all"), the ones with neither, when no dated one has their title
-    or is as long to the second."""
+    """The broadcasts of a series worth hearing: those with a date that holds, or a number, and those dated off its days too
+    where few are left of it (off); and, for a series with few of those (undated: "index", the ones a cataloger titled;
+    "all"), the ones with neither, when no dated one has their title or is as long to the second. Or all of them ("every"):
+    hearing them tells which are a dated one's, under a title put another way (pick.py)."""
     bs = broadcasts(name, cfg, items)
-    sure = [b for b in bs if (b['d'] or b['n']) and not b.get('off')]
+    sure = [b for b in bs if (b['d'] or b['n']) and (cfg.get('off') or not b.get('off'))]
+    if cfg.get('undated') == 'every':
+        return sure + [b for b in bs if not b['d'] and not b['n']]
     more = [b for b in bs if not b['d'] and not b['n'] and (cfg.get('undated') == 'all' or (cfg.get('undated') == 'index' and any(c['x'] for c in b['c'])))]
     long = {(c['s'], c['k']) for b in sure for c in b['c']}
     return sure + [b for b in more if not any((c['s'], c['k']) in long for c in b['c']) and max((alike(b['t'], o['t'], name) for o in sure), default=0) < 0.5]
@@ -293,7 +346,7 @@ def best_title(cs):
 
 if __name__ == '__main__':
     everything, sets = found(), series()
-    for n in sys.argv[1:] or sets:
+    for n in asked() or sets:
         said = {}
         bs = broadcasts(n, sets[n], everything, said)
         print(f'## {n}: {len(bs)} broadcasts, {sum(1 for b in bs if not b["d"])} undated')

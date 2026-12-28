@@ -1,0 +1,763 @@
+{
+ "note": "The classic series Whodunit, Midnight, Rocket and Prairie lacked: big names the Old Time Radio Researchers have no set of (research/library/otr.md), whose recordings other people posted, and five that were on the air already with episodes missing (Challenge of the Yukon, Melody Ranch, The Roy Rogers Show, Buck Rogers and Murder at Midnight), picked over again in full (Matt's yes, 27 Dec 2026). Worked by the scripts of research/comedies, given --classics. every has what holds for all of them. For each: station, whose it is; search, the names that find its uploads; index, how the radio index's titles of it open, a pattern, and the first and last dates it's this series'; sets, the uploads read whole, each with a pattern its files' names must match, or none; years, its first and last; minutes, how long its programs ran, from a date on; daily, when it became one (a date on any weekday is as good as another from then on); numbers, how a file's name gives an episode's number, for a series known by those and not by dates, and year, the year of those; counted, for a daily one whose files have its chapters' numbers and no date: a pattern for the number, and a chapter whose date is known, the rest being so many weekdays from it; undated, whether the ones with neither are kept (every: all of them, as hearing them tells which are a dated one's by another name); off, whether one dated off the series' days is kept too, as few are left of most; apart, whether a recording filed with another in the radio index is taken by its own file's name; strip, what a set's files have before or after their titles; not, titles that are no episode of it; skip, an item, or one file of one, that isn't it; dates, one put right, or none where it's a repeat's; says, what names it when it's heard; rename, patterns its titles are put right by, and what they become; titles, one put right, by its date; and, once they've been heard, fine, the dates of those looked up in the log and good, and out, the dates left out, with why.",
+ "every": {"undated": "every", "off": 1, "apart": 1},
+ "series": {
+  "The Green Hornet": {
+   "station": "whodunit",
+   "search": ["Green Hornet"],
+   "index": [["(?:The )?Green Hornet", "", ""]],
+   "sets": {"TheGreenHornet": "", "461020MrBigsDrugstoreRacket": "", "410628-510-walkout-for-profit-mr-x-1of-4": "", "trouble-hits-the-trolleys": "", "the-lone-ranger-42-12-14-heading-north": "hornet"},
+   "years": [1936, 1952],
+   "minutes": [["1936-01-01", 20, 40]],
+   "says": "\\bhornet|britt? re+[ia]?d|\\bre+i?d\\b|\\bk[ae]to\\b|sentinel|black beauty|axford|lowr[ye]|gunn?igan"
+  },
+  "Sherlock Holmes": {
+   "station": "whodunit",
+   "search": ["Sherlock Holmes"],
+   "index": [["(?:The )?(?:New |Further )?(?:Adventures of )?Sherlock Holmes", "", ""]],
+   "sets": {"BDP_SherlockHolmes": "", "sherlockholmes_otr": "", "HQSherlockRathboneTCS": "", "HQSherlockConwayTCS": "", "adventures-of-sherlock-holmes-1954-55": "", "the-adventures-of-sherlock-holmes-1954-55": ""},
+   "years": [1930, 1956],
+   "minutes": [["1930-01-01", 20, 40]],
+   "strip": "^The Adventures of Sherlock Holmes - Ep \\d\\d ",
+   "not": "pekingese",
+   "says": "holmes|sherlock|watson|baker street|petri|clipper craft|kreml|sem+ler|conan doyle|lestrade|moriarty"
+  },
+  "I Love a Mystery": {
+   "station": "whodunit",
+   "search": ["I Love a Mystery", "Love A Mystery"],
+   "index": [["I Love a Mystery", "", ""]],
+   "sets": {"BDP_ILoveAMystery": "", "otr_iloveamystery": "", "ILoveAMystery": "", "ILoveAMysteryJHMC": "", "I_Love_A_Mystery_Battle_of_the_Century": "", "ILoveAMystery-TempleOfVampires": ""},
+   "years": [1939, 1952],
+   "minutes": [["1939-01-01", 9, 35]],
+   "daily": "1939-01-01",
+   "counted": [["Richard.s Curse #(\\d{3})\\.", 1, "1949-12-12"], ["Temples? ?Of ?Vampires(?: #|-Part)(\\d\\d)\\.", 1, "1950-01-02"]],
+   "undated": "",
+   "not": "audition|interview",
+   "skip": [["otr_iloveamystery", "1944-11-03_Monster_Mansion_Pt5_2nd.mp3"]],
+   "says": "love a mystery|jack packard|\\bpackard\\b|\\bdoc\\b|\\breggie?\\b|fleisc?hman|a.?1 detective"
+  },
+  "Perry Mason": {
+   "station": "whodunit",
+   "search": ["Perry Mason"],
+   "index": [["Perry Mason", "", ""]],
+   "sets": {"BDP_PerryMason": "", "Perry_Mason_Radio_Show": ""},
+   "years": [1943, 1955],
+   "minutes": [["1943-01-01", 7, 20]],
+   "daily": "1943-01-01",
+   "counted": [["(?:#|x_)(2[6-9]\\d\\d|3[01]\\d\\d)(?!\\d)", 2693, "1954-01-06"], ["(?:#|x_)(2[0-2]\\d\\d)(?!\\d)", 2227, "1952-03-26"]],
+   "strip": "^z$",
+   "says": "\\bmason\\b|\\bperry\\b|\\bdella\\b|\\bdrake\\b|\\btide\\b|gardner"
+  },
+  "The FBI in Peace and War": {
+   "station": "whodunit",
+   "search": ["FBI in Peace and War", "F.B.I. in Peace and War"],
+   "index": [["(?:The )?F\\.?B\\.?I\\.? in Peace and War", "", ""]],
+   "sets": {"the-fbi-in-peace-and-war-51-08-02-307-unfinished-business": "", "fbiipwjhmc": "", "FBI_In_Peace_And_War": ""},
+   "years": [1944, 1958],
+   "minutes": [["1944-01-01", 18, 35]],
+   "strip": "^xx - xxxx - The FBI In Peace And War - ",
+   "says": "peace and war|\\bf\\.? ?b\\.? ?i\\b|\\blava\\b|collins"
+  },
+  "Gang Busters": {
+   "station": "whodunit",
+   "search": ["Gang Busters", "Gangbusters"],
+   "index": [["Gang ?[Bb]usters", "", ""]],
+   "sets": {"gang-busters-1955-04-02-885-the-case-of-the-mistreated-lady": "", "Gang_Busters": "", "Gangbusters-Otr": "", "jake-and-ralph-fleagle-05-26-1937": "", "gangbusters.-the-fence.-1952.08.16.t-01": "", "GangBustersJHMC": "", "GangBusters440714TheCaseOfTheCostumedKiller": ""},
+   "years": [1935, 1957],
+   "minutes": [["1935-01-01", 20, 45]],
+   "strip": "^Gang ?busters ?(?=[A-Z0-9])",
+   "says": "gang ?busters?|gang buster"
+  },
+  "Rocky Jordan": {
+   "station": "whodunit",
+   "search": ["Rocky Jordan", "A Man Named Jordan", "Man Named Jordan"],
+   "index": [["(?:The )?(?:Adventures of )?Rocky Jordan", "", ""], ["A Man Named Jordan", "", ""]],
+   "sets": {"BDP_RockyJordan": "", "RockyJordan": "", "rocky_jordan_map_of_murder": ""},
+   "years": [1945, 1955],
+   "minutes": [["1945-01-01", 10, 35]],
+   "strip": "^(?:\\d\\d-\\d{3}|\\d{4}|\\d\\d) (?=[A-Z])",
+   "says": "\\bjord[ao]n\\b|\\brocky\\b|tambourine|saba+y|\\bcairo\\b|istanbul|del monte"
+  },
+  "Night Beat": {
+   "station": "whodunit",
+   "search": ["Night Beat", "Nightbeat"],
+   "index": [["Night ?[Bb]eat", "", ""]],
+   "sets": {"BDP_NightBeat": "", "Nightbeat_otr": "", "1951-06-01-the-will-of-mrs.-orloff_202604": "", "NightBeataccurate": "", "night-beat-1950-07-24-25-the-devils-bible": "", "NightBeat": ""},
+   "years": [1949, 1952],
+   "minutes": [["1949-01-01", 20, 35]],
+   "says": "night ?beat|randy|lucky stone|\\bstone\\b|chicago star|wheaties|general mills"
+  },
+  "Michael Shayne": {
+   "station": "whodunit",
+   "search": ["Michael Shayne"],
+   "index": [["(?:The )?(?:New )?(?:Adventures of )?Michael Shayne", "", ""]],
+   "sets": {"Michael_Shayne": "", "michael-shayne-detective": "", "TheNewAdventuresOfMichaelShaynePrivateDetective": "", "MichaelShayne_456": "", "MichaelShayne461112TheCaseOfThePoisonedFan": "", "TheNewAdventuresOfMichaelShaynePrivateDectective-theCaseOfThe": "", "MichaelShayne481030CaseOfThePopularCorpse": "", "MichaelShayne481106CaseOfTheBayouMonster": "", "MichaelShayne480729CaseOfTheBloodStainedPearls": ""},
+   "years": [1944, 1953],
+   "minutes": [["1944-01-01", 20, 35]],
+   "not": "daytime radio",
+   "says": "\\bsh(?:ay|a|ai)n(?:e|n|es)?\\b|\\bmike\\b|phyl"
+  },
+  "The Saint": {
+   "station": "whodunit",
+   "search": ["The Saint"],
+   "index": [["The Saint", "", ""]],
+   "sets": {"BDP_TheSaint": "", "TheSaintVincentPriceOTR": ""},
+   "years": [1945, 1951],
+   "minutes": [["1945-01-01", 20, 35]],
+   "not": "petersburg|capella",
+   "says": "\\bsaints?\\b|templ[ae]r|charteris"
+  },
+  "Mystery Is My Hobby": {
+   "station": "whodunit",
+   "search": ["Mystery Is My Hobby"],
+   "index": [["Mystery Is My Hobby", "", ""]],
+   "sets": {"Mystery_is_My_Hobby": "", "MysteryIsMyHobby2": "", "MysteryIsMyHobbyGoldProspector": ""},
+   "years": [1945, 1951],
+   "minutes": [["1945-01-01", 18, 35]],
+   "strip": "^(?:\\d{3}|\\d) (?=[A-Z])|^Mystery Is My Hobby ?\\d ?|^\\d{3}\\d{6}(?=[A-Z])",
+   "says": "my hobby|\\bdrake\\b|barton"
+  },
+  "I Was a Communist for the FBI": {
+   "station": "whodunit",
+   "search": ["I Was a Communist"],
+   "index": [["I Was a Communist for the FBI", "", ""]],
+   "sets": {"RichManPoorMan": "", "BDP_IWACFTFBI": "", "bdp_iloveadventure_202506": "communist", "iwcf-1952-07-16-13-rich-man-poor-man": ""},
+   "years": [1952, 1954],
+   "minutes": [["1952-01-01", 20, 35]],
+   "strip": "^\\d{3} ",
+   "says": "communis|cvetic|\\bmatt\\b|dana andrews|comrade"
+  },
+  "Mr. Chameleon": {
+   "station": "whodunit",
+   "search": ["Mr. Chameleon", "Mr Chameleon"],
+   "index": [["Mr\\.? Chameleon", "", ""]],
+   "sets": {"mr-chameleon_202203": "", "mr-chameleon": "", "Mr_Chameleon": ""},
+   "years": [1948, 1953],
+   "minutes": [["1948-01-01", 20, 35]],
+   "says": "c[ha]+meleon|came?lion"
+  },
+  "Crime Does Not Pay": {
+   "station": "whodunit",
+   "search": ["Crime Does Not Pay"],
+   "index": [["Crime Does Not Pay", "", ""]],
+   "sets": {"CrimeDoesNotPay": ""},
+   "years": [1949, 1952],
+   "minutes": [["1949-01-01", 20, 35]],
+   "says": "crime does not pay|\\bm\\.? ?g\\.? ?m\\b|metro.goldwyn"
+  },
+  "Charlie Chan": {
+   "station": "whodunit",
+   "search": ["Charlie Chan"],
+   "index": [["(?:The )?(?:Incomparable |Adventures of )?Charlie Chan", "", ""]],
+   "sets": {"CharlieChan_956": "", "charlie-chan-charlies-daughter-is-kidnapped": "", "CharlieChan-TheEscapedMusician": "", "IncomparableCCJHMC": "", "otr_charliechan": "", "CharlieChan451001CaseOfTheMarchingAnts": ""},
+   "years": [1932, 1948],
+   "minutes": [["1932-01-01", 9, 35]],
+   "strip": "^Charlie Chan (?=The |In )",
+   "says": "\\bchan\\b|charlie|number (?:one|two) son"
+  },
+  "Adventures by Morse": {
+   "station": "whodunit",
+   "search": ["Adventures by Morse"],
+   "index": [["Adventures by Morse", "", ""]],
+   "sets": {"OTRR_Adventures_Morse_Singles": "", "AdventuresByMorse52Eps2Promos52Eps": "", "Adventures_By_Morse": ""},
+   "years": [1944, 1944],
+   "minutes": [["1944-01-01", 20, 35]],
+   "daily": "1944-01-01",
+   "undated": "",
+   "off": 0,
+   "apart": 0,
+   "says": "\\bmorse\\b|captain friday|\\bfriday\\b|skip turner|\\bturner\\b"
+  },
+  "Big Town": {
+   "station": "whodunit",
+   "search": ["Big Town"],
+   "index": [["Big Town", "", ""]],
+   "sets": {"BDP_BigTown": "", "BigTown": "", "otr_bigtown": ""},
+   "years": [1937, 1952],
+   "minutes": [["1937-01-01", 18, 35]],
+   "not": "interview",
+   "says": "big town|steve wilson|lorelei|illustrated press|ironized|bayer|rinso|life ?buoy"
+  },
+  "Ellery Queen": {
+   "station": "whodunit",
+   "search": ["Ellery Queen"],
+   "index": [["(?:The )?(?:Adventures of )?Ellery Queen(?! and EQ)", "", ""]],
+   "sets": {"the-adventures-of-ellery-queen-january-7-1943-nbc-the-singing-rat": "", "ElleryQueen": "", "ellery-queen-the-green-gorillas-02-12-1947-guest-jose-ferrer-coast-unknown_202311": "", "ElleryQueen470907NumberThirtyOne": "", "ElleryQueen451107TheMessageInRed": "", "TheAdventuresOfElleryQueen431002TheWorldSeriesCrime": "", "ElleryQueen430327TheCircusTrain": "", "ElleryQueen450801NickTheKnife": ""},
+   "years": [1939, 1948],
+   "minutes": [["1939-01-01", 20, 62]],
+   "says": "ell?ery|\\bqueen\\b|nikki|velie|inspector queen|anacin|bromo"
+  },
+  "Bulldog Drummond": {
+   "station": "whodunit",
+   "search": ["Bulldog Drummond"],
+   "index": [["Bulldog Drummond", "", ""]],
+   "sets": {"bulldog-drummond": "", "bulldog-drummond-1941-09-28-14-hijackers": ""},
+   "years": [1941, 1954],
+   "minutes": [["1941-01-01", 20, 35]],
+   "says": "drumm?ond|bull ?dog|\\bdenny\\b|out of the fog"
+  },
+  "The Fat Man": {
+   "station": "whodunit",
+   "search": ["The Fat Man"],
+   "index": [["The Fat Man", "", ""]],
+   "sets": {"TheFatMan_319": "", "fat-man-us": "", "TheFatMan": "", "TheFatMan490722MurderIsTheMedium": "", "TheFatMan510523OrderForMurder": "", "the-fat-man-september-6-1946-the-crooked-horse-from-the-abc": ""},
+   "years": [1946, 1955],
+   "minutes": [["1946-01-01", 20, 35]],
+   "says": "fat man|run+y[oa]n|\\bbrad\\b|pepto"
+  },
+  "True Detective Mysteries": {
+   "station": "whodunit",
+   "search": ["True Detective Mysteries", "True Detective"],
+   "index": [["True Detective(?: Mysteries)?", "", ""]],
+   "sets": {"TrueDetectiveMysteries": "", "TrueDetectiveMysteries370819MurderInTheHorrorHouse": "", "TrueDetectiveMysteries370902ReprocessedBride": ""},
+   "years": [1936, 1958],
+   "minutes": [["1936-01-01", 14, 35]],
+   "says": "true detective|detective myster|o'? ?henry"
+  },
+  "The Adventures of the Thin Man": {
+   "station": "whodunit",
+   "search": ["Thin Man"],
+   "index": [["(?:The )?(?:New )?(?:Adventures of the )?Thin Man", "", ""]],
+   "sets": {"thinmanotr_201412": "", "TheThinManOTR": "", "ThinManOtr": ""},
+   "years": [1941, 1950],
+   "minutes": [["1941-01-01", 20, 35]],
+   "not": "leo is on the air|lux radio",
+   "says": "thin man|\\bnora\\b|nick charles|\\bnicky?\\b"
+  },
+  "Mr. I. A. Moto": {
+   "station": "whodunit",
+   "search": ["Mr. Moto", "Mr Moto", "I. A. Moto"],
+   "index": [["Mr\\.? (?:I\\.? ?A\\.? )?Moto", "", ""]],
+   "sets": {"MrMoto": "", "Mr.Moto510708Sabotage": "", "MrMoto_38": ""},
+   "years": [1951, 1951],
+   "minutes": [["1951-01-01", 20, 35]],
+   "says": "\\bmott?o\\b|\\bmodo\\b"
+  },
+  "I Love Adventure": {
+   "station": "whodunit",
+   "search": ["I Love Adventure"],
+   "index": [["I Love Adventure", "", ""]],
+   "sets": {"bdp_iloveadventure_202506": "adventure", "I_Love_Adventure": "", "ILoveAdventure480502TheGreatAirmailRobbery": "", "otr_iloveadventure": "", "ILoveAdventure48042501TheChinaCoastIncident": ""},
+   "years": [1948, 1948],
+   "minutes": [["1948-01-01", 20, 40]],
+   "not": "communist",
+   "says": "love adventure|\\bpackard\\b|\\bdoc\\b|\\breggie?\\b|old men"
+  },
+  "Official Detective": {
+   "station": "whodunit",
+   "search": ["Official Detective"],
+   "index": [["Official Detective", "", ""]],
+   "sets": {"file-003_202605": ""},
+   "years": [1947, 1957],
+   "minutes": [["1947-01-01", 14, 35]],
+   "says": "official detective|\\bbritt\\b|detective stories"
+  },
+  "That Hammer Guy": {
+   "station": "whodunit",
+   "search": ["That Hammer Guy", "Mike Hammer"],
+   "index": [["That Hammer Guy", "", ""]],
+   "sets": {"MikeHammer": "", "ThatHammerGuy": "", "ThatHammerGuy_385": "", "thathammerguy-somekindofsatisfaction-filefill": ""},
+   "years": [1953, 1954],
+   "minutes": [["1953-01-01", 20, 35]],
+   "strip": "^1954-xx-xx-|\\s*(?:1953)?\\s*(?:Ted de Cor\\w*|Larry Haines)?$",
+   "says": "\\bhammer\\b|spillane"
+  },
+  "Pete Kelly's Blues": {
+   "station": "whodunit",
+   "search": ["Pete Kelly's Blues", "Pete Kelly"],
+   "index": [["Pete Kelly's Blues", "", ""]],
+   "sets": {},
+   "years": [1951, 1951],
+   "minutes": [["1951-01-01", 20, 35]],
+   "says": "\\bkelly\\b"
+  },
+  "Hercule Poirot": {
+   "station": "whodunit",
+   "search": ["Hercule Poirot"],
+   "index": [["(?:Agatha Christie's )?Hercule Poirot", "", ""]],
+   "sets": {"otr_herculepoirot-us": ""},
+   "years": [1945, 1947],
+   "minutes": [["1945-01-01", 20, 35]],
+   "says": "po[ia]r?ot|hercule|christie|pwa ?ro"
+  },
+  "Dick Tracy": {
+   "station": "whodunit",
+   "search": ["Dick Tracy"],
+   "index": [["(?:The )?(?:Adventures of )?Dick Tracy", "", ""]],
+   "sets": {"DickTracy_201808": "", "Dick_Tracy_20161023": "", "OTR_DICKTRACY": ""},
+   "years": [1934, 1948],
+   "minutes": [["1934-01-01", 9, 35]],
+   "daily": "1934-01-01",
+   "says": "trac(?:y|ey)|\\bjunior\\b|pat patton|tootsie|quaker"
+  },
+  "The Avenger": {
+   "station": "whodunit",
+   "search": ["The Avenger"],
+   "index": [["The Avenger", "", ""]],
+   "sets": {"Avenger_681": "", "avenger_otr": ""},
+   "years": [1941, 1946],
+   "minutes": [["1941-01-01", 20, 35]],
+   "says": "avenger|brandon|fern collier|telepath|benson"
+  },
+  "It's a Crime, Mr. Collins": {
+   "station": "whodunit",
+   "search": ["It's a Crime, Mr. Collins", "Crime Mr. Collins", "Crime Mr Collins"],
+   "index": [["It's a Crime,? Mr\\.? Collins", "", ""]],
+   "sets": {"BDP_ItsACrimeMrCollins": "", "its-a-crime-mr-collins-aus-57-04-01-dull-blue-treasure": "", "Its_A_Crime_Mr_Collins": ""},
+   "years": [1956, 1958],
+   "minutes": [["1956-01-01", 20, 35]],
+   "strip": "^(?:Xx-Xx \\d{4}|0000|Xxxx) - It s a Crime Mr\\.? Collins - ",
+   "says": "col+ins|\\bgail\\b"
+  },
+  "The Man from Homicide": {
+   "station": "whodunit",
+   "search": ["Man from Homicide"],
+   "index": [["(?:The )?Man from Homicide", "", ""]],
+   "sets": {},
+   "years": [1950, 1951],
+   "minutes": [["1950-01-01", 20, 35]],
+   "says": "homicide|\\bdana\\b"
+  },
+  "The Shadow of Fu Manchu": {
+   "station": "whodunit",
+   "search": ["Shadow of Fu Manchu", "Fu Manchu"],
+   "index": [["The Shadow of Fu Manchu", "", ""]],
+   "sets": {"390903-102-the-joy-shop": "", "ShadowOfFuManchuJHMC": ""},
+   "years": [1939, 1940],
+   "minutes": [["1939-01-01", 9, 20]],
+   "daily": "1939-01-01",
+   "says": "manchu|nayland|petrie|rohmer|\\bfu\\b"
+  },
+  "The Shadow": {
+   "station": "midnight",
+   "search": ["The Shadow"],
+   "index": [["The Shadow(?! of Fu)", "", ""]],
+   "sets": {"the-shadow-1938-10-09-141-death-stalks-the-shadow": "", "the-shadow_20200727": "", "the-shadow-06-january-5-1941-the-leopard-strikes": "", "the_shadow_season_01_9-26-37_to_3-20-38": "", "the_shadow_b.f._goodrich_summerseason_3-27-38_to_9-18-38": "", "the_shadow_season_02_9-25-38to3-19-39": "", "the_shadow_season_03_9-17-39_to_4-7-40": "", "the_shadow_season_04_9-29-40_to_4-20-41": "", "the_shadow_season_05_9-28-41_to_3-22-42": "", "the_shadow_season_06_9-27-42_to-3-21-43": "", "the_shadow_season_07_9-26-43_to_4-16-44": "", "the_shadow_season_08_9-24-44_to_4-15-45": "", "the_shadow_season_09_9-9-45_to_6-2-46": "", "the_shadow_season_11_9-7-47_to_5-30-48": "", "the_shadow_season12_9-12-48_to_6-5-49": "", "season_17_9-6-53_to_7-25-54": "", "the-shadow-radio-show-1937-1954-old-time-radio-all-available-episodes": "", "1937.10.31-the-three-ghosts_202011": "", "TheShadowSeason1": "", "TheShadow_29": ""},
+   "years": [1932, 1954],
+   "minutes": [["1932-01-01", 20, 35]],
+   "not": "recreation|australian|documentary",
+   "says": "\\bshadow\\b|lamont|cranston|\\bmargo\\b|blue coal|goodrich|evil lurks"
+  },
+  "Lights Out": {
+   "station": "midnight",
+   "search": ["Lights Out"],
+   "index": [["Lights Out", "", ""]],
+   "sets": {"lights-out-360617-cat-wife": "", "LightsOutoldTimeRadio": "", "lights-out-1943-04-20-29-kill": "", "lights-out_20200820": "", "lights-out-radio-show-1936-through-1947": ""},
+   "years": [1935, 1947],
+   "minutes": [["1935-01-01", 18, 35]],
+   "says": "lights? out|oboler|everybody|\\barch\\b|later than you|ironized"
+  },
+  "Quiet, Please": {
+   "station": "midnight",
+   "search": ["Quiet Please", "Quiet, Please"],
+   "index": [["Quiet,? Please", "", ""]],
+   "sets": {"BDP_QuietPlease": "", "Quiet_Please": "", "QuietPlease_806": ""},
+   "years": [1947, 1949],
+   "minutes": [["1947-01-01", 20, 35]],
+   "says": "quiet,? please|chapp?ell?|cooper"
+  },
+  "The Witch's Tale": {
+   "station": "midnight",
+   "search": ["Witch's Tale", "Witchs Tale"],
+   "index": [["(?:The )?Witch's Tale", "", ""]],
+   "sets": {"TheWitchsTale": "", "witchs-tale-au-episode-all-hallows": ""},
+   "years": [1931, 1938],
+   "minutes": [["1931-01-01", 15, 35]],
+   "not": "interview",
+   "says": "\\bwitch|\\bnancy\\b|\\bsatan\\b|hunn?e?r|yarn"
+  },
+  "The Hall of Fantasy": {
+   "station": "midnight",
+   "search": ["Hall of Fantasy"],
+   "index": [["(?:The )?Hall of Fantasy", "", ""]],
+   "sets": {"german_202606": "", "TheHallOfFantasy": "", "470213ThePerfectScript": "", "the-hall-of-fantasy": "", "hall_of_famtasy": ""},
+   "years": [1946, 1954],
+   "minutes": [["1946-01-01", 18, 35]],
+   "says": "fantasy|\\bthorne\\b"
+  },
+  "The Clock": {
+   "station": "midnight",
+   "search": ["The Clock"],
+   "index": [["The Clock", "", ""]],
+   "sets": {"TheClock": "", "the-clock-old-time-radio": ""},
+   "years": [1946, 1956],
+   "minutes": [["1946-01-01", 18, 35]],
+   "not": "reads|strikes thirteen",
+   "says": "\\bclock\\b|father time|\\btime\\b|hourglass"
+  },
+  "The Haunting Hour": {
+   "station": "midnight",
+   "search": ["Haunting Hour"],
+   "index": [["(?:The )?Haunting Hour", "", ""]],
+   "sets": {"haunting_hour": "", "the-haunting-hour-1945-1949-radio-program-all-episodes-with-known-airdates": "", "the-haunting-hour-1945-1949-radio-program-all-episodes-without-unknown-airdates": ""},
+   "years": [1944, 1949],
+   "minutes": [["1944-01-01", 18, 35]],
+   "strip": "^450000 ",
+   "says": "haunting|\\bhaunt"
+  },
+  "Arch Oboler's Plays": {
+   "station": "midnight",
+   "search": ["Arch Oboler", "Arch Oboler's Plays"],
+   "index": [["Arch Oboler's Plays", "", ""], ["Arch Oboler", "", ""]],
+   "sets": {},
+   "years": [1939, 1945],
+   "minutes": [["1939-01-01", 18, 62]],
+   "says": "oboler|\\barch\\b"
+  },
+  "Everyman's Theater": {
+   "station": "midnight",
+   "search": ["Everyman's Theater", "Everymans Theater", "Everyman's Theatre"],
+   "index": [["Everyman's Theat(?:er|re)", "", ""]],
+   "sets": {},
+   "years": [1940, 1941],
+   "minutes": [["1940-01-01", 18, 35]],
+   "says": "every ?man|oboler|oxydol"
+  },
+  "Murder at Midnight": {
+   "station": "midnight",
+   "search": ["Murder at Midnight"],
+   "index": [["Murder at Midnight", "", ""]],
+   "sets": {"BDP_MurderAtMidnight": "", "OTRR_Murder_at_Midnight_Singles": "", "murderatmidnight-bycopyrightdate": "", "murderatmidnight_202304": ""},
+   "years": [1945, 1950],
+   "minutes": [["1945-01-01", 18, 35]],
+   "strip": "^47-01=27 ep19 ",
+   "says": "midnight|raymond morgan"
+  },
+  "The Hermit's Cave": {
+   "station": "midnight",
+   "search": ["Hermit's Cave", "Hermits Cave"],
+   "index": [["(?:The )?Hermit's Cave", "", ""]],
+   "sets": {"hermits-cave": "", "the-hermits-cave": "", "HermitsCaveJHMC": "", "HermitsCave1930TheHouseOnLostMansBluff": ""},
+   "years": [1930, 1947],
+   "minutes": [["1930-01-01", 18, 35]],
+   "strip": "^1940-xx-xx - (?:\\(?\\d+\\)? )?|^Hermits Cave\\d{4}",
+   "says": "hermit|ghost stor|weird stor|hounds"
+  },
+  "The Chase": {
+   "station": "midnight",
+   "search": ["The Chase"],
+   "index": [["The Chase(?! and)", "", ""]],
+   "sets": {"The_Chase_OTR": ""},
+   "years": [1952, 1953],
+   "minutes": [["1952-01-01", 18, 35]],
+   "says": "\\bchase\\b|\\bhunt(?:er|ed)\\b|quarry|pursu|\\bprey\\b"
+  },
+  "The Unexpected": {
+   "station": "midnight",
+   "search": ["The Unexpected"],
+   "index": [["The Unexpected", "", ""]],
+   "sets": {"TheUnexpected_201902": "", "TheUnexpected": ""},
+   "years": [1947, 1949],
+   "minutes": [["1947-01-01", 10, 18]],
+   "says": "unexpected"
+  },
+  "The Strange Dr. Weird": {
+   "station": "midnight",
+   "search": ["Strange Dr. Weird", "Strange Dr Weird"],
+   "index": [["(?:The )?Strange Dr\\.? Weird", "", ""]],
+   "sets": {"OTRR_Strange_Dr_Weird_Singles": "", "TheStrangeDrWeird450403TheDevilsCaverns": ""},
+   "years": [1944, 1945],
+   "minutes": [["1944-01-01", 9, 18]],
+   "says": "\\bweird\\b|\\badam\\b"
+  },
+  "Diary of Fate": {
+   "station": "midnight",
+   "search": ["Diary of Fate"],
+   "index": [["(?:The )?Diary of Fate", "", ""]],
+   "sets": {"DiaryOfFate": "", "DiaryOfFateJHMC": ""},
+   "years": [1947, 1949],
+   "minutes": [["1947-01-01", 20, 35]],
+   "says": "\\bfate\\b|diary"
+  },
+  "Dark Venture": {
+   "station": "midnight",
+   "search": ["Dark Venture"],
+   "index": [["Dark Venture", "", ""]],
+   "sets": {"DarkVenture": "", "DarkVenture461118TheOnlyInhabitant": "", "DarkVenture461202TheManIn206": ""},
+   "years": [1945, 1947],
+   "minutes": [["1945-01-01", 20, 35]],
+   "says": "dark venture|\\bventure\\b|wild ?root"
+  },
+  "Sleep No More": {
+   "station": "midnight",
+   "search": ["Sleep No More"],
+   "index": [["Sleep No More", "", ""]],
+   "sets": {"sleep_no_more_radio": "", "Sleep_No_More": "", "BDP_SleepNoMore": "", "SleepNoMore561128MrMergenthwirkersLobbliesAugustHeat": "", "SleepNoMore570313TheEscapeOfMrTrimm": ""},
+   "years": [1956, 1957],
+   "minutes": [["1956-01-01", 18, 35]],
+   "says": "sleep no more|olm?sted|olmstead|grauer"
+  },
+  "Creeps by Night": {
+   "station": "midnight",
+   "search": ["Creeps by Night"],
+   "index": [["Creeps by Night", "", ""]],
+   "sets": {"creeps-by-night": "", "Creeps_By_Night": "", "CreepsByNight440523TheStrangeBurialOfAlexanderJordan": "", "CreepsByNight440620ThoseWhoWalkInDarkness": "", "CreepsByNight44051613WalkingDead": ""},
+   "years": [1944, 1944],
+   "minutes": [["1944-01-01", 18, 35]],
+   "says": "creeps by|karlof+|doctor x|dr\\.? x"
+  },
+  "Mystery in the Air": {
+   "station": "midnight",
+   "search": ["Mystery in the Air"],
+   "index": [["Mystery in the Air", "", ""]],
+   "sets": {"MysteryintheAir": "", "MysteryInTheAir470904TheMaskOfMedusa": "", "MysteryInTheAir470821TheHorla": "", "01TheQueenOfSpades": "", "TheMaskOfMedusa": ""},
+   "years": [1947, 1947],
+   "minutes": [["1947-01-01", 20, 35]],
+   "says": "mystery in the air|lorr[ei]e?|\\bcamels?\\b"
+  },
+  "Nightmare": {
+   "station": "midnight",
+   "search": ["Nightmare Peter Lorre", "Nightmare"],
+   "index": [["Nightmare", "", ""]],
+   "sets": {"nightmare-peter-lorre-otr": ""},
+   "years": [1953, 1954],
+   "minutes": [["1953-01-01", 18, 35]],
+   "says": "nightmare|lorr[ei]e?"
+  },
+  "Chandu the Magician": {
+   "station": "midnight",
+   "search": ["Chandu"],
+   "index": [["Chandu,? the Magician", "", ""]],
+   "sets": {"BDP_ChanduTheMagician": "", "otr_chanduthemagician": "", "ChanduTheMagician321013TheClockStrikesFive": "", "ChanduTheMagician": "", "ChanduHalfHourJHMC": ""},
+   "years": [1932, 1950],
+   "minutes": [["1932-01-01", 9, 20], ["1949-02-01", 9, 35]],
+   "daily": "1932-01-01",
+   "undated": "",
+   "says": "c?s?h?[ae]n ?d(?:u|oo|o|ew)|chandler|white king|\\bregent\\b|rox+or|\\bbob\\b|\\bbetty\\b"
+  },
+  "The Adventures of Superman": {
+   "station": "rocket",
+   "search": ["Superman"],
+   "index": [["(?:The )?(?:Adventures of )?Superman", "", ""]],
+   "sets": {"BDP_Superman": "", "Superman-WSTR-109-OTR": "", "TheAdventuresOfSuperman_201805": "", "Superman_page01": "", "Superman_page02": "", "Superman_page03": "", "Superman_page04": "", "Superman_page05": "", "Superman_page06": "", "Superman_page07": "", "Superman_page08": "", "Superman_page09": "", "Superman_page10": "", "Superman_page11": "", "Superman_page12": "", "Superman_page13": "", "Superman_page14": "", "Superman_page15": "", "superman_otr": ""},
+   "years": [1940, 1951],
+   "minutes": [["1940-01-01", 8, 20], ["1949-01-31", 8, 35]],
+   "daily": "1940-01-01",
+   "undated": "",
+   "says": "super ?man|clark kent|\\bkent\\b|lois|olsen|perry white|daily planet|kellogg|\\bpep\\b|batman|krypton"
+  },
+  "Flash Gordon": {
+   "station": "rocket",
+   "search": ["Flash Gordon"],
+   "index": [["(?:The )?(?:Amazing Interplanetary Adventures of )?Flash Gordon", "", ""]],
+   "sets": {"flash-gordon-WSTR-109-series": "", "Flash_Gordon1935": "", "otr_flashgordon": ""},
+   "years": [1935, 1936],
+   "minutes": [["1935-01-01", 9, 20]],
+   "daily": "1935-01-01",
+   "undated": "",
+   "says": "\\bflash\\b|gordon|\\bdale\\b|zarkov|\\bming\\b"
+  },
+  "Buck Rogers in the 25th Century": {
+   "station": "rocket",
+   "search": ["Buck Rogers"],
+   "index": [["Buck Rogers(?: in the (?:25th|Twenty-?[Ff]ifth) Century)?", "", ""]],
+   "sets": {"BDP_BuckRogers": "", "otr_buckrogers": "", "20240507_20240507_0650": "", "BuckRogersInThe25thCentury": ""},
+   "years": [1932, 1947],
+   "minutes": [["1932-01-01", 8, 20]],
+   "daily": "1932-01-01",
+   "says": "\\bbuck\\b|wilma|huer|killer kane|ardala"
+  },
+  "The Blue Beetle": {
+   "station": "rocket",
+   "search": ["Blue Beetle"],
+   "index": [["(?!)", "", ""]],
+   "sets": {"OTRR_Blue_Beetle_Singles": "\\(\\d{3}\\)"},
+   "years": [1940, 1941],
+   "minutes": [["1940-01-01", 9, 18]],
+   "daily": "1940-01-01",
+   "numbers": "\\((\\d{3})\\)",
+   "year": "1940",
+   "says": "beetle|dan garrett?|garrett"
+  },
+  "Captain Starr of Space": {
+   "station": "rocket",
+   "search": ["Captain Starr"],
+   "index": [["Captain Starr of Space", "", ""]],
+   "sets": {"CaptainStarrOfSpace1953": "", "Captain_Starr": ""},
+   "years": [1953, 1954],
+   "minutes": [["1953-01-01", 18, 35]],
+   "strip": "^1953\\.xx\\.xx - xx - |^Xxxx - Captain Starr of Space - Starr of Space 530000 ",
+   "says": "\\bstarr?\\b"
+  },
+  "Magic Island": {
+   "station": "rocket",
+   "search": ["Magic Island"],
+   "index": [["(?!)", "", ""]],
+   "sets": {"OTRR_Magic_Island_Singles": ""},
+   "years": [1936, 1936],
+   "minutes": [["1936-01-01", 8, 18]],
+   "numbers": "__(\\d{3})_",
+   "year": "1936",
+   "says": "magic island|euclidia|joan|gregory"
+  },
+  "The Cisco Kid": {
+   "station": "saddle",
+   "search": ["Cisco Kid"],
+   "index": [["(?:The )?Cisco Kid", "", ""]],
+   "sets": {"Cisco_Kid_page1": "", "Cisco_Kid_page2": "", "The-Cisco-Kid-VER.2": "", "otr_ciscokid": "", "CiscoKid": ""},
+   "years": [1942, 1958],
+   "minutes": [["1942-01-01", 20, 35]],
+   "strip": "^(?:\\d{4}xx-)?Cisco ?Kid[- ](?:\\d\\w{5} (?:\\d{3} )?|Ep\\d{4}-)|-\\d\\d-19\\d\\d$",
+   "says": "\\bc[iy]sco\\b|\\bpancho\\b"
+  },
+  "Red Ryder": {
+   "station": "saddle",
+   "search": ["Red Ryder"],
+   "index": [["Red Ryder", "", ""]],
+   "sets": {"red-ryder": ""},
+   "years": [1942, 1952],
+   "minutes": [["1942-01-01", 20, 35]],
+   "strip": "^1945-xx-xx ",
+   "not": "shepherd|bb gun|birthday",
+   "says": "\\bred\\b|r[yi]der|little beaver|\\bbeaver\\b"
+  },
+  "Dr. Sixgun": {
+   "station": "saddle",
+   "search": ["Dr. Sixgun", "Dr Sixgun", "Doctor Sixgun"],
+   "index": [["Dr\\.? Six ?-?[Gg]un", "", ""]],
+   "sets": {"otr_drsixgun": "", "DrSixgun_718": "", "DrSixgun": ""},
+   "years": [1954, 1955],
+   "minutes": [["1954-01-01", 20, 35]],
+   "dates": {"c9ca9257-a234-492f-8b46-1df75e2d82aa": "", "f663c611-9764-4f5c-b4d4-42438186e8e4": "", "16bb7c50-6049-4167-af7e-a43f0bedf3d7": "", "99ef68d6-4173-46c0-9a3c-0f35e1c3dfd7": "", "b591a5ae-2f98-478d-b90d-cc91031998d8": "", "ac1581c7-343a-436c-a0e1-7dc01e4c2dd1": "", "b6792cf1-73c6-479c-af81-3aa77d6699dd": "", "8af83225-ea0d-40b0-8641-7807ee91ed20": ""},
+   "says": "six ?-?gun|ray matson|matson|pablo"
+  },
+  "Frontier Gentleman": {
+   "station": "saddle",
+   "search": ["Frontier Gentleman"],
+   "index": [["Frontier Gentleman", "", ""]],
+   "sets": {"FrontierGentlemanHQ": "", "FrontierGentleman-All41Episodes": "", "OTRR_Maintained_Frontier_Gentleman": ""},
+   "years": [1958, 1958],
+   "minutes": [["1958-01-01", 18, 35]],
+   "says": "frontier gentleman|\\bkendall\\b|\\bkendal\\b|london times"
+  },
+  "Straight Arrow": {
+   "station": "saddle",
+   "search": ["Straight Arrow"],
+   "index": [["Straight Arrow", "", ""]],
+   "sets": {"StraightArrow": ""},
+   "years": [1948, 1951],
+   "minutes": [["1948-01-01", 20, 35]],
+   "says": "straight arrow|steve adams|packy|nabisco|\\bfury\\b"
+  },
+  "Bobby Benson and the B-Bar-B Riders": {
+   "station": "saddle",
+   "search": ["Bobby Benson"],
+   "index": [["Bobby Benson", "", ""]],
+   "sets": {"BobbyBensonTheBBarBRiders19Eps": "", "bobby-benson-the-b-bar-b-riders-den-of-thieves-reel.t-01": ""},
+   "years": [1932, 1955],
+   "minutes": [["1932-01-01", 18, 35]],
+   "strip": "^BBar-? ?|^Bobby Benson & The B Bar B Riders-| reel\\.t01$",
+   "not": "interview",
+   "says": "bobby|benson|b.?bar.?b"
+  },
+  "Tom Mix and His Ralston Straight Shooters": {
+   "station": "saddle",
+   "search": ["Tom Mix"],
+   "index": [["(?:The )?Tom Mix", "", ""]],
+   "sets": {"the-tom-mix-ralston-straightshooters-august-14-1945-mutual-the-mystery-of-the-vanishing-village": "", "TomMixRalstonStraightShooters": ""},
+   "years": [1933, 1950],
+   "minutes": [["1933-01-01", 9, 32]],
+   "daily": "1933-01-01",
+   "strip": "^Ralston Straight Shooters |^Tm(?:\\d{4})? ?",
+   "not": "recreation|discussion",
+   "says": "tom mix|\\bmix\\b|ralston|straight ?shooter|dobie"
+  },
+  "Tennessee Jed": {
+   "station": "saddle",
+   "search": ["Tennessee Jed"],
+   "index": [["Tennessee Jed", "", ""]],
+   "sets": {"TennesseeJedJHMC": "", "Tennessee_Jed": "", "TennesseeJed": "", "TennesseeJedSloan": ""},
+   "years": [1945, 1947],
+   "minutes": [["1945-01-01", 9, 20]],
+   "daily": "1945-01-01",
+   "strip": "^Sloane?-\\d{6}-",
+   "says": "tennessee|\\bjed\\b|sloan|tip ?top"
+  },
+  "Hawk Larabee": {
+   "station": "saddle",
+   "search": ["Hawk Larabee", "Hawk Durango"],
+   "index": [["Hawk Larabee", "", ""], ["Hawk Durango", "", ""]],
+   "sets": {"HawkLarabee": "", "HawkLarabee_412": "", "HawkLarabeeJHMC": ""},
+   "years": [1946, 1948],
+   "minutes": [["1946-01-01", 18, 35]],
+   "says": "\\bhawk\\b|lara[mb][iy]e?e?|durango|black mesa|brazos"
+  },
+  "Frontier Fighters": {
+   "station": "saddle",
+   "search": ["Frontier Fighters"],
+   "index": [["Frontier Fighters", "", ""]],
+   "sets": {"OTRR_Frontier_Fighters_Singles": ""},
+   "years": [1935, 1935],
+   "minutes": [["1935-01-01", 9, 20]],
+   "says": "frontier fighter|frontier"
+  },
+  "The American Trail": {
+   "station": "saddle",
+   "search": ["American Trail"],
+   "index": [["(?:The )?American Trail", "", ""]],
+   "sets": {"OTRR_American_Trail_singles": "", "TheAmericanTrail": ""},
+   "years": [1953, 1953],
+   "minutes": [["1953-01-01", 9, 20]],
+   "says": "american trail|ladies auxiliary|veterans of foreign"
+  },
+  "Horizons West": {
+   "station": "saddle",
+   "search": ["Horizons West"],
+   "index": [["Horizons West", "", ""]],
+   "sets": {"HorizonsWest": "", "OtrHorizonsWest13Of13Eps": ""},
+   "years": [1950, 1966],
+   "minutes": [["1950-01-01", 18, 35]],
+   "strip": "^(?:Hw)?\\d{2,3} ?",
+   "says": "horizons west|\\blewis\\b|\\bclark\\b"
+  },
+  "Sky King": {
+   "station": "saddle",
+   "search": ["Sky King"],
+   "index": [["Sky King", "", ""]],
+   "sets": {"SkyKing": "", "SkyKing_189": ""},
+   "years": [1946, 1954],
+   "minutes": [["1946-01-01", 9, 35]],
+   "says": "sky king|\\bpenny\\b|clipper|songbird|peter pan"
+  },
+  "The Silver Eagle": {
+   "station": "saddle",
+   "search": ["Silver Eagle"],
+   "index": [["(?:The )?Silver Eagle", "", ""]],
+   "sets": {},
+   "years": [1951, 1955],
+   "minutes": [["1951-01-01", 18, 35]],
+   "says": "silver eagle|jim west|mounted"
+  },
+  "Melody Ranch": {
+   "station": "saddle",
+   "search": ["Melody Ranch", "Gene Autry"],
+   "index": [["(?:The )?Gene Autry(?:'s Melody Ranch| Show)?", "", ""], ["Melody Ranch", "", ""]],
+   "sets": {"OTRR_Melody_Ranch_Singles": ""},
+   "years": [1940, 1956],
+   "minutes": [["1940-01-01", 14, 48]],
+   "strip": "\\s*\\(?First Song - .*$",
+   "not": "\\bga-?\\d\\d\\b|miscellaneous radio",
+   "skip": [["657d639e-bc10-4f7e-850e-34aa032751be", "american_forces_radio_vietnam_19xx-xx-xx_317077a-melody_ranch_radio_shows_gene_autry - 464d36d7d0a86f1e.mp3"]],
+   "says": "autry|\\bgene\\b|melody ranch|wrigley|doublemint"
+  },
+  "Challenge of the Yukon": {
+   "station": "saddle",
+   "search": ["Challenge of the Yukon", "Sergeant Preston"],
+   "index": [["Challenge of the Yukon", "", ""], ["Sergeant Preston(?: of the Yukon)?", "", ""]],
+   "sets": {"OTRR_Challenge_of_the_Yukon_Singles": "", "ChallengeOfTheYukon": "", "otr_challengeoftheyukon": ""},
+   "years": [1938, 1955],
+   "minutes": [["1938-01-01", 9, 35]],
+   "daily": "1938-01-01",
+   "says": "yukon|preston|\\bking\\b|quaker"
+  },
+  "The Roy Rogers Show": {
+   "station": "saddle",
+   "search": ["Roy Rogers"],
+   "index": [["(?:The )?Roy Rogers(?: Show)?", "", ""]],
+   "sets": {"The_Roy_Rogers_Show": ""},
+   "years": [1944, 1955],
+   "minutes": [["1944-01-01", 18, 35]],
+   "says": "\\broy\\b|rogers|\\bdale\\b|trigger|dodge|post"
+  }
+ }
+}
