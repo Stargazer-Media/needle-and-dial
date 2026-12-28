@@ -5,8 +5,8 @@
    byte: 6925's library, the Jukebox's, Mission Control's catalog, the Christmas picks and the library build's (Matt's
    picks of 5 Dec: the Christmas programming's additions and the programming made again with them; the Gramophone's,
    Free Form's, the Taper's Section's and Nocturne's additions, the last two stations' second round among them; the
-   old-time radio stations' and Story Hour's whole libraries, Laugh Line's classic comedies picked from their copies
-   among them; Easter's programs, with the page they're heard on before they air). A change to a builder's
+   old-time radio stations' and Story Hour's whole libraries, Laugh Line's classic comedies and the other stations'
+   classic series picked from their copies among them; Easter's programs, with the page they're heard on before they air). A change to a builder's
    parsing or rules then shows in this test until its catalog is built again and committed, so every change to what
    airs is a change someone reviews. The builders screened with a private list run without it (--no-screen), from
    the holds they recorded (held.json), as CI has no list.
@@ -86,9 +86,12 @@ BUILDS = [
       'catalog/holiday.json']),
     # The recording of each broadcast of Laugh Line's classic comedies (28 Dec), from what was heard of its copies.
     ('research/comedies/pick.py', [], ['research/comedies', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json'], ['research/library/comedypicks.json.gz']),
+    # And of the classic series of Whodunit, Midnight, Rocket and Prairie, by the same scripts.
+    ('research/comedies/pick.py', ['--classics'], ['research/comedies', 'research/classics', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json'],
+     ['research/library/classicpicks.json.gz']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
-     ['research/library', 'research/comedies', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
+     ['research/library', 'research/comedies', 'research/classics', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
       *[f'catalog/{k}.json' for k in OTR]],
      [f'catalog/{k}.json' for k in OTR]),
     # And Story Hour's whole library (Matt's picks of 5 Dec), one reading of each story by the measuring.

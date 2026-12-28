@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """Two broadcasts of one series that say the same, and that the picking takes for two:
-python3 research/comedies/doubles.py LOG... [--series NAME] [--least 0.15]
+python3 research/comedies/doubles.py LOG... [--series NAME] [--least 0.15] [--classics]
 
 alike.py goes by a few numbers of each recording's opening and middle, and wants both alike. So it misses a network's
 repeat, which has a new opening and other advertising (NBC ran about 25 Fibber McGee shows of 1953 to 1955 again in
@@ -103,6 +103,7 @@ def main():
     ap.add_argument('logs', nargs='+')
     ap.add_argument('--series', action='append')
     ap.add_argument('--least', type=float, default=0.15)
+    ap.add_argument('--classics', action='store_true', help="the other stations' series, not Laugh Line's (copies.py)")
     a = ap.parse_args()
     said, items, known = heard(a.logs), copies.found(), hear.before()[0]
     for name, cfg in copies.series().items():

@@ -111,7 +111,7 @@ def head_catalog(week=None, left_off=True):
                 pb = break_for(k) or blocks.ID
                 n = blocks.nights(key, lib, k, pb, blocks.set_spans(key, k, mine)) + blocks.clear_of(blocks.marathons(key, lib, k, pb), key, k, mine) if nights else []
                 aired = {(p['i'], p['e']) for nt in n for p in nt['p']} | season_lines(near, key, lib)
-                out[key] = otr_crate(blocks.crate_lib(key, lib, aired) if nights else lib, k, left.get(key))
+                out[key] = otr_crate(blocks.crate_lib(key, lib, aired, k) if nights else lib, k, left.get(key))
                 if n:
                     out[key]['n'] = n
         if 'storytime' in out:
