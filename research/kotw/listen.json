@@ -191,6 +191,45 @@
      ]
     ]
    }
+  ],
+  [
+   "skip",
+   "KGLRDrops",
+   {
+    "file": "Drops/KGLR Drops/Basic Drops/Chali 2na basic drop.mp3"
+   }
+  ],
+  [
+   "558 Laser 22 Mar 87 2PM",
+   "laser-1987-02-03-0720-1400-various-djs",
+   {
+    "file": "Laser 1987/Laser  1987 03 22  1415-1555 Laser Hot Hits - Paul Jackson, John Anthony.mp3",
+    "every": 600
+   }
+  ],
+  [
+   "558 Big L Dave Dennis 65",
+   "s-l1600_202509",
+   {
+    "file": "1965 03 04  London 04.03.65 Dave Dennis 12.25 - 13.32 SUPERB Quality!.mp3",
+    "every": 600
+   }
+  ],
+  [
+   "558 Big L Everett 4 Feb 67",
+   "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club",
+   {
+    "file": "London 04 02 1967 1422-1454 Kenny Everett.mp3",
+    "every": 420
+   }
+  ],
+  [
+   "558 Laser 22 Mar 87 10AM",
+   "laser-1987-02-03-0720-1400-various-djs",
+   {
+    "file": "Laser 1987/Laser  1987 03 22  1000-1200 Bill Reeds, Paul Jackson.mp3",
+    "every": 600
+   }
   ]
  ]
 ]
