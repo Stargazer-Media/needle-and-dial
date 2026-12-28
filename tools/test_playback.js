@@ -26,6 +26,7 @@ const fs = require('fs');
 const path = require('path');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+const noPopups = require('./no_popups.js');
 
 const htmlPath = process.argv.slice(2).find((x) => !x.startsWith('--')) || path.join(__dirname, '..', 'dist', 'index.html');
 const ENGINE = (process.env.ND_BROWSER || 'chromium').toLowerCase(), CHROME = ENGINE === 'chromium';
@@ -2439,9 +2440,9 @@ async function clockSync(browser, skewMs, slowMs = 0) {
 
 (async () => {
   // Chrome as installed, muted and playing without a tap; or Playwright's Firefox or WebKit, Firefox likewise.
-  const browser = await (CHROME ? pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] })
+  const browser = noPopups(await (CHROME ? pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] })
     : ENGINE === 'firefox' ? pw.firefox.launch({ firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'media.volume_scale': '0.0' } })
-      : pw.webkit.launch());
+      : pw.webkit.launch()));
   console.log(`${ENGINE} ${browser.version()}`);
   if (SHIFT) console.log(`the checks' clock: ${new Date(tnow() * 1000).toISOString()} (ND_DAYS=${process.env.ND_DAYS}, ${(SHIFT / 86400).toFixed(4)} days on)`);
   const OPTS = [
