@@ -44,6 +44,20 @@
    },
    {
     "at": [
+     -7,
+     "20:30"
+    ],
+    "i": "The_Red_Skelton_Show",
+    "f": "500402_283_Looking_For_Talent.mp3",
+    "d": 1767,
+    "t": "Looking for Talent",
+    "n": "The Red Skelton Show",
+    "y": "1950-04-02",
+    "say": "Junior’s club, the Skunk Patrol, wants a flag for its clubhouse, so Red goes looking for talent for a benefit show next Sunday. First aired on Palm Sunday 1950.",
+    "j": 95
+   },
+   {
+    "at": [
      -6,
      "18:30"
     ],
@@ -69,6 +83,20 @@
     "y": "1950-04-24",
     "say": "Susie’s Easter bunny from Grandma comes two weeks late, by express, and it’s a live one. Ethel and Albert are down in the coal bin with it till three in the morning. First aired in April 1950.",
     "j": 259
+   },
+   {
+    "at": [
+     -6,
+     "20:30"
+    ],
+    "i": "the-burns-and-allen-show-1934-09-26-2-leaving-for-america",
+    "f": "The Burns and Allen Show 1943-04-20 (29) Broke Uncle Hubert.mp3",
+    "d": 1296,
+    "t": "Broke Uncle Hubert",
+    "n": "The Burns and Allen Show",
+    "y": "1943-04-20",
+    "say": "George won’t pay for an Easter outfit, but a rich Uncle Hubert he’s made up sends Gracie $50, and she wants to meet him. First aired on the Tuesday of Holy Week, 1943.",
+    "j": 90
    },
    {
     "at": [
@@ -111,6 +139,20 @@
     "y": "1951-03-20",
     "say": "Daddy tries to borrow $300 for everyone’s Easter outfits, and Snooks wants a chocolate bunny on her bonnet. First aired on the Tuesday of Holy Week, 1951.",
     "j": 69
+   },
+   {
+    "at": [
+     -5,
+     "21:00"
+    ],
+    "i": "The_Bob_Hope_Program",
+    "f": "490405_-_Jack_Kirkwood_Tom_Sawyer_Sketch.mp3",
+    "d": 1683,
+    "t": "Jack Kirkwood, and Tom Sawyer",
+    "n": "The Bob Hope Show",
+    "y": "1950-04-04",
+    "say": "Bob flies to New York tonight for his first television show, on Easter Sunday, and Doris Day helps him pack. First aired on the Tuesday of Holy Week, 1950, on NBC, at this hour.",
+    "j": 25
    },
    {
     "at": [
@@ -194,6 +236,20 @@
     "y": "1947-04-02",
     "say": "He’s named one of radio’s ten best-dressed men and plans to lead the Easter parade, until a bill collector comes for the clothes. First aired in Holy Week 1947, on CBS, at this hour.",
     "j": 468
+   },
+   {
+    "at": [
+     -4,
+     "21:00"
+    ],
+    "i": "fred-allen-radio-show",
+    "f": "1936-04-08 Hortense's Dilemma.mp3",
+    "d": 3569,
+    "t": "Hortense's Dilemma",
+    "n": "The Fred Allen Show",
+    "y": "1936-04-08",
+    "say": "Town Hall Tonight, the full hour. The Easter egg orders are in, and Hortense the hen won’t lay. First aired on the Wednesday of Holy Week, 1936, on NBC, at this hour.",
+    "j": 974
    },
    {
     "at": [
@@ -362,6 +418,20 @@
     "y": "1948-03-26",
     "say": "It’s three in the morning, Easter’s two days off, and Blanche hasn’t got a new hat. Aired on this date in 1948, on CBS’s Old Gold Show.",
     "j": 528
+   },
+   {
+    "at": [
+     -2,
+     "21:12"
+    ],
+    "i": "bob-and-ray-1948-08-26-roving-reporter-ray-goulding",
+    "f": "Bob and Ray 1960-04-15 (210) One Fellas Family.mp3",
+    "d": 896,
+    "t": "One Fella's Family: Garnished Wages",
+    "n": "Bob and Ray",
+    "y": "1960-04-15",
+    "say": "The Gourmet Club drops its sandwich, and “One Feller’s Family” hides its Easter eggs. First aired on Good Friday 1960, on CBS.",
+    "j": 566
    },
    {
     "at": [
@@ -1011,7 +1081,7 @@
     "t": "The Skunk Patrol's Easter Benefit Show",
     "n": "The Red Skelton Show",
     "y": "1950-04-09",
-    "say": "The Skunk Patrol puts on an Easter show to buy its clubhouse a flag, and Junior won’t wear the bunny suit. First aired Easter Sunday 1950.",
+    "say": "It’s the night of the Skunk Patrol’s benefit show, for a flag for its clubhouse, and Junior won’t wear the bunny suit. First aired Easter Sunday 1950.",
     "j": 51
    },
    {

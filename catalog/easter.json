@@ -85,6 +85,11 @@
     "edgar-bergen-1937-12-12-32-guest-mae-west/Edgar Bergen 1944-04-02 (322) Guest - Orson Welles, Jane Powell.mp3"
    ],
    [
+    "03-21",
+    "20:30",
+    "The_Red_Skelton_Show/500402_283_Looking_For_Talent.mp3"
+   ],
+   [
     "03-22",
     "18:30",
     "OTRR_Harris_Faye_Singles/PhilHarris51-03-25173FrankieAndEasterDinner.mp3"
@@ -93,6 +98,11 @@
     "03-22",
     "20:00",
     "dc51e3d8-e168-445c-a25a-0415089add84/95ab5159a2d2fc3f72bcc107afbe8c0e7a64718d04ee7c9b12cbb5802d4e3fe2.mp3"
+   ],
+   [
+    "03-22",
+    "20:30",
+    "the-burns-and-allen-show-1934-09-26-2-leaving-for-america/The Burns and Allen Show 1943-04-20 (29) Broke Uncle Hubert.mp3"
    ],
    [
     "03-23",
@@ -108,6 +118,11 @@
     "03-23",
     "20:30",
     "BabySnooksOldTimeRadio/Bsnks1951-03-20EasterOutfitaka1951-20-5104EasterBonnet-daddyNeedsALoan-loanForEasterOutfit.mp3"
+   ],
+   [
+    "03-23",
+    "21:00",
+    "The_Bob_Hope_Program/490405_-_Jack_Kirkwood_Tom_Sawyer_Sketch.mp3"
    ],
    [
     "03-23",
@@ -138,6 +153,11 @@
     "03-24",
     "20:00",
     "a74d569e-0b45-480b-ad00-d3bc16d43c51/68e132619ab1ca72591c4267f2067f7ed2400c79b528966f29f97ea83379f74f.mp3"
+   ],
+   [
+    "03-24",
+    "21:00",
+    "fred-allen-radio-show/1936-04-08 Hortense's Dilemma.mp3"
    ],
    [
     "03-25",
@@ -198,6 +218,11 @@
     "03-26",
     "21:00",
     "bickersons_202103/Bickersons_-_Easter_Parade_(OTR).mp3"
+   ],
+   [
+    "03-26",
+    "21:12",
+    "bob-and-ray-1948-08-26-roving-reporter-ray-goulding/Bob and Ray 1960-04-15 (210) One Fellas Family.mp3"
    ],
    [
     "03-26",
@@ -892,6 +917,14 @@
     ]
    },
    {
+    "i": "The_Red_Skelton_Show",
+    "n": "The Red Skelton Show",
+    "e": [
+     "500402_283_Looking_For_Talent.mp3|1767|Looking for Talent|1950-04-02",
+     "490415_247_How_Red_Is_At_Home.mp3|1802|How Red Is at Home|1949-04-15"
+    ]
+   },
+   {
     "i": "OTRR_Harris_Faye_Singles",
     "n": "The Phil Harris–Alice Faye Show",
     "e": [
@@ -904,6 +937,14 @@
     "n": "Ethel and Albert",
     "e": [
      "95ab5159a2d2fc3f72bcc107afbe8c0e7a64718d04ee7c9b12cbb5802d4e3fe2.mp3|1791|An Easter Bunny for Susie|1950-04-24"
+    ]
+   },
+   {
+    "i": "the-burns-and-allen-show-1934-09-26-2-leaving-for-america",
+    "n": "The Burns and Allen Show",
+    "e": [
+     "The Burns and Allen Show 1943-04-20 (29) Broke Uncle Hubert.mp3|1296|Broke Uncle Hubert|1943-04-20",
+     "The Burns and Allen Show 1947-04-03 (31) Easter Hat War Council.mp3|1761|Easter Hat War Council|1947-04-03"
     ]
    },
    {
@@ -925,6 +966,13 @@
     "n": "The Baby Snooks Show",
     "e": [
      "Bsnks1951-03-20EasterOutfitaka1951-20-5104EasterBonnet-daddyNeedsALoan-loanForEasterOutfit.mp3|1736|Easter Bonnet|1951-03-20"
+    ]
+   },
+   {
+    "i": "The_Bob_Hope_Program",
+    "n": "The Bob Hope Show",
+    "e": [
+     "490405_-_Jack_Kirkwood_Tom_Sawyer_Sketch.mp3|1683|Jack Kirkwood, and Tom Sawyer|1950-04-04"
     ]
    },
    {
@@ -972,6 +1020,16 @@
     ]
    },
    {
+    "i": "fred-allen-radio-show",
+    "n": "The Fred Allen Show",
+    "e": [
+     "1936-04-08 Hortense's Dilemma.mp3|3569|Hortense's Dilemma|1936-04-08",
+     "1944-04-09 The Pekingese of the Basketvilles.mp3|1672|Fetlock Bones, with Reginald Gardiner|1944-04-09",
+     "1948-03-28 Husband and Wife Radio Show.mp3|1764|Husband and Wife Radio Show|1948-03-28",
+     "1942-04-05 Forum for the Forlorn.mp3|3216|Forum for the Forlorn|1942-04-05"
+    ]
+   },
+   {
     "i": "98331064-44b1-4a55-8e23-8c7140f583a0",
     "n": "The Couple Next Door",
     "e": [
@@ -990,13 +1048,6 @@
     "n": "Father Knows Best",
     "e": [
      "Father Knows Best (075) 1951-03-22 Stranded Strangers.mp3|1757|Stranded Strangers|1951-03-22"
-    ]
-   },
-   {
-    "i": "the-burns-and-allen-show-1934-09-26-2-leaving-for-america",
-    "n": "The Burns and Allen Show",
-    "e": [
-     "The Burns and Allen Show 1947-04-03 (31) Easter Hat War Council.mp3|1761|Easter Hat War Council|1947-04-03"
     ]
    },
    {
@@ -1050,10 +1101,10 @@
     ]
    },
    {
-    "i": "The_Red_Skelton_Show",
-    "n": "The Red Skelton Show",
+    "i": "bob-and-ray-1948-08-26-roving-reporter-ray-goulding",
+    "n": "Bob and Ray",
     "e": [
-     "490415_247_How_Red_Is_At_Home.mp3|1802|How Red Is at Home|1949-04-15"
+     "Bob and Ray 1960-04-15 (210) One Fellas Family.mp3|896|One Fella's Family: Garnished Wages|1960-04-15"
     ]
    },
    {
@@ -1111,15 +1162,6 @@
     "n": "The Fred Allen Show",
     "e": [
      "Texaco Star Theater 1943-04-25 (420) Guest - Bela Lugosi.mp3|1771|Bela Lugosi|1943-04-25"
-    ]
-   },
-   {
-    "i": "fred-allen-radio-show",
-    "n": "The Fred Allen Show",
-    "e": [
-     "1944-04-09 The Pekingese of the Basketvilles.mp3|1672|Fetlock Bones, with Reginald Gardiner|1944-04-09",
-     "1948-03-28 Husband and Wife Radio Show.mp3|1764|Husband and Wife Radio Show|1948-03-28",
-     "1942-04-05 Forum for the Forlorn.mp3|3216|Forum for the Forlorn|1942-04-05"
     ]
    },
    {

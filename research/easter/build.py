@@ -153,6 +153,12 @@ def surveyed():
         if os.path.exists(p):
             with gzip.open(p, 'rt', encoding='utf-8') as f:
                 walk(json.load(f), None)
+    # The comedies and the classics were heard, and their lengths counted from the sound: those go before what the Archive's lists say.
+    for name in ('comedypicks', 'classicpicks'):
+        p = os.path.join(LIBRARY, name + '.json.gz')
+        if os.path.exists(p):
+            with gzip.open(p, 'rt', encoding='utf-8') as f:
+                have.update({(r[0], r[1]): r[2] for rows in json.load(f)['series'].values() for r in rows})
     # The Easter survey keeps a LibriVox reading's larger copies; Story Hour plays the 64 kb/s one every reading also has.
     for (item, name), secs in list(have.items()):
         if str(item).endswith('librivox') and not name.endswith('_64kb.mp3'):
