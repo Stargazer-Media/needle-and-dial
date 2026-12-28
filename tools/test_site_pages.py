@@ -171,7 +171,8 @@ for s in TABLE['stations']:
         a, c = about_page(k, 1926, 1926), credits_page(k, 1926)
         row = re.search(rf'<tr data-key="{s["key"]}"><td class="call">{re.escape(s["call"])} · .*?</tr>', a)
         check(bool(row) == (f'<h2 id="{s["key"]}"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: on About or Credits too soon, or not in time")
-        check(bool(row and '(from ' in row[0]) == ('On the air from ' in c) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
+        own = re.search(rf'<h2 id="{s["key"]}".*?(?=<h2|$)', c, re.S)  # its part of the Credits: another station may start the week after
+        check(bool(row and '(from ' in row[0]) == bool(own and 'On the air from ' in own[0]) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
         if s.get('news'):
             named = bool(re.search(rf"{s['call']}'s (and [A-Z]+'s )?newscasts", a))
             check(named == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")

@@ -17,14 +17,14 @@ import os
 import re
 import sys
 
-import plan558
-import plan879
-import ships
-import shows
-
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import plan558  # noqa: E402
+import plan879  # noqa: E402
+import ships  # noqa: E402
+import shows  # noqa: E402
+
 CATALOG = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'catalog')
-WEEK = 7 * 86400
 
 
 def load(name):

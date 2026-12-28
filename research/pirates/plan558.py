@@ -9,10 +9,12 @@ and in much of the night, a tape without hours plays from its start, near the ho
 
 Each week is laid out a day at a time: of all the ways to run tapes one after another from 5 AM to 5 AM, the one that scores
 best (WORTH), which favors tapes made at this time of the year, at this hour, on this day of the week, from another ship than
-the one before. Nothing said on a tape counts for or against it. What a week airs doesn't come back for REST weeks. A tape of
+the one before. Nothing said on a tape counts for or against it. What a week airs doesn't come back for REST weeks, or
+where no other tape is left for an hour, for fewer. A tape of
 Christmas, of a station's first or last day, or of the night a ship went down waits for its own date (KEPT).
 
   python3 research/pirates/plan558.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
+  python3 research/pirates/plan558.py --mend WEEK ITEM/FILE...   lay out only the stretches of a week that these tapes have
 
 It writes research/pirates/weeks/am558.json, the weeks before FIRST as they stand; build.py makes the catalog from it.
 What starts the station, and any hour laid out by hand, is in opening.json.
@@ -34,10 +36,12 @@ UTC, EASTERN, LONDON = datetime.timezone.utc, ZoneInfo('America/New_York'), Zone
 DAY, BREAK, LEAD = 86400, 12, 2  # the station's break before a tape (its introduction), and the time a phone takes to load it
 WAIT = 240  # the most seconds a tape with its hours may be waited for: the ships' jingles fill them
 LEFT = 2100  # the least of a tape left when it's joined in progress
+PLACED = 200  # how many of the tapes without hours are looked at for a day
 LONG = 4 * 3600  # the most of one tape
 MOST = 6  # hours a day from one station in one place, past which its tapes count for less
 SAME = 4 * 3600  # the most of one station's same day, tape after tape
 REST = 9  # weeks before a tape comes back
+SHORT = 4  # and the fewest, where no other tape is left for an hour
 KEPT = re.compile(r'Christmas|New Year|the last day|the first day|a last show|the closing|the opening|the ship in trouble|birthday|the raid|the hijack|back on the air|a storm|the Top 500', re.I)
 # The days the ships are remembered for, whatever their tapes' names say: Caroline's first days (1964), the last of the
 # sixties stations (14 August 1967) and of Caroline's first ships (3 March 1968); Northsea's first day, the attempt to take
@@ -124,14 +128,14 @@ def follows(x, before):
     return before is not None and x['on'] is not None and before['on'] is not None and x['st'] == before['st'] and x['day'] == before['day'] and x['day'] != ''
 
 
-def free(x, used, a=0, b=None):
-    """Whether seconds a to b of a tape are clear of what has aired lately (used): the tape itself, another recording of the
-    same hours, or, for a tape without hours, another of the same DJ's that day."""
-    if x['key'] in used['keys']:
+def free(x, used, rest, a=0, b=None):
+    """Whether seconds a to b of a tape are clear of what has aired in the last `rest` weeks (used): the tape itself, another
+    recording of the same hours, or, for a tape without hours, another of the same DJ's that day."""
+    if used['keys'].get(x['key'], REST + 1) <= rest:
         return False
     if not x['day']:
         return True
-    same = used['days'].get((x['st'], x['day']), [])
+    same = [r[:3] for r in used['days'].get((x['st'], x['day']), []) if r[3] <= rest]
     if x['on'] is None:
         return not any(set(x['who']) & set(y['who']) or not x['who'] for y, _, _ in same)
     a, b = x['on'] + a, x['on'] + (b if b is not None else x['d'])
@@ -140,10 +144,23 @@ def free(x, used, a=0, b=None):
 
 def lay(tapes, used, start, t0, end, last):
     """The tapes from t0 to end (seconds into the week), a day's or less: the best way through it, laid out again while one
-    station in one place has more than its share (MOST). last: what comes after is set, so the last tape stops there."""
-    less = {}
-    for _ in range(6):
-        out, at = way(tapes, used, start, t0, end, last, less)
+    station in one place has more than its share (MOST), or with a week less between one airing and the next where nothing
+    else gets there. last: what comes after is set, so the last tape stops there."""
+    less, loose, tries, rest = {}, set(), 0, REST
+    while True:
+        out, at = way(tapes, used, start, t0, end, last, less, loose, rest)
+        if out is None:
+            rest -= 1
+            if rest < SHORT:
+                sys.exit(f'plan558: nothing reaches the end of {clock(start, t0 + 3600):%Y-%m-%d}')
+            continue
+        keys = [x['key'] for _, x, _, _ in out if x['on'] is None]  # a long one with hours may well be joined again
+        if (twice := {k for k in keys if keys.count(k) > 1}):
+            loose |= twice
+            continue
+        tries += 1
+        if tries == 6:
+            break
         hours = {}
         for _, x, _, run in out:
             hours[x['place']] = hours.get(x['place'], 0) + run / 3600
@@ -155,8 +172,10 @@ def lay(tapes, used, start, t0, end, last):
     return out, at
 
 
-def way(tapes, used, start, t0, end, last, less):
-    """The best run of tapes from t0 to end, with some stations counting for less."""
+def way(tapes, used, start, t0, end, last, less, out_of_place, rest):
+    """The best run of tapes from t0 to end, with some stations counting for less. Where no tape can follow another, any
+    without hours may, out of its own place in the day: those in out_of_place only so, as they came twice when they had
+    both. None where no run gets there."""
     here = clock(start, t0 + 3600).date()
     timed, loose = [], []
     for x in tapes.all:
@@ -166,14 +185,18 @@ def way(tapes, used, start, t0, end, last, less):
             continue  # December's tapes are full of Christmas
         if x['on'] is not None:
             timed.append(x)
-        elif free(x, used):
+        elif free(x, used, rest):
             loose.append(x)
-    # the tapes without hours: the likeliest for the day, each given one place in it, so that none can come twice
+    # the tapes without hours: the likeliest for the day, each given one place in it, so that none can come twice: an hour
+    # that suits it, as long as the others get their share of them, and a time in it that no other of the hour's has
     loose.sort(key=lambda x: -(season(x, here) + 0.3 * x['tie'] - 0.4 * x['rough']))
-    places = []
-    for n, x in enumerate(loose[:72]):
-        best = max(range(24), key=lambda h: (round(tapes.suits(x, h), 1), -((n * 7 + h * 5) % 24)))
-        places.append((x, best * 3600))
+    loose = loose[:PLACED]
+    places, given, share = [], [0] * 24, max(1, len(loose) / 24)
+    for x in loose:
+        best = max(range(24), key=lambda h: (round(tapes.suits(x, h) - given[h] / share, 3), -h))
+        if x['key'] not in out_of_place:
+            places.append((x, best * 3600 + given[best] * 1500 % 3600))
+        given[best] += 1
     node = {t0 // 60: (0.0, t0, None, None, 0)}  # by the minute: the score, the second, how it was reached, the tape before, and how long that station's day has run on
     for m in range(t0 // 60, (end + 59) // 60):
         if m not in node:
@@ -194,11 +217,18 @@ def way(tapes, used, start, t0, end, last, less):
                     continue
                 into = 0 if into < 60 else into
             run = min(x['d'] - into, LONG)
-            if free(x, used, into, into + run):
+            if free(x, used, rest, into, into + run):
                 moves.append((x, into, run, wait))
         for x, at in places:
             if (sec - at) % DAY < min(x['d'], 3600):
                 moves.append((x, 0, min(x['d'], LONG), 0))
+        spare = not moves
+        if spare:
+            on, back = set(), m
+            while node[back][2]:
+                on.add(node[back][2][1]['key'])
+                back = node[back][2][0]
+            moves = [(x, 0, min(x['d'], LONG), 0) for x in loose if x['key'] not in on]
         for x, into, run, wait in moves:
             over = max(0, t + wait + BREAK + LEAD + run - end) if last else 0
             run -= over
@@ -206,18 +236,18 @@ def way(tapes, used, start, t0, end, last, less):
                 continue
             v = run / 60 * (worth(x, tapes, now, here, before) - less.get(x['place'], 0)) - 14 - 0.12 * into / 60 - 0.5 * wait / 60 + 6 * x['tie']
             on = run_on + run if follows(x, before) else run
+            if spare:
+                v -= 0.5 * run / 60
             if on > run:
                 v += 0.15 * run / 60 + 12 if on <= SAME or season(x, here) == 0.9 else -0.4 * run / 60
             to = int(t + wait + BREAK + LEAD + run + 0.999)
             k = to // 60
             if k not in node or score + v > node[k][0]:
                 node[k] = (score + v, to, (m, x, into, run, wait), x, on)
-    ends = [k for k in node if node[k][1] >= end - (60 if last else 0)]
+    ends = [k for k in node if node[k][1] >= end - (WAIT if last else 0)]
     if not ends:
-        if end - t0 > 2400:
-            sys.exit(f'plan558: nothing reaches the end of {here}')
-        return [], t0  # too short a gap for a tape: the ships' jingles fill it
-    k = max(ends, key=lambda k: node[k][0] - 1.5 * (node[k][1] - end) / 60)
+        return ([], t0) if end - t0 <= 2400 else (None, t0)  # too short a gap for a tape: the ships' jingles fill it
+    k = max(ends, key=lambda k: node[k][0] - 1.5 * abs(node[k][1] - end) / 60)
     at, out = node[k][1], []
     while node[k][2]:
         m, x, into, run, wait = node[k][2]
@@ -226,11 +256,12 @@ def way(tapes, used, start, t0, end, last, less):
     return out[::-1], at
 
 
-def note(used, x, into, run):
-    used['keys'].add(x['key'])
+def note(used, x, into, run, ago=0):
+    """Mark seconds of a tape as aired, so many weeks ago."""
+    used['keys'][x['key']] = min(ago, used['keys'].get(x['key'], ago))
     if x['day']:
         a = x['on'] + into if x['on'] is not None else 0
-        used['days'].setdefault((x['st'], x['day']), []).append((x, a, a + run))
+        used['days'].setdefault((x['st'], x['day']), []).append((x, a, a + run, ago))
 
 
 def over(row):
@@ -238,13 +269,20 @@ def over(row):
     return int(row[0] + BREAK + LEAD + row[4] - row[3] + 0.999)
 
 
-def week(tapes, monday_, lately, given):
-    """A week's tapes, [seconds into the week, item, file, from, to], around those laid out by hand (given)."""
+def lately(weeks, day):
+    """What the weeks near a Monday air, each row with how many weeks off it is."""
+    off = {w: abs((day - datetime.date.fromisoformat(w)).days) // 7 for w in weeks}
+    return [(n, r) for w, n in off.items() if 0 < n <= REST for r in weeks[w]]
+
+
+def week(tapes, monday_, near, given):
+    """A week's tapes, [seconds into the week, item, file, from, to], around those laid out by hand (given), with what the
+    weeks near it air (near) in mind."""
     start, end = monday(monday_), int((monday(monday_ + datetime.timedelta(days=7)) - monday(monday_)).total_seconds())
-    used, by, rows, t = {'keys': set(), 'days': {}}, {x['key']: x for x in tapes.all}, [], 0
-    for r in lately + given:
+    used, by, rows, t = {'keys': {}, 'days': {}}, {x['key']: x for x in tapes.all}, [], 0
+    for ago, r in near + [(0, r) for r in given]:
         if (x := by.get(f'{r[1]}/{r[2]}')):
-            note(used, x, r[3], r[4] - r[3])
+            note(used, x, r[3], r[4] - r[3], ago)
     for fixed in sorted(given) + [None]:
         until = fixed[0] if fixed else end
         while until - t > WAIT:
@@ -262,6 +300,24 @@ def week(tapes, monday_, lately, given):
     return rows
 
 
+def save(path, weeks):
+    """The weeks as they're kept: a line a row, for their changes to be read."""
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('{\n' + ',\n'.join(json.dumps(w) + ': [\n  ' + ',\n  '.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n]' for w, rows in weeks.items()) + '\n}\n')
+
+
+def mend(first, bad):
+    """A week laid out again only where the tapes named are (one that isn't what it said, say), the rest as it stands, with
+    nothing from the weeks near it on either side."""
+    with open(WEEKS, encoding='utf-8') as f:
+        weeks = json.load(f)
+    day = datetime.date.fromisoformat(first)
+    if (lost := set(bad) - {f'{r[1]}/{r[2]}' for r in weeks[first]}):
+        sys.exit(f'plan558: not in the week of {first}: {sorted(lost)}')
+    weeks[first] = week(Tapes(), day, lately(weeks, day), [r for r in weeks[first] if f'{r[1]}/{r[2]}' not in bad])
+    save(WEEKS, weeks)
+
+
 def main(first, last):
     with open(WEEKS, encoding='utf-8') as f:
         weeks = json.load(f)
@@ -270,15 +326,16 @@ def main(first, last):
     weeks = {k: v for k, v in weeks.items() if k < first}
     tapes, k = Tapes(), datetime.date.fromisoformat(first)
     while k.isoformat() <= last:
-        lately = [r for w, rows in weeks.items() if (k - datetime.date.fromisoformat(w)).days <= 7 * REST for r in rows]
-        weeks[k.isoformat()] = week(tapes, k, lately, given.get(k.isoformat(), []))
+        weeks[k.isoformat()] = week(tapes, k, lately(weeks, k), given.get(k.isoformat(), []))
         k += datetime.timedelta(days=7)
-    with open(WEEKS, 'w', encoding='utf-8') as f:
-        f.write('{\n' + ',\n'.join(json.dumps(w) + ': [\n  ' + ',\n  '.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n]' for w, rows in weeks.items()) + '\n}\n')
+        save(WEEKS, weeks)
     return weeks
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
+    if sys.argv[1:2] == ['--mend'] and len(sys.argv) > 3:
+        mend(sys.argv[2], sys.argv[3:])
+    elif len(sys.argv) == 3:
+        main(*sys.argv[1:])
+    else:
         sys.exit(__doc__)
-    main(*sys.argv[1:])

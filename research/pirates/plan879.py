@@ -4,13 +4,15 @@
 
 Pirate Cat's shows are on when they were: the same day of the week, at the same hour by San Francisco's clock, in the week of
 the year they were made. Its recordings run from 7 March 2010 to 16 February 2011, and 2010's days of the week are 2027's, so
-from 8 March each is on on its own date; January and February take the same week of 2011, a day off the date. (No recording is
-left of 17 February to 6 March, and the other shows fill those weeks.)
+from 8 March each is on on its own date; January and February take the same week of 2011, a day off the date. No recording is
+left of 17 February to 6 March, and those weeks replay November's (TURNS). A show whose hour isn't known is on on its day, at
+one that's likely for it.
 
 The hours nobody recorded at Pirate Cat go to the other shows (shows.py, OTHERS): of all the ways to run some of them between
 one Pirate Cat show and the next, the one that scores best (worth), which favors a show on its own day of the week, at an hour
 that suits it, near its date in the year, and not the one that was on yesterday. A band's session from Austin fills what's
-left over. Nothing said in a show counts for or against it. What a week airs doesn't come back for REST weeks.
+left over, and where the others run short, a Pirate Cat show from another season (AGAIN). Nothing said in a show counts for or
+against it. What a week airs doesn't come back for REST weeks.
 
   python3 research/pirates/plan879.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
 
@@ -19,6 +21,7 @@ file, from, to], ...]], ...]}. build.py makes the catalog from it. Hours laid ou
 """
 import datetime
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -26,13 +29,14 @@ import sys
 from zoneinfo import ZoneInfo
 
 import shows
-from plan558 import BREAK, LEAD, REST, UTC, apart, clock, monday
+from plan558 import BREAK, LEAD, REST, UTC, apart, clock, monday, save
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEEKS = os.path.join(HERE, 'weeks', 'fm879.json')
 OPENING = os.path.join(HERE, 'opening.json')
 PACIFIC = ZoneInfo('America/Los_Angeles')
-TURNS = [(datetime.date(2027, 3, 7), 835), (datetime.date(2028, 2, 20), 887)]  # up to each day, how many weeks back Pirate Cat's week is
+TURNS = [(datetime.date(2027, 2, 18), 835), (datetime.date(2027, 3, 7), 850), (datetime.date(2028, 2, 20), 887)]  # up to each day, how many weeks back Pirate Cat's week is
+AGAIN = 12  # weeks between a Pirate Cat show's own day on the schedule and another it fills in on
 WAIT = 200  # the most seconds between one show and the next: short pieces and the announcer fill them
 TAIL = 150  # seconds of a show's end that can go without a loss: the next one's DJ is mostly heard there
 HOLD = 21  # days before its own date that a show is held back
@@ -47,6 +51,50 @@ def back(day):
 def at(start, day, hour):
     """Seconds into the week that starts at `start`, of an hour on a day by San Francisco's clock."""
     return int((datetime.datetime.combine(day, datetime.time(hour), PACIFIC).astimezone(UTC) - start).total_seconds())
+
+
+def airs(made):
+    """The days of the schedule that replay a day of Pirate Cat's year."""
+    days = [(made + datetime.timedelta(weeks=n), until, n) for until, n in TURNS]
+    return [d for d, until, n in days if d < until and back(d) == made]
+
+
+def guests(start, cat):
+    """Pirate Cat's shows for the week that have no hour of their own: each only for its day, at an hour that's likely for it."""
+    out = []
+    for n in range(8):
+        day = clock(start, 0, PACIFIC).date() + datetime.timedelta(days=n)
+        out += [{**x, 'wd': day.weekday(), 'suits': shows.LIKELY[x['show']], 'own': True, 'only': day, 'show': letters(x['t'])} for x in cat.get(back(day).isoformat(), []) if x['on'] is None]
+    return out
+
+
+def again(monday_, cat):
+    """Pirate Cat's shows from another season, whose own days on the schedule are AGAIN weeks off or more, for the hours no other
+    show is left for: not its news, nor what it had on for Halloween, Thanksgiving or Christmas."""
+    out = []
+    for x in (x for rows in cat.values() for x in rows):
+        made = datetime.date.fromisoformat(x['day'])
+        if x['t'] == 'Pirate Cat Radio News' or (10, 28) <= (made.month, made.day) <= (10, 31) or made.month == 11 and 22 <= made.day <= 27 or made.month == 12 and made.day > 10:
+            continue
+        if all(abs((d - monday_).days) >= 7 * AGAIN for d in airs(made)):
+            hours = [x['on']] if x['on'] is not None else list(shows.LIKELY[x['show']])
+            out.append({**x, 'wd': made.weekday(), 'suits': tuple((h + n) % 24 for h in hours for n in range(max(1, round(x['d'] / 3600)))), 'own': False, 'again': True, 'day': '', 'show': letters(x['t'])})
+    return out
+
+
+def may(x, day):
+    """Whether a show can be on that day: one of Pirate Cat's without an hour on its own only, one named for a day of the week
+    on that, one made for a holiday around it (shows.waits)."""
+    if 'only' in x:
+        return x['only'] == day
+    if x.get('own') and x['wd'] != day.weekday():
+        return False
+    kept, on = shows.waits(x), (day.month, day.day)
+    return not kept or (kept[0] <= on <= kept[1] if kept[0] <= kept[1] else on >= kept[0] or on <= kept[1])
+
+
+def letters(title):
+    return re.sub(r'\W', '', title.lower())
 
 
 def cats(start, end, cat):
@@ -64,7 +112,7 @@ def cats(start, end, cat):
             into = max(0, -a)
             out.append([a + into, [[ident, name, into, secs]], min(z, end)])  # whole: it stops at the slot's end, at a pause (freeSlot)
     out.sort(key=lambda r: r[0])
-    for r, s in zip(out, out[1:]):
+    for r, s in itertools.pairwise(out):
         if s[0] < r[2]:
             sys.exit(f'plan879: two of Pirate Cat’s shows at once: {r[1][0][1]} and {s[1][0][1]}')
     return out
@@ -84,6 +132,10 @@ def worth(x, when, day, yesterday, before):
         ahead = (made.replace(year=2000) - day.replace(year=2000)).days % 366 if (made.month, made.day) != (2, 29) else 0
         if 0 < ahead <= HOLD:
             v -= 0.3  # it can come on its own day
+    if 'only' in x:
+        v += 0.4 if fits else -0.5
+    if 'again' in x:
+        v -= 0.2
     v -= yesterday.get(x['show'], 0)
     if before and before['show'] == x['show'] and x['src'] != 'kaos':
         v -= 0.3
@@ -92,8 +144,9 @@ def worth(x, when, day, yesterday, before):
     return v
 
 
-def fill(pool, sessions, start, t0, end, before, aired):
-    """The shows from t0 to end, by a search that keeps the best ways so far."""
+def fill(pool, sessions, start, t0, end, before, aired, wide=1, wait=WAIT):
+    """The shows from t0 to end, by a search that keeps the best ways so far (`wide` times as many), the last over within
+    `wait` of the end."""
     day = clock(start, t0 + 1800, PACIFIC).date()
     yesterday = {}  # how much less each show is worth for having been on lately: the most today
     for on, show in aired:
@@ -102,14 +155,14 @@ def fill(pool, sessions, start, t0, end, before, aired):
             yesterday[show] = yesterday.get(show, 0) + (0.35 if ago < 0.8 else 0.12)
     middle = clock(start, (t0 + end) / 2, PACIFIC)
     room = end - t0 + TAIL
-    near = sorted((x for x in pool if x['d'] <= room and (not x['own'] or x['wd'] == middle.weekday())), key=lambda x: -(worth(x, middle, day, yesterday, None) + 0.2 * x['tie']))[:NEAR]
-    short = sorted((x for x in sessions if x['d'] <= room), key=lambda x: x['tie'])[:30]
+    near = sorted((x for x in pool if x['d'] <= room and may(x, middle.date())), key=lambda x: -(worth(x, middle, day, yesterday, None) + 0.2 * x['tie']))[:NEAR * wide]
+    short = sorted((x for x in sessions if x['d'] <= room and may(x, middle.date())), key=lambda x: x['tie'])[:30 * wide]
     ways, best = [(0.0, t0, (), before)], None
-    for _ in range(12):
+    for _ in range(16):
         ahead = []
         for score, t, run, last in ways:
             left = end - t
-            if left <= WAIT:
+            if left <= wait:
                 v = score - 0.04 * left
                 if best is None or v > best[0]:
                     best = (v, run)
@@ -131,7 +184,7 @@ def fill(pool, sessions, start, t0, end, before, aired):
         ways, seen = [], {}
         for w in ahead:
             k = w[1] // 300
-            if seen.get(k, 0) < 4 and len(ways) < BEAM:
+            if seen.get(k, 0) < 4 * wide and len(ways) < BEAM * wide:
                 seen[k] = seen.get(k, 0) + 1
                 ways.append(w)
         if not ways:
@@ -153,27 +206,32 @@ def rows_of(run):
     return out
 
 
-def week(monday_, lately, given, cat, pool, sessions):
-    """A week's rows, around Pirate Cat's shows and those laid out by hand."""
+def week(monday_, lately, ever, given, cat, pool, sessions):
+    """A week's rows, around Pirate Cat's shows and those laid out by hand. lately: the rows of the REST weeks before it; ever:
+    the recordings of every week before it."""
     start = monday(monday_)
     end = int((monday(monday_ + datetime.timedelta(days=7)) - start).total_seconds())
     used = {f'{p[0]}/{p[1]}' for r in lately + given for p in r[1]}
     hand = [[r[0], r[1], over(r)] for r in given]
     set_ = sorted(hand + [r for r in cats(start, end, cat) if not any(r[0] < h[2] and h[0] < r[2] for h in hand)], key=lambda r: r[0])
+    pool = pool + guests(start, cat) + [x for x in again(monday_, cat) if x['key'] not in ever]
     out, t, aired, before = [], 0, [], None
-    named = {f"{x['parts'][0][0]}/{x['parts'][0][1]}": re.sub(r'\W', '', x['t'].lower()) for L in (*cat.values(), pool, sessions) for x in L}
+    named = {f"{x['parts'][0][0]}/{x['parts'][0][1]}": letters(x['t']) for L in (*cat.values(), pool, sessions) for x in L}
     for r in set_:  # what's on that day at its own hour counts too
         aired.append((r[0], named.get(f'{r[1][0][0]}/{r[1][0][1]}', '')))
     for fixed in set_ + [[end, None, end]]:
-        if fixed[0] - t > WAIT:
-            run = fill([x for x in pool if x['key'] not in used], [x for x in sessions if x['key'] not in used], start, t, fixed[0], before, aired)
+        while fixed[0] - t > WAIT:  # a long stretch in parts, each to the hour
+            stop = fixed[0] if fixed[0] - t <= 10 * 3600 else (t // 3600 + 8) * 3600
+            free = [[x for x in L if x['key'] not in used] for L in (pool, sessions)]
+            run = next((r for wide, wait in ((1, WAIT), (4, WAIT), (4, 5 * WAIT)) if (r := fill(*free, start, t, stop, before, aired, wide, wait))), ())
             if not run:
-                print(f'plan879: nothing fits {clock(start, t, PACIFIC):%a %H:%M} to {clock(start, fixed[0], PACIFIC):%a %H:%M}, {(fixed[0] - t) / 60:.0f} min', file=sys.stderr)
+                print(f'plan879: nothing fits {clock(start, t, PACIFIC):%a %H:%M} to {clock(start, stop, PACIFIC):%a %H:%M}, {(stop - t) / 60:.0f} min', file=sys.stderr)
             for a, x, _ in run:
                 used.add(x['key'])
                 aired.append((a, x['show']))
                 before = x
             out += rows_of(run)
+            t = stop
         if fixed[1]:
             out.append([fixed[0], fixed[1]])
             before = {'show': named.get(f'{fixed[1][0][0]}/{fixed[1][0][1]}', ''), 'src': 'cat'}
@@ -197,16 +255,16 @@ def main(first, last):
     cat, pool, sessions = {}, shows.others(), shows.sessions()
     for x in shows.cat():
         cat.setdefault(x['day'], []).append(x)
-    for x in pool + sessions:
+    for x in (*pool, *sessions, *(x for rows in cat.values() for x in rows)):
         x['key'] = f"{x['parts'][0][0]}/{x['parts'][0][1]}"
         x['tie'] = int(hashlib.sha1(x['key'].encode()).hexdigest()[:8], 16) / 2 ** 32
     k = datetime.date.fromisoformat(first)
     while k.isoformat() <= last:
         lately = [r for w, rows in weeks.items() if (k - datetime.date.fromisoformat(w)).days <= 7 * REST for r in rows]
-        weeks[k.isoformat()] = week(k, lately, given.get(k.isoformat(), []), cat, pool, sessions)
+        ever = {f'{p[0]}/{p[1]}' for rows in weeks.values() for r in rows for p in r[1]}
+        weeks[k.isoformat()] = week(k, lately, ever, given.get(k.isoformat(), []), cat, pool, sessions)
         k += datetime.timedelta(days=7)
-    with open(WEEKS, 'w', encoding='utf-8') as f:
-        f.write('{\n' + ',\n'.join(json.dumps(w) + ': [\n  ' + ',\n  '.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n]' for w, rows in weeks.items()) + '\n}\n')
+        save(WEEKS, weeks)
     return weeks
 
 

@@ -58,6 +58,13 @@ HOURS = {
     'telepathicopera': ('Telepathic Opera', 18), 'nocturnavolume2': ('Nocturna, Volume 2', 20),
 }
 
+# Where nothing gives a show's hour, those that are free on its day and likely for it
+LIKELY = {
+    'notesfromtheunderground': (12, 16, 18), 'tinyantenna': (16, 18, 20), 'pigstotheblotter': (12, 16, 20), 'showwithnoname': (12, 16, 20, 22),
+    'pcrinternstuesday': (8, 10, 20, 22), 'pcrinternsthursday': (12, 18, 20), 'pcrinternsfriday': (8, 10, 12, 14, 16),
+    'newmusicshowcase': (13, 15), 'sanguine': (13, 15, 22), 'radiogravy': (6, 7, 8), 'mrzip': (2,),
+}
+
 
 def cat():
     """Pirate Cat Radio's last year: a broadcast each, with its day and its hour (None where nothing has said it yet)."""
@@ -135,6 +142,16 @@ OTHERS = [
     (r'(?i)0707TheRogueUnit|the-?rogue-?unit', r'.', 'The Rogue Unit', 'olympia', LATE, None, r'^'),
 ]
 SAME = 90  # seconds: two files of one show and day this near in length are the same broadcast, posted twice
+# A show made for a holiday waits for it, and a last show for its day: what its name says, and the days it can be on
+HOLIDAYS = [(re.compile(p, re.I), first, last) for p, first, last in (
+    (r'hallow', (10, 25), (11, 1)), (r'thanksgiv', (11, 20), (11, 28)), (r'x-?mas|christmas', (12, 10), (12, 26)), (r'new.?year', (12, 27), (1, 3)),
+    (r'(?:july|jul).?4(?:th)?(?!\d)|KAOS7409', (7, 1), (7, 7)), (r'final show', (10, 15), (10, 29)))]
+
+
+def waits(x):
+    """The days of the year a show is kept for, ((month, day), (month, day)), or None."""
+    words = ' '.join([x['t'], *(f'{p[0]} {p[1]}' for p in x['parts'][:3])])
+    return next(((first, last) for p, first, last in HOLIDAYS if p.search(words)), None)
 
 
 def others():
@@ -155,7 +172,7 @@ def others():
                 key = m.group(0).lower() if m else base
                 if not any(p[1].split('/')[-1] == base and abs(p[2] - secs) < 5 for p in groups.get(key, [])):  # some are there twice, in two folders
                     groups.setdefault(key, []).append([ident, name, secs])
-            for key, parts in groups.items():
+            for parts in groups.values():
                 day = dated(parts[0][1].split('/')[-1]) or (named if len(groups) == 1 or whole else None)
                 out.append({'src': source, 'show': re.sub(r'\W', '', title.lower()), 't': title, 'day': day.isoformat() if day else '', 'wd': weekday if weekday is not None and re.search('Saturday|Sunday', title) else day.weekday() if day else weekday, 'suits': tuple(suits), 'parts': parts, 'd': sum(p[2] for p in parts), 'own': re.search('Saturday|Sunday', title) is not None})
     kept = {}

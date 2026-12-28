@@ -103,25 +103,27 @@ with tempfile.TemporaryDirectory() as tmp:
         pass
     check(ndlib.dump_snapshot({'from': 'x', 'exclude': [], 'catalog': {'a': 1, 'b': {'c': '|'}}}).count('\n') == 4, 'one station per line')
 
-    # A talk station on the air by a week with no lineup for it (WEMP's and KOTW's weeks are drafted one at a time) is
-    # said, and the week drafted all the same; not before its first week, nor with a lineup (audit O15, 21 Dec 2026).
+    # A talk station on the air by a week with no lineup for it (WEMP's and KOTW's weeks are drafted one at a time, the
+    # pirates' some ahead) is said, and the week drafted all the same; not before its first week, nor with a lineup (audit
+    # O15, 21 Dec 2026).
+    talkers = {s['key']: s['call'] for s in ndlib.TABLE['stations'] if s['type'] == 'talk'}
     def said(k, **lineups):
-        err, talk = io.StringIO(), {key: {'k': key, 'sl': lineups.get(key, [{'a': 0}])} for key in ('wemp', 'kotw')}
+        err, talk = io.StringIO(), {key: {'k': key, 'sl': lineups.get(key, [{'a': 0}])} for key in talkers}
         cat.update(talk)
         with contextlib.redirect_stderr(err):
-            made = run('--week', ndlib.week_date(k), now='2027-01-01T12:00Z')
+            made = run('--week', ndlib.week_date(k), now=f'{datetime.date.fromisoformat(ndlib.week_date(k)) - datetime.timedelta(days=4)}T12:00Z')
         for key in talk:
             del cat[key]
         (snapshot.SNAPSHOTS / f'{ndlib.week_date(k)}.json').unlink()
         return bool(made), err.getvalue()
-    for key in ('wemp', 'kotw'):
-        first, call = ndlib.date_week(ndlib.STARTS[key]), key.upper()
+    for key, call in talkers.items():
+        first = ndlib.date_week(ndlib.STARTS[key])
         made, text = said(first, **{key: []})
         check(made and f'{call} has no lineup for the week of {ndlib.week_date(first)}' in text and text.count('no lineup') == 1,
               f'a week with {call} on the air and no lineup says so, and is drafted: {made}, {text!r}')
         check(said(first) == (True, ''), f"{call}'s first week with its lineup says nothing: {said(first)}")
-    first = min(ndlib.date_week(ndlib.STARTS[key]) for key in ('wemp', 'kotw'))
-    check(said(first - 1, wemp=[], kotw=[]) == (True, ''), f'the week before their first says nothing: {said(first - 1, wemp=[], kotw=[])}')
+        before = said(first - 1, **{key: []})
+        check(before == (True, ''), f'the week before {call} starts says nothing of it: {before}')
 
 # Levels and the hold list in drafts: carried, compared, and written one Archive item per line.
 with tempfile.TemporaryDirectory() as tmp:

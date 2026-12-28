@@ -200,7 +200,7 @@ def station(ident, name, day, hours):
     if re.search(r'mi ?-?amigo|\b819\b', name, re.I) and not ours:
         return None
     if re.search('laser', name, re.I) or ident.startswith('laser-'):
-        return 'hits' if year >= 1986 else 'laser'
+        return 'hits' if (year or int(about(name)[:4] or 0)) >= 1986 else 'laser'
     if re.search('seagull', name, re.I):
         return 'seagull'
     if re.search('atlantis', name, re.I):
