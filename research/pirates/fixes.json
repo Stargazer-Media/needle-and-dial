@@ -786,7 +786,9 @@
    "title": "The Top 50 album tracks, continued"
   },
   "car-223-easter-tests-15.4.79/CAR 223 EASTER TESTS 15.4.79.MP3": {
-   "title": "The Easter tests, before Caroline’s return"
+   "title": "The Easter tests, before Caroline’s return",
+   "dutch": 1,
+   "why": "2 of its 3 voices are in Dutch (tongue.py)"
   },
   "car-228-reopening-on-15.4.79-allen-and-degraff/CAR 228 REOPENING ON 15.4.79 ALLEN AND DEGRAFF.MP3": {
    "title": "Tony Allan and Herman de Graaf: back on the air",
@@ -1361,7 +1363,9 @@
   },
   "car-109-a-easter-sunday-1979/CAR 109A  EASTER SUNDAY 1979.MP3": {
    "day": "1979-04-15",
-   "title": "Easter Sunday"
+   "title": "Easter Sunday",
+   "dutch": 1,
+   "why": "4 of its 5 voices are in Dutch (tongue.py)"
   },
   "car-96-a-flashback-67-part-2/CAR 96A FLASHBACK 67 Part 2.MP3": {
    "day": "1977-08-14",
@@ -1378,7 +1382,9 @@
    "title": "In pieces, to Mark Slade’s good night"
   },
   "1971-02-21-sun-1400-1500-rni-100-fm-alan-west-stevie-merike-official-reopening/1971 03 31 Wed 2315-0005 RNI (220m) - Crispian St John, Jan van Veen, Karel Prior - April Fool's Joke with VRPO, Hilversu~1.mp3": {
-   "title": "Crispian St. John, Jan van Veen and Karel Prior: an April Fool’s joke"
+   "title": "Crispian St. John, Jan van Veen and Karel Prior: an April Fool’s joke",
+   "dutch": 2,
+   "why": "10 of its 11 voices are in Dutch (tongue.py)"
   },
   "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 05 00 - R Caroline (192m) - Launch of 192m Service (53 mins).mp3": {
    "title": "The start on 192 meters"
@@ -1427,7 +1433,9 @@
    "hours": [
     1145,
     1170
-   ]
+   ],
+   "dutch": 1,
+   "why": "3 of its 5 voices are in Dutch (tongue.py)"
   },
   "car-200-archer-barrett-1.10.83/CAR 200 ARCHER BARRETT 1.10.83.MP3": {
    "title": "Andy Archer and Simon Barrett"
@@ -1798,7 +1806,8 @@
     1118
    ],
    "title": "Stephen Bishop in the studio, and Tom Anderson",
-   "why": "so its introduction says; it’s six minutes to 6 at 45:57. The last half hour is of September 1978"
+   "why": "heard: in English",
+   "dutch": 0
   },
   "car-176-11.1.80/CAR 176 11.1.80.mp3": {
    "to": 3598,
@@ -2026,7 +2035,8 @@
     540,
     600
    ],
-   "why": "“9 o’clock on the shortwave service”"
+   "why": "“9 o’clock on the shortwave service”",
+   "dutch": 0
   },
   "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 04 03  RNI 245B TONY ALLEN 3.4.71.MP3": {
    "hours": [
@@ -2092,6 +2102,70 @@
   "car-85-c-roger-kent-on-rni-14.4.74/CAR 85C ROGER KENT ON RNI 14.4.74.MP3": {
    "title": "Roger Kent: Easter Sunday",
    "why": "its name’s day"
+  },
+  "car-22-tom-hardy-26.10.79-part-one/CAR 22 TOM HARDY 26.10.79 PART ONE.MP3": {
+   "dutch": 2,
+   "why": "3 of its 7 voices are in Dutch (tongue.py)"
+  },
+  "car-23-a-tom-hardy-26.10.79-part-2/CAR 23A TOM HARDY 26.10.79 PART 2.MP3": {
+   "dutch": 2,
+   "why": "as its other side is (tongue.py)"
+  },
+  "car-3-a-steve-gordon-26.10.79/CAR 3A STEVE GORDON 26.10.79.MP3": {
+   "dutch": 2,
+   "why": "2 of its 4 voices are in Dutch (tongue.py)"
+  },
+  "car-50-steven-bishop-12.79/CAR 50 STEVEN BISHOP 12.79.MP3": {
+   "dutch": 2,
+   "why": "5 of its 13 voices are in Dutch (tongue.py)"
+  },
+  "car-151-25.7.77/CAR 151 25.7.77.mp3": {
+   "dutch": 2,
+   "why": "3 of its 3 voices are in Dutch (tongue.py)"
+  },
+  "1975-00-00-car-21-assy-djs-mid-70-s/1975 03 26  CAR 226 SIMON BARRATT 26.3.75.MP3": {
+   "dutch": 1,
+   "why": "3 of its 6 voices are in Dutch (tongue.py)"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 06 04 Fri - R Caroline - Top 20.mp3": {
+   "dutch": 1,
+   "why": "3 of its 7 voices are in Dutch (tongue.py)"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 01 08 Sun to 17 Tue - R Caroline & Mi Amigo (319m) - stormy weather (edits, 45 mins).mp3": {
+   "dutch": 1,
+   "why": "8 of its 15 voices are in Dutch (tongue.py)"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 08 01 Tue to 24 Thu - R Caroline & Mi Amigo (319m) - Stevie Gordon (edits, 39 mins).mp3": {
+   "dutch": 1,
+   "why": "3 of its 11 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 00 00  RNI 249 ASSY RECS FROM 1971.MP3": {
+   "dutch": 1,
+   "why": "4 of its 14 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 00 00  RNI 250 ASSY RECS FROM 1971.MP3": {
+   "dutch": 1,
+   "why": "6 of its 9 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 07 13  RNI 241 TOP 50 13.7.71 PART 1.MP3": {
+   "dutch": 0,
+   "why": "0 of its 10 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 07 13  RNI 242 TOP 50 13.7.71 PART 2.MP3": {
+   "dutch": 0,
+   "why": "0 of its 3 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 06 13  RNI 251 TOP 50 13.6.71 PART 1.MP3": {
+   "dutch": 0,
+   "why": "1 of its 10 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 06 13  RNI 252 TOP 50 13.6.71 PART 2.MP3": {
+   "dutch": 0,
+   "why": "2 of its 10 voices are in Dutch (tongue.py)"
+  },
+  "rni-23-08-1974-1800-0000-erik-post-don-allan-brian-mc-kenzie/RNI - 23-08-1974 - 1800-0000 - Erik Post-Don Allan-Brian McKenzie.mp3": {
+   "dutch": 1,
+   "why": "4 of its 18 voices are in Dutch (tongue.py)"
   }
  },
  "shows": {

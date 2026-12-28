@@ -57,7 +57,7 @@ OTHERS = re.compile(r'\bbbc\b|\brsl\b|capital|luxembourg|\bnord\b|mercur|\bsyd\b
 ALL_DUTCH = re.compile(r'mi[ _]?-?amigo|\b819\b', re.I)  # stations of the same ships with no service in English
 # The Dutch services of the same ships, by their DJs and their words: Caroline's and Atlantis's, then Northsea's
 DUTCH = re.compile(r'ad ?roberts|luikinga|de ?vries|hudson|de ?wit\b|hoogland|herman[ _]?de|schipper|wekker|scheepsplaat|expresso|toorn ?vliet|baken|boolen|gangboord|tussen|keuken|laatste|van ?dam|verhoof|'
-                   r'van landschoot|nederlands|mi ?-?amigo.*(joop|bart|frans|norbert|peter van)|gerard|vd zee|loonstra|paul severs|keezer|maasbach|oud en nieuw|sinterklaas|jeremy bennet|erik ?beekman|ferry|test nl|\bton |theo|'
+                   r'van landschoot|nederlands|mi ?-?amigo.*(joop|bart|frans|norbert|peter van)|gerard|vd zee|loonstra|paul severs|keezer|maasbach|oud en nieuw|sinterklaas|jeremy ?ben|mike ?storm|paul ?dubois|jan ?[pt]ro+st|erik ?beekman|ferry|test nl|\bton |theo|'
                    r'leo |dutch|belg|vlaams|ronny|gijs|nl time|verzoek|eli prins|van kapellen', re.I)
 NORTHSEA_DUTCH = re.compile(r'ferry|maat|steenbergen|goot|berk\b|ten hooge|holland\b|de graaf|draa?i?y?er|van veen|jacobs|leo |nico|joost|gerard|gerritsen|hans |lex |tineke|\bjan\b|vd |van d|de vries|nederlands|dutch|smulders|'
                             r'hogendoorn|harmsen|noordzee|zuidema|kees|mulder|pierre|luikinga|klaas|vaessen|rob out|chiel|montagne|bart van|hugo|meyer|wegman|mosterd|johan maasbach|toporkest|driesen|arno\b|ton |haico|piet|cor |'
@@ -79,11 +79,11 @@ DJS = {
     'Mike Hagler': r'mike ?hagg?ler', 'Andrew Turner': r'andrew ?turner', 'Paul Jackson': r'paul ?jackson', 'Jonathan Day': r'jonathan ?day', 'Tommy Rivers': r'to(?:mm|n)y *rivers', 'Robbie Dale': r'rob+ie ?d(?:a|u)[lk]e',
     'Spangles Muldoon': r'(?:spang[le]+s|sp\.) ?m[au]ldoon|muldoon|chris ?cary', 'Steve Kent': r'steve ?kent', 'Martin Kayne': r'martin ?kayne|\bkayne\b', 'Kenny Everett': r'kenny ?everett|kenny (?:&|and) cash', 'Dave Cash': r'(?:&|and) cash',
     'Jessie Brandon': r'jess?ie ?brandon', 'Larry Tremaine': r'tr[ae]mai?y?n?e?', 'Steven Bishop': r'ste(?:v|ph)en ?bisc?hop', 'Dick Palmer': r'dick ?palmer', 'Chris Carson': r'chris ?carson', 'Richard Thompson': r'richard ?thompson',
-    'David Sinclair': r'david ?sin ?clair', 'Peter Haze': r'peter? ?ha[yz]es?|\bhaze\b', 'Johnnie Walker': r'johnn?(?:y|ie) ?walker', 'John Lewis': r'john ?lewis', 'Johnny Lewis': r'johnny ?lewis', 'Jeremy Bender': r'jeremy ?bender',
+    'David Sinclair': r'david ?sin ?clair', 'Peter Haze': r'peter? ?ha[yz]es?|\bhaze\b', 'Johnnie Walker': r'johnn?(?:y|ie) ?walker', 'John Lewis': r'john ?lewis', 'Johnny Lewis': r'johnny ?lewis',
     'Erin Kelly': r'erin ?kelly', 'Tom Lodge': r'tom ?lodge', 'Roger Kent': r'roger ?kent', 'Terry Davis': r'terry ?davis', 'Craig Novack': r'craig ?nova[ck]+', 'John Leeds': r'john ?leeds', 'John Mair': r'john ?(?:b ?)?m[ea]i?y?[iy]?e?r',
-    'Jeff Bolan': r'[gj]eo?ff ?bolan|bowland', 'Dennis King': r'dennis ?king', 'Paul Dubois': r'paul ?dubois', 'Chris Elliott': r'chris ?ell?iott?', 'Duncan Johnson': r'duncan ?johnson', 'Horst Reiner': r'horst ?reiner',
+    'Jeff Bolan': r'[gj]eo?ff ?bolan|bowland', 'Dennis King': r'dennis ?king', 'Chris Elliott': r'chris ?ell?iott?', 'Duncan Johnson': r'duncan ?johnson', 'Horst Reiner': r'horst ?reiner',
     'Steve Masters': r'steve ?masters', 'Liz West': r'liz *west', 'Tony Blackburn': r'tony ?blackbu?rn', 'Keith Hampshire': r'keith ?hampshire', 'Jay Jackson': r'jay ?jackson', 'Crispian St. John': r'crispian|\bCSJ\b',
-    'Mike Storm': r'mike ?storm', 'John Peel': r'john ?peel', 'Paul May': r'paul ?may', 'Jim Perry': r'jim ?perry', 'Blake Williams': r'blake ?williams', 'Barry Everitt': r'barry ?ever[ei]tt', 'Andy Anderson': r'andy ?anderson',
+    'John Peel': r'john ?peel', 'Paul May': r'paul ?may', 'Jim Perry': r'jim ?perry', 'Blake Williams': r'blake ?williams', 'Barry Everitt': r'barry ?ever[ei]tt', 'Andy Anderson': r'andy ?anderson',
     'Emperor Rosko': r'rosko|the emperor', 'Bob Stewart': r'bob ?stewart', 'Tommy Vance': r'tommy ?vance', 'Dave Dennis': r'dave ?dennis', 'Steve Young': r'steve ?young', 'Peter Chicago': r'peter ?chicago', 'Graham Webb': r'graham ?webb',
     'Nick Richards': r'nick ?richards', 'Hans Parker': r'hans ?parker', 'Dave Asher': r'dave ?asher', 'Grant Benson': r'grant ?benson', 'Robin Ross': r'robin ?ross', 'Ron Dolman': r'ron ?dolman', 'Nigel Elgin': r'nigel ?elgin',
     'David Brown': r'david ?brown', 'Val Stark': r'val ?stark', 'Caroline Simmons': r'caroline ?simmons', 'Steve Conway': r'steve ?conway', 'Neil Francis': r'neil ?francis', 'John Denny': r'john ?denny', 'Ian Anderson': r'\bian ?anderson',
@@ -98,7 +98,7 @@ DJS = {
     'John Tyler': r'john ?tyler', 'Kevin Turner': r'kevin ?turner', 'Judy Murphy': r'judy ?murphy', 'Chris Kennedy': r'chris ?kennedy', 'Ian Palmer': r'ian ?palmer', 'Rob Harrison': r'rob ?harrison', 'Dave Farrell': r'dave ?farrell',
     'Susan Charles': r'su[sz]an(?:ne)? ?charles', 'Marti Wright': r'mart[iy] ?wright', 'Peter Philips': r'peter ?phill?ips', 'Tony Peters': r'tony ?peters', 'K.C.': r'- KC\b', 'Dave Windsor': r'dave ?windsor', 'Brian Allen': r'brian ?allen', 'Peter King': r'peter ?king', 'Michael Dean': r'michael ?dean',
     'Chuck Cannon': r'chuck ?cannon', 'Graham Kaye': r'gra(?:ha|e)me? ?kaye?\b', 'Peter Zonneveld': r'peter ?zonneveld', 'Micky Mercer': r'mick(?:e?y)? ?m[eö]r[cs]+e[ry]', 'Keith Skues': r'keith ?skues', 'Ricky Jones': r'ricky ?jones', 'Hannibal': r'hannibal', 'A.J. Beirens': r'b(?:ei|ie)rens|axel john|\brni aj\b', 'David Andrews': r'david ?andrews',
-    'Dave England': r'dave ?england', 'Jim Murphy': r'jim ?murphy', 'Mike Lennox': r'mike ?lennox', 'Mark Roman': r'mark ?roman', 'Arnold Layne': r'\blayne\b', 'Louise Quirk': r'louise ?quirk', 'Steve King': r'steve ?king\b', 'Roger Kirk': r'roger ?kirk', 'Carl Kingston': r'\bkingston\b', 'Mark Stuart': r'mark ?stuart', 'Ray Cooper': r'ray ?cooper', 'Mike Barrington': r'mike ?barrington', 'Jan Troost': r'jan ?tro+st', 'Scott Shannon': r'scott ?shannon',
+    'Dave England': r'dave ?england', 'Jim Murphy': r'jim ?murphy', 'Mike Lennox': r'mike ?lennox', 'Mark Roman': r'mark ?roman', 'Arnold Layne': r'\blayne\b', 'Louise Quirk': r'louise ?quirk', 'Steve King': r'steve ?king\b', 'Roger Kirk': r'roger ?kirk', 'Carl Kingston': r'\bkingston\b', 'Mark Stuart': r'mark ?stuart', 'Ray Cooper': r'ray ?cooper', 'Mike Barrington': r'mike ?barrington', 'Scott Shannon': r'scott ?shannon',
     'Brian Richards': r'brian ?richards', 'Greg Warren': r'greg ?warren', 'Dave Gilbee': r'dave ?gilbee', 'Bud Ballou': r'bud ?ballou', 'Freddie Beare': r'fredd?ie ?bear', 'Tom Edwards': r'tom ?edwards', 'Screaming Lord Sutch': r'lord ?sutch',
     'Dixie Peach': r'dixie ?peach', 'Tony Gareth': r'tony ?gareth', 'Bryan Vaughan': r'bryan ?vaughan', 'Guy Hamilton': r'guy ?hamilton', 'Larry Dean': r'larry ?dean', 'Jerry Smithwick': r'jerry ?smithwick',
     'Phil Mitchell': r'phil ?mitchell', 'Dave Simmons': r'dave ?simmons', 'Dave Gregory': r'dave ?gregory', 'Johnny Dwyer': r'johnny ?dwyer', 'Ray Warner': r'ray ?warner', 'Alan Simons': r'alan ?simons', 'Michael Benjamin': r'michael ?benn?jamin|michael ?bejamin', 'Jonell Pernula': r'jonell', 'Rick Dane': r'rick ?dane', 'Christopher Moore': r'christopher ?moore',
@@ -114,7 +114,9 @@ IN_DUTCH = {
     'Paul de Wit': r'paul ?de ?wit', 'Johan Visser': r'johan ?visser', 'Marc Jacobs': r'marc ?jacobs', 'Herman de Graaf': r'herman[ _]?de[ _]?graaf', 'Peter de Vries': r'peter ?de ?vries', 'Tom van der Velde': r'tom ?v(?:d|an ?der) ?velde',
     'René van Elst': r'van ?elst', 'Dominee Toornvliet': r'toorn ?vliet', 'Joop Verhoof': r'joop ?verhoof', 'Gerard van der Zee': r'(?:vd|van ?der) ?zee\b', 'Lion Keezer': r'l(?:eo|io)n ?keezer', 'Peter van Dam': r'peter ?van ?dam',
     'Tony Houston': r'tony ?houston', 'Adriaan van Landschoot': r'landschoot', 'Mike Moorkens': r'moorkens', 'Luk van Kapellen': r'kapellen', 'Rob Ronder': r'rob ?ronder', 'Eli Prins': r'eli ?prins',
+    'Mike Storm': r'mike ?storm', 'Jeremy Bender': r'jeremy ?bender', 'Paul Dubois': r'paul ?dubois', 'Jan Troost': r'jan ?[pt]ro+st',
 }
+IN_BOTH = {'Tom Hardy', 'Richard Thompson', 'Steven Bishop', 'Stevie Gordon'}  # Caroline's DJs of 1979 who had shows in either language
 DJS = {who: re.compile(p, re.I) for who, p in (DJS | IN_DUTCH).items()}
 # What a tape is of, where its name says: the first two that match go in its title
 SHOWS = [
@@ -274,7 +276,8 @@ def shelved(ident, name, day, item):
 
 def dutch(key, name, day, hours):
     """How much of a tape is in Dutch, as its name has it: 2 where it is, 1 where it names DJs of both of its ship's
-    services, 0 where it's in English or doesn't say. Northsea's Dutch service had its days from 6 March 1971."""
+    services, 0 where it's in English or doesn't say. Northsea's Dutch service had its days from 6 March 1971, and
+    Caroline's from her return at Easter 1979 until she sank."""
     name = name.replace('_', ' ')
     if re.search(r'\(dutch\)', name, re.I):
         return 2
@@ -285,9 +288,10 @@ def dutch(key, name, day, hours):
         if NORTHSEA_DUTCH.search(name):
             return 1 if ours else 2
         return 2 if not ours and (re.search(r'top ?50', name, re.I) or hours and 5 * 60 <= hours[0] < 19 * 60) else 0
-    if key not in ('caroline', 'atlantis') or not DUTCH.search(name):
-        return 0
-    return 1 if any(p.search(name) for dj, p in DJS.items() if dj not in IN_DUTCH) else 2
+    others = [dj for dj, p in DJS.items() if dj not in IN_DUTCH and p.search(name)]
+    if key == 'caroline' and day and hours and datetime.date(1979, 4, 16) <= day <= datetime.date(1980, 3, 19) and 6 * 60 <= hours[0] < 18 * 60:
+        return 1 if set(others) - IN_BOTH else 2
+    return 0 if key not in ('caroline', 'atlantis') or not DUTCH.search(name) else 1 if others else 2
 
 
 def part_of_day(hours):
