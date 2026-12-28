@@ -325,6 +325,12 @@ def wanted(known, only=()):
 
 def main():
     part, parts = int(sys.argv[1]), int(sys.argv[2])
+    whole = []
+    if part == 20:  # for one run (28 Dec 2026): the copies named in whole.json, measured from end to end, four at a time
+        import subprocess
+        runs = [subprocess.Popen(['node', 'tools/loudness_survey.js', 'measure', os.path.join(HERE, 'whole.json'), f'/tmp/whole-{n}.json', '--shard', f'{n}/4'], cwd=os.path.dirname(os.path.dirname(HERE))) for n in range(4)]
+        print('ended with', [r.wait() for r in runs], flush=True)
+        whole = [x for n in range(4) if os.path.exists(f'/tmp/whole-{n}.json') for x in json.load(open(f'/tmp/whole-{n}.json', encoding='utf-8'))['files']]
     import listen
     known, own = before()
     rows = wanted(known, sys.argv[3:])
@@ -388,7 +394,7 @@ def main():
                     print(f'FAILED {type(e).__name__}: {str(e)[:300]}', flush=True)
     again = {(c[0], c[1]) for r in done for c in r['c']}
     with gzip.open(os.path.join(LIBRARY, f'comedyheard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
-        json.dump({'heard': [r for r in own.get(part, []) if not all((c[0], c[1]) in again for c in r['c'])] + done}, f, separators=(',', ':'), ensure_ascii=False)
+        json.dump({'heard': [r for r in own.get(part, []) if not all((c[0], c[1]) in again for c in r['c'])] + done, 'whole': whole}, f, separators=(',', ':'), ensure_ascii=False)
     print(f'\n{len(done)} heard in {(time.time() - t0) / 60:.0f} minutes', flush=True)
 
 
