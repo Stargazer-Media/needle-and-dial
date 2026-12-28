@@ -212,7 +212,7 @@
    [
     "03-26",
     "20:30",
-    "bc737e82-c3ae-418e-a47d-a21b9d08ad43/AYS_47-04-04_123_Buying_Stock - 5493b5e24419ee42.mp3"
+    "MartinAndLewis_OldTimeRadio/MartinLewisShow520411_065_VirginiaMayo.mp3"
    ],
    [
     "03-26",
@@ -243,6 +243,11 @@
     "03-27",
     "20:00",
     "BDP_LifeOfRiley/Life of Riley 194  03-27-48 THE GIANT EASTER BUNNY - FERTILIZER.mp3"
+   ],
+   [
+    "03-27",
+    "20:30",
+    "c4d6617f-6590-4d5c-bd1f-df4b2050d5d2/8fb0c8590978e8a379fb7468e63c6cea8e815646d69ca03f4d46ff6639269227.mp3"
    ],
    [
     "03-27",
@@ -1087,10 +1092,10 @@
     ]
    },
    {
-    "i": "bc737e82-c3ae-418e-a47d-a21b9d08ad43",
-    "n": "The Alan Young Show",
+    "i": "MartinAndLewis_OldTimeRadio",
+    "n": "The Martin and Lewis Show",
     "e": [
-     "AYS_47-04-04_123_Buying_Stock - 5493b5e24419ee42.mp3|1796|Buying Stock|1947-04-04"
+     "MartinLewisShow520411_065_VirginiaMayo.mp3|1785|Virginia Mayo|1952-04-11"
     ]
    },
    {
@@ -1126,6 +1131,13 @@
     "n": "The Life of Riley",
     "e": [
      "Life of Riley 194  03-27-48 THE GIANT EASTER BUNNY - FERTILIZER.mp3|1771|The Giant Easter Bunny and the Fertilizer|1948-03-27"
+    ]
+   },
+   {
+    "i": "c4d6617f-6590-4d5c-bd1f-df4b2050d5d2",
+    "n": "The Red Skelton Show",
+    "e": [
+     "8fb0c8590978e8a379fb7468e63c6cea8e815646d69ca03f4d46ff6639269227.mp3|1789|Skelton's Flea Circus|1939-04-08"
     ]
    },
    {
