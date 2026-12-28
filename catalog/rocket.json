@@ -102,7 +102,6 @@
 "XMinusOne57-07-25104TheHauntedCorpse.mp3|1298|The Haunted Corpse|1957-07-25",
 "XMinusOne57-08-01105EndAsAWorld.mp3|1297|End as a World|1957-08-01",
 "XMinusOne57-08-08106TheScapegoat.mp3|1288|The Scapegoat|1957-08-08",
-"XMinusOne57-08-15107AtThePost.mp3|1323|At the Post|1957-08-15",
 "XMinusOne57-08-22108DropDead.mp3|1278|Drop Dead|1957-08-22",
 "XMinusOne57-08-29109Volpla.mp3|1238|Volpla|1957-08-29",
 "XMinusOne57-09-19112Tsylana.mp3|1214|Tsylana|1957-09-19",
@@ -119,6 +118,8 @@
 "XMinusOne58-01-02124PrimeDifference.mp3|1186|Prime Difference|1958-01-02",
 "XMinusOne58-01-09125GrayFlannelArmor.mp3|1289|Gray Flannel Armor|1958-01-09",
 "XMinusOne73-01-27xxxTheIronChancellor.mp3|1568|(xxx) The Iron Chancellor|"]},
+{"i":"X-Minus-One","n":"X Minus One","e":[
+"1957-08-15  At The Post.mp3|1323|At the Post|1957-08-15"]},
 {"i":"OTRR_Dimension_X_Singles","n":"Dimension X","e":[
 "Dimension_X_1950-04-08__01_OuterLimit.mp3|1811|Outer Limit|1950-04-08",
 "Dimension_X_1950-04-15__02_WithFoldedHands.mp3|1765|With Folded Hands|1950-04-15",
@@ -185,14 +186,12 @@
 "Space_Patrol_53-02-14_020_The_Mysterious_Meteor.mp3|1751|The Mysterious Meteor|1953-02-14",
 "Space_Patrol_53-02-21_021_The_Moon_Beetles.mp3|1754|The Moon Beetles|1953-02-21",
 "Space_Patrol_53-02-28_022_The_Strange_Gift_of_the_New_Star.mp3|1662|The Strange Gift of the New Star|1953-02-28",
-"Space_Patrol_53-03-07_023_The_Seed_Crystals_of_Zeldabran.mp3|1756|The Seed Crystals of Zeldabran|1953-03-07",
 "Space_Patrol_53-03-14_024_The_Magic_Space_Pictures.mp3|1754|The Magic Space Pictures|1953-03-14",
 "Space_Patrol_53-03-21_025_The_Caverns_of_Venus.mp3|1744|The Caverns of Venus|1953-03-21",
 "Space_Patrol_53-03-28_026_The_Forgotten_City.mp3|1756|The Forgotten City|1953-03-28",
 "Space_Patrol_53-04-04_027_The_Vanishing_Lake.mp3|1414|The Vanishing Lake|1953-04-04",
 "Space_Patrol_53-04-25_030_The_Prisoners_of_Pluto.mp3|1683|The Prisoners of Pluto|1953-04-25",
 "Space_Patrol_53-05-02_031_The_Venus_Space_Factory.mp3|1772|The Venus Space Factory|1953-05-02",
-"Space_Patrol_53-05-09_032_The_Cosmic_Ray_Detector.mp3|1799|The Cosmic Ray Detector|1953-05-09",
 "Space_Patrol_53-05-16_033_The_Secret_of_Sub-Level_7.mp3|1771|The Secret of Sub-Level 7|1953-05-16",
 "Space_Patrol_53-05-23_034_Treachery_in_Outer_Space.mp3|1750|Treachery in Outer Space|1953-05-23",
 "Space_Patrol_53-05-30_035_The_Immortal_Brain.mp3|1788|The Immortal Brain|1953-05-30",
@@ -202,7 +201,6 @@
 "Space_Patrol_53-08-01_044_The_Sleeping_Demon_of_Saturn.mp3|1764|The Sleeping Demon of Saturn|1953-08-01",
 "Space_Patrol_53-08-08_045_Trouble_Aboard_the_Super_Nova.mp3|1762|Trouble Aboard the Super Nova|1953-08-08",
 "Space_Patrol_53-08-15_046_Peril_over_Jupiter.mp3|1740|Peril over Jupiter|1953-08-15",
-"Space_Patrol_53-08-22_047_The_Menace_of_Planet_X.mp3|1807|The Menace of Planet X|1953-08-22",
 "Space_Patrol_53-08-29_048_The_Trap_on_Planet_X.mp3|1744|The Trap on Planet X|1953-08-29",
 "Space_Patrol_53-09-05_049_The_Valley_of_Dread.mp3|1752|The Valley of Dread|1953-09-05",
 "Space_Patrol_53-09-12_050_Escape_from_Planet_X.mp3|1751|Escape from Planet X|1953-09-12",
@@ -268,7 +266,6 @@
 "Space_Patrol_54-12-04_114_The_Invisible_Enemy.mp3|1724|The Invisible Enemy|1954-12-04",
 "Space_Patrol_54-12-11_115_The_City_of_Hidden_Doom.mp3|1790|The City of Hidden Doom|1954-12-11",
 "Space_Patrol_54-12-18_116_Escape_from_Neptune.mp3|1712|Escape from Neptune|1954-12-18",
-"Space_Patrol_55-01-01_118_Ambush_in_Space.mp3|1684|Ambush in Space|1955-01-01",
 "Space_Patrol_55-01-08_119_Prison_Planet.mp3|1720|Prison Planet|1955-01-08",
 "Space_Patrol_55-01-15_120_The_Crown_of_Dargeeda.mp3|1662|The Crown of Dargeeda|1955-01-15",
 "Space_Patrol_55-01-22_121_The_Shadow_of_Chardu.mp3|1741|The Shadow of Chardu|1955-01-22",
@@ -279,6 +276,14 @@
 "Space_Patrol_55-03-05_127_The_Monster_from_the_Past.mp3|1767|The Monster from the Past|1955-03-05",
 "Space_Patrol_55-03-12_128_The_Weed_of_Despair.mp3|1729|The Weed of Despair|1955-03-12",
 "Space_Patrol_55-03-19_129_The_Fugitive_from_Tolarma.mp3|1749|The Fugitive from Tolarma|1955-03-19"]},
+{"i":"f0bc8b54-7178-4961-9692-1f1e1d716798","n":"Space Patrol","e":[
+"550101_118_Ambush_In_Space - 8a556c0e0a5f9d75.mp3|1666|Ambush in Space|1955-01-01"]},
+{"i":"1e86afee-136f-4522-a1c7-5633807c6223","n":"Space Patrol","e":[
+"c2de3919177d9ac31eb0dbfa850ac670f603a61db4a6760c8d3d2335f49d8b5d.mp3|1770|The Menace of Planet X|1953-08-22"]},
+{"i":"af72b4f5-26ed-4e05-95f9-222cfbd4edd9","n":"Space Patrol","e":[
+"1b6c822f56832195d3989c71be035787bc1c2090f0e3bb4b82968e62ccffec25.mp3|1760|The Cosmic Ray Detector|1953-05-09"]},
+{"i":"61d7e5d3-b565-460c-87da-df3ae42d8a39","n":"Space Patrol","e":[
+"f970b632153653e8824ab036d7aa6e9db552af2632979d209c5da41907f43d27.mp3|1714|The Seed Crystals of Zeldabran|1953-03-07"]},
 {"i":"OTRR_Planet_Man_Ver2_Singles","n":"Planet Man","e":[
 "Planet_Man_50-xx-xx_ep02_Orbit_the_Moon.mp3|702|Orbit the Moon|",
 "Planet_Man_50-xx-xx_ep03_Cosmic_Communicator.mp3|721|Cosmic Communicator|",

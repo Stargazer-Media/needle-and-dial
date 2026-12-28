@@ -659,7 +659,6 @@
 "1953-11-01 Ep 07 Ben Scofield.mp3|1771|Ben Scofield|1953-11-01",
 "1953-11-08 Ep 08 The Capture Of Stacy Gault.mp3|1723|The Capture Of Stacy Gault|1953-11-08",
 "1953-11-15 Ep 09 Escape From Smoke Falls.mp3|1740|Escape From Smoke Falls|1953-11-15",
-"1953-11-22 Ep 10 Gabriel Starbuck.mp3|1759|Gabriel Starbuck|1953-11-22",
 "1953-11-29 Ep 11 Sheriff Billy.mp3|1729|Sheriff Billy|1953-11-29",
 "1953-12-06 Ep 12 A Pressing Engagement.mp3|1686|A Pressing Engagement|1953-12-06",
 "1953-12-13 Ep 13 More Than Kin.mp3|1697|More Than Kin|1953-12-13",
@@ -686,6 +685,8 @@
 "1954-06-10 Ep 37 The New Sheriff.mp3|1737|The New Sheriff|1954-06-10",
 "1954-06-17 Ep 38 When The Shoe Doesn't Fit.mp3|1739|When The Shoe Doesn't Fit|1954-06-17",
 "1954-06-24 Ep 39 Myra Barker.mp3|1737|Myra Barker|1954-06-24"]},
+{"i":"7e46ed3f-f187-42be-8be8-2effd4649d54","n":"The Six Shooter","e":[
+"4c6d99661d6011569af9cd713ff684635523804ae987a9bc641dbdd172420b8c.mp3|1776|Gabriel Starbuck|1953-11-22"]},
 {"i":"OTRR_Fort_Laramie_Singles","n":"Fort Laramie","e":[
 "Fort_Laramie_56-01-22_ep01_Playing_Indian.mp3|1771|Playing Indian|1956-01-22",
 "Fort_Laramie_56-01-29_ep02_Boatwrights_Story.mp3|1784|Boatwright's Story|1956-01-29",
@@ -3301,7 +3302,6 @@
 "All_Star_Western_Theatre_47-05-31_ep043_Joey_with_Monty_Montana.mp3|1754|Joey with Monty Montana|1947-05-31",
 "All_Star_Western_Theatre_47-06-07_ep044_Sleepy_Weed_And_Smiley_with_Smiley_Burnette.mp3|1705|Sleepy Weed And Smiley with Smiley Burnette|1947-06-07",
 "All_Star_Western_Theatre_47-06-14_ep045_Hannah_Morgans_Son.mp3|1496|Hannah Morgan's Son|1947-06-14",
-"All_Star_Western_Theatre_47-06-21_ep046_The_Youngest_Dude.mp3|1714|The Youngest Dude|1947-06-21",
 "All_Star_Western_Theatre_47-06-28_ep047_Time_to_Ride.mp3|1728|Time to Ride|1947-06-28",
 "All_Star_Western_Theatre_47-07-05_ep048_Lee_Hope_Celebration.mp3|1707|Lee Hope Celebration|1947-07-05",
 "All_Star_Western_Theatre_47-07-12_ep049_Loco_Louie_and_East_Dude.mp3|1696|Loco Louie and East Dude|1947-07-12",
@@ -3352,6 +3352,8 @@
 "All_Star_Western_Theatre_48-08-07_ep105_The_Stony_Smith_Story.mp3|1683|The Stony Smith Story|1948-08-07",
 "All_Star_Western_Theatre_48-08-14_ep106_Jack_The_Joker.mp3|1681|Jack The Joker|1948-08-14",
 "All_Star_Western_Theatre_46-01-xx_epxxx_Billy_The_Kid_with_Tex_Ritter.mp3|1827|Billy The Kid with Tex Ritter|"]},
+{"i":"All-starWesternTheatre","n":"All Star Western Theatre","e":[
+"046-AllStarWesternTheatre-TheYoungestDude06-21-47.mp3|1776|The Youngest Dude|1947-06-21"]},
 {"i":"OTRR_Lightning_Jim_Singles","n":"Lightning Jim","e":[
 "Lightning_Jim_xx-xx-xx_ep001_Jesse_James_Helps_the_Marshal.mp3|1785|Jesse James Helps the Marshal|",
 "Lightning_Jim_xx-xx-xx_ep002_The_Outlaws_Son.mp3|1804|The Outlaw's Son|",
