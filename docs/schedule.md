@@ -82,11 +82,13 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - up to 14:50 long: on a quarter hour
   - up to 29:50: on :00 or :30
   - up to 59:50: on :00
-- On Laugh Line, from the week of 4 January 2027, a program also starts late: right behind one that ran up to two minutes
-  past its half hour or quarter hour, where it still ends before its own next mark (`schedule.late` in
-  `src/stations.json`, and `late` on the station's line; `lateStart` in `src/engine.js`). Many of the comedies run a few
-  seconds over thirty minutes, and each left half an hour of records behind it: 32 hours of the first week, and 9 with
-  this. The top of the hour is always on time, and so are the evenings' known marks.
+- On the five old-time radio stations, from the week of 4 January 2027, a program also starts late: right behind one that
+  ran up to two minutes past its half hour or quarter hour, where it still ends before its own next mark (`schedule.late`
+  in `src/stations.json`, and `late` on the station's line; `lateStart` in `src/engine.js`). It began with Laugh Line,
+  and Matt had it switched on for the other four too (28 Dec 2026). Many of the old recordings run a few seconds over
+  thirty minutes, and each left half an hour of records behind it: 33 hours of Laugh Line's first week, and 10
+  with this; on the other four, 77 hours in all, and 35. The top of the hour is always on time, and so are the
+  evenings' known marks.
 - The break is 10 seconds. From the week of 7 December it is 12 (a snapshot's `brk`), so the longest recorded
   announcements fit it with the load gap after them. Before a program those 2 seconds would push out of its slot (a
   29:49 episode would otherwise need a whole hour), it stays 10.
@@ -110,12 +112,12 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - Mission Control's sits between its Quindar tones, and the short pieces in its gap are packed again around it.
   - A station repeats the day's report all day, the day turning at midnight in its city.
   - In the week of 11 January that's all 168 hours on the Gramophone and the Jukebox, about 160 on Free Form, Story Hour,
-    Nocturne and Rocket, about 140 on Whodunit, Midnight and Prairie, about 100 on Laugh Line, whose late starts leave
-    fewer gaps, 68 on the Taper's Section and 41 on Mission Control.
+    Nocturne and Rocket, 130 to 140 on Whodunit, Midnight and Prairie, about 100 on Laugh Line, 68 on the
+    Taper's Section and 41 on Mission Control.
 - **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
   station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). Some
-  libraries are small (37 works on Nocturne, all of Rocket's 143 hours a week), and without it a work could come back
-  within the hour.
+  libraries are small (37 works on Nocturne, the 130 or so hours Rocket plays by day), and without it a work could come
+  back within the hour.
   - Each new round of a station's programs, or of a series' episodes, starts with half that weren't among the last
     round's final half.
   - It holds across the week boundary: the page's first week carries what each station started in the last 12 hours
@@ -178,21 +180,24 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
 
 ## The old-time radio stations
 
-- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026, and Laugh
-  Line's classic comedies, 27 Dec), from about 220 hours on Rocket to about 3,960 on Laugh Line: more than a week holds,
-  and more than a page should carry.
+- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026, and the
+  classics missing until then, 27 Dec), from about 530 hours on Rocket to about 3,960 on Laugh Line: more than a week
+  holds, and more than a page should carry.
 - So each week's snapshot takes a crate of each station's (`otr_crate` in `tools/ndlib.py`; `otrCrate` in
   `src/stations.json`): 180 hours of episodes, shared among its series by their hours on file, none more than a quarter
-  of the 180 (its surplus shared among the others) and none less than an hour. A station whose whole library is less
-  than 180 hours (Rocket) takes all of it. A series is a name across its Archive sets: the Jack Benny Program's ten
-  seasons, each a set, are one series.
+  of the 180 (its surplus shared among the others) and none less than an hour. A station with less than 180 hours to
+  share out (Rocket, whose serials keep to its evenings) takes all of it. A series is a name across its Archive sets: the
+  Jack Benny Program's ten seasons, each a set, are one series.
 - Each series' share is its next episodes in air-date order (undated ones after the dated), from where the week before
-  left it, round from its last episode to its first. A week airs about 130 to 145 hours of programs, less than its
+  left it, round from its last episode to its first. A week airs about 145 to 153 hours of programs, less than its
   crate, so when drafting a week the engine plays the week before as the page does (`tools/left_off.js`,
   `crateLeftOff` in `src/engine.js`) and finds, for each series, the last of its crate's episodes that week played:
   the week's share starts after it. A series the week before didn't reach starts where that week's share did. So no
   episode is skipped, a serial's chapters follow one another from week to week, and a series comes round again only
-  once it has played through: on Rocket, whose library is about what a week airs, about once a week.
+  once it has played through: on Rocket, where that's about what a week airs, about once a week. With late starts Rocket
+  plays all the science fiction in its crate some hours before the week ends and starts it over, so a few shows air twice,
+  six days apart; where the next week has no crate of its own, each series opens after what the week before ended on
+  (`programStream` in `src/engine/05-rotation.js`), so none is back within hours.
 - Within the week each series plays its share in that order, its sets' episodes as one run, and the station spreads its
   series through the week: each next episode comes from a series drawn by how many it has left, not the series just
   drawn while another has some. Christmas and New Year's programs play beside the crate and aren't counted in it.
@@ -202,8 +207,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   Matt asked.
 - A series Matt asked to have, or have more of, beyond the OTRR's sets (`research/library/more.json`, 5 Dec) comes from
   the uploads named there: on Rocket, more 2000 Plus; Exploring Tomorrow, Tales of Tomorrow, Beyond Tomorrow, Tom
-  Corbett, Space Cadet and Buck Rogers in the 25th Century; and its nonfiction (below). Uploads of the broadcasts
-  only: not copies mirrored from podcasts, which can carry a host's introduction, nor records or TV soundtracks.
+  Corbett and Space Cadet; and its nonfiction (below). Uploads of the broadcasts only: not copies mirrored from
+  podcasts, which can carry a host's introduction, nor records or TV soundtracks.
   - The copies of one episode are one episode however they name it: by its title, the names in its brackets or after
     an "aka", its part ("Part 1", "001", "p1"), its number where the series' titles number episodes, and the aliases
     `more.json` gives where an upload renamed one ("No Way Out" and "Overpopulation"). Of them it keeps one, the
@@ -250,6 +255,16 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     `series.json`: Lum and Abner, The Goldbergs), which would leave a hole in it every year. `holiday` there names by
     hand those only their words tell: a turkey shoot kept for Thanksgiving, a show of 30 December that has nothing of
     the season let go.
+- The classic series missing from Whodunit, Midnight, Rocket and Prairie (Matt's yes of 27 Dec 2026), The Shadow,
+  Superman, Sherlock Holmes, The Cisco Kid and 67 more, were found and picked the same way, by the same scripts run with
+  `--classics` (`library-survey.yml`'s `classicheard_` parts), and so were five that were on already but not whole:
+  Challenge of the Yukon, Melody Ranch, The Roy Rogers Show, Buck Rogers and Murder at Midnight.
+  `research/classics/series.json` has their uploads, dates and titles, its `README.md` says what's in and what was left
+  out, and `build.py otr` takes their recordings from `research/library/classicpicks.json.gz`. Of two copies that sound
+  nearly alike, the one kept is the one that fits its half hour. Of the 6,109 broadcasts, 65 went to a sound copy once
+  they were measured from end to end, and 10 damaged ones stay, for want of a better. The measuring also says how long a
+  recording really is, where its page has it wrong (`lengths` in `hear.py`), and a sound copy goes before a damaged one
+  that's only a little clearer.
 
 ## Rocket's hour of science
 
@@ -283,34 +298,48 @@ places every one and every station's week ends when it should.
 
   | Station | Evening | Earlier |
   |---|---|---|
-  | Whodunit | 7 to 11 PM | |
-  | Midnight | 9 PM to 1 AM | |
-  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM, for children: Space Patrol, Tom Corbett, Buck Rogers, Planet Man |
-  | Prairie | 8 to 11 PM | 5 to 8 PM, for children: The Lone Ranger, Challenge of the Yukon, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Lightning Jim |
+  | Whodunit | 6 to 11 PM | 5 to 6 PM, the daily serials: Perry Mason, I Love a Mystery, Dick Tracy, The Shadow of Fu Manchu |
+  | Midnight | 9 PM to 1 AM | 5 to 6 PM: Chandu the Magician on weekdays, The Shadow on Sundays |
+  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM, for children: Superman, Space Patrol, Tom Corbett, Buck Rogers, Flash Gordon, Planet Man, Magic Island, The Blue Beetle |
+  | Prairie | 8 to 11 PM | 5 to 8 PM, for children: The Lone Ranger, Challenge of the Yukon, The Cisco Kid, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Red Ryder, Tom Mix, Tennessee Jed, Bobby Benson, Straight Arrow, Sky King, The Silver Eagle, Lightning Jim |
   | Laugh Line | 7 to 10 PM | 5 to 7 PM, the daily fifteen-minute shows: Lum and Abner, Fibber McGee and Molly's daily run of 1953 to 1956, Vic and Sade, Easy Aces, The Goldbergs, The Couple Next Door, Bob and Ray, Beulah, Ethel and Albert |
 
 - A night plays each series' next week of its first run: the episodes of one week, each on the weekday it first aired
   (from its air date), a week of the run a week, in air-date order. A series that moved nights moves with them; one at
   the end of its run rests as many weeks as it ran, its slots going back to the rotation, then starts again. A night's
-  order is by length of run, longest first, after the known original slots (`fixed`): the Jack Benny Program at 7 PM on
-  Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, Johnny Dollar's 1955 to 1956 serial at 8 on
-  weeknights, and Laugh Line's at their network times of the 1946 to 1947 season: on Tuesdays, say, Amos 'n' Andy at 9,
-  Fibber McGee and Molly at 9:30, Bob Hope at 10 and Red Skelton at 10:30 (Jimmy Durante's is 10 on Fridays, his hour
-  until 1946, since most of his recordings are too long to start at half past). Of the comedies added on 27 Dec, those
-  whose night came only later in their run start it there (`begin`), with their earlier years after their last: Fibber
-  McGee and Molly on 5 September 1939, with a season of Tuesdays at 9:30, not with two and a half years of Mondays. So
-  does the Jack Benny Program, on 14 October 1934, the first of its Sundays at 7 (28 Dec), for a Sunday evening that's
-  whole from the first week. A known slot that the show before it runs into, or that the clock's rules can't start it
-  on, is given up for that night, and the show goes in with the rest: a recording a few seconds over 29:50 can't start
-  at half past, as nearly all of Red Skelton's first season of Tuesdays are, so his run starts with the second, on 15
-  September 1942. A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so no
-  chapter turns up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the
-  day; Planet Man, a serial without dates, is a strip (`strips`), its chapters in order on weeknights, and so is Easy
-  Aces, whose copies have numbers and no dates. A series without dates, most of them syndicated on disc, has a night of
-  its own (`weekly`, Matt's call of 6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland
-  Yard, The Black Museum, The Adventures of Frank Race, Box 13 and Bold Venture; Midnight's Obsession, The Devil and Mr.
-  O, The Weird Circle, Murder at Midnight, The Sealed Book and Chet Chetter's Tales from the Morgue; Prairie's Frontier
-  Town and Lightning Jim; Laugh Line's The Damon Runyon Theatre, Bright Star and Meet Corliss Archer.
+  order is by length of run, longest first, after the known original slots (`fixed`): the Jack Benny Program at 7 PM
+  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, Johnny Dollar's 1955 to 1956 serial at 8 on
+  weeknights, and Laugh Line's at their network times of the 1946 to 1947 season: on Tuesdays, say, Amos 'n' Andy at
+  9, Fibber McGee and Molly at 9:30, Bob Hope at 10 and Red Skelton at 10:30 (Jimmy Durante's is 10 on Fridays, his
+  hour until 1946, since most of his recordings are too long to start at half past). Of the comedies added on 27 Dec,
+  those whose night came only later in their run start it there (`begin`), with their earlier years after their last:
+  Fibber McGee and Molly on 5 September 1939, with a season of Tuesdays at 9:30, not with two and a half years of
+  Mondays. So does the Jack Benny Program, on 14 October 1934, the first of its Sundays at 7 (28 Dec), for a Sunday
+  evening that's whole from the first week. The classics added to the other stations the same month have the hours of
+  Radio Mirror's listings of 1940 to 1951: The Shadow at 5:30 on Sundays, Superman at 5:15 on weekdays (three a week
+  until 1942), Sherlock Holmes at 8:30 on Mondays and Gang Busters at 9 on Saturdays; and some start partway, on the
+  night or with the chapter they're known for: Sherlock Holmes in May 1944, on Mondays, and I Love a Mystery with "The
+  Thing That Cries in the Night". A known slot that the show before it runs into, or that the clock's rules can't start
+  it on, is given up for that night, and the show goes in with the rest: a recording a few seconds over 29:50 can't
+  start at half past, as nearly all of Red Skelton's first season of Tuesdays are, so his run starts with the second, on
+  15 September 1942.
+- Whodunit's early hour may run on to 6:30, and the evening then starts when it ends. That takes a day with four serials,
+  one of them too long for its quarter hour, or with one of I Love a Mystery's half hours: two in all of 2027.
+- Whodunit alone has about 80 series, more than its evenings hold at once. So the big names and the newest series start
+  with the blocks, and the others with short runs join on Mondays spread through the year (`later`, a date a series),
+  each when the ones before it have made room; until then the rotation plays them. Only a serial waits altogether: The
+  Shadow of Fu Manchu, until the serials' hour has room for its three chapters a week.
+- A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so no chapter turns
+  up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day; Planet
+  Man, a serial without dates, is a strip (`strips`), its chapters in order on weeknights, and so are Easy Aces, whose
+  copies have numbers and no dates, Magic Island and Tennessee Jed, on weekdays, and The Blue Beetle, on Wednesdays
+  and Fridays. An episode without a date, of a series that plays only in its slots, comes after the rest of its run, on
+  the weekday the series aired most. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call
+  of 6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
+  Adventures of Frank Race, Box 13, Bold Venture, Mystery Is My Hobby and That Hammer Guy; Midnight's Obsession, The
+  Devil and Mr. O, The Weird Circle, The Sealed Book, Chet Chetter's Tales from the Morgue and Dark Venture; Prairie's
+  Frontier Town, Lightning Jim, Frontier Fighters, Dr. Sixgun and Melody Ranch, whose undated half follows its dated
+  one; Laugh Line's The Damon Runyon Theatre, Bright Star and Meet Corliss Archer.
 - **Marathons.** Saturday and Sunday from 1 PM, each station plays one series for one to three hours by the length of
   its run (200 episodes or more, three; 100, two; 26, one), from where its last marathon ended, the series in turn,
   longest run first. A series' first marathon starts halfway through its run, so its marathons and its evenings don't
@@ -899,9 +928,11 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   so a line names only what that week plays: the Christmas lines until their moments (A Christmas Carol's until 6 PM
   on Christmas Eve) and the seasonal ones until the Christmas programs end; in the week before the blocks, the lines
   with no day of their own, after the opener ("Starting January fourth."); in a block week, a "tonight" line from
-  6 AM until its block on the days the block plays, so "today" is one day in all four zones, the marathon lines until
+  6 AM until its block on the days the block plays, so "today" is one day in all four zones, and another the same way
+  for the earlier hours (`EARLY`: the children's shows, the daily serials, Chandu), the marathon lines until
   their start with the week's series, the writer of the week until Sunday's hour, Johnny Dollar's line in a week the
-  serial plays all five weeknights, the Lone Ranger's on the days he rides at 7:30.
+  serial plays all five weeknights, and a show's own on the days it plays at the hour it's known for (`KNOWN`): the
+  Lone Ranger's at 7:30, The Shadow's at 5:30 on Sundays, Superman's at 5:15, Sherlock Holmes's at 8:30 on Mondays.
 - `promoPass` in `src/engine.js` gives each such break to the line whose window holds it that aired longest ago, none
   again within four hours (`PROMO_SPACE`): the same for every listener.
 - The page plays the take for the listener's clock (`promoTake`, `promoZone`): a line that names a time was recorded

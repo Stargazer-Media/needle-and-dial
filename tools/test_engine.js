@@ -488,20 +488,24 @@ const audit = (label, S, segs) => {
   const on = (w) => new Date(weekStart(w) * 1000).toISOString().slice(0, 10);
   console.log(`spacing, the nine weeks of ${on(w0)} to ${on(end)} with their boundaries: ${report.join('; ')}`);
 }
-// Late starts (src/stations.json schedule.late: from the week of 4 Jan 2027, on Laugh Line): a program goes right behind
-// one that ran up to two minutes past its half hour, so less of the week is fill. Before then the week is as it was.
+// Late starts (src/stations.json schedule.late: from the week of 4 Jan 2027, on the five old-time radio stations): a
+// program goes right behind one that ran up to two minutes past its half hour, so less of the week is fill. Before then
+// the week is as it was.
 {
-  const first = weekOf(TABLE.schedule.late.from), marked = STATIONS.filter((S) => S.late), S = marked[0], label = `late starts ${S && S.key} week ${first}`;
+  const first = weekOf(TABLE.schedule.late.from), marked = STATIONS.filter((S) => S.late), otr = 'whodunit,midnight,rocket,saddle,laugh';
   if (first !== 6 || api.lateWeek(5) || !api.lateWeek(6) || api.LATE_BY !== 120) bad('late starts: up to two minutes, from the week of 4 Jan 2027');
-  if (marked.map((x) => x.key).join() !== 'laugh') bad(`the stations marked for late starts: ${marked.map((x) => x.key).join(', ') || 'none'}; expected laugh`);
+  if (marked.map((x) => x.key).join() !== otr) bad(`the stations marked for late starts: ${marked.map((x) => x.key).join() || 'none'}; expected ${otr}`);
   for (const [d, B, want, what] of [[1760, 1830, true, 'a half hour that ends on the hour'], [1761, 1830, false, 'one that would end after it'], [1700, 1921, false, 'one over two minutes late'],
     [1700, 3630, false, 'one at the top of the hour'], [850, 920, true, 'a quarter hour'], [3000, 5500, false, 'an hour, which starts on the hour alone']]) if (api.lateStart(d, B) !== want) bad(`late starts: ${what} (${d} s at ${B}) should${want ? '' : "n't"} start late`);
-  const plain = { ...S, late: false }, fillOf = (segs) => segs.filter((g) => g.k === 'music').reduce((a, g) => a + g.d, 0) / HOUR;
-  if (JSON.stringify(build(S, first - 1, P)) !== JSON.stringify(build(plain, first - 1, P))) bad(`late starts: the week before their first has some`);
-  const segs = build(S, first, P), was = build(plain, first, P), behind = segs.filter((g, i) => g.k === 'imaging' && g.s % QH);
-  audit(label, S, segs); clockAudit(label, S, segs); runOrder(label, segs);
-  if (!behind.length || !(fillOf(segs) < fillOf(was))) bad(`${label}: ${behind.length} programs start late, and ${fillOf(segs).toFixed(1)} hours of records fill it, ${fillOf(was).toFixed(1)} without them`);
-  console.log(`late starts ${S.call}: ${behind.length} in week ${first}, whose fill is ${fillOf(segs).toFixed(1)} hours of records, not ${fillOf(was).toFixed(1)}`);
+  const fillOf = (segs) => segs.filter((g) => g.k === 'music').reduce((a, g) => a + g.d, 0) / HOUR;
+  for (const S of marked) {
+    const label = `late starts ${S.key} week ${first}`, plain = { ...S, late: false };
+    if (JSON.stringify(build(S, first - 1, P)) !== JSON.stringify(build(plain, first - 1, P))) bad(`late starts ${S.key}: the week before their first has some`);
+    const segs = build(S, first, P), was = build(plain, first, P), behind = segs.filter((g) => g.k === 'imaging' && g.s % QH);
+    audit(label, S, segs); clockAudit(label, S, segs); runOrder(label, segs);
+    if (!behind.length || !(fillOf(segs) < fillOf(was))) bad(`${label}: ${behind.length} programs start late, and ${fillOf(segs).toFixed(1)} hours of records fill it, ${fillOf(was).toFixed(1)} without them`);
+    console.log(`late starts ${S.call}: ${behind.length} in week ${first}, whose fill is ${fillOf(segs).toFixed(1)} hours of records, not ${fillOf(was).toFixed(1)}`);
+  }
 }
 // The weeks (audit C4). Before 7 Dec 2026 a week starts at Monday 00:00 Central Standard Time, 06:00 UTC; from it, at
 // Monday 00:00 Eastern time as the time-zone database has it (America/New_York), daylight saving time and all, for
