@@ -104,10 +104,12 @@ def find():
 
 def every():
     """What the five stations play, {series: [{s: station, i, f, secs, t, d, year: whether it plays the year round, not at
-    Christmas or Easter alone}]}, a show whose better copy is on the air by now (clearer_swaps.json.gz) as its set has it."""
+    Christmas or Easter alone}]}, a show whose better copy is on the air by now (clearer_swaps.json.gz) as its set has it; and
+    those that were taken off since for being another's recording (pick.py --older's twice), so the next run finds them so again."""
     out, seen = defaultdict(list), set()
     was = {tuple(r[3:5]): r[:3] for part in read(SWAPS).values() for by in part.values() for rows in by.values() for r in rows} if os.path.exists(SWAPS) else {}
-    older = {tuple(r[3:5]): r[:3] for rows in copies.library_build().older_picks()['now'].values() for r in rows}  # and one whose clearer copy turned up later, by pick.py --older
+    picks = copies.library_build().older_picks()
+    older = {tuple(r[3:5]): r[:3] for rows in picks['now'].values() for r in rows}  # and one whose clearer copy turned up later, by pick.py --older
     for name in (*STATIONS, 'holiday', 'easter'):
         with open(os.path.join(CATALOG, name + '.json'), encoding='utf-8') as f:
             its = json.load(f)
@@ -120,6 +122,8 @@ def every():
                     if (ident, rec) not in seen:
                         seen.add((ident, rec))
                         out[x['n']].append({'s': s, 'i': ident, 'f': rec, 'secs': float(secs), 't': title, 'd': date if len(date) == 10 else '', 'year': name in STATIONS})
+    for name, rows in picks['twice'].items():
+        out[name] += [{'s': out[name][0]['s'], 'i': i, 'f': f, 'secs': float(secs), 't': t, 'd': d, 'year': True} for i, f, secs, t, d in rows if (i, f) not in seen]
     return out
 
 

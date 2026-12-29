@@ -95,6 +95,10 @@ BUILDS = [
     # And of the classic series of Whodunit, Midnight, Rocket and Prairie, by the same scripts.
     ('research/comedies/pick.py', ['--classics'], ['research/comedies', 'research/classics', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json'],
      ['research/library/classicpicks.json.gz']),
+    # And of what the five stations' first series lacked (29 Dec), beside every show of theirs on the air.
+    ('research/comedies/pick.py', ['--older'], ['research/comedies', 'research/older', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
+                                                *[f'catalog/{k}.json' for k in (*OTR, 'holiday', 'easter')]],
+     ['research/library/olderpicks.json.gz']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
      ['research/library', 'research/comedies', 'research/classics', 'research/older', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
@@ -123,7 +127,8 @@ BUILDS = [
 SCREEN_LINE = re.compile(r'^(Screened:|\*\*Not screened\*\*).*\n', re.M)
 INPUT_TOO = {'research/numbers/held.json', 'research/jukebox/held.json', 'catalog/holiday.json', 'research/gramophone/held.json',
              'catalog/gramophone.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json',
-             'catalog/storytime.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json', *[f'catalog/{k}.json' for k in OTR]}  # read, then written back
+             'catalog/storytime.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json', *[f'catalog/{k}.json' for k in OTR],
+             'research/library/olderpicks.json.gz'}  # read, then written back
 for script, args, reads, writes in BUILDS:
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
@@ -603,7 +608,7 @@ check(got == [sets, lib.swapped(sets, again)], f'unswapped: each recording back 
 # date, or in a row of the item's own after the series' last; a holiday's doesn't; and a second build starts without them.
 found = {'A': [['dated', '0.mp3', 1700, 'Story 0 (repeat)', '1949-12-01'], ['more', '5b.mp3', 1710, 'Story 5', '1950-01-05'], ['more', 'x.mp3', 1700, 'The Christmas Story', '1950-12-24']],
          'B': [['more', '6b.mp3', 1700, 'Story 6b', '']], 'Nobody': [['more', 'n.mp3', 1700, 'Story n', '']]}
-really, lib.older_picks = lib.older_picks, lambda: {'series': found, 'now': {}, 'back': {'C': [['other', '99.mp3', 1700, 'Story 99', '1951-01-09']]}, 'undone': {}}
+really, lib.older_picks = lib.older_picks, lambda: {'series': found, 'now': {}, 'back': {'C': [['other', '99.mp3', 1700, 'Story 99', '1951-01-09']]}, 'undone': {}, 'twice': {}}
 more, why = lib.with_older([{**s, 'e': list(s['e'])} for s in sets])
 check([(s['n'], s['i'], [e.split('|')[0] for e in s['e']]) for s in more] == [('A', 'dated', ['0.mp3', '1.mp3', '2.mp3', '3.mp3', '4.mp3']), ('A', 'more', ['5b.mp3']), ('B', 'undated', ['5.mp3', '6.mp3', '7.mp3']), ('B', 'more', ['6b.mp3']), ('C', 'other', ['8.mp3', '9.mp3', '99.mp3'])]
       and more[0]['e'][0] == '0.mp3|1700|Story 0|1949-12-01' and dict(why) == {'holiday': 1}, f'with_older: what a series lacked in its place, less what waits for Christmas ({more}, {dict(why)})')
@@ -703,6 +708,31 @@ rows = [told('1950-01-02', 'The Long Walk', 'he walked a long way over the hills
 out, twins, _ = pick.settled(rows)
 check(out == {0: (1, 0), 2: (2, 0)} and twins == {1: 0} and pick.clearer_one(rows[0], rows[1], 0) and not pick.clearer_one(rows[1], rows[0], 0),
       f"pick.py: a show on the air found again under another date stays under its own, from the clearer copy, and a new one is added ({out}, {twins})")
+# Of two shows on the air that are one recording, the later comes off, and the earlier plays from the better of the two
+# copies; unless the later has a recording of its own among its other copies, which then plays under its name (hear and wrong
+# in series.json have those listened to). The build leaves out what comes off, and the swaps of it.
+HILLS, MARSH, known = 'he walked a long way over the hills that night', 'nobody goes near the salt marsh after dark any more', {}
+
+
+def on_air(d, t, *recordings):
+    """A show on the air as lacking.kept() gives it, its own copy first, with what was heard of each: (file, words, how clean)."""
+    known.update({('on', f): {'q': sounds(clean), 'h': {'says': 1, 'words': [200, 120], 'later': False, 'modern': [], 'sketch': [alike.sketch(words)] * 2}, 't': 0} for f, words, clean in recordings})
+    return {'d': d, 'n': 0, 't': t, 'c': [{'i': 'on', 'f': f, 's': 1770, 'k': 64, 't': t, 'x': False, 'tag': ''} for f, *_ in recordings], 'slot': 1800, 'air': 'year', 'own': ['on', recordings[0][0], 1770, t, d]}
+
+
+bs = [on_air('1950-01-02', 'The Long Walk', ('a.mp3', HILLS, 20)), on_air('1950-02-06', 'Over the Hills', ('b.mp3', HILLS, 32)), on_air('1950-03-06', 'The Salt Marsh', ('c.mp3', HILLS, 20), ('d.mp3', MARSH, 25))]
+was = pick.copies.WHICH, pick.copies.series, pick.copies.found, pick.hear.before, lacking.kept
+pick.copies.WHICH, pick.copies.series, pick.copies.found, pick.hear.before, lacking.kept = 'older', lambda: {'A Series': {}}, dict, lambda: (known, {}), lambda *_: bs
+_, _, now, off = pick.picks()
+pick.copies.WHICH, pick.copies.series, pick.copies.found, pick.hear.before, lacking.kept = was
+check(now == {'A Series': [['on', 'a.mp3', 1770, 'on', 'b.mp3', 1770], ['on', 'c.mp3', 1770, 'on', 'd.mp3', 1770]]} and off == {'A Series': [['on', 'b.mp3', 1770, 'Over the Hills', '1950-02-06']]},
+      f"pick.py: of two shows on the air from one recording the later comes off, but for one with its own ({dict(now)}, {dict(off)})")
+really, lib.older_picks = lib.older_picks, lambda: {'series': {}, 'now': {'Suspense': [['set', '1.mp3', 1770, 'on', '1b.mp3', 1770], ['on', '1b.mp3', 1770, 'on', '1c.mp3', 1770], ['set', '2.mp3', 1770, 'on', '1b.mp3', 1770]]},
+                                                         'back': {}, 'undone': {}, 'twice': {'Suspense': [['set', '1.mp3', 1770, 'One', '1950-01-02']]}}
+ours = [[x['was'], x['now'][:2]] for parts in (('year',), ('back', 'year')) for x in lib.swaps('midnight', parts) if x['now'][1] in ('1b.mp3', '1c.mp3')]
+check(ours == [[['set', '2.mp3'], ['on', '1b.mp3']], [['set', '1.mp3'], ['on', '1b.mp3']], [['on', '1b.mp3'], ['on', '1c.mp3']], [['set', '2.mp3'], ['on', '1b.mp3']]],
+      f"swaps: none for a show that comes off, but where the last build's are undone ({ours})")
+lib.older_picks = really
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

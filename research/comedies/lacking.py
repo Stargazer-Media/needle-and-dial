@@ -112,14 +112,17 @@ def kept(name, cfg, items):
     """The broadcasts to hear, as copies.kept() gives them: those that a series lacks, in the order to hear them ('first': 0,
     or 2 for a holiday's, that wait for their season), and with them, if any but a holiday's is lacking, all its shows on the
     air ('air': 'year', or 'season' for one that plays at Christmas or Easter alone, first: 1), each with the one copy that
-    plays."""
+    plays, and as its set has it ('own': [item, file, seconds, title, date]). One that series.json has a doubt of (hear, wrong)
+    comes with its other copies: where another show's recording plays under its name, its own may be among them."""
     lacking = [b for why, b, _ in lacks(name, cfg, items) if not why]
     rates = {**{(i, f[0]): f[2] for i, x in items.items() for f in x['files']}, **{(m['id'], m['f']): m['kbps'] for m in clearer.hear.records() if m.get('kbps')}}
-    air = []
-    for e in aired()[name] if not all(map(holiday, lacking)) else ():
+    air, shows, doubted = [], aired()[name] if not all(map(holiday, lacking)) else [], clearer.hear.doubted(cfg)
+    others = clearer.matched(name, shows, clearer.held(name, clearer.config()[name], items)) if any((e['d'] or e['t']) in doubted for e in shows) else [()] * len(shows)
+    for e, cs in zip(shows, others, strict=True):
         i, f, secs = e['now']
         c = {'i': i, 'f': f, 's': secs, 'k': rates.get((i, f), 0), 't': e['t'], 'x': bool(copies.INDEX.match(i)), 'tag': ''}
-        air.append({'d': e['d'], 'n': 0, 't': e['t'], 'c': [c], 'slot': clearer.slot(secs), 'air': 'year' if e['year'] else 'season', 'first': 1})
+        more = [{**o, 'tag': ''} for o in cs if (o['i'], o['f']) != (i, f)] if (e['d'] or e['t']) in doubted else []
+        air.append({'d': e['d'], 'n': 0, 't': e['t'], 'c': [c, *more], 'slot': clearer.slot(secs), 'air': 'year' if e['year'] else 'season', 'own': [e['i'], e['f'], round(e['secs']), e['t'], e['d']], 'first': 1})
     return [{**b, 'first': 2 * holiday(b)} for b in lacking] + air
 
 

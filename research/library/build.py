@@ -1468,9 +1468,18 @@ def picked(key):
 
 def older_picks():
     """What research/comedies/pick.py found that the stations' older series lacked (Matt's yes, 29 Dec 2026): {series: {name:
-    [[item, file, seconds, title, date], ...]}, now: the shows on the air that it found a clearer copy of ({name: [[item, file,
-    seconds, the clearer one's three], ...]}), and back and undone, the same of what an earlier run found and the last hasn't}."""
-    return load('olderpicks') if os.path.exists(os.path.join(HERE, 'olderpicks.json.gz')) else {'series': {}, 'now': {}, 'back': {}, 'undone': {}}
+    [[item, file, seconds, title, date], ...]}, now: the shows on the air that it found a clearer copy of, or their own
+    recording, where another's was playing ({name: [[item, file, seconds, the other's three], ...]}), back and undone, the
+    same of what an earlier run found and the last hasn't, and twice: those that were on the air already under another date
+    ({name: [[item, file, seconds, title, date], ...]}), which come off}."""
+    found = load('olderpicks') if os.path.exists(os.path.join(HERE, 'olderpicks.json.gz')) else {}
+    return {part: found.get(part, {}) for part in ('series', 'now', 'back', 'undone', 'twice')}
+
+
+def doubles():
+    """The shows that were on the air twice, one recording under two dates (older_picks()'s twice): {(item, file)}, of each
+    two the one that comes off, as its set has it."""
+    return {tuple(r[:2]) for rows in older_picks()['twice'].values() for r in rows}
 
 
 def without_older(rows):
@@ -1514,11 +1523,19 @@ def in_order(e):
 def swaps(key, parts=('year',)):
     """The recordings of a station's sets whose place another copy of the same broadcast takes: the damaged ones, each with
     the sound copy found for it (swaps.json), then those that somebody has posted clearer since (clearer_swaps.json.gz, which
-    research/comedies/clearer.py writes). [{was, now, and a title and date where the set has them wrong}]"""
+    research/comedies/clearer.py writes). [{was, now, and a title and date where the set has them wrong}] Of the shows that
+    come off (doubles()), only where they're to be undone."""
     found, older, its = load('clearer_swaps'), older_picks(), {s['n'] for s in read('catalog', key + '.json')['s']}
-    return [*read('research', 'library', 'swaps.json').get(key, []),
-            *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for part in parts for n, rows in found.get(part, {}).get(key, {}).items() for r in rows),
-            *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for part in parts for n, rows in older.get({'year': 'now', 'back': 'undone'}.get(part), {}).items() if n in its for r in rows)]
+    out = [*read('research', 'library', 'swaps.json').get(key, []),
+           *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for part in parts for n, rows in found.get(part, {}).get(key, {}).items() for r in rows),
+           *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for part in parts for n, rows in older.get({'year': 'now', 'back': 'undone'}.get(part), {}).items() if n in its for r in rows)]
+    off, left = doubles() if parts == ('year',) else set(), []
+    for x in out:
+        if tuple(x['was']) in off:
+            off.add(tuple(x['now'][:2]))  # the copy of a copy too
+        else:
+            left.append(x)
+    return left
 
 
 def unswapped(rows, changes):
@@ -1586,8 +1603,9 @@ def otr(screen):
         cfgs = more().get(key, {})
         added, kept_back = picked(key)
         cat['s'] = [x for x in unswapped(without_older(cat['s']), swaps(key, ('back', 'year'))) if x['n'] not in cfgs and x['n'] not in added]
+        off = doubles()
         for x in cat['s']:
-            rows = [e.split('|') for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
+            rows = [e.split('|') for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES | off]
             x['e'] = ['|'.join([*q[:2], RETITLED.get(q[0], unnoted(q[2])), *q[3:]]) for q in rows]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
@@ -1624,6 +1642,9 @@ def otr(screen):
                     continue
                 if (sid, fname) in NOT_THE_SERIES:
                     why['not of its series'] += 1
+                    continue
+                if (sid, fname) in off:
+                    why['on the air under another date'] += 1
                     continue
                 t = TITLES.get((sid, episode_title(raw, fname, name)), episode_title(raw, fname, name))
                 d = date or date_in(raw) or date_in(fname) or ''
