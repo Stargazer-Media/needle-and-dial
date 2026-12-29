@@ -767,7 +767,7 @@
 "PhilHarris50-03-05134TheFortuneHunter.mp3|1768|The Fortune Hunter|1950-03-05",
 "PhilHarris50-03-12135JuliusToMarryMrScottsDaughter.mp3|1772|Julius to Marry Mr Scott's Daughter|1950-03-12",
 "PhilHarris50-03-19136AlicesNewCar.mp3|1779|Alice's New Car|1950-03-19",
-"PhilHarris50-04-02138TheLastDayInPalmSpringsakaFrankiesFlyingSaucers.mp3|1795|The Last Day In Palm Springs (aka Frankie's Flying Saucers)|1950-04-02",
+"PhilHarris50-04-02138TheLastDayInPalmSpringsakaFrankiesFlyingSaucers.mp3|1795|The Last Day In Palm Springs|1950-04-02",
 "PhilHarris50-04-16140PhilPutsOnCinderella.mp3|1767|Phil Puts on Cinderella|1950-04-16",
 "PhilHarris50-04-23141DarrylZanucksDinnerParty.mp3|1768|Darryl Zanuck's Dinner Party|1950-04-23",
 "PhilHarris50-04-30142TheNewSecretary.mp3|1766|The New Secretary|1950-04-30",
@@ -902,9 +902,7 @@
 "PhilHarris54-05-21291ADateForHerman.mp3|1781|A Date For Herman|1954-05-21",
 "PhilHarris54-05-28292TheTroubleWithHonestFred.mp3|1780|The Trouble With Honest Fred|1954-05-28",
 "PhilHarris54-06-11294ThePinkBedJacket.mp3|1766|The Pink Bed Jacket|1954-06-11",
-"PhilHarris54-06-18295VacationWithoutElliott.mp3|1764|Vacation Without Elliott|1954-06-18",
-"01 Alice Faye Audio Bio.mp3|918|01 Alice Faye Audio Bio|",
-"02 Phil Harris Audio Bio.mp3|907|02 Phil Harris Audio Bio|"]},
+"PhilHarris54-06-18295VacationWithoutElliott.mp3|1764|Vacation Without Elliott|1954-06-18"]},
 {"i":"490918PhilReturnsFromVacation","n":"The Phil Harris–Alice Faye Show","e":[
 "490612 The French Orphan.mp3|1783|The French Orphan|1949-06-12"]},
 {"i":"0facfe9f-7f7b-4c13-be83-9ca5557d98f7","n":"The Phil Harris–Alice Faye Show","e":[
@@ -1383,8 +1381,8 @@
 {"i":"2ef0cfce-80cb-4844-a73a-c8aeac363529","n":"Life with Luigi","e":[
 "Life with Luigi 1953-01-06 (196) Miss Spaulding Sends Luigi Home from School - 9fefbb08ce79b26e.mp3|1770|Miss Spaulding Sends Luigi Home from School|1953-01-06"]},
 {"i":"OTRR_Halls_Of_Ivy_Singles","n":"The Halls of Ivy","e":[
-"HallsOfIvy49-06-22xxxDrHallsReappointment.mp3|1865|(xxx) Dr Hall's Reappointment|1949-06-22",
-"HallsOfIvy49-06-23xxxDrHallsReappointment.mp3|1160|(xxx) Dr Hall's Reappointment|1949-06-23",
+"HallsOfIvy49-06-22xxxDrHallsReappointment.mp3|1865|Dr Hall's Reappointment|1949-06-22",
+"HallsOfIvy49-06-23xxxDrHallsReappointment.mp3|1160|Dr Hall's Reappointment|1949-06-23",
 "HallsOfIvy50-01-06001Reappointment.mp3|1764|Reappointment|1950-01-06",
 "HallsOfIvy50-01-13002StudentEditorial.mp3|1668|Student Editorial|1950-01-13",
 "HallsOfIvy50-01-20003TheGangstersSon.mp3|1769|The Gangster's Son|1950-01-20",
@@ -1605,9 +1603,9 @@
 "My Friend Irma 1954-03-23 (295) Irma and Astrology (AFRS).mp3|1438|Irma and Astrology|1954-03-23",
 "My Friend Irma 1954-04-27 (300) Mr. Clyde Divorcing.mp3|1413|Mr. Clyde Divorcing|1954-04-27",
 "My Friend Irma 1954-07-12 Irma's Brother Lectures (AFRS #189).mp3|1545|Irma's Brother Lectures|1954-07-12",
-"My Friend Irma 19xx-xx-xx (xxx) Al Manages Murderin' Mushy (AFRS).mp3|1531|My Friend Irma 19xx-xx-xx (xxx)|",
+"My Friend Irma 19xx-xx-xx (xxx) Al Manages Murderin' Mushy (AFRS).mp3|1531|Al Manages Murderin' Mushy|",
 "My Friend Irma 19xx-xx-xx (xxx) Irma Thinks New Renter is a Murderer (AFRS).mp3|1539|Irma Thinks New Renter is a Murderer|",
-"My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator.mp3|1546|My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator|"]},
+"My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator.mp3|1546|Boss Runs for State Senator|"]},
 {"i":"MyFriendIrmaJHMC","n":"My Friend Irma","e":[
 "My Friend Irma 470613 The Fur Coat.mp3|1801|The Fur Coat|1947-06-13",
 "My Friend Irma 530331 Al's Rich Uncle AFRS#152.mp3|1551|Al's Rich Uncle|1953-03-31",
@@ -1857,7 +1855,7 @@
 {"i":"OTRR_Jack_Benny_Singles_1953-1954","n":"The Jack Benny Program","e":[
 "JB 1953-09-13 First show of the season - Jack returns from Hawaii.mp3|1770|First show of the season - Jack returns from Hawaii|1953-09-13",
 "JB 1953-09-20 Return to Paradise.mp3|1770|Return to Paradise|1953-09-20",
-"JB 1953-09-27 Jack takes Polly to the psychiatrist.mp3|1770|Jack takes Polly to the psychiatrist Rerun 101054|1953-09-27",
+"JB 1953-09-27 Jack takes Polly to the psychiatrist.mp3|1770|Jack takes Polly to the psychiatrist|1953-09-27",
 "JB 1953-10-04 Guest Leo Durocher - Leo and Jack watch the World Series.mp3|1770|Guest Leo Durocher - Leo and Jack watch the World Series|1953-10-04",
 "JB 1953-10-11 Jack tries to sell his house for $100,000.mp3|1770|Jack tries to sell his house for $100,000|1953-10-11",
 "JB 1953-10-18 Wings of the Hawk.mp3|1770|Wings of the Hawk|1953-10-18",

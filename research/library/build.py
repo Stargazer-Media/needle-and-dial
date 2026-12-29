@@ -124,7 +124,8 @@ MORE = os.path.join(HERE, 'more.json')  # series Matt asked for more of (5 Dec),
 # (Matt took all five off, 28 Dec 2026).
 NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3'),
                   ('OTRR_Sam_Spade_Singles', 'BbcSamSpade-TheOriginalPrivateEye.mp3'),
-                  *(('OTRR_Sam_Spade_Singles', f'BbcSaturdayNightTheater-D.HammettsMalteseFalcon{n}-4.mp3') for n in range(1, 5))}
+                  *(('OTRR_Sam_Spade_Singles', f'BbcSaturdayNightTheater-D.HammettsMalteseFalcon{n}-4.mp3') for n in range(1, 5)),
+                  ('OTRR_Harris_Faye_Singles', '01 Alice Faye Audio Bio.mp3'), ('OTRR_Harris_Faye_Singles', '02 Phil Harris Audio Bio.mp3')}  # told by someone of our own day
 
 
 def more():
@@ -241,10 +242,24 @@ def distinctive(key):
     return any(w not in GENERIC for w in key.split())
 
 
-# What a file's notes leave on a title: Suspense's own before the services' tags ("Eve (128-48) 29169 30m46s AFRS"), a note
-# whose bracket went with the one at the title's end ("The Lester Matson Matter [AFRTS]", the reporter of a Big Story), a
-# clipped end, and an episode's unknown number ("epxxx epDenning and Britton")
-LEFT_ON = re.compile(r'\s*\(\d+-\d+\)\s*\d+\s+\d+m\d+s\b.*$|\s*\(?(?i:clipped (?:open|end|clos)ing)\b.*$|\s*[\[(][^\])]*$|^epx+\s+(?:ep)?(?=[A-Z])|\s+ep\s?AFRT?S$')
+# Titles that say nothing but a note, or have the show's own name before them, by file
+RETITLED = {'Crime Classics 1954-06-30 (051) Good Evening, My Name is Jack the Ripper (AFRTS).mp3': 'Good Evening, My Name Is Jack the Ripper',
+            'Suspense48-01-10SamSpadeTheKandiTooth.mp3': 'The Kandy Tooth', "My Friend Irma 19xx-xx-xx (xxx) Al Manages Murderin' Mushy (AFRS).mp3": "Al Manages Murderin' Mushy",
+            'My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator.mp3': 'Boss Runs for State Senator'}
+
+
+def unnoted(t):
+    """A title without the notes on its file that episode_title left on: what Suspense's have before the services' tags ("Eve
+    (128-48) 29169 30m46s AFRS"), notes in square brackets ("The Lester Matson Matter [AFRTS]", the reporter of a Big Story),
+    whole or with the last bracket gone, but for a part's; its other names ("(aka-The Racket)") and all that follows them; a
+    clipped end; an episode's unknown number; and Mr. and Mrs. North's players."""
+    u = re.sub(r'^UNTITLED \(aka-([^;)]+).*$', r'\1', t)
+    u = re.sub(r'\s*\(\d+-\d+\)\s*\d+\s+\d+m\d+s\b.*$|\s*[\[(]\s*aka\b.*$|\s+aka-.*$|\s+-{3,}\s.*$|\s*\(?(?i:clipped (?:open|end|clos)ing)\b.*$', '', u)
+    u = re.sub(r'\s*\[(?!part |pt |first |last |1st |2nd )[^\]]*(?:\]+|$)(?:\s*\(\d\)$)?|\s*\([^)]*$|\s+ep\s?AFRT?S$|\s+Rerun \d{6}$', '', u)
+    u = re.sub(r'^(?:LGDI\s*-+\s*|epx+\s+(?:ep)?(?=[A-Z])|\((?:x+|Aud)\)\s*)+', '', u)
+    u = re.sub(r'^\(?(?:Denning|Curtin) (?:and|&) (?:Britton|Frost)\)?\s*-\s*', '', u)
+    u = re.sub(r'^TCOT\b', 'The Case of the', re.sub(r'^TCO\b', 'The Case of', u)).strip(' -')
+    return u or t
 
 
 def episode_title(raw, fname, series):
@@ -289,7 +304,6 @@ def episode_title(raw, fname, series):
         t = re.sub(r'^(?:ep\s*\d+\W*|#\s*\d+\s*|\((?:\d+|x+)\)\W*|\d{3}\s*-\s*|0\d\s+(?=[A-Z][a-z]))', '', t.strip(), flags=re.I)
         # and after it: a run's place ("Ep01of12-1939-04"), a note on the sound
         t = re.sub(r'\s*ep\d+of\d+.*$|\s*\((?:poor|bad|low)[^)]*\)', '', t, flags=re.I)
-        t = LEFT_ON.sub('', t)
         t = re.sub(r'^(.+?),\s*(the|a|an)$', lambda m: m.group(2).capitalize() + ' ' + m.group(1), t.strip(), flags=re.I)  # "Insect, the"
         return re.sub(r'\s+', ' ', t).strip(' -_')
     for t in (tidy(raw), tidy(fname)):
@@ -1518,7 +1532,7 @@ def otr(screen):
         cat['s'] = [x for x in unswapped(cat['s'], swaps(key)) if x['n'] not in cfgs and x['n'] not in added]
         for x in cat['s']:
             rows = [e.split('|') for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
-            x['e'] = ['|'.join([*q[:2], LEFT_ON.sub('', q[2]) or q[2], *q[3:]]) for q in rows]
+            x['e'] = ['|'.join([*q[:2], RETITLED.get(q[0], unnoted(q[2])), *q[3:]]) for q in rows]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]
@@ -1559,6 +1573,7 @@ def otr(screen):
                 d = date or date_in(raw) or date_in(fname) or ''
                 t = TITLES.get((sid, t, d), t)
                 t, d = meta.get((sid, fname), (t, d))
+                t = RETITLED.get(fname, unnoted(t))
                 bad = 'untitled' if not t else otr_eligible(fname, secs, t, d, serial, cfg.get('minutes'))
                 if not bad and not keep.get((sid, fname)) and ((len(d) == 10 and d in dates[name]) or (len(d) != 10 and compact(t) in titles[name])):
                     bad = 'a second copy'
