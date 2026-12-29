@@ -49,10 +49,19 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - Every program has a minute of its own (`set`), as Christmas's classics do, and plays once. The day's other programs
     are the station's own.
   - Easter Sunday also has shows that first aired on an Easter Sunday and never mention it (Matt's call of 27 Dec 2026):
-    all of Jack Benny's in order on Laugh Line, in the afternoon Gunsmoke on Prairie, Johnny Dollar on Whodunit and
-    Suspense on Midnight, and on 6925 every pirate in its library heard on an Easter Sunday, 18 shows from 2009 to 2024.
-    6925's day is laid out in three runs, from midnight, 9 AM and 7 PM Eastern, each on the hour and each show a few
-    minutes after the last: a show has to end before a set time, so one set alone leaves up to half an hour to the fill.
+    all of Jack Benny's on Laugh Line, in order from 9:06 AM; from the afternoon on, Gunsmoke, Challenge of the Yukon and
+    Frontier Gentleman on Prairie, Johnny Dollar and The Saint on Whodunit, and The Shadow, Suspense and The Chase on
+    Midnight; and on 6925 every pirate in its library heard on an Easter Sunday, 18 shows from 2009 to 2024. 6925's day
+    is laid out in three runs, from midnight, 9 AM and 7 PM Eastern, each on the hour and each show a few minutes after
+    the last: a show has to end before a set time, so one set alone leaves up to half an hour to the fill.
+  - From Palm Sunday to the Saturday, each of Laugh Line's evenings has three to seven Easter comedies, many at the hours
+    their networks gave them, and from Wednesday to Good Friday its afternoons have The Couple Next Door's.
+  - Laugh Line's Easter Sunday is comedies from other Easters nearly all day (Matt's ask of 27 Dec 2026, for the series
+    added in January 2027): the night's by year from midnight, 1934 to 1955; the morning's, from 7, and the evening's,
+    after Benny, all about the day; and Fred Allen's full hour of 1942 to close it.
+  - In 1948 Easter was on 28 March as in 2027, so that Holy Week's days of the week are the same, and its Easter shows
+    air on their own dates, at the hours their networks gave them: Fibber McGee and Molly on Tuesday at 9:30 PM Eastern,
+    say, and The Shadow on Easter Sunday at 5.
   - One that falls in an evening's block takes its slot, and the evening goes on around it (`held` in
     `tools/blocks.py`, `setSpans` in the engine). A marathon, or a window of Story Hour's kinds of story, that it runs
     into gives way whole; the children's hour goes round it as an evening does, with children's stories, and children's
@@ -218,7 +227,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     hashes, and their tags sometimes name another show.
 - Laugh Line's classic comedies (Matt's yes of 27 Dec 2026) are the ones the first survey missed, because it read the
   OTRR's sets alone: Fibber McGee and Molly, Burns and Allen, Bob Hope, Red Skelton, Fred Allen, Edgar Bergen and
-  Charlie McCarthy, The Life of Riley, Ozzie and Harriet, My Favorite Husband and 31 more series, 8,228 broadcasts
+  Charlie McCarthy, The Life of Riley, Ozzie and Harriet, My Favorite Husband and 31 more series, 8,227 broadcasts
   from every uploader the Archive has. `research/comedies/` picks them:
   - `series.json` gives each series its uploads, years and lengths, and `find.py` reads them
     (`research/library/comedies.md` says what there is). `copies.py` puts every copy of a broadcast together by the

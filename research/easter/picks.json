@@ -30,6 +30,34 @@
    },
    {
     "at": [
+     -7,
+     "20:00"
+    ],
+    "i": "edgar-bergen-1937-12-12-32-guest-mae-west",
+    "f": "Edgar Bergen 1944-04-02 (322) Guest - Orson Welles, Jane Powell.mp3",
+    "d": 1800,
+    "t": "Orson Welles and Jane Powell",
+    "n": "Edgar Bergen and Charlie McCarthy",
+    "y": "1944-04-02",
+    "say": "Easter’s a week off, so Orson Welles has written a play: he’s the rabbit, and Charlie’s a wise owl. The recording breaks off early. First aired on Palm Sunday 1944, on NBC, at this hour.",
+    "j": 804
+   },
+   {
+    "at": [
+     -7,
+     "20:30"
+    ],
+    "i": "The_Red_Skelton_Show",
+    "f": "500402_283_Looking_For_Talent.mp3",
+    "d": 1767,
+    "t": "Looking for Talent",
+    "n": "The Red Skelton Show",
+    "y": "1950-04-02",
+    "say": "Junior’s club, the Skunk Patrol, wants a flag for its clubhouse, so Red goes looking for talent for a benefit show next Sunday. First aired on Palm Sunday 1950, on CBS, at this hour.",
+    "j": 95
+   },
+   {
+    "at": [
      -6,
      "18:30"
     ],
@@ -41,6 +69,34 @@
     "y": "1951-03-25",
     "say": "Home from church on Easter Sunday, and Frankie Remley turns up for dinner in yellow shoes. First aired Easter Sunday 1951.",
     "j": 146
+   },
+   {
+    "at": [
+     -6,
+     "20:00"
+    ],
+    "i": "dc51e3d8-e168-445c-a25a-0415089add84",
+    "f": "95ab5159a2d2fc3f72bcc107afbe8c0e7a64718d04ee7c9b12cbb5802d4e3fe2.mp3",
+    "d": 1791,
+    "t": "An Easter Bunny for Susie",
+    "n": "Ethel and Albert",
+    "y": "1950-04-24",
+    "say": "Susie’s Easter bunny from Grandma comes two weeks late, by express, and it’s a live one. Ethel and Albert are down in the coal bin with it till three in the morning. First aired in April 1950.",
+    "j": 259
+   },
+   {
+    "at": [
+     -6,
+     "20:30"
+    ],
+    "i": "the-burns-and-allen-show-1934-09-26-2-leaving-for-america",
+    "f": "The Burns and Allen Show 1943-04-20 (29) Broke Uncle Hubert.mp3",
+    "d": 1296,
+    "t": "Broke Uncle Hubert",
+    "n": "The Burns and Allen Show",
+    "y": "1943-04-20",
+    "say": "George won’t pay for an Easter outfit, but a rich Uncle Hubert he’s made up sends Gracie $50, and she wants to meet him. First aired on the Tuesday of Holy Week, 1943.",
+    "j": 90
    },
    {
     "at": [
@@ -58,6 +114,104 @@
    },
    {
     "at": [
+     -5,
+     "20:00"
+    ],
+    "i": "Milton_Berle_47-48",
+    "f": "MiltonBerle48-03-23-55-SaluteToSpring.mp3",
+    "d": 1686,
+    "t": "Salute to Spring",
+    "n": "The Milton Berle Show",
+    "y": "1948-03-23",
+    "say": "Berle salutes spring, with a night at the opera, a song about a rabbit, and “Easter Parade.” Aired on this date and at this hour in 1948, on NBC.",
+    "j": 607
+   },
+   {
+    "at": [
+     -5,
+     "20:30"
+    ],
+    "i": "BabySnooksOldTimeRadio",
+    "f": "Bsnks1951-03-20EasterOutfitaka1951-20-5104EasterBonnet-daddyNeedsALoan-loanForEasterOutfit.mp3",
+    "d": 1736,
+    "t": "Easter Bonnet",
+    "n": "The Baby Snooks Show",
+    "y": "1951-03-20",
+    "say": "Daddy tries to borrow $300 for everyone’s Easter outfits, and Snooks wants a chocolate bunny on her bonnet. First aired on the Tuesday of Holy Week, 1951, on NBC, at this hour.",
+    "j": 69
+   },
+   {
+    "at": [
+     -5,
+     "21:00"
+    ],
+    "i": "The_Bob_Hope_Program",
+    "f": "490405_-_Jack_Kirkwood_Tom_Sawyer_Sketch.mp3",
+    "d": 1683,
+    "t": "Jack Kirkwood, and Tom Sawyer",
+    "n": "The Bob Hope Show",
+    "y": "1950-04-04",
+    "say": "Bob flies to New York tonight for his first television show, on Easter Sunday, and Doris Day helps him pack. First aired on the Tuesday of Holy Week, 1950, on NBC, at this hour.",
+    "j": 25
+   },
+   {
+    "at": [
+     -5,
+     "21:30"
+    ],
+    "i": "BDP_FibberMcGee",
+    "f": "Fibber McGee and Molly 48-03-23 Fibber Dress For Molly.mp3",
+    "d": 1770,
+    "t": "Molly's Easter Creation",
+    "n": "Fibber McGee and Molly",
+    "y": "1948-03-23",
+    "say": "Molly wins an Easter dress made just for her by Henri, Wistful Vista’s leading couturier, and McGee comes along to help him design it. Aired on this date and at this hour in 1948, on NBC.",
+    "j": 193
+   },
+   {
+    "at": [
+     -5,
+     "22:00"
+    ],
+    "i": "the-pepsodent-show-01-23-1945-guest-marilyn-maxwell-uso-naval-air-station-quonse",
+    "f": "The Pepsodent Show (04-01-1947) (Guests - Eddie Cantor, Trudy Ewan) (Broadcast from El Monte High School, El Monte, California).mp3",
+    "d": 1792,
+    "t": "Eddie Cantor",
+    "n": "The Bob Hope Show",
+    "y": "1947-04-01",
+    "say": "Eddie Cantor’s the guest, Vera Vague’s worn out from her Easter shopping, and Bob’s all set for the parade. First aired on the Tuesday of Holy Week, 1947, on NBC, at this hour.",
+    "j": 144
+   },
+   {
+    "at": [
+     -4,
+     "16:30"
+    ],
+    "i": "01950e71-07bd-4597-bd72-8db9c5752907",
+    "f": "The Couple Next Door 1958-04-02 (068) Chickens And Rabbits - b76c13cf788d1e75.mp3",
+    "d": 860,
+    "t": "Chickens and Rabbits",
+    "n": "The Couple Next Door",
+    "y": "1958-04-02",
+    "say": "Grandma’s Easter present for Betsy comes by express, and it’s two live rabbits. First aired on the Wednesday of Holy Week, 1958.",
+    "j": 88
+   },
+   {
+    "at": [
+     -4,
+     "16:45"
+    ],
+    "i": "5e3b229c-3016-4d46-98fe-15c2554a308d",
+    "f": "The Couple Next Door 1960-04-13 (596) Betsy New Easter Bonnet - c02393bc65f31419.mp3",
+    "d": 852,
+    "t": "Betsy New Easter Bonnet",
+    "n": "The Couple Next Door",
+    "y": "1960-04-13",
+    "say": "Betsy asks Daddy for a new Easter bonnet, after Mommy’s said no. First aired on the Wednesday of Holy Week, 1960.",
+    "j": 49
+   },
+   {
+    "at": [
      -4,
      "18:30"
     ],
@@ -68,6 +222,62 @@
     "n": "The Great Gildersleeve",
     "y": "1953-04-01",
     "say": "The day before Easter in Summerfield, with the whole family getting up at 4 AM for the sunrise service. First aired on the Wednesday of Holy Week, 1953."
+   },
+   {
+    "at": [
+     -4,
+     "20:00"
+    ],
+    "i": "a74d569e-0b45-480b-ad00-d3bc16d43c51",
+    "f": "68e132619ab1ca72591c4267f2067f7ed2400c79b528966f29f97ea83379f74f.mp3",
+    "d": 1787,
+    "t": "Unpaid Utility Bills",
+    "n": "The Jack Carson Show",
+    "y": "1947-04-02",
+    "say": "He’s named one of radio’s ten best-dressed men and plans to lead the Easter parade, until a bill collector comes for the clothes. First aired in Holy Week 1947, on CBS, at this hour.",
+    "j": 468
+   },
+   {
+    "at": [
+     -4,
+     "21:00"
+    ],
+    "i": "fred-allen-radio-show",
+    "f": "1936-04-08 Hortense's Dilemma.mp3",
+    "d": 3569,
+    "t": "Hortense's Dilemma",
+    "n": "The Fred Allen Show",
+    "y": "1936-04-08",
+    "say": "Town Hall Tonight, the full hour. The Easter egg orders are in, and Hortense the hen won’t lay. First aired on the Wednesday of Holy Week, 1936, on NBC, at this hour.",
+    "j": 974
+   },
+   {
+    "at": [
+     -3,
+     "16:30"
+    ],
+    "i": "98331064-44b1-4a55-8e23-8c7140f583a0",
+    "f": "The Couple Next Door 1958-04-03 (069) Sick Rabbits - 29b4ed8590ff50fc.mp3",
+    "d": 833,
+    "t": "Sick Rabbits",
+    "n": "The Couple Next Door",
+    "y": "1958-04-03",
+    "say": "It’s three in the morning, and Betsy’s Easter rabbits don’t look well at all. First aired on the Thursday of Holy Week, 1958.",
+    "j": 381
+   },
+   {
+    "at": [
+     -3,
+     "16:45"
+    ],
+    "i": "203f5273-e052-46bd-8988-aa40affb1679",
+    "f": "The Couple Next Door 1960-04-14 (597) Mr Piper, The Easter Bunny - 3a28ee3a244abe05.mp3",
+    "d": 822,
+    "t": "Mr. Piper, the Easter Bunny",
+    "n": "The Couple Next Door",
+    "y": "1960-04-14",
+    "say": "The boss’s wife needs a big pink Easter bunny for the orphans’ egg hunt, and Mr. Piper won’t be one for anybody. First aired on the Thursday of Holy Week, 1960.",
+    "j": 113
    },
    {
     "at": [
@@ -85,6 +295,76 @@
    },
    {
     "at": [
+     -3,
+     "19:00"
+    ],
+    "i": "the-burns-and-allen-show-1934-09-26-2-leaving-for-america",
+    "f": "The Burns and Allen Show 1947-04-03 (31) Easter Hat War Council.mp3",
+    "d": 1761,
+    "t": "Easter Hat War Council",
+    "n": "The Burns and Allen Show",
+    "y": "1947-04-03",
+    "say": "George won’t pay for an Easter hat, so Gracie calls the wives of Beverly Hills to a council of war. First aired on the Thursday of Holy Week, 1947.",
+    "j": 52
+   },
+   {
+    "at": [
+     -3,
+     "20:30"
+    ],
+    "i": "TheBurnsAllenShow",
+    "f": "480325_Gracie_Buys_George_an_Easter_Outfit.mp3",
+    "d": 1780,
+    "t": "George's Easter Outfit",
+    "n": "The Burns and Allen Show",
+    "y": "1948-03-25",
+    "say": "Gracie wants to surprise George with an Easter suit, and needs $100 from George to buy it. Aired on this date and at this hour in 1948, on NBC.",
+    "j": 84
+   },
+   {
+    "at": [
+     -2,
+     "16:15"
+    ],
+    "i": "fmm15minuteseries",
+    "f": "540416McgeeIsEasterEggChairman.mp3",
+    "d": 860,
+    "t": "Dyeing Twelve Dozen Easter Eggs",
+    "n": "Fibber McGee and Molly",
+    "y": "1954-04-16",
+    "say": "McGee sends Molly to a matinee, so he and the boys can dye twelve dozen Easter eggs in her kitchen. First aired on Good Friday 1954.",
+    "j": 307
+   },
+   {
+    "at": [
+     -2,
+     "16:30"
+    ],
+    "i": "2b6f84a4-07e1-49d9-847f-bd250d021fb0",
+    "f": "The Couple Next Door 1958-04-04 (070) Church On Good Friday - f216fd6d2581da02.mp3",
+    "d": 781,
+    "t": "Church on Good Friday",
+    "n": "The Couple Next Door",
+    "y": "1958-04-04",
+    "say": "The whole family’s off to church on Good Friday, and there’s something familiar about her new suit. First aired on Good Friday 1958.",
+    "j": 41
+   },
+   {
+    "at": [
+     -2,
+     "16:45"
+    ],
+    "i": "cf9af1d5-7bcc-4695-9524-9329a30aa263",
+    "f": "The Couple Next Door 1960-04-15 (598) Good Friday Church Service - c25a2215f24848e6.mp3",
+    "d": 836,
+    "t": "Good Friday Church Service",
+    "n": "The Couple Next Door",
+    "y": "1960-04-15",
+    "say": "Church is at one on Good Friday, and nobody can find the fur stole, or the car keys. First aired on Good Friday 1960.",
+    "j": 469
+   },
+   {
+    "at": [
      -2,
      "18:30"
     ],
@@ -96,6 +376,90 @@
     "y": "1957-04-16",
     "say": "Gildersleeve gathers Leroy’s friends around the organ and tells them the story of the Crucifixion and Easter morning. First aired in Holy Week 1957.",
     "j": 27
+   },
+   {
+    "at": [
+     -2,
+     "20:00"
+    ],
+    "i": "Amos_N_Andy",
+    "f": "The_Amos_n_Andy_Show_44-04-07_ep027_Dating_Club_Disaster.mp3",
+    "d": 1613,
+    "t": "Dating Club Disaster",
+    "n": "Amos 'n' Andy",
+    "y": "1944-04-07",
+    "say": "Sapphire’s leaving the Kingfish for good. Then Reverend Johnson stops by, and has them say their wedding vows again. First aired on Good Friday 1944.",
+    "j": 1220
+   },
+   {
+    "at": [
+     -2,
+     "20:30"
+    ],
+    "i": "MartinAndLewis_OldTimeRadio",
+    "f": "MartinLewisShow520411_065_VirginiaMayo.mp3",
+    "d": 1785,
+    "t": "Virginia Mayo",
+    "n": "The Martin and Lewis Show",
+    "y": "1952-04-11",
+    "say": "Jerry’s lost his Easter egg, and in “A Streetcar Named Max,” with Virginia Mayo, he’s the streetcar. First aired on Good Friday 1952, on NBC, at this hour.",
+    "j": 203
+   },
+   {
+    "at": [
+     -2,
+     "21:00"
+    ],
+    "i": "bickersons_202103",
+    "f": "Bickersons_-_Easter_Parade_(OTR).mp3",
+    "d": 629,
+    "t": "Easter Parade",
+    "n": "The Bickersons",
+    "y": "1948-03-26",
+    "say": "It’s three in the morning, Easter’s two days off, and Blanche hasn’t got a new hat. Aired on this date in 1948, on CBS’s Old Gold Show.",
+    "j": 528
+   },
+   {
+    "at": [
+     -2,
+     "21:12"
+    ],
+    "i": "bob-and-ray-1948-08-26-roving-reporter-ray-goulding",
+    "f": "Bob and Ray 1960-04-15 (210) One Fellas Family.mp3",
+    "d": 896,
+    "t": "One Fella's Family: Garnished Wages",
+    "n": "Bob and Ray",
+    "y": "1960-04-15",
+    "say": "The Gourmet Club drops its sandwich, and “One Feller’s Family” hides its Easter eggs. First aired on Good Friday 1960, on CBS.",
+    "j": 566
+   },
+   {
+    "at": [
+     -2,
+     "21:30"
+    ],
+    "i": "The_Red_Skelton_Show",
+    "f": "490415_247_How_Red_Is_At_Home.mp3",
+    "d": 1802,
+    "t": "How Red Is at Home",
+    "n": "The Red Skelton Show",
+    "y": "1949-04-15",
+    "say": "His wife’s found a hat for Easter, so Red goes down to the French shop to surprise her with it. The surprise is on him. First aired on Good Friday 1949, on NBC, at this hour.",
+    "j": 78
+   },
+   {
+    "at": [
+     -2,
+     "22:01"
+    ],
+    "i": "1503c0c8-cc2a-4927-bc09-2d81d2c80764",
+    "f": "1945-03-30-065EasterHat - 4d3c2b4ae629f570.mp3",
+    "d": 1735,
+    "t": "Easter Hat",
+    "n": "Amos 'n' Andy",
+    "y": "1945-03-30",
+    "say": "Sapphire wants a new Easter hat, so the Kingfish and Andy make one and pass it off as the latest from Paris. First aired on Good Friday 1945, on NBC, at this hour.",
+    "j": 90
    },
    {
     "at": [
@@ -113,8 +477,242 @@
    },
    {
     "at": [
+     -1,
+     "20:00"
+    ],
+    "i": "BDP_LifeOfRiley",
+    "f": "Life of Riley 194  03-27-48 THE GIANT EASTER BUNNY - FERTILIZER.mp3",
+    "d": 1771,
+    "t": "The Giant Easter Bunny and the Fertilizer",
+    "n": "The Life of Riley",
+    "y": "1948-03-27",
+    "say": "Riley’s sure his homemade fertilizer has grown a five-foot rabbit, just in time for the lodge’s Easter party. Aired on this date and at this hour in 1948, on NBC.",
+    "j": 324
+   },
+   {
+    "at": [
+     -1,
+     "20:30"
+    ],
+    "i": "c4d6617f-6590-4d5c-bd1f-df4b2050d5d2",
+    "f": "8fb0c8590978e8a379fb7468e63c6cea8e815646d69ca03f4d46ff6639269227.mp3",
+    "d": 1789,
+    "t": "Skelton's Flea Circus",
+    "n": "The Red Skelton Show",
+    "y": "1939-04-08",
+    "say": "Easter greetings, spring cleaning, and Red’s flea circus, bound for the New York World’s Fair. First aired the night before Easter 1939, on NBC, at this hour, when the show was Avalon Time.",
+    "j": 47
+   },
+   {
+    "at": [
+     -1,
+     "21:30"
+    ],
+    "i": "my-favorite-husband-1949-09-30-55-womens-club-election",
+    "f": "My Favorite Husband 1951-03-24 (123) Iris and Liz's Easter.mp3",
+    "d": 1767,
+    "t": "Iris and Liz's Easter",
+    "n": "My Favorite Husband",
+    "y": "1951-03-24",
+    "say": "Liz and Iris can have new Easter outfits, if they can get back into a size 12 first. First aired the night before Easter 1951, on CBS, at this hour.",
+    "j": 112
+   },
+   {
+    "at": [
      0,
-     "09:00"
+     "00:00"
+    ],
+    "i": "20d80de0-8837-4e45-b3c5-520d46630ad2",
+    "f": "eddie_cantor_chase_and_sanborn_1934-04-01_ill_do_anything_for_you_1934_04_01 - c1321fc0e478bdb9.mp3",
+    "d": 2104,
+    "t": "I'll Do Anything for You",
+    "n": "The Eddie Cantor Show",
+    "y": "1934-04-01",
+    "say": "Easter Sunday was April Fools’ Day too, and Eddie’s uncle has a hen that lays colored eggs. First aired Easter Sunday 1934.",
+    "j": 91
+   },
+   {
+    "at": [
+     0,
+     "00:37"
+    ],
+    "i": "TheEddieCantorShow",
+    "f": "1937-03-28 - 28) Guest - Igor Gorin.mp3",
+    "d": 1782,
+    "t": "With Igor Gorin",
+    "n": "The Eddie Cantor Show",
+    "y": "1937-03-28",
+    "say": "Aired on this date, when Easter Sunday was March 28 too: there are eggs hidden in the studio, and the baritone Igor Gorin’s called up out of the audience to sing.",
+    "j": 69
+   },
+   {
+    "at": [
+     0,
+     "01:08"
+    ],
+    "i": "ChaseAndSanbornHour",
+    "f": "Chase and Sanborn Program 1943-04-25 - A Spoof On 'Showboat' (with Irene Dunne).mp3",
+    "d": 1751,
+    "t": "Irene Dunne",
+    "n": "Edgar Bergen and Charlie McCarthy",
+    "y": "1943-04-25",
+    "say": "Irene Dunne’s in her Easter outfit, Charlie’s in love, and they put on a Show Boat of their own. First aired Easter Sunday 1943.",
+    "j": 648
+   },
+   {
+    "at": [
+     0,
+     "01:39"
+    ],
+    "i": "town-hall-tonight-1938-06-08-232-music-publisher-needs-a-tune",
+    "f": "Texaco Star Theater 1943-04-25 (420) Guest - Bela Lugosi.mp3",
+    "d": 1771,
+    "t": "Bela Lugosi",
+    "n": "The Fred Allen Show",
+    "y": "1943-04-25",
+    "say": "Who wore what in the Easter parade, and Fred goes to see a house that Bela Lugosi has to let. First aired Easter Sunday 1943. This is the Armed Forces’ copy.",
+    "j": 84
+   },
+   {
+    "at": [
+     0,
+     "02:10"
+    ],
+    "i": "fred-allen-radio-show",
+    "f": "1944-04-09 The Pekingese of the Basketvilles.mp3",
+    "d": 1672,
+    "t": "Fetlock Bones, with Reginald Gardiner",
+    "n": "The Fred Allen Show",
+    "y": "1944-04-09",
+    "say": "The Easter parade again, and then a case for the great detective Fetlock Bones, with Reginald Gardiner. First aired Easter Sunday 1944.",
+    "j": 54
+   },
+   {
+    "at": [
+     0,
+     "02:40"
+    ],
+    "i": "my-favorite-husband-1949-09-30-55-womens-club-election",
+    "f": "My Favorite Husband 1950-04-09 (82) Hobbies.mp3",
+    "d": 1519,
+    "t": "Hobbies",
+    "n": "My Favorite Husband",
+    "y": "1950-04-09",
+    "say": "First aired Easter Sunday 1950. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "03:07"
+    ],
+    "i": "4602674d-ca12-473d-9334-5dfe938911e6",
+    "f": "Meet Corliss Archer 50-04-09 (20) Mr. Archer's New Suit Given to the Salvation Army - 02ac556f49c130d2.mp3",
+    "d": 1377,
+    "t": "Mr. Archer's New Suit Given to the Salvation Army",
+    "n": "Meet Corliss Archer",
+    "y": "1950-04-09",
+    "say": "First aired Easter Sunday 1950. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "03:32"
+    ],
+    "i": "a-a-1948-11-14-183-tourist-sightseeing-agency-aka-ny-sightseeing-agency-aka-andy",
+    "f": "A&A 1954-04-18 #382 Andy Jilted by Teresa Wilson.mp3",
+    "d": 1760,
+    "t": "Andy Jilted by Teresa Wilson",
+    "n": "Amos 'n' Andy",
+    "y": "1954-04-18",
+    "say": "Their own Easter wishes to open, and then Andy’s jilted. First aired Easter Sunday 1954.",
+    "j": 70
+   },
+   {
+    "at": [
+     0,
+     "04:03"
+    ],
+    "i": "f47a7dbd-5f5c-4bb8-8f95-be3822f94890",
+    "f": "My Little Margie 55-xx-xx Stolen Pearls - 4a4b868885be2f32.mp3",
+    "d": 1479,
+    "t": "Stolen Pearls",
+    "n": "My Little Margie",
+    "y": "1955-04-10",
+    "say": "First aired Easter Sunday 1955. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "04:30"
+    ],
+    "i": "fmm15min",
+    "f": "550410 The Mystery Movie.mp3",
+    "d": 862,
+    "t": "Horror Movie at the Bijou",
+    "n": "Fibber McGee and Molly",
+    "y": "1955-04-10",
+    "say": "First aired Easter Sunday 1955. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "07:00"
+    ],
+    "i": "Otrr_The_Great_Gildersleeve_Singles",
+    "f": "The Great Gildersleeve 43-04-25 (079) Rabbits.mp3",
+    "d": 1789,
+    "t": "Rabbits",
+    "n": "The Great Gildersleeve",
+    "y": "1943-04-25",
+    "say": "Leroy buys rabbits for Easter, and by Easter morning they’ve got out. First aired Easter Sunday 1943.",
+    "j": 87
+   },
+   {
+    "at": [
+     0,
+     "07:32"
+    ],
+    "i": "AdventuresOfOzzie_Harriet",
+    "f": "Ozzie_and_Harriet_490417_193_Easter_Show.mp3",
+    "d": 1842,
+    "t": "Easter Show",
+    "n": "The Adventures of Ozzie and Harriet",
+    "y": "1949-04-17",
+    "say": "The Nelsons mean to be up for the sunrise service this Easter, so each of them secretly sets the clock ahead. First aired Easter Sunday 1949.",
+    "j": 16
+   },
+   {
+    "at": [
+     0,
+     "08:04"
+    ],
+    "i": "edgar-bergen-1937-12-12-32-guest-mae-west",
+    "f": "Edgar Bergen 1946-04-21 (404) Margaret O'Brien.mp3",
+    "d": 1777,
+    "t": "Margaret O'Brien",
+    "n": "Edgar Bergen and Charlie McCarthy",
+    "y": "1946-04-21",
+    "say": "Margaret O’Brien wants to know if rabbits lay Easter eggs, so she and Charlie set out for Bunnyville to see. First aired Easter Sunday 1946.",
+    "j": 29
+   },
+   {
+    "at": [
+     0,
+     "08:35"
+    ],
+    "i": "TheLifeOfRiley",
+    "f": "Lor1944-04-09013RileyIsBestDressedMantopVolume.mp3",
+    "d": 1778,
+    "t": "Riley Is Best Dressed Man",
+    "n": "The Life of Riley",
+    "y": "1944-04-09",
+    "say": "There’s $200 for the best-dressed man in the Easter parade, and Uncle Baxter means to win it in clothes that aren’t his. First aired Easter Sunday 1944.",
+    "j": 85
+   },
+   {
+    "at": [
+     0,
+     "09:06"
     ],
     "i": "OTRR_Jack_Benny_Singles_1932-1934",
     "f": "JB 1934-04-01 Guest Alois Havrilla - The Eternal Triangle.mp3",
@@ -435,19 +1033,33 @@
      0,
      "20:30"
     ],
-    "i": "Otrr_The_Great_Gildersleeve_Singles",
-    "f": "The Great Gildersleeve 43-04-25 (079) Rabbits.mp3",
-    "d": 1789,
-    "t": "Rabbits",
-    "n": "The Great Gildersleeve",
-    "y": "1943-04-25",
-    "say": "Leroy buys rabbits for Easter, and by Easter morning they’ve got out. First aired Easter Sunday 1943.",
-    "j": 87
+    "i": "fred-allen-radio-show",
+    "f": "1948-03-28 Husband and Wife Radio Show.mp3",
+    "d": 1764,
+    "t": "Husband and Wife Radio Show",
+    "n": "The Fred Allen Show",
+    "y": "1948-03-28",
+    "say": "Still Easter Sunday 1948, on NBC, at this hour: Fred’s been in the parade, and then he writes a breakfast show for Mr. and Mrs. James Mason.",
+    "j": 53
    },
    {
     "at": [
      0,
      "21:00"
+    ],
+    "i": "OTRR_Harris_Faye_Singles",
+    "f": "PhilHarris50-04-09139TheEasterBunny.mp3",
+    "d": 1798,
+    "t": "The Easter Bunny",
+    "n": "The Phil Harris–Alice Faye Show",
+    "y": "1950-04-09",
+    "say": "Phil Harris tells the children about the Easter Bunny, who drives up with his reindeer and comes down the chimney. First aired Easter Sunday 1950.",
+    "j": 9
+   },
+   {
+    "at": [
+     0,
+     "21:32"
     ],
     "i": "OTRR_Our_Miss_Brooks_Singles",
     "f": "Our Miss Brooks 1950-04-09 (087) Easter Egg Dye.mp3",
@@ -461,16 +1073,44 @@
    {
     "at": [
      0,
-     "21:30"
+     "22:03"
     ],
-    "i": "OTRR_Harris_Faye_Singles",
-    "f": "PhilHarris50-04-09139TheEasterBunny.mp3",
-    "d": 1798,
-    "t": "The Easter Bunny",
-    "n": "The Phil Harris–Alice Faye Show",
+    "i": "Amos_N_Andy",
+    "f": "The_Amos_n_Andy_Show_50-04-09_ep239_Sapphires_Easter_Outfit.mp3",
+    "d": 1731,
+    "t": "Sapphire's Easter Outfit",
+    "n": "Amos 'n' Andy",
     "y": "1950-04-09",
-    "say": "Phil Harris tells the children about the Easter Bunny, who drives up with his reindeer and comes down the chimney. First aired Easter Sunday 1950.",
-    "j": 9
+    "say": "Sapphire needs something new for the Easter parade, and there’s a fellow named Slim she says she should have married. First aired Easter Sunday 1950.",
+    "j": 56
+   },
+   {
+    "at": [
+     0,
+     "22:33"
+    ],
+    "i": "e6c46ead-c97f-4f6e-a851-36d60b24ab66",
+    "f": "the_red_skelton_show_1950-04-09_skunk_patrols_easter_benefit_show - bf16224e40f4f899.mp3",
+    "d": 1777,
+    "t": "The Skunk Patrol's Easter Benefit Show",
+    "n": "The Red Skelton Show",
+    "y": "1950-04-09",
+    "say": "It’s the night of the Skunk Patrol’s benefit show, for a flag for its clubhouse, and Junior won’t wear the bunny suit. First aired Easter Sunday 1950.",
+    "j": 51
+   },
+   {
+    "at": [
+     0,
+     "23:04"
+    ],
+    "i": "fred-allen-radio-show",
+    "f": "1942-04-05 Forum for the Forlorn.mp3",
+    "d": 3216,
+    "t": "Forum for the Forlorn",
+    "n": "The Fred Allen Show",
+    "y": "1942-04-05",
+    "say": "His full hour from Easter Sunday 1942, with Victor Moore, and Kenny Baker singing “Ave Maria,” as he did every Easter.",
+    "j": 183
    }
   ],
   "whodunit": [
@@ -487,6 +1127,33 @@
     "y": "1950-04-07",
     "say": "An agent spends his own days off looking for a mother’s son, thought dead. First aired on Good Friday 1950, on ABC, at this hour.",
     "j": 120
+   },
+   {
+    "at": [
+     0,
+     "15:00"
+    ],
+    "i": "RockyJordan",
+    "f": "RJ_50-04-09_ep075-Holiday_Weekend.mp3",
+    "d": 1795,
+    "t": "Holiday Weekend",
+    "n": "Rocky Jordan",
+    "y": "1950-04-09",
+    "say": "First aired Easter Sunday 1950. The sponsor hopes you had pineapple juice with your Easter breakfast.",
+    "j": 1406
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "BDP_TheSaint",
+    "f": "Saint, The 51-03-25 The Formula.mp3",
+    "d": 1770,
+    "t": "Formula for Death",
+    "n": "The Saint",
+    "y": "1951-03-25",
+    "say": "First aired Easter Sunday 1951. It never mentions the day."
    },
    {
     "at": [
@@ -569,6 +1236,20 @@
    {
     "at": [
      0,
+     "19:00"
+    ],
+    "i": "a12aded0-7df6-4483-98dd-8e68ec27ec08",
+    "f": "480328 - 239c4d5d573ff9cb.mp3",
+    "d": 1754,
+    "t": "The Disappearance of Lady Frances Carfax",
+    "n": "Sherlock Holmes",
+    "y": "1948-03-28",
+    "say": "Still Easter Sunday 1948, on Mutual, at this hour. Dr. Watson’s in a new Easter suit, from the sponsor.",
+    "j": 35
+   },
+   {
+    "at": [
+     0,
      "20:30"
     ],
     "i": "OTRR_Man_Called_X_Singles",
@@ -594,6 +1275,60 @@
     "y": "1954-04-18",
     "say": "Roseanne’s sure her stepmother murdered her father, and by the night before Easter she thinks she’s next. First aired Easter Sunday 1954.",
     "j": 833
+   },
+   {
+    "at": [
+     0,
+     "14:00"
+    ],
+    "i": "b9032bda-3b39-4211-bbb7-41cb37cbfc0c",
+    "f": "1938-04-17 - The Blind Beggar Dies - 6b6ea82af8fe2e0b.mp3",
+    "d": 1721,
+    "t": "The Blind Beggar Dies",
+    "n": "The Shadow",
+    "y": "1938-04-17",
+    "say": "First aired Easter Sunday 1938. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "14:30"
+    ],
+    "i": "ab7e47bf-da00-43f4-a7b6-deafd45b5b56",
+    "f": "The Shadow 1940-03-24 (192) The Plot That Failed - 09418f3d3557b565.mp3",
+    "d": 1767,
+    "t": "The Plot That Failed",
+    "n": "The Shadow",
+    "y": "1940-03-24",
+    "say": "Margo has 400 Easter eggs to boil and dye by morning, and a professor’s looking for the Shadow. First aired Easter Sunday 1940.",
+    "j": 193
+   },
+   {
+    "at": [
+     0,
+     "15:00"
+    ],
+    "i": "the-shadow-1938-10-09-141-death-stalks-the-shadow",
+    "f": "The Shadow 1941-04-13 (223) Death on the Rails.mp3",
+    "d": 1767,
+    "t": "Death on the Rails",
+    "n": "The Shadow",
+    "y": "1941-04-13",
+    "say": "First aired Easter Sunday 1941, with a happy Easter from the coal dealers at the end.",
+    "j": 1756
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "the-shadow-1938-10-09-141-death-stalks-the-shadow",
+    "f": "The Shadow 1946-04-21 (368) The Gorilla Man.mp3",
+    "d": 1763,
+    "t": "The Gorilla Man",
+    "n": "The Shadow",
+    "y": "1946-04-21",
+    "say": "First aired Easter Sunday 1946. It never mentions the day."
    },
    {
     "at": [
@@ -627,26 +1362,27 @@
      0,
      "17:00"
     ],
-    "i": "OTRR_Suspense_Singles",
-    "f": "Suspense 580406 745 Just One Happy Little Family (128-44) 22868  23m42s AFRS.mp3",
-    "d": 1443,
-    "t": "Just One Happy Little Family",
-    "n": "Suspense",
-    "y": "1958-04-06",
-    "say": "First aired Easter Sunday 1958. It never mentions the day."
+    "i": "the-shadow-1938-10-09-141-death-stalks-the-shadow",
+    "f": "The Shadow 1949-04-17 (482) Death and the Easter Bonnet.mp3",
+    "d": 1767,
+    "t": "Death and the Easter Bonnet",
+    "n": "The Shadow",
+    "y": "1948-03-28",
+    "say": "As it aired on Easter Sunday 1948, on Mutual, at this hour: Margo finds just the Easter bonnet she’s been after, and there’s something hidden in it.",
+    "j": 129
    },
    {
     "at": [
      0,
      "17:30"
     ],
-    "i": "OTRR_Suspense_Singles",
-    "f": "Suspense 590329 796 John Barbey and Son (64-44) 12276 24m49s.mp3",
-    "d": 1530,
-    "t": "John Barbey and Son",
-    "n": "Suspense",
-    "y": "1959-03-29",
-    "say": "First aired Easter Sunday 1959. It never mentions the day."
+    "i": "5eba6ef2-6876-47e4-819a-f5dd75b4c304",
+    "f": "aa86a4784c077edc106a3db6678ddc575c1e3c8444dab566167f26b51d82aa72.mp3",
+    "d": 1772,
+    "t": "Shadow of the Wings",
+    "n": "Quiet, Please",
+    "y": "1949-04-17",
+    "say": "A sick little girl has a visitor no one else can see, who tells her about the first Passover. First aired Easter Sunday 1949, on ABC, at this hour."
    },
    {
     "at": [
@@ -674,6 +1410,45 @@
     "n": "Suspense",
     "y": "1962-04-22",
     "say": "First aired Easter Sunday 1962. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "19:00"
+    ],
+    "i": "OTRR_Suspense_Singles",
+    "f": "Suspense 580406 745 Just One Happy Little Family (128-44) 22868  23m42s AFRS.mp3",
+    "d": 1443,
+    "t": "Just One Happy Little Family",
+    "n": "Suspense",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "19:30"
+    ],
+    "i": "OTRR_Suspense_Singles",
+    "f": "Suspense 590329 796 John Barbey and Son (64-44) 12276 24m49s.mp3",
+    "d": 1530,
+    "t": "John Barbey and Son",
+    "n": "Suspense",
+    "y": "1959-03-29",
+    "say": "First aired Easter Sunday 1959. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "20:00"
+    ],
+    "i": "The_Chase_OTR",
+    "f": "The_Chase_530405.mp3",
+    "d": 1772,
+    "t": "Johnny and Ellen, Killer and Hostage",
+    "n": "The Chase",
+    "y": "1953-04-05",
+    "say": "First aired Easter Sunday 1953. It never mentions the day."
    },
    {
     "at": [
@@ -781,6 +1556,32 @@
     "n": "Gunsmoke",
     "y": "1961-04-02",
     "say": "First aired Easter Sunday 1961. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "OTRR_Challenge_of_the_Yukon_Singles",
+    "f": "COTY 51-03-25 (0862) Old Faithful.mp3",
+    "d": 1868,
+    "t": "Old Faithful",
+    "n": "Challenge of the Yukon",
+    "y": "1951-03-25",
+    "say": "First aired Easter Sunday 1951. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "19:00"
+    ],
+    "i": "3e1d2e60-c6d2-4d31-adff-061560a3ae04",
+    "f": "2f703203228d4b8c6c02cc6ec55de5010691883fae4bff1af2f6a2ba285e5674.mp3",
+    "d": 1487,
+    "t": "Powder River Kid",
+    "n": "Frontier Gentleman",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
    },
    {
     "at": [
