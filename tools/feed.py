@@ -8,6 +8,7 @@ anything"): the Updates page's posts (src/updates.json), for an RSS reader. tool
   feed.css   how a browser shows it to someone who pressed the RSS logo: not the posts but what the address is for, on the
              Updates page's poster. It's CSS because browsers are giving up XSLT, which used to dress a feed
              (https://developer.chrome.com/docs/web-platform/deprecating-xslt)
+  favicon.ico  the icon of the tab that shows it: a feed can't name one, so the browser looks at the site's root
 
 The page shows a post from midnight Eastern on its day by itself, however long ago the site was built. The feed is a file, so
 it has the post once the site is next published. .github/workflows/feed.yml sees to that, by asking
@@ -19,6 +20,7 @@ tools/test_feed.py tests it.
 import datetime
 import email.utils
 import re
+import shutil
 import sys
 import time
 import urllib.error
@@ -27,7 +29,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
-from ndlib import FEED, SITE, typeset
+from ndlib import FEED, ROOT, SITE, typeset
 from site_pages import CSS, day_there, esc, page_inks, posts, prose, read_updates
 
 ATOM, XHTML = 'http://www.w3.org/2005/Atom', 'http://www.w3.org/1999/xhtml'
@@ -108,10 +110,11 @@ channel{display:block}channel>*{display:none}
 
 
 def write_feed(dist):
-    """Writes both into dist; returns how many posts the feed has."""
+    """Writes them into dist; returns how many posts the feed has."""
     today, entries = day_there(), read_updates()
     (dist / FEED).write_text(feed(today, entries, SITE['listed']), encoding='utf-8')
     (dist / 'feed.css').write_text(style(), encoding='utf-8')
+    shutil.copy(ROOT / 'icons' / 'favicon.ico', dist)
     return len(out_by(today, entries))
 
 

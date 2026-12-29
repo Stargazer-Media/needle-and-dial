@@ -69,6 +69,7 @@ check(len(shown) == 1 and ch[-1] is shown[0], "what a browser shows isn't last i
 check(FEED in hrefs and all((DIST / (h.split('#')[0].removeprefix('./') or 'index.html')).is_file() for h in hrefs), f'what a browser shows links to {hrefs}')
 css = (DIST / 'feed.css').read_text(encoding='utf-8')
 check('<?xml-stylesheet type="text/css" href="feed.css"?>' in text and all((DIST / u).is_file() for u in re.findall(r'url\(([^)]+)\)', css)), 'feed.css names something that isn\'t there')
+check((DIST / 'favicon.ico').is_file(), "the tab that shows the feed has no icon at the site's root")
 check(css.count('{') == css.count('}') and not re.search(r'(?m)^(html|body)\b', css), "feed.css: a rule of the pages' html or body was left as it was")
 
 # 4. Made-up posts: the day each goes in, its time, its links, and its name when the file changes around it.
