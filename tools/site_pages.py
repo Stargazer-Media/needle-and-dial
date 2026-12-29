@@ -47,7 +47,8 @@ CSS = """@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125
 :root{--grain:url(posters/grain.webp);--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--rule:color-mix(in srgb,var(--key) 35%,var(--paper));--tint:color-mix(in srgb,var(--key) 12%,var(--paper));--gut:max(2.4vw,14px);--side:max(var(--gut),(100% - 1240px)/2);--sans:Archivo,'Archivo Fallback',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--flood);scrollbar-color:var(--key) var(--paper);overflow-x:clip} /* and body's: without this one a browser takes body's for the window's, which a finger drags sideways over the waves */
-body{margin:0;background:var(--grain) var(--flood);color:var(--key);font:17px/1.55 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}body>footer{flex:1 0 auto;align-content:start}
+body{margin:0;background:var(--grain) var(--flood);color:var(--key);font:17px/1.55 var(--sans);overflow:clip;display:flex;flex-direction:column;min-height:100svh} /* clip: on a short page the waves go on below its end, and it scrolled there */
+body>footer{flex:1 0 auto;align-content:start}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}@media(hover:hover){a:hover{text-decoration-thickness:2px}}
 :focus-visible{outline:3px solid var(--key);outline-offset:3px}
 ::selection{background:var(--key);color:var(--paper)}
@@ -85,7 +86,7 @@ thead th{font-weight:700;font-size:14px;color:var(--soft)}th.band{padding-top:24
 .dial .call{position:relative;height:66px;padding-left:68px;white-space:nowrap}.dial .call::before{content:"";position:absolute;left:0;top:6px;width:54px;height:54px;background:var(--fl) var(--small) center/cover}.dial .nm{font-weight:700}.dial .nm,.dial .fmt{text-wrap:balance}
 h2[data-key]{display:grid}h2 .nm{display:block}h2[data-key]::before{content:"";grid-area:1/1;width:min(100%,200px);aspect-ratio:10/13;margin-bottom:14px;background:var(--grain),var(--fl) var(--big) center/cover}
 h2[data-key]::after{content:"";grid-area:1/1;width:176px;aspect-ratio:2.9;margin:13px 0 0 12px;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
-footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}
+footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}
 .follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 -6px}
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:36px;height:36px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
 @media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
