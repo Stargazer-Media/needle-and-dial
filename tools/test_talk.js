@@ -4,6 +4,7 @@
 // pauses, held to the clock's rules:
 //   - the week is whole, each segment after the last, and the legal ID is at every top of the hour, at :00 exactly,
 //     once, and nowhere else;
+//   - each piece has the date its show aired, or its recording's own where the catalog gives it one;
 //   - a show plays its recordings in order, each piece where the last stopped, the first piece its start (pi 0) and the
 //     breaks between them the show's (pi -1), so the schedule's lists give it as one program from its start to its end;
 //   - the top of the hour's break runs from :00 to its length's end on every clock, one that names it or not;
@@ -89,6 +90,7 @@ slots.push(
   { a: at(0, 6), e: at(0, 8), sh: 'own', dt: '2010-12-13', p: KEPT.map(([r0, r1]) => ({ i: 'own-kcaa', e: `${kcaa}|7500|A station's morning|${r0}|${r1}`, due: r0 })) },
   { a: at(1, 15), e: at(1, 17), sh: 'own', dt: '2009-12-15', p: POD.map(([f, r0, r1, due]) => ({ i: 'own-pod', e: `${f}|2200|An hour of a podcast|${r0}|${r1}`, due })) },
   { a: at(2, 15), e: at(2, 15.5), sh: 'own', dt: '2011-12-16', p: [{ i: 'own-fit', e: `${fit}|1492|A show that fits its slot|0|1491.6`, due: 308 }] },
+  { a: at(3, 15), e: at(3, 16), sh: 'own', dt: '1998-04-09', p: [{ i: 'own-two', e: `${recording('own-two', 'show.mp3', 1500)}|1500|A show|0|1500`, due: 360 }, { i: 'own-two', e: `${recording('own-two', 'clip.mp3', 400)}|400|A clip from another day|0|400`, due: 2100, dt: '1998-04-00' }] },
   { a: L - HOUR, e: L, sh: 'own', dt: '2015-12-08', p: [[0, 1500, 360], [1500, 3000, 3960]].map(([r0, r1, due]) => ({ i: 'own-cut', e: `${cut}|3000|A night cut short|${r0}|${r1}`, due })) },
 );
 const spots = [];
@@ -278,6 +280,12 @@ if (JSON.stringify(talkClock({ c: NO_TOP })[0]) !== JSON.stringify(TALK_TOP)) ba
   }
   const last = pieces[pieces.length - 1], tail = segs.filter((g) => g.s >= last.s + last.d && g.s < sl.e && isSpot(g)).reduce((a, g) => a + g.d, 0);
   if (tail > 400) bad(`after the first hour again, ${tail} s of fill before the block ends at ${fmt(sl.e)}`);
+}
+// Each piece's date: its show's, or its recording's own.
+{
+  const own = segs.filter((g) => g.id === 'own-two'), wrong = segs.filter((g) => g.k === 'prog' && g.id !== 'own-two' && g.y !== P.talk_clear.find((x) => g.s >= x.a && g.s < x.e).dt);
+  if (own.map((g) => `${g.f} ${g.y}`).join() !== 'show.mp3 1998-04-09,clip.mp3 1998-04-00') bad(`a slot with a recording from another day: ${own.map((g) => `${g.f} ${g.y}`).join()}`);
+  if (wrong.length) bad(`${wrong.length} pieces without their show's date, ${wrong[0].f} ${wrong[0].y}`);
 }
 // The night with no pauses measured stops at the marks themselves.
 {

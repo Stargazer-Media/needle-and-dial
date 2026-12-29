@@ -14,6 +14,9 @@ Which episode airs: the one whose own date is nearest the day's in the year, on 
 those not yet aired (pick()), so a show talks of the season it's heard in; a set with no dates goes on in its order from
 where the weeks before left it. An episode comes round again only once all of its show has aired, and four months on.
 
+A holiday's programs are chosen by hand: research/kotw/days.json has the hours of each day they're for, in place of GRID's
+there, and each one's episode, which no other day takes before then (chosen(), CHOSEN).
+
   python3 tools/kotw_week.py MONDAY [MONDAY ...] --sample [FILE]
 
 writes the recordings those weeks would play, in groups, for the measuring run (research/kotw/clocks_sample.json, which
@@ -46,6 +49,7 @@ from wemp_week import dumps, has_lineup  # noqa: E402  (840's catalogs in their 
 CENTRAL = ZoneInfo('America/Chicago')
 SAMPLE = os.path.join(ROOT, 'research', 'kotw', 'clocks_sample.json')
 POINTS = os.path.join(ROOT, 'research', 'kotw', 'points.json')
+DAYS = os.path.join(ROOT, 'research', 'kotw', 'days.json')
 
 # What's left of a show once its own station's commercials are cut out of it, roughly: enough to plan an hour by. The
 # measured recordings say how much, when the hour is laid out. 1 for a show not named: posted without them.
@@ -91,6 +95,18 @@ FIRST = {(0, 13): [(13 * 60, 16 * 60, 'music', ['wsbs', TOWNS])], (1, 11): [(11 
 ONE = (COUNTRY, 'wsbs', 'krcs')  # among a day's records, one tape of these: there are few
 
 
+def read_days(path=DAYS):
+    """The days with programs chosen for them: {date: [(from, to, how, [(show, which), ...]), ...]}, the times in minutes
+    after midnight, Central, and how as blocks() has it. which: the episode, by its date or a part of its recording's
+    item/file; None, whichever the rules pick."""
+    clock = lambda x: int(x[:-3]) * 60 + int(x[-2:])  # noqa: E731
+    with open(path, encoding='utf-8') as f:
+        return {dt.date.fromisoformat(day): [(clock(a), clock(e), how, [(*x, None)[:2] for x in shows]) for a, e, how, shows in bs] for day, bs in json.load(f)['days'].items()}
+
+
+CHOSEN = read_days()
+
+
 def within(day, a, b):
     """Whether a date is in a season, from month and day a to month and day b, over New Year's where b is before a."""
     x = (day.month, day.day)
@@ -132,7 +148,8 @@ def blocks(day, on, off):
     that keeps its own clock; 'music', a day's records, as many shows as it takes, the last going on in its next block and
     left at a song's end where the day has no other; 'game', a ball game, and what follows it to the block's end. A block
     that starts between hours starts once the one before it has ended. A show may be a tuple: whichever of them has the
-    episode nearest the day."""
+    episode nearest the day. Blocks chosen for the day (CHOSEN) take their time from its usual ones, which keep the rest
+    of theirs."""
     wd, T = day.weekday(), lambda h, m=0: h * 60 + m
     if wd < 5:
         music, talk = music_of(day), wd in (0, 3)  # Sports Talk's afternoons
@@ -170,6 +187,10 @@ def blocks(day, on, off):
         b.append((T(17), T(21), 'music', ['bigbroadcast'] if within(day, (3, 1), (11, 10)) else [late]))
     if first_week(day):
         b = [y for x in b for y in FIRST.get((wd, x[0] // 60), [x])]
+    mine = CHOSEN.get(day, ())
+    for a, e, *_ in mine:
+        b = [y for x in b for y in ([x] if x[1] <= a or x[0] >= e else [(x[0], a, *x[2:])] * (x[0] < a) + [(e, x[1], *x[2:])] * (x[1] > e))]
+    b = sorted([*b, *((a, e, how, [key for key, _ in shows]) for a, e, how, shows in mine)], key=lambda x: x[0])
     return [x for x in b if x[1] > on and x[0] < off]
 
 
@@ -179,6 +200,7 @@ class Airing:
 
     def __init__(self, surveys=None, points=None):
         self.surveys, self.eps, self.used, self.last = surveys if surveys is not None else {}, {}, {}, {}
+        self.kept = {}  # the recordings chosen for a day, each with the last such day: {(item, file): date}
         self.points = points or {}
         self.out = {k for k, p in self.points.items() if p.get('out')}
 
@@ -195,7 +217,20 @@ class Airing:
     def episodes(self, key):
         if key not in self.eps:
             self.eps[key] = [e for e in KS.episodes(key, self.surveys) if not any(f'{i}/{f}' in self.out for i, f, _ in e['p'])] if key in KS.SHOWS else []
+            for day, which in sorted((day, which) for day, bs in CHOSEN.items() for *_, shows in bs for k, which in shows if k == key and which):
+                self.kept.update(((i, f), day) for i, f, _ in self.found(key, which)['p'])
         return self.eps[key]
+
+    def found(self, key, which):
+        """A show's episode, by its date or a part of its recording's item/file: that one alone."""
+        got = [e for e in self.episodes(key) if which == e['dt'] or any(which in f'{i}/{f}' for i, f, _ in e['p'])]
+        if len(got) != 1:
+            raise SystemExit(f'{os.path.relpath(DAYS, ROOT)}: {key} {which} is {len(got) or "none"} of its episodes, not one')
+        return got[0]
+
+    def chosen(self, day, a):
+        """The episodes chosen for a day's block, the one that starts at a: {its place among the block's shows: episode}."""
+        return {n: self.found(key, which) for x, _, _, shows in CHOSEN.get(day, ()) if x == a for n, (key, which) in enumerate(shows) if which}
 
     def aired(self, key, files, day):
         """Note an episode's recordings, (item, file, ...) each, as played on a day."""
@@ -216,7 +251,8 @@ class Airing:
         """The episode for a day from a show, or from several (a tuple): (show, episode), or None. Of those not aired, the
         nearest to the day in the year (apart()), and AGAIN more where it may be one just aired; an undated one, in its
         set's order after the last aired, before any more than two months off. Where all have aired, the nearest of those
-        not heard for REST days; and failing that the one heard longest ago, but not to fill out an hour (fill)."""
+        not heard for REST days; and failing that the one heard longest ago, but not to fill out an hour (fill). Never one
+        chosen for that day or a later one."""
         best = None
         for key in keys if isinstance(keys, tuple) else (keys,):
             if not within(day, *KS.SHOWS.get(key, {}).get('only', ((1, 1), (12, 31)))):
@@ -226,7 +262,7 @@ class Airing:
             at = max((n for n, x in enumerate(heard) if x and not eps[n]['dt']), default=-1)
             lately = {round(e['secs']) for e, x in zip(eps, heard, strict=True) if x and (day - x).days < REST and e['secs'] > 1200}
             for n, e in enumerate(eps):
-                if not ok(e):
+                if any(self.kept.get(f[:2], dt.date.min) >= day for f in e['p']) or not ok(e):
                     continue
                 last = heard[n]
                 rank = 0 if last is None else 1 if (day - last).days >= REST else 2
@@ -287,8 +323,10 @@ def strips(monday, air, since=None):
     for day in day_of(monday, since):
         on, off = sun(day)
         for a, e, how, shows in blocks(day, on, off):
-            for want in shows if how in ('hour', 'live') else ():
-                at.setdefault(want, []).append((day, a, fits(day, how, shows, want, a, e, on, off)))
+            mine = air.chosen(day, a)
+            for n, want in enumerate(shows if how in ('hour', 'live') else ()):
+                if n not in mine:
+                    at.setdefault(want, []).append((day, a, fits(day, how, shows, want, a, e, on, off)))
     for want, days in at.items():
         if len({day for day, _, _ in days}) < 2:
             continue
@@ -314,15 +352,24 @@ def strips(monday, air, since=None):
 
 def plan(monday, air, since=None):
     """The week's blocks and the episodes they play: [(day, block, [(show, episode, whether it's only filling), ...]), ...]."""
+    for day in day_of(monday, since):  # those chosen for its days first
+        for a, _, _, shows in CHOSEN.get(day, ()):
+            for n, ep in air.chosen(day, a).items():
+                air.aired(shows[n][0], ep['p'], day)
     out, given = [], strips(monday, air, since)
     for day in day_of(monday, since):
         on, off = sun(day)
         going, station = {}, {}  # the day's records: what's left of the last show in the block before, and whose tapes a day of TOWNS has
         for a, e, how, shows in blocks(day, on, off):
-            if how == 'live' and shows[0] in MIDDAY and not air.pick(shows[0], day, fits(day, how, shows, shows[0], a, e, on, off), fill=True):
+            mine = air.chosen(day, a)
+            if how == 'live' and shows[0] in MIDDAY and not mine and not air.pick(shows[0], day, fits(day, how, shows, shows[0], a, e, on, off), fill=True):
                 how = 'music'
             got, need = [], min(e, off + 5) - max(a, on - 15)
             for n, want in enumerate(shows):
+                if n in mine:
+                    got.append((want, mine[n], False))
+                    if how != 'music' or n < len(shows) - 1:
+                        continue  # and after the last of a block of records, more of its show where there isn't enough
                 if how == 'music' or (how == 'game' and n and n == len(shows) - 1):
                     # as many as the block holds, with its hours' news and commercials, less what's left from before
                     room = need - sum(air.secs(k, x) for k, x, _ in got) / 60 - going.get(want, 0)
@@ -433,6 +480,7 @@ ANTHEM = 80  # seconds of sign-on, and of sign-off
 OPEN = 90  # seconds of break before a block that doesn't start on the hour
 SOON = 240  # and what there has to be between that and the top of the hour for the block to start before the news
 GAME = 120  # and from the top of the hour to a ball game's first sound: the legal ID and commercials, no news
+PAUSE = 120  # the most a church service waits to begin, for the hour's ID to come in a pause of its own
 GAP = 300  # seconds without a show, not counting its news, that a feature goes into
 NOTHING = 344  # and with its news, seconds that one has to: past 360 the engine's commercials stop (src/engine's TALK_FILL_MAX)
 WHOLE = 360  # a show shorter than this has no breaks but its own
@@ -481,8 +529,9 @@ class Day:
     """A day laid out from its plan's blocks: rows, a line for each stretch of sound, (when it starts, when it's over, its
     atoms), in seconds after midnight; and notes, what didn't fit."""
 
-    def __init__(self, day, planned, points):
+    def __init__(self, day, planned, points, chosen=()):
         self.day, self.points, self.rows, self.notes, self.left = day, points, [], [], {}
+        self.chosen = {id(ep) for ep in chosen}  # the episodes chosen for it
         on, off = sun(day)
         self.on, self.off = on * 60 + ANTHEM, off * 60 - ANTHEM - LY.TAIL  # between the sign-on's anthem and the sign-off's
         self.t = self.on  # when the last sound was over
@@ -511,7 +560,7 @@ class Day:
         """The rows of a feature to fill the time from over to end, none sounding for a while after over; none where it's
         too short for one, or nothing fits. One that's been measured, where there is one; and where there would be nothing
         else for minutes on end, even a voice heard in the last half hour. tuned: it's among records."""
-        news, long = [m for m in marks(self.day, over - LY.LATE, end) if m.news], end - over > NOTHING
+        news, long = [m for m in marks(self.day, over - LY.LATE - 1, end) if m.news], end - over > NOTHING
         if end - over - sum(m.hold for m in news) < GAP and not long:
             return []
         begins = max([over + after, *(m.back(over) for m in news if m.t < over + LY.EARLY)])  # KOTW News, first in the break
@@ -608,7 +657,7 @@ class Day:
         """Records: as much of the day's shows as fits. What's left goes on in the day's next block of them: the shows passed
         over, and the rest of the last, from the next place it can go on from."""
         key = KIN.get(got[-1][0], got[-1][0]) if got else next(reversed(self.left), None)
-        shows = [*self.left.get(key, ()), *(y for y in (self.playable(atoms(k, ep, self.points)) for k, ep, _ in got) if y)]
+        shows = [*self.left.get(key, ()), *(y for y in (self.playable([dict(x, must=id(ep) in self.chosen) for x in atoms(k, ep, self.points)]) for k, ep, _ in got) if y)]
         xs = [x for y in shows for x in y]
         best = self.lay(xs, a, e, music=True)
         if best:
@@ -629,12 +678,16 @@ class Day:
         return [*xs[:n - 1], dict(xs[n - 1], last=True, q=math.inf, hard=True)] if 0 < n < len(xs) else xs[:n]
 
     def game(self, a, e, got):
-        """A ball game, its broadcast whole, which the engine stops for the legal ID alone on the hour; then what follows."""
+        """A ball game, its broadcast whole, which the engine stops for the legal ID alone on the hour; then what follows.
+        A church service goes out the same way, begun so many seconds later that the ID comes in a pause of its own."""
         if not got:
             return
         t = self.opens(a, game=True)
         for part in LY.parts(atoms(*got[0][:2], self.points)):
             whole = dict(part[0], b=part[-1]['b'])
+            room = 3599 - t % 3600  # what it has before the first hour's ID
+            wait = min((room - at for at in (x['b'] - whole['a'] for x in part[:-1]) if at <= room), default=0)
+            t += math.ceil(wait) if wait <= PAUSE else 0
             over = t + math.ceil(LY.secs(whole))
             for _ in range(2):  # the legal ID and the liner at each top of the hour it crosses
                 over = t + math.ceil(LY.secs(whole)) + LY.HOURLY * (over // 3600 - t // 3600)
@@ -735,11 +788,13 @@ def draft(monday, air, points, since=None, marked=None):
     planned = {}
     for day, (a, e, how), got in plan(monday, air, since):
         planned.setdefault(day, []).append((a, e, how, got))
-    laid = {day: Day(day, xs, points) for day, xs in planned.items()}
+    picked = {day: [(f'{key} {which}', air.found(key, which)) for *_, shows in CHOSEN.get(day, ()) for key, which in shows if which] for day in planned}
+    laid = {day: Day(day, xs, points, [ep for _, ep in picked[day]]) for day, xs in planned.items()}
     for day, xs in planned.items():  # what its hours had no room for can air another day
         played = {id(x['ep']) for _, _, on in laid[day].rows for x in on}
         for key, ep in ((key, ep) for _, _, _, got in xs for key, ep, _ in got if id(ep) not in played):
             air.dropped(key, ep['p'])
+        laid[day].notes += [f'{name}, chosen for the day, had no room' for name, ep in picked[day] if id(ep) not in played]
     titles, days, out = names(air.surveys), [], []
     for day, d in laid.items():
         d.gaps(air)

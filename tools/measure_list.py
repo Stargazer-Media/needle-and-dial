@@ -22,7 +22,8 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   spots     the commercials and announcements for WEMP's and KOTW's breaks (their catalogs' fl, from research/spots),
             which their weeks carry only once they're drafted, and the old-time radio stations' (catalog/ads.json's)
   kotw      the recordings of the weeks being drafted for KOTW (research/kotw/clocks_sample.json, tools/kotw_week.py's
-            --sample); a ball game's with its pauses, where the legal ID stops it on the hour
+            --sample), and those chosen for 840's Easter, WEMP's too (research/easter/kotw_sample.json, wemp_sample.json);
+            a ball game's with its pauses, where the legal ID stops it on the hour
   pirates   what 87.9 and 558 play from this week to AHEAD weeks from now (catalog/fm879.json and am558.json, from
             research/pirates/build.py), as a week of theirs is more than the Archive check could measure on its Saturday:
             a recording longer than its slot with its pauses, to stop at one; and their short pieces
@@ -116,13 +117,15 @@ def write(library):
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'spots', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in pools}, 'files': files}, f)
     elif library == 'kotw':
-        groups = json.load(open(os.path.join(ROOT, 'research', 'kotw', 'clocks_sample.json'), encoding='utf-8'))['groups']
+        listed = lambda *path: [x for g in json.load(open(os.path.join(ROOT, 'research', *path), encoding='utf-8'))['groups'] for x in g['files']]  # noqa: E731
         sys.path.insert(0, os.path.join(ROOT, 'tools'))
         from kotw_shows import SHOWS
         # a show taken out of KOTW's since its recordings were listed (WLBK's midday tape, 25 Dec 2026) needs no measuring
-        files = [{'pool': 'talk_kotw', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{SHOWS[x['sh']]['n']} {x['dt'] or ''}".strip(), **({'cm': 'spread'} if SHOWS[x['sh']].get('nn') else {})} for g in groups for x in g['files'] if x['sh'] in SHOWS]
+        files = [{'pool': 'talk_kotw', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{SHOWS[x['sh']]['n']} {x['dt'] or ''}".strip(), **({'cm': 'spread'} if SHOWS[x['sh']].get('nn') else {})}
+                 for x in listed('kotw', 'clocks_sample.json') + listed('easter', 'kotw_sample.json') if x['sh'] in SHOWS]
+        files += [{'pool': 'talk_wemp', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{x['sh']} {x['dt']}"} for x in listed('easter', 'wemp_sample.json')]
         with open(OUT, 'w', encoding='utf-8') as f:
-            json.dump({'made': 'kotw', 'seed': 0, 'pools': {'talk_kotw': {'files': len(files)}}, 'files': files}, f)
+            json.dump({'made': 'kotw', 'seed': 0, 'pools': {k: {'files': sum(x['pool'] == k for x in files)} for k in ('talk_kotw', 'talk_wemp')}, 'files': files}, f)
     elif library == 'pirates':
         files, pools, today = {}, [], datetime.datetime.now(datetime.timezone.utc).date()
         near = {(today + datetime.timedelta(days=n)).isoformat() for n in range(-6, 7 * AHEAD + 1)}

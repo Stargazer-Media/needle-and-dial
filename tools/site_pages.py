@@ -14,6 +14,12 @@ beside the radio's page.
   left-off.html   what doesn't air, and why, station by station, from the records the builds keep: counts and
                   reasons, never a title the private word list holds (Matt's call to come on how such a title shows)
   404.html        what GitHub Pages shows for an address the site doesn't have
+
+And each station's own address, for a link to it (28 Dec 2026, Matt: "A link should be able to open one station"):
+
+  640/index.html  needleanddial.com/640, by its number on the dial: it sends whoever opens it on to the radio, which starts
+                  with the needle there (src/page/03-dial-memory.js), and tells a network that draws a picture of the link
+                  what the station is, with a picture of its own (icons/links/, tools/icons.js)
 """
 import base64
 import collections
@@ -22,8 +28,10 @@ import hashlib
 import html
 import json
 import re
+import shutil
+from zoneinfo import ZoneInfo
 
-from ndlib import ROOT, SITE, TABLE, date_week, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, weather_week, week_date, week_index, week_start
+from ndlib import ROOT, SITE, TABLE, date_week, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -269,6 +277,11 @@ def popups():
     return sorted((p for p in out if p['until'] > now().timestamp()), key=lambda p: -p['at'])
 
 
+def day_there():
+    """Today in New York, the day the Updates page goes by: a build after 7 or 8 PM there is already on tomorrow in UTC."""
+    return now().astimezone(ZoneInfo('America/New_York')).date().isoformat()
+
+
 def updates(today):
     """src/updates.json's entries: those dated after `today` under Coming up, soonest first, the rest newest first, those of
     a day in the file's own order. MOVE keeps it so after the build, on the reader's day. A pop-up's More in Updates goes to
@@ -321,7 +334,10 @@ def works_label(ws):
 
 
 def taped(d):
+    """A recording's date in words, or its month where the day isn't known ("1998-04-00")."""
     try:
+        if d and re.fullmatch(r'\d{4}-(?!00)\d\d-00', d):
+            return datetime.date.fromisoformat(d[:8] + '01').strftime('%B %Y')
         return datetime.date.fromisoformat(d).strftime('%-d %B %Y')
     except (TypeError, ValueError):
         return d
@@ -377,7 +393,7 @@ def uploads(key, c):
             show = c['sh'][slot['sh']]
             by = ', ' + show['a'] if free else ', ' + show['of'] if 'a' not in show else '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
             for p in slot['p']:
-                days.setdefault((p['i'], show['n'] + by), set()).add(slot.get('dt') or '')
+                days.setdefault((p['i'], show['n'] + by), set()).add(p.get('dt') or slot.get('dt') or '')  # a recording may have a date of its own
         for (i, show), ds in days.items():
             on = short([taped(d) for d in sorted(ds)])
             add(i, show + (': ' + on if on else ''))
@@ -649,13 +665,67 @@ def left_off():
     return '\n'.join(x for x in out if x)
 
 
+# ---- A station's address ---------------------------------------------------------------------------------------------
+def addresses(k):
+    """Each address, by its number on the dial, with the stations there: those the pages list in week k (stations), 840's
+    two at one, the day's first."""
+    on = {}
+    for s in stations(k):
+        on.setdefault(f"{s['f']:g}", []).append(s)
+    return {f: sorted(there, key=lambda s: s.get('sun') == 'night') for f, there in on.items()}
+
+
+# In a folder, so that the address answers with a slash after it and without, and one with a point in it is no file's.
+ADDRESS = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>location.replace('../#%(f)s')</script><title>%(title)s · Needle &amp; Dial</title>
+<meta name="description" content="%(desc)s">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="%(url)s%(f)s/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Needle &amp; Dial">
+<meta property="og:url" content="%(url)s%(f)s/">
+<meta property="og:title" content="%(title)s · Needle &amp; Dial">
+<meta property="og:description" content="%(desc)s">
+<meta property="og:image" content="%(url)s%(pic)s">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%(alt)s">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light dark}html{background:%(ground)s;color:%(key)s;font:600 20px/1.4 Archivo,Arial,sans-serif}body{max-width:34em;margin:12vh auto;padding:0 24px}h1{font-size:44px;line-height:1.1}a{color:inherit}@media(prefers-color-scheme:dark){html{background:%(key)s;color:%(lit)s}}</style>
+</head>
+<body>
+<h1>%(title)s</h1>
+<p>%(desc)s</p>
+<p><a href="../#%(f)s">Open the radio there</a></p>
+</body>
+</html>
+"""
+
+
+def address_page(f, there, last):
+    """The page at a station's address: nobody sees it for longer than it takes to open the radio, unless their browser runs
+    no scripts, and then it has a link there. In the station's inks, as the radio will be."""
+    s, more = there[0], len(there) > 1
+    ground, _, _, key = s['inks']
+    calls, at = ' and '.join(x['call'] for x in there), f'{f} shortwave' if s['band'] == 'SW' else flabel(s)
+    title = f'{calls if more else name_of(s)}, {at}'
+    says = [x['fmt'].replace('{last}', str(last)) for x in there]
+    words = {'f': f, 'url': SITE['url'], 'pic': versioned(f'icons/links/{f}.jpg'), 'title': title, 'desc': '. '.join([*says, 'Tune in on Needle & Dial, radio from the Internet Archive.']),
+             'alt': f"The station{'s’ posters' if more else '’s poster'}: {at if s.get('free') else f'{calls}, {at}'}, with the needle there on the dial."}
+    return ADDRESS % {**{k: esc(typeset(v)) for k, v in words.items()}, 'ground': ground, 'key': key, 'lit': lifted(ground)}
+
+
 def write_pages(dist, listed=None):
     """The four pages, listed for search engines as src/site.json says, or as `listed` says: tools/build.py keeps a
     branch preview's out (audit C5)."""
     k = week_index(now())
     pd, last = years(k)
     listed = SITE['listed'] if listed is None else listed
-    today = now().date().isoformat()
+    today = day_there()
     pages = {
         'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd, last), listed),
         'updates.html': page('updates.html', 'Updates', "What's new on Needle & Dial.", updates(today), listed),
@@ -664,6 +734,12 @@ def write_pages(dist, listed=None):
         '404.html': page('404.html', 'Nothing on this frequency', 'A page that isn\'t here.',
                          '<p class="lede">There\'s no page at this address. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False, 'left-off'),
     }
+    for old in [d for d in dist.iterdir() if d.is_dir() and re.fullmatch(r'[\d.]+', d.name)]:
+        shutil.rmtree(old)
+    for f, there in addresses(k).items():
+        out = address_page(f, there, last)
+        (dist / f).mkdir()
+        (dist / f / 'index.html').write_text(out.replace('<meta charset="utf-8">\n', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{policy(out)}">\n', 1), encoding='utf-8')
     for name, body in pages.items():
         (dist / name).write_text(body, encoding='utf-8')
     return {n: len(b.encode()) for n, b in pages.items()}

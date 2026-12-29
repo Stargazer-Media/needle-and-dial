@@ -23,6 +23,8 @@ try { pw = require('playwright-core'); } catch (e) { pw = require('playwright');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'icons'), SHEETS = fs.mkdtempSync(path.join(os.tmpdir(), 'sheets-'));
 const data = (type, ...f) => `data:${type};base64,${fs.readFileSync(path.join(...f)).toString('base64')}`;
 const { stations: STATIONS, print: { paper: PAPER } } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'stations.json'), 'utf8'));
+const LINKS = process.argv.includes('--links');
+const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'site.json'), 'utf8')).url;
 const KEY = '#2a191c', NEEDLE = '#b3301f'; // the plain key ink and the needle's red, as on the page (src/index.template.html)
 const TYPE = `@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;src:url(${data('font/woff2', ROOT, 'fonts', 'archivo-latin.woff2')}) format('woff2')}
 *{box-sizing:border-box}html,body{margin:0;overflow:hidden}body{position:relative;font-family:Archivo}
@@ -39,28 +41,66 @@ const BAND = {
 };
 const fLabel = (S) => (S.band === 'AM' ? [S.f, 'AM'] : S.band === 'SW' ? [(S.f / 1000).toFixed(3), 'MHz'] : [S.f.toFixed(1), 'FM']);
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-// A station's picture: its poster, square. Its call letters across the top, its frequency and name beside its picture,
-// and its band's strip of dial along the bottom with the needle on its frequency (over a figure, the figure goes).
-function stationCard(S) {
-  const B = BAND[S.band], [a, b] = B.range, x = (f) => 86 + (f - a) / (b - a) * 398, at = x(S.f), ink = S.inks[3], [num, unit] = fLabel(S);
+// A station's strip of dial, along the foot of its picture, w px across and k times the lock screen's size, with the needle on
+// its frequency (over a figure, the figure goes).
+function strip(S, w, h, k) {
+  const B = BAND[S.band], [a, b] = B.range, x = (f) => 86 * k + (f - a) / (b - a) * (w - 114 * k), at = x(S.f), ink = S.inks[3], n = (v) => +v.toFixed(1);
   const ticks = [];
   for (let f = Math.ceil(a / B.minor) * B.minor; f <= b + 1e-9; f += B.minor) {
     const major = B.marks.some((m) => Math.abs(m - f) < B.minor / 2);
-    ticks.push(`<path d="M${x(f).toFixed(1)} 0v${major ? 20 : 11}" stroke="${ink}" stroke-width="${major ? 3.5 : 1.8}"/>`);
+    ticks.push(`<path d="M${x(f).toFixed(1)} 0v${n((major ? 20 : 11) * k)}" stroke="${ink}" stroke-width="${n((major ? 3.5 : 1.8) * k)}"/>`);
   }
-  const figs = B.marks.filter((m) => Math.abs(x(m) - at) > 27).map((m) => `<text x="${x(m).toFixed(1)}" y="52" text-anchor="middle">${B.fig(m)}</text>`).join('');
+  const figs = B.marks.filter((m) => Math.abs(x(m) - at) > 27 * k).map((m) => `<text x="${x(m).toFixed(1)}" y="${n(52 * k)}" text-anchor="middle">${B.fig(m)}</text>`).join('');
+  return `<style>.strip{position:absolute;inset:auto 0 0;height:${n(78 * k)}px;background:${PAPER}}.strip svg{display:block;font:700 ${n(21 * k)}px Archivo;fill:${ink}}.strip b{position:absolute;left:${n(24 * k)}px;top:${n(29 * k)}px;color:${ink};font-weight:900;font-stretch:112%;font-size:${n(24 * k)}px;line-height:1;letter-spacing:-.02em}
+.needle{position:absolute;inset:0}</style>
+<div class="strip"><svg width="${w}" height="${n(78 * k)}">${ticks.join('')}${figs}</svg><b>${S.band}</b></div>
+${needle(at.toFixed(1), n(h - 95 * k), 18 * k, 8 * k)}`;
+}
+const nameOf = (S) => esc(S.name === S.call ? S.tag : S.name);
+// A station's picture: its poster, square. Its call letters across the top, its frequency and name beside its picture,
+// and its band's strip of dial along the bottom.
+function stationCard(S) {
+  const [num, unit] = fLabel(S);
   return `<!doctype html><meta charset="utf-8"><style>${TYPE}
-body{width:512px;height:512px;color:${ink};background:url(${data('image/png', SHEETS, S.key + '.png')})}
+body{width:512px;height:512px;color:${S.inks[3]};background:url(${data('image/png', SHEETS, S.key + '.png')})}
 .call{position:absolute;left:28px;top:28px;width:456px;height:112px;${call(S)};-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
 .say{position:absolute;left:28px;bottom:122px;width:180px;font-weight:700;font-size:27px;line-height:1.08;letter-spacing:-.02em}
 .say b{display:block;width:max-content;font-weight:900;font-stretch:118%;font-size:${String(num).length > 4 ? 48 : 58}px;line-height:.95;letter-spacing:-.045em}.say i{display:block;margin-bottom:8px;font-style:normal;font-weight:800}
-.strip{position:absolute;inset:auto 0 0;height:78px;background:${PAPER}}.strip svg{display:block;font:700 21px Archivo;fill:${ink}}.strip b{position:absolute;left:24px;top:29px;font-weight:900;font-stretch:112%;font-size:24px;line-height:1;letter-spacing:-.02em}
-.needle{position:absolute;inset:0}
 </style>
 <div class="call"></div>
-<div class="say"><b>${num}</b><i>${unit}</i><span class="name">${esc(S.name === S.call ? S.tag : S.name)}</span></div>
-<div class="strip"><svg width="512" height="78">${ticks.join('')}${figs}</svg><b>${S.band}</b></div>
-${needle(at.toFixed(1), 417, 18, 8)}`;
+<div class="say"><b>${num}</b><i>${unit}</i><span class="name">${nameOf(S)}</span></div>
+${strip(S, 512, 512, 1)}`;
+}
+// The picture a link to a station shows (its address, tools/site_pages.py): its poster again, wide, with what's on it and
+// where it is. Where two share a frequency by the sun, each has its half, the day's first.
+const address = (S) => `${SITE.replace(/^https:..|.$/g, '')}/<b>${S.f}</b>`;
+function wideCard(S) {
+  const [num, unit] = fLabel(S);
+  return `<!doctype html><meta charset="utf-8"><style>${TYPE}
+body{width:1200px;height:630px;color:${S.inks[3]};background:url(${data('image/png', SHEETS, S.key + '-wide.png')})}
+.call{position:absolute;left:56px;top:50px;width:560px;height:${S.free ? 170 : 136}px;${call(S)};-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
+.say{position:absolute;left:56px;top:${S.free ? 240 : 197}px;width:600px;letter-spacing:-.02em}.say>*{display:block}
+.num{font-weight:900;font-stretch:118%;font-size:78px;line-height:1;letter-spacing:-.045em}.num i{font-style:normal;font-size:.62em}
+.name{margin:14px 0 6px;font-weight:900;font-stretch:112%;font-size:46px;line-height:1.05;letter-spacing:-.03em}.fmt{font-weight:600;font-size:30px;line-height:1.2;text-wrap:balance}
+.at{position:absolute;left:56px;bottom:162px;font-weight:600;font-size:30px;line-height:1;letter-spacing:-.01em}.at b{font-weight:900}
+</style>
+<div class="call"></div>
+<div class="say">${S.free ? '' : `<span class="num">${num} <i>${unit}</i></span>`}<span class="name">${nameOf(S)}</span><span class="fmt">${esc(S.fmt.replace(/, 1898–{last}/, ''))}</span></div>
+<div class="at">${address(S)}</div>
+${strip(S, 1200, 630, 1.3)}`;
+}
+function halvesCard(pair) {
+  const S = pair[0], [num, unit] = fLabel(S);
+  const half = (T, i) => { const night = T.sun === 'night'; return `<div class="half" style="left:${i * 600}px;color:${night ? T.inks[0] : T.inks[3]};background:url(${data('image/png', SHEETS, T.key + '-half.png')})"><i class="call" style="${call(T)}${night ? `;background:${T.inks[0]}` : ''}"></i><b>${nameOf(T)}</b><span>${night ? 'After dark' : 'Sunrise to sunset'}</span></div>`; };
+  return `<!doctype html><meta charset="utf-8"><style>${TYPE}
+body{width:1200px;height:630px}
+.half{position:absolute;top:0;width:600px;height:630px;padding:44px 48px;font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.02em}.half .call{display:block;width:250px;height:64px;margin-bottom:14px;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}.half b{display:block;font-weight:900;font-stretch:112%;font-size:34px}
+.plate{position:absolute;left:600px;top:262px;transform:translateX(-50%);padding:16px 26px 18px;background:${PAPER};color:${S.inks[3]};text-align:center;white-space:nowrap;font-size:26px;font-weight:600;line-height:1}
+.plate .num{display:block;margin-bottom:8px;font-weight:900;font-stretch:118%;font-size:92px;line-height:.9;letter-spacing:-.045em}.plate .num i{font-style:normal;font-size:.5em}.plate b{font-weight:900}
+</style>
+${pair.map(half).join('')}
+<div class="plate"><span class="num">${num} <i>${unit}</i></span>${address(S)}</div>
+${strip(S, 1200, 630, 1.3)}`;
 }
 // The picture a shared link shows: the name and what the site is, over the street (tools/logo.py).
 const card = () => `<!doctype html><meta charset="utf-8"><style>${TYPE}
@@ -87,7 +127,7 @@ function ico(images) {
 (async () => {
   const python = (...a) => execFileSync(process.env.PYTHON || 'python3', a, { stdio: 'inherit' });
   python(path.join(__dirname, 'posters.py'), '--sheets', SHEETS);
-  python(path.join(__dirname, 'logo.py'), '--share', path.join(SHEETS, 'share.png'));
+  if (!LINKS) python(path.join(__dirname, 'logo.py'), '--share', path.join(SHEETS, 'share.png'));
   const browser = await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome' });
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   async function shot(html, w, h, transparent, jpeg) {
@@ -96,19 +136,28 @@ function ico(images) {
     await page.evaluate(() => document.fonts.ready);
     return page.screenshot(jpeg ? { type: 'jpeg', quality: jpeg } : { type: 'png', omitBackground: !!transparent });
   }
-  const svg = fs.readFileSync(path.join(OUT, 'icon.svg'), 'utf8'), tabs = [];
-  for (const px of [16, 32, 48]) tabs.push([await shot(`<!doctype html><style>html,body{margin:0;background:transparent}svg{display:block;width:${px}px;height:${px}px}</style>${svg}`, px, px, true), px]);
-  fs.writeFileSync(path.join(OUT, 'favicon.ico'), ico(tabs));
-  fs.writeFileSync(path.join(OUT, 'share.jpg'), await shot(card(), 1200, 630, false, 88)); // under 300 KB: some apps show no picture over that
-  fs.mkdirSync(path.join(OUT, 'stations'), { recursive: true });
-  for (const S of STATIONS) {
-    const jpg = await shot(stationCard(S), 512, 512, false, 90);
-    // the name has two lines beside the picture: a longer one than The Taper's Section would run into it
-    const over = await page.evaluate(() => { const r = document.querySelector('.name').getBoundingClientRect(); return r.width > 182 || r.height > 64; });
-    if (over) throw new Error(`${S.key}: its name is too long for the card`);
-    fs.writeFileSync(path.join(OUT, 'stations', S.key + '.jpg'), jpg);
+  const made = [], write = (f, data) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), data); made.push(f); };
+  if (!LINKS) {
+    const svg = fs.readFileSync(path.join(OUT, 'icon.svg'), 'utf8'), tabs = [];
+    for (const px of [16, 32, 48]) tabs.push([await shot(`<!doctype html><style>html,body{margin:0;background:transparent}svg{display:block;width:${px}px;height:${px}px}</style>${svg}`, px, px, true), px]);
+    write('favicon.ico', ico(tabs));
+    write('share.jpg', await shot(card(), 1200, 630, false, 88)); // under 300 KB: some apps show no picture over that
+    for (const S of STATIONS) {
+      const jpg = await shot(stationCard(S), 512, 512, false, 90);
+      // the name has two lines beside the picture: a longer one than The Taper's Section would run into it
+      const over = await page.evaluate(() => { const r = document.querySelector('.name').getBoundingClientRect(); return r.width > 182 || r.height > 64; });
+      if (over) throw new Error(`${S.key}: its name is too long for the card`);
+      write(`stations/${S.key}.jpg`, jpg);
+    }
+  }
+  for (const f of new Set(STATIONS.map((S) => S.f))) {
+    const on = STATIONS.filter((S) => S.f === f).sort((a, b) => (a.sun === 'night') - (b.sun === 'night'));
+    const jpg = await shot(on.length > 1 ? halvesCard(on) : wideCard(on[0]), 1200, 630, false, 86);
+    const over = await page.evaluate(() => { const at = document.querySelector('.at'), say = document.querySelector('.say'); return at && say.getBoundingClientRect().bottom > at.getBoundingClientRect().top - 12; });
+    if (over) throw new Error(`${on[0].key}: what's on it runs into its address on the picture for a link`);
+    write(`links/${f}.jpg`, jpg);
   }
   await browser.close();
   fs.rmSync(SHEETS, { recursive: true });
-  for (const f of ['favicon.ico', 'share.jpg', ...STATIONS.map((S) => `stations/${S.key}.jpg`)]) console.log(`icons/${f}: ${fs.statSync(path.join(OUT, f)).size} bytes`);
+  for (const f of made) console.log(`icons/${f}: ${fs.statSync(path.join(OUT, f)).size} bytes`);
 })().catch((e) => { console.error(e); process.exit(1); });

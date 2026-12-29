@@ -17,7 +17,8 @@ Central). What a day plays is a list of atoms, in order: a stretch of a recordin
                 infinite);
   {'hard'}      whether the sound can't run on into the next atom (its own break cut out, a file's or a program's end):
                 without a break there, the station's liner goes between;
-  {'keep'}      what leaving it with the liner alone costs.
+  {'keep'}      what leaving it with the liner alone costs;
+  {'must'}      whether its show was chosen for the day, and isn't to be passed over for the next.
 lay() places them between marks, the times the station's own news is due: the least cost over the whole stretch of day,
 by dynamic programming. live() keeps a tape that gives the time near its own clock.
 """
@@ -37,6 +38,7 @@ BRIEF, AHEAD = 60, 90  # a stretch of a show shorter than this between two break
 BREAK, REST = 100, 300  # seconds of the break between two shows of records; and what's left of one, at least, to go on with it from further in
 AIR, HOLE = 0.5, 8  # what a minute of break costs in an hour of records, and three times that past so many minutes
 LEFT, SKIPS, UNPLAYED, PASSED = 8.0, 2.0, 0.1, 3.0  # what leaving a show of records for good costs, or going on from further into it; each minute of it that doesn't play; and passing one over for the next
+MUST = 60  # and passing over one chosen for the day
 ROOMY = 345  # seconds before the top of the hour that a feature goes into (tools/kotw_week.py, gaps()), after a break
 MISSED = 60  # what it costs for a newscast to have no break near its time
 
@@ -215,7 +217,7 @@ def lay(atoms, t0, marks, end, whole=True, music=False, loose=False, keep=50):
                 if i >= n:
                     continue
                 if music and after[i + 1] < n and (i == 0 or not same(atoms[i], atoms[i - 1])):
-                    put(states, (after[i + 1], t), cost + PASSED, trail)
+                    put(states, (after[i + 1], t), cost + (MUST if atoms[i].get('must') else PASSED), trail)
                 for q, row in sums.least(i, room).items():
                     if m is None and whole and q < n:
                         continue
