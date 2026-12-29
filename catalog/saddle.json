@@ -241,7 +241,6 @@
 "Gunsmoke 580202 Ep304  Kitty's Killing.mp3|1498|Kitty's Killing|1958-02-02",
 "Gunsmoke 580216 Ep306  Bruger's Folly.mp3|1486|Bruger's Folly|1958-02-16",
 "Gunsmoke 580309 Ep309  Laughing Gas.mp3|1448|Laughing Gas|1958-03-09",
-"Gunsmoke 580330 Ep312  Why Not.mp3|1202|Why Not|1958-03-30",
 "Gunsmoke 580803 Ep330  Miguel's Daughter.mp3|1132|Miguel's Daughter|1958-08-03",
 "Gunsmoke 580921 Ep337  Big Girl Lost.mp3|1493|Big Girl Lost|1958-09-21",
 "Gunsmoke 580928 Ep338  Kitty's Rebellion.mp3|1231|Kitty's Rebellion|1958-09-28",
@@ -369,6 +368,7 @@
 "Gunsmoke 58-03-02 The Guitar.mp3|1290|The Guitar|1958-03-02",
 "Gunsmoke 58-03-16 Real Sent Johnny.mp3|1501|Real Sent Sonny|1958-03-16",
 "Gunsmoke 58-03-23 Indian.mp3|1501|Indian|1958-03-23",
+"Gunsmoke 58-03-30 Why Not.mp3|1231|Why Not|1958-03-30",
 "Gunsmoke 58-04-06 Yorky.mp3|1500|Yorky|1958-04-06",
 "Gunsmoke 58-04-13 Livie's Loss.mp3|1440|Livvie's Loss|1958-04-13",
 "Gunsmoke 58-04-20 The Partners.mp3|1410|The Partners|1958-04-20",
@@ -2993,6 +2993,7 @@
 "Wild Bill Hickok 51-07-29 (018) A Dangerous Wedding.mp3|1497|A Dangerous Wedding|1951-07-29",
 "Wild Bill Hickok 51-08-05 (019) The Fury of Savage River.mp3|1465|The Fury of Savage River|1951-08-05",
 "Wild Bill Hickok 51-08-12 (020) Mixed Brands.mp3|1448|Mixed Brands|1951-08-12",
+"Wild Bill Hickok 51-08-19 (021) Four Aces for Death.mp3|1442|Four Aces for Death|1951-08-19",
 "Wild Bill Hickok 51-08-26 (022) The Mysterious Fist.mp3|1446|The Mysterious Fist|1951-08-26",
 "Wild Bill Hickok 51-09-02 (023) The Range War.mp3|1476|The Range War|1951-09-02",
 "Wild Bill Hickok 51-09-09 (024) Logging.mp3|1460|Logging|1951-09-09",
@@ -3221,7 +3222,6 @@
 "WildBillHickok54-12-15267TheThirty-fiveCaliberKiller.mp3|1531|The Thirty-Five Caliber Killer|1954-12-15",
 "WildBillHickok54-12-17268MissPettysPredicament.mp3|1535|Miss Petty's Predicament|1954-12-17"]},
 {"i":"Wild_Bill_Hickok","n":"Wild Bill Hickok","e":[
-"Wild_Bill_Hickok_510819_021_Four_Aces_for_Death.mp3|1515|Four Aces for Death|1951-08-19",
 "Wild_Bill_Hickok_521029_100_The_Jaws_of_the_Law.MP3|1467|The Jaws of the Law|1952-10-29"]},
 {"i":"64d6243c-9316-4a87-9b95-451208c78901","n":"Wild Bill Hickok","e":[
 "Wild Bill Hickok_52-11-26_(108)_Red River Mutiny - c652ae4fa23a56bd.mp3|1568|The Red River Mutiny|1952-11-26"]},

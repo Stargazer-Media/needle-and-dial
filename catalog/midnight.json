@@ -254,6 +254,7 @@
 "Suspense 580907 767 The Wait (128-44) 20062 20m42s.mp3|1263|The Wait|1958-09-07",
 "Suspense 580914 768 Command (64-32) 12294 25m32s.mp3|1532|Command|1958-09-14",
 "Suspense 580928 770 Affair At Aden (128-44) 20740 21m47s.mp3|1286|Affair At Aden|1958-09-28",
+"Suspense 581012 772 The Treasure Chest of Don Jose (64-44) 9587 19m05s.mp3|1145|The Treasure Chest of Don Jose|1958-10-12",
 "Suspense 581026 774 Headshrinker (128-44) 26292 27m22s.mp3|1662|Headshrinker|1958-10-26",
 "Suspense 581102 775 The Dealings of Mr Markham (128-44) 27198 28m19s.mp3|1720|The Dealings of Mr Markham|1958-11-02",
 "Suspense 581109 776 Two for the Road (128-44) 28001 29m11s.mp3|1771|Two for the Road|1958-11-09",
@@ -284,6 +285,7 @@
 "Suspense 600110 835 The Long Night (64-32) 12112 24m28s.mp3|1509|The Long Night|1960-01-10",
 "Suspense 600501 851 Bitter Grapes (128-44) 18704 19m36s.mp3|1156|Bitter Grapes|1960-05-01",
 "Suspense 600508 852 The Legend of Robbie (64-32) 12165 24m35s.mp3|1516|The Legend of Robbie|1960-05-08",
+"Suspense 600717 862 Memorial Bridge (64-44) 11718 24m19s.mp3|1418|Memorial Bridge|1960-07-17",
 "Suspense 600821 867 Truck Stop (128-44) 19268 20m13s.mp3|1192|Truck Stop|1960-08-21",
 "Suspense 600911 870 Rakovsky's Rubles (64-44) 9960 19m52s.mp3|1234|Rakovsky's Rubles|1960-09-11",
 "Suspense 601002 873 Ivy Is a Lovely Name for a Girl (64-44) 14584 29m44s.mp3|1826|Ivy Is a Lovely Name for a Girl|1960-10-02",
@@ -311,6 +313,7 @@
 "Suspense 620415 921 Brother John (128-44) 22116 23m14s.mp3|1394|Brother John|1962-04-15",
 "Suspense 620429 923 Blackbeard's Ace (128-44) 22782 23m36s.mp3|1437|Blackbeard's Ace|1962-04-29",
 "Suspense 620527 927 That Real Crazy Infinity (64-44) 11446 23m03s.mp3|1424|That Real Crazy Infinity|1962-05-27",
+"Suspense 620603 928 Stand-In for Murder (64-44) 11254 22m38s.mp3|1358|Stand-In for Murder|1962-06-03",
 "Suspense 620617 930 The Lunatic Hour (128-44) 22825 23m40s.mp3|1440|The Lunatic Hour|1962-06-17",
 "Suspense 620701 932 Black Death (64-32) 11091 22m17s.mp3|1378|Black Death|1962-07-01",
 "Suspense 620708 933 The Sin Eater (128-44) 23800 25m03s.mp3|1502|The Sin Eater|1962-07-08",
@@ -1074,10 +1077,9 @@
 {"i":"TSP571215","n":"Suspense","e":[
 "Suspense 1957-12-15 An Occurrence at Owl Creek Bridge AFRS#661.mp3|1498|An Occurrence at Owl Creek Bridge|1957-12-15"]},
 {"i":"OTRR_Suspense_Singles_By_Year_1958","n":"Suspense","e":[
-"Suspense 580105 732 A Week Ago Wednesday (64-44) 11144 22m24s.mp3|1385|A Week Ago Wednesday|1958-01-05",
+"Suspense 580105 732 A Week Ago Wednesday (64-44) 11144 22m24s.mp3|1343|A Week Ago Wednesday|1958-01-05",
 "Suspense 580810 763 The Diary of Sophronia Winters (64-32) 11903 24m01s.mp3|1442|The Diary of Sophronia Winters|1958-08-10",
 "Suspense 581005 771 The Man Who Won The War (64-32) 12177 24m36s.mp3|1477|The Man Who Won The War|1958-10-05",
-"Suspense 581012 772 The Treasure Chest of Don Jose (64-44) 9587 19m05s.mp3|1186|The Treasure Chest of Don Jose|1958-10-12",
 "Suspense 581019 773 Three Skeleton Key (64-44) 9645 19m12s.mp3|1151|Three Skeleton Key|1958-10-19"]},
 {"i":"TSP580112","n":"Suspense","e":[
 "Suspense 1958-01-12 The Island AFRS#664.mp3|1498|The Island|1958-01-12"]},
@@ -1154,7 +1156,7 @@
 {"i":"TSP590607","n":"Suspense","e":[
 "Suspense 1959-06-07 The Pit and the Pendulum AFRS.mp3|1470|The Pit and the Pendulum|1959-06-07"]},
 {"i":"OTRR_Suspense_Singles_By_Year_1959","n":"Suspense","e":[
-"Suspense 590913 819 Death and the Escort (64-44) 11041 22m11s.mp3|1372|Death and the Escort|1959-09-13"]},
+"Suspense 590913 819 Death and the Escort (64-44) 11041 22m11s.mp3|1330|Death and the Escort|1959-09-13"]},
 {"i":"TSP591004","n":"Suspense","e":[
 "Suspense 1959-10-04 Room 203 AFRTS#755.mp3|1509|Room 203|1959-10-04"]},
 {"i":"TSP591011","n":"Suspense","e":[
@@ -1208,9 +1210,6 @@
 "Suspense 1960-07-03 Bon_Voyage AFRS#792.mp3|1483|Bon Voyage|1960-07-03"]},
 {"i":"TSP600710","n":"Suspense","e":[
 "Suspense 1960-07-10 Report from a Dead Planet AFRS#793.mp3|1489|Report from a Dead Planet|1960-07-10"]},
-{"i":"OTRR_Suspense_Singles_By_Year_1960","n":"Suspense","e":[
-"Suspense 600717 862 Memorial Bridge (64-44) 11718 24m19s.mp3|1459|Memorial Bridge|1960-07-17",
-"Suspense 601113 879 The Man Who Murders People (64-44) 14295 29m16s.mp3|1746|The Man Who Murders People|1960-11-13"]},
 {"i":"TSP600731","n":"Suspense","e":[
 "Suspense 1960-07-31 End Game NETWORK AIRCHECK.mp3|1376|End Game|1960-07-31"]},
 {"i":"TSP600807","n":"Suspense","e":[
@@ -1221,10 +1220,12 @@
 "Suspense 1960-09-25 Time on My Hands AFRS.mp3|1461|Time on My Hands|1960-09-25"]},
 {"i":"TSP601030","n":"Suspense","e":[
 "Suspense 1960-10-30 The City That Was NETWORK WROW.mp3|1746|The City That Was|1960-10-30"]},
+{"i":"OTRR_Suspense_Singles_By_Year_1960","n":"Suspense","e":[
+"Suspense 601113 879 The Man Who Murders People (64-44) 14295 29m16s.mp3|1746|The Man Who Murders People|1960-11-13"]},
 {"i":"TSP601120","n":"Suspense","e":[
 "Suspense 1960-11-20 Night on Red Mountain NETWORK AIRCHECK.mp3|1453|Night on Red Mountain|1960-11-20"]},
 {"i":"OTRR_Suspense_Singles_By_Year_1961","n":"Suspense","e":[
-"Suspense 610702 883 Night of the Storm (64-44) 10838 22m26s.mp3|1346|Night of the Storm|1961-07-02",
+"Suspense 610702 883 Night of the Storm (64-44) 10838 22m26s.mp3|1304|Night of the Storm|1961-07-02",
 "Suspense 611029 898 Death of an Old Flame (64-32) 12219 24m42s.mp3|1482|Death of an Old Flame|1961-10-29"]},
 {"i":"TSP610709","n":"Suspense","e":[
 "Suspense 1961-07-09 Epitaph.mp3|1481|Epitaph|1961-07-09"]},
@@ -1251,7 +1252,7 @@
 {"i":"TSP620128","n":"Suspense","e":[
 "Suspense 1962-01-28 Please Believe Me NETWORK WROW.mp3|1496|Please Believe Me|1962-01-28"]},
 {"i":"TSP620204","n":"Suspense","e":[
-"Suspense 1962-02-04 Friday NETWORK AIRCHECK.mp3|1495|Friday|1962-02-04"]},
+"Suspense 1962-02-04 Friday NETWORK AIRCHECK.mp3|1435|Friday|1962-02-04"]},
 {"i":"TSP620225","n":"Suspense","e":[
 "Suspense 1962-02-25 Date Night NETWORK.mp3|1431|Date Night|1962-02-25"]},
 {"i":"9d9131ed-66ac-4f22-bce6-d431b1930144","n":"Suspense","e":[
@@ -1269,9 +1270,7 @@
 {"i":"TSP620520","n":"Suspense","e":[
 "Suspense 1962-05-20 Dagger of the Mind AFRS.mp3|1406|Dagger of The Mind|1962-05-20"]},
 {"i":"OTRR_Suspense_Singles_By_Year_1962","n":"Suspense","e":[
-"Suspense 620603 928 Stand-In for Murder (64-44) 11254 22m38s.mp3|1399|Stand-In for Murder|1962-06-03",
-"Suspense 620610 929 Formula for Death (64-44) 11531 23m55s.mp3|1394|Formula for Death|1962-06-10",
-"Suspense 620923 944 At the Point of a Needle (64-44) 12145 24m32s.mp3|1513|At the Point of a Needle|1962-09-23"]},
+"Suspense 620610 929 Formula for Death (64-44) 11531 23m55s.mp3|1394|Formula for Death|1962-06-10"]},
 {"i":"TSP620624","n":"Suspense","e":[
 "Suspense 1962-06-24 With Murder in Mind NETWORK WROW (composite).mp3|1479|With Murder in Mind|1962-06-24"]},
 {"i":"TSP620715","n":"Suspense","e":[
@@ -1288,6 +1287,8 @@
 "Suspense 1962-09-09 A Strange Day in May NETWORK AIRCHECK.mp3|1435|A Strange Day in May|1962-09-09"]},
 {"i":"TSP620916","n":"Suspense","e":[
 "Suspense 1962-09-16 The Golden Years NETWORK WROW.mp3|1497|Golden Years|1962-09-16"]},
+{"i":"TSP620923","n":"Suspense","e":[
+"Suspense 1962-09-23 At the Point of a Needle NETWORK WROW.mp3|1440|At the Point of a Needle|1962-09-23"]},
 {"i":"TSP620930","n":"Suspense","e":[
 "Suspense 1962-09-30 Devilstone NETWORK WROW.mp3|1486|Devilstone|1962-09-30"]},
 {"i":"OTRR_Escape_Singles","n":"Escape","e":[
