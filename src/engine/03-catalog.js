@@ -117,7 +117,7 @@ function parseCatalog(C) {
   // (sh: each one's name n, host a and clock c, and the lines that introduce another town's, fr and af, 02-breaks.js), its grid's slots (sl: each a show sh from a to e, seconds into the week,
   // the night's episode p, its recordings in order, "file|seconds|title" from item i, or "file|seconds|title|from|to" for a
   // stretch of one, each due seconds after the slot's start where the show takes its own breaks, and the date it aired,
-  // dt), and its fill for the breaks (fl, as spotsOf reads it). A slot's recordings go under items, so its levels apply to
+  // dt, or a recording's own, where it isn't the slot's), and its fill for the breaks (fl, as spotsOf reads it). A slot's recordings go under items, so its levels apply to
   // them; one held out takes the night's episode with it (whole).
   for (const [key, T] of Object.entries(C)) {
     if (!T || !Array.isArray(T.sl)) continue;
@@ -126,7 +126,7 @@ function parseCatalog(C) {
     // first hour of a night's show again at its end, as Coast to Coast AM's clock repeated its first hour.
     P['talk_' + key] = T.sl.map((x) => {
       const sh = shows[x.sh] || {}, items = (x.p || []).map((q) => {
-        const [f, d, t, r0, r1] = sp(q.e), o = { k: 'prog', id: q.i, f, d: +d, t: t || sh.n || '', a: sh.a || sh.n || '', x: sh.n || '', y: x.dt || '' };
+        const [f, d, t, r0, r1] = sp(q.e), o = { k: 'prog', id: q.i, f, d: +d, t: t || sh.n || '', a: sh.a || sh.n || '', x: sh.n || '', y: q.dt || x.dt || '' };
         if (Number.isFinite(q.due) && q.due >= 0) o.due = q.due; // a show on its own points: when its sound is due (06-talk.js)
         if (Array.isArray(q.by)) o.by = q.by; // which byte each half minute of its stretch starts at (tools/mp3_marks.py, src/page/08-bytes.js)
         if (q.cut) o.cm = 'spread'; // its slot is over before it is, on a pirate station: measured with its pauses, to stop at one

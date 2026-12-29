@@ -1,0 +1,19 @@
+{"note": "The recordings chosen for WEMP's Easter (research/wemp/days.json), to be listened through for their breaks (research/kotw/measure.py; library-survey.yml's easterwemp_ parts, saved as research/library/wemptalk_easter_N.json.gz); of a long one, the part that airs (to).",
+"groups": [
+{"name": "hendrie", "hours": 7.3, "files": [
+{"sh": "hendrie", "dt": "1998-04-09", "i": "phskfi1998", "f": "1998-04-09 - Bob Bakian - Easter Bunny Killed in a Limousine Accident in San Bernadino - JSA-20.mp3", "d": 2052},
+{"sh": "hendrie", "dt": "1998-04-00", "i": "phskfi1998", "f": "1998-04-00 - Steve Bosell - Easter Baskets (clip) - (hiQ) - (DJtapes).mp3", "d": 375},
+{"sh": "hendrie", "dt": "2001-04-12", "i": "phil-hendrie-show-2001-11-20-hour-3-bootleg", "f": "Phil Hendrie Show - 2001-04-12 - Hour 2.mp3", "d": 2333},
+{"sh": "hendrie", "dt": "2010-04-02", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-04-02 - Hour 3.mp3", "d": 2477},
+{"sh": "hendrie", "dt": "2002-03-29", "i": "phil-hendrie-show-2002-08-20", "f": "Phil Hendrie Show - 2002-03-29 - Hour 2.mp3", "d": 2349},
+{"sh": "hendrie", "dt": "2000-04-21", "i": "phil-hendrie-show-2000-02-18-hour-1", "f": "Phil Hendrie Show - 2000-04-21 - Hour 2.mp3", "d": 2300},
+{"sh": "hendrie", "dt": "1998-04-10", "i": "phskfi1998", "f": "1998-04-10 - Mavis Leonard - 1st Aniv. 'Good Friday' Show (AYCENegro) (DJtapes) (HiQ).mp3", "d": 1655},
+{"sh": "hendrie", "dt": "1998-04-10", "i": "phskfi1998", "f": "1998-04-10 - Margaret Gray - Everything Easter - I invented the HoneyBaked Ham - (hiQ) (DJtapes).mp3", "d": 778},
+{"sh": "hendrie", "dt": "1999-04-05", "i": "1999-philhendrieshow", "f": "1999-04-05 Phil Hendrie Show.mp3", "d": 14379, "to": 12000}]},
+{"name": "c2c, Good Friday 1999 and Easter 2006", "hours": 5.8, "files": [
+{"sh": "c2c", "dt": "1999-04-02", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-04-02 - Coast to Coast AM with Art Bell - Politics of the Crucifixion - Glenn Kimball.mp3", "d": 6507},
+{"sh": "c2c", "dt": "1998-12-11", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-12-11 - Coast to Coast AM with Art Bell -  Peter Davenport - Dr. Glenn Kimball - Hidden History of Jesus.mp3", "d": 7650, "to": 5400},
+{"sh": "c2c", "dt": "2006-04-16", "i": "ultimate-ultimate-art-bell-collection", "f": "2006-04-16 - Coast to Coast AM with Art Bell -  Ed Dames - Remote Viewing Targets.mp3", "d": 8832}]},
+{"name": "c2c, 2001; mitd", "hours": 6.7, "files": [
+{"sh": "c2c", "dt": "2001-04-03", "i": "ultimate-ultimate-art-bell-collection", "f": "2001-04-03 - Coast to Coast AM with Art Bell - Dr. Gilbert Lavoi - Shroud of Turin.mp3", "d": 12480},
+{"sh": "mitd", "dt": "2018-03-27", "i": "Heather-Wade-2018-Archive", "f": "2018/20180327 - MITD - Bill Sweet - Journey Into Prayer.mp3", "d": 11595}]}]}
