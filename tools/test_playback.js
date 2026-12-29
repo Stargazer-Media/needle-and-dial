@@ -2269,7 +2269,7 @@ async function alertPlay(browser, ua, how) {
   const take = ANN && ANN.kotw && ANN.kotw.legal[2];
   if (!take || !HTML.includes('<script id="alerts"')) return { name, ok: false, problems: ['the page has no alerts, or no take of KOTW’s to make one with'], log: '' };
   const { c } = find(tnow() + 60, (x) => media(x) && x.seg.d - (x.seg.lead || 0) > 60), T = Math.ceil(c.start + 30), rec = url(c.seg);
-  const file = how === 'gone' ? 'audio/alerts/none.mp3' : take.file, al = { at: T, end: take.end, f: file, t: 'Tornado warning of 1999, Some County, Iowa', d: 'Thursday, April 8, 1999', u: 'https://mesonet.agron.iastate.edu/wx/afos/' };
+  const file = how === 'gone' ? 'audio/alerts/none.mp3' : take.file, al = { at: T, end: take.end, f: file, t: 'Tornado warning of 1999, Some County, Iowa', d: 'April 8, 1999', u: 'https://mesonet.agron.iastate.edu/wx/afos/' };
   const sc = { at: T, first: c, lead: 14, unmute: true, len: { [rec]: (c.seg.skip || 0) + c.seg.d + 5 } }; // unmuted: the check looks at what the page itself mutes
   wavFor(sc, rec);
   const t = await open(browser, sc, { strict: true, timers: 'slow', ua });
@@ -2283,7 +2283,7 @@ async function alertPlay(browser, ua, how) {
       kick: q('.kicker'), title: q('.ptitle'), line: q('.pline'), links: q('.links'), len: q('.prog span:last-child'), tab: document.title, lock: md ? md.title + ' | ' + md.album : '', sr: document.querySelector('#sr').textContent, mail: decodeURIComponent((document.querySelector('#card .report') || {}).href || '') };
   }, file.split('?')[0]);
   const silent = (s) => (ua ? s.muted : !PARAMS || s.duck < 0.02), back = (s) => (ua ? !s.muted : !PARAMS || s.duck > 0.97);
-  const told = (s) => s.on && s.title === al.t && s.kick.includes(al.d) && /not a warning for today/.test(s.line) && s.links.includes('The 1999 bulletin') && s.tab.includes('of 1999') && /of 1999.*not a warning for today/.test(s.lock) && /1999.*not a warning for today/.test(s.sr);
+  const told = (s) => s.on && s.title === al.t && s.kick.includes(al.d) && /^Not a warning for today/.test(s.line) && s.links.includes('The 1999 bulletin') && s.tab.includes('of 1999') && /of 1999.*Not a warning for today/.test(s.lock) && /1999.*Not a warning for today/.test(s.sr);
   const onTime = (s, when) => { if (s.src !== rec || s.paused || Math.abs(s.late) > 4) bad(`${when}, the record should be playing where the schedule has it: ${s.paused ? 'stopped, ' : ''}${s.late.toFixed(1)} s behind, ${decodeURIComponent(s.src.split('/').pop()).slice(0, 50)}`); };
   if (how === 'late') { // off the station before it begins, back on it 2 s in, over to Free Form while it's still heard
     await until(page, T - 6);

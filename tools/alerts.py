@@ -42,7 +42,7 @@ def said_day(d):
     ones = 'first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth'.split()
     n = d.day
     word = ones[n - 1] if n <= 20 else {30: 'thirtieth'}.get(n) or ('thirty-' if n > 30 else 'twenty-') + ones[n % 10 - 1]
-    return f'{d:%B} {word}, nineteen ninety-nine', f'{d:%A}, {d:%B} {d.day}, {d.year}'
+    return f'{d:%B} {word}, nineteen ninety-nine', f'{d:%B} {d.day}, {d.year}'
 
 
 def read(key, path=None):

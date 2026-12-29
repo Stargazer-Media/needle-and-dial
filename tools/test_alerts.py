@@ -119,7 +119,7 @@ with tempfile.TemporaryDirectory() as t:
     lists, files, waiting = alerts.on_air(day, t)
     check(not waiting and [x['at'] for x in lists['kotw']] == [int(datetime.datetime(*d, tzinfo=alerts.CENTRAL).timestamp()) for d in ((2027, 4, 8, 18, 17), (2027, 5, 12, 10, 18), (2027, 6, 4, 14, 1), (2027, 7, 14, 10, 18))], f'the list on 9 April: {lists}')
     first = lists['kotw'][0]
-    check(first['d'] == 'Thursday, April 8, 1999' and '1999' in first['t'] and first['u'].startswith('https://') and first['end'] == 30.0 and first['f'].startswith('audio/alerts/kotw-1999-04-08.mp3?v=') and 'u' not in lists['kotw'][1], f'an alert on the list: {first}')
+    check(first['d'] == 'April 8, 1999' and '1999' in first['t'] and first['u'].startswith('https://') and first['end'] == 30.0 and first['f'].startswith('audio/alerts/kotw-1999-04-08.mp3?v=') and 'u' not in lists['kotw'][1], f'an alert on the list: {first}')
     check(files == sorted({x['f'].split('?')[0].split('/')[-1] for xs in lists.values() for x in xs}), f'the files that go with it: {files}')
     pathlib.Path(t, 'kotw-1999-04-08.mp3').write_bytes(b'another')
     made['kotw-test']['copy'] = 'older'
