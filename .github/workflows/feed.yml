@@ -1,0 +1,46 @@
+# Puts a post in the site's RSS feed on its day (29 Dec 2026). The Updates page shows each post from midnight Eastern on its
+# day by itself, however long ago the site was built, but the feed is a file (tools/feed.py), and has the post only once the
+# site is published on that day or after. So this looks every three hours for a post whose day has come that the live feed
+# hasn't got, and if there's one it starts CI on main, which publishes the site. Nearly always there's none, or a merge has
+# put it there already, and the look takes seconds.
+name: Post to the feed
+
+on:
+  schedule:
+    # Through the whole day, because GitHub starts this repository's timed runs up to 17 hours late (archive-check.yml):
+    # whichever comes first after midnight does it.
+    - cron: '11 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feed
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main' && !github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write # to start CI
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # A run of CI that's under way on main builds the site after its checks, so it takes the post along. If it fails, the
+      # next look starts another.
+      - name: Publish the site if a post is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          due=$(python3 tools/feed.py due)
+          if [ -z "$due" ]; then echo "The feed has every post whose day has come."; exit 0; fi
+          printf 'Due in the feed:\n\n%s\n\n' "$due" | tee -a "$GITHUB_STEP_SUMMARY"
+          busy=$(gh run list --workflow ci.yml --branch main --limit 20 --json status,event --jq 'map(select(.status != "completed" and .event != "pull_request")) | length')
+          if [ "$busy" != 0 ]; then echo "CI is at work on main, and will publish it." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          gh workflow run ci.yml --ref main
+          echo "Started CI on main, which publishes it." | tee -a "$GITHUB_STEP_SUMMARY"

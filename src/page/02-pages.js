@@ -9,7 +9,7 @@ const OVER = $('#over'), UNDER = { y: 0, at: null }; // the sheet they're on; an
 const PAGE_SAY = 700, PAGE_WAIT = 20000; // ms before it says it's getting one, and that it couldn't
 const pageLinks = () => [...document.querySelectorAll('a[href*=".html"]:not([href*="//"])')];
 const fileOf = (href) => href.split(/[?#]/)[0].replace(/\.html$/, ''); // the site answers to either
-const pageLink = (href) => pageLinks().find((a) => fileOf(a.href) === fileOf(href)); // the radio's own link to it: only a page that has one opens here
+const pageLink = (href) => [...pageLinks(), ...document.querySelectorAll('.follow a[href="feed.xml"]')].find((a) => fileOf(a.href) === fileOf(href)); // the radio's own link to it: only a page that has one opens here, and the RSS feed, which has a page's look (tools/feed.py)
 const plain = (e) => !(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey); // a press that asks for no window or tab of its own
 // Under a sheet that lies over it, the page can't scroll, and what its scrollbar took stays empty, so nothing on it moves.
 function holdPage() {
@@ -21,7 +21,7 @@ function holdPage() {
 function openPage(href, again) {
   const link = pageLink(href); let frame = OVER.querySelector('iframe');
   if (!link || !OVER.showModal) return false;
-  const name = link.textContent, key = fileOf(link.getAttribute('href')), was = frame && frame.contentDocument, t0 = performance.now(); let doc = was;
+  const name = link.textContent || link.getAttribute('aria-label'), key = fileOf(link.getAttribute('href')), was = frame && frame.contentDocument, t0 = performance.now(); let doc = was;
   if (frame && OVER.dataset.key === key) { const there = frame.contentWindow; if (/#./.test(href)) there.location.replace(href); else there.scrollTo(0, 0); return true; }
   const note = (say) => { if ($('#overNote').textContent !== say) $('#overNote').textContent = say; };
   dlog(`${name}, over the radio`); note('');
@@ -34,7 +34,7 @@ function openPage(href, again) {
   frame.title = name; OVER.setAttribute('aria-label', name); OVER.dataset.key = key; // whose inks it's in while the page comes (page_css in tools/ndlib.py)
   const look = () => { // is it there? It's shown as soon as it begins to be, not once its last picture is in
     const d = frame.contentDocument, ms = performance.now() - t0;
-    if (d && d !== doc && d.URL !== 'about:blank' && d.body) { doc = d; clearInterval(openPage.t); overPage(d); frame.className = 'in'; frame.contentWindow.focus(); return; }
+    if (d && d !== doc && d.URL !== 'about:blank' && (d.body || d.querySelector('channel'))) { doc = d; clearInterval(openPage.t); overPage(d); frame.className = 'in'; frame.contentWindow.focus(); return; }
     if (d && (doc !== was || ms < PAGE_WAIT)) { if (ms > PAGE_SAY) note('Getting the page…'); return; }
     clearInterval(openPage.t); frame.remove(); dlog(`${name} didn’t come`); // too late; or no document of ours: it's the browser's, that says it can't be had
     note(navigator.onLine === false ? 'This device is offline, so the page can’t be shown.' : 'The page didn’t come. Close this, and try again in a while.');

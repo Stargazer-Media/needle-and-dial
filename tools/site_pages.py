@@ -7,7 +7,7 @@ tools/build.py writes them into dist/ beside the radio's page.
 
   about.html      what Needle & Dial is, its stations, how the schedule works, where the sound comes from, what is
                   synthetic, what plays, and where the code is
-  updates.html    src/updates.json's posts, newest first, each from its day on
+  updates.html    src/updates.json's posts, newest first, each from its day on, and the way to its RSS feed (tools/feed.py)
   credits.html    each station's sources: every Archive upload it plays, linked, with the credit and licence its
                   card shows (catalog/rights.json); the Jukebox's sides, too many to list, by their collection
   left-off.html   what doesn't air, and why, station by station, from the records the builds keep: counts and
@@ -30,7 +30,7 @@ import re
 import shutil
 from zoneinfo import ZoneInfo
 
-from ndlib import ROOT, SITE, TABLE, date_week, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
+from ndlib import FEED, ROOT, SITE, TABLE, date_week, feed_link, follow, head_catalog, icon_links, jukebox_christmas, lifted, logo, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -71,13 +71,14 @@ h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92
 /* Its text, on plain paper: each part's heading beside what it heads */
 .text{position:relative;background:var(--grain) var(--paper)}
 .text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}#past{scroll-margin-top:56px}
-h2{align-self:start;position:sticky;top:18px;margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}@media(min-width:1200px){h2{font-size:30px}}
+h2,.text header{align-self:start;position:sticky;top:18px}h2{margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}@media(min-width:1200px){h2{font-size:30px}}
 h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0 0 14px;max-width:54ch}p,li{text-wrap:pretty}@media(display-mode:standalone){.app-out{display:none}}
 ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.42}
 ul.plain>.n{padding-right:max(0px,100% - 60ch);display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:0 16px;align-items:baseline}.count{font-weight:900;font-stretch:112%;font-size:21px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
 .call{font-weight:800}a[href*="creativecommons.org/"]{white-space:nowrap}
-article{padding:18px 0 6px;border-top:1px solid var(--rule)}article:first-child,[hidden]+article{padding-top:0;border-top:0}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
+.rss{margin:-6px 0 0}.rss a{display:inline-flex;align-items:center;gap:9px;min-height:48px;font-weight:700}.rss svg{flex:none;width:20px;height:20px;fill:currentColor}section:not([hidden])~section .rss{display:none} /* under the first heading in sight */
+article{scroll-margin-top:20px;padding:18px 0 6px;border-top:1px solid var(--rule)}article:first-child,[hidden]+article{padding-top:0;border-top:0}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
 summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:inset 0 0 0 2px var(--rim);font-weight:700;cursor:pointer}
 /* A station's row on About, with its preset's picture, and its part of Credits, with its poster */
 [data-key]{--fl:var(--g);--cl:var(--l);--small:var(--sday);--big:var(--day)}
@@ -87,10 +88,10 @@ thead th{font-weight:700;font-size:14px;color:var(--soft)}th.band{padding-top:24
 h2[data-key]{display:grid}h2 .nm{display:block}h2[data-key]::before{content:"";grid-area:1/1;width:min(100%,200px);aspect-ratio:10/13;margin-bottom:14px;background:var(--grain),var(--fl) var(--big) center/cover}
 h2[data-key]::after{content:"";grid-area:1/1;width:176px;aspect-ratio:2.9;margin:13px 0 0 12px;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
 footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}
-.follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 -6px}
-.follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:36px;height:36px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
+.follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 -8px}
+.follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:32px;height:32px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
 @media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
-@media(max-width:899px){.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}h2{position:static}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
+@media(max-width:899px){.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:98px}h2,.text header{position:static}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
 @media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}nav ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}nav li:first-child{position:absolute;top:9px;right:var(--side)}
   .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}
   .dial,.dial tbody,.dial tr,.dial td,.dial th{display:block}.dial thead{display:none}.dial tr{position:relative;min-height:70px;padding:7px 0 7px 68px;border-top:1px solid var(--rule)}.dial tr:has(.band){min-height:0;padding:20px 0 6px;border:0}
@@ -158,8 +159,9 @@ def policy(page):
 
 
 def sections(body):
-    """A page's text in its parts: each heading, if it has one, and what it heads."""
-    parts = (re.fullmatch(r'(<h2\b.*?</h2>)?\s*(.*?)\s*', x, re.S).groups('') for x in re.split(r'(?=<h2\b)', body))
+    """A page's text in its parts: each heading, if it has one, and what it heads. One with something of its own under it is
+    in a header with that (Updates)."""
+    parts = (re.fullmatch(r'(<header>.*?</header>|<h2\b.*?</h2>)?\s*(.*?)\s*', x, re.S).groups('') for x in re.split(r'(?=<header>)|(?<!<header>)(?=<h2\b)', body))
     return '\n'.join(f'<section>{head}\n<div>{text}</div></section>' for head, text in parts if head or text)
 
 
@@ -190,6 +192,7 @@ def page(name, title, desc, body, listed, inks=None):
 <meta name="theme-color" content="{ground}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{ink}" media="(prefers-color-scheme: dark)">
 {icon_links()}
+{feed_link()}
 <link rel="manifest" href="app.webmanifest">
 {robots}{'' if lost else canonical}<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>{page_inks(key)}{posters}{CSS}</style>
@@ -292,19 +295,32 @@ def day_there():
     return now().astimezone(ZoneInfo('America/New_York')).date().isoformat()
 
 
+def posts(entries):
+    """src/updates.json's posts, the entries with a text, newest first, those of a day in the file's own order. Each has its
+    place on Updates (at), the address that the feed gives it too (tools/feed.py): its day, and from a day's second post on a
+    number, counted from the last in the file, the day's first. So a post keeps its place when another goes in above it, or
+    its words change, and a reader that has shown it doesn't take it for a new one."""
+    out, days = [], collections.Counter()
+    for e in reversed([e for e in entries if 'text' in e]):
+        days[e['date']] += 1
+        out.append(dict(e, at=e['date'] + (f'-{days[e["date"]]}' if days[e['date']] > 1 else '')))
+    return sorted(reversed(out), key=lambda e: e['date'], reverse=True)
+
+
 def updates(today, entries):
-    """src/updates.json's posts, the entries with a text, newest first, those of a day in the file's own order. One dated
-    after `today` is out of sight until then, but for one that says "soon": true, which is under Coming up in the meantime,
-    the soonest first. SHOW keeps it so after the build, on the reader's day. A pop-up's More in Updates goes to past, so on
-    its day it opens on that day's post."""
-    posts = sorted((e for e in entries if 'text' in e), key=lambda e: e['date'], reverse=True)
-    ahead = sorted((e for e in posts if e['date'] > today and e.get('soon')), key=lambda e: e['date'])
+    """The posts. One dated after `today` is out of sight until then, but for one that says "soon": true, which is under Coming
+    up in the meantime, the soonest first. SHOW keeps it so after the build, on the reader's day. A pop-up's More in Updates
+    goes to past, so on its day it opens on that day's post. Under the first heading in sight is the way to the feed (Matt, 29
+    Dec 2026), which each has, as the first goes once nothing is coming up."""
+    news = posts(entries)
+    ahead = sorted((e for e in news if e['date'] > today and e.get('soon')), key=lambda e: e['date'])
     fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %B %Y')  # noqa: E731
-    item = lambda e, out='': (f'<article data-date="{e["date"]}"{out}><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
-                              f'<h3>{esc(typeset(e["title"]))}</h3>{"".join(f"<p>{x}</p>" for x in prose(e["text"]))}</article>')
+    head = lambda title: f'<header><h2>{title}</h2><p class="rss"><a href="{FEED}">{logo("RSS")}Follow by RSS</a></p></header>'  # noqa: E731
+    item = lambda e, more='': (f'<article data-date="{e["date"]}"{more}><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
+                               f'<h3>{esc(typeset(e["title"]))}</h3>{"".join(f"<p>{x}</p>" for x in prose(e["text"]))}</article>')
     return ('<p class="lede">What\'s new on the dial, newest first.</p>'
-            + ('<h2>Coming up</h2><div id="soon">' + ''.join(map(item, ahead)) + '</div>' if ahead else '')
-            + '<h2>So far</h2><div id="past">' + ''.join(item(e, ' hidden' if e['date'] > today else '') for e in posts) + f'</div><script>{SHOW}</script>')
+            + (head('Coming up') + '<div id="soon">' + ''.join(map(item, ahead)) + '</div>' if ahead else '')
+            + head('So far') + '<div id="past">' + ''.join(item(e, f' id="{e["at"]}"' + (' hidden' if e['date'] > today else '')) for e in news) + f'</div><script>{SHOW}</script>')
 
 
 # ---- Credits ---------------------------------------------------------------------------------------------------------

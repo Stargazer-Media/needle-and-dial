@@ -179,15 +179,16 @@ for f, _ in PAGES:
     check(f in index.links, f'index.html: no link to {f}')
 
 # Every page asks for the Archive, in its footer: a link to its donate page. And it links the site's accounts on other
-# networks (social, in src/site.json), each on the network it names: the addresses are put in by hand.
+# networks (social, in src/site.json), each on the network it names: the addresses are put in by hand. Last there is the
+# site's own RSS feed (tools/feed.py), whose tab keeps hold of the radio's, for its way back.
 HOSTS = {'Facebook': 'www.facebook.com', 'Instagram': 'www.instagram.com', 'X': 'x.com'}
 for s in SITE['social']:
     check(s['url'].startswith(f'https://{HOSTS.get(s["name"])}/'), f'site.json: {s["name"]}\'s address, {s["url"]}, isn\'t on {HOSTS.get(s["name"], "a network this test knows")}')
 for name, text in [('index.html', (DIST / 'index.html').read_text(encoding='utf-8')), *texts.items()]:
     footer = re.search(r'<footer.*?</footer>', text, re.S)
     check(footer and 'href="https://archive.org/donate"' in footer.group(0), f'{name}: no link in its footer to the Archive\'s donate page')
-    follow = re.findall(r'<a href="([^"]+)" target="_blank" rel="noopener" aria-label="([^"]+)"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg></a>', footer.group(0).partition('<nav class="follow"')[2]) if footer else []
-    check(follow == [(s['url'], s['name']) for s in SITE['social']], f'{name}: its footer links {follow}, not the accounts in src/site.json')
+    follow = re.findall(r'<a href="([^"]+)" target="_blank" rel="([^"]+)" aria-label="([^"]+)"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg></a>', footer.group(0).partition('<nav class="follow"')[2]) if footer else []
+    check(follow == [*((s['url'], 'noopener', s['name']) for s in SITE['social']), ('feed.xml', 'opener', 'RSS')], f'{name}: its footer links {follow}, not the accounts in src/site.json and the feed')
 
 # 3. About and Updates
 about, week = texts.get('about.html', ''), week_index(now())
@@ -229,7 +230,7 @@ for e in entries:
 def posts_on(body):
     """The posts on Updates, down the page: the heading each is under, whether it's in sight, its day, its title and its text."""
     return [(head, not out, day, title, text) for head, part in re.findall(r'<h2>(.*?)</h2>(.*?)(?=<h2>|$)', body, re.S)
-            for day, out, title, text in re.findall(r'<article data-date="([^"]+)"( hidden)?>.*?<h3>(.*?)</h3>(.*?)</article>', part, re.S)]
+            for day, out, title, text in re.findall(r'<article data-date="([^"]+)"(?: id="[^"]+")?( hidden)?>.*?<h3>(.*?)</h3>(.*?)</article>', part, re.S)]
 
 
 past, ahead = ([x for x in posts_on(up) if x[0] == head] for head in ('So far', 'Coming up'))
@@ -239,6 +240,10 @@ seen = [x[1] for x in past]
 check(any(seen) and seen == sorted(seen), f'updates.html: a post in sight and a newer one, or one of its day, that waits ({seen})')
 check([x[2:4] for x in ahead] == [x[2:4] for x, e in reversed([*zip(past, posts, strict=True)]) if e.get('soon') and not x[1]], 'updates.html: what is under Coming up is not what says so, the soonest first')
 check('](' not in up, "updates.html: a link in a post that isn't written [words](address)")
+# The way to its RSS feed (tools/feed.py), under each heading: the style shows the first in sight, as the one over what's
+# coming goes with the last of it.
+RSS = r'<header><h2>[^<]+</h2><p class="rss"><a href="feed\.xml"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg>Follow by RSS</a></p></header>'
+check(len(re.findall(RSS, up)) == up.count('<h2>') and 'section:not([hidden])~section .rss{display:none}' in up, "updates.html: a heading without the way to the feed under it, or more than one in sight")
 # The same on made-up entries, from the day before the first of them that waits to the day of the last.
 made = [{'date': '2027-05-04', 'title': 'C', 'text': 'c', 'soon': True}, {'date': '2027-05-03', 'title': 'B', 'text': ['b & b', 'see [About](about.html)'], 'soon': True},
         {'date': '2027-05-03', 'title': 'D', 'text': 'd'}, {'date': '2027-05-03', 'popup': {'id': 'x', 'title': 'P', 'text': 'p'}}, {'date': '2027-05-01', 'title': 'A', 'text': 'a'}]

@@ -95,6 +95,17 @@ leaves 28 for everything else, the organization's other repositories among it.
   `measure.yml` has. CI fails without it (`tools/test_lanes.py`). A small matrix that's written out in its workflow needs
   none.
 
+## A post's day in the RSS feed
+
+The Updates page shows each post from midnight Eastern on its day by itself, however long ago the site was built. Its RSS
+feed can't: it's a file (`feed.xml`, from `tools/feed.py`), which has a post once the site is published on that day or after.
+
+Post to the feed (`.github/workflows/feed.yml`) sees to that. Every three hours it compares `src/updates.json` with the live
+feed (`python3 tools/feed.py due`), and if a post is due it starts CI on `main`, unless CI is at work there already. Nearly
+always nothing is due and it's done in seconds, and on a day with a merge the merge has published the post. GitHub starts
+timed runs hours late, so a post reaches the feed some hours into its day. To have it there sooner: Actions, Post to the
+feed, Run workflow, any time after midnight Eastern.
+
 ## The count of who wrote what
 
 Who wrote what (`.github/workflows/credits.yml`) counts every night, at 08:23 UTC, how much of the project each Claude

@@ -25,7 +25,7 @@ try { pw = require('playwright-core'); } catch (e) { pw = require('playwright');
 const noPopups = require('./no_popups.js');
 
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-app-'));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.xml': 'application/xml', '.css': 'text/css' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(what, f, ms = 20000) {
   for (const t0 = Date.now(); ;) { const v = await f(); if (v) return v; if (Date.now() - t0 > ms) throw new Error(`waited ${ms / 1000} s for ${what}`); await sleep(100); }
@@ -198,6 +198,14 @@ async function pages() {
   await foot('about'); await comes('About');
   const [away] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), frame().click('footer a[href="https://archive.org/donate"]')]);
   check('and those off the site take a window of their own', away && (await over(app)).page === 'About' && (await radio()).plays, away && away.url());
+  // The RSS feed, which a browser shows as a page (tools/feed.py), from the radio's own footer and from a page over it.
+  await app.click('#overShut'); await goes(); const windows = ctx.pages().length;
+  await app.click('footer .follow a[href="feed.xml"]'); const feed = await comes('Follow by RSS'), playing = await radio();
+  await frame().click('a[href="updates.html"]'); const posts = await comes('Updates');
+  await frame().click('.rss a'); const again = await comes('Follow by RSS');
+  await frame().click('a[href="./#radio"]'); const home = await goes();
+  check('the RSS feed lies over it too, with its ways to Updates and back, and the radio plays on', [feed, again].every((f) => f.page === 'Follow by RSS') && playing.plays && posts.page === 'Updates' && posts.steps === feed.steps && home.plays && !home.left && ctx.pages().length === windows, [feed, playing, posts, again, home]);
+  await foot('about'); await comes('About');
 
   await app.evaluate(() => { window.SKY.SLEEP.touched -= 3600; window.SKY.A.held = true; window.SKY.A.el.pause(); });
   await until('the bar to say so', async () => /Paused/.test((await over(app)).bar)).catch(() => {}); const { bar } = await over(app);

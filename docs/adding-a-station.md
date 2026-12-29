@@ -94,7 +94,10 @@ same pull request.
 Whatever listeners would notice has an update in `src/updates.json`, dated the day it reaches them. Its post is on the
 Updates page from midnight Eastern on that day and out of sight until then, so it can go in weeks ahead (`"soon": true`
 lists it under Coming up in the meantime). Its text is a paragraph, or a list of them, with any link written
-`[words](address)`. Each update is one of three things, and says which:
+`[words](address)`. The site's RSS feed has it too, some hours into its day ([how](workflows.md#a-posts-day-in-the-rss-feed)).
+Once it's out, its words can still be put right, but leave its date alone: readers know it by that, and would show it again.
+
+Each update is one of three things, and says which:
 
 - **A major one has a `popup`.** A new station always is. So is a feature that people who listen every week would be
   sorry to have missed: a hundred series joining the dial, a holiday's programs, the stations' weather, the radio as an
