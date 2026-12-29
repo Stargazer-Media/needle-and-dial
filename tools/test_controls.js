@@ -182,6 +182,24 @@ const CHECKS = [
     for (let i = 0, y; i < 12 && (y = await at()) !== y0; i++) { y0 = y; await sleep(500); } // until the page has settled round it
     return (y0 < -5 || y0 > 60) && `${Math.round(y0)} px from the top`;
   }]),
+  // A station's address, needleanddial.com/640, opens the radio with the needle there, and leaves nothing in the address
+  // that would put it back there later (src/page/03-dial-memory.js).
+  ["a station's address opens the radio on it, off, and the dial is the listener's from then on", ['phone', 'desk'], async ({ ctx, page, base }) => {
+    await page.close(); const own = await ctx.newPage(), at = () => own.evaluate(() => [window.SKY.R.band, Math.round(window.SKY.R.f[window.SKY.R.band] * 10) / 10, window.SKY.R.on, location.href]).then(String);
+    for (const [there, want] of [['93.3', 'FM,93.3'], ['1240/', 'AM,1240'], ['6925', 'SW,6925'], ['#640', 'AM,640']]) {
+      await own.goto('about:blank'); await own.goto(base + there); await own.waitForURL(base); await own.waitForFunction(() => window.SKY && document.querySelector('#needle').style.left);
+      if (await at() !== `${want},false,${base}`) return `${there} opened on ${await at()}`;
+    }
+    await own.evaluate(() => window.SKY.sweepTo('AM', 1070, 1)); await until(async () => /^AM,1070,/.test(await at())); await sleep(100); await own.reload(); await own.waitForFunction(() => window.SKY);
+    return await at() !== `AM,1070,false,${base}` && `moved to 1070 and loaded again, it was on ${await at()}`;
+  }],
+  ["a link to a station tunes a radio that's open, and it plays on; a number with no station on it changes nothing", ['desk'], async ({ page, base }) => {
+    await page.evaluate(() => { window.__same = true; location.hash = '#1240'; });
+    if (!await until(async () => await tuned(page) === 'WHAH', 4000)) return `#1240 left it on ${await freq(page)}`;
+    await page.evaluate(() => { location.hash = '#1234'; }); await sleep(900);
+    const [on, url] = await page.evaluate(() => [window.__same && window.SKY.R.on, location.href]);
+    return (!on || await freq(page) !== 1240 || url !== base) && `#1234: the radio ${on ? 'on' : 'off'}, on ${await freq(page)}, at ${url}`;
+  }],
   ['a page loaded again stays where it was', ['desk'], async ({ page }) => {
     await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' })); await sleep(300); await page.reload(); await page.waitForFunction(() => window.SKY);
     return !await until(async () => Math.abs(await scrolled(page) - 900) < 80, 3000) && `at ${await scrolled(page)} px`;
@@ -230,9 +248,11 @@ const CHECKS = [
 
 (async () => {
   const words = process.argv.slice(2).join(' ').toLowerCase();
-  // As GitHub Pages does, an address with nothing at it gets 404.html.
+  // As GitHub Pages does, a folder's address gets a slash after it and then the page in it, and one with nothing at it 404.html.
   const server = http.createServer((req, res) => {
-    const p = decodeURIComponent(new URL(req.url, 'http://x').pathname), f = path.join(root, p === '/' ? 'index.html' : p), have = f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile();
+    const p = decodeURIComponent(new URL(req.url, 'http://x').pathname), at = path.join(root, p), dir = at.startsWith(root) && fs.existsSync(at) && fs.statSync(at).isDirectory();
+    if (dir && !p.endsWith('/')) { res.writeHead(301, { location: p + '/' }); res.end(); return; }
+    const f = dir ? path.join(at, 'index.html') : at, have = f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile();
     res.writeHead(have ? 200 : 404, { 'content-type': have ? TYPES[path.extname(f)] || 'application/octet-stream' : 'text/html' }); fs.createReadStream(have ? f : path.join(root, '404.html')).pipe(res);
   }).listen(0);
   const base = `http://localhost:${server.address().port}/`;

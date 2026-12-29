@@ -286,7 +286,7 @@ pron: Hopalong /hˈɑpəlˌɔŋ/
 pron: Ralston /ɹˈɔlstən/
 promo season: Christmas on the range, with Gunsmoke, the Lone Ranger and the rest. Prairie, ten-seventy.
 opener: Starting January fourth.
-promo shows: Gunsmoke, Have Gun, Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.
+promo shows: Gunsmoke, Have Gun Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.
 promo buckaroos et: Today from five to eight Eastern: westerns for young buckaroos. Prairie, ten-seventy.
 promo buckaroos ct: Today from four to seven: westerns for young buckaroos. Prairie, ten-seventy.
 promo buckaroos mt: Today from three to six: westerns for young buckaroos. Prairie, ten-seventy.
@@ -313,7 +313,7 @@ name the-lone-ranger: Three hours of The Lone Ranger.
 name challenge-of-the-yukon: Three hours of Challenge of the Yukon.
 name gunsmoke: Three hours of Gunsmoke.
 name wild-bill-hickok: Three hours of Wild Bill Hickok.
-name have-gun-will-travel: Two hours of Have Gun, Will Travel.
+name have-gun-will-travel: Two hours of Have Gun Will Travel.
 name hopalong-cassidy: Two hours of Hopalong Cassidy.
 name all-star-western-theatre: An hour of All Star Western Theatre.
 name the-roy-rogers-show: An hour of The Roy Rogers Show.
