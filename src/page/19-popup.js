@@ -44,6 +44,7 @@ function popLong() { // whether there's more than the window has room for, asked
 function popUp() {
   if (POP.open && !POP_TRY.length && POPPED.up.every((p) => p.until <= nowS()) && performance.now() - Math.max(POPPED.at, POPPED.touched) > POP_READ) { dlog('the pop-up: its day is over'); POP.close(); return; }
   if (POP.open || OVER.open || document.hidden || !POP.showModal || performance.now() - POPPED.touched < POP_QUIET || document.documentElement.matches(':active')) return;
+  if (LATE.size) stationsBack(); // a station whose first minute it is comes on the dial first, so its pop-up and the day's others are one box, not two in turn (audit A19, 29 Dec 2026)
   const due = popsDue();
   if (!due.length) return;
   POPPED.up = due; POPPED.at = Infinity; // not drawn yet, which a slow phone can take longer over than POP_MEANT

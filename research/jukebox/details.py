@@ -19,7 +19,7 @@ after one request (Cloudflare 1015, 1 Dec 2026); its search results came through
 import glob, gzip, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = 'needle-and-dial Jukebox details (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial Jukebox details (https://github.com/Stargazer-Media/needle-and-dial)'
 LOC = 'https://www.loc.gov/collections/national-jukebox/'
 
 

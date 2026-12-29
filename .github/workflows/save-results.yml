@@ -3,7 +3,8 @@
 # packages) with a token that can only read, and upload what they made as an artifact. This takes that artifact and
 # either commits the files the caller names to the branch the run is on, or replaces a branch that holds nothing but
 # the latest run (an audition branch) with all of it. It runs nothing from the files, and each .json or .json.gz
-# among them must parse.
+# among them must parse. On main it won't take the repository over one of its size limits (tools/test_repo.py; audit P9,
+# 29 Dec 2026): most of these commits say [skip ci], so the next push would meet the limit, a takedown's as well.
 #
 #   save:
 #     needs: work
@@ -86,6 +87,7 @@ jobs:
           FILES: ${{ inputs.files }}
           MESSAGE: ${{ inputs.message }}
         run: |
+          python3 tools/test_repo.py > /dev/null && within=yes || within=no # its limits, before these files
           python3 - <<'EOF'
           import fnmatch, os, pathlib, shutil
           r, pats = pathlib.Path(os.environ['R']), os.environ['FILES'].split()
@@ -104,6 +106,10 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           xargs -d '\n' -a "$RUNNER_TEMP/took.txt" git add --
           git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          if [ "$GITHUB_REF_NAME" = main ] && [ "$within" = yes ] && ! python3 tools/test_repo.py; then
+            echo "::error title=Not saved, over a size limit::these files would take the repository over a limit (above). They stay in this run's artifact: once something has moved out, or the limit is raised in tools/test_repo.py, run this job again."
+            exit 1
+          fi
           git commit -q -m "$MESSAGE"
           git pull --rebase -q origin "$GITHUB_REF_NAME"
           git push -q origin "HEAD:$GITHUB_REF_NAME"

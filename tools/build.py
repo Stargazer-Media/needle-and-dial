@@ -39,8 +39,9 @@ import shutil
 import subprocess
 import sys
 
+import page_weight  # noqa: E402
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, bare, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, lean, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_policy
 from site_pages import popups, write_pages  # noqa: E402
 
 cat = head_catalog()
@@ -213,13 +214,13 @@ rp = ROOT / 'catalog' / 'rights.json'
 rj = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else {}
 rights = script_json({'licences': rj.get('licences', {}), 'items': rj.get('items', {})})
 # The page: src/index.template.html, with its own script (src/page/, its parts joined: ndlib.page_template) written in
-# where it says __PAGE__ (audit M9), the same script byte for byte as when it was one block.
-tpl = page_template()
+# where it says __PAGE__ (audit M9), and served without the source's comments (ndlib.lean, audit P10).
+tpl = lean(page_template())
 # The schedule engine (src/engine/, its parts joined: ndlib.engine_source) goes in whole, between the markers
 # tools/test_playback.js finds in a built page, with its station table (src/stations.json) written in where the engine
 # require()s it (audit M2). The engine is code, written in as it is: it may not hold the sequences that would end its
 # script element or keep it from ending.
-engine = engine_source()
+engine = bare(engine_source())
 REQUIRE = "require('./stations.json')"
 assert engine.count(REQUIRE) == 1 and not any(x in engine.lower() for x in ('</script', '<!--', '<script'))
 ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// ==/ENGINE=='
@@ -477,3 +478,4 @@ print('week', k, '(' + week_date(k) + '); snapshots on the page:', ', '.join(s['
 print('pages:', ', '.join(f'{n} {b} bytes' for n, b in PAGE_BYTES.items()))
 print('app: keeps', *(('nothing (offline, in src/site.json)',) if not APP[0] else (APP[0], 'files,', APP[1], 'bytes')))
 print('html bytes', len(html.encode()), '| weeks beside it:', ', '.join(f"{w['from']} {(ROOT / 'dist' / w['src']).stat().st_size} bytes" for w in catalog))
+print(*page_weight.report(ROOT / 'dist')[0], sep='\n')  # audit P10; the check of its own in tools/ci.js warns when one is over its budget

@@ -22,13 +22,13 @@ let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
 // the first. Parsing it as strict code turns that, and other strict-mode slips, into a failure.
 const page = html.split('<script>').pop().split('</script>')[0];
 try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' + e.message); }
-// The page carries this engine as it stands, its parts joined (src/engine/; api.SOURCE), with its station table written
-// in (audit M2, M7): a page built before a change to the engine or src/stations.json fails here, as does a build that
-// writes them in any other way.
+// The page carries this engine as it stands, its parts joined (src/engine/; api.SOURCE) and its comments left out (audit
+// P10), with its station table written in (audit M2, M7): a page built before a change to the engine or src/stations.json
+// fails here, as does a build that writes them in any other way.
 {
   const inPage = (html.split('// ==ENGINE==\n')[1] || '').split('// ==/ENGINE==')[0];
   const table = JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8'))).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  if (inPage !== api.SOURCE.replace("require('./stations.json')", table)) bad('dist/index.html does not carry src/engine/ and src/stations.json as they stand (python3 tools/build.py)');
+  if (inPage !== require('./page_source').bare(api.SOURCE).replace("require('./stations.json')", () => table)) bad('dist/index.html does not carry src/engine/ and src/stations.json as they stand (python3 tools/build.py)');
 }
 // What the build writes into the page's script elements (audit S5): its data blocks hold no '<' at all (each one is
 // written as \u003c), and no script element holds '<!--' or '<script', which would keep the browser from ending it at
@@ -389,9 +389,10 @@ for (const S of STATIONS) {
 // A pirate (S.free: 87.9, 558) has each week laid out to its own length, so a week's lineup played in November's long one, as
 // the checks below do, leaves its last hour empty (laidTo): what comes before that counts.
 const MAX_FILLER = 60;
-const laidTo = (S, segs) => (S.free && lenOf(segs) > WEEK ? Math.max(0, ...segs.filter((g) => g.k === 'prog').map((g) => g.s + g.d)) : Infinity);
+const OWN_LEN = weekLen(weekAt((process.env.ND_NOW ? Date.parse(process.env.ND_NOW) : Date.now()) / 1000) + 1); // the length of the week the catalog's lineups are for: next week's, by the clock
+const laidTo = (S, segs) => (S.free && lenOf(segs) > OWN_LEN ? Math.max(0, ...segs.filter((g) => g.k === 'prog').map((g) => g.s + g.d)) : Infinity);
 for (const S of STATIONS) {
-  const long = [0, 1].flatMap((w) => (w ? build(S, 1, P) : all[S.key]).filter((g) => g.k === 'interval' && g.d > MAX_FILLER).map((g) => ({ w, g })));
+  const long = [0, 1].flatMap((w) => { const segs = w ? build(S, 1, P) : all[S.key]; return segs.filter((g) => g.k === 'interval' && g.d > MAX_FILLER && g.s < laidTo(S, segs)).map((g) => ({ w, g })); });
   if (BUILDING[S.key]) { if (long.length) console.log(`NOTE ${S.call}: still being built (${BUILDING[S.key]}), so the interval signal takes the hours its grid leaves empty`); else bad(`${S.call} has no interval signal past a minute now: take it off BUILDING`); continue; }
   for (const { w, g } of long) bad(`${S.key} week ${w}: ${Math.round(g.d)} s of interval signal at ${Math.round(g.s)} s (limit ${MAX_FILLER} s)`);
 }
@@ -659,7 +660,7 @@ for (const n of snaps) {
 {
   const P3 = parseCatalog(CAT), ep = P3.whodunit[0].eps[0], other = P3.whodunit[0].eps[1], tr = P3.shows[0].items.find((t) => P3.vault.some((v) => v.f === t.f));
   const ep3 = P3.whodunit[0].eps[3];
-  const LV = { [ep.id]: { [ep.f]: [-3.5, 1.2, 1700.4], [other.f]: [2, 9, 9], [ep3.f]: [7.5, 0, 1000, 2.5] }, [tr.id]: { [tr.f]: [1.5, 0.4, 200] } };
+  const LV = {}; for (const [x, v] of [[ep, [-3.5, 1.2, 1700.4]], [other, [2, 9, 9]], [ep3, [7.5, 0, 1000, 2.5]], [tr, [1.5, 0.4, 200]]]) (LV[x.id] = LV[x.id] || {})[x.f] = v; // each under its own Archive item: a series' episodes come from several
   const d0 = other.d;
   applyLevels(P3, LV);
   if (ep.d !== 1700 || ep.skip !== 1.2 || ep.gain !== -3.5 || ep.gain0 !== -3.5) bad(`applyLevels: expected d 1700, skip 1.2, gain -3.5 with or without the limiter, got ${ep.d}, ${ep.skip}, ${ep.gain}, ${ep.gain0}`);

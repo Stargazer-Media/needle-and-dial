@@ -7,14 +7,15 @@
 //   - a station of records gives one every hour, before the sweeper nearest the half hour, never between a record's two
 //     parts, and its hours still end on the hour;
 //   - never two in an hour of the clock, nor within 40 minutes; each is the day's in the station's own city, by the
-//     time-zone database; and a station gives one in every hour whose first long enough stretch comes late enough;
+//     time-zone database, on the nights the clocks change too; and a station gives one in every hour whose first long
+//     enough stretch comes late enough;
 //   - a report's slot holds its voice, on Mission Control with the Quindar tones around it, and the week still adds up;
 //   - a station with no reports, or a week with none, is as it was, and one report missing leaves only its own day out.
 const fs = require('fs');
 const path = require('path');
-const { STATIONS, loadSnapshots, buildStation, weekStart, weekLen, HOUR, Q_PRE, Q_POST } = require('../src/engine.js');
+const { STATIONS, loadSnapshots, buildStation, weekStart, weekLen, cityDay, HOUR, Q_PRE, Q_POST } = require('../src/engine.js');
 
-const ROOT = path.join(__dirname, '..'), APART = 40 * 60, ZONE = { et: 'America/New_York', ct: 'America/Chicago', pt: 'America/Los_Angeles' };
+const ROOT = path.join(__dirname, '..'), APART = 40 * 60, ZONE = { et: 'America/New_York', ct: 'America/Chicago', mt: 'America/Denver', pt: 'America/Los_Angeles' };
 let fail = 0;
 const check = (ok, msg) => { if (!ok) { fail++; console.log('FAIL ' + msg); } };
 const keys = fs.readdirSync(path.join(ROOT, 'weather')).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3));
@@ -26,6 +27,12 @@ const made = (skip) => ({ d: Object.fromEntries(days.map((dy, i) => [dy, Object.
 const load = (weather) => { const c = Object.assign({}, snap.catalog); delete c.weather; return loadSnapshots([Object.assign({}, snap, { catalog: weather ? Object.assign(c, { weather }) : c })])[0]; };
 const plain = load(null), full = load(made()), gone = days[3], holed = load(made((k, dy) => dy === gone)), week = plain.week, L = weekLen(week), base = weekStart(week);
 const line = (g) => [g.k, g.s, g.d, g.id || '', g.f || '', g.n == null ? '' : g.n].join('|'), kept = (segs) => segs.filter((g) => ['prog', 'id', 'imaging'].includes(g.k)).map(line).join('\n');
+// The day in each zone, by the time-zone database, a quarter of an hour at a time over the two nights the clocks change.
+for (const [z, tz] of Object.entries(ZONE)) {
+  const zone = new Intl.DateTimeFormat('en-CA', { timeZone: tz }), wrong = [];
+  for (const night of ['2027-03-14', '2027-11-07']) for (let t = Date.parse(night) / 1000 - 12 * HOUR; t < Date.parse(night) / 1000 + 48 * HOUR; t += 900) if (cityDay({ zone: z }, t) !== zone.format(new Date(t * 1000))) wrong.push(new Date(t * 1000).toISOString());
+  check(!wrong.length, `the day in ${tz} is wrong at ${wrong.slice(0, 3).join(', ')}${wrong.length > 3 ? ` and ${wrong.length - 3} more` : ''}`);
+}
 let n = 0;
 for (const S of STATIONS) {
   const a = buildStation(S, week, plain.P), b = buildStation(S, week, full.P), wx = b.filter((g) => g.k === 'news' && g.nw === S.key + '-wx');

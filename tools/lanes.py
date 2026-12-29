@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 """How many of GitHub's machines the listening and measuring may hold at once, on every branch together (28 Dec 2026).
 
-GitHub runs 20 of this account's jobs at a time. A survey's parts, a measuring run's shares and the weather's recordings
-take a machine each, some for hours, and several branches start them at once. On the night of 27 December they held 16
-or more of the 20 for ten hours, with merges, previews and publishes waiting behind them.
+GitHub runs 60 jobs at a time for the organization this repository is in, its other repositories' among them. (It ran 20
+for Matt's own account, where the repository was until 29 December.) A survey's parts, a measuring run's shares and the
+weather's recordings take a machine each, some for hours, and several branches start them at once. On the night of 27
+December they held 16 or more of the 20 for ten hours, with merges, previews and publishes waiting behind them.
 
 So each of those jobs runs in a lane: a concurrency group, of which GitHub runs one job at a time, whatever branch it's
 from, keeping the rest in line. There are as many lanes as machines they may hold, and the others stay free.
@@ -41,8 +42,8 @@ import re
 import sys
 import urllib.request
 
-LONG = 12  # lanes for any run
-SHORT = 4  # more, for short runs alone: one would wait hours in line behind a long run's job
+LONG = 24  # lanes for any run
+SHORT = 8  # more, for short runs alone: one would wait hours in line behind a long run's job
 FEW = 4  # a run of up to this many jobs is a short one, and so is one that says it is (--short: many jobs of some minutes
 # each, or 840's week, which has to be ready to air)
 

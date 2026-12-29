@@ -214,7 +214,7 @@ for n in (2, 1, 0) if wx.exists() else ():
     check(('So is the weather' in about_page(k, 1926, 1926)) == ('id="weather"' in credits_page(k, 1926)) == (n < 2), f'the weather, {n} weeks before its first: on About or Credits too soon, or not in time')
 # Where the code is, and its license: linked from About, and named at the top of the radio's page, which carries the code.
 top = (DIST / 'index.html').read_text(encoding='utf-8').split('<title>')[0]
-for url in ('https://github.com/mattforney/needle-and-dial', 'https://mozilla.org/MPL/2.0/'):
+for url in ('https://github.com/Stargazer-Media/needle-and-dial', 'https://mozilla.org/MPL/2.0/'):
     check(f'href="{url}"' in about, f'about.html: no link to {url}')
     check(url in top, f'index.html: no {url} at its top')
 up = texts.get('updates.html', '')

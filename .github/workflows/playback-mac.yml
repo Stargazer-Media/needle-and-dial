@@ -1,0 +1,46 @@
+# The playback checks (tools/test_playback.js) in Playwright's WebKit on a Mac, whose media stack is Safari's (audit T4):
+# every night, on a pull request that changes the checks or this file, and from the Actions tab (Run workflow, on a
+# branch). On Linux WebKit plays through GStreamer, which Safari never does, and 17 checks failed there on its seeking and
+# start times (4 Dec 2026). What needs Chrome's own tools and what can't pass here is as playback-firefox.yml says. The
+# pop-ups that say what's new (tools/test_popups.js) are tried here too: WebKit drew their box as tall as the window where
+# Chrome had it right (28 Dec 2026).
+#
+# A run of its own since audit T18 (29 Dec 2026), so that a red mark here means the page again. In the week before, 37 of
+# its 75 jobs got no Mac, and 13 of the 14 that failed did so because the Mac was slow to open the page. The checks now wait
+# for the page (open, in tools/test_playback.js), two pages run at once instead of three, and when GitHub has no Mac to
+# give, playback-mac-again.yml asks for one again.
+name: Playback on a Mac
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # 3:17 AM Central Standard Time
+  pull_request:
+    paths: [tools/test_playback.js, tools/test_popups.js, .github/workflows/playback-mac.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  webkit:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci && npx playwright-core install --with-deps webkit
+      - run: python3 tools/build.py --preview # with the levels preview, as CI builds
+      - name: Playback checks
+        env:
+          ND_BROWSER: webkit
+          ND_PAR: '2' # the Mac has three cores
+        run: node tools/test_playback.js
+      - name: The pop-ups that say what's new
+        if: success() || failure() # whatever the playback checks found
+        env:
+          ND_BROWSER: webkit
+        run: node tools/test_popups.js

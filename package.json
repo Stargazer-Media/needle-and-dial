@@ -9,6 +9,7 @@
     "preview": "python3 tools/build.py --preview",
     "ci": "node tools/ci.js",
     "test": "node tools/ci.js --quick",
+    "test:chrome": "node tools/ci.js --chrome",
     "lint": "node tools/lint.js",
     "test:playback": "node tools/test_playback.js",
     "test:form": "node tools/test_report_form.js",

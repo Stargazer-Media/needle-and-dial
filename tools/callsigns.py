@@ -25,7 +25,7 @@ file that stopped changing in 2024.
 import argparse, io, json, os, re, sys, time, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = 'needle-and-dial call-sign check (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial call-sign check (https://github.com/Stargazer-Media/needle-and-dial)'
 CALL = re.compile(r'^[KW][A-Z]{3}$')
 CDBS_URLS = [
     'https://transition.fcc.gov/Bureaus/MB/Databases/cdbs/facility.zip',
