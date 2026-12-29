@@ -176,7 +176,6 @@
      "Suspense 431223 071 Back for Christmas (128-44) 28057 29m12s.mp3|1752|Back for Christmas|1943-12-23|xm",
      "Suspense 481223 320 Holiday Story (128-44) 28517 30m04s.mp3|1804|Holiday Story|1948-12-23|xm",
      "Suspense 501221 408 Christmas for Carole (136-44) 29616 29m40s.mp3|1780|Christmas for Carole|1950-12-21|xm",
-     "Suspense 531221 531 'Twas The Night Before Christmas (132-44) 29051 29m53s.mp3|1794|'Twas The Night Before Christmas|1953-12-21|xm",
      "Suspense 570113 681 Russian New Year (128-44) 26503 27m56s.mp3|1676|Russian New Year|1957-01-13|ny",
      "Suspense 581221 782 Out for Christmas (128-44) 23617 24m30s.mp3|1491|Out for Christmas|1958-12-21|xm",
      "Suspense 591220 832 A Korean Christmas Carol (128-44) 18766 19m40s.mp3|1160|A Korean Christmas Carol|1959-12-20|xm",
@@ -184,13 +183,32 @@
     ]
    },
    {
+    "i": "TSP531221",
+    "n": "Suspense",
+    "e": [
+     "Suspense 1953-12-21 Twas the Night Before Christmas.mp3|1765|'Twas The Night Before Christmas|1953-12-21|xm"
+    ]
+   },
+   {
     "i": "OTRR_Whistler_Singles",
     "n": "The Whistler",
     "e": [
      "Whistler_44-12-25_ep135_Christmas_Bonus.mp3|1773|Christmas Bonus|1944-12-25|xm",
-     "Whistler_48-12-26_ep342_Delayed_Christmas_Present.mp3|1771|Delayed Christmas Present|1948-12-26|xm",
-     "Whistler_50-12-24_ep447_Three_Wise_Guys.mp3|1763|Three Wise Guys|1950-12-24|xm",
-     "Whistler_51-12-23_ep499_Christmas_Gift.mp3|1796|Christmas Gift|1951-12-23|xm"
+     "Whistler_48-12-26_ep342_Delayed_Christmas_Present.mp3|1771|Delayed Christmas Present|1948-12-26|xm"
+    ]
+   },
+   {
+    "i": "Whistler1950OctobertoDecember",
+    "n": "The Whistler",
+    "e": [
+     "Whistler 1950-12-24 446 Three Wise Guys.mp3|1775|Three Wise Guys|1950-12-24|xm"
+    ]
+   },
+   {
+    "i": "Whistler1951OctobertoDecember",
+    "n": "The Whistler",
+    "e": [
+     "Whistler 1951-12-23 498 Christmas Gift.mp3|1775|Christmas Gift|1951-12-23|xm"
     ]
    },
    {
@@ -281,16 +299,28 @@
     "i": "OTRR_Gunsmoke_Singles",
     "n": "Gunsmoke",
     "e": [
-     "Gunsmoke 52-12-20 (035) Xmas Story.mp3|1797|Xmas Story|1952-12-20|xm",
-     "Gunsmoke 55-12-25 (194) Twelfth Night.mp3|1493|Twelfth Night (Helen Kleeb)|1955-12-25|xm",
-     "Gunsmoke 56-01-01 (195) Pucket's New Year.mp3|1489|Pucket's New Year (James Nusser)|1956-01-01|ny"
+     "Gunsmoke 52-12-20 (035) Xmas Story.mp3|1797|Xmas Story|1952-12-20|xm"
     ]
    },
    {
-    "i": "OTRR_The_Six_Shooter_Singles",
+    "i": "gunsmoke-610319-ep-467-joe-phy",
+    "n": "Gunsmoke",
+    "e": [
+     "Gunsmoke 551225 Ep194 Twelfth Night.mp3|1480|Twelfth Night (Helen Kleeb)|1955-12-25|xm"
+    ]
+   },
+   {
+    "i": "BDP_Gunsmoke",
+    "n": "Gunsmoke",
+    "e": [
+     "Gunsmoke #195 56-01-01 Pucket's New Year (1).mp3|1471|Pucket's New Year (James Nusser)|1956-01-01|ny"
+    ]
+   },
+   {
+    "i": "BDP_SixShooter",
     "n": "The Six Shooter",
     "e": [
-     "1953-12-20 Ep 14 Britt Ponsett's Christmas Carol.mp3|1738|Britt Poncett's Christmas Caro|1953-12-20|xm"
+     "Six Shooter, The #014 53-12-20 Brit Ponsets Christmas Carol.mp3|1770|Britt Poncett's Christmas Caro|1953-12-20|xm"
     ]
    },
    {
@@ -371,31 +401,49 @@
     "i": "Otrr_The_Great_Gildersleeve_Singles",
     "n": "The Great Gildersleeve",
     "e": [
-     "The Great Gildersleeve 41-12-21 (017) Christmas Gift for Fibber McGee.mp3|1789|Christmas Gift for Fibber McGee|1941-12-21|xm",
-     "The Great Gildersleeve 42-12-20 (061) Christmas Program.mp3|1783|Christmas Program|1942-12-20|xm",
      "The Great Gildersleeve 44-12-24 (149) Twas the Night Before Christmas.mp3|1788|Twas the Night Before Christmas|1944-12-24|xm",
-     "The Great Gildersleeve 44-12-31 (150) Big New Year's Eve Party.mp3|1790|Big New Year's Eve Party|1944-12-31|ny",
-     "The Great Gildersleeve 45-12-23 (192) Christmas Eve at Home.mp3|1790|Christmas Eve at Home|1945-12-23|xm",
-     "The Great Gildersleeve 45-12-30 (193) New Year's Eve at Home.mp3|1790|New Year's Eve at Home|1945-12-30|ny",
      "The Great Gildersleeve 46-12-25 (231) Christmas Caroling at Gildersleeve's.mp3|1773|Christmas Caroling at Gildersleeve's|1946-12-25|xm",
-     "The Great Gildersleeve 47-01-01 (232) Big New Year's Costume Ball.mp3|1790|Big New Year's Costume Ball|1947-01-01|ny",
-     "The Great Gildersleeve 47-12-10 (268) Christmas Shopping.mp3|1790|Christmas Shopping|1947-12-10|xm",
      "The Great Gildersleeve 47-12-24 (270) Leroy's Christmas Dog.mp3|1665|Leroy's Christmas Dog|1947-12-24|xm",
-     "The Great Gildersleeve 47-12-31 (271) New Year's Eve Parties.mp3|1790|New Year's Eve Parties|1947-12-31|ny",
-     "The Great Gildersleeve 48-12-01 (306) Leroy's Holiday Job.mp3|1790|Leroy's Holiday Job|1948-12-01|xm",
-     "The Great Gildersleeve 48-12-08 (307) Disappearing Christmas Presents.mp3|1790|Disappearing Christmas Presents|1948-12-08|xm",
-     "The Great Gildersleeve 48-12-22 (309) Christmas Eve at Gildersleeve's.mp3|1790|Christmas Eve at Gildersleeve's|1948-12-22|xm",
-     "The Great Gildersleeve 49-12-14 (345) The Christmas Spirit.mp3|1753|The Christmas Spirit|1949-12-14|xm",
-     "The Great Gildersleeve 50-12-20 (387) Christmas Show - A Present for Kathryn.mp3|1790|Christmas Show - A Present for Kathryn|1950-12-20|xm",
-     "The Great Gildersleeve 50-12-27 (388) Gildy-Bullard Double Date New Year's Eve.mp3|1789|Gildy-Bullard Double Date New Year's Eve|1950-12-27|ny",
-     "The Great Gildersleeve 51-12-12 (425) Leroy Selling Christmas Trees.mp3|1793|Leroy Selling Christmas Trees|1951-12-12|xm",
      "The Great Gildersleeve 51-12-19 (426) Christmas Show.mp3|1774|Christmas Show|1951-12-19|xm",
-     "The Great Gildersleeve 51-12-26 (427) Opening Last Christmas Presents.mp3|3596|Opening Last Christmas Presents|1951-12-26|xm",
-     "The Great Gildersleeve 52-12-24 (478) Gildy and Leroy Alone for Christmas.mp3|1790|Gildy and Leroy Alone for Christmas|1952-12-24|xm",
-     "The Great Gildersleeve 52-12-31 (479) New Year's Eve with Peavey.mp3|1829|New Year's Eve with Peavey|1952-12-31|ny",
-     "The Great Gildersleeve 53-12-02 (527) Gildy Earns Christmas Money Selling Insurance.mp3|1813|Gildy Earns Christmas Money Selling Insurance|1953-12-02|xm",
-     "The Great Gildersleeve 53-12-16 (529) Gildy and Hooker Feud at Christmas.mp3|1784|Gildy and Hooker Feud at Christmas|1953-12-16|xm",
-     "The Great Gildersleeve 53-12-30 (531) New Year's Eve at Home with Leroy.mp3|1800|New Year's Eve at Home with Leroy|1953-12-30|ny"
+     "The Great Gildersleeve 53-12-16 (529) Gildy and Hooker Feud at Christmas.mp3|1784|Gildy and Hooker Feud at Christmas|1953-12-16|xm"
+    ]
+   },
+   {
+    "i": "TheGreatGildersleeveTheHaroldPearyYears",
+    "n": "The Great Gildersleeve",
+    "e": [
+     "1941-12-21 Gift for Fibber McGee.mp3|1769|Christmas Gift for Fibber McGee|1941-12-21|xm",
+     "1942-12-20 Christmas Program.mp3|1778|Christmas Program|1942-12-20|xm"
+    ]
+   },
+   {
+    "i": "BDP_GreatGildersleeve",
+    "n": "The Great Gildersleeve",
+    "e": [
+     " Great Gildersleeve, The 44-12-31 New Years Eve.mp3|1770|Big New Year's Eve Party|1944-12-31|ny",
+     " Great Gildersleeve, The 45-12-23 Merry Christmas Show.mp3|1771|Christmas Eve at Home|1945-12-23|xm",
+     " Great Gildersleeve, The 45-12-30 New Years's Date.mp3|1770|New Year's Eve at Home|1945-12-30|ny",
+     " Great Gildersleeve, The 47-01-01 THE NEW YEAR'S PARTY.mp3|1770|Big New Year's Costume Ball|1947-01-01|ny",
+     " Great Gildersleeve, The 47-12-10 Christmas Shopping.mp3|1771|Christmas Shopping|1947-12-10|xm",
+     " Great Gildersleeve, The 47-12-31 Ney Years Eve Parties.mp3|1771|New Year's Eve Parties|1947-12-31|ny",
+     " Great Gildersleeve, The 48-12-01 Leroy's Holiday Job.mp3|1771|Leroy's Holiday Job|1948-12-01|xm",
+     " Great Gildersleeve, The 48-12-09 Disappearing Christmas Presents.mp3|1771|Disappearing Christmas Presents|1948-12-08|xm",
+     " Great Gildersleeve, The 48-12-22 Christmas Eve At Gildersleeve's.mp3|1770|Christmas Eve at Gildersleeve's|1948-12-22|xm",
+     " Great Gildersleeve, The 49-12-14 THE CHRISTMAS SPIRIT IS HERE.mp3|1770|The Christmas Spirit|1949-12-14|xm",
+     " Great Gildersleeve, The 50-12-20 A Present for Kathryn.mp3|1771|Christmas Show - A Present for Kathryn|1950-12-20|xm",
+     " Great Gildersleeve, The 50-12-27 News Year's Double Date.mp3|1771|Gildy-Bullard Double Date New Year's Eve|1950-12-27|ny",
+     " Great Gildersleeve, The 51-12-12 Selling Christmas Trees.mp3|1771|Leroy Selling Christmas Trees|1951-12-12|xm",
+     " Great Gildersleeve, The 52-12-24 Alone for Christmas.mp3|1800|Gildy and Leroy Alone for Christmas|1952-12-24|xm",
+     " Great Gildersleeve, The 52-12-31 Old Flames.mp3|1801|New Year's Eve with Peavey|1952-12-31|ny",
+     " Great Gildersleeve, The 53-12-02 Christmas Money.mp3|1800|Gildy Earns Christmas Money Selling Insurance|1953-12-02|xm",
+     " Great Gildersleeve, The 53-12-30 New Year's Eve with Iene.mp3|1801|New Year's Eve at Home with Leroy|1953-12-30|ny"
+    ]
+   },
+   {
+    "i": "TheGreatGildersleeveTheWillardWatermanYears",
+    "n": "The Great Gildersleeve",
+    "e": [
+     "1951-12-26 Opening Last Christmas Presents.mp3|1790|Opening Last Christmas Presents|1951-12-26|xm"
     ]
    },
    {
@@ -429,11 +477,17 @@
      "PhilHarris50-12-24160AnnualChristmasShowWithAndyDevine.mp3|1773|Annual Christmas Show With Andy Devine|1950-12-24|xm",
      "PhilHarris50-12-31161SponsorsNewYearsEveParty.mp3|1775|Sponsor's New Year's Eve Party|1950-12-31|ny",
      "PhilHarris51-12-23195StolenChristmasPresents.mp3|1775|Stolen Christmas Presents|1951-12-23|xm",
-     "PhilHarris52-12-21229AliceVolunteersToPlaySantaClaus.mp3|1794|Alice Volunteers to Play Santa Claus|1952-12-21|xm",
      "PhilHarris52-12-28230NewYearsEvePartyAtTheHarrises.mp3|1784|New Year's Eve Party At The Harrises|1952-12-28|ny",
      "PhilHarris53-12-25270HostingFrenchRefugeeKidsForChristmas.mp3|1780|Hosting French Refugee Kids for Christmas|1953-12-25|xm",
      "PhilHarris54-01-01271PhilGivesUpSmokingForTheNewYear.mp3|1782|Phil Gives Up Smoking For the New Year|1954-01-01|ny",
      "PhilHarris54-01-08272AnEnglishDinnerForANewYear.mp3|1770|An English Dinner for a New Year|1954-01-08|ny"
+    ]
+   },
+   {
+    "i": "PhilHarris1952-54",
+    "n": "The Phil Harris–Alice Faye Show",
+    "e": [
+     "521221 Women's Club Santa Claus.mp3|1786|Alice Volunteers to Play Santa Claus|1952-12-21|xm"
     ]
    },
    {
@@ -455,8 +509,14 @@
      "Father Knows Best (062) 1950-12-21 A Hans Christian Andersen Christmas.mp3|1771|A Hans Christian Andersen Christmas|1950-12-21|xm",
      "Father Knows Best (105) 1951-12-13 Planning a Christmas Party.mp3|1769|Planning a Christmas Party|1951-12-13|xm",
      "Father Knows Best (152) 1952-12-25 Shared Christmas Gifts.mp3|1745|Shared Christmas Gifts|1952-12-25|xm",
-     "Father Knows Best (204) 1953-12-24 An Old Fashioned Christmas.mp3|1787|An Old Fashioned Christmas|1953-12-24|xm",
      "Father Knows Best (205) 1953-12-31 New Year's Sitter.mp3|1778|New Year's Sitter|1953-12-31|ny"
+    ]
+   },
+   {
+    "i": "69abafde-ad21-4856-b8a5-35a62c92346f",
+    "n": "Father Knows Best",
+    "e": [
+     "e70f456ecf64172c150ff2954e592fcc134456bb31a04ea9dde46def06efbb3a.mp3|1787|An Old Fashioned Christmas|1953-12-24|xm"
     ]
    },
    {
@@ -501,8 +561,14 @@
     "i": "OTRR_Jack_Benny_Singles_1953-1954",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1953-12-13 Jack buys Don dates for Christmas.mp3|1762|Jack buys Don dates for Christmas|1953-12-13|xm",
-     "JB 1953-12-20 Cactus Christmas tree.mp3|1744|Cactus Christmas tree|1953-12-20|xm"
+     "JB 1953-12-13 Jack buys Don dates for Christmas.mp3|1762|Jack buys Don dates for Christmas|1953-12-13|xm"
+    ]
+   },
+   {
+    "i": "0f87b4ce-ca7d-45fc-b083-c8236ae2013b",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1953-12-20 Cactus Christmas tree - 90bc57ac4752701b.mp3|1774|Cactus Christmas tree|1953-12-20|xm"
     ]
    },
    {
@@ -534,8 +600,14 @@
     "i": "OTRR_Jack_Benny_Singles_1946-1947",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1946-12-08 Christmas Shopping - Shoelaces For Don.mp3|1773|Christmas Shopping - Shoelaces For Don|1946-12-08|xm",
      "JB 1946-12-22 Christmas party at Birmingham General Hospital.mp3|1406|Christmas party at Birmingham General Hospital|1946-12-22|xm"
+    ]
+   },
+   {
+    "i": "TheJackBennyProgram",
+    "n": "The Jack Benny Program",
+    "e": [
+     "1946-12-08-599JackBuysDonShoeLacesForChristmas.mp3|1770|Christmas Shopping - Shoelaces For Don|1946-12-08|xm"
     ]
    },
    {
@@ -572,8 +644,14 @@
     "i": "OTRR_Jack_Benny_Singles_1954-1955",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1954-12-05 Jack buys oil paints for Don for Christmas.mp3|1739|Jack buys oil paints for Don for Christmas|1954-12-05|xm",
      "JB 1954-12-19 Christmas in Palm Springs.mp3|1770|Christmas in Palm Springs|1954-12-19|xm"
+    ]
+   },
+   {
+    "i": "3fc8ae45-9205-4dc1-8b45-500f914fe642",
+    "n": "The Jack Benny Program",
+    "e": [
+     "JB 1954-12-05 Jack buys oil paints for Don for Christmas - 1dae308ff6ccb673.mp3|1770|Jack buys oil paints for Don for Christmas|1954-12-05|xm"
     ]
    },
    {

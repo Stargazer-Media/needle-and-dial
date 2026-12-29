@@ -202,7 +202,7 @@
    [
     "03-26",
     "18:30",
-    "Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3"
+    "60b24355-56fc-4158-8a78-a3acd707ca52/The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter - a0bd951503cdead3.mp3"
    ],
    [
     "03-26",
@@ -307,7 +307,7 @@
    [
     "03-28",
     "07:00",
-    "Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 43-04-25 (079) Rabbits.mp3"
+    "BDP_GreatGildersleeve/ Great Gildersleeve, The 43-04-25 Rabbits.mp3"
    ],
    [
     "03-28",
@@ -427,7 +427,7 @@
    [
     "03-28",
     "19:00",
-    "OTRR_Jack_Benny_Singles_1947-1948/JB 1948-03-28 Your money or your life - Ronald Colman's Oscar is stolen.mp3"
+    "53a9eb54-0a68-4b06-9a7a-83702c4e4e89/1948-03-28_649 - 3cec295d77b04ba6.mp3"
    ],
    [
     "03-28",
@@ -494,7 +494,7 @@
    [
     "03-28",
     "16:30",
-    "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1959-03-29 630 The Jimmy Carter Matter.mp3"
+    "YTJD1959JanuarytoJune/YTJD 1959-03-29 Jimmy Carter Matter WROW.mp3"
    ],
    [
     "03-28",
@@ -509,7 +509,7 @@
    [
     "03-28",
     "18:00",
-    "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1962-04-22 786 The Skidmore Matter.mp3"
+    "YTJD1962JanuarytoMayKramer/YTJD 1962-04-22 Skidmore Matter WCCO-Minneapolis.mp3"
    ],
    [
     "03-28",
@@ -586,12 +586,12 @@
    [
     "03-28",
     "19:00",
-    "OTRR_Suspense_Singles/Suspense 580406 745 Just One Happy Little Family (128-44) 22868  23m42s AFRS.mp3"
+    "BDP_Suspense/Suspense 58-04-06 Just One Happy Little Family (AFRS).mp3"
    ],
    [
     "03-28",
     "19:30",
-    "OTRR_Suspense_Singles/Suspense 590329 796 John Barbey and Son (64-44) 12276 24m49s.mp3"
+    "TSP590329/Suspense 1959-03-29 John Barbey and Son NETWORK.mp3"
    ],
    [
     "03-28",
@@ -613,7 +613,7 @@
    [
     "03-28",
     "14:00",
-    "OTRR_Gunsmoke_Singles/Gunsmoke 56-04-01 (208) How to Sell a Ranch.mp3"
+    "BDP_Gunsmoke/Gunsmoke #208 56-04-01 How To Sell A Ranch.mp3"
    ],
    [
     "03-28",
@@ -628,12 +628,12 @@
    [
     "03-28",
     "15:30",
-    "OTRR_Gunsmoke_Singles/Gunsmoke 59-03-29 (364) Laurie's Suitor.mp3"
+    "gunsmoke-610319-ep-467-joe-phy/Gunsmoke 590329 Ep364  Laurie's Suitor.mp3"
    ],
    [
     "03-28",
     "16:00",
-    "OTRR_Gunsmoke_Singles/Gunsmoke 60-04-17 (419) Solomon River.mp3"
+    "BDP_Gunsmoke/Gunsmoke 60-04-17 Solomon River (29).mp3"
    ],
    [
     "03-28",
@@ -962,8 +962,7 @@
     "i": "OTRR_Jack_Benny_Singles_1947-1948",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1948-03-21 The Benny printing press - Ronald Colman wins the Oscar.mp3|1800|Ronald Colman Wins the Oscar|1948-03-21",
-     "JB 1948-03-28 Your money or your life - Ronald Colman's Oscar is stolen.mp3|1800|Your Money or Your Life|1948-03-28"
+     "JB 1948-03-21 The Benny printing press - Ronald Colman wins the Oscar.mp3|1800|Ronald Colman Wins the Oscar|1948-03-21"
     ]
    },
    {
@@ -1072,9 +1071,7 @@
     "i": "Otrr_The_Great_Gildersleeve_Singles",
     "n": "The Great Gildersleeve",
     "e": [
-     "The Great Gildersleeve 53-04-01 (492) Easter Sunrise Service.mp3|1726|Easter Sunrise Service|1953-04-01",
-     "The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter.mp3|1333|The Family Prepares for Easter|1957-04-16",
-     "The Great Gildersleeve 43-04-25 (079) Rabbits.mp3|1789|Rabbits|1943-04-25"
+     "The Great Gildersleeve 53-04-01 (492) Easter Sunrise Service.mp3|1726|Easter Sunrise Service|1953-04-01"
     ]
    },
    {
@@ -1141,6 +1138,13 @@
     "n": "The Couple Next Door",
     "e": [
      "The Couple Next Door 1960-04-15 (598) Good Friday Church Service - c25a2215f24848e6.mp3|836|Good Friday Church Service|1960-04-15"
+    ]
+   },
+   {
+    "i": "60b24355-56fc-4158-8a78-a3acd707ca52",
+    "n": "The Great Gildersleeve",
+    "e": [
+     "The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter - a0bd951503cdead3.mp3|1354|The Family Prepares for Easter|1957-04-16"
     ]
    },
    {
@@ -1262,6 +1266,13 @@
     "n": "Fibber McGee and Molly",
     "e": [
      "550410 The Mystery Movie.mp3|862|Horror Movie at the Bijou|1955-04-10"
+    ]
+   },
+   {
+    "i": "BDP_GreatGildersleeve",
+    "n": "The Great Gildersleeve",
+    "e": [
+     " Great Gildersleeve, The 43-04-25 Rabbits.mp3|1770|Rabbits|1943-04-25"
     ]
    },
    {
@@ -1419,6 +1430,13 @@
     ]
    },
    {
+    "i": "53a9eb54-0a68-4b06-9a7a-83702c4e4e89",
+    "n": "The Jack Benny Program",
+    "e": [
+     "1948-03-28_649 - 3cec295d77b04ba6.mp3|1756|Your Money or Your Life|1948-03-28"
+    ]
+   },
+   {
     "i": "4e6c29e1-f468-4323-b906-e2ccefcc43d3",
     "n": "The Phil Harris–Alice Faye Show",
     "e": [
@@ -1470,10 +1488,22 @@
     "n": "Yours Truly, Johnny Dollar",
     "e": [
      "YTJD 1958-04-06 581 The Eastern-Western Matter [AFRTS].mp3|1438|The Eastern-Western Matter|1958-04-06",
-     "YTJD 1959-03-29 630 The Jimmy Carter Matter.mp3|1467|The Jimmy Carter Matter|1959-03-29",
      "YTJD 1960-04-17 684 The Deadly Swamp Matter.mp3|1514|The Deadly Swamp Matter|1960-04-17",
-     "YTJD 1961-04-02 732 The Wrong Sign Matter.mp3|1429|The Wrong Sign Matter|1961-04-02",
-     "YTJD 1962-04-22 786 The Skidmore Matter.mp3|1477|The Skidmore Matter|1962-04-22"
+     "YTJD 1961-04-02 732 The Wrong Sign Matter.mp3|1429|The Wrong Sign Matter|1961-04-02"
+    ]
+   },
+   {
+    "i": "YTJD1959JanuarytoJune",
+    "n": "Yours Truly, Johnny Dollar",
+    "e": [
+     "YTJD 1959-03-29 Jimmy Carter Matter WROW.mp3|1495|The Jimmy Carter Matter|1959-03-29"
+    ]
+   },
+   {
+    "i": "YTJD1962JanuarytoMayKramer",
+    "n": "Yours Truly, Johnny Dollar",
+    "e": [
+     "YTJD 1962-04-22 Skidmore Matter WCCO-Minneapolis.mp3|1500|The Skidmore Matter|1962-04-22"
     ]
    },
    {
@@ -1544,9 +1574,7 @@
     "e": [
      "Suspense 570421 695 Chicken Feed (64-44) 13243 27m34s.mp3|1654|Chicken Feed|1957-04-21",
      "Suspense 600417 849 Tonight at 5 -55 (64-32) 16059 32m53s.mp3|2014|Tonight at 5:55|1960-04-17",
-     "Suspense 620422 922 The Curse of Kamoshek (64-44) 11093 22m17s.mp3|1378|The Curse of Kamoshek|1962-04-22",
-     "Suspense 580406 745 Just One Happy Little Family (128-44) 22868  23m42s AFRS.mp3|1443|Just One Happy Little Family|1958-04-06",
-     "Suspense 590329 796 John Barbey and Son (64-44) 12276 24m49s.mp3|1530|John Barbey and Son|1959-03-29"
+     "Suspense 620422 922 The Curse of Kamoshek (64-44) 11093 22m17s.mp3|1378|The Curse of Kamoshek|1962-04-22"
     ]
    },
    {
@@ -1554,6 +1582,20 @@
     "n": "Quiet, Please",
     "e": [
      "aa86a4784c077edc106a3db6678ddc575c1e3c8444dab566167f26b51d82aa72.mp3|1772|Shadow of the Wings|1949-04-17"
+    ]
+   },
+   {
+    "i": "BDP_Suspense",
+    "n": "Suspense",
+    "e": [
+     "Suspense 58-04-06 Just One Happy Little Family (AFRS).mp3|1440|Just One Happy Little Family|1958-04-06"
+    ]
+   },
+   {
+    "i": "TSP590329",
+    "n": "Suspense",
+    "e": [
+     "Suspense 1959-03-29 John Barbey and Son NETWORK.mp3|1503|John Barbey and Son|1959-03-29"
     ]
    },
    {
@@ -1582,15 +1624,27 @@
     ]
    },
    {
+    "i": "BDP_Gunsmoke",
+    "n": "Gunsmoke",
+    "e": [
+     "Gunsmoke #208 56-04-01 How To Sell A Ranch.mp3|1471|How to Sell a Ranch|1956-04-01",
+     "Gunsmoke 60-04-17 Solomon River (29).mp3|1741|Solomon River|1960-04-17"
+    ]
+   },
+   {
     "i": "OTRR_Gunsmoke_Singles",
     "n": "Gunsmoke",
     "e": [
-     "Gunsmoke 56-04-01 (208) How to Sell a Ranch.mp3|1491|How to Sell a Ranch|1956-04-01",
      "Gunsmoke 57-04-21 (263) Bear Trap.mp3|1481|Bear Trap|1957-04-21",
      "Gunsmoke 58-04-06 (313) Yorky.mp3|1284|Yorky|1958-04-06",
-     "Gunsmoke 59-03-29 (364) Laurie's Suitor.mp3|1797|Laurie's Suitor|1959-03-29",
-     "Gunsmoke 60-04-17 (419) Solomon River.mp3|1729|Solomon River|1960-04-17",
      "Gunsmoke 61-04-02 (469) Chester's Inheritance.mp3|1453|Chester's Inheritance|1961-04-02"
+    ]
+   },
+   {
+    "i": "gunsmoke-610319-ep-467-joe-phy",
+    "n": "Gunsmoke",
+    "e": [
+     "Gunsmoke 590329 Ep364  Laurie's Suitor.mp3|1763|Laurie's Suitor|1959-03-29"
     ]
    },
    {
