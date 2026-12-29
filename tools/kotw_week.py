@@ -851,9 +851,39 @@ def checks(monday, slots):
     return bad
 
 
-def report(monday, days):
-    """The drafted days, to read: each program's stretches, and what didn't fit."""
-    hms, L = lambda t: f'{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}', [f'# KOTW, the week of {monday}', '', 'Drafted by `tools/kotw_week.py`. Times are Central; a program\'s stretches of sound, its breaks between them.', '']
+def recordings(slots):
+    """The recordings a week's slots play, each as item/file."""
+    return {f"{p['i']}/{p['e'].split('|')[0]}" for s in slots for p in s['p']}
+
+
+def empty(on, off, stretches):
+    """About how many seconds of a day on the air have nothing to play, from its stretches of sound, (start, end) each: where
+    ten minutes and more go by with no show, all but a break's three minutes, and six for the news and the weather that open
+    an hour. The interval signal has them (within 4% of what the engine gives three weeks of March 2027)."""
+    t, out = on, 0
+    for a, b in [*sorted(stretches), (off, off)]:
+        if a - t > 600:
+            out += a - t - 180 - 360 * sum(t <= h < a for h in range(0, 86400, 3600))
+        t = max(t, b)
+    return out
+
+
+def standing(slots, points, days):
+    """How a week stands, in a sentence: laid out by hand, or a draft nobody has been through, and how much of that is empty
+    (audit O21, 29 Dec 2026: such weeks were half interval signal, and nothing said so)."""
+    files = recordings(slots)
+    read = sum(bool(points.get(f, {}).get('read')) for f in files)
+    if ndlib.by_hand(read, len(files)):
+        return f'Laid out by hand: the breaks of {read} of its {len(files)} recordings are read.'
+    hours = lambda s: f'{s / 3600:.0f}'  # noqa: E731
+    quiet = sum(empty(d.on, d.off, [(t, t + math.ceil(b - a)) for s in ss for _, a, b, t in s['p']]) for _, ss, d in days)
+    return (f'A draft nobody has been through: the breaks of {read} of its {len(files)} recordings are read, {len(files - set(points))} are not measured, '
+            f'and about {hours(quiet)} of its {hours(sum(d.off - d.on for _, _, d in days))} hours on the air have nothing but the interval signal.')
+
+
+def report(monday, days, stands=''):
+    """The drafted days, to read: how the week stands (standing), each program's stretches, and what didn't fit."""
+    hms, L = lambda t: f'{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}', [f'# KOTW, the week of {monday}', '', 'Drafted by `tools/kotw_week.py`. Times are Central; a program\'s stretches of sound, its breaks between them.', *(['', stands] if stands else []), '']
     for day, slots, d in days:
         breaks = d.off - max(d.on, slots[0]['p'][0][3]) - sum(math.ceil(b - max(a, a + d.on - t)) for s in slots for _, a, b, t in s['p'])
         L += [f'## {day:%A, %d %B %Y}', '', f'On the air {hms(d.on)} to {hms(d.off)}, {breaks / (d.off - d.on):.0%} of it breaks and news.', '']
@@ -931,16 +961,17 @@ def main():
         slots, days = draft(monday, air, points, a.since, marked)
         wrong = checks(monday, slots)
         cat = dict(cat, sh=shows(slots, cat['sh']), weeks=dict(cat.get('weeks', {}), **{monday: kept + slots}))
-        unmeasured = sorted({f"{p['i']}/{p['e'].split('|')[0]}" for s in slots for p in s['p']} - set(points))
+        unmeasured, stands = sorted(recordings(slots) - set(points)), standing(kept + slots, points, days)
         inexact = sorted({f"{p['i']}/{p['e'].split('|')[0]}" for s in slots for p in s['p'] if 'by' not in p and float(p['e'].split('|')[3]) > 0})
         print(f"KOTW, the week of {monday}: {len(slots)} programs, {sum(len(s['p']) for s in slots)} stretches of sound; {len(unmeasured)} recordings not measured" + (f", {', '.join(unmeasured[:6])}" if unmeasured else '') + (f"; {len(inexact)} started partway without their bytes, so a browser may land seconds off, {', '.join(inexact[:6])}" if inexact else ''))
-        for file in sorted({f"{p['i']}/{p['e'].split('|')[0]}" for s in slots for p in s['p']}):
+        print(f'  {stands}')
+        for file in sorted(recordings(slots)):
             if 'ask' in points.get(file, ()):  # its station's commercials may be in it still (tools/kotw_points.py, doubts())
                 print(f"  to read, and settle in research/kotw/heard.json: {file}, " + ', '.join(f'{a / 60:.1f} to {b / 60:.1f} minutes in' for a, b in points[file]['ask']))
         for day, _, d in days:
             for n in d.notes:
                 print(f'  {day:%a} {n}')
-        texts.append(report(monday, days))
+        texts.append(report(monday, days, stands))
         bad += wrong
     if bad:
         sys.exit('not written:\n  ' + '\n  '.join(bad))

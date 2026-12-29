@@ -35,7 +35,7 @@ recordings, or a pull request that changes `audio/`, `news/`, `catalog/` or `sna
    python3 -m http.server -d dist    # then open http://localhost:8000/
    ```
 
-3. Run the checks: `npm test`, or `npm run ci` for those that need Chrome too. They take about 6 and 15 minutes.
+3. Run the checks: `npm test`, or `npm run ci` for those that need Chrome too. They take about 10 and 20 minutes.
 4. If listeners will notice the change, say so in `src/updates.json`. A big one needs a pop-up too:
    [Say it's new](docs/adding-a-station.md#say-its-new) has how.
 5. Start any new source file with the license line, as the others do: `// SPDX-License-Identifier: MPL-2.0`, with `#` for
