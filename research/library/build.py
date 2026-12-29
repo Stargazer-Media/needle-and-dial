@@ -1431,27 +1431,37 @@ def picked(key):
     return dict(sorted(out.items(), key=lambda x: -sum(len(r['e']) for r in x[1]))), why
 
 
+def in_order(e):
+    """Where an episode's line comes in its set: by its date, those without one last."""
+    return (e.split('|') + [''] * 4)[3] or '9999', e
+
+
 def swaps(key):
     """The recordings of a station's sets whose place another copy of the same broadcast takes: the damaged ones, each with
     the sound copy found for it (swaps.json), then those that somebody has posted clearer since (clearer_swaps.json.gz, which
     research/comedies/clearer.py writes). [{was, now, and a title and date where the set has them wrong}]"""
     found = load('clearer_swaps')['year'].get(key, {})
-    return [*read('research', 'library', 'swaps.json').get(key, []), *({'n': n, 'was': r[:2], 'now': r[3:]} for n, rows in found.items() for r in rows)]
+    return [*read('research', 'library', 'swaps.json').get(key, []), *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for n, rows in found.items() for r in rows)]
 
 
 def unswapped(rows, changes):
-    """A station's sets without the copies that took another recording's place, a set that one had split in two whole
-    again: otr() then puts the recordings themselves back, from their sets, and swapped() makes the changes afresh, so a
-    second build makes the same catalog."""
-    copies, out, first = {tuple(x['now'][:2]) for x in changes}, [], {}
+    """A station's sets as they were before the changes, so that a second build makes the same catalog: each copy's
+    recording back in its set, where the change says how long it is (secs). Otherwise the copy is only taken out, and otr()
+    finds the recording in its set again. A set that a change had split in two is whole again."""
+    back, out, again = {tuple(x['now'][:2]): x for x in changes}, {}, set()
     for s in rows:
-        lines = [e for e in s['e'] if (s['i'], e.split('|')[0]) not in copies]
-        if lines and (s['i'], s['n']) in first:
-            first[s['i'], s['n']]['e'] += lines
-        elif lines:
-            out.append({**s, 'e': lines})
-            first[s['i'], s['n']] = out[-1]
-    return out
+        for e in s['e']:
+            (name, _secs, rest), x = e.split('|', 2), None
+            at = (s['i'], name)
+            while at in back:
+                x = back[at]
+                at = tuple(x['was'])
+            if x is None or x.get('secs'):
+                out.setdefault((at[0], s['n']), {**s, 'i': at[0], 'e': []})['e'].append(e if x is None else f"{at[1]}|{x['secs']}|{rest}")
+                again |= {(at[0], s['n'])} if x else set()
+    for row in again:
+        out[row]['e'].sort(key=in_order)
+    return list(out.values())
 
 
 def swapped(rows, changes):
@@ -1554,7 +1564,7 @@ def otr(screen):
                 lines.append(f'{fname}|{round(secs)}|{t}|{d}')
             if not lines:
                 continue
-            have['e'] = sorted(lines, key=lambda e: ((e.split('|') + [''] * 4)[3] or '9999', e))
+            have['e'] = sorted(lines, key=in_order)
             if sid not in by:
                 by[sid] = have
                 order.append(sid)

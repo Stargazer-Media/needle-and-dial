@@ -562,16 +562,20 @@ def line(n, d=''):
     return f'{n}.mp3|1700|Story {n}|{d}'
 
 
-sets = [{'i': 'dated', 'n': 'A', 'e': [line(n, f'1950-01-0{n}') for n in (1, 2, 3, 4)]}, {'i': 'undated', 'n': 'B', 'e': [line(n) for n in (5, 6, 7)]}, {'i': 'other', 'n': 'C', 'e': [line(8, '1951-01-08'), line(9, '1951-01-09'), line(10, '1951-01-09')]}]
+sets = [{'i': 'dated', 'n': 'A', 'e': [line(n, f'1950-01-0{n}') for n in (1, 2, 3, 4)]}, {'i': 'undated', 'n': 'B', 'e': [line(n) for n in (5, 6, 7)]}, {'i': 'other', 'n': 'C', 'e': [line(8, '1951-01-08'), line(9, '1951-01-09'), line(99, '1951-01-09')]}]
 changes = [*({'n': n, 't': f'Story {k}', 'd': d, 'was': [i, f'{k}.mp3'], 'now': [j, f'{k}b.mp3', 1710]}
              for i, j, n, k, d in (('dated', 'sound', 'A', 2, '1950-01-02'), ('undated', 'sound', 'B', 6, ''), ('other', 'other', 'C', 8, '1951-01-08'))),
            *({'n': n, 'was': [i, was], 'now': [j, now, 1720]} for i, was, j, now, n in (('sound', '2b.mp3', 'clear', '2c.mp3', 'A'), ('dated', '4.mp3', 'clear', '4c.mp3', 'A'), ('other', '9.mp3', 'clear', '9c.mp3', 'C')))]
 got = lib.swapped(sets, changes)
 check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in got] == [('dated', ['1.mp3', '3.mp3']), ('clear', ['2c.mp3', '4c.mp3']), ('undated', ['5.mp3']), ('sound', ['6b.mp3']), ('undated', ['7.mp3']),
-                                                                     ('other', ['8b.mp3']), ('clear', ['9c.mp3']), ('other', ['10.mp3'])]
+                                                                     ('other', ['8b.mp3']), ('clear', ['9c.mp3']), ('other', ['99.mp3'])]
       and got[1]['e'] == ['2c.mp3|1720|Story 2|1950-01-02', '4c.mp3|1720|Story 4|1950-01-04'] and got[1]['n'] == 'A', f'swapped: each copy in its place, under its title and date ({got})')
-check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in lib.unswapped(got, changes)] == [('dated', ['1.mp3', '3.mp3']), ('undated', ['5.mp3', '7.mp3']), ('other', ['10.mp3'])],
+check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in lib.unswapped(got, changes)] == [('dated', ['1.mp3', '3.mp3']), ('undated', ['5.mp3', '7.mp3']), ('other', ['99.mp3'])],
       f'unswapped: the sets as they were, less those whose place another took ({lib.unswapped(got, changes)})')
+again = [{**x, 'secs': 1700} for x in changes]
+got = [lib.unswapped(lib.swapped(sets, again), again)]
+got.append(lib.swapped(got[0], again))
+check(got == [sets, lib.swapped(sets, again)], f'unswapped: each recording back in its set, where the change says how long it is, and the same sets from a second build ({got})')
 tried = 0
 for key in lib.STATIONS:
     on = {(s['i'], e.split('|')[0]): (s['n'], *e.split('|')[2:]) for s in json.loads((ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))['s'] for e in s['e']}
