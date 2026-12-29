@@ -138,7 +138,7 @@ name the-fat-man: An hour of The Fat Man.
 name the-avenger: An hour of The Avenger.
 promo christmas-greeting: Merry Christmas from Whodunit, six-forty. Even private eyes take Christmas off.
 promo newyear-greeting: Happy New Year from Whodunit, six-forty. Another year, another case.
-promo easter: Easter Sunday, two cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.
+promo easter: Easter Sunday, three cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.
 promo easter-greeting: Happy Easter from Whodunit, six-forty. Somebody hid the eggs, and we mean to find out who.
 
 == midnight af_nicole seven-sixty
