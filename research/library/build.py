@@ -1482,6 +1482,12 @@ def doubles():
     return {tuple(r[:2]) for rows in older_picks()['twice'].values() for r in rows}
 
 
+def at_christmas(key):
+    """What a station plays at Christmas and New Year's (catalog/holiday.json), {(item, file)}: never the year round too, as
+    four of its sets' shows did that were on the air before for_season() kept such back."""
+    return {(x['i'], e.split('|')[0]) for x in read('catalog', 'holiday.json').get(key, {}).get('s', []) for e in x['e']}
+
+
 def without_older(rows):
     """A station's sets without the broadcasts that were added to its older series, by this run's picks or an earlier one's."""
     found = older_picks()
@@ -1603,7 +1609,7 @@ def otr(screen):
         cfgs = more().get(key, {})
         added, kept_back = picked(key)
         cat['s'] = [x for x in unswapped(without_older(cat['s']), swaps(key, ('back', 'year'))) if x['n'] not in cfgs and x['n'] not in added]
-        off = doubles()
+        off = doubles() | at_christmas(key)
         for x in cat['s']:
             rows = [e.split('|') for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES | off]
             x['e'] = ['|'.join([*q[:2], RETITLED.get(q[0], unnoted(q[2])), *q[3:]]) for q in rows]
@@ -1644,7 +1650,7 @@ def otr(screen):
                     why['not of its series'] += 1
                     continue
                 if (sid, fname) in off:
-                    why['on the air under another date'] += 1
+                    why['on the air under another date, or at Christmas'] += 1
                     continue
                 t = TITLES.get((sid, episode_title(raw, fname, name)), episode_title(raw, fname, name))
                 d = date or date_in(raw) or date_in(fname) or ''
