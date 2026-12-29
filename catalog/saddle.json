@@ -69,9 +69,10 @@
 "Gunsmoke 58-04-06 (313) Yorky.mp3|1284|Yorky|1958-04-06",
 "Gunsmoke 58-05-18 (319) The Stallion.mp3|1452|The Stallion|1958-05-18",
 "Gunsmoke 58-06-29 (325) What the Whiskey Drummer Heard.mp3|1521|What the Whiskey Drummer Heard (James Nusser)|1958-06-29",
+"Gunsmoke 58-07-06 (326) Chester's Choice.mp3|1433|Chester's Choice|1958-07-06",
 "Gunsmoke 58-07-13 (327) The Proving Kid.mp3|1240|The Proving Kid|1958-07-13",
 "Gunsmoke 58-07-27 (329) The Cast.mp3|1456|The Cast|1958-07-27",
-"Gunsmoke 58-08-03 (330) Miguel's Daughter.mp3|1174|Miguel's Daughter|1958-08-03",
+"Gunsmoke 58-08-10 (331) A House Ain't a Home.mp3|1498|A House Ain't a Home|1958-08-10",
 "Gunsmoke 58-08-17 (332) The Piano.mp3|1425|The Piano|1958-08-17",
 "Gunsmoke 58-08-24 (333) The Blacksmith.mp3|1502|The Blacksmith (Barney Phillips)|1958-08-24",
 "Gunsmoke 58-08-31 (334) I Thee Wed.mp3|1339|I Thee Wed|1958-08-31",
@@ -244,8 +245,8 @@
 "Gunsmoke 580202 Ep304  Kitty's Killing.mp3|1498|Kitty's Killing|1958-02-02",
 "Gunsmoke 580216 Ep306  Bruger's Folly.mp3|1486|Bruger's Folly|1958-02-16",
 "Gunsmoke 580309 Ep309  Laughing Gas.mp3|1448|Laughing Gas|1958-03-09",
-"Gunsmoke 580706 Ep326  Chester's Choice.mp3|1481|Chester's Choice|1958-07-06",
-"Gunsmoke 580810 Ep331  A House Ain't A Home.mp3|1546|A House Ain't a Home|1958-08-10",
+"Gunsmoke 580330 Ep312  Why Not.mp3|1202|Why Not|1958-03-30",
+"Gunsmoke 580803 Ep330  Miguel's Daughter.mp3|1132|Miguel's Daughter|1958-08-03",
 "Gunsmoke 580921 Ep337  Big Girl Lost.mp3|1493|Big Girl Lost|1958-09-21",
 "Gunsmoke 580928 Ep338  Kitty's Rebellion.mp3|1231|Kitty's Rebellion|1958-09-28",
 "Gunsmoke 581005 Ep339  Tag, You're It.mp3|1204|Tag, You're It|1958-10-05",
@@ -372,7 +373,6 @@
 "Gunsmoke 58-03-02 The Guitar.mp3|1290|The Guitar|1958-03-02",
 "Gunsmoke 58-03-16 Real Sent Johnny.mp3|1501|Real Sent Sonny|1958-03-16",
 "Gunsmoke 58-03-23 Indian.mp3|1501|Indian|1958-03-23",
-"Gunsmoke 58-03-30 Why Not.mp3|1231|Why Not|1958-03-30",
 "Gunsmoke 58-04-13 Livie's Loss.mp3|1440|Livvie's Loss|1958-04-13",
 "Gunsmoke 58-04-20 The Partners.mp3|1410|The Partners|1958-04-20",
 "Gunsmoke 58-04-27 The Souaw.mp3|1440|The Squaw|1958-04-27",
@@ -1515,6 +1515,7 @@
 "TheLoneRanger43-05-071606AWhitePearlButton.mp3|1764|A White Pearl Button|1943-05-07",
 "TheLoneRanger43-05-101607TheCactusKid.mp3|1764|The Cactus Kid|1943-05-10",
 "TheLoneRanger43-05-121608RunSheepRun.mp3|1672|Run, Sheep, Run|1943-05-12",
+"TheLoneRanger43-05-141609Jericho.mp3|1764|Jericho|1943-05-14",
 "TheLoneRanger43-05-171610RawhideOrRhubarb.mp3|1761|Rawhide or Rhubarb|1943-05-17",
 "TheLoneRanger43-05-191611DeathOnFourWheels.mp3|1699|Death on Four Wheels|1943-05-19",
 "TheLoneRanger43-05-211612GoldAndGalena.mp3|1766|Gold and Galena|1943-05-21",
@@ -1987,7 +1988,6 @@
 "TheLoneRanger47-01-132181LawForApacheBend.mp3|1791|Law for Apache Bend|1947-01-13",
 "TheLoneRanger47-05-092231TheColoradoKid.mp3|1792|The Colorado Kid|1947-05-09",
 "TheLoneRanger47-05-122232CityOfTheDead.mp3|1784|City of the Dead|1947-05-12",
-"TheLoneRanger47-05-142233BlotchedBrands.mp3|1794|Blotched Brands|1947-05-14",
 "TheLoneRanger47-05-162234TheBully.mp3|1785|The Bully|1947-05-16",
 "TheLoneRanger47-05-192235JailForSale.mp3|1791|Jail for Sale|1947-05-19",
 "TheLoneRanger47-05-262238TheHoodedQuartet.mp3|1790|The Hooded Quartet|1947-05-26",
@@ -2895,8 +2895,7 @@
 {"i":"The_Lone_Ranger_Page_02","n":"The Lone Ranger","e":[
 "Lone_Ranger_43-03-29_ep1589_Aztec_Mystery.mp3|1755|Aztec Mystery|1943-03-29",
 "Lone_Ranger_43-04-02_ep1591_Murder_Blooms_at_Night.mp3|1755|Murder Blooms at Night|1943-04-02",
-"Lone_Ranger_43-04-09_ep1594_Death_Comes_to_El_Mundo.mp3|1757|Death Comes to El Mundo|1943-04-09",
-"Lone_Ranger_43-05-14_ep1609_Jericho.mp3|1885|Jericho|1943-05-14"]},
+"Lone_Ranger_43-04-09_ep1594_Death_Comes_to_El_Mundo.mp3|1757|Death Comes to El Mundo|1943-04-09"]},
 {"i":"58f1461d-60cf-44ed-8b65-a2719ae7c2f0","n":"The Lone Ranger","e":[
 "Lone_Ranger_43-11-19_ep1690_Stingaree - cb60d97f7a4a9d3d.mp3|1765|Stingaree|1943-11-19"]},
 {"i":"c39291c6-6fa5-4b0d-a035-3082bf318144","n":"The Lone Ranger","e":[
@@ -2919,6 +2918,8 @@
 "Lone_Ranger_46-08-28_ep2122_The_Cross-roads - d5f712d7a0929d9a.mp3|1805|The Cross-roads|1946-08-28"]},
 {"i":"18c89e9d-d2e4-45b0-9f74-9c36ed935d1d","n":"The Lone Ranger","e":[
 "Lone_Ranger_47-01-15_ep2182_From_Outer_Space_-_Meteor_I - a01845fef8bed72e.mp3|1764|From Outer Space|1947-01-15"]},
+{"i":"f6908a8e-ac59-4200-bd51-498fa51be9da","n":"The Lone Ranger","e":[
+"TheLoneRanger47-05-142233BlotchedBrands - 3a8ef27aa4e6d1e6.mp3|1737|Blotched Brands|1947-05-14"]},
 {"i":"96597d93-dd4e-4c6d-bdb7-9c702e6e87df","n":"The Lone Ranger","e":[
 "TheLoneRanger47-05-212236TheWildHorse - 42faa3f7874a3c80.mp3|1755|The Wild Horse|1947-05-21"]},
 {"i":"fad15a31-cbc9-4b79-a731-5ddb99a35ef1","n":"The Lone Ranger","e":[

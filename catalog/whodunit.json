@@ -1080,6 +1080,7 @@
 "LGDI 50-06-26 (198) Most Likely to Die.mp3|1753|Most Likely to Die|1950-06-26",
 "LGDI - [HSG_Synd.#048] - The Treasure of Millie's Wharf [500821].mp3|1638|\"The Treasure of Millie's Wharf\"|1950-08-21",
 "LGDI - [HSG_Synd.#041] - The White Elephant [500911].mp3|1636|\"The White Elephant\"|1950-09-11",
+"LGDI 50-09-18 (210) Cover for an Hour.mp3|1757|Cover for an Hour|1950-09-18",
 "LGDI - [HSG_Synd.#040] - Tag You're It [500925].mp3|1646|\"Tag, You're It\"|1950-09-25",
 "LGDI - [HSG_Synd.#045] - The House that Jack Built [501002].mp3|1641|\"The House That Jack Built\"|1950-10-02",
 "LGDI - [HSG_Synd.#046] - It's A Mystery to Me [501016].mp3|1640|It's A Mystery to Me|1950-10-16",
@@ -1275,8 +1276,6 @@
 "lgdi.1950.08.28_High_Card - 5e271d6da71dea58.mp3|1796|\"High Card\"|1950-08-28"]},
 {"i":"12e97745-6e4a-43c3-a0c7-69122199237a","n":"Let George Do It","e":[
 "let_george_do_it_1950-09-04_let_george_do_it_1950_09_04_208_second_degree_affection - 7712aafb5ec9cbda.mp3|1770|Second Degree Affection|1950-09-04"]},
-{"i":"c4cfa5cb-7cf0-4a03-80c4-d6bdd03cd747","n":"Let George Do It","e":[
-"lgdi.1950.09.18_Cover_for_An_Hour - 5bf0c11becd1c8a5.mp3|1763|Cover for an Hour|1950-09-18"]},
 {"i":"960f613e-3326-4fb2-a949-0216b8bed72a","n":"Let George Do It","e":[
 "let_george_do_it_1950-10-09_let_george_do_it_1950_10_09_213_the_spider_and_the_fly - fc2531f539e58ee7.mp3|1757|The Spider and the Fly|1950-10-09"]},
 {"i":"05680675-0ca5-4916-a58f-76c2e69f62cd","n":"Let George Do It","e":[
@@ -2641,7 +2640,6 @@
 "Nick Carter 48-06-13 (344) The Case of the Unexpected Corpse.mp3|1628|The Case of the Unexpected Corpse|1948-06-13",
 "Nick Carter 48-06-27 (346) The Case of the King's Apology.mp3|1532|The Case of the King's Apology|1948-06-27",
 "Nick Carter 48-09-05 (356) The Case of the Quiet Roommate.mp3|1592|The Case of the Quiet Roommate|1948-09-05",
-"Nick Carter 48-09-12 (357) The Case of the Great Impersonation.mp3|1558|The Case of the Great Impersonation|1948-09-12",
 "Nick Carter 48-09-19 (358) The Case of the Homely Bride.mp3|1552|The Case of the Homely Bride|1948-09-19",
 "Nick Carter 48-10-03 (360) The Case of the Substitute Slayer.mp3|1566|The Case of the Substitute Slayer|1948-10-03",
 "Nick Carter 48-10-10 (361) The Case of the Unwanted Wife.mp3|1607|The Case of the Unwanted Wife|1948-10-10",
@@ -2679,6 +2677,7 @@
 "Nick Carter, Master Detective  #267 08-15-48 The Case Of The Professional Beggar.mp3|1617|The Case of the Professional Beggar|1948-08-15",
 "Nick Carter, Master Detective  #268 08-22-48 The Case Of The Red Arrow.mp3|1695|The Case of the Red Arrow|1948-08-22",
 "Nick Carter, Master Detective  #268 48-08-29 Case of the Failing Eyes.mp3|1590|The Case of the Failing Eyes|1948-08-29",
+"Nick Carter, Master Detective  #271 09-12-48 The Case Of The Great Impersonation.mp3|1636|The Case of the Great Impersonation|1948-09-12",
 "Nick Carter, Master Detective  #273 09-26-48 The Case Of The Candidate's Corpse.mp3|1747|The Case of the Candidate's Corpse|1948-09-26"]},
 {"i":"f0476d29-f87c-4c5e-84bc-a46eb05b3b11","n":"Nick Carter, Master Detective","e":[
 "Nick Carter 44-04-27 (061) Kidnapped for Sale, Part 9 - 87f88ab7f4e834e4.mp3|889|Kidnapped for Sale, Part 9|1944-04-27"]},
@@ -2972,7 +2971,6 @@
 "Dangerous Assignment 52-12-10 (137) Riot (Vienna).mp3|1486|Riot (Vienna)|1952-12-10",
 "Dangerous Assignment 52-12-17 (138) Road Sabotage (Turkey).mp3|1470|Road Sabotage (Turkey)|1952-12-17",
 "Dangerous Assignment 53-01-07 (141) Colonel Chan (New Guinea).mp3|1468|Colonel Chan (New Guinea)|1953-01-07",
-"Dangerous Assignment 53-01-14 (142) The Blue Lion (London).mp3|1455|The Blue Lion (London)|1953-01-14",
 "Dangerous Assignment 53-01-21 (143) Leak of Strategic Materials (Burma).mp3|1480|Leak of Strategic Materials (Burma)|1953-01-21",
 "Dangerous Assignment 53-01-28 (144) The Hunt for Charon (Mexico).mp3|1455|The Hunt for Charon (Mexico)|1953-01-28",
 "Dangerous Assignment 53-02-04 (145) Arnold Freed Kidnapped (Greece).mp3|1459|Arnold Freed Kidnapped (Greece)|1953-02-04",
@@ -2998,7 +2996,7 @@
 "DA9363~1.MP3|1762|DA9363~1|",
 "DAB6CC~1.MP3|1754|DAB6CC~1|"]},
 {"i":"134df12b-6a83-4597-9422-e7ba51a15589","n":"Dangerous Assignment","e":[
-"Dangerous_Assignment_49-07-23_003_Nigerian_Safari - be797becc585906b.mp3|1816|On Safari for Nigerian Manganese|1949-07-23"]},
+"Dangerous_Assignment_49-07-23_003_Nigerian_Safari - be797becc585906b.mp3|1762|On Safari for Nigerian Manganese|1949-07-23"]},
 {"i":"f0238071-2858-4fd2-b380-db6cdc1dd329","n":"Dangerous Assignment","e":[
 "9b4d2cb37f89ad0d655d9ac95bed9fcb30ba4ebd75a7c83424d0984b6f433bb0.mp3|1752|Find Missing Japanese Weapons (Panama)|1950-02-06"]},
 {"i":"275934f9-3900-4cc6-9043-97f6cd23f735","n":"Dangerous Assignment","e":[
@@ -3016,6 +3014,8 @@
 "49fe8417b15592cd9109494a2ba6c137f47407cb38f4b975dc0475166c5606fa.mp3|1424|The Smuggling Racket (Havana)|1952-11-05"]},
 {"i":"5631b8e5-46ca-40b1-9170-4580917a189d","n":"Dangerous Assignment","e":[
 "Dangerous Assignment 521126 135 A Nursery Rhyme (192-44) - 3dee19f35ebf8e68.mp3|1462|A Nursery Rhyme (Stockholm)|1952-11-26"]},
+{"i":"8f9a8f25-742c-45a7-8bfe-21fb66500f7f","n":"Dangerous Assignment","e":[
+"Dangerouse Assignment [Aus} xxxx xxx London or Blue Lion - 1d349f8fd611e5be.mp3|1627|The Blue Lion (London)|1953-01-14"]},
 {"i":"86680742-043b-4468-9e82-fd475c6b8bef","n":"Dangerous Assignment","e":[
 "de9a510fa32d20f17185280068e2fbd4da12ed5cbbe7a656253acd008fdd90a4.mp3|1570|Black Market in Jewels (France)|1953-02-25"]},
 {"i":"OTRR_21st_Precinct_Singles","n":"21st Precinct","e":[
@@ -3140,7 +3140,6 @@
 "The Falcon 50-12-10 (311) TCOT Raw Deal.mp3|1734|The Case of the Raw Deal|1950-12-10",
 "TheFalcon51-01-07315TcotInvisibleThug.mp3|1486|The Case of the Invisible Thug|1951-01-07",
 "TheFalcon51-01-21317TcotSubstituteTarget.mp3|1792|The Case of the Substitute Target|1951-01-21",
-"TheFalcon51-01-28318TcotBellicoseBoxer.mp3|1475|The Case of the Bellicose Boxer|1951-01-28",
 "TheFalcon51-02-04319TcotNeighborsNightmare.mp3|1793|The Case of the Neighbor's Nightmare|1951-02-04",
 "TheFalcon51-02-11320TcotMightyMuscle.mp3|1789|The Case of the Mighty Muscle|1951-02-11",
 "TheFalcon51-02-18321TcotSuperfluousMurder.mp3|1791|The Case of the Superfluous Murder|1951-02-18",
@@ -3222,6 +3221,8 @@
 "The Falcon 50-12-17 (312) TCOT Baby Brother - d6e38bad7fa1bc00.mp3|1698|The Case of the Baby Brother|1950-12-17"]},
 {"i":"6c6efbec-845e-415c-9846-7fa37f6bf80a","n":"The Falcon","e":[
 "the_falcon_1951-01-14_the_case_of_the_happy_hoodlum - af9758f3e853bfb6.mp3|1784|The Case of the Happy Hoodlum|1951-01-14"]},
+{"i":"e72606a2-6280-4692-b375-aa0bf2f45235","n":"The Falcon","e":[
+"f6d92df8b0edf9cfbbb32f9c69f3684ec667b5e1976197ca8885a6846fcf86f0.mp3|1792|The Case of the Bellicose Boxer|1951-01-28"]},
 {"i":"OTRR_Sam_Spade_Singles","n":"The Adventures of Sam Spade","e":[
 "LuxRadioTheater1943-02-08TheMalteseFalcon.mp3|3459|Lux Radio Theater The Maltese Falcon|1943-02-08",
 "Sam Spade 1946-08-02 Sam and the Psyche.mp3|1772|Sam and Psyche|1946-08-02",
@@ -3299,11 +3300,11 @@
 "Academy Award 07-03-46 (15) The Maltese Falcon - 4cc581f1457fd775.mp3|1789|Academy Award Theater The Maltese Falcon|1946-07-03"]},
 {"i":"adventures-of-sam-spade-1948-07-04-106-the-rushlight-diamond-caper","n":"The Adventures of Sam Spade","e":[
 "Adventures of Sam Spade 1947-06-15 (51) The Convertible Caper.mp3|1851|The Convertible Caper|1947-06-15",
-"Adventures of Sam Spade 1948-01-25 (83) The Gold Key Caper.mp3|1359|The Gold Key Caper|1948-01-25",
 "Adventures of Sam Spade 1951-03-09 (238) The Spanish Prisoner Caper.mp3|1707|Spanish Prisoner Caper|1951-03-09"]},
 {"i":"sam-spade","n":"The Adventures of Sam Spade","e":[
 "471005_The_Adam_Figg_Caper.mp3|1860|The Adam Figg Caper|1947-10-05",
-"480104_The_One_Hour_Caper.mp3|1860|The One Hour Caper|1948-01-04"]},
+"480104_The_One_Hour_Caper.mp3|1860|The One Hour Caper|1948-01-04",
+"480125_The_Gold_Key_Caper.mp3|1860|The Gold Key Caper|1948-01-25"]},
 {"i":"BDP_AdventuresOfSamSpade","n":"The Adventures of Sam Spade","e":[
 "Adventures of Sam Spade, The #093 48-07-04 The Rushlight Diamond Caper.mp3|1771|The Rushlight Diamond Caper|1948-07-04",
 "Adventures of Sam Spade, The #099 48-08-15 The Critical Author Caper.mp3|1770|The Critical Author Caper|1948-08-15",
@@ -3999,8 +4000,8 @@
 "Xxxx-Xx-Xx_-0007--BlackMuseum_the-Can_-Or_Tin-_Of_Weed_Killer_a.mp3|1558|A Can Of Weedkiller|"]},
 {"i":"OTRR_Black_Museum_Singles","n":"The Black Museum","e":[
 "BlackMuseum-08-TheCanvasBag.Mp3|1483|The Canvas Bag|"]},
-{"i":"otr_blackmuseum","n":"The Black Museum","e":[
-"Xxxx-Xx-Xx_-0009--BlackMuseum_the-Car_Tire_the.mp3|1455|The Car Tire|"]},
+{"i":"ea37883b-0a3d-4586-ae9f-c9d796ff697d","n":"The Black Museum","e":[
+"9d2f18577bf5724be72e4ba1bb64588efe498aa45a012ceaa450e3b2c045c0ab.mp3|1718|The Car Tire|"]},
 {"i":"BDP_BlackMuseum","n":"The Black Museum","e":[
 "Black Museum, The #26 The Champagne Glass (JD REEL 0206).mp3|1613|The Champagne Glass|"]},
 {"i":"OTRR_Black_Museum_Singles","n":"The Black Museum","e":[
@@ -4093,7 +4094,6 @@
 "The Lives of Harry Lime 52-02-29 (31) Hyacinth Patrol.mp3|1745|Hyacinth Patrol|1952-02-29",
 "The Lives of Harry Lime 52-04-04 (36) Fool's Gold.mp3|1747|Fool's Gold|1952-04-04",
 "The Lives of Harry Lime 52-05-09 (41) Vive Le Chance.mp3|1684|Vive Le Chance|1952-05-09",
-"The Lives of Harry Lime 52-05-16 (42) Elusive Vermeer.mp3|1773|Elusive Vermeer|1952-05-16",
 "The Lives of Harry Lime 52-07-25 (52) Greek Meets Greek.mp3|1531|Greek Meets Greek|1952-07-25"]},
 {"i":"TheLivesOfHarryLime","n":"The Lives of Harry Lime","e":[
 "Harry_Lime_51-08-10_02_See_Naples_and_Live.mp3|1720|See Naples and Live|1951-08-10",
@@ -4128,6 +4128,8 @@
 "a55db8bf12569382570c952fb3cf4358fbe1c2caaae18fc74f0898aed28b1df7.mp3|1680|Pleasure Before Business|1952-03-28"]},
 {"i":"12604a43-c02b-4f2f-ab67-1a77ffc3cec9","n":"The Lives of Harry Lime","e":[
 "9e20ff643b33249242b8a9c20f9c2856bcde73ddee5baed0b44f742e97141ae0.mp3|1730|Harry Joins the Circus|1952-04-25"]},
+{"i":"3e819d34-166a-490d-bbdb-d0985fe3210f","n":"The Lives of Harry Lime","e":[
+"f94f42035b12b6d517a186e8e1088efd09bf0790b8e5b160bc815a21c4c4b527.mp3|1718|Elusive Vermeer|1952-05-16"]},
 {"i":"d7efb6f7-9bbf-414b-b23d-cc5ea082c2d7","n":"The Lives of Harry Lime","e":[
 "2c06b47580d0e35246d2e5fb77944d6fd170e352d4c4b646aa9e11f165e72312.mp3|1722|The Hard Way|1952-06-27"]},
 {"i":"OTRR_Jeff_Regan_Singles","n":"Jeff Regan, Investigator","e":[
@@ -4252,6 +4254,7 @@
 "Philo_Vance_48-11-23_020_Tree_Trunk_Murder_Case.mp3|1563|Tree Trunk Murder Case|1948-11-23",
 "Philo_Vance_49-08-16_058_Johnny_a_Murder_Case.mp3|1643|Johnny a Murder Case|1949-08-16",
 "Philo_Vance_49-10-04_065_Black_Gold_Murder_Case.mp3|1587|Black Gold Murder Case|1949-10-04",
+"Philo_Vance_49-10-11_066_Tea_Cup_Murder_Case.mp3|1480|Tea Cup Murder Case|1949-10-11",
 "Philo_Vance_49-10-18_067_Meeker_Murder_Case_aka_Necktie_Murder_Case.mp3|1619|Meeker Murder Case|1949-10-18",
 "Philo_Vance_49-10-25_068_Deathless_Murder_Case.mp3|1648|Deathless Murder Case|1949-10-25",
 "Philo_Vance_50-01-03_078_Tip_Top_Murder_Case.mp3|1618|Tip Top Murder Case|1950-01-03",
@@ -4282,8 +4285,6 @@
 "f9371a013a6d7203920ebdac2de25eeab97b3ed731f739608613502950970746.mp3|1599|Racket Murder Case|1949-07-19"]},
 {"i":"b5424d7e-c12b-4eec-90ac-e4f933379882","n":"Philo Vance","e":[
 "Philo_Vance_49-08-09_057_Deep_Sea_Murder_Case - c72d88378746d4bb.mp3|1597|Deep Sea Murder Case|1949-08-09"]},
-{"i":"0b0f97fa-d6f0-498a-8362-13fb61390720","n":"Philo Vance","e":[
-"Philo_Vance_49-10-11_066_Tea_Cup_Murder_Case - a283e21514ceb44e.mp3|1588|Tea Cup Murder Case|1949-10-11"]},
 {"i":"9a48732f-d843-4c07-a42b-5c8343c275c8","n":"Philo Vance","e":[
 "Philo Vance 500321 089 Jackpot Murder Case - 40e17384e53ca11c.mp3|1571|Jackpot Murder Case|1950-03-21"]},
 {"i":"3371b615-800b-430f-8480-937fee8bb659","n":"Philo Vance","e":[
@@ -4325,15 +4326,15 @@
 "Whitehall 1212 52-07-20 (34) Case of the Unidentified Woman.mp3|1792|Case of the Unidentified Woman|1952-07-20",
 "Whitehall 1212 52-08-10 (37) Case of the Missing Clarinet.mp3|1782|Case of the Missing Clarinet|1952-08-10",
 "Whitehall 1212 52-08-17 (38) Case of Dougall Henry.mp3|1798|Case of Dougal Henry|1952-08-17",
-"Whitehall 1212 52-08-31 (40) Case of the Madden Family.mp3|1772|Case of the Madden Family|1952-08-31"]},
+"Whitehall 1212 52-08-24 (39) Murder of Lady Madge Johnson.mp3|1777|Murder of Lady Madge Johnson|1952-08-24",
+"Whitehall 1212 52-08-31 (40) Case of the Madden Family.mp3|1772|Case of the Madden Family|1952-08-31",
+"Whitehall 1212 52-09-07 (41) Case of the Eaton Brothers.mp3|1783|Case of the Eaton Brothers|1952-09-07"]},
 {"i":"85041b31-3185-4964-8a06-bb88683a04ef","n":"Whitehall 1212","e":[
 "9b4005f260f3120773c2365243b1c08a806a470baaa9fbc6b1e3d230a1a41751.mp3|1707|The Murder of Charles Brooks|1952-01-06"]},
 {"i":"WhiteHall_1212","n":"Whitehall 1212","e":[
 "Whitehall1212_52-07-13_CaseOfTheAnkush.mp3|1800|The Case of the Mahout's Ankush|1952-07-13",
 "Whitehall1212_52-07-27_CaseOfTheMagentaBlottingPad.mp3|1793|The Case Of The Magenta Blotting Pad|1952-07-27",
 "Whitehall1212_52-08-03_MurderOfNoraBrady.mp3|1781|The Case of Nora Brady|1952-08-03",
-"Whitehall1212_52-08-24_MurderOfLadyMadgeJohnson.mp3|1788|Murder of Lady Madge Johnson|1952-08-24",
-"Whitehall1212_52-09-07_CaseOfTheEatonBrothers.mp3|1790|Case of the Eaton Brothers|1952-09-07",
 "Whitehall1212_52-09-14_CaseOfTheWinchesterBottles.mp3|1806|Case of the Winchester Bottles|1952-09-14",
 "Whitehall1212_52-09-21_CaseOfTheInoperativeWireless.mp3|1808|Case of the Inoperative Wireless|1952-09-21",
 "Whitehall1212_52-09-28_CaseOfTheElectricTorch.mp3|1796|The Case Of The Electric Torch|1952-09-28"]},
@@ -4567,12 +4568,12 @@
 "RoguesGallery46-01-03029MurderAtMinden.mp3|1779|Murder At Minden|1946-01-03",
 "RoguesGallery46-02-21036TheTriangleMurderCase.mp3|1762|The Triangle Murder Case|1946-02-21",
 "RoguesGallery46-05-09046Snowbound.mp3|1776|Snowbound|1946-05-09",
+"RoguesGallery46-05-23048LatinType.mp3|1483|Latin Type|1946-05-23",
 "RoguesGallery46-06-30054LadyWithAGun.mp3|1794|Lady With A Gun|1946-06-30",
 "RoguesGallery46-07-07055CabinOnTheLake.mp3|1677|Cabin On The Lake|1946-07-07",
 "RoguesGallery46-07-14056WhereTheresAWillTheresAMurder.mp3|1641|Where There's A Will, There's A Murder|1946-07-14"]},
 {"i":"rogues-gallery-1945-10-11-16-murder-in-drawing-room-a-afrs","n":"Rogue's Gallery","e":[
-"Rogue's Gallery 1945-10-11 (16) Murder in Drawing Room 'A'  (AFRS).mp3|1533|Murder in Drawing Room A (Mystery Playhouse #137)|1945-10-11",
-"Rogue's Gallery 1946-05-23 (48) Latin Type.mp3|1537|Latin Type|1946-05-23"]},
+"Rogue's Gallery 1945-10-11 (16) Murder in Drawing Room 'A'  (AFRS).mp3|1533|Murder in Drawing Room A (Mystery Playhouse #137)|1945-10-11"]},
 {"i":"b98e1a2a-72a3-4c6b-8791-f980a4332974","n":"Rogue's Gallery","e":[
 "Rogue's Gallery 1945-11-15 (22) House of Fear - 589183a244efdce3.mp3|1797|The House of Fear|1945-11-15"]},
 {"i":"8d2c2c0f-3957-4837-a0a8-bfc5503e4ec5","n":"Rogue's Gallery","e":[

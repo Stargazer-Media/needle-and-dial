@@ -710,7 +710,7 @@
 {"i":"TSP480410","n":"Suspense","e":[
 "Suspense 1948-04-10 Crossfire.mp3|3572|Crossfire|1948-04-10"]},
 {"i":"OTRR_Suspense_Singles_By_Year_1948","n":"Suspense","e":[
-"Suspense 480424 293 The Search (64-44) 21099 43m38s.mp3|2659|The Search|1948-04-24",
+"Suspense 480424 293 The Search (64-44) 21099 43m38s.mp3|2617|The Search|1948-04-24",
 "Suspense 480805 301 An Honest Man (128-44) 28427 29m59s.mp3|1799|An Honest Man|1948-08-05",
 "Suspense 480902 305 The Morrison Affair (128-44) 28352 29m33s.mp3|1794|The Morrison Affair|1948-09-02",
 "Suspense 481021 312 Give Me Liberty (128-44) 28410 29m58s.mp3|1798|Give Me Liberty|1948-10-21"]},
@@ -939,7 +939,7 @@
 {"i":"OTRR_Suspense_Singles_By_Year_1955","n":"Suspense","e":[
 "Suspense 550113 580 Final Payment (128-44) 24050 24m58s.mp3|1519|Final Payment|1955-01-13",
 "Suspense 550726 608 The Greatest Thief in the World (64-44) 12087 24m25s.mp3|1463|The Greatest Thief in the World|1955-07-26",
-"Suspense 551129 626 This Will Kill You (64-44) 14634 29m51s.mp3|1832|This Will Kill You|1955-11-29"]},
+"Suspense 551129 626 This Will Kill You (64-44) 14634 29m51s.mp3|1787|This Will Kill You|1955-11-29"]},
 {"i":"SUSPENSE7","n":"Suspense","e":[
 "550127TheOperation.MP3|1451|The Operation|1955-01-27"]},
 {"i":"TSP550203","n":"Suspense","e":[
@@ -1084,7 +1084,7 @@
 "Suspense 580810 763 The Diary of Sophronia Winters (64-32) 11903 24m01s.mp3|1442|The Diary of Sophronia Winters|1958-08-10",
 "Suspense 581005 771 The Man Who Won The War (64-32) 12177 24m36s.mp3|1477|The Man Who Won The War|1958-10-05",
 "Suspense 581012 772 The Treasure Chest of Don Jose (64-44) 9587 19m05s.mp3|1186|The Treasure Chest of Don Jose|1958-10-12",
-"Suspense 581019 773 Three Skeleton Key (64-44) 9645 19m12s.mp3|1193|Three Skeleton Key|1958-10-19"]},
+"Suspense 581019 773 Three Skeleton Key (64-44) 9645 19m12s.mp3|1151|Three Skeleton Key|1958-10-19"]},
 {"i":"TSP580112","n":"Suspense","e":[
 "Suspense 1958-01-12 The Island AFRS#664.mp3|1498|The Island|1958-01-12"]},
 {"i":"TSP580126","n":"Suspense","e":[
@@ -1186,9 +1186,8 @@
 "Suspense 1960-04-10 Two Horse Parlay NETWORK WROW.mp3|1466|Two Horse Parlay|1960-04-10"]},
 {"i":"TSP600417","n":"Suspense","e":[
 "Suspense 1960-04-17 Tonight at Five Fifty-Five AFRTS#782.mp3|1489|Tonight at 5 -55|1960-04-17"]},
-{"i":"OTRR_Suspense_Singles_By_Year_1960","n":"Suspense","e":[
-"Suspense 600424 850 One More Shot (64-32) 11908 24m02s.mp3|1483|One More Shot|1960-04-24",
-"Suspense 601113 879 The Man Who Murders People (64-44) 14295 29m16s.mp3|1746|The Man Who Murders People|1960-11-13"]},
+{"i":"TSP600424","n":"Suspense","e":[
+"Suspense 1960-04-24 One More Shot AFRTS#783.mp3|1492|One More Shot|1960-04-24"]},
 {"i":"TSP600515","n":"Suspense","e":[
 "Suspense 1960-05-15 Dead Man's Story AFRTS#786.mp3|1486|Deadman's Story|1960-05-15"]},
 {"i":"TSP600605","n":"Suspense","e":[
@@ -1211,11 +1210,13 @@
 "Suspense 1960-09-25 Time on My Hands AFRS.mp3|1461|Time on My Hands|1960-09-25"]},
 {"i":"TSP601030","n":"Suspense","e":[
 "Suspense 1960-10-30 The City That Was NETWORK WROW.mp3|1746|The City That Was|1960-10-30"]},
+{"i":"OTRR_Suspense_Singles_By_Year_1960","n":"Suspense","e":[
+"Suspense 601113 879 The Man Who Murders People (64-44) 14295 29m16s.mp3|1746|The Man Who Murders People|1960-11-13"]},
 {"i":"TSP601120","n":"Suspense","e":[
 "Suspense 1960-11-20 Night on Red Mountain NETWORK AIRCHECK.mp3|1453|Night on Red Mountain|1960-11-20"]},
 {"i":"OTRR_Suspense_Singles_By_Year_1961","n":"Suspense","e":[
 "Suspense 610702 883 Night of the Storm (64-44) 10838 22m26s.mp3|1346|Night of the Storm|1961-07-02",
-"Suspense 611029 898 Death of an Old Flame (64-32) 12219 24m42s.mp3|1523|Death of an Old Flame|1961-10-29"]},
+"Suspense 611029 898 Death of an Old Flame (64-32) 12219 24m42s.mp3|1482|Death of an Old Flame|1961-10-29"]},
 {"i":"TSP610709","n":"Suspense","e":[
 "Suspense 1961-07-09 Epitaph.mp3|1481|Epitaph|1961-07-09"]},
 {"i":"TSP610716","n":"Suspense","e":[
