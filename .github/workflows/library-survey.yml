@@ -199,7 +199,6 @@ jobs:
           elif [[ "$PART" == pirates_tongue_* ]]; then python3 research/pirates/tongue.py "${PART#pirates_tongue_}" "$SHARES"
           elif [[ "$PART" == pirates_* ]]; then python3 research/pirates/amfm.py "${PART#pirates_}" "$SHARES"
           elif [[ "$PART" == listen_sermons ]]; then python3 research/library/sermons.py
-          elif [[ "$PART" == listen_20 ]]; then python3 research/comedies/trial.py
           elif [[ "$PART" == listen_* ]]; then python3 research/kotw/listen.py "${PART#listen_}" "$SHARES"
           elif [[ "$PART" == jumps_* ]]; then python3 research/kotw/jumps.py "${PART#jumps_}" "$SHARES"
           elif [[ "$PART" == marks_* ]]; then python3 tools/mp3_marks.py "${PART#marks_}" "$SHARES"

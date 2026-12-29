@@ -39,6 +39,8 @@
    28 Dec 2026), and one posted clearer since (clearer_swaps.json.gz, research/comedies/clearer.py), under its title and
    date, and the first one doesn't; and the build takes the lists the same way however often it runs.
 12. What counts as another copy of a show, and what makes one better than the one on the air (clearer.py, 29 Dec 2026).
+13. What an older series lacks, and that nothing is added that's on the air under another date or title (lacking.py and
+   pick.py --older, 29 Dec 2026).
 """
 import collections
 import gzip
@@ -669,6 +671,38 @@ tries = [(1770, 1860, 33, 1.05), (1770, 1860, 38, 1.05), (1770, 1860, 33, 1.0), 
          (1428, 1590, 30, 1.034), (1579, 1895, 30, 1.07)]
 got = [clearer.astray({'pace': rate}, [copy(128, a), copy(128, b)], [sounds(25), sounds(clean)], 1) for a, b, clean, rate in tries]
 check(got == [True, False, False, False, True, True, False, False, True], f"clearer.py: a copy that runs slow or fast, where either copy comes nearer to a show's length at the speed of the one on the air, has to sound far better ({got})")
+
+# 13. What an older series lacks (research/comedies/lacking.py): what the sets hold that isn't on the air under its date, or
+# within two weeks of it or without one under a title like its own, on a day the series ran, and that isn't an old script
+# played again. And a recording that's on the air is never added under another date, but one that's clearer takes its place
+# (pick.py).
+import lacking  # noqa: E402
+import pick  # noqa: E402
+
+shows = [{'i': 'on', 'f': f'{n}.mp3', 'secs': 1770.0, 't': t, 'd': d, 'year': True, 'now': ('on', f'{n}.mp3', 1770)}
+         for n, (t, d) in enumerate((('The Long Walk', '1950-01-02'), ('The Red Door', '1950-01-09'), ('A Man of Iron', ''), ('The Quiet Town', '1950-03-06')))]
+FILES = {'50-01-09 The Crimson Door': None, '50-01-16 The Long Walk': 'on the air', '50-02-06 The Man of Iron': 'on the air', '50-02-13 The Salt Marsh': '', '50-02-21 Somebody Else': "another's, by its day",
+         '50-12-25 The Christmas Tree': '', '51-03-05 The Quiet Town': 'played again', '52-03-03 The Quiet Town': ''}
+lacking.aired = lambda: {'A Series': shows}
+cfg = {'index': [], 'sets': {'a-set': None}, 'years': [1949, 1952], 'minutes': [['1949', 20, 40]], 'days': [['1949-01-01', '1952-12-31', [0]]], 'repeats': [['1951-01-01', '1951-12-31']], 'off': 1}
+rows = lacking.lacks('A Series', cfg, {'a-set': {'title': 'A Series', 'files': [[f'A Series {n}.mp3', 1770, 64] for n in FILES]}})
+got = {f"{b['d'][2:]} {b['t']}": why for why, b, _ in rows}
+check(got == {n: why for n, why in FILES.items() if why is not None}, f'lacking.py: what a series lacks, and why the rest is no loss ({got})')
+check([b['t'] for why, b, _ in rows if not why and lacking.holiday(b)] == ['The Christmas Tree'], 'lacking.py: of those, the one that waits for Christmas')
+
+
+def told(d, t, words, clean, air=False):
+    """A broadcast as pick.py has it once it's heard: its one copy, how that sounds and what's said in it."""
+    c = {'i': 'on' if air else 'a-set', 'f': f'{d}.mp3', 's': 1770, 'k': 64, 'x': False}
+    h = {'n': 0, 'says': 1, 'words': [200, 120], 'later': False, 'modern': [], 'sketch': [alike.sketch(words), alike.sketch(words)]}
+    return {'b': {'d': d, 'n': 0, 't': t, 'c': [c], 'slot': 1800, **({'air': 'year'} if air else {})}, 'cs': [c], 'qs': [sounds(clean)], 'heard': [h], 'clear': {0}, 'whole': {0}}
+
+
+rows = [told('1950-01-02', 'The Long Walk', 'he walked a long way over the hills that night', 20, air=True), told('1951-06-04', 'Over the Hills', 'he walked a long way over the hills that night', 32),
+        told('1951-06-11', 'The Salt Marsh', 'nobody goes near the salt marsh after dark any more', 25)]
+out, twins, _ = pick.settled(rows)
+check(out == {0: (1, 0), 2: (2, 0)} and twins == {1: 0} and pick.clearer_one(rows[0], rows[1], 0) and not pick.clearer_one(rows[1], rows[0], 0),
+      f"pick.py: a show on the air found again under another date stays under its own, from the clearer copy, and a new one is added ({out}, {twins})")
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
