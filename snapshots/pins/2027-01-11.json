@@ -2,19 +2,19 @@
   "week": "2027-01-11",
   "snapshot": {
     "from": "2027-01-11",
-    "sha256": "7cc8363c3f21a1162079af98295da1ea22b9f27652f3460c4a4bc3d24b1e1c1d"
+    "sha256": "45891022f9804b8d0ec59ea3428f607c5bd68c002f76820bebfaef05585fe084"
   },
   "stations": {
     "6925": "71a84dbd38fb 774",
     "WHOX": "9a8bd03c788a 1436",
-    "WGHO": "52843e281d1c 1514",
+    "WGHO": "047c198ba63a 1514",
     "WEMP": "4063f3bce45c 4929",
     "KOTW": "c1e55d9963b3 1859",
-    "KRCT": "c1e257eddc57 1715",
+    "KRCT": "5d3befa6375d 1720",
     "KRIE": "be7e0f8b68c8 1537",
     "WJBX": "ccc06596e700 3948",
     "KAPO": "8458abc93bba 725",
-    "WHAH": "56b38640894f 1344",
+    "WHAH": "9265756012f7 1336",
     "WGPN": "aad5e77f6f8c 3941",
     "WPGE": "aef90ec236ee 2013",
     "WNOT": "9de5cf586b5e 2995",
