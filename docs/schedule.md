@@ -284,9 +284,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - The comedies' and the classics' picking goes by what it found (`faults` in `hear.py`). The other sets' swaps are in
     `research/library/swaps.json`, each with what was wrong with the first, and `build.py otr` makes them.
   - Of the comedies' 64 suspects 28 gave way, 13 only run loud or have one slight spot, and 23 are damaged in every copy
-    there is, ten of them The Alan Young Show's. Of the other sets' 39, 21 gave way, 14 only run loud, and four stay
-    damaged: The Weird Circle's "The Oblong Box" (one pop), The Six Shooter's "Revenge at Harness Creek" (its last
-    second), The Lone Ranger's "Stingaree", and Secrets of Scotland Yard's "Romantic Murderer", which breaks off.
+    there is, ten of them The Alan Young Show's. Of the other sets' 39, 21 gave way, 14 only run loud, and three more got a
+    sound copy with the clearer ones below. That leaves one, Secrets of Scotland Yard's "Romantic Murderer", which breaks off.
 - The other 110 series came from the OTRR's sets, many of them at 32 or 64 kb/s, and collectors have posted clearer
   transfers of a good few since: the Ron Bowser–John Dunning Project, the Suspense, Whistler, Big Story and Casey
   Projects, a set of Gunsmoke at 256 kb/s. The clearest copy of each show airs (Matt's yes, 28 Dec 2026), at Christmas and

@@ -398,6 +398,10 @@ def before():
                     late, early = (new, was) if new['t'] >= was['t'] else (was, new)
                     new = {k: late[k] or early[k] for k in late}
                 known[c['i'], c['f']] = new
+    if copies.WHICH == 'older':  # the shows on the air were measured already, most of them, beside their other copies
+        import clearer  # which reads this file's functions itself
+        for at, q in clearer.before()[0].items():
+            known.setdefault(at, {'q': q, 'h': None, 't': 0})
     for what, found_so in (('hurt', faults()), ('airs', lengths())):
         for at, n in found_so.items():
             if (x := known.get(at)) and x['q']:
