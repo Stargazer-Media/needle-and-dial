@@ -118,8 +118,10 @@ def kept(name, cfg, items):
     rates = {**{(i, f[0]): f[2] for i, x in items.items() for f in x['files']}, **{(m['id'], m['f']): m['kbps'] for m in clearer.hear.records() if m.get('kbps')}}
     air, shows, doubted = [], aired()[name] if not all(map(holiday, lacking)) else [], clearer.hear.doubted(cfg)
     others = clearer.matched(name, shows, clearer.held(name, clearer.config()[name], items)) if any((e['d'] or e['t']) in doubted for e in shows) else [()] * len(shows)
+    lens = clearer.hear.lengths() if shows else {}  # half an hour that its page has down as an hour has nothing at its page's halfway
     for e, cs in zip(shows, others, strict=True):
         i, f, secs = e['now']
+        secs = lens.get((i, f), secs)
         c = {'i': i, 'f': f, 's': secs, 'k': rates.get((i, f), 0), 't': e['t'], 'x': bool(copies.INDEX.match(i)), 'tag': ''}
         more = [{**o, 'tag': ''} for o in cs if (o['i'], o['f']) != (i, f)] if (e['d'] or e['t']) in doubted else []
         air.append({'d': e['d'], 'n': 0, 't': e['t'], 'c': [c, *more], 'slot': clearer.slot(secs), 'air': 'year' if e['year'] else 'season', 'own': [e['i'], e['f'], round(e['secs']), e['t'], e['d']], 'first': 1})
