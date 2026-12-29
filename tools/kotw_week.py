@@ -528,8 +528,9 @@ class Day:
     """A day laid out from its plan's blocks: rows, a line for each stretch of sound, (when it starts, when it's over, its
     atoms), in seconds after midnight; and notes, what didn't fit."""
 
-    def __init__(self, day, planned, points):
+    def __init__(self, day, planned, points, chosen=()):
         self.day, self.points, self.rows, self.notes, self.left = day, points, [], [], {}
+        self.chosen = {id(ep) for ep in chosen}  # the episodes chosen for it
         on, off = sun(day)
         self.on, self.off = on * 60 + ANTHEM, off * 60 - ANTHEM - LY.TAIL  # between the sign-on's anthem and the sign-off's
         self.t = self.on  # when the last sound was over
@@ -655,7 +656,7 @@ class Day:
         """Records: as much of the day's shows as fits. What's left goes on in the day's next block of them: the shows passed
         over, and the rest of the last, from the next place it can go on from."""
         key = KIN.get(got[-1][0], got[-1][0]) if got else next(reversed(self.left), None)
-        shows = [*self.left.get(key, ()), *(y for y in (self.playable(atoms(k, ep, self.points)) for k, ep, _ in got) if y)]
+        shows = [*self.left.get(key, ()), *(y for y in (self.playable([dict(x, must=id(ep) in self.chosen) for x in atoms(k, ep, self.points)]) for k, ep, _ in got) if y)]
         xs = [x for y in shows for x in y]
         best = self.lay(xs, a, e, music=True)
         if best:
@@ -782,12 +783,13 @@ def draft(monday, air, points, since=None, marked=None):
     planned = {}
     for day, (a, e, how), got in plan(monday, air, since):
         planned.setdefault(day, []).append((a, e, how, got))
-    laid = {day: Day(day, xs, points) for day, xs in planned.items()}
+    picked = {day: [(f'{key} {which}', air.found(key, which)) for *_, shows in CHOSEN.get(day, ()) for key, which in shows if which] for day in planned}
+    laid = {day: Day(day, xs, points, [ep for _, ep in picked[day]]) for day, xs in planned.items()}
     for day, xs in planned.items():  # what its hours had no room for can air another day
         played = {id(x['ep']) for _, _, on in laid[day].rows for x in on}
         for key, ep in ((key, ep) for _, _, _, got in xs for key, ep, _ in got if id(ep) not in played):
             air.dropped(key, ep['p'])
-        laid[day].notes += [f'{key} {which}, chosen for the day, had no room' for *_, picks in CHOSEN.get(day, ()) for key, which in picks if which and id(air.found(key, which)) not in played]
+        laid[day].notes += [f'{name}, chosen for the day, had no room' for name, ep in picked[day] if id(ep) not in played]
     titles, days, out = names(air.surveys), [], []
     for day, d in laid.items():
         d.gaps(air)

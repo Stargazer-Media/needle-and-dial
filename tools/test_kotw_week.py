@@ -160,6 +160,9 @@ got = hour(show('fades', (1000, math.inf), (3400, 1), (3600, 0)), show('next', (
 check(got == [(0, 1), (3, 4)], f'a show left with 200 s of it after its next place to stop, and another after it: {got}')
 got = hour(show('unbroken', (2900, 0)))
 check(got == [(0, 1)], f'48 minutes of records with no place to stop, and nothing else for the hour: {got}')
+long, other = show('unbroken', (2900, 0)), show('next', (900, 0), (1800, 0), (3000, 0))
+got = [hour(xs, other)[0] for xs in (long, [dict(x, must=True) for x in long])]
+check(got[0][0] > 0 and got[1] == (0, 1), f'the same with another show after it, which goes first unless the long one was chosen for the day: {got}')
 for n in range(25):  # a morning show near its own clock, from 6:15
     atoms, zero = made_up('morning', 9000, own=14, keep=0.75), 900
     marks = sorted([LY.Mark(h * 3600, LY.TOP) for h in (1, 2)] + [LY.Mark(h * 3600 + 2700, LY.NEWS, True) for h in (0, 1, 2)], key=lambda m: m.t)
