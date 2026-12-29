@@ -7,6 +7,7 @@ have posted new transfers of the tapes and the discs: the Ron Bowser-John Dunnin
 Projects, a set of Gunsmoke at 256 kb/s. Matt's rule for one recording posted many times is to keep the best of them, and
 his yes to comparing these show by show and swapping in the better ones is of 28 Dec 2026.
 
+    python3 research/comedies/clearer.py --find         what the sets that older.json has named since the last time hold
     python3 research/comedies/clearer.py --list         every show on the air of those series, with its other copies
     python3 research/comedies/clearer.py 1 4 --sample   a few shows of each, all their copies measured, a share of four
     python3 research/comedies/clearer.py 1 12           every show, measured, and the better copy heard beside the one on the air
@@ -14,7 +15,7 @@ his yes to comparing these show by show and swapping in the better ones is of 28
                                                         python3 research/library/build.py otr --no-screen puts on the air
 
 older.json names each series' sets, and how the radio index opens its titles; older.json.gz (research/library) has what they
-hold, as find.py reads it. A show's copies are the files under its date there, and those under its title: a set may have it
+hold, as find.py reads it. A set posted since is added by its name there, an item of the index's too. A show's copies are the files under its date there, and those under its title: a set may have it
 a week off. So before one takes the place of the one on the air, a speech recognizer hears the same minute of both, and they
 have to be the same broadcast by what's said (alike.py). A copy that isn't clearly better stays out: MORE.
 
@@ -67,6 +68,15 @@ def read(path):
 def write(path, x):
     with gzip.open(path, 'wt', encoding='utf-8') as f:
         json.dump(x, f, separators=(',', ':'), ensure_ascii=False)
+
+
+def find():
+    """Reads from the Archive the sets that older.json names and older.json.gz hasn't yet."""
+    import find as reader
+    items = read(FOUND)['items']
+    got = reader.library.fetch([i for cfg in config().values() for i in cfg['sets'] if i not in items], 'sets', reader.recordings)
+    write(FOUND, {'items': {**items, **{i: x for i, x in got.items() if x.get('files')}}})
+    print(len(got), 'sets read; with nothing to compare:', ', '.join(i for i, x in got.items() if not x.get('files')) or 'none')
 
 
 def every():
@@ -441,6 +451,9 @@ def swaps():
 
 
 def main():
+    if '--find' in sys.argv:
+        find()
+        return
     if '--swaps' in sys.argv:
         swaps()
         return
