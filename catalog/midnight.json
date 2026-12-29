@@ -665,7 +665,6 @@
 "Suspense 571124 726 The Star of Thessaly (131-44) 23921  24m53s AFRTS.mp3|1493|The Star of Thessaly (131-44) 23921 24m53s|1957-11-24",
 "Suspense 571201 727 Jet Stream (131-44) 24097  25m04s AFRTS.mp3|1504|Jet Stream (131-44) 24097 25m04s|1957-12-01",
 "Suspense 571208 728 Speed Trap (131-44) 23937  24m54s AFRTS.mp3|1494|Speed Trap (131-44) 23937 24m54s|1957-12-08",
-"Suspense 571215 729 An Occurrence at Owl Creek Bridge (131-44) 23796  24m45s AFRTS.mp3|1485|An Occurrence at Owl Creek Bridge (131-44) 23796 24m45s|1957-12-15",
 "Suspense 580105 732 A Week Ago Wednesday (64-44) 11144 22m24s.mp3|1385|A Week Ago Wednesday|1958-01-05",
 "Suspense 580112 733 The Island (128-44) 18331 19m13s.mp3|1132|The Island|1958-01-12",
 "Suspense 580119 734 The Crowded Void (131-44) 24001  24m58s AFRTS.mp3|1498|The Crowded Void (131-44) 24001 24m58s|1958-01-19",
@@ -874,6 +873,8 @@
 "Suspense 620916 943 Golden Years (128-44) 23660 24m54s.mp3|1494|Golden Years|1962-09-16",
 "Suspense 620923 944 At the Point of a Needle (64-44) 12145 24m32s.mp3|1513|At the Point of a Needle|1962-09-23",
 "Suspense 620930 945 Devilstone (128-44) 22447 23m15s.mp3|1416|Devilstone|1962-09-30"]},
+{"i":"TSP571215","n":"Suspense","e":[
+"Suspense 1957-12-15 An Occurrence at Owl Creek Bridge AFRS#661.mp3|1498|An Occurrence at Owl Creek Bridge|1957-12-15"]},
 {"i":"OTRR_Escape_Singles","n":"Escape","e":[
 "Escape_47-07-07_-001-_The_Man_Who_Would_Be_King_-Raymond_Lawrence-.mp3|1775|The Man Who Would Be King (Raymond Lawrence)|1947-07-07",
 "Escape_47-07-14_-002-_Operation_Fleur_De_Lys.mp3|1771|Operation Fleur De Lys|1947-07-14",
@@ -1208,7 +1209,6 @@
 "Whistler_46-01-28_ep192_The_Strange_Sisters.mp3|1715|The Strange Sisters|1946-01-28",
 "Whistler_46-02-04_ep193_Panic.mp3|1755|Panic|1946-02-04",
 "Whistler_46-02-11_ep194_Six_Letter_Word_for_Death.mp3|1773|Six Letter Word for Death|1946-02-11",
-"Whistler_46-02-25_ep196_Murder_in_Haste.mp3|1967|Murder in Haste|1946-02-25",
 "Whistler_46-03-04_ep197_Decision.mp3|1773|Decision|1946-03-04",
 "Whistler_46-03-11_ep198_Boomerang.mp3|1771|Boomerang|1946-03-11",
 "Whistler_46-03-18_ep199_The_Masters_Touch.mp3|1767|The Master's Touch|1946-03-18",
@@ -1482,7 +1482,6 @@
 "Whistler_52-02-03_ep505_Shakedown.mp3|1787|Shakedown|1952-02-03",
 "Whistler_52-02-10_ep506_Little_Red_Book.mp3|1783|Little Red Book|1952-02-10",
 "Whistler_52-02-17_ep507_Rose_for_Pamela.mp3|1759|Rose for Pamela|1952-02-17",
-"Whistler_52-02-24_ep508_A_Matter_of_Time.mp3|1776|A Matter of Time|1952-02-24",
 "Whistler_52-03-02_ep509_Whirlpool_.mp3|1790|Whirlpool|1952-03-02",
 "Whistler_52-03-09_ep510_Breakaway.mp3|1800|Breakaway|1952-03-09",
 "Whistler_52-03-16_ep511_Marked_Man.mp3|1798|Marked Man|1952-03-16",
@@ -1566,6 +1565,10 @@
 "Whistler_55-08-25_ep689_Little_Red_Book.mp3|1360|Little Red Book|1955-08-25",
 "Whistler_55-09-08_ep690_Design_for_Murder.mp3|1453|Design for Murder|1955-09-08",
 "Whistler_xx-xx-xx_epxxx_Kaleidoscope_epAFRTS.mp3|1810|epxxx Kaleidoscope epAFRTS|"]},
+{"i":"3088c540-95b7-4428-ac6f-82712faa8da6","n":"The Whistler","e":[
+"Whistler_52-02-24_ep508_A_Matter_of_Time_epAFRS - b4865accc37e97e5.mp3|1818|A Matter of Time|1952-02-24"]},
+{"i":"The_Whistler_508_Episodes","n":"The Whistler","e":[
+"The_Whistler_460225_197_30m14s_Murder_in_Haste.mp3|1814|Murder in Haste|1946-02-25"]},
 {"i":"OTRR_Inner_Sanctum_Mysteries_Singles","n":"Inner Sanctum Mysteries","e":[
 "Inner Sanctum  41-01-07 Amazing Death Of Mrs Putnam.mp3|1516|Amazing Death Of Mrs Putnam|1941-01-07",
 "Inner Sanctum  41-08-03 The Tell-Tale Heart.mp3|1599|The Tell-Tale Heart|1941-08-03",
@@ -1652,7 +1655,7 @@
 "Inner Sanctum  49-01-03 Fearful Voyage.mp3|1521|Fearful Voyage|1949-01-03",
 "Inner Sanctum  49-01-10 Murder Comes to Life.mp3|1564|Murder Comes to Life|1949-01-10",
 "Inner Sanctum  49-01-17 Mark My Grave.mp3|1589|Mark My Grave|1949-01-17",
-"Inner Sanctum  49-01-24 The Deadly Dummy.mp3|1518|Mark My Grave|1949-01-24",
+"Inner Sanctum  49-01-24 The Deadly Dummy.mp3|1518|The Deadly Dummy|1949-01-24",
 "Inner Sanctum  49-01-31 The Devil's Fortune.mp3|1532|The Devil's Fortune|1949-01-31",
 "Inner Sanctum  49-02-07 Death Demon.mp3|1553|Death Demon|1949-02-07",
 "Inner Sanctum  49-02-14 Birdsong for a Murderer.mp3|1520|Birdsong for a Murderer|1949-02-14",
@@ -1787,8 +1790,10 @@
 "Weird_Circle_4x-xx-xx_ep10_William_Wilson.mp3|1496|William Wilson|",
 "Weird_Circle_4x-xx-xx_ep11_Passion_in_the_Desert.mp3|1511|Passion in the Desert|",
 "Weird_Circle_4x-xx-xx_ep12_Mateo_Falcone.mp3|1500|Mateo Falcone|",
-"Weird_Circle_4x-xx-xx_ep13_The_Man_Without_a_Country.mp3|1521|The Man Without a Country|",
-"Weird_Circle_4x-xx-xx_ep14_Dr_Manettes_Manuscript.mp3|1587|Dr Manette's Manuscript|",
+"Weird_Circle_4x-xx-xx_ep13_The_Man_Without_a_Country.mp3|1521|The Man Without a Country|"]},
+{"i":"8e8efe12-c131-4848-bf2f-2bc2eb890495","n":"The Weird Circle","e":[
+"cadb3939183269fbca7d8ac8f43768dd40d498a06e87b4a709dab62ae200ce50.mp3|1622|Dr Manette's Manuscript|"]},
+{"i":"OTRR_Weird_Circle_Singles","n":"The Weird Circle","e":[
 "Weird_Circle_4x-xx-xx_ep15_The_Great_Plague.mp3|1620|The Great Plague|",
 "Weird_Circle_4x-xx-xx_ep16_Expectations_of_an_Heir.mp3|1509|Expectations of an Heir|",
 "Weird_Circle_4x-xx-xx_ep17_The_Hand.mp3|1494|The Hand|",

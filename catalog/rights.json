@@ -3,11 +3,11 @@
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 40,
-  "creative commons": 544,
-  "items": 11086,
-  "no licence stated": 7892,
+  "creative commons": 549,
+  "items": 11127,
+  "no licence stated": 7926,
   "public domain dedication": 288,
-  "public domain mark": 2322
+  "public domain mark": 2324
  },
  "other licences": {},
  "licences": {
@@ -381,6 +381,22 @@
    "by-nc-nd/3.0",
    "Tha Silent Partner"
   ],
+  "BaR08041949": [
+   "by-nc-nd/3.0",
+   "BNRToast"
+  ],
+  "BaR19490802": [
+   "by-nc-nd/3.0",
+   "BNRToast"
+  ],
+  "BaR19490901": [
+   "by-nc-nd/3.0",
+   "BNRToast"
+  ],
+  "BaR19490902": [
+   "by-nc-nd/3.0",
+   "BNRToast"
+  ],
   "BachOrganWorksByJamesKibbie": [
    "by-nc-nd/3.0",
    "James Kibbie"
@@ -400,6 +416,10 @@
   "BlackKeyEtude": [
    "by-sa/2.0/uk",
    "Martha Goldstein"
+  ],
+  "BnRWHDH08111949": [
+   "by-nc-nd/4.0",
+   "BNRToast"
   ],
   "Brass_Islands_of_Dub": [
    "by-nc-nd/3.0",
