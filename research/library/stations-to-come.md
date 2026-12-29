@@ -4,7 +4,7 @@ The third pass of the survey (9 Dec 2026), for Matt's calls of that day:
 - Night-time skywave stations: distant clear-channel stations in news and talk.
 - A daytimer: a small-town full-service station (news, sports, music programs, talk, local programs, gospel on Sunday mornings).
 
-No years were left out. The full tables are in `nightnews.md`, `nighttalk.md`, `dayprograms.md` and `dayservice.md`, and the data is in their `.json.gz` files. Those of the night station's own passes (`nightnews`, `nighttalk`, `nighthosts`, `newstalk` and `mornings`, 7.4 MB) left the tree on 22 Dec 2026, WEMP's lineup being drawn from the later ones (audit P8): `git show 1e089bb:research/library/nightnews.json.gz > nightnews.json.gz` gives one back.
+No years were left out. The full tables are in `nightnews.md`, `nighttalk.md`, `dayprograms.md` and `dayservice.md`, and the data is in their `.json.gz` files. Those of the night station's own passes (`nightnews`, `nighttalk`, `nighthosts`, `newstalk` and `mornings`, 7.4 MB) left the tree on 22 Dec 2026, WEMP's lineup being drawn from the later ones (audit P8): `git show 1e089bb:research/library/nightnews.json.gz > nightnews.json.gz` gives one back. The daytimer's five (`fullservice`, `dayprograms`, `dayservice`, `smalltown` and `dayshows`, 3.5 MB) followed on 29 Dec, KOTW's lineup being drawn from its own (`kotw_*`) and `features` (audit P9): `git show 712813d:research/library/dayservice.json.gz`.
 
 How to read the numbers:
 - **What was read.** Each kind's 400 most downloaded items were read whole, every file, and grouped into series by creator, or by title without its dates and numbers. Reading every item of the broadest kinds would take days: the newscast search alone matches 318,007 items.
@@ -165,7 +165,7 @@ approved by the stream-only list (`catalog/review/stream-only.json`). KDMT's ite
 business-talk station's air, its IDs and ads included, not one money show; the BBC's stay off WEMP as public
 broadcasting.
 
-**Drafted.** `tools/wemp_weekdays.py` (on the wemp-weekdays branch) matches each weekday on the air to a day of its show:
+**Drafted.** `tools/wemp_weekdays.py` matches each weekday on the air to a day of its show:
 the same date in a year sharing the calendar (Limbaugh's and Hendrie's 2009 for 2026), else the same weekday within three
 days, else the same weekday at the nearest time of year (Gordon Deal's summer of 2022). Every weekday of the beta's three
 weeks has its five shows.

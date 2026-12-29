@@ -30,6 +30,30 @@ The code is open source, so a pull request can come from anyone, with changes to
 - In the fork itself, CI checks a push to `main` but doesn't publish it, or the fork's site would call itself
   needleanddial.com (`ci.yml`, publish).
 
+## CI
+
+CI (`.github/workflows/ci.yml`) runs every check there is (`tools/ci.js`) on each push to `main` and each pull request.
+Since 29 December 2026 it does so in two jobs side by side (audit O20): `checks` has all but the six that need Chrome, and
+`chrome` has those. On `main` a third, `publish`, follows once both have passed. In one job a change took 25 minutes to
+reach the air.
+
+- **Its time is watched.** Each check's usual time is in `tools/ci-seconds.json`. A check that takes much longer says so on
+  the run's page, and so does one with no time there.
+- **So is the page's weight** (audit P10): what the page is, compressed, and what a station needs before it plays, against
+  a budget in `tools/page-budget.json` (`tools/page_weight.py`). Raise either number when what it's for is wanted.
+- **The repository's size** is checked too (`tools/test_repo.py`). The jobs that save what they made to `main` start no CI,
+  so they look for themselves: one whose results would take the files over a limit saves nothing and says so
+  (`save-results.yml`; audit P9). On `main` being over a limit is only a warning, because a takedown can't wait for it.
+
+## Dependabot's pull requests
+
+Every Tuesday Dependabot looks for newer releases of what the checks and the workflows use, and opens one pull request for
+each kind: the npm packages, the actions and the Python packages (`.github/dependabot.yml`). None merges itself: Monday's
+code audit lists those that are open and asks Matt.
+
+The Python one changes only a `requirements/*.in` file. Lock the Python packages then compiles the locks and commits them
+to its branch, and starts CI there by hand, because a commit made with a workflow's token starts none (audit D6).
+
 ## Jobs started by hand
 
 The one-off jobs start only by hand: Actions, the workflow, then Run workflow, choosing the branch it should commit
@@ -82,13 +106,18 @@ table, `credits/threads.csv`, is kept by hand, and CI checks that the count can 
 
 ## Checks in other browsers
 
-CI runs the playback checks in Chrome on every push. Playback in other browsers (`.github/workflows/playback-browsers.yml`,
-audit T4) runs them in Firefox on Linux and in WebKit on a Mac, every night at 09:17 UTC, on a pull request that
-changes the checks, and from the Actions tab. WebKit on Linux isn't run: it plays through GStreamer, which Safari never
-does. A check that can't pass in an engine is listed in `tools/test_playback.js` (`KNOWN`), with why; it runs and
-prints what it found, but doesn't fail the run. The same run tries the pop-ups that say what's new
-(`tools/test_popups.js`), which are laid out by each browser's own rules. The Self-test in other browsers workflow,
+CI runs the playback checks in Chrome on every push. Two more workflows run them every night at 09:17 UTC, on a pull
+request that changes the checks, and from the Actions tab (audit T4): Playback in Firefox (`playback-firefox.yml`), on
+Linux, and Playback on a Mac (`playback-mac.yml`), in WebKit, Safari's engine. WebKit on Linux isn't run: it plays through
+GStreamer, which Safari never does. A check that can't pass in an engine is listed in `tools/test_playback.js` (`KNOWN`),
+with why; it runs and prints what it found, but doesn't fail the run. Both try the pop-ups that say what's new
+(`tools/test_popups.js`) too, which are laid out by each browser's own rules. The Self-test in other browsers workflow,
 started by hand, measures the audio chain in Firefox and WebKit on both.
+
+GitHub's Macs are slow, and sometimes it has none to give (audit T18, 29 Dec 2026). So the checks wait 15 seconds for the
+page to open there, where Chrome gets 8, and when a job ended because no Mac came, Another Mac for the playback checks
+(`playback-mac-again.yml`) starts it again, up to three times. What's still red is the page, or a check. To see how a check
+does on a slow machine without one, `ND_SLOW=<milliseconds>` holds each page back that long.
 
 Playback through the week (`.github/workflows/playback-sweep.yml`, audit T12, 14 Dec 2026) runs the same checks in
 Chrome at four moments of the week ahead, every night at 07:47 UTC, on a pull request that changes the checks, and from
@@ -98,6 +127,25 @@ promo or the Gramophone's Christmas records, and CI runs them only at the moment
 checks failed that way at certain hours, and a run on main that lands there doesn't publish. A failure here shows such a
 fault a day or more before CI meets it. The job's log names the moment its checks ran at ("the checks' clock"); to run
 them there again by hand, give `ND_DAYS` the days from now to that moment.
+
+## The weeks ahead, rehearsed
+
+Most checks go by the date: they build the week the clock is in, and draft the next. So a fault in a week still to come lies
+unseen until the clock reaches it, and then main's checks fail and nothing publishes, a takedown neither. In nine days of
+December 2026 five such faults were found, each by someone trying the coming Mondays by hand.
+
+Rehearse the weeks ahead (`.github/workflows/rehearse.yml`, audit T17) does it every night at 08:27 UTC, for the ten weeks
+to come, and on a pull request that changes it. In a scratch copy, `tools/rehearse.py` drafts each week with the clock at 2
+PM Central on the Saturday before, as the weekend job will, and checks the draft as that job does. Then it checks it again
+at noon Eastern on its Monday, as main's next run will. It holds nothing back.
+
+When a week fails, an issue labelled `rehearsal` says which day it would bite, with what each check said. The issue is kept
+up to date every night, with a comment, which emails you, only when that day changes, and it closes once all ten weeks pass
+(`tools/watch_issue.sh`). To try a week by hand, give any tool the clock: `ND_NOW=2027-01-25T17:00Z python3 tools/build.py
+--preview`, then a check with the same `ND_NOW`.
+
+What the rehearsal can't see is a week that passes with too little in it, because nobody has laid it out or read it yet.
+That's counted every Saturday ([weekly.md](weekly.md#whats-made-by-hand-and-how-many-weeks-are-left)).
 
 ## Branch previews
 
@@ -109,11 +157,14 @@ A branch can be heard on the site before it's merged, at `preview/<branch>/` bes
 - The preview is the branch's own page, with a line at its foot saying it's a preview (`tools/build.py --branch`), its
   debug copy, the levels preview and the next-station page. Search engines are asked to leave it out, and it never
   loads the live site's newer builds.
-- CI's publish replaces the site whole each time, all but the previews of branches still on GitHub, which
-  `tools/pages.py` carries over. So a preview lasts until its branch is deleted, which on merging is at once. Each
+- CI's publish replaces the site whole each time, all but the previews of branches still on GitHub with something `main`
+  hasn't got, which `tools/pages.py` carries over. So a preview lasts until its branch is merged or deleted: a merged
+  branch that stayed on GitHub used to keep its preview, an old copy of the site that no takedown reached (audit C11). Each
   preview carries its own copy of the page's recordings, about 40 MB, so the publish says how big the site is, its
   previews apart, and warns past 500 MB, half GitHub's limit for a site (`tools/pages.py size`; audit P6): delete the
   branches whose previews are done with.
+- A preview goes up in line with `main`'s publishes, one at a time. GitHub Pages drops a deployment that hasn't finished
+  when a newer push comes, and a preview's push could stop the site's own that way (audit O19).
 - A preview is on the live site's address, so in a browser it shares the live page's saved settings: one that saves
   them differently can reset them.
 - It can be put on a phone as an app of its own, beside the site's ([docs/app.md](app.md#branch-previews)).

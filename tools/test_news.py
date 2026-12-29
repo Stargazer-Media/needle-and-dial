@@ -25,6 +25,7 @@ import newscopy  # noqa: E402
 import store  # noqa: E402
 
 fail = 0
+os.environ.pop('GITHUB_ACTIONS', None)  # what the store says of the tests' own made-up trouble isn't a warning on the run (audit M11)
 
 
 def check(ok, msg):
