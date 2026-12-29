@@ -247,9 +247,9 @@ def sampled(rows, sources):
     return out
 
 
-def chosen(row, sample=False, secs=None):
+def chosen(row, sample=False, secs=None, sounds=None):
     """The copies of a show to measure: the one on the air, and the few that promise most, by what the sample found of their
-    sets and by bit rate. secs: how long an earlier run found they are (before())."""
+    sets and by bit rate; and those measured already (sounds). secs: how long an earlier run found they are (before())."""
     cs = [{**c, 's': min(c['s'], (secs or {}).get((c['i'], c['f']), c['s']))} for c in as_copies(row)]
     if sample:  # one of each source, the best bit rates first
         out, seen = [cs[0]], {cs[0]['i']}
@@ -258,7 +258,8 @@ def chosen(row, sample=False, secs=None):
                 seen.add(c['i'])
                 out.append(c)
         return out[:MOST]
-    return [cs[0], *sorted(cs[1:], key=lambda c: (-promise(row['n'], c['i']), -hear.tier(c['k']), c['x'], -c['k']))[:MOST - 1]]
+    rest = sorted(cs[1:], key=lambda c: (-promise(row['n'], c['i']), -hear.tier(c['k']), c['x'], -c['k']))
+    return [cs[0], *rest[:MOST - 1], *(c for c in rest[MOST - 1:] if sounds and sounds.get((c['i'], c['f'])))]
 
 
 def better(cs, qs, slot):
@@ -296,13 +297,14 @@ def minute(c, other, at, rate):
 
 
 def before():
-    """What earlier runs found: how each copy sounds, {(item, file): hear.quality()}; what was heard of each pair, {(the one on
-    the air, the other): its row}; and how long each copy runs, {(item, file): seconds}, where its page has it longer."""
+    """What earlier runs found: how each copy sounds, {(item, file): hear.quality(), or None for one that gave no sound}; what
+    was heard of each pair, {(the one on the air, the other): its row}; and how long each copy runs, {(item, file): seconds},
+    where its page has it longer."""
     sounds, pairs, secs = {}, {}, {}
     for p in sorted(glob.glob(os.path.join(LIBRARY, 'clear*_[0-9]*.json.gz'))):
         for r in read(p)['shows']:
             at = [tuple(c[:2]) for c in r['c']]
-            sounds.update({k: c[4] for k, c in zip(at, r['c'], strict=True) if c[4]})
+            sounds.update({k: c[4] or sounds.get(k) for k, c in zip(at, r['c'], strict=True)})
             pairs.update({(at[0], at[h['n']]): h for h in r.get('heard', [])})
             for k, c in zip(at, r['c'], strict=True):
                 secs[k] = min(c[2], secs.get(k, c[2]))
@@ -338,7 +340,7 @@ def measured(rows, sample, sounds, pairs, secs):
     t0, off, lens = time.time(), hear.faults(), hear.lengths()
 
     def fetched(r):
-        cs, words, known = chosen(r, sample, secs), {}, {}
+        cs, words, known = chosen(r, sample, secs, sounds), {}, {}
         for c in cs:
             q = sounds.get((c['i'], c['f'])) or hear.measured(c)
             if not q:  # a file that ends well before its page says, perhaps: a third sooner
@@ -417,7 +419,7 @@ def swaps():
     (sounds, pairs, secs), off, lens = before(), hear.faults(), hear.lengths()
     taken, gains, left = defaultdict(list), defaultdict(list), 0
     for r in read(LIST)['shows']:
-        cs = chosen(r, secs=secs)
+        cs = [c for n, c in enumerate(chosen(r, secs=secs, sounds=sounds)) if n == 0 or sounds.get((c['i'], c['f']), True)]  # but those that gave no sound
         qs = sounding(cs, sounds, off, lens)
         done, n = settled(cs, qs, r['slot'], pairs)
         left += not done
@@ -455,7 +457,7 @@ def main():
         rows = sampled(rows, lambda i: 'index' if copies.INDEX.match(i) else i)
     else:
         off, lens = hear.faults(), hear.lengths()
-        rows = [r for r in rows if not settled(cs := chosen(r, secs=secs), sounding(cs, sounds, off, lens), r['slot'], pairs)[0]]
+        rows = [r for r in rows if not settled(cs := chosen(r, secs=secs, sounds=sounds), sounding(cs, sounds, off, lens), r['slot'], pairs)[0]]
         rows.sort(key=lambda r: -max(promise(r['n'], c[0]) for c in r['c'][1:]))  # those with the most to gain first, in case time runs out
         import listen
         ears = listen.Listener()
