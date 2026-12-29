@@ -38,6 +38,7 @@
 11. A better copy of a broadcast airs in the place of its set's: a sound one for a damaged one (research/library/swaps.json,
    28 Dec 2026), and one posted clearer since (clearer_swaps.json.gz, research/comedies/clearer.py), under its title and
    date, and the first one doesn't; and the build takes the lists the same way however often it runs.
+12. What counts as another copy of a show, and what makes one better than the one on the air (clearer.py, 29 Dec 2026).
 """
 import collections
 import gzip
@@ -581,6 +582,32 @@ for key in lib.STATIONS:
         at = tuple(x['now'][:2])
         check(tuple(x['was']) not in on and (at in gone or at in on and on[at] == (x['n'], x.get('t', on[at][1]), x.get('d', on[at][2]))), f"{key}: the better copy of {x['n']}'s {x['was'][1]} isn't the one on the air")
 print(f'the recordings whose place another copy took: {tried}')
+
+# 12. What makes a copy better than the one on the air (research/comedies/clearer.py): a show's copies are the files of its
+# date and those of its title, but not another performance of it, another show's of that day, or a file that's been worked
+# over; and it takes a copy that sounds clearly better, more so at a low bit rate, or a whole one that sounds as good.
+import clearer  # noqa: E402
+
+shows = [{'i': 'on', 'f': f, 'secs': 1770.0, 't': t, 'd': d} for f, t, d in (('1.mp3', 'The Long Walk', '1950-01-02'), ('2.mp3', 'The Red Door', '1950-01-09'), ('3.mp3', 'The Idyll of Miss Sarah Brown', ''))]
+files = [['50-01-02 The Long Walk.mp3', 1770, 128], ['50-01-03 The Long Walk.mp3', 1770, 128], ['51-06-02 The Long Walk.mp3', 1770, 128], ['50-01-09 The Red Door (restored).mp3', 1770, 128],
+         ['50-01-09 The Red Door.mp3', 1770, 128], ['Idyll Of Miss Jarah Brown with Garold Mohr.mp3', 1770, 128], ['A Story of Another Name.mp3', 1770, 128]]
+found = clearer.held('A Series', {'index': 'A Series', 'sets': ['set']}, {'set': {'title': 'A Series', 'files': files}})
+got = [[c['f'] for c in cs] for cs in clearer.matched('A Series', shows, found)]
+check(got == [[files[0][0], files[1][0]], [files[4][0]], [files[5][0]]], f"clearer.py: each show's copies, by date, title and a title's words ({got})")
+
+
+def sounds(clean, top=6.0):
+    return {'voice': -20.0, 'floor': -20.0 - clean, 'top': top, 'clip': 0.0}
+
+
+def copy(k, secs=1770):
+    return {'i': 'x', 'f': f'{k}.mp3', 's': secs, 'k': k, 'x': False}
+
+
+tries = [(copy(128), sounds(25), copy(128), sounds(28)), (copy(128), sounds(25), copy(128), sounds(30)), (copy(128), sounds(25), copy(32), sounds(33)), (copy(128), sounds(25), copy(32), sounds(37)),
+         (copy(128, 1300), sounds(25), copy(128), sounds(25)), (copy(128, 1300), sounds(25), copy(128), sounds(20)), (copy(32), sounds(25), copy(128), None)]
+got = [clearer.better([a, b], [x, y], 1800) for a, x, b, y in tries]
+check(got == [[], [1], [], [1], [1], [], []], f'clearer.py: a copy that sounds clearly better, more so at a low bit rate, or a whole one about as good ({got})')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
