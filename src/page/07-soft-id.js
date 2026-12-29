@@ -73,7 +73,8 @@ function softStart(S, x, take, buf, late) {
   if (x.alert) SOFT.on.says = `alert: ${S.call} “${x.title}”${said}`; else dlog(`soft ID: ${S.call} ${take.id} over “${x.title}”${said}`); // an alert's, once it's heard
 }
 // The second player failed on an alert's file, or wouldn't start it: tried again in ten seconds, if the alert is still on.
-function voiceBad() { SOFT.last = ''; SOFT.bad = performance.now(); A.voiceFile = ''; }
+// A player told to play a file that then fails counts as playing until it's paused, and wouldn't load the next one ahead.
+function voiceBad() { SOFT.last = ''; SOFT.bad = performance.now(); A.voiceFile = ''; A.voice.pause(); }
 // The second player's own events. An alert counts from when it's heard (alerting): only then is the program muted.
 function voicePlayer(v) {
   v.preload = 'auto';
