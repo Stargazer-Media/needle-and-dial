@@ -11,8 +11,8 @@
 //
 // Archive audio is answered with silence, so it runs offline. Needs Chrome (CHROME_PATH, or /usr/bin/google-chrome),
 // playwright-core and axe-core. It prints each check and exits 1 if any fails. ND_BROWSER=firefox or webkit runs it in
-// Playwright's own build of that engine, as it does tools/test_playback.js (.github/workflows/playback-browsers.yml,
-// every night): WebKit drew the box as tall as the window, its words at the top and its way out at the foot, where Chrome
+// Playwright's own build of that engine, as it does tools/test_playback.js (.github/workflows/playback-firefox.yml
+// and playback-mac.yml, every night): WebKit drew the box as tall as the window, its words at the top and its way out at the foot, where Chrome
 // had it right (28 Dec 2026).
 const fs = require('fs');
 const http = require('http');
@@ -27,6 +27,7 @@ const TYPES = { '.html': 'text/html', '.woff2': 'font/woff2', '.json': 'applicat
 const AXE = fs.readFileSync(path.join(path.dirname(require.resolve('axe-core/package.json')), 'axe.min.js'), 'utf8');
 const SCREENS = [[375, 553], [360, 640], [390, 664], [844, 390], [700, 560], [683, 640], [768, 1024], [1280, 720], [1440, 900]]; // the first is an iPhone SE's, with Safari's bars; 683 by 640 is half of a small laptop's
 const HTML = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), [BLOCK, OWN] = /<script id="popups" type="application\/json">([^]*?)<\/script>/.exec(HTML);
+const [LIST, FILES] = /<script id="catalog" type="application\/json">([^]*?)<\/script>/.exec(HTML), WEEK = JSON.parse(FILES)[0]; // the page's weeks: a file each
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(ask, ms = 8000) { const t = Date.now(); for (;;) { const v = await ask(); if (v || Date.now() - t > ms) return v; await sleep(50); } }
 const SILENCE = (() => { const sr = 8000, n = sr * 60, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); return b; })();
@@ -124,6 +125,24 @@ const CHECKS = [
     await meant(page); await page.keyboard.press('Escape'); await goes(page);
     wrong.push(differs(await radio(page), before));
     return wrong.filter(Boolean).join('; ');
+  }],
+  // The night of 3 January 2027 has two, the pirates' and one that names no station: the page looked for its pop-ups every 5
+  // seconds and brought new stations on the dial every 15, so one came up alone, and the other once it was closed (audit A19).
+  // Here this week is without a station that the next one has, and the page's clock is set a few seconds short of its turn.
+  ["over a new station's first minute, a page that's open has the station on its dial and the night's pop-ups in one box", async (v) => {
+    const week = typeof WEEK.src === 'string' ? JSON.parse(fs.readFileSync(path.join(root, WEEK.src), 'utf8')) : WEEK, { mission, ...without } = week.catalog;
+    const next = new Date(Date.parse(week.from + 'T00:00:00Z') + 7 * DAY * 1000).toISOString().slice(0, 10), weeks = [{ ...week, catalog: without }, { ...week, from: next, catalog: { ...without, mission } }];
+    const turn = [4, 5].map((h) => Date.parse(`${next}T0${h}:00:00Z`)).find((t) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(t) === '00') / 1000;
+    for (let s = 5; s < 200; s *= 2) {
+      const on = turn - s - Date.now() / 1000, news = [pop('the station', ['mission'], turn - Date.now() / 1000), pop('the feature', [], turn - Date.now() / 1000)];
+      const page = await v.visit(news, { at: `?debug=1&days=${on / DAY}`, weeks, first: () => { const every = window.setInterval; window.setInterval = (f, ms, ...a) => every(f, ms === 15000 ? 1e9 : ms, ...a); } }), left = () => (turn - on) * 1000 - Date.now();
+      if (left() < 2000) { await page.close(); continue; }
+      const had = await page.evaluate(() => window.SKY.STATIONS.some((S) => S.key === 'mission')); if (had) return 'the station was on the dial before its week';
+      if (await isUp(page)) return 'up before its time';
+      if (!await comes(page, left() + 8000)) return 'it never came';
+      return differs(await box(page), { titles: ['The news of the station', 'The news of the feature'], posters: ['mission'] });
+    }
+    return "the page never opened before its week's turn";
   }],
   ["it waits for a hand that's on the radio, and five seconds more", async (v) => {
     const { page, until: left } = await early(v, 'rocket', async (page) => {
@@ -305,7 +324,7 @@ const CHECKS = [
     : ENGINE === 'firefox' ? pw.firefox.launch({ firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'media.volume_scale': '0.0' } }) : pw.webkit.launch());
   // A visitor, with a browser of their own: visit opens the page with these pop-ups in place of its own, tab opens it again
   // beside that, again loads it again, and fresh does so with nothing kept in the tab. They first came a week ago, unless
-  // had says what else their browser has of the site's: nothing, for a newcomer. version is what the site says of its
+  // had says what else their browser has of the site's: nothing, for a newcomer. weeks stand in for the page's own. version is what the site says of its
   // newest build. The page looks for one that's due every quarter of a second here, not every five.
   const visitor = () => {
     const v = { ctxs: [], errors: [], pops: [], version: null };
@@ -315,11 +334,11 @@ const CHECKS = [
       const page = await v.ctxs[v.ctxs.length - 1].newPage(); page.on('pageerror', (e) => { if (!CUT_OFF.test(String(e))) v.errors.push(String(e)); }); page.on('console', (m) => { if (m.type() === 'error' && ENGINE === 'chromium') v.errors.push(m.text()); });
       return ready(page, at);
     };
-    v.visit = async (pops, { at, first, had = came(7 * 24), ...how } = {}) => {
+    v.visit = async (pops, { at, first, weeks, had = came(7 * 24), ...how } = {}) => {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...how }); v.ctxs.push(ctx); v.pops = pops;
       await ctx.route(/archive\.org\/metadata/, (r) => r.fulfill({ status: 200, body: '{}' }));
       await ctx.route(/archive\.org\/download/, (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body: SILENCE }));
-      await ctx.route((u) => u.origin + '/' === base && u.pathname === '/', (r) => (r.request().method() === 'HEAD' ? r.continue() : r.fulfill({ status: 200, contentType: 'text/html', body: HTML.replace(BLOCK, () => `<script id="popups" type="application/json">${JSON.stringify(v.pops)}</script>`) })));
+      await ctx.route((u) => u.origin + '/' === base && u.pathname === '/', (r) => (r.request().method() === 'HEAD' ? r.continue() : r.fulfill({ status: 200, contentType: 'text/html', body: (weeks ? HTML.replace(LIST, () => `<script id="catalog" type="application/json">${JSON.stringify(weeks).replace(/</g, '\\u003c')}</script>`) : HTML).replace(BLOCK, () => `<script id="popups" type="application/json">${JSON.stringify(v.pops)}</script>`) })));
       await ctx.route('**/version.json*', (r) => (v.version ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(v.version) }) : r.continue()));
       await ctx.addInitScript(() => { const every = window.setInterval; window.setInterval = (f, ms, ...a) => every(f, ms === 5000 ? 250 : ms, ...a); });
       await ctx.addInitScript((had) => { try { for (const [k, x] of Object.entries(had)) if (localStorage.getItem(k) === null) localStorage.setItem(k, x); } catch (e) {} }, had);

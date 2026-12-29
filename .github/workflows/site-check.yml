@@ -1,7 +1,9 @@
 # Is next week's schedule on the live site? Every Saturday night, after the weekly Archive check, this
 # reads the live page and the snapshots on main (tools/site_check.py) and, if next week isn't drafted or isn't
 # published, opens an issue labelled site-check, which emails the repository's watchers; once it is, it closes that
-# issue (audit O1, 2 Dec 2026).
+# issue (audit O1, 2 Dec 2026). A second job counts the weeks left of what's laid out, read or written by hand
+# (tools/weeks_left.py): 840's shows and news, the stations' weather, the pirates' weeks. It keeps an issue labelled
+# weeks-left open while fewer than three are left of any (audit O21, 29 Dec 2026).
 name: Live site check
 
 on:
@@ -36,3 +38,23 @@ jobs:
           STATUS: ${{ steps.site.outputs.status }}
           TITLE: ${{ steps.site.outputs.title }}
         run: bash tools/site_check_issue.sh
+
+  weeks-left:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: How many weeks are left of what's made by hand?
+        id: left
+        run: python3 tools/weeks_left.py
+      - name: Open an issue if fewer than three are, or close the one open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.left.outputs.status }}
+          TITLE: ${{ steps.left.outputs.title }}
+        run: bash tools/watch_issue.sh weeks-left "What's made by hand is running out" dist/weeks-left.md

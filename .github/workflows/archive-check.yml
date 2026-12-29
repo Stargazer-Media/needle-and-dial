@@ -184,6 +184,14 @@ jobs:
         id: rehearse
         if: always() && steps.snap.outcome == 'success'
         run: python3 tools/test_next_week.py --in-place
+      # The end of the report: the weeks left of what's laid out, read or written by hand (audit O21, 29 Dec 2026). The site
+      # check that evening opens the issue when they run short (site-check.yml).
+      - name: Weeks left of what's made by hand
+        if: always() && steps.check.outcome == 'success' && !inputs.items
+        continue-on-error: true
+        run: |
+          python3 tools/weeks_left.py
+          { echo; cat dist/weeks-left.md; } | tee -a dist/archive-check.md >> "$GITHUB_STEP_SUMMARY"
       - name: Hand the results to the job that saves them
         if: always() && steps.check.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
