@@ -4,7 +4,8 @@
 
 Every catalog: each field of each entry (titles, names, card lines) for characters decoded wrongly ("Boh?me",
 "Ã©", the replacement character), text too long for a card (over 110 characters, not counting identifiers and file
-names), and the same file of the same Archive item listed twice in one station.
+names), and the same stretch of the same file of the same Archive item listed twice in one station (a talk show's tape is
+listed once for each stretch between its breaks, and a reel of spots once for each spot).
 
 6925: its station names spelled more than one way ("Iron Man" and "Ironman Radio"), which split a station's shows
 in the Radio Log and its holds (held.json matches names exactly); names with a date left in; names that are only a
@@ -52,7 +53,7 @@ def text_scan(n_ex):
         for path, item, s in strings(json.loads(f.read_text(encoding='utf-8'))):
             fields = s.split('|')
             if '|' in s:
-                seen[(path, item, fields[0], fields[1] if len(fields) > 1 else '')] += 1
+                seen[(path, item, fields[0], fields[1], *(x for x in fields[3:5] if re.fullmatch(r'[\d.]+', x)))] += 1  # file, seconds, and where in it the stretch starts and ends
             for x in fields:
                 total += 1
                 if BADCHARS.search(x):
