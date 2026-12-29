@@ -1,5 +1,6 @@
 # WEMP New York: its emergency alerts, as they stood in 1999
-say: Hohokus [[h,oUhoUk'Vs]]
+say: Hohokus [[hoUh'oUk@s]]
+say: Bergen [[b'3:g@n]]
 say: Passaic [[p@s'eIIk]]
 say: Putnam [[p'Vtn@m]]
 say: Nassau [[n'asO:]]
