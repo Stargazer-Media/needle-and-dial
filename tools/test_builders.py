@@ -35,8 +35,10 @@
    broadcast's copies a whole one airs before one with its commercials cut out, unless that one is far clearer (hear.py),
    and a show filed under another's name stands by itself once it's titled by hand (copies.py). An episode that series.json
    keeps for a holiday by hand is off the year-round schedule, and one it lets go is on it.
-11. A damaged recording's sound copy airs in its place (research/library/swaps.json, 28 Dec 2026), under its title and
-   date, and the damaged one doesn't; and the build takes the list the same way however often it runs.
+11. A better copy of a broadcast airs in the place of its set's: a sound one for a damaged one (research/library/swaps.json,
+   28 Dec 2026), and one posted clearer since (clearer_swaps.json.gz, research/comedies/clearer.py), under its title and
+   date, and the first one doesn't; and the build takes the lists the same way however often it runs.
+12. What counts as another copy of a show, and what makes one better than the one on the air (clearer.py, 29 Dec 2026).
 """
 import collections
 import gzip
@@ -553,29 +555,99 @@ for kind, stem in (('comedies', 'comedypicks'), ('classics', 'classicpicks')):
     check(not amiss, f'the {kind}: kept for a holiday by hand yet on the year-round schedule, or the other way about: {amiss}')
     print(f'the {kind}: {len(by_hand)} episodes kept for a holiday by hand, or let go by it')
 
-# 11. A damaged recording's sound copy in its place: a dated one's in a row after its set's, one without a date between the
-# two halves of it, another file of the same set where the damaged one was; and a set made whole again before the next build.
+# 10b. The older series' titles, without the notes on their files that the sets' names leave on them, in the function and in
+# the catalogs as they stand.
+NOTED = {'Eve (128-48) 29169 30m46s AFRS': 'Eve', 'The Lester Matson Matter [AFRTS]': 'The Lester Matson Matter', 'The Doubtful Dairy Matter [AFRTS': 'The Doubtful Dairy Matter',
+         'Bargain in Death (aka-The Racket)': 'Bargain in Death', 'UNTITLED (aka-The Lost Ring); more': 'The Lost Ring', '(xxx) Family Prepares For Easter': 'Family Prepares For Easter',
+         'TCOT Missing Heiress': 'The Case of the Missing Heiress', 'The Cinder Dick [Part 2]': 'The Cinder Dick [Part 2]', 'The Long Night (Part 1)': 'The Long Night (Part 1)', 'Beneficiary -- Death': 'Beneficiary -- Death'}
+got = {t: lib.unnoted(t) for t in NOTED}
+check(got == NOTED, f"unnoted: a title without its file's notes ({[(t, g) for t, g in got.items() if g != NOTED[t]]})")
+noted = [(s['n'], e.split('|')[2]) for k in OTR for s in json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8'))['s'] for e in s['e'] if lib.unnoted(e.split('|')[2]) != e.split('|')[2]]
+check(not noted, f"a title on the old-time stations with a note of its file's still on it: {noted[:5]}")
+
+# 11. Another copy of a broadcast in the place of its set's: a dated one's in a row after its set's, with the others from the
+# same item; one without a date, or one of two the same day, between the two halves of the set; another file of the same set
+# where the first was; the copy of a copy where that was changed in turn; and a set made whole again before the next build.
 def line(n, d=''):
     return f'{n}.mp3|1700|Story {n}|{d}'
 
 
-sets = [{'i': 'dated', 'n': 'A', 'e': [line(n, f'1950-01-0{n}') for n in (1, 2, 3)]}, {'i': 'undated', 'n': 'B', 'e': [line(n) for n in (4, 5, 6)]}, {'i': 'other', 'n': 'C', 'e': [line(7, '1951-01-07')]}]
-changes = [{'n': n, 't': f'Story {k}', 'd': d, 'was': [i, f'{k}.mp3'], 'now': [j, f'{k}b.mp3', 1710]}
-           for i, j, n, k, d in (('dated', 'sound', 'A', 2, '1950-01-02'), ('undated', 'sound', 'B', 5, ''), ('other', 'other', 'C', 7, '1951-01-07'))]
+sets = [{'i': 'dated', 'n': 'A', 'e': [line(n, f'1950-01-0{n}') for n in (1, 2, 3, 4)]}, {'i': 'undated', 'n': 'B', 'e': [line(n) for n in (5, 6, 7)]}, {'i': 'other', 'n': 'C', 'e': [line(8, '1951-01-08'), line(9, '1951-01-09'), line(99, '1951-01-09')]}]
+changes = [*({'n': n, 't': f'Story {k}', 'd': d, 'was': [i, f'{k}.mp3'], 'now': [j, f'{k}b.mp3', 1710]}
+             for i, j, n, k, d in (('dated', 'sound', 'A', 2, '1950-01-02'), ('undated', 'sound', 'B', 6, ''), ('other', 'other', 'C', 8, '1951-01-08'))),
+           *({'n': n, 'was': [i, was], 'now': [j, now, 1720]} for i, was, j, now, n in (('sound', '2b.mp3', 'clear', '2c.mp3', 'A'), ('dated', '4.mp3', 'clear', '4c.mp3', 'A'), ('other', '9.mp3', 'clear', '9c.mp3', 'C')))]
 got = lib.swapped(sets, changes)
-check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in got] == [('dated', ['1.mp3', '3.mp3']), ('sound', ['2b.mp3']), ('undated', ['4.mp3']), ('sound', ['5b.mp3']), ('undated', ['6.mp3']), ('other', ['7b.mp3'])]
-      and got[1]['e'] == ['2b.mp3|1710|Story 2|1950-01-02'] and got[1]['n'] == 'A', f'swapped: each sound copy in its place, under its title and date ({got})')
-check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in lib.unswapped(got, changes)] == [('dated', ['1.mp3', '3.mp3']), ('undated', ['4.mp3', '6.mp3'])],
-      f'unswapped: the sets as they were, less the damaged ones ({lib.unswapped(got, changes)})')
+check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in got] == [('dated', ['1.mp3', '3.mp3']), ('clear', ['2c.mp3', '4c.mp3']), ('undated', ['5.mp3']), ('sound', ['6b.mp3']), ('undated', ['7.mp3']),
+                                                                     ('other', ['8b.mp3']), ('clear', ['9c.mp3']), ('other', ['99.mp3'])]
+      and got[1]['e'] == ['2c.mp3|1720|Story 2|1950-01-02', '4c.mp3|1720|Story 4|1950-01-04'] and got[1]['n'] == 'A', f'swapped: each copy in its place, under its title and date ({got})')
+check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in lib.unswapped(got, changes)] == [('dated', ['1.mp3', '3.mp3']), ('undated', ['5.mp3', '7.mp3']), ('other', ['99.mp3'])],
+      f'unswapped: the sets as they were, less those whose place another took ({lib.unswapped(got, changes)})')
+again = [{**x, 'secs': 1700} for x in changes]
+got = [lib.unswapped(lib.swapped(sets, again), again)]
+got.append(lib.swapped(got[0], again))
+check(got == [sets, lib.swapped(sets, again)], f'unswapped: each recording back in its set, where the change says how long it is, and the same sets from a second build ({got})')
 tried = 0
-for key, listed in json.loads((ROOT / 'research' / 'library' / 'swaps.json').read_text(encoding='utf-8')).items():
-    if key == 'note':
-        continue
+for key in lib.STATIONS:
     on = {(s['i'], e.split('|')[0]): (s['n'], *e.split('|')[2:]) for s in json.loads((ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))['s'] for e in s['e']}
+    listed = lib.swaps(key)
+    gone, now = ({tuple(x[k][:2]) for x in listed} for k in ('was', 'now'))
+    off = {at for x in lib.swaps(key, ('back',)) if (at := tuple(x['now'][:2])) not in now}
+    check(not off & on.keys(), f"{key}: {len(off & on.keys())} copies are on the air that the list hasn't any more, such as {sorted(off & on.keys())[:2]}")
     for x in listed:
         tried += 1
-        check(on.get(tuple(x['now'][:2])) == (x['n'], x['t'], x['d']) and tuple(x['was']) not in on, f"{key}: the sound copy of {x['n']}, \"{x['t']}\", isn't the one on the air")
-print(f'the damaged recordings: {tried} with a sound copy in their place')
+        at = tuple(x['now'][:2])
+        check(tuple(x['was']) not in on and (at in gone or at in on and on[at] == (x['n'], x.get('t', on[at][1]), x.get('d', on[at][2]))), f"{key}: the better copy of {x['n']}'s {x['was'][1]} isn't the one on the air")
+print(f'the recordings whose place another copy took: {tried}')
+
+# 12. What makes a copy better than the one on the air (research/comedies/clearer.py): a show's copies are the files of its
+# date and those of its title, but not another performance of it, another show's of that day, or a file that's been worked
+# over; and it takes a copy that sounds clearly better, more so at a low bit rate, or a whole one that sounds as good.
+import clearer  # noqa: E402
+
+shows = [{'i': 'on', 'f': f, 'secs': 1770.0, 't': t, 'd': d} for f, t, d in (('1.mp3', 'The Long Walk', '1950-01-02'), ('2.mp3', 'The Red Door', '1950-01-09'), ('3.mp3', 'The Idyll of Miss Sarah Brown', ''))]
+files = [['50-01-02 The Long Walk.mp3', 1770, 128], ['50-01-03 The Long Walk.mp3', 1770, 128], ['51-06-02 The Long Walk.mp3', 1770, 128], ['50-01-09 The Red Door (restored).mp3', 1770, 128],
+         ['50-01-09 The Red Door.mp3', 1770, 128], ['Idyll Of Miss Jarah Brown with Garold Mohr.mp3', 1770, 128], ['A Story of Another Name.mp3', 1770, 128]]
+found = clearer.held('A Series', {'index': 'A Series', 'sets': ['set']}, {'set': {'title': 'A Series', 'files': files}})
+got = [[c['f'] for c in cs] for cs in clearer.matched('A Series', shows, found)]
+check(got == [[files[0][0], files[1][0]], [files[4][0]], [files[5][0]]], f"clearer.py: each show's copies, by date, title and a title's words ({got})")
+
+
+def sounds(clean, top=6.0):
+    return {'voice': -20.0, 'floor': -20.0 - clean, 'top': top, 'clip': 0.0}
+
+
+def copy(k, secs=1770):
+    return {'i': 'x', 'f': f'{k}.mp3', 's': secs, 'k': k, 'x': False}
+
+
+tries = [(copy(128), sounds(25), copy(128), sounds(28)), (copy(128), sounds(25), copy(128), sounds(30)), (copy(128), sounds(25), copy(32), sounds(33)), (copy(128), sounds(25), copy(32), sounds(37)),
+         (copy(128, 1300), sounds(25), copy(128), sounds(25)), (copy(128, 1300), sounds(25), copy(128), sounds(20)), (copy(32), sounds(25), copy(128), None),
+         (copy(128), sounds(25), copy(128, 1640), sounds(31)), (copy(128), sounds(25), copy(128, 1640), sounds(34)), (copy(128, 1810), sounds(25), copy(128, 1740), sounds(26)),
+         (copy(128, 1810), sounds(25), copy(128, 1690), sounds(26)), (copy(128, 1290), sounds(25), copy(128, 825), sounds(35))]
+got = [clearer.better([a, b], [x, y], 1800) for a, x, b, y in tries]
+check(got == [[], [1], [], [1], [1], [], [], [], [1], [1], [], []], f'clearer.py: a copy that sounds clearly better, more so at a low bit rate or cut short, or a whole one, or one that fits the clock, about as good ({got})')
+got = clearer.better([copy(128), copy(128, 1600), copy(128)], [sounds(25), sounds(33), sounds(31)], 1800)
+check(got == [2, 1], f'clearer.py: a copy with all of a show goes before one that sounds a little better and lacks some of it ({got})')
+got = [clearer.slot(secs) for secs in (870, 960, 1290, 1950, 3500)]
+check(got == [900, 900, 1800, 1800, 3600], f"clearer.py: the room a show has, a half hour for one of 20 minutes or a slow tape's 32 ({got})")
+got = [clearer.noted(f'{n}.mp3') for n in ('64-09-09 The Decoration (sl clipped end) LQ', '64-09-09 The Decoration (clipped close)', '58-06-08 The River AFRS#982', '55-05-17 The Big Squealer', '52-10-19 The Cut Price')]
+check(got == [20, 4, 4, 0, 0], f"clearer.py: what a collector's note in a file's name takes off, and a title's own words don't ({got})")
+got = [clearer.same({'same': share, 'later': later}) for share, later in (([0.3], []), ([0.1, 0.09], []), ([0.1, 0.02], []), ([0.05, 0.4], []), ([0.9], ['podcast']))]
+check(got == [True, True, False, True, False], f'clearer.py: one broadcast by what a minute of two copies shares, at one place or at both, and no host of our own day ({got})')
+got = clearer.better([copy(128), copy(128, 1915)], [sounds(25), sounds(45)], 1800)
+check(got == [], f"clearer.py: a copy too long for the station's next show to wait for doesn't take the place of one that isn't ({got})")
+names = [f'{n}.mp3' for n in range(40)]
+got = [clearer.share(names, part, 4, str) for part in (1, 2, 3, 4)]
+check(sorted(x for one in got for x in one) == sorted(names) and clearer.share(names[5:], 2, 4, str) == [x for x in got[1] if x in names[5:]],
+      f"clearer.py: each machine's part of a run, whatever else has been found since ({[len(one) for one in got]})")
+said = [(0.4 * k, f'w{k}') for k in range(150)]
+slow = [(3 + 1.06 * t, w) for t, w in said if w not in ('w20', 'w21', 'w90')]
+got = [clearer.pace(said, slow), clearer.pace(said, [(t + (30 if t > 40 else 0), w) for t, w in said]), clearer.pace(said, [(t, f'other{w}') for t, w in said])]
+check(got[0] and abs(got[0] - 1.06) < 0.005 and got[1] == 1 and got[2] is None, f'clearer.py: how fast a copy runs by when its words come, whatever was cut between them ({got})')
+tries = [(1770, 1860, 33, 1.05), (1770, 1860, 38, 1.05), (1770, 1860, 33, 1.0), (1900, 1770, 30, 0.93), (1420, 1590, 45, 1.11), (1770, 1690, 33, None), (1770, 1800, 30, None),
+         (1428, 1590, 30, 1.034), (1579, 1895, 30, 1.07)]
+got = [clearer.astray({'pace': rate}, [copy(128, a), copy(128, b)], [sounds(25), sounds(clean)], 1) for a, b, clean, rate in tries]
+check(got == [True, False, False, False, True, True, False, False, True], f"clearer.py: a copy that runs slow or fast, where either copy comes nearer to a show's length at the speed of the one on the air, has to sound far better ({got})")
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

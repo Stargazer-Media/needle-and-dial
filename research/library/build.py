@@ -28,7 +28,7 @@ out as committed. The old-time radio stations and Story Hour have no word list (
 """
 import difflib
 import gzip
-from collections import defaultdict
+from collections import Counter, defaultdict
 import json
 import os
 import re
@@ -124,7 +124,8 @@ MORE = os.path.join(HERE, 'more.json')  # series Matt asked for more of (5 Dec),
 # (Matt took all five off, 28 Dec 2026).
 NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3'),
                   ('OTRR_Sam_Spade_Singles', 'BbcSamSpade-TheOriginalPrivateEye.mp3'),
-                  *(('OTRR_Sam_Spade_Singles', f'BbcSaturdayNightTheater-D.HammettsMalteseFalcon{n}-4.mp3') for n in range(1, 5))}
+                  *(('OTRR_Sam_Spade_Singles', f'BbcSaturdayNightTheater-D.HammettsMalteseFalcon{n}-4.mp3') for n in range(1, 5)),
+                  ('OTRR_Harris_Faye_Singles', '01 Alice Faye Audio Bio.mp3'), ('OTRR_Harris_Faye_Singles', '02 Phil Harris Audio Bio.mp3')}  # told by someone of our own day
 
 
 def more():
@@ -239,6 +240,26 @@ def title_key(t):
 def distinctive(key):
     """A title that names a story (Back for Christmas), not only the season (Christmas Show)."""
     return any(w not in GENERIC for w in key.split())
+
+
+# Titles that say nothing but a note, or have the show's own name before them, by file
+RETITLED = {'Crime Classics 1954-06-30 (051) Good Evening, My Name is Jack the Ripper (AFRTS).mp3': 'Good Evening, My Name Is Jack the Ripper',
+            'Suspense48-01-10SamSpadeTheKandiTooth.mp3': 'The Kandy Tooth', "My Friend Irma 19xx-xx-xx (xxx) Al Manages Murderin' Mushy (AFRS).mp3": "Al Manages Murderin' Mushy",
+            'My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator.mp3': 'Boss Runs for State Senator'}
+
+
+def unnoted(t):
+    """A title without the notes on its file that episode_title left on: what Suspense's have before the services' tags ("Eve
+    (128-48) 29169 30m46s AFRS"), notes in square brackets ("The Lester Matson Matter [AFRTS]", the reporter of a Big Story),
+    whole or with the last bracket gone, but for a part's; its other names ("(aka-The Racket)") and all that follows them; a
+    clipped end; an episode's unknown number; and Mr. and Mrs. North's players."""
+    u = re.sub(r'^UNTITLED \(aka-([^;)]+).*$', r'\1', t)
+    u = re.sub(r'\s*\(\d+-\d+\)\s*\d+\s+\d+m\d+s\b.*$|\s*[\[(]\s*aka\b.*$|\s+aka-.*$|\s+-{3,}\s.*$|\s*\(?(?i:clipped (?:open|end|clos)ing)\b.*$', '', u)
+    u = re.sub(r'\s*\[(?!(?i:part|pt|first|last|1st|2nd) )[^\]]*(?:\]+|$)(?:\s*\(\d\)$)?|\s*\([^)]*$|\s+ep\s?AFRT?S$|\s+Rerun \d{6}$', '', u)
+    u = re.sub(r'^(?:LGDI\s*-+\s*|epx+\s+(?:ep)?(?=[A-Z])|\((?:x+|Aud)\)\s*)+', '', u)
+    u = re.sub(r'^\(?(?:Denning|Curtin) (?:and|&) (?:Britton|Frost)\)?\s*-\s*', '', u)
+    u = re.sub(r'^TCOT\b', 'The Case of the', re.sub(r'^TCO\b', 'The Case of', u)).strip(' -')
+    return u or t
 
 
 def episode_title(raw, fname, series):
@@ -1431,44 +1452,69 @@ def picked(key):
     return dict(sorted(out.items(), key=lambda x: -sum(len(r['e']) for r in x[1]))), why
 
 
-def swaps(key):
-    """The recordings of a station's sets that are damaged, each with the sound copy of it that plays in its place (swaps.json)."""
-    return read('research', 'library', 'swaps.json').get(key, [])
+def in_order(e):
+    """Where an episode's line comes in its set: by its date, those without one last."""
+    return (e.split('|') + [''] * 4)[3] or '9999', e
+
+
+def swaps(key, parts=('year',)):
+    """The recordings of a station's sets whose place another copy of the same broadcast takes: the damaged ones, each with
+    the sound copy found for it (swaps.json), then those that somebody has posted clearer since (clearer_swaps.json.gz, which
+    research/comedies/clearer.py writes). [{was, now, and a title and date where the set has them wrong}]"""
+    found = load('clearer_swaps')
+    return [*read('research', 'library', 'swaps.json').get(key, []),
+            *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for part in parts for n, rows in found.get(part, {}).get(key, {}).items() for r in rows)]
 
 
 def unswapped(rows, changes):
-    """A station's sets without the copies that took a damaged recording's place, a set that one had split in two whole
-    again: otr() then puts the recordings themselves back, from their sets, and swapped() makes the changes afresh, so a
-    second build makes the same catalog."""
-    copies, out, first = {tuple(x['now'][:2]) for x in changes}, [], {}
+    """A station's sets as they were before the changes, so that a second build makes the same catalog: each copy's
+    recording back in its set, where the change says how long it is (secs). Otherwise the copy is only taken out, and otr()
+    finds the recording in its set again. A set that a change had split in two is whole again."""
+    back, out, again = {tuple(x['now'][:2]): x for x in changes}, {}, set()
     for s in rows:
-        lines = [e for e in s['e'] if (s['i'], e.split('|')[0]) not in copies]
-        if lines and (s['i'], s['n']) in first:
-            first[s['i'], s['n']]['e'] += lines
-        elif lines:
-            out.append({**s, 'e': lines})
-            first[s['i'], s['n']] = out[-1]
-    return out
+        for e in s['e']:
+            (name, _secs, rest), x = e.split('|', 2), None
+            at = (s['i'], name)
+            while at in back:
+                x = back[at]
+                at = tuple(x['was'])
+            if x is None or x.get('secs'):
+                out.setdefault((at[0], s['n']), {**s, 'i': at[0], 'e': []})['e'].append(e if x is None else f"{at[1]}|{x['secs']}|{rest}")
+                again |= {(at[0], s['n'])} if x else set()
+    for row in again:
+        out[row]['e'].sort(key=in_order)
+    return list(out.values())
 
 
 def swapped(rows, changes):
-    """A station's sets with each damaged recording's place taken by its sound copy, under the same title and date: a dated
-    one's in a row of its own after its set's, and one without a date, whose series plays in its set's order, between the
-    two halves of it."""
-    out = list(rows)
-    for x in changes:
-        (i, f), (j, g, secs) = x['was'], x['now']
-        n, k = next(((n, k) for n, s in enumerate(out) if s['i'] == i for k, e in enumerate(s['e']) if e.split('|')[0] == f), (None, None))
-        if n is None:
-            sys.exit(f"swaps.json: {i}/{f} isn't in {x['n']}'s set any more")
-        s, line = out[n], f"{g}|{secs}|{x['t']}|{x['d']}"
-        if j == i:
-            parts = [{**s, 'e': [*s['e'][:k], line, *s['e'][k + 1:]]}]
-        elif x['d']:
-            parts = [{**s, 'e': s['e'][:k] + s['e'][k + 1:]}, {**s, 'i': j, 'e': [line]}]
-        else:
-            parts = [{**s, 'e': s['e'][:k]}, {**s, 'i': j, 'e': [line]}, {**s, 'e': s['e'][k + 1:]}]
-        out[n:n + 1] = [p for p in parts if p['e']]
+    """A station's sets with each changed recording's place taken by its copy (the copy's own, where that was changed in
+    turn), under the same title and date. A dated one's in a row after its set's, with the others that come from the same
+    item; one without a date, whose series plays in its sets' order, or one of two the same day, between the two halves of
+    its set."""
+    to = {tuple(x['was']): x for x in changes}
+    days = Counter((s['n'], (e.split('|') + [''] * 4)[3]) for s in rows for e in s['e'])
+    out, left = [], set(to)
+    for s in rows:
+        runs, after = [{**s, 'e': []}], {}
+        for e in s['e']:
+            name, _secs, t, d = (e.split('|') + [''] * 4)[:4]
+            at, secs = (s['i'], name), None
+            while x := to.get(at):
+                left.discard(at)
+                at, secs, t, d = tuple(x['now'][:2]), x['now'][2], x.get('t', t), x.get('d', d)
+            if secs is None or at[0] == s['i']:
+                i, line, dated = s['i'], e if secs is None else f'{at[1]}|{secs}|{t}|{d}', False
+            else:
+                i, line, dated = at[0], f'{at[1]}|{secs}|{t}|{d}', len(d) == 10 and days[s['n'], d] == 1
+            if dated:
+                after.setdefault(i, {**s, 'i': i, 'e': []})['e'].append(line)
+            elif runs[-1]['i'] == i:
+                runs[-1]['e'].append(line)
+            else:
+                runs.append({**s, 'i': i, 'e': [line]})
+        out += [r for r in (*runs, *after.values()) if r['e']]
+    if left := sorted(left - {tuple(x['now'][:2]) for x in changes}):
+        sys.exit(f"a recording with another copy to take its place isn't in its station's sets any more: {left[:5]}")
     return out
 
 
@@ -1484,9 +1530,10 @@ def otr(screen):
         # best_copies chooses them, so a second build makes the same catalog.
         cfgs = more().get(key, {})
         added, kept_back = picked(key)
-        cat['s'] = [x for x in unswapped(cat['s'], swaps(key)) if x['n'] not in cfgs and x['n'] not in added]
+        cat['s'] = [x for x in unswapped(cat['s'], swaps(key, ('back', 'year'))) if x['n'] not in cfgs and x['n'] not in added]
         for x in cat['s']:
-            x['e'] = [e for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
+            rows = [e.split('|') for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
+            x['e'] = ['|'.join([*q[:2], RETITLED.get(q[0], unnoted(q[2])), *q[3:]]) for q in rows]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]
@@ -1527,6 +1574,7 @@ def otr(screen):
                 d = date or date_in(raw) or date_in(fname) or ''
                 t = TITLES.get((sid, t, d), t)
                 t, d = meta.get((sid, fname), (t, d))
+                t = RETITLED.get(fname, unnoted(t))
                 bad = 'untitled' if not t else otr_eligible(fname, secs, t, d, serial, cfg.get('minutes'))
                 if not bad and not keep.get((sid, fname)) and ((len(d) == 10 and d in dates[name]) or (len(d) != 10 and compact(t) in titles[name])):
                     bad = 'a second copy'
@@ -1540,7 +1588,7 @@ def otr(screen):
                 lines.append(f'{fname}|{round(secs)}|{t}|{d}')
             if not lines:
                 continue
-            have['e'] = sorted(lines, key=lambda e: ((e.split('|') + [''] * 4)[3] or '9999', e))
+            have['e'] = sorted(lines, key=in_order)
             if sid not in by:
                 by[sid] = have
                 order.append(sid)
