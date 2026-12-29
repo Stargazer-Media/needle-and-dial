@@ -14,15 +14,14 @@ his yes to comparing these show by show and swapping in the better ones is of 28
 
 older.json names each series' sets, and how the radio index opens its titles; older.json.gz (research/library) has what they
 hold, as find.py reads it. A show's copies are the files under its date there, and those under its title: a set may have it
-a week off. So before one takes the place of the one on the air, a speech recognizer hears the opening and the middle of
-both, and they have to be the same broadcast by what's said (alike.py). A copy that isn't clearly better stays out: MORE.
+a week off. So before one takes the place of the one on the air, a speech recognizer hears the same minute of both, and they
+have to be the same broadcast by what's said (alike.py). A copy that isn't clearly better stays out: MORE.
 
 The words go to the run's log and nowhere else; what's saved, in research/library/clearer_N.json.gz (clearest_N for a
 sample), is the numbers. Runs on GitHub's servers (library-survey.yml's clearer_ and clearest_ parts). Needs ffmpeg and
 requirements/listen.txt.
 """
 import difflib
-import functools
 import glob
 import gzip
 import json
@@ -46,7 +45,10 @@ STATIONS = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 MORE = 4  # of hear.score(), how much better a copy must be to take the place of the one on the air
 SAMPLE, MOST = 4, 6  # shows of a series in a sample, and the most copies of a show measured there
 TRIES = 3  # the copies heard of a show, the best first, till one is its broadcast
-SAME = 0.3  # of what's said in the opening or in the middle, the least two copies of one broadcast share
+PLACES = (0.3, 0.7)  # where in a show two copies are compared, the second if the first won't do: not at its start or its middle, whose
+# standard opening and sponsor's message run for weeks
+SAME = 0.15  # of what's said there, the least two copies of one broadcast share: noisy ones of 28 Dec 2026 had 0.23 and up, and two shows nothing
+APART = 10  # days: a file under a show's title and another date, further off than that, is another performance
 # Sound that somebody has worked over by machine, or cut: not the broadcast's own
 WORKED = re.compile(r'restored|enhanced|remaster|denoise|cleaned ?up|noise.?reduc|commercial.?free|no.?commercials|minus.?(?:shows|openings)|normali[sz]ed|sound.?improved|re-?creation|recreated', re.I)
 
@@ -142,6 +144,8 @@ def matched(name, shows, found):
                 continue
             cs[c['i'], c['f']] = {**c, 'by': 'date'}
         for c in [*(by_title.get(its, ()) if len(its) > 3 and called[its] == 1 else ()), *loose[n]]:
+            if c['d'] and e['d'] and abs((copies.day(c['d']) - copies.day(e['d'])).days) > APART:
+                continue
             cs[c['i'], c['f']] = {**c, 'by': 'both' if (c['i'], c['f']) in cs else 'title'}
         cs.pop((e['i'], e['f']), None)
         out.append(list(cs.values()))
@@ -209,6 +213,146 @@ def chosen(row, few=None):
     return [cs[0], *best]
 
 
+def better(cs, qs, slot):
+    """The copies that would take the place of the one on the air, the first, by their numbers, the best first: those that
+    sound clearly better (MORE), and a whole one, or one that fits the station's clock, that sounds about as good as one that
+    isn't or doesn't (hear.choose's own rules, among all of them)."""
+    if not qs[0]:
+        return []  # the one on the air couldn't be measured this time: nothing to compare with
+    now, left, out = hear.score(cs[0], qs[0]), list(range(len(cs))), []
+    while True:
+        n = hear.choose([cs[k] for k in left], [qs[k] for k in left], slot)
+        if n is None or left[n] == 0:
+            return out
+        k = left.pop(n)
+        full = hear.whole([cs[0], cs[k]], slot, [qs[0], qs[k]])
+        fits = hear.step(hear.airs(cs[k], qs[k])) < hear.step(hear.airs(cs[0], qs[0]))
+        if hear.score(cs[k], qs[k]) >= now + (MORE if 0 in full and not fits else -hear.GIVE / 2):
+            out.append(k)
+
+
+def one(a, b):
+    """How much of what's said in one stretch another has too, from 0 to 1, by the sketches of their words."""
+    return round(len(set(a) & set(b)) / min(len(a), len(b)), 2) if a and b else 0
+
+
+def minute(c, other, at, rate):
+    """A minute of a copy, some way through it (at), to compare with another's: of the shorter of the two just that, and of the
+    longer as much more as could be cut from the shorter before it, and ten seconds either side."""
+    more = c['s'] - other['s']
+    start, secs = at * min(c['s'], other['s']), hear.MIDDLE
+    if more > 0:
+        start, secs = start - 10, secs + 20 + min(180, more)
+    return hear.stretch(c['i'], c['f'], max(0, start), secs, rate)
+
+
+def before():
+    """What earlier runs found: how each copy sounds, {(item, file): hear.quality()}, and what was heard of each pair, {(the one
+    on the air, the other): its row}."""
+    sounds, pairs = {}, {}
+    for p in sorted(glob.glob(os.path.join(LIBRARY, 'clear*_*.json.gz'))):
+        for r in read(p)['shows']:
+            at = [tuple(c[:2]) for c in r['c']]
+            sounds.update({k: c[4] for k, c in zip(at, r['c'], strict=True) if c[4]})
+            pairs.update({(at[0], at[h['n']]): h for h in r.get('heard', [])})
+    return sounds, pairs
+
+
+def sounding(cs, sounds, off, lens):
+    """What's known of how each copy sounds, with what measuring it from end to end has found (hear.faults, hear.lengths)."""
+    return [(q := sounds.get((c['i'], c['f']))) and {**q, **{k: x[c['i'], c['f']] for k, x in (('hurt', off), ('airs', lens)) if (c['i'], c['f']) in x}} for c in cs]
+
+
+def same(h):
+    return h['same'][-1] >= SAME and not h['later']
+
+
+def settled(cs, qs, slot, pairs):
+    """Whether a show has nothing left to hear: every copy measured, and those better than the one on the air heard, down to the
+    first that's the same broadcast; and that one's number, or None."""
+    if not all(qs):
+        return False, None
+    for n in better(cs, qs, slot)[:TRIES]:
+        h = pairs.get(((cs[0]['i'], cs[0]['f']), (cs[n]['i'], cs[n]['f'])))
+        if not h:
+            return False, None
+        if same(h):
+            return True, n
+    return True, None
+
+
+def measured(rows, sample, sounds, pairs):
+    """Each row's copies, measured, a few rows ahead of whoever takes them, with what's to be heard of each: whichever is first."""
+    import listen
+    t0, off, lens = time.time(), hear.faults(), hear.lengths()
+
+    def fetched(r):
+        cs, words = chosen(r, MOST if sample else None), {}
+        known = {(c['i'], c['f']): sounds.get((c['i'], c['f'])) or hear.measured(c) for c in cs}
+        qs = sounding(cs, known, off, lens)
+        ns = [] if sample else better(cs, qs, r['slot'])
+        try:
+            if ns and ((cs[0]['i'], cs[0]['f']), (cs[ns[0]]['i'], cs[ns[0]]['f'])) not in pairs:
+                a, b = cs[0], cs[ns[0]]
+                words = {ns[0]: [minute(a, b, PLACES[0], listen.SR), minute(b, a, PLACES[0], listen.SR), hear.stretch(b['i'], b['f'], 0, hear.OPENING, listen.SR)]}
+        except Exception as e:  # noqa: BLE001  (heard when its turn comes, or not at all)
+            print(f'FAILED {type(e).__name__}: {str(e)[:160]}', flush=True)
+        return r, cs, qs, ns, words
+    with ThreadPoolExecutor(10) as pool:
+        todo, waiting = iter(rows), set()
+        while True:
+            while len(waiting) < 14 and time.time() - t0 < hear.HOURS * 3600 and (r := next(todo, None)):
+                waiting.add(pool.submit(fetched, r))
+            if not waiting:
+                return
+            ready, waiting = wait(waiting, return_when=FIRST_COMPLETED)
+            for x in ready:
+                try:
+                    yield x.result()
+                except Exception as e:  # noqa: BLE001  (one show mustn't lose the hours before it: it's left for the next run)
+                    print(f'FAILED {type(e).__name__}: {str(e)[:300]}', flush=True)
+
+
+def heard(ears, cs, ns, words, pairs):
+    """Hears the better copies beside the one on the air, till one is the same broadcast and nobody of our own day introduces
+    it. ([{n: its number, same: how much of a minute the two share, at each place heard, said: that minute's sketches, the
+    one's on the air and its own, later: what a later host says in its opening}], and which it is, or None)."""
+    import listen
+    out = []
+    for n in ns[:TRIES]:
+        a, b = cs[0], cs[n]
+        if known := pairs.get(((a['i'], a['f']), (b['i'], b['f']))):
+            out.append({**known, 'n': n})
+            if same(known):
+                return out, n
+            continue
+        try:
+            x, y, opens = words.get(n) or [minute(a, b, PLACES[0], listen.SR), minute(b, a, PLACES[0], listen.SR), hear.stretch(b['i'], b['f'], 0, hear.OPENING, listen.SR)]
+            row = {'n': n, 'same': [], 'said': [], 'later': []}
+            for at in PLACES:
+                if row['same']:
+                    x, y = minute(a, b, at, listen.SR), minute(b, a, at, listen.SR)
+                texts = [listen.blot(ears.hear(z)[0]) for z in (x, y)]
+                row['said'].append([alike.sketch(t) for t in texts])
+                row['same'].append(one(*row['said'][-1]))
+                if row['same'][-1] >= SAME:
+                    break
+                print(f"  ON THE AIR, {at}: {' '.join(texts[0].split()[:60])}\n  THE COPY, {at}: {' '.join(texts[1].split()[:80])}", flush=True)
+            if row['same'][-1] >= SAME:
+                text = listen.blot(ears.hear(opens)[0])
+                row['later'] = sorted({m.lower() for m in hear.MODERN.findall(text)})
+                if row['later']:
+                    print(f"  THE COPY opens {' '.join(text.split()[:120])}", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"FAILED {cs[n]['i']}/{cs[n]['f']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
+            continue
+        out.append(row)
+        print(f"HEARD {n}: shares {row['same']}{'' if not row['later'] else ', LATER ' + ', '.join(row['later'])}{'' if row['same'][-1] >= SAME else ', NOT THE SAME'}", flush=True)
+        if same(row):
+            return out, n
+    return out, None
+
+
 def main():
     if '--list' in sys.argv:
         rows = listed()
@@ -216,32 +360,31 @@ def main():
         print(len(rows), 'shows with another copy,', sum(len(r['c']) - 1 for r in rows), 'copies')
         return
     part, parts = map(int, [a for a in sys.argv[1:] if not a.startswith('--')][:2])
-    sample = '--sample' in sys.argv
-    rows = read(LIST)['shows']
+    sample, t0, done, ears = '--sample' in sys.argv, time.time(), [], None
+    out = os.path.join(LIBRARY, f"{'clearest' if sample else 'clearer'}_{part}.json.gz")
+    rows, (sounds, pairs) = read(LIST)['shows'], before()
     if sample:
         rows = sampled(rows, lambda i: 'index' if copies.INDEX.match(i) else i)
-    mine, t0, done = rows[part - 1::parts], time.time(), []
+    else:
+        off, lens = hear.faults(), hear.lengths()
+        rows = [r for r in rows if not settled(cs := chosen(r), sounding(cs, sounds, off, lens), r['slot'], pairs)[0]]
+        import listen
+        ears = listen.Listener()
+    mine = rows[(part - 1) % parts::parts]
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} shows', flush=True)
-
-    def fetched(r):
-        cs = chosen(r, MOST if sample else None)
-        return r, cs, [hear.measured(c) for c in cs]
-    with ThreadPoolExecutor(10) as pool:
-        todo, waiting = iter(mine), set()
-        while True:
-            while len(waiting) < 14 and time.time() - t0 < hear.HOURS * 3600 and (r := next(todo, None)):
-                waiting.add(pool.submit(fetched, r))
-            if not waiting:
-                break
-            ready, waiting = wait(waiting, return_when=FIRST_COMPLETED)
-            for x in ready:
-                r, cs, qs = x.result()
-                print(f"\n## {r['s']} | {r['n']} | {r['d']} | {r['t']}", flush=True)
-                for n, (c, q) in enumerate(zip(cs, qs, strict=True)):
-                    print(f"{'*' if n == 0 else ' '} {c['k']:3d} kb/s {c['s'] / 60:4.1f} min " + (f"score {hear.score(c, q):5.1f} clean {q['voice'] - q['floor']:4.1f} (voice {q['voice']}, floor {q['floor']}) top {q['top']} clip {q['clip']}" if q else 'not measured') + f" {c['i']}/{c['f']}", flush=True)
-                done.append({**{k: r[k] for k in 'sntd'}, 'slot': r['slot'], 'c': [[c['i'], c['f'], c['s'], c['k'], q] for c, q in zip(cs, qs, strict=True)]})
-    write(os.path.join(LIBRARY, f"{'clearest' if sample else 'clearer'}_{part}.json.gz"), {'shows': done})
-    print(f'\n{len(done)} shows, {sum(len(r["c"]) for r in done)} copies in {(time.time() - t0) / 60:.0f} minutes', flush=True)
+    for r, cs, qs, ns, words in measured(mine, sample, sounds, pairs):
+        print(f"\n## {r['s']} | {r['n']} | {r['d']} | {r['t']}", flush=True)
+        for n, (c, q) in enumerate(zip(cs, qs, strict=True)):
+            print(f"{'*' if n == 0 else '+' if n in ns else ' '} {c['k']:3d} kb/s {c['s'] / 60:4.1f} min " + (f"score {hear.score(c, q):5.1f} clean {q['voice'] - q['floor']:4.1f} (voice {q['voice']}, floor {q['floor']}) top {q['top']} clip {q['clip']}{' hurt %.0f' % q['hurt'] if q.get('hurt') else ''}" if q else 'not measured')
+                  + f" {c['i']}/{c['f']}", flush=True)
+        row = {**{k: r[k] for k in 'sntd'}, 'slot': r['slot'], 'c': [[c['i'], c['f'], c['s'], c['k'], q and {k: q[k] for k in ('voice', 'floor', 'top', 'clip')}] for c, q in zip(cs, qs, strict=True)]}
+        if ns:
+            row['heard'], row['to'] = heard(ears, cs, ns, words, pairs)
+        done.append(row)
+    again = {tuple(r['c'][0][:2]) for r in done}
+    was = [r for r in read(out)['shows'] if tuple(r['c'][0][:2]) not in again] if not sample and os.path.exists(out) else []
+    write(out, {'shows': was + done})
+    print(f'\n{len(done)} shows, {sum(len(r["c"]) for r in done)} copies, {sum(r.get("to") is not None for r in done)} with a clearer one, in {(time.time() - t0) / 60:.0f} minutes', flush=True)
 
 
 if __name__ == '__main__':
