@@ -79,7 +79,7 @@ def clean(t):
     t = re.sub(r'\s*\(\d+-\d+\)\s*\d+\s*\d+m\d*s?$', '', t)        # Suspense's file notes: "(128-44) 28057 29m12s"
     t = re.sub(r'^[A-Za-z .&]*?\d{6}\s+\d{2,4}\s+', '', t)           # "Suspense 431223 071 Back for Christmas"
     t = re.sub(r'^[A-Za-z .&]*?\d{2,4}-\d{2}-\d{2}\s*(\(\d+\))?\s*', '', t)  # "Phil Harris 46-12-29 (014) ...", "JB 1950-01-01 ..."
-    t = re.sub(r'\s*\(reused script\)', '', t, flags=re.I)                 # Gunsmoke's note on a script played again
+    t = re.sub(r'\s*\((?:reused script|AFRT?S)\)', '', t, flags=re.I)      # Gunsmoke's note on a script played again, the services' tag
     return re.sub(r'\s+', ' ', t).strip(' -_')
 
 

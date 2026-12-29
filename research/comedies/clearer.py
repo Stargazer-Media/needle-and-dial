@@ -107,6 +107,7 @@ def every():
     Christmas or Easter alone}]}, a show whose better copy is on the air by now (clearer_swaps.json.gz) as its set has it."""
     out, seen = defaultdict(list), set()
     was = {tuple(r[3:5]): r[:3] for part in read(SWAPS).values() for by in part.values() for rows in by.values() for r in rows} if os.path.exists(SWAPS) else {}
+    older = {tuple(r[3:5]): r[:3] for rows in copies.library_build().older_picks()['now'].values() for r in rows}  # and one whose clearer copy turned up later, by pick.py --older
     for name in (*STATIONS, 'holiday', 'easter'):
         with open(os.path.join(CATALOG, name + '.json'), encoding='utf-8') as f:
             its = json.load(f)
@@ -114,7 +115,8 @@ def every():
             for x in sets:
                 for e in x['e']:
                     rec, secs, title, date = (e.split('|') + [''] * 4)[:4]
-                    ident, rec, secs = was.get((x['i'], rec), (x['i'], rec, secs))
+                    ident, rec, secs = older.get((x['i'], rec), (x['i'], rec, secs))
+                    ident, rec, secs = was.get((ident, rec), (ident, rec, secs))
                     if (ident, rec) not in seen:
                         seen.add((ident, rec))
                         out[x['n']].append({'s': s, 'i': ident, 'f': rec, 'secs': float(secs), 't': title, 'd': date if len(date) == 10 else '', 'year': name in STATIONS})
@@ -122,8 +124,11 @@ def every():
 
 
 def aired():
-    """What they play of their older series: all but the comedies' and the classics' picks, whose best copies have been found."""
+    """What they play of their older series: all but the comedies' and the classics' picks, whose best copies have been found,
+    and what the older series lacked and pick.py --older found."""
     new = {(r[0], r[1]) for p in ('comedypicks', 'classicpicks') for rows in read(os.path.join(LIBRARY, p + '.json.gz'))['series'].values() for r in rows}
+    older = copies.library_build().older_picks()
+    new |= {(r[0], r[1]) for part in ('series', 'back') for rows in older[part].values() for r in rows}
     old = {n: [e for e in es if (e['i'], e['f']) not in new] for n, es in every().items()}
     return {n: es for n, es in old.items() if any(e['year'] for e in es)}
 

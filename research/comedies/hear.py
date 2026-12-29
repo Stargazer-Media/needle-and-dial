@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """Which copy of each comedy's broadcast sounds best, and whether it is that broadcast; with --classics, of each of the
-series the other old-time radio stations lacked (research/classics/series.json).
+series the other old-time radio stations lacked (research/classics/series.json); with --older, of those that the stations'
+first 110 series lack, with the shows on the air that may be the same recordings heard beside them (lacking.py).
 
 copies.py puts every copy of a broadcast together; most have three or four. Matt's rule for one recording posted many
 times is to keep the best of them, so this listens to the copies worth it (worth(): the best bit rates there are, and the
@@ -36,6 +37,7 @@ The words go to the run's log and nowhere else, as KOTW's do (research/kotw/list
 research/library/comedyheard_N.json.gz (classicheard_N), is the numbers. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg
 and requirements/listen.txt.
 """
+import bisect
 import functools
 import glob
 import gzip
@@ -60,6 +62,7 @@ import copies  # noqa: E402
 RATE = 32000  # samples a second to measure at: nothing here has a voice above 16 kHz
 PLACES, STRETCH = (0.22, 0.5, 0.78), 20  # where in a copy it's measured, and the seconds of each
 OPENING, MIDDLE = 90, 60  # seconds heard of the one picked, from its start and from its middle
+PIECE = 30  # seconds the recognizer takes in at a time
 EVERY = 8  # the most copies heard of a broadcast whose recording is another date's too
 HOURS = 4.6  # how long a share may run
 # A later station's, collector's or podcast's introduction, by words that the programs themselves don't use: "it brings back
@@ -267,6 +270,24 @@ def silent(x, rate):
     return next((n for n in range(len(on)) if on[n] and on[n:n + 5].sum() >= 3), len(on)) / 10
 
 
+def spoken(ears, stretches, rate):
+    """What's said in a few stretches of a recording, each as its words with the second they start at: heard all at once, in
+    pieces as long as the recognizer takes in, which takes half as long as one after another."""
+    import numpy as np
+    begins, pieces, now = [], [], 0
+    for x in stretches:
+        begins.append(now)
+        secs = len(x) / rate
+        pieces += [{'start': now + t, 'end': now + min(t + PIECE, secs)} for t in range(0, math.ceil(secs), PIECE)]
+        now += secs
+    out = [[] for _ in stretches]
+    for s in ears.transcribe(np.concatenate(stretches), language='en', beam_size=1, word_timestamps=True, clip_timestamps=pieces, batch_size=len(pieces))[0]:
+        for w in s.words or ():
+            n = bisect.bisect(begins, w.start + 0.01) - 1
+            out[n].append((w.start - begins[n], w.word))
+    return out
+
+
 def tail(c, secs, rate):
     """The last seconds of a copy, to its very end, backwards: its silence comes first."""
     return stretch(c['i'], c['f'], max(0, c['s'] - secs), secs + 30, rate, ('-af', 'highpass=f=20:poles=2'))[::-1]
@@ -399,11 +420,11 @@ def twice(name, cfg, bs, known):
     heard, out = [], {(name, d) for d in [*cfg.get('hear', []), *(d for was, right in cfg.get('wrong', {}).items() for d in (was, *right))]}
     for b in bs:
         at, hs = place([name, when(b), b['t']]), found(b, known)[2]
-        heard += [(at, h['sketch']) for h in hs]
+        heard += [(at, h['sketch'], h.get('at')) for h in hs]
         if hs and not any(fit(h)[1] for h in hs):
             out.add(at)
     having, apart = defaultdict(set), {((name, a), (name, b)) for a, b in cfg.get('again', [])}
-    for (at, _), group in zip(heard, alike.groups(heard, apart=apart), strict=True):
+    for (at, *_), group in zip(heard, alike.groups(heard, apart=apart), strict=True):
         having[group].add(at)
     return out | {at for ats in having.values() if len(ats) > 1 for at in ats}
 
@@ -428,9 +449,12 @@ def fit(h):
 def wanted(known, only=()):
     """Every broadcast of the series (series.json) with something left to hear, its copies to listen to, and what's known of
     each already (its numbers, and what was heard)."""
-    items, off, out = copies.found(), faults(), []
+    kept, items, off, out = copies.kept, copies.found(), faults(), []
+    if copies.WHICH == 'older':
+        import lacking  # which reads this file's functions itself
+        kept = lacking.kept
     for name, cfg in copies.series().items():
-        bs = copies.kept(name, cfg, items) if not only or name in only else []
+        bs = kept(name, cfg, items) if not only or name in only else []
         again = twice(name, cfg, bs, known)
         for b in bs:
             what = [name, when(b), b['t']]
@@ -447,18 +471,19 @@ def wanted(known, only=()):
                 ns = [n for n, q in enumerate(qs) if q] if every else [best]
                 if all(old[n]['h'] and not trailing(cs[n], qs[n], old[n]['h'], over[n]) for n in ns) and not any(q and secs and 'airs' not in q for q, secs in zip(qs, look, strict=True)):
                     continue
-            out.append({'b': what, 'slot': slot, 'c': cs, 'every': every, 'clock': clock, 'over': over, 'look': look, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
-    return out
+            out.append({'b': what, 'first': b.get('first', 0), 'air': 'air' in b, 'slot': slot, 'c': cs, 'every': every, 'clock': clock, 'over': over, 'look': look, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
+    return sorted(out, key=lambda w: w['first'])  # what matters most, in case time runs out
 
 
 def main():
     part, parts, *only = copies.asked()
     part, parts = int(part), int(parts)
     import listen
+    from faster_whisper import BatchedInferencePipeline
     known, own = before()
     rows = wanted(known, only)
     mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
-    sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
+    sets, ears, t0, done = copies.series(), BatchedInferencePipeline(model=listen.Listener().model), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)
 
     def opening(c):
@@ -488,7 +513,7 @@ def main():
         """Hears a broadcast: its row, with what was heard of each of its copies up to the first that names its series and
         that nobody of our own day introduces, or of all of them; and which is the best."""
         row = {'b': w['b'], 't': int(time.time()), 'c': [[c['i'], c['f'], c['s'], c['k'], *([q[x] for x in ('voice', 'floor', 'top', 'clip', 'airs') if x in q] if q else [])] for c, q in zip(w['c'], qs, strict=True)], 'n': ns[0] if ns else None, 'heard': []}
-        print(f"\n## {' | '.join(w['b'])}{' | every copy' if w['every'] else ''}", flush=True)
+        print(f"\n## {' | '.join(w['b'])}{' | on the air' if w['air'] else ' | every copy' if w['every'] else ''}", flush=True)
         for k, (c, q) in enumerate(zip(w['c'], qs, strict=True)):
             print(f"{'->' if k == row['n'] else '  '} {c['k']:3d} kb/s {c['s'] / 60:4.1f} min " + (f"clean {q['voice'] - q['floor']:4.1f} (voice {q['voice']}, floor {q['floor']}) top {q['top']} kHz clip {q['clip']} score {score(c, q):.1f}" + (f" airs {airs(c, q) / 60:.1f} min" if 'airs' in q else '') if q else 'not measured')
                   + f" {c['i']}/{c['f']}")
@@ -499,12 +524,14 @@ def main():
                 x = x if k == ns[0] else opening(w['c'][k])
                 if not x:
                     continue
-                opens, middle = (listen.blot(ears.hear(y)[0]) for y in x)
+                said = spoken(ears, x, listen.SR)
+                opens, middle = (listen.blot(' '.join(t.strip() for _, t in ws)) for ws in said)
+                (first, at), (second, then) = map(alike.timed, said)
                 later, year = ({m.lower() for m in rx.findall(opens)} for rx in (MODERN, YEAR))
                 print(f"COPY {w['c'][k]['i']}/{w['c'][k]['f']}\nOPENS {' '.join(opens.split()[:150])}\nMIDDLE {' '.join(middle.split()[:100])}", flush=True)
-                h = {'says': len(says.findall(opens + ' ' + middle)), 'words': [len(opens.split()), len(middle.split())], 'later': bool(later), 'modern': sorted(later | year), 'sketch': [alike.sketch(opens), alike.sketch(middle)]}
+                h = {'says': len(says.findall(opens + ' ' + middle)), 'words': [len(opens.split()), len(middle.split())], 'later': bool(later), 'modern': sorted(later | year), 'sketch': [first, second], 'at': [at, then]}
             if trailing(w['c'][k], qs[k], h, w['over'][k]) and (y := closing(w['c'][k], w['over'][k])) is not None:
-                ends = listen.blot(ears.hear(y)[0])
+                ends = listen.blot(' '.join(t.strip() for _, t in spoken(ears, [y], listen.SR)[0]))
                 print(f"ENDS {w['c'][k]['i']}/{w['c'][k]['f']}, {w['over'][k]} s past the others\n     {ends}", flush=True)
                 h = {**h, 'ends': len(ends.split())}
             row['heard'].append({**h, 'n': k})

@@ -42,7 +42,10 @@ FEW = {'case', 'matter', 'adventure', 'episode', 'show', 'part', 'with', 'guest'
 
 @functools.cache
 def aired():
-    return clearer.aired()
+    """What the stations play of the older series (clearer.aired()), each show with the recording it's played from now, too, its
+    set's or a clearer copy: 'now': (item, file, seconds)."""
+    now = {tuple(r[:2]): tuple(r[3:6]) for part in ('year', 'seasons') for by in clearer.read(clearer.SWAPS)[part].values() for rows in by.values() for r in rows}
+    return {n: [{**e, 'now': now.get((e['i'], e['f']), (e['i'], e['f'], round(e['secs'])))} for e in es] for n, es in clearer.aired().items()}
 
 
 def usual(name, shows):
@@ -75,9 +78,8 @@ def apart(a, b):
 
 
 def holiday(b):
-    """Whether a broadcast is a holiday's, by the library build's rule: by its title, or from 20 to 31 December."""
-    lib = copies.library_build()
-    return bool(lib.kind_of(b['t'], b['d']) or lib.holiday_title(b['t']) or '12-20' <= b['d'][5:] <= '12-31')
+    """Whether a broadcast is kept for a holiday, by the library build's rule."""
+    return copies.library_build().for_season(b['t'], b['d'])
 
 
 def off_days(cfg, d):
@@ -90,7 +92,7 @@ def lacks(name, cfg, items):
     """What a series lacks, and what looked so and isn't: [(why it isn't, or '', the broadcast, [(how alike, the place of a
     show on the air)], the likest first)]."""
     shows = aired()[name]
-    files, dates, words = {(e['i'], e['f']) for e in shows}, {e['d'] for e in shows if e['d']}, usual(name, shows)
+    files, dates, words = {at for e in shows for at in ((e['i'], e['f']), e['now'][:2])}, {e['d'] for e in shows if e['d']}, usual(name, shows)
     names, out = [bare(e['t'], words) for e in shows], []
     for b in copies.kept(name, cfg, items):
         if any((c['i'], c['f']) in files for c in b['c']) or b['d'] in dates:
@@ -122,17 +124,17 @@ def beside(cfg, shows, found, lacking):
 
 def kept(name, cfg, items):
     """The broadcasts to hear, as copies.kept() gives them: those that a series lacks, in the order to hear them ('first': 0,
-    or 2 for a holiday's, that wait for their season), and with them the shows on the air to hear beside them ('air': 1, first: 1),
-    each with the one copy that plays."""
+    or 2 for a holiday's, that wait for their season), and with them the shows on the air to hear beside them ('air': 'year', or
+    'season' for one that plays at Christmas or Easter alone, first: 1), each with the one copy that plays."""
     shows, was = aired()[name], clearer.config()[name]
     lacking = [(b, near) for why, b, near in lacks(name, cfg, items) if not why]
     year_round = [(b, near) for b, near in lacking if not holiday(b)]
-    full = {(c['i'], c['f']): c for x, f in ((i, f) for i, it in items.items() for f in it['files']) for c in [{'i': x, 'f': f[0], 's': f[1], 'k': f[2]}]}
+    rates = {**{(i, f[0]): f[2] for i, x in items.items() for f in x['files']}, **{(m['id'], m['f']): m['kbps'] for m in clearer.hear.records() if m.get('kbps')}}
     air = []
     for n in beside(cfg, shows, clearer.matched(name, shows, clearer.held(name, was, items)), year_round) if year_round else ():
-        e = shows[n]
-        c = full.get((e['i'], e['f']), {'i': e['i'], 'f': e['f'], 's': round(e['secs']), 'k': 0})
-        air.append({'d': e['d'], 'n': 0, 't': e['t'], 'c': [{**c, 't': e['t'], 'x': bool(copies.INDEX.match(e['i'])), 'tag': ''}], 'slot': clearer.slot(c['s']), 'air': 1, 'first': 1})
+        e, (i, f, secs) = shows[n], shows[n]['now']
+        c = {'i': i, 'f': f, 's': secs, 'k': rates.get((i, f), 0), 't': e['t'], 'x': bool(copies.INDEX.match(i)), 'tag': ''}
+        air.append({'d': e['d'], 'n': 0, 't': e['t'], 'c': [c], 'slot': clearer.slot(secs), 'air': 'year' if e['year'] else 'season', 'first': 1})
     return [{**b, 'first': 2 * holiday(b)} for b, _ in lacking] + air
 
 

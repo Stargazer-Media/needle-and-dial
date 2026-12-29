@@ -85,7 +85,7 @@
 "Suspense 471009 266 The Man Who Liked Dickens (128-44) 28566 30m08s.mp3|1787|The Man Who Liked Dickens|1947-10-09",
 "Suspense 471113 271 Riabouchinska (64-44) 14416 29m23s.mp3|1804|Riabouchinska|1947-11-13",
 "Suspense 480207 283 Donovan's Brain (128-44) 56456 59m53s.mp3|3572|Donovan's Brain|1948-02-07",
-"Suspense 480221 285 Beyond Reason (64-44) 28709 1 59m52s.mp3|3633|Beyond Reason (64-44) 28709 1 59m52s|1948-02-21",
+"Suspense 480221 285 Beyond Reason (64-44) 28709 1 59m52s.mp3|3633|Beyond Reason|1948-02-21",
 "Suspense 480403 291 Suspicion (128-44) 56457 59m53s.mp3|3572|Suspicion|1948-04-03",
 "Suspense 480715 298 Summer Night (128-44) 28545 29m46s.mp3|1806|Summer Night|1948-07-15",
 "Suspense 480722 299 Deep into Darkness (128-44) 28421 29m38s.mp3|1798|Deep into Darkness|1948-07-22",
@@ -672,7 +672,7 @@
 {"i":"TSP471106","n":"Suspense","e":[
 "Suspense 1947-11-06 Dream Song 1s.mp3|1774|Dream Song|1947-11-06"]},
 {"i":"TSP471120","n":"Suspense","e":[
-"Suspense 1947-11-20 One Hundred in the Dark EC 4s.mp3|1775|One Hundred in the Dark (32-22) 7564 30 30m53s|1947-11-20"]},
+"Suspense 1947-11-20 One Hundred in the Dark EC 4s.mp3|1775|One Hundred in the Dark|1947-11-20"]},
 {"i":"TSP471128","n":"Suspense","e":[
 "Suspense 1947-11-28 The Pit and the Pendulum.mp3|1775|The Pit and the Pendulum|1947-11-28"]},
 {"i":"TSP471205","n":"Suspense","e":[
@@ -690,13 +690,13 @@
 {"i":"TSP480228","n":"Suspense","e":[
 "Suspense 1948-02-28 The House by the River.mp3|3570|The House by the River|1948-02-28"]},
 {"i":"TSP480306","n":"Suspense","e":[
-"Suspense 1948-03-06 In a Lonely Place.mp3|3570|In a Lonely Place (64-44) 28744 1 59m57s|1948-03-06"]},
+"Suspense 1948-03-06 In a Lonely Place.mp3|3570|In a Lonely Place|1948-03-06"]},
 {"i":"TSP480313","n":"Suspense","e":[
-"Suspense 1948-03-13 Nightmare.mp3|3557|Nightmare (64-44) 28619 1 59m58s|1948-03-13"]},
+"Suspense 1948-03-13 Nightmare.mp3|3557|Nightmare|1948-03-13"]},
 {"i":"TSP480320","n":"Suspense","e":[
-"Suspense 1948-03-20 Wet Saturday & August Heat.mp3|3570|Wet Saturday and August Heat (64-44) 28744 1 59m57s|1948-03-20"]},
+"Suspense 1948-03-20 Wet Saturday & August Heat.mp3|3570|Wet Saturday and August Heat|1948-03-20"]},
 {"i":"TSP48-03-27","n":"Suspense","e":[
-"Suspense 1948-03-27 Night Must Fall.mp3|3570|Night Must Fall (64-44) 28756 1 59m58s|1948-03-27"]},
+"Suspense 1948-03-27 Night Must Fall.mp3|3570|Night Must Fall|1948-03-27"]},
 {"i":"TSP480410","n":"Suspense","e":[
 "Suspense 1948-04-10 Crossfire.mp3|3572|Crossfire|1948-04-10"]},
 {"i":"OTRR_Suspense_Singles_By_Year_1948","n":"Suspense","e":[
@@ -1341,7 +1341,7 @@
 "Escape_49-04-09_-066-_When_the_Man_Comes_Follow_Him.mp3|1770|066- When the Man Comes, Follow Him|1949-04-09",
 "Escape_49-04-23_-068-_The_Great_Impersonation.mp3|1770|The Great Impersonation|1949-04-23",
 "Escape_49-07-07_-069-_The_Fourth_Man_-Wilms_Herbert-.mp3|1771|The Fourth Man (Wilms Herbert)|1949-07-07",
-"Escape_49-07-14_-070-_The_Drums_of_the_Fore_and_Aft_-Ben_Wright--.mp3|1816|The Drums of the Fore and Aft (Ben Wright))|1949-07-14",
+"Escape_49-07-14_-070-_The_Drums_of_the_Fore_and_Aft_-Ben_Wright--.mp3|1816|The Drums of the Fore and Aft|1949-07-14",
 "Escape_49-07-21_-071-_Action_-Joseph_Kearns-.mp3|1771|Action (Joseph Kearns)|1949-07-21",
 "Escape_49-07-28_-072-_Second_Class_Passenger_-Parley_Baer-_-1-.mp3|1778|Second Class Passenger (Parley Baer)|1949-07-28",
 "Escape_49-08-04_-073-_Leiningen_Versus_the_Ants_-Tudor_Owen-.mp3|1770|Leiningen Versus the Ants (Tudor Owen)|1949-08-04",
@@ -1435,7 +1435,7 @@
 "Escape_53-10-11_-204-_Elementals.mp3|1764|Elementals|1953-10-11",
 "Escape_54-03-11_-205-_The_Bird_of_Paradise.mp3|1746|The Bird of Paradise|1954-03-11",
 "Escape_54-03-18_-206-_Violent_Night.mp3|1773|Violent Night|1954-03-18",
-"Escape_54-03-25_-207-_The_Second_Shot_-repeat-.mp3|1750|The Second Shot (repeat)|1954-03-25",
+"Escape_54-03-25_-207-_The_Second_Shot_-repeat-.mp3|1750|The Second Shot|1954-03-25",
 "Escape_54-04-01_-208-_The_Return.mp3|1742|The Return|1954-04-01",
 "Escape_54-04-08_-209-_The_Scarlet_Plague.mp3|1450|The Scarlet Plague|1954-04-08",
 "Escape_54-05-06_-211-_The_Adversary.mp3|1470|The Adversary|1954-05-06",

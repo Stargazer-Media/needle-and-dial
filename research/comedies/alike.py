@@ -7,7 +7,8 @@ heard (28 Dec 2026). hear.py keeps a sketch() of the opening and of the middle o
 tell one program from another without its words, and groups() puts together the recordings whose openings and middles both
 share what's rare in their series. What isn't rare is no sign: an announcer's opening is the same every week. Nor is one of
 the two alone: a sponsor's message halfway through runs for weeks, and a script played again two years later opens with the
-same words.
+same words. Where the recognizer says when each word was spoken, those are told apart by their timing too (performed()):
+two copies of a recording keep time with each other, whatever their tapes' speed, and two performances don't.
 """
 import hashlib
 import re
@@ -17,6 +18,8 @@ from collections import Counter, defaultdict
 NUMBERS = 40  # to a sketch
 RARE = 6  # a number is rare if this many of its series' dates have it, or fewer
 EACH, BOTH = 0.15, 0.5  # of the rare numbers: how many the opening must share and the middle too, and the two together
+SPEED, DRIFT = 0.1, 0.5  # how much slower or faster one copy of a recording may run than another, and by how many seconds, in the middle, the
+# times of its words may be off what that makes them: more, and it's another performance of the script
 ALONE = 0.3  # or how many one of the two, of a pair there's another reason to think is one (groups' known)
 
 
@@ -62,12 +65,12 @@ def pace(pairs):
 def shares(heard):
     """How much two recordings share, for each two of a series' that share anything rare: {(one's place in heard, the
     other's): (of their openings, of their middles)}, out of the rare numbers of whichever has fewer. heard is a list of
-    (its date, [its opening's sketch, its middle's])."""
+    (its date, [its opening's sketch, its middle's]), or with when their words are said after that (timed())."""
     dates = defaultdict(set)
-    for date, parts in heard:
+    for date, parts, *_ in heard:
         for n in {n for part in parts for n in part}:
             dates[n].add(date)
-    rare = [[{n for n in part if len(dates[n]) <= RARE} for part in parts] for _, parts in heard]
+    rare = [[{n for n in part if len(dates[n]) <= RARE} for part in parts] for _, parts, *_ in heard]
     having = defaultdict(list)
     for k, parts in enumerate(rare):
         for which, part in enumerate(parts):
@@ -79,6 +82,19 @@ def shares(heard):
             for b in ks[at + 1:]:
                 both[a, b][which] += 1
     return {(a, b): tuple(got[which] / min(len(rare[a][which]), len(rare[b][which])) if got[which] else 0 for which in (0, 1)) for (a, b), got in both.items()}
+
+
+def performed(a, b):
+    """Whether two recordings that share their words are two performances of a script, and not one: whether the words keep
+    no time with each other (pace()) in either stretch. Only where when they're said is known, and enough of them."""
+    if any(len(x) < 3 or not x[2] for x in (a, b)):
+        return False
+    found = []
+    for part in range(len(a[1])):
+        x, y = (dict(zip(r[1][part], r[2][part], strict=True)) for r in (a, b))
+        found.append(pace([(x[n], y[n]) for n in x if n in y]))
+    found = [f for f in found if f]
+    return bool(found) and not any(abs(rate - 1) <= SPEED and off <= DRIFT for rate, off in found)
 
 
 def groups(heard, known=(), apart=(), one=()):
@@ -98,12 +114,14 @@ def groups(heard, known=(), apart=(), one=()):
         dates = heard[a][0], heard[b][0]
         if dates in apart or dates[::-1] in apart:
             continue
+        if dates[0] != dates[1] and performed(heard[a], heard[b]):
+            continue
         said = dates[0] == dates[1] or dates in known or dates[::-1] in known
         if (min(opening, middle) >= EACH and opening + middle >= BOTH) or (said and max(opening, middle) >= ALONE):
             a, b = sorted((first(a), first(b)))
             of[b] = a
     for date in one:
-        its = sorted({first(k) for k, (d, _) in enumerate(heard) if d == date})
+        its = sorted({first(k) for k, (d, *_) in enumerate(heard) if d == date})
         for k in its[1:]:
             of[k] = its[0]
     return [first(k) for k in range(len(heard))]
