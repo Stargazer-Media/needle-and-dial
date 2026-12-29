@@ -2309,7 +2309,7 @@ async function alertPlay(browser, ua, how) {
       if (!silent(s1)) bad(`the record should be silent under the alert: ${ua ? 'its player isn’t muted' : 'its gain is ' + s1.duck.toFixed(3)}`);
       if (ua ? s1.voices.length !== 1 : s1.voices.length) bad(ua ? 'the alert should play from the second player' : 'through Web Audio the alert should be mixed in, not played from a player of its own');
       if (!told(s1)) bad(`the card, the tab, the lock screen and the screen reader should say what it is and its year: ${JSON.stringify(s1)}`);
-      if (!/Playing: Emergency Alert System/.test(s1.mail) || !s1.mail.includes('http://nd.test/' + file)) bad('a report should name the alert and its recording: ' + s1.mail.slice(0, 300));
+      if (!/Playing: April 8, 1999 · Emergency Alert System/.test(s1.mail) || !s1.mail.includes('http://nd.test/' + file)) bad('a report should name the alert and its recording: ' + s1.mail.slice(0, 300));
     }
     await until(page, T + take.end + 2);
     const s2 = await st();

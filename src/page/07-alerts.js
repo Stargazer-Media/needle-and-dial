@@ -16,9 +16,9 @@ function alertNext(S, now) {
 // The alert being heard, or null: one in the mix from its moment on, one on the second player once that has begun.
 let ALERTED = null; // the one last told of (alertTurn)
 const alerting = () => { const x = SOFT.on; return x && x.alert && (x.src ? nowS() >= x.at : x.heard) ? x.alert : null; };
-// What the card, the tab, the lock screen and a report say while one is: never without the year, and that a warning isn't
-// for today comes first, as a card with little room cuts a line's end off.
-const alertWords = (a) => ({ kick: 'Emergency Alert System · ' + a.d, title: a.t, line: a.u ? 'Not a warning for today. It’s from that day.' : 'The radio’s own test, not part of the real system. Stations ran one every month in 1999.' });
+// What the card, the tab, the lock screen and a report say while one is. The date comes first, and that a warning isn't for
+// today: a card with little room cuts a line's end off.
+const alertWords = (a) => ({ kick: a.d + ' · Emergency Alert System', title: a.t, line: a.u ? 'Not a warning for today. It’s from that day.' : 'The radio’s own, not the real system’s. Stations ran one a month in 1999.' });
 // What the station has on: the alert, or the item given, as describe says it.
 const onNow = (S, seg) => { const a = S === TUNED && alerting(); return a ? alertWords(a) : describe(S, seg); };
 // One has begun, or ended (a null): the lock screen and a screen reader are told, and the card is drawn again.
