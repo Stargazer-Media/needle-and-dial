@@ -148,7 +148,7 @@ def surveyed():
             else:
                 for v in o:
                     walk(v, item)
-    for name in ('otr', 'otrsets', 'easter', 'storytime', 'poems', 'sacred', 'gramophone', 'nocturne', 'classical', 'comedies', 'classics'):
+    for name in ('otr', 'otrsets', 'easter', 'storytime', 'poems', 'sacred', 'gramophone', 'nocturne', 'classical', 'comedies', 'classics', 'older'):
         p = os.path.join(LIBRARY, name + '.json.gz')
         if os.path.exists(p):
             with gzip.open(p, 'rt', encoding='utf-8') as f:
@@ -159,6 +159,9 @@ def surveyed():
         if os.path.exists(p):
             with gzip.open(p, 'rt', encoding='utf-8') as f:
                 have.update({(r[0], r[1]): r[2] for rows in json.load(f)['series'].values() for r in rows})
+    # So were the clearer copies of the older series (research/comedies/clearer.py).
+    with gzip.open(os.path.join(LIBRARY, 'clearer_swaps.json.gz'), 'rt', encoding='utf-8') as f:
+        have.update({(r[3], r[4]): r[5] for part in json.load(f).values() for by in part.values() for rows in by.values() for r in rows})
     # The Easter survey keeps a LibriVox reading's larger copies; Story Hour plays the 64 kb/s one every reading also has.
     for (item, name), secs in list(have.items()):
         if str(item).endswith('librivox') and not name.endswith('_64kb.mp3'):

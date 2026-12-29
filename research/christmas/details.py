@@ -18,7 +18,7 @@ catalog/holiday.json: from, to (the window); aired, what each station's holiday 
 (16 Dec 2026) played, in the order they aired, which the page's order puts last (src/engine.js holLists), kept from the
 file as it stands; per station, lines in the station's own catalog form.
 """
-import json, os, re, sys, time, urllib.parse, urllib.request
+import gzip, json, os, re, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -114,6 +114,24 @@ def concerts(picks):
     return shows
 
 
+def clearer(key, series):
+    """A station's series with the copies of their episodes that have been posted clearer since, each under its own title and
+    date in a row after its set's (research/library/clearer_swaps.json.gz, which research/comedies/clearer.py writes)."""
+    with gzip.open(os.path.join(ROOT, 'research', 'library', 'clearer_swaps.json.gz'), 'rt', encoding='utf-8') as f:
+        to = {tuple(r[:2]): r[3:] for rows in json.load(f)['seasons'].get(key, {}).values() for r in rows}
+    out = []
+    for s in series:
+        own, after = [], {}
+        for e in s['e']:
+            name, _secs, *rest = e.split('|')
+            if at := to.get((s['i'], name)):
+                after.setdefault(at[0], []).append('|'.join([at[1], str(at[2]), *rest]))
+            else:
+                own.append(e)
+        out += [{**s, 'i': i, 'e': es} for i, es in ((s['i'], own), *after.items()) if es]
+    return out
+
+
 def programs(H, picks, added=None):
     """The episodes and readings, which need nothing from the Archive: picks.json's, and added.json's after them (a
     series in both, its episodes together in date order)."""
@@ -126,7 +144,7 @@ def programs(H, picks, added=None):
                 series.append(dict(a, e=list(a['e'])))
             else:
                 s['e'] = sorted(s['e'] + a['e'], key=lambda e: (e.split('|')[3] or '9999', e))
-        if series: H[key] = {'s': series}
+        if series: H[key] = {'s': clearer(key, series)}
         else: H.pop(key, None)
     for key, serials in added.get('countdown', {}).items():  # countdown serials (c): a chapter a day to Christmas Eve
         H[key] = dict(H.get(key, {'s': []}), c=serials)
