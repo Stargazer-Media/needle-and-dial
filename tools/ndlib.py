@@ -910,7 +910,7 @@ def page_template():
     return tpl.replace('__PAGE__', page_source())
 
 
-PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__POPUPS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__KEEP__', '__PREVIEW__')
+PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__ALERTS__', '__POPUPS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__KEEP__', '__PREVIEW__')
 
 
 def lifted(ink):

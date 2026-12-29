@@ -1,0 +1,68 @@
+# Records the emergency alerts (tools/alerts.py, docs/alerts.md): each in alerts/ whose recording in audio/alerts/ isn't of
+# its copy as it stands, its station's announcer in its Kokoro voice, the Weather Service's words in a computer's of the
+# time, and a teletype's bells. Each is measured for an alert's real tones, which none may have, then heard against its copy by a
+# speech recognizer. The recordings are committed to the branch the run is on, for the pull request to bring to main once
+# Matt has heard them. As in weather.yml, the job that records holds a token that can only read, with its packages pinned by
+# hash and the models at the commits the tools pin; the commit is a job of its own (save-results.yml).
+name: Record the emergency alerts
+
+on:
+  # On a branch that changes the copy or the recorder, as the licences' workflow runs (rights.yml); and by hand (Actions,
+  # then Run workflow, on the branch it should commit to), for one recorded again whatever the branch has.
+  push:
+    branches-ignore: [main, gh-pages]
+    paths: ['alerts/*.md', tools/alerts.py, .github/workflows/alerts.yml]
+  workflow_dispatch:
+    inputs:
+      again:
+        description: The alerts to record again, by name, with a comma between (kotw-test,wemp-1999-01-18)
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alerts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check the copy
+        run: python tools/alerts.py
+      - name: Install Kokoro, on the CPU
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          pip install -q --require-hashes -r requirements/voices.txt
+      - name: Record
+        env:
+          AGAIN: ${{ inputs.again }}
+        run: python tools/alerts.py record results ${AGAIN:+--only "$AGAIN" --again}
+      - name: Hear each new one against its copy
+        run: |
+          python -m venv "$RUNNER_TEMP/ears"
+          "$RUNNER_TEMP/ears/bin/pip" install -q --require-hashes -r requirements/listen.txt
+          "$RUNNER_TEMP/ears/bin/python" tools/alerts.py listen results
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: alerts
+          path: results/
+          if-no-files-found: error
+
+  save:
+    needs: record
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: alerts
+      files: audio/alerts/*
+      message: 'The emergency alerts, recorded [skip ci]'

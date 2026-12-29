@@ -20,26 +20,27 @@ function render() {
   const late = !S || s <= 0 ? [...LATE.values()].find((x) => x.band === R.band && signalOf(x, R.f[R.band]) > 0.5) : null; // a station still waiting for its records
   if (!TUNED || !S || S !== TUNED) { const near = S && s > 0 ? `Getting closer to ${S.call} ${S.fRest}.` : late ? `${late.call} ${late.fRest}: tuning in. Its schedule is on its way.` : 'Nothing on this frequency. Keep turning, or press a double arrow to seek.'; setTitle(dialAt, 'Static', warn); card.dataset.key = ''; card.dataset.state = 'static'; card.innerHTML = `<div class="st-line"><span class="call">${dialAt}</span><span class="st-fmt">Static</span></div><div class="ptitle">${near}</div>${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}`; drawEye(s); return; }
   const c = SCH.at(TUNED, now), F = filling() && PLAY.S === TUNED ? FILL.cur : null, seg = F ? F.it : c.seg, off = F ? now - F.at : c.off;
-  const d = describe(TUNED, seg), el = A.kind === 'media' && isMedia(seg) ? A.el : null;
+  const al = alerting(), d = onNow(TUNED, seg), el = A.kind === 'media' && isMedia(seg) ? A.el : null;
   const nxt = SCH.upcoming(TUNED, now, 1, now + DAY)[0]; // "Next at" gives a time, so only within the day ahead
   const waiting = A.kind === 'loading' && now > c.start + (c.seg.lead || 0); // a stretch whose bytes aren't here yet (src/page/08-bytes.js)
-  const buffering = !!((waiting || (el && (el.readyState < 3 || el.seeking))) && !warn);
+  if (al) warn = ''; // whatever is wrong with the program, the alert is heard
+  const buffering = !!((waiting || (el && (el.readyState < 3 || el.seeking))) && !warn && !al);
   if (buffering && A.stalls[PLAY.key] > 2) warn = 'The Internet Archive is slow to send this recording. It plays as soon as it comes.'; // asked for again twice, to no answer (stallCheck)
   setTitle(TUNED.call, d.title, warn);
-  const key = [TUNED.key, c.week, c.i, F ? 'filler ' + FILL.i : '', warn, buffering, nxt ? nxt.at : 0].join('|');
+  const key = [TUNED.key, c.week, c.i, F ? 'filler ' + FILL.i : '', warn, buffering, nxt ? nxt.at : 0, al ? al.at : ''].join('|');
   if (card.dataset.key !== key) {
     card.dataset.key = key; card.dataset.state = 'tuned';
-    const link = isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item</a>` : '';
+    const link = al ? (al.u ? `<a href="${esc(al.u)}" target="_blank" rel="noopener">The 1999 bulletin</a>` : '') : isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item</a>` : '';
     const report = `<a class="report" href="${esc(reportURL())}" title="Flag this for review: writes an email to ${REPORT_TO} in your mail app, with what’s playing filled in">Report by email</a>`;
     card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name"><span>${esc(TUNED.fRest)}</span> <span>${esc(nameOf(TUNED))}</span></span><span class="st-fmt">${esc(fmtOf(TUNED, c.week))}</span></div>
     <div class="kicker">${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</div><div class="ptitle" title="${esc(d.title)}">${titled(d.title)}</div><div class="pline" title="${esc(d.line)}">${titled(d.line)}</div>${d.lic ? `<div class="prights">${d.credit ? `<span class="pcredit" title="${esc(d.credit)}"><span class="sr">Credit: </span>${esc(d.credit)}</span><span class="psep" aria-hidden="true">·</span>` : ''}${d.lic.url ? `<a class="plic" href="${esc(d.lic.url)}" target="_blank" rel="noopener license" title="The license this recording is shared under">${esc(d.lic.name)}</a>` : `<span class="plic">${esc(d.lic.name)}</span>`}</div>` : ''}
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
-    <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
+    <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(al ? al.end : seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
     <div class="links">${link}${report}${nxt ? `<span class="nextup" title="${esc(progLabel(TUNED, nxt.seg))}">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`;
     fitCard();
   }
   // a piece of a recording the station stopped for a break (Mission Control's): where it is in the whole recording
-  const pl = seg.lead || 0, po = Math.max(0, off - pl), into = seg.e0 != null ? seg.skip - seg.s0 + po : po, len = seg.e0 != null ? seg.e0 - seg.s0 : seg.d - pl;
+  const pl = seg.lead || 0, po = Math.max(0, off - pl), into = al ? now - al.at : seg.e0 != null ? seg.skip - seg.s0 + po : po, len = al ? al.end : seg.e0 != null ? seg.e0 - seg.s0 : seg.d - pl;
   $('#pEl').textContent = fmtDur(into); $('#pBar').style.setProperty('--at', Math.min(100, into / len * 100).toFixed(1) + '%');
   drawEye(s);
 }
