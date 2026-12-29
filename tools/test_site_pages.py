@@ -27,6 +27,7 @@ import base64
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import re
 import sys
@@ -36,7 +37,7 @@ from zoneinfo import ZoneInfo
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from ndlib import ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
-from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, uploads  # noqa: E402
+from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, day_there, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -225,6 +226,11 @@ soon = re.findall(r'data-date="([^"]+)"', up.split('id="soon"')[1].split('id="pa
 past = re.findall(r'data-date="([^"]+)"', up.split('id="past"')[1]) if 'id="past"' in up else []
 check(soon == sorted(soon) and past == sorted(past, reverse=True), f'updates.html: out of order ({soon} | {past})')
 check(not soon or not past or min(soon) > max(past), 'updates.html: something coming dated before an update')
+kept = os.environ.get('ND_NOW')
+for at, day in (('2027-01-04T04:59Z', '2027-01-03'), ('2027-01-04T05:00Z', '2027-01-04')):
+    os.environ['ND_NOW'] = at
+    check(day_there() == day, f"updates.html: a build at {at} takes it for {day_there()} in New York, where it's {day}: tomorrow's update would be under So far")
+os.environ.pop('ND_NOW') if kept is None else os.environ.update(ND_NOW=kept)
 # The pop-ups, over the radio's page (src/page/19-popup.js). A browser keeps the names of those it has shown for good, so a
 # name used twice would hide the second.
 radio, by = (DIST / 'index.html').read_text(encoding='utf-8'), {s['key']: s for s in TABLE['stations']}

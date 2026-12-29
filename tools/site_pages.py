@@ -29,6 +29,7 @@ import html
 import json
 import re
 import shutil
+from zoneinfo import ZoneInfo
 
 from ndlib import ROOT, SITE, TABLE, date_week, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
 
@@ -274,6 +275,11 @@ def popups():
             out.append({'id': p['id'], 'at': at, 'until': at + POP_DAYS * 86400, 'title': typeset(p.get('title', e['title'])), 'text': typeset(p['text']),
                         'stations': p.get('stations', []), **({'link': p['link']} if 'link' in p else {})})
     return sorted((p for p in out if p['until'] > now().timestamp()), key=lambda p: -p['at'])
+
+
+def day_there():
+    """Today in New York, the day the Updates page goes by: a build after 7 or 8 PM there is already on tomorrow in UTC."""
+    return now().astimezone(ZoneInfo('America/New_York')).date().isoformat()
 
 
 def updates(today):
@@ -714,7 +720,7 @@ def write_pages(dist):
     k = week_index(now())
     pd, last = years(k)
     listed = SITE['listed']
-    today = now().date().isoformat()
+    today = day_there()
     pages = {
         'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd, last), listed),
         'updates.html': page('updates.html', 'Updates', "What's new on Needle & Dial.", updates(today), listed),
