@@ -389,12 +389,13 @@ def unlike(cs, qs, n):
 
 def astray(h, cs, qs, n):
     """Whether a copy runs off its speed, by what was heard of the two (h, with their pace) or, where that isn't known, by their
-    lengths alone, and doesn't sound so much better that it's worth it."""
+    lengths alone, and doesn't sound so much better that it's worth it. The right speed is the one at which either copy comes
+    nearer to a show's length (SPANS): one may have its commercials cut out."""
     if not unlike(cs, qs, n):
         return False
     was, now = (hear.airs(cs[k], qs[k]) for k in (0, n))
     rate = h.get('pace') or now / was
-    far = [min(abs(x / span - 1) for span in SPANS) for x in (was, now)]
+    far = [min(abs(x / span - 1) for x in at for span in SPANS) for at in ((was, now / rate), (was * rate, now))]
     if abs(rate - 1) < OFF or far[1] <= far[0]:
         return False
     return abs(rate - 1) >= NEVER or hear.score(cs[n], qs[n]) < hear.score(cs[0], qs[0]) + FAR

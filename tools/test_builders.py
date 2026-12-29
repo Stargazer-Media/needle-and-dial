@@ -638,9 +638,10 @@ said = [(0.4 * k, f'w{k}') for k in range(150)]
 slow = [(3 + 1.06 * t, w) for t, w in said if w not in ('w20', 'w21', 'w90')]
 got = [clearer.pace(said, slow), clearer.pace(said, [(t + (30 if t > 40 else 0), w) for t, w in said]), clearer.pace(said, [(t, f'other{w}') for t, w in said])]
 check(got[0] and abs(got[0] - 1.06) < 0.005 and got[1] == 1 and got[2] is None, f'clearer.py: how fast a copy runs by when its words come, whatever was cut between them ({got})')
-tries = [(1770, 1860, 33, 1.05), (1770, 1860, 38, 1.05), (1770, 1860, 33, 1.0), (1900, 1770, 30, 0.93), (1420, 1590, 45, 1.11), (1770, 1690, 33, None), (1770, 1800, 30, None)]
+tries = [(1770, 1860, 33, 1.05), (1770, 1860, 38, 1.05), (1770, 1860, 33, 1.0), (1900, 1770, 30, 0.93), (1420, 1590, 45, 1.11), (1770, 1690, 33, None), (1770, 1800, 30, None),
+         (1428, 1590, 30, 1.034), (1579, 1895, 30, 1.07)]
 got = [clearer.astray({'pace': rate}, [copy(128, a), copy(128, b)], [sounds(25), sounds(clean)], 1) for a, b, clean, rate in tries]
-check(got == [True, False, False, False, True, True, False], f'clearer.py: a copy that runs slow or fast, where the one on the air is nearer to the length of a show, has to sound far better ({got})')
+check(got == [True, False, False, False, True, True, False, False, True], f"clearer.py: a copy that runs slow or fast, where either copy comes nearer to a show's length at the speed of the one on the air, has to sound far better ({got})")
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
