@@ -112,6 +112,8 @@ def every():
     """Every alert, by station: [(key, alert, the copy's "say")], or the reasons there's none."""
     out, bad = [], []
     for key in KEYS:
+        if not os.path.exists(os.path.join(COPY, key + '.md')):  # a copy of the site without them (LICENSING.md)
+            continue
         c, b = read(key)
         bad += [f'alerts/{key}.md: {x}' for x in b]
         out += [(key, a, c['say']) for a in c['alerts']]
