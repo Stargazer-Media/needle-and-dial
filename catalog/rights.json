@@ -1,13 +1,13 @@
 {
- "made": "2026-12-28",
+ "made": "2026-12-29",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 40,
-  "creative commons": 549,
-  "items": 11127,
-  "no licence stated": 7926,
-  "public domain dedication": 288,
-  "public domain mark": 2324
+  "creative commons": 563,
+  "items": 12205,
+  "no licence stated": 8954,
+  "public domain dedication": 312,
+  "public domain mark": 2336
  },
  "other licences": {},
  "licences": {
@@ -1052,6 +1052,62 @@
   ],
   "OTRR_Suspense_Singles": [
    "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1942": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1943": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1944": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1948": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1952": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1954": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1955": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1956": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1957": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1958": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1959": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1960": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1961": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1962": [
+   "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_The_Devil_And_Mr_O_Singles": [

@@ -72,7 +72,7 @@ MORE = {'whodunit': ['The Saint', 'Sherlock Holmes', 'The Green Hornet', 'Gang B
 OPENED = {'whodunit': ['shows'], 'midnight': ['shows'], 'rocket': ['shows'], 'saddle': ['shows'], 'laugh': ['shows'],
           'storytime': ['kinds', 'children', 'scifi', 'ghosts']}
 APOLLO = (19, 11)  # Apollo 8's tape on Christmas Eve, Eastern (FEED_BREAKS)
-EASTER_NAMES = {'whodunit': 'Nick Carter 48-03-28', 'saddle': 'Crisis At Easter Creek'}  # the program a station's Easter line runs until, by its file's name
+EASTER_NAMES = {'whodunit': 'Martyred Rat', 'saddle': 'Crisis At Easter Creek'}  # the program a station's Easter line runs until, by the title in its file's name, whichever copy airs
 # The pirates' Easter is in their own weeks (research/pirates), not the season's catalog. What each one's line runs until, in
 # hours from Easter Sunday's midnight: 558's Top 500 starts on Good Friday at 5 AM, and Boulder's Easter show on Sunday at 2 PM.
 EASTER_PIRATES = {'am558': 5 - 48, 'fm879': 14}
