@@ -1,5 +1,5 @@
 {
- "note": "Series Matt asked to have, or have more of, beside the OTRR's sets (5 Dec 2026), by station: each series' Archive items, from the surveys for Rocket (rocketsf.json.gz, science fiction; rocketfact.json.gz, nonfiction), whose copies of its episodes are its episodes (its OTRR set too, where it has one). research/library/build.py otr makes the series again from them each time, one copy of each episode, the cleanest by the measuring, which measures every copy first (tools/measure_list.py more); it takes an episode's title and date from the first item listed that has it. Uploads of the broadcasts only: not copies mirrored from podcasts, which can carry a host's introduction, nor records or TV soundtracks. 'block': the series plays in the station's block of that name (src/stations.json), not among the rest. 'minutes': the lengths an episode may run, where the radio stations' 12 to 65 don't fit (Buck Rogers' quarter hours). 'numbered': the episode numbers in its titles name episodes, so copies of one number are one episode. 'same': titles two copies give one episode. 'skip': files in its items that aren't its episodes.",
+ "note": "Series Matt asked to have, or have more of, beside the OTRR's sets (5 Dec 2026), by station: each series' Archive items, from the surveys for Rocket (rocketsf.json.gz, science fiction; rocketfact.json.gz, nonfiction), whose copies of its episodes are its episodes (its OTRR set too, where it has one). research/library/build.py otr makes the series again from them each time, one copy of each episode, the cleanest by the measuring, which measures every copy first (tools/measure_list.py more); it takes an episode's title and date from the first item listed that has it. Uploads of the broadcasts only: not copies mirrored from podcasts, which can carry a host's introduction, nor records or TV soundtracks. 'block': the series plays in the station's block of that name (src/stations.json), not among the rest. 'minutes': the lengths an episode may run, where the radio stations' 12 to 65 don't fit. 'numbered': the episode numbers in its titles name episodes, so copies of one number are one episode. 'same': titles two copies give one episode. 'skip': files in its items that aren't its episodes.",
  "rocket": {
   "2000 Plus": {
    "items": [
@@ -160,24 +160,6 @@
     [
      "Sparkling Meteor (Part 2)",
      "The Mystery of the Sparkling Meteor (Part 2)"
-    ]
-   ]
-  },
-  "Buck Rogers in the 25th Century": {
-   "items": [
-    "20240507_20240507_0650",
-    "BuckRogersInThe25thCentury",
-    "otr_buckrogers"
-   ],
-   "minutes": [
-    8,
-    30
-   ],
-   "numbered": true,
-   "skip": [
-    [
-     "otr_buckrogers",
-     "390410-BuckRogers-3rdPopsicleEpisode-04-10-1939.mp3"
     ]
    ]
   },

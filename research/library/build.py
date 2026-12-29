@@ -95,7 +95,11 @@ TITLES = {('OTRR_Dragnet_Singles', '22 Rifle for Christmas'): '.22 Rifle for Chr
           ('OTRR_Dragnet_Singles', 'The Big New Years'): "The Big New Year's",
           ('OTRR_Romance_Ranchos_Singles', 'Christmas at Misson San Gabriel'): 'Christmas at Mission San Gabriel',
           ('OTRR_Jack_Benny_Singles_1945-1946', 'Aboard the Saratoga (4 days before it sank)'): 'Aboard the USS Saratoga',  # she sank on 25 July 1946, three months after
-          ('csw_2019_1912_librivox', 'In Memorium'): 'In Memoriam'}
+          ('csw_2019_1912_librivox', 'In Memorium'): 'In Memoriam',
+          # Tagged with the title of the episode a week before or a year after; the file's name and the radio index have its own
+          ('OTRR_Inner_Sanctum_Mysteries_Singles', 'Mark My Grave', '1949-01-24'): 'The Deadly Dummy',
+          ('OTRR_Space_Patrol_Singles', 'The Revolt of the Space Rats', '1953-12-05'): "Baccarati's Secret Weapon",
+          ('OTRR_Space_Patrol_Singles', 'Conquest of Dargeeda', '1954-02-06'): 'The Strange Case of Pilot Prentiss'}
 CHRISTMAS_BOOKS = ['csw_2019_1912_librivox', 'christmasshortworks2025_2512_librivox']
 TRACK_NO = re.compile(r'^\d{1,3}\s*[-–.]\s*')
 # Not an episode: the candidates' list, less the words a story's title can hold ("The Missing Heir").
@@ -115,8 +119,12 @@ def load(name):
 
 
 MORE = os.path.join(HERE, 'more.json')  # series Matt asked for more of (5 Dec), by station: the uploads of them to add
-# Files a set holds that aren't its series': a Phil Harris show among the OTRR's 2000 Plus singles.
-NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3')}
+# Files a set holds that aren't its series': a Phil Harris show among the OTRR's 2000 Plus singles, and among Sam Spade's
+# the BBC's programs of decades later, a half hour about him and a Maltese Falcon in four parts that's on sale today
+# (Matt took all five off, 28 Dec 2026).
+NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3'),
+                  ('OTRR_Sam_Spade_Singles', 'BbcSamSpade-TheOriginalPrivateEye.mp3'),
+                  *(('OTRR_Sam_Spade_Singles', f'BbcSaturdayNightTheater-D.HammettsMalteseFalcon{n}-4.mp3') for n in range(1, 5))}
 
 
 def more():
@@ -1423,6 +1431,47 @@ def picked(key):
     return dict(sorted(out.items(), key=lambda x: -sum(len(r['e']) for r in x[1]))), why
 
 
+def swaps(key):
+    """The recordings of a station's sets that are damaged, each with the sound copy of it that plays in its place (swaps.json)."""
+    return read('research', 'library', 'swaps.json').get(key, [])
+
+
+def unswapped(rows, changes):
+    """A station's sets without the copies that took a damaged recording's place, a set that one had split in two whole
+    again: otr() then puts the recordings themselves back, from their sets, and swapped() makes the changes afresh, so a
+    second build makes the same catalog."""
+    copies, out, first = {tuple(x['now'][:2]) for x in changes}, [], {}
+    for s in rows:
+        lines = [e for e in s['e'] if (s['i'], e.split('|')[0]) not in copies]
+        if lines and (s['i'], s['n']) in first:
+            first[s['i'], s['n']]['e'] += lines
+        elif lines:
+            out.append({**s, 'e': lines})
+            first[s['i'], s['n']] = out[-1]
+    return out
+
+
+def swapped(rows, changes):
+    """A station's sets with each damaged recording's place taken by its sound copy, under the same title and date: a dated
+    one's in a row of its own after its set's, and one without a date, whose series plays in its set's order, between the
+    two halves of it."""
+    out = list(rows)
+    for x in changes:
+        (i, f), (j, g, secs) = x['was'], x['now']
+        n, k = next(((n, k) for n, s in enumerate(out) if s['i'] == i for k, e in enumerate(s['e']) if e.split('|')[0] == f), (None, None))
+        if n is None:
+            sys.exit(f"swaps.json: {i}/{f} isn't in {x['n']}'s set any more")
+        s, line = out[n], f"{g}|{secs}|{x['t']}|{x['d']}"
+        if j == i:
+            parts = [{**s, 'e': [*s['e'][:k], line, *s['e'][k + 1:]]}]
+        elif x['d']:
+            parts = [{**s, 'e': s['e'][:k] + s['e'][k + 1:]}, {**s, 'i': j, 'e': [line]}]
+        else:
+            parts = [{**s, 'e': s['e'][:k]}, {**s, 'i': j, 'e': [line]}, {**s, 'e': s['e'][k + 1:]}]
+        out[n:n + 1] = [p for p in parts if p['e']]
+    return out
+
+
 def otr(screen):
     cand, data, names = load('candidates'), otr_data(), series_names()
     meas = {(x['id'], x['f']): x for x in read('catalog', 'measurements.json')['files']}
@@ -1435,7 +1484,9 @@ def otr(screen):
         # best_copies chooses them, so a second build makes the same catalog.
         cfgs = more().get(key, {})
         added, kept_back = picked(key)
-        cat['s'] = [x for x in cat['s'] if x['n'] not in cfgs and x['n'] not in added]
+        cat['s'] = [x for x in unswapped(cat['s'], swaps(key)) if x['n'] not in cfgs and x['n'] not in added]
+        for x in cat['s']:
+            x['e'] = [e for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]
@@ -1453,6 +1504,8 @@ def otr(screen):
             if sid in NOT_PICKED or sid in RESERVED_SERIES or sid not in data:
                 continue
             name = series_name(r, names)
+            if name in added:  # picked over in full, this set's copies with the rest
+                continue
             cfg = cfgs.get(name, {})
             have = by.get(sid, dict({'i': sid, 'n': name}, **({'b': cfg['block']} if cfg.get('block') else {}), e=[]))
             lines = list(have['e'])
@@ -1472,6 +1525,7 @@ def otr(screen):
                     continue
                 t = TITLES.get((sid, episode_title(raw, fname, name)), episode_title(raw, fname, name))
                 d = date or date_in(raw) or date_in(fname) or ''
+                t = TITLES.get((sid, t, d), t)
                 t, d = meta.get((sid, fname), (t, d))
                 bad = 'untitled' if not t else otr_eligible(fname, secs, t, d, serial, cfg.get('minutes'))
                 if not bad and not keep.get((sid, fname)) and ((len(d) == 10 and d in dates[name]) or (len(d) != 10 and compact(t) in titles[name])):
@@ -1492,7 +1546,7 @@ def otr(screen):
                 order.append(sid)
         old = [i for i in order if i in {s['i'] for s in cat['s']}]
         new = sorted((i for i in order if i not in old), key=lambda i: -len(by[i]['e']))
-        cat['s'] = [by[i] for i in old + new] + [run for runs in added.values() for run in runs]
+        cat['s'] = swapped([by[i] for i in old + new], swaps(key)) + [run for runs in added.values() for run in runs]
         for k, v in kept_back.items():
             why[k] += v
         dump_catalog(cat, 'catalog', key + '.json')

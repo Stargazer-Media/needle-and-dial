@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Which copy of each comedy's broadcast sounds best, and whether it is that broadcast.
+"""Which copy of each comedy's broadcast sounds best, and whether it is that broadcast; with --classics, of each of the
+series the other old-time radio stations lacked (research/classics/series.json).
 
 copies.py puts every copy of a broadcast together; most have three or four. Matt's rule for one recording posted many
 times is to keep the best of them, so this listens to the copies worth it (worth(): the best bit rates there are, and the
@@ -16,9 +17,14 @@ and picks one (choose()). Of the one picked a speech recognizer then hears the o
 whether its series is named there (series.json's "says"), whether somebody of our own day introduces it, and what's said,
 as a handful of numbers that tell one program from another without its words (alike.py), so two dates of one recording show.
 Where somebody of our own day does introduce it, or its series isn't named (an upload with another program's file under its
-title), the next best copy is heard, and taken if it's better there.
+title), the next best copy is heard, and taken if it's better there. And of one that runs well past all the others its last
+minute is heard too, for the log: what's on its end may be the next program, or a collector's word about it.
 
-    python3 research/comedies/hear.py 2 16     # the second of sixteen shares (library-survey.yml's comedyheard_ parts)
+Two shows of 30 minutes and 5 seconds don't fit an hour, so where the best copy runs a little past the station's clock the
+silence at its ends, which the station cuts, is measured, and if it still does, a copy that doesn't may be kept instead
+(choose()).
+
+    python3 research/comedies/hear.py 2 16     # the second of sixteen shares (library-survey.yml's comedyheard_ parts, and classicheard_ with --classics)
 
 It's run twice. An upload is often under the wrong date, so once every broadcast has been heard, the second run hears every
 copy there is of those whose recording turned up under another date too, and of those on the dates that collectors have
@@ -27,12 +33,14 @@ every copy, too, of those that somebody of our own day introduces on all the one
 nothing left to hear, unless a broadcast's copies have changed, or the rule has and picks one that hasn't been heard.
 
 The words go to the run's log and nowhere else, as KOTW's do (research/kotw/listen.py); what's saved, in
-research/library/comedyheard_N.json.gz, is the numbers. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg
+research/library/comedyheard_N.json.gz (classicheard_N), is the numbers. Runs on GitHub's servers, which can reach the Archive. Needs ffmpeg
 and requirements/listen.txt.
 """
+import functools
 import glob
 import gzip
 import json
+import math
 import os
 import re
 import subprocess
@@ -59,10 +67,11 @@ HOURS = 4.6  # how long a share may run
 # theirs. And a year said with its century, which one often gives, but so does the government's own announcement about canning
 # in 1945: enough to look at, not to pass a copy over.
 DATE = r"(?:january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}(?:st|nd|rd|th)?,? 19[345]\d"
-MODERN = re.compile(r"\b(?:podcasts?|web ?site|dot com|www|internet|old[- ]time radio|radio classics|classic radio|vintage radio|when radio was|golden (?:age|days)|days of radio|yesteryear|"
+MODERN = re.compile(r"\b(?:podcasts?|web ?site|dot com|\w+\.com|www|internet|old[- ]time radio|radio classics|classic radio|vintage radio|when radio was|golden (?:age|days)|days of radio|yesteryear|"
                     r"radio's (?:best|past|greatest|golden)|best of (?:old |the )?radio|cassettes?|re-?broadcasts?|radio nostalgia|nostalgia (?:radio|theat|hour)\w*|archives?|mp3|compact disc|public radio|"
                     r"brings? (?:you )?back (?:the )?(?:best|great|golden|good old|classic)|made possible|originally (?:aired|broadcast|heard)|first aired|"
-                    r"(?:program|episode|show|broadcast) (?:was|is|comes) from (?:19|the)|radio america|archie bunker|(?:the )?(?:19|nineteen[- ])(?:[3-8]0s|thirties|forties|fifties|sixties|seventies|eighties)|"
+                    r"(?:program|episode|show|broadcast) (?:was|is|comes) from (?:19|the)|radio (?:america|rides again)|archie bunker|van cr[iy]s\w*|metacom|mountain dew|drama hour|"
+                    r"(?:the )?(?:19|nineteen[- ])(?:[3-8]0s|thirties|forties|fifties|sixties|seventies|eighties)|mid[- ]?(?:19)?(?:thirties|forties|fifties)|"
                     r"the (?:70s|seventies)|i'm (?:stan fr\w+|art fleming|chuck schaden|john dunning|carl amari|greg bell)|(?:from|dated?|aired|broadcast|heard)(?: on)?(?: [a-z]+day,?)? " + DATE + r")\b", re.I)
 YEAR = re.compile(r"\b(?:(?:from|of|in|on|dated?) (?:[a-z]+ \d+(?:st|nd|rd|th)?,? |[a-z]+,? (?:of )?)?19[2-6]\d|nineteen (?:twenty|thirty|forty|fifty)[a-z -]*)\b", re.I)
 
@@ -71,6 +80,9 @@ CLOCK = (890, 1790, 3590)  # seconds: the longest recording that can start on a 
 CUT = 12  # by how much of score() a copy with a part of the broadcast cut out must sound better than the whole ones to be kept
 SPARE = 75  # seconds a copy may be shorter than another, or than the show's slot, and still have the whole show: a tape's ends, or its speed
 HARSH = 5  # samples in a thousand at full scale: louder than the recording can hold, so its loud words are distorted
+GIVE = 4  # how much less clean (score()) a copy that fits the clock may be than a better one that doesn't
+HUSH = 200  # seconds past one of CLOCK's, at most, that a copy may be brought back from by the silence at its ends
+END = 60  # seconds heard of the end of a copy that runs well past its broadcast's others
 
 
 def tier(k):
@@ -96,36 +108,54 @@ def step(secs):
     return sum(secs > most for most in CLOCK)
 
 
-def whole(cs, slot):
+def airs(c, q):
+    """How long a copy runs on the air: its own length, less the silence at its ends where that's been measured (hushed())."""
+    return (q or {}).get('airs', c['s'])
+
+
+def whole(cs, slot, qs=None):
     """Those of a broadcast's copies that have all of it, by number: nine tenths as long, or more, as the longest that its slot
     has room for (copies.slotted), and none longer than that, unless they all are. Some have the commercials cut out, as the
     armed forces' do, or the songs; and some have another program on their ends. One that its uploader filled out to a round
-    length ("filled": Lum and Abner's set at 128 kb/s, at 12:30 or 14:45) doesn't say how long the rest should be."""
-    fits = [c['s'] for c in cs if c['s'] <= copies.OVER * slot and not c.get('filled')]
-    return [n for n, c in enumerate(cs) if not fits or 0.9 * min(max(fits), slot - 30) <= c['s'] <= copies.OVER * slot]
+    length ("filled": Lum and Abner's set at 128 kb/s, at 12:30 or 14:45) doesn't say how long the rest should be; and one with
+    silence on its ends is as long as it runs on the air, where that's known (qs)."""
+    air = [airs(c, q) for c, q in zip(cs, qs or [None] * len(cs), strict=True)]
+    fits = [secs for c, secs in zip(cs, air, strict=True) if secs <= copies.OVER * slot and not c.get('filled')]
+    return [n for n, secs in enumerate(air) if not fits or 0.9 * min(max(fits), slot - 30) <= secs <= copies.OVER * slot]
 
 
-def worth(ones, slot):
+def stands_in(secs, most, slot, clock=None):
+    """Whether a copy may stand in for one that runs past a mark of the station's clock (most, the seconds of that one): it
+    doesn't, and has the whole show still, being no more than SPARE shorter, or than the show's slot (one of 31 minutes is a
+    tape that runs slow, or has something on its ends); or, by series.json's "clock", that much of its length ("quarter" for
+    one of a quarter hour, "half" for a longer one): a serial's chapter whose commercials are cut is whole too, and four of
+    them make an hour."""
+    least = (clock or {}).get('quarter' if most < 1200 else 'half')
+    return step(secs) < step(most) and secs >= (most * least if least else min(most, slot) - SPARE)
+
+
+def worth(ones, slot, clock=None):
     """The files of a broadcast worth listening to: of the whole ones, the best three there are by bit rate, and the best of
     the next bit rates down; if those all run a little past what the clock lets start on a half hour (a quarter hour, an
-    hour), the best of those that don't; and the best of the shorter ones, if its bit rate keeps more of the sound."""
+    hour), the best of those that don't (stands_in()), for choose() to weigh; and the best of the shorter ones, if its bit
+    rate keeps more of the sound."""
     full = whole(ones, slot)
     by, cut = [ones[n] for n in full], [c for n, c in enumerate(ones) if n not in full and c['s'] <= copies.OVER * slot]
     best = [c for c in by if tier(c['k']) == tier(by[0]['k'])]
     out = best[:3] + [c for c in by if tier(c['k']) < tier(by[0]['k'])][:1]
     most = max(c['s'] for c in out)
-    fits = [c for c in by if step(c['s']) < step(most) and c['s'] >= min(most, slot) - SPARE]
+    fits = [c for c in (ones if clock else by) if stands_in(c['s'], most, slot, clock)]
     out = out if any(c in out for c in fits) else out + fits[:1]
-    return out + [c for c in cut[:1] if tier(c['k']) > tier(by[0]['k'])]
+    return out + [c for c in cut[:1] if tier(c['k']) > tier(by[0]['k']) and c not in out]
 
 
-def stretch(ident, name, start, secs, rate):
-    """A stretch of a recording as mono samples, asked of the Archive for that stretch alone."""
+def stretch(ident, name, start, secs, rate, through=()):
+    """A stretch of a recording as mono samples, asked of the Archive for that stretch alone (through: ffmpeg's filter)."""
     import listen
     import numpy as np
     for pause in (5, 20, 60, 0):
         r = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-user_agent', listen.UA, '-ss', f'{start:.1f}', '-t', str(secs), '-i', listen.archive.download_url(ident, name),
-                            '-ac', '1', '-ar', str(rate), '-f', 's16le', '-'], capture_output=True, timeout=300)
+                            *through, '-ac', '1', '-ar', str(rate), '-f', 's16le', '-'], capture_output=True, timeout=300)
         if r.stdout or not pause:
             break
         time.sleep(pause)
@@ -173,17 +203,102 @@ def hurt(m):
     a stretch here and there misses. Damaged spots, which play as bursts of noise: they show as a peak further over full
     scale than a recording's own sound goes, and cost 6 at 6 decibels over and 20 at 34. A file whose format changes partway,
     which players and the meter lose hold of: its loudness comes out below the middle level of its talk. And one that breaks
-    off a tenth or more before the length its uploader's item gives."""
+    off, a tenth or more before the length its uploader's item gives and a twentieth before the end of its slot. That length
+    may be wrong itself, twice the show's or a guess: the file's size then makes it shorter."""
     if m.get('error') or m.get('prog') is None:
         return 0
-    return (min(20, 3 + m['TP'] / 2) if m['TP'] >= 6 else 0) + 10 * (m['I'] < m['prog'] - 5) + 10 * (m['dur'] < 0.9 * m['d'])
+    given, slot = min(m['d'], m['bytes'] / 125 / m['kbps']), min(copies.SLOTS, key=lambda s: abs(s - m['d']))
+    short = m['dur'] < 0.9 * given and m['dur'] < 0.95 * slot
+    return (min(20, 3 + m['TP'] / 2) if m['TP'] >= 6 else 0) + 10 * (m['I'] < m['prog'] - 5) + 10 * short
+
+
+LOUD = 1.5  # of a copy's score(): the most that being recorded too loud, with nothing broken, takes off it
+
+
+def spoiled(w):
+    """What a copy loses of its score() for the noise that reading it from end to end found (damage.py), which goes before
+    what hurt() makes of its highest peak. A file with broken spots, where the decoder found one part after another that made
+    no sense: 10, and 1 for every ten of those, to 20 (a sound file has up to four, at its start or its end). A burst of noise
+    10 decibels past full scale or more, however few, by how far, to 20. A recording that only runs past full scale where it's
+    loudest, with nothing broken, was made at the top of the scale, and a low bit rate overshoots it: that's hardly heard, and
+    costs 1 for every three seconds of it, to LOUD, which only settles a tie."""
+    torn = 10 + min(10, w['broken'] / 10) if w['broken'] > 4 else 0
+    burst = min(20, 3 + w['peak'] / 2) if w['bursts'] and w['peak'] >= 10 else 0
+    return max(torn, burst, min(LOUD, w['noise'] / 3))
+
+
+@functools.cache
+def records():
+    """The records of the files that have been measured from end to end, all but those that failed. They're the catalog's, and
+    stay when another copy goes on the air."""
+    with open(MEASURED, encoding='utf-8') as f:
+        return [m for m in json.load(f)['files'] if not m.get('error')]
 
 
 def faults():
-    """What hurt() takes off each copy that has been measured from end to end and found with something wrong, {(its item, its
-    file): how much}. The measuring's records are the catalog's, and stay when another copy goes on the air."""
-    with open(MEASURED, encoding='utf-8') as f:
-        return {(m['id'], m['f']): off for m in json.load(f)['files'] if (off := hurt(m))}
+    """What's taken off each copy that has been measured from end to end and found with something wrong, {(its item, its
+    file): how much}: by hurt(), and for its noise by spoiled() where damage.py has read it."""
+    whole = {(m['id'], m['f']): m for m in records()}
+    off = {at: hurt(m) for at, m in whole.items()}
+    for p in glob.glob(os.path.join(LIBRARY, 'damage_*.json.gz')):
+        with gzip.open(p, 'rt', encoding='utf-8') as f:
+            for i, name, _secs, _rate, w in (c for x in json.load(f)['shows'] for c in x['c']):
+                if 'failed' not in w:
+                    off[i, name] = spoiled(w) + (hurt({**whole[i, name], 'TP': 0}) if (i, name) in whole else 10 * w['format'])
+    return {at: much for at, much in off.items() if much}
+
+
+def lengths():
+    """How long a copy runs on the air, {(its item, its file): seconds}, where measuring it from end to end found it over half
+    a minute shorter than its page says. A page guesses the length of a file whose bit rate varies: a set of Challenge of the
+    Yukon's at about 60 kb/s has half hours down as 31 to 36 minutes, too long for their slot. Not of a damaged copy, which
+    may lack a piece."""
+    return {(m['id'], m['f']): math.ceil(m['dur'] - max(0, (m.get('lead_silent') or 0) - 0.3) - max(0, (m.get('tail_silent') or 0) - 0.3))
+            for m in records() if m.get('dur') and m['dur'] < m['d'] - 30 and not hurt(m)}
+
+
+def silent(x, rate):
+    """The seconds of silence a sound opens with, by the rule the station cuts it by (tools/loudness_survey.js): tenths of a
+    second under -50 dBFS, up to the first of three in five that aren't."""
+    import numpy as np
+    tenth = rate // 10
+    b = x[:len(x) // tenth * tenth].reshape(-1, tenth)
+    on = 10 * np.log10(np.mean(b ** 2, axis=1) + 1e-12) > -50
+    return next((n for n in range(len(on)) if on[n] and on[n:n + 5].sum() >= 3), len(on)) / 10
+
+
+def tail(c, secs, rate):
+    """The last seconds of a copy, to its very end, backwards: its silence comes first."""
+    return stretch(c['i'], c['f'], max(0, c['s'] - secs), secs + 30, rate, ('-af', 'highpass=f=20:poles=2'))[::-1]
+
+
+def overrun(c, b):
+    """The seconds a copy runs past every other file of its broadcast, or 0 if it doesn't or there's no other."""
+    return max(0, c['s'] - max((o['s'] for o in b['c'] if abs(o['s'] - c['s']) > 1), default=c['s']))
+
+
+def looked(c, b, clock=None):
+    """How many seconds of a copy's ends to look for silence in: as many as could bring it back under a mark of the clock,
+    where another copy could stand in for it, or as many as it runs past all the others, and a few more; none, where silence
+    makes no difference."""
+    over = overrun(c, b)
+    past = next((c['s'] - most for most in CLOCK if most < c['s'] <= most + HUSH), 0) if any(stands_in(o['s'], c['s'], b['slot'], clock) for o in b['c']) else 0
+    secs = max(past, over if over > SPARE else 0)
+    return secs + 10 if secs else 0
+
+
+def hushed(c, q, secs):
+    """What was measured of a copy, with how long it runs on the air (airs()), if silence is to be looked for in so many
+    seconds of its ends and hasn't been."""
+    if not q or 'airs' in q or not secs:
+        return q
+    try:
+        import listen
+        start = silent(stretch(c['i'], c['f'], 0, secs, listen.SR, ('-af', 'highpass=f=20:poles=2')), listen.SR)
+        return {**q, 'airs': math.ceil(c['s'] - max(0, start - 0.3) - max(0, silent(tail(c, secs, listen.SR), listen.SR) - 0.3))}
+    except Exception as e:  # noqa: BLE001  (its own length will do)
+        print(f"FAILED at the ends of {c['i']}/{c['f']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
+        return q
 
 
 def score(c, q):
@@ -194,41 +309,43 @@ def score(c, q):
     return min(q['voice'] - q['floor'], 45) + 2 * min(q['top'], 8) + 2 * tier(c['k']) - min(6, 2 * q['clip']) - min(8, max(0, q['clip'] - 3) / 5) - q.get('hurt', 0)
 
 
-def choose(cs, qs, slot):
+def choose(cs, qs, slot, clock=None):
     """The number of the copy to keep, of a broadcast in a slot that long: the best by score(), of the whole ones (whole) and
-    of any others that sound far better (CUT); a set's before an item of its own that's hardly better, so the Archive is
-    asked for fewer. But where that one runs a little past what the clock lets start on a half hour (or a quarter hour, or an
-    hour) and another that sounds nearly as good doesn't, that other: a show of 30 minutes and 5 seconds can't go on at
-    9:30, and leaves half an hour to fill. One of 31 minutes is a tape that runs slow, or has something on its ends, so the
-    other needn't be as long, only nearly as long as the slot. None if none could be measured."""
-    ok = [n for n, q in enumerate(qs) if q]
-    if full := [n for n in whole(cs, slot) if qs[n]]:
+    of any others that sound far better (CUT); a sound one before a damaged one that's hardly better, and a set's before an
+    item of its own that is, so the Archive is asked for fewer. But where that one runs a little past what the clock lets start on a half hour (or a quarter hour, or an
+    hour) and another that sounds nearly as good can stand in for it (stands_in()), that other: a show of 30 minutes and 5
+    seconds can't go on at 9:30, and leaves half an hour to fill. How nearly is GIVE, or series.json's "clock", {"give"}.
+    None if none could be measured."""
+    known = [n for n, q in enumerate(qs) if q]
+    ok, full = known, [n for n in whole(cs, slot, qs) if qs[n]]
+    if full:
         most = max(score(cs[n], qs[n]) for n in full)
-        ok = [n for n in ok if n in full or cs[n]['s'] <= copies.OVER * slot and score(cs[n], qs[n]) >= most + CUT]
+        ok = [n for n in known if n in full or airs(cs[n], qs[n]) <= copies.OVER * slot and score(cs[n], qs[n]) >= most + CUT]
     if not ok:
         return None
     # a burst of noise is over in a moment, and a low bit rate's warble never is: damage alone is no reason to go to one
     if any(qs[n].get('hurt') for n in ok) and tier(cs[max(ok, key=lambda n: score(cs[n], {**qs[n], 'hurt': 0}))]['k']) >= 0:
-        ok = [n for n in ok if tier(cs[n]['k']) >= 0]
+        ok, known = ([n for n in ns if tier(cs[n]['k']) >= 0] for ns in (ok, known))
+    air, give = [airs(c, q) for c, q in zip(cs, qs, strict=True)], (clock or {}).get('give', GIVE)
 
     def best(ns):
         top = max(score(cs[n], qs[n]) for n in ns)
-        return min((n for n in ns if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (cs[n]['x'], -score(cs[n], qs[n])))
+        return min((n for n in ns if score(cs[n], qs[n]) >= top - 1.5), key=lambda n: (qs[n].get('hurt', 0) > LOUD, cs[n]['x'], -score(cs[n], qs[n])))
     first = best(ok)
-    fits = [n for n in ok if step(cs[n]['s']) < step(cs[first]['s']) and cs[n]['s'] >= min(cs[first]['s'], slot) - SPARE and score(cs[n], qs[n]) >= score(cs[first], qs[first]) - 4]
+    fits = [n for n in known if stands_in(air[n], air[first], slot, clock) and score(cs[n], qs[n]) >= score(cs[first], qs[first]) - give]
     return best(fits) if fits else first
 
 
-def order(cs, qs, slot):
+def order(cs, qs, slot, clock=None):
     """The copies to hear, by their numbers: the one to keep, then the rest, whole ones first and the best first."""
-    first, full = choose(cs, qs, slot), whole(cs, slot)
+    first, full = choose(cs, qs, slot, clock), whole(cs, slot, qs)
     return [] if first is None else [first] + sorted((n for n, q in enumerate(qs) if q and n != first), key=lambda n: (n not in full, -score(cs[n], qs[n])))
 
 
 def numbers(row):
     """A saved row's copies as choose() takes them: their bit rates and whose they are, and what was measured of each."""
     return ([{'i': c[0], 'f': c[1], 's': c[2], 'k': c[3], 'x': bool(copies.INDEX.match(c[0]))} for c in row['c']],
-            [dict(zip(('voice', 'floor', 'top', 'clip'), c[4:], strict=True)) if len(c) > 4 else None for c in row['c']])
+            [dict(zip(('voice', 'floor', 'top', 'clip', 'airs'), c[4:], strict=False)) if len(c) > 4 else None for c in row['c']])
 
 
 def when(b):
@@ -245,9 +362,10 @@ def before():
     """What earlier runs found of each copy, {(its item, its file): {'q': what was measured, or None if it wouldn't open, 'h':
     what was heard of it, if it was, 't': when}}, and each share's own rows. It goes by the copy and not by the broadcast it
     was under, for copies are put under other dates as their mistakes come to light, and needn't be heard again for that.
-    Those that have been measured from end to end carry what that takes off their score (hurt())."""
+    Those that have been measured from end to end carry what that takes off their score (hurt()), and their true length where
+    the page's is far off (lengths())."""
     known, own = {}, {}
-    for p in sorted(glob.glob(os.path.join(LIBRARY, 'comedyheard_*.json.gz'))):
+    for p in sorted(glob.glob(os.path.join(LIBRARY, copies.STEM + 'heard_*.json.gz'))):
         with gzip.open(p, 'rt', encoding='utf-8') as f:
             rows = json.load(f)['heard']
         own[int(re.search(r'_(\d+)\.', os.path.basename(p))[1])] = rows
@@ -259,9 +377,10 @@ def before():
                     late, early = (new, was) if new['t'] >= was['t'] else (was, new)
                     new = {k: late[k] or early[k] for k in late}
                 known[c['i'], c['f']] = new
-    for at, off in faults().items():
-        if (x := known.get(at)) and x['q']:
-            x['q'] = {**x['q'], 'hurt': off}
+    for what, found_so in (('hurt', faults()), ('airs', lengths())):
+        for at, n in found_so.items():
+            if (x := known.get(at)) and x['q']:
+                x['q'] = {**x['q'], what: n}
     return known, own
 
 
@@ -296,6 +415,11 @@ def measured_before(c, cs, known, off):
                  and off.get((o['i'], o['f']), 0) <= off.get((c['i'], c['f']), 0)), c)
 
 
+def trailing(c, q, h, over):
+    """Whether the end of a copy is still to be heard: it runs well past the broadcast's others, and not by its silence alone."""
+    return 'ends' not in h and over - (c['s'] - airs(c, q)) > SPARE
+
+
 def fit(h):
     """Whether a copy, as heard, names its series, and whether nobody of our own day introduces it."""
     return h['says'] > 0, not h['later']
@@ -310,24 +434,29 @@ def wanted(known, only=()):
         again = twice(name, cfg, bs, known)
         for b in bs:
             what = [name, when(b), b['t']]
-            every, ones = place(what) in again, files(b['c'], off)
-            for some in (ones[:EVERY] if every else worth(ones, b['slot']), ones[:EVERY]):
+            every, ones, slot, clock = place(what) in again, files(b['c'], off), b['slot'], cfg.get('clock')
+            for some in (ones[:EVERY] if every else worth(ones, slot, clock), ones[:EVERY]):
                 cs = list({(c['i'], c['f']): c for c in (measured_before(c, b['c'], known, off) for c in some)}.values())
                 old = [known.get((c['i'], c['f'])) for c in cs]
-                best = old[choose(cs, [x['q'] for x in old], b['slot'])] if all(old) and any(x['q'] for x in old) else None
-                if not best or best['q']['clip'] < HARSH and 'hurt' not in best['q']:  # where even the best is that distorted, or damaged, look at every other one
+                qs = [x and x['q'] for x in old]
+                best = choose(cs, qs, slot, clock) if all(old) else None  # one that hasn't opened yet is tried again
+                if best is None or (qs[best]['clip'] < HARSH and 'hurt' not in qs[best]):  # where even the best is that distorted, or damaged, look at every other one
                     break
-            if best and (all(x['h'] for x in old if x['q']) if every else best['h']):  # one that hasn't opened yet is tried again
-                continue
-            out.append({'b': what, 'slot': b['slot'], 'c': cs, 'every': every, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
+            over, look = [overrun(c, b) for c in cs], [looked(c, b, clock) for c in cs]
+            if best is not None:
+                ns = [n for n, q in enumerate(qs) if q] if every else [best]
+                if all(old[n]['h'] and not trailing(cs[n], qs[n], old[n]['h'], over[n]) for n in ns) and not any(q and secs and 'airs' not in q for q, secs in zip(qs, look, strict=True)):
+                    continue
+            out.append({'b': what, 'slot': slot, 'c': cs, 'every': every, 'clock': clock, 'over': over, 'look': look, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
     return out
 
 
 def main():
-    part, parts = int(sys.argv[1]), int(sys.argv[2])
+    part, parts, *only = copies.asked()
+    part, parts = int(part), int(parts)
     import listen
     known, own = before()
-    rows = wanted(known, sys.argv[3:])
+    rows = wanted(known, only)
     mine = rows[(part - 1) % parts::parts]  # so a run may take the ninth to the twentieth, beside another's first eight
     sets, ears, t0, done = copies.series(), listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} broadcasts, {sum(len(w["c"]) for w in mine)} copies', flush=True)
@@ -340,19 +469,28 @@ def main():
             print(f"FAILED {c['i']}/{c['f']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
             return None
 
+    def closing(c, over):
+        """The last minute of a copy that runs well past the others, less the silence after it, or None."""
+        try:
+            x = tail(c, over + END, listen.SR)
+            return x[int(silent(x, listen.SR) * listen.SR):][:END * listen.SR][::-1].copy()
+        except Exception as e:  # noqa: BLE001
+            print(f"FAILED at the end of {c['i']}/{c['f']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
+            return None
+
     def fetched(w):
         """A broadcast's copies measured, the order to hear them in, and the first's opening and middle."""
-        qs = [q or measured(c) for c, (q, _) in zip(w['c'], w['was'], strict=True)]
-        ns = order(w['c'], qs, w['slot'])
+        qs = [hushed(c, q or measured(c), secs) for c, (q, _), secs in zip(w['c'], w['was'], w['look'], strict=True)]
+        ns = order(w['c'], qs, w['slot'], w['clock'])
         return w, qs, ns, opening(w['c'][ns[0]]) if ns and not w['was'][ns[0]][1] else None
 
     def words(w, qs, ns, x):
         """Hears a broadcast: its row, with what was heard of each of its copies up to the first that names its series and
         that nobody of our own day introduces, or of all of them; and which is the best."""
-        row = {'b': w['b'], 't': int(time.time()), 'c': [[c['i'], c['f'], c['s'], c['k'], *([q['voice'], q['floor'], q['top'], q['clip']] if q else [])] for c, q in zip(w['c'], qs, strict=True)], 'n': ns[0] if ns else None, 'heard': []}
+        row = {'b': w['b'], 't': int(time.time()), 'c': [[c['i'], c['f'], c['s'], c['k'], *([q[x] for x in ('voice', 'floor', 'top', 'clip', 'airs') if x in q] if q else [])] for c, q in zip(w['c'], qs, strict=True)], 'n': ns[0] if ns else None, 'heard': []}
         print(f"\n## {' | '.join(w['b'])}{' | every copy' if w['every'] else ''}", flush=True)
         for k, (c, q) in enumerate(zip(w['c'], qs, strict=True)):
-            print(f"{'->' if k == row['n'] else '  '} {c['k']:3d} kb/s {c['s'] / 60:4.1f} min " + (f"clean {q['voice'] - q['floor']:4.1f} (voice {q['voice']}, floor {q['floor']}) top {q['top']} kHz clip {q['clip']} score {score(c, q):.1f}" if q else 'not measured')
+            print(f"{'->' if k == row['n'] else '  '} {c['k']:3d} kb/s {c['s'] / 60:4.1f} min " + (f"clean {q['voice'] - q['floor']:4.1f} (voice {q['voice']}, floor {q['floor']}) top {q['top']} kHz clip {q['clip']} score {score(c, q):.1f}" + (f" airs {airs(c, q) / 60:.1f} min" if 'airs' in q else '') if q else 'not measured')
                   + f" {c['i']}/{c['f']}")
         says = re.compile(sets[w['b'][0]]['says'], re.I)
         for k in ns:
@@ -365,6 +503,10 @@ def main():
                 later, year = ({m.lower() for m in rx.findall(opens)} for rx in (MODERN, YEAR))
                 print(f"COPY {w['c'][k]['i']}/{w['c'][k]['f']}\nOPENS {' '.join(opens.split()[:150])}\nMIDDLE {' '.join(middle.split()[:100])}", flush=True)
                 h = {'says': len(says.findall(opens + ' ' + middle)), 'words': [len(opens.split()), len(middle.split())], 'later': bool(later), 'modern': sorted(later | year), 'sketch': [alike.sketch(opens), alike.sketch(middle)]}
+            if trailing(w['c'][k], qs[k], h, w['over'][k]) and (y := closing(w['c'][k], w['over'][k])) is not None:
+                ends = listen.blot(ears.hear(y)[0])
+                print(f"ENDS {w['c'][k]['i']}/{w['c'][k]['f']}, {w['over'][k]} s past the others\n     {ends}", flush=True)
+                h = {**h, 'ends': len(ends.split())}
             row['heard'].append({**h, 'n': k})
             if all(fit(h)) and not w['every']:
                 break
@@ -387,7 +529,7 @@ def main():
                 except Exception as e:  # noqa: BLE001  (one broadcast mustn't lose the hours before it: it's left for the next run)
                     print(f'FAILED {type(e).__name__}: {str(e)[:300]}', flush=True)
     again = {(c[0], c[1]) for r in done for c in r['c']}
-    with gzip.open(os.path.join(LIBRARY, f'comedyheard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
+    with gzip.open(os.path.join(LIBRARY, f'{copies.STEM}heard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
         json.dump({'heard': [r for r in own.get(part, []) if not all((c[0], c[1]) in again for c in r['c'])] + done}, f, separators=(',', ':'), ensure_ascii=False)
     print(f'\n{len(done)} heard in {(time.time() - t0) / 60:.0f} minutes', flush=True)
 
