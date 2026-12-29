@@ -1166,7 +1166,6 @@
 "Let George Do It 1952-02-18 (284) The Symbol Three.mp3|1773|The Symbol Three|1952-02-18",
 "LGDI 52-02-25 (285) The Starlight Pier.mp3|1788|The Starlight Pier|1952-02-25",
 "LGDI 52-03-03 (286) The Deadly Pines.mp3|1799|The Deadly Pines|1952-03-03",
-"LGDI 52-03-10 (287) LQ The Darkest Shadow.mp3|1792|The Darkest Shadow|1952-03-10",
 "LGDI 52-03-17 (288) Three Times and Out.mp3|1805|Three Times and Out|1952-03-17",
 "LGDI 52-03-24 (289) The Gray Stone Ghost.mp3|1803|The Gray Stone Ghost|1952-03-24",
 "LGDI 52-04-14 (292) The Forgotten Murder.mp3|1776|The Forgotten Murder|1952-04-14",
@@ -1197,6 +1196,8 @@
 "LGDI - [HSG_Synd.#006] - Tonight the Mayhem's Going to be Different.mp3|1639|LGDI - [HSG Synd.#006] - Tonight the Mayhem's Going to be Different|",
 "LGDI - [HSG_Synd.#010] - Touched By An Angel.mp3|1634|LGDI - [HSG Synd.#010] - Touched By An Angel|",
 "LGDI - [HSG_Synd.#026] - Red Spots in the Snow.mp3|1665|LGDI - [HSG Synd.#026] - Red Spots in the Snow|"]},
+{"i":"f482b5ef-ce5d-47b1-a29a-99d1e840f8ea","n":"Let George Do It","e":[
+"84968a343a87a05def95b48f7b979735c06c9e82eeead5cd5045c97793a21cff.mp3|1770|The Darkest Shadow|1952-03-10"]},
 {"i":"OTRR_Crime_Classics_Singles","n":"Crime Classics","e":[
 "Crime Classics 1953-06-15 (001) The Crime of Bathsheba Spooner.mp3|1795|The Crime of Bathsheba Spooner|1953-06-15",
 "Crime Classics 1953-06-22 (002) The Shockingly Peaceful Passing of Thomas Edwin Bartlett, Green Grocer (AFRTS).mp3|1781|The Shockingly Peaceful Passing of Thomas Edwin Bartlett, Green Grocer|1953-06-22",
@@ -1610,7 +1611,6 @@
 "Dragnet_49-10-01_018_Truck_Hi-jackers_-_Tom_Laval.mp3|1754|Truck Hi-jackers - Tom Laval|1949-10-01",
 "Dragnet_49-11-24_026_Mrs._Rinard_Albert_Barry_-_Mother-In-Law_Murder.mp3|1757|Mrs. Rinard, Albert Barry - Mother-In-Law Murder|1949-11-24",
 "Dragnet_49-12-01_027_Spring_Street_Gang_-_Juveniles.mp3|1756|Spring Street Gang - Juveniles|1949-12-01",
-"Dragnet_49-12-08_028_George_Quan_-_The_Jade_Thumb_Rings.mp3|1754|George Quan - The Jade Thumb Rings|1949-12-08",
 "Dragnet_50-01-05_032_Max_Tyler_-_Escaped_Convict.mp3|1758|Max Tyler - Escaped Convict|1950-01-05",
 "Dragnet_50-01-12_033_The_Big_Man_Part_1_Narcotics.mp3|1758|The Big Man Part 1 (Narcotics)|1950-01-12",
 "Dragnet_50-01-19_034_The_Big_Man_Part_2_Narcotics.mp3|3535|The Big Man Part 2 (Narcotics)|1950-01-19",
@@ -1626,7 +1626,6 @@
 "Dragnet_50-04-13_044_The_Big_Watch.mp3|1763|The Big Watch|1950-04-13",
 "Dragnet_50-04-20_045_The_Big_Trial.mp3|1759|The Big Trial|1950-04-20",
 "Dragnet_50-04-27_046_The_Big_Job.mp3|1761|The Big Job|1950-04-27",
-"Dragnet_50-05-04_047_The_Big_Badge.mp3|1758|The Big Badge|1950-05-04",
 "Dragnet_50-05-11_048_The_Big_Knife.mp3|1758|The Big Knife|1950-05-11",
 "Dragnet_50-05-18_049_The_Big_Pug.mp3|1760|The Big Pug|1950-05-18",
 "Dragnet_50-05-25_050_The_Big_Key.mp3|1787|The Big Key|1950-05-25",
@@ -1649,7 +1648,6 @@
 "Dragnet_50-09-21_067_The_Big_Pair.mp3|1758|The Big Pair|1950-09-21",
 "Dragnet_50-09-28_068_The_Big_Death.mp3|1754|The Big Death|1950-09-28",
 "Dragnet_50-10-05_069_The_Big_38.mp3|1754|The Big 38|1950-10-05",
-"Dragnet_50-10-12_070_The_Big_Quack.mp3|1750|The Big Quack|1950-10-12",
 "Dragnet_50-10-19_071_The_Big_Grandma.mp3|1761|The Big Grandma|1950-10-19",
 "Dragnet_50-10-26_072_The_Big_Meet.mp3|1761|The Big Meet|1950-10-26",
 "Dragnet_50-11-02_073_The_Big_Church.mp3|1758|The Big Church|1950-11-02",
@@ -1885,6 +1883,12 @@
 "Dragnet_56-04-03_346_The_Big_Dream.mp3|1583|The Big Dream|1956-04-03",
 "Dragnet_56-05-01_350_The_Big_Scrapbook.mp3|1541|The Big Scrapbook|1956-05-01",
 "Dragnet_56-10-30_365_The_Big_Present.mp3|1545|The Big Present|1956-10-30"]},
+{"i":"65f5eebf-607f-4f73-a7ca-91d20d059d8d","n":"Dragnet","e":[
+"Dragnet_50-10-12_ep070_Big_Quack - 8dd285a7625b944c.mp3|1737|The Big Quack|1950-10-12"]},
+{"i":"e6f6fcdd-5b50-4b98-bd46-fcfcef97855d","n":"Dragnet","e":[
+"6a1fd63fe3f932c5556e4b90069e2d112a73b183f0d37b62aaee58d28928bb6b.mp3|1786|The Big Badge|1950-05-04"]},
+{"i":"bec54172-7aca-4ba1-886f-825583890fd5","n":"Dragnet","e":[
+"Dragnet_49-12-08_ep028_Jade_Thumb_Rings - c76571e01162df92.mp3|1741|George Quan - The Jade Thumb Rings|1949-12-08"]},
 {"i":"OTRR_Calling_All_Cars_Singles","n":"Calling All Cars","e":[
 "Calling_All_Cars_33-12-06_ep002_Burma_White_Case.mp3|1707|Burma White Case|1933-12-06",
 "Calling_All_Cars_33-12-13_ep003_York_Gang_Holdup.mp3|1812|York Gang Holdup|1933-12-13",
@@ -3103,11 +3107,6 @@
 "SamSpade1951-04-13CivicPrideCaper.mp3|1782|Civic Pride Caper|1951-04-13",
 "SamSpade1951-04-20RowdyDowserCaper.mp3|1797|Rowdy Dowser Caper|1951-04-20",
 "SamSpade1951-04-27HailFarewellCaper.mp3|1789|Hail & Farewell Caper|1951-04-27",
-"BbcSamSpade-TheOriginalPrivateEye.mp3|1700|BBC Sam Spade - ( The Original Private Eye)|",
-"BbcSaturdayNightTheater-D.HammettsMalteseFalcon1-4.mp3|1862|BBC Saturday Night Theater- D. Hammett's Maltese Falcon 1-4|",
-"BbcSaturdayNightTheater-D.HammettsMalteseFalcon2-4.mp3|1861|BBC Saturday Night Theater- D. Hammett's Maltese Falcon 2-4|",
-"BbcSaturdayNightTheater-D.HammettsMalteseFalcon3-4.mp3|1847|BBC Saturday Night Theater- D. Hammett's Maltese Falcon 3-4|",
-"BbcSaturdayNightTheater-D.HammettsMalteseFalcon4-4.mp3|1451|BBC Saturday Night Theater- D. Hammett's Maltese Falcon 4-4|",
 "TheFirstNighterProgram-SamSpadeSpoof.mp3|1172|The First Nighter Program - Sam Spade Spoof|"]},
 {"i":"OTRR_Mr_District_Attorney_Singles","n":"Mr District Attorney","e":[
 "Mr_District_Attorney_39-04-03_001_The_Milano_Brothers.mp3|862|The Milano Brothers|1939-04-03",
@@ -4103,7 +4102,6 @@
 "Danger_Doctor_Danfield_46-09-22_ep06_The_Case_of_the_Darkened_Face.mp3|1484|The Case of the Darkened Face|1946-09-22",
 "Danger_Doctor_Danfield_46-09-29_ep07_Harriet_Miller.mp3|1534|Harriet Miller|1946-09-29",
 "Danger_Doctor_Danfield_46-10-06_ep08_Red_Jacoby.mp3|1514|Red Jacoby|1946-10-06",
-"Danger_Doctor_Danfield_46-10-13_ep09_Henry_Comes_Home.mp3|1587|Henry Comes Home|1946-10-13",
 "Danger_Doctor_Danfield_46-10-20_ep10_Death_Paints_a_Picture.mp3|1537|Death Paints a Picture|1946-10-20",
 "Danger_Doctor_Danfield_46-10-27_ep11_Edgar_Allen_Poe_Manuscript.mp3|1526|Edgar Allen Poe Manuscript|1946-10-27",
 "Danger_Doctor_Danfield_46-11-03_ep12_Legend_of_Windigo.mp3|1564|Legend of Windigo|1946-11-03",
@@ -4119,6 +4117,8 @@
 "Danger_Doctor_Danfield_47-01-26_ep24_Tunnel_Smelled_of_Death.mp3|1489|Tunnel Smelled of Death|1947-01-26",
 "Danger_Doctor_Danfield_47-02-02_ep25_Little_Meteorite_Who_Wanted_to_Be_a_Star.mp3|1586|Little Meteorite Who Wanted to Be a Star|1947-02-02",
 "Danger_Doctor_Danfield_47-02-09_ep26_Ghost_of_Murdock_Swamp.mp3|1606|Ghost of Murdock Swamp|1947-02-09"]},
+{"i":"DangerDrDanfieldJHMC","n":"Danger, Dr. Danfield","e":[
+"Danger Dr Danfield 461013 #09 Henry Comes Home.mp3|1475|Henry Comes Home|1946-10-13"]},
 {"i":"OTRR_New_Adventures_of_Nero_Wolfe_Singles","n":"The New Adventures of Nero Wolfe","e":[
 "nanw_50-10-20_ep01_Stamped_For_Murder.mp3|1788|Stamped For Murder|1950-10-20",
 "nanw_50-10-27_ep02_The_Care_Worn_Cuff.mp3|1782|The Care Worn Cuff|1950-10-27",
