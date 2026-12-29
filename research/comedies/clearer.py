@@ -10,7 +10,8 @@ his yes to comparing these show by show and swapping in the better ones is of 28
     python3 research/comedies/clearer.py --list         every show on the air of those series, with its other copies
     python3 research/comedies/clearer.py 1 4 --sample   a few shows of each, all their copies measured, a share of four
     python3 research/comedies/clearer.py 1 12           every show, measured, and the better copy heard beside the one on the air
-    python3 research/comedies/clearer.py --swaps        the better ones into research/library/swaps.json
+    python3 research/comedies/clearer.py --swaps        the better ones into research/library/clearer_swaps.json.gz, which
+                                                        python3 research/library/build.py otr --no-screen puts on the air
 
 older.json names each series' sets, and how the radio index opens its titles; older.json.gz (research/library) has what they
 hold, as find.py reads it. A show's copies are the files under its date there, and those under its title: a set may have it
@@ -22,6 +23,7 @@ sample), is the numbers. Runs on GitHub's servers (library-survey.yml's clearer_
 requirements/listen.txt.
 """
 import difflib
+import functools
 import glob
 import gzip
 import json
@@ -41,9 +43,13 @@ import hear  # noqa: E402
 
 LIBRARY, CATALOG = hear.LIBRARY, os.path.join(copies.ROOT, 'catalog')
 SERIES, FOUND, LIST = os.path.join(HERE, 'older.json'), os.path.join(LIBRARY, 'older.json.gz'), os.path.join(LIBRARY, 'clearer.json.gz')
+SWAPS = os.path.join(LIBRARY, 'clearer_swaps.json.gz')
 STATIONS = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 MORE = 4  # of hear.score(), how much better a copy must be to take the place of the one on the air
-SAMPLE, MOST = 4, 6  # shows of a series in a sample, and the most copies of a show measured there
+THIN = 3  # and how much more than that at a bit rate under 48 kb/s where it's over: a cleaner copy measures so there too (29 Dec
+# 2026: a voice with hiss came within half a decibel at 32 kb/s of itself at 128), but its hiss swims
+SAMPLE, MOST = 4, 6  # shows of a series in a sample, and the most copies of a show measured, the one on the air among them
+WORSE = -6  # of hear.score(), on average: a sampled set this much worse than what's on the air isn't measured further
 TRIES = 3  # the copies heard of a show, the best first, till one is its broadcast
 PLACES = (0.3, 0.7)  # where in a show two copies are compared, the second if the first won't do: not at its start or its middle, whose
 # standard opening and sponsor's message run for weeks
@@ -63,19 +69,30 @@ def write(path, x):
         json.dump(x, f, separators=(',', ':'), ensure_ascii=False)
 
 
-def aired():
-    """What the stations play of their older series, {series: [{s: station, i, f, secs, t, d}]}: all but the comedies' and the
-    classics' picks, whose best copies have been found."""
-    new = {(r[0], r[1]) for p in ('comedypicks', 'classicpicks') for rows in read(os.path.join(LIBRARY, p + '.json.gz'))['series'].values() for r in rows}
-    out = defaultdict(list)
-    for s in STATIONS:
-        with open(os.path.join(CATALOG, s + '.json'), encoding='utf-8') as f:
-            for x in json.load(f)['s']:
+def every():
+    """What the five stations play, {series: [{s: station, i, f, secs, t, d, year: whether it plays the year round, not at
+    Christmas or Easter alone}]}, a show whose better copy is on the air by now (clearer_swaps.json.gz) as its set has it."""
+    out, seen = defaultdict(list), set()
+    was = {tuple(r[3:5]): r[:3] for part in read(SWAPS).values() for by in part.values() for rows in by.values() for r in rows} if os.path.exists(SWAPS) else {}
+    for name in (*STATIONS, 'holiday', 'easter'):
+        with open(os.path.join(CATALOG, name + '.json'), encoding='utf-8') as f:
+            its = json.load(f)
+        for s, sets in ([(name, its['s'])] if name in STATIONS else [(k, its[k]['s']) for k in STATIONS if k in its]):
+            for x in sets:
                 for e in x['e']:
-                    name, secs, title, date = (e.split('|') + [''] * 4)[:4]
-                    if (x['i'], name) not in new:
-                        out[x['n']].append({'s': s, 'i': x['i'], 'f': name, 'secs': float(secs), 't': title, 'd': date if len(date) == 10 else ''})
+                    rec, secs, title, date = (e.split('|') + [''] * 4)[:4]
+                    ident, rec, secs = was.get((x['i'], rec), (x['i'], rec, secs))
+                    if (ident, rec) not in seen:
+                        seen.add((ident, rec))
+                        out[x['n']].append({'s': s, 'i': ident, 'f': rec, 'secs': float(secs), 't': title, 'd': date if len(date) == 10 else '', 'year': name in STATIONS})
     return out
+
+
+def aired():
+    """What they play of their older series: all but the comedies' and the classics' picks, whose best copies have been found."""
+    new = {(r[0], r[1]) for p in ('comedypicks', 'classicpicks') for rows in read(os.path.join(LIBRARY, p + '.json.gz'))['series'].values() for r in rows}
+    old = {n: [e for e in es if (e['i'], e['f']) not in new] for n, es in every().items()}
+    return {n: es for n, es in old.items() if any(e['year'] for e in es)}
 
 
 def plain(t):
@@ -83,10 +100,17 @@ def plain(t):
     return copies.key(re.sub(r'\([^)]*\)|\[[^]]*\]', ' ', t)).replace(' ', '')
 
 
+@functools.cache
+def damaged():
+    with open(os.path.join(LIBRARY, 'swaps.json'), encoding='utf-8') as f:
+        return {tuple(x['was'][:2]) for v in json.load(f).values() if isinstance(v, list) for x in v}
+
+
 def held(name, cfg, items):
-    """Every recording in a series' items: [{i, f, s, k, t, d, x}], as copies.gathered() has them, its date or '' in d."""
+    """Every recording in a series' items: [{i, f, s, k, t, d, x}], as copies.gathered() has them, its date or '' in d; but for
+    those older.json says never to use, with why ("never"), and the damaged ones another took the place of (swaps.json)."""
     opens, out = re.compile(rf"(?:{cfg['index']})(?!\w)[\s:,-]*", re.I), []
-    keep_out = re.compile(cfg.get('not', r'(?!)'), re.I)
+    keep_out, never = re.compile(cfg.get('not', r'(?!)'), re.I), {tuple(x[:2]) for x in cfg.get('never', [])} | damaged()
     for ident, x in items.items():
         index = bool(copies.INDEX.match(ident))
         if ident not in cfg['sets'] and not (index and opens.match(x['title'])):
@@ -96,7 +120,7 @@ def held(name, cfg, items):
         dates = Counter(d for d in map(copies.date_of, x['files']) if d)
         for f in x['files']:
             said = ' '.join([f[0].rsplit('/', 1)[-1], *f[3:4]]).replace('_', ' ')
-            if any(rx.search(t) for rx in (copies.PART, copies.ELSEWHERE, WORKED, keep_out) for t in (said, title)):
+            if (ident, f[0]) in never or any(rx.search(t) for rx in (copies.PART, copies.ELSEWHERE, WORKED, keep_out) for t in (said, title)):
                 continue
             d = copies.date_of(f) or (dates.most_common(1)[0][0] if index and dates else '') or ('' if index else item_date)
             out.append({'i': ident, 'f': f[0], 's': f[1], 'k': f[2], 't': title or copies.file_title(f, name), 'd': d, 'x': index})
@@ -161,9 +185,31 @@ def config():
         return json.load(f)['series']
 
 
+@functools.cache
+def gained():
+    """What the sample found of each set, {(series, item): how much better its copies are than the ones on the air, one by one}."""
+    out = defaultdict(list)
+    for p in sorted(glob.glob(os.path.join(LIBRARY, 'clearest_[0-9]*.json.gz'))):
+        for r in read(p)['shows']:
+            cs, qs = as_copies(r), [c[4] for c in r['c']]
+            for c, q in zip(cs[1:], qs[1:], strict=True) if qs[0] else ():
+                if q:
+                    out[r['n'], c['i']].append(hear.score(c, q) - hear.score(cs[0], qs[0]))
+    return out
+
+
+def promise(name, ident):
+    """How much better a set's copies of a series are on average, by the sample; nothing for a set it had none of."""
+    g = gained().get((name, ident))
+    return sum(g) / len(g) if g else 0
+
+
 def listed():
-    """Every show on the air of the older series that has another copy: [{s, n, t, d, slot, c: [copy, the one on the air first]}]."""
-    items, cfgs, out = read(FOUND)['items'], config(), []
+    """Every show on the air of the older series that has another copy, [{s, n, t, d, slot, c: [copy, the one on the air
+    first]}]: but for those of the sets that the sample found clearly worse than what's on the air (WORSE), and the radio
+    index's at a bit rate that keeps less of the sound than it, unless it's damaged."""
+    items, cfgs, out, hurt = read(FOUND)['items'], config(), [], hear.faults()
+    worse = {at for at, g in gained().items() if promise(*at) < WORSE and max(g) < MORE}
     with open(hear.MEASURED, encoding='utf-8') as f:
         rate = {(m['id'], m['f']): m['kbps'] for m in json.load(f)['files'] if m.get('kbps')}
     for name, shows in aired().items():
@@ -174,7 +220,8 @@ def listed():
             its['k'] = rate.get((e['i'], e['f'])) or its.get('k') or 0
             room, seen, others = slot(e['secs']), [its], []
             for c in sorted(cs, key=lambda c: (c['x'], -c['k'], c['i'], c['f'])):  # a set's before the radio index's of the same file
-                if not any(abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1 for o in seen):
+                poor = (name, c['i']) in worse or c['x'] and hear.tier(c['k']) < hear.tier(its['k']) and (its['i'], its['f']) not in hurt
+                if not poor and not any(abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1 for o in seen):
                     seen.append(c)
                     if c['s'] <= copies.OVER * room or c['s'] <= its['s'] + hear.SPARE:
                         others.append(c)
@@ -199,18 +246,18 @@ def sampled(rows, sources):
     return out
 
 
-def chosen(row, few=None):
-    """The copies of a show to measure: the one on the air, and the best worth measuring by bit rate and length (hear.worth)."""
+def chosen(row, sample=False):
+    """The copies of a show to measure: the one on the air, and the few that promise most, by what the sample found of their
+    sets and by bit rate."""
     cs = as_copies(row)
-    if few:  # a sample: one of each source, the best bit rates first
+    if sample:  # one of each source, the best bit rates first
         out, seen = [cs[0]], {cs[0]['i']}
         for c in sorted(cs[1:], key=lambda c: (-hear.tier(c['k']), c['x'], -c['k'])):
             if c['i'] not in seen and not (c['x'] and sum(o['x'] for o in out) > 1):
                 seen.add(c['i'])
                 out.append(c)
-        return out[:few]
-    best = hear.worth(cs[1:], row['slot'])
-    return [cs[0], *best]
+        return out[:MOST]
+    return [cs[0], *sorted(cs[1:], key=lambda c: (-promise(row['n'], c['i']), -hear.tier(c['k']), c['x'], -c['k']))[:MOST - 1]]
 
 
 def better(cs, qs, slot):
@@ -227,7 +274,8 @@ def better(cs, qs, slot):
         k = left.pop(n)
         full = hear.whole([cs[0], cs[k]], slot, [qs[0], qs[k]])
         fits = hear.step(hear.airs(cs[k], qs[k])) < hear.step(hear.airs(cs[0], qs[0]))
-        if hear.score(cs[k], qs[k]) >= now + (MORE if 0 in full and not fits else -hear.GIVE / 2):
+        thin = hear.tier(cs[k]['k']) < 1 <= hear.tier(cs[0]['k'])
+        if hear.score(cs[k], qs[k]) >= now + (MORE if 0 in full and not fits else -hear.GIVE / 2) + (THIN if thin else 0):
             out.append(k)
 
 
@@ -250,7 +298,7 @@ def before():
     """What earlier runs found: how each copy sounds, {(item, file): hear.quality()}, and what was heard of each pair, {(the one
     on the air, the other): its row}."""
     sounds, pairs = {}, {}
-    for p in sorted(glob.glob(os.path.join(LIBRARY, 'clear*_*.json.gz'))):
+    for p in sorted(glob.glob(os.path.join(LIBRARY, 'clear*_[0-9]*.json.gz'))):
         for r in read(p)['shows']:
             at = [tuple(c[:2]) for c in r['c']]
             sounds.update({k: c[4] for k, c in zip(at, r['c'], strict=True) if c[4]})
@@ -287,7 +335,7 @@ def measured(rows, sample, sounds, pairs):
     t0, off, lens = time.time(), hear.faults(), hear.lengths()
 
     def fetched(r):
-        cs, words = chosen(r, MOST if sample else None), {}
+        cs, words = chosen(r, sample), {}
         known = {(c['i'], c['f']): sounds.get((c['i'], c['f'])) or hear.measured(c) for c in cs}
         qs = sounding(cs, known, off, lens)
         ns = [] if sample else better(cs, qs, r['slot'])
@@ -353,7 +401,38 @@ def heard(ears, cs, ns, words, pairs):
     return out, None
 
 
+def swaps():
+    """The better copies, for build.py: {year: {station: {series: [[the item, file and seconds of the recording the set has,
+    and the better one's], ...]}}, seasons: the same of what plays at Christmas or Easter alone}. A copy plays for one show
+    alone, so one that two shows would take goes to neither, and is named: they may be one broadcast that's on the air twice."""
+    (sounds, pairs), off, lens = before(), hear.faults(), hear.lengths()
+    taken, gains, left = defaultdict(list), defaultdict(list), 0
+    for r in read(LIST)['shows']:
+        cs = chosen(r)
+        qs = sounding(cs, sounds, off, lens)
+        done, n = settled(cs, qs, r['slot'], pairs)
+        left += not done
+        if n is not None:
+            taken[cs[n]['i'], cs[n]['f']].append((r, cs[0], qs[0], cs[n], qs[n]))
+    shows = {(e['i'], e['f']): (f"{name}, {e['t']}", e['year']) for name, es in every().items() for e in es}
+    out = {part: {s: defaultdict(list) for s in STATIONS} for part in ('year', 'seasons')}
+    for at, ones in sorted(taken.items()):
+        if len(ones) > 1 or at in shows:
+            print(f"TWICE {at[0]}/{at[1]}: {'; '.join(r['n'] + ', ' + r['t'] + ' ' + r['d'] for r, *_ in ones)}{', and on the air as ' + shows[at][0] if at in shows else ''}")
+            continue
+        (r, a, x, c, q), = ones
+        out['year' if shows[a['i'], a['f']][1] else 'seasons'][r['s']][r['n']].append([a['i'], a['f'], a['s'], *at, round(hear.airs(c, q))])
+        gains[r['n']].append((hear.score(c, q) - hear.score(a, x), a['k'], c['k']))
+    write(SWAPS, out)
+    for n, g in sorted(gains.items(), key=lambda x: -len(x[1])):
+        print(f"{n}: {len(g)} better, by {sum(x[0] for x in g) / len(g):.1f}, from {sum(x[1] for x in g) / len(g):.0f} to {sum(x[2] for x in g) / len(g):.0f} kb/s")
+    print(f"{sum(map(len, gains.values()))} shows in a better copy; {left} not settled yet")
+
+
 def main():
+    if '--swaps' in sys.argv:
+        swaps()
+        return
     if '--list' in sys.argv:
         rows = listed()
         write(LIST, {'shows': rows})
@@ -368,6 +447,7 @@ def main():
     else:
         off, lens = hear.faults(), hear.lengths()
         rows = [r for r in rows if not settled(cs := chosen(r), sounding(cs, sounds, off, lens), r['slot'], pairs)[0]]
+        rows.sort(key=lambda r: -max(promise(r['n'], c[0]) for c in r['c'][1:]))  # those with the most to gain first, in case time runs out
         import listen
         ears = listen.Listener()
     mine = rows[(part - 1) % parts::parts]

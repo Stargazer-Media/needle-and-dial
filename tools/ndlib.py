@@ -9,6 +9,7 @@ first week, 6925's crate and the first weeks of the stations that start later.
 """
 import base64
 import datetime
+import gzip
 import hashlib
 import json
 import math
@@ -548,15 +549,33 @@ def otr_left_off(week, snapshots=None):
     return json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout or '{}')
 
 
+@lru_cache(maxsize=1)
+def _otr_better():
+    """The recording each better copy on the old-time radio stations took the place of, both as item/file: the damaged ones'
+    (research/library/swaps.json) and those that have been posted clearer since (clearer_swaps.json.gz)."""
+    lib = ROOT / 'research' / 'library'
+    was = {'/'.join(x['now'][:2]): '/'.join(x['was']) for v in json.loads((lib / 'swaps.json').read_text(encoding='utf-8')).values() if isinstance(v, list) for x in v}
+    for by in json.loads(gzip.decompress((lib / 'clearer_swaps.json.gz').read_bytes()))['year'].values():
+        was.update({f'{r[3]}/{r[4]}': f'{r[0]}/{r[1]}' for rows in by.values() for r in rows})
+    return was
+
+
+def _otr_recording(at):
+    """An episode by the recording of it that its set has, whichever copy of it is on the air."""
+    while at in _otr_better():
+        at = _otr_better()[at]
+    return at
+
+
 def _otr_start(lib, pl, mark):
     """Where a series' share of a week starts, in its order (pl): after the episode the week before played last, or at
-    the one it was to play first and didn't (otr_left_off's mark); for an episode gone from the library since, the
-    first aired after it (or on its day, for 'at'); without a mark, or a date to go by, the series' first."""
+    the one it was to play first and didn't (otr_left_off's mark), in whichever copy; for an episode gone from the library
+    since, the first aired after it (or on its day, for 'at'); without a mark, or a date to go by, the series' first."""
     if not mark:
         return 0
     how, key, date = mark
     for i, (p, e) in enumerate(pl):
-        if f"{lib['s'][p]['i']}/{e.split('|')[0]}" == key:
+        if _otr_recording(f"{lib['s'][p]['i']}/{e.split('|')[0]}") == _otr_recording(key):
             return (i + 1) % len(pl) if how == 'after' else i
     if not date:
         return 0

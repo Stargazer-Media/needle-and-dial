@@ -28,7 +28,7 @@ out as committed. The old-time radio stations and Story Hour have no word list (
 """
 import difflib
 import gzip
-from collections import defaultdict
+from collections import Counter, defaultdict
 import json
 import os
 import re
@@ -1432,12 +1432,15 @@ def picked(key):
 
 
 def swaps(key):
-    """The recordings of a station's sets that are damaged, each with the sound copy of it that plays in its place (swaps.json)."""
-    return read('research', 'library', 'swaps.json').get(key, [])
+    """The recordings of a station's sets whose place another copy of the same broadcast takes: the damaged ones, each with
+    the sound copy found for it (swaps.json), then those that somebody has posted clearer since (clearer_swaps.json.gz, which
+    research/comedies/clearer.py writes). [{was, now, and a title and date where the set has them wrong}]"""
+    found = load('clearer_swaps')['year'].get(key, {})
+    return [*read('research', 'library', 'swaps.json').get(key, []), *({'n': n, 'was': r[:2], 'now': r[3:]} for n, rows in found.items() for r in rows)]
 
 
 def unswapped(rows, changes):
-    """A station's sets without the copies that took a damaged recording's place, a set that one had split in two whole
+    """A station's sets without the copies that took another recording's place, a set that one had split in two whole
     again: otr() then puts the recordings themselves back, from their sets, and swapped() makes the changes afresh, so a
     second build makes the same catalog."""
     copies, out, first = {tuple(x['now'][:2]) for x in changes}, [], {}
@@ -1452,23 +1455,34 @@ def unswapped(rows, changes):
 
 
 def swapped(rows, changes):
-    """A station's sets with each damaged recording's place taken by its sound copy, under the same title and date: a dated
-    one's in a row of its own after its set's, and one without a date, whose series plays in its set's order, between the
-    two halves of it."""
-    out = list(rows)
-    for x in changes:
-        (i, f), (j, g, secs) = x['was'], x['now']
-        n, k = next(((n, k) for n, s in enumerate(out) if s['i'] == i for k, e in enumerate(s['e']) if e.split('|')[0] == f), (None, None))
-        if n is None:
-            sys.exit(f"swaps.json: {i}/{f} isn't in {x['n']}'s set any more")
-        s, line = out[n], f"{g}|{secs}|{x['t']}|{x['d']}"
-        if j == i:
-            parts = [{**s, 'e': [*s['e'][:k], line, *s['e'][k + 1:]]}]
-        elif x['d']:
-            parts = [{**s, 'e': s['e'][:k] + s['e'][k + 1:]}, {**s, 'i': j, 'e': [line]}]
-        else:
-            parts = [{**s, 'e': s['e'][:k]}, {**s, 'i': j, 'e': [line]}, {**s, 'e': s['e'][k + 1:]}]
-        out[n:n + 1] = [p for p in parts if p['e']]
+    """A station's sets with each changed recording's place taken by its copy (the copy's own, where that was changed in
+    turn), under the same title and date. A dated one's in a row after its set's, with the others that come from the same
+    item; one without a date, whose series plays in its sets' order, or one of two the same day, between the two halves of
+    its set."""
+    to = {tuple(x['was']): x for x in changes}
+    days = Counter((s['n'], (e.split('|') + [''] * 4)[3]) for s in rows for e in s['e'])
+    out, left = [], set(to)
+    for s in rows:
+        runs, after = [{**s, 'e': []}], {}
+        for e in s['e']:
+            name, _secs, t, d = (e.split('|') + [''] * 4)[:4]
+            at, secs = (s['i'], name), None
+            while x := to.get(at):
+                left.discard(at)
+                at, secs, t, d = tuple(x['now'][:2]), x['now'][2], x.get('t', t), x.get('d', d)
+            if secs is None or at[0] == s['i']:
+                i, line, dated = s['i'], e if secs is None else f'{at[1]}|{secs}|{t}|{d}', False
+            else:
+                i, line, dated = at[0], f'{at[1]}|{secs}|{t}|{d}', len(d) == 10 and days[s['n'], d] == 1
+            if dated:
+                after.setdefault(i, {**s, 'i': i, 'e': []})['e'].append(line)
+            elif runs[-1]['i'] == i:
+                runs[-1]['e'].append(line)
+            else:
+                runs.append({**s, 'i': i, 'e': [line]})
+        out += [r for r in (*runs, *after.values()) if r['e']]
+    if left := sorted(left - {tuple(x['now'][:2]) for x in changes}):
+        sys.exit(f"a recording with another copy to take its place isn't in its station's sets any more: {left[:5]}")
     return out
 
 

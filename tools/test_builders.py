@@ -35,8 +35,9 @@
    broadcast's copies a whole one airs before one with its commercials cut out, unless that one is far clearer (hear.py),
    and a show filed under another's name stands by itself once it's titled by hand (copies.py). An episode that series.json
    keeps for a holiday by hand is off the year-round schedule, and one it lets go is on it.
-11. A damaged recording's sound copy airs in its place (research/library/swaps.json, 28 Dec 2026), under its title and
-   date, and the damaged one doesn't; and the build takes the list the same way however often it runs.
+11. A better copy of a broadcast airs in the place of its set's: a sound one for a damaged one (research/library/swaps.json,
+   28 Dec 2026), and one posted clearer since (clearer_swaps.json.gz, research/comedies/clearer.py), under its title and
+   date, and the first one doesn't; and the build takes the lists the same way however often it runs.
 """
 import collections
 import gzip
@@ -553,29 +554,33 @@ for kind, stem in (('comedies', 'comedypicks'), ('classics', 'classicpicks')):
     check(not amiss, f'the {kind}: kept for a holiday by hand yet on the year-round schedule, or the other way about: {amiss}')
     print(f'the {kind}: {len(by_hand)} episodes kept for a holiday by hand, or let go by it')
 
-# 11. A damaged recording's sound copy in its place: a dated one's in a row after its set's, one without a date between the
-# two halves of it, another file of the same set where the damaged one was; and a set made whole again before the next build.
+# 11. Another copy of a broadcast in the place of its set's: a dated one's in a row after its set's, with the others from the
+# same item; one without a date, or one of two the same day, between the two halves of the set; another file of the same set
+# where the first was; the copy of a copy where that was changed in turn; and a set made whole again before the next build.
 def line(n, d=''):
     return f'{n}.mp3|1700|Story {n}|{d}'
 
 
-sets = [{'i': 'dated', 'n': 'A', 'e': [line(n, f'1950-01-0{n}') for n in (1, 2, 3)]}, {'i': 'undated', 'n': 'B', 'e': [line(n) for n in (4, 5, 6)]}, {'i': 'other', 'n': 'C', 'e': [line(7, '1951-01-07')]}]
-changes = [{'n': n, 't': f'Story {k}', 'd': d, 'was': [i, f'{k}.mp3'], 'now': [j, f'{k}b.mp3', 1710]}
-           for i, j, n, k, d in (('dated', 'sound', 'A', 2, '1950-01-02'), ('undated', 'sound', 'B', 5, ''), ('other', 'other', 'C', 7, '1951-01-07'))]
+sets = [{'i': 'dated', 'n': 'A', 'e': [line(n, f'1950-01-0{n}') for n in (1, 2, 3, 4)]}, {'i': 'undated', 'n': 'B', 'e': [line(n) for n in (5, 6, 7)]}, {'i': 'other', 'n': 'C', 'e': [line(8, '1951-01-08'), line(9, '1951-01-09'), line(10, '1951-01-09')]}]
+changes = [*({'n': n, 't': f'Story {k}', 'd': d, 'was': [i, f'{k}.mp3'], 'now': [j, f'{k}b.mp3', 1710]}
+             for i, j, n, k, d in (('dated', 'sound', 'A', 2, '1950-01-02'), ('undated', 'sound', 'B', 6, ''), ('other', 'other', 'C', 8, '1951-01-08'))),
+           *({'n': n, 'was': [i, was], 'now': [j, now, 1720]} for i, was, j, now, n in (('sound', '2b.mp3', 'clear', '2c.mp3', 'A'), ('dated', '4.mp3', 'clear', '4c.mp3', 'A'), ('other', '9.mp3', 'clear', '9c.mp3', 'C')))]
 got = lib.swapped(sets, changes)
-check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in got] == [('dated', ['1.mp3', '3.mp3']), ('sound', ['2b.mp3']), ('undated', ['4.mp3']), ('sound', ['5b.mp3']), ('undated', ['6.mp3']), ('other', ['7b.mp3'])]
-      and got[1]['e'] == ['2b.mp3|1710|Story 2|1950-01-02'] and got[1]['n'] == 'A', f'swapped: each sound copy in its place, under its title and date ({got})')
-check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in lib.unswapped(got, changes)] == [('dated', ['1.mp3', '3.mp3']), ('undated', ['4.mp3', '6.mp3'])],
-      f'unswapped: the sets as they were, less the damaged ones ({lib.unswapped(got, changes)})')
+check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in got] == [('dated', ['1.mp3', '3.mp3']), ('clear', ['2c.mp3', '4c.mp3']), ('undated', ['5.mp3']), ('sound', ['6b.mp3']), ('undated', ['7.mp3']),
+                                                                     ('other', ['8b.mp3']), ('clear', ['9c.mp3']), ('other', ['10.mp3'])]
+      and got[1]['e'] == ['2c.mp3|1720|Story 2|1950-01-02', '4c.mp3|1720|Story 4|1950-01-04'] and got[1]['n'] == 'A', f'swapped: each copy in its place, under its title and date ({got})')
+check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in lib.unswapped(got, changes)] == [('dated', ['1.mp3', '3.mp3']), ('undated', ['5.mp3', '7.mp3']), ('other', ['10.mp3'])],
+      f'unswapped: the sets as they were, less those whose place another took ({lib.unswapped(got, changes)})')
 tried = 0
-for key, listed in json.loads((ROOT / 'research' / 'library' / 'swaps.json').read_text(encoding='utf-8')).items():
-    if key == 'note':
-        continue
+for key in lib.STATIONS:
     on = {(s['i'], e.split('|')[0]): (s['n'], *e.split('|')[2:]) for s in json.loads((ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))['s'] for e in s['e']}
+    listed = lib.swaps(key)
+    gone = {tuple(x['was']) for x in listed}
     for x in listed:
         tried += 1
-        check(on.get(tuple(x['now'][:2])) == (x['n'], x['t'], x['d']) and tuple(x['was']) not in on, f"{key}: the sound copy of {x['n']}, \"{x['t']}\", isn't the one on the air")
-print(f'the damaged recordings: {tried} with a sound copy in their place')
+        at = tuple(x['now'][:2])
+        check(tuple(x['was']) not in on and (at in gone or at in on and on[at] == (x['n'], x.get('t', on[at][1]), x.get('d', on[at][2]))), f"{key}: the better copy of {x['n']}'s {x['was'][1]} isn't the one on the air")
+print(f'the recordings whose place another copy took: {tried}')
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)
