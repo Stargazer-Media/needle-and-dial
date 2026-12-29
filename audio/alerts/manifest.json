@@ -262,9 +262,9 @@
   },
   "wemp-1999-01-18": {
    "file": "wemp-1999-01-18.mp3",
-   "sha256": "b5ee0b34ab3fa6657b02b345c630af4b445a192006d33b93a566cf009e8f41b1",
-   "copy": "4856171090",
-   "end": 69.97,
+   "sha256": "6c6fe034fdca3616c318519b0105ab59954e653a10e540ae6a642253a6dd5ccd",
+   "copy": "c9b27b7ceb",
+   "end": 69.91,
    "parts": [
     [
      "bells",
@@ -279,17 +279,17 @@
     [
      "computer",
      13.95,
-     57.88
+     57.82
     ],
     [
      "bells",
-     58.33,
-     59.35
+     58.27,
+     59.29
     ],
     [
      "announcer",
-     59.7,
-     69.91
+     59.64,
+     69.86
     ]
    ],
    "tones": [
@@ -305,16 +305,8 @@
    },
    "off": [
     [
-     "bergen",
-     "virgin"
-    ],
-    [
-     "eleven thirty five pm",
-     "1135 p m"
-    ],
-    [
      "hohokus",
-     "pofocus"
+     "fofocus"
     ]
    ]
   },
@@ -374,9 +366,9 @@
   },
   "wemp-1999-09-16": {
    "file": "wemp-1999-09-16.mp3",
-   "sha256": "4cd76e7ea009f3015842f98306462a838368578f956fec89daae41e7e54d0253",
-   "copy": "21433ba26f",
-   "end": 77.56,
+   "sha256": "29d33db3214791887d19f6282d56cdaaeccff8de05137a47151e7ab875ee962f",
+   "copy": "4c884e6e6b",
+   "end": 77.55,
    "parts": [
     [
      "bells",
@@ -391,22 +383,22 @@
     [
      "computer",
      16.71,
-     65.73
+     65.72
     ],
     [
      "bells",
-     66.18,
-     67.2
+     66.17,
+     67.19
     ],
     [
      "announcer",
-     67.55,
-     77.51
+     67.54,
+     77.49
     ]
    ],
    "tones": [
-    0.034,
-    0.011
+    0.033,
+    0.014
    ],
    "voice": "am_liam",
    "made": {
@@ -417,16 +409,8 @@
    },
    "off": [
     [
-     "and",
-     ""
-    ],
-    [
-     "bergen",
-     "virgin"
-    ],
-    [
-     "ground",
-     "round"
+     "a stream",
+     "upstream"
     ]
    ]
   }
