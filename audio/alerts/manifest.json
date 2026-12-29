@@ -1,0 +1,434 @@
+{
+ "note": "The emergency alerts' recordings, made by tools/alerts.py from alerts/*.md (docs/alerts.md): what each was made from, where it ends, its parts, and the most of an alert's real tones in it, which stays near none.",
+ "alerts": {
+  "kotw-test": {
+   "file": "kotw-test.mp3",
+   "sha256": "4780b52f0a7efa1e3464ddd0373cda2a360c5725068b70506975d789d3626018",
+   "copy": "7bd2bd41a0",
+   "end": 24.64,
+   "parts": [
+    [
+     "announcer",
+     0.15,
+     6.03
+    ],
+    [
+     "bells",
+     6.53,
+     8.81
+    ],
+    [
+     "announcer",
+     9.16,
+     24.58
+    ]
+   ],
+   "tones": [
+    0.026,
+    0.005
+   ],
+   "voice": "af_river",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "kotw ottumwa",
+     "k o t w atumwa"
+    ]
+   ]
+  },
+  "kotw-1999-04-08": {
+   "file": "kotw-1999-04-08.mp3",
+   "sha256": "9f94d289039500645bb61ca70edbfb2a541925666513f225b006ce34e4126627",
+   "copy": "0a9f6d09b7",
+   "end": 69.02,
+   "parts": [
+    [
+     "bells",
+     0.15,
+     2.43
+    ],
+    [
+     "announcer",
+     2.78,
+     13.27
+    ],
+    [
+     "computer",
+     13.77,
+     57.28
+    ],
+    [
+     "bells",
+     57.73,
+     58.75
+    ],
+    [
+     "announcer",
+     59.1,
+     68.96
+    ]
+   ],
+   "tones": [
+    0.045,
+    0.006
+   ],
+   "voice": "af_river",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "kotw ottumwa",
+     "k o t w atumwa"
+    ],
+    [
+     "wapello",
+     "wapolo"
+    ],
+    [
+     "wapello",
+     "wapelow"
+    ],
+    [
+     "ottumwa",
+     "atumwa"
+    ],
+    [
+     "ottumwa",
+     "atumwa"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "floris",
+     "flores"
+    ],
+    [
+     "kotw ottumwa",
+     "k o t w a t w a tum"
+    ]
+   ]
+  },
+  "kotw-1999-06-04": {
+   "file": "kotw-1999-06-04.mp3",
+   "sha256": "fc9a9c4aa2ccd95e2aac7a718384c5768780eb39e2e3ce9ebb6d893ecd6c36b8",
+   "copy": "c98f823f80",
+   "end": 70.69,
+   "parts": [
+    [
+     "bells",
+     0.15,
+     2.43
+    ],
+    [
+     "announcer",
+     2.78,
+     13.75
+    ],
+    [
+     "computer",
+     14.25,
+     58.63
+    ],
+    [
+     "bells",
+     59.08,
+     60.1
+    ],
+    [
+     "announcer",
+     60.45,
+     70.63
+    ]
+   ],
+   "tones": [
+    0.074,
+    0.01
+   ],
+   "voice": "af_river",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "kotw ottumwa",
+     "k o t w atumwa"
+    ],
+    [
+     "wapello",
+     "wapelow"
+    ],
+    [
+     "wapello",
+     "wapelow"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "ottumwa",
+     "atumwa"
+    ],
+    [
+     "chillicothe",
+     "chilicothe"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "ottumwa",
+     "atomwa"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "kotw ottumwa",
+     "k o t w atumwa"
+    ]
+   ]
+  },
+  "wemp-test": {
+   "file": "wemp-test.mp3",
+   "sha256": "b375baa615401640616ac27843cac94845bf53171b3a4e05370eb7cd553bf6f0",
+   "copy": "b72d0d30c6",
+   "end": 25.38,
+   "parts": [
+    [
+     "announcer",
+     0.15,
+     6.07
+    ],
+    [
+     "bells",
+     6.57,
+     8.84
+    ],
+    [
+     "announcer",
+     9.19,
+     25.32
+    ]
+   ],
+   "tones": [
+    0.061,
+    0.009
+   ],
+   "voice": "am_liam",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": []
+  },
+  "wemp-1999-01-18": {
+   "file": "wemp-1999-01-18.mp3",
+   "sha256": "b5ee0b34ab3fa6657b02b345c630af4b445a192006d33b93a566cf009e8f41b1",
+   "copy": "4856171090",
+   "end": 69.97,
+   "parts": [
+    [
+     "bells",
+     0.15,
+     2.43
+    ],
+    [
+     "announcer",
+     2.78,
+     13.45
+    ],
+    [
+     "computer",
+     13.95,
+     57.88
+    ],
+    [
+     "bells",
+     58.33,
+     59.35
+    ],
+    [
+     "announcer",
+     59.7,
+     69.91
+    ]
+   ],
+   "tones": [
+    0.034,
+    0.014
+   ],
+   "voice": "am_liam",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "bergen",
+     "virgin"
+    ],
+    [
+     "eleven thirty five pm",
+     "1135 p m"
+    ],
+    [
+     "hohokus",
+     "pofocus"
+    ]
+   ]
+  },
+  "wemp-1999-08-27": {
+   "file": "wemp-1999-08-27.mp3",
+   "sha256": "8feaff1e718bab477e50f8068efbbbc20e20b82f96db44992bda0dc3eb5bb443",
+   "copy": "f1c452318b",
+   "end": 73.05,
+   "parts": [
+    [
+     "bells",
+     0.15,
+     2.43
+    ],
+    [
+     "announcer",
+     2.78,
+     15.7
+    ],
+    [
+     "computer",
+     16.2,
+     60.35
+    ],
+    [
+     "bells",
+     60.8,
+     61.82
+    ],
+    [
+     "announcer",
+     62.17,
+     72.99
+    ]
+   ],
+   "tones": [
+    0.085,
+    0.006
+   ],
+   "voice": "am_liam",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "zero am",
+     "a m"
+    ],
+    [
+     "",
+     "hundred"
+    ]
+   ]
+  },
+  "wemp-1999-09-16": {
+   "file": "wemp-1999-09-16.mp3",
+   "sha256": "4cd76e7ea009f3015842f98306462a838368578f956fec89daae41e7e54d0253",
+   "copy": "21433ba26f",
+   "end": 77.56,
+   "parts": [
+    [
+     "bells",
+     0.15,
+     2.43
+    ],
+    [
+     "announcer",
+     2.78,
+     16.21
+    ],
+    [
+     "computer",
+     16.71,
+     65.73
+    ],
+    [
+     "bells",
+     66.18,
+     67.2
+    ],
+    [
+     "announcer",
+     67.55,
+     77.51
+    ]
+   ],
+   "tones": [
+    0.034,
+    0.011
+   ],
+   "voice": "am_liam",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "and",
+     ""
+    ],
+    [
+     "bergen",
+     "virgin"
+    ],
+    [
+     "ground",
+     "round"
+    ]
+   ]
+  }
+ }
+}
