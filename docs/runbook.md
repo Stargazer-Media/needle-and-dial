@@ -3,9 +3,9 @@
 What to do when the live site goes wrong, step by step. The other pages in `docs/` explain how each part works; this is
 the short version for when it matters (audit O5).
 
-The site is <https://needleanddial.com/> (GitHub Pages, under its own domain: `dist/CNAME` names it). CI publishes `main` to it once its run passes, 10 to 15 minutes after a
-push, and only once every check passes, so a change that fails its checks never goes live: the site keeps the last
-build that passed. Each published build is tagged on the commit it came from, `site/<UTC date>-<time>-<commit>`.
+The site is <https://needleanddial.com/> (GitHub Pages, under its own domain: `dist/CNAME` names it). CI publishes `main`
+to it about 15 minutes after a push, and only once every check passes, so a change that fails its checks never goes live:
+the site keeps the last build that passed. Each published build is tagged on the commit it came from, `site/<UTC date>-<time>-<commit>`.
 Publishes go one at a time, and one whose commit `main` has moved past doesn't push when the site already has the
 later build: its run says "Not published" (audit O7). A tag GitHub refuses is a warning; the build is still live.
 The build on the air is in `version.json` at the site's root, and in every report a listener files.
@@ -21,9 +21,9 @@ For a build that passed its checks and is wrong anyway.
    - A merged pull request: its page on GitHub has a Revert button, which opens a pull request undoing it. Merge that.
    - From a terminal: `git revert -m 1 <merge commit>` for a merged pull request, or `git revert <commit>` for a
      single commit, then push to `main`.
-4. CI publishes the revert once its run passes, 10 to 15 minutes later (each check's time is in the run's log, beside its usual). A page already open finds it within the hour, or when it's
-   brought back to the front: with the radio off it loads it at once, and one that's playing says so in a line at
-   the top and loads it when it's switched off. The site as an app on someone's phone or computer shows it as it next
+4. CI publishes the revert once its run passes, about 15 minutes later (each check's time is in the run's log, beside its
+   usual). A page already open finds it within ten minutes, or when it's brought back to the front: with the radio off it
+   loads it at once, and one that's playing says so in a line at the top and loads it when it's switched off. The site as an app on someone's phone or computer shows it as it next
    opens, like any page: its own copy of the site is for when the site can't be reached.
 
 Leave the weekly snapshot commits alone unless one of them is the trouble: each is next week's schedule, and
@@ -61,10 +61,19 @@ due ("Snapshots due to move"), first on 21 January 2027. `python3 tools/snapshot
 to `snapshots/archived/nights.json`, so its genre hours and author round play on from them. The first move was tried on
 22 Dec 2026 in a copy with the clock at 23 January: every check passes without the four weeks it takes.
 
-Survey data that nothing on `main` reads can go too: its summary stays, and git's history keeps the data. The night
-station's five passes went on 22 Dec 2026 (`research/library/stations-to-come.md`). The daytimer's (`dayprograms`,
-`dayservice`, `dayshows`, `fullservice`, `smalltown` and `features`, 3.6 MB, and KOTW's own, `kotw_*`, 2.3 MB) can follow
-once KOTW's lineup is built.
+Survey data that nothing on `main` reads can go too: its summary stays, and git's history keeps the data. Look first for
+what reads a file: `git grep` for its name without `.json.gz`, and for the pattern it's found by, then run
+`tools/test_builders.py` without it. What has gone, and what can follow:
+
+- The night station's five passes, 7.4 MB, on 22 Dec 2026 (`research/library/stations-to-come.md`).
+- 10.8 MB on 29 Dec 2026 (audit P9): the daytimer's five passes (the same page), the pirates' search by name
+  (`research/library/pirates_names`), and the samples of the Jukebox's and 6925's first surveys.
+  `git show 712813d:research/jukebox/sample.json` gives one back.
+- Once Laugh Line's and the other old-time stations' missing broadcasts are in, what was heard to pick them: `comedies`,
+  `classics`, `older`, and the parts of `comedyheard`, `classicheard` and `clearer`, 17 MB. CI picks from the first two
+  sets of parts again (`tools/test_builders.py`, `research/comedies/pick.py`), so that check goes with them.
+- What KOTW's and WEMP's recordings were heard to say (`kotwclocks` and `wemptalk`), 35 MB and the most by far, is still
+  read: `tools/kotw_points.py` finds each week's breaks in the first, and whoever reads a week looks in both.
 
 ## When the app is the trouble
 
@@ -203,8 +212,13 @@ Nothing comes off the air on a report alone. To take a recording off:
 2. Take it off now: add the same `<item>/<file>` to the `exclude` list of the snapshot on the air
    (`snapshots/<this Monday>.json`), and of next week's if it's already drafted. That reshuffles the station from
    that moment.
-3. Commit and push to `main`. It's off the air once CI's run passes, 10 to 20 minutes later, for a page already open as soon as that
-   page takes the new build (see step 4 of the rollback): the publish waits until the live site serves the build, and
-   goes red if GitHub Pages hasn't deployed it in five minutes (audit O13), when a re-run of the job publishes again.
-4. Say on the issue what was done, and close it. Removing the file from the Archive itself is between the rights
+3. Commit and push to `main`. It's off the air once CI's run is green, about 15 minutes later, and for a page already open
+   as soon as that page takes the new build (see step 4 of the rollback). The publish waits until the live site serves
+   the build, for as long as GitHub Pages is at work on it, up to 40 minutes (audits O13 and O19). It goes red if that
+   ends without the site serving it, and a re-run of the job publishes again.
+4. Bring `main` into the branch of each preview on the site (audit C11), which publishes it again without the recording: a
+   preview plays from its branch's own copy. They're the folders under `preview/` on the `gh-pages` branch, one for each
+   branch on GitHub that has something `main` hasn't. Delete the branch instead if it's done with, and the next publish
+   drops its preview.
+5. Say on the issue what was done, and close it. Removing the file from the Archive itself is between the rights
    holder and the Archive, and the page's note says how.

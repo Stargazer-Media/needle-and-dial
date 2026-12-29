@@ -10,6 +10,7 @@
 //   node tools/test_playback.js [path/to/index.html]
 //   ND_LOG=1 prints each page's debug log; ND_QS=audio=direct adds to the page's query string;
 //   ND_ONLY=<part of a check's name> runs just the checks that match; ND_PAR=n runs n at a time (6);
+//   ND_SLOW=ms makes each page take that much longer to open, as a slow machine does (GitHub's Mac, audit T18);
 //   ND_DAYS=n runs them n days on, against the week the page schedules then; ND_DAYS=turn, 25 minutes before the
 //   next week's turn (the nightly sweep through the week, .github/workflows/playback-sweep.yml, audit T12).
 //
@@ -19,8 +20,8 @@
 //
 // Needs Chrome (CHROME_PATH, or /usr/bin/google-chrome) and playwright-core. ND_BROWSER=firefox or webkit runs the
 // checks in Playwright's own build of that engine instead (npx playwright-core install firefox webkit; audit T4):
-// .github/workflows/playback-browsers.yml does, every night. A check that needs Chrome's own tools (its accessibility
-// tree, its style counter) says so there, and runs what it can without them.
+// .github/workflows/playback-firefox.yml and playback-mac.yml do, every night. A check that needs Chrome's own tools
+// (its accessibility tree, its style counter) says so there, and runs what it can without them.
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -194,8 +195,11 @@ function wavFor(sc, u) {
 
 // ---- runs in the page before its own scripts
 function init({ offset, strict, timers, unmute, storage, fast }) {
-  const realNow = Date.now.bind(Date);
-  Date.now = () => realNow() + offset;
+  const realNow = Date.now.bind(Date), BACK = 'nd-test-back';
+  // What the opening took too long comes off the clock (T.back, which open() calls just before Power), through a reload too.
+  let back = 0;
+  try { back = +sessionStorage.getItem(BACK) || 0; } catch (e) {} // a blank page has nowhere to keep it
+  Date.now = () => realNow() + offset - back;
   // Saved settings to start from (the check of damaged ones), written before the page's own scripts read them.
   if (storage && location.protocol === 'http:') for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
   // Waits of half a minute or more pass a hundred times faster (the check of the Jukebox's tries, five minutes
@@ -209,7 +213,7 @@ function init({ offset, strict, timers, unmute, storage, fast }) {
   // Background timers: 'slow' fires at most once a second (what Chrome does), 'off' never fires.
   const SI = window.setInterval.bind(window);
   window.setInterval = (fn, ms, ...args) => { let last = 0; return SI(() => { if (hidden) { const t = performance.now(); if (timers === 'off' || t - last < 1000) return; last = t; } fn(...args); }, ms); };
-  const T = (window.__T = { players: new Set(), refused: [], csp: [] });
+  const T = (window.__T = { players: new Set(), refused: [], csp: [], back: (ms) => { back += ms; sessionStorage.setItem(BACK, back); } });
   // Anything the page's content policy refuses (audit S4): every check fails on one, so every check is a run with
   // the policy on.
   addEventListener('securitypolicyviolation', (e) => T.csp.push(`${e.effectiveDirective} ${e.blockedURI || ''}${e.sample ? ' “' + e.sample.slice(0, 40) + '”' : ''}`.trim()), true);
@@ -240,11 +244,16 @@ const pageNow = (page) => page.evaluate(() => Date.now() / 1000);
 async function until(page, t) { for (;;) { if ((await pageNow(page)) >= t) return; await sleep(200); } }
 const players = (page) => page.evaluate(() => [...window.__T.players].filter((m) => !m.paused && !m.ended).map((m) => ({ src: m.currentSrc, t: m.currentTime, loop: m.loop, carrier: !!(window.SKY && window.SKY.A && window.SKY.A.el === m) })));
 
+// How long a page may take to open before the wait comes off its clock, and how long its first record then has to start (ms).
+// A check says how long before its moment its page opens (sc.lead). GitHub's Mac takes 5 s and more to open one, and 40 for
+// a page with every week written into it, so the record the page was to open in had ended before Power was pressed: 13 of
+// the 14 times its checks failed in the week to 29 December 2026 (audit T18).
+const OPENING = 3000, FIRST = ENGINE === 'webkit' ? 15000 : 8000;
 async function open(browser, sc, opt) {
   const ctx = await browser.newContext(opt.ua ? { userAgent: opt.ua } : {});
   const failed = new Set(), slowed = new Set(), stalled = new Set(), crates = [], asked = new Map();
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
-  await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: sc.html || HTML }));
+  await ctx.route('http://nd.test/**', async (r) => { if (process.env.ND_SLOW && r.request().resourceType() === 'document') await sleep(+process.env.ND_SLOW); return r.fulfill({ status: 200, contentType: 'text/html', body: sc.html || HTML }); });
   await ctx.route('https://archive.org/download/**', async (route) => {
     const ru = route.request().url();
     // A slow network keeps the file loading: its first request waits 2.5 s, or sc.slowFor ms. Only the first, so a load takes
@@ -289,7 +298,8 @@ async function open(browser, sc, opt) {
     return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
   });
   await serveWeeks(ctx);
-  await ctx.addInitScript(init, { offset: Math.round((sc.at - (sc.lead || 14)) * 1000 - Date.now()), strict: opt.strict, timers: opt.timers, unmute: !!sc.unmute, storage: sc.storage || null, fast: !!sc.fast });
+  const t0 = Date.now(); // the page's clock says sc.lead before sc.at from here
+  await ctx.addInitScript(init, { offset: Math.round((sc.at - (sc.lead || 14)) * 1000 - t0), strict: opt.strict, timers: opt.timers, unmute: !!sc.unmute, storage: sc.storage || null, fast: !!sc.fast });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', pageError(errors));
@@ -299,11 +309,13 @@ async function open(browser, sc, opt) {
   // With the set off a key only moves the pointer (power first), so Power, a tap, turns it on there once it's moved.
   await page.click(`#presets button[data-key="${S.key}"]`);
   await page.waitForFunction((f) => Math.abs(window.SKY.R.f[window.SKY.R.band] - f) < 0.01, S.f, { timeout: 5000 }).catch(() => {});
+  const over = Date.now() - t0 - OPENING;
+  if (over > 0) await page.evaluate((ms) => window.__T.back(ms), over);
   await page.click('#power');
   if (sc.tune) await page.evaluate(([b, f]) => window.SKY.sweepTo(b, f, 1), sc.tune); // then over to the station the check is about
-  const firstUrl = url(sc.first.seg);
+  const firstUrl = url(sc.first.seg), t1 = Date.now();
   let started = false;
-  for (let i = 0; i < 40 && !started; i++) { started = (await players(page)).some((p) => p.src === firstUrl && p.t > 0.2); if (!started) await sleep(200); }
+  while (!started && Date.now() - t1 < FIRST) { started = (await players(page)).some((p) => p.src === firstUrl && p.t > 0.2); if (!started) await sleep(200); }
   return { ctx, page, errors, started, crates };
 }
 async function finish(t, name, problems) {
@@ -912,11 +924,11 @@ async function partsLate(browser) {
   else {
     const before = await rows();
     if (before.includes('gramophone')) problems.push('the Gramophone is on the dial before its file is in');
-    // and the stations whose records ride in the week's own file (840's), each while it has its frequency
-    const partKeys = OWN[0].parts.map((src) => JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), src), 'utf8')).k);
-    const inWeek = await page.evaluate((pk) => window.SKY.STATIONS.filter((S) => !pk.includes(S.key) && (!S.sun || window.SKY.holds(S, Date.now() / 1000))).map((S) => S.key), partKeys);
-    const want = OWN[0].parts.length - 1 + inWeek.length;
-    if (before.length !== want) problems.push(`${before.length} stations on the dial before the Gramophone's file is in; expected every other station with a part, ${OWN[0].parts.length - 1} (the Jukebox's records aren't served here)${inWeek.length ? ', and ' + inWeek.join(', ') + ' from the week\'s own file' : ''}`);
+    // Every other station with something to play this week: not a talk station before its first week, whose file has no
+    // lineup, nor the one of 840's two that hasn't the frequency now.
+    const plays = OWN[0].parts.map((src) => JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), src), 'utf8'))).filter((d) => d.k !== 'gramophone' && !(d.c.sh && !(d.c.sl || []).length)).map((d) => d.k);
+    const off = await page.evaluate(() => window.SKY.STATIONS_ALL.filter((S) => S.sun && !window.SKY.holds(S, Date.now() / 1000)).map((S) => S.key)), want = plays.filter((k) => !off.includes(k));
+    if (before.slice().sort().join() !== want.slice().sort().join()) problems.push(`on the dial before the Gramophone's file is in: ${before.join(', ')}; expected every other station with something to play (the Jukebox's records aren't served here): ${want.join(', ')}`);
     const card = await page.evaluate(() => { window.SKY.power(true); return new Promise((ok) => setTimeout(() => { window.SKY.sweepTo('AM', 1340, 1); setTimeout(() => ok(document.querySelector('#card').textContent), 600); }, 1500)); }); // past the warm-up
     if (!/WGPN 1340 AM: tuning in/.test(card)) problems.push(`the needle on 1340 AM before the Gramophone's file is in: “${card.slice(0, 120)}”`);
     await page.waitForFunction(() => [...document.querySelectorAll('#rows .row')].some((el) => el.dataset.key === 'gramophone'), null, { timeout: 12000 }).catch(() => {});
@@ -1438,6 +1450,7 @@ const SCH_LV = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_LV)) : nu
 // falls a second or more behind, and the file that should end in the 2 s gap sometimes ran past it (4 Dec 2026). There
 // each 78 is cut to 10 s, which keeps that drift well inside the gap (to about 12% slow); the check is the same.
 const GAP_SOUND = ENGINE === 'webkit' ? 10 : 20;
+const GAP_LEAD = ENGINE === 'webkit' ? GAP_SOUND - 1 : GAP_SOUND / 2 + 2; // how long before its end a page opens in one: early in WebKit's short ones, so it has time to start (audit T18)
 const INLINE_GAP = snapshotted ? thisWeek({ gap: 2 }) : null;
 if (snapshotted) {
   const g78 = api.parseCatalog(INLINE_GAP[0].catalog).g78, LV = {};
@@ -1554,7 +1567,7 @@ async function weatherPlay(browser, late) {
   for (let k = 0; k < 9000 && !(n1.seg.k === 'news' && media(c) && (late ? before && rec(before) && rec(c) && n2.seg.k === 'imaging' : c.seg.d > 60)); k++) { before = c; c = n1; n1 = n2; n2 = nx(n2); }
   if (n1.seg.k !== 'news') return { name, ok: false, problems: [`no report on ${K.call} within reach`], log: '' };
   const first = late ? before : c, sound = (x) => (x.seg.skip || 0) + x.seg.d - (x.seg.lead || 0);
-  const sc = { at: end(first), first, lead: late ? GAP_SOUND / 2 + 2 : 30, html: HTML_WX, tune: late ? null : ['AM', K.f], news: newsTone(WX_BODY), len: { [url(first.seg)]: sound(first) + 3, [url(c.seg)]: sound(c) + 3 } };
+  const sc = { at: end(first), first, lead: late ? GAP_LEAD : 30, html: HTML_WX, tune: late ? null : ['AM', K.f], news: newsTone(WX_BODY), len: { [url(first.seg)]: sound(first) + 3, [url(c.seg)]: sound(c) + 3 } };
   if (late) { sc.slow = new Set([url(c.seg)]); sc.slowFor = 3600; }
   const t = await open(browser, sc, { strict: true, timers: 'slow' });
   const { page } = t, problems = [];
@@ -1661,7 +1674,7 @@ async function gapPlay(browser) {
   const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2 && Math.abs(c.seg.d - (GAP_SOUND + 2)) < 0.05;
   let c = SCH_GAP.at(S, tnow() + 90), n1 = nx(c), n2 = nx(n1), n3 = nx(n2);
   for (let k = 0; k < 2000 && !(rec(c) && rec(n1) && rec(n2) && rec(n3)); k++) { c = n1; n1 = n2; n2 = n3; n3 = nx(n3); }
-  const sc = { at: n1.start, first: c, lead: GAP_SOUND / 2 + 2, html: HTML_GAP, slow: new Set([url(n2.seg)]), // the page opens mid-record
+  const sc = { at: n1.start, first: c, lead: GAP_LEAD, html: HTML_GAP, slow: new Set([url(n2.seg)]), // the page opens mid-record
     len: { [url(c.seg)]: SKIP + GAP_SOUND + 3, [url(n1.seg)]: SKIP + GAP_SOUND + 0.5, [url(n2.seg)]: SKIP + GAP_SOUND + 3, [url(n3.seg)]: SKIP + GAP_SOUND + 3 } };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];

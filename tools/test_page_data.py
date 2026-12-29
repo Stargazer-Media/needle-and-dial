@@ -56,8 +56,43 @@ check('__PAGE__' not in full and full.count(joined) == 1 and full.split(joined)[
 js = subprocess.run(['node', '-e', "process.stdout.write(require('./tools/page_source.js').source())"], cwd=ndlib.ROOT, capture_output=True, text=True, check=True).stdout
 check(js == joined, 'tools/page_source.js joins the parts as ndlib.page_source does')
 
+# Served without the source's comments (ndlib.bare and lean; audit P10, 29 Dec 2026). That each script is still the same code,
+# token for token, with no comment left, is lint's to say (tools/lint.js), as ESLint's own reader says it and only a job
+# that has run npm ci has that: Saturday's, which runs this on the week it drafted, doesn't. Here: tools/page_source.js
+# leaves out the same, the styles keep all but their comments, and the page keeps its first, which says whose the source is.
+served, engine = ndlib.lean(full), ndlib.engine_source()
+scripts = lambda h: re.findall(r'<script>(.*?)</script>', h, re.S)  # noqa: E731
+BARE = "const { bare } = require('./tools/page_source.js'); process.stdout.write(JSON.stringify(JSON.parse(require('fs').readFileSync(0, 'utf8')).map(bare)))"
+theirs = json.loads(subprocess.run(['node', '-e', BARE], cwd=ndlib.ROOT, input=json.dumps([*scripts(full), engine]), capture_output=True, text=True, check=True).stdout)
+check(theirs == [*scripts(served), ndlib.bare(engine)] and len(theirs) == 3, 'tools/page_source.js bare and ndlib.bare leave out the same comments')
+check(not re.search(r'(?m)^\s*//', ''.join(theirs)) and all(len(x) < len(y) for x, y in zip(theirs, [*scripts(full), engine], strict=True)), 'the scripts are served without the comments on lines of their own')
+style = lambda h: re.search(r'<style>(.*?)</style>', h, re.S).group(1)  # noqa: E731
+rules = lambda h: re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', '', style(h), flags=re.S)).strip()  # noqa: E731
+check(rules(full) == rules(served) and style(served).count('/*') < style(full).count('/*') / 10, f"the styles lose their comments and nothing else: {style(served).count('/*')} left of {style(full).count('/*')}")
+check(served.count('<!--') == 1 and served.index('<!-- SPDX-License-Identifier: MPL-2.0') < 200, 'the page keeps its first comment, and that one alone')
+check(all(served.count(k) == 1 for k in ndlib.PLACEHOLDERS), 'each placeholder is still where the build fills it')
+
+# What the page weighs (tools/page_weight.py): the page, and what the station that needs the most downloads before it
+# plays: the page, its week's file and its own; over budget, a line that says so.
+import page_weight  # noqa: E402
+import random  # noqa: E402
+import tempfile  # noqa: E402
+with tempfile.TemporaryDirectory() as tmp:
+    d, noise = pathlib.Path(tmp), random.Random(1)
+    (d / 'w').mkdir()
+    big = lambda n: ''.join(noise.choices('0123456789abcdef', k=2 * n))  # noqa: E731, n bytes once compressed, near enough
+    for f, body in {'one.json': {'k': 'laugh', 'c': big(20000)}, 'two.json': {'k': 'wemp', 'c': big(50000)}, 'mon.json': {'from': '2027-01-04', 'x': big(5000)}, 'next.json': {'from': '2027-01-11', 'x': big(10000)}}.items():
+        (d / 'w' / f).write_text(json.dumps(body))
+    weeks = [{'from': '2027-01-04', 'src': 'w/mon.json', 'parts': ['w/one.json']}, {'from': '2027-01-11', 'src': 'w/next.json', 'parts': ['w/one.json', 'w/two.json']}]
+    (d / 'index.html').write_text(f'<script id="catalog" type="application/json">{json.dumps(weeks)}</script>{big(100000)}')
+    w = page_weight.weigh(d)
+    check(95 < w['page'] < 125 and w['most'][1:] == ('wemp', '2027-01-11') and 155 < w['most'][0] < 200 and w['least'][1:] == ('laugh', '2027-01-04') and w['least'][0] < w['most'][0] - 30, f'the page and its stations weighed: {w}')
+    said, over = page_weight.report(d, {'page': 90, 'station': 300})
+    check(len(said) == 2 and [n for n, _ in over] == ['page'] and 'budget 90' in over[0][1], f'over budget: the page alone: {over}')
+    check([n for n, _ in page_weight.report(d, {'page': 130, 'station': 150})[1]] == ['station'] and not page_weight.report(d, {'page': 130, 'station': 300})[1], 'over budget: a station alone, and neither')
+
 # The real template, filled with a catalog, announcements and a preview note that hold each of the strings above.
-tpl = ndlib.page_template()  # its own script's parts joined in (audit M9)
+tpl = served  # its own script's parts joined in (audit M9)
 catalog = [{'from': '2026-11-30', 'catalog': {'gramophone': {'k': 'gramophone', 'e': [f'item{i}|f.mp3|180|1923|{x}|{x}' for i, x in enumerate(NASTY)]}}}]
 note, pops = {'note': ' '.join(NASTY)}, [{'id': f'x{i}', 'title': x, 'text': x} for i, x in enumerate(NASTY)]
 values = {'__HEAD__': ndlib.head_tags(False), '__POSTERS__': ndlib.poster_css(), '__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
@@ -72,7 +107,7 @@ check(json.loads(block('catalog')) == catalog, 'the catalog does not read back f
 check(json.loads(block('announcements'))['gramophone']['id'][1]['text'] == NASTY[1], 'the announcements do not read back')
 check(json.loads(block('alerts')) == {'kotw': [{'t': x} for x in NASTY]}, 'the emergency alerts do not read back')
 check(json.loads(block('popups')) == pops, 'the pop-ups do not read back')
-check(json.loads(page.split('const PREVIEW = ')[1].split('; // the preview')[0]) == note, 'the preview note does not read back')
+check(json.loads(page.split('const PREVIEW = ')[1].split(';\n')[0]) == note, 'the preview note does not read back')
 check("const BUILD = 'abc1234 2026-12-03 20:00Z';" in page and 'const DEBUG_PAGE = false;' in page and 'const KEEP = true;' in page, 'the build, debug and app values are not where the template has them')
 check(not re.search(r'__[A-Z]+__', page.replace('reads __DEBUG__ __PREVIEW__ __BUILD__', '')), 'a placeholder left in the page')
 # The head's address tags (audit C5): whole addresses from src/site.json, and noindex on a page that isn't listed.

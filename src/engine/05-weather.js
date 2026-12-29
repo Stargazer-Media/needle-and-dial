@@ -15,8 +15,10 @@
 // Mission Control's stretches are filled over again around it (feedWeather). A report's slot runs WX_TAIL past its voice,
 // and to the end of the stretch where less than WX_SOAK would be left, too little to play the interval signal for.
 const WX_APART = 40 * 60, WX_TAIL = 0.5, WX_SOAK = 5;
-// The date in a station's city at moment t.
-const cityDay = (S, t) => new Date((t + easternOffset(t) * 60 - Math.max(0, ZONES.indexOf(S.zone)) * HOUR) * 1000).toISOString().slice(0, 10);
+// The date in a station's city at moment t. Its clock changes at its own 2 AM, so a city some hours behind New York changes
+// that much later: on 14 March 2027 San Francisco is four hours behind until then, and its 11 PM is still the 13th (the
+// nightly rehearsal, tools/rehearse.py, found a report of the wrong day there, 29 Dec 2026).
+const cityDay = (S, t) => { const behind = Math.max(0, ZONES.indexOf(S.zone)) * HOUR; return new Date((t + easternOffset(t - behind) * 60 - behind) * 1000).toISOString().slice(0, 10); };
 // A station's reports for a week, one after another: (s, room) is the one to air at second s of the week in a stretch with
 // that much room, or null: none due, none written, or no room. It airs once it's given. Null for a station, or a week,
 // without any.

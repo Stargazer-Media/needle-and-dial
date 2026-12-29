@@ -2,7 +2,8 @@
 // The page's own script as the built page carries it: src/page/*.js joined in their names' order (audit M9, 15 Dec
 // 2026), each without its first line (its name and what it holds), and the last newline left to the template's own
 // line; and the page template with it written in where it says __PAGE__, as tools/build.py fills it (ndlib.py
-// page_source and page_template). For the tools that read the page's code.
+// page_source and page_template). For the tools that read the page's code. And a script as the page is served it, without
+// its comments (ndlib.py bare; audit P10, 29 Dec 2026).
 const fs = require('fs');
 const path = require('path');
 
@@ -21,4 +22,5 @@ function template() {
   if (tpl.split('__PAGE__').length !== 2) throw new Error('the template should hold __PAGE__ once');
   return tpl.replace('__PAGE__', () => source());
 }
-module.exports = { source, template };
+const bare = (code) => code.replace(/^[ \t]*\/\/.*\n|^[ \t]*\/\*[^]*?\*\/[ \t]*\n|[ \t]+\/\/ .*$/gm, '');
+module.exports = { source, template, bare };
