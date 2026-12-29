@@ -1,0 +1,52 @@
+{"note": "The recordings chosen for KOTW's Easter (research/kotw/days.json), to be listened through for their breaks (research/kotw/measure.py; library-survey.yml's easterkotw_ parts, saved as research/library/kotwclocks_easter_N.json.gz); of a long one, the part that airs (from, to).",
+"groups": [
+{"name": "WGQR in Elizabethtown, North Carolina; WDWS in Champaign, Illinois", "hours": 6.2, "files": [
+{"sh": "wgqr", "dt": "1999-04-02", "i": "wgqr-elizabethtown-nc-4-2-99-beach-music-unsocped", "f": "WGQR Elizabethtown, NC 4 2 99-2 Beach Music Unscoped.mp3", "d": 3692},
+{"sh": "wgqr", "dt": "1999-04-02", "i": "wgqr-elizabethtown-nc-4-2-99-beach-music-unsocped", "f": "WGQR Elizabethtown, NC 4 2 99-3 Beach Music Unscoped.mp3", "d": 3679},
+{"sh": "wgqr", "dt": "1999-04-02", "i": "wgqr-elizabethtown-nc-4-2-99-beach-music-unsocped", "f": "WGQR Elizabethtown, NC 4 2 99-4 Beach Music Unscoped.mp3", "d": 4772},
+{"sh": "wgqr", "dt": "1999-04-02", "i": "wgqr-elizabethtown-nc-4-2-99-beach-music-unsocped", "f": "WGQR Elizabethtown, NC 4-2-99 Beach Music Unsocped.mp3", "d": 3662},
+{"sh": "standard", "dt": "2010-04-04", "i": "WdwsStandardTimeApril4th2010EasterSunday", "f": "04-04-10WDWS1400AMChampaignIllinois0559CDT.MP3", "d": 12522, "from": 6060, "to": 12522}]},
+{"name": "WJZM in Clarksville, Tennessee; WDND in South Bend, Indiana", "hours": 6.2, "files": [
+{"sh": "campbell", "dt": "2015-04-03", "i": "wjzm040315gmc", "f": "wjzm040315mwr.mp3", "d": 1546},
+{"sh": "cir", "dt": "2015-04-04", "i": "wjzm040415CIR", "f": "wjzm040415CIR.mp3", "d": 7169},
+{"sh": "gmc", "dt": "2015-04-03", "i": "wjzm040315gmc", "f": "wjzm040315gmc.mp3", "d": 8441, "from": 1920, "to": 8441},
+{"sh": "polka", "dt": "2011-04-24", "i": "polka-audycje-radiowe-2", "f": "Polka Audycje-Radiowe 2/POLKA PARTY SHOW - April 24, 2011 - HAPPY EASTER.mp3", "d": 7147}]},
+{"name": "KCHW in Chewelah, Washington; KBND in Bend, Oregon; Paul Harvey", "hours": 6.2, "files": [
+{"sh": "drjazz", "dt": null, "i": "radio4all-111128", "f": "7885-1-DJH_045_Springtime_Jazz~0.mp3", "d": 3458},
+{"sh": "drjazz", "dt": null, "i": "radio4all-112016", "f": "7885-1-DJH_094_Heaven_and_Angels_Jazz.mp3", "d": 3500},
+{"sh": "drjazz", "dt": null, "i": "radio4all-112017", "f": "7885-1-DJH_095_Detroit_Jazz_Musicians.mp3", "d": 3524},
+{"sh": "drjazz", "dt": null, "i": "radio4all-117811", "f": "DJH 268 Springtime Jazz II.mp3", "d": 3445},
+{"sh": "garden", "dt": "2012-04-07", "i": "1110KbndGardenTalkWithDougStott4-7-12", "f": "Gt4-6-Mix.mp3", "d": 4776},
+{"sh": "julia", "dt": "2012-04-07", "i": "CookingWithJulia4-7-12TimGarling", "f": "4-7Garlimg.mp3", "d": 2307},
+{"sh": "yourtown", "dt": "2011-04-18", "i": "1110KbndYourTown41811PastorRandyMeyers", "f": "AmShow110418Easter.mp3", "d": 742},
+{"sh": "harvey", "dt": null, "i": "whipped-cream-delight", "f": "TROTS_Easter_Parade_Paul_Jr.mp3", "d": 224}]},
+{"name": "KDTH in Dubuque, Iowa; WMUK in Kalamazoo, Michigan; the Christian Church in Osceola, Iowa", "hours": 6.2, "files": [
+{"sh": "bigbroadcast", "dt": "2018-04-01", "i": "BIGBROADCAST040118", "f": "BIGBROADCAST040118.mp3", "d": 20396, "to": 9420},
+{"sh": "father", "dt": "2021-04-01", "i": "father-andy-april-1", "f": "Father Andy April 1.mp3", "d": 651},
+{"sh": "father", "dt": "2022-04-14", "i": "father-time-april-14-2022", "f": "Father Time April 14, 2022.mp3", "d": 603},
+{"sh": "votts", "dt": "2018-03-30", "i": "VOTTSMARCH302018", "f": "VOTTS-MARCH 30, 2018.mp3", "d": 1554},
+{"sh": "votts", "dt": "2021-04-05", "i": "votts-april-5-2021", "f": "VOTTS-APRIL 5, 2021.mp3", "d": 1320},
+{"sh": "grassroots", "dt": "1999-04-03", "i": "1999-04-03-grass-roots", "f": "1999-04-03 Grassroots.mp3", "d": 7281},
+{"sh": "osceola", "dt": "1959-03-29", "i": "easter-service-march-29-1959-osceola-christian-church", "f": "1.Prelude.mp3", "d": 274},
+{"sh": "osceola", "dt": "1959-03-29", "i": "easter-service-march-29-1959-osceola-christian-church", "f": "2.Christ Arose.mp3", "d": 150},
+{"sh": "osceola", "dt": "1959-03-29", "i": "easter-service-march-29-1959-osceola-christian-church", "f": "3.Were You There Quartet.mp3", "d": 141},
+{"sh": "osceola", "dt": "1959-03-29", "i": "easter-service-march-29-1959-osceola-christian-church", "f": "4.Organ Music.mp3", "d": 388},
+{"sh": "osceola", "dt": "1959-03-29", "i": "easter-service-march-29-1959-osceola-christian-church", "f": "5.Easter Service March 29, 1959 Osceola Christian Church Rest of side 2.mp3", "d": 422}]},
+{"name": "the 1970s; WPXN in Paxton, Illinois; CBS", "hours": 6.2, "files": [
+{"sh": "sox", "dt": "1971-04-04", "i": "chicago-ws-1970s", "f": "1971 04-04 White Sox at Cubs (Exhibition).mp3", "d": 10668},
+{"sh": "wpxn", "dt": "2010-04-02", "i": "Wpxn104.9FmApril2nd2010", "f": "04-02-10WPXN104.9FMPaxtonIllinois0804CDT.MP3", "d": 15712, "from": 5760, "to": 14760},
+{"sh": "genmills", "dt": "1977-04-10", "i": "99e2f683-f23e-4edd-9cb0-e439660be723", "f": "ff61719d083e825e05c267a02e42b5e3c46ee53caa16dbc3b6050b9af97181f5.mp3", "d": 2448}]},
+{"name": "WKAC in Athens, Alabama; Danny Hensley, Claxton, Tennessee; KUT in Austin, Texas; WQXE in Elizabethtown, Kentucky", "hours": 6.1, "files": [
+{"sh": "dial", "dt": "2011-04-22", "i": "Classifieds04-22-11", "f": "Classifieds.mp3", "d": 3601},
+{"sh": "dialsat", "dt": "2011-04-23", "i": "Classifieds04-23-1104-25-11DanWilliams04-25-11", "f": "SaturdayClassifieds.mp3", "d": 3440},
+{"sh": "moll", "dt": "2023-04-09", "i": "stephen-moll-04-09-23-through-05-14-23", "f": "Stephen Moll 04-09-23.mp3", "d": 1690},
+{"sh": "appalachian", "dt": "2019-04-21", "i": "radio4all-102249", "f": "5053-1-The_Appalachian_Sunday_Morning_-_Easter_Special_4-21-2019_S-1.mp3", "d": 7124},
+{"sh": "twinetime", "dt": "1996-04-06", "i": "kut-full-african-american-gospel-on-twine-time-easter-eve-1996-paul-ray-unscoped", "f": "KUT Full Gospel Easter 1996 Unscoped.mp3", "d": 5273},
+{"sh": "goodfriday", "dt": "2022-04-13", "i": "good-friday-experience", "f": "Good-Friday-Experience.mp3", "d": 438},
+{"sh": "peeps", "dt": "2022-04-14", "i": "peeps-cupcakes-and-easter", "f": "PeepsCupcakesAndEaster.mp3", "d": 228}]},
+{"name": "WRIR in Richmond, Virginia; KLBB in Minneapolis, Minnesota; KDHL in Faribault, Minnesota; WNOI in Flora, Illinois", "hours": 4.9, "files": [
+{"sh": "edge", "dt": "2010-03-30", "i": "radio4all-41078", "f": "3782-1-edge_of_am_-_march_30_-_religious.mp3", "d": 7026},
+{"sh": "mellow", "dt": "1999-04-04", "i": "hynbm-1999-04-04", "f": "hynbm-1999-04-04-a.mp3", "d": 1902},
+{"sh": "mellow", "dt": "1999-04-04", "i": "hynbm-1999-04-04", "f": "hynbm-1999-04-04-b.mp3", "d": 1918},
+{"sh": "sunrise", "dt": "1981-04-19", "i": "easter-sunrise-kdhl-4-19-81", "f": "Easter Sunrise KDHL 4-19-81.mp3", "d": 3441},
+{"sh": "clay", "dt": "2010-03-31", "i": "clay-county-country-bluegrass-09-20-17", "f": "2010/WNOI Bluegrass 03-31-10.mp3", "d": 3575, "to": 2880}]}]}

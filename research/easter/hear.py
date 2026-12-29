@@ -12,6 +12,8 @@ names the day, the sentences that do with the one either side, and how it opens 
               whole, once an episode is picked, to say what it's about: by the shares from READS on, and they read no other
 
     python3 research/easter/hear.py 2 12     # the second of twelve shares (library-survey.yml's easterheard_ parts)
+    python3 research/easter/hear.py 2 8 840  # the same of 840's own Easter, a week later on 1999's calendar (its easter840_
+                                             # parts): KOTW's and WEMP's recordings, hear_840.json, saved as easter840_N
 
 The words go to the run's log and nowhere else, as KOTW's and the commercials' do (research/kotw/listen.py). What is
 saved, research/library/easterheard_N.json.gz, is counts alone: how often each of WORDS is said, and when the first is.
@@ -50,10 +52,10 @@ def share(rows, part, parts):
     return sorted(rows, key=lambda r: (-(r[5][1] - r[5][0] if len(r) > 5 else r[2]), r[0], r[1]))[(part - 1) % parts::parts]
 
 
-def before():
+def before(kept):
     """What earlier runs heard, as each share saved it: {share: its rows}."""
     out = {}
-    for p in glob.glob(os.path.join(LIBRARY, 'easterheard_*.json.gz')):
+    for p in glob.glob(os.path.join(LIBRARY, f'{kept}_*.json.gz')):
         with gzip.open(p, 'rt', encoding='utf-8') as f:
             out[int(re.search(r'_(\d+)\.', os.path.basename(p))[1])] = json.load(f)['heard']
     return out
@@ -74,9 +76,10 @@ def heard(said):
 
 def main():
     part, parts = int(sys.argv[1]), int(sys.argv[2])
-    old = before()
+    listed, kept = (f'hear_{sys.argv[3]}.json', f'easter{sys.argv[3]}') if len(sys.argv) > 3 else ('hear.json', 'easterheard')
+    old = before(kept)
     known = {(ident, name) for n, rows in old.items() for ident, name, secs, *_ in rows if secs and (n >= READS) == (part >= READS)}
-    with open(os.path.join(HERE, 'hear.json'), encoding='utf-8') as f:
+    with open(os.path.join(HERE, listed), encoding='utf-8') as f:
         mine = share([r for r in json.load(f) if (r[0], r[1]) not in known and (len(r) > 5) == (part >= READS)], part, parts)
     ears, t0, done = listen.Listener(), time.time(), []
     print(f'share {part} of {parts}: {len(mine)} recordings, {sum(r[2] for r in mine) / 3600:.1f} hours', flush=True)
@@ -113,7 +116,7 @@ def main():
             print(f'... and {len(passages) - MOST} more')
         print('CLOSES ' + ' '.join(words[-CLOSES:]), flush=True)
     again = {(r[0], r[1]) for r in done}
-    with gzip.open(os.path.join(LIBRARY, f'easterheard_{part}.json.gz'), 'wt', encoding='utf-8') as f:
+    with gzip.open(os.path.join(LIBRARY, f'{kept}_{part}.json.gz'), 'wt', encoding='utf-8') as f:
         json.dump({'heard': [r for r in old.get(part, []) if (r[0], r[1]) not in again] + done}, f, separators=(',', ':'), ensure_ascii=False)
     print(f'\n{len(done)} heard in {(time.time() - t0) / 60:.0f} minutes', flush=True)
 

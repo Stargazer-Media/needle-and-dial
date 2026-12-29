@@ -26,6 +26,9 @@ the Saturday chain's backstop for a Sunday run that never drafted it (.github/wo
 --check drafts and checks without writing anything, any week: the measuring run's plan (research/wemp/week_plan.py
 reads the drafts it keeps with --drafts DIR).
 
+Programs chosen for a day (research/wemp/days.json: Easter's) go in their hours in place of the drafted ones
+(tools/wemp_days.py), and no week's draft takes one of them.
+
 A day whose recordings have been listened through, and each of the show's own breaks in them checked (research/wemp/
 breaks.json), is laid out on those, whatever it was drafted with (wemp_points.relaid()): a show stops only where it takes a
 break itself, never in the middle of a sentence or a song. The report, and the run, say which days those are.
@@ -44,7 +47,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import mp3_marks as MM  # noqa: E402  (the bytes a recording's stretches are loaded by)
 import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
-import wemp_points as WP  # noqa: E402  (what a catalog has aired)
+import wemp_days as WD  # noqa: E402  (the programs chosen for a day, and what a catalog has aired)
+import wemp_points as WP  # noqa: E402  (a day laid out on its recordings' own breaks)
 
 DRAFTS = ('weeknights', 'weekdays', 'weekends')
 SUNDAY_SHOW = 'mitdbell'  # Art Bell's Midnight in the Desert: Sunday 10 PM to midnight, its third hour the next Monday's first
@@ -86,9 +90,11 @@ def run_drafts(monday, data, catalog, out):
             sys.exit(f'{tool} failed for the week of {monday}:\n{r.stderr.strip()[-3000:]}')
 
 
-def checks(monday, slots, sh, history, sunday):
-    """What's wrong with the week's slots, a line each: none if it may be written. history and sunday: wemp_points.aired()'s."""
-    bad, k = [], ndlib.date_week(monday)
+def checks(monday, slots, sh, history, sunday, chosen=(), gone=()):
+    """What's wrong with the week's slots, a line each: none if it may be written. history and sunday: wemp_days.aired()'s;
+    chosen and gone: the slots among them that were picked by hand, which may air again, and the drafted ones they replaced."""
+    k = ndlib.date_week(monday)
+    bad = [f"{dt.timedelta(seconds=a)} to {dt.timedelta(seconds=e)}: nothing, where a chosen program took the slot of a drafted one" for a, e in WD.empty(chosen, gone)]
     length = int((ndlib.week_start(k + 1) - ndlib.week_start(k)).total_seconds())
     group = lambda s: GROUPS.get(s, s)  # noqa: E731
     before = {}
@@ -109,7 +115,7 @@ def checks(monday, slots, sh, history, sunday):
         if s['sh'] not in sh:
             bad.append(f"{s['sh']}: no clock for the show")
         carried = s['a'] == 0 and s['sh'] == SUNDAY_SHOW
-        if s.get('dt') and not carried and s['dt'] in before.get(group(s['sh']), ()) and not over(s):
+        if s.get('dt') and not carried and s not in chosen and s['dt'] in before.get(group(s['sh']), ()) and not over(s):
             bad.append(f"{s['sh']} {s['dt']}: aired in a week before")
     head = next((s for s in slots if s['a'] == 0 and s['sh'] == SUNDAY_SHOW), None)
     if sunday and (not head or head.get('dt') != sunday):
@@ -129,10 +135,17 @@ def by_break(slots, own):
             + (['Not checked yet, so laid out as drafted below: ' + '; '.join(day(s) for s in rest) + '.', ''] if rest else []))
 
 
-def markdown(monday, tmp, changed, slots, own):
+def by_hand(chosen):
+    """The report's list of the programs chosen for the week's days."""
+    day = lambda s: f"{(dt.date(2001, 1, 1) + dt.timedelta(seconds=s['a'])):%a} {s['a'] % 86400 // 3600:02d}:00 {s['sh']} {s['dt']}"  # noqa: E731
+    return ['## Chosen for their days', '', 'Picked by hand (`research/wemp/days.json`), in place of what is drafted below for their hours: '
+            + '; '.join(f"{day(s)}, {' and '.join(dict.fromkeys(p['e'].split('|')[2] for p in s['p']))}" for s in chosen) + '.', ''] if chosen else []
+
+
+def markdown(monday, tmp, changed, slots, own, chosen=()):
     parts = [f'# WEMP, the week of {monday}', '',
              'Drafted by `tools/wemp_week.py` from the weeks before it in `catalog/wemp.json`, taken as aired. '
-             + (f"The shows' clocks changed: {', '.join(changed)}." if changed else "The shows' clocks are as they were."), '', *by_break(slots, own)]
+             + (f"The shows' clocks changed: {', '.join(changed)}." if changed else "The shows' clocks are as they were."), '', *by_hand(chosen), *by_break(slots, own)]
     for n in DRAFTS:
         with open(os.path.join(tmp, n + '.md'), encoding='utf-8') as f:
             parts += [f.read().strip().replace('\n# ', '\n## ').replace('# ', '## ', 1), '']
@@ -187,7 +200,7 @@ def main():
         print(f'WEMP, the week of {monday}: may be drafted')
         return
     day = dt.date.fromisoformat(monday)
-    history, sunday = WP.aired(a.catalog, day, SUNDAY_SHOW)
+    history, sunday = WD.aired(a.catalog, day, SUNDAY_SHOW)
     with tempfile.TemporaryDirectory() as tmp:
         run_drafts(monday, a.data, a.catalog, tmp)
         drafts = {}
@@ -198,15 +211,15 @@ def main():
         for d in drafts.values():
             sh.update(d['sh'])
         changed = sorted(x for x in sh if cat['sh'].get(x) != sh[x])
-        slots = sorted((s for d in drafts.values() for s in d['weeks'].get(monday, [])), key=lambda s: s['a'])
+        slots, chosen, gone = WD.over([s for d in drafts.values() for s in d['weeks'].get(monday, [])], day, WD.read())
         own = WP.relaid(slots, WP.load_breaks(a.breaks))
-        bad = checks(monday, slots, sh, history, sunday)
+        bad = checks(monday, slots, sh, history, sunday, chosen, gone)
         if a.drafts:
             os.makedirs(a.drafts, exist_ok=True)
             for n in DRAFTS:
                 for x in ('json', 'md'):
                     shutil.copyfile(os.path.join(tmp, f'{n}.{x}'), os.path.join(a.drafts, f'{n}.{x}'))
-        report = markdown(monday, tmp, changed, slots, own)
+        report = markdown(monday, tmp, changed, slots, own, chosen)
     print(f"  on their own breaks, as checked: {len(own)} of {len(slots)}" + ('' if len(own) == len(slots) else f"; not checked: {', '.join(sorted({s['sh'] + ' ' + s.get('dt', '') for s in slots if s not in own}))}"))
     for s in own:
         for at, long in WP.long_breaks(s):
@@ -216,7 +229,8 @@ def main():
         shows[s['sh']] = shows.get(s['sh'], 0) + 1
     print(f"WEMP, the week of {monday}: {len(slots)} slots ({', '.join(f'{k} {v}' for k, v in sorted(shows.items()))})"
           + (f"; the clocks of {', '.join(changed)} change" if changed else '')
-          + (f"; the weeks before it in the catalog, {', '.join(sorted(w for w in cat['weeks'] if w < monday))}, taken as aired" if history else ''))
+          + (f"; the weeks before it in the catalog, {', '.join(sorted(w for w in cat['weeks'] if w < monday))}, taken as aired" if any(w < monday for w in cat['weeks']) else '')
+          + (f"; chosen for their days: {', '.join(f"{s['sh']} {s['dt']}" for s in chosen)}" if chosen else ''))
     MM.give(slots, MM.known(a.data))
     if bare := sorted({f"{p['i']}/{p['e'].split('|')[0]}" for s in slots for p in s['p'] if 'by' not in p and 'due' not in p}):
         print(f"  not marked, so a browser may come back from a break some seconds off in them (tools/mp3_marks.py): {', '.join(bare)}")
