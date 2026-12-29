@@ -279,10 +279,10 @@ const CHECKS = [
     }
     return wrong.join('; ');
   }],
-  // Updates has the day's entries under Coming up until the day, and a script of its own moves them (MOVE, in
-  // tools/site_pages.py). So its clock is set to noon on each day still to come that has a pop-up, and to today. Its headings
-  // stay in sight beside what they head, in a wide window, so the first entry itself has to be in the window, date and all.
-  ['More in Updates opens on what it announced, the first of the day at the top, and in a tab of its own while the radio plays', async (v) => {
+  // Updates has each post out of sight until its day, and a script of its own shows it (SHOW, in tools/site_pages.py). So its
+  // clock is set to noon on each day still to come that has a pop-up, and to today. Its headings stay in sight beside what
+  // they head, in a wide window, so the first post itself has to be in the window, date and all, with no rule over it.
+  ["More in Updates opens on the day's post, at the top, and in a tab of its own while the radio plays", async (v) => {
     const page = await v.visit([pop('a', ['rocket'])]); await comes(page);
     const link = await page.evaluate(() => { const a = document.querySelector('.pop-foot a'), off = a.target; window.SKY.power(true); return { to: a.getAttribute('href'), off, on: a.target }; }), wrong = [];
     if (link.off || link.on !== '_blank') wrong.push(`the link's target is “${link.off}” with the radio off and “${link.on}” with it on`);
@@ -292,11 +292,23 @@ const CHECKS = [
       const news = await v.ctxs[0].newPage(); let got; await news.clock.setFixedTime(new Date(`${day}T17:00:00Z`));
       for (const [width, height] of [[390, 664], [1280, 800]]) {
         await news.setViewportSize({ width, height }); await news.goto('about:blank'); await news.goto(new URL(link.to, page.url()).href); await news.evaluate(() => document.fonts.ready);
-        got = await news.evaluate(() => { const first = document.querySelector('#past article'), top = (e) => e.getBoundingClientRect().top; return { titles: [...document.querySelectorAll('#past h3')].map((x) => x.textContent), seen: top(first) >= 0 && top(first.closest('section').querySelector('h2')) >= 0 && first.querySelector('h3').getBoundingClientRect().bottom <= innerHeight }; });
-        if (!got.seen) wrong.push(`on ${day} it doesn't open on them, ${width} px wide`);
+        got = await news.evaluate(() => { const posts = [...document.querySelectorAll('#past article')].filter((x) => x.checkVisibility()), [first] = posts, top = (e) => e.getBoundingClientRect().top; return { titles: posts.map((x) => x.querySelector('h3').textContent), seen: top(first) >= 0 && top(first.closest('section').querySelector('h2')) >= 0 && first.querySelector('h3').getBoundingClientRect().bottom <= innerHeight, bare: getComputedStyle(first).borderTopWidth === '0px' }; });
+        if (!got.seen || !got.bare) wrong.push(`on ${day}, ${width} px wide, ${got.seen ? 'the first has a rule over it' : "it doesn't open on them"}`);
       }
-      const want = entries.filter((e) => e.date <= day).sort((a, b) => b.date.localeCompare(a.date)).map((e) => flat(e.title)), at = want.findIndex((t, i) => t !== flat(got.titles[i] || ''));
-      if (at >= 0 || got.titles.length !== want.length) wrong.push(`on ${day}, number ${at + 1} is “${got.titles[at]}”, not “${want[at]}”`);
+      const want = entries.filter((e) => e.text && e.date <= day).sort((a, b) => b.date.localeCompare(a.date)).map((e) => flat(e.title)), at = want.findIndex((t, i) => t !== flat(got.titles[i] || ''));
+      if (at >= 0 || got.titles.length !== want.length) wrong.push(`on ${day}, it shows “${got.titles.join('”, “')}”, not “${want.join('”, “')}”`);
+      await news.close();
+    }
+    return wrong.join('; ');
+  }],
+  ['a post under Coming up goes from there on its day, and the heading with the last of them', async (v) => {
+    const page = await v.visit([]), wrong = [], posts = ['2027-05-03', '2027-05-04'].map((day) => `<article data-date="${day}"><h3>${day}</h3></article>`);
+    const body = fs.readFileSync(path.join(root, 'updates.html'), 'utf8').replace(/(<section><h2>Coming up[^]*?<\/section>\s*)?(?=<section><h2>So far)/, () => `<section><h2>Coming up</h2><div><div id="soon">${posts.join('')}</div></div></section>`);
+    for (const [day, want] of [['2027-05-02', 'Coming up, 2027-05-03, 2027-05-04'], ['2027-05-03', 'Coming up, 2027-05-04'], ['2027-05-04', '']]) {
+      const news = await v.ctxs[0].newPage(); await news.clock.setFixedTime(new Date(`${day}T17:00:00Z`));
+      await news.route('**/updates.html', (r) => r.fulfill({ status: 200, contentType: 'text/html', body })); await news.goto(new URL('updates.html', page.url()).href);
+      const got = await news.evaluate(() => [...document.querySelector('#soon').closest('section').querySelectorAll('h2, h3')].filter((x) => x.checkVisibility()).map((x) => x.textContent).join(', '));
+      if (got !== want) wrong.push(`on ${day} it has “${got}”, not “${want}”`);
       await news.close();
     }
     return wrong.join('; ');
