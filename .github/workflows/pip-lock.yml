@@ -1,8 +1,8 @@
 # Compiles each requirements/*.in into a lock file, requirements/*.txt, with every package pinned to a version
 # and its files' hashes (audit S1, 2 Dec 2026), for Python 3.12 on Linux, as the workflows that install them run.
 # It runs on a runner, which can reach PyTorch's own index (for its CPU build), with a token that can only read,
-# and installs each lock to see that it works; a last job (save-results.yml) commits the locks to the branch the
-# .in file was pushed to, where a pull request shows what changed.
+# and installs each lock to see that it works; the next (save-results.yml) commits the locks to the branch the
+# .in file was pushed to, where a pull request shows what changed, and the last starts CI there.
 name: Lock the Python packages
 
 on:
@@ -59,3 +59,23 @@ jobs:
       artifact: locks
       files: requirements/*.txt
       message: 'Python package locks, compiled from requirements/*.in on a runner'
+
+  # A commit made with a workflow's token starts no checks of its own. On Dependabot's pull request GitHub held them until
+  # someone clicked "Approve and run", and nobody was asked: one waited a week (audit D6, 29 Dec 2026). A run started by
+  # hand on the branch needs no click, and shows on the pull request all the same (tools/ci.js treats it as one).
+  check:
+    needs: save
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start CI on the branch, if the locks changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_REF" | cut -f 1)" = "$GITHUB_SHA" ]; then
+            echo "The locks were right already: this commit's own run checks it."; exit 0
+          fi
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
