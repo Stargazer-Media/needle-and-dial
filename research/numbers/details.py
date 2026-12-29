@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """6925's library, step 1: every candidate recording's files, looked up on the Archive.
 
 Runs on GitHub's servers (numbers-details.yml). Reads the survey (items.json.gz, sample.json) and writes
@@ -49,7 +50,8 @@ def item(ident):
 def main():
     t0 = time.time()
     survey = json.load(gzip.open(os.path.join(HERE, 'items.json.gz'), 'rt', encoding='utf-8'))
-    known = {s['identifier']: s for s in json.load(open(os.path.join(HERE, 'sample.json')))['sample'] if 'error' not in s}
+    path = os.path.join(HERE, 'sample.json')  # what the survey read whole, if it has just run: out of the tree since (audit P9)
+    known = {s['identifier']: s for s in json.load(open(path))['sample'] if 'error' not in s} if os.path.exists(path) else {}
     groups = {'pirates': [it['identifier'] for it in survey['pools']['pirates']]}
 
     off = scrape(Q_OFFSHORE)

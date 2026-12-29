@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's weekend draft (tools/wemp_weekends.py), on a stand-in survey and stand-in weeknight and weekday drafts:
   - Eastern time across the changes of the clocks, and each weekend slot's place in its week: a Sunday night across a
     change runs an hour short or long, as the air does;
@@ -219,6 +220,10 @@ bell = {(r['slot'], r['day']): r['date'] for r in rows if r['slot'].startswith('
 check(bell == {('bell saturday', '2026-12-19'): '1997-12-19', ('bell sunday', '2026-12-20'): '2015-12-20', ('bell saturday', '2026-12-26'): '1995-12-27',
                ('bell sunday', '2026-12-27'): '2015-12-28', ('bell saturday', '2027-01-02'): '1997-12-31', ('bell sunday', '2027-01-03'): '2015-12-29'},
       f"Art Bell's weekend evenings: {bell}")
+was, W.WN.ANOTHER_NIGHT = W.WN.ANOTHER_NIGHT, {'1997-12-19': "another night's"}  # filed under the wrong date: the year before's
+got = W.pick_earlier(dt.date(2026, 12, 19), artbell, set())
+W.WN.ANOTHER_NIGHT = was
+check(got and got[0] == '1996-12-19', f"Saturday's Bell, its own another night's: {got}")
 sa = at.get(((5 * 24 + 21) * H, 'c2c'))
 check(sa and sa['e'] == (6 * 24 + 1) * H and sa['p'][1]['e'].endswith(f'|0|{min(round(2.8 * H), 4 * 2620 - round(2.8 * H) + W.WN.SPARE)}'),
       f'Saturday 9 PM to 1 AM: an earlier year\'s Coast to Coast AM, again from the top for what\'s left: {sa}')

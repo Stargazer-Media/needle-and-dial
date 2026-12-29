@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Christmas details: turns the picks (picks.json, from curate.py, and added.json, Matt's picks of 5 Dec from the
 library survey, from research/library/build.py christmas) into catalog/holiday.json, what each station plays from 14
 Dec to New Year's Day, and lists its new files for measuring (dist/holiday-all.json).
@@ -17,13 +18,13 @@ catalog/holiday.json: from, to (the window); aired, what each station's holiday 
 (16 Dec 2026) played, in the order they aired, which the page's order puts last (src/engine.js holLists), kept from the
 file as it stands; per station, lines in the station's own catalog form.
 """
-import json, os, re, sys, time, urllib.parse, urllib.request
+import gzip, json, os, re, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
 import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
-UA = 'needle-and-dial Christmas details (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial Christmas details (https://github.com/Stargazer-Media/needle-and-dial)'
 MIDNIGHT = re.compile(r'auld lang|countdown|midnight celebration|happy new year|new year', re.I)  # not "After Midnight", a song
 # The Gramophone plays music: talking records (recitations, sketches) by their performers, and an item that's a
 # compilation of many records, are left out of its Christmas ones.
@@ -75,7 +76,7 @@ def records(picks):
         except Exception as e:
             print('record', p['item'], 'unreadable', e); continue
         md, files = meta.get('metadata', {}), meta.get('files', [])
-        y = year_of(md)
+        y = p['year'] if p.get('mark') else year_of(md)  # a sermon's is its list's: the Archive has Bryan's of 1923 as of 1910
         mp3 = sorted((f for f in files if f.get('name', '').lower().endswith('.mp3') and not f['name'].startswith('_')), key=lambda f: (len(f['name']), f['name']))
         if p.get('file'): mp3 = [f for f in mp3 if f['name'] == p['file']]  # one side of an album: that file
         if not mp3 or not y or y > 1925: continue
@@ -84,7 +85,7 @@ def records(picks):
         if not 60 <= d <= 420: continue
         t = re.sub(r'\s+', ' ', str((p['title'] if p.get('file') else first(md.get('title'))) or p.get('title') or '')).strip()
         a = re.sub(r'\s+', ' ', str((p['creator'] if p.get('file') else first(md.get('creator'))) or p.get('creator') or '')).strip()
-        out.append(f"{p['item']}|{f['name']}|{d}|{y}|{t}|{a}")
+        out.append(f"{p['item']}|{f['name']}|{d}|{y}|{t}|{a}" + (f"|||{p['mark']}" if p.get('mark') else ''))  # after its place in a set and its kind of day, which it has none of
         time.sleep(0.2)
     out = keep_records(out)
     print('gramophone', len(out), 'of', len(picks), 'records kept', flush=True)
@@ -113,6 +114,24 @@ def concerts(picks):
     return shows
 
 
+def clearer(key, series):
+    """A station's series with the copies of their episodes that have been posted clearer since, each under its own title and
+    date in a row after its set's (research/library/clearer_swaps.json.gz, which research/comedies/clearer.py writes)."""
+    with gzip.open(os.path.join(ROOT, 'research', 'library', 'clearer_swaps.json.gz'), 'rt', encoding='utf-8') as f:
+        to = {tuple(r[:2]): r[3:] for rows in json.load(f)['seasons'].get(key, {}).values() for r in rows}
+    out = []
+    for s in series:
+        own, after = [], {}
+        for e in s['e']:
+            name, _secs, *rest = e.split('|')
+            if at := to.get((s['i'], name)):
+                after.setdefault(at[0], []).append('|'.join([at[1], str(at[2]), *rest]))
+            else:
+                own.append(e)
+        out += [{**s, 'i': i, 'e': es} for i, es in ((s['i'], own), *after.items()) if es]
+    return out
+
+
 def programs(H, picks, added=None):
     """The episodes and readings, which need nothing from the Archive: picks.json's, and added.json's after them (a
     series in both, its episodes together in date order)."""
@@ -125,7 +144,7 @@ def programs(H, picks, added=None):
                 series.append(dict(a, e=list(a['e'])))
             else:
                 s['e'] = sorted(s['e'] + a['e'], key=lambda e: (e.split('|')[3] or '9999', e))
-        if series: H[key] = {'s': series}
+        if series: H[key] = {'s': clearer(key, series)}
         else: H.pop(key, None)
     for key, serials in added.get('countdown', {}).items():  # countdown serials (c): a chapter a day to Christmas Eve
         H[key] = dict(H.get(key, {'s': []}), c=serials)

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Mission Control, fourth pass: what it takes to add Apollo 8 to 17 beside Apollo 11.
 
 Runs on GitHub's servers (the push workflow mission-missions.yml), which can reach the Archive. Writes beside itself:
@@ -15,7 +16,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
-UA = 'needle-and-dial Mission Control survey (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial Mission Control survey (https://github.com/Stargazer-Media/needle-and-dial)'
 RATE = 16000
 MISSIONS = ['Apollo8', 'Apollo9', 'Apollo10', 'Apollo11Audio', 'Apollo12Audio', 'Apollo14', 'Apollo15', 'Apollo16', 'Apollo17']
 

@@ -29,16 +29,37 @@ that branch, and commits what it made to it.
 
 - [ ] Its line in `src/stations.json`: `key`, `band`, `f`, `call`, `name`, `fmt`, `type` (`prog`, `music` or `feed`),
   `fill`, `say` (the line its voice audition reads), `motif` (its chime's three notes, after the voice in a break, and
-  alone until its announcer is recorded), `tune` (its interval signal), `rights` (its note in the About section), and
-  any rule of its own (`clock`, `longForm`, `songs`, `city`). A station that should reach the page a week at a time
-  from a given Monday takes `start`.
+  alone until its announcer is recorded), `tune` (its interval signal), `rights` (its note in the About section),
+  `inks` and `face` (its poster's, step 4), and any rule of its own (`clock`, `longForm`, `songs`, `city`). A station
+  that should reach the page a week at a time from a given Monday takes `start`.
 - [ ] Its key in `ORDER` in `tools/ndlib.py`, so the build and the snapshots carry its catalog.
 - [ ] A catalog of a new shape needs reading in the engine (`parseCatalog` in `src/engine/03-catalog.js`, and `buildStation` for its kind),
   with `tools/test_engine.js` auditing it; that test already audits every station's week by the rules in
   [schedule.md](schedule.md).
 - [ ] Credit its sources in the README's Credits, and in its `rights` note.
 
-## 4. Its sound
+## 4. Its poster
+
+Every station is a poster ([DESIGN.md](../DESIGN.md)): the page prints it live, takes its colors, and makes its preset's
+stamp, its row and its lock-screen picture from it. `tools/posters.py` needs numpy, Pillow, scipy and fontTools.
+
+- [ ] Its four `inks`: a ground, two colors to set against it and a dark key ink, all of them old printing's (dull).
+  The page's text is the key ink, so it has to read at 4.5:1 on the ground and on the paper, by day and by night, and
+  the ground has to be 10 or more in CIE Lab from every other station's. `lead` is the color its call letters are in:
+  1, the first, unless it says 2, and 3:1 or more on the ground. `tools/test_page_data.py` measures them all.
+- [ ] Its call letters, in a typeface of their own under an open license, named in `face` for Credits to thank:
+  `python3 tools/posters.py --letters <key> face.ttf`.
+- [ ] Its picture: a building that is the station (the detectives' diner under a fedora, the space station's rocket on
+  its pad), on a clear ground, 1,000 px or more, and its drawing: the same view in white lines on black, twice the
+  size, with what is thin (a wire, a mast, a railing) in light grey, 75%.
+  `python3 tools/posters.py --cut <key> picture.png drawing.png` parts them into the station's inks and prints the
+  small ones. Until there is one, `cp posters/plain-plates.webp posters/<key>-plates.webp` and
+  `python3 tools/posters.py <key>` give it a transmitter hut and its mast.
+- [ ] `node tools/icons.js` draws its picture for the lock screen, and the wide one that a link to it shows (`--links`
+  draws those alone). The link is its number on the dial, `needleanddial.com/640`, and the build gives it one from the
+  week before its first (`tools/site_pages.py`).
+
+## 5. Its sound
 
 - [ ] Measure its files: Actions, Measure a library, with the library `catalog`. It commits
   `catalog/measurements.json` and `catalog/levels.json` to the branch.
@@ -49,13 +70,65 @@ that branch, and commits what it made to it.
   its block in `tools/voices/scripts.txt`, with its please-stand-by (a `trouble:` line), recorded by the Voice package workflow (`tools/voices/package.py`), and the
   takes Matt approves put on the air with `python3 tools/voices/approve.py <recording> <key> --takes ...`.
 - [ ] Jingles, if it gets them: beds found and auditioned with `tools/jingles/beds.py` (the Jingle beds workflow), the
-  pick in `tools/jingles/jingles.json`, and each jingle approved in `audio/jingles/manifest.json`.
+  pick in `tools/jingles/jingles.json`, and the ones Matt approves put on the air with `python3 tools/jingles/approve.py`.
 
-## 5. Hear it, then launch it
+## 6. Hear it, then launch it
 
 - [ ] `python3 tools/build.py --next` writes `dist/next.html`: the live schedule with the new station on the dial.
   The label `preview` on the pull request puts it, and the branch's page, on the site for a phone (see
   [workflows.md](workflows.md)).
+- [ ] Its update in `src/updates.json`, dated its first day, with its pop-up: [Say it's new](#say-its-new), below. CI
+  fails without it.
 - [ ] Merge. Saturday's draft takes the catalog as it stands, so the station airs from the Monday after.
 - [ ] To bring it into a week already drafted: `python3 tools/snapshot.py --add <key> --week <Monday>`, which leaves
   every other station as drafted (see [runbook.md](runbook.md)).
+
+## Say it's new
+
+Every new station, and every major feature, is announced in a pop-up over the radio on the day it goes live, to those
+who knew the site before ([playback.md](playback.md)). That's a standing order (Matt, 28 December 2026: "automatically
+create a pop-up message announcing new stations when they go live and new major features every time one is
+implemented"), so nobody has to ask for one: it's written with the station or the feature and goes in with it, in the
+same pull request.
+
+Whatever listeners would notice has an update in `src/updates.json`, dated the day it reaches them; the Updates page
+has it under Coming up until then. Each update is one of three things, and says which:
+
+- **A major one has a `popup`.** A new station always is. So is a feature that people who listen every week would be
+  sorry to have missed: a hundred series joining the dial, a holiday's programs, the stations' weather, the radio as an
+  app. If in doubt, it's major.
+- **One that another's pop-up speaks for has that one's name:** `"popup": "classics"`. That's for updates of the same
+  day that are one piece of news to a listener, such as the comedies and the mysteries that came together.
+- **A small one says `"major": false`:** more of what's there already, one station's hour, a fix, a change of looks.
+
+`tools/test_updates.py` fails a pull request with a new station that no pop-up names on its first day, or an update
+that is none of the three. On main it only warns, so a publish never waits for an announcement.
+
+To write one:
+
+- `"popup": {"id": "840", "stations": ["kotw", "wemp"], "text": "By day it's KOTW, …"}`. The `id` is a name no other
+  has had, since a browser keeps the ones it has closed.
+- Its title is the update's, or one of its own (`"title"`) if that one is too long or the pop-up speaks for others too.
+  Either is short enough for two lines.
+- Its `text` has 280 letters at most: what this is, for someone who has never heard of it.
+- One or two `stations` are posters to press, and three to six are stamps. A feature that isn't on a few stations can
+  have a `link` to its place on the page instead: `["See the Radio Log", "#log"]`.
+- It shows from midnight Eastern to midnight on the update's date, and never again. So a feature that goes live in the
+  evening is dated the day after. A station's waits by itself until all its `stations` are on the dial, so a launch
+  that's hours late holds it back, but one that slips by a day or more needs the date moved, or nobody sees it.
+- Two of the same day share the box, in the order they have in the file: put the bigger news first.
+- Look it over with `?popup=840` after the page's address (`?popup=pirates,classics` for two), by day and by night, on
+  a phone too. `tools/test_popups.js` opens each on nine screens, and those of a day together. It asks for a line to
+  spare, since Safari may take one more for the same words than Chrome does.
+
+Before it goes on the site:
+
+- **Show Matt pictures of it, on a computer and on a phone, as soon as it's made** (Matt, 28 December 2026: "show me
+  pop-ups when you generate them").
+- **Go over it with [Impeccable](https://github.com/pbakaus/impeccable), and adjust what that finds** (Matt, the same
+  day: "check each pop-up with Impeccable and make adjustments if necessary before they are pushed to the site"). Its
+  scan and its measures run on the built page with the pop-up up, at 1280x800 and at 390x844: `impeccable detect
+  --viewport 390x844 ADDRESS`, and `impeccable measure align --selector '#pop' --viewport 390x844 ADDRESS`. Its
+  `clarify` pass is for the words and its `polish` pass for the whole. A new layout, or two that share a box for the
+  first time, gets its `critique` too, whose reviewer comes to them fresh: the first one saw that on a phone held
+  sideways nothing showed there was a second announcement, which every check here had passed.

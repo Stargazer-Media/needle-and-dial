@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/06-sun.js, part of the schedule engine (src/engine.js): the sun over Ottumwa, Iowa, which decides who has
 // 840 on the dial.
 //
@@ -67,6 +68,8 @@ function frameDaytimer(S, week, P, segs) {
     for (const g of segs) {
       const s0 = Math.max(a, g.s), s1 = Math.min(b, g.s + g.d);
       if (s1 <= s0) continue;
+      // A newscast starts at its beginning and ends at its end, so one the sun cuts gives its seconds to the interval signal.
+      if (g.k === 'news' && s1 - s0 < g.d) { push({ k: 'interval' }, s0, s1 - s0); continue; }
       const o = Object.assign({}, g);
       if (isFileSeg(g) && s0 > g.s) {
         const lead = g.lead || 0, at = (g.skip || 0) + Math.max(0, s0 - g.s - lead); // where the recording is by then

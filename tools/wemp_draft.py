@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's weeknights, 1 to 5 AM Eastern: Art Bell's Coast to Coast AM, each night the show of the same date.
 
 Matt's calls of 9 and 10 Dec 2026: WEMP, News/Talk 840, New York, is a news and talk station at night; the 1 to 5 AM
@@ -15,7 +16,8 @@ fourth pass's artbell part):
   3. else the nearest date, up to three days off, in the year sharing the calendar, but not another drafted night's
      own date.
 A night counts if it is one recording of two hours or more (a shorter one is a fragment of a night; a night in
-several files isn't measured file by file yet), and no show airs twice in the draft.
+several files isn't measured file by file yet) and really is that night's (ANOTHER_NIGHT), and no show airs twice in
+the draft.
 
 Under Coast to Coast AM's clock an hour of air holds 43:40 of the show, so the block holds 2 h 55 min: a typical
 night (2.7 h) runs out about 13 minutes early. For what's left, the show plays again from the top, as the clock's own
@@ -36,7 +38,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, os.path.join(ROOT, 'research', 'wemp'))
 import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts them)
 import c2c_find  # noqa: E402  (Art Bell's breaks, measured)
-import wemp_points as WP  # noqa: E402  (what a catalog has aired)
+import wemp_days  # noqa: E402  (what a catalog has aired, and the programs chosen for a day)
 
 # Coast to Coast AM's clock (Premiere Networks, effective 12 Oct 2011; Matt's upload of 9 Dec 2026), [at, len, kind]
 # in seconds after the hour, as src/engine/06-talk.js reads a clock.
@@ -49,6 +51,9 @@ SPARE = 900  # the first hour again runs this much past what the block holds, so
 SHOW_ORDER = ['Coast to Coast AM', 'Dreamland', 'Somewhere in Time']
 EASTERN = dt.timezone(dt.timedelta(hours=-5))  # the block's hours: standard time; a weeknight block never spans a change
 EDT = dt.timezone(dt.timedelta(hours=-4))
+# Never drafted, by the date the Archive has them under: the recording is another night's
+ANOTHER_NIGHT = {'1999-02-19': "30 March 1999's, as the network's announcer says four times in it",
+                 '1999-02-24': "24 November 1999's, the night before Thanksgiving, as it says itself: the Archive has it under that date too"}
 BELL_SHOWS = ('c2c', 'mitdbell')  # the catalog's shows from his nights here: weeknights and Saturdays, Sundays' Midnight in the Desert
 
 
@@ -76,7 +81,7 @@ def topic(fname):
 
 def usable(best, key, used):
     b = best.get(key)
-    return bool(b) and len(b['files']) == 1 and b['secs'] >= FULL and not b.get('stream') and key not in used
+    return bool(b) and len(b['files']) == 1 and b['secs'] >= FULL and not b.get('stream') and key not in used and key not in ANOTHER_NIGHT
 
 
 def own(night):
@@ -148,7 +153,7 @@ def own_pieces(item, f, title, breaks, secs, hours):
 
 
 def draft(monday, weeks, best, measured=None, history=None):
-    """history: {show: {date, ...}}, what the weeks before have played (wemp_points.aired()): Bell's nights among them
+    """history: {show: {date, ...}}, what the weeks before have played (wemp_days.aired()): Bell's nights among them
     aren't drafted again."""
     used, out, rows = {d for k in BELL_SHOWS for d in (history or {}).get(k, ())}, {}, []
     nights = [monday + dt.timedelta(days=7 * w + n) for w in range(weeks) for n in range(5)]
@@ -215,7 +220,7 @@ def main():
     if monday.weekday():
         sys.exit(f'{a.monday} is not a Monday')
     best = json.load(gzip.open(a.data, 'rt', encoding='utf-8'))['best']
-    cat, rows = draft(monday, a.weeks, best, own_breaks(a.clocks), WP.aired(a.aired, monday, BELL_SHOWS[1])[0])
+    cat, rows = draft(monday, a.weeks, best, own_breaks(a.clocks), wemp_days.aired(a.aired, monday, BELL_SHOWS[1])[0])
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'weeknights.json'), 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=1)

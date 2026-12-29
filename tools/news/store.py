@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Where the news's recordings are kept: the news-audio branch, not main. A day's news is some 3 MB, every day of the
-year, which main's 200 MB (tools/test_repo.py) couldn't hold for long, nor its history (audit P2: clips go to a branch
+year, which main's 300 MB (tools/test_repo.py) couldn't hold for long, nor its history (audit P2: clips go to a branch
 that holds only what it needs, replaced each time). So the branch holds the recordings of the days still to air and
 the last KEEP_DAYS days, those a week drafted and not yet over names, and their manifest (tools/news/record.py's, a day
 at a time); catalog/news.json on main names the files a day airs (tools/news/approve.py), and the build fetches those
@@ -19,7 +20,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 REPO = os.environ.get('ND_REPO') or ROOT  # the clone to ask git in: a scratch copy of the tree (tools/test_next_week.py) has none of its own
 BRANCH = 'news-audio'
 SITE = 'gh-pages'  # the site as it is on the air, its newscasts in audio/news/
-REF = 'refs/remotes/origin/' + BRANCH
 KEEP_DAYS = 21  # days back a recording stays: a week whose snapshot is late still finds its news (tools/build.py in_effect)
 NOTE = ('The news\'s recordings (tools/news/store.py): each day\'s pieces as tools/news/record.py made them, for the days '
         'still to air and the last few. catalog/news.json on main names the ones that air.')
@@ -87,8 +87,9 @@ def add(run, store, today=None, catalog=None, snapshots=None):
 
 def fetch_branch(branch=BRANCH):
     """A branch from GitHub, as refs/remotes/origin/<branch> in this clone (a shallow fetch: one commit; the news-audio
-    branch holds no history)."""
-    r = subprocess.run(['git', '-C', REPO, 'fetch', '-q', '--depth=1', 'origin', f'+refs/heads/{branch}:refs/remotes/origin/{branch}'], capture_output=True, text=True)
+    branch holds no history). No tags: the newest site/ one would come along as a single commit too, and cut main's own
+    history short there, so the next merge of main would start from the wrong base."""
+    r = subprocess.run(['git', '-C', REPO, 'fetch', '-q', '--depth=1', '--no-tags', 'origin', f'+refs/heads/{branch}:refs/remotes/origin/{branch}'], capture_output=True, text=True)
     return r.returncode == 0, r.stderr.strip()
 
 
@@ -123,26 +124,26 @@ def get(names, dest, branches=(BRANCH, SITE)):
                 f.write(r.stdout)
             got.append(n)
         if got and branch == SITE:
-            print(f"{'::warning::' if os.environ.get('GITHUB_ACTIONS') else ''}news: {len(got)} from the site's own copy, which the {BRANCH} branch hasn't: {', '.join(got[:5])}{' …' if len(got) > 5 else ''}")
+            print(f"{'::warning::' if os.environ.get('GITHUB_ACTIONS') else ''}news: {len(got)} from the site's own copy, which the {branches[0]} branch hasn't: {', '.join(got[:5])}{' …' if len(got) > 5 else ''}")
         missing = [n for n in missing if n not in got]
     return missing, '; '.join(said)
 
 
-def get_all(dest):
+def get_all(dest, branch=BRANCH):
     """The whole branch into dest: its manifest and every file it keeps (approve.py's, and news.yml's before it adds a
-    recording). Nothing, if the branch isn't there yet; a failure to reach it stops, so a store is never replaced by a
-    recording alone."""
+    recording; the weather's branch too: tools/weather/shelf.py). Nothing, if the branch isn't there yet; a failure to
+    reach it stops, so a store is never replaced by a recording alone."""
     os.makedirs(dest, exist_ok=True)
-    r = subprocess.run(['git', '-C', REPO, 'ls-remote', '--exit-code', 'origin', f'refs/heads/{BRANCH}'], capture_output=True, text=True)
+    r = subprocess.run(['git', '-C', REPO, 'ls-remote', '--exit-code', 'origin', f'refs/heads/{branch}'], capture_output=True, text=True)
     if r.returncode == 2:
-        print(f'store: no {BRANCH} branch yet')
+        print(f'store: no {branch} branch yet')
         return
-    ok, err = fetch_branch()
+    ok, err = fetch_branch(branch)
     if r.returncode or not ok:
-        sys.exit(f"can't fetch the {BRANCH} branch: {r.stderr.strip() or err}")
+        sys.exit(f"can't fetch the {branch} branch: {r.stderr.strip() or err}")
     with tempfile.TemporaryDirectory() as t:
         tar = os.path.join(t, 'store.tar')
-        subprocess.run(['git', '-C', REPO, 'archive', '-o', tar, REF], check=True)
+        subprocess.run(['git', '-C', REPO, 'archive', '-o', tar, f'refs/remotes/origin/{branch}'], check=True)
         subprocess.run(['tar', '-xf', tar, '-C', dest], check=True)
 
 
@@ -155,8 +156,8 @@ def recorded(where, day, c):
 
 
 def todo(where, days):
-    """The days whose copy the store hasn't recorded as it stands: a piece missing or recorded from other copy, or the
-    day's date line changed."""
+    """The days whose copy the store hasn't recorded as it stands: a piece missing, recorded from other copy or no longer in
+    it, or the day's date line changed."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import newscopy
     sm = os.path.join(where, 'manifest.json')
@@ -166,7 +167,8 @@ def todo(where, days):
         if not os.path.exists(newscopy.path(day)):
             continue
         c, _ = newscopy.read(day, said)
-        if set(recorded(where, day, c)) != set(c['p']) or have.get(day, {}).get('src') != c['src']:
+        was = have.get(day, {})
+        if set(recorded(where, day, c)) != set(c['p']) or set(was.get('pieces', {})) - set(c['p']) or was.get('src') != c['src']:
             out.append(day)
     return out
 

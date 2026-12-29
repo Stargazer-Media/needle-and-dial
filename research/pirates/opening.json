@@ -1,0 +1,73 @@
+{
+"note": "What is laid out by hand: a station's first hours on the air, and the days kept for something (plan558.py, plan879.py). Rows as in weeks/: [seconds into the week, item, file, from, to] on 558, [seconds into the week, [[item, file, from, to], ...]] on 87.9.",
+"am558": {"2027-01-04": [
+  [0, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0500-0501  L558 - Ric Harris - Official Opening Announcement.mp3", 0, 60],
+  [75, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.23  0955-1041  L558  Continuous Music Test.mp3", 0, 1345],
+  [1440, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0524-0600  L558 - Ric Harris - First Day.mp3", 0, 1710],
+  [3600, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0600-0634  L558 - Ric Harris - First Day.mp3", 0, 2056],
+  [7200, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0700-0800  L558 - Ric Harris - First Day.mp3", 0, 3710],
+  [10925, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0800-0900  L558  Rick Harris.mp3", 95, 3638],
+  [14520, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0900-1000  L558  Rick Harris.mp3", 130, 3596],
+  [18120, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  1002-1102  L558  David Lee Stone.mp3", 0, 3642],
+  [21780, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  1102-1203  L558  David Lee Stone.mp3", 30, 3649],
+  [30600, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  1330-1500  L558  David Lee Stone.mp3", 0, 4824],
+  [36000, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  1500-1610  L558  Jessie Brandon.mp3", 0, 4192],
+  [40320, "1984-05-24-thu-1900-2000-laser-558-jessie-brandon-first-day-steve-masters-news", "1984 05 24 Thu 1600-1700 Laser 558 - Jessie Brandon - First Day (Steve Masters - News).mp3", 700, 3517],
+  [43200, "1984-05-24-thu-1900-2000-laser-558-jessie-brandon-first-day-steve-masters-news", "1984 05 24 Thu 1700-1740 Laser 558 - Jessie Brandon - First Day (Steve Masters - News).mp3", 0, 2317],
+  [47820, "1984-05-24-thu-1900-2000-laser-558-jessie-brandon-first-day-steve-masters-news", "1984 05 24 Thu 1817-1900 Laser 558 - Jessie Brandon - First Day.mp3", 0, 2572],
+  [50460, "1984-05-24-thu-1900-2000-laser-558-jessie-brandon-first-day-steve-masters-news", "1984 05 24 Thu 1900-2000 Laser 558 - Jessie Brandon - First Day (Steve Masters - News).mp3", 30, 3638],
+  [56400, "1984-05-24-laser-558-1984-05-24-thu-2040-2218-steve-masters-improved", "1984 05 24    Laser 558 1984 05 24 Thu 2040-2218  - Steve Masters (improved).mp3", 0, 5985]
+],
+"2027-03-22": [
+  [356386, "g-0232-caroline-19790511-1600-1811-rob-hudson-ds-toornvliet-tom-hardy-gangboord-gemeente", "G0114RNI-19710409-0700-0900-TonyAllan.mp3", 0, 7186],
+  [363586, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "001 Caroline Top-500 500-438 19840420-1000-1413-40.mp3", 0, 15268],
+  [378868, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "002 Caroline Top-500 448-367 19840420 2243-+1641-1900-40.mp3", 2576, 19694],
+  [396000, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "001 Caroline Top-500 500-438 19840420-1000-1413-40.mp3", 0, 15268],
+  [411282, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "002 Caroline Top-500 448-367 19840420 2243-+1641-1900-40.mp3", 1916, 19694],
+  [429074, "rni-115-a-graham-gill-12.4.74", "RNI 115A  GRAHAM GILL 12.4.74.MP3", 0, 4049],
+  [433137, "1978-01-01-1827-2107-stuart-russel-roger-matthews", "1978 08 14   Martin Fisher.mp3", 0, 8355],
+  [449986, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "003 Caroline Top-500 366-308 19840421 1000-1414-40.mp3", 0, 15090],
+  [465286, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "004 Caroline Top-500 308-248 19840421 1415-1829-40.mp3", 0, 15197],
+  [480526, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "005 Caroline Top-500 248-241 19840421 1829-1900-40.mp3", 0, 1999],
+  [485806, "1976-00-00-r-caroline-tony-allen-re-la-album-1-min", "1976 04 17 Sat 1857-1926 R Caroline (259m) - Mark Lawrence - Easter Saturday - 12th Birthday.mp3", 0, 1748],
+  [493186, "1974-00-00-car-189-mi-amigo-74-and-tony-allen", "1974 04 13 2100-2235-BrianAnderson-SchoolsOut.mp3", 0, 5727],
+  [498927, "1974-00-00-car-189-mi-amigo-74-and-tony-allen", "1974 04 13 2235-2300-BrianAnderson-AlbumTop40.mp3", 0, 1523],
+  [500464, "rni-289-a-robin-banks-13.4.74", "RNI 289A ROBIN BANKS 13.4.74.MP3", 558, 2029],
+  [503986, "1974-00-00-car-189-mi-amigo-74-and-tony-allen", "1974 04 14 Sun 0000-0100 R Caroline (259m) - Bob Noakes - 10 Years.mp3", 0, 3352],
+  [507352, "1974-00-00-car-189-mi-amigo-74-and-tony-allen", "1974 04 14 Sun 0100-0200 R Caroline (259m) - Norman Barrington - 10 Years.mp3", 0, 3705],
+  [511071, "1974-00-00-car-189-mi-amigo-74-and-tony-allen", "1974 04 14 Sun 0200-0300 R Caroline (259m) - Norman Barrington, Mike Hagler, Samantha Dubois .mp3", 0, 3521],
+  [514606, "1974-00-00-car-189-mi-amigo-74-and-tony-allen", "1974 04 14 Sun 0300-0350 R Caroline (259m) - Samantha Dubois .mp3", 0, 3080],
+  [517700, "car-15-a-tenth-birthday-14.4.74", "CAR 15A TENTH BIRTHDAY 14.4.74.MP3", 0, 5085],
+  [522799, "car-223-easter-tests-15.4.79", "CAR 223 EASTER TESTS 15.4.79.MP3", 0, 5576],
+  [528466, "1977-00-00-stuart-russell-caroline", "1977 04 10 Sun 0857-0955 R Caroline (319m) - Mark Lawrence, Stuart Russell (Easter Sunday).mp3", 0, 3424],
+  [532786, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "006 Caroline Top-500 240-185 19840422 1000-1412-40.mp3", 0, 14978],
+  [547966, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "007 Caroline Top-500 185-127 19840422 1413-1829-40.mp3", 0, 15130],
+  [563110, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "008 Caroline Top-500 128-120 19840423 0321-0400-40.mp3", 526, 2366],
+  [564964, "53-1964-03-29-sun-1630-1800-r-caroline-199m-chris-moore-simon-dee-some-edits", "#53 1964 03 29 Sun 1630-1800 R Caroline (199m) - Chris Moore & Simon Dee (some edits).mp3", 0, 4135],
+  [569113, "1978-01-01-1827-2107-stuart-russel-roger-matthews", "1978 03 26 Sun - R Mi Amigo (319m) - Celebrating Caroline's 14th Birthday (24 mins).mp3", 0, 1496],
+  [570623, "car-110-lawrence..-stevens-26.3.78", "CAR 110 LAWRENCE..STEVENS 26.3.78.MP3", 1829, 3666],
+  [572474, "car-198-top-50-albums-26.3.78", "CAR 198  TOP 50 ALBUMS 26.3.78.MP3", 0, 5168],
+  [577656, "car-118-a-top-50-albums-cont-26.3.78", "CAR 118A TOP 50 ALBUMS CONT 26.3.78.MP3", 0, 1732],
+  [579518, "1974-04-14-graham-gill-request-show-on-rni", "1974 04 14 Graham Gill Request Show on RNI.mp3", 0, 6586],
+  [586118, "car-85-c-roger-kent-on-rni-14.4.74", "CAR 85C ROGER KENT ON RNI 14.4.74.MP3", 0, 633],
+  [586786, "rni-285-a-rob-eden-contempory-music-show-15.4.74", "RNI 285A ROB EDEN CONTEMPORY MUSIC SHOW 15.4.74.MP3", 0, 3314],
+  [590114, "car-228-reopening-on-15.4.79-allen-and-degraff", "CAR 228 REOPENING ON 15.4.79 ALLEN AND DEGRAFF.MP3", 0, 4611],
+  [594739, "59-caroline-aaf-imported", "#59 caroline_AAF_Imported.mp3", 0, 3323],
+  [598076, "47-790415-caroline-319-1930-2013-tom-hardy", "#47 790415_caroline_319_1930-2013_tom_hardy_+.mp3", 0, 2994],
+  [601084, "car-39-b-rob-hudson-15.4.79", "CAR 39B ROB HUDSON 15.4.79.MP3", 0, 3637]
+],
+"2027-03-29": [
+  [14386, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "009 Caroline Top-500 119-115 19840423 1000-1023-40.mp3", 0, 1418],
+  [15826, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "010 Caroline Top-500 115-055 19840423 1024-1436-40.mp3", 0, 15158],
+  [31306, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "011 Caroline Top-500 054-001 19840423 1442-1905-40.mp3", 0, 15651],
+  [46971, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "009 Caroline Top-500 119-115 19840423 1000-1023-40.mp3", 0, 1418],
+  [48403, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "010 Caroline Top-500 115-055 19840423 1024-1436-40.mp3", 0, 15158],
+  [63575, "002-caroline-top-500-448-367-19840420-2243-1641-1900-40", "011 Caroline Top-500 054-001 19840423 1442-1905-40.mp3", 0, 15651]
+]},
+"fm879": {"2027-01-04": [
+  [0, [["stranger_mutiny_radio", "StrangerInAStrangeLand-20080913.mp3", 0, 7124]]]
+],
+"2027-03-29": [
+  [3600, [["anything_goes_04_24_11", "Anything Goes/anything_goes_04_24_11.mp3", 0, 11073]]]
+]}
+}

@@ -1,10 +1,12 @@
+# SPDX-License-Identifier: MPL-2.0
 """Tests for the code that decides what airs (audit T1, 2 Dec 2026): python3 tools/test_builders.py
 
 1. Each catalog builder, run in a scratch folder from its committed inputs, makes its committed output again, byte for
    byte: 6925's library, the Jukebox's, Mission Control's catalog, the Christmas picks and the library build's (Matt's
    picks of 5 Dec: the Christmas programming's additions and the programming made again with them; the Gramophone's,
    Free Form's, the Taper's Section's and Nocturne's additions, the last two stations' second round among them; the
-   old-time radio stations' and Story Hour's whole libraries). A change to a builder's
+   old-time radio stations' and Story Hour's whole libraries, Laugh Line's classic comedies and the other stations'
+   classic series picked from their copies among them; Easter's programs, with the page they're heard on before they air). A change to a builder's
    parsing or rules then shows in this test until its catalog is built again and committed, so every change to what
    airs is a change someone reviews. The builders screened with a private list run without it (--no-screen), from
    the holds they recorded (held.json), as CI has no list.
@@ -25,8 +27,21 @@
 8. Every side of the Gramophone's catalog has been measured (6 Dec), every year's and its Sunday hour's: the measuring
    that goes by what plays now (its catalog library) would leave a year's records unmeasured until they air, as it
    would have 1926's, so records added to its catalog wait for the measuring's gramophone library before they merge.
+9. 558's weeks air one tape of each show (28 Dec 2026): none that another tape stands for (research/pirates/copies.py), and
+   none that comes back, itself or as a tape with a stretch of the same recording, in less than plan558.py's fewest weeks,
+   but for the hours laid out by hand. And a day that a ship is remembered for has that ship's tapes of it, each on its own
+   date: John Peel's last night on Radio London starts at midnight on 14 August, not a night later.
+10. The comedies' titles, off their files and the radio index, read as titles do (research/comedies/pick.py, 28 Dec). Of a
+   broadcast's copies a whole one airs before one with its commercials cut out, unless that one is far clearer (hear.py),
+   and a show filed under another's name stands by itself once it's titled by hand (copies.py). An episode that series.json
+   keeps for a holiday by hand is off the year-round schedule, and one it lets go is on it.
+11. A better copy of a broadcast airs in the place of its set's: a sound one for a damaged one (research/library/swaps.json,
+   28 Dec 2026), and one posted clearer since (clearer_swaps.json.gz, research/comedies/clearer.py), under its title and
+   date, and the first one doesn't; and the build takes the lists the same way however often it runs.
+12. What counts as another copy of a show, and what makes one better than the one on the air (clearer.py, 29 Dec 2026).
 """
 import collections
+import gzip
 import json
 import os
 import pathlib
@@ -35,6 +50,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'research' / 'numbers'))
@@ -56,9 +72,9 @@ BUILDS = [
     ('research/numbers/curate.py', ['--no-screen'], ['research/numbers', 'catalog/measurements.json', 'src/stations.json'],
      ['catalog/numbers.json', 'research/numbers/held.json', 'research/numbers/curate.md']),
     ('research/jukebox/catalog.py', ['--no-screen'], ['research/jukebox', 'catalog/measurements.json', 'src/stations.json'],
-     ['catalog/jukebox.json', 'research/jukebox/held.json', 'research/jukebox/left-out.json']),
+     ['catalog/jukebox.json', 'research/jukebox/held.json', 'research/jukebox/left-out.json', 'research/jukebox/easter.json']),
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
-    ('research/christmas/curate.py', [], ['research/christmas'], ['research/christmas/picks.json']),
+    ('research/christmas/curate.py', [], ['research/christmas', 'research/library/sermons.json'], ['research/christmas/picks.json']),
     # Matt's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).
     ('research/library/build.py', ['christmas'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/holiday.json',
@@ -72,25 +88,40 @@ BUILDS = [
       *[f'catalog/{k}.json' for k in ('gramophone', 'freeform', 'tapers', 'nocturne', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh')]],
      ['catalog/gramophone.json', 'research/gramophone/held.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json',
       'catalog/holiday.json']),
+    # The recording of each broadcast of Laugh Line's classic comedies (28 Dec), from what was heard of its copies.
+    ('research/comedies/pick.py', [], ['research/comedies', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json'], ['research/library/comedypicks.json.gz']),
+    # And of the classic series of Whodunit, Midnight, Rocket and Prairie, by the same scripts.
+    ('research/comedies/pick.py', ['--classics'], ['research/comedies', 'research/classics', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json'],
+     ['research/library/classicpicks.json.gz']),
     # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
-     ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json', *[f'catalog/{k}.json' for k in OTR]],
+     ['research/library', 'research/comedies', 'research/classics', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
+      *[f'catalog/{k}.json' for k in OTR]],
      [f'catalog/{k}.json' for k in OTR]),
     # And Story Hour's whole library (Matt's picks of 5 Dec), one reading of each story by the measuring.
     ('research/library/build.py', ['storytime'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/storytime.json', 'catalog/measurements.json', 'catalog/holiday.json'],
      ['catalog/storytime.json']),
-    # And the commercials and announcements for WEMP's breaks (audit A16, 22 Dec 2026), into its catalog as it stands.
-    ('research/spots/build.py', [], ['research/spots', 'research/library/spots.json.gz', 'tools/wemp_week.py', 'tools/wemp_points.py', 'tools/ndlib.py',
-                                     'src/stations.json', 'src/site.json', 'catalog/wemp.json'],
-     ['catalog/wemp.json']),
+    # And the commercials and announcements for WEMP's breaks and KOTW's (audit A16, 22 Dec 2026), and the old-time radio
+    # stations' commercials (27 Dec), into their catalogs as they stand.
+    ('research/spots/build.py', [], ['research/spots', 'research/library/spots.json.gz', 'tools/wemp_week.py', 'tools/wemp_days.py', 'tools/wemp_points.py', 'tools/mp3_marks.py', 'tools/ndlib.py',
+                                     'src/stations.json', 'src/site.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json'],
+     ['catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json']),
+    # And the AM and FM pirates' weeks (Matt's go of 27 Dec 2026), from what plan558.py and plan879.py laid out.
+    ('research/pirates/build.py', [], ['research/pirates', *[f'research/library/{p.name}' for p in sorted((ROOT / 'research' / 'library').glob('pirates_whole_*.json.gz'))]],
+     ['catalog/fm879.json', 'catalog/am558.json']),
+    # And Easter's programs, on the dates of the year they stand for.
+    ('research/easter/build.py', ['--year', json.loads((ROOT / 'catalog' / 'easter.json').read_text(encoding='utf-8'))['from'][:4]],
+     ['research/easter', 'research/library', 'research/archive.py', 'research/scrub.py', 'research/jukebox/easter.json',
+      *[f'catalog/{k}.json' for k in ('whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'nocturne', 'tapers', 'numbers', 'jukebox')]],
+     ['catalog/easter.json']),
 ]
 # What a build without the list says about it differs from what a screened one says: the line that says so is left
 # out of the comparison.
 SCREEN_LINE = re.compile(r'^(Screened:|\*\*Not screened\*\*).*\n', re.M)
 INPUT_TOO = {'research/numbers/held.json', 'research/jukebox/held.json', 'catalog/holiday.json', 'research/gramophone/held.json',
              'catalog/gramophone.json', 'catalog/freeform.json', 'catalog/tapers.json', 'catalog/nocturne.json',
-             'catalog/storytime.json', 'catalog/wemp.json', *[f'catalog/{k}.json' for k in OTR]}  # read, then written back
+             'catalog/storytime.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json', *[f'catalog/{k}.json' for k in OTR]}  # read, then written back
 for script, args, reads, writes in BUILDS:
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
@@ -108,12 +139,27 @@ for script, args, reads, writes in BUILDS:
             check(False, f'{script} stopped: {(run.stderr or run.stdout).strip()[-300:]}')
             continue
         for w in writes:
-            got = (tmp / w).read_text(encoding='utf-8') if (tmp / w).exists() else None
-            want = (ROOT / w).read_text(encoding='utf-8')
+            read = (lambda f: gzip.decompress(f.read_bytes())) if w.endswith('.gz') else (lambda f: f.read_text(encoding='utf-8'))
+            got, want = read(tmp / w) if (tmp / w).exists() else None, read(ROOT / w)
             if w.endswith('.md'):
                 got, want = (SCREEN_LINE.sub('', got) if got else got), SCREEN_LINE.sub('', want)
             check(got == want, f'{script} makes {w} other than committed: build it again and look at the difference')
         print(f'{script}: {", ".join(writes)} as committed')
+
+# And the page Easter's programs are heard on before they air: a row for every recording picked, each with a file, a
+# length and, where it has a place to jump to, a list of them (the page's script stops at anything else).
+with tempfile.TemporaryDirectory() as tmp:
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'easter' / 'listen.py'), '--out', tmp], check=True, capture_output=True, timeout=120)
+    page = (pathlib.Path(tmp) / 'easter.html').read_text(encoding='utf-8')
+    rows = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)[1])
+    H = json.loads((ROOT / 'catalog' / 'easter.json').read_text(encoding='utf-8'))
+    easters = {f"{x['i']}/{e.split('|')[0]}" for c in H.values() if isinstance(c, dict) for x in [*c.get('s', []), *c.get('p', []), *c.get('w', [])] for e in x.get('e') or x['t']}
+    easters |= {'/'.join(e.split('|')[:2]) for k in ('gramophone', 'jukebox') for e in H.get(k, {}).get('e', [])}
+    got = {urllib.parse.unquote(r['u'].split('/download/')[1]) for r in rows if '/download/' in r['u']}
+    check(got == easters, f"the page of Easter's programs: {len(easters - got)} of the catalog's not on it, {len(got - easters)} not in the catalog: {sorted(easters ^ got)[:3]}")
+    odd = [r['t'] for r in rows if not r['d'] > 0 or not isinstance(r.get('j', []), list) or ('/download/' not in r['u'] and not (pathlib.Path(tmp) / r['u']).exists())]
+    check(not odd, f"the page of Easter's programs: {len(odd)} rows it can't play: {odd[:3]}")
+    print(f"the page of Easter's programs: {len(rows)} rows, every one of the catalog's {len(easters)} recordings on it")
 
 # 2. 6925's name parser, case by case.
 cases = json.loads((ROOT / 'tools' / 'fixtures' / 'aircheck-names.json').read_text(encoding='utf-8'))['cases']
@@ -303,12 +349,41 @@ left = [p[4] for p in sides if (p[0], p[1]) not in tried]
 check(not left, f"the Gramophone: {len(left)} sides not measured ({', '.join(left[:3])}): run the measuring's gramophone library")
 if not left:
     print(f"the Gramophone: all {len(sides)} sides measured, every year's and its Sunday hour's")
-# So are the commercials and announcements for WEMP's breaks, which its weeks carry only once they're drafted.
-spots = [(g['i'], *e.split('|')) for g in json.loads((ROOT / 'catalog' / 'wemp.json').read_text(encoding='utf-8')).get('fl', []) for e in g['e']]
-left = [p[3] for p in spots if (p[0], p[1]) not in tried]
-check(not left, f"WEMP's breaks: {len(left)} spots not measured ({', '.join(left[:3])}): run the measuring's spots library")
-if not left:
-    print(f"WEMP's breaks: all {len(spots)} commercials and announcements measured")
+# Its sermons (Matt's calls of 27 Dec 2026): those picked by hand, each with its mark, in the order they take their turns,
+# a week each: no preacher two weeks running, the last week of a round and the first of the next among them. One left out
+# says why, and the Jukebox's sides are left to it (Matt's call, the same day). A preacher's songs are in the hour, unmarked.
+talks = json.loads((ROOT / 'research' / 'library' / 'sermons.json').read_text(encoding='utf-8'))
+marked, turns = [p for p in sides if p[7:] == ['sermon']], [r['a'] for r in talks['air']]
+check(marked == [[r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a'], '', 'sermon'] for r in talks['air']], "the Gramophone's sermons aren't sermons.json's, in its order, with their mark")
+close = [a for a, b in zip(turns, turns[1:] + turns[:1], strict=True) if a == b]
+check(not close, f"the Gramophone's sermons: {', '.join(close)} two weeks running")
+airs = [r for name in ('air', 'season', 'readings', 'songs') for r in talks[name]]
+check(all(r.get('heard') for r in airs), 'a sermon, a reading or a song to air that has not been heard right through yet (heard in research/library/sermons.json; research/library/sermons.py)')
+check(not [r for r in airs if r['i'].startswith('loc-jukebox')], "one of the Jukebox's sides among the Gramophone's sermons (Matt's call of 27 Dec 2026: they stay the Jukebox's)")
+check(all([r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a']] in sides for r in talks['songs']), "a preacher's song that isn't among the hour's records, by its year, or is marked as a sermon")
+check(all(r.get('why') for r in talks['out']), 'a sermon left out without saying why (research/library/sermons.json)')
+for r in talks['season']:
+    check(r['i'] in (ROOT / 'research' / r['for'].lower() / 'picks.json').read_text(encoding='utf-8'), f"{r['t']}, a sermon kept for {r['for']}, isn't among its picks")
+# And the page they're heard on before they air (research/library/listen.py): each of them, with what it says or why it's out.
+with tempfile.TemporaryDirectory() as tmp:
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'library' / 'listen.py'), '--out', tmp], check=True, capture_output=True, timeout=120)
+    page = (pathlib.Path(tmp) / 'sermons.html').read_text(encoding='utf-8')
+    rows = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)[1])
+    check([(r['t'], r['d']) for r in rows] == [(r['t'], r['d']) for k in ('air', 'season', 'songs', 'out') for r in talks[k]] and all(r['n'] for r in rows), "the page of the Gramophone's sermons isn't sermons.json's, each with a line on it")
+print(f"the Gramophone's sermons: {len(marked)}, a week each, no preacher two weeks running")
+# So are the commercials and announcements for WEMP's breaks and KOTW's, which their weeks carry only once they're drafted,
+# and the old-time radio stations' commercials.
+for key, whose in (('wemp', "WEMP's breaks"), ('kotw', "KOTW's breaks"), ('ads', "the old-time stations' breaks")):
+    spots = [(g['i'], *e.split('|')) for g in json.loads((ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8')).get('fl', []) for e in g['e']]
+    left = [p[3] for p in spots if (p[0], p[1]) not in tried]
+    check(not left, f"{whose}: {len(left)} spots not measured ({', '.join(left[:3])}): run the measuring's spots library")
+    if not left:
+        print(f"{whose}: all {len(spots)} commercials and announcements measured")
+# And Easter's programs, each of which has one day to play: one the measuring couldn't fetch would be a silence there.
+sound = {f"{m['id']}/{m['f']}" for m in json.loads((ROOT / 'catalog' / 'measurements.json').read_text(encoding='utf-8'))['files'] if not m.get('error')}
+check(easters <= sound, f"Easter's programs: {len(easters - sound)} not measured, or not there to be ({', '.join(sorted(easters - sound)[:3])}): run the measuring's easter library")
+if easters <= sound:
+    print(f"Easter's programs: all {len(easters)} recordings measured")
 
 # The Jukebox's records in parts (research/jukebox/catalog.py part_sets; Matt's principle, 3 Dec: a record in parts plays
 # whole): a title's part however the Library writes it, and only whole sets, one performer's in one year, marked.
@@ -353,7 +428,10 @@ check(jbc.EASTER.pattern.startswith(lib.SACRED_EASTER.pattern), "the Jukebox's E
 titles = [line.split('|')[4] for line in json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))['e']]
 check(not any(jbc.easter(t) for t in titles), f"the Jukebox: Easter records play all year: {[t for t in titles if jbc.easter(t)][:5]}")
 check('Resurrection of Ukraine' in titles and 'Inneggiamo il signor' not in titles, "the Jukebox: a patriotic song held for Easter, or Cavalleria's Easter hymn playing")
-check(left.get('Easter') == 38, f"the Jukebox: {left.get('Easter')} Easter sides kept for Easter, not 38")
+kept = [line.split('|') for line in json.loads((ROOT / 'research' / 'jukebox' / 'easter.json').read_text(encoding='utf-8'))['e']]
+hymn = [f for f in kept if len(f) > 6]  # Cavalleria's Easter hymn, a set of two; a Polish family's Easter, a part alone, plays no more than the others do
+check(left.get('Easter') == 41 and len(kept) == 40 and all(jbc.easter(f[4]) for f in kept) and [f[6] for f in sorted(hymn, key=lambda f: f[6])] == ['1/2', '2/2'],
+      f"the Jukebox: {left.get('Easter')} Easter sides kept for Easter, not 41, or {len(kept)} to play, not 40")
 # A set of two years' sides plays in its later year's week, whole: the Mad Scene (1917 and 1922) in 1922's, not 1917's.
 import ndlib  # noqa: E402
 k0 = ndlib.date_week(jlib['start'])
@@ -365,6 +443,211 @@ in22 = {e.split('|')[0] for e in ndlib.jukebox_crate(jlib, k22)['e']} & mad
 in17 = {e.split('|')[0] for e in ndlib.jukebox_crate(jlib, k17)['e']} & mad
 check(in22 == mad and not in17, f"the Jukebox's crates: the Mad Scene's sides in 1922's week {sorted(in22)}, in 1917's {sorted(in17)}")
 print(f"the Jukebox: {len(sets)} records in parts marked, {sum(len(v) for v in sets.values())} sides; {left.get('part alone')} parts alone held")
+
+# And 558's weeks: one tape a show, and none back before its time (9 above).
+sys.path.insert(0, str(ROOT / 'research' / 'pirates'))
+import plan558  # noqa: E402
+tapes = {x['key']: x for x in plan558.Tapes().all}
+by_hand = json.loads((ROOT / 'research' / 'pirates' / 'opening.json').read_text(encoding='utf-8'))['am558']
+laid_out, last = json.loads((ROOT / 'research' / 'pirates' / 'weeks' / 'am558.json').read_text(encoding='utf-8')), {}
+kept_days, EASTERS = set(), {'03-26', '03-28', '03-29', '04-10', '04-14', '04-15'}  # Easter's are laid out by hand
+for n, (week, rows) in enumerate(sorted(laid_out.items())):
+    hands = {(r[1], r[2]) for r in by_hand.get(week, [])}
+    on = {f'{i}/{f}' for _, i, f, *_ in rows if (i, f) not in hands}
+    gone = sorted(on - set(tapes))
+    check(not gone, f'558: the week of {week} airs {len(gone)} tapes that are out, or copies of others: {gone[:3]}')
+    again = sorted(k for k in on & set(tapes) if any(n - last.get(t, -99) < plan558.SHORT for t in (k, *tapes[k]['twins'])))
+    check(not again, f'558: in the week of {week}, {len(again)} tapes are back in less than {plan558.SHORT} weeks: {again[:3]}')
+    last.update(dict.fromkeys(on, n))
+    start = plan558.monday(plan558.datetime.date.fromisoformat(week))
+    for at, i, f, a, _ in rows:
+        x = tapes.get(f'{i}/{f}')
+        if x and x['event'] and x['hours'] and (i, f) not in hands:
+            began = plan558.clock(start, at + plan558.BREAK + plan558.LEAD - a)
+            check((began.month, began.day) == (x['date'].month, x['date'].day), f"558: a tape of {x['day']} is on as of {began:%Y-%m-%d %H:%M}: {x['t']}")
+            kept_days.add(f'{began:%m-%d}')
+timed_days = {x['day'][5:] for x in tapes.values() if x['day'] in plan558.DAYS and x['event'] and x['hours']}
+check(timed_days <= kept_days | EASTERS, f'558: remembered days with nothing of their own on: {sorted(timed_days - kept_days - EASTERS)}')
+print(f'558: {len(laid_out)} weeks, one tape of each show; {len(timed_days)} remembered days')
+
+# 10. The comedies' titles, as their files and the radio index have them, and as they air.
+sys.path.insert(0, str(ROOT / 'research' / 'comedies'))
+import pick  # noqa: E402
+
+TITLES = {'A Dip In The Ocean': 'A Dip in the Ocean', 'McGee is a Radio Show Guest': 'McGee Is a Radio Show Guest', 'Guest: Victor Moore': 'With Victor Moore',
+          'Guest Dorothy Lamour': 'With Dorothy Lamour', 'Flash Magazine Part 2': 'Flash Magazine, Part 2', 'Andy Gets Married - Part 1': 'Andy Gets Married, Part 1',
+          'Playing Carnegie Hall, Part 1 of 2': 'Playing Carnegie Hall, Part 1 of 2', 'Wally Ballou & the Gunk Experiment (JD 1234)': 'Wally Ballou and the Gunk Experiment',
+          'The Hope Chest: The Missing Key': 'The Hope Chest: The Missing Key', 'Unknown': 'Broadcast of February 17, 1948', '': 'Broadcast of February 17, 1948'}
+for raw, want in TITLES.items():
+    got = pick.titled({'d': '1948-02-17', 'n': 0, 't': raw}, {})
+    check(got == want, f'a comedy titled {raw!r} airs as {got!r}, not {want!r}')
+byhand = pick.titled({'d': '', 'n': 31, 't': 'A Little Boy Named'}, {'titles': {'#31': 'The Runaway Boy'}, 'rename': [['Boy', 'Man']]})
+check(byhand == 'The Runaway Boy', f'a title put right by hand airs as {byhand!r}')
+print(f"the comedies' titles: {len(TITLES) + 1} read")
+
+# Which of a broadcast's copies airs, by how long each is and how clear (research/comedies/hear.py), and a show filed under
+# another's name, apart from it once it has a title by hand (copies.py); and the two settings that say by hand what the
+# recordings don't: how long a series' slot was, and a date whose recordings are all of one broadcast (alike.py).
+import alike  # noqa: E402
+import copies  # noqa: E402
+import hear  # noqa: E402
+
+CHOICES = [('a whole copy before a clearer one with its commercials cut out', [(29.5, 20), (24, 28)], 0),
+           ('one with its commercials cut out that sounds far better', [(29.5, 15), (24, 30)], 1),
+           ('one that can start on the half hour before one that runs past it', [(30.2, 30), (29.6, 28)], 1),
+           ("one of the slot's length before one whose tape runs slow", [(31.5, 30), (29.5, 28)], 1),
+           ("one without another program's half hour after it", [(29.5, 20), (59, 40)], 0)]
+for what, two, want in CHOICES:
+    cs = [{'i': 'a-set', 'f': f'{n}.mp3', 's': round(60 * minutes), 'k': 64, 'x': False} for n, (minutes, _) in enumerate(two)]
+    got = hear.choose(cs, [{'voice': -12, 'floor': -12 - clear, 'top': 5, 'clip': 0} for _, clear in two], 1800)
+    check(got == want, f'of two copies it should be {what}, not number {got}')
+for rates, clear, clip, want in (((8, 96), (45, 27), (0, 0), 1), ((18, 32), (24, 20), (0, 0), 1), ((18, 32), (31, 20), (0, 0), 0), ((32, 32), (24, 22), (40, 4), 1), ((32, 32), (24, 16), (8, 4), 0)):
+    got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': k, 'x': False} for n, k in enumerate(rates)], [{'voice': -12, 'floor': -12 - x, 'top': 5, 'clip': y} for x, y in zip(clear, clip, strict=True)], 1800)
+    check(got == want, f'of copies at {rates} kb/s, whose voices stand {clear} dB clear with {clip} samples in a thousand distorted, it should be number {want}, not {got}')
+whole = {'I': -16, 'prog': -20, 'TP': 2, 'dur': 1770, 'd': 1770, 'bytes': 1770 * 125 * 64, 'kbps': 64}  # a copy as tools/loudness_survey.js measures it from end to end
+FAULTS = [('with nothing wrong', {}, 0), ('with a burst of noise 10 decibels over full scale', {'TP': 10}, 8), ('with one of 80', {'TP': 80}, 20),
+          ('whose format changes partway', {'I': -45}, 10), ('that breaks off after 25 of its 29.5 minutes', {'dur': 1500}, 10),
+          ('whose page gives twice its length', {'d': 3540}, 0), ('whose page guesses at its length, and its size too', {'d': 2000, 'kbps': 56}, 0),
+          ("that wouldn't download", {'error': 'HTTP 404'}, 0)]
+for what, fault, want in FAULTS:
+    got = hear.hurt({**whole, **fault})
+    check(got == want, f'a copy {what} loses {got} of its score, not {want}')
+for rate, clear, want in ((64, 14, 1), (64, 11, 1), (64, 10, 0), (16, 22, 0), (16, 40, 1)):
+    got = hear.choose([{'i': 'a-set', 'f': f'{n}.mp3', 's': 1770, 'k': k, 'x': False} for n, k in enumerate((64, rate))], [{'voice': -12, 'floor': -32, 'top': 5, 'clip': 0, 'hurt': 8}, {'voice': -12, 'floor': -12 - clear, 'top': 5, 'clip': 0}], 1800)
+    check(got == want, f"of a damaged copy 20 decibels clear at 64 kb/s and a sound one {clear} clear at {rate}, it should be number {want}, not {got}")
+hear.records = lambda: [{**whole, 'id': 'a-set', 'f': what, 'lead_silent': 2.3, 'tail_silent': 0, **m} for what, m in (('a page near enough', {'d': 1790}), ('a page far off', {'d': 2010}), ('damaged, and a page far off', {'d': 1950, 'TP': 10}))]
+got = hear.lengths()
+check(got == {('a-set', 'a page far off'): 1768}, f'of three copies measured from end to end, the one whose page is far off, and not the damaged one, goes by the length it was measured at: {got}')
+show = {'index': [], 'sets': {'a-set': None}, 'years': [1939, 1953], 'minutes': [['1939', 20, 40]], 'daily': '1939-01-01'}
+stray = {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1790, 64], ['Show xx-xx-xx Girl Trouble.mp3', 1790, 64]]}}
+named = {'a-set/Show xx-xx-xx Girl Trouble.mp3': 'Detention'}
+for told, want in (({'undated': 'all'}, [('1952-09-28', 'Girl Trouble', 2)]),
+                   ({'undated': 'all', 'named': named}, [('1952-09-28', 'Girl Trouble', 1), ('', 'Detention', 1)]),
+                   ({'named': named}, [('1952-09-28', 'Girl Trouble', 1), ('', 'Detention', 1)])):
+    got = [(b['d'], b['t'], len(b['c'])) for b in copies.kept('Show', {**show, **told}, stray)]
+    check(got == want, f'two files of one title, with {told}: {got}')
+for told, want in (({}, (1700, 19)), ({'longer': {'a-set': [24, 1.05]}}, (1785, 18)), ({'longer': {'a-set': [19, 1.05]}}, (1700, 19))):
+    got = [(c['s'], c['k']) for b in copies.kept('Show', {**show, **told}, {'a-set': {'title': 'A set', 'files': [['Show 1952-09-28 Girl Trouble.mp3', 1700, 19]]}}) for c in b['c']]
+    check(got == [want], f"a file at 19 kb/s of an upload whose lengths are {told or 'as its page has them'}: {got}")
+sketches = [{'title': 'A set', 'files': [[f'Show 1948-05-{day} Sketch.mp3', 640, 64]]} for day in (14, 21, 28)]
+for told, want in (({}, 900), ({'slot': 30}, 1800)):
+    got = {b['slot'] for b in copies.kept('Show', {**show, 'sets': {'0': None, '1': None, '2': None}, 'minutes': [['1939', 9, 40]], **told}, {str(n): x for n, x in enumerate(sketches)})}
+    check(got == {want}, f'ten minutes out of a show, {told or "no slot given"}: a slot of {got} seconds, not {want}')
+apart = [('1945-09-08', [alike.sketch(words) for words in both]) for both in (('Prell shampoo leaves your hair radiantly clean', 'Peg says the car needs a new tire today'),
+                                                                              ('What a revolting development this is said Riley', 'Junior broke his bicycle on the way home from school'))]
+for one, want in (((), 2), (('1945-09-08',), 1)):
+    got = len(set(alike.groups(apart, one=one)))
+    check(got == want, f"two recordings of a date with no words in common, the date {'said' if one else 'not said'} to be one broadcast's: {got} broadcasts")
+print(f"the comedies' copies: {len(CHOICES) + len(FAULTS) + 17} choices tried")
+
+# An episode that only its story keeps for a holiday (series.json's holiday) is off the year-round schedule, and one whose
+# title or day only seems to be a holiday's is on it (research/library/build.py, picked).
+year_round = {(s['n'], p[3] or p[2]) for k in OTR for s in json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8'))['s'] for p in (e.split('|') for e in s['e'])}
+for kind, stem in (('comedies', 'comedypicks'), ('classics', 'classicpicks')):
+    if not (ROOT / 'research' / 'library' / f'{stem}.json.gz').exists():
+        continue
+    of = json.loads((ROOT / 'research' / kind / 'series.json').read_text(encoding='utf-8'))['series']
+    recorded = json.loads(gzip.decompress((ROOT / 'research' / 'library' / f'{stem}.json.gz').read_bytes()))['series']
+    by_hand = [(n, which, day) for n, c in of.items() for which, day in c.get('holiday', {}).items()]
+    never = [f'{n} {which}' for n, which, _ in by_hand if which not in {r[4] or r[3] for r in recorded.get(n, [])}]
+    check(by_hand and not never, f'the {kind}: an episode kept for a holiday by hand that was never picked: {never or "none is kept by hand"}')
+    amiss = [f'{n} {which}' for n, which, day in by_hand if ((n, which) in year_round) == bool(day)]
+    check(not amiss, f'the {kind}: kept for a holiday by hand yet on the year-round schedule, or the other way about: {amiss}')
+    print(f'the {kind}: {len(by_hand)} episodes kept for a holiday by hand, or let go by it')
+
+# 10b. The older series' titles, without the notes on their files that the sets' names leave on them, in the function and in
+# the catalogs as they stand.
+NOTED = {'Eve (128-48) 29169 30m46s AFRS': 'Eve', 'The Lester Matson Matter [AFRTS]': 'The Lester Matson Matter', 'The Doubtful Dairy Matter [AFRTS': 'The Doubtful Dairy Matter',
+         'Bargain in Death (aka-The Racket)': 'Bargain in Death', 'UNTITLED (aka-The Lost Ring); more': 'The Lost Ring', '(xxx) Family Prepares For Easter': 'Family Prepares For Easter',
+         'TCOT Missing Heiress': 'The Case of the Missing Heiress', 'The Cinder Dick [Part 2]': 'The Cinder Dick [Part 2]', 'The Long Night (Part 1)': 'The Long Night (Part 1)', 'Beneficiary -- Death': 'Beneficiary -- Death'}
+got = {t: lib.unnoted(t) for t in NOTED}
+check(got == NOTED, f"unnoted: a title without its file's notes ({[(t, g) for t, g in got.items() if g != NOTED[t]]})")
+noted = [(s['n'], e.split('|')[2]) for k in OTR for s in json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8'))['s'] for e in s['e'] if lib.unnoted(e.split('|')[2]) != e.split('|')[2]]
+check(not noted, f"a title on the old-time stations with a note of its file's still on it: {noted[:5]}")
+
+# 11. Another copy of a broadcast in the place of its set's: a dated one's in a row after its set's, with the others from the
+# same item; one without a date, or one of two the same day, between the two halves of the set; another file of the same set
+# where the first was; the copy of a copy where that was changed in turn; and a set made whole again before the next build.
+def line(n, d=''):
+    return f'{n}.mp3|1700|Story {n}|{d}'
+
+
+sets = [{'i': 'dated', 'n': 'A', 'e': [line(n, f'1950-01-0{n}') for n in (1, 2, 3, 4)]}, {'i': 'undated', 'n': 'B', 'e': [line(n) for n in (5, 6, 7)]}, {'i': 'other', 'n': 'C', 'e': [line(8, '1951-01-08'), line(9, '1951-01-09'), line(99, '1951-01-09')]}]
+changes = [*({'n': n, 't': f'Story {k}', 'd': d, 'was': [i, f'{k}.mp3'], 'now': [j, f'{k}b.mp3', 1710]}
+             for i, j, n, k, d in (('dated', 'sound', 'A', 2, '1950-01-02'), ('undated', 'sound', 'B', 6, ''), ('other', 'other', 'C', 8, '1951-01-08'))),
+           *({'n': n, 'was': [i, was], 'now': [j, now, 1720]} for i, was, j, now, n in (('sound', '2b.mp3', 'clear', '2c.mp3', 'A'), ('dated', '4.mp3', 'clear', '4c.mp3', 'A'), ('other', '9.mp3', 'clear', '9c.mp3', 'C')))]
+got = lib.swapped(sets, changes)
+check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in got] == [('dated', ['1.mp3', '3.mp3']), ('clear', ['2c.mp3', '4c.mp3']), ('undated', ['5.mp3']), ('sound', ['6b.mp3']), ('undated', ['7.mp3']),
+                                                                     ('other', ['8b.mp3']), ('clear', ['9c.mp3']), ('other', ['99.mp3'])]
+      and got[1]['e'] == ['2c.mp3|1720|Story 2|1950-01-02', '4c.mp3|1720|Story 4|1950-01-04'] and got[1]['n'] == 'A', f'swapped: each copy in its place, under its title and date ({got})')
+check([(s['i'], [e.split('|')[0] for e in s['e']]) for s in lib.unswapped(got, changes)] == [('dated', ['1.mp3', '3.mp3']), ('undated', ['5.mp3', '7.mp3']), ('other', ['99.mp3'])],
+      f'unswapped: the sets as they were, less those whose place another took ({lib.unswapped(got, changes)})')
+again = [{**x, 'secs': 1700} for x in changes]
+got = [lib.unswapped(lib.swapped(sets, again), again)]
+got.append(lib.swapped(got[0], again))
+check(got == [sets, lib.swapped(sets, again)], f'unswapped: each recording back in its set, where the change says how long it is, and the same sets from a second build ({got})')
+tried = 0
+for key in lib.STATIONS:
+    on = {(s['i'], e.split('|')[0]): (s['n'], *e.split('|')[2:]) for s in json.loads((ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))['s'] for e in s['e']}
+    listed = lib.swaps(key)
+    gone, now = ({tuple(x[k][:2]) for x in listed} for k in ('was', 'now'))
+    off = {at for x in lib.swaps(key, ('back',)) if (at := tuple(x['now'][:2])) not in now}
+    check(not off & on.keys(), f"{key}: {len(off & on.keys())} copies are on the air that the list hasn't any more, such as {sorted(off & on.keys())[:2]}")
+    for x in listed:
+        tried += 1
+        at = tuple(x['now'][:2])
+        check(tuple(x['was']) not in on and (at in gone or at in on and on[at] == (x['n'], x.get('t', on[at][1]), x.get('d', on[at][2]))), f"{key}: the better copy of {x['n']}'s {x['was'][1]} isn't the one on the air")
+print(f'the recordings whose place another copy took: {tried}')
+
+# 12. What makes a copy better than the one on the air (research/comedies/clearer.py): a show's copies are the files of its
+# date and those of its title, but not another performance of it, another show's of that day, or a file that's been worked
+# over; and it takes a copy that sounds clearly better, more so at a low bit rate, or a whole one that sounds as good.
+import clearer  # noqa: E402
+
+shows = [{'i': 'on', 'f': f, 'secs': 1770.0, 't': t, 'd': d} for f, t, d in (('1.mp3', 'The Long Walk', '1950-01-02'), ('2.mp3', 'The Red Door', '1950-01-09'), ('3.mp3', 'The Idyll of Miss Sarah Brown', ''))]
+files = [['50-01-02 The Long Walk.mp3', 1770, 128], ['50-01-03 The Long Walk.mp3', 1770, 128], ['51-06-02 The Long Walk.mp3', 1770, 128], ['50-01-09 The Red Door (restored).mp3', 1770, 128],
+         ['50-01-09 The Red Door.mp3', 1770, 128], ['Idyll Of Miss Jarah Brown with Garold Mohr.mp3', 1770, 128], ['A Story of Another Name.mp3', 1770, 128]]
+found = clearer.held('A Series', {'index': 'A Series', 'sets': ['set']}, {'set': {'title': 'A Series', 'files': files}})
+got = [[c['f'] for c in cs] for cs in clearer.matched('A Series', shows, found)]
+check(got == [[files[0][0], files[1][0]], [files[4][0]], [files[5][0]]], f"clearer.py: each show's copies, by date, title and a title's words ({got})")
+
+
+def sounds(clean, top=6.0):
+    return {'voice': -20.0, 'floor': -20.0 - clean, 'top': top, 'clip': 0.0}
+
+
+def copy(k, secs=1770):
+    return {'i': 'x', 'f': f'{k}.mp3', 's': secs, 'k': k, 'x': False}
+
+
+tries = [(copy(128), sounds(25), copy(128), sounds(28)), (copy(128), sounds(25), copy(128), sounds(30)), (copy(128), sounds(25), copy(32), sounds(33)), (copy(128), sounds(25), copy(32), sounds(37)),
+         (copy(128, 1300), sounds(25), copy(128), sounds(25)), (copy(128, 1300), sounds(25), copy(128), sounds(20)), (copy(32), sounds(25), copy(128), None),
+         (copy(128), sounds(25), copy(128, 1640), sounds(31)), (copy(128), sounds(25), copy(128, 1640), sounds(34)), (copy(128, 1810), sounds(25), copy(128, 1740), sounds(26)),
+         (copy(128, 1810), sounds(25), copy(128, 1690), sounds(26)), (copy(128, 1290), sounds(25), copy(128, 825), sounds(35))]
+got = [clearer.better([a, b], [x, y], 1800) for a, x, b, y in tries]
+check(got == [[], [1], [], [1], [1], [], [], [], [1], [1], [], []], f'clearer.py: a copy that sounds clearly better, more so at a low bit rate or cut short, or a whole one, or one that fits the clock, about as good ({got})')
+got = clearer.better([copy(128), copy(128, 1600), copy(128)], [sounds(25), sounds(33), sounds(31)], 1800)
+check(got == [2, 1], f'clearer.py: a copy with all of a show goes before one that sounds a little better and lacks some of it ({got})')
+got = [clearer.slot(secs) for secs in (870, 960, 1290, 1950, 3500)]
+check(got == [900, 900, 1800, 1800, 3600], f"clearer.py: the room a show has, a half hour for one of 20 minutes or a slow tape's 32 ({got})")
+got = [clearer.noted(f'{n}.mp3') for n in ('64-09-09 The Decoration (sl clipped end) LQ', '64-09-09 The Decoration (clipped close)', '58-06-08 The River AFRS#982', '55-05-17 The Big Squealer', '52-10-19 The Cut Price')]
+check(got == [20, 4, 4, 0, 0], f"clearer.py: what a collector's note in a file's name takes off, and a title's own words don't ({got})")
+got = [clearer.same({'same': share, 'later': later}) for share, later in (([0.3], []), ([0.1, 0.09], []), ([0.1, 0.02], []), ([0.05, 0.4], []), ([0.9], ['podcast']))]
+check(got == [True, True, False, True, False], f'clearer.py: one broadcast by what a minute of two copies shares, at one place or at both, and no host of our own day ({got})')
+got = clearer.better([copy(128), copy(128, 1915)], [sounds(25), sounds(45)], 1800)
+check(got == [], f"clearer.py: a copy too long for the station's next show to wait for doesn't take the place of one that isn't ({got})")
+names = [f'{n}.mp3' for n in range(40)]
+got = [clearer.share(names, part, 4, str) for part in (1, 2, 3, 4)]
+check(sorted(x for one in got for x in one) == sorted(names) and clearer.share(names[5:], 2, 4, str) == [x for x in got[1] if x in names[5:]],
+      f"clearer.py: each machine's part of a run, whatever else has been found since ({[len(one) for one in got]})")
+said = [(0.4 * k, f'w{k}') for k in range(150)]
+slow = [(3 + 1.06 * t, w) for t, w in said if w not in ('w20', 'w21', 'w90')]
+got = [clearer.pace(said, slow), clearer.pace(said, [(t + (30 if t > 40 else 0), w) for t, w in said]), clearer.pace(said, [(t, f'other{w}') for t, w in said])]
+check(got[0] and abs(got[0] - 1.06) < 0.005 and got[1] == 1 and got[2] is None, f'clearer.py: how fast a copy runs by when its words come, whatever was cut between them ({got})')
+tries = [(1770, 1860, 33, 1.05), (1770, 1860, 38, 1.05), (1770, 1860, 33, 1.0), (1900, 1770, 30, 0.93), (1420, 1590, 45, 1.11), (1770, 1690, 33, None), (1770, 1800, 30, None),
+         (1428, 1590, 30, 1.034), (1579, 1895, 30, 1.07)]
+got = [clearer.astray({'pace': rate}, [copy(128, a), copy(128, b)], [sounds(25), sounds(clean)], 1) for a, b, clean, rate in tries]
+check(got == [True, False, False, False, True, True, False, False, True], f"clearer.py: a copy that runs slow or fast, where either copy comes nearer to a show's length at the speed of the one on the air, has to sound far better ({got})")
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
 sys.exit(1 if fails else 0)

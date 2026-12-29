@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """National Jukebox survey: what the Library of Congress's National Jukebox recordings on the Internet Archive
 hold, and how they're described, for planning the station.
 
@@ -17,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from scrub import scrub  # noqa: E402
 import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
-UA = 'needle-and-dial National Jukebox survey (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial National Jukebox survey (https://github.com/Stargazer-Media/needle-and-dial)'
 Q = 'mediatype:audio AND subject:"National Jukebox"'
 FIELDS = 'identifier,title,creator,date,year,subject,description,downloads,item_size,collection,publisher,language,addeddate,uploader'
 

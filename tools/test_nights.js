@@ -1,10 +1,12 @@
+// SPDX-License-Identifier: MPL-2.0
 // Program blocks in the engine (src/engine.js nightTargets): every episode a block week's snapshot gives a station's
 // nights and marathons is placed, in its window (or no later than the latest a crowded night may run), a fixed one on
 // its mark, and once: the rotation doesn't play it again that week; and the rotation leaves no dead air round them.
-// The Gramophone's Sunday-morning hour holds its sacred records alone, and they play nowhere else; Story Hour's children's
-// hour has only children's poems between its stories. And every station's schedule ends when its week does: a Sunday
-// night that ran past midnight would have failed the schedule checks from 28 Dec 2026, and in the weeks of 1, 8 and 22
-// March 2027 (audit O16 and T15, 21 Dec 2026).
+// The Gramophone's Sunday-morning hour holds its sacred records alone (and on Palm Sunday and Easter Sunday the season's,
+// whose catalog may give it hours of its own, on those days or another, as on Good Friday), and they play nowhere else;
+// one of them is a sermon, and only one a week. Story Hour's children's hour has only children's poems between its
+// stories. And every station's schedule ends when its week does: a Sunday night that ran past midnight would have failed
+// the schedule checks from 28 Dec 2026, and in the weeks of 1, 8 and 22 March 2027 (audit O16 and T15, 21 Dec 2026).
 // Run by tools/test_blocks.py, which writes a year of weeks:
 //
 //   node tools/test_nights.js WEEK.json ...     (each {from, brk, gap, catalog}; the levels are catalog/levels.json's)
@@ -45,22 +47,34 @@ function checkWeek(snap) {
   }
   for (const t of twice) bad('plays twice in the week: ' + t);
   // The Gramophone's Sunday-morning hour (its blockSongs, in the hours the snapshot names): only its sacred records in
-  // the hour, none of them outside it, and one version of a title.
+  // the hour, and a season's of the day (hk), none of them outside it, and one version of a title. A season's catalog may
+  // name a day's hours, a Sunday's or another's (sacred: {MM-DD: [from, to]}).
   const sacred = new Set((P.g78_sacred || []).map((x) => x.id + '/' + x.f)), BH = (P.blockHours && P.blockHours.gramophone) || [];
   if (sacred.size) {
     if (!BH.length) bad(`gramophone ${monday}: no Sunday-morning hour`);
-    for (const [a, e] of BH) if (when(a) !== 'Sun 08:00' || e - a !== 3600) bad(`gramophone ${monday}: its sacred hour is ${when(a)} for ${(e - a) / 60} minutes, not Sunday 8 to 9 AM Eastern`);
+    const season = (snap.catalog.holiday || {}).sacred || {}, eastern = (s) => new Date((ws + s) * 1000).toLocaleString('sv-SE', { timeZone: 'America/New_York' });
+    for (const [a, e] of BH) {
+      const own = season[eastern(a).slice(5, 10)], [from, to] = own || ['08:00', '09:00'];
+      if (!(own || when(a).startsWith('Sun')) || eastern(a).slice(11, 16) !== from || eastern(e).slice(11, 16) !== to) bad(`gramophone ${monday}: its sacred hour is ${when(a)} for ${(e - a) / 60} minutes, not ${own ? 'that day' : 'Sunday'} ${from} to ${to} Eastern`);
+    }
     let n = 0;
     const marks = new Map((P.g78_sacred || []).filter((x) => x.g).map((x) => [x.id + '/' + x.f, x.g])), heard = new Set();
     for (const g of segsOf.get('gramophone')) {
       if (g.k !== 'music') continue;
       const key = g.id + '/' + g.f, inHour = BH.some(([a, e]) => g.s >= a && g.s < e);
-      if (inHour) { n++; if (!sacred.has(key)) bad(`gramophone ${monday}: ${g.t} in the sacred hour, not one of its sacred records`); }
+      if (inHour) { n++; if (!sacred.has(key) && !g.hk) bad(`gramophone ${monday}: ${g.t} in the sacred hour, not one of its sacred records`); }
       else if (sacred.has(key)) bad(`gramophone ${monday}: the sacred record ${g.t} at ${when(g.s)}, outside its hour`);
       // a title's versions (Matt's call of 7 Dec): one a week
       if (marks.has(key)) { if (heard.has(marks.get(key))) bad(`gramophone ${monday}: two versions of ${g.t} in a week`); heard.add(marks.get(key)); }
     }
     if (BH.length && n < 10) bad(`gramophone ${monday}: ${n} records in its Sunday-morning hour`);
+    // One sermon a week, holidays included (Matt's call of 27 Dec 2026): a season's own, or else the crate's, which starts
+    // within five minutes of the half hour of Sunday's. A season's fills no gap on another station.
+    const talks = new Set((P.g78_sacred || []).concat(P.hol_g78 || []).filter((x) => x.g === 'sermon').map((x) => x.id + '/' + x.f));
+    const said = segsOf.get('gramophone').filter((g) => g.k === 'music' && talks.has(g.id + '/' + g.f)), at = said.map((g) => `${g.t} at ${when(g.s)}`).join(', ');
+    if (BH.length && said.length !== 1) bad(`gramophone ${monday}: ${said.length || 'no'} sermons in the week, not one${at && ': ' + at}`);
+    if (said.length && !said[0].hk && Math.abs(said[0].s - BH[BH.length - 1][0] - 1800) > 300) bad(`gramophone ${monday}: its sermon isn't about the half hour: ${at}`);
+    for (const [key, segs] of segsOf) for (const g of segs) if (key !== 'gramophone' && g.hk && talks.has(g.id + '/' + g.f)) bad(`${key} ${monday}: a sermon, ${g.t}, at ${when(g.s)}`);
   }
   // Story Hour's children's hour (Matt's call of 7 Dec 2026): between its stories only the poems the catalog lists as
   // children's (pk), and some of them.
@@ -81,4 +95,4 @@ const files = process.argv.slice(2);
 for (const f of files) checkWeek(JSON.parse(fs.readFileSync(f, 'utf8')));
 if (!files.length) bad('no weeks given: node tools/test_nights.js WEEK.json ...');
 if (fail) { console.log(`${fail} problems`); process.exit(1); }
-console.log(`nights: ${files.length} weeks, every episode placed on its night, every station's week ending on time; ${kidsPoems} poems in the children's hours, all children's`);
+console.log(`nights: ${files.length} weeks, every episode placed on its night, every station's week ending on time; ${kidsPoems} poems in the children's hours, all children's; one sermon a week on the Gramophone`);

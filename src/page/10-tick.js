@@ -1,4 +1,5 @@
 // src/page/10-tick.js, part of the page's own script (audit M9): the tick every 200 ms, the heartbeat, the sleep timer, a stalled recording, a late start.
+// SPDX-License-Identifier: MPL-2.0
 // Runs every 200 ms from a timer and, while the page is hidden, from the players' own progress
 // events, which keep coming when a locked phone slows timers down or stops them.
 let lastTick = 0;
@@ -7,7 +8,7 @@ const TK = { timer: 0, media: 0 };
 // slot ends loses that much of its ending; one that jumped ahead to keep the schedule lost its opening.
 const sched = (p) => { const lag = (A.loop && A.len ? wantPos() : nowS() - A.t0) - p; return `${Math.abs(lag).toFixed(1)} s ${lag >= 0 ? 'behind' : 'ahead of'} the schedule`; };
 // The debug log's heartbeat, every 30 s while the radio is on (tools/check_log.js reads it).
-function beat() { const el = A.el, k = A.keep; dlog(`still here: ${A.kind} at ${el.currentTime.toFixed(1)} s${A.kind === 'media' ? ', ' + sched(el.currentTime) : ''}, ${el.paused ? 'PAUSED' : 'playing'}, ready ${el.readyState}${k ? ', keep-alive ' + (k.paused ? 'PAUSED' : 'on') : ''}, engine ${A.ctx.state}, ticks ${TK.timer}/${TK.media}`); }
+function beat() { const el = A.el, k = A.keep; dlog(`still here: ${A.kind} at ${here().toFixed(1)} s${A.kind === 'media' ? ', ' + sched(here()) : ''}, ${el.paused ? 'PAUSED' : 'playing'}, ready ${el.readyState}${k ? ', keep-alive ' + (k.paused ? 'PAUSED' : 'on') : ''}, engine ${A.ctx.state}, ticks ${TK.timer}/${TK.media}`); }
 // The sleep timer (Matt's calls of 9 Dec 2026): with the radio on and nobody touching it for an hour, the sound fades
 // over half a minute and the radio turns off, as if its power key were pressed; play, the power key or the lock screen's
 // play brings it back, and the card says the timer turned it off. Night only, the setting it comes with: from 10 PM to
@@ -48,8 +49,8 @@ function tick(src) {
     DETUNE = 0;
     // A station is tuned once the dial has rested on it a moment; when 840 changes hands under the dial, at once, so the
     // station that has just given it up plays nothing past its time (a daytimer's night is off the air).
-    if (TUNED !== S) { const handover = !!TUNED && TUNED.band === S.band && TUNED.f === S.f; if (handover || (PEND && PEND.S === S && now >= PEND.at)) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fLabel); sayTuned(S, now); } else if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; }
-  } else { PEND = null; if (TUNED) { if (!DETUNE) DETUNE = now; else if (now - DETUNE > 1.2) { TUNED = null; PLAY = { key: '' }; dlog('off station'); } } }
+    if (TUNED !== S) { const handover = !!TUNED && TUNED.band === S.band && TUNED.f === S.f; if (handover || (PEND && PEND.S === S && now >= PEND.at)) { TUNED = S; PEND = null; PLAY = { key: '' }; dlog('tuned to ' + S.call + ' ' + S.fRest); sayTuned(S, now); } else if (!PEND || PEND.S !== S) PEND = { S, at: now + 0.2 }; }
+  } else { PEND = null; if (TUNED) { if (!DETUNE) DETUNE = now; else if (now - DETUNE > 1.2) { TUNED = null; PLAY = { key: '' }; stopBytes(BYTES.on); stopBytes(BYTES.next); dlog('off station'); } } }
   if (A.retryAt && now >= A.retryAt && A.kind !== 'standby') { A.retryAt = 0; if (PLAY.key === A.retryKey) { dlog('trying the recording again'); PLAY.key = ''; } } // not over the stand-by: after it
   stallCheck(t);
   standbyTick(now);
@@ -79,16 +80,18 @@ function stallCheck(t) {
 
 // In a week with a load gap, a recording that started late finishes before the next item starts, up to
 // 4 s past its slot, while it is playing; the next item's lead takes up the delay. Past that it is cut,
-// and the log says how much of it went unplayed.
+// and the log says how much of it went unplayed. So does a newscast or a station's weather that started late, to the
+// end of its voice (newsStart).
 const gapFor = (w) => SNAPS.reduce((g, s) => (s.week <= w ? s.gap : g), SNAPS[0].gap);
 function finishing(now) {
   const it = A.it, el = A.el;
+  if (A.kind === 'news' && PLAY.seg && PLAY.seg.k === 'news') { const over = now - (PLAY.start + PLAY.seg.d); return over >= 0 && over <= 4 && !A.held && !el.paused && here() < A.ends; }
   if (!(it && it.lead) || A.kind !== 'media' || it !== PLAY.seg || A.held) return false;
-  const over = now - (PLAY.start + PLAY.seg.d), left = fileEnd(it, A.skip) - el.currentTime;
+  const over = now - (PLAY.start + PLAY.seg.d), left = fileEnd(it, A.skip) - here();
   if (over < 0) return false; // still inside its slot: a recording being asked for again, not one running late
-  if (left < 0.05 || el.ended) return false;
+  if (!byItself(it) && (left < 0.05 || el.ended)) return false; // by itself, it's over when onEnded hears of it: WebKit's el.ended is true once its clock is at the file's length
   if (over > 4 || el.paused) { if (left > 0.3) dlog(`cut ${PLAY.S.call} ${it.k}${it.t ? ' “' + it.t + '”' : ''} with ${left.toFixed(1)} s of it unplayed`); return false; }
-  if (!A.over) { A.over = true; dlog(`letting it finish: ${left.toFixed(1)} s to go, past its slot`); }
+  if (!A.over) { A.over = true; dlog(`letting it finish: ${Math.max(0, left).toFixed(1)} s to go${byItself(it) ? ' by its clock' : ''}, past its slot`); }
   fadeOutNearEnd(Infinity);
   return true;
 }

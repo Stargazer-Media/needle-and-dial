@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Offline tests for research/archive.py, the Archive requests every survey and lookup script makes (audit M4):
 python3 tools/test_archive_lib.py
 
@@ -60,7 +61,7 @@ def fake(*answers):
 waits = []
 archive.SLEEP = waits.append
 UA = archive.agent('test')
-check(UA == 'needle-and-dial test (https://github.com/mattforney/needle-and-dial)', 'the user agent names the script and the repository: ' + UA)
+check(UA == 'needle-and-dial test (https://github.com/Stargazer-Media/needle-and-dial)', 'the user agent names the script and the repository: ' + UA)
 
 # A JSON answer, bytes, text, and post applied
 archive.OPEN, seen = fake({'a': 1}, b'\x00\x01', 'café'.encode(), {'b': 2})

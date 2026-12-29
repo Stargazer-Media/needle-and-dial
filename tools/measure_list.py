@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The list of files a measuring run works through, for .github/workflows/measure.yml (audit M4, 4 Dec 2026).
 
     python3 tools/measure_list.py LIBRARY
@@ -10,6 +11,7 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   gramophone the Gramophone's whole library (catalog/gramophone.json): its rotation and its Sunday hour's sacred records,
             every year's, not only those that play now (6 Dec 2026: its records of 1926 play from 1 January)
   holiday   the Christmas and New Year's programs (research/christmas/details.py --list)
+  easter    Easter's programs, records and poems (research/easter/build.py --list)
   otr       the old-time radio stations' whole libraries (catalog/), not only a week's crate: every episode of
             their series (5 Dec 2026), to measure ahead of the weeks that play them
   storytime Story Hour's whole library (catalog/storytime.json), not only a week's crate: every story, every reading
@@ -17,11 +19,18 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
             every reading of one the same way (6 Dec)
   more      every copy of the series Matt asked to have, or have more of (research/library/more.json): those on the air
             and those in the uploads named, with the voice and floor that choose one of each episode (vo)
-  spots     the commercials and announcements for WEMP's breaks (catalog/wemp.json's fl, from research/spots), which its
-            weeks carry only once they're drafted
+  spots     the commercials and announcements for WEMP's and KOTW's breaks (their catalogs' fl, from research/spots),
+            which their weeks carry only once they're drafted, and the old-time radio stations' (catalog/ads.json's)
+  kotw      the recordings of the weeks being drafted for KOTW (research/kotw/clocks_sample.json, tools/kotw_week.py's
+            --sample), and those chosen for 840's Easter, WEMP's too (research/easter/kotw_sample.json, wemp_sample.json);
+            a ball game's with its pauses, where the legal ID stops it on the hour
+  pirates   what 87.9 and 558 play from this week to AHEAD weeks from now (catalog/fm879.json and am558.json, from
+            research/pirates/build.py), as a week of theirs is more than the Archive check could measure on its Saturday:
+            a recording longer than its slot with its pauses, to stop at one; and their short pieces
 
 Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
 """
+import datetime
 import json
 import os
 import shutil
@@ -30,8 +39,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
-LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'otr', 'storytime', 'more', 'spots')
+LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'easter', 'otr', 'storytime', 'more', 'spots', 'kotw', 'pirates')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
+AHEAD = 3  # weeks of 87.9's and 558's to have measured before they come
 
 
 def run(*cmd):
@@ -49,6 +59,9 @@ def write(library):
     elif library == 'holiday':
         run('python3', 'research/christmas/details.py', '--list')
         shutil.copy(os.path.join(ROOT, 'dist', 'holiday-all.json'), OUT)
+    elif library == 'easter':
+        run('python3', 'research/easter/build.py', '--list')
+        shutil.copy(os.path.join(ROOT, 'dist', 'easter-all.json'), OUT)
     elif library == 'jukebox':
         lib = json.load(open(os.path.join(ROOT, 'catalog', 'jukebox.json'), encoding='utf-8'))
         files = [{'pool': 'juke', 'id': p[0], 'f': p[1], 'd': int(p[2]), 't': p[4]} for p in (e.split('|') for e in lib['e'])]
@@ -92,10 +105,41 @@ def write(library):
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump({'made': 'more', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in more}, 'files': files}, f)
     elif library == 'spots':
-        lib = json.load(open(os.path.join(ROOT, 'catalog', 'wemp.json'), encoding='utf-8'))
-        files = [{'pool': 'talkfill_wemp', 'id': g['i'], 'f': p[0], 'd': int(p[1]), 't': p[2]} for g in lib['fl'] for p in (e.split('|') for e in g['e'])]
+        files, seen = [], set()  # KOTW shares some of WEMP's announcements: each file once
+        pools = {'talkfill_wemp': 'wemp', 'talkfill_kotw': 'kotw', 'otrads': 'ads'}
+        for pool, key in pools.items():
+            lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
+            for g in lib['fl']:
+                for f, secs, title, *_ in (e.split('|') for e in g['e']):
+                    if (g['i'], f) not in seen:
+                        seen.add((g['i'], f))
+                        files.append({'pool': pool, 'id': g['i'], 'f': f, 'd': int(secs), 't': title})
         with open(OUT, 'w', encoding='utf-8') as f:
-            json.dump({'made': 'spots', 'seed': 0, 'pools': {'talkfill_wemp': {'files': len(files)}}, 'files': files}, f)
+            json.dump({'made': 'spots', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files if x['pool'] == k)} for k in pools}, 'files': files}, f)
+    elif library == 'kotw':
+        listed = lambda *path: [x for g in json.load(open(os.path.join(ROOT, 'research', *path), encoding='utf-8'))['groups'] for x in g['files']]  # noqa: E731
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        from kotw_shows import SHOWS
+        # a show taken out of KOTW's since its recordings were listed (WLBK's midday tape, 25 Dec 2026) needs no measuring
+        files = [{'pool': 'talk_kotw', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{SHOWS[x['sh']]['n']} {x['dt'] or ''}".strip(), **({'cm': 'spread'} if SHOWS[x['sh']].get('nn') else {})}
+                 for x in listed('kotw', 'clocks_sample.json') + listed('easter', 'kotw_sample.json') if x['sh'] in SHOWS]
+        files += [{'pool': 'talk_wemp', 'id': x['i'], 'f': x['f'], 'd': int(x['d']), 't': f"{x['sh']} {x['dt']}"} for x in listed('easter', 'wemp_sample.json')]
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': 'kotw', 'seed': 0, 'pools': {k: {'files': sum(x['pool'] == k for x in files)} for k in ('talk_kotw', 'talk_wemp')}, 'files': files}, f)
+    elif library == 'pirates':
+        files, pools, today = {}, [], datetime.datetime.now(datetime.timezone.utc).date()
+        near = {(today + datetime.timedelta(days=n)).isoformat() for n in range(-6, 7 * AHEAD + 1)}
+        for key in ('fm879', 'am558'):
+            lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
+            for pool, groups in ((f'talk_{key}', [s['p'] for w, slots in lib['weeks'].items() if w in near for s in slots]), (f'talkfill_{key}', [[{'i': g['i'], 'e': e} for e in g['e']] for g in lib['fl']])):
+                pools.append(pool)
+                for x in (x for g in groups for x in g):
+                    f, secs, title, *_ = x['e'].split('|')
+                    at = files.setdefault((x['i'], f), {'pool': pool, 'id': x['i'], 'f': f, 'd': int(secs), 't': title})
+                    if x.get('cut'):
+                        at['cm'] = 'spread'
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump({'made': 'pirates', 'seed': 0, 'pools': {k: {'files': sum(1 for x in files.values() if x['pool'] == k)} for k in pools}, 'files': list(files.values())}, f)
     else:
         sys.exit(f'measure_list.py: no library {library!r}; one of {", ".join(LIBRARIES)}')
     n = len(json.load(open(OUT, encoding='utf-8'))['files'])

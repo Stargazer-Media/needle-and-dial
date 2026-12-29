@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Shared by build.py and snapshot.py: the station catalog, the weekly snapshot files, and what the build writes
 into the page.
 
@@ -8,19 +9,22 @@ first week, 6925's crate and the first weeks of the stations that start later.
 """
 import base64
 import datetime
+import gzip
 import hashlib
 import json
+import math
 import os
 import pathlib
 import re
 import subprocess
+from functools import lru_cache
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TABLE = json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))
-SITE = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))  # the site's address, and whether it's listed
+SITE = json.loads((ROOT / 'src' / 'site.json').read_text(encoding='utf-8'))  # the site's address, whether it's listed, and its accounts on other networks
 _SCHEDULE = TABLE['schedule']
 STARTS = {st['key']: st['start'] for st in TABLE['stations'] if st.get('start')}  # a station's first week, if it starts later
-ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'wemp', 'kotw', 'news', 'holiday']
+ORDER = ['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers', 'am558', 'fm879', 'wemp', 'kotw', 'news', 'weather', 'holiday']
 EPOCH = datetime.datetime.fromisoformat(_SCHEDULE['epoch']['at'].replace('Z', '+00:00'))
 WEEK = datetime.timedelta(days=7)
 EASTERN = datetime.date.fromisoformat(_SCHEDULE['eastern']['from'])  # weeks from this Monday on Eastern time (audit C4)
@@ -70,8 +74,14 @@ def head_catalog(week=None, left_off=True):
     (blocks.story_nights, picking up from the snapshots of the weeks before: story_past)."""
     out = {k: json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8')) for k in ORDER if (ROOT / 'catalog' / f'{k}.json').exists()}
     k = week_index(now()) + 1 if week is None else week
+    mine = season(k)
+    if mine:
+        out['holiday'] = mine  # Easter's week carries its programs where Christmas's carry theirs
     if 'jukebox' in out:
         out['jukebox'] = jukebox_crate(out['jukebox'], k)
+    for key in ('nocturne', 'tapers'):
+        if key in out:
+            out[key] = without_works(out[key], near_season(k), key)
     crates = any(key in out for key in (*OTR, 'storytime')) or bool(out.get('gramophone', {}).get('s'))
     left = otr_left_off(k - 1) if left_off and crates else {}
     if 'gramophone' in out:
@@ -80,8 +90,11 @@ def head_catalog(week=None, left_off=True):
         # and in a week of program blocks their hours (w), as blocks.py works them out.
         if out['gramophone'].get('s'):
             import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
-            w = blocks.sacred_hours(k) if blocks.blocks_week(k) else []
-            out['gramophone'] = sacred_crate(out['gramophone'], k, left.get('gramophone'), sacred_versions_before(k) if left_off else None,
+            w = blocks.sacred_hours(k, mine) if blocks.blocks_week(k) else []
+            # one that a season plays too (Easter's four) waits, as an episode or a work of its does, that week and near it
+            theirs = {_sacred_key(e) for e in ((near_season(k) or {}).get('gramophone') or {}).get('e', [])}
+            lib = dict(out['gramophone'], s=[e for e in out['gramophone']['s'] if _sacred_key(e) not in theirs])
+            out['gramophone'] = sacred_crate(lib, k, left.get('gramophone'), sacred_versions_before(k) if left_off else None,
                                              sum(e - a for a, e in w) / 3600 if w else 1.0)
             if w:
                 out['gramophone']['w'] = w
@@ -90,19 +103,25 @@ def head_catalog(week=None, left_off=True):
         # the evenings and the weekend marathons ('n'), and a crate without the series that play only in their slots
         # or the episodes the blocks play that week.
         import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
-        nights = blocks.on(k) and not ('holiday' in out and holiday_in(out['holiday'], k, countdown=False))
+        # An evening goes round a season's programs at set times (Easter's), a marathon that would run into one gives way,
+        # and the crate leaves out what they play, as it does the evenings', that week and in the two on either side.
+        nights, near = blocks.blocks_week(k), near_season(k)
         for key in OTR:
             if key in out:
                 lib = out[key]
-                n = blocks.nights(key, lib, k, break_for(k) or blocks.ID) + blocks.marathons(key, lib, k, break_for(k) or blocks.ID) if nights else []
-                aired = {(p['i'], p['e']) for nt in n for p in nt['p']}
-                out[key] = otr_crate(blocks.crate_lib(key, lib, aired) if nights else lib, k, left.get(key))
+                pb = break_for(k) or blocks.ID
+                n = blocks.nights(key, lib, k, pb, blocks.set_spans(key, k, mine)) + blocks.clear_of(blocks.marathons(key, lib, k, pb), key, k, mine) if nights else []
+                aired = {(p['i'], p['e']) for nt in n for p in nt['p']} | season_lines(near, key, lib)
+                out[key] = otr_crate(blocks.crate_lib(key, lib, aired, k) if nights else lib, k, left.get(key))
                 if n:
                     out[key]['n'] = n
         if 'storytime' in out:
             # Story Hour's genre hours and author hour ('n'), and a crate without the stories they play.
             lib = out['storytime']
-            sn = blocks.story_nights(lib, k, story_past(k) if left_off else None) if nights else []
+            sn = blocks.clear_of(blocks.story_nights(lib, k, story_past(k) if left_off else None), 'storytime', k, mine) if nights else []
+            theirs = season_lines(near, 'storytime', lib)
+            if theirs:
+                lib = dict(lib, s=[dict(c, e=[e for e in c['e'] if (c['i'], e) not in theirs]) for c in lib['s']])
             out['storytime'] = story_crate(blocks.story_lib(lib, k, sn) if nights else lib, k, left.get('storytime'))
             if sn:
                 out['storytime']['n'] = sn
@@ -112,6 +131,10 @@ def head_catalog(week=None, left_off=True):
         out['news'] = news_week(out['news'], k)
         if not out['news']['d']:
             del out['news']  # a week with no newscasts carries none: its week as it was before the news
+    if 'weather' in out:
+        out['weather'] = weather_week(out['weather'], k)
+        if not out['weather']['d']:
+            del out['weather']  # nor does a week before the stations' weather
     if 'holiday' in out and not holiday_in(out['holiday'], k):
         del out['holiday']  # Christmas and New Year's programs ride only in the weeks they play
     elif 'holiday' in out and not holiday_in(out['holiday'], k, countdown=False):
@@ -128,8 +151,8 @@ def head_catalog(week=None, left_off=True):
         out['nocturne'] = dict(out['nocturne'], w=[w for w in out['nocturne']['w'] if work(w, out['nocturne']['i']) not in xmas])
     if 'numbers' in out:
         lib = out['numbers']
-        out['numbers'] = numbers_crate(lib, k)
-        if 'holiday' in out and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
+        out['numbers'] = without_shows(numbers_crate(lib, k), near_season(k))
+        if 'holiday' in out and not mine and holiday_in(out['holiday'], k, countdown=False) and lib.get('h') and out['numbers']['p']:
             out['numbers']['h'] = lib['h']  # its Christmas and New Year's shows, with the other stations' holiday programs
     return out
 
@@ -141,9 +164,14 @@ def talk_week(lib, k):
     the weeks drafted for it: a week with no draft carries no slots, nor a daytimer's sign-on and sign-off (so, sf),
     which would put it on the air by themselves (src/engine/05-rotation.js onAir), nor the fill for its breaks (fl),
     which nothing would play. So 840's two stay off the dial until their first weeks are drafted (Matt's call of
-    19 Dec 2026: WEMP first, KOTW after it)."""
+    19 Dec 2026: WEMP first, KOTW after it). A run of spots with days of its own (w, "MM-DD" to "MM-DD") is in the weeks
+    it has a day in, and the engine keeps it to those days."""
+    first = datetime.date.fromisoformat(week_date(k))
+    days = [(first + datetime.timedelta(days=i)).isoformat()[5:] for i in range(7)]
     drafted = week_date(k) in lib['weeks']
     out = {x: v for x, v in lib.items() if x != 'weeks' and (drafted or x not in ('so', 'sf', 'fl'))}
+    if 'fl' in out:
+        out['fl'] = [g for g in out['fl'] if not g.get('w') or any(g['w'][0] <= d <= g['w'][1] for d in days)]
     out['sl'] = lib['weeks'].get(week_date(k), [])
     return out
 
@@ -159,6 +187,13 @@ def no_lineup(cat, k):
     the air all week. WEMP's weeks are drafted one at a time (tools/wemp_week.py), and a week without its draft went by
     unsaid (audit O15, 21 Dec 2026)."""
     return [st for st in TABLE['stations'] if st['type'] == 'talk' and on_dial(st, k) and not (cat.get(st['key']) or {}).get('sl')]
+
+
+def by_hand(read, of):
+    """Whether someone has been through a week of a talk station's: the breaks of at least three quarters of what it plays are
+    read (audit O21, 29 Dec 2026). KOTW's seven weeks laid out by hand for January and February 2027 had 82 to 100% of their
+    recordings read; the weeks after them, drafted from the catalog alone, 9 to 29%."""
+    return of > 0 and read >= 0.75 * of
 
 
 def news_week(lib, k):
@@ -178,11 +213,91 @@ def news_files(cat):
     return {e.split('|')[0] for day in (cat.get('news') or {}).get('d', {}).values() for e in day.get('p', {}).values()}
 
 
+def weather_week(lib, k):
+    """The stations' weather for schedule week k (catalog/weather.json, src/engine/05-weather.js): the days of the week,
+    by the date they air in each station's own city (d: 'YYYY-MM-DD' to a report a station: 'file|seconds|as of', the
+    file in audio/news/, the seconds where its voice ends, and the date it's about: tools/weather/approve.py), and the
+    Sunday before: a week opens at midnight Eastern, when it's still Sunday evening in Houston and Los Angeles."""
+    first = datetime.date.fromisoformat(week_date(k))
+    days = {(first + datetime.timedelta(days=i)).isoformat() for i in range(-1, 7)}
+    d = {dy: v for dy, v in sorted(lib.get('d', {}).items()) if dy in days}
+    return {x: v for x, v in lib.items() if x != 'd'} | {'d': d if any(dy >= first.isoformat() for dy in d) else {}}
+
+
+def weather_files(cat):
+    """The files a week's weather names (weather_week), in audio/news/."""
+    return {e.split('|')[0] for day in (cat.get('weather') or {}).get('d', {}).values() for e in day.values()}
+
+
 def holiday_in(h, k, countdown=True):
     """Whether schedule week k meets the holiday's days (catalog/holiday.json: from, to), or, unless countdown=False,
     a countdown serial's, from its own first day (a station's c)."""
     start = min([h['from']] + ([c['from'] for v in h.values() if isinstance(v, dict) for c in v.get('c', [])] if countdown else []))
     return week_date(k) <= h['to'] and week_date(k + 1) > start
+
+
+SEASONS = ('easter',)  # the seasons' catalogs beside Christmas and New Year's (catalog/holiday.json), each with its own days
+
+
+@lru_cache(maxsize=None)
+def _season(name):
+    p = ROOT / 'catalog' / f'{name}.json'
+    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
+
+
+def season(k):
+    """The catalog of the season whose days schedule week k meets, or None: Easter's (catalog/easter.json, which
+    research/easter/build.py writes), in the form of Christmas's with the tables the engine takes from it (its days, its
+    programs at set times, its kind: src/engine/04-holidays-blocks.js). No week meets two, nor one and Christmas."""
+    return next((h for h in map(_season, SEASONS) if h and holiday_in(h, k)), None)
+
+
+def season_programs(h, key):
+    """A station's programs in a season's catalog, by the name its set times give each (set: its first recording's
+    item/file, the engine's holKey), each its recordings in order: {name: [(item, line)]}. A work's or a concert's are
+    its movements or tracks."""
+    c, out = (h or {}).get(key) or {}, {}
+    for x in c.get('w', []) + (c.get('s', []) if key == 'tapers' else []):
+        out[x['i'] + '/' + x['t'][0].split('|')[0]] = [(x['i'], e) for e in x['t']]
+    for x in ([] if key == 'tapers' else c.get('s', [])) + c.get('p', []):
+        out.update({x['i'] + '/' + e.split('|')[0]: [(x['i'], e)] for e in x['e']})
+    return out
+
+
+def season_lines(h, key, lib):
+    """The lines of a station's library that a season's programs play, {(item, line)}: they leave its crates of the weeks
+    around it, so none plays again within days. Story Hour's go with every other reading of the same story."""
+    mine = season_programs(h, key)
+    told = {_told(e) for x in mine.values() for _, e in x} if key == 'storytime' else set()
+    return {(s['i'], e) for s in lib['s'] for e in s['e'] if s['i'] + '/' + e.split('|')[0] in mine or (told and _told(e) in told)} if mine else set()
+
+
+def _told(e):
+    """A story's title as its line gives it (file|seconds|title|writer), the same whoever reads it: no article, no case."""
+    return re.sub(r'^(?:the|an?) ', '', re.sub(r'\W+', ' ', e.split('|')[2].lower()).strip())
+
+
+def near_season(k):
+    """The catalog of the season whose days schedule week k meets, or that of one within blocks.NEAR weeks of it, or None."""
+    import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
+    return next((h for d in range(blocks.NEAR + 1) for h in (season(k - d), season(k + d)) if h), None)
+
+
+def without_works(lib, h, key):
+    """Nocturne's library (its works, w) or the Taper's Section's (its concerts, s) without any that shares a recording with
+    one a season plays at a set time, or that is the same work by another orchestra, for the weeks around it."""
+    files, kind = {f"{i}/{e.split('|')[0]}" for x in season_programs(h, key).values() for i, e in x}, 'w' if key == 'nocturne' else 's'
+    works = {(w['c'], w['n']) for w in h[key]['w']} if files and key == 'nocturne' else set()
+    mine = lambda w: (w['c'], w.get('n')) in works or any(f"{w.get('i') or lib.get('i')}/{e.split('|')[0]}" in files for e in w['t'])  # noqa: E731
+    return dict(lib, **{kind: [w for w in lib[kind] if not mine(w)]}) if files else lib
+
+
+def without_shows(crate, h):
+    """6925's crate of a week (numbers_crate) without the shows a season plays at set times, for the weeks around it. They
+    leave the crate, not the library, so the rest keep their places in its rotation."""
+    mine = season_programs(h, 'numbers')
+    shows = [dict(p, e=[e for e in p['e'] if p['i'] + '/' + e.split('|')[0] not in mine]) for p in crate['p']] if mine else crate['p']
+    return dict(crate, p=[p for p in shows if p['e']])
 
 
 def countdown_only(h):
@@ -263,6 +378,7 @@ def gramophone_crate(lib, k):
 # Hours of the Gramophone's Sunday-hour records a week's crate holds for each hour of the block: room for the schedule
 # to fill the hour to the second from them, as it fills any hour; what it doesn't play leads the next week's crate.
 SACRED_CRATE = 2.5  # 1.5 left up to 41 s of an hour unfilled in a trial of 17 weeks; 2.5, 9 s at most
+SERMONS = 'g:sermon'  # the entry of the sermons among them: the mark they share (research/library/build.py), as a title's versions share one
 
 
 def _sacred_key(e):
@@ -277,15 +393,17 @@ def _hash(key):
 def sacred_entries(lines):
     """The Gramophone's Sunday-hour records as its rotation takes them, {key: lines}: a title with versions (their
     mark, a line's eighth field, research/library/build.py gramophone_sacred) one entry, 'g:' and the mark, its versions
-    in the order of a hash of each (as show_key orders 6925's shows); a record in parts one, 'r:' and its item, its parts
-    in order; any other record one, its item/file."""
+    in the order of a hash of each (as show_key orders 6925's shows); the sermons one (SERMONS), in the order they're
+    listed, which is by hand; a record in parts one, 'r:' and its item, its parts in order; any other record one, its
+    item/file."""
     ent = {}
     for e in lines:
         p = e.split('|')
         key = 'g:' + p[7] if len(p) > 7 and p[7] else 'r:' + p[0] if len(p) > 6 and p[6] else p[0] + '/' + p[1]
         ent.setdefault(key, []).append(e)
     for key, ls in ent.items():
-        ls.sort(key=lambda e: _hash(_sacred_key(e)) if key.startswith('g:') else int(e.split('|')[6].split('/')[0]) if key.startswith('r:') else 0)
+        if key != SERMONS:
+            ls.sort(key=lambda e: _hash(_sacred_key(e)) if key.startswith('g:') else int(e.split('|')[6].split('/')[0]) if key.startswith('r:') else 0)
     return ent
 
 
@@ -306,9 +424,13 @@ def sacred_crate(lib, k, left=None, prev=None, hours=1.0):
     as it was. A title with versions plays one a turn (Matt's call of 7 Dec 2026: every version kept, no two in a
     week): the one up next (prev: the week before's {mark: item/file}), and once it has played, the one after it in
     the title's order; a version gone since, the next one there. The catalog says so ('o': the week; 'v': each title's
-    version up next). Without a week before from a crate, from the order's start, each title at its first version."""
+    version up next). Without a week before from a crate, from the order's start, each title at its first version.
+
+    One sermon airs a week (Matt's call of 27 Dec 2026), so they have no turn in that order: every crate opens with the
+    one up next, as a title's version is, and the engine plays it halfway through the hour (buildWeek), or, in a week
+    whose season has a sermon of its own (Easter's), not at all, and it stays up next."""
     ent = sacred_entries(lib.get('s', []))
-    order = sorted(ent, key=_hash)
+    order = sorted((key for key in ent if key != SERMONS), key=_hash)
     of = {_sacred_key(e): key for key, ls in ent.items() for e in ls}
     aired = set(left.get('aired', [])) if left else set()
     v = {}
@@ -317,8 +439,8 @@ def sacred_crate(lib, k, left=None, prev=None, hours=1.0):
             continue
         vs = [_sacred_key(e) for e in ls]
         up = (prev or {}).get(key[2:])
-        if up not in vs:  # none yet, or one gone since: the next there after it
-            later = [x for x in vs if up and _hash(x) > _hash(up)]
+        if up not in vs:  # none yet, or one gone since: the next there after it (of the sermons, the first)
+            later = [x for x in vs if up and key != SERMONS and _hash(x) > _hash(up)]
             up = later[0] if later else vs[0]
         hit = [x for x in vs if x in aired]  # it played the week before: the one after the version it played
         if hit:
@@ -336,9 +458,11 @@ def sacred_crate(lib, k, left=None, prev=None, hours=1.0):
         have.add(key)
         t += sum(float(e.split('|')[2]) for e in lines_of(key))
 
+    if SERMONS in ent:
+        add(SERMONS)
     start = 0
     if left:
-        before = list(dict.fromkeys(of[x] for x in left.get('crate', []) if x in of))
+        before = [key for key in dict.fromkeys(of[x] for x in left.get('crate', []) if x in of) if key != SERMONS]
         played = {of[x] for x in aired if x in of}
         for key in before:
             if key not in played:
@@ -432,15 +556,34 @@ def otr_left_off(week, snapshots=None):
     return json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True).stdout or '{}')
 
 
+@lru_cache(maxsize=1)
+def _otr_better():
+    """The recording each better copy on the old-time radio stations took the place of, both as item/file: the damaged ones'
+    (research/library/swaps.json) and those that have been posted clearer since (clearer_swaps.json.gz)."""
+    lib = ROOT / 'research' / 'library'
+    was = {'/'.join(x['now'][:2]): '/'.join(x['was']) for v in json.loads((lib / 'swaps.json').read_text(encoding='utf-8')).values() if isinstance(v, list) for x in v}
+    found = json.loads(gzip.decompress((lib / 'clearer_swaps.json.gz').read_bytes()))
+    for by in (x for part in ('back', 'year') for x in found.get(part, {}).values()):  # back: a copy taken off the air again since
+        was.update({f'{r[3]}/{r[4]}': f'{r[0]}/{r[1]}' for rows in by.values() for r in rows})
+    return was
+
+
+def _otr_recording(at):
+    """An episode by the recording of it that its set has, whichever copy of it is on the air."""
+    while at in _otr_better():
+        at = _otr_better()[at]
+    return at
+
+
 def _otr_start(lib, pl, mark):
     """Where a series' share of a week starts, in its order (pl): after the episode the week before played last, or at
-    the one it was to play first and didn't (otr_left_off's mark); for an episode gone from the library since, the
-    first aired after it (or on its day, for 'at'); without a mark, or a date to go by, the series' first."""
+    the one it was to play first and didn't (otr_left_off's mark), in whichever copy; for an episode gone from the library
+    since, the first aired after it (or on its day, for 'at'); without a mark, or a date to go by, the series' first."""
     if not mark:
         return 0
     how, key, date = mark
     for i, (p, e) in enumerate(pl):
-        if f"{lib['s'][p]['i']}/{e.split('|')[0]}" == key:
+        if _otr_recording(f"{lib['s'][p]['i']}/{e.split('|')[0]}") == _otr_recording(key):
             return (i + 1) % len(pl) if how == 'after' else i
     if not date:
         return 0
@@ -591,6 +734,34 @@ def week_start(k):
     return datetime.datetime.combine(monday, datetime.time(4 if _daylight_time(monday) else 5), tzinfo=datetime.timezone.utc)
 
 
+def sun_at(day, up, lat=41.0161, lon=-92.4114):
+    """When the sun rises (up) or sets at Ottumwa, Iowa, on a date there: NOAA's equations, worked as the engine works
+    them (src/engine/06-sun.js, sunAt)."""
+    D, m = (day - datetime.date(1970, 1, 1)).days, 720.0  # m: minutes after 00:00 UTC of the day
+    rad, deg = math.radians, math.degrees
+    for _ in range(4):
+        t = (D + 2440587.5 + m / 1440 - 2451545) / 36525  # Julian centuries from J2000
+        L0, M = (280.46646 + t * (36000.76983 + t * 0.0003032)) % 360, 357.52911 + t * (35999.05029 - 0.0001537 * t)
+        e, om = 0.016708634 - t * (0.000042037 + 0.0000001267 * t), 125.04 - 1934.136 * t
+        C = math.sin(rad(M)) * (1.914602 - t * (0.004817 + 0.000014 * t)) + math.sin(rad(2 * M)) * (0.019993 - 0.000101 * t) + math.sin(rad(3 * M)) * 0.000289
+        lam = L0 + C - 0.00569 - 0.00478 * math.sin(rad(om))
+        eps = 23 + (26 + (21.448 - t * (46.815 + t * (0.00059 - t * 0.001813))) / 60) / 60 + 0.00256 * math.cos(rad(om))
+        dec, y = deg(math.asin(math.sin(rad(eps)) * math.sin(rad(lam)))), math.tan(rad(eps / 2)) ** 2
+        eqt = 4 * deg(y * math.sin(2 * rad(L0)) - 2 * e * math.sin(rad(M)) + 4 * e * y * math.sin(rad(M)) * math.cos(2 * rad(L0))
+                      - 0.5 * y * y * math.sin(4 * rad(L0)) - 1.25 * e * e * math.sin(2 * rad(M)))
+        ha = deg(math.acos(math.cos(rad(90.833)) / (math.cos(rad(lat)) * math.cos(rad(dec))) - math.tan(rad(lat)) * math.tan(rad(dec))))
+        m = 720 - 4 * (lon + (ha if up else -ha)) - eqt
+    return datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc) + datetime.timedelta(days=D, minutes=m)
+
+
+def daytimer_day(day):
+    """KOTW's day on the air for a date in Ottumwa: its sign-on and sign-off (UTC), the first whole minute at or after
+    sunrise and the last at or before sunset (src/engine/06-sun.js, daytimerDay)."""
+    up, down = sun_at(day, True), sun_at(day, False)
+    whole = up.replace(second=0, microsecond=0)
+    return whole if whole == up else whole + datetime.timedelta(minutes=1), down.replace(second=0, microsecond=0)
+
+
 def week_index(when):
     """Schedule week (0 = the week of EPOCH) containing a datetime."""
     k = (when - EPOCH) // WEEK
@@ -731,25 +902,101 @@ def page_source():
     return out[:-1] if out.endswith('\n') else out
 
 
+def typeset(html):
+    """A page's own words with a printer's apostrophes and quotes, for the keyboard's: in the text between its tags, never
+    in a tag, a comment, a script or a style. A recording's title keeps its own, since it comes escaped (&#x27;)."""
+    curl = lambda x: re.sub(r'"([^"\n]+)"', r'“\1”', re.sub(r"(?<=\w)'|^'(?=s\b)", '’', x))  # noqa: E731
+    return ''.join(x if x.startswith('<') else curl(x) for x in re.split(r'(<!--.*?-->|<(?:script|style)\b.*?</(?:script|style)>|<[^>]*>)', html, flags=re.S))
+
+
 def page_template():
     """src/index.template.html with the page's own script written in where it says __PAGE__ (page_source): the page
     tools/build.py fills, and the page's code as the tools that read it read it."""
-    tpl = (ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8')
+    tpl = typeset((ROOT / 'src' / 'index.template.html').read_text(encoding='utf-8'))
     assert tpl.count('__PAGE__') == 1, 'the template should hold __PAGE__ once'
     return tpl.replace('__PAGE__', page_source())
 
 
-PLACEHOLDERS = ('__HEAD__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__BUILD__', '__DEBUG__', '__PREVIEW__')
+# The source's comments stay out of what's served (audit P10, 29 Dec 2026): they were 57 KB of the page's 204, compressed,
+# which every first visit downloaded. Whoever reads the page's code finds it with them where its first lines say, in src/.
+def bare(code):
+    """A script without its comments: those on lines of their own, and those after a line's code (two slashes with a space
+    on each side). tools/test_page_data.py holds what's left to the same code, token for token, so a string or a pattern
+    that this took for a comment fails there."""
+    return re.sub(r'(?m)^[ \t]*//.*\n|^[ \t]*/\*(?s:.*?)\*/[ \t]*\n|[ \t]+// .*$', '', code)
+
+
+def lean(html):
+    """The page's template as it's served: its scripts bare, and its styles' and its own comments left out where each ends
+    its line. The first, which says whose the source is and where, stays."""
+    html = re.sub(r'(<script>)(.*?)(</script>)', lambda m: m[1] + bare(m[2]) + m[3], html, flags=re.S)
+    html = re.sub(r'(<style>)(.*?)(</style>)', lambda m: m[1] + re.sub(r'(?ms)^[ \t]*/\*.*?\*/[ \t]*\n|[ \t]+/\*[^\n]*?\*/[ \t]*$', '', m[2]) + m[3], html, flags=re.S)
+    return re.sub(r'(?ms)^<!--(?! SPDX-License-Identifier).*?-->\n', '', html)
+
+
+PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__POPUPS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__KEEP__', '__PREVIEW__')
+
+
+def lifted(ink):
+    """A poster's ground as it letters the page by night: lifted toward the night's paper (print, in src/stations.json)."""
+    (a, b), t = ([int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (ink, TABLE['print']['night'])), TABLE['print']['lift']
+    return '#' + ''.join(f'{round(x + (y - x) * t):02x}' for x, y in zip(a, b, strict=True))
+
+
+def poster_css():
+    """The stations' posters for a page's style: the paper they're printed on, and on whatever carries a station's key (a
+    preset, a row of the list) its ground and key ink (inks, in src/stations.json), the ink its call letters are in (lead,
+    there: its first colour, or its second), its ground as it letters the page by night, and its pictures (posters/,
+    printed by tools/posters.py): the wall's poster and the preset's by day and by night, and the call letters. The
+    template says which are shown when."""
+    pics = {'day': '', 'night': '-night', 'sday': '-stamp', 'snight': '-stamp-night'}
+    return '\n'.join([f':root{{--stock:{TABLE["print"]["paper"]};--stock-n:{TABLE["print"]["night"]}}}'] + [
+        f'[data-key="{s["key"]}"]{{--g:{s["inks"][0]};--k:{s["inks"][3]};--l:{s["inks"][s.get("lead", 1)]};--n:{lifted(s["inks"][0])};'
+        + ''.join(f'--{v}:url(posters/{s["key"]}{end}.webp);' for v, end in pics.items())
+        + f'--cal:url(posters/{s["key"]}-call.svg)}}' for s in TABLE['stations']])
+
+
+def page_css():
+    """For the radio's page, the inks of each of the site's other pages (print, in src/stations.json), as poster_css has the
+    stations': in the app, one coming in over the radio has its own ground from the start (src/page/02-pages.js)."""
+    return '\n'.join(f'[data-key="{name}"]{{--g:{ground};--k:{key};--n:{lifted(ground)}}}' for name, (ground, _, _, key) in TABLE['print']['pages'].items())
+
+
+def versioned(path):
+    """A picture's address, ending in what's in it as an announcement's does (tools/build.py). For the icons: a browser
+    keeps a tab's for days, and an installed app's until its address changes (docs/app.md)."""
+    return f'{path}?v={hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]}'
+
+
+def icon_links():
+    """The site's icons in a page's head (icons/, printed by tools/logo.py): a browser's tab's, and the one an iPhone puts
+    on its home screen."""
+    return '\n'.join(f'<link rel="{rel}" href="{versioned("icons/" + f)}"{more}>' for rel, f, more in (
+        ('icon', 'favicon.ico', ' sizes="32x32"'), ('icon', 'icon.svg', ' type="image/svg+xml"'), ('apple-touch-icon', 'apple-touch-icon.png', '')))
 
 
 def head_tags(listed):
-    """The head's tags that name the site's address (audit C5): its canonical address, and the address and picture a
-    shared link shows, which must be whole addresses; and, on a page search engines should leave out, a noindex tag.
-    The site's other tags (its description, icons, colour) are in the template."""
+    """The head's tags that the build writes in: the site's icons, and those that name its address (audit C5), which are
+    its canonical address, and the address and picture a shared link shows, which must be whole addresses; and, on a
+    page search engines should leave out, a noindex tag. The site's other tags (its description, colour) are in the
+    template."""
     url = SITE['url']
     assert re.fullmatch(r'https://[^\s"<>&]+/', url), url
-    tags = [f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{url}icons/og.png">']
+    tags = [icon_links(), f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{url}icons/share.jpg">']
     return '\n'.join((['<meta name="robots" content="noindex">'] if not listed else []) + tags)
+
+
+def follow():
+    """Follow Needle & Dial, in the footer of the radio's page and of each page beside it: the site's accounts on other
+    networks (social, in src/site.json), each opening in a tab of its own, so the radio plays on. Each is its network's
+    logo (src/logos, by its name in small letters), and the link gives its name to a screen reader. The pages' styles
+    print all of them in white, the one colour the three networks each allow (DESIGN.md)."""
+    assert all(re.fullmatch(r'https://[^\s"<>&]+', s['url']) for s in SITE['social']), SITE['social']
+    links = ''
+    for s in SITE['social']:
+        logo = (ROOT / 'src' / 'logos' / f'{s["name"].lower()}.svg').read_text(encoding='utf-8').strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
+        links += f'<a href="{s["url"]}" target="_blank" rel="noopener" aria-label="{s["name"]}">{logo}</a>'
+    return f'<nav class="follow" aria-labelledby="followh"><p id="followh">Follow Needle &amp; Dial</p><div>{links}</div></nav>'
 
 
 def fill_page(tpl, values):
@@ -768,8 +1015,10 @@ ARCHIVE = 'https://archive.org https://*.archive.org'
 def content_policy(html):
     """The page's content policy (audit S4): its own inline scripts and style by their SHA-256 hashes, and nothing
     else that runs: no inline handler, no other inline script, no eval, no script from anywhere. Images and fonts from
-    the site; media from the site, the page's own sounds and the Archive; connections to the site and the Archive.
-    No <base>, no form posts. Each built page has its own, since each carries its own script."""
+    the site; media from the site, the page's own sounds and the Archive; connections to the site and the Archive. The
+    app's details and its worker (tools/app.py), and the site's other pages, which lie over the radio in the app
+    (src/page/02-pages.js), from the site. No <base>, no form posts. Each built page has its own,
+    since each carries its own script."""
     sha = lambda text: "'sha256-%s'" % base64.b64encode(hashlib.sha256(text.encode('utf-8')).digest()).decode()  # noqa: E731
     scripts = [m.group(2) for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', html, re.S) if 'json' not in m.group(1)]
     styles = re.findall(r'<style>(.*?)</style>', html, re.S)
@@ -782,6 +1031,9 @@ def content_policy(html):
         "font-src 'self'",
         f"media-src 'self' blob: {ARCHIVE}",
         f"connect-src 'self' {ARCHIVE}",
+        "frame-src 'self'",
+        "manifest-src 'self'",
+        "worker-src 'self'",
         "base-uri 'none'",
         "form-action 'none'",
     ])

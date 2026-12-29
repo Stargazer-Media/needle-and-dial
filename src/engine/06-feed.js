@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/06-feed.js, part of the schedule engine (src/engine.js): Mission Control: the feed's tapes in their slots, the fill between them, the breaks from the missions' order.
 
 // Mission Control (type 'feed'): NASA's commentary tapes back to back, a mission at a time, in mission order.
@@ -182,6 +183,7 @@ function buildFeed(S, week, P) {
       if (s1 <= s0) continue;
       const x = Object.assign({}, g, { s: s0 - W0, d: s1 - s0 }), into = s0 - g.s;
       if (into > 0 && g.f) { const lead = g.lead || 0; if (into <= lead) x.lead = lead - into; else { x.lead = 0; x.skip = (g.skip || 0) + into - lead; } }
+      if (into > 0) delete x.jump; // it's playing already: the tape goes on over the week's turn, its file not loaded again
       if (pc.cut && s1 < g.s + g.d && g.f && g.out != null) x.out = (x.skip || 0) + x.d - (x.lead || 0); // where the feed picks it up after the break
       if (x.k === 'id' || x.k === 'imaging') x.n = ann[x.k]++;
       out.push(x);

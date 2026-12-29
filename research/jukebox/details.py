@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The Jukebox's record details: who performs on each side (apart from its composers and lyricists, which the
 Archive's copies list together), its issue number, and the Archive file the station plays, with its length.
 
@@ -18,7 +19,7 @@ after one request (Cloudflare 1015, 1 Dec 2026); its search results came through
 import glob, gzip, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = 'needle-and-dial Jukebox details (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial Jukebox details (https://github.com/Stargazer-Media/needle-and-dial)'
 LOC = 'https://www.loc.gov/collections/national-jukebox/'
 
 

@@ -1,0 +1,2235 @@
+{
+ "note": "What the names of the pirates’ recordings get wrong or leave out, by item and file, found by listening or on their Archive pages (from 27 Dec 2026): day and hours (minutes from midnight, London’s clock), clock, where the name’s hours are Holland’s or London’s and ships.py would take them for the other, when, for a month or a year alone, station, title, the second a tape is no longer itself at (to), how much of it is in Dutch (dutch: 0 none, 1 part, 2 all), or out, for one that isn’t what it says at all or is better heard elsewhere. ships: 558’s; shows: 87.9’s.",
+ "ships": {
+  "1977-00-00-stuart-russell-caroline/1977 03 22 Caroline  EdFoster-JamesRoss1012-1215.mp3": {
+   "out": true,
+   "why": "jumps about 11:25 AM to Johnny Jason’s afternoon"
+  },
+  "s-l1600_202509/1965 03 04  London 04.03.65 Dave Dennis 12.25 - 13.32 SUPERB Quality!.mp3": {
+   "day": "1965-03-14",
+   "why": "the DJ gives the date"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 03 22 and NY Eve 1979 12 31.mp3": {
+   "day": "1977-03-22",
+   "hours": [
+    837,
+    867
+   ],
+   "to": 1800,
+   "why": "22 March 1977, 1:57 to 2:27 PM, then New Year’s Eve 1979"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser 1987/Laser  1987 03 22  1000-1200 Bill Reeds, Paul Jackson.mp3": {
+   "hours": [
+    540,
+    660
+   ],
+   "why": "its name is in Central European Time"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser 1987/Laser  1987 03 22  1415-1555 Laser Hot Hits - Paul Jackson, John Anthony.mp3": {
+   "hours": [
+    795,
+    895
+   ],
+   "why": "its name is in Central European Time"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser 1987/Laser  1987 03 22  1510-1555JohnAnthonyDLBogart.mp3": {
+   "hours": [
+    850,
+    895
+   ],
+   "why": "its name is in Central European Time"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser 1987/Laser  1987 03 22  1700-1830 John Anthony, Jim Perry.mp3": {
+   "hours": [
+    960,
+    1050
+   ],
+   "why": "its name is in Central European Time"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 8/87.03.22  1415-1555  L576  Paul Jackson - John Anthony.mp3": {
+   "hours": [
+    795,
+    895
+   ],
+   "why": "its name is in Central European Time"
+  },
+  "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club/04 London 00 07 1965 1742-1828 Kenny And Cash {Some Edits}.mp3": {
+   "station": "london",
+   "when": "1965-07",
+   "hours": [
+    1062,
+    1108
+   ],
+   "title": "Kenny Everett and Dave Cash"
+  },
+  "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club/London 12 04 66 (15 mins) Top Deck with Kenny Everett STUDIO! SUPERB!.mp3": {
+   "title": "Kenny Everett: Top Deck"
+  },
+  "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club/London__02.09.1965__17.07_to_18.06__Kenny___Cash__LiveAtTheMarqeeClub.mp3": {
+   "hours": [
+    1027,
+    1086
+   ],
+   "title": "Kenny Everett and Dave Cash: live at the Marquee Club"
+  },
+  "03-london-02-09-1965-1707-1807-kenny-and-cash-live-at-the-marqee-club/London__04.02.1967__14.30_to_15.00__Kenny_Everett.mp3": {
+   "hours": [
+    870,
+    900
+   ]
+  },
+  "06.1-london-final-perfumed-garden-14-08-67-part-1/#06.1 London Final Perfumed Garden 14 08 67 Part 1.mp3": {
+   "title": "John Peel: the last Perfumed Garden, part 1 of 5",
+   "out": true,
+   "why": "part of the last Perfumed Garden, 14 August 1967, which john-peel-radio-london-final-show-aug.-1967 has whole"
+  },
+  "06.2-london-final-perfumed-garden-14-08-67-part-2/#06.2 London Final Perfumed Garden 14 08 67 Part 2.mp3": {
+   "title": "John Peel: the last Perfumed Garden, part 2 of 5",
+   "out": true,
+   "why": "part of the last Perfumed Garden, 14 August 1967, which john-peel-radio-london-final-show-aug.-1967 has whole"
+  },
+  "06.3-london-final-perfumed-garden-14-08-67-part-3/#06.3 London Final Perfumed Garden 14 08 67 Part 3.mp3": {
+   "title": "John Peel: the last Perfumed Garden, part 3 of 5",
+   "out": true,
+   "why": "part of the last Perfumed Garden, 14 August 1967, which john-peel-radio-london-final-show-aug.-1967 has whole"
+  },
+  "06.5-london-final-perfumed-garden-14-08-67-part-5/#06.5 London Final Perfumed Garden 14 08 67 Part 5.mp3": {
+   "title": "John Peel: the last Perfumed Garden, part 5 of 5",
+   "out": true,
+   "why": "part of the last Perfumed Garden, 14 August 1967, which john-peel-radio-london-final-show-aug.-1967 has whole"
+  },
+  "john-peel-radio-london-final-show-aug.-1967/John Peel Perfumed Garden Radio London 1967 Part 1.mp3": {
+   "station": "london",
+   "day": "1967-08-14",
+   "hours": [
+    0,
+    109
+   ],
+   "title": "John Peel: the last Perfumed Garden, part 1 of 3",
+   "why": "its page says the day; from midnight, five and a half hours"
+  },
+  "john-peel-radio-london-final-show-aug.-1967/John Peel Perfumed Garden Radio London 1967 Part 2.mp3": {
+   "station": "london",
+   "day": "1967-08-14",
+   "hours": [
+    109,
+    219
+   ],
+   "title": "John Peel: the last Perfumed Garden, part 2 of 3",
+   "why": "its page says the day; from midnight, five and a half hours"
+  },
+  "john-peel-radio-london-final-show-aug.-1967/John Peel Perfumed Garden Radio London 1967 Part 3.mp3": {
+   "station": "london",
+   "day": "1967-08-14",
+   "hours": [
+    219,
+    331
+   ],
+   "title": "John Peel: the last Perfumed Garden, part 3 of 3",
+   "why": "its page says the day; from midnight, five and a half hours"
+  },
+  "08.1-vince-rusty-allen-radio-270-1967-part-1/#08.1 Vince 'Rusty' Allen Radio 270 1967 Part 1.mp3": {
+   "station": "270",
+   "title": "Rusty Allen, part 1",
+   "out": true,
+   "why": "a copy of the first 88 minutes of 270 - 1967-08-09 - 1900-2317"
+  },
+  "08.2-vince-rusty-allen-radio-270-1967-part-2/#08.2 Vince 'Rusty' Allen Radio 270 1967 part 2.mp3": {
+   "station": "270",
+   "title": "Rusty Allen, part 2",
+   "out": true,
+   "why": "the other side of #08.1, a copy of 270 - 1967-08-09 - 1900-2317"
+  },
+  "09-ron-o-quinn-johnnie-walker-britain-radio-06-11-66/#09 Ron O'Quinn, Johnnie Walker Britain Radio 06 11 66.mp3": {
+   "day": "1966-06-11",
+   "why": "month first: Johnnie Walker had left for Caroline by November"
+  },
+  "10-radio-sutch-screaming-lord-sutch-1964/#10 Radio Sutch Screaming Lord Sutch 1964.mp3": {
+   "station": "sutch",
+   "title": "Screaming Lord Sutch"
+  },
+  "1964-00-00-aircheck-pirate-radio-offshore-radio-londonwith-kenny-everett-1964-1967/1964 00 00  Aircheck - Pirate Radio - Offshore - Radio London,with Kenny Everett ,1964-1967.mp3": {
+   "station": "london",
+   "title": "Kenny Everett"
+  },
+  "390-00-06-1967-1500-1545-lee-gilbert-melody-faire-edward-cole-stateside-special-/390 - 00-06-1967 - 1500-1545 - Lee Gilbert - Melody Faire - Edward Cole - Stateside Special - Lee Gilbert - Intermezzo.mp3": {
+   "station": "390",
+   "hours": [
+    900,
+    945
+   ],
+   "title": "Lee Gilbert and Edward Cole: Melody Fair"
+  },
+  "390-00061967-0900-0937-unknown-edward-cole-stephen-west-spotlight-masters-of-org/390-00061967 - 0900-0937 - Unknown - Edward Cole - Stephen West - Spotlight - Masters Of Organ - South Of The Border.mp3": {
+   "station": "390",
+   "hours": [
+    540,
+    577
+   ],
+   "title": "Edward Cole and Stephen West: Spotlight"
+  },
+  "390-11-06-1967-1630-1700-david-sinclair-swing-session-tommy-dorsey-special-studio/390 - 11-06-1967 - 1630-1700 - David Sinclair - Swing Session - Tommy Dorsey special (studio).mp3": {
+   "title": "David Sinclair: Swing Session, all Tommy Dorsey"
+  },
+  "390-29071967-david-sinclair-1630-1700-swing-session-niet-uitgezondenstudio/390-29071967DavidSinclair1630-1700SwingSession(NietUitgezonden)(studio).mp3": {
+   "station": "390",
+   "day": null,
+   "when": "",
+   "hours": null,
+   "title": "David Sinclair: Swing Session, made for 29 July 1967 and never broadcast",
+   "why": "made at the fort for a day after Radio 390 had closed (28 July 1967)"
+  },
+  "390-30-07-1967-david-sinclair-1630-1700-swing-session-niet-uitgezondenstudio/390 - 30-07-1967 - David Sinclair - 1630-1700 - Swing Session (Niet Uitgezonden)(studio).mp3": {
+   "station": "390",
+   "day": null,
+   "when": "",
+   "hours": null,
+   "title": "David Sinclair: Swing Session, made for 30 July 1967 and never broadcast",
+   "why": "made at the fort for a day after Radio 390 had closed (28 July 1967)"
+  },
+  "390_20240203/390.mp3": {
+   "station": "390",
+   "day": "1967-03-13",
+   "to": 4800,
+   "title": "Edward Cole and Christopher Clark",
+   "why": "its page: 80 minutes of 13 March 1967, then 14 March"
+  },
+  "46.1-1965-04-00-xxx-1200-1300-king-r-236m-bruce-holland-all-that-jazz/#46.1 1965 04 00 xxx 1200-1300 KING R (236m) - Bruce Holland - All That Jazz.mp3": {
+   "station": "king",
+   "hours": [
+    720,
+    780
+   ],
+   "title": "Bruce Holland: All That Jazz"
+  },
+  "46.2-1965-08-00-xxx-1530-1630-king-r-236m-roger-gomez-lucky-numbers-studio/#46.2 1965 08 00 xxx 1530-1630 KING R (236m) - Roger Gomez - Lucky Numbers (studio).mp3": {
+   "station": "king",
+   "hours": [
+    930,
+    990
+   ],
+   "title": "Roger Gomez: Lucky Numbers"
+  },
+  "83-1965-11-early-1700-1755-r-city-299m-chris-cross-5-by-4-show-200th-edition/#83 1965 11 (early) 1700-1755 R City (299m) - Chris Cross - 5 by 4 Show - 200th Edition.mp3": {
+   "station": "city",
+   "when": "1965-11",
+   "hours": [
+    1020,
+    1075
+   ],
+   "title": "Chris Cross: the 200th 5 by 4 Show"
+  },
+  "aa-13.12.67/AA 13.12.67.mp3": {
+   "station": "south",
+   "title": "Andy Archer"
+  },
+  "aa-14.12.67/AA 14.12.67.mp3": {
+   "station": "south",
+   "title": "Andy Archer"
+  },
+  "atlanta-1964-06-00-1700-1820-66min-tony-withers-mike-raven/Atlanta - 1964-06-00 - 1700-1820(66min) - Tony Withers - Mike Raven.mp3": {
+   "station": "atlanta",
+   "when": "1964-06",
+   "hours": [
+    1020,
+    1086
+   ],
+   "title": "Tony Withers and Mike Raven"
+  },
+  "atlanta-test-tx/Atlanta test tx.mp3": {
+   "station": "atlanta",
+   "when": "1964-05",
+   "title": "Bob Scott and Johnny Jackson, after a test transmission",
+   "why": "its page: 13 minutes of tests on 10 May 1964, then a Sunday in May, probably the 17th"
+  },
+  "atlanta-thur/Atlanta thur.mp3": {
+   "station": "atlanta",
+   "when": "1964-05",
+   "title": "Bob Scott and Johnny Jackson",
+   "why": "the station’s time checks: a minute before 6 PM, and 7 o’clock",
+   "hours": [
+    1079,
+    1203
+   ]
+  },
+  "atlanta-wed/Atlanta Wed.mp3": {
+   "station": "atlanta",
+   "when": "1964-05",
+   "title": "Bob Scott and Johnny Jackson",
+   "why": "the DJs give the time, 6:01 and 8 o’clock; the day is the item’s",
+   "day": "1964-05-20",
+   "hours": [
+    1080,
+    1202
+   ]
+  },
+  "atlanta-whit-monday/Atlanta whit monday.mp3": {
+   "station": "atlanta",
+   "when": "1964-05",
+   "title": "Mike Raven, Bob Scott and Johnny Jackson: Whit Monday",
+   "why": "its page says 25 May 1964, but Whit Monday was the 18th",
+   "day": "1964-05-18"
+  },
+  "britain-00-06-1966-18min-johnny-dark-roger-day/Britain - 00-06 -1966 - 18min - Johnny Dark -  Roger Day.mp3": {
+   "station": "britain",
+   "when": "1966-06",
+   "title": "Johnny Dark and Roger Day"
+  },
+  "city-1965-10-00-65-min-chris-clark-basildon-request-show/City - 1965-10-00 - 65 min - Chris Cross - Basildon Request Show.mp3": {
+   "station": "city",
+   "when": "1965-10",
+   "title": "Chris Cross: the Basildon Request Show"
+  },
+  "essex-1966-08-00-1900-2000-guy-hamilton/Essex - 1966-08-00 - 1900-2000 - Guy Hamilton.mp3": {
+   "station": "essex",
+   "when": "1966-08",
+   "hours": [
+    1140,
+    1200
+   ],
+   "title": "Guy Hamilton"
+  },
+  "jack-spector-on-radio-caroline-1965-and-1966/1966 02 10    Caroline Jack Spector (using WMCA chart from 1966-01-26).mp3": {
+   "station": "caroline",
+   "hours": [
+    1080,
+    1135
+   ],
+   "why": "his program was on from 6 to 7 PM on weekdays: his own words, January 1966"
+  },
+  "jack-spector-on-radio-caroline-1965-and-1966/1966 06 10  Caroline Jack Spector (using WMCA chart from 1966-05-25).mp3": {
+   "station": "caroline"
+  },
+  "perfumed-garden-22-jul-67/PERFUMED GARDEN 22 Jul 67.mp3": {
+   "station": "london",
+   "day": "1967-07-22",
+   "title": "John Peel: The Perfumed Garden"
+  },
+  "pg-12-july/PG 12 July.mp3": {
+   "station": "london",
+   "day": "1967-07-12",
+   "title": "John Peel: The Perfumed Garden"
+  },
+  "pg-14-july/PG 14 July.mp3": {
+   "station": "london",
+   "day": "1967-07-14",
+   "title": "John Peel: The Perfumed Garden"
+  },
+  "pg-16-july/PG 16 July.mp3": {
+   "station": "london",
+   "day": "1967-07-16",
+   "title": "John Peel: The Perfumed Garden"
+  },
+  "pg-18-july/PG 18 July.mp3": {
+   "station": "london",
+   "day": "1967-07-18",
+   "title": "John Peel: The Perfumed Garden"
+  },
+  "radio-london-7-22-67-ed-stewart-unscoped/Radio London 7-22-67  Ed Stewart Unscoped.mp3": {
+   "station": "london"
+  },
+  "scotland-1986-01-20-1200-1300-tony-meehan-radio-scotland-story/A Sound Memorial To Radio Scotland - 1967.mp3": {
+   "station": "scotland",
+   "title": "A Sound Memorial to Radio Scotland",
+   "why": "a record of 1967 about the station"
+  },
+  "steve-young-25.2.67/Steve Young 25.2.67.mp3": {
+   "station": "south",
+   "title": "Steve Young: the Night Owl Prowl",
+   "why": "its page: from just after midnight, with a break in transmission"
+  },
+  "07-earl-richmond-radio-london-24-12-64/#07 Earl Richmond Radio London 24 12 64.mp3": {
+   "station": "london",
+   "title": "Earl Richmond"
+  },
+  "25.12.66-mike-a-and-dlt-part-1/25.12.66 Mike A and DLT part 1.mp3": {
+   "station": "south",
+   "title": "Mike Ahern and Dave Lee Travis: Christmas Day, part 1"
+  },
+  "25.12.66-mike-a-and-dlt-part-2/25.12.66 Mike A and DLT part 2.mp3": {
+   "station": "south",
+   "title": "Mike Ahern and Dave Lee Travis: Christmas Day, part 2"
+  },
+  "aa-22-and-24.12.67/AA 22 and 24.12.67.mp3": {
+   "station": "south",
+   "when": "1967-12",
+   "day": null,
+   "title": "Andy Archer: 22 December and Christmas Eve"
+  },
+  "aa-25.12.67/AA 25.12.67.mp3": {
+   "station": "south",
+   "title": "Andy Archer and guests: Christmas Day"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 01 07 Caroline_1973_01_07_0958-1305-RonDolman-DennisKing.mp3": {
+   "dutch": 2,
+   "why": "heard: the DJs speak Dutch"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 01 07 Caroline_1973_01_07_1308-1608-Dennis_King-Ron_Dolman.mp3": {
+   "dutch": 2,
+   "why": "heard: the DJs speak Dutch"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 7/86.01.03  1300-1400  L576  Paul Dean.mp3": {
+   "day": "1986-12-13",
+   "hours": null,
+   "why": "the news is of the crash at East Berlin on 12 December 1986, and it’s morning"
+  },
+  "270-dave-sinclair-19670109-r-270-david-sinclair-00.00-01.00/270 Dave Sinclair19670109R270DavidSinclair00.00-01.00.mp3": {
+   "hours": [
+    1407,
+    1470
+   ],
+   "title": "David Sinclair: the Midnight Hour",
+   "why": "midnight comes 32 minutes into it"
+  },
+  "caroline-6-hrs/Caroline 6 hrs.mp3": {
+   "station": "south",
+   "title": "Emperor Rosko, Dave Lee Travis, Tommy Vance and Johnnie Walker",
+   "why": "the DJs its page names"
+  },
+  "rni-75-a-radio-390-graham-gill-6.67/RNI 75A RADIO 390 GRAHAM GILL 6.67.MP3": {
+   "station": "390"
+  },
+  "rni-25-closedown-1970-plus-dave-rogers-reopening-day-2.71/RNI 25 CLOSEDOWN 1970 PLUS DAVE ROGERS REOPENING DAY 2.71.MP3": {
+   "title": "The closing in 1970, and David Rogers on the day it opened again",
+   "day": "1971-02-21"
+  },
+  "caroline-1979-sollicitatie-cassette-ad-roberts-aan-spanje-30min/Caroline - 1979 - Sollicitatie Cassette Ad Roberts Aan Spanje (30min).mp3": {
+   "out": true,
+   "why": "a tape he sent a station in Spain to ask for work, never on the air"
+  },
+  "18.1-1974-r-noordzee-top-50-fe-310874-1/#18.1 1974-R Noordzee Top 50 FE 310874 (1).mp3": {
+   "day": "1974-08-31",
+   "title": "The last Top 50, part 1 of 3",
+   "why": "its name's first figures are a number"
+  },
+  "18.2-1974-r-noordzee-top-50-fe-310874-2/#18.2 1974-R Noordzee Top 50 FE 310874 (2).mp3": {
+   "day": "1974-08-31",
+   "title": "The last Top 50, part 2 of 3",
+   "why": "its name's first figures are a number"
+  },
+  "18.3-1974-r-noordzee-top-50-fe-310874-3/#18.3 1974-R Noordzee Top 50 FE 310874 (3).mp3": {
+   "day": "1974-08-31",
+   "title": "The last Top 50, part 3 of 3",
+   "why": "its name's first figures are a number"
+  },
+  "rni-26.07.70-top-30-show-with-andy-archer-superb-quality/RNI 06.03.71 Open Dutch Service with J. de Draiier +J.van Veen STUDIO! .mp3": {
+   "dutch": 2,
+   "title": "Joost den Draaijer and Jan van Veen: the Dutch service’s first day"
+  },
+  "caroline-dutch-moa/Caroline Dutch MOA.mp3": {
+   "title": "The night of the Dutch law",
+   "dutch": 0
+  },
+  "rni-211-rob-eden-7.10.73-part-1/RNI 227  DON ALLEN 15.7.74 INC BIG FANNY AND BERKSHIRE BERK.MP3": {
+   "dutch": 0
+  },
+  "rni-19-holland-20-various-closedowns/RNI 19 HOLLAND 20 VARIOUS CLOSEDOWNS.MP3": {
+   "dutch": 0,
+   "title": "Stations closing down"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 04 08 Caroline 08.04.78 Brian Martin + Rob Hudson 19.30-21.55 SUPERB Quality!.mp3": {
+   "dutch": 0,
+   "title": "Brian Martin: Rob Hudson’s Personal Top 10"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 04 08 Caroline-19780408-1830-2100-BrianMartin-PeronalTop10ofRobHudson.mp3": {
+   "dutch": 0,
+   "title": "Brian Martin: Rob Hudson’s Personal Top 10"
+  },
+  "rni-tape-10-csj-4-6-71/RNI TAPE 10 CSJ 4 6 71.MP3": {
+   "title": "Crispian St. John"
+  },
+  "rni-41-story-part-1-dutch/RNI 41 STORY PART 1 DUTCH.MP3": {
+   "title": "The story of Radio Northsea, part 1"
+  },
+  "rni-42-rni-story-part-2-dutch/RNI 42 RNI STORY PART 2 DUTCH.MP3": {
+   "title": "The story of Radio Northsea, part 2"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 28  Caroline 28-12-1972 First Dutch Broadcast  After The Mutiny.mp3": {
+   "title": "The first Dutch program after the mutiny"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 28 Caroline Mutiny and Boarding with Andy Archer and Ronan followed by Dutch Broadcasts.mp3": {
+   "title": "Andy Archer: the mutiny"
+  },
+  "rni-1974-08-24-1200-1600-ferry-maat-laatste-top-50/RNI - 1974-08-24 - 1200-1600 - Ferry Maat - Laatste Top 50.mp3": {
+   "title": "Ferry Maat: his last Top 50"
+  },
+  "390-1965-12-00-107-min-fragmenten-overzicht-van-een-dagje-390/390 - 1965-12-00 - 107 min - Fragmenten overzicht van een dagje 390.mp3": {
+   "station": "390",
+   "when": "1965-12",
+   "title": "A day of Radio 390, in pieces"
+  },
+  "city-1965-12-00-1547-1614-chris-cross-hitsounds/City - 1965-12-00 - 0600-0630 - Chris Cross - Early Bird Show.mp3": {
+   "station": "city",
+   "when": "1965-12",
+   "hours": [
+    360,
+    390
+   ],
+   "title": "Chris Cross: the Early Bird Show"
+  },
+  "city-1965-12-00-1547-1614-chris-cross-hitsounds/City - 1965-12-00 - 0926-1000 - Chris Cross.mp3": {
+   "station": "city",
+   "when": "1965-12",
+   "hours": [
+    566,
+    600
+   ],
+   "title": "Chris Cross"
+  },
+  "city-1965-12-00-1547-1614-chris-cross-hitsounds/City - 1965-12-00 - 1330-1400 - Chris Cross.mp3": {
+   "station": "city",
+   "when": "1965-12",
+   "hours": [
+    810,
+    840
+   ],
+   "title": "Chris Cross"
+  },
+  "city-1965-12-00-1547-1614-chris-cross-hitsounds/City - 1965-12-00 - 1547-1614 - Chris Cross - Hitsounds.mp3": {
+   "station": "city",
+   "when": "1965-12",
+   "hours": [
+    947,
+    974
+   ],
+   "title": "Chris Cross: Hitsounds"
+  },
+  "glc1967/glc1967.mp3": {
+   "station": "south",
+   "title": "London’s election, with Johnnie Walker, Steve Young and Tommy Vance",
+   "why": "“Six minutes to midnight” as it starts, on election night",
+   "day": "1967-04-13",
+   "hours": [
+    1434,
+    1805
+   ]
+  },
+  "north-1965/North 1965.mp3": {
+   "station": "north",
+   "when": "1965-07",
+   "title": "Tom Lodge, Murph the Surf and Bob Stewart",
+   "why": "its page: 12, 24 and 26 July and 23 August 1965"
+  },
+  "199-1972-12-21-1222-1600-jan-troost-mike-storm-test/199 - 1972-12-18 - 1152-1212 - Crispian St John-Jan Troost - Test.mp3": {
+   "station": "caroline"
+  },
+  "199-1972-12-21-1222-1600-jan-troost-mike-storm-test/199 - 1972-12-21 - 1143-1209 - Crispian St John-Jan Troost - Test.mp3": {
+   "station": "caroline"
+  },
+  "199-1972-12-21-1222-1600-jan-troost-mike-storm-test/199 - 1972-12-21 - 1222-1600 - Jan Troost- Mike Storm - test.mp3": {
+   "station": "caroline"
+  },
+  "g-0833-rni-19721224-2125-2350-mike-ross-mark-slate/G0827-199-19721221-1222-1400-JanTroost-test.mp3": {
+   "station": "caroline"
+  },
+  "g-0833-rni-19721224-2125-2350-mike-ross-mark-slate/G0828-199-19721221-1400-1500-MikeStorm-test.mp3": {
+   "station": "caroline"
+  },
+  "spector-caroline/1966-01 Jack Spector.mp3": {
+   "station": "caroline",
+   "when": "1966-01",
+   "hours": [
+    1080,
+    1133
+   ],
+   "why": "a copy of 1966 02 10 Caroline Jack Spector, two minutes shorter",
+   "out": true
+  },
+  "spector-caroline/1966-02-10 Jack Spector (using WMCA chart from 1966-01-26).mp3": {
+   "station": "caroline",
+   "hours": [
+    1080,
+    1135
+   ],
+   "why": "his program was on from 6 to 7 PM on weekdays: his own words, January 1966"
+  },
+  "spector-caroline/1966-06-03 Jack Spector.mp3": {
+   "station": "caroline"
+  },
+  "spector-caroline/1966-06-08 Jack Spector.mp3": {
+   "station": "caroline"
+  },
+  "spector-caroline/1966-06-10 Jack Spector (using WMCA chart from 1966-05-25).mp3": {
+   "station": "caroline"
+  },
+  "spector-caroline/1966-06-15 Jack Spector (using WMCA chart from 1966-06-01).mp3": {
+   "station": "caroline"
+  },
+  "ads_20250314/Ads.mp3": {
+   "station": "caroline",
+   "title": "Promos and commercials, 1964 to 1967"
+  },
+  "car-13-tour-of-miamigo-15.8.74-johnny-jason-and-brian-anderson/CAR 13 TOUR OF MIAMIGO 15.8.74 JOHNNY JASON AND BRIAN ANDERSON.MP3": {
+   "station": "caroline",
+   "title": "Johnny Jason and Brian Anderson: a tour of the ship"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 08 15 Tour of Mi Amigo Johnny Jason and Brian Anderson.MP3": {
+   "out": true,
+   "why": "the same tape as CAR 13, on a page of its own"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 03 03 Sun 0600-0641 R Mi Amigo (259m) - Peter Chicago - Emergency Broadcast.mp3": {
+   "station": "caroline",
+   "title": "Peter Chicago: the explosion on board"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 03 03  Mi Amigo 03.03.74 Explosion on Board the MV Mi Amigo!.mp3": {
+   "out": true,
+   "why": "the same broadcast as the tape of 3 March 1974 with its hours"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 00 00 - KDKB, Phoenix (93.3FM) - Barry Everitt - The Radio Pirates of Europe (42 mins).mp3": {
+   "out": true,
+   "why": "an American station’s program about the pirates"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 11 00 RadioNetherlands   Graham Gill What's New.mp3": {
+   "out": true,
+   "why": "Radio Netherlands, which had its license"
+  },
+  "1970-06-12-2309-0300-alan-west-andy-archer-carl-mitchell-rni-became-caroline-on-244mtr/1970 06 14  Free Radio Rally (60mins).mp3": {
+   "out": true,
+   "why": "a rally in Hyde Park, not a broadcast"
+  },
+  "1970-06-12-2309-0300-alan-west-andy-archer-carl-mitchell-rni-became-caroline-on-244mtr/1970 06 14 Sun - Free Radio Rally, Hyde Park, London (43 mins).mp3": {
+   "out": true,
+   "why": "a rally in Hyde Park, not a broadcast"
+  },
+  "blank-cassette-38/A Side.mp3": {
+   "out": true,
+   "why": "nothing says when it was made, or whether at sea"
+  },
+  "blank-cassette-38/B Side.mp3": {
+   "out": true,
+   "why": "nothing says when it was made, or whether at sea"
+  },
+  "RCDOC/RCDOC.mp3": {
+   "out": true,
+   "why": "a documentary"
+  },
+  "story-of-the-ross-revenge-peter-phillips/Story of the Ross Revenge - Peter Phillips.mp3": {
+   "out": true,
+   "why": "a documentary"
+  },
+  "car-54-doco-plus-free-radio-newsline/CAR 54  DOCO PLUS FREE RADIO NEWSLINE.MP3": {
+   "out": true,
+   "why": "a documentary, and a telephone news line"
+  },
+  "rni-50-mebo-from-libya-19.5.77/RNI 50 MEBO FROM LIBYA 19.5.77.MP3": {
+   "out": true,
+   "why": "the ship in Tripoli, as Libya's own station"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 09 05  - 1974 09 01 - DJ links, jingles, etc. (72 mins).mp3": {
+   "day": null,
+   "when": "",
+   "title": "DJs and jingles, 1972 to 1974"
+  },
+  "caroline-389-03-06-1973-paul-alexander-paul-russling-test-389mtr_202501/Caroline 259 08-15-1975 Tony Allen.mp3": {
+   "day": "1975-08-15",
+   "out": true,
+   "why": "another copy has its hours, on 8 May 1975"
+  },
+  "rni-57-b-big-l/RNI 57B   BIG L.MP3": {
+   "station": "london",
+   "when": "",
+   "title": "Paul Kaye, Simon Dee and others, in pieces",
+   "why": "heard: pieces of Radio London's, Caroline's and others' programs"
+  },
+  "rni-102-closedown-and-caroline/RNI 102  CLOSEDOWN AND CAROLINE.mp3": {
+   "day": "1974-08-31",
+   "title": "The last day, and Radio Caroline after it"
+  },
+  "rni-279-a-closedown-1970/RNI 279A CLOSEDOWN 1970.MP3": {
+   "day": "1970-09-24",
+   "title": "The closing"
+  },
+  "rni-56-assy-recs/RNI 56 ASSY RECS.MP3": {
+   "when": ""
+  },
+  "rni-158-inc-chop-chop-by-tony-blackburn-1971/RNI 158 INC CHOP CHOP BY TONY BLACKBURN 1971.MP3": {
+   "title": "On the air",
+   "when": "1971-10",
+   "why": "it announces a disco for Friday, 8 October"
+  },
+  "rni-18-kent-request-hour-29.7.72/RNI 18 KENT REQUEST HOUR 29.7.72.MP3": {
+   "title": "Roger Kent: requests"
+  },
+  "rni-40-xmas-72-link-up/RNI 40 XMAS 72 LINK UP.MP3": {
+   "day": "1972-12-25",
+   "title": "Christmas Day"
+  },
+  "caroline-74-into-75/Caroline 74 into 75.mp3": {
+   "day": "1974-12-31",
+   "title": "Tony Allan: New Year’s Eve"
+  },
+  "car-201-kingston-allan-1.2.84/CAR 201 KINGSTON ALLAN 1.2.84.MP3": {
+   "title": "Carl Kingston and Tony Allan"
+  },
+  "1977-03-24-samantha-dubois-radio-caroline-1200-1500/Hiro-DenHaag-19800608-53min-SamanthaDubois-RobOlthof-matig.mp3": {
+   "out": true,
+   "why": "a station on land, in The Hague, after the ship sank"
+  },
+  "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1980 06 08 Hiro-DenHaag-19800608-53min-SamanthaDubois-RobOlthof-matig.mp3": {
+   "out": true,
+   "why": "a station on land, in The Hague, after the ship sank"
+  },
+  "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1978 00 00 Caroline 78 Samatha drunk, tits at 121.mp3": {
+   "out": true,
+   "why": "the same tape as the studio copy of 1978"
+  },
+  "rni-49-close-9.70-plus-assy-airchecks/RNI 49 CLOSE 9.70 PLUS ASSY AIRCHECKS.MP3": {
+   "day": "1970-09-24",
+   "title": "The closing, and other recordings"
+  },
+  "1971-04-05-mon-2100-2254-rni-220m-david-rogers-edits-93-mins/1971 04 29 Thu 1900-2000 RNI (220m) - Roger Kirk - only show on RNI (scoped, 23 mins).mp3": {
+   "title": "Roger Kirk: his only show"
+  },
+  "rni-66-caroline-20.1.73-part-1/RNI 66 CAROLINE 20.1.73 PART 1.MP3": {
+   "station": "caroline"
+  },
+  "rni-67-caroline-20.1.73-part-2-also-rni-from-20.1.73-part-1/RNI 67 CAROLINE 20.1.73 PART 2 ALSO RNI FROM 20.1.73 PART 1.MP3": {
+   "station": "caroline"
+  },
+  "rni-tape-6-brian-mac-kenzie-august-1974-studio/RNI TAPE 6 Brian MacKenzie august 1974 studio.mp3": {
+   "when": "1974-08"
+  },
+  "caroline-389-03-06-1973-paul-alexander-paul-russling-test-389mtr_202501/Caroline 259 14-04-1974 10 Years On 1.mp3": {
+   "title": "The tenth birthday, part 1"
+  },
+  "caroline-389-03-06-1973-paul-alexander-paul-russling-test-389mtr_202501/Caroline 259 14-04-1974 10 Years On 2.mp3": {
+   "title": "The tenth birthday, part 2"
+  },
+  "caroline-389-03-06-1973-paul-alexander-paul-russling-test-389mtr_202501/Caroline 259 14-04-1974 10 Years On 3.mp3": {
+   "title": "The tenth birthday, part 3"
+  },
+  "caroline-389-03-06-1973-paul-alexander-paul-russling-test-389mtr_202501/Caroline 259 31-08-1974 Caroline Continues.mp3": {
+   "title": "Caroline carries on"
+  },
+  "caroline-05.11.90-final-neil-gates-show-superb-quality/Caroline 12.01.84 Wally on the Wireless 15.00-16.31 SUPERB Quality!.mp3": {
+   "title": "Wally on the Wireless"
+  },
+  "caroline-05.11.90-final-neil-gates-show-superb-quality/Caroline 09.09.86 Overdrive 01.30-02.00.mp3": {
+   "title": "Overdrive"
+  },
+  "caroline-05.11.90-final-neil-gates-show-superb-quality/Caroline 11.03.88  DJ unknown- Who can help- 6210 kHz Good Quality!.mp3": {
+   "title": "On short wave"
+  },
+  "caroline-05.11.90-final-neil-gates-show-superb-quality/Caroline 12.03.88 DJ unknown- Who can help- 6210 kHz Good Quality!.mp3": {
+   "title": "On short wave"
+  },
+  "caroline-05.11.90-final-neil-gates-show-superb-quality/Caroline 08.07.88 Last programm with Dave Asher 04.00-05.00 pm..mp3": {
+   "hours": [
+    960,
+    1020
+   ],
+   "title": "Dave Asher: his last program"
+  },
+  "caroline-05.11.90-final-neil-gates-show-superb-quality/Caroline 13.06.64 Jerry Leighton 04.35-05.35.mp3": {
+   "hours": [
+    995,
+    1055
+   ]
+  },
+  "atlantis-1973-12-31-1000-1130-mozes-vd-berg-stofzuiger-muziek/Atlantis - 1973-12-31 - 1000-1130 - Mozes Vd Berg - Stofzuiger muziek.mp3": {
+   "dutch": 2,
+   "title": "Mozes van der Berg: New Year’s Eve"
+  },
+  "rni-43-assy-recs-inc-raid/RNI 43 ASSY RECS INC RAID.MP3": {
+   "day": "1970-08-29",
+   "title": "The raid, and other recordings"
+  },
+  "rni-44-assy-recs-inc-caroline-1.7.74-and-rni-1.1.72/RNI 44 ASSY RECS INC CAROLINE 1.7.74 AND RNI 1.1.72.MP3": {
+   "day": null,
+   "when": "",
+   "title": "On the air: a collection"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 08 03  18h30-20h30 Brian Martin (studio quality from Marc Jacobs Collection).mp3": {
+   "title": "Brian Martin"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 08 04  Brian Martin {Rob Hudson Top 30}.mp3": {
+   "dutch": 0,
+   "title": "Brian Martin: Rob Hudson’s Top 30",
+   "out": true,
+   "why": "8 April 1978 the other way round; another copy has its hours"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 09 16  - September 16 - Ed Foster - first day back on air after storm damage (some distortion).mp3": {
+   "title": "Ed Foster: back on the air"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 03 03  {Switching from 259 to 319 (2)}.mp3": {
+   "title": "The move to 319 meters",
+   "out": true,
+   "why": "the last day of 259 meters was 3 March 1977; another copy says so"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 03 03  {Switching from 259 to 319 (3)}.mp3": {
+   "title": "The move to 319 meters",
+   "day": "1977-03-03",
+   "why": "Caroline moved to 319 meters on 3 March 1977"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 04 14 Sun 0000-0100 R Caroline (259m) - Bob Noakes - 10 Years.mp3": {
+   "title": "Bob Noakes: Caroline’s tenth birthday"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 04 14 Sun 0100-0200 R Caroline (259m) - Norman Barrington - 10 Years.mp3": {
+   "title": "Norman Barrington: Caroline’s tenth birthday"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 04 14 Sun 0200-0300 R Caroline (259m) - Norman Barrington, Mike Hagler, Samantha Dubois .mp3": {
+   "title": "Norman Barrington, Mike Hagler and Samantha Dubois: Caroline’s tenth birthday"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 04 14 Sun 0300-0350 R Caroline (259m) - Samantha Dubois .mp3": {
+   "title": "Samantha Dubois: Caroline’s tenth birthday"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 04 10 Sun 0857-0955 R Caroline (319m) - Mark Lawrence, Stuart Russell (Easter Sunday).mp3": {
+   "title": "Mark Lawrence and Stuart Russell: Easter Sunday"
+  },
+  "53-1964-03-29-sun-1630-1800-r-caroline-199m-chris-moore-simon-dee-some-edits/#53 1964 03 29 Sun 1630-1800 R Caroline (199m) - Chris Moore & Simon Dee (some edits).mp3": {
+   "title": "Chris Moore and Simon Dee: Easter Sunday"
+  },
+  "car-198-top-50-albums-26.3.78/CAR 198  TOP 50 ALBUMS 26.3.78.MP3": {
+   "title": "The Top 50 album tracks"
+  },
+  "car-118-a-top-50-albums-cont-26.3.78/CAR 118A TOP 50 ALBUMS CONT 26.3.78.MP3": {
+   "title": "The Top 50 album tracks, continued"
+  },
+  "car-223-easter-tests-15.4.79/CAR 223 EASTER TESTS 15.4.79.MP3": {
+   "title": "The Easter tests, before Caroline’s return",
+   "dutch": 1,
+   "why": "2 of its 3 voices are in Dutch (tongue.py)"
+  },
+  "car-228-reopening-on-15.4.79-allen-and-degraff/CAR 228 REOPENING ON 15.4.79 ALLEN AND DEGRAFF.MP3": {
+   "title": "Tony Allan and Herman de Graaf: back on the air",
+   "dutch": 1
+  },
+  "1977-00-00-stuart-russell-caroline/1977 02 14 Mon 0938-1000 R Caroline (259m) - James Ross.mp3": {
+   "hours": [
+    518,
+    540
+   ],
+   "why": "its name is in Dutch time: the DJ gives nine o’clock at its end"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 02 14 Mon 1000-1100 R Caroline (259m) - James Ross.mp3": {
+   "hours": [
+    540,
+    600
+   ],
+   "why": "its name is in Dutch time, as the tape before it"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 02 14 Mon 1100-1200 R Caroline (259m) - James Ross.mp3": {
+   "hours": [
+    600,
+    660
+   ],
+   "why": "its name is in Dutch time, as the tapes before it"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 12 31  2236-0141-Stuart Russel-Roger Matthews.mp3": {
+   "hours": [
+    1296,
+    1481
+   ],
+   "why": "its name is in Dutch time: another copy gives its hours in Britain’s"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 30 09 1973 0334-0442 Norman Barington.mp3": {
+   "hours": [
+    246,
+    314
+   ],
+   "why": "the DJ’s time checks"
+  },
+  "RadioCaroline_201712/Radio Caroline.mp3": {
+   "out": true,
+   "why": "an Italian program about the station, from about 2007"
+  },
+  "caroline-1972-12-22-1332-1545-jeremy-bender-paul-dubois-test-en-zender-uitval/Caroline - 1972-12-25 - 0900-1000 - Crispian St John.mp3": {
+   "hours": [
+    480,
+    540
+   ],
+   "why": "its name is in Dutch time: the DJ gives nine o’clock, Central European Time, on a copy named 0800"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_202509/RNI  31 12 1973  0000-0125  Rob Eden - Brian McKenzie  OudEnNieuwjaar.mp3": {
+   "day": "1973-12-31",
+   "hours": [
+    1380,
+    1465
+   ],
+   "why": "New Year’s first hour in Holland, eleven at night in London"
+  },
+  "rni-17-08-1974-2202-2300-brian-mckenzie-studio-128-kbs/RNI  31 12 1973  0000-0125  Rob Eden - Brian McKenzie  OudEnNieuwjaar.mp3": {
+   "day": "1973-12-31",
+   "hours": [
+    1380,
+    1465
+   ],
+   "why": "New Year’s first hour in Holland, eleven at night in London"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 25  0900-1000  CARO  Crispian St John.mp3": {
+   "hours": [
+    480,
+    540
+   ],
+   "why": "its name is in Dutch time, as another copy of the hour"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 25 Mon 0800-0903 R Caroline (199m) - Crispian St John (Remastered).mp3": {
+   "hours": [
+    480,
+    543
+   ],
+   "why": "its name is in London’s time: the DJ gives nine o’clock, Central European Time, at its start"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 12 01 1973 2100-2234 BRIAN ANDERSON.MP3": {
+   "out": true,
+   "why": "Seagull began in July 1973, and another copy has the right year"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 05 00 Tue 2257-2318 R Caroline (259m) - Johnny Jason - first show back on Caroline (with incorrect ID as Seagull).mp3": {
+   "station": "caroline",
+   "why": "Radio Caroline’s: the name says Seagull was a slip",
+   "day": "1974-05-21"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 05 21 Tue 2257-2318 R Caroline (259m) - Johnny Jason - first show back on Caroline (with incorrect ID as Seagull).mp3": {
+   "station": "caroline",
+   "why": "Radio Caroline’s: the name says Seagull was a slip"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 00 00 1974 2000-2100 Andy Archer{Schools Out 1}.mp3": {
+   "hours": [
+    1140,
+    1200
+   ],
+   "why": "in Dutch time: Radio Seagull was on in 1974 only until 23 February; the Archive says it lasts 3,548 seconds, but it ends at 3,519",
+   "to": 3519
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 00 00 1974 2100-2200 Andy Archer {Schools Out 2}.mp3": {
+   "hours": [
+    1200,
+    1260
+   ],
+   "why": "in Dutch time: Radio Seagull was on in 1974 only until 23 February; the Archive says it lasts 3,557 seconds, but it ends at 3,528",
+   "to": 3528
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 24 06 1974 2340-0022 Tony Allan & Johnny Jason  Various time checks.mp3": {
+   "day": "",
+   "when": "1974",
+   "hours": [
+    1360,
+    1402
+   ],
+   "why": "another copy has its month, January 1974, and Holland’s hours for these, London’s",
+   "out": true
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 13 09 1974 2243-2250  Norman Barrington.mp3": {
+   "day": "1973-09-13",
+   "why": "Radio Seagull was gone by September 1974; other tapes have this DJ on 13 September 1973"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 16 06 1973 2100-2232 BRIAN ANDERSON.MP3": {
+   "day": "1974-01-12",
+   "when": "1973",
+   "why": "a copy of Seagull 12 01 1974 2100-2230: Radio Seagull began in July 1973, so June is wrong",
+   "hours": [
+    1200,
+    1293
+   ]
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 26 06 1973 2008-2108 mins BARRY EVERETT.MP3": {
+   "day": "",
+   "when": "1973",
+   "why": "Radio Seagull began in July 1973, so its month is wrong"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_202509/RNI 06 28 1973  2220-2330  Brian McKenzie-FM.mp3": {
+   "day": "1973-06-28",
+   "why": "its name puts the month first"
+  },
+  "caroline-26-08-1974-2105-2215-graham-gill/RNI 06 27 1973 2205-2339 Graham Gill.mp3": {
+   "day": "1973-06-27",
+   "why": "its name puts the month first"
+  },
+  "caroline-26-08-1974-2105-2215-graham-gill_202509/RNI 06 27 1973 2205-2339 Graham Gill.mp3": {
+   "day": "1973-06-27",
+   "why": "its name puts the month first"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_202501/RNI 06 28 1973  2220-2330  Brian McKenzie-FM.mp3": {
+   "day": "1973-06-28",
+   "why": "its name puts the month first"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 00 00 xxx 1500-1600 R Caroline Int'l (landbased pirate, 259m) - Martin Kayne.mp3": {
+   "out": true,
+   "why": "a pirate on land that used Caroline’s name"
+  },
+  "caroline-14.09.90-ricky-jones-rico-superb-vg/Caroline 17.09.03 Roger 'Twiggy' Day STUDIO!..mp3": {
+   "out": true,
+   "why": "from 2003, long after Caroline’s years at sea"
+  },
+  "brmb-birmingham-1975-12-00-58min-brian-saven-guest-graham-webb-talking-about-caroline/BRMB Birmingham - 1975-12-00 - 58min - Brian Saven - Guest Graham Webb - Talking about Caroline.mp3": {
+   "out": true,
+   "why": "a program of BRMB, a licensed station in Birmingham, about Caroline"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1969 03 02 Sun 0000-0100 R Andorra (428m) - 'Daffy' Don Allen - Caroline Revival Hour.mp3": {
+   "out": true,
+   "why": "Radio Andorra's program about Caroline, a year after her ships were towed away"
+  },
+  "car-173-28.7.80/CAR 173  28.7.80.mp3": {
+   "out": true,
+   "why": "dated four months after the ship sank (20 March 1980); its page says a Dutch pirate"
+  },
+  "car-90-a-dave-england-on-shortwave-16.11.80/CAR 90A DAVE ENGLAND ON SHORTWAVE 16.11.80.MP3": {
+   "out": true,
+   "why": "on shortwave, eight months after the ship sank"
+  },
+  "rni-214-b-dave-cash-and-tommy-vance-on-radio-monte-carlo-12.12.70/RNI 214B DAVE CASH AND TOMMY VANCE ON RADIO MONTE CARLO 12.12.70.MP3": {
+   "out": true,
+   "why": "Radio Monte Carlo's, not a ship's"
+  },
+  "JimsDinerPresents-RadioCarolineSpecialWithAlanRich/825-radioCarolineSpecialWithAlanRich.mp3": {
+   "out": true,
+   "why": "a podcast of 2008 about Caroline"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 1.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 10.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 4.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "RadioCarolineTopFifteenRobertKoeseling/Radio Caroline Top Fifteen - Robert Koeseling.mp3": {
+   "out": true,
+   "why": "from 14 June 2018"
+  },
+  "peter-king-top-15-radio-caroline/PeterKing - Top 15 - Radio Caroline.mp3": {
+   "out": true,
+   "why": "from 15 June 2024"
+  },
+  "car-57-tom-lodge-on-caroline-via-eutelsat-2-f-3/CAR 57 TOM LODGE ON CAROLINE VIA EUTELSAT 2F3.MP3": {
+   "out": true,
+   "why": "Easter 2004, by satellite"
+  },
+  "radio-daze-christmas-1992-radio-caroline-story/Radio Daze Christmas 1992 Radio Caroline story.mp3": {
+   "out": true,
+   "why": "a satellite program of Christmas 1992 about Caroline"
+  },
+  "g-0232-caroline-19790511-1600-1811-rob-hudson-ds-toornvliet-tom-hardy-gangboord-gemeente/G0139Caroline-19830414-1057-1130-DaveRichards.mp3": {
+   "day": "1984-04-14",
+   "when": "",
+   "why": "Caroline was off the air in April 1983, and the other tape its name gives that day has the news of April 1984"
+  },
+  "g-0232-caroline-19790511-1600-1811-rob-hudson-ds-toornvliet-tom-hardy-gangboord-gemeente/G0140Caroline-19830414-1635-1701-BrianAllen.mp3": {
+   "day": "1984-04-14",
+   "when": "",
+   "why": "heard: the news of the bus hijacked in Israel on Thursday 12 April 1984"
+  },
+  "g-0833-rni-19721224-2125-2350-mike-ross-mark-slate/G0834-RNI-19741224-2313-0000-DaveRodgers-XmasNightParty.mp3": {
+   "day": "",
+   "when": "",
+   "title": "Dave Rogers on Christmas Eve",
+   "why": "Northsea closed on 31 August 1974, so its name’s year can’t be right"
+  },
+  "atlantis-04-06-1974-1805-1950-debbie-england-blast-off/Atlantis - 03-06-1973 - 0500-0530 - Dave Owen - Snap Crackle And Pop.mp3": {
+   "day": "1974-06-03",
+   "why": "Atlantis began on 15 July 1973; the tapes beside it are of June 1974"
+  },
+  "atlantis-16-06-1973-0558-0730-nonstop-mike-moorkens-luk-van-kapellen/Atlantis - 16-06 1973 - 0558-0730 - Nonstop - Mike Moorkens - Luk Van Kapellen.mp3": {
+   "day": "",
+   "when": "1973",
+   "why": "Atlantis began on 15 July 1973"
+  },
+  "caroline-xtracts/Caroline Xtracts.mp3": {
+   "station": "south",
+   "when": "1966",
+   "title": "Caroline South in the summer of 1966",
+   "why": "its page: June to October 1966"
+  },
+  "radio-caroline-1966-and-1967-various-dee-jays/Radio Caroline 1966 and 1967 Various DeeJays.mp3": {
+   "station": "south",
+   "title": "Tommy Vance, Mike Ahern, Johnnie Walker, Robbie Dale and Roger Day",
+   "why": "the DJs its page names"
+  },
+  "christmas-caroline/ChristmasCaroline.mp3": {
+   "station": "south",
+   "day": "1966-12-23",
+   "title": "Keith Hampshire and Mike Ahern, two days before Christmas",
+   "why": "its page"
+  },
+  "49.1-laser-558-part-1/#49.1 Laser 558 Part 1.mp3": {
+   "day": "1984-12-25",
+   "title": "Ric Harris on Christmas Day",
+   "why": "its page"
+  },
+  "49.2-laser-558-part-2/#49.2 Laser 558 Part 2.mp3": {
+   "day": "1984-12-25",
+   "title": "Holly Michaels on Christmas Day",
+   "why": "its page"
+  },
+  "jane-ballantyne/Jane Ballantyne.mp3": {
+   "day": "1971-11-14",
+   "why": "its page’s date"
+  },
+  "radio-caroline-peter-haze-1-74/Radio Caroline Peter Haze 1 74.mp3": {
+   "when": "1974-01"
+  },
+  "car-26-a-tony-allen-mid-78/CAR 26A  TONY ALLEN MID 78.MP3": {
+   "when": "1978",
+   "out": true,
+   "why": "a second copy"
+  },
+  "rni-129-a-segment-from-top-100-of-74/RNI 129A SEGMENT FROM  TOP 100 OF 74.MP3": {
+   "when": "1974",
+   "dutch": 2,
+   "why": "its DJ speaks Dutch"
+  },
+  "g-0232-caroline-19790511-1600-1811-rob-hudson-ds-toornvliet-tom-hardy-gangboord-gemeente/G0215Caroline558-19860500-1300-1500-SimonBarrett.mp3": {
+   "when": "1986-05"
+  },
+  "g-0232-caroline-19790511-1600-1811-rob-hudson-ds-toornvliet-tom-hardy-gangboord-gemeente/G0216Caroline558-19860500-1500-1700-SimonBarrett.mp3": {
+   "when": "1986-05"
+  },
+  "rni-142-assy-rni-inc-reopening-1971..-xmas-71-plus-robbie-dale-on-caroline-1966/RNI 142 ASSY RNI INC REOPENING 1971..XMAS 71 PLUS ROBBIE DALE ON CAROLINE 1966.MP3": {
+   "title": "Radio Northsea’s return and Christmas, 1971, and Robbie Dale on Caroline"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 07 01 1974 57 mins Andy Archer-Johnny Jason{Reopening}.mp3": {
+   "day": "1974-01-07",
+   "hours": [
+    1200,
+    1257
+   ],
+   "why": "six hours until three in the morning, its DJ says: it began at 9 PM in Holland, 8 PM in London"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 07 01 1974 0000-0054  Andy Archer-Johnny Jason.mp3": {
+   "day": "1974-01-07",
+   "hours": [
+    1200,
+    1254
+   ],
+   "why": "the same broadcast as the reopening’s other copy: its name gives the tape’s own minutes, not the clock"
+  },
+  "caroline-13-08-1977-1110-1237-stuart-russell-roger-matthews-tour-round-ship-mi-a/Caroline - 13-08-1977 - 1110-1237 - Stuart Russell & Roger Matthews - Tour Round Ship Mi Amigo - uk time 1010-1137.mp3": {
+   "hours": [
+    610,
+    697
+   ],
+   "why": "its name gives the time in London too: 10:10"
+  },
+  "caroline-1985-12-31-2257-0210-div-uk-2157-0110-new-year-1986/Caroline - 1985-12-31 - 2257-0210 - Div - uk 2157-0110 - New Year 1986.mp3": {
+   "hours": [
+    1317,
+    1510
+   ],
+   "why": "its name gives the time in London too: 9:57 PM"
+  },
+  "caroline-1978-09-21-2200-0100-samantha-dubois/Caroline - 1978-09-21 - 2200-0100 - Samantha Dubois.mp3": {
+   "clock": "Holland",
+   "why": "her shift was 9 to midnight in London"
+  },
+  "caroline-319-1979-07-07-1600-1730-tony-allan/Caroline 319 - 1979-07-07 - 1600-1730 - Tony Allan.mp3": {
+   "clock": "Holland",
+   "why": "English began at 5 PM in London that summer; 4 to 5:30 in Holland was the Gangboord’s hour"
+  },
+  "caroline-1974-12-25-1900-2142-simon-barrett/Caroline - 1974-12-25 - 1900-2142 - Simon Barrett.mp3": {
+   "clock": "Holland",
+   "why": "English began at 6 PM in London that winter"
+  },
+  "caroline-1974-12-25-1900-2142-simon-barrett/Caroline - 1974-12-25 - 2209-2352 - Tony Allan.mp3": {
+   "clock": "Holland",
+   "why": "it follows Simon Barrett’s, which is in Holland’s time"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 12 25 SimonBarrett1900-2142.mp3": {
+   "clock": "Holland",
+   "why": "English began at 6 PM in London that winter"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 12 25 BertBennett1600-1700SchoolsOut.mp3": {
+   "clock": "Holland",
+   "why": "named as that day’s others are"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 12 27 0300-0600 Mickey Mercey fading.mp3": {
+   "clock": "Holland",
+   "why": "English ended at 5 AM in London that winter"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 12 28  1722-1900-NonStop.mp3": {
+   "clock": "Holland",
+   "why": "English began at 6 PM in London that winter"
+  },
+  "caroline-14.09.90-ricky-jones-rico-superb-vg/Caroline 14.09.77 Roger Matthews 08.00-09.20.mp3": {
+   "clock": "Holland",
+   "why": "the shifts changed at 9 in London"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 09 14  Roger Matthews 08.00-09.20.mp3": {
+   "clock": "Holland",
+   "why": "the shifts changed at 9 in London"
+  },
+  "caroline-28.11.77-stewart-russell-01.58-03.58-superb-quality/Caroline 18.06.77 Ed Foster 01.00-02.20.mp3": {
+   "clock": "Holland",
+   "why": "the shifts changed at midnight in London"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 06 18  Ed Foster 01.00-02.20.mp3": {
+   "clock": "Holland",
+   "why": "the shifts changed at midnight in London"
+  },
+  "caroline-28.11.77-stewart-russell-01.58-03.58-superb-quality/Caroline 19.09.77 Mike Stevens 15.00-16.00.mp3": {
+   "clock": "Holland",
+   "why": "Dickie Allan followed him at 3 in London"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 09 19  Mike Stevens 15.00-16.00.mp3": {
+   "clock": "Holland",
+   "why": "Dickie Allan followed him at 3 in London"
+  },
+  "caroline-28.11.77-stewart-russell-01.58-03.58-superb-quality/Caroline 19.09.77 Dickie Allan 16.00-16.30.mp3": {
+   "clock": "Holland",
+   "why": "his shift was 3 to 6 in London"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 09 19  Dickie Allan 16.00-16.30.mp3": {
+   "clock": "Holland",
+   "why": "his shift was 3 to 6 in London"
+  },
+  "caroline-28.11.77-stewart-russell-01.58-03.58-superb-quality/Caroline 19.09.77 Dickie Allan 18.00-18.57.mp3": {
+   "clock": "Holland",
+   "why": "his shift was 3 to 6 in London"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 09 19  Dickie Allan 18.00-18.57.mp3": {
+   "clock": "Holland",
+   "why": "his shift was 3 to 6 in London"
+  },
+  "caroline-05.11.90-final-neil-gates-show-superb-quality/Caroline 11.08.79 Stuart Russell 21.00-21.30.mp3": {
+   "clock": "Holland",
+   "why": "his shift began at 8 in London"
+  },
+  "1979-12-31-caroline-19791231-1400-1714-richard-thompson-tom-vd-velde-19tig-gangboord/1979 12 31  Caroline-19791231-1700-1800-StevenBishop.mp3": {
+   "clock": "Holland",
+   "why": "it follows a tape in Holland’s time"
+  },
+  "caroline-05.11.90-final-neil-gates-show-superb-quality/Caroline 12.11.79 Wil wil wel with Wil Luikinga 11.00-12.00.mp3": {
+   "clock": "London",
+   "why": "noon in Holland, when it went out"
+  },
+  "caroline-14.09.90-ricky-jones-rico-superb-vg/Caroline 15.03.77 Ed Foster 23.55 - 01.50 SUPERB Quality!.mp3": {
+   "clock": "London",
+   "why": "the shifts changed at midnight in London"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 03 15  Ed Foster 23.55 - 01.50 SUPERB Quality!.mp3": {
+   "clock": "London",
+   "why": "the shifts changed at midnight in London"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 05 19  Tony Allen 00.00-01.03 SUPERB Quality!.mp3": {
+   "clock": "London",
+   "why": "the shifts changed at midnight in London"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 04 05  Ed Foster + James Ross 10.10 - 12.13 SUPERB Quality!.mp3": {
+   "clock": "London",
+   "why": "one followed the other at noon in London"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/001 Caroline Top-500 500-438 19840420-1000-1413-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/002 Caroline Top-500 448-367 19840420 2243-+1641-1900-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/003 Caroline Top-500 366-308 19840421 1000-1414-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/004 Caroline Top-500 308-248 19840421 1415-1829-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/005 Caroline Top-500 248-241 19840421 1829-1900-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/006 Caroline Top-500 240-185 19840422 1000-1412-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/007 Caroline Top-500 185-127 19840422 1413-1829-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/008 Caroline Top-500 128-120 19840423 0321-0400-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/009 Caroline Top-500 119-115 19840423 1000-1023-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/010 Caroline Top-500 115-055 19840423 1024-1436-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "002-caroline-top-500-448-367-19840420-2243-1641-1900-40/011 Caroline Top-500 054-001 19840423 1442-1905-40.mp3": {
+   "clock": "Holland",
+   "why": "the Top 500 reached number 1 just after the 6 PM news, and its last tape’s name ends at 19:05"
+  },
+  "g-0232-caroline-19790511-1600-1811-rob-hudson-ds-toornvliet-tom-hardy-gangboord-gemeente/G0114RNI-19710409-0700-0900-TonyAllan.mp3": {
+   "title": "Tony Allan: the breakfast show, Good Friday"
+  },
+  "rni-115-a-graham-gill-12.4.74/RNI 115A  GRAHAM GILL 12.4.74.MP3": {
+   "title": "Graham Gill: Good Friday"
+  },
+  "car-229-martin-fisher-24.3.78-part-one/CAR 229 MARTIN FISHER 24.3.78 PART ONE.MP3": {
+   "title": "Martin Fisher: Easter Saturday morning, part 1",
+   "day": "1978-03-25",
+   "why": "“this Easter Saturday morning”"
+  },
+  "car-230-a-martin-fisher-24.3.78-part-two/CAR 230A MARTIN FISHER 24.3.78 PART TWO.MP3": {
+   "title": "Martin Fisher: Easter Saturday morning, part 2",
+   "day": "1978-03-25",
+   "why": "goes on from CAR 229, whose DJ says it’s Easter Saturday"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 04 17 Sat 1857-1926 R Caroline (259m) - Mark Lawrence - Easter Saturday - 12th Birthday.mp3": {
+   "title": "Mark Lawrence: Easter Saturday, Caroline’s twelfth birthday"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 04 13 2100-2235-BrianAnderson-SchoolsOut.mp3": {
+   "title": "Brian Anderson: Easter Saturday"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 04 13 2235-2300-BrianAnderson-AlbumTop40.mp3": {
+   "title": "Brian Anderson: the album Top 40, Easter Saturday"
+  },
+  "car-110-lawrence..-stevens-26.3.78/CAR 110 LAWRENCE..STEVENS 26.3.78.MP3": {
+   "title": "Mark Lawrence and Mike Stevens: the Top 50 album tracks"
+  },
+  "1974-04-14-graham-gill-request-show-on-rni/1974 04 14 Graham Gill Request Show on RNI.mp3": {
+   "title": "Graham Gill: requests, Easter Sunday",
+   "hours": [
+    1319,
+    1429
+   ],
+   "why": "“Ten seconds to ten” a minute in, as the show opens"
+  },
+  "47-790415-caroline-319-1930-2013-tom-hardy/#47 790415_caroline_319_1930-2013_tom_hardy_+.mp3": {
+   "title": "Tom Hardy: Easter Sunday"
+  },
+  "car-39-b-rob-hudson-15.4.79/CAR 39B ROB HUDSON 15.4.79.MP3": {
+   "title": "Rob Hudson: Easter Sunday"
+  },
+  "rni-285-a-rob-eden-contempory-music-show-15.4.74/RNI 285A ROB EDEN CONTEMPORY MUSIC SHOW 15.4.74.MP3": {
+   "title": "Robb Eden: the contemporary music show",
+   "hours": [
+    0,
+    55
+   ],
+   "why": "“Central Europe is 12 midnight” as it starts, with the news of Easter Sunday"
+  },
+  "radio-seagull-1973-08-03-1945-0300-norman-barrington-andy-archer-barry-everett/Radio Seagull - 1973-08-03 - 1945-0300 - Norman Barrington - Andy Archer - Barry Everett.mp3": {
+   "hours": [
+    1198,
+    1620
+   ],
+   "why": "three time checks, 10 o’clock on the pips among them, put its start at 7:58 PM, and its length agrees"
+  },
+  "caroline-mebo-19-06-1970-1312-1412-larry-tremaine/Caroline Mebo 13 06 1970 1925-2100 Roger Day.mp3": {
+   "hours": [
+    445,
+    542
+   ],
+   "why": "it’s the breakfast show: “good morning”, and 20 to 9 at the time that makes"
+  },
+  "Hairs_House_KGLRFM/Hair House/ProcessRebel - In The Gangsta Police Car.mp3": {
+   "out": true,
+   "why": "a record of Boulder's, not a ship's tape"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 7/86.02.01  1652-1655  L576  D L Bogart.mp3": {
+   "day": "1987-02-01",
+   "why": "it's on 576, which the ship used from December 1986, so its name's year is a slip"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1979 01 00  CAR 121A  ROGER MATHEWS INTERVIEW ON THAMESIDE RADIO 1.79.MP3": {
+   "out": true,
+   "why": "an interview on Thameside Radio, a pirate on land"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 09 - Anglia TV Interview with Geoffrey Pearl re Caroline coming back to UK coast (3 mins).mp3": {
+   "out": true,
+   "why": "television's"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 11 18 Fri - Anglia TV News - Caroline aerial loss & closedown (21 secs).mp3": {
+   "out": true,
+   "why": "television's"
+  },
+  "1975-00-00-car-21-assy-djs-mid-70-s/1975 11 14 Fri - ILR & TV News re Boarding by Essex Police (8 mins).mp3": {
+   "out": true,
+   "why": "other stations' news"
+  },
+  "car-232-a-radio-city-1966-ads-and-promos-inc-religious-program-clips/CAR 232A RADIO CITY 1966 ADS AND PROMOS INC RELIGIOUS PROGRAM CLIPS.MP3": {
+   "station": "city",
+   "title": "Commercials, promos and a sermon",
+   "why": "Radio City's, by its name"
+  },
+  "caroline-26-08-1974-2105-2215-graham-gill/390 00 06 1966 1203-1238 Graham Gill.mp3": {
+   "station": "390",
+   "why": "it announces a show on Friday and Saturday, 16 and 17 June: those are 1967’s days",
+   "when": "1967-06"
+  },
+  "caroline-26-08-1974-2105-2215-graham-gill_202509/390 00 06 1966 1203-1238 Graham Gill.mp3": {
+   "station": "390",
+   "why": "Radio 390's, by its name"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 11 00 - R Caroline (259m) - Axel John Burchanov (aka AJ Beirens) & Steve Klein - DX Party Time (STUDIO, 41 mins).mp3": {
+   "title": "A.J. Beirens and Steve Klein: DX Party Time"
+  },
+  "1972-11-00-r-caroline-259m-axel-john-burchanov-aka-aj-beirens-steve-klein-dx-par/1972 11 00 - R Caroline (259m) - Axel John Burchanov (aka AJ Beirens) & Steve Klein - DX Party Time (STUDIO, 41 mins).mp3": {
+   "title": "A.J. Beirens and Steve Klein: DX Party Time"
+  },
+  "car-109-a-easter-sunday-1979/CAR 109A  EASTER SUNDAY 1979.MP3": {
+   "day": "1979-04-15",
+   "title": "Easter Sunday",
+   "dutch": 1,
+   "why": "4 of its 5 voices are in Dutch (tongue.py)"
+  },
+  "car-96-a-flashback-67-part-2/CAR 96A FLASHBACK 67 Part 2.MP3": {
+   "day": "1977-08-14",
+   "title": "Flashback 67, continued",
+   "why": "another copy has its day"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 01 20 _miamigo-caroline_962_1750-1900_includes_changeover_75_gh.mp3": {
+   "dutch": 1,
+   "title": "The changeover from Radio Mi Amigo",
+   "why": "heard: its first ten minutes are Mi Amigo's, in Dutch",
+   "clock": "London"
+  },
+  "rni-221-assorted-clips-from-frc/RNI 221 ASSORTED CLIPS FROM FRC.MP3": {
+   "title": "In pieces, to Mark Slade’s good night"
+  },
+  "1971-02-21-sun-1400-1500-rni-100-fm-alan-west-stevie-merike-official-reopening/1971 03 31 Wed 2315-0005 RNI (220m) - Crispian St John, Jan van Veen, Karel Prior - April Fool's Joke with VRPO, Hilversu~1.mp3": {
+   "title": "Crispian St. John, Jan van Veen and Karel Prior: an April Fool’s joke",
+   "dutch": 2,
+   "why": "10 of its 11 voices are in Dutch (tongue.py)"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 05 00 - R Caroline (192m) - Launch of 192m Service (53 mins).mp3": {
+   "title": "The start on 192 meters"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 2.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 3.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 5.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 6.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 7.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 8.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 9.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "squarehead-radio-caroline-3/Squarehead - Radio Caroline 11.mp3": {
+   "out": true,
+   "why": "Caroline’s online station in 2021"
+  },
+  "rni-117-top-100-of-1973-part-2/RNI 117 TOP 100 OF 1973 PART 2.MP3": {
+   "dutch": 2,
+   "why": "heard: in Dutch, as the name of part 1 says"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 03 26 Sun - R Mi Amigo (319m) - Celebrating Caroline's 14th Birthday (24 mins).mp3": {
+   "hours": [
+    1145,
+    1170
+   ],
+   "dutch": 1,
+   "why": "3 of its 5 voices are in Dutch (tongue.py)"
+  },
+  "car-200-archer-barrett-1.10.83/CAR 200 ARCHER BARRETT 1.10.83.MP3": {
+   "title": "Andy Archer and Simon Barrett"
+  },
+  "car-29-a-barrett-owen-stevens-3.75/CAR 29A BARRETT OWEN STEVENS 3.75.MP3": {
+   "title": "Simon Barrett, Dave Owen and Don Stevens"
+  },
+  "1975-00-00-car-21-assy-djs-mid-70-s/1975 03 00  CAR 29A BARRETT OWEN STEVENS 3.75.MP3": {
+   "title": "Simon Barrett, Dave Owen and Don Stevens",
+   "out": true,
+   "why": "a second copy"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 03 00  1755-1847 R Caroline (259m) - Simon Barrett - Back after Drifting - 'We have felt your love' (52 mins).mp3": {
+   "day": "1975-11-13",
+   "why": "The program of 13 November 1975, when Caroline was back after stranding: the same words are in that day's tape, and she had left 259 meters by March 1977."
+  },
+  "390-03061967-2138-2247-edward-cole-saturday-night-at-9/390-03061967 - 2000-2100 - Lee Gilbert-Jonathan Hall - Dinner At8-Continental.mp3": {
+   "title": "Lee Gilbert and Jonathan Hall: Dinner at Eight"
+  },
+  "jack-spector-on-radio-caroline-1965-and-1966/1965 12 13  CAROLINEspector121365.mp3": {
+   "hours": [
+    1080,
+    1103
+   ],
+   "why": "his program was on from 6 to 7 PM on weekdays: his own words, January 1966"
+  },
+  "jack-spector-on-radio-caroline-1965-and-1966/1966 01 00  CAROLINEspector0166.mp3": {
+   "hours": [
+    1080,
+    1133
+   ],
+   "why": "a copy of 1966 02 10 Caroline Jack Spector, two minutes shorter",
+   "out": true
+  },
+  "jack-spector-on-radio-caroline-1965-and-1966/1966 02 15  London Radio Caroline 1966-02-15 1900 Jack Spector with Bryan Vaughan from NYC 60 Unscoped.mp3": {
+   "hours": [
+    1140,
+    1200
+   ],
+   "why": "its name gives 1900"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 03 27 Mon to 31 Fri - R Caroline & Mi Amigo (319m) - Easter Week (edits, 44 mins).mp3": {
+   "title": "Easter week, in pieces"
+  },
+  "car-139/CAR 139.mp3": {
+   "out": true,
+   "why": "another copy says what it is: 22 March 1977, then New Year’s Eve 1979"
+  },
+  "1970-06-12-2309-0300-alan-west-andy-archer-carl-mitchell-rni-became-caroline-on-244mtr/1970 06 13 Caroline Mebo 13 06 1970 1925-2100 Roger Day.mp3": {
+   "out": true,
+   "why": "another copy has its true hours: it’s the breakfast show"
+  },
+  "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1976 06 00  - Samantha Dubois - Radio Caroline - 1500-1622.mp3": {
+   "out": true,
+   "why": "a second copy"
+  },
+  "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1978 00 00  - Samantha Dubois (drunk) - Radio Caroline - studio quality (2).mp3": {
+   "out": true,
+   "why": "a second copy"
+  },
+  "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1978 00 00  - Samantha Dubois - Radio Caroline - studio quality (1).mp3": {
+   "out": true,
+   "why": "a second copy"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 08 30 Caroline with Graham Gill and Closedown of RNI.mp3": {
+   "out": true,
+   "why": "a second copy, a day early: Northsea closed on 31 August 1974"
+  },
+  "car-249-james-ross-part-2/CAR 249 JAMES ROSS PART 2.MP3": {
+   "out": true,
+   "why": "another copy has its day: Christmas Day 1975"
+  },
+  "car-250-james-ross-part-3/CAR 250 JAMES ROSS PART 3.MP3": {
+   "out": true,
+   "why": "another copy has its day: Christmas Day 1975"
+  },
+  "1975-00-00-car-21-assy-djs-mid-70-s/1975 12 06  Jeff Bolan SUPERB Quality!.mp3": {
+   "out": true,
+   "why": "the recording of 29 November 1975 again"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 00 00  R Caroline (259m) - Mark Lawrence, James Ross (final 75 minutes on 259, distortion on first 19 minutes only).mp3": {
+   "out": true,
+   "why": "another copy has its day and hours: 3 March 1977"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 00 00 ship tour  Mark Lawrence, James Ross (final 75 minutes on 259, distortion on first 19 minutes only).mp3": {
+   "out": true,
+   "why": "another copy has its day and hours: 3 March 1977"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 03 03  - 4-50 - 6-05PM - final 75 minutes on 259 - Mark Lawrence - James Ross (HEAVY distortion ).mp3": {
+   "hours": [
+    1010,
+    1085
+   ],
+   "title": "Mark Lawrence and James Ross: the last 75 minutes on 259 meters"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 10 12  After Drifting with Ed Foster + Stevie Gordon SUPERB Quality!.mp3": {
+   "out": true,
+   "why": "the recording of 22 September 1976 again"
+  },
+  "car-37-b-caroline-tests-12.72/CAR 37B CAROLINE TESTS 12.72.MP3": {
+   "out": true,
+   "why": "another copy names its DJ, Crispian St. John"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 03 09  James Ross + Mark Stevens 19.30 - 22.40 SUPERB Quality!.mp3": {
+   "out": true,
+   "why": "another copy says what it is: a listener’s Top 30, on 29 March 1978"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 05 22  CAR 35 ROGER MATHEWS 22.5.78 PART TWO STUDIO.MP3": {
+   "out": true,
+   "why": "a second copy: the tape says 12 May 1978"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_202509/RNI 30 08 1974 1000-1027 Brian McKenzie.mp3": {
+   "out": true,
+   "why": "another copy has it at 10 at night, on FM"
+  },
+  "rni-17-08-1974-2202-2300-brian-mckenzie-studio-128-kbs/RNI 30 08 1974 1000-1027 Brian McKenzie.mp3": {
+   "out": true,
+   "why": "another copy has it at 10 at night, on FM"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_202509/RNI 30 08 1974 1028-1057 Brian McKenzie.mp3": {
+   "out": true,
+   "why": "another copy has it at 10:31 at night, on FM"
+  },
+  "rni-17-08-1974-2202-2300-brian-mckenzie-studio-128-kbs/RNI 30 08 1974 1028-1057 Brian McKenzie.mp3": {
+   "out": true,
+   "why": "another copy has it at 10:31 at night, on FM"
+  },
+  "rni-22-side-2-carl-mitchell-part-1/RNI 22 SIDE 2 CARL MITCHELL PART 1.MP3": {
+   "out": true,
+   "why": "another copy has its day: 23 August 1970"
+  },
+  "rni-23-carl-mitchell-part-2-plus-caroline-clips/RNI 23 CARL MITCHELL PART 2 PLUS CAROLINE CLIPS.MP3": {
+   "when": "1970-08",
+   "why": "part 1 is of 23 August 1970"
+  },
+  "car-86-a-samantha-dubois-3.74-inc-clouds-suite/CAR 86A SAMANTHA DUBOIS 3.74 INC CLOUDS SUITE.MP3": {
+   "out": true,
+   "why": "another copy has its day: 12 March 1974"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 9/87.12.03  1157-1338  L576  Test Broadcast.mp3": {
+   "out": true,
+   "why": "another copy has the right year, 1986"
+  },
+  "1970-06-12-2309-0300-alan-west-andy-archer-carl-mitchell-rni-became-caroline-on-244mtr/1970 06 19 Caroline 20.06.70 Roger Day.mp3": {
+   "out": true,
+   "why": "a second copy: the tape says 20 June 1970"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 03 06  Andy Archer - Hans Parker {Club Request Hour (studio).mp3": {
+   "out": true,
+   "why": "3 June 1973, a Sunday, the other way round; another copy has its hours"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 03 06   Caroline Club Request Show - Andy Archer & Hans Parker 1973.mp3": {
+   "day": "1973-06-03",
+   "why": "3 June the other way round: the Club Request Hour was on Sundays"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 06 28  Dennis King 19.00-19.52 STUDIO!.mp3": {
+   "out": true,
+   "why": "the recording of 29 June 1973 again"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 05 00 Sun 0108-0200 R Caroline (259m) - Johnny Jason & Robb Eden.mp3": {
+   "out": true,
+   "why": "another copy has its day: 26 May 1974"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 05 00 xxx 2159-2224 R Caroline (259m) - Robb Eden.mp3": {
+   "out": true,
+   "why": "another copy has its day: 6 May 1974"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 05 00 xxx 2225-2303 R Caroline (259m) - Andy Archer.mp3": {
+   "out": true,
+   "why": "another copy has its day: 25 May 1974"
+  },
+  "04-johnnie-walker-show-radio-caroline-1968_202101/#04 Johnnie Walker Show Radio Caroline 1968.mp3": {
+   "out": true,
+   "why": "a second copy"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 00 01 1974 42 mins Tony Allen and Johnny Jason.mp3": {
+   "out": true,
+   "why": "another copy has its hours"
+  },
+  "caroline-1978/Caroline 1978.mp3": {
+   "out": true,
+   "why": "another copy has its day and hours: 19 February 1978"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 11 00 Radio Caroline Roger Mathews.mp3": {
+   "out": true,
+   "why": "another copy has its day and hours: 30 November 1977"
+  },
+  "laser-729-19-02-1984-1400-1600-blake-williams-john-lewis-test/Laser 729 - 16-02-1984 - Test Met Beatles And Stones.mp3": {
+   "out": true,
+   "why": "another copy has its hours"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 3/85.02.16  1205-1352  L730   Test with Beatles & Stones.mp3": {
+   "day": "1984-02-16",
+   "why": "Laser tested on 730 kHz in the winter of 1984, and another copy has that year"
+  },
+  "laser-558-1984-11-04-1000-1100-dave-chaney/Laser 558 - 1984-11-04 - 2336-0023 - Chuck Cannon.mp3": {
+   "out": true,
+   "why": "another copy has the year Chuck Cannon was aboard, 1985"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 07 17 Mon - R Caroline - Tom Hardy - part of listener's Personal Top 30.mp3": {
+   "out": true,
+   "why": "another copy has its hours, on 15 July 1978"
+  },
+  "caroline-south-19660716-1620-1800-emperor-rosko/CarolineSouth-19660716-1620-1800-EmperorRosko.mp3": {
+   "out": true,
+   "why": "the recording of 22 July 1966 again, whose hours fit it"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 05 22  Mark Lawrence 15.15-16 53 SUPERB Quality!.mp3": {
+   "out": true,
+   "why": "the recording of 15 May 1976 again, the first day on 192 meters"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 09 05  Caroline Johnny Jason -1974 09 05.mp3": {
+   "out": true,
+   "why": "another copy has its hours, on 7 September 1974"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 01 01  Mike Hagler 1977.mp3": {
+   "out": true,
+   "why": "another copy has its hours, on 14 May 1974"
+  },
+  "caroline-389-03-06-1973-paul-alexander-paul-russling-test-389mtr_202501/Caroline 259 03-03-1973 {Switching from 259 to 319 (2)}.mp3": {
+   "out": true,
+   "why": "the last day of 259 meters was 3 March 1977; another copy says so"
+  },
+  "caroline-389-03-06-1973-paul-alexander-paul-russling-test-389mtr_202501/Caroline 259 03-03-1973 {Switching from 259 to 319 (1)}.mp3": {
+   "out": true,
+   "why": "a second copy"
+  },
+  "rni-tape-7-robin-banks-12-73-johnny-scott-22-2-70-caroline-1978/RNI TAPE 7 robin banks 12 73 johnny scott 22 2 70 Caroline 1978.mp3": {
+   "when": "",
+   "day": "",
+   "title": "Robin Banks, Johnny Scott and Radio Caroline, in pieces",
+   "why": "December 1973, 22 February 1970 and 1978 on one tape"
+  },
+  "radio-north-sea-international-starts-in-dutch-7-25-70-andy-archer/Radio North Sea International Starts in Dutch 7-25-70 Andy Archer.mp3": {
+   "day": "1970-07-25"
+  },
+  "tony-allen-radio-northsea-international-may-14-1972-unscoped/Tony Allen Radio Northsea International May 14, 1972 (Unscoped).mp3": {
+   "day": "1972-05-14"
+  },
+  "radio-caroline-1-september-1974/Radio Caroline 259 offshore England  - 1 September 1974.mp3": {
+   "day": "1974-09-01"
+  },
+  "caroline-johnnie-walker-fiasco-17-18-mar.-1967-with-paul-kramer-then-steve-young/Caroline Johnnie Walker Fiasco 17-18 Mar. 1967 with Paul Kramer, then Steve Young.MP3": {
+   "day": "1967-03-17"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 7/86.12.05  0935-1020  L576  John Rock N Roll Anthony.mp3": {
+   "title": "John Anthony: a test transmission"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 25 12 1973 62 mins Andy Archer (CHRISTMAS SHOW).MP3": {
+   "out": true,
+   "why": "there’s nothing on the tape after its first two and a half minutes"
+  },
+  "1967-08-14-mon-2100-2400-r-caroline-south-259m-johnnie-walker-restored/1967 08 14 Mon 2100-2400 R Caroline South (259m) - Johnnie Walker (RESTORED).mp3": {
+   "to": 9918,
+   "why": "the tape is silent from there on"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 26  Caroline 26.12.72 Test with Crispian St. John Part 1.mp3": {
+   "to": 1899,
+   "why": "the tape is silent from there on"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 26  Caroline 26.12.72 Test with Crispian St. John Part 2.mp3": {
+   "to": 1892,
+   "why": "the tape is silent from there on"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 03 26  Listeners Top 50 Part 1.mp3": {
+   "to": 2611,
+   "why": "the tape is silent from there on"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 03 26  Listeners Top 50 Part 2.mp3": {
+   "to": 2642,
+   "why": "the tape is silent from there on"
+  },
+  "rni-ray-cooper/RNI Ray Cooper.mp3": {
+   "hours": [
+    1140,
+    1261
+   ],
+   "why": "the station’s time checks: 7 and 8 o’clock, on a Sunday afternoon by its DJ"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 00 08 1973 (26 mins) Norman Barrington.mp3": {
+   "hours": [
+    1321,
+    1348
+   ],
+   "why": "the DJ gives the time at its end: 27 minutes past 10"
+  },
+  "rni-79-mike-ross-13.1.72-and-robin-banks-28.8.74/RNI 79 MIKE ROSS 13.1.72 AND ROBIN BANKS 28.8.74.MP3": {
+   "hours": [
+    1140,
+    1259
+   ],
+   "why": "the station’s time checks: 8 and 9 o’clock, in Dutch time"
+  },
+  "rni-tape-5-martin-kayne-april-1971/RNI TAPE 5 Martin Kayne April 1971.mp3": {
+   "when": "1971-04",
+   "hours": [
+    1393,
+    1486
+   ],
+   "why": "midnight is 47 minutes into it; the month is in its name"
+  },
+  "1977-03-24-samantha-dubois-radio-caroline-1200-1500_202611/1977 03 24 Samantha Dubois.mp3": {
+   "out": true,
+   "why": "a copy of part of 1977 03 24 SamanthaDubois1239-1358: it starts at three minutes to one"
+  },
+  "sre-5.9.66/SRE 5.9.66.mp3": {
+   "hours": [
+    1020,
+    1079
+   ],
+   "why": "its DJ says it’s 5 o’clock in the afternoon as it starts"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 25 01 1974 2000-2030 Andy Archer {fading}.mp3": {
+   "hours": [
+    1259,
+    1290
+   ],
+   "why": "the DJ gives the time at its end: 27 minutes past 10, by Holland’s clock"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Seagull 00 01 1974 0025 0109 Johnny Jason.mp3": {
+   "hours": [
+    1405,
+    1449
+   ],
+   "why": "the hours in its name, 0025 to 0109, by Holland’s clock"
+  },
+  "rni-133-a-don-allen-1974/RNI 133A DON ALLEN 1974.MP3": {
+   "day": "1973-11-08",
+   "hours": [
+    60,
+    112
+   ],
+   "why": "it starts at “2 a.m. Central European time” with news of Dr. Kissinger’s three hours with President Sadat, 7 November 1973, whatever the name says"
+  },
+  "rni-191-jane-ballentine-1971/RNI 191  JANE BALLENTINE 1971.mp3": {
+   "hours": [
+    600,
+    689
+   ],
+   "title": "Jane Ballantyne: the World Service",
+   "why": "she gives the time halfway, “nearly 15 minutes to 11, that’s GMT”, and names the program"
+  },
+  "car-11-radio-caroline-1984/CAR 11 RADIO CAROLINE 1984.MP3": {
+   "hours": [
+    644,
+    732
+   ],
+   "why": "the DJ gives the time halfway: 29 minutes past 11, on a sunny day"
+  },
+  "rni-36-inc-jamming-signal/RNI 36 INC JAMMING SIGNAL.MP3": {
+   "when": "1970",
+   "title": "Roger Day, and the jamming",
+   "why": "Britain jammed the station in the spring of 1970, and Roger Day was its DJ that year"
+  },
+  "rni-27-jan-van-veen-part-2/RNI 27 JAN VAN VEEN PART 2.MP3": {
+   "when": "1971-04",
+   "hours": [
+    445,
+    535
+   ],
+   "dutch": 1,
+   "why": "it’s 35 minutes to 8 as it starts; its other side is in English, days after the Eurovision Song Contest with Finland’s song of 1971"
+  },
+  "car-177-jan-1980/CAR 177  JAN 1980.MP3": {
+   "day": "1980-01-10",
+   "hours": [
+    1028,
+    1118
+   ],
+   "title": "Stephen Bishop in the studio, and Tom Anderson",
+   "why": "heard: in English",
+   "dutch": 0
+  },
+  "car-176-11.1.80/CAR 176 11.1.80.mp3": {
+   "to": 3598,
+   "title": "Stephen Bishop",
+   "why": "its last half hour is South Coast Radio, an Irish station on land, of 1983"
+  },
+  "rni-95-don-allen-4.1.73-and-arnold-layne-4.1.73/RNI 95 DON ALLEN 4.1.73 AND ARNOLD LAYNE  4.1.73.mp3": {
+   "hours": [
+    1319,
+    1442
+   ],
+   "why": "it’s 24 minutes to midnight at 37:15, by Holland’s clock"
+  },
+  "rni-15-various/RNI 15 VARIOUS.MP3": {
+   "hours": [
+    1141,
+    1235
+   ],
+   "why": "it’s a couple of minutes past 7 as it starts"
+  },
+  "rni-17-tests-plus-roger-day/RNI 17 TESTS PLUS ROGER DAY.MP3": {
+   "hours": [
+    900,
+    989
+   ],
+   "title": "Mark Wesley and Roger Day: a test transmission",
+   "why": "it’s just after 3 o’clock on a Saturday afternoon as it starts"
+  },
+  "660325-radio-caroline/660325 Radio Caroline.mp3": {
+   "title": "Tom Lodge with the Beatles: a recording session",
+   "why": "it’s the session for the record that Disc magazine gave away in 1966"
+  },
+  "rni-60-a-world-service/RNI 60A WORLD SERVICE.MP3": {
+   "day": "1973-12-26",
+   "title": "A.J. Beirens: the World Service, and Boxing Day",
+   "why": "its second side is of Boxing Day, by its host and by the television programs he reads out; its first is of a Sunday"
+  },
+  "car-179-news-reports/CAR 179 NEWS REPORTS.MP3": {
+   "when": "1980-03",
+   "why": "it starts with the news of the ship going down, 20 March 1980"
+  },
+  "radio-caroline-1966-tony-blackburn-unscoped-copy/Radio Caroline 1966 Tony Blackbrn and 10-27-87 Unscoped.mp3": {
+   "out": true,
+   "why": "its first half is a copy of Radio Caroline 1966 Tony Blackburn Unscoped, and its second is of 27 October 1987"
+  },
+  "radio-caroline-1966-tony-blackburn-unscoped-copy/Radio Caroline 1966 Tony Blackburn Unscoped  - Copy.mp3": {
+   "hours": [
+    480,
+    510
+   ],
+   "why": "it starts at “exactly 8 o’clock”"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 1/84.05.27  1050-1212  L558  David Lee Stone.mp3": {
+   "hours": [
+    590,
+    674
+   ],
+   "why": "it’s “11 o’clock in the UK, 12 noon in Central Europe” at 69:33"
+  },
+  "rni-81-rob-eden..-terry-davis-1.72/RNI 81 ROB EDEN..TERRY DAVIS 1.72.mp3": {
+   "hours": [
+    1139,
+    1260
+   ],
+   "why": "it’s 9 o’clock at 60:42, by Holland’s clock"
+  },
+  "rni-238-rogers.-layne.-allen-1972/RNI 238 ROGERS.LAYNE.ALLEN 1972.MP3": {
+   "title": "David Rogers, Arnold Layne and Don Allen",
+   "why": "the DJs in its name"
+  },
+  "rni-24-muldoon..-ladd-70/RNI 24 MULDOON..LADD 70.MP3": {
+   "day": "1970-09-24",
+   "title": "Spangles Muldoon and Stephen Ladd",
+   "why": "they speak of the station closing down, as it did that morning"
+  },
+  "seagull-20-02-1974-2100-2306-andy-archer-mike-haggler_202509/Radio Seagull 23 09 1973 46 mins Tony Allan.mp3": {
+   "hours": [
+    22,
+    68
+   ],
+   "why": "it’s 22 and a half minutes past 12 as it starts"
+  },
+  "caroline-14.09.90-ricky-jones-rico-superb-vg/Caroline 16.01.68 The Admiral Robbie Dale Show.mp3": {
+   "out": true,
+   "why": "a copy of Caroline International - 05-11-1967 - 0950-1031, which has its hours"
+  },
+  "1975-00-00-car-21-assy-djs-mid-70-s/1975 00 00  CAR 105A ASSY 70S CAROLINE BITS.MP3": {
+   "out": true,
+   "why": "a copy of the start of 1975 00 00 CAR 21 ASSY DJS MID 70S"
+  },
+  "rni-169-b-raio-seagull-andy-archer-7.1.74/RNI 169B RAIO SEAGULL ANDY ARCHER 7.1.74.MP3": {
+   "out": true,
+   "why": "a copy of Seagull 07 01 1974 0000-0054 from its 19th minute on"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 5/85.07.21  1100-1200  L558  Scott Shannon .mp3": {
+   "out": true,
+   "why": "a copy of Laser 558 - 21-07-1985 - 1000-1100 (uk time), by Holland’s clock"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 12 01  2100-2300-TomAnderson.mp3": {
+   "hours": [
+    540,
+    663
+   ],
+   "why": "it’s two and a half minutes past nine as it starts, and his other tape of the day goes on from 10:10 in the morning"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 12 01  09-11h  Tom Anderson.mp3": {
+   "hours": [
+    540,
+    663
+   ],
+   "why": "the hours in its name, 09-11h"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 06 09 Spangles Muldoon and Steve England.mp3": {
+   "day": "1973-06-08",
+   "hours": [
+    740,
+    863
+   ],
+   "why": "copies of its parts give 12:20 and 13:16, and Friday 8 June for its end, 14:13"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 07 18  Spangels Maldoon + Steve England SUPERB Quality!.mp3": {
+   "out": true,
+   "why": "its two sides are the 13.16-14.00 of 1973 06 09 Spangles Muldoon and Steve England, and 1973 06 08 Fri 1413-1458"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 06 08  Spangels Maldoon SUPERB Quality!.mp3": {
+   "out": true,
+   "why": "the same two sides as 1973 07 18 Spangels Maldoon + Steve England, the other way round"
+  },
+  "rni-85-arnold-layne-1.8.74-and-terry-davis-29.7.72/RNI 85 ARNOLD LAYNE 1.8.74 AND TERRY DAVIS 29.7.72.mp3": {
+   "day": "1972-07-29",
+   "title": "Terry Davis and Arnold Layne",
+   "why": "Terry Davis comes first; its second hour is RNI 154, Arnold Layne of 1 August 1972"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 12 25 R Caroline 2000-2130 Andy Archer - Testing.mp3": {
+   "hours": [
+    1200,
+    1286
+   ],
+   "why": "its hours are London’s already: a copy of it says 2100-2230, by Holland’s"
+  },
+  "caroline-mebo-19-06-1970-1312-1412-larry-tremaine/Caroline Mebo 19 06 1970 1255-1355 Larry Tramain {FM Police}.mp3": {
+   "out": true,
+   "why": "a copy of 1970 06 19 RNI_FM Larry Tremaine 13.30-14.30, whose hours are right: he gives the time at its end"
+  },
+  "1970-06-12-2309-0300-alan-west-andy-archer-carl-mitchell-rni-became-caroline-on-244mtr/1970 06 19 Caroline Mebo 19 06 1970 1255-1355 Larry Tramain {FM Police}.mp3": {
+   "out": true,
+   "why": "a copy of 1970 06 19 RNI_FM Larry Tremaine 13.30-14.30, whose hours are right: he gives the time at its end"
+  },
+  "caroline-mebo-19-06-1970-1312-1412-larry-tremaine_202509/Caroline Mebo 19 06 1970 1255-1355 Larry Tramain {FM Police}.mp3": {
+   "out": true,
+   "why": "a copy of 1970 06 19 RNI_FM Larry Tremaine 13.30-14.30, whose hours are right: he gives the time at its end"
+  },
+  "car-175-8.8.74/CAR 175  8.8.74.mp3": {
+   "day": "1974-04-13",
+   "why": "a copy of 1974 04 13 2100-2235 Brian Anderson, who says it’s Easter Saturday, whatever its label says"
+  },
+  "390-13-06-1967-0900-1000-christopher-clarke-mury-simone/390 - 13-06-1967 - 0900-1000 - Christopher Clarke, Mury Simone.mp3": {
+   "day": "1967-06-13",
+   "title": "Christopher Clark",
+   "why": "it isn’t 390.mp3, though it sounds like it to copies.py: that one is of 13 March, and ends its hour with another talk on the stars"
+  },
+  "rni-68-a-rni-20.1.73-part-2/RNI 68A  RNI 20.1.73 PART 2.MP3": {
+   "hours": [
+    283,
+    351
+   ],
+   "why": "“sixteen and a half minutes to six” half a minute in, by Holland’s clock"
+  },
+  "1970-06-12-2309-0300-alan-west-andy-archer-carl-mitchell-rni-became-caroline-on-244mtr/1970 06 18 CAROLINE 6.70 TREMAYNE A.mp3": {
+   "hours": [
+    960,
+    983
+   ],
+   "why": "opens with the 4 o’clock news"
+  },
+  "rni-272-mike-ross-toppers-4.1.74/RNI 272 MIKE ROSS TOPPERS 4.1.74.MP3": {
+   "hours": [
+    1200,
+    1323
+   ],
+   "why": "opens at 9 o’clock by Holland’s clock"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 08 14   Martin Fisher.mp3": {
+   "day": "1978-03-25",
+   "title": "Martin Fisher: Easter Saturday morning",
+   "why": "the whole of what CAR 229, 230A and 230B have in parts, whose DJ says it’s Easter Saturday"
+  },
+  "rni-tape-2-tony-allen-alan-west-9-4-71/RNI TAPE 2 Tony Allen Alan West 9 4 71.mp3": {
+   "out": true,
+   "why": "the same show as G0115RNI09041971TonyAllen-AlanWest1730-1900Drivetime.mp3, from half past five on"
+  },
+  "rni-289-a-robin-banks-13.4.74/RNI 289A ROBIN BANKS 13.4.74.MP3": {
+   "hours": [
+    1372,
+    1406
+   ],
+   "title": "Robin Banks: Easter Saturday night",
+   "why": "“eight minutes to go before 11 o’clock news”, and the news of Easter Saturday"
+  },
+  "car-230-b-martin-fisher-continued/CAR 230B MARTIN FISHER CONTINUED.MP3": {
+   "day": "1978-03-25",
+   "title": "Martin Fisher: Easter Saturday morning, part 3",
+   "why": "goes on from CAR 229 and 230A, whose DJ says it’s Easter Saturday"
+  },
+  "car-218-a-easter-13.4.74/CAR 218A EASTER 13.4.74.MP3": {
+   "when": "1974-04",
+   "hours": [
+    1276,
+    1323
+   ],
+   "title": "With the engineer, Bob Noakes",
+   "why": "“13 minutes away from 10” half an hour in; not the evening of 13 April, whose tape has another record then"
+  },
+  "1974-00-00-car-189-mi-amigo-74-and-tony-allen/1974 04 13  CAR 218A EASTER 13.4.74.MP3": {
+   "when": "1974-04",
+   "hours": [
+    1276,
+    1323
+   ],
+   "title": "With the engineer, Bob Noakes",
+   "why": "“13 minutes away from 10” half an hour in; not the evening of 13 April, whose tape has another record then"
+  },
+  "1974-07-21-rni-aj-beirens-on-sunday-studio-1974-07m-21-part-2-60-min/1974 07 28  rni nsgdx aj and friends 1974 07 28 60 min studio.mp3": {
+   "hours": [
+    540,
+    600
+   ],
+   "why": "“9 o’clock on the shortwave service”",
+   "dutch": 0
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 04 03  RNI 245B TONY ALLEN 3.4.71.MP3": {
+   "hours": [
+    412,
+    443
+   ],
+   "title": "Tony Allan: the breakfast show",
+   "why": "“22 minutes past seven” half an hour in"
+  },
+  "rni-245-b-tony-allen-3.4.71/RNI 245B TONY ALLEN 3.4.71.MP3": {
+   "hours": [
+    412,
+    443
+   ],
+   "title": "Tony Allan: the breakfast show",
+   "why": "“22 minutes past seven” half an hour in"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 2/84.09.16  1342-1430  L558  Tommy Rivers.mp3": {
+   "clock": "Holland",
+   "why": "“18 minutes before 1 o’clock in Britain, 18 before 2 on the continent” as it starts"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 2/84.09.22  0100-0200  L558  Jessie Brandon-Paul Dean.mp3": {
+   "clock": "Holland",
+   "why": "“Paul Dean is up for the next hour to close things out”: the station closed at 1 in London"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 2/84.09.22  0937-1000  L558  Rick Harris.mp3": {
+   "clock": "Holland",
+   "why": "named as that month’s others are, whose DJs give the time"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 2/84.09.12  1110-1158  L558  Jessie Brandon.mp3": {
+   "clock": "Holland",
+   "why": "named as that month’s others are, whose DJs give the time"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie/RNI 03 04 1971 59 mins Dave Rodgers for Stevie Merike STUDIO!.mp3": {
+   "hours": [
+    1320,
+    1379
+   ],
+   "why": "“It’s 10 o’clock” as it starts; both had the late evening that spring"
+  },
+  "rni-31-12-1971-1800-2000-dave-rodgers-brian-mc-kenzie_20250914/RNI 03 04 1971 59 mins Dave Rodgers for Stevie Merike STUDIO!.mp3": {
+   "hours": [
+    1320,
+    1379
+   ],
+   "why": "“It’s 10 o’clock” as it starts; both had the late evening that spring"
+  },
+  "car-231-a-brian-allen-16.9.84/CAR 231A  BRIAN ALLEN 16.9.84.MP3": {
+   "hours": [
+    1260,
+    1305
+   ],
+   "why": "“9 o’clock” as it starts, and “tonight”"
+  },
+  "rni-77-arnold-layne-15.6.73/RNI 77 ARNOLD LAYNE 15.6.73.MP3": {
+   "day": "1973-06-13",
+   "hours": [
+    7,
+    99
+   ],
+   "why": "“One o’clock” 53 minutes in, and its news is of the bombs in Coleraine “tonight”, 12 June"
+  },
+  "car-85-c-roger-kent-on-rni-14.4.74/CAR 85C ROGER KENT ON RNI 14.4.74.MP3": {
+   "title": "Roger Kent: Easter Sunday",
+   "why": "its name’s day"
+  },
+  "car-22-tom-hardy-26.10.79-part-one/CAR 22 TOM HARDY 26.10.79 PART ONE.MP3": {
+   "dutch": 2,
+   "why": "3 of its 7 voices are in Dutch (tongue.py)"
+  },
+  "car-23-a-tom-hardy-26.10.79-part-2/CAR 23A TOM HARDY 26.10.79 PART 2.MP3": {
+   "dutch": 2,
+   "why": "as its other side is (tongue.py)"
+  },
+  "car-3-a-steve-gordon-26.10.79/CAR 3A STEVE GORDON 26.10.79.MP3": {
+   "dutch": 2,
+   "why": "2 of its 4 voices are in Dutch (tongue.py)"
+  },
+  "car-50-steven-bishop-12.79/CAR 50 STEVEN BISHOP 12.79.MP3": {
+   "dutch": 2,
+   "why": "5 of its 13 voices are in Dutch (tongue.py)"
+  },
+  "car-151-25.7.77/CAR 151 25.7.77.mp3": {
+   "dutch": 2,
+   "why": "3 of its 3 voices are in Dutch (tongue.py)"
+  },
+  "1975-00-00-car-21-assy-djs-mid-70-s/1975 03 26  CAR 226 SIMON BARRATT 26.3.75.MP3": {
+   "dutch": 1,
+   "why": "3 of its 6 voices are in Dutch (tongue.py)"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 06 04 Fri - R Caroline - Top 20.mp3": {
+   "dutch": 1,
+   "why": "3 of its 7 voices are in Dutch (tongue.py)"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 01 08 Sun to 17 Tue - R Caroline & Mi Amigo (319m) - stormy weather (edits, 45 mins).mp3": {
+   "dutch": 1,
+   "why": "8 of its 15 voices are in Dutch (tongue.py)"
+  },
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 08 01 Tue to 24 Thu - R Caroline & Mi Amigo (319m) - Stevie Gordon (edits, 39 mins).mp3": {
+   "dutch": 1,
+   "why": "3 of its 11 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 00 00  RNI 249 ASSY RECS FROM 1971.MP3": {
+   "dutch": 1,
+   "why": "4 of its 14 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 00 00  RNI 250 ASSY RECS FROM 1971.MP3": {
+   "dutch": 1,
+   "why": "6 of its 9 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 07 13  RNI 241 TOP 50 13.7.71 PART 1.MP3": {
+   "dutch": 0,
+   "why": "0 of its 10 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 07 13  RNI 242 TOP 50 13.7.71 PART 2.MP3": {
+   "dutch": 0,
+   "why": "0 of its 3 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 06 13  RNI 251 TOP 50 13.6.71 PART 1.MP3": {
+   "dutch": 0,
+   "why": "1 of its 10 voices are in Dutch (tongue.py)"
+  },
+  "1971-07-13-rni-241-top-50-13.7.71-part-1/1971 06 13  RNI 252 TOP 50 13.6.71 PART 2.MP3": {
+   "dutch": 0,
+   "why": "2 of its 10 voices are in Dutch (tongue.py)"
+  },
+  "rni-23-08-1974-1800-0000-erik-post-don-allan-brian-mc-kenzie/RNI - 23-08-1974 - 1800-0000 - Erik Post-Don Allan-Brian McKenzie.mp3": {
+   "dutch": 1,
+   "why": "4 of its 18 voices are in Dutch (tongue.py)"
+  }
+ },
+ "shows": {
+  "pirate-cat-radio-postpunk/PostPunk-20100405.mp3": {
+   "title": "The Jive Hive",
+   "why": "its first broadcast, as its host says: it took over Post-Punk’s hour"
+  },
+  "pirate-cat-radio-pcrnewswednesday/PCRNewsWednesday-20110105.mp3": {
+   "title": "Old-time radio mysteries",
+   "why": "no news that day: old radio detective dramas, chewing-gum commercials and all"
+  },
+  "pirate-cat-radio-spacesinbetween/SpacesInBetween-20110113.mp3": {
+   "title": "Sonic Subversion",
+   "why": "a new show in Spaces In Between’s hour from 13 January 2011, as its host says"
+  },
+  "pirate-cat-radio-spacesinbetween/SpacesInBetween-20110120.mp3": {
+   "title": "Sonic Subversion",
+   "why": "a new show in Spaces In Between’s hour from 13 January 2011, as its host says"
+  },
+  "pirate-cat-radio-spacesinbetween/SpacesInBetween-20110127.mp3": {
+   "title": "Sonic Subversion",
+   "why": "a new show in Spaces In Between’s hour from 13 January 2011, as its host says"
+  },
+  "pirate-cat-radio-spacesinbetween/SpacesInBetween-20110203.mp3": {
+   "title": "Sonic Subversion",
+   "why": "a new show in Spaces In Between’s hour from 13 January 2011, as its host says"
+  },
+  "pirate-cat-radio-spacesinbetween/SpacesInBetween-20110210.mp3": {
+   "title": "Sonic Subversion",
+   "why": "a new show in Spaces In Between’s hour from 13 January 2011, as its host says"
+  },
+  "pirate-cat-radio-thephonographicfunhouse/ThePhonographicFunhouse-20110123.mp3": {
+   "title": "Sunday, 11 AM to 1 PM",
+   "why": "the Funhouse’s last Sunday was 16 January 2011, as its host says"
+  },
+  "pirate-cat-radio-thephonographicfunhouse/ThePhonographicFunhouse-20110130.mp3": {
+   "title": "Sunday, 11 AM to 1 PM",
+   "why": "the Funhouse’s last Sunday was 16 January 2011, as its host says"
+  },
+  "pirate-cat-radio-thephonographicfunhouse/ThePhonographicFunhouse-20110206.mp3": {
+   "title": "Sunday, 11 AM to 1 PM",
+   "why": "the Funhouse’s last Sunday was 16 January 2011, as its host says"
+  },
+  "pirate-cat-radio-tuesday6to8am/Tuesday6to8AM-20110118.mp3": {
+   "title": "The Phonographic Funhouse",
+   "why": "its host said on Sunday 16 January 2011 that the show moves to Tuesdays at 6 AM, and names it on 1 February"
+  },
+  "pirate-cat-radio-tuesday6to8am/Tuesday6to8AM-20110125.mp3": {
+   "title": "The Phonographic Funhouse",
+   "why": "its host said on Sunday 16 January 2011 that the show moves to Tuesdays at 6 AM, and names it on 1 February"
+  },
+  "pirate-cat-radio-tuesday6to8am/Tuesday6to8AM-20110201.mp3": {
+   "title": "The Phonographic Funhouse",
+   "why": "its host said on Sunday 16 January 2011 that the show moves to Tuesdays at 6 AM, and names it on 1 February"
+  },
+  "pirate-cat-radio-tuesday6to8am/Tuesday6to8AM-20110208.mp3": {
+   "title": "The Phonographic Funhouse",
+   "why": "its host said on Sunday 16 January 2011 that the show moves to Tuesdays at 6 AM, and names it on 1 February"
+  },
+  "pirate-cat-radio-tuesday6to8am/Tuesday6to8AM-20110215.mp3": {
+   "title": "The Phonographic Funhouse",
+   "why": "its host said on Sunday 16 January 2011 that the show moves to Tuesdays at 6 AM, and names it on 1 February"
+  }
+ }
+}

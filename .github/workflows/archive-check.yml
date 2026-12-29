@@ -3,21 +3,23 @@ name: Weekly Archive check
 # Checks every Archive file the stations play, measures new ones, drafts next week's snapshot and republishes the
 # site with it. Three jobs (audit S1 and O1, 2 Dec 2026): plan decides what this run has to do; check reads the
 # Archive and runs ffmpeg on its files, with a token that can only read; save, the one job that can write, takes
-# check's results (the snapshots, four catalog files and WEMP's week for reading, nothing else, the JSON checked to be
+# check's results (the snapshots, five catalog files and 840's two weeks for reading, nothing else, the JSON checked to be
 # JSON), files the report, commits, starts CI, waits for it and reads the live page to see that next week is on it.
 
 on:
-  # Started by hand on Saturday mornings at 7:43 AM Central, by a weekly task of Matt's (his call of 6 Dec 2026): GitHub
-  # starts this repository's timed runs hours late or not at all (7½ to 17 hours late, every one from 29 Nov to 6 Dec,
-  # and Sunday 6 Dec's not at all), while one started by hand starts at once. The timed runs are backstops, for a
-  # Saturday the task doesn't run: each does only what is still undone, so nothing once next week is drafted and on
-  # the site, and nothing at all unless next week starts within 48 hours. All three start before the week turns on
-  # Monday even 17 hours late. The third was at 14:17 UTC on Sunday, which crosses the turn whenever GitHub is more
-  # than 14 h 43 min late; a run that started seven minutes into the week of 14 Dec drafted the week after (audit O10).
+  # Started by hand on Saturdays at about 2 PM Central, by a weekly task of Matt's (his call of 6 Dec 2026; 7:43 AM until
+  # his call of 26 Dec): GitHub starts this repository's timed runs hours late or not at all (7½ to 17 hours late, every
+  # one from 29 Nov to 6 Dec, and Sunday 6 Dec's not at all), while one started by hand starts at once. The timed runs
+  # are backstops, for a Saturday the task doesn't run: each does only what is still undone, so nothing once next week is
+  # drafted and on the site, and nothing at all unless next week starts within 48 hours. None is set for before the task,
+  # or it would do the whole check and freeze next week ahead of it: one at 14:17 UTC on Saturday, dropped on 26 Dec,
+  # had started at 12:28 PM Central on 19 Dec and 12:53 PM on the 26th. All three start before the week turns on Monday
+  # even 17 hours late. One at 14:17 UTC on Sunday crossed the turn whenever GitHub was more than 14 h 43 min late; a run
+  # that started seven minutes into the week of 14 Dec drafted the week after (audit O10).
   schedule:
-    - cron: '17 14 * * 6' # Saturdays 14:17 UTC (8:17 AM Central)
     - cron: '17 20 * * 6' # Saturdays 20:17 UTC (2:17 PM Central)
     - cron: '47 1 * * 0'  # Sundays 01:47 UTC (Saturday 7:47 PM Central)
+    - cron: '17 6 * * 0'  # Sundays 06:17 UTC (12:17 AM Central)
   workflow_dispatch:
     inputs:
       items:
@@ -89,6 +91,10 @@ jobs:
         if: ${{ !inputs.items }}
         continue-on-error: true
         run: python3 tools/wemp_week.py --next --missing
+      - name: KOTW's next week, the same
+        if: ${{ !inputs.items }}
+        continue-on-error: true
+        run: python3 tools/kotw_week.py --next --missing
       - name: Build the catalog
         run: python3 tools/build.py
       - name: Check this part's Archive files
@@ -131,6 +137,10 @@ jobs:
         if: ${{ !inputs.items }}
         continue-on-error: true
         run: python3 tools/wemp_week.py --next --missing
+      - name: KOTW's next week, the same
+        if: ${{ !inputs.items }}
+        continue-on-error: true
+        run: python3 tools/kotw_week.py --next --missing
       - name: Build the catalog
         run: python3 tools/build.py
       - name: Fetch the parts' findings
@@ -174,6 +184,14 @@ jobs:
         id: rehearse
         if: always() && steps.snap.outcome == 'success'
         run: python3 tools/test_next_week.py --in-place
+      # The end of the report: the weeks left of what's laid out, read or written by hand (audit O21, 29 Dec 2026). The site
+      # check that evening opens the issue when they run short (site-check.yml).
+      - name: Weeks left of what's made by hand
+        if: always() && steps.check.outcome == 'success' && !inputs.items
+        continue-on-error: true
+        run: |
+          python3 tools/weeks_left.py
+          { echo; cat dist/weeks-left.md; } | tee -a dist/archive-check.md >> "$GITHUB_STEP_SUMMARY"
       - name: Hand the results to the job that saves them
         if: always() && steps.check.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -187,7 +205,9 @@ jobs:
             catalog/levels.json
             catalog/rights.json
             catalog/wemp.json
+            catalog/kotw.json
             research/wemp/week.md
+            research/kotw/week.md
           retention-days: 7
 
   save:
@@ -235,7 +255,7 @@ jobs:
           from ndlib import week_date, week_index
           r = pathlib.Path(os.environ['RUNNER_TEMP']) / 'results'
           first = week_date(week_index(datetime.datetime.now(datetime.timezone.utc)) + 1)
-          take = [pathlib.Path(p) for p in ('catalog/measurements.json', 'catalog/levels.json', 'catalog/rights.json', 'catalog/wemp.json', 'research/wemp/week.md')]
+          take = [pathlib.Path(p) for p in ('catalog/measurements.json', 'catalog/levels.json', 'catalog/rights.json', 'catalog/wemp.json', 'catalog/kotw.json', 'research/wemp/week.md', 'research/kotw/week.md')]
           take += [p.relative_to(r) for p in sorted((r / 'snapshots').glob('*.json')) if len(p.stem) == 10 and p.stem >= first]
           take = [p for p in take if (r / p).exists()]
           for rel in take:
@@ -249,8 +269,8 @@ jobs:
           if weeks:
               subprocess.run(['node', 'tools/pins.js', 'write', *weeks], check=True)
           EOF
-          saved=(snapshots catalog/measurements.json catalog/levels.json catalog/rights.json catalog/wemp.json)
-          if [ -e research/wemp/week.md ]; then saved+=(research/wemp/week.md); fi # there once a week of WEMP's is drafted
+          saved=(snapshots catalog/measurements.json catalog/levels.json catalog/rights.json catalog/wemp.json catalog/kotw.json)
+          for md in research/wemp/week.md research/kotw/week.md; do if [ -e "$md" ]; then saved+=("$md"); fi; done # each there once a week of its station's is drafted
           if [ -z "$(git status --porcelain -- "${saved[@]}")" ]; then echo "Next week schedules from the snapshot already in place."; exit 0; fi
           week=$(cd tools && python3 -c 'import datetime, ndlib; print(ndlib.week_date(ndlib.week_index(datetime.datetime.now(datetime.timezone.utc)) + 1))')
           snap=$(git status --porcelain -- snapshots)

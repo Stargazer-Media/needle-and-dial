@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """A listening page for the seventh pass's measurements (research/wemp/clocks.py): a few recordings of each WEMP show,
 each a timeline of the stretches heard again on other days (a spot, a jingle, an ID, a bumper), every stretch with
 buttons that play the moments around its start and its end from the Archive. For checking by ear what the measurements
@@ -18,13 +19,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # (show, its name, the days to list, a note): the recordings on the page. One leaves it once Matt has heard it and its
 # clock is adjusted (his call of 17 Dec 2026): Imus's, Heather Wade's, RM World Travel's, Gordon Deal's, Hendrie's five
 # nights and Limbaugh's have. Hendrie's six then on WEMP's clock went on at his call of 18 Dec 2026; his 28 and 29 Dec
-# 2009 moved to the clips to mark (research/wemp/hendrie_checks.json, own-clocks' research/wemp/hendrie_find.py --checks).
+# 2009 moved to the clips to mark (research/wemp/hendrie_checks.json, research/wemp/hendrie_find.py --checks).
 # His marks of 18 Dec 2026 settled 25 Dec 2002's every break (CHECK_C2C, the night checked whole) and one of each other
 # measured night (CHECKED_C2C), and placed Hendrie's 28 and 29 Dec but for three hours' third breaks, which his marks
 # and note later that night settled. Hendrie's 22 Dec 2000 and 4 Jan 2002 left at his notes of 19 Dec 2026 on their music,
-# their hours on their own breaks (own-clocks' research/wemp/hendrie_heard.json); the breaks he didn't name, found the
+# their hours on their own breaks (research/wemp/hendrie_heard.json); the breaks he didn't name, found the
 # same way, came on as clips, and his marks that afternoon called all nine right. Leykis's 26 Dec 2003 and 13 Dec 2004 left
-# at his notes of 19 Dec 2026 on the first's first hour: the breaks own-clocks' research/wemp/leykis_find.py finds from
+# at his notes of 19 Dec 2026 on the first's first hour: the breaks research/wemp/leykis_find.py finds from
 # them on the KLSX airchecks he hasn't heard are clips to mark (research/wemp/leykis_checks.json, its --checks), and the
 # days posted with their breaks edited out, 13 Dec 2004's among them, have none to hear. His marks that afternoon called
 # every start and end it found right, and two stretches it left unsure a break, and his marks that evening settled the

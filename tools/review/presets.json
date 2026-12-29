@@ -174,6 +174,19 @@
    ]
   }
  },
+ "intros": {
+  "note": "A station's introductions to shows from other towns, joined as the radio joins them (templates/takes-promos.html).",
+  "kotw": {
+   "title": "KOTW's introductions: takes to approve",
+   "lede": "<p class=\"lede\">Your call of 22 December: KOTW introduces every show from another town by its town and the year it aired. Each of these is two recordings, a town and a year, joined as the radio will play them just before the show, in the voice you cast for KOTW (<b>af_river</b>). Every town and every year is here at least once. A show with no date comes <b>by way of the Internet Archive</b>, and the swap shop asks listeners not to call. Each is approved unless you mark it <b>Redo</b>, with a note on which part to change.</p>",
+   "key": "nd-kotw-intros-v1",
+   "picks": "KOTW's introductions, recorded 22 Dec",
+   "town": "Every town",
+   "year": "The other years",
+   "ask": "The swap shop",
+   "search": "A listening page for a small-town radio station's introductions to shows from other towns. Each row plays an announcer naming the station, the town and the year, with buttons to approve it or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes."
+  }
+ },
  "sounders": {
   "840": {
    "title": "840's sounders",
@@ -190,14 +203,38 @@
   "sample": {
    "title": "840's news: the sample day",
    "key": "nd-news-sample",
+   "newscasts": [
+    "nnd",
+    "wempnews"
+   ],
+   "airs": ", from midnight to the 11:30 PM news, Eastern. The takes around each piece are the 7 o'clock ones",
    "intro": "<p class=\"lede\">The sample day from the 10 December doc, Tuesday 15 December 1998, recorded the way each day's news will be: the anchors read the stories, a breath between them, and each piece plays between its open and close as the radio joins them, here at the 7 o'clock takes. It's the doc's copy as written, shorter than the slots, so each piece takes less than its 2:00 or 1:00 and the commercials before the weather take up the rest.</p>\n<p class=\"lede\">Listen for the pace, the breaths between stories and how the pieces sit between the opens and closes. Mark each Good or Change, add a note if it helps, and send me the line at the bottom.</p>",
    "notes": "<p>Recorded again on 20 December with Giuliani and LoBiondo said as they say them: WEMP News' two pieces are new recordings, and the other three are the ones you marked good. A mark now stays with the recording it was made on, so the page starts unmarked; the two WEMP News pieces are the ones to hear.</p>\n<p>Nothing here goes on the air: the sample day aired nowhere. Each week's news comes on a page like this one, its copy and sources with it, before it airs.</p>"
   },
   "week": {
    "title": "840's news, {days}",
    "key": "nd-news-{first}",
-   "intro": "<p class=\"lede\">The week's news as it will air: each day's copy and its sources, and each piece as the radio plays it, between its open and close at the 7 o'clock takes. Each runs up to its slot, 2:00 at the top of the hour and 1:00 at the half hour and for the weather; the commercials take up what it leaves.</p>\n<p class=\"lede\">Read and listen, mark each piece Good or Change, add a note if it helps, and send me the line at the bottom. A day goes on the air once all its pieces are good.</p>",
+   "airs": ": NND News Radio and WEMP News from midnight to the 11:30 PM news, Eastern, and KOTW News while the sun is up in Ottumwa",
+   "intro": "<p class=\"lede\">The week's news as it will air: each day's copy and its sources, and each piece as the radio plays it, between its open and close, WEMP News' at the 7 o'clock takes. Each runs up to its slot, 2:00 at the top of the hour, 1:00 at the half hour and for the weather, and 3:00 for KOTW's newscast; the commercials take up what it leaves.</p>\n<p class=\"lede\">Read and listen, mark each piece Good or Change, add a note if it helps, and send me the line at the bottom. A day goes on the air once all its pieces are good.</p>",
    "notes": "<p>The copy is written as of midnight Eastern on the same date in 1999, from what was public by then. A piece marked Change is rewritten or said differently and recorded again, alone, and comes back on a page like this one, unmarked; the pieces you've marked keep their recordings and their marks.</p>"
+  },
+  "kotw": {
+   "title": "KOTW's news, {days}",
+   "key": "nd-kotw-news-{first}",
+   "newscasts": [
+    "kotwnews"
+   ],
+   "airs": "",
+   "intro": "<p class=\"lede\">KOTW's own news and weather as they will air, read by Dale Ostrander: one newscast a day from Monday to Friday, at 7:45 and 8:45 AM, 12:15 PM and 4:00 PM Central in January, and the weather once an hour, every day.</p>\n<p class=\"lede\">Read and listen, mark each piece Good or Change, add a note if it helps, and send me the line at the bottom. The lines in italics are the opens and closes. A day goes on the air once all its pieces are good.</p>",
+   "notes": "<p>The copy is written as of 11 PM Central the night before, on the same date in 1999, from what was public by then. A newscast runs up to its slot of 3:00 and the weather up to 1:00; the commercials take up what they leave.</p>\n<p>A piece marked Change is rewritten or said differently and recorded again, alone, and comes back on a page like this one, unmarked; the pieces you've marked keep their recordings and their marks.</p>"
+  }
+ },
+ "weather": {
+  "batch": {
+   "title": "The stations' weather",
+   "key": "nd-weather-{first}",
+   "intro": "<p>Twelve stations give the weather of their own city, on the same date in the year one of their shows comes from, each read by its own announcer. The first day is open below; press a day to open it, or pick one station to hear it day after day.</p>\n<p>There's no need to hear them all. Mark any that should change, with a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>A station gives the day's report about once an hour, in the gap after a show, where there's room for it. No show moves to make way.</p>\n<p>Every figure is what NOAA recorded in that city on that date, and the line under each report says what that was. New York before 1954 has no hourly record, so those reports say nothing of the sky or the wind.</p>\n<p>A report marked Change is written or said another way and recorded again, alone, and comes back on this page unmarked. The rest keep their recordings and your marks.</p>"
   }
  }
 }

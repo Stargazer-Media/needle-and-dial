@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The review pages build (audit M1, 3 Dec 2026): python3 tools/test_review.py
 
 tools/review/build.py makes every page in presets.json from small stand-in runs (an audition render, a recording,
@@ -180,7 +181,7 @@ with tempfile.TemporaryDirectory() as tmp:
             got = [(s['key'], [t['label'] for t in s['takes']]) for s in json.loads(m.group(1))] if m else []
             check(got == [('nnd', ['Open']), ('wempnews', ['12:02', '1:31', '7:02'])], f'sounders {p}: each open by its time, twelve first: {got}')
     # a week's news, from a stand-in of the news-audio branch: the sample day's pieces in the order they air, each
-    # between its open and close (it mixes them: ffmpeg, where there is one)
+    # between its open and close (it mixes them: ffmpeg, where there is one), on KOTW's page its own two alone
     if shutil.which('ffmpeg'):
         sys.path.insert(0, str(ROOT / 'tools' / 'news'))
         import newscopy
@@ -192,22 +193,70 @@ with tempfile.TemporaryDirectory() as tmp:
             subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=2', '-ar', '24000', '-ac', '1', str(ns / f)], check=True)
             rec[k] = {'file': f, 'text': p['text'] + ' </script>', 'sources': 'older sources', 'copy': p['hash'], 'voice': [0.05, 2.0], 'took': 12.0, 'speed': 1.0}
         (ns / 'manifest.json').write_text(json.dumps({'days': {'2026-12-15': {'src': '1998-12-15', 'pieces': rec}}}), encoding='utf-8')
+        air = ['nnd-top', 'wempnews-top', 'wempnews-wx', 'nnd-bottom', 'wempnews-bottom', 'kotwnews-day', 'kotwnews-wx']
+        shows = {'sample': air[:5], 'week': air, 'kotw': air[5:]}
+        check(set(shows) == set(PRESETS['news']), f"the news pages: {sorted(PRESETS['news'])}")
         for p in PRESETS['news']:
             out = tmp / f'news-{p}'
             if run('news', ns, out, '--preset', p, '--days', '2026-12-15'):
                 m = re.search(r'<script id="data" type="application/json">(.*?)</script>', whole(out, f'news {p}', r'<script id="data" type="application/json">(.*?)</script>'), re.S)
                 d = json.loads(m.group(1)) if m else {'days': [{'pieces': []}]}
                 got = [x['key'] for x in d['days'][0]['pieces']]
-                check(got == ['nnd-top', 'wempnews-top', 'wempnews-wx', 'nnd-bottom', 'wempnews-bottom'], f'news {p}: the pieces in the order they air: {got}')
+                check(got == shows.get(p), f'news {p}: the pieces in the order they air: {got}')
+                check([k for b in d.get('breaks', []) for k in b['keys']] == got, f"news {p}: a break for each, headed: {d.get('breaks')}")
                 check(all((out / x['file']).stat().st_size > 1000 for x in d['days'][0]['pieces']), f'news {p}: each piece mixed with its open and close')
                 check(all(x['file'] == f"2026-12-15/{x['rec'][11:]}" and x['rec'] == rec[x['key']]['file'] for x in d['days'][0]['pieces']),
                       f"news {p}: each piece's mix named by its recording, so one recorded again is new to the browser and its marks start over")
                 check(all(x['sources'] == c['p'][x['key']]['sources'] for x in d['days'][0]['pieces']), f'news {p}: the sources as the copy has them now')
-                wt = next((x for x in d['days'][0]['pieces'] if x['key'] == 'wempnews-top'), {})
-                check(wt.get('sounder') and "seven oh two" in wt.get('open', '') and wt.get('len', 0) > 12, f"news {p}: WEMP News at the top of the hour opens over its sounder at 7:02: {wt.get('open')}")
+                for k, says in (('wempnews-top', 'seven oh two'), ('kotwnews-day', "I'm Dale Ostrander")):
+                    wt = next((x for x in d['days'][0]['pieces'] if x['key'] == k), None)
+                    check(wt is None or (wt['sounder'] and says in wt['open'] and wt['len'] > 12), f"news {p}: {k} opens over its sounder, \"{says}\": {(wt or {}).get('open')}")
+                for x in (x for x in d['days'][0]['pieces'] if x['key'].endswith('-wx')):
+                    check('forecast' in x['open'].lower() and not x['sounder'], f"news {p}: {x['key']} opens as the weather does, not the news: {x['open']}")
+        # another town's shows as KOTW introduces them, from a stand-in recording of its lines: every town, every year and
+        # what's said after them heard, a breath apart (it mixes them too)
+        sys.path.insert(0, str(ROOT / 'tools' / 'voices'))
+        import package
+        lines = [L for b in package.read_scripts()[1] if b['station']['key'] == 'kotw' for L in b['lines']]
+        vi = tmp / 'vi'
+        (vi / 'kotw').mkdir(parents=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=330:duration=2', '-ar', '24000', '-ac', '1', str(vi / 'kotw' / 'tone.mp3')], check=True)
+        (vi / 'manifest.json').write_text(json.dumps({'stations': [{'key': 'kotw', 'call': 'KOTW', 'name': 'Hometown Radio', 'voice': 'af_river',
+                                                                    'clips': [dict(L, file='kotw/tone.mp3', seconds=2.0, voice=[0.2, 1.8]) for L in lines]}]}), encoding='utf-8')
+        out = tmp / 'intros-kotw'
+        if run('intros', vi, out, '--preset', 'kotw'):
+            d = json.loads(re.search(r'const D = (.*?);\n', whole(out, 'intros kotw', r'const D = (.*?);\n'), re.S).group(1))
+            takes = {g['key']: g['takes'] for g in d['stations'][0]['groups']}
+            heard = {i for ts in takes.values() for t in ts for i in t['id'].split('+')}
+            want = {L['id'] for L in lines if L['kind'] in ('from', 'aired', 'after')}
+            check(heard == want, f'intros: every town, year and line after them is heard: {sorted(heard ^ want)}')
+            check(len(takes['town']) == len({t['id'].split('+')[0] for t in takes['town']}), 'intros: a row for each town first')
+            check(takes['town'][0]['end'] == 3.6 and all((out / t['file']).stat().st_size > 1000 for ts in takes.values() for t in ts), f"intros: its parts joined, their voices a breath apart: {takes['town'][0]['end']} s")
     else:
         check(os.environ.get('GITHUB_EVENT_NAME') != 'pull_request', "news: no ffmpeg on this runner, so its page goes unchecked (.github/workflows/ci.yml installs it)")
         print(('::warning::' if os.environ.get('GITHUB_ACTIONS') else '') + 'news: no ffmpeg here, so its page is left unbuilt')
+    # the stations' weather, from a stand-in of the weather-audio branch: a day's report for every station, each about its own
+    # date, with what NOAA recorded on it, and one recorded from older words marked so
+    sys.path.insert(0, str(ROOT / 'tools' / 'weather'))
+    import reports
+    ws, day, keys = tmp / 'ws', '2027-01-11', reports.stations()
+    ws.mkdir()
+    for k in keys:
+        c = reports.read(k)[0]
+        (ws / f'wx-{k}-{day}-0123456789.mp3').write_bytes(b'ID3' + k.encode())
+        (ws / f'{k}.json').write_text(json.dumps({'days': {day: {'as': c['days'][day]['as'], 'file': f'wx-{k}-{day}-0123456789.mp3', 'text': c['days'][day]['text'] + ' </script>',
+                                                                 'copy': 'older' if k == 'rocket' else reports.hash_of(c, day), 'voice': [0.05, 17.4]}}}), encoding='utf-8')
+    for p in PRESETS['weather']:
+        out = tmp / f'weather-{p}'
+        if run('weather', ws, out, '--preset', p, '--days', day):
+            m = re.search(r'<script id="data" type="application/json">(.*?)</script>', whole(out, f'weather {p}', r'<script id="data" type="application/json">(.*?)</script>'), re.S)
+            d = json.loads(m.group(1)) if m else {'days': [{'reports': []}], 'stations': []}
+            got = {x['key']: x for x in d['days'][0]['reports']}
+            check(sorted(got) == sorted(keys) == sorted(s['key'] for s in d['stations']), f'weather {p}: a report for every station: {sorted(got)}')
+            sound = (out / d['days'][0]['file']).read_bytes() if d['days'][0].get('file') else b''
+            check(all(sound[x['at'][0]:sum(x['at'])] == b'ID3' + k.encode() and x['source'].startswith("NOAA's record: high ") for k, x in got.items()) and all((out / s['stamp']).is_file() for s in d['stations']), f'weather {p}: its recordings, figures and stamps')
+            check([k for k, x in got.items() if x['stale']] == ['rocket'], f"weather {p}: a report recorded from older words says so, and only that: {[k for k, x in got.items() if x['stale']]}")
+            check(got.get('whodunit', {}).get('date') == '11 January 1954' and '5.4 in. of snow' in got['whodunit']['source'], f"weather {p}: each with its own date and figures: {got.get('whodunit')}")
     # a new station's wording from a file
     copy = tmp / 'copy.json'
     copy.write_text(json.dumps({k: v for k, v in PRESETS['beds']['jukebox'].items()}), encoding='utf-8')

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Next week, drafted as the weekend job will draft it, then built and checked (audit T9, 8 Dec 2026).
 
 CI checks the snapshots that are committed. The weekend job drafts next week's on Saturday, commits it to main, and
@@ -7,17 +8,17 @@ Christmas programs, two such faults had been on main for two days with every run
 
 This copies the repository to a scratch folder and drafts there, with tools/snapshot.py: next week, afresh even when
 main has a draft of it, as Saturday will draft it again (audit O10, 14 Dec 2026: a backstop GitHub started late drafted
-the week of 21 Dec six days early, and this, skipping a week with a draft, never drafted it as Saturday would); and while
-a first week of something lies within the next five weeks (Christmas and New Year's programs, the first ordinary week
-after them, a station's first week, a setting of src/stations.json's schedule that starts, such as the program blocks),
-every week up to it that has no snapshot yet, since each week's draft picks up from the one before. A week of WEMP's that
-isn't in its catalog yet is drafted first (tools/wemp_week.py --missing), as the Sunday run will have drafted it by then
-(.github/workflows/library-survey.yml) or, failing that, the weekend job will; a week drafted with a station on the air
-and no lineup for it fails here (audit O15, 21 Dec 2026). Then it builds
-the page with those weeks on it and runs the schedule and page-data checks. Nothing in the repository changes. A draft
-here leaves out only the files catalog/review/held.json holds, not those the Archive check would; that changes a
-draft's details, not its faults. Drafting ahead found, on 8 Dec, faults that would have turned the drafts of 21 and
-28 Dec and 4 Jan red on their Saturdays.
+the week of 21 Dec six days early, and this, skipping a week with a draft, never drafted it as Saturday would); and
+while a first week of something lies within the next five weeks (Christmas and New Year's programs, the first ordinary
+week after them, Easter's weeks, a station's first week, a setting of src/stations.json's schedule that starts, such as
+the program blocks), every week up to it that has no snapshot yet, since each week's draft picks up from the one before.
+A week of WEMP's or KOTW's that isn't in its catalog yet is drafted first (tools/wemp_week.py and tools/kotw_week.py
+--missing), as the Sunday run will have drafted it by then (.github/workflows/library-survey.yml) or, failing that, the
+weekend job will; a week drafted with a station on the air and no lineup for it fails here (audit O15, 21 Dec 2026).
+Then it builds the page with those weeks on it and runs the schedule and page-data checks. Nothing in the repository
+changes. A draft here leaves out only the files catalog/review/held.json holds, not those the Archive check would; that
+changes a draft's details, not its faults. Drafting ahead found, on 8 Dec, faults that would have turned the drafts of
+21 and 28 Dec and 4 Jan red on their Saturdays.
 
 It builds and checks them again for each of those first weeks after next week, with the clock (ND_NOW) at noon Eastern on
 the Monday before it, so that it is next week to every check (audit T15, 21 Dec 2026). The checks read next week's
@@ -37,7 +38,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from ndlib import _SCHEDULE, ROOT, STARTS, date_week, load_snapshots, no_lineup, week_date, week_index, week_start  # noqa: E402
+from ndlib import _SCHEDULE, ROOT, SEASONS, STARTS, date_week, load_snapshots, no_lineup, week_date, week_index, week_start  # noqa: E402
 
 AHEAD = 5  # weeks: how far ahead a first week makes the weeks up to it drafted too
 CHECKS = [['python3', 'tools/build.py', '--preview'], ['node', 'tools/test_engine.js'], ['python3', 'tools/test_page_data.py']]
@@ -49,9 +50,16 @@ def now_week():
 
 
 def firsts(root):
-    """The weeks something starts: Christmas and New Year's programs, the first ordinary week after them, every
-    station with a first week of its own, and every setting of the schedule that has one."""
+    """The weeks something starts: Christmas and New Year's programs, the first ordinary week after them, the weeks of
+    another season's days (Easter's), every station with a first week of its own, and every setting of the schedule that
+    has one."""
     out = {date_week(v['from']) for v in _SCHEDULE.values() if isinstance(v, dict) and v.get('from')} | {date_week(v) for v in STARTS.values()}
+    for name in SEASONS:
+        p = root / 'catalog' / f'{name}.json'
+        if p.exists():
+            days = [datetime.date.fromisoformat(json.loads(p.read_text(encoding='utf-8'))[x]) for x in ('from', 'to')]
+            first, last = (d - datetime.timedelta(days=d.weekday()) for d in days)
+            out |= set(range(date_week(first.isoformat()), date_week(last.isoformat()) + 1))
     hol = root / 'catalog' / 'holiday.json'
     if hol.exists():
         h = json.loads(hol.read_text(encoding='utf-8'))
@@ -95,9 +103,9 @@ def run(cmd, cwd, clock=None):
 
 
 def draft(k, root):
-    """Week k's snapshot in root, WEMP's own week first where its catalog hasn't it, as the Saturday chain's backstop does
-    (.github/workflows/archive-check.yml)."""
-    return run(['python3', 'tools/wemp_week.py', week_date(k), '--missing'], root) and run(['python3', 'tools/snapshot.py', '--week', week_date(k)], root)
+    """Week k's snapshot in root, WEMP's own week and KOTW's first where their catalogs haven't them, as the Saturday
+    chain's backstop does (.github/workflows/archive-check.yml)."""
+    return all(run(['python3', f'tools/{station}_week.py', week_date(k), '--missing'], root) for station in ('wemp', 'kotw')) and run(['python3', 'tools/snapshot.py', '--week', week_date(k)], root)
 
 
 def silent(k, root):

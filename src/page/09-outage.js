@@ -1,4 +1,5 @@
 // src/page/09-outage.js, part of the page's own script (audit M9): the Archive out of reach, please stand by, a recording that won't load, a seek that doesn't take.
+// SPDX-License-Identifier: MPL-2.0
 // The Archive out of reach. A recording that won't load may be one bad file, or the Archive (or this device's
 // connection) being down: three different recordings failing within three minutes with none loading in between, a
 // quick check that can't reach the Archive, or the device being offline all mean the latter. Then the card says so,
@@ -23,7 +24,7 @@ function archiveFailed(src) {
 function archiveAnswered(src) {
   if (!fromArchive(src)) return;
   OUTAGE.fails = [];
-  if (OUTAGE.since) { OUTAGE.since = 0; OUTAGE.said = 0; BAD.clear(); dlog('the Archive is answering again'); render(); } // files that failed meanwhile weren't bad
+  if (OUTAGE.since) { OUTAGE.since = 0; OUTAGE.said = 0; BAD.clear(); BYTES.bad.clear(); dlog('the Archive is answering again'); render(); } // files that failed meanwhile weren't bad
 }
 // Please stand by (Matt's call of 10 Dec 2026). Once the Archive has been out of reach for a minute, the station's
 // announcer says its name and dial and "We're experiencing technical difficulties. Please stand by." (its trouble
@@ -71,7 +72,8 @@ function onError() {
   const err = A.el.error;
   if (!R.on || !err) return;
   dlog(`load error ${err.code}${err.message ? ': ' + err.message : ''} (${A.kind})`);
-  if (A.kind === 'silence') return;
+  if (A.kind === 'silence' || A.kind === 'loading') return;
+  if (A.piece) return pieceRefused();
   if (A.kind === 'standby') return bridge();
   if (A.kind === 'media') archiveFailed(A.src);
   if (A.kind === 'media' && archiveDown()) { A.retryKey = PLAY.key; A.retryAt = nowS() + 30; FILL = null; return bridge(); } // not this file's fault: try again in 30 s
@@ -101,20 +103,23 @@ function startSeg(S, c, cont) {
   const L = seg.lead || 0, what = `${S.call} ${seg.k}${seg.t ? ' “' + seg.t + '”' : ''} at ${Math.round(Math.max(0, c.off - L))} of ${Math.round(seg.d - L)} s`;
   // A later part of a record whose part before it wouldn't load gets the station's filler too (joinParts).
   const lost = isMedia(seg) ? lostPart(c.segs, c.i, BAD) : null;
+  if (BYTES.on && !(byBytes(seg) && BYTES.on.key === pieceKey(seg))) { stopBytes(BYTES.on); BYTES.on = null; }
   if (lost) TROUBLE = troubleFor(S, seg, lost.t);
+  else if (byBytes(seg)) startBytes(what, cont);
   else if (isMedia(seg)) carry(ia(seg.id, seg.f), 'media', c.start, 0, false, what, seg, cont);
   else if (seg.k === 'id' || seg.k === 'imaging') annStart(S, seg, c, cont && c.off > 0.5, what); // after a recording that ran late, from the start
-  else if (seg.k === 'news') newsStart(S, seg, c, what);
+  else if (seg.k === 'news') newsStart(S, seg, c, what, cont && c.off > 0.5 && c.off < 5); // so too, whole
   else { const k = clip('interval', S); carry(k.url, 'interval', c.start, k.len, true, what); }
   clip('id', S); clip('interval', S); annAhead(S, c);
   setMediaSession(S, seg);
-  const dd = describe(S, seg); $('#sr').textContent = S.call + ' ' + S.fLabel + ': ' + dd.title;
+  if (!justTold()) $('#sr').textContent = S.call + ' ' + S.fRest + ': ' + describe(S, seg).title;
   if (lost) { dlog(`${S.call}: “${seg.t}” follows a part that wouldn’t load`); startFiller('the part before it would not load'); }
 }
 function warmNext(c) {
   for (let j = c.i + 1; j < Math.min(c.segs.length, c.i + 4); j++) {
     const nx = c.segs[j];
     // Warm the connection (and archive.org's redirect) for the next file, the way the carrier will ask for it.
+    if (byBytes(nx)) return; // on its way already (bytesTick)
     if (isMedia(nx)) { const u = ia(nx.id, nx.f); if (u !== A.warmed) { A.warmed = u; try { fetch(u, { method: 'HEAD', mode: 'no-cors', credentials: ROUTE ? 'omit' : 'include' }).catch(() => {}); } catch (e) {} } return; }
   }
 }
@@ -130,22 +135,26 @@ function resync(el, want) {
   A.seekMiss = s && dt < 3 && Math.abs(el.currentTime - (s.from + dt)) < Math.abs(el.currentTime - (s.to + dt)) ? A.seekMiss + 1 : 0;
   if (A.seekMiss >= SEEK_MISSES) { A.noSeek = true; dlog(`seeking doesn't take in this file (${SEEK_MISSES} tries): playing it on from ${el.currentTime.toFixed(1)} s, ${sched(el.currentTime)}`); return; }
   dlog(`resync ${el.currentTime.toFixed(1)} → ${want.toFixed(1)} s`);
-  A.seek = { at: now, from: el.currentTime, to: want };
+  A.seek = { at: now, from: el.currentTime, to: want }; A.sought = true;
   try { el.currentTime = want; } catch (e) {}
 }
 function maintain(S, c) {
   const seg = c.seg, el = A.el, left = seg.d - c.off;
   if (A.kind === 'media' && !A.held) {
-    const want = wantPos();
-    if (el.readyState >= 3 && !el.seeking && Math.abs(el.currentTime - want) > 4) resync(el, want);
+    const want = wantPos(), off = here() - want;
+    if (el.readyState >= 3 && !el.seeking && Math.abs(off) > 4) { if (A.piece) { dlog(`${sched(here())}: on from where it is`); if (BYTES.on) moreBytes(true); else PLAY.key = ''; return; } resync(el, want); }
     if (seg.cut && left < 5) A.fade = 0;
     fadeOutNearEnd(left);
-    // Move on before the file runs out: a player sitting at its end is a stopped player.
-    if (el.duration > 0 && isFinite(el.duration) && !el.paused && el.duration - el.currentTime < 0.5 && left > 1) { if (filling()) nextFiller(); else if (inGap()) { dlog('file ended in the gap before the next item'); bridge(); } else { dlog('file is shorter than its slot'); endedEarly(); } }
+    // Move on before the file runs out: a player sitting at its end is a stopped player. But a piece (its length is a guess,
+    // where a browser gives one) and a recording whose sound goes on to its file's last moment (toLast) run out by
+    // themselves (onEnded); the radio left the last half second off every one until 24 Dec 2026. With a phone's screen locked,
+    // a recording is still left half a second early, unless it's one of 840's shows, which can say its last word in it.
+    if (!A.piece && !(A.it && (A.it.rng || (toLast(A.it) && !(PHONE && document.hidden)))) && el.duration > 0 && isFinite(el.duration) && !el.paused && el.duration - el.currentTime < 0.5 && left > 1) { if (filling()) nextFiller(); else if (inGap()) { dlog('file ended in the gap before the next item'); bridge(); } else { dlog('file is shorter than its slot'); endedEarly(); } }
     else if (filling() && nowS() > FILL.cur.at + FILL.cur.it.d + 1) nextFiller(); // past its listed length: keep to the plan
   }
   if (el.paused && !A.held && !A.blocked && !el.ended) restartCarrier();
   if (left < 25 && !PLAY.warm) { PLAY.warm = true; warmNext(c); }
+  bytesTick(c);
 }
 // The skywave (Matt's call of 10 Dec 2026): WEMP reaches the dial at night off the ionosphere from New York, so its
 // signal swells and sinks over seconds, and a little static comes up as it sinks: slow sums of sines, from full

@@ -1,0 +1,78 @@
+{
+ "note": "558's draft lines, for the voice audition (tools/voices/audition.py --lines). The pirate ships' station, named for its frequency as 6925 is: no call letters or city of license, so its lines on the hour (legal) give the name. The last two show how a tape is introduced: the ship's line, then the year's. Once the voice and the lines are approved they move to scripts.txt.",
+ "station": {
+  "key": "am558",
+  "band": "AM",
+  "f": "558",
+  "call": "558",
+  "name": "558",
+  "fmt": "Pirate radio from ships in the North Sea, 1964 to 1990",
+  "say": "Five-five-eight.",
+  "city": ""
+ },
+ "calls": [
+  "558"
+ ],
+ "lines": [
+  {
+   "id": "legal-1",
+   "kind": "legal",
+   "text": "Five-five-eight. The pirate ships of the North Sea."
+  },
+  {
+   "id": "legal-2",
+   "kind": "legal",
+   "text": "This is five-five-eight, anchored just outside the three-mile limit."
+  },
+  {
+   "id": "legal-3",
+   "kind": "legal",
+   "text": "You're listening to five-five-eight. They've asked us to stop, but we can't hear them from out here."
+  },
+  {
+   "id": "sweeper-1",
+   "kind": "sweeper",
+   "text": "Rock and roll, at anchor. Five-five-eight."
+  },
+  {
+   "id": "sweeper-2",
+   "kind": "sweeper",
+   "text": "Caroline, Northsea, Laser and the rest, as they sounded at sea. Five-five-eight."
+  },
+  {
+   "id": "sweeper-3",
+   "kind": "sweeper",
+   "text": "Three miles out, with a thousand records aboard. Five-five-eight."
+  },
+  {
+   "id": "sweeper-4",
+   "kind": "sweeper",
+   "text": "If the record skips, blame the weather. Five-five-eight."
+  },
+  {
+   "id": "sweeper-5",
+   "kind": "sweeper",
+   "text": "No license, no neighbors, no way to the shops. Five-five-eight."
+  },
+  {
+   "id": "sweeper-6",
+   "kind": "sweeper",
+   "text": "Force nine gales and number one hits. Five-five-eight."
+  },
+  {
+   "id": "trouble-1",
+   "kind": "trouble",
+   "text": "Five-five-eight. We're experiencing technical difficulties. Please stand by."
+  },
+  {
+   "id": "intro-1",
+   "kind": "intro",
+   "text": "From Radio Caroline in the North Sea, as it aired in nineteen seventy-seven."
+  },
+  {
+   "id": "intro-2",
+   "kind": "intro",
+   "text": "From Radio Northsea International, as it aired in nineteen seventy-one."
+  }
+ ]
+}

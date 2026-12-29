@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """KOTW's programs: what the Internet Archive holds for a small-town, full-service radio day (the library survey's eighth
 pass, Matt's go-ahead of 21 Dec 2026).
 
@@ -25,6 +26,7 @@ Archive gives anyone (a stream-only item or a private file can't play on the rad
 And one more way in, shows their makers post for any station to air:
 
   offered   the A-Infos Radio Project's (radio4all.net), counted by the series, and the ones that would suit sampled
+  americana one of those the lineup took, Edge of Americana, read whole
 
     python3 research/kotw/programs.py PART [PART ...]
 
@@ -590,6 +592,10 @@ FOUND = {
         ('High school and youth', 'Ted Leroux, Wisconsin', A + 'creator:"ted leroux"'),
         ('High school and youth', 'WMNZ, Montezuma, Georgia', A + '(creator:wmnz OR title:wmnz)'),
         ('Racing', 'The Indianapolis 500 on the radio', A + 'title:("indianapolis 500" OR "indy 500") AND (title:(radio OR broadcast OR race) OR subject:radio)'),
+    ]),
+    # A show the lineup took from kotw_offered, which read only a few of its hours.
+    'americana': ("a show offered to stations, read whole", [
+        ('Music, old-time', 'Edge of Americana, WRIR', A + 'collection:radio4all_net AND title:"edge of americana"'),
     ]),
 }
 MOST = 700  # of one show's items, at most: past that, every second or third, evenly

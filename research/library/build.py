@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Library build: Matt's picks of 5 Dec 2026 (the doc "Bigger libraries for the original ten stations") made into
 catalogs, from the survey's data beside this script.
 
@@ -27,7 +28,7 @@ out as committed. The old-time radio stations and Story Hour have no word list (
 """
 import difflib
 import gzip
-from collections import defaultdict
+from collections import Counter, defaultdict
 import json
 import os
 import re
@@ -93,7 +94,12 @@ NAMES = {
 TITLES = {('OTRR_Dragnet_Singles', '22 Rifle for Christmas'): '.22 Rifle for Christmas',
           ('OTRR_Dragnet_Singles', 'The Big New Years'): "The Big New Year's",
           ('OTRR_Romance_Ranchos_Singles', 'Christmas at Misson San Gabriel'): 'Christmas at Mission San Gabriel',
-          ('csw_2019_1912_librivox', 'In Memorium'): 'In Memoriam'}
+          ('OTRR_Jack_Benny_Singles_1945-1946', 'Aboard the Saratoga (4 days before it sank)'): 'Aboard the USS Saratoga',  # she sank on 25 July 1946, three months after
+          ('csw_2019_1912_librivox', 'In Memorium'): 'In Memoriam',
+          # Tagged with the title of the episode a week before or a year after; the file's name and the radio index have its own
+          ('OTRR_Inner_Sanctum_Mysteries_Singles', 'Mark My Grave', '1949-01-24'): 'The Deadly Dummy',
+          ('OTRR_Space_Patrol_Singles', 'The Revolt of the Space Rats', '1953-12-05'): "Baccarati's Secret Weapon",
+          ('OTRR_Space_Patrol_Singles', 'Conquest of Dargeeda', '1954-02-06'): 'The Strange Case of Pilot Prentiss'}
 CHRISTMAS_BOOKS = ['csw_2019_1912_librivox', 'christmasshortworks2025_2512_librivox']
 TRACK_NO = re.compile(r'^\d{1,3}\s*[-–.]\s*')
 # Not an episode: the candidates' list, less the words a story's title can hold ("The Missing Heir").
@@ -113,8 +119,13 @@ def load(name):
 
 
 MORE = os.path.join(HERE, 'more.json')  # series Matt asked for more of (5 Dec), by station: the uploads of them to add
-# Files a set holds that aren't its series': a Phil Harris show among the OTRR's 2000 Plus singles.
-NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3')}
+# Files a set holds that aren't its series': a Phil Harris show among the OTRR's 2000 Plus singles, and among Sam Spade's
+# the BBC's programs of decades later, a half hour about him and a Maltese Falcon in four parts that's on sale today
+# (Matt took all five off, 28 Dec 2026).
+NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3'),
+                  ('OTRR_Sam_Spade_Singles', 'BbcSamSpade-TheOriginalPrivateEye.mp3'),
+                  *(('OTRR_Sam_Spade_Singles', f'BbcSaturdayNightTheater-D.HammettsMalteseFalcon{n}-4.mp3') for n in range(1, 5)),
+                  ('OTRR_Harris_Faye_Singles', '01 Alice Faye Audio Bio.mp3'), ('OTRR_Harris_Faye_Singles', '02 Phil Harris Audio Bio.mp3')}  # told by someone of our own day
 
 
 def more():
@@ -229,6 +240,26 @@ def title_key(t):
 def distinctive(key):
     """A title that names a story (Back for Christmas), not only the season (Christmas Show)."""
     return any(w not in GENERIC for w in key.split())
+
+
+# Titles that say nothing but a note, or have the show's own name before them, by file
+RETITLED = {'Crime Classics 1954-06-30 (051) Good Evening, My Name is Jack the Ripper (AFRTS).mp3': 'Good Evening, My Name Is Jack the Ripper',
+            'Suspense48-01-10SamSpadeTheKandiTooth.mp3': 'The Kandy Tooth', "My Friend Irma 19xx-xx-xx (xxx) Al Manages Murderin' Mushy (AFRS).mp3": "Al Manages Murderin' Mushy",
+            'My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator.mp3': 'Boss Runs for State Senator'}
+
+
+def unnoted(t):
+    """A title without the notes on its file that episode_title left on: what Suspense's have before the services' tags ("Eve
+    (128-48) 29169 30m46s AFRS"), notes in square brackets ("The Lester Matson Matter [AFRTS]", the reporter of a Big Story),
+    whole or with the last bracket gone, but for a part's; its other names ("(aka-The Racket)") and all that follows them; a
+    clipped end; an episode's unknown number; and Mr. and Mrs. North's players."""
+    u = re.sub(r'^UNTITLED \(aka-([^;)]+).*$', r'\1', t)
+    u = re.sub(r'\s*\(\d+-\d+\)\s*\d+\s+\d+m\d+s\b.*$|\s*[\[(]\s*aka\b.*$|\s+aka-.*$|\s+-{3,}\s.*$|\s*\(?(?i:clipped (?:open|end|clos)ing)\b.*$', '', u)
+    u = re.sub(r'\s*\[(?!(?i:part|pt|first|last|1st|2nd) )[^\]]*(?:\]+|$)(?:\s*\(\d\)$)?|\s*\([^)]*$|\s+ep\s?AFRT?S$|\s+Rerun \d{6}$', '', u)
+    u = re.sub(r'^(?:LGDI\s*-+\s*|epx+\s+(?:ep)?(?=[A-Z])|\((?:x+|Aud)\)\s*)+', '', u)
+    u = re.sub(r'^\(?(?:Denning|Curtin) (?:and|&) (?:Britton|Frost)\)?\s*-\s*', '', u)
+    u = re.sub(r'^TCOT\b', 'The Case of the', re.sub(r'^TCO\b', 'The Case of', u)).strip(' -')
+    return u or t
 
 
 def episode_title(raw, fname, series):
@@ -498,6 +529,39 @@ GRAMOPHONE_HOLDS = {
     '78_sahil-guefoun-i_cheikh-youssef-el-menialawi-caire_gbia0299355a': LOVE_POEM,
     '78_sahil-guefoun-ii_cheikh-youssef-el-menialawi-caire_gbia0299355b': LOVE_POEM,
 }
+# Records dated 1926 at the Archive that wait for January 2028 with 1927's (Matt's call, 27 Dec 2026), each with how it's
+# known. The Archive's date is when a record was made; the Gramophone's cutoff goes by when it came out (tools/ndlib.py
+# gramophone_crate), and what was recorded late in 1926 often came out in 1927. Each of 1926's was looked up by its
+# catalog number, which the Archive gives, in three things to be read there: the trade paper's lists of new records (TMW,
+# The Talking Machine World: talkingmachinewo22bill, talkingmachinewo23bill), a reviewers' monthly (PMR, the Phonograph
+# Monthly Review: PMR_1_1 on), and Victor's catalog printed in January 1927 (catalogueofvicto00rcav_2).
+IN_CATALOG = "nothing shows it out by the end of 1926: first found in Victor's catalog printed in January 1927"
+GRAMOPHONE_1927 = {
+    '78_vieni-sul-mar-come-to-the-sea_tito-schipa-vergine_gbia0040459b': "Victor 1204: Victor's list for 28 Jan 1927 (TMW)",
+    '78_manon-lescaut-donna-non-vidi-mai-maiden-so-fair_beniamino-gigli-puccini_gbia0016550b': "Victor 1213: Victor's list for 25 Feb 1927 (TMW)",
+    '78_the-far-away-bells_john-mccormack-furber-gordon_gbia7025670b': "Victor 1215: Victor's list for 25 Feb 1927 (TMW)",
+    '78_at-dawning-i-love-you_mary-garden-eberhart-cadman-jean-h.-dansereau_gbia0010086a': "Victor 1216: Victor's list for 25 Feb 1927 (TMW)",
+    '78_auld-scotch-sangs-o-sing-to-me-the-auld-scotch-sangs_sir-harry-lauder-rev-dr-be_gbia0016611b': "Victor 4002: Victor's list for 25 Feb 1927 (TMW)",
+    '78_ive-got-the-girl-ya-la-tengo_george-olsen-and-his-music-walter-donaldson-fran-f_gbia0047150b': "Victor 20359: Victor's list for 7 Jan 1927 (TMW)",
+    '78_barbiere-di-siviglia-se-il-mio-nome-barber-of-seville-if-my-name-you-would-kno_gbia0284313b': "Victor 1180: reviewed in December 1927 (PMR), and not in Victor's catalog of January 1927",
+    '78_quartet-no-2-in-g-major-part-8_flonzaley-quartet-beethoven-adolfo-betti-alfred_gbia0016549': 'Victor 1220 and 1221: out about 15 Mar 1927 (TMW)',
+    '78_a-rose-for-every-heart_john-mccormack-nelle-r-eberhart-charles-w-cadman_gbia0016548b': 'Victor 1229: reviewed in May 1927 (PMR)',
+    '78_lead-kindly-light_reinald-werrenrath-john-h-newman-john-b-dykes_gbia0058340a': 'Victor 1279: reviewed in December 1927 (PMR)',
+    '78_abide-with-me_reinald-werrenrath-h-f-lyte-w-h-monk_gbia0058340b': 'Victor 1279, its other side',
+    '78_beautiful-ohio_olive-kline-elsie-baker-ballard-macdonald-mary-earl_gbia0016613a': 'Victor 4019: reviewed in November 1927 (PMR)',
+    '78_mamma-mia-che-v-sapete-if-my-mother-only-knew_tito-schipa-emanuele-nutile_gbia7028623b': 'Victor 6629: reviewed in May 1927 (PMR)',
+    '78_pomp-and-circumstance_chicago-symphony-orchestra-sir-edward-elgar-frederick-stock_gbia7035420b': "Victor 6648: Victor's list for 1 July 1927 (TMW)",
+    '78_pomp-and-circumstance-march-no-1-in-d-pompa-y-circumstancia-marcha-no-1_c_gbia0295275b': 'Victor 6648, another copy',
+    '78_moonlight-sonata-adagio-sostenuto_ignace-jan-paderewski-beethoven_gbia7041594b': 'Victor 6690: reviewed in September 1927 (PMR)',
+    '78_sweet-adeline-youre-the-flower-of-my-heart_metropolitan-mixed-chorus-richard-h-gera_gbia0527332b': "Edison 51922: Edison's list in the issue of March 1927 (TMW)",
+    '78_quiereme-mucho-serenata-criolla_tito-schipa-gonzalo-roig_gbia0038706a': 'Victor 1181: ' + IN_CATALOG,
+    '78_a-la-orilla-de-un-palmar_tito-schipa-m-m-ponce_gbia0038706b': 'Victor 1181, its other side',
+    '78_princesita_tito-schipa-m-f-palomero-jose-padilla_gbia0038709a': 'Victor 1182: ' + IN_CATALOG,
+    '78_1-le-tambourin-2-le-coucou-rondo_wanda-landowska-jean-philippe-rameau-claude-daqu_gbia0297820b': 'Victor 1199: ' + IN_CATALOG,
+    '78_breakfast-in-bed-on-sunday-morning_sir-harry-lauder-grafton-lauder_gbia0520918b': 'Victor 9021: ' + IN_CATALOG,
+    '78_schultz-is-back-again-with-his-boom-boom-boom_billy-jones-harry-pease-ed-g-nelson-s_gbia0527441b':
+        'Edison 51884: out between 15 Dec 1926 and 15 Jan 1927 (TMW), and nothing says on which side of the new year',
+}
 SACRED = ("Sacred: plays only in the Gramophone's Sunday-morning sacred hour (catalog/gramophone.json's s, Matt's call of 6 Dec), "
           "not the year-round catalog (Matt's principle: hymns play in season)")
 GRAMOPHONE_RESERVED = {i: SACRED for i in (
@@ -594,6 +658,12 @@ def part_of(t):
     return int(v) if v.isdigit() else ROMAN.get(v)
 
 
+def gramophone_year(rid, date):
+    """The year a record's catalog line gives, which decides when it may play: its date's at the Archive, or 1927 for one
+    of GRAMOPHONE_1927."""
+    return '1927' if rid in GRAMOPHONE_1927 else (date or '')[:4]
+
+
 def record_lines(rid, r, x):
     """An item's lines for the catalog: its sides in parts, in order, when its files make a set (each with a part
     number, or the same title on each); else up to two sides, each a record (the first catalog's rule)."""
@@ -617,21 +687,29 @@ def record_lines(rid, r, x):
 # schedule.blocks.sacred, from the week of 4 Jan 2027): the 28 it holds as sacred, then every sacred record the survey
 # found (survey.py sacred) that these rules let in, by their subjects (sacred, religious, gospel, hymn, spiritual) or a
 # hymn's or sacred song's title; none of Christmas (the Christmas programming has its records) or of Easter (kept for
-# Easter programming, as the Easter Fantasia is), no national anthem, opera aria, sermon or song that only names a
-# hymn; one record of each title and performer (a performer named within the other's, the two within SAME_SECS of each
-# other, is the same record), the most downloaded copy; through the word list, as its other records are. Each is
-# reserved (SACRED): it plays only in the hour, and the rotation never has it. The catalog's s. Every version of a
-# title is kept (Matt's call of 7 Dec), and the versions of one (same_hymn) share a mark, an eighth field: the hour's
-# rotation (tools/ndlib.py sacred_crate) gives the title one turn and its versions take turns at it, so no two of
-# them air in a week.
+# Easter programming, as the Easter Fantasia is), no national anthem, opera aria or song that only names a hymn; one
+# record of each title and performer (a performer named within the other's, the two within SAME_SECS of each other, is
+# the same record), the most downloaded copy; through the word list, as its other records are. Each is reserved
+# (SACRED): it plays only in the hour, and the rotation never has it. The catalog's s. Every version of a title is kept
+# (Matt's call of 7 Dec), and the versions of one (same_hymn) share a mark, an eighth field: the hour's rotation
+# (tools/ndlib.py sacred_crate) gives the title one turn and its versions take turns at it, so no two of them air in a
+# week.
 SAME_SECS = 15
+# Sermons, which these rules kept out, are back in the hour, one a week (Matt's calls of 27 Dec 2026). They share a mark
+# as a title's versions do, and one of them airs every week. The survey never looked for any (a preacher's record is
+# seldom filed as sacred, or as a sermon), so they're picked by hand in sermons.json, each heard first (sermons.py):
+# air, those that take turns in the hour, in the order they take them; season, those kept for a holiday; songs, a
+# preacher's records that are sung right through, which join the hour's songs, unmarked; out, the rest, with why. One the
+# survey finds that isn't listed there comes in by the rules, with the mark.
+SERMON, SERMONS = 'sermon', re.compile(r'\bsermons?\b', re.I)
+SERMON_KEPT = '{} only: a sermon kept for its season, not the year-round hour (Matt\'s calls of 27 Dec: sermons on the holidays too, one a week)'
 # Out of the hour by hand, with what a record held as sacred is reserved as instead, if one is: none now (Santa
 # Genoveffa, a spoken Sicilian drama in four parts, cleared for the hour by Matt on 7 Dec; Sahi al-Jufun held).
 SACRED_SKIP = {}
 SACRED_FIX = {'78_lead-kindly-love_geraldine-farrar-cardinal-j-h-newman-rev-j-b-dykes_gbia0051454a': 'Lead, Kindly Light'}  # the item's typo
 SACRED_COPY = ("Sacred: another copy of a record that plays in the Gramophone's Sunday-morning sacred hour, which plays one of each "
                "(Matt's principle: of duplicate recordings, only one)")
-SACRED_SUBJECTS = re.compile(r'\b(sacred|religious|gospel|hymns?|spirituals?|catholic hymn)\b', re.I)
+SACRED_SUBJECTS = re.compile(r'\b(sacred|religious|gospel|hymns?|spirituals?|catholic hymn|sermons?)\b', re.I)
 SACRED_TITLE = re.compile(
     r"rock of ages|abide with me|nearer,? my god|lead,? kindly light|holy city|onward,? christian|lost chord|lord'?s prayer|lord is my shepherd|"
     r"twenty.third psalm|\bpsalm|rugged cross|hour of prayer|^in the garden$|beautiful isle of somewhere|shall we gather|ninety and nine|"
@@ -646,7 +724,7 @@ SACRED_TITLE = re.compile(
     r"take my life|blest be the tie|old,? old story|sweet peace|angels ever bright|the holy|old ark|wandering boy|\bsacred\b(?! joy)|"
     r"\bgospel|\bhymn\b", re.I)
 NOT_SACRED = re.compile(r"national|fasci|garibaldi|hatikv|himno|soleil|hymn to the sun|rachel|\bbum\b|garden of my heart|among the palms|"
-                        r"beside the palms|palmar|funeral service|scripture lesson|sermon|battle hymn|star.spangled|marseillaise|god save|"
+                        r"beside the palms|palmar|funeral service|scripture lesson|battle hymn|star.spangled|marseillaise|god save|"
                         r"holy moses|old church choir|state song|garibald|jocelyn|^absent$|garden of romance|garden of to.?morrow|"
                         r"garden of the good|^none listed|way down south|degree dirge|master mason|degree hymn|milagro de la virgen|"
                         r"^the rosary$|home,? sweet home", re.I)
@@ -701,17 +779,22 @@ def same_record(a, b):
 
 def gramophone_sacred(screen, H, ids, why, newly):
     """The lines of the Gramophone's Sunday-morning hour (cat['s']): its records reserved as SACRED, those of Easter
-    as EASTER_ONLY; one the word list catches held, as its other records are."""
+    as EASTER_ONLY; one the word list catches held, as its other records are; the preachers' songs among them, by the
+    year each came out, which may be one that joins later (tools/ndlib.py gramophone_crate); the sermons last, in their
+    order."""
     raw, out, per = dict(load('sacred')['records']), [], []
+    with open(os.path.join(HERE, 'sermons.json'), encoding='utf-8') as f:
+        talks = json.load(f)
+    listed = {r['i'] for name in ('air', 'season', 'songs', 'out') for r in talks[name]}
     g = load('gramophone')['records']  # a record reserved as sacred that the sacred survey didn't find: the Gramophone's survey's
     raw.update({i: dict(g[i], held=True) for i, w in GRAMOPHONE_RESERVED.items() if w == SACRED and i not in raw and i in g})
     # what an earlier run made of the survey's records, made again from these rules (so the result doesn't hang on it)
-    for i in [i for i in H['reserved'] if i in raw and i not in GRAMOPHONE_RESERVED]:
+    for i in [i for i in H['reserved'] if i in listed or (i in raw and i not in GRAMOPHONE_RESERVED)]:
         del H['reserved'][i]
     for i in [i for i in ids if i in raw and why.get(i) == HEAR_SACRED]:
         ids.discard(i)
     for rid, x in sorted(raw.items(), key=lambda kv: (not kv[1].get('held'), -(kv[1].get('downloads') or 0), kv[0])):
-        if 'files' not in x or not x['files'] or (rid in ids and not x.get('held')) or rid in GRAMOPHONE_ROTATION:
+        if 'files' not in x or not x['files'] or (rid in ids and not x.get('held')) or rid in GRAMOPHONE_ROTATION or rid in listed:
             continue
         if rid in SACRED_SKIP:
             if x.get('held') and SACRED_SKIP[rid]:
@@ -739,6 +822,7 @@ def gramophone_sacred(screen, H, ids, why, newly):
         year = (x.get('date') or '')[:4]
         if not year.isdigit() or int(year) > 1926:
             continue
+        year = gramophone_year(rid, year)
         lines = record_lines(rid, None, x)
         if len(lines) == 1 and ONE_OF.search(x['title']):
             continue  # one part of a set, the rest not in the item
@@ -758,7 +842,9 @@ def gramophone_sacred(screen, H, ids, why, newly):
             if not pt and hymn and any(same_record(me, o) for o in hymn[1]):
                 continue  # the same record
             row = [rid, f, str(round(secs)), year, title.replace('|', '/'), perf.replace('|', '/'), pt or '']
-            if not pt or pt.startswith('1/'):
+            if SERMONS.search(f'{t} {subj}'):
+                row.append(SERMON)
+            elif not pt or pt.startswith('1/'):
                 if hymn:
                     hymn[1].append(me)
                     hymn[2].append(row)
@@ -776,7 +862,11 @@ def gramophone_sacred(screen, H, ids, why, newly):
         if len(live) > 1:
             for r in live:
                 r.append(tk)
+    row = lambda r: [r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a'], '']  # noqa: E731
+    out += [[row(r)] for r in talks['songs']]
     out.sort(key=lambda o: (o[0][3], o[0][4].lower(), o[0][0]))
+    out.append([[*row(r), SERMON] for r in talks['air']])
+    H['reserved'].update({r['i']: SACRED for r in talks['air'] + talks['songs']} | {r['i']: SERMON_KEPT.format(r['for']) for r in talks['season']})
     return ['|'.join(r if len(r) > 7 else r[:6] + ([r[6]] if r[6] else [])) for o in out for r in o]
 
 
@@ -797,7 +887,12 @@ def gramophone(screen):
     H['cleared'].update(GRAMOPHONE_CLEARED)
     H['reserved'].update(GRAMOPHONE_RESERVED)
     cat = read('catalog', 'gramophone.json')
-    keep = [e for e in cat['e'] if e.split('|')[0] not in ids and e.split('|')[0] not in H['reserved']]
+    keep = []
+    for e in cat['e']:
+        p = e.split('|')
+        if p[0] not in ids and p[0] not in H['reserved']:
+            p[3] = gramophone_year(p[0], raw[p[0]].get('date') if p[0] in raw else p[3])
+            keep.append('|'.join(p))
     have = {e.split('|')[0] for e in keep}
     seen = {(compact(e.split('|')[4]), compact(e.split('|')[5])) for e in keep}
     new, newly = [], []
@@ -806,7 +901,7 @@ def gramophone(screen):
         if rid in have or rid in ids or rid in H['reserved'] or rid not in raw:
             continue
         x = raw[rid]
-        year = (x.get('date') or '')[:4]
+        year = gramophone_year(rid, x.get('date'))
         lines = record_lines(rid, r, x)
         if len(lines) == 1 and ONE_OF.search(x['title']):
             ids.add(rid)
@@ -831,6 +926,9 @@ def gramophone(screen):
     new.sort(key=lambda o: (o[0].split('|')[3], o[0].split('|')[4].lower(), o[0]))
     cat['e'] = keep + [e for o in new for e in o]
     cat['s'] = gramophone_sacred(screen, H, ids, why, newly)
+    gone = set(GRAMOPHONE_1927) - {e.split('|')[0] for e in cat['e'] + cat['s']}
+    if gone:
+        raise SystemExit(f"GRAMOPHONE_1927 names records that aren't the Gramophone's: {sorted(gone)}")
     H['ids'] = sorted(ids)
     H['why'] = {i: why[i] for i in sorted(why) if i in ids}
     H['cleared'] = dict(sorted(H['cleared'].items()))
@@ -1185,7 +1283,7 @@ def nocturne(screen):
 # episodes. Ranger Bill is reserved for Christmas or a block of its own (his note), so it stays off the rotation.
 RESERVED_SERIES = {'OTRR_Ranger_Bill_Singles'}
 SERIAL_SETS = {'OTRR_Planet_Man_Ver2_Singles'}  # chapters of a quarter hour, as now
-OTHER_HOLIDAYS = re.compile(r"\beaster\b|thanksgiving|hallowe.?en|valentine|\bnew year", re.I)
+OTHER_HOLIDAYS = re.compile(r"\beaster\b|good friday|palm sunday|thanksgiving|hallowe.?en|valentine|\bnew year", re.I)
 
 
 def holiday_title(title):
@@ -1315,6 +1413,111 @@ def best_copies(key, cat, data, meas):
     return out, meta
 
 
+HOLIDAYS = (('01-01', '01-08'), ('02-07', '02-21'), ('03-15', '04-30'), ('10-20', '12-31'))  # New Year's, Valentine's Day, Easter, and from Halloween to Christmas
+
+
+def picked(key):
+    """A station's series beyond the OTRR's sets (Matt's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording of
+    each broadcast that research/comedies picked, in the order they aired (Laugh Line's comedypicks.json.gz, with
+    research/comedies/series.json, and the other stations' classicpicks.json.gz, with research/classics/series.json, which
+    says whose each series is), less those kept for a holiday; and why each that's left out is. The series with the most to
+    play come first. A holiday's name in the title of an episode that aired out of its season (HOLIDAYS) keeps nothing
+    back: a serial sells Christmas cards in August. Nor is a chapter of a story in parts kept back (a series' serial;
+    elsewhere, one its title numbers, such as "Part 7 of 39", unless it's named for the day), or the story would have a hole
+    each December. What series.json says of one by hand (holiday) goes before all of these: a turkey shoot is a
+    Thanksgiving story whatever its title, and a chapter of late December that has nothing of Christmas isn't kept for it."""
+    kind, stem = ('comedies', 'comedypicks') if key == 'laugh' else ('classics', 'classicpicks')
+    if not os.path.exists(os.path.join(HERE, stem + '.json.gz')):
+        return {}, defaultdict(int)
+    of = {n: c for n, c in read('research', kind, 'series.json')['series'].items() if c.get('station', 'laugh') == key}
+    out, why = {}, defaultdict(int)
+    for name, rows in load(stem)['series'].items():
+        if name not in of:
+            continue
+        runs, at, serial, by_hand = [], {}, of[name].get('serial'), of[name].get('holiday', {})
+        for i, f, secs, t, d in rows:
+            if '|' in f:
+                why['a file name the catalogs can\'t hold'] += 1
+            elif by_hand[d or t] if (d or t) in by_hand else not serial and (((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31' and not re.search(r', Part \d+ of \d+$', t))):
+                why['holiday'] += 1
+            else:
+                # A set's episodes go together, but those without a date, which play in this order, one after another
+                run = at.get(i) if len(d) == 10 else runs[-1] if runs and runs[-1]['i'] == i else None
+                if not run:
+                    run = at[i] = {'i': i, 'n': name, 'e': []}
+                    runs.append(run)
+                run['e'].append(f'{f}|{secs}|{t}|{d}')
+        if runs:
+            out[name] = runs
+    return dict(sorted(out.items(), key=lambda x: -sum(len(r['e']) for r in x[1]))), why
+
+
+def in_order(e):
+    """Where an episode's line comes in its set: by its date, those without one last."""
+    return (e.split('|') + [''] * 4)[3] or '9999', e
+
+
+def swaps(key, parts=('year',)):
+    """The recordings of a station's sets whose place another copy of the same broadcast takes: the damaged ones, each with
+    the sound copy found for it (swaps.json), then those that somebody has posted clearer since (clearer_swaps.json.gz, which
+    research/comedies/clearer.py writes). [{was, now, and a title and date where the set has them wrong}]"""
+    found = load('clearer_swaps')
+    return [*read('research', 'library', 'swaps.json').get(key, []),
+            *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for part in parts for n, rows in found.get(part, {}).get(key, {}).items() for r in rows)]
+
+
+def unswapped(rows, changes):
+    """A station's sets as they were before the changes, so that a second build makes the same catalog: each copy's
+    recording back in its set, where the change says how long it is (secs). Otherwise the copy is only taken out, and otr()
+    finds the recording in its set again. A set that a change had split in two is whole again."""
+    back, out, again = {tuple(x['now'][:2]): x for x in changes}, {}, set()
+    for s in rows:
+        for e in s['e']:
+            (name, _secs, rest), x = e.split('|', 2), None
+            at = (s['i'], name)
+            while at in back:
+                x = back[at]
+                at = tuple(x['was'])
+            if x is None or x.get('secs'):
+                out.setdefault((at[0], s['n']), {**s, 'i': at[0], 'e': []})['e'].append(e if x is None else f"{at[1]}|{x['secs']}|{rest}")
+                again |= {(at[0], s['n'])} if x else set()
+    for row in again:
+        out[row]['e'].sort(key=in_order)
+    return list(out.values())
+
+
+def swapped(rows, changes):
+    """A station's sets with each changed recording's place taken by its copy (the copy's own, where that was changed in
+    turn), under the same title and date. A dated one's in a row after its set's, with the others that come from the same
+    item; one without a date, whose series plays in its sets' order, or one of two the same day, between the two halves of
+    its set."""
+    to = {tuple(x['was']): x for x in changes}
+    days = Counter((s['n'], (e.split('|') + [''] * 4)[3]) for s in rows for e in s['e'])
+    out, left = [], set(to)
+    for s in rows:
+        runs, after = [{**s, 'e': []}], {}
+        for e in s['e']:
+            name, _secs, t, d = (e.split('|') + [''] * 4)[:4]
+            at, secs = (s['i'], name), None
+            while x := to.get(at):
+                left.discard(at)
+                at, secs, t, d = tuple(x['now'][:2]), x['now'][2], x.get('t', t), x.get('d', d)
+            if secs is None or at[0] == s['i']:
+                i, line, dated = s['i'], e if secs is None else f'{at[1]}|{secs}|{t}|{d}', False
+            else:
+                i, line, dated = at[0], f'{at[1]}|{secs}|{t}|{d}', len(d) == 10 and days[s['n'], d] == 1
+            if dated:
+                after.setdefault(i, {**s, 'i': i, 'e': []})['e'].append(line)
+            elif runs[-1]['i'] == i:
+                runs[-1]['e'].append(line)
+            else:
+                runs.append({**s, 'i': i, 'e': [line]})
+        out += [r for r in (*runs, *after.values()) if r['e']]
+    if left := sorted(left - {tuple(x['now'][:2]) for x in changes}):
+        sys.exit(f"a recording with another copy to take its place isn't in its station's sets any more: {left[:5]}")
+    return out
+
+
 def otr(screen):
     cand, data, names = load('candidates'), otr_data(), series_names()
     meas = {(x['id'], x['f']): x for x in read('catalog', 'measurements.json')['files']}
@@ -1326,7 +1529,11 @@ def otr(screen):
         # A series of more.json's is made again each time from its sources (its OTRR set too, where it has one), as
         # best_copies chooses them, so a second build makes the same catalog.
         cfgs = more().get(key, {})
-        cat['s'] = [x for x in cat['s'] if x['n'] not in cfgs]
+        added, kept_back = picked(key)
+        cat['s'] = [x for x in unswapped(cat['s'], swaps(key, ('back', 'year'))) if x['n'] not in cfgs and x['n'] not in added]
+        for x in cat['s']:
+            rows = [e.split('|') for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
+            x['e'] = ['|'.join([*q[:2], RETITLED.get(q[0], unnoted(q[2])), *q[3:]]) for q in rows]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]
@@ -1344,6 +1551,8 @@ def otr(screen):
             if sid in NOT_PICKED or sid in RESERVED_SERIES or sid not in data:
                 continue
             name = series_name(r, names)
+            if name in added:  # picked over in full, this set's copies with the rest
+                continue
             cfg = cfgs.get(name, {})
             have = by.get(sid, dict({'i': sid, 'n': name}, **({'b': cfg['block']} if cfg.get('block') else {}), e=[]))
             lines = list(have['e'])
@@ -1363,7 +1572,9 @@ def otr(screen):
                     continue
                 t = TITLES.get((sid, episode_title(raw, fname, name)), episode_title(raw, fname, name))
                 d = date or date_in(raw) or date_in(fname) or ''
+                t = TITLES.get((sid, t, d), t)
                 t, d = meta.get((sid, fname), (t, d))
+                t = RETITLED.get(fname, unnoted(t))
                 bad = 'untitled' if not t else otr_eligible(fname, secs, t, d, serial, cfg.get('minutes'))
                 if not bad and not keep.get((sid, fname)) and ((len(d) == 10 and d in dates[name]) or (len(d) != 10 and compact(t) in titles[name])):
                     bad = 'a second copy'
@@ -1377,16 +1588,18 @@ def otr(screen):
                 lines.append(f'{fname}|{round(secs)}|{t}|{d}')
             if not lines:
                 continue
-            have['e'] = sorted(lines, key=lambda e: ((e.split('|') + [''] * 4)[3] or '9999', e))
+            have['e'] = sorted(lines, key=in_order)
             if sid not in by:
                 by[sid] = have
                 order.append(sid)
         old = [i for i in order if i in {s['i'] for s in cat['s']}]
         new = sorted((i for i in order if i not in old), key=lambda i: -len(by[i]['e']))
-        cat['s'] = [by[i] for i in old + new]
+        cat['s'] = swapped([by[i] for i in old + new], swaps(key)) + [run for runs in added.values() for run in runs]
+        for k, v in kept_back.items():
+            why[k] += v
         dump_catalog(cat, 'catalog', key + '.json')
         hours = sum(int(e.split('|')[1]) for s in cat['s'] for e in s['e']) / 3600
-        report.append(f"{key}: {len(cat['s'])} series, {sum(len(s['e']) for s in cat['s'])} episodes, {hours:.0f} hours "
+        report.append(f"{key}: {len({s['n'] for s in cat['s']})} series, {sum(len(s['e']) for s in cat['s'])} episodes, {hours:.0f} hours "
                       f"(left out: {', '.join(f'{k} {v}' for k, v in sorted(why.items()))})")
     for line in report:
         print(line)

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """WEMP's shows measured for their clocks: where each show's own breaks fall in its recordings, and what in them isn't
 the show (a station's local breaks, its spots), from the beta's days of each show.
 
@@ -21,6 +22,8 @@ in research/wemp/clocks_sample.json, downloaded once, decoded to 8 kHz mono and 
         fingerprint (Haitsma and Kalker's: 32 bits for each frame of 0.37 s, every 50 ms, from 33 bands between 300 and
         3,400 Hz), so only the same recording heard twice matches: a station's jingles and IDs, a spot that ran all week,
         a show's theme and bumpers; never talk.
+  by    which byte each half minute of it starts at, so the radio can play a stretch by its bytes, on its second in every
+        browser (tools/mp3_marks.py)
 Times are seconds into the file. The fingerprints stay on the machine. research/library/clocks_<show>.json.gz has the
 measurements and each cluster's files and length; clocks_<show>.md summarizes them: each file's recurring stretches,
 and the minute of the hour where those and the longer silences fall, all files together.
@@ -34,6 +37,9 @@ import argparse, collections, gzip, json, os, subprocess, sys, tempfile, time, u
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.join(ROOT, 'tools'))
+import mp3_marks  # noqa: E402  (which byte each half minute starts at)
+
 SR = 8000  # decoded to 8 kHz mono: talk's band, and fast
 LV = 800  # level frames: 100 ms
 FRAME, HOP, NFFT = 2960, 400, 4096  # fingerprint frames: 0.37 s every 50 ms
@@ -51,7 +57,7 @@ EXTEND = int(30 * FPS)  # how far past its hits a match is followed at a time
 SIL_DB, SIL_REL, SIL_MIN = -50.0, 25.0, 3  # silence: under -50 dBFS, or 25 dB under the median, for 3 level frames
 CHG_FRAME, CHG_NFFT, CHG_W = SR // 4, 2048, 3  # what's playing: 0.25 s frames, and the seconds compared either side
 CHG_EDGES = np.round(np.geomspace(100, 3900, 25) / SR * CHG_NFFT).astype(int)  # 24 bands' FFT bins
-UA = 'needle-and-dial clocks survey (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial clocks survey (https://github.com/Stargazer-Media/needle-and-dial)'
 
 
 def download(item, name, dest, tries=4):
@@ -348,7 +354,7 @@ def main():
                 db = levels(x)
                 lv, lef = per_second(x)
                 fp, q = fingerprint(x)
-                rec.update(secs=round(len(x) / SR, 1), lv=lv, lef=lef, sil=silences(db), chg=change(x))
+                rec.update(secs=round(len(x) / SR, 1), lv=lv, lef=lef, sil=silences(db), chg=change(x), by=mp3_marks.marked(path)[0])
                 fps.append(fp)
                 quiet.append(q)
                 del x

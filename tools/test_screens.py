@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """The slur screens fail closed (audit S3, 2 Dec 2026): with their private term list missing, 6925's
 research/numbers/curate.py, the Jukebox's research/jukebox/catalog.py and the library build's screened parts
 (research/library/build.py gramophone and freeform, 5 Dec; its radio and Christmas parts have no list, Matt's call)
@@ -90,7 +91,13 @@ for st in ('jukebox', 'gramophone'):
     # among the holiday records. It's an item, or one file of an item ("item/file") whose other sides play all year.
     keys = lambda es: {k for p in (e.split('|') for e in es) for k in (p[0], p[0] + '/' + p[1])}
     year_round = keys(json.load(open(os.path.join(ROOT, 'catalog', f'{st}.json'), encoding='utf-8'))['e'])
-    hol = keys(json.load(open(os.path.join(ROOT, 'catalog', 'holiday.json'), encoding='utf-8')).get(st, {}).get('e', []))
+    holiday = json.load(open(os.path.join(ROOT, 'catalog', 'holiday.json'), encoding='utf-8'))
+    hol = keys(holiday.get(st, {}).get('e', []))
+    # The Gramophone's Christmas sermon was picked on 27 Dec 2026, after that season's records were looked up. Until the
+    # next season's are, it's among the picks they'll be made from, with its mark.
+    if st == 'gramophone' and holiday['from'] < '2027':
+        picks = json.load(open(os.path.join(ROOT, 'research', 'christmas', 'picks.json'), encoding='utf-8'))[st]
+        hol |= {p['item'] for p in picks if p.get('mark') == 'sermon'}
     for i, why in h.get('reserved', {}).items():
         if i in year_round:
             fails.append(f'{st}: {i[:40]} is kept for a season but is in the year-round catalog')

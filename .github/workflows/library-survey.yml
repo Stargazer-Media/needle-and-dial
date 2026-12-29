@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows, the fifth pass mornings weekends features, the sixth deal imus limbaugh leykis hendrie downloads, and the seventh laporte and, WEMP's shows measured for their clocks, clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c, a show's sting under its host's voice, stings_limbaugh, copies of a recording the weekly check found gone, copies, the Christmas stories' writers against LibriVox, christmaswriters, KOTW's programs, the eighth pass, kotw_titles kotw_names kotw_podcasts, its shows read whole, kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks, the shows their makers post for any station, kotw_offered, and, in the log alone and run on their own, a few minutes of each of KOTW's shows, listen_1 to listen_6, and what the spots picked for the breaks say, spotwords_1 to spotwords_6)
+        description: Only these parts, separated by spaces (blank runs the first six; otr storytime nocturne tapers freeform gramophone, or otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors, or for the stations to come newstalk fullservice, read whole nightnews nighttalk dayprograms dayservice, and the fourth pass artbell nighthosts spots smalltown dayshows, the fifth pass mornings weekends features, the sixth deal imus limbaugh leykis hendrie downloads, and the seventh laporte and, WEMP's shows measured for their clocks, clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c, a show's sting under its host's voice, stings_limbaugh, copies of a recording the weekly check found gone, copies, the Christmas stories' writers against LibriVox, christmaswriters, KOTW's programs, the eighth pass, kotw_titles kotw_names kotw_podcasts, its shows read whole, kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks, the shows their makers post for any station, kotw_offered, one of them read whole, kotw_americana, and, in the log alone and run on their own, a few minutes of each of KOTW's shows, or the whole of one, listen_1 to listen_6 or to listen_12 (as many shares as are asked for), the Gramophone's sermon records, listen_sermons, and what the spots picked for the breaks say, spotwords_1 to spotwords_6, or WKLC's, to pick from, spotwklc_1 to spotwklc_6, or the old-time radio stations', to pick from, spotwold_1 to spotwold_12 (as many shares as are asked for), and the picked ones' cuts, spotwcut_1 to spotwcut_4, KOTW's recordings measured for its clocks, a group of its sample each, kotwclocks_1 on, and WEMP's listened through for where their hosts go to a break, wemptalk_1 on, and Easter's programs, easter, and the recordings heard for it, easterheard_1 on, and for 840's own Easter, a week later, easter840_1 on, and the programs chosen for that one listened through, easterkotw_1 and easterwemp_1 on, and the comedies Laugh Line lacked, comedies, and their copies listened to, comedyheard_1 on, and the classics the other old-time radio stations lacked, classics, and theirs, classicheard_1 on, every copy of the recordings found damaged, damage_1 on, and clearer copies of the older series, a sample of each, clearest_1 on, and all of them, clearer_1 on, and how fast those of another length run, clearpace_1 on)
         required: false
         default: ''
       week:
@@ -18,11 +18,17 @@ on:
         # week is drafted as it would be, from the weeks before it in catalog/wemp.json (tools/wemp_week.py --check), and
         # the recordings it plays that the clocks survey hasn't measured join its sample (research/wemp/week_plan.py):
         # their shows' parts run, each measuring all its recordings again with them, and Limbaugh's stings with his.
+        # The recordings nobody has listened through yet are, for where their hosts go to a break and come back
+        # (research/kotw/measure.py, the wemptalk parts; 24 Dec 2026).
         # Every recording it plays is measured for its level too (tools/loudness_survey.js). Once that's saved, the week
         # is drafted for the air (Matt's go-ahead of 19 Dec 2026, "make WEMP's week build itself"): Leykis's station
         # breaks found (research/wemp/leykis_find.py --cuts), the listening page's clips for the week's days where a
         # finder can't decide, the week into catalog/wemp.json from WEMP's first week on, checked as the Saturday chain
         # will draft it (tools/test_next_week.py), and saved to the branch the run is on.
+        # KOTW's week goes the same way beside it, from KOTW's first week on (Matt's pick of 25 Dec 2026: 11 January, with
+        # WEMP): its recordings nobody has measured go through the kotwclocks parts (research/kotw/unmeasured.py), and it's
+        # laid out on what they find (tools/kotw_points.py, tools/kotw_week.py), unless the catalog has it already, laid
+        # out by a session that read its breaks (docs/weekly.md).
         required: false
         default: ''
       first:
@@ -34,24 +40,34 @@ on:
 permissions:
   contents: read
 
-# One survey at a time, on any branch; WEMP's weekly run waits in a line of its own (audit O15, 21 Dec 2026). GitHub keeps
-# one run waiting in a group and cancels it when another queues, so a survey elsewhere could hold the week up or cancel it.
-# Listening to KOTW's shows or to the spots asks the Archive for little, so it has a line of its own too.
+# One survey at a time, on any branch; 840's weekly run waits in a line of its own (audit O15, 21 Dec 2026), so a survey
+# elsewhere can't hold the week up. The rest wait their turn, in order (queue: max): by default GitHub keeps one run
+# waiting in a group, and cancels it when another queues.
+# Listening to KOTW's shows or to the spots asks the Archive for little and writes nothing down but its log, so no such run
+# waits for another.
+# The Easter survey and its listening (27 Dec 2026) don't wait either, nor do the pirates' parts, nor the comedies Laugh
+# Line lacked, the other old-time radio stations' classics and theirs (28 Dec 2026): they write files no other part does.
+# Nor does the reading of damaged recordings' copies, nor the comparing of the older series' (28 Dec 2026).
 concurrency:
-  group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotwords_')) && '-listen' || '' }}
+  group: library-survey${{ inputs.week != '' && '-week' || (startsWith(inputs.parts, 'listen_') || startsWith(inputs.parts, 'spotw') || startsWith(inputs.parts, 'jumps_') || startsWith(inputs.parts, 'aired_') || startsWith(inputs.parts, 'played_') || startsWith(inputs.parts, 'late_') || startsWith(inputs.parts, 'easter') || startsWith(inputs.parts, 'pirates_') || startsWith(inputs.parts, 'comed') || startsWith(inputs.parts, 'classics') || startsWith(inputs.parts, 'classicheard_') || startsWith(inputs.parts, 'damage_') || startsWith(inputs.parts, 'clear')) && format('-listen-{0}', github.run_id) || '' }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   parts:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read # who is in which lane (tools/lanes.py)
     outputs:
       parts: ${{ steps.parts.outputs.parts }}
+      matrix: ${{ steps.lanes.outputs.matrix }}
+      levels: ${{ steps.lanes.outputs.levels }}
       leykis_days: ${{ steps.week.outputs.leykis_days }}
       hendrie_days: ${{ steps.week.outputs.hendrie_days }}
     steps:
-      - if: ${{ inputs.week != '' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref }}
           persist-credentials: false
@@ -65,8 +81,11 @@ jobs:
           # The week as it would be drafted, from the weeks before it; one that fails its checks is measured all the same
           python3 tools/wemp_week.py "$WEEK" --check --drafts "$d" || echo "::warning::WEMP's week of $WEEK fails its checks as drafted: its recordings are measured all the same"
           mkdir -p sample/research/wemp levels
-          python3 research/wemp/week_plan.py --week "$WEEK" --drafts "$d" --output "$GITHUB_OUTPUT" --days --levels levels/levels.json
-          cp research/wemp/clocks_sample.json sample/research/wemp/
+          python3 research/wemp/week_plan.py --week "$WEEK" --drafts "$d" --output "$GITHUB_OUTPUT" --days --levels levels/levels.json --talk research/wemp/talk_sample.json
+          cp research/wemp/clocks_sample.json research/wemp/talk_sample.json sample/research/wemp/
+          # KOTW's, beside it: one that can't be drafted holds nothing of WEMP's up
+          python3 research/kotw/unmeasured.py "$WEEK" "$d/kotw.json" --output "$GITHUB_OUTPUT" --levels levels/levels.json || echo "::warning::KOTW's week of $WEEK couldn't be drafted, so nothing of it is measured"
+          cp --parents research/kotw/clocks_sample.json sample/
       - if: ${{ inputs.week != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -82,12 +101,32 @@ jobs:
           PARTS: ${{ inputs.parts }}
           WEEK: ${{ inputs.week }}
           WEEKPARTS: ${{ steps.week.outputs.parts }}
+          KOTWPARTS: ${{ steps.week.outputs.kotw_parts }}
         run: |
           python3 - <<'EOF'
           import json, os, sys
           every = 'otr storytime nocturne tapers freeform gramophone'.split()
-          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c clocks_laporte stings_limbaugh copies christmaswriters kotw_titles kotw_names kotw_podcasts kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks kotw_offered listen_1 listen_2 listen_3 listen_4 listen_5 listen_6 spotwords_1 spotwords_2 spotwords_3 spotwords_4 spotwords_5 spotwords_6'.split()  # the second pass (5 Dec) on, only when asked
-          asked = json.loads(os.environ['WEEKPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
+          later = 'otrmore storymore classical tapersmore netlabels otrsets rocketfact rocketsf freeformmore classicalmore nocturnesources poems sacred storyauthors newstalk fullservice nightnews nighttalk dayprograms dayservice artbell nighthosts spots smalltown dayshows mornings weekends features deal imus limbaugh leykis hendrie downloads laporte clocks_imus clocks_limbaugh clocks_leykis clocks_hendrie clocks_deal clocks_wade clocks_maxa clocks_mitdbell clocks_c2c clocks_laporte stings_limbaugh copies christmaswriters kotw_titles kotw_names kotw_podcasts kotw_kdth kotw_korn kotw_wkac kotw_kbnd kotw_wjzm kotw_quicksie kotw_kskq kotw_music kotw_drama kotw_features kotw_sundays kotw_games kotw_airchecks kotw_offered kotw_americana listen_1 listen_2 listen_3 listen_4 listen_5 listen_6 listen_7 listen_8 listen_9 listen_10 listen_11 listen_12 spotwords_1 spotwords_2 spotwords_3 spotwords_4 spotwords_5 spotwords_6 spotwklc_1 spotwklc_2 spotwklc_3 spotwklc_4 spotwklc_5 spotwklc_6'.split()  # the second pass (5 Dec) on, only when asked
+          later += [f'kotwclocks_{n}' for n in range(1, 401)]  # the groups of research/kotw/clocks_sample.json
+          later += [f'wemptalk_{n}' for n in range(1, 401)]  # the groups of research/wemp/talk_sample.json
+          later += [f'listen_{n}' for n in range(13, 21)]  # more shares of a long listening round
+          later += [f'jumps_{n}' for n in range(1, 21)]  # a share each of research/kotw/jumps.json
+          later += [f'marks_{n}' for n in range(1, 21)]  # a share each of the recordings measured and not marked (tools/mp3_marks.py)
+          later += [f'aired_{n}' for n in range(1, 9)]  # 840's preview as published, in Chrome, Firefox and WebKit, on a Mac (3) and on Linux (4); 5 to 8 are WEMP's page of clips instead of KOTW's (research/kotw/aired.js)
+          later += [f'played_{n}' for n in range(1, 31)]  # what the page of clips and the radio really play, recorded: in Chromium on Linux, in Edge (2) and Chrome (3) on Windows, in Firefox and in WebKit on Linux, and in WebKit on a Mac (6); 7 to 12 are the radio alone, in the same six, and 13 to 18 other stations' recordings that have no quiet after them, on the branch's own preview; 19 to 24 are WEMP's page of clips and its radio; 25 to 30 are 840's radio alone in the last week its preview has drafted, before it airs (research/kotw/played.js)
+          later += [f'spotwold_{n}' for n in range(1, 17)]  # a share each of the old-time radio stations' commercials to pick from (research/spots/old.py)
+          later += [f'spotwcut_{n}' for n in range(1, 9)]  # and of those picked that are cut, where they're cut
+          later += ['easter'] + [f'easterheard_{n}' for n in range(1, 21)] + [f'easter840_{n}' for n in range(1, 21)]  # what the Archive has for Easter (research/easter/find.py), and a share each of the recordings heard for it, and for 840's (research/easter/hear.py)
+          later += [f'easterkotw_{n}' for n in range(1, 21)] + [f'easterwemp_{n}' for n in range(1, 21)]  # the programs chosen for 840's Easter, listened through for their breaks (the groups of research/easter/kotw_sample.json and wemp_sample.json)
+          later += ['pirates_names', *(f'pirates_whole_{n}' for n in range(1, 21))]  # the AM and FM pirates: the searches, then a share each of the items worth a slot, read whole (research/pirates/amfm.py)
+          later += [f'pirates_{x}_{n}' for x in ('heard', 'tongue') for n in range(1, 21)]  # a share each of their recordings heard before they air (research/pirates/listen.json), and of the ships' whose language their names may not say (tongue.py)
+          later += ['comedies'] + [f'comedyheard_{n}' for n in range(1, 21)]  # what the Archive has of the comedies Laugh Line lacked (research/comedies/find.py), and a share each of their copies, listened to for the best (research/comedies/hear.py)
+          later += ['classics'] + [f'classicheard_{n}' for n in range(1, 21)]  # the same for the classics Whodunit, Midnight, Rocket and Prairie lacked (research/classics/series.json, by the same scripts)
+          later += [f'damage_{n}' for n in range(1, 21)]  # a share each of the damaged recordings the old-time radio stations play, every copy of them read from end to end (research/comedies/damage.py)
+          later += [f'{x}_{n}' for x in ('clearest', 'clearer', 'clearpace') for n in range(1, 21)]  # a share each of the older old-time radio series' shows, a few of each or all of them, their copies compared (research/comedies/clearer.py)
+          later += ['listen_sermons']  # what the preachers say on the Gramophone's sermon records (research/library/sermons.py)
+          later += [f'late_{n}' for n in range(1, 5)]  # how late the sound comes out of Web Audio, in Safari itself on two versions of macOS, and in WebKit on a Mac and on Linux (research/kotw/late.js)
+          asked = json.loads(os.environ['WEEKPARTS'] or '[]') + json.loads(os.environ['KOTWPARTS'] or '[]') if os.environ['WEEK'] else os.environ['PARTS'].split() or every
           bad = [p for p in asked if p not in every + later]
           if bad:
               sys.exit(f'unknown part {" ".join(bad)}: one or more of {" ".join(every + later)}')
@@ -95,16 +134,27 @@ jobs:
               f.write('parts=' + json.dumps(asked) + '\n')
           print('parts:', ' '.join(asked))
           EOF
+      # The machines this run may hold: a lane for each part, and one for the levels (tools/lanes.py has the limit). 840's
+      # week goes as a short run, whatever is in it, so that no long one elsewhere holds it up
+      - id: lanes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARTS: ${{ steps.parts.outputs.parts }}
+          WEEK: ${{ inputs.week }}
+        run: python3 tools/lanes.py ${WEEK:+--short} part "$PARTS" ${WEEK:+levels}
 
   survey:
     needs: parts
     if: ${{ needs.parts.outputs.parts != '[]' }} # a week with nothing new to measure
-    runs-on: ubuntu-latest
+    runs-on: ${{ (matrix.part == 'aired_3' || matrix.part == 'aired_7' || matrix.part == 'played_6' || matrix.part == 'played_12' || matrix.part == 'played_18' || matrix.part == 'played_24' || matrix.part == 'played_30' || matrix.part == 'late_1' || matrix.part == 'late_3') && 'macos-latest' || matrix.part == 'late_2' && 'macos-15' || (matrix.part == 'played_2' || matrix.part == 'played_3' || matrix.part == 'played_8' || matrix.part == 'played_9' || matrix.part == 'played_14' || matrix.part == 'played_15' || matrix.part == 'played_20' || matrix.part == 'played_21' || matrix.part == 'played_26' || matrix.part == 'played_27') && 'windows-latest' || 'ubuntu-latest' }} # Safari's engine as a Mac has it, with Apple's own player; Edge and Chrome as Windows has them
     timeout-minutes: 300 # a request an item: the Gramophone's 1,200 records take about 45 minutes, Art Bell's 5,200 items about two hours
     strategy:
       fail-fast: false # one part failing keeps the others' results
-      matrix:
-        part: ${{ fromJSON(needs.parts.outputs.parts) }}
+      matrix: ${{ fromJSON(needs.parts.outputs.matrix) }} # each part and its lane
+    # Its turn in the lane, so listening and measuring never hold every machine, whatever branches they're on (tools/lanes.py)
+    concurrency:
+      group: ${{ matrix.lane }}
+      queue: max
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -117,31 +167,70 @@ jobs:
           path: .
       # The seventh pass's parts measure recordings (research/wemp/clocks.py): ffmpeg to decode them, numpy to measure.
       - name: Install ffmpeg and numpy
-        if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotwords_') }}
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg python3-numpy
-      # What KOTW's shows say, a few minutes of each (research/kotw/listen.py), and the spots picked for the breaks
-      # (research/spots/listen.py): a speech recognizer, pinned by hash.
+        if: ${{ startsWith(matrix.part, 'clocks_') || startsWith(matrix.part, 'stings_') || startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'marks_') || startsWith(matrix.part, 'easterheard_') || startsWith(matrix.part, 'easter840_') || startsWith(matrix.part, 'easterkotw_') || startsWith(matrix.part, 'easterwemp_') || startsWith(matrix.part, 'pirates_heard_') || startsWith(matrix.part, 'pirates_tongue_') || startsWith(matrix.part, 'comedyheard_') || startsWith(matrix.part, 'classicheard_') || startsWith(matrix.part, 'damage_') || startsWith(matrix.part, 'clear') }}
+        run: |
+          # Ubuntu's servers left jobs hanging for a quarter of an hour (24 Dec 2026), so a try gets two and a half minutes. On 25 December
+          # they were only slow, and three such tries weren't enough: apt keeps what it has fetched, and the last try gets ten minutes
+          for secs in 150 150 600; do sudo timeout $secs sh -c 'dpkg --configure -a; apt-get update -q && apt-get install -y -q ffmpeg python3-numpy' && break; done
+          command -v ffmpeg
+      - name: Install what drives Chrome
+        if: ${{ startsWith(matrix.part, 'jumps_') || startsWith(matrix.part, 'aired_') || startsWith(matrix.part, 'played_') || startsWith(matrix.part, 'late_') }}
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      # What KOTW's shows say, a few minutes of each (research/kotw/listen.py), the spots picked for the breaks, and WKLC's,
+      # to pick KOTW's from (research/spots/listen.py), and where its recordings break (research/kotw/measure.py): a speech
+      # recognizer, pinned by hash.
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotwords_') }}
+        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'easterheard_') || startsWith(matrix.part, 'easter840_') || startsWith(matrix.part, 'easterkotw_') || startsWith(matrix.part, 'easterwemp_') || startsWith(matrix.part, 'pirates_heard_') || startsWith(matrix.part, 'pirates_tongue_') || startsWith(matrix.part, 'comedyheard_') || startsWith(matrix.part, 'classicheard_') || startsWith(matrix.part, 'damage_') || startsWith(matrix.part, 'clear') }}
         with:
           python-version: '3.12'
       - name: Install the speech recognizer
-        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotwords_') }}
+        if: ${{ startsWith(matrix.part, 'listen_') || startsWith(matrix.part, 'spotw') || startsWith(matrix.part, 'kotwclocks_') || startsWith(matrix.part, 'wemptalk_') || startsWith(matrix.part, 'easterheard_') || startsWith(matrix.part, 'easter840_') || startsWith(matrix.part, 'easterkotw_') || startsWith(matrix.part, 'easterwemp_') || startsWith(matrix.part, 'pirates_heard_') || startsWith(matrix.part, 'pirates_tongue_') || startsWith(matrix.part, 'comedyheard_') || startsWith(matrix.part, 'classicheard_') || startsWith(matrix.part, 'damage_') || startsWith(matrix.part, 'clear') }}
         run: pip install -q --require-hashes -r requirements/listen.txt
-      - run: |
+      - shell: bash
+        run: |
           if [[ "$PART" == clocks_* ]]; then python3 research/wemp/clocks.py "${PART#clocks_}"
           elif [[ "$PART" == stings_* ]]; then python3 research/wemp/stings.py "${PART#stings_}"
+          elif [[ "$PART" == kotwclocks_* ]]; then python3 research/kotw/measure.py "${PART#kotwclocks_}" --more
+          elif [[ "$PART" == wemptalk_* ]]; then python3 research/kotw/measure.py "${PART#wemptalk_}" --sample research/wemp/talk_sample.json --as wemptalk --more
           elif [[ "$PART" == kotw_* ]]; then python3 research/kotw/programs.py "${PART#kotw_}"
-          elif [[ "$PART" == listen_* ]]; then python3 research/kotw/listen.py "${PART#listen_}" 6
+          elif [[ "$PART" == pirates_heard_* ]]; then python3 research/kotw/listen.py "${PART#pirates_heard_}" "$SHARES" research/pirates/listen.json
+          elif [[ "$PART" == pirates_tongue_* ]]; then python3 research/pirates/tongue.py "${PART#pirates_tongue_}" "$SHARES"
+          elif [[ "$PART" == pirates_* ]]; then python3 research/pirates/amfm.py "${PART#pirates_}" "$SHARES"
+          elif [[ "$PART" == listen_sermons ]]; then python3 research/library/sermons.py
+          elif [[ "$PART" == listen_* ]]; then python3 research/kotw/listen.py "${PART#listen_}" "$SHARES"
+          elif [[ "$PART" == jumps_* ]]; then python3 research/kotw/jumps.py "${PART#jumps_}" "$SHARES"
+          elif [[ "$PART" == marks_* ]]; then python3 tools/mp3_marks.py "${PART#marks_}" "$SHARES"
+          elif [[ "$PART" == aired_* ]]; then N="${PART#aired_}"; B=$(cut -d" " -f"$(((N - 1) % 4 + 1))" <<< "chromium firefox webkit webkit"); npx playwright-core install --with-deps "$B" && node research/kotw/aired.js "$B" --clips "$( ((N > 4)) && echo wemp || echo kotw)"
+          elif [[ "$PART" == played_* ]]; then N="${PART#played_}"; B=$(cut -d" " -f"$(((N - 1) % 6 + 1))" <<< "chromium msedge chrome firefox webkit webkit"); [[ "$B" == msedge || "$B" == chrome ]] || npx playwright-core install --with-deps "$B"; [[ "$B" != firefox ]] || { sudo apt-get install -y -q pulseaudio && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink; }; if (( N > 24 )); then node research/kotw/played.js "$B" --radio --ahead; elif (( N > 18 )); then node research/kotw/played.js "$B" --clips wemp; elif (( N > 12 )); then node research/kotw/played.js "$B" "https://needleanddial.com/$([[ "$GITHUB_REF_NAME" == main ]] || echo "preview/${GITHUB_REF_NAME//[^A-Za-z0-9._-]/-}/")" --others; elif (( N > 6 )); then node research/kotw/played.js "$B" --radio; else node research/kotw/played.js "$B"; fi # Firefox's page has no clock without speakers, so it gets some that go nowhere
+          elif [[ "$PART" == late_* ]]; then B=$(cut -d" " -f"${PART#late_}" <<< "safari safari webkit webkit"); if [[ "$B" == safari ]]; then sudo safaridriver --enable; else npx playwright-core install --with-deps "$B"; fi; node research/kotw/late.js "$B"
+          elif [[ "$PART" == easter ]]; then python3 research/easter/find.py
+          elif [[ "$PART" == easterheard_* ]]; then python3 research/easter/hear.py "${PART#easterheard_}" "$SHARES"
+          elif [[ "$PART" == easterkotw_* ]]; then python3 research/kotw/measure.py "${PART#easterkotw_}" --sample research/easter/kotw_sample.json --as kotwclocks_easter --more
+          elif [[ "$PART" == easterwemp_* ]]; then python3 research/kotw/measure.py "${PART#easterwemp_}" --sample research/easter/wemp_sample.json --as wemptalk_easter --more
+          elif [[ "$PART" == easter840_* ]]; then python3 research/easter/hear.py "${PART#easter840_}" "$SHARES" 840
+          elif [[ "$PART" == comedies ]]; then python3 research/comedies/find.py
+          elif [[ "$PART" == comedyheard_* ]]; then python3 research/comedies/hear.py "${PART#comedyheard_}" "$SHARES"
+          elif [[ "$PART" == classics ]]; then python3 research/comedies/find.py --classics
+          elif [[ "$PART" == classicheard_* ]]; then python3 research/comedies/hear.py "${PART#classicheard_}" "$SHARES" --classics
+          elif [[ "$PART" == damage_* ]]; then python3 research/comedies/damage.py "${PART#damage_}" "$SHARES"
+          elif [[ "$PART" == clearest_* ]]; then python3 research/comedies/clearer.py "${PART#clearest_}" "$SHARES" --sample
+          elif [[ "$PART" == clearer_* ]]; then python3 research/comedies/clearer.py "${PART#clearer_}" "$SHARES"
+          elif [[ "$PART" == clearpace_* ]]; then python3 research/comedies/clearer.py "${PART#clearpace_}" "$SHARES" --pace
           elif [[ "$PART" == spotwords_* ]]; then python3 research/spots/listen.py "${PART#spotwords_}" 6
+          elif [[ "$PART" == spotwklc_* ]]; then python3 research/spots/listen.py "${PART#spotwklc_}" 6 WKLC-WV-Radio-Spots
+          elif [[ "$PART" == spotwold_* ]]; then python3 research/spots/old.py "${PART#spotwold_}" "$SHARES"
+          elif [[ "$PART" == spotwcut_* ]]; then python3 research/spots/old.py --cuts "${PART#spotwcut_}" "$SHARES"
           else python3 research/library/survey.py "$PART"; fi
         env:
           PART: ${{ matrix.part }}
+          SHARES: ${{ strategy.job-total }} # a listening round is dealt out over the parts asked for
       - name: Gather the results
+        shell: bash
         env:
           PART: ${{ matrix.part }}
         run: |
           mkdir -p results
+          case "$PART" in easterkotw_*) PART="kotwclocks_easter_${PART##*_}" ;; easterwemp_*) PART="wemptalk_easter_${PART##*_}" ;; esac # saved with KOTW's and WEMP's others
           for f in "research/library/$PART.json.gz" "research/library/$PART.md"; do if [ -e "$f" ]; then cp --parents "$f" results/; fi; done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -149,7 +238,7 @@ jobs:
           path: results/
           if-no-files-found: ignore
 
-  # Every recording WEMP's week plays, measured for its level (tools/loudness_survey.js: one at a time, skipping any
+  # Every recording WEMP's week plays, and KOTW's, measured for its level (tools/loudness_survey.js: one at a time, skipping any
   # measured before), into catalog/measurements.json, so the Saturday chain's Archive check finds them measured: it
   # measures what's new in next week, and a week of WEMP is some 80 hours of recordings.
   levels:
@@ -157,6 +246,12 @@ jobs:
     if: ${{ inputs.week != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      matrix:
+        lane: ['${{ needs.parts.outputs.levels }}']
+    concurrency: # its turn in the lane (tools/lanes.py)
+      group: ${{ matrix.lane }}
+      queue: max
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -182,13 +277,13 @@ jobs:
 
   save:
     needs: [survey, levels]
-    if: ${{ !cancelled() && !startsWith(inputs.parts, 'listen_') && !startsWith(inputs.parts, 'spotwords_') }} # what the parts that finished found, even when one didn't; what the listening parts hear stays in the log
+    if: ${{ !cancelled() && !startsWith(inputs.parts, 'listen_') && !startsWith(inputs.parts, 'spotw') && !startsWith(inputs.parts, 'jumps_') && !startsWith(inputs.parts, 'aired_') && !startsWith(inputs.parts, 'played_') && !startsWith(inputs.parts, 'late_') && !startsWith(inputs.parts, 'pirates_heard_') }} # what the parts that finished found, even when one didn't; what the listening parts hear stays in the log
     permissions:
       contents: write
     uses: ./.github/workflows/save-results.yml
     with:
       artifact: library-*
-      files: research/library/*.json.gz research/library/*.md research/wemp/clocks_sample.json catalog/measurements.json
+      files: research/library/*.json.gz research/library/*.md research/wemp/clocks_sample.json research/wemp/talk_sample.json research/kotw/clocks_sample.json catalog/measurements.json
       message: 'Library survey results [skip ci]'
 
   # The week drafted for the air, from what's just been saved: Leykis's station breaks found from Matt's calls (his
@@ -229,6 +324,8 @@ jobs:
         env:
           WEEK: ${{ inputs.week }}
         run: |
+          # KOTW's week is drafted beside it there, from what's just been measured
+          python3 tools/kotw_points.py --write
           # The Saturday before the week, at noon UTC: its next week is this one
           sat=$(python3 -c 'import datetime, os; print(datetime.date.fromisoformat(os.environ["WEEK"]) - datetime.timedelta(days=2))')
           ND_NOW="${sat}T12:00:00Z" python3 tools/test_next_week.py
@@ -256,3 +353,56 @@ jobs:
       artifact: wemp-week
       files: catalog/wemp.json research/wemp/week.md research/wemp/cuts.json research/wemp/leykis_checks.json research/wemp/hendrie_checks.json
       message: "WEMP's week of ${{ inputs.week }}, drafted, and its clips [skip ci]"
+
+  # KOTW's week of the same Monday, on what's just been measured, checked and saved as WEMP's is, and after it: the check
+  # drafts every station's week, WEMP's from the catalog as saved. A week the catalog has already stays as it is.
+  kotw-week:
+    needs: [parts, save, save-week]
+    if: ${{ !cancelled() && inputs.week != '' && needs.parts.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }} # as saved just now
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Lay the week out
+        id: draft
+        env:
+          WEEK: ${{ inputs.week }}
+        run: |
+          python3 tools/kotw_week.py "$WEEK" --due || { echo "Nothing to draft."; exit 0; }
+          python3 tools/kotw_points.py --write
+          python3 tools/kotw_week.py "$WEEK" --missing
+          echo "drafted=yes" >> "$GITHUB_OUTPUT"
+      - name: Check the week as the Saturday chain will draft it
+        if: steps.draft.outputs.drafted == 'yes'
+        env:
+          WEEK: ${{ inputs.week }}
+        run: |
+          sat=$(python3 -c 'import datetime, os; print(datetime.date.fromisoformat(os.environ["WEEK"]) - datetime.timedelta(days=2))')
+          ND_NOW="${sat}T12:00:00Z" python3 tools/test_next_week.py
+      - name: Hand the week to the job that saves it
+        if: steps.draft.outputs.drafted == 'yes'
+        run: mkdir -p results && cp --parents catalog/kotw.json research/kotw/week.md research/kotw/points.json results/
+      - if: steps.draft.outputs.drafted == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kotw-week
+          path: results/
+    outputs:
+      drafted: ${{ steps.draft.outputs.drafted }}
+
+  save-kotw-week:
+    needs: kotw-week
+    if: ${{ !cancelled() && needs.kotw-week.outputs.drafted == 'yes' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: kotw-week
+      files: catalog/kotw.json research/kotw/week.md research/kotw/points.json
+      message: "KOTW's week of ${{ inputs.week }}, laid out [skip ci]"

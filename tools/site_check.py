@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Is next week's schedule on the live site? (audit O1, 2 Dec 2026)
 
 Each week plays from its own snapshot (snapshots/YYYY-MM-DD.json), which the weekly Archive check drafts on
@@ -11,8 +12,9 @@ missing:
                week's draft by its snapshot file's hash, so a week drafted a second time isn't taken for published
                while the page still has the draft before: audit O11, 14 Dec 2026)
   unreadable   the live page couldn't be loaded or read
-  silent       next week is drafted and on the site, but a station on the air by then has no lineup in it: WEMP, whose
-               weeks are drafted one at a time (tools/wemp_week.py; audit O15, 21 Dec 2026)
+  silent       next week is drafted and on the site, but a station on the air by then has no lineup in it: WEMP or KOTW,
+               whose weeks are drafted one at a time (tools/wemp_week.py, tools/kotw_week.py; audit O15, 21 Dec 2026), or
+               87.9 or 558, whose weeks are laid out some ahead (research/pirates/)
   ok           next week is drafted and on the site
 
 It runs on Saturday evening, Central (.github/workflows/site-check.yml), and after the Archive check republishes, and
@@ -61,7 +63,7 @@ def page_weeks(html):
 def fetch(url):
     """The live page, fresh: a query string GitHub Pages' cache hasn't seen."""
     req = urllib.request.Request(f'{url}?site-check={int(time.time())}',
-                                 headers={'User-Agent': 'needle-and-dial site check (github.com/mattforney/needle-and-dial)'})
+                                 headers={'User-Agent': 'needle-and-dial site check (github.com/Stargazer-Media/needle-and-dial)'})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode('utf-8')
 
@@ -156,7 +158,7 @@ def main(argv):
     if status == 'undrafted':
         body += ['', 'Run the Weekly Archive check by hand (Actions, Weekly Archive check, Run workflow): it drafts the week, commits it and republishes.']
     elif status == 'silent':
-        body += ['', 'docs/runbook.md, "When WEMP has no lineup", says what to do before the week starts.']
+        body += ['', 'docs/runbook.md, "When a talk station has no lineup", says what to do before the week starts.']
     elif status != 'ok':
         body += ['', 'Run CI on main by hand (Actions, CI, Run workflow): it republishes the site from main.']
     body += ['', f'<!-- site-check:{status} -->']

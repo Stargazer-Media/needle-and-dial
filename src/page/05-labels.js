@@ -1,4 +1,5 @@
 // src/page/05-labels.js, part of the page's own script (audit M9): what the cards say: dates, mission time, a 78 in parts, a reading's credit, a story read in parts.
+// SPDX-License-Identifier: MPL-2.0
 // A date, or a span of years as a catalog gives it ("1961–1963").
 const yearsOf = (y) => (/^\d{4}–\d{4}$/.test(y || '') ? y : fmtDate(y));
 // Mission time as NASA wrote it, hours and minutes from liftoff (T minus before it).
@@ -28,5 +29,7 @@ function storyParts(seg) {
   const m = seg.ser ? null : PART_OF.exec(seg.t || '');
   return { name: seg.bk, part: m ? m[2].charAt(0).toUpperCase() + m[2].slice(1).replace(/[\s:;\u2013\u2014-]+$/, '') : seg.t };
 }
-const progLabel = (S, seg) => { if (!seg) return ''; if (seg.k === 'signon' || seg.k === 'signoff') return S.call + (seg.k === 'signon' ? ' signs on' : ' signs off'); if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + sideOf(seg, ' (side ', ')') + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') { const sp = storyParts(seg), n = sp ? sp.name : seg.t; return seg.a ? n + ' (' + seg.a + ')' : n; } if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } return seg.a + ': ' + seg.t; };
+// A title, or the line under it, as it's set: no line of it starts on a dash or a dot ("- Here Comes Santa Claus)").
+const titled = (t) => esc(t).replace(/(\S+) ([-–—·]) /g, '<span class="nb">$1 $2</span> ');
+const progLabel = (S, seg) => { if (!seg) return ''; if (seg.k === 'signon' || seg.k === 'signoff') return S.call + (seg.k === 'signon' ? ' signs on' : ' signs off'); if (seg.tape) return seg.m + ', day ' + feedDay(seg) + ': ' + seg.t; if (S.key === 'mission') return seg.t; if (S.key === 'tapers') return seg.a + ', ' + fmtDate(seg.y); if (S.key === 'nocturne') return seg.a.split(' ').pop() + ': ' + seg.w; if (S.type === 'music') return seg.t + sideOf(seg, ' (side ', ')') + (seg.a ? ' — ' + seg.a : ''); if (S.key === 'storytime') { const sp = storyParts(seg), n = sp ? sp.name : seg.t; return seg.a ? n + ' (' + seg.a + ')' : n; } if (S.key === 'numbers') { const when = (seg.x || '').split(' · ').find((x) => /\b(19|20)\d\d\b/.test(x)); return seg.t + (when ? ', ' + when.replace(/^Heard /, '').replace(/, \d\d:\d\d UTC$/, '') : ''); } if (S.type === 'talk' && S.free) return seg.x + ': ' + seg.t + (seg.y ? ', ' + seg.y.slice(0, 4) : ''); return seg.a + ': ' + seg.t; };
 

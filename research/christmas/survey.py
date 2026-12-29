@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Christmas survey: what each station could play in December, for planning its Christmas programming.
 
 Runs on GitHub's servers (the push workflow christmas-survey.yml), since the Archive isn't reachable from where the
@@ -26,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
 import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
-UA = 'needle-and-dial Christmas survey (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial Christmas survey (https://github.com/Stargazer-Media/needle-and-dial)'
 HOLIDAY = re.compile(r"christmas|xmas|x-mas|santa|scrooge|\bnoel\b|nativity|yule|\bcarol(s|ers|ing)?\b|tiny tim|wise men|\bmagi\b|bethlehem|manger|"
                      r"mistletoe|sleigh|reindeer|jingle|toyland|stocking|tinsel|new year|holiday|eggnog|fruitcake|snowman|chimney|\belf\b|\belves\b|kris kringle|st\.? nick", re.I)
 DATE = re.compile(r'(?<![\d])((?:19)?\d{2})-(\d{2})-(\d{2})(?![\d])')

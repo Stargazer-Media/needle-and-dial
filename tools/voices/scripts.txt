@@ -10,7 +10,8 @@
 #            station's name and frequency; call letters are optional, and mostly left out because the
 #            names are long already.
 #   promo:   a line about the station's programs (the program blocks' and the holidays', approved 7 Dec
-#            2026), or its holiday greetings (christmas-greeting and newyear-greeting, approved 9 Dec 2026). "promo NAME: text" for a line with no time in it; for one that names a time, "promo NAME
+#            2026), or its holiday greetings (christmas-greeting and newyear-greeting, approved 9 Dec 2026), and what it has for Easter and
+#            its greeting that day (easter and easter-greeting, approved 27 Dec 2026). "promo NAME: text" for a line with no time in it; for one that names a time, "promo NAME
 #            et: text" and then ct, mt and pt, the same line once for each mainland time zone, the Eastern one
 #            saying "Eastern": the page plays the one for the listener's clock, and the Eastern one to everyone
 #            outside the four zones. It gives the station's name and frequency, as a sweeper does.
@@ -22,6 +23,9 @@
 #   opener:  said just before a promo in the weeks before its programs start ("Starting January fourth.").
 #   name KEY: a name the page says straight after a promo that ends in a colon: a marathon's series, with its
 #            hours, or Story Hour's writer of the week. KEY is the name's slug.
+#   from KEY, aired YEAR, after KEY: an introduction's parts, for a show from another town (Matt's call of 22 Dec 2026, for
+#            KOTW): the page says the town's line, then the year's ("aired archive" where a show has no year), then what
+#            the show asks for, if anything, as one. KEY is the show's town, or the show, in tools/kotw_shows.py.
 # Write call letters as they look ("WHOX"); the renderer spells them out for the voice. Write numbers as
 # words ("six-forty"). The renderer checks every line against these rules before recording anything.
 #
@@ -51,10 +55,21 @@ pron: Regan /ɹˈiɡən/
 promo season: Through the holidays, the detectives work their Christmas cases. Whodunit, six-forty.
 opener: Starting January fourth.
 promo shows: Dragnet, Philip Marlowe, Johnny Dollar and the rest, as they first aired, on the nights they aired. Whodunit, six-forty.
-promo tonight et: Tonight from seven to eleven Eastern: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
-promo tonight ct: Tonight from six to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
-promo tonight mt: Tonight from five to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
-promo tonight pt: Today from four to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+# The classic series added in January 2027, waiting for Matt to hear them: the evening's new hours, the shows, the
+# serials, Sherlock Holmes on Mondays, and the marathons' names below.
+promo tonight et: Tonight from six to eleven Eastern: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo tonight ct: Tonight from five to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo tonight mt: Today from four to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo tonight pt: Today from three to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo more: The Saint, Sherlock Holmes, The Green Hornet and Gang Busters, as they first aired. Whodunit, six-forty.
+promo chapters et: Today from five to six Eastern: the detective serials, a chapter at a time. Whodunit, six-forty.
+promo chapters ct: Today from four to five: the detective serials, a chapter at a time. Whodunit, six-forty.
+promo chapters mt: Today from three to four: the detective serials, a chapter at a time. Whodunit, six-forty.
+promo chapters pt: Today from two to three: the detective serials, a chapter at a time. Whodunit, six-forty.
+promo holmes et: Tonight at eight-thirty Eastern: Sherlock Holmes, as it first aired. Whodunit, six-forty.
+promo holmes ct: Tonight at seven-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.
+promo holmes mt: Tonight at six-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.
+promo holmes pt: This evening at five-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.
 # Johnny Dollar's line shortened 9 Dec 2026 (Matt's call): its voice ran 9.1 to 9.5 s of a 10 s break, so a break a record
 # ran into had no room for it.
 promo dollar et: Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
@@ -103,8 +118,28 @@ name philo-vance: An hour of Philo Vance.
 name whitehall-1212: An hour of Whitehall one-two-one-two.
 name the-big-story: An hour of The Big Story.
 name crime-club: An hour of Crime Club.
+name the-green-hornet: Three hours of The Green Hornet.
+name sherlock-holmes: Two hours of Sherlock Holmes.
+name gang-busters: An hour of Gang Busters.
+name mystery-is-my-hobby: An hour of Mystery Is My Hobby.
+name the-fbi-in-peace-and-war: An hour of The FBI in Peace and War.
+name rocky-jordan: An hour of Rocky Jordan.
+name night-beat: An hour of Night Beat.
+name i-was-a-communist-for-the-fbi: An hour of I Was a Communist for the FBI.
+name michael-shayne: An hour of Michael Shayne.
+name the-saint: An hour of The Saint.
+name charlie-chan: An hour of Charlie Chan.
+name mr-chameleon: An hour of Mister Chameleon.
+name crime-does-not-pay: An hour of Crime Does Not Pay.
+name big-town: An hour of Big Town.
+name adventures-by-morse: An hour of Adventures by Morse.
+name bulldog-drummond: An hour of Bulldog Drummond.
+name the-fat-man: An hour of The Fat Man.
+name the-avenger: An hour of The Avenger.
 promo christmas-greeting: Merry Christmas from Whodunit, six-forty. Even private eyes take Christmas off.
 promo newyear-greeting: Happy New Year from Whodunit, six-forty. Another year, another case.
+promo easter: Easter Sunday, three cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.
+promo easter-greeting: Happy Easter from Whodunit, six-forty. Somebody hid the eggs, and we mean to find out who.
 
 == midnight af_nicole seven-sixty
 legal: WGHO New York. Midnight, seven-sixty.
@@ -118,6 +153,8 @@ sweeper: If you hear footsteps, it's probably just the radio. Probably. Midnight
 trouble: Midnight, seven-sixty. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Molle /mOlˈA/
+pron: Oboler's /ˈObələɹz/
+pron: Chandu /ʃændˈu/
 promo season: Even Midnight keeps Christmas: suspense for the season. Midnight, seven-sixty.
 opener: Starting January fourth.
 promo shows: Suspense and The Whistler, as they first aired. Midnight, seven-sixty.
@@ -125,6 +162,17 @@ promo tonight et: Tonight, nine to one Eastern: suspense as it first aired. Midn
 promo tonight ct: Tonight, eight to midnight: suspense as it first aired. Midnight, seven-sixty.
 promo tonight mt: Tonight, seven to eleven: suspense as it first aired. Midnight, seven-sixty.
 promo tonight pt: Tonight, six to ten: suspense as it first aired. Midnight, seven-sixty.
+# The classic series added in January 2027, waiting for Matt to hear them: the shows, The Shadow on Sundays,
+# Chandu on weekdays, and the marathons' names below.
+promo more: The Shadow and Lights Out, as they first aired. Midnight, seven-sixty.
+promo shadow et: Today at five-thirty Eastern: The Shadow, as it first aired. Midnight, seven-sixty.
+promo shadow ct: Today at four-thirty: The Shadow, as it first aired. Midnight, seven-sixty.
+promo shadow mt: Today at three-thirty: The Shadow, as it first aired. Midnight, seven-sixty.
+promo shadow pt: Today at two-thirty: The Shadow, as it first aired. Midnight, seven-sixty.
+promo chandu et: Today at five Eastern: Chandu the Magician, as it first aired. Midnight, seven-sixty.
+promo chandu ct: Today at four: Chandu the Magician, as it first aired. Midnight, seven-sixty.
+promo chandu mt: Today at three: Chandu the Magician, as it first aired. Midnight, seven-sixty.
+promo chandu pt: Today at two: Chandu the Magician, as it first aired. Midnight, seven-sixty.
 promo saturday et: Midnight, seven-sixty. Saturday at one Eastern:
 promo saturday ct: Midnight, seven-sixty. Saturday at noon:
 promo saturday mt: Midnight, seven-sixty. Saturday morning at eleven:
@@ -148,8 +196,24 @@ name strange-wills: An hour of Strange Wills.
 name dark-fantasy: An hour of Dark Fantasy.
 name the-devil-and-mr-o: An hour of The Devil and Mister O.
 name the-sealed-book: An hour of The Sealed Book.
+name the-shadow: Three hours of The Shadow.
+name the-witchs-tale: An hour of The Witch's Tale.
+name lights-out: An hour of Lights Out.
+name quiet-please: An hour of Quiet, Please.
+name murder-at-midnight: An hour of Murder at Midnight.
+name the-hall-of-fantasy: An hour of The Hall of Fantasy.
+name the-haunting-hour: An hour of The Haunting Hour.
+name the-clock: An hour of The Clock.
+name the-chase: An hour of The Chase.
+name arch-obolers-plays: An hour of Arch Oboler's Plays.
+name the-hermits-cave: An hour of The Hermit's Cave.
+name the-unexpected: An hour of The Unexpected.
+name the-strange-dr-weird: An hour of The Strange Doctor Weird.
+name diary-of-fate: An hour of Diary of Fate.
 promo christmas-greeting: Merry Christmas from Midnight, seven-sixty. Mind what's waiting under the tree.
 promo newyear-greeting: Happy New Year from Midnight, seven-sixty. Leave the old year behind, and don't look back.
+promo easter: Easter weekend: a sleepless night, and a snake loose at sea. Midnight, seven-sixty.
+promo easter-greeting: Happy Easter from Midnight, seven-sixty. Whatever's in the grass, leave it there.
 
 == rocket bm_daniel nine hundred
 city: Los Angeles
@@ -183,6 +247,12 @@ promo tonight et: Tonight from eight to ten Eastern: science fiction as it first
 promo tonight ct: Tonight from seven to nine: science fiction as it first aired. Rocket, nine hundred.
 promo tonight mt: Tonight from six to eight: science fiction as it first aired. Rocket, nine hundred.
 promo tonight pt: Today from five to seven: science fiction as it first aired. Rocket, nine hundred.
+# The classic series added in January 2027, waiting for Matt to hear them: the shows, and Superman on weekdays.
+promo more: Superman, Flash Gordon and Buck Rogers, as they first aired. Rocket, nine hundred.
+promo superman et: Today at five-fifteen Eastern: The Adventures of Superman, as it first aired. Rocket, nine hundred.
+promo superman ct: Today at four-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.
+promo superman mt: Today at three-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.
+promo superman pt: Today at two-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.
 promo saturday et: Rocket, nine hundred. Saturday at one Eastern:
 promo saturday ct: Rocket, nine hundred. Saturday at noon:
 promo saturday mt: Rocket, nine hundred. Saturday morning at eleven:
@@ -197,6 +267,7 @@ name dimension-x: An hour of Dimension X.
 name exploring-tomorrow: An hour of Exploring Tomorrow.
 promo christmas-greeting: Merry Christmas to Earth and points beyond, from Rocket, nine hundred.
 promo newyear-greeting: Happy New Year from Rocket, nine hundred. Next stop, the future.
+promo easter-greeting: Happy Easter to Earth and points beyond, from Rocket, nine hundred.
 
 == saddle am_michael ten-seventy
 city: Los Angeles
@@ -212,9 +283,10 @@ trouble: Prairie, ten-seventy. We're experiencing technical difficulties. Please
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Ranchos /ɹˈænʧOz/
 pron: Hopalong /hˈɑpəlˌɔŋ/
+pron: Ralston /ɹˈɔlstən/
 promo season: Christmas on the range, with Gunsmoke, the Lone Ranger and the rest. Prairie, ten-seventy.
 opener: Starting January fourth.
-promo shows: Gunsmoke, Have Gun, Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.
+promo shows: Gunsmoke, Have Gun Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.
 promo buckaroos et: Today from five to eight Eastern: westerns for young buckaroos. Prairie, ten-seventy.
 promo buckaroos ct: Today from four to seven: westerns for young buckaroos. Prairie, ten-seventy.
 promo buckaroos mt: Today from three to six: westerns for young buckaroos. Prairie, ten-seventy.
@@ -227,6 +299,8 @@ promo tonight et: Tonight from eight to eleven Eastern: westerns as they first a
 promo tonight ct: Tonight from seven to ten: westerns as they first aired. Prairie, ten-seventy.
 promo tonight mt: Tonight from six to nine: westerns as they first aired. Prairie, ten-seventy.
 promo tonight pt: Today from five to eight: westerns as they first aired. Prairie, ten-seventy.
+# The classic series added in January 2027, waiting for Matt to hear them: the shows, and the marathons' names below.
+promo more: The Cisco Kid, Red Ryder and Tom Mix, as they first aired. Prairie, ten-seventy.
 promo saturday et: Prairie, ten-seventy. Saturday at one Eastern:
 promo saturday ct: Prairie, ten-seventy. Saturday at noon:
 promo saturday mt: Prairie, ten-seventy. Saturday morning at eleven:
@@ -239,7 +313,7 @@ name the-lone-ranger: Three hours of The Lone Ranger.
 name challenge-of-the-yukon: Three hours of Challenge of the Yukon.
 name gunsmoke: Three hours of Gunsmoke.
 name wild-bill-hickok: Three hours of Wild Bill Hickok.
-name have-gun-will-travel: Two hours of Have Gun, Will Travel.
+name have-gun-will-travel: Two hours of Have Gun Will Travel.
 name hopalong-cassidy: Two hours of Hopalong Cassidy.
 name all-star-western-theatre: An hour of All Star Western Theatre.
 name the-roy-rogers-show: An hour of The Roy Rogers Show.
@@ -250,8 +324,16 @@ name lightning-jim: An hour of Lightning Jim.
 name fort-laramie: An hour of Fort Laramie.
 name the-six-shooter: An hour of The Six Shooter.
 name romance-of-the-ranchos: An hour of Romance of the Ranchos.
+name the-cisco-kid: Three hours of The Cisco Kid.
+name red-ryder: An hour of Red Ryder.
+name frontier-fighters: An hour of Frontier Fighters.
+name frontier-gentleman: An hour of Frontier Gentleman.
+name tom-mix-and-his-ralston-straight-shooters: An hour of Tom Mix and His Ralston Straight Shooters.
+name dr-sixgun: An hour of Doctor Sixgun.
 promo christmas-greeting: Merry Christmas from Prairie, ten-seventy. Pull up a chair by the stove.
 promo newyear-greeting: Happy New Year from Prairie, ten-seventy. Here's to new trails.
+promo easter: Easter Sunday, James Stewart rides into a town called Easter Creek. Prairie, ten-seventy.
+promo easter-greeting: Happy Easter from Prairie, ten-seventy. Sunup's early, and so's the coffee.
 
 == laugh af_heart twelve-forty
 legal: WHAH New York. Laugh Line, twelve-forty.
@@ -265,6 +347,10 @@ sweeper: Seventy-five years of timing, and it still kills. Laugh Line, twelve-fo
 trouble: Laugh Line, twelve-forty. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Blanc /blˈæŋk/ /blˈaŋk/
+pron: McGee /məɡˈi/
+pron: Amos 'n' Andy /ˈAməs ən ˈændi/
+pron: Durante /dəɹˈænti/
+pron: Bickersons /bˈɪkəɹsənz/
 promo season: Christmas with Jack Benny, Gildersleeve and the gang, all through the holidays. Laugh Line, twelve-forty.
 opener: Starting January fourth.
 promo shows: Jack Benny, Our Miss Brooks and Gildersleeve, as they first aired. Laugh Line, twelve-forty.
@@ -272,6 +358,13 @@ promo tonight et: Tonight from seven to ten Eastern: the comedies, as they first
 promo tonight ct: Tonight from six to nine: the comedies, as they first aired. Laugh Line, twelve-forty.
 promo tonight mt: Tonight from five to eight: the comedies, as they first aired. Laugh Line, twelve-forty.
 promo tonight pt: Today from four to seven: the comedies, as they first aired. Laugh Line, twelve-forty.
+# The classic comedies added in January 2027, approved 28 Dec 2026: the shows, the daily quarter hours, and the marathons'
+# names below.
+promo more: Fibber McGee and Molly, Burns and Allen, Bob Hope and Red Skelton, as they first aired. Laugh Line, twelve-forty.
+promo quarters et: Today from five to seven Eastern: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.
+promo quarters ct: Today from four to six: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.
+promo quarters mt: Today from three to five: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.
+promo quarters pt: Today from two to four: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.
 promo saturday et: Laugh Line, twelve-forty. Saturday at one Eastern:
 promo saturday ct: Laugh Line, twelve-forty. Saturday at noon:
 promo saturday mt: Laugh Line, twelve-forty. Saturday morning at eleven:
@@ -297,8 +390,38 @@ name the-mel-blanc-show: An hour of The Mel Blanc Show.
 name the-harold-peary-show: An hour of The Harold Peary Show.
 name bright-star: An hour of Bright Star.
 name old-gold-comedy-theater: An hour of Old Gold Comedy Theater.
+name fibber-mcgee-and-molly: Three hours of Fibber McGee and Molly.
+name bob-and-ray: Three hours of Bob and Ray.
+name amos-n-andy: Three hours of Amos 'n' Andy.
+name the-fred-allen-show: Three hours of The Fred Allen Show.
+name the-burns-and-allen-show: Three hours of The Burns and Allen Show.
+name the-red-skelton-show: Three hours of The Red Skelton Show.
+name edgar-bergen-and-charlie-mccarthy: Three hours of Edgar Bergen and Charlie McCarthy.
+name the-life-of-riley: Three hours of The Life of Riley.
+name you-bet-your-life: Two hours of You Bet Your Life.
+name the-eddie-cantor-show: Two hours of The Eddie Cantor Show.
+name the-bob-hope-show: Two hours of The Bob Hope Show.
+name the-aldrich-family: Two hours of The Aldrich Family.
+name my-favorite-husband: An hour of My Favorite Husband.
+name the-adventures-of-ozzie-and-harriet: An hour of The Adventures of Ozzie and Harriet.
+name the-martin-and-lewis-show: An hour of The Martin and Lewis Show.
+name the-judy-canova-show: An hour of The Judy Canova Show.
+name it-pays-to-be-ignorant: An hour of It Pays to Be Ignorant.
+name a-date-with-judy: An hour of A Date with Judy.
+name the-alan-young-show: An hour of The Alan Young Show.
+name the-adventures-of-archie-andrews: An hour of The Adventures of Archie Andrews.
+name the-henry-morgan-show: An hour of The Henry Morgan Show.
+name blondie: An hour of Blondie.
+name the-jimmy-durante-show: An hour of The Jimmy Durante Show.
+name ethel-and-albert: An hour of Ethel and Albert.
+name the-magnificent-montague: An hour of The Magnificent Montague.
+name the-milton-berle-show: An hour of The Milton Berle Show.
+name beulah: An hour of Beulah.
+name the-bickersons: An hour of The Bickersons.
 promo christmas-greeting: Merry Christmas from Laugh Line, twelve-forty. Our jokes keep longer than the fruitcake.
 promo newyear-greeting: Happy New Year from Laugh Line, twelve-forty. New year, same old jokes.
+promo easter: An Easter show every evening this week, and on Easter Sunday, Jack Benny's Easters, one after another. Laugh Line, twelve-forty.
+promo easter-greeting: Happy Easter from Laugh Line, twelve-forty. We hid the eggs. We forget where.
 
 == gramophone bf_isabella thirteen-forty
 legal: WGPN New York. The Gramophone, thirteen-forty.
@@ -319,6 +442,8 @@ promo sacred mt: Sunday mornings from six to seven: hymns, spirituals and sacred
 promo sacred pt: Sunday mornings from five to six: hymns, spirituals and sacred songs, on seventy-eights. The Gramophone, thirteen-forty.
 promo christmas-greeting: A merry Christmas from The Gramophone, thirteen-forty.
 promo newyear-greeting: A happy New Year from The Gramophone, thirteen-forty.
+promo easter: Easter Sunday morning: hymns, carols, and the bells of Old Trinity, on seventy-eights. The Gramophone, thirteen-forty.
+promo easter-greeting: A happy Easter from The Gramophone, thirteen-forty.
 
 == storytime bf_emma fifteen hundred
 legal: WPGE New York. Story Hour, fifteen hundred.
@@ -415,6 +540,8 @@ name lafcadio-hearn: Lafcadio Hearn.
 name kate-chopin: Kate Chopin.
 promo christmas-greeting: Merry Christmas from Story Hour, fifteen hundred. Settle in, there's a story coming.
 promo newyear-greeting: Happy New Year from Story Hour, fifteen hundred, where the new year turns a page.
+promo easter: An Easter story every evening this week, and on Easter Sunday, Peter Rabbit and the Velveteen Rabbit. Story Hour, fifteen hundred.
+promo easter-greeting: Happy Easter from Story Hour, fifteen hundred. Hop in, there's a story coming.
 
 == nocturne bm_george eighty-nine point five
 legal: WNOT New York. Nocturne, eighty-nine point five.
@@ -430,6 +557,8 @@ trouble: Nocturne, eighty-nine point five. We're experiencing technical difficul
 promo season: Bach's chorales for Advent and Christmas, and his Magnificat, through the holidays. Nocturne, eighty-nine point five.
 promo christmas-greeting: Merry Christmas from Nocturne, eighty-nine point five.
 promo newyear-greeting: Happy New Year from Nocturne, eighty-nine point five.
+promo easter: Easter Sunday: the Russian Easter Overture, Bach's Easter chorales, and Mahler's Resurrection Symphony. Nocturne, eighty-nine point five.
+promo easter-greeting: Happy Easter from Nocturne, eighty-nine point five.
 
 == freeform af_bella ninety-three point three
 city: Los Angeles
@@ -444,6 +573,7 @@ sweeper: Turn it up. It's all yours. Free Form, ninety-three point three.
 trouble: Free Form, ninety-three point three. We're experiencing technical difficulties. Please stand by.
 promo christmas-greeting: Merry Christmas from Free Form, ninety-three point three.
 promo newyear-greeting: Happy New Year from Free Form, ninety-three point three.
+promo easter-greeting: Happy Easter from Free Form, ninety-three point three.
 
 == tapers bf_lily one-oh-one point nine
 city: Los Angeles
@@ -467,6 +597,8 @@ promo newyear mt: New Year's Day at six, one more New Year's concert. The Taper'
 promo newyear pt: New Year's Day at five, one more New Year's concert. The Taper's Section, one-oh-one point nine.
 promo christmas-greeting: Merry Christmas from The Taper's Section, one-oh-one point nine.
 promo newyear-greeting: Happy New Year from The Taper's Section, one-oh-one point nine. Mics up for another year.
+promo easter: Easter Sunday, the Grateful Dead at the Avalon Ballroom, on Easter Sunday, nineteen sixty-nine. The Taper's Section, one-oh-one point nine.
+promo easter-greeting: Happy Easter from The Taper's Section, one-oh-one point nine.
 
 == mission am_eric twelve hundred
 city: Houston
@@ -487,6 +619,7 @@ promo apollo mt: Christmas Eve from five-eleven: Apollo Eight in lunar orbit, as
 promo apollo pt: Christmas Eve from four-eleven: Apollo Eight in lunar orbit, as it happened, through its broadcast from the Moon. Mission Control, twelve hundred.
 promo christmas-greeting: Merry Christmas from Mission Control, twelve hundred, to all of you on the good Earth.
 promo newyear-greeting: Happy New Year from Mission Control, twelve hundred. All systems go for another year.
+promo easter-greeting: Happy Easter from Mission Control, twelve hundred, to all of you on the good Earth.
 
 == jukebox af_aoede eleven seventy
 city: Camden
@@ -523,6 +656,8 @@ year 1924-25: This week on the Jukebox, eleven seventy: nineteen twenty-four and
 promo season: Christmas Eve and Christmas Day, the Jukebox plays its Christmas records. The Jukebox, eleven seventy.
 promo christmas-greeting: Merry Christmas from The Jukebox, eleven seventy.
 promo newyear-greeting: Happy New Year from The Jukebox, eleven seventy. A new year of old records is on the way.
+promo easter: Easter Sunday, the Jukebox plays its Easter records, from every year it covers. The Jukebox, eleven seventy.
+promo easter-greeting: Happy Easter from The Jukebox, eleven seventy.
 
 == numbers bf_isabella sixty-nine twenty-five
 # Cast and approved 2 Dec: bf_isabella, all the audition's lines as written. A pirate named for its frequency: no
@@ -540,10 +675,14 @@ sweeper: Pirates, spies, and whatever else is out there. Sixty-nine twenty-five.
 trouble: Sixty-nine twenty-five. We're experiencing technical difficulties. Please stand by.
 promo christmas-greeting: Merry Christmas from sixty-nine twenty-five, wherever you are.
 promo newyear-greeting: Happy New Year from sixty-nine twenty-five. Still no license. Still here.
+promo easter: Easter Sunday: pirates heard on Easters past, and a rabbit with a station of his own. Sixty-nine twenty-five.
+promo easter-greeting: Happy Easter from sixty-nine twenty-five. Still no license. Still hiding eggs.
 
 # 840 (Matt's calls of 9 and 10 Dec 2026): WEMP, News/Talk 840, New York, at night, and KOTW, Hometown Radio 840, a
 # daytimer in Ottumwa, Iowa, by day. Voices cast and every line kept on 10 Dec, from the voice audition
-# (tools/voices/840-draft.json). Ottumwa, Wapello and Des Moines are said as locals say them.
+# (tools/voices/840-draft.json). Ottumwa, Wapello and Des Moines are said as locals say them: Wapello is WAH-puh-lo, in the
+# University of Iowa's guide to Iowa's names and Iowa Public Radio's (it was wuh-PELL-oh until 25 Dec 2026). Their Easter
+# lines and greetings are for 4 April 2027, 1999's Easter, which these two keep (approved 28 Dec 2026; tools/promos.py).
 == wemp am_liam eight-forty
 legal: WEMP New York. News Talk eight-forty.
 legal: News Talk eight-forty. WEMP New York.
@@ -554,11 +693,13 @@ sweeper: Fifty thousand watts from the heart of New York. News Talk eight-forty,
 sweeper: News at the top and bottom of every hour. News Talk eight-forty, WEMP.
 sweeper: Up late? So are we. News Talk eight-forty, WEMP.
 trouble: News Talk eight-forty, WEMP. We're experiencing technical difficulties. Please stand by.
+promo easter: Good Friday night on Coast to Coast AM: Art Bell and the politics of the crucifixion. News Talk eight-forty, WEMP.
+promo easter-greeting: Happy Easter from News Talk eight-forty, WEMP. The Easter Bunny could not be reached for comment.
 
 == kotw af_river eight-forty
 city: Ottumwa
 pron: Ottumwa /ətˈʌmwə/
-pron: Wapello /wəpˈɛlO/
+pron: Wapello /wˈɑpəlˌO/
 pron: Des Moines /dəmˈYn/
 legal: KOTW Ottumwa. Hometown Radio, eight-forty.
 legal: Hometown Radio, eight-forty. KOTW Ottumwa.
@@ -571,15 +712,236 @@ sweeper: From the banks of the Des Moines River: Hometown Radio, eight-forty, KO
 signon: Good morning. KOTW, Ottumwa, Iowa, now begins its broadcast day. KOTW is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. And now, our national anthem.
 signoff: The sun is setting over Ottumwa, and KOTW now concludes its broadcast day. KOTW is Hometown Radio, eight-forty, operating with five thousand watts, daytime only, as licensed by the Federal Communications Commission. Join us again tomorrow at sunrise. Good night.
 trouble: Hometown Radio, eight-forty, KOTW. We're experiencing technical difficulties. Please stand by.
+promo easter: Easter Sunday, we sign on with the sun and a sunrise service. Hometown Radio, eight-forty, KOTW.
+promo easter-greeting: Happy Easter from Hometown Radio, eight-forty, KOTW. The ham's in the oven, and we're on till sundown.
+# Its introductions (Matt's call of 22 Dec 2026, in the doc "KOTW's daytime lineup"): "From WKAC in Athens, Alabama, as it aired
+# in 2011." before each show from another town, every time; the swap shop's adds not to call, as its callers gave their own
+# numbers. A year's line for every year those shows aired in (tools/test_kotw_week.py holds the two together). Osceola is
+# OH-see-OH-luh, in the same two guides.
+pron: Barrington /bˈæɹɪŋtən/
+pron: Champaign /ʃæmpˈAn/
+pron: Chewelah /ʧəwˈilə/
+pron: Claxton /klˈækstən/
+pron: Decorah /dəkˈɔɹə/
+pron: DeKalb /dəkˈælb/
+pron: Elizabethtown /əlˈɪzəbəθtˌWn/
+pron: Faribault /fˈɛɹbˌO/
+pron: Gassaway /ɡˈæsəwˌA/
+pron: Greer /ɡɹˈɪɹ/
+pron: Hensley /hˈɛnzli/
+pron: Kalamazoo /kˌæləməzˈu/
+pron: Lebanon /lˈɛbənən/
+pron: Luverne /luvˈɜɹn/
+pron: Oregon /ˈɔɹəɡən/
+pron: Osceola /ˌOsiˈOlə/
+pron: Paxton /pˈækstən/
+pron: Sturgis /stˈɜɹʤəs/
+from wjzm: From WJZM in Clarksville, Tennessee,
+from wkac: From WKAC in Athens, Alabama,
+from kbnd: From KBND in Bend, Oregon,
+from kdth: From KDTH in Dubuque, Iowa,
+from korn: From KORN in Mitchell, South Dakota,
+from wqxe: From WQXE in Elizabethtown, Kentucky,
+from kqad: From KQAD in Luverne, Minnesota,
+from kgal: From KGAL in Lebanon, Oregon,
+from ksav: From KSAV, an internet station,
+from kvik: From KVIK in Decorah, Iowa,
+from kcln: From KCLN in Clinton, Iowa,
+from wpxn: From WPXN in Paxton, Illinois,
+from wnoi: From WNOI in Flora, Illinois,
+from wdws: From WDWS in Champaign, Illinois,
+from wlng: From WLNG in Sag Harbor, New York,
+from wktx: From WKTX in Cortland, Ohio,
+from wgqr: From WGQR in Elizabethtown, North Carolina,
+from wnnj: From WNNJ in Newton, New Jersey,
+from whai: From WHAI in Greenfield, Massachusetts,
+from wrir: From WRIR in Richmond, Virginia,
+from wxxq: From WXXQ in Rockford, Illinois,
+from wow: From WOW in Omaha, Nebraska,
+from krcs: From KRCS in Sturgis, South Dakota,
+from kbcw: From KBCW in Brooklyn Park, Minnesota,
+from wolt: From WOLT in Greer, South Carolina,
+from kkow: From KKOW in Pittsburg, Kansas,
+from kclc: From KCLC in Saint Charles, Missouri,
+from wlbk: From WLBK in DeKalb, Illinois,
+from wsbs: From WSBS in Great Barrington, Massachusetts,
+from kchw: From KCHW in Chewelah, Washington,
+from kdhl: From KDHL in Faribault, Minnesota,
+from wdnd: From WDND in South Bend, Indiana,
+from klbb: From KLBB in Minneapolis, Minnesota,
+from wmuk: From WMUK in Kalamazoo, Michigan,
+from kut: From KUT in Austin, Texas,
+from bps: From the Bluegrass Preservation Society in Gassaway, West Virginia,
+from jamboree: From Out of the Woods Radio in Berkeley, California,
+from hensley: From Danny Hensley in Claxton, Tennessee,
+from osceola: From the Christian Church in Osceola, Iowa,
+from farm: Farm news from Wisconsin,
+from sox: Chicago White Sox baseball,
+aired archive: by way of the Internet Archive.
+aired 1959: as it aired in nineteen fifty-nine.
+aired 1970: as it aired in nineteen seventy.
+aired 1971: as it aired in nineteen seventy-one.
+aired 1972: as it aired in nineteen seventy-two.
+aired 1974: as it aired in nineteen seventy-four.
+aired 1975: as it aired in nineteen seventy-five.
+aired 1976: as it aired in nineteen seventy-six.
+aired 1977: as it aired in nineteen seventy-seven.
+aired 1978: as it aired in nineteen seventy-eight.
+aired 1979: as it aired in nineteen seventy-nine.
+aired 1981: as it aired in nineteen eighty-one.
+aired 1990: as it aired in nineteen ninety.
+aired 1991: as it aired in nineteen ninety-one.
+aired 1992: as it aired in nineteen ninety-two.
+aired 1993: as it aired in nineteen ninety-three.
+aired 1994: as it aired in nineteen ninety-four.
+aired 1995: as it aired in nineteen ninety-five.
+aired 1996: as it aired in nineteen ninety-six.
+aired 1997: as it aired in nineteen ninety-seven.
+aired 1998: as it aired in nineteen ninety-eight.
+aired 1999: as it aired in nineteen ninety-nine.
+aired 2001: as it aired in two thousand one.
+aired 2002: as it aired in two thousand two.
+aired 2004: as it aired in two thousand four.
+aired 2005: as it aired in two thousand five.
+aired 2006: as it aired in two thousand six.
+aired 2008: as it aired in two thousand eight.
+aired 2009: as it aired in two thousand nine.
+aired 2010: as it aired in twenty-ten.
+aired 2011: as it aired in twenty-eleven.
+aired 2012: as it aired in twenty-twelve.
+aired 2013: as it aired in twenty-thirteen.
+aired 2014: as it aired in twenty-fourteen.
+aired 2015: as it aired in twenty-fifteen.
+aired 2016: as it aired in twenty-sixteen.
+aired 2017: as it aired in twenty-seventeen.
+aired 2018: as it aired in twenty-eighteen.
+aired 2019: as it aired in twenty-nineteen.
+aired 2020: as it aired in twenty-twenty.
+aired 2021: as it aired in twenty twenty-one.
+aired 2022: as it aired in twenty twenty-two.
+aired 2023: as it aired in twenty twenty-three.
+aired 2024: as it aired in twenty twenty-four.
+aired 2025: as it aired in twenty twenty-five.
+aired 2026: as it aired in twenty twenty-six.
+after dial: Those deals are long gone, so please don't call.
+
+# The two pirates of 4 January 2027, 558 AM (the ships of the North Sea) and 87.9 FM (San Francisco's Pirate Cat Radio and other
+# cities' pirates). Voices cast and every line kept on 27 Dec 2026, from the voice audition (tools/voices/am558-draft.json and
+# fm879-draft.json). Named for their frequencies, as 6925 is: no call letters or city of license.
+== am558 bf_alice five-five-eight
+city:
+pron: Mi /mˈi/ /mˈiː/
+pron: Amigo /əmˈiɡO/ /əmˈiːɡQ/
+pron: Laissez /lˈɛsA/ /lˈɛsA/
+pron: Faire /fˈɛɹ/ /fˈɛː/
+pron: Mebo /mˈibO/ /mˈiːbQ/
+legal: Five-five-eight. The pirate ships of the North Sea.
+legal: This is five-five-eight, anchored just outside the three-mile limit.
+legal: You're listening to five-five-eight. They've asked us to stop, but we can't hear them from out here.
+sweeper: Rock and roll, at anchor. Five-five-eight.
+sweeper: Caroline, Northsea, Laser and the rest, as they sounded at sea. Five-five-eight.
+sweeper: Three miles out, with a thousand records aboard. Five-five-eight.
+sweeper: If the record skips, blame the weather. Five-five-eight.
+sweeper: No license, no neighbors, no way to the shops. Five-five-eight.
+sweeper: Force nine gales and number one hits. Five-five-eight.
+promo easter: Easter weekend, Radio Caroline counts down its Top Five Hundred, as it did in nineteen eighty-four. Five-five-eight.
+promo easter-greeting: Happy Easter from five-five-eight. No rabbits aboard, just gulls.
+trouble: Five-five-eight. We're experiencing technical difficulties. Please stand by.
+# Its introductions, as KOTW's: the ship's or the fort's line, then the year's, before every tape.
+# A tape with no year ends with the archive's line.
+from caroline: From Radio Caroline in the North Sea,
+from north: From Radio Caroline North, off the Isle of Man,
+from south: From Radio Caroline South, off the Essex coast,
+from atlanta: From Radio Atlanta, aboard the Mi Amigo,
+from london: From Radio London, aboard the Galaxy,
+from england: From Swinging Radio England, aboard the Laissez Faire,
+from britain: From Britain Radio, aboard the Laissez Faire,
+from 355: From Radio Three-Five-Five, aboard the Laissez Faire,
+from scotland: From Radio Scotland, aboard the Comet,
+from 270: From Radio Two-Seven-Oh, off the Yorkshire coast,
+from sutch: From Radio Sutch, on a fort in the Thames Estuary,
+from invicta: From Radio Invicta, on a fort in the Thames Estuary,
+from king: From King Radio, on a fort in the Thames Estuary,
+from city: From Radio City, on a fort in the Thames Estuary,
+from essex: From Radio Essex, on a fort in the Thames Estuary,
+from 390: From Radio Three-Nine-Oh, on a fort in the Thames Estuary,
+from northsea: From Radio Northsea International, aboard the Mebo Two,
+from seagull: From Radio Seagull, aboard the Mi Amigo,
+from atlantis: From Radio Atlantis, aboard the Jeanine,
+from laser: From Laser Five-Five-Eight, aboard the Communicator,
+from hits: From Laser Hot Hits, aboard the Communicator,
+aired archive: as a listener taped it.
+aired 1964: as it aired in nineteen sixty-four.
+aired 1965: as it aired in nineteen sixty-five.
+aired 1966: as it aired in nineteen sixty-six.
+aired 1967: as it aired in nineteen sixty-seven.
+aired 1968: as it aired in nineteen sixty-eight.
+aired 1969: as it aired in nineteen sixty-nine.
+aired 1970: as it aired in nineteen seventy.
+aired 1971: as it aired in nineteen seventy-one.
+aired 1972: as it aired in nineteen seventy-two.
+aired 1973: as it aired in nineteen seventy-three.
+aired 1974: as it aired in nineteen seventy-four.
+aired 1975: as it aired in nineteen seventy-five.
+aired 1976: as it aired in nineteen seventy-six.
+aired 1977: as it aired in nineteen seventy-seven.
+aired 1978: as it aired in nineteen seventy-eight.
+aired 1979: as it aired in nineteen seventy-nine.
+aired 1980: as it aired in nineteen eighty.
+aired 1983: as it aired in nineteen eighty-three.
+aired 1984: as it aired in nineteen eighty-four.
+aired 1985: as it aired in nineteen eighty-five.
+aired 1986: as it aired in nineteen eighty-six.
+aired 1987: as it aired in nineteen eighty-seven.
+aired 1988: as it aired in nineteen eighty-eight.
+aired 1989: as it aired in nineteen eighty-nine.
+aired 1990: as it aired in nineteen ninety.
+
+== fm879 af_kore eighty-seven nine
+city:
+legal: Eighty-seven nine. Pirate radio, from the far left of the dial.
+legal: This is eighty-seven nine, broadcasting from the back of a café in San Francisco.
+legal: You're listening to eighty-seven nine. The F C C would rather you didn't.
+sweeper: No license, no playlist, no dress code. Eighty-seven nine.
+sweeper: Punk, politics, and whoever walked in for coffee. Eighty-seven nine.
+sweeper: Run by volunteers, fueled by espresso. Eighty-seven nine.
+sweeper: San Francisco's pirates, and their friends from Boulder to Brooklyn. Eighty-seven nine.
+sweeper: If it sounds like they're making it up as they go, they are. Eighty-seven nine.
+sweeper: Small transmitter, big mouths. Eighty-seven nine.
+promo easter: Easter weekend, the way Pirate Cat Radio spent it in twenty-ten, with an Easter show from Boulder. Eighty-seven nine.
+promo easter-greeting: Happy Easter from eighty-seven nine. The café's open, and so is the microphone.
+trouble: Eighty-seven nine. We're experiencing technical difficulties. Please stand by.
+# Its introductions, before a show from another city. Pirate Cat's own have the station's name instead.
+from glr: From Green Light Radio in Boulder, Colorado,
+from kbfr: From Boulder Free Radio in Colorado,
+from frsc: From Free Radio Santa Cruz in California,
+from kaos: From KAOS Radio in Austin, Texas,
+from olympia: From Free Radio Olympia in Washington,
+from ny: From the pirates of New York,
+aired archive: by way of the Internet Archive.
+aired 2006: as it aired in two thousand six.
+aired 2007: as it aired in two thousand seven.
+aired 2008: as it aired in two thousand eight.
+aired 2009: as it aired in two thousand nine.
+aired 2010: as it aired in twenty-ten.
+aired 2011: as it aired in twenty-eleven.
+aired 2012: as it aired in twenty-twelve.
+aired 2013: as it aired in twenty-thirteen.
+aired 2014: as it aired in twenty-fourteen.
+aired 2015: as it aired in twenty-fifteen.
+aired 2016: as it aired in twenty-sixteen.
+aired 2017: as it aired in twenty-seventeen.
+aired 2018: as it aired in twenty-eighteen.
+aired 2019: as it aired in twenty-nineteen.
 
 # 840's newscasts (Matt's calls of 10 Dec 2026, in the 840 doc), each read by its anchor, as cast that day: a block
 # "== news KEY voice", then the newscast's own lines, recorded once and reused every day, around the day's stories:
 #   open, close:      the newscast's opens and closes; a newscast that gives the time (WEMP News, Eastern) has one for
 #                     each half hour, "open 702" read "seven oh two", on a twelve-hour clock, the same at 7 AM and 7 PM
-#   wxopen, wxclose:  its weather's, after it, read by its anchor; the closes give the time too
+#   wxopen, wxclose:  its weather's, after it, read by its anchor; WEMP News's closes give the time too
 # Each newscast opens with its sounder (tools/jingles/jingles.json): NND News Radio's under Claire Whitmore's open, WEMP
-# News's before Joanna Sterling's. The renderer checks each block: an open names the service and its anchor, a time is
-# said in words, and every half hour has its lines.
+# News's before Joanna Sterling's, KOTW News's before Dale Ostrander's. The renderer checks each block: an open names the
+# service and its anchor, a weather close who signs it, a time is said in words, and every half hour has its lines.
 == news nnd af_sarah
 open: NND News Radio, I'm Claire Whitmore.
 close: This is NND News Radio.
@@ -658,3 +1020,13 @@ wxclose 1106: It's eleven oh six. Next news in thirty minutes. I'm Joanna Sterli
 open 1131: WEMP News, I'm Joanna Sterling. It's eleven thirty-one, here are our top stories.
 close 1132: It's eleven thirty-two, weather next.
 wxclose 1134: It's eleven thirty-four. Next news in thirty minutes. I'm Joanna Sterling, News Talk eight-forty, WEMP.
+
+== news kotwnews am_fenrir
+city: Ottumwa
+pron: Ottumwa /ətˈʌmwə/
+pron: Wapello /wˈɑpəlˌO/
+pron: Des Moines /dəmˈYn/
+open: KOTW News, I'm Dale Ostrander. These are today's top stories.
+close: I'm Dale Ostrander, Hometown Radio, eight-forty, KOTW News.
+wxopen: The KOTW forecast for Wapello County.
+wxclose: That's your forecast from Hometown Radio, eight-forty, KOTW.

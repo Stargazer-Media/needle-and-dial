@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/07-weeks.js, part of the schedule engine (src/engine.js): The weeks: snapshots, levels, the load gap and breaks, the scheduler the page and the tools ask, and the
 // engine's names for the tools.
 
@@ -82,8 +83,10 @@ const withBreak = (P, brk) => (brk ? Object.defineProperty(P, 'brk', { value: br
 // promo windows, the ads, Christmas and New Year's, the Jukebox's stub) and each station's records come in a file of
 // their own beside it (PART_KEYS, tools/build.py parts_out), so a station plays once its own file is in, not after
 // all of them. parseCatalog reads every station's lists, so one whose file isn't in yet stands in empty (SKELETON;
-// Mission Control's and 6925's are left out, as before their first weeks) and isn't on the air until it is.
-const PART_KEYS = OTR.concat(['gramophone', 'storytime', 'tapers', 'nocturne', 'freeform', 'mission', 'numbers']);
+// Mission Control's, 6925's and a talk station's are left out, as before their first weeks) and isn't on the air until it
+// is. The talk stations' came to files of their own on 29 Dec 2026 (audit P10): with 840's two and the pirates' in it, the
+// week's file would have been 113 KB compressed from 11 January, and every listener waits for that one.
+const PART_KEYS = OTR.concat(['gramophone', 'storytime', 'tapers', 'nocturne', 'freeform', 'mission', 'numbers'], TABLE.stations.filter((s) => s.type === 'talk').map((s) => s.key));
 const SKELETON = Object.assign(Object.fromEntries(OTR.map((k) => [k, { s: [] }])), { gramophone: { e: [] }, storytime: { s: [], p: [] }, tapers: { s: [] }, nocturne: { w: [], f: [] }, freeform: { s: [] } });
 // A part read alone, for its levels (k '' is the week's file, its shared lists): the same reading for the build that
 // packs its levels and the page that unpacks them, so each item's list is in the same order on both.
@@ -212,10 +215,11 @@ function crateLeftOff(snaps, w) {
 }
 // Filler for the rest of a slot whose recording can't play (it won't load, or it ends early): the
 // station's own filler, packed like a scheduled gap, without the files in `skip` (URLs), and the same
-// choice for the same seed.
+// choice for the same seed. A talk station's is what its breaks draw on, but for what airs on days of its own (days: a
+// Christmas commercial).
 function fillerFor(S, P, secs, seed, skip) {
-  const names = S.type === 'music' ? [S.songs] : S.fill.map(([name]) => name);
-  const items = names.flatMap((n) => P[n] || []).filter((x) => !(skip && skip.has(ia(x.id, x.f))));
+  const pools = S.type === 'music' ? P[S.songs] || [] : S.type === 'talk' ? talkFill(S, P).filter((x) => !x.days) : S.fill.flatMap(([name]) => P[name] || []);
+  const items = pools.filter((x) => !(skip && skip.has(ia(x.id, x.f))));
   const pool = new Pool(items, rng(seed)), long = pool.a.reduce((m, x) => Math.max(m, x.d), 0), used = new Set(), out = [];
   const add = (it) => { out.push(...(it.set || [it])); used.add(it.t); left -= it.d; }; // a record in parts: its parts, in order
   let left = secs;
@@ -244,8 +248,10 @@ function makeScheduler(P, opt = {}) {
   // the listing before it, or a break inside it.
   const isStart = (S, g) => S.type === 'music' ? (g.k === 'music') : (g.k === 'prog' && (!g.pi || !!g.joined)) || ((g.k === 'signon' || g.k === 'signoff') && !g.n);
   const goesOn = (g) => (g.pi > 0 && !g.joined) || g.pi === -1 || ((g.k === 'signon' || g.k === 'signoff') && g.n > 0);
-  // A listing's time: a talk show's from its slot's start, its opening break with it (at0, 06-talk.js); else its start.
-  const listAt = (g) => (g.at0 != null && !g.joined ? g.at0 : g.s);
+  // A listing's time: a talk show's from its slot's start, its opening break with it (at0, 06-talk.js); else its start, or
+  // the minute it's heard from, when only the load gap ahead of its recording (lead) comes before that minute: a season's
+  // program set for 6:30 (holSet) is listed at 6:30, not at 6:29.
+  const listAt = (g) => { if (g.at0 != null && !g.joined) return g.at0; const m = Math.ceil(g.s / 60) * 60; return g.k === 'prog' && g.lead && m - g.s <= g.lead ? m : g.s; };
   // In a talk show's opening break: the show it opens, which is on now.
   const opening = (c) => { for (let j = c.i + 1; j < c.segs.length && j <= c.i + 80; j++) { const g = c.segs[j]; if (g.k === 'prog') return !g.pi && g.at0 != null && !g.joined && g.at0 <= c.segs[c.i].s ? g : null; } return null; };
   // The next n program starts after now, before until if given: a list of what's next that names only a time stops a day
@@ -261,7 +267,7 @@ function makeScheduler(P, opt = {}) {
   // the next week (13 Dec 2026); a day that runs past the turn of the week, west of Eastern, does.
   const between = (S, from, to) => {
     const out = []; let { segs, i, base, week } = at(S, from), cur = null;
-    if (base + segs[i].s < from) i++;
+    if (base + Math.max(segs[i].s, listAt(segs[i])) < from) i++;
     for (let guard = 0; guard < 200000; guard++, i++) {
       if (i >= segs.length) { week++; base = weekStart(week); if (base >= to) break; segs = forWeek(S, week); i = 0; }
       const g = segs[i], t = base + g.s;
@@ -277,5 +283,5 @@ function makeScheduler(P, opt = {}) {
 
 // In Node (the tools), what they use, for require(); the page has these as its script's own names.
 if (typeof module === 'object' && module && module.exports) {
-  module.exports = { PART_KEYS, SKELETON, packPart, unpackPart, assembleWeek, partsMissing, FIRST, holTargets, holLists, holDay, HOL_ONE_ORDER, HOL_SET, holSet, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, promoTake, promoPass, promoZone, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN, buildTalk, talkClock, talkSlots, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, NEWS_TOP, NEWS_BOTTOM, NEWS_WX, NEWS_ADS, NEWS_HALF, NEWS_NET, OTTUMWA, sunAt, centralOffset, ottumwaDay, daytimerDay, daytimerOn, holds, frameDaytimer };
+  module.exports = { PART_KEYS, SKELETON, packPart, unpackPart, assembleWeek, partsMissing, FIRST, holTargets, holLists, holDay, HOL_ONE_ORDER, HOL_SET, holSet, feedEndsOf, jukeItems, levelOrder, TABLE, WEEK, EPOCH, DAY, weekStart, weekLen, weekAt, STATIONS, nameOf, onAir, parseCatalog, buildStation, makeScheduler, schedulerFor, ia, details, rng, hash, ID, QH, HOUR, canStart, fillerFor, joinParts, lostPart, weekOf, excludeFiles, loadSnapshots, applyLevels, applyGap, withBreak, breakFor, annPick, annFits, annChime, annChoose, annSoft, annOwn, introTake, INTRO_JOIN, promoTake, promoPass, promoZone, cityDay, easternOffset, PROMO_SPACE, PROMO_JOIN, softWeek, spaceWeek, SPACE, lateWeek, LATE_BY, lateStart, spacingBefore, crateLeftOff, OTR, cdChapters, CD_PER_DAY, ANN_TAIL, CHIME_GAP, CHIME_LEN, FEED_CUT, FEED_BREAKS, feedSlots, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, shutOf, Q_PRE, Q_POST, Q_LEN, buildTalk, talkClock, talkSlots, TALK_HARD, TALK_FREE, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, NEWS_TOP, NEWS_BOTTOM, NEWS_WX, NEWS_ADS, NEWS_HALF, NEWS_NET, OTTUMWA, sunAt, centralOffset, ottumwaDay, daytimerDay, daytimerOn, holds, frameDaytimer };
 }

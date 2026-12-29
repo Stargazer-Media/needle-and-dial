@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """The Internet Archive, as every survey and lookup script asks it (audit M4, 4 Dec 2026).
 
 Each station's scripts had their own copy of the same request and retry loop, and a fix to one never reached the
@@ -15,7 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-REPO = 'https://github.com/mattforney/needle-and-dial'
+REPO = 'https://github.com/Stargazer-Media/needle-and-dial'
 BUSY = {429, 500, 502, 503, 504}
 OPEN = urllib.request.urlopen  # what makes the request; a test puts a fake one here
 SLEEP = time.sleep

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // src/engine/02-breaks.js, part of the schedule engine (src/engine.js): Station breaks: the recorded voices, chimes, jingles and Quindar tones; the promos and their windows; where a
 // program may start after a break.
 
@@ -23,8 +24,11 @@ function annPick(list, seg, room) { for (let j = 0; j < list.length; j++) { cons
 // A sweeper for one year only (the Jukebox names each week's year) airs only in a week of that year (seg.yr).
 // A break the week gave a promo (seg.pr, promoPass) plays it, in the listener's zone's take (zone, promoZone), where
 // the station has every recording it needs and they fit; otherwise the station's sweeper, as before.
+// So does the break before another town's show (seg.fr, 06-talk.js), with its introduction (introTake).
 const annChoose = (a, seg, room, zone) => (seg.k === 'id' ? annPick(a.top || [], seg, room) || annPick(a.legal || [], seg, room)
-  : (seg.pr && ((x) => x && annFits(x, room) ? x : null)(promoTake(a, seg, zone))) || annPick((a.sweeper || []).filter((c) => !c.yr || c.yr === seg.yr), seg, room));
+  : ((x) => (x && annFits(x, room) ? x : null))(annOwn(a, seg, zone)) || annPick((a.sweeper || []).filter((c) => !c.yr || c.yr === seg.yr), seg, room));
+// The take a break has of its own, if the station has every recording it needs: its show's introduction, or its promo.
+const annOwn = (a, seg, zone) => (seg.fr ? introTake(a, seg) : seg.pr ? promoTake(a, seg, zone) : null);
 // Promos (Matt's calls of 7 Dec 2026, in the doc "Sweepers for the program blocks: scripts"). tools/promos.py works out,
 // from each week's snapshot, when each of a station's lines may air (the catalog's pw: [start, end, line, name, opener],
 // seconds into the week): Christmas's until their moments, a "tonight" line on the days its block plays, until it
@@ -51,10 +55,30 @@ function promoTake(a, seg, z) {
   const pre = opener ? find('opener', () => true) : null, post = name ? find('names', (c) => c.nm === name) : null;
   if (!take || (opener && !pre) || (name && !post)) return null;
   const parts = [pre, take, post].filter(Boolean);
-  if (parts.length === 1) return take;
+  return parts.length === 1 ? take : annJoined(parts);
+}
+// Recordings said one after another as one pick, whose parts the page joins (their at: seconds into the pick), each voice
+// starting its gap after the one before it: PROMO_JOIN, or gaps[i] before part i.
+function annJoined(parts, gaps = []) {
   let at = 0;
-  const placed = parts.map((c, i) => { const o = i ? at + PROMO_JOIN - (c.v0 || 0) : 0; at = o + c.end; return Object.assign({}, c, { at: Math.max(0, o) }); });
+  const placed = parts.map((c, i) => { const o = i ? at + (gaps[i] || PROMO_JOIN) - (c.v0 || 0) : 0; at = o + c.end; return Object.assign({}, c, { at: Math.max(0, o) }); });
   return { id: parts.map((c) => c.id).join('+'), parts: placed, end: at };
+}
+// Introductions (Matt's call of 22 Dec 2026, in the doc "KOTW's daytime lineup"): a show from another town is introduced
+// every time by its town and the year it aired, as those shows say their own call letters and run their own stations' local
+// commercials: "From WKAC in Athens, Alabama," "as it aired in 2011." seg.fr is [town, year, after]: the town's
+// recording (from), the year's (aired), INTRO_JOIN after it, or for a show with no date "by way of the Internet Archive"
+// (aired's archive); and what the show asks for after them (after: the swap shop's, not to call). Null if the station
+// lacks any of them. A pirate's, whose every recording is another station's (06-talk.js freeSlot), marks it with a fourth,
+// for its own name first ("Five fifty-eight. From Radio Caroline, as it aired in 1973."): its plain IDs in turn, where the
+// break (seg.d) has room for one.
+const INTRO_JOIN = 0.2;
+function introTake(a, seg) {
+  const [town, year, after, named] = seg.fr, find = (list, nm) => (a[list] || []).find((c) => c.nm === nm);
+  const parts = [find('from', town), find('aired', year || 'archive'), ...(after ? [find('after', after)] : [])];
+  if (!parts.every(Boolean)) return null;
+  const id = named ? annSoft(a, seg.n) : null, led = id && annJoined([id, ...parts], [0, PROMO_JOIN, INTRO_JOIN]);
+  return led && annFits(led, seg.d) ? led : annJoined(parts, [0, INTRO_JOIN]);
 }
 // Gives every other sweeper break in a station's week (segs, built) to the line that aired longest ago among those whose
 // windows hold its moment (P.pw for week `week`), none again within PROMO_SPACE: the break's pr is [line, name, opener].
@@ -98,15 +122,19 @@ function idFirst(B, items, pb = ID) {
   const t = B + pb - (items[0].lead || 0), top = (Math.floor(t / HOUR) + 1) * HOUR, end = t + items[0].d;
   return end > top && top - t <= end - top;
 }
-function startFor(S, b, t, least, pb = ID, soft = false, wins = null) {
+// late: whether the program may start a little after a mark that has just gone by, right behind the one before (lateStart).
+function startFor(S, b, t, least, pb = ID, soft = false, wins = null, late = false) {
   const bad = (g) => g > 60 && g < least, first = Math.ceil(t / 300) * 300;
+  const ends = (B) => { // whether it can end where it would: clear of the block hours, and of a gap before the top of the hour that nothing fills
+    const E = endOf(B, b.pg.items, pb, soft);
+    return !(wins && wins.some(([a, e]) => B < e && E > a)) && !bad(Math.ceil(E / HOUR) * HOUR - E);
+  };
+  if (late && lateStart(b.d, Math.ceil(t), pb) && ends(Math.ceil(t))) return Math.ceil(t);
   for (let B = first; B < first + 12 * HOUR; B += 300) {
     if (!canStart(S, b.d, B, pb) || bad(B - t)) continue;
     if (S.free) return B; // no top of the hour to reach
     if (!soft && idFirst(B, b.pg.items, pb)) continue;
-    const E = endOf(B, b.pg.items, pb, soft);
-    if (wins && wins.some(([a, e]) => B < e && E > a)) continue;
-    if (!bad(Math.ceil(E / HOUR) * HOUR - E)) return B;
+    if (ends(B)) return B;
   }
   let B = first; while (!canStart(S, b.d, B, pb)) B += 300; return B; // none avoids it: the audit will say so
 }

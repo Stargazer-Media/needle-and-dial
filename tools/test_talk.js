@@ -1,8 +1,10 @@
+// SPDX-License-Identifier: MPL-2.0
 // The night station's week (type 'talk', src/engine/06-talk.js): each show in its slot of the grid, on its own program
 // clock (Matt's calls of 9 Dec 2026). A week built from a catalog made here, with recordings of known lengths and
 // pauses, held to the clock's rules:
 //   - the week is whole, each segment after the last, and the legal ID is at every top of the hour, at :00 exactly,
 //     once, and nowhere else;
+//   - each piece has the date its show aired, or its recording's own where the catalog gives it one;
 //   - a show plays its recordings in order, each piece where the last stopped, the first piece its start (pi 0) and the
 //     breaks between them the show's (pi -1), so the schedule's lists give it as one program from its start to its end;
 //   - the top of the hour's break runs from :00 to its length's end on every clock, one that names it or not;
@@ -11,17 +13,22 @@
 //     end of a recording, or at the mark itself where the talk has no pause near it;
 //   - a clock with no break near :30 (The Other Side of Midnight's) has none there;
 //   - a show that runs long stops before its slot's end; one that runs short leaves fill to it, the ID at each hour;
+//   - the bytes a recording is loaded by (tools/mp3_marks.py) go with every piece of it, which has its own first and last
+//     second, for the page to load it by (src/page/08-bytes.js);
 //   - no stretch of commercials and announcements plays two of one sponsor's, and one that opens with a slate starts
 //     past it, to its end;
 //   - the same catalog gives the same week.
 //   - a show on its own points (pieces due at seconds after its slot's start, where its own breaks were): each piece's
 //     sound starts at its due where the show got there in time, else after the liner alone; nothing of a station's
 //     recording is lost between its cuts; a piece that would run into a top of the hour stops at its pause nearest
-//     before :00 and goes on after the legal ID and the liner; the slot's end stops the show at a pause before it.
+//     before :00 and goes on after the legal ID and the liner; the slot's end stops the show at a pause before it, but one
+//     that's over right as its slot is plays whole;
+//   - the news, on the night station and in the daytimer's own order (below);
+//   - a recording that won't play is stood in for by the station's own commercials and announcements.
 //   node tools/test_talk.js
 'use strict';
 const api = require('../src/engine.js');
-const { parseCatalog, applyLevels, applyGap, withBreak, buildStation, makeScheduler, weekStart, weekLen, weekOf, HOUR, TALK_HARD, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, talkClock, SKELETON } = api;
+const { parseCatalog, applyLevels, applyGap, withBreak, buildStation, fillerFor, makeScheduler, weekStart, weekLen, weekOf, HOUR, TALK_HARD, TALK_FREE, TALK_FLOAT, TALK_EDGE, TALK_TOP, TALK_FILL_MAX, talkClock, SKELETON } = api;
 let fail = 0;
 const bad = (m) => { fail++; console.log('FAIL', m); };
 const DAY = 86400;
@@ -50,7 +57,7 @@ function episode(id, secs, n = 1, quiet = true) {
 }
 const at = (day, h) => day * DAY + h * HOUR; // seconds into the week: day 0 is Monday, the hour Eastern
 const slots = [
-  { a: at(0, 1), e: at(0, 5), sh: 'bell', dt: '1998-12-14', p: episode('bell-mon', 2.7 * HOUR) }, // fits: about 3 h 43 min of air
+  { a: at(0, 1), e: at(0, 5), sh: 'bell', dt: '1998-12-14', p: episode('bell-mon', 2.7 * HOUR).map((x) => Object.assign(x, { by: [0, 0, -324, 155520000] })) }, // fits: about 3 h 43 min of air; it's loaded by its bytes
   { a: at(1, 1), e: at(1, 5), sh: 'bell', dt: '1998-12-15', p: episode('bell-tue', 4.2 * HOUR) }, // runs long
   { a: at(2, 1), e: at(2, 5), sh: 'bell', dt: '1998-12-16', p: episode('bell-wed', 1.4 * HOUR) }, // runs short
   { a: at(3, 1), e: at(3, 5), sh: 'bell', dt: '1998-12-17', p: episode('bell-thu', 2.8 * HOUR, 3) }, // three files, an hour's each
@@ -77,9 +84,13 @@ const pod = [1, 2, 3].map((n) => recording('own-pod', `pod-${n}.mp3`, 2200));
 const POD = [[pod[0], 0, 700, 360], [pod[0], 700, 2200, 1300], [pod[1], 0, 900, 3200], [pod[1], 900, 1500, 3900], [pod[2], 0, 2200, 5400]];
 // A night's show cut short by its week's end (a short week clips its slot): its second hour is due after it
 const cut = recording('own-cut', 'cut.mp3', 3000);
+// A short show that's over right as its slot is, its last second tight to its host's last word
+const fit = recording('own-fit', 'fit.mp3', 1491.6);
 slots.push(
   { a: at(0, 6), e: at(0, 8), sh: 'own', dt: '2010-12-13', p: KEPT.map(([r0, r1]) => ({ i: 'own-kcaa', e: `${kcaa}|7500|A station's morning|${r0}|${r1}`, due: r0 })) },
   { a: at(1, 15), e: at(1, 17), sh: 'own', dt: '2009-12-15', p: POD.map(([f, r0, r1, due]) => ({ i: 'own-pod', e: `${f}|2200|An hour of a podcast|${r0}|${r1}`, due })) },
+  { a: at(2, 15), e: at(2, 15.5), sh: 'own', dt: '2011-12-16', p: [{ i: 'own-fit', e: `${fit}|1492|A show that fits its slot|0|1491.6`, due: 308 }] },
+  { a: at(3, 15), e: at(3, 16), sh: 'own', dt: '1998-04-09', p: [{ i: 'own-two', e: `${recording('own-two', 'show.mp3', 1500)}|1500|A show|0|1500`, due: 360 }, { i: 'own-two', e: `${recording('own-two', 'clip.mp3', 400)}|400|A clip from another day|0|400`, due: 2100, dt: '1998-04-00' }] },
   { a: L - HOUR, e: L, sh: 'own', dt: '2015-12-08', p: [[0, 1500, 360], [1500, 3000, 3960]].map(([r0, r1, due]) => ({ i: 'own-cut', e: `${cut}|3000|A night cut short|${r0}|${r1}`, due })) },
 );
 const spots = [];
@@ -145,6 +156,7 @@ for (const sl of P.talk_clear) {
     if (g.d !== GAP + Math.ceil(g.out - g.skip)) bad(`${label}: a piece of ${g.d} s for ${(g.out - g.skip).toFixed(1)} s of its file and its load gap`);
     pos = g.out;
   });
+  for (const g of pieces) if (sl.items[0].by && !(g.by === sl.items[0].by && g.skip >= 0 && g.out > g.skip)) bad(`${label}: the piece at ${fmt(g.s)}, ${g.skip} to ${g.out} s, without its recording's bytes`);
   // between the first piece and the last, nothing but the show's own breaks
   const first = inSlot.indexOf(pieces[0]), last = inSlot.indexOf(pieces[pieces.length - 1]);
   for (const g of inSlot.slice(first, last + 1)) if (g.k !== 'prog' && g.pi !== -1) bad(`${label}: a ${g.k} at ${fmt(g.s)} inside the show isn't marked the show's (pi -1)`);
@@ -210,9 +222,9 @@ for (const sl of P.talk_clear) {
       const ins = mine.slice(mine.indexOf(g) + 1, mine.indexOf(next));
       if (!ins.some((x) => x.k === 'id' && x.s === h) || ins[ins.length - 1].k !== 'imaging') bad(`${label}: around the top of the hour at ${fmt(h)}, ${ins.map((x) => x.k).join(', ')}`);
     });
-    // nothing past the slot's end
+    // nothing past the slot's end, nor past a second before it where that cuts the show short
     const last = pieces[pieces.length - 1];
-    if (last.s + last.d > sl.e - 1) bad(`${label}: the show runs to ${fmt(last.s + last.d)}, past a second before its slot's end`);
+    if (last.s + last.d > sl.e - (last.out < last.e0 ? 1 : 0)) bad(`${label}: the show runs to ${fmt(last.s + last.d)}, past ${last.out < last.e0 ? "a second before its slot's end" : "its slot's end"}`);
   }
   // the station's recording: every second of its stretches plays, each where it was (its cuts the breaks)
   const st = P.talk_clear.find((x) => x.items[0].id === 'own-kcaa'), got = segs.filter((g) => g.k === 'prog' && g.id === 'own-kcaa');
@@ -225,6 +237,9 @@ for (const sl of P.talk_clear) {
   const third = pd.find((g) => g.f === pod[1] && g.skip === 900), sl2 = P.talk_clear.find((x) => x.items[0].id === 'own-pod');
   if (!third || third.s <= sl2.a + 3900 - lead) bad(`the podcast's late stretch plays at ${third ? fmt(third.s) : 'no time'}, not after the stretch before it`);
   if (!pd.some((g) => g.f === pod[2] && g.out < 2200 - 1)) bad("the podcast's last stretch isn't cut short by its slot's end");
+  // the show that's over right as its slot is: to its last second
+  const ft = segs.filter((g) => g.k === 'prog' && g.id === 'own-fit'), sl4 = P.talk_clear.find((x) => x.items[0].id === 'own-fit');
+  if (ft.length !== 1 || ft[0].out !== 1491.6 || ft[0].s + ft[0].d !== sl4.e) bad(`the show that fits its slot plays ${ft.map((g) => `${g.skip}-${g.out} until ${fmt(g.s + g.d)}`).join(', ') || 'nothing'}, not 0-1491.6 until ${fmt(sl4.e)}`);
   // the night cut short: its first hour plays, its second (due past the slot's end) doesn't, and nothing of it runs past the slot
   const ct = segs.filter((g) => g.id === 'own-cut'), sl3 = P.talk_clear.find((x) => x.items[0].id === 'own-cut');
   if (ct.length !== 1 || ct[0].out !== 1500) bad(`the night cut short plays ${ct.map((g) => `${g.skip}-${g.out}`).join(', ') || 'nothing'}, not its first hour alone`);
@@ -265,6 +280,12 @@ if (JSON.stringify(talkClock({ c: NO_TOP })[0]) !== JSON.stringify(TALK_TOP)) ba
   }
   const last = pieces[pieces.length - 1], tail = segs.filter((g) => g.s >= last.s + last.d && g.s < sl.e && isSpot(g)).reduce((a, g) => a + g.d, 0);
   if (tail > 400) bad(`after the first hour again, ${tail} s of fill before the block ends at ${fmt(sl.e)}`);
+}
+// Each piece's date: its show's, or its recording's own.
+{
+  const own = segs.filter((g) => g.id === 'own-two'), wrong = segs.filter((g) => g.k === 'prog' && g.id !== 'own-two' && g.y !== P.talk_clear.find((x) => g.s >= x.a && g.s < x.e).dt);
+  if (own.map((g) => `${g.f} ${g.y}`).join() !== 'show.mp3 1998-04-09,clip.mp3 1998-04-00') bad(`a slot with a recording from another day: ${own.map((g) => `${g.f} ${g.y}`).join()}`);
+  if (wrong.length) bad(`${wrong.length} pieces without their show's date, ${wrong[0].f} ${wrong[0].y}`);
 }
 // The night with no pauses measured stops at the marks themselves.
 {
@@ -435,6 +456,123 @@ const newsDec = newsWeek(week, 'the news');
 if (!newsDec.some((g) => g.nw === 'nnd-top') || !newsDec.some((g) => g.nw === 'nnd-bottom')) bad('the news: no top or no half hour of the hour news in the week');
 // the week the clocks change (Sunday 14 March 2027, 2 AM Eastern): 167 hours, the hours after it an hour on
 newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
+// The daytimer's news (dayNews, Matt's calls for KOTW): a station whose line gives its newscast's times too (newsAt,
+// Central, Monday to Friday). At each top of the hour whose break holds it, right after the legal ID: the network's 2:00,
+// 30 to 66 seconds of commercials, the station's own 3:00 where the hour is one of its times, its weather 1:00. At each
+// of its other times a break holds, its own newscast, from the time to eight minutes past it, once; none on a weekend.
+// None at all in a game (nn), only the legal ID on the hour, and again once it's over. A day airs what it has: one
+// without the weather has the rest. The shows play exactly as they do without it.
+{
+  const wkD = weekOf('2027-04-26'), base = weekStart(wkD), Lw = weekLen(wkD), ct = (day, h, m = 0) => day * DAY + (h + 1) * HOUR + m * 60; // Central, an hour behind Eastern
+  const CT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+  const central = (x) => { const p = Object.fromEntries(CT.formatToParts(new Date((base + x) * 1000)).map((y) => [y.type, y.value])); return { wd: p.weekday, m: +p.hour * 60 + +p.minute, s: +p.second, at: `${p.weekday} ${p.hour}:${p.minute}:${p.second}` }; };
+  const morning = recording('day-morning', 'morning.mp3', 3 * HOUR), noon = recording('day-noon', 'noon.mp3', 1500), long = recording('day-game', 'game.mp3', 9400), short = recording('day-game', 'short.mp3', 7800);
+  const own = (i, f, d, cuts) => cuts.map(([r0, r1, due]) => ({ i, e: `${f}|${d}|A recording|${r0}|${r1}`, due }));
+  const sl = [];
+  for (let d = 0; d < 5; d++) sl.push({ a: ct(d, 6), e: ct(d, 9), sh: 'morning', dt: `2014-04-2${8 + d % 2}`, p: own('day-morning', morning, 3 * HOUR, [0, 1, 2].flatMap((h) => [[h * HOUR + 300, h * HOUR + 2670, h * HOUR + 300], [h * HOUR + 2900, h * HOUR + 3540, h * HOUR + 2900]])) });
+  sl.push({ a: ct(0, 9), e: ct(0, 11), sh: 'talk', dt: '2011-04-25', p: episode('day-talk', 6400) }); // on its clock, no break at :15 or :45
+  sl.push({ a: ct(1, 12), e: ct(1, 13), sh: 'morning', dt: '2011-04-26', p: own('day-noon', noon, 1500, [[0, 540, 330], [540, 1500, 1150]]) }); // its break from :14:32 to :19:10
+  sl.push({ a: ct(1, 18), e: ct(1, 21), sh: 'game', dt: '2012-04-26', p: own('day-game', long, 9400, [[0, 9400, 300]]) });
+  sl.push({ a: ct(5, 13), e: ct(5, 17), sh: 'game', dt: '2012-04-28', p: own('day-game', short, 7800, [[0, 7800, 300]]) }); // over at 3:15, an hour and three quarters before its slot
+  const CD = Object.assign({ ads: { e: [] } }, SKELETON, { day: { sh: { morning: { n: 'A morning show', a: 'Two hosts', c: [[0, 300, 'top']] }, talk: { n: 'A talk hour', a: 'A host', c: [[0, 300, 'top']] }, game: { n: 'A game', a: 'KXXX Sports', nn: 1 } }, sl, fl: C.clear.fl } });
+  const KEYS = ['nnd-top', 'loc-day', 'loc-wx'], days = {};
+  for (let i = 0; i < 7; i++) days[wall(base + i * DAY + 12 * HOUR).dy] = { src: '1999-04-26', p: Object.fromEntries(KEYS.filter((k) => (k !== 'loc-day' || i < 5) && !(i === 3 && k === 'loc-wx')).map((k) => [k, `${i}/${k}.mp3|50${i % 2 ? '|' + { 'nnd-top': 111.2, 'loc-day': 171.8, 'loc-wx': 52.1 }[k] : ''}`])) };
+  const SD = { key: 'day', type: 'talk', call: 'KXXX', name: 'The daytimer', fill: [], news: 'loc', newsAt: ['06:45', '07:45', '08:45', '12:15', '16:00', '17:00'] };
+  const parts = (cat) => withBreak(applyGap(applyLevels(parseCatalog(cat), LV), GAP), PB), got = buildStation(SD, wkD, parts(Object.assign({}, CD, { news: { d: days } }))), plain = buildStation(SD, wkD, parts(CD));
+  const progs = (list) => JSON.stringify(list.filter((g) => g.k === 'prog').map((g) => [g.s, g.d, g.f, g.skip, g.out]));
+  if (progs(got) !== progs(plain)) bad('the daytimer: its news moves its shows');
+  if (plain.some((g) => g.k === 'news')) bad('the daytimer: news in a week without any');
+  let t = 0;
+  for (const g of got) { if (g.s !== t || !(g.d > 0)) { bad(`the daytimer: a segment at ${central(g.s).at} where the last ended at ${central(t).at}`); break; } t = g.s + g.d; }
+  if (t !== Lw) bad(`the daytimer: the week ends at ${t} s, not ${Lw}`);
+  const took = (g) => Math.ceil(+(days[g.dy].p[g.nw].split('|')[2] || { 'nnd-top': 120, 'loc-day': 180, 'loc-wx': 60 }[g.nw]));
+  const inGame = (x) => sl.filter((y) => y.sh === 'game').some((y) => { const ps = got.filter((g) => g.k === 'prog' && g.s >= y.a && g.s < y.e); return x >= y.a && x < ps[ps.length - 1].s + ps[ps.length - 1].d; });
+  let tops = 0, owns = 0;
+  got.forEach((g, i) => {
+    if (g.k === 'news') {
+      newsSegs++;
+      if (g.d !== took(g)) bad(`the daytimer: ${g.nw} at ${central(g.s).at} takes ${g.d} s, not ${took(g)}`);
+      if (inGame(g.s)) bad(`the daytimer: ${g.nw} at ${central(g.s).at}, in a game`);
+      if (g.nw === 'loc-day') {
+        const w = central(g.s), want = SD.newsAt.map((x) => +x.slice(0, 2) * 60 + +x.slice(3)).find((m) => { const late = w.m * 60 + w.s - m * 60; return late >= 0 && late <= (m % 60 ? 480 : 12 + 120 + 68); });
+        owns++;
+        if (want == null || /Sat|Sun/.test(w.wd)) bad(`the daytimer: its own news at ${w.at}`);
+      }
+    }
+    if (g.k !== 'id' || inGame(g.s)) return;
+    const w = central(g.s), dy = wall(base + g.s).dy, next = got.findIndex((x, k) => k > i && (x.k === 'prog' || x.k === 'id')), back = next < 0 ? Lw : got[next].s - (got[next].k === 'prog' ? PB : 0);
+    const own = !/Sat|Sun/.test(w.wd) && [960, 1020].includes(w.m), want = KEYS.filter((k) => days[dy].p[k] && (k !== 'loc-day' || own)), need = want.reduce((a, k) => a + { 'nnd-top': 120, 'loc-day': 180, 'loc-wx': 60 }[k], 60);
+    if (back - (g.s + g.d) < need) return;
+    tops++;
+    if (got[i + 1].nw !== 'nnd-top') { bad(`the daytimer: ${w.at}, the network's news not right after the legal ID`); return; }
+    let j = i + 2, ads = 0; const seen = ['nnd-top'];
+    while (got[j] && isSpot(got[j]) && ads + got[j].d <= 66) ads += got[j++].d;
+    while (got[j] && got[j].k === 'news') seen.push(got[j++].nw);
+    if (seen.join() !== want.join()) bad(`the daytimer: at ${w.at}, ${seen.join(', ')}, not ${want.join(', ')}`);
+    if (ads < 30) bad(`the daytimer: ${ads} s of commercials after the network's news at ${w.at}`);
+  });
+  // its own news: 6:45, 7:45 and 8:45 in the morning show's breaks, 12:15 in Tuesday's and in the empty noons, 4 and 5 PM
+  if (owns !== 5 * 6) bad(`the daytimer: ${owns} of its own newscasts in the week, not 30`);
+  if (tops < 7 * 24 - 8) bad(`the daytimer: news at ${tops} tops of the hour`);
+}
+// A pirate (a station marked free: 87.9 and 558, Matt's calls of 27 Dec 2026): a slot is its station break and then its
+// recordings straight through, over any top of the hour, the first at its slot's start plus the break, one program to the
+// schedule's lists. The break introduces a recording of another station's, the pirate's own name first (fr, its fourth
+// part); before its own it's the ID on the hour and a sweeper off it. A recording longer than its slot stops at the last
+// pause near the slot's end. What a slot leaves is a sweeper, where there's room, and the station's short pieces.
+{
+  const wkP = weekOf('2027-01-04'), Lw = weekLen(wkP), h = (day, x) => day * DAY + Math.round(x * HOUR);
+  const rec = (f, d) => ({ i: 'pirates', e: `${recording('pirates', f, d)}|${d}|Who's on` });
+  const sl = [
+    { a: 0, e: h(0, 3), sh: 'ship', dt: '1973-01-07', p: [rec('three-hours.mp3', 10780)] },
+    { a: h(0, 3), e: h(0, 5), sh: 'own', dt: '2011-01-03', p: [rec('too-long.mp3', 7190)] },
+    { a: h(0, 5), e: h(0, 6.5), sh: 'ship', dt: '1966', p: [rec('side-a.mp3', 1800), rec('side-b.mp3', 2400)] },
+    { a: h(0, 6.5), e: h(0, 7), sh: 'own', dt: '', p: [rec('half-past.mp3', 1770)] },
+    { a: h(0, 9.25), e: h(0, 11), sh: 'ship', dt: '', p: [rec('no-date.mp3', 5000)] },
+  ];
+  const CP = Object.assign({ ads: { e: [] } }, SKELETON, { free: { sh: { ship: { n: 'Radio Caroline', a: 'aboard the Mi Amigo', fr: 'caroline' }, own: { n: 'Pirate Cat Radio', a: 'San Francisco' } }, sl, fl: [{ i: 'drops', k: 'ad', e: spots.slice(0, 30) }] } });
+  const PP = withBreak(applyGap(applyLevels(parseCatalog(CP), LV), GAP), PB), SP = { key: 'free', type: 'talk', call: '558', name: '558', free: true, fill: [] }, got = buildStation(SP, wkP, PP);
+  let t = 0;
+  for (const g of got) { if (g.s !== t || !(g.d > 0) || g.d !== Math.round(g.d)) { bad(`the pirate: a segment of ${g.d} s at ${fmt(g.s)} where the last ended at ${fmt(t)}`); break; } t = g.s + g.d; }
+  if (t !== Lw) bad(`the pirate: the week ends at ${t} s, not ${Lw}`);
+  const ids = got.filter((g) => g.k === 'id').map((g) => g.s);
+  if (ids.join() !== String(h(0, 3))) bad(`the pirate: its ID at ${ids.map(fmt).join(', ') || 'no time'}, not before its own show on the hour alone`);
+  for (const x of sl) {
+    const i = got.findIndex((g) => g.s === x.a), br = got[i], pieces = got.filter((g) => g.k === 'prog' && g.s >= x.a && g.s < x.e), label = `the pirate, ${fmt(x.a)}`, ship = x.sh === 'ship';
+    if (!br || br.d !== PB || br.k !== (!ship && x.a % HOUR === 0 ? 'id' : 'imaging')) { bad(`${label}: its slot opens with ${br ? `${br.d} s of ${br.k}` : 'nothing'}`); continue; }
+    if (JSON.stringify(br.fr || null) !== JSON.stringify(ship ? ['caroline', x.dt.slice(0, 4), '', 1] : null)) bad(`${label}: its break introduces ${JSON.stringify(br.fr)}`);
+    if (pieces.length !== x.p.length || pieces[0].s !== x.a + PB || pieces[0].at0 !== x.a || pieces.some((g, k) => g.pi !== k || (k && g.s !== pieces[k - 1].s + pieces[k - 1].d))) bad(`${label}: ${pieces.map((g) => `${g.f} at ${fmt(g.s)} (${g.pi})`).join(', ')}`);
+    pieces.forEach((g, k) => {
+      const d = +x.p[k].e.split('|')[1], cut = PB + GAP + d > x.e - x.a;
+      if (!cut && (g.skip !== 0 || g.out !== d)) bad(`${label}: ${g.f} plays ${g.skip} to ${g.out} of its ${d} s`);
+      if (cut && !(LV.pirates[g.f][4].includes(g.out) && x.e - (g.s + g.d) >= 1 && x.e - (g.s + g.d) <= TALK_FREE)) bad(`${label}: ${g.f}, too long for its slot, stops at ${g.out}, ${x.e - (g.s + g.d)} s before the slot's end`);
+    });
+    const last = pieces[pieces.length - 1], left = got.filter((g) => g.s >= last.s + last.d && g.s < x.e), room = x.e - last.s - last.d;
+    if (left.some((g) => !isSpot(g) && g.k !== 'imaging' && g.k !== 'interval') || (left[0] && (left[0].k === 'imaging') !== (room >= 2 * PB))) bad(`${label}: the ${room} s it leaves are ${left.map((g) => g.k).join(', ')}`);
+    if (room > 300 && !left.some(isSpot)) bad(`${label}: ${room} s left, and none of the station's short pieces`);
+  }
+}
+// A run of spots with days of its own (w, a Christmas commercial's) airs on them alone, every one of them, soon after
+// they begin; the week's other spots air as they would, and nothing of the shows moves.
+{
+  const wkX = weekOf('2026-12-21'), xmas = [0, 1, 2].map((i) => `xmas-${i}.mp3|30|Store ${i}: Christmas|1999`), eve = ['eve.mp3|30|Hotel: New Year’s Eve|1999'];
+  const CX = Object.assign({}, C, { clear: Object.assign({}, C.clear, { fl: C.clear.fl.concat({ i: 'xmas', k: 'ad', w: ['11-20', '12-24'], e: xmas }, { i: 'eve', k: 'ad', w: ['12-26', '12-31'], e: eve }) }) });
+  const got = buildStation(S, wkX, withBreak(applyGap(applyLevels(parseCatalog(CX), LV), GAP), PB)), base = weekStart(wkX);
+  const days = (id) => got.filter((g) => g.id === id).map((g) => ({ f: g.f, dy: wall(base + g.s).dy.slice(5) })), x = days('xmas'), e = days('eve');
+  if (x.some((g) => g.dy > '12-24') || new Set(x.map((g) => g.f)).size !== 3) bad(`the Christmas spots air on ${[...new Set(x.map((g) => g.dy))].join(', ')}, ${new Set(x.map((g) => g.f)).size} of 3`);
+  if (!e.length || e.some((g) => g.dy < '12-26') || e[0].dy !== '12-26') bad(`the New Year's Eve spot airs on ${e.map((g) => g.dy).join(', ') || 'no day'}, not from 26 December`);
+  const shows = (list) => JSON.stringify(list.filter((g) => g.k === 'prog').map((g) => [g.s, g.f, g.skip, g.out]));
+  if (shows(got) !== shows(buildStation(S, wkX, P))) bad('spots with days of their own move the shows');
+  // What stands in for a recording that won't play (fillerFor) is what the breaks draw on, close to the gap's length, a
+  // slate cut off as in a break; none of those with days of their own, as it isn't told the day.
+  const PX = applyLevels(parseCatalog(CX), LV), SA = Object.assign({}, S, { fill: [['ads', 2]] }), PA = Object.assign(Object.create(PX), { ads: [{ k: 'ad', id: 'old', f: 'old.mp3', d: 61, t: 'An old commercial' }] });
+  for (const secs of [90, 300, 900, 1700]) {
+    const a = fillerFor(S, PX, secs, 7), total = a.reduce((x, g) => x + g.d, 0);
+    if (total > secs || secs - total > 60) bad(`a stand-in for ${secs} s runs ${total} s`);
+    if (a.some((g) => !isSpot(g) || g.days || (g.id === 'slates' && g.skip < SLATE[0]))) bad(`a stand-in for ${secs} s: ${a.filter((g) => !isSpot(g) || g.days || g.id === 'slates').map((g) => g.f).join(', ')}`);
+  }
+  if (![...Array(400).keys()].some((i) => fillerFor(SA, PA, 1700, i).some((g) => g.id === 'old')) || !fillerFor(SA, PA, 1700, 7).some((g) => g.id !== 'old')) bad("a stand-in leaves out the station's own commercials, or the pools its line names");
+}
 const n = segs.filter((g) => g.k === 'prog').length;
 console.log(fail ? `${fail} failures` : `talk: ${P.talk_clear.length} nights on their clocks or own points, ${n} pieces, ${segs.filter((g) => g.k === 'id').length} legal IDs, ${newsSegs} newscasts: all held`);
 process.exit(fail ? 1 : 0);

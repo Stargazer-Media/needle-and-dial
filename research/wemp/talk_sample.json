@@ -1,0 +1,823 @@
+{"note": "WEMP's recordings listened through (research/kotw/measure.py, the library survey's wemptalk_<n> parts), for where each host goes to a break and comes back from one: Matt's rule of 23 Dec 2026, made for KOTW, is that a show stops only where it takes a break itself. Groups are numbered from 1 in the order they're here; research/wemp/week_plan.py --talk adds each week's.",
+"groups": [{"name": "c2c, 1998-12-28", "hours": 2.5, "files": [
+{"sh": "c2c", "dt": "1998-12-28", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-12-28 - Coast to Coast AM with Art Bell - Dr. Jonathan Reed & Robert Raith - Encounter with Alien.mp3", "d": 8826}]},
+{"name": "c2c, 1998-12-29", "hours": 2.9, "files": [
+{"sh": "c2c", "dt": "1998-12-29", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-12-29 - Coast to Coast AM with Art Bell - Robert Ghostwolf - Hopi Prophecies - Seven Thunders.mp3", "d": 10507}]},
+{"name": "c2c, 1998-12-30", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "1998-12-30", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-12-30 - Coast to Coast AM with Art Bell - Death Threats, EQ Pegasi Hoax, Weather Control & Hoagland vs Stephens.mp3", "d": 9758}]},
+{"name": "c2c, 1999-12-31", "hours": 8.2, "files": [
+{"sh": "c2c", "dt": "1999-12-31", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-12-31 - Coast to Coast AM with Art Bell - Millennium New Years.mp3", "d": 29399}]},
+{"name": "c2c, 1997-01-01", "hours": 2.8, "files": [
+{"sh": "c2c", "dt": "1997-01-01", "i": "ultimate-ultimate-art-bell-collection", "f": "1997-01-01 - Coast to Coast AM with Art Bell - Open Lines.mp3", "d": 10032}]},
+{"name": "c2c, 1998-01-05", "hours": 3.3, "files": [
+{"sh": "c2c", "dt": "1998-01-05", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-01-05 - Coast to Coast AM with Art Bell - BIG UFO Disclosure Show.mp3", "d": 12013}]},
+{"name": "deal, 2022-06-20, 2022-06-14, 2022-06-15, 2022-06-16, 2022-06-17", "hours": 2.8, "files": [
+{"sh": "deal", "dt": "2022-06-20", "i": "sm07rofc9ephmfoorzxfi1toufupzqrxvqy17jxw", "f": "rxt3knzq9kksdmw-8105485.mp3", "d": 2000},
+{"sh": "deal", "dt": "2022-06-14", "i": "y7ujkc9qfruge6akxxh5cmf0w0muox03twjpdfe4", "f": "rxt3knzq9kksdmw-8101963.mp3", "d": 2075},
+{"sh": "deal", "dt": "2022-06-15", "i": "lpufbcknxszlrhvicaaz8dxtlvabrreihvzrphqm", "f": "rxt3knzq9kksdmw-8102760.mp3", "d": 2046},
+{"sh": "deal", "dt": "2022-06-16", "i": "iim5uyssd77x07oun48mz4z7zbplqqiar2wrpgxn", "f": "rxt3knzq9kksdmw-8103417.mp3", "d": 1974},
+{"sh": "deal", "dt": "2022-06-17", "i": "7xbbeulcmakdu9qcg6vw9hpfdqeexpyayoidombg", "f": "rxt3knzq9kksdmw-8104469.mp3", "d": 2078}]},
+{"name": "hendrie, 2009-12-28, 2009-12-29", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2009-12-28", "i": "2009-01-26-phil-hendrie-show", "f": "Phil Hendrie Show - 2009-12-28 - Hour 1.mp3", "d": 2471},
+{"sh": "hendrie", "dt": "2009-12-28", "i": "2009-01-26-phil-hendrie-show", "f": "Phil Hendrie Show - 2009-12-28 - Hour 2.mp3", "d": 2441},
+{"sh": "hendrie", "dt": "2009-12-28", "i": "2009-01-26-phil-hendrie-show", "f": "Phil Hendrie Show - 2009-12-28 - Hour 3.mp3", "d": 2496},
+{"sh": "hendrie", "dt": "2009-12-29", "i": "2009-01-26-phil-hendrie-show", "f": "Phil Hendrie Show - 2009-12-29 - Hour 1.mp3", "d": 2463},
+{"sh": "hendrie", "dt": "2009-12-29", "i": "2009-01-26-phil-hendrie-show", "f": "Phil Hendrie Show - 2009-12-29 - Hour 2.mp3", "d": 2465},
+{"sh": "hendrie", "dt": "2009-12-29", "i": "2009-01-26-phil-hendrie-show", "f": "Phil Hendrie Show - 2009-12-29 - Hour 3.mp3", "d": 2458}]},
+{"name": "hendrie, 1999-12-29, 1998-12-31", "hours": 3.8, "files": [
+{"sh": "hendrie", "dt": "1999-12-29", "i": "phs1999", "f": "Phil Hendrie Show - 1999-12-29 - Hour 1.mp3", "d": 2479},
+{"sh": "hendrie", "dt": "1999-12-29", "i": "phs1999", "f": "Phil Hendrie Show - 1999-12-29 - Hour 2.mp3", "d": 2315},
+{"sh": "hendrie", "dt": "1999-12-29", "i": "phs1999", "f": "Phil Hendrie Show - 1999-12-29 - Hour 3.mp3", "d": 2311},
+{"sh": "hendrie", "dt": "1998-12-31", "i": "phskfi1998", "f": "1998-12-31 - Rose Parade 1998 - Color Commentary by Harvey Weirman, Margaret Gray and Others.mp3", "d": 6446}]},
+{"name": "hendrie, 2002-01-04", "hours": 2.0, "files": [
+{"sh": "hendrie", "dt": "2002-01-04", "i": "phil-hendrie-show-2002-08-20", "f": "Phil Hendrie Show - 2002-01-04 - Hour 1.mp3", "d": 2328},
+{"sh": "hendrie", "dt": "2002-01-04", "i": "phil-hendrie-show-2002-08-20", "f": "Phil Hendrie Show - 2002-01-04 - Hour 2.mp3", "d": 2355},
+{"sh": "hendrie", "dt": "2002-01-04", "i": "phil-hendrie-show-2002-08-20", "f": "Phil Hendrie Show - 2002-01-04 - Hour 3.mp3", "d": 2357}]},
+{"name": "imus, 2010-12-27, 2010-12-28", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-12-27", "i": "kcaa-imus-20101227", "f": "kcaa-imus-20101227.mp3", "d": 7482},
+{"sh": "imus", "dt": "2010-12-28", "i": "kcaa-imus-20101228", "f": "kcaa-imus-20101228.mp3", "d": 7483}]},
+{"name": "imus, 2010-12-29, 2010-12-30", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-12-29", "i": "kcaa-imus-20101229", "f": "kcaa-imus-20101229.mp3", "d": 7482},
+{"sh": "imus", "dt": "2010-12-30", "i": "kcaa-imus-20101230", "f": "kcaa-imus-20101230.mp3", "d": 7482}]},
+{"name": "imus, 2013-01-04", "hours": 2.1, "files": [
+{"sh": "imus", "dt": "2013-01-04", "i": "kcaa-imus-20130104", "f": "20130104.mp3", "d": 7483}]},
+{"name": "laporte, 2004-01-03, 2005-01-02", "hours": 3.6, "files": [
+{"sh": "laporte", "dt": "2004-01-03", "i": "The_Tech_Guy_Audio_1", "f": "20040103-1.mp3", "d": 1844},
+{"sh": "laporte", "dt": "2004-01-03", "i": "The_Tech_Guy_Audio_1", "f": "20040103-2.mp3", "d": 2101},
+{"sh": "laporte", "dt": "2004-01-03", "i": "The_Tech_Guy_Audio_1", "f": "20040103-3.mp3", "d": 1788},
+{"sh": "laporte", "dt": "2005-01-02", "i": "The_Tech_Guy_Audio_106", "f": "20050102-1.mp3", "d": 2447},
+{"sh": "laporte", "dt": "2005-01-02", "i": "The_Tech_Guy_Audio_106", "f": "20050102-2.mp3", "d": 2396},
+{"sh": "laporte", "dt": "2005-01-02", "i": "The_Tech_Guy_Audio_106", "f": "20050102-3.mp3", "d": 2307}]},
+{"name": "leykis, 2003-12-29", "hours": 2.6, "files": [
+{"sh": "leykis", "dt": "2003-12-29", "i": "tom-leykis-klsx-show-pt-3", "f": "leykis20031229_hr1.commitment.mp3", "d": 3179},
+{"sh": "leykis", "dt": "2003-12-29", "i": "tom-leykis-klsx-show-pt-3", "f": "leykis20031229_hr2.hitwomen.mp3", "d": 2172},
+{"sh": "leykis", "dt": "2003-12-29", "i": "tom-leykis-klsx-show-pt-3", "f": "leykis20031229_hr3.sexyatoffice.mp3", "d": 2111},
+{"sh": "leykis", "dt": "2003-12-29", "i": "tom-leykis-klsx-show-pt-3", "f": "leykis20031229_hr4.previouslygay.mp3", "d": 2025}]},
+{"name": "leykis, 2004-12-28", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-12-28", "i": "TomLeykis", "f": "Leykis-2004-12-28_Hr1-ObtainingForeignWomen.mp3", "d": 2170},
+{"sh": "leykis", "dt": "2004-12-28", "i": "TomLeykis", "f": "Leykis-2004-12-28_Hr2-QualitiesOfAPerfectWife.mp3", "d": 2154},
+{"sh": "leykis", "dt": "2004-12-28", "i": "TomLeykis", "f": "Leykis-2004-12-28_Hr3-ChangedLifeToChaseTail.mp3", "d": 2182},
+{"sh": "leykis", "dt": "2004-12-28", "i": "TomLeykis", "f": "Leykis-2004-12-28_Hr4-WhatDrugsDoYouDo.mp3", "d": 2126}]},
+{"name": "leykis, 2004-12-29", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-12-29", "i": "TomLeykis", "f": "Leykis-2004-12-29_Hr1-FriendsOfOppositeSex.mp3", "d": 2166},
+{"sh": "leykis", "dt": "2004-12-29", "i": "TomLeykis", "f": "Leykis-2004-12-29_Hr2-EscapeAllPlanned.mp3", "d": 2178},
+{"sh": "leykis", "dt": "2004-12-29", "i": "TomLeykis", "f": "Leykis-2004-12-29_Hr3-KeepingExAround.mp3", "d": 2173},
+{"sh": "leykis", "dt": "2004-12-29", "i": "TomLeykis", "f": "Leykis-2004-12-29_Hr4-KeepingExAround.mp3", "d": 2168}]},
+{"name": "leykis, 2004-12-30", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-12-30", "i": "TomLeykis", "f": "Leykis-2004-12-30_Hr1-ChicksWithFriendsThatCheat.mp3", "d": 2119},
+{"sh": "leykis", "dt": "2004-12-30", "i": "TomLeykis", "f": "Leykis-2004-12-30_Hr2-WomenShouldntBeFiremen.mp3", "d": 2170},
+{"sh": "leykis", "dt": "2004-12-30", "i": "TomLeykis", "f": "Leykis-2004-12-30_Hr3-101.mp3", "d": 2115},
+{"sh": "leykis", "dt": "2004-12-30", "i": "TomLeykis", "f": "Leykis-2004-12-30_Hr4-101.mp3", "d": 2162}]},
+{"name": "leykis, 2004-01-02", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-01-02", "i": "TomLeykis", "f": "leykis20040102_hr1.bestof.mp3", "d": 2158},
+{"sh": "leykis", "dt": "2004-01-02", "i": "TomLeykis", "f": "leykis20040102_hr2.bestof.mp3", "d": 2107},
+{"sh": "leykis", "dt": "2004-01-02", "i": "TomLeykis", "f": "leykis20040102_hr3.bestof.mp3", "d": 2150},
+{"sh": "leykis", "dt": "2004-01-02", "i": "TomLeykis", "f": "leykis20040102_hr4.bestof.mp3", "d": 2088}]},
+{"name": "limbaugh, 2009-12-28, 2009-12-29", "hours": 3.6, "files": [
+{"sh": "limbaugh", "dt": "2009-12-28", "i": "rush-limbaugh-radio-show-2009-12-28", "f": "rush-limbaugh-radio-show-2009-12-28-hour-1.mp3", "d": 2210},
+{"sh": "limbaugh", "dt": "2009-12-28", "i": "rush-limbaugh-radio-show-2009-12-28", "f": "rush-limbaugh-radio-show-2009-12-28-hour-2.mp3", "d": 2198},
+{"sh": "limbaugh", "dt": "2009-12-28", "i": "rush-limbaugh-radio-show-2009-12-28", "f": "rush-limbaugh-radio-show-2009-12-28-hour-3.mp3", "d": 2143},
+{"sh": "limbaugh", "dt": "2009-12-29", "i": "rush-limbaugh-radio-show-2009-12-29", "f": "rush-limbaugh-radio-show-2009-12-29-hour-1.mp3", "d": 2205},
+{"sh": "limbaugh", "dt": "2009-12-29", "i": "rush-limbaugh-radio-show-2009-12-29", "f": "rush-limbaugh-radio-show-2009-12-29-hour-2.mp3", "d": 2189},
+{"sh": "limbaugh", "dt": "2009-12-29", "i": "rush-limbaugh-radio-show-2009-12-29", "f": "rush-limbaugh-radio-show-2009-12-29-hour-3.mp3", "d": 2147}]},
+{"name": "limbaugh, 2009-12-30, 2009-12-31", "hours": 3.6, "files": [
+{"sh": "limbaugh", "dt": "2009-12-30", "i": "rush-limbaugh-radio-show-2009-12-30", "f": "rush-limbaugh-radio-show-2009-12-30-hour-1.mp3", "d": 2198},
+{"sh": "limbaugh", "dt": "2009-12-30", "i": "rush-limbaugh-radio-show-2009-12-30", "f": "rush-limbaugh-radio-show-2009-12-30-hour-2.mp3", "d": 2192},
+{"sh": "limbaugh", "dt": "2009-12-30", "i": "rush-limbaugh-radio-show-2009-12-30", "f": "rush-limbaugh-radio-show-2009-12-30-hour-3.mp3", "d": 2127},
+{"sh": "limbaugh", "dt": "2009-12-31", "i": "rush-limbaugh-radio-show-2009-12-31", "f": "rush-limbaugh-radio-show-2009-12-31-hour-1.mp3", "d": 2200},
+{"sh": "limbaugh", "dt": "2009-12-31", "i": "rush-limbaugh-radio-show-2009-12-31", "f": "rush-limbaugh-radio-show-2009-12-31-hour-2.mp3", "d": 2199},
+{"sh": "limbaugh", "dt": "2009-12-31", "i": "rush-limbaugh-radio-show-2009-12-31", "f": "rush-limbaugh-radio-show-2009-12-31-hour-3.mp3", "d": 2136}]},
+{"name": "limbaugh, 2010-01-01", "hours": 1.9, "files": [
+{"sh": "limbaugh", "dt": "2010-01-01", "i": "rush-limbaugh-radio-show-2010-01-01", "f": "rush-limbaugh-radio-show-2010-01-01-hour-1.mp3", "d": 2213},
+{"sh": "limbaugh", "dt": "2010-01-01", "i": "rush-limbaugh-radio-show-2010-01-01", "f": "rush-limbaugh-radio-show-2010-01-01-hour-2.mp3", "d": 2251},
+{"sh": "limbaugh", "dt": "2010-01-01", "i": "rush-limbaugh-radio-show-2010-01-01", "f": "rush-limbaugh-radio-show-2010-01-01-hour-3.mp3", "d": 2198}]},
+{"name": "maxa, 2025-01-04", "hours": 1.5, "files": [
+{"sh": "maxa", "dt": "2025-01-04", "i": "jg8inp87p3fxcojydgkphccvkezeh5ssianatxvm", "f": "1srce53nxgyiusy-rmaxa_sat_20250104a.mp3", "d": 2735},
+{"sh": "maxa", "dt": "2025-01-04", "i": "6gopkftavdd4y0wwzwxutjvp84qe5wphprftmblh", "f": "1srce53nxgyiusy-rmaxa_sat_20250104b.mp3", "d": 2734}]},
+{"name": "mitd, 2018-01-02", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-01-02", "i": "Heather-Wade-2018-Archive", "f": "2018/20180102 - MITD - Wayne Mallows - Vampyre Tales.mp3", "d": 11613}]},
+{"name": "mitdbell, 2015-12-07", "hours": 2.4, "files": [
+{"sh": "mitdbell", "dt": "2015-12-07", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2015-12-07 - Art Bell MITD - Neil Sanders Modern Mind Control.mp3", "d": 8552}]},
+{"name": "mitdbell, 2015-12-04", "hours": 2.3, "files": [
+{"sh": "mitdbell", "dt": "2015-12-04", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2015-12-04 - Art Bell MITD - Open Lines Inhuman Encounter Line.mp3", "d": 8423}]},
+{"name": "nye, 2018-12-28", "hours": 4.0, "files": [
+{"sh": "nye", "dt": "2018-12-28", "i": "Heather-Wade-2018-Archive", "f": "2018/20181228 - Peter Maxwell Stattery - Eceti Australia.mp3", "d": 14321}]},
+{"name": "c2c, 1999-01-11", "hours": 2.9, "files": [
+{"sh": "c2c", "dt": "1999-01-11", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-01-11 - Coast to Coast AM with Art Bell - Psychic Joseph DeLouise.mp3", "d": 10514}]},
+{"name": "c2c, 1999-01-12", "hours": 2.9, "files": [
+{"sh": "c2c", "dt": "1999-01-12", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-01-12 - Coast to Coast AM with Art Bell - Stuart Rodman - Y2k Power Grid Problems.mp3", "d": 10471}]},
+{"name": "c2c, 1998-01-13", "hours": 2.3, "files": [
+{"sh": "c2c", "dt": "1998-01-13", "i": "art-bell-archive", "f": "1998-01-13-art_bell-gerald_celente_trends_research_steve_bassett_and_frances_barwood_phoenix_lights.mp3", "d": 8161}]},
+{"name": "c2c, 1997-01-14", "hours": 3.2, "files": [
+{"sh": "c2c", "dt": "1997-01-14", "i": "8eps-sheet1", "f": "c2c1997-01-14.1-1.AB.PhilipHoag-NoSuchThingAsDoomsday.mp3", "d": 11502}]},
+{"name": "c2c, 1998-01-15", "hours": 3.5, "files": [
+{"sh": "c2c", "dt": "1998-01-15", "i": "art-bell-1990-2000", "f": "1998-01-15 - Coast to Coast AM with Art Bell - UFOs - John Lear.mp3", "d": 12537}]},
+{"name": "c2c, 1997-01-13", "hours": 3.1, "files": [
+{"sh": "c2c", "dt": "1997-01-13", "i": "ultimate-ultimate-art-bell-collection", "f": "1997-01-13 - Coast to Coast AM with Art Bell - Steven Gibbs - Time Machine Inventor.mp3", "d": 11214}]},
+{"name": "hendrie, 2010-01-11, 2010-01-12", "hours": 4.0, "files": [
+{"sh": "hendrie", "dt": "2010-01-11", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-11 - Hour 1.mp3", "d": 2474},
+{"sh": "hendrie", "dt": "2010-01-11", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-11 - Hour 2.mp3", "d": 2477},
+{"sh": "hendrie", "dt": "2010-01-11", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-11 - Hour 3.mp3", "d": 2464},
+{"sh": "hendrie", "dt": "2010-01-12", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-12 - Hour 1.mp3", "d": 2476},
+{"sh": "hendrie", "dt": "2010-01-12", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-12 - Hour 2.mp3", "d": 1989},
+{"sh": "hendrie", "dt": "2010-01-12", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-12 - Hour 3.mp3", "d": 2475}]},
+{"name": "hendrie, 2010-01-13, 2010-01-14", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-01-13", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-13 - Hour 1.mp3", "d": 2524},
+{"sh": "hendrie", "dt": "2010-01-13", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-13 - Hour 2.mp3", "d": 2475},
+{"sh": "hendrie", "dt": "2010-01-13", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-13 - Hour 3.mp3", "d": 2476},
+{"sh": "hendrie", "dt": "2010-01-14", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-14 - Hour 1.mp3", "d": 2477},
+{"sh": "hendrie", "dt": "2010-01-14", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-14 - Hour 2.mp3", "d": 2469},
+{"sh": "hendrie", "dt": "2010-01-14", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-14 - Hour 3.mp3", "d": 2466}]},
+{"name": "hendrie, 2010-01-15", "hours": 2.1, "files": [
+{"sh": "hendrie", "dt": "2010-01-15", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-15 - Hour 1.mp3", "d": 2467},
+{"sh": "hendrie", "dt": "2010-01-15", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-15 - Hour 2.mp3", "d": 2478},
+{"sh": "hendrie", "dt": "2010-01-15", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-15 - Hour 3.mp3", "d": 2466}]},
+{"name": "imus, 2010-01-11, 2010-01-12", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-01-11", "i": "kcaa-imus-20100111", "f": "kcaa-imus-20100111.mp3", "d": 7479},
+{"sh": "imus", "dt": "2010-01-12", "i": "kcaa-imus-20100112", "f": "kcaa-imus-20100112.mp3", "d": 7479}]},
+{"name": "imus, 2010-01-13, 2010-01-14", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-01-13", "i": "kcaa-imus-20100113", "f": "kcaa-imus-20100113.mp3", "d": 7479},
+{"sh": "imus", "dt": "2010-01-14", "i": "kcaa-imus-20100114", "f": "kcaa-imus-20100114.mp3", "d": 7478}]},
+{"name": "imus, 2010-01-15", "hours": 2.1, "files": [
+{"sh": "imus", "dt": "2010-01-15", "i": "kcaa-imus-20100115", "f": "kcaa-imus-20100115.mp3", "d": 7479}]},
+{"name": "laporte, 2004-01-17, 2004-01-18", "hours": 3.5, "files": [
+{"sh": "laporte", "dt": "2004-01-17", "i": "The_Tech_Guy_Audio_5", "f": "20040117-1.mp3", "d": 1928},
+{"sh": "laporte", "dt": "2004-01-17", "i": "The_Tech_Guy_Audio_5", "f": "20040117-2.mp3", "d": 2053},
+{"sh": "laporte", "dt": "2004-01-17", "i": "The_Tech_Guy_Audio_5", "f": "20040117-3.mp3", "d": 1918},
+{"sh": "laporte", "dt": "2004-01-18", "i": "The_Tech_Guy_Audio_6", "f": "20040118-1.mp3", "d": 2302},
+{"sh": "laporte", "dt": "2004-01-18", "i": "The_Tech_Guy_Audio_6", "f": "20040118-2.mp3", "d": 2283},
+{"sh": "laporte", "dt": "2004-01-18", "i": "The_Tech_Guy_Audio_6", "f": "20040118-3.mp3", "d": 2069}]},
+{"name": "leykis, 2004-01-12", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-01-12", "i": "TomLeykis", "f": "Leykis20040112_Hr1.argentina.mp3", "d": 2101},
+{"sh": "leykis", "dt": "2004-01-12", "i": "TomLeykis", "f": "Leykis20040112_Hr2.howWeMet.mp3", "d": 2116},
+{"sh": "leykis", "dt": "2004-01-12", "i": "TomLeykis", "f": "Leykis20040112_Hr3.stayUnsatisified.mp3", "d": 2153},
+{"sh": "leykis", "dt": "2004-01-12", "i": "TomLeykis", "f": "Leykis20040112_Hr4.tellOnAffair.mp3", "d": 2098}]},
+{"name": "leykis, 2005-01-11", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2005-01-11", "i": "TomLeykis", "f": "Leykis-2005-01-11_Hr1-OptionsOfUnattractiveChicks.mp3", "d": 2153},
+{"sh": "leykis", "dt": "2005-01-11", "i": "TomLeykis", "f": "Leykis-2005-01-11_Hr2-AbortionRegretProtest.mp3", "d": 2119},
+{"sh": "leykis", "dt": "2005-01-11", "i": "TomLeykis", "f": "Leykis-2005-01-11_Hr3-BiasAgainstWorkingMothers.mp3", "d": 2119},
+{"sh": "leykis", "dt": "2005-01-11", "i": "TomLeykis", "f": "Leykis-2005-01-11_Hr4-DisasterVideos.mp3", "d": 2161}]},
+{"name": "leykis, 2005-01-12", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2005-01-12", "i": "TomLeykis", "f": "Leykis-2005-01-12_Hr1-AbusedWomenCrazy.mp3", "d": 2137},
+{"sh": "leykis", "dt": "2005-01-12", "i": "TomLeykis", "f": "Leykis-2005-01-12_Hr2-IgnoredTomsAdvice.mp3", "d": 2150},
+{"sh": "leykis", "dt": "2005-01-12", "i": "TomLeykis", "f": "Leykis-2005-01-12_Hr3-FemaleLeykisHaters.mp3", "d": 2118},
+{"sh": "leykis", "dt": "2005-01-12", "i": "TomLeykis", "f": "Leykis-2005-01-12_Hr4-HotChicksGetPerks.mp3", "d": 2144}]},
+{"name": "leykis, 2003-01-16", "hours": 3.5, "files": [
+{"sh": "leykis", "dt": "2003-01-16", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030116_170500.MP3", "d": 2877},
+{"sh": "leykis", "dt": "2003-01-16", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030116_180500.MP3", "d": 2830},
+{"sh": "leykis", "dt": "2003-01-16", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030116_190500.MP3", "d": 3404},
+{"sh": "leykis", "dt": "2003-01-16", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030116_200500.MP3", "d": 3403}]},
+{"name": "leykis, 2005-01-14", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2005-01-14", "i": "TomLeykis", "f": "Leykis-2005-01-14_Hr1-OpenPhones.mp3", "d": 2165},
+{"sh": "leykis", "dt": "2005-01-14", "i": "TomLeykis", "f": "Leykis-2005-01-14_Hr2-OpenPhones.mp3", "d": 2120},
+{"sh": "leykis", "dt": "2005-01-14", "i": "TomLeykis", "f": "Leykis-2005-01-14_Hr3-OpenPhones.mp3", "d": 2081},
+{"sh": "leykis", "dt": "2005-01-14", "i": "TomLeykis", "f": "Leykis-2005-01-14_Hr4-OpenPhones.mp3", "d": 2172}]},
+{"name": "limbaugh, 2010-01-11, 2010-01-12", "hours": 3.6, "files": [
+{"sh": "limbaugh", "dt": "2010-01-11", "i": "rush-limbaugh-radio-show-2010-01-11", "f": "rush-limbaugh-radio-show-2010-01-11-hour-1.mp3", "d": 2128},
+{"sh": "limbaugh", "dt": "2010-01-11", "i": "rush-limbaugh-radio-show-2010-01-11", "f": "rush-limbaugh-radio-show-2010-01-11-hour-2.mp3", "d": 2124},
+{"sh": "limbaugh", "dt": "2010-01-11", "i": "rush-limbaugh-radio-show-2010-01-11", "f": "rush-limbaugh-radio-show-2010-01-11-hour-3.mp3", "d": 2209},
+{"sh": "limbaugh", "dt": "2010-01-12", "i": "rush-limbaugh-radio-show-2010-01-12", "f": "rush-limbaugh-radio-show-2010-01-12-hour-1.mp3", "d": 2116},
+{"sh": "limbaugh", "dt": "2010-01-12", "i": "rush-limbaugh-radio-show-2010-01-12", "f": "rush-limbaugh-radio-show-2010-01-12-hour-2.mp3", "d": 2266},
+{"sh": "limbaugh", "dt": "2010-01-12", "i": "rush-limbaugh-radio-show-2010-01-12", "f": "rush-limbaugh-radio-show-2010-01-12-hour-3.mp3", "d": 2212}]},
+{"name": "limbaugh, 2010-01-13, 2010-01-14", "hours": 3.7, "files": [
+{"sh": "limbaugh", "dt": "2010-01-13", "i": "rush-limbaugh-radio-show-2010-01-13", "f": "rush-limbaugh-radio-show-2010-01-13-hour-1.mp3", "d": 2207},
+{"sh": "limbaugh", "dt": "2010-01-13", "i": "rush-limbaugh-radio-show-2010-01-13", "f": "rush-limbaugh-radio-show-2010-01-13-hour-2.mp3", "d": 2252},
+{"sh": "limbaugh", "dt": "2010-01-13", "i": "rush-limbaugh-radio-show-2010-01-13", "f": "rush-limbaugh-radio-show-2010-01-13-hour-3.mp3", "d": 2208},
+{"sh": "limbaugh", "dt": "2010-01-14", "i": "rush-limbaugh-radio-show-2010-01-14", "f": "rush-limbaugh-radio-show-2010-01-14-hour-1.mp3", "d": 2219},
+{"sh": "limbaugh", "dt": "2010-01-14", "i": "rush-limbaugh-radio-show-2010-01-14", "f": "rush-limbaugh-radio-show-2010-01-14-hour-2.mp3", "d": 2251},
+{"sh": "limbaugh", "dt": "2010-01-14", "i": "rush-limbaugh-radio-show-2010-01-14", "f": "rush-limbaugh-radio-show-2010-01-14-hour-3.mp3", "d": 2207}]},
+{"name": "limbaugh, 2010-01-15", "hours": 1.8, "files": [
+{"sh": "limbaugh", "dt": "2010-01-15", "i": "rush-limbaugh-radio-show-2010-01-15", "f": "rush-limbaugh-radio-show-2010-01-15-hour-1.mp3", "d": 2216},
+{"sh": "limbaugh", "dt": "2010-01-15", "i": "rush-limbaugh-radio-show-2010-01-15", "f": "rush-limbaugh-radio-show-2010-01-15-hour-2.mp3", "d": 2209},
+{"sh": "limbaugh", "dt": "2010-01-15", "i": "rush-limbaugh-radio-show-2010-01-15", "f": "rush-limbaugh-radio-show-2010-01-15-hour-3.mp3", "d": 2218}]},
+{"name": "maxa, 2025-01-18", "hours": 1.5, "files": [
+{"sh": "maxa", "dt": "2025-01-18", "i": "6ozvksocgpbvckkjwhpltkfdsvmffwtri09iruwe", "f": "1srce53nxgyiusy-rmaxa_sat_20250118a.mp3", "d": 2736},
+{"sh": "maxa", "dt": "2025-01-18", "i": "fuqcvlttfnou7i23hdz2tuhqzgtvkplz6lqokdfz", "f": "1srce53nxgyiusy-rmaxa_sat_20250118b.mp3", "d": 2736}]},
+{"name": "mitd, 2018-01-10", "hours": 3.0, "files": [
+{"sh": "mitd", "dt": "2018-01-10", "i": "Heather-Wade-2018-Archive", "f": "2018/20180110 - Christine George - Paranormal Connections.mp3", "d": 10884}]},
+{"name": "mitd, 2018-01-16", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-01-16", "i": "Heather-Wade-2018-Archive", "f": "2018/20180116 - MITD - Adam Ambrose - A Life Of Contact Continues.mp3", "d": 11591}]},
+{"name": "mitdbell, 2015-12-08", "hours": 2.4, "files": [
+{"sh": "mitdbell", "dt": "2015-12-08", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2015-12-08 - Art Bell MITD - Dr David Jacobs Alien Experimentation on Humans.mp3", "d": 8523}]},
+{"name": "hendrie, 2000-01-12", "hours": 2.0, "files": [
+{"sh": "hendrie", "dt": "2000-01-12", "i": "phil-hendrie-show-2000-02-18-hour-1", "f": "Phil Hendrie Show - 2000-01-12 - Hour 1.mp3", "d": 2512},
+{"sh": "hendrie", "dt": "2000-01-12", "i": "phil-hendrie-show-2000-02-18-hour-1", "f": "Phil Hendrie Show - 2000-01-12 - Hour 2.mp3", "d": 2328},
+{"sh": "hendrie", "dt": "2000-01-12", "i": "phil-hendrie-show-2000-02-18-hour-1", "f": "Phil Hendrie Show - 2000-01-12 - Hour 3.mp3", "d": 2300}]},
+{"name": "c2c, 1999-01-18", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "1999-01-18", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-01-18 - Coast to Coast AM with Art Bell - Apocalypse Pretty Soon - Alex Heard.mp3", "d": 9814}]},
+{"name": "c2c, 1996-01-19", "hours": 2.8, "files": [
+{"sh": "c2c", "dt": "1996-01-19", "i": "ultimate-ultimate-art-bell-collection", "f": "1996-01-19 - Coast to Coast AM with Art Bell - Alien and Immortal Open Lines.mp3", "d": 9950}]},
+{"name": "c2c, 1999-01-20", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "1999-01-20", "i": "art-bell-archive", "f": "1999-01-20-art_bell-arvol_looking_horse_prophecy.mp3", "d": 9779}]},
+{"name": "c2c, 1997-01-21", "hours": 3.3, "files": [
+{"sh": "c2c", "dt": "1997-01-21", "i": "ultimate-ultimate-art-bell-collection", "f": "1997-01-21 - Coast to Coast AM with Art Bell - Open Lines.mp3", "d": 11747}]},
+{"name": "c2c, 1997-01-22", "hours": 3.4, "files": [
+{"sh": "c2c", "dt": "1997-01-22", "i": "ultimate-ultimate-art-bell-collection", "f": "1997-01-22 - Coast to Coast AM with Art Bell - Ham Radio and Other Topics - Wayne Green.mp3", "d": 12219}]},
+{"name": "c2c, 1997-01-23", "hours": 2.6, "files": [
+{"sh": "c2c", "dt": "1997-01-23", "i": "ultimate-ultimate-art-bell-collection", "f": "1997-01-23 - Coast to Coast AM with Art Bell - Chris Conrad - Hemp & Marijuana Advocate.mp3", "d": 9221}]},
+{"name": "deal, 2022-06-27, 2022-06-21, 2022-06-22, 2022-06-23, 2022-06-24", "hours": 2.7, "files": [
+{"sh": "deal", "dt": "2022-06-27", "i": "bexe9pbrqz6ay2wdb81f0y1hahbbqeuc7f6mjwxp", "f": "rxt3knzq9kksdmw-8109968.mp3", "d": 1944},
+{"sh": "deal", "dt": "2022-06-21", "i": "wmeko0z64ho6lyxy0chmzgaw3zcgv3pd6fqayeiv", "f": "rxt3knzq9kksdmw-8106142.mp3", "d": 1963},
+{"sh": "deal", "dt": "2022-06-22", "i": "a1mmig7ozmqlmqytrefjdnzy65uwhzzxqk6v7nsd", "f": "rxt3knzq9kksdmw-8107112.mp3", "d": 2024},
+{"sh": "deal", "dt": "2022-06-23", "i": "niyrc4mk7dg98z6a7tibzktl6xvdc8oo9brrtk7w", "f": "rxt3knzq9kksdmw-8108274.mp3", "d": 1933},
+{"sh": "deal", "dt": "2022-06-24", "i": "pxncgfijdycofvdtsldrafmk6otaxu5z82ilhzyo", "f": "rxt3knzq9kksdmw-8108885.mp3", "d": 1939}]},
+{"name": "hendrie, 2010-01-18, 2010-01-19", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-01-18", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-18 - Hour 1.mp3", "d": 2463},
+{"sh": "hendrie", "dt": "2010-01-18", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-18 - Hour 2.mp3", "d": 2470},
+{"sh": "hendrie", "dt": "2010-01-18", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-18 - Hour 3.mp3", "d": 2465},
+{"sh": "hendrie", "dt": "2010-01-19", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-19 - Hour 1.mp3", "d": 2473},
+{"sh": "hendrie", "dt": "2010-01-19", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-19 - Hour 2.mp3", "d": 2476},
+{"sh": "hendrie", "dt": "2010-01-19", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-19 - Hour 3.mp3", "d": 2475}]},
+{"name": "hendrie, 2010-01-20, 2010-01-21", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-01-20", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-20 - Hour 1.mp3", "d": 2471},
+{"sh": "hendrie", "dt": "2010-01-20", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-20 - Hour 2.mp3", "d": 2463},
+{"sh": "hendrie", "dt": "2010-01-20", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-20 - Hour 3.mp3", "d": 2469},
+{"sh": "hendrie", "dt": "2010-01-21", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-21 - Hour 1.mp3", "d": 2459},
+{"sh": "hendrie", "dt": "2010-01-21", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-21 - Hour 2.mp3", "d": 2452},
+{"sh": "hendrie", "dt": "2010-01-21", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-21 - Hour 3.mp3", "d": 2458}]},
+{"name": "hendrie, 2010-01-22", "hours": 2.0, "files": [
+{"sh": "hendrie", "dt": "2010-01-22", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-22 - Hour 1.mp3", "d": 2473},
+{"sh": "hendrie", "dt": "2010-01-22", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-22 - Hour 2.mp3", "d": 2421},
+{"sh": "hendrie", "dt": "2010-01-22", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-22 - Hour 3.mp3", "d": 2475}]},
+{"name": "imus, 2010-01-18, 2010-01-19", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-01-18", "i": "kcaa-imus-20100118", "f": "kcaa-imus-20100118.mp3", "d": 7479},
+{"sh": "imus", "dt": "2010-01-19", "i": "kcaa-imus-20100119", "f": "kcaa-imus-20100119.mp3", "d": 7479}]},
+{"name": "imus, 2010-01-20, 2010-01-21", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-01-20", "i": "kcaa-imus-20100120", "f": "kcaa-imus-20100120.mp3", "d": 7479},
+{"sh": "imus", "dt": "2010-01-21", "i": "kcaa-imus-20100121", "f": "kcaa-imus-20100121.mp3", "d": 7479}]},
+{"name": "imus, 2010-01-22", "hours": 2.1, "files": [
+{"sh": "imus", "dt": "2010-01-22", "i": "kcaa-imus-20100122", "f": "kcaa-imus-20100122.mp3", "d": 7479}]},
+{"name": "laporte, 2005-01-22, 2004-01-25", "hours": 3.4, "files": [
+{"sh": "laporte", "dt": "2005-01-22", "i": "The_Tech_Guy_Audio_111", "f": "20050122-1.mp3", "d": 2042},
+{"sh": "laporte", "dt": "2005-01-22", "i": "The_Tech_Guy_Audio_111", "f": "20050122-2.mp3", "d": 2133},
+{"sh": "laporte", "dt": "2005-01-22", "i": "The_Tech_Guy_Audio_111", "f": "20050122-3.mp3", "d": 2126},
+{"sh": "laporte", "dt": "2004-01-25", "i": "The_Tech_Guy_Audio_8", "f": "20040125-1.mp3", "d": 1878},
+{"sh": "laporte", "dt": "2004-01-25", "i": "The_Tech_Guy_Audio_8", "f": "20040125-2.mp3", "d": 2159},
+{"sh": "laporte", "dt": "2004-01-25", "i": "The_Tech_Guy_Audio_8", "f": "20040125-3.mp3", "d": 1898}]},
+{"name": "leykis, 2003-01-20", "hours": 2.8, "files": [
+{"sh": "leykis", "dt": "2003-01-20", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030120_180522.MP3", "d": 3197},
+{"sh": "leykis", "dt": "2003-01-20", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030120_190500.MP3", "d": 3331},
+{"sh": "leykis", "dt": "2003-01-20", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030120_200500.MP3", "d": 3401}]},
+{"name": "leykis, 2004-01-20", "hours": 2.3, "files": [
+{"sh": "leykis", "dt": "2004-01-20", "i": "TomLeykis", "f": "Leykis20040120_Hr1.KobeAndMcDonalds.mp3", "d": 1738},
+{"sh": "leykis", "dt": "2004-01-20", "i": "TomLeykis", "f": "Leykis20040120_Hr2.notOutOfSystem.mp3", "d": 2108},
+{"sh": "leykis", "dt": "2004-01-20", "i": "TomLeykis", "f": "Leykis20040120_Hr3.armyInconvient.mp3", "d": 2118},
+{"sh": "leykis", "dt": "2004-01-20", "i": "TomLeykis", "f": "Leykis20040120_Hr4.sisters.mp3", "d": 2158}]},
+{"name": "leykis, 2005-01-19", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2005-01-19", "i": "TomLeykis", "f": "Leykis-2005-01-19_Hr1-BenefitsOfSuccess.mp3", "d": 2116},
+{"sh": "leykis", "dt": "2005-01-19", "i": "TomLeykis", "f": "Leykis-2005-01-19_Hr2-BadToBeFat.mp3", "d": 2127},
+{"sh": "leykis", "dt": "2005-01-19", "i": "TomLeykis", "f": "Leykis-2005-01-19_Hr3-CatholicChurchProblems.mp3", "d": 2160},
+{"sh": "leykis", "dt": "2005-01-19", "i": "TomLeykis", "f": "Leykis-2005-01-19_Hr4-KeepYourPawsOffMyPlate.mp3", "d": 2146}]},
+{"name": "leykis, 2004-01-22", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-01-22", "i": "TomLeykis", "f": "Leykis20040122_Hr1.deadEndMarriage.mp3", "d": 2150},
+{"sh": "leykis", "dt": "2004-01-22", "i": "TomLeykis", "f": "Leykis20040122_Hr2.successStories.mp3", "d": 2118},
+{"sh": "leykis", "dt": "2004-01-22", "i": "TomLeykis", "f": "Leykis20040122_Hr3.101.mp3", "d": 2130},
+{"sh": "leykis", "dt": "2004-01-22", "i": "TomLeykis", "f": "Leykis20040122_Hr4.101.mp3", "d": 2147}]},
+{"name": "leykis, 2004-01-23", "hours": 2.3, "files": [
+{"sh": "leykis", "dt": "2004-01-23", "i": "TomLeykis", "f": "Leykis20040123_Hr1.openPhones.mp3", "d": 2113},
+{"sh": "leykis", "dt": "2004-01-23", "i": "TomLeykis", "f": "Leykis20040123_Hr2.openPhones.mp3", "d": 2115},
+{"sh": "leykis", "dt": "2004-01-23", "i": "TomLeykis", "f": "Leykis20040123_Hr3.openPhones.mp3", "d": 2112},
+{"sh": "leykis", "dt": "2004-01-23", "i": "TomLeykis", "f": "Leykis20040123_Hr4.openPhones.mp3", "d": 2117}]},
+{"name": "limbaugh, 2010-01-18, 2010-01-19", "hours": 3.7, "files": [
+{"sh": "limbaugh", "dt": "2010-01-18", "i": "rush-limbaugh-radio-show-2010-01-18", "f": "rush-limbaugh-radio-show-2010-01-18-hour-1.mp3", "d": 2213},
+{"sh": "limbaugh", "dt": "2010-01-18", "i": "rush-limbaugh-radio-show-2010-01-18", "f": "rush-limbaugh-radio-show-2010-01-18-hour-2.mp3", "d": 2253},
+{"sh": "limbaugh", "dt": "2010-01-18", "i": "rush-limbaugh-radio-show-2010-01-18", "f": "rush-limbaugh-radio-show-2010-01-18-hour-3.mp3", "d": 2212},
+{"sh": "limbaugh", "dt": "2010-01-19", "i": "rush-limbaugh-radio-show-2010-01-19", "f": "rush-limbaugh-radio-show-2010-01-19-hour-1.mp3", "d": 2175},
+{"sh": "limbaugh", "dt": "2010-01-19", "i": "rush-limbaugh-radio-show-2010-01-19", "f": "rush-limbaugh-radio-show-2010-01-19-hour-2.mp3", "d": 2254},
+{"sh": "limbaugh", "dt": "2010-01-19", "i": "rush-limbaugh-radio-show-2010-01-19", "f": "rush-limbaugh-radio-show-2010-01-19-hour-3.mp3", "d": 2184}]},
+{"name": "limbaugh, 2010-01-20, 2010-01-21", "hours": 3.5, "files": [
+{"sh": "limbaugh", "dt": "2010-01-20", "i": "rush-limbaugh-radio-show-2010-01-20", "f": "rush-limbaugh-radio-show-2010-01-20-hour-1.mp3", "d": 1984},
+{"sh": "limbaugh", "dt": "2010-01-20", "i": "rush-limbaugh-radio-show-2010-01-20", "f": "rush-limbaugh-radio-show-2010-01-20-hour-2.mp3", "d": 1926},
+{"sh": "limbaugh", "dt": "2010-01-20", "i": "rush-limbaugh-radio-show-2010-01-20", "f": "rush-limbaugh-radio-show-2010-01-20-hour-3.mp3", "d": 2208},
+{"sh": "limbaugh", "dt": "2010-01-21", "i": "rush-limbaugh-radio-show-2010-01-21", "f": "rush-limbaugh-radio-show-2010-01-21-hour-1.mp3", "d": 2213},
+{"sh": "limbaugh", "dt": "2010-01-21", "i": "rush-limbaugh-radio-show-2010-01-21", "f": "rush-limbaugh-radio-show-2010-01-21-hour-2.mp3", "d": 2082},
+{"sh": "limbaugh", "dt": "2010-01-21", "i": "rush-limbaugh-radio-show-2010-01-21", "f": "rush-limbaugh-radio-show-2010-01-21-hour-3.mp3", "d": 2194}]},
+{"name": "limbaugh, 2010-01-22", "hours": 1.8, "files": [
+{"sh": "limbaugh", "dt": "2010-01-22", "i": "rush-limbaugh-radio-show-2010-01-22", "f": "rush-limbaugh-radio-show-2010-01-22-hour-1.mp3", "d": 2107},
+{"sh": "limbaugh", "dt": "2010-01-22", "i": "rush-limbaugh-radio-show-2010-01-22", "f": "rush-limbaugh-radio-show-2010-01-22-hour-2.mp3", "d": 2273},
+{"sh": "limbaugh", "dt": "2010-01-22", "i": "rush-limbaugh-radio-show-2010-01-22", "f": "rush-limbaugh-radio-show-2010-01-22-hour-3.mp3", "d": 2109}]},
+{"name": "maxa, 2025-02-01", "hours": 1.5, "files": [
+{"sh": "maxa", "dt": "2025-02-01", "i": "xeadvoqkp4q3ampfhg3lzifdwv405tuyqkix8mb9", "f": "1srce53nxgyiusy-rmaxa_sat_20250201a.mp3", "d": 2737},
+{"sh": "maxa", "dt": "2025-02-01", "i": "glrwlevisvns4rjmpcd6ebskzexubvbybe52cp7u", "f": "1srce53nxgyiusy-rmaxa_sat_20250201b.mp3", "d": 2736}]},
+{"name": "mitd, 2018-01-17", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-01-17", "i": "Heather-Wade-2018-Archive", "f": "2018/20180117 - MITD - Lopaka Kapanui - Haunted Hawaiian Nights.mp3", "d": 11548}]},
+{"name": "mitd, 2018-01-23", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-01-23", "i": "Heather-Wade-2018-Archive", "f": "2018/20180123 - MITD - Athanasios Komianos - Spirit Attachments.mp3", "d": 11592}]},
+{"name": "mitdbell, 2016-03-11", "hours": 2.4, "files": [
+{"sh": "mitdbell", "dt": "2016-03-11", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2016-03-11 - Art Bell MITD - Open Lines Arts Final Show.mp3", "d": 8730}]},
+{"name": "c2c, 1999-01-25", "hours": 2.6, "files": [
+{"sh": "c2c", "dt": "1999-01-25", "i": "art-bell-archive", "f": "1999-01-25-art_bell-william_thomas_chemtrails_haarp_other_topics.mp3", "d": 9271}]},
+{"name": "c2c, 1999-01-26", "hours": 2.9, "files": [
+{"sh": "c2c", "dt": "1999-01-26", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-01-26 - Coast to Coast AM with Art Bell - Patrick Roy Mooney - Terminator Seed Technology.mp3", "d": 10457}]},
+{"name": "c2c, 1998-01-27", "hours": 2.9, "files": [
+{"sh": "c2c", "dt": "1998-01-27", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-01-27 - Coast to Coast AM with Art Bell - Abductee Open Lines. KT Frankovich - Alien Encounter. Hoagland - Mars Mission.mp3", "d": 10266}]},
+{"name": "c2c, 1999-01-28", "hours": 2.6, "files": [
+{"sh": "c2c", "dt": "1999-01-28", "i": "ArtBell_Somewhere_In_Time", "f": "1999-01-28-Art-Bell-SIT-Linda-Moulton-Howe-UFO-Triangle-Anti-Christ-Line.mp3", "d": 9418}]},
+{"name": "c2c, 1999-01-29", "hours": 2.9, "files": [
+{"sh": "c2c", "dt": "1999-01-29", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-01-29 - Coast to Coast AM with Art Bell -  Ed Dames Remote Viewed Satan.mp3", "d": 10431}]},
+{"name": "c2c, 1998-01-30", "hours": 2.1, "files": [
+{"sh": "c2c", "dt": "1998-01-30", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-01-30 - Coast to Coast AM with Art Bell - James Van Praagh - Spirit Medium - The Afterlife.mp3", "d": 7629}]},
+{"name": "deal, 2022-07-04, 2022-06-28, 2022-06-29, 2022-06-30, 2022-07-01", "hours": 2.8, "files": [
+{"sh": "deal", "dt": "2022-07-04", "i": "ssvwgusyvm3degmrpvrvvhmonbd6b4zn9jdkmoam", "f": "rxt3knzq9kksdmw-8114567.mp3", "d": 2172},
+{"sh": "deal", "dt": "2022-06-28", "i": "nf2nexlggglqpqneefo0fwkqwnrurmkog7xafeag", "f": "rxt3knzq9kksdmw-8110579.mp3", "d": 1924},
+{"sh": "deal", "dt": "2022-06-29", "i": "34vtakefsnvgfzqedyxlzfjjcuxva1l11fukycnk", "f": "rxt3knzq9kksdmw-8111553.mp3", "d": 1933},
+{"sh": "deal", "dt": "2022-06-30", "i": "bfs2kiyr4ix581iji3ktnehjpyqrmxn0ztum5cmv", "f": "rxt3knzq9kksdmw-8112227.mp3", "d": 1959},
+{"sh": "deal", "dt": "2022-07-01", "i": "eqjlcojvwvcqhjkpkkuwgapekqnpntpm4pvt4uxk", "f": "rxt3knzq9kksdmw-8113010.mp3", "d": 1998}]},
+{"name": "hendrie, 2010-01-25, 2010-01-26", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-01-25", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-25 - Hour 1.mp3", "d": 2469},
+{"sh": "hendrie", "dt": "2010-01-25", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-25 - Hour 2.mp3", "d": 2467},
+{"sh": "hendrie", "dt": "2010-01-25", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-25 - Hour 3.mp3", "d": 2466},
+{"sh": "hendrie", "dt": "2010-01-26", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-26 - Hour 1.mp3", "d": 2460},
+{"sh": "hendrie", "dt": "2010-01-26", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-26 - Hour 2.mp3", "d": 2466},
+{"sh": "hendrie", "dt": "2010-01-26", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-26 - Hour 3.mp3", "d": 2469}]},
+{"name": "hendrie, 2010-01-27, 2010-01-28", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-01-27", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-27 - Hour 1.mp3", "d": 2456},
+{"sh": "hendrie", "dt": "2010-01-27", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-27 - Hour 2.mp3", "d": 2472},
+{"sh": "hendrie", "dt": "2010-01-27", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-27 - Hour 3.mp3", "d": 2466},
+{"sh": "hendrie", "dt": "2010-01-28", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-28 - Hour 1.mp3", "d": 2465},
+{"sh": "hendrie", "dt": "2010-01-28", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-28 - Hour 2.mp3", "d": 2457},
+{"sh": "hendrie", "dt": "2010-01-28", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-28 - Hour 3.mp3", "d": 2468}]},
+{"name": "hendrie, 2010-01-29", "hours": 2.1, "files": [
+{"sh": "hendrie", "dt": "2010-01-29", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-29 - Hour 1.mp3", "d": 2462},
+{"sh": "hendrie", "dt": "2010-01-29", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-29 - Hour 2.mp3", "d": 2464},
+{"sh": "hendrie", "dt": "2010-01-29", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-01-29 - Hour 3.mp3", "d": 2465}]},
+{"name": "imus, 2010-01-25, 2010-01-26", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-01-25", "i": "kcaa-imus-20100125", "f": "kcaa-imus-20100125.mp3", "d": 7479},
+{"sh": "imus", "dt": "2010-01-26", "i": "kcaa-imus-20100126", "f": "kcaa-imus-20100126.mp3", "d": 7479}]},
+{"name": "imus, 2010-01-27, 2010-01-28", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-01-27", "i": "kcaa-imus-20100127", "f": "kcaa-imus-20100127.mp3", "d": 7479},
+{"sh": "imus", "dt": "2010-01-28", "i": "kcaa-imus-20100128", "f": "kcaa-imus-20100128.mp3", "d": 7478}]},
+{"name": "imus, 2010-01-29", "hours": 2.1, "files": [
+{"sh": "imus", "dt": "2010-01-29", "i": "kcaa-imus-20100129", "f": "kcaa-imus-20100129.mp3", "d": 7479}]},
+{"name": "laporte, 2004-01-31, 2004-02-01", "hours": 3.4, "files": [
+{"sh": "laporte", "dt": "2004-01-31", "i": "The_Tech_Guy_Audio_9", "f": "20040131-1.mp3", "d": 2120},
+{"sh": "laporte", "dt": "2004-01-31", "i": "The_Tech_Guy_Audio_9", "f": "20040131-2.mp3", "d": 1880},
+{"sh": "laporte", "dt": "2004-01-31", "i": "The_Tech_Guy_Audio_9", "f": "20040131-3.mp3", "d": 1867},
+{"sh": "laporte", "dt": "2004-02-01", "i": "The_Tech_Guy_Audio_10", "f": "20040201-1.mp3", "d": 2284},
+{"sh": "laporte", "dt": "2004-02-01", "i": "The_Tech_Guy_Audio_10", "f": "20040201-2.mp3", "d": 2151},
+{"sh": "laporte", "dt": "2004-02-01", "i": "The_Tech_Guy_Audio_10", "f": "20040201-3.mp3", "d": 1893}]},
+{"name": "leykis, 2004-01-26", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-01-26", "i": "TomLeykis", "f": "Leykis20040126_Hr1.weddingRings.mp3", "d": 2120},
+{"sh": "leykis", "dt": "2004-01-26", "i": "TomLeykis", "f": "Leykis20040126_Hr2.milfInLaw.mp3", "d": 2124},
+{"sh": "leykis", "dt": "2004-01-26", "i": "TomLeykis", "f": "Leykis20040126_Hr3.deadPool.mp3", "d": 2168},
+{"sh": "leykis", "dt": "2004-01-26", "i": "TomLeykis", "f": "Leykis20040126_Hr4.goldenGlobes.mp3", "d": 2097}]},
+{"name": "leykis, 2003-01-28", "hours": 2.8, "files": [
+{"sh": "leykis", "dt": "2003-01-28", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030128_190500.mp3", "d": 3402},
+{"sh": "leykis", "dt": "2003-01-28", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030128_190500FIDELITY.MP3", "d": 3402},
+{"sh": "leykis", "dt": "2003-01-28", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030128_200500FIDELITY.MP3", "d": 3383}]},
+{"name": "leykis, 2003-01-29", "hours": 2.8, "files": [
+{"sh": "leykis", "dt": "2003-01-29", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030129_170500.mp3", "d": 3398},
+{"sh": "leykis", "dt": "2003-01-29", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030129_180500.MP3", "d": 3401},
+{"sh": "leykis", "dt": "2003-01-29", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030129_190500.MP3", "d": 3403}]},
+{"name": "leykis, 2003-01-30", "hours": 2.8, "files": [
+{"sh": "leykis", "dt": "2003-01-30", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030130_170500.MP3", "d": 3403},
+{"sh": "leykis", "dt": "2003-01-30", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030130_190500.MP3", "d": 3403},
+{"sh": "leykis", "dt": "2003-01-30", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030130_200500.MP3", "d": 3402}]},
+{"name": "leykis, 2003-01-31", "hours": 3.8, "files": [
+{"sh": "leykis", "dt": "2003-01-31", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030131_170500.MP3", "d": 3403},
+{"sh": "leykis", "dt": "2003-01-31", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030131_180500.MP3", "d": 3403},
+{"sh": "leykis", "dt": "2003-01-31", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030131_190500.MP3", "d": 3403},
+{"sh": "leykis", "dt": "2003-01-31", "i": "tom-leykis-klsx-show-pt-3", "f": "Leykis20030131_200500.MP3", "d": 3403}]},
+{"name": "limbaugh, 2010-01-25, 2010-01-26", "hours": 3.6, "files": [
+{"sh": "limbaugh", "dt": "2010-01-25", "i": "rush-limbaugh-radio-show-2010-01-25", "f": "rush-limbaugh-radio-show-2010-01-25-hour-1.mp3", "d": 2217},
+{"sh": "limbaugh", "dt": "2010-01-25", "i": "rush-limbaugh-radio-show-2010-01-25", "f": "rush-limbaugh-radio-show-2010-01-25-hour-2.mp3", "d": 2209},
+{"sh": "limbaugh", "dt": "2010-01-25", "i": "rush-limbaugh-radio-show-2010-01-25", "f": "rush-limbaugh-radio-show-2010-01-25-hour-3.mp3", "d": 2112},
+{"sh": "limbaugh", "dt": "2010-01-26", "i": "rush-limbaugh-radio-show-2010-01-26", "f": "rush-limbaugh-radio-show-2010-01-26-hour-1.mp3", "d": 2222},
+{"sh": "limbaugh", "dt": "2010-01-26", "i": "rush-limbaugh-radio-show-2010-01-26", "f": "rush-limbaugh-radio-show-2010-01-26-hour-2.mp3", "d": 2214},
+{"sh": "limbaugh", "dt": "2010-01-26", "i": "rush-limbaugh-radio-show-2010-01-26", "f": "rush-limbaugh-radio-show-2010-01-26-hour-3.mp3", "d": 2158}]},
+{"name": "limbaugh, 2010-01-27, 2010-01-28", "hours": 3.7, "files": [
+{"sh": "limbaugh", "dt": "2010-01-27", "i": "rush-limbaugh-radio-show-2010-01-27", "f": "rush-limbaugh-radio-show-2010-01-27-hour-1.mp3", "d": 2270},
+{"sh": "limbaugh", "dt": "2010-01-27", "i": "rush-limbaugh-radio-show-2010-01-27", "f": "rush-limbaugh-radio-show-2010-01-27-hour-2.mp3", "d": 2268},
+{"sh": "limbaugh", "dt": "2010-01-27", "i": "rush-limbaugh-radio-show-2010-01-27", "f": "rush-limbaugh-radio-show-2010-01-27-hour-3.mp3", "d": 2111},
+{"sh": "limbaugh", "dt": "2010-01-28", "i": "rush-limbaugh-radio-show-2010-01-28", "f": "rush-limbaugh-radio-show-2010-01-28-hour-1.mp3", "d": 2267},
+{"sh": "limbaugh", "dt": "2010-01-28", "i": "rush-limbaugh-radio-show-2010-01-28", "f": "rush-limbaugh-radio-show-2010-01-28-hour-2.mp3", "d": 2277},
+{"sh": "limbaugh", "dt": "2010-01-28", "i": "rush-limbaugh-radio-show-2010-01-28", "f": "rush-limbaugh-radio-show-2010-01-28-hour-3.mp3", "d": 2218}]},
+{"name": "limbaugh, 2010-01-29", "hours": 1.9, "files": [
+{"sh": "limbaugh", "dt": "2010-01-29", "i": "rush-limbaugh-radio-show-2010-01-29", "f": "rush-limbaugh-radio-show-2010-01-29-hour-1.mp3", "d": 2282},
+{"sh": "limbaugh", "dt": "2010-01-29", "i": "rush-limbaugh-radio-show-2010-01-29", "f": "rush-limbaugh-radio-show-2010-01-29-hour-2.mp3", "d": 2272},
+{"sh": "limbaugh", "dt": "2010-01-29", "i": "rush-limbaugh-radio-show-2010-01-29", "f": "rush-limbaugh-radio-show-2010-01-29-hour-3.mp3", "d": 2213}]},
+{"name": "maxa, 2025-02-08", "hours": 1.5, "files": [
+{"sh": "maxa", "dt": "2025-02-08", "i": "uacw4cv6r8lp9w3f72l69pzklfptrtsgrfbkccpf", "f": "1srce53nxgyiusy-rmaxa_sat_20250208a.mp3", "d": 2736},
+{"sh": "maxa", "dt": "2025-02-08", "i": "yvdliycmdmhwffc7os0ebtlxd4umn72gaoasvxbl", "f": "1srce53nxgyiusy-rmaxa_sat_20250208b.mp3", "d": 2736}]},
+{"name": "mitd, 2018-01-24", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-01-24", "i": "Heather-Wade-2018-Archive", "f": "2018/20180124 - MITD - Luigi Sciambarella - Altered States and Lucid Dreams.mp3", "d": 11605}]},
+{"name": "mitd, 2018-01-30", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-01-30", "i": "Heather-Wade-2018-Archive", "f": "2018/20180130 - MITD - Michael Cremo - Forbidden Archaeology.mp3", "d": 11531}]},
+{"name": "leykis, 2004-01-27", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-01-27", "i": "TomLeykis", "f": "Leykis20040127_Hr1.valentines.mp3", "d": 2155},
+{"sh": "leykis", "dt": "2004-01-27", "i": "TomLeykis", "f": "Leykis20040127_Hr2.careerWomen.mp3", "d": 2118},
+{"sh": "leykis", "dt": "2004-01-27", "i": "TomLeykis", "f": "Leykis20040127_Hr3.bobbySlaten.mp3", "d": 2122},
+{"sh": "leykis", "dt": "2004-01-27", "i": "TomLeykis", "f": "Leykis20040127_Hr4.womensSports.mp3", "d": 2137}]},
+{"name": "c2c, 2000-02-01", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "2000-02-01", "i": "ultimate-ultimate-art-bell-collection", "f": "2000-02-01 - Coast to Coast AM with Art Bell - Explorations in Reincarnation - Leo Sprinkle.mp3", "d": 9572}]},
+{"name": "c2c, 1999-02-02", "hours": 3.2, "files": [
+{"sh": "c2c", "dt": "1999-02-02", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-02-02 - Coast to Coast AM with Art Bell - Ed Pankau - Hide Your Assets - Detective Work.mp3", "d": 11678}]},
+{"name": "c2c, 2000-02-03", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "2000-02-03", "i": "ultimate-ultimate-art-bell-collection", "f": "2000-02-03 - Coast to Coast AM with Art Bell - Anti-Aging - Dr. Ronald Klatz.mp3", "d": 9771}]},
+{"name": "c2c, 1999-02-04", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "1999-02-04", "i": "art-bell-archive", "f": "1999-02-04-art_bell-jlong_and_tmcgill_ndes_and_sarahs_hell.mp3", "d": 9714}]},
+{"name": "c2c, 1998-02-05", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "1998-02-05", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-02-05 - Coast to Coast AM with Art Bell - Reptilian Encounters - Pamela Stonebrooke.mp3", "d": 9675}]},
+{"name": "c2c, 1997-02-06", "hours": 4.8, "files": [
+{"sh": "c2c", "dt": "1997-02-06", "i": "art-bell-1990-2000", "f": "1997-02-06 - Coast to Coast AM with Art Bell - Full Moon Open Lines - Captain Crunch.mp3", "d": 17410}]},
+{"name": "deal, 2022-07-11, 2022-07-05, 2022-07-06, 2022-07-07, 2022-07-08", "hours": 2.8, "files": [
+{"sh": "deal", "dt": "2022-07-11", "i": "patxwmp419fpceqs9oklbb0dkdugqdy1e2uvbd9i", "f": "rxt3knzq9kksdmw-8118155.mp3", "d": 1976},
+{"sh": "deal", "dt": "2022-07-05", "i": "iqkmvn5w8e8y0jijyejjp5nfkkveu5lexka96ruf", "f": "rxt3knzq9kksdmw-8115170.mp3", "d": 1995},
+{"sh": "deal", "dt": "2022-07-06", "i": "o2gf7nhfxttaiyvv1ga6libmkcax4ifar8xe4l1q", "f": "rxt3knzq9kksdmw-8115875.mp3", "d": 1985},
+{"sh": "deal", "dt": "2022-07-07", "i": "q3uym8hdmikstvz5icalzrtucf9scwbhjwlbyil8", "f": "rxt3knzq9kksdmw-8116500.mp3", "d": 2000},
+{"sh": "deal", "dt": "2022-07-08", "i": "keocezps9y7q54so0gs6utoktvzdlvyuyhikuqs8", "f": "rxt3knzq9kksdmw-8117137.mp3", "d": 1990}]},
+{"name": "hendrie, 2010-02-01, 2010-02-02", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-02-01", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-01 - Hour 1.mp3", "d": 2468},
+{"sh": "hendrie", "dt": "2010-02-01", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-01 - Hour 2.mp3", "d": 2462},
+{"sh": "hendrie", "dt": "2010-02-01", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-01 - Hour 3.mp3", "d": 2473},
+{"sh": "hendrie", "dt": "2010-02-02", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-02 - Hour 1.mp3", "d": 2463},
+{"sh": "hendrie", "dt": "2010-02-02", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-02 - Hour 2.mp3", "d": 2475},
+{"sh": "hendrie", "dt": "2010-02-02", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-02 - Hour 3.mp3", "d": 2467}]},
+{"name": "hendrie, 2010-02-03, 2010-02-04", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-02-03", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-03 - Hour 1.mp3", "d": 2469},
+{"sh": "hendrie", "dt": "2010-02-03", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-03 - Hour 2.mp3", "d": 2478},
+{"sh": "hendrie", "dt": "2010-02-03", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-03 - Hour 3.mp3", "d": 2477},
+{"sh": "hendrie", "dt": "2010-02-04", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-04 - Hour 1.mp3", "d": 2458},
+{"sh": "hendrie", "dt": "2010-02-04", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-04 - Hour 2.mp3", "d": 2455},
+{"sh": "hendrie", "dt": "2010-02-04", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-04 - Hour 3.mp3", "d": 2471}]},
+{"name": "hendrie, 2010-02-05", "hours": 2.0, "files": [
+{"sh": "hendrie", "dt": "2010-02-05", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-05 - Hour 1.mp3", "d": 2468},
+{"sh": "hendrie", "dt": "2010-02-05", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-05 - Hour 2.mp3", "d": 2476},
+{"sh": "hendrie", "dt": "2010-02-05", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-05 - Hour 3.mp3", "d": 2419}]},
+{"name": "imus, 2010-02-01, 2010-02-02", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-02-01", "i": "kcaa-imus-20100201", "f": "kcaa-imus-20100201.mp3", "d": 7479},
+{"sh": "imus", "dt": "2010-02-02", "i": "kcaa-imus-20100202", "f": "kcaa-imus-20100202.mp3", "d": 7478}]},
+{"name": "imus, 2010-02-03, 2010-02-04", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-02-03", "i": "kcaa-imus-20100203", "f": "kcaa-imus-20100203.mp3", "d": 7479},
+{"sh": "imus", "dt": "2010-02-04", "i": "kcaa-imus-20100204", "f": "kcaa-imus-20100204.mp3", "d": 7479}]},
+{"name": "imus, 2010-02-05", "hours": 2.1, "files": [
+{"sh": "imus", "dt": "2010-02-05", "i": "kcaa-imus-20100205", "f": "kcaa-imus-20100205.mp3", "d": 7479}]},
+{"name": "laporte, 2004-02-07, 2004-02-08", "hours": 3.9, "files": [
+{"sh": "laporte", "dt": "2004-02-07", "i": "The_Tech_Guy_Audio_11", "f": "20040207-1.mp3", "d": 2363},
+{"sh": "laporte", "dt": "2004-02-07", "i": "The_Tech_Guy_Audio_11", "f": "20040207-2.mp3", "d": 2229},
+{"sh": "laporte", "dt": "2004-02-07", "i": "The_Tech_Guy_Audio_11", "f": "20040207-3.mp3", "d": 2111},
+{"sh": "laporte", "dt": "2004-02-08", "i": "The_Tech_Guy_Audio_12", "f": "20040208-1.mp3", "d": 2411},
+{"sh": "laporte", "dt": "2004-02-08", "i": "The_Tech_Guy_Audio_12", "f": "20040208-2.mp3", "d": 2451},
+{"sh": "laporte", "dt": "2004-02-08", "i": "The_Tech_Guy_Audio_12", "f": "20040208-3.mp3", "d": 2511}]},
+{"name": "leykis, 2004-02-02", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-02", "i": "TomLeykis", "f": "Leykis20040202_Hr1.JanetsNipple.mp3", "d": 2114},
+{"sh": "leykis", "dt": "2004-02-02", "i": "TomLeykis", "f": "Leykis20040202_Hr2.JanetsNipple.mp3", "d": 2114},
+{"sh": "leykis", "dt": "2004-02-02", "i": "TomLeykis", "f": "Leykis20040202_Hr3.RichEffects.mp3", "d": 2158},
+{"sh": "leykis", "dt": "2004-02-02", "i": "TomLeykis", "f": "Leykis20040202_Hr4.kissingTomsButt.mp3", "d": 2170}]},
+{"name": "leykis, 2004-02-03", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-03", "i": "TomLeykis", "f": "Leykis20040203_Hr1.whining.mp3", "d": 2221},
+{"sh": "leykis", "dt": "2004-02-03", "i": "TomLeykis", "f": "Leykis20040203_Hr2.pregnancyFraud.mp3", "d": 2102},
+{"sh": "leykis", "dt": "2004-02-03", "i": "TomLeykis", "f": "Leykis20040203_Hr3.dnaTestResults.mp3", "d": 2140},
+{"sh": "leykis", "dt": "2004-02-03", "i": "TomLeykis", "f": "Leykis20040203_Hr4.forgotToTakePill.mp3", "d": 2144}]},
+{"name": "leykis, 2004-02-04", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-04", "i": "TomLeykis", "f": "Leykis20040204_Hr1.singleFathers.mp3", "d": 2154},
+{"sh": "leykis", "dt": "2004-02-04", "i": "TomLeykis", "f": "Leykis20040204_Hr2.unrealisticDreams.mp3", "d": 2155},
+{"sh": "leykis", "dt": "2004-02-04", "i": "TomLeykis", "f": "Leykis20040204_Hr3.unrealisticDreams.mp3", "d": 2122},
+{"sh": "leykis", "dt": "2004-02-04", "i": "TomLeykis", "f": "Leykis20040204_Hr4.marriageWake.mp3", "d": 2235}]},
+{"name": "leykis, 2004-02-05", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-05", "i": "TomLeykis", "f": "Leykis20040205_Hr1.fatAmericans.mp3", "d": 2113},
+{"sh": "leykis", "dt": "2004-02-05", "i": "TomLeykis", "f": "Leykis20040205_Hr2.gayMarriage.mp3", "d": 2117},
+{"sh": "leykis", "dt": "2004-02-05", "i": "TomLeykis", "f": "Leykis20040205_Hr3.101.mp3", "d": 2161},
+{"sh": "leykis", "dt": "2004-02-05", "i": "TomLeykis", "f": "Leykis20040205_Hr4.101.mp3", "d": 2159}]},
+{"name": "leykis, 2005-02-04", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2005-02-04", "i": "TomLeykis", "f": "Leykis-2005-02-04_Hr1-OpenPhones.mp3", "d": 2138},
+{"sh": "leykis", "dt": "2005-02-04", "i": "TomLeykis", "f": "Leykis-2005-02-04_Hr2-OpenPhones-PussyMike.mp3", "d": 2103},
+{"sh": "leykis", "dt": "2005-02-04", "i": "TomLeykis", "f": "Leykis-2005-02-04_Hr3-OpenPhones-LingereBowl.mp3", "d": 2156},
+{"sh": "leykis", "dt": "2005-02-04", "i": "TomLeykis", "f": "Leykis-2005-02-04_Hr4-OpenPhones.mp3", "d": 2167}]},
+{"name": "limbaugh, 2010-02-01, 2010-02-02", "hours": 3.7, "files": [
+{"sh": "limbaugh", "dt": "2010-02-01", "i": "rush-limbaugh-radio-show-2010-02-01", "f": "rush-limbaugh-radio-show-2010-02-01-hour-1.mp3", "d": 2276},
+{"sh": "limbaugh", "dt": "2010-02-01", "i": "rush-limbaugh-radio-show-2010-02-01", "f": "rush-limbaugh-radio-show-2010-02-01-hour-2.mp3", "d": 2273},
+{"sh": "limbaugh", "dt": "2010-02-01", "i": "rush-limbaugh-radio-show-2010-02-01", "f": "rush-limbaugh-radio-show-2010-02-01-hour-3.mp3", "d": 2026},
+{"sh": "limbaugh", "dt": "2010-02-02", "i": "rush-limbaugh-radio-show-2010-02-02", "f": "rush-limbaugh-radio-show-2010-02-02-hour-1.mp3", "d": 2248},
+{"sh": "limbaugh", "dt": "2010-02-02", "i": "rush-limbaugh-radio-show-2010-02-02", "f": "rush-limbaugh-radio-show-2010-02-02-hour-2.mp3", "d": 2265},
+{"sh": "limbaugh", "dt": "2010-02-02", "i": "rush-limbaugh-radio-show-2010-02-02", "f": "rush-limbaugh-radio-show-2010-02-02-hour-3.mp3", "d": 2196}]},
+{"name": "limbaugh, 2010-02-03, 2010-02-04", "hours": 3.7, "files": [
+{"sh": "limbaugh", "dt": "2010-02-03", "i": "rush-limbaugh-radio-show-2010-02-03", "f": "rush-limbaugh-radio-show-2010-02-03-hour-1.mp3", "d": 2282},
+{"sh": "limbaugh", "dt": "2010-02-03", "i": "rush-limbaugh-radio-show-2010-02-03", "f": "rush-limbaugh-radio-show-2010-02-03-hour-2.mp3", "d": 2230},
+{"sh": "limbaugh", "dt": "2010-02-03", "i": "rush-limbaugh-radio-show-2010-02-03", "f": "rush-limbaugh-radio-show-2010-02-03-hour-3.mp3", "d": 2207},
+{"sh": "limbaugh", "dt": "2010-02-04", "i": "rush-limbaugh-radio-show-2010-02-04", "f": "rush-limbaugh-radio-show-2010-02-04-hour-1.mp3", "d": 2277},
+{"sh": "limbaugh", "dt": "2010-02-04", "i": "rush-limbaugh-radio-show-2010-02-04", "f": "rush-limbaugh-radio-show-2010-02-04-hour-2.mp3", "d": 2269},
+{"sh": "limbaugh", "dt": "2010-02-04", "i": "rush-limbaugh-radio-show-2010-02-04", "f": "rush-limbaugh-radio-show-2010-02-04-hour-3.mp3", "d": 2210}]},
+{"name": "limbaugh, 2010-02-05", "hours": 1.9, "files": [
+{"sh": "limbaugh", "dt": "2010-02-05", "i": "rush-limbaugh-radio-show-2010-02-05", "f": "rush-limbaugh-radio-show-2010-02-05-hour-1.mp3", "d": 2259},
+{"sh": "limbaugh", "dt": "2010-02-05", "i": "rush-limbaugh-radio-show-2010-02-05", "f": "rush-limbaugh-radio-show-2010-02-05-hour-2.mp3", "d": 2264},
+{"sh": "limbaugh", "dt": "2010-02-05", "i": "rush-limbaugh-radio-show-2010-02-05", "f": "rush-limbaugh-radio-show-2010-02-05-hour-3.mp3", "d": 2210}]},
+{"name": "maxa, 2025-02-15", "hours": 1.5, "files": [
+{"sh": "maxa", "dt": "2025-02-15", "i": "7yjykw2nd5xwmxb65m62qb7p7nflqfongdwrzrkx", "f": "1srce53nxgyiusy-rmaxa_sat_20250215a.mp3", "d": 2736},
+{"sh": "maxa", "dt": "2025-02-15", "i": "onxmm25ebzhmio82afw36fknwcuwgz7kfugi0abb", "f": "1srce53nxgyiusy-rmaxa_sat_20250215b.mp3", "d": 2736}]},
+{"name": "mitd, 2018-01-31", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-01-31", "i": "Heather-Wade-2018-Archive", "f": "2018/20180131 - MITD - Rev Michael JS Carter - Aliens In The Bible.mp3", "d": 11643}]},
+{"name": "mitd, 2018-02-06", "hours": 3.3, "files": [
+{"sh": "mitd", "dt": "2018-02-06", "i": "Heather-Wade-2018-Archive", "f": "2018/20180206 - MITD - Lesley Mitchell Clarke - Alien Connections.mp3", "d": 11747}]},
+{"name": "mitdbell, 2015-12-03", "hours": 2.4, "files": [
+{"sh": "mitdbell", "dt": "2015-12-03", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2015-12-03 - Art Bell MITD - Sally Vander Veer Legal Marijuana.mp3", "d": 8511}]},
+{"name": "c2c, 2000-02-08", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "2000-02-08", "i": "ultimate-ultimate-art-bell-collection", "f": "2000-02-08 - Coast to Coast AM with Art Bell - Ghostly Communications - Joel Rothschild.mp3", "d": 9760}]},
+{"name": "c2c, 1999-02-09", "hours": 2.6, "files": [
+{"sh": "c2c", "dt": "1999-02-09", "i": "art-bell-archive", "f": "1999-02-09-art_bell-hal_lindsey_biblical_prophecy.mp3", "d": 9475}]},
+{"name": "c2c, 1999-02-10", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "1999-02-10", "i": "ArtBell_Somewhere_In_Time", "f": "1999-02-10-Art-Bell-SIT-Dannion-Brinkley-NDEs.mp3", "d": 9625}]},
+{"name": "c2c, 1999-02-11", "hours": 2.6, "files": [
+{"sh": "c2c", "dt": "1999-02-11", "i": "ArtBell_Somewhere_In_Time", "f": "1999-02-11-Art-Bell-SIT-Brad-Steiger-The-Source.mp3", "d": 9362}]},
+{"name": "c2c, 1998-02-12", "hours": 2.1, "files": [
+{"sh": "c2c", "dt": "1998-02-12", "i": "art-bell-archive", "f": "1998-02-12-art_bell-david_john_oates_reverse_speech.mp3", "d": 7462}]},
+{"name": "c2c, 1998-02-11", "hours": 2.8, "files": [
+{"sh": "c2c", "dt": "1998-02-11", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-02-11 - Coast to Coast AM with Art Bell - Roswell Alien Technology - Jack Schulman.mp3", "d": 9936}]},
+{"name": "deal, 2022-07-18, 2022-07-12, 2022-07-13, 2022-07-14, 2022-07-15", "hours": 2.8, "files": [
+{"sh": "deal", "dt": "2022-07-18", "i": "9ndmosqtrvdsxqwx5k2oarsjr9ymchydr6x3rr9p", "f": "rxt3knzq9kksdmw-8122634.mp3", "d": 1960},
+{"sh": "deal", "dt": "2022-07-12", "i": "b0k2oj80el85vc61yh2xeufub180h8plpfasnsph", "f": "rxt3knzq9kksdmw-8119278.mp3", "d": 2010},
+{"sh": "deal", "dt": "2022-07-13", "i": "l1eq0oosexcd8er5vwqjukq59palnvvruajllifm", "f": "rxt3knzq9kksdmw-8119929.mp3", "d": 2034},
+{"sh": "deal", "dt": "2022-07-14", "i": "vwq2blyyfbh3srqswsl2pdsrgfyoystzgwvxqxyf", "f": "rxt3knzq9kksdmw-8120539.mp3", "d": 1988},
+{"sh": "deal", "dt": "2022-07-15", "i": "gi3svzddzxctuwhj3eu9s6yybd1f70xlkvdfhmai", "f": "rxt3knzq9kksdmw-8121229.mp3", "d": 1956}]},
+{"name": "hendrie, 2010-02-08, 2010-02-09", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-02-08", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-08 - Hour 1.mp3", "d": 2460},
+{"sh": "hendrie", "dt": "2010-02-08", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-08 - Hour 2.mp3", "d": 2469},
+{"sh": "hendrie", "dt": "2010-02-08", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-08 - Hour 3.mp3", "d": 2469},
+{"sh": "hendrie", "dt": "2010-02-09", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-09 - Hour 1.mp3", "d": 2468},
+{"sh": "hendrie", "dt": "2010-02-09", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-09 - Hour 2.mp3", "d": 2471},
+{"sh": "hendrie", "dt": "2010-02-09", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-09 - Hour 3.mp3", "d": 2470}]},
+{"name": "hendrie, 2010-02-10, 2010-02-11", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-02-10", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-10 - Hour 1.mp3", "d": 2460},
+{"sh": "hendrie", "dt": "2010-02-10", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-10 - Hour 2.mp3", "d": 2464},
+{"sh": "hendrie", "dt": "2010-02-10", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-10 - Hour 3.mp3", "d": 2470},
+{"sh": "hendrie", "dt": "2010-02-11", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-11 - Hour 1.mp3", "d": 2473},
+{"sh": "hendrie", "dt": "2010-02-11", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-11 - Hour 2.mp3", "d": 2467},
+{"sh": "hendrie", "dt": "2010-02-11", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-11 - Hour 3.mp3", "d": 2471}]},
+{"name": "hendrie, 2010-02-12", "hours": 2.1, "files": [
+{"sh": "hendrie", "dt": "2010-02-12", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-12 - Hour 1.mp3", "d": 2467},
+{"sh": "hendrie", "dt": "2010-02-12", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-12 - Hour 2.mp3", "d": 2466},
+{"sh": "hendrie", "dt": "2010-02-12", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-12 - Hour 3.mp3", "d": 2468}]},
+{"name": "imus, 2010-02-08, 2010-02-09", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-02-08", "i": "kcaa-imus-20100208", "f": "kcaa-imus-20100208.mp3", "d": 7478},
+{"sh": "imus", "dt": "2010-02-09", "i": "kcaa-imus-20100209", "f": "kcaa-imus-20100209.mp3", "d": 7478}]},
+{"name": "imus, 2010-02-10, 2010-02-11", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-02-10", "i": "kcaa-imus-20100210", "f": "kcaa-imus-20100210.mp3", "d": 7478},
+{"sh": "imus", "dt": "2010-02-11", "i": "kcaa-imus-20100211", "f": "kcaa-imus-20100211.mp3", "d": 7478}]},
+{"name": "imus, 2010-02-12", "hours": 2.1, "files": [
+{"sh": "imus", "dt": "2010-02-12", "i": "kcaa-imus-20100212", "f": "kcaa-imus-20100212.mp3", "d": 7479}]},
+{"name": "laporte, 2004-02-14, 2004-02-15", "hours": 3.2, "files": [
+{"sh": "laporte", "dt": "2004-02-14", "i": "The_Tech_Guy_Audio_13", "f": "20040214-1.mp3", "d": 1876},
+{"sh": "laporte", "dt": "2004-02-14", "i": "The_Tech_Guy_Audio_13", "f": "20040214-2.mp3", "d": 1816},
+{"sh": "laporte", "dt": "2004-02-14", "i": "The_Tech_Guy_Audio_13", "f": "20040214-3.mp3", "d": 1796},
+{"sh": "laporte", "dt": "2004-02-15", "i": "The_Tech_Guy_Audio_14", "f": "20040215-1.mp3", "d": 2188},
+{"sh": "laporte", "dt": "2004-02-15", "i": "The_Tech_Guy_Audio_14", "f": "20040215-2.mp3", "d": 1924},
+{"sh": "laporte", "dt": "2004-02-15", "i": "The_Tech_Guy_Audio_14", "f": "20040215-3.mp3", "d": 1862}]},
+{"name": "leykis, 2004-02-09", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-09", "i": "TomLeykis", "f": "Leykis20040209_Hr1.womenInvesting.mp3", "d": 2183},
+{"sh": "leykis", "dt": "2004-02-09", "i": "TomLeykis", "f": "Leykis20040209_Hr2.littersOfKids.mp3", "d": 2145},
+{"sh": "leykis", "dt": "2004-02-09", "i": "TomLeykis", "f": "Leykis20040209_Hr3.cryDuringSex.mp3", "d": 2150},
+{"sh": "leykis", "dt": "2004-02-09", "i": "TomLeykis", "f": "Leykis20040209_Hr4.Censorship.mp3", "d": 2152}]},
+{"name": "leykis, 2004-02-10", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-10", "i": "TomLeykis", "f": "Leykis20040210_Hr1.isSmartHot.mp3", "d": 2154},
+{"sh": "leykis", "dt": "2004-02-10", "i": "TomLeykis", "f": "Leykis20040210_Hr2.badToLikeSex.mp3", "d": 2107},
+{"sh": "leykis", "dt": "2004-02-10", "i": "TomLeykis", "f": "Leykis20040210_Hr3.lonelyOnValentines.mp3", "d": 2150},
+{"sh": "leykis", "dt": "2004-02-10", "i": "TomLeykis", "f": "Leykis20040210_Hr4.fiscalResponsibilityAndEngagements.mp3", "d": 2191}]},
+{"name": "leykis, 2005-02-09", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2005-02-09", "i": "TomLeykis", "f": "Leykis-2005-02-09_Hr1-TeachersDoingStudents.mp3", "d": 2168},
+{"sh": "leykis", "dt": "2005-02-09", "i": "TomLeykis", "f": "Leykis-2005-02-09_Hr2-TopFemaleCEOCanned.mp3", "d": 2146},
+{"sh": "leykis", "dt": "2005-02-09", "i": "TomLeykis", "f": "Leykis-2005-02-09_Hr3-Kennedy-PokerRoyale.mp3", "d": 2194},
+{"sh": "leykis", "dt": "2005-02-09", "i": "TomLeykis", "f": "Leykis-2005-02-09_Hr4-DrNatasha.mp3", "d": 2150}]},
+{"name": "leykis, 2004-02-12", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-12", "i": "TomLeykis", "f": "Leykis20040212_Hr1.carreerWomen.mp3", "d": 2112},
+{"sh": "leykis", "dt": "2004-02-12", "i": "TomLeykis", "f": "Leykis20040212_Hr2.diamondsAWaste.mp3", "d": 2147},
+{"sh": "leykis", "dt": "2004-02-12", "i": "TomLeykis", "f": "Leykis20040212_Hr3.101.mp3", "d": 2140},
+{"sh": "leykis", "dt": "2004-02-12", "i": "TomLeykis", "f": "Leykis20040212_Hr4.101.mp3", "d": 2148}]},
+{"name": "leykis, 2005-02-11", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2005-02-11", "i": "TomLeykis", "f": "Leykis-2005-02-11_Hr1-OpenPhones-Hollywood.mp3", "d": 2142},
+{"sh": "leykis", "dt": "2005-02-11", "i": "TomLeykis", "f": "Leykis-2005-02-11_Hr2-OpenPhones-Hollywood.mp3", "d": 2179},
+{"sh": "leykis", "dt": "2005-02-11", "i": "TomLeykis", "f": "Leykis-2005-02-11_Hr3-OpenPhones-Hollywood.mp3", "d": 2172},
+{"sh": "leykis", "dt": "2005-02-11", "i": "TomLeykis", "f": "Leykis-2005-02-11_Hr4-OpenPhones-Hollywood.mp3", "d": 2177}]},
+{"name": "limbaugh, 2010-02-08, 2010-02-09", "hours": 3.7, "files": [
+{"sh": "limbaugh", "dt": "2010-02-08", "i": "rush-limbaugh-radio-show-2010-02-08", "f": "rush-limbaugh-radio-show-2010-02-08-hour-1.mp3", "d": 2274},
+{"sh": "limbaugh", "dt": "2010-02-08", "i": "rush-limbaugh-radio-show-2010-02-08", "f": "rush-limbaugh-radio-show-2010-02-08-hour-2.mp3", "d": 2262},
+{"sh": "limbaugh", "dt": "2010-02-08", "i": "rush-limbaugh-radio-show-2010-02-08", "f": "rush-limbaugh-radio-show-2010-02-08-hour-3.mp3", "d": 2213},
+{"sh": "limbaugh", "dt": "2010-02-09", "i": "rush-limbaugh-radio-show-2010-02-09", "f": "rush-limbaugh-radio-show-2010-02-09-hour-1.mp3", "d": 2210},
+{"sh": "limbaugh", "dt": "2010-02-09", "i": "rush-limbaugh-radio-show-2010-02-09", "f": "rush-limbaugh-radio-show-2010-02-09-hour-2.mp3", "d": 2270},
+{"sh": "limbaugh", "dt": "2010-02-09", "i": "rush-limbaugh-radio-show-2010-02-09", "f": "rush-limbaugh-radio-show-2010-02-09-hour-3.mp3", "d": 2209}]},
+{"name": "limbaugh, 2010-02-10, 2010-02-11", "hours": 3.6, "files": [
+{"sh": "limbaugh", "dt": "2010-02-10", "i": "rush-limbaugh-radio-show-2010-02-10", "f": "rush-limbaugh-radio-show-2010-02-10-hour-1.mp3", "d": 2271},
+{"sh": "limbaugh", "dt": "2010-02-10", "i": "rush-limbaugh-radio-show-2010-02-10", "f": "rush-limbaugh-radio-show-2010-02-10-hour-2.mp3", "d": 2266},
+{"sh": "limbaugh", "dt": "2010-02-10", "i": "rush-limbaugh-radio-show-2010-02-10", "f": "rush-limbaugh-radio-show-2010-02-10-hour-3.mp3", "d": 2200},
+{"sh": "limbaugh", "dt": "2010-02-11", "i": "rush-limbaugh-radio-show-2010-02-11", "f": "rush-limbaugh-radio-show-2010-02-11-hour-1.mp3", "d": 2129},
+{"sh": "limbaugh", "dt": "2010-02-11", "i": "rush-limbaugh-radio-show-2010-02-11", "f": "rush-limbaugh-radio-show-2010-02-11-hour-2.mp3", "d": 2047},
+{"sh": "limbaugh", "dt": "2010-02-11", "i": "rush-limbaugh-radio-show-2010-02-11", "f": "rush-limbaugh-radio-show-2010-02-11-hour-3.mp3", "d": 2214}]},
+{"name": "limbaugh, 2010-02-12", "hours": 1.8, "files": [
+{"sh": "limbaugh", "dt": "2010-02-12", "i": "rush-limbaugh-radio-show-2010-02-12", "f": "rush-limbaugh-radio-show-2010-02-12-hour-1.mp3", "d": 2211},
+{"sh": "limbaugh", "dt": "2010-02-12", "i": "rush-limbaugh-radio-show-2010-02-12", "f": "rush-limbaugh-radio-show-2010-02-12-hour-2.mp3", "d": 2262},
+{"sh": "limbaugh", "dt": "2010-02-12", "i": "rush-limbaugh-radio-show-2010-02-12", "f": "rush-limbaugh-radio-show-2010-02-12-hour-3.mp3", "d": 2043}]},
+{"name": "maxa, 2025-02-22", "hours": 1.5, "files": [
+{"sh": "maxa", "dt": "2025-02-22", "i": "mlgnij9sxktad3phvjs43byiriexzhtvdhomb9iz", "f": "1srce53nxgyiusy-rmaxa_sat_20250222a.mp3", "d": 2737},
+{"sh": "maxa", "dt": "2025-02-22", "i": "rf4pawt3ljc4ak8ctwyuahja8rsvq1442tu0zly9", "f": "1srce53nxgyiusy-rmaxa_sat_20250222b.mp3", "d": 2736}]},
+{"name": "mitd, 2018-02-08", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-02-08", "i": "Heather-Wade-2018-Archive", "f": "2018/20180208 - MITD - Michael Gerloff - Life Of High Strangeness.mp3", "d": 11513}]},
+{"name": "mitd, 2018-02-13", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-02-13", "i": "Heather-Wade-2018-Archive", "f": "2018/20180213 - MITD - Dr Scott Taylor - Near Death Adventures.mp3", "d": 11460}]},
+{"name": "mitdbell, 2015-12-02", "hours": 2.4, "files": [
+{"sh": "mitdbell", "dt": "2015-12-02", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2015-12-02 - Art Bell MITD - Open Lines San Bernardino Shooting.mp3", "d": 8630}]},
+{"name": "imus, 2011-02-10", "hours": 2.1, "files": [
+{"sh": "imus", "dt": "2011-02-10", "i": "kcaa-imus-20110210", "f": "kcaa-imus-20110210.mp3", "d": 7482}]},
+{"name": "c2c, 2000-02-15", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "2000-02-15", "i": "ultimate-ultimate-art-bell-collection", "f": "2000-02-15 - Coast to Coast AM with Art Bell - Larry Dossey - Consciousness and Healing.mp3", "d": 9701}]},
+{"name": "c2c, 1998-02-16", "hours": 2.8, "files": [
+{"sh": "c2c", "dt": "1998-02-16", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-02-16 - Coast to Coast AM with Art Bell - Mark McCandlish - UFOs Propulsion Systems.mp3", "d": 10159}]},
+{"name": "c2c, 1999-02-17", "hours": 2.0, "files": [
+{"sh": "c2c", "dt": "1999-02-17", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-02-17 - Coast to Coast AM with Art Bell - Gordon Michael Scallion - Earth Changes.mp3", "d": 7349}]},
+{"name": "c2c, 1999-02-18", "hours": 2.3, "files": [
+{"sh": "c2c", "dt": "1999-02-18", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-02-18 - Coast to Coast AM with Art Bell - William Thomas - Chemtrails - Richard C. Hoagland - Miami Circle.mp3", "d": 8279}]},
+{"name": "c2c, 1999-02-19", "hours": 2.6, "files": [
+{"sh": "c2c", "dt": "1999-02-19", "i": "ArtBell_Somewhere_In_Time", "f": "1999-02-19-Art-Bell-SIT-Gary-North-Y2K.mp3", "d": 9275}]},
+{"name": "c2c, 1998-02-18", "hours": 3.5, "files": [
+{"sh": "c2c", "dt": "1998-02-18", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-02-18 - Coast to Coast AM with Art Bell - Dr. Ronald Klatz - Anti-Aging. Marshall Barnes townhall.mp3", "d": 12703}]},
+{"name": "deal, 2022-07-19, 2022-07-20, 2022-07-21, 2022-07-22", "hours": 2.2, "files": [
+{"sh": "deal", "dt": "2022-07-19", "i": "d9wkmynwjbnyveyzckd4hrdvuvcjxpdmln2mt4hr", "f": "rxt3knzq9kksdmw-8123400.mp3", "d": 1968},
+{"sh": "deal", "dt": "2022-07-20", "i": "lzcbfsgakpgw01n86qphybanwkrzk2jf7lvydojj", "f": "rxt3knzq9kksdmw-8124248.mp3", "d": 1970},
+{"sh": "deal", "dt": "2022-07-21", "i": "wi4vjuhvvcjtnhgnyxzwh5bpxi0bnd8twcn02qds", "f": "rxt3knzq9kksdmw-8124834.mp3", "d": 1971},
+{"sh": "deal", "dt": "2022-07-22", "i": "nuw5os0rqr8t1nmdf0jubhvgtj6lxmjll7xjzbzu", "f": "rxt3knzq9kksdmw-8125841.mp3", "d": 2008}]},
+{"name": "hendrie, 2010-02-15, 2010-02-16", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-02-15", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-15 - Hour 1.mp3", "d": 2466},
+{"sh": "hendrie", "dt": "2010-02-15", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-15 - Hour 2.mp3", "d": 2470},
+{"sh": "hendrie", "dt": "2010-02-15", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-15 - Hour 3.mp3", "d": 2458},
+{"sh": "hendrie", "dt": "2010-02-16", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-16 - Hour 1.mp3", "d": 2476},
+{"sh": "hendrie", "dt": "2010-02-16", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-16 - Hour 2.mp3", "d": 2466},
+{"sh": "hendrie", "dt": "2010-02-16", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-16 - Hour 3.mp3", "d": 2512}]},
+{"name": "hendrie, 2010-02-17, 2010-02-18", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-02-17", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-17 - Hour 1.mp3", "d": 2474},
+{"sh": "hendrie", "dt": "2010-02-17", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-17 - Hour 2.mp3", "d": 2462},
+{"sh": "hendrie", "dt": "2010-02-17", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-17 - Hour 3.mp3", "d": 2474},
+{"sh": "hendrie", "dt": "2010-02-18", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-18 - Hour 1.mp3", "d": 2456},
+{"sh": "hendrie", "dt": "2010-02-18", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-18 - Hour 2.mp3", "d": 2477},
+{"sh": "hendrie", "dt": "2010-02-18", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-18 - Hour 3.mp3", "d": 2477}]},
+{"name": "hendrie, 2010-02-19", "hours": 2.1, "files": [
+{"sh": "hendrie", "dt": "2010-02-19", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-19 - Hour 1.mp3", "d": 2466},
+{"sh": "hendrie", "dt": "2010-02-19", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-19 - Hour 2.mp3", "d": 2457},
+{"sh": "hendrie", "dt": "2010-02-19", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-19 - Hour 3.mp3", "d": 2462}]},
+{"name": "imus, 2010-02-15, 2010-02-16", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-02-15", "i": "kcaa-imus-20100215", "f": "kcaa-imus-20100215.mp3", "d": 7478},
+{"sh": "imus", "dt": "2010-02-16", "i": "kcaa-imus-20100216", "f": "kcaa-imus-20100216.mp3", "d": 7478}]},
+{"name": "imus, 2010-02-17, 2010-02-18", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-02-17", "i": "kcaa-imus-20100217", "f": "kcaa-imus-20100217.mp3", "d": 7478},
+{"sh": "imus", "dt": "2010-02-18", "i": "kcaa-imus-20100218", "f": "kcaa-imus-20100218.mp3", "d": 7478}]},
+{"name": "imus, 2010-02-19", "hours": 2.1, "files": [
+{"sh": "imus", "dt": "2010-02-19", "i": "kcaa-imus-20100219", "f": "kcaa-imus-20100219.mp3", "d": 7478}]},
+{"name": "laporte, 2005-02-19, 2004-02-22", "hours": 3.3, "files": [
+{"sh": "laporte", "dt": "2005-02-19", "i": "The_Tech_Guy_Audio_119", "f": "20050219-1.mp3", "d": 2100},
+{"sh": "laporte", "dt": "2005-02-19", "i": "The_Tech_Guy_Audio_119", "f": "20050219-2.mp3", "d": 2151},
+{"sh": "laporte", "dt": "2005-02-19", "i": "The_Tech_Guy_Audio_119", "f": "20050219-3.mp3", "d": 2054},
+{"sh": "laporte", "dt": "2004-02-22", "i": "The_Tech_Guy_Audio_16", "f": "20040222-1.mp3", "d": 1923},
+{"sh": "laporte", "dt": "2004-02-22", "i": "The_Tech_Guy_Audio_16", "f": "20040222-2.mp3", "d": 1765},
+{"sh": "laporte", "dt": "2004-02-22", "i": "The_Tech_Guy_Audio_16", "f": "20040222-3.mp3", "d": 1825}]},
+{"name": "leykis, 2005-02-14", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2005-02-14", "i": "TomLeykis", "f": "Leykis-2005-02-14_Hr1-ValentinesBreakups.mp3", "d": 2097},
+{"sh": "leykis", "dt": "2005-02-14", "i": "TomLeykis", "f": "Leykis-2005-02-14_Hr2-StayingHomeOnValentines.mp3", "d": 2123},
+{"sh": "leykis", "dt": "2005-02-14", "i": "TomLeykis", "f": "Leykis-2005-02-14_Hr3-MaryKLeTourneauWeddingRegistry.mp3", "d": 2184},
+{"sh": "leykis", "dt": "2005-02-14", "i": "TomLeykis", "f": "Leykis-2005-02-14_Hr4-PokerTalkWithGuest.mp3", "d": 2193}]},
+{"name": "leykis, 2004-02-17", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-17", "i": "TomLeykis", "f": "Leykis20040217_Hr1.scammedByDates.mp3", "d": 2161},
+{"sh": "leykis", "dt": "2004-02-17", "i": "TomLeykis", "f": "Leykis20040217_Hr2.whyLiveTogether.mp3", "d": 2165},
+{"sh": "leykis", "dt": "2004-02-17", "i": "TomLeykis", "f": "Leykis20040217_Hr3.guyFriends.mp3", "d": 2165},
+{"sh": "leykis", "dt": "2004-02-17", "i": "TomLeykis", "f": "Leykis20040217_Hr4.confessions.mp3", "d": 2146}]},
+{"name": "leykis, 2004-02-18", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-18", "i": "TomLeykis", "f": "Leykis20040218_Hr1.smokingGirlsSlutty.mp3", "d": 2160},
+{"sh": "leykis", "dt": "2004-02-18", "i": "TomLeykis", "f": "Leykis20040218_Hr2.retroChildSupport.mp3", "d": 2129},
+{"sh": "leykis", "dt": "2004-02-18", "i": "TomLeykis", "f": "Leykis20040218_Hr3.womenNotIndependant.mp3", "d": 2168},
+{"sh": "leykis", "dt": "2004-02-18", "i": "TomLeykis", "f": "Leykis20040218_Hr4.babyChangingTable.mp3", "d": 2180}]},
+{"name": "leykis, 2004-02-19", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-19", "i": "TomLeykis", "f": "Leykis20040219_Hr1.acceptPartnerFaults.mp3", "d": 2105},
+{"sh": "leykis", "dt": "2004-02-19", "i": "TomLeykis", "f": "Leykis20040219_Hr2.valentineSuccessStories.mp3", "d": 2167},
+{"sh": "leykis", "dt": "2004-02-19", "i": "TomLeykis", "f": "Leykis20040219_Hr3.101.mp3", "d": 2162},
+{"sh": "leykis", "dt": "2004-02-19", "i": "TomLeykis", "f": "Leykis20040219_Hr4.101.mp3", "d": 2209}]},
+{"name": "leykis, 2004-02-20", "hours": 2.3, "files": [
+{"sh": "leykis", "dt": "2004-02-20", "i": "TomLeykis", "f": "Leykis20040220_Hr1.openPhones.mp3", "d": 1659},
+{"sh": "leykis", "dt": "2004-02-20", "i": "TomLeykis", "f": "Leykis20040220_Hr2.openPhones.mp3", "d": 2160},
+{"sh": "leykis", "dt": "2004-02-20", "i": "TomLeykis", "f": "Leykis20040220_Hr3.openPhones.mp3", "d": 2154},
+{"sh": "leykis", "dt": "2004-02-20", "i": "TomLeykis", "f": "Leykis20040220_Hr4.openPhones.mp3", "d": 2210}]},
+{"name": "limbaugh, 2010-02-15, 2010-02-16", "hours": 3.6, "files": [
+{"sh": "limbaugh", "dt": "2010-02-15", "i": "rush-limbaugh-radio-show-2010-02-15", "f": "rush-limbaugh-radio-show-2010-02-15-hour-1.mp3", "d": 2081},
+{"sh": "limbaugh", "dt": "2010-02-15", "i": "rush-limbaugh-radio-show-2010-02-15", "f": "rush-limbaugh-radio-show-2010-02-15-hour-2.mp3", "d": 2259},
+{"sh": "limbaugh", "dt": "2010-02-15", "i": "rush-limbaugh-radio-show-2010-02-15", "f": "rush-limbaugh-radio-show-2010-02-15-hour-3.mp3", "d": 2101},
+{"sh": "limbaugh", "dt": "2010-02-16", "i": "rush-limbaugh-radio-show-2010-02-16", "f": "rush-limbaugh-radio-show-2010-02-16-hour-1.mp3", "d": 2208},
+{"sh": "limbaugh", "dt": "2010-02-16", "i": "rush-limbaugh-radio-show-2010-02-16", "f": "rush-limbaugh-radio-show-2010-02-16-hour-2.mp3", "d": 2271},
+{"sh": "limbaugh", "dt": "2010-02-16", "i": "rush-limbaugh-radio-show-2010-02-16", "f": "rush-limbaugh-radio-show-2010-02-16-hour-3.mp3", "d": 2101}]},
+{"name": "limbaugh, 2010-02-17, 2010-02-18", "hours": 3.7, "files": [
+{"sh": "limbaugh", "dt": "2010-02-17", "i": "rush-limbaugh-radio-show-2010-02-17", "f": "rush-limbaugh-radio-show-2010-02-17-hour-1.mp3", "d": 2218},
+{"sh": "limbaugh", "dt": "2010-02-17", "i": "rush-limbaugh-radio-show-2010-02-17", "f": "rush-limbaugh-radio-show-2010-02-17-hour-2.mp3", "d": 2262},
+{"sh": "limbaugh", "dt": "2010-02-17", "i": "rush-limbaugh-radio-show-2010-02-17", "f": "rush-limbaugh-radio-show-2010-02-17-hour-3.mp3", "d": 2201},
+{"sh": "limbaugh", "dt": "2010-02-18", "i": "rush-limbaugh-radio-show-2010-02-18", "f": "rush-limbaugh-radio-show-2010-02-18-hour-1.mp3", "d": 2207},
+{"sh": "limbaugh", "dt": "2010-02-18", "i": "rush-limbaugh-radio-show-2010-02-18", "f": "rush-limbaugh-radio-show-2010-02-18-hour-2.mp3", "d": 2202},
+{"sh": "limbaugh", "dt": "2010-02-18", "i": "rush-limbaugh-radio-show-2010-02-18", "f": "rush-limbaugh-radio-show-2010-02-18-hour-3.mp3", "d": 2209}]},
+{"name": "limbaugh, 2010-02-19", "hours": 1.8, "files": [
+{"sh": "limbaugh", "dt": "2010-02-19", "i": "rush-limbaugh-radio-show-2010-02-19", "f": "rush-limbaugh-radio-show-2010-02-19-hour-1.mp3", "d": 2074},
+{"sh": "limbaugh", "dt": "2010-02-19", "i": "rush-limbaugh-radio-show-2010-02-19", "f": "rush-limbaugh-radio-show-2010-02-19-hour-2.mp3", "d": 2210},
+{"sh": "limbaugh", "dt": "2010-02-19", "i": "rush-limbaugh-radio-show-2010-02-19", "f": "rush-limbaugh-radio-show-2010-02-19-hour-3.mp3", "d": 2202}]},
+{"name": "maxa, 2025-03-01", "hours": 1.5, "files": [
+{"sh": "maxa", "dt": "2025-03-01", "i": "qnefxr85p36cakh3llgzxwg36c8suuqecosvwhwv", "f": "1srce53nxgyiusy-rmaxa_sat_20250301a.mp3", "d": 2736},
+{"sh": "maxa", "dt": "2025-03-01", "i": "uh2ldeplgg2lytrvd3dzyisvftcg8xsbwbj9czl6", "f": "1srce53nxgyiusy-rmaxa_sat_20250301b.mp3", "d": 2736}]},
+{"name": "mitd, 2018-02-14", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-02-14", "i": "Heather-Wade-2018-Archive", "f": "2018/20180214 - MITD - John Hanson - Haunted Skies.mp3", "d": 11550}]},
+{"name": "mitd, 2018-02-20", "hours": 3.5, "files": [
+{"sh": "mitd", "dt": "2018-02-20", "i": "Heather-Wade-2018-Archive", "f": "2018/20180220 - MITD - Dr Paul Sutter - Space and Time.mp3", "d": 12614}]},
+{"name": "mitdbell, 2015-12-01", "hours": 2.4, "files": [
+{"sh": "mitdbell", "dt": "2015-12-01", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2015-12-01 - Art Bell MITD - Todd Robbins Master of the Macabre.mp3", "d": 8558}]},
+{"name": "c2c, 1999-02-22", "hours": 2.8, "files": [
+{"sh": "c2c", "dt": "1999-02-22", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-02-22 - Coast to Coast AM with Art Bell - Albert Taylor - Atheist Hotline.mp3", "d": 9996}]},
+{"name": "c2c, 1999-02-23", "hours": 2.5, "files": [
+{"sh": "c2c", "dt": "1999-02-23", "i": "ArtBell_Somewhere_In_Time", "f": "1999-02-23-Art-Bell-SIT-Jeanne-Cavelos-Ecology-Biological-Warfare.mp3", "d": 9040}]},
+{"name": "c2c, 1999-02-24", "hours": 2.9, "files": [
+{"sh": "c2c", "dt": "1999-02-24", "i": "art-bell-1990-2000", "f": "1999-02-24 - Coast to Coast AM with Art Bell  - Dr. Walter Semkiw - Reincarnation.mp3", "d": 10464}]},
+{"name": "c2c, 1999-02-25", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "1999-02-25", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-02-25 - Coast to Coast AM with Art Bell - A Woman's Viewpoint of Y2K - Lia Danks.mp3", "d": 9614}]},
+{"name": "c2c, 1999-02-26", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "1999-02-26", "i": "ultimate-ultimate-art-bell-collection", "f": "1999-02-26 - Coast to Coast AM with Art Bell - Trumbull County UFO Sightings - Kenny Young.mp3", "d": 9610}]},
+{"name": "c2c, 1998-02-27", "hours": 2.6, "files": [
+{"sh": "c2c", "dt": "1998-02-27", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-02-27 - Coast to Coast AM with Art Bell - Gregg Braden - Science and Spirituality.mp3", "d": 9310}]},
+{"name": "hendrie, 2010-02-22, 2010-02-23", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-02-22", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-22 - Hour 1.mp3", "d": 2469},
+{"sh": "hendrie", "dt": "2010-02-22", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-22 - Hour 2.mp3", "d": 2477},
+{"sh": "hendrie", "dt": "2010-02-22", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-22 - Hour 3.mp3", "d": 2468},
+{"sh": "hendrie", "dt": "2010-02-23", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-23 - Hour 1.mp3", "d": 2476},
+{"sh": "hendrie", "dt": "2010-02-23", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-23 - Hour 2.mp3", "d": 2474},
+{"sh": "hendrie", "dt": "2010-02-23", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-23 - Hour 3.mp3", "d": 2470}]},
+{"name": "hendrie, 2010-02-24, 2010-02-25", "hours": 4.1, "files": [
+{"sh": "hendrie", "dt": "2010-02-24", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-24 - Hour 1.mp3", "d": 2477},
+{"sh": "hendrie", "dt": "2010-02-24", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-24 - Hour 2.mp3", "d": 2472},
+{"sh": "hendrie", "dt": "2010-02-24", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-24 - Hour 3.mp3", "d": 2468},
+{"sh": "hendrie", "dt": "2010-02-25", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-25 - Hour 1.mp3", "d": 2474},
+{"sh": "hendrie", "dt": "2010-02-25", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-25 - Hour 2.mp3", "d": 2471},
+{"sh": "hendrie", "dt": "2010-02-25", "i": "phil-hendrie-show-2010-11-16", "f": "Phil Hendrie Show - 2010-02-25 - Hour 3.mp3", "d": 2470}]},
+{"name": "hendrie, 2001-02-23", "hours": 1.9, "files": [
+{"sh": "hendrie", "dt": "2001-02-23", "i": "phil-hendrie-show-2001-11-20-hour-3-bootleg", "f": "Phil Hendrie Show - 2001-02-23 - Hour 1.mp3", "d": 2334},
+{"sh": "hendrie", "dt": "2001-02-23", "i": "phil-hendrie-show-2001-11-20-hour-3-bootleg", "f": "Phil Hendrie Show - 2001-02-23 - Hour 2.mp3", "d": 2331},
+{"sh": "hendrie", "dt": "2001-02-23", "i": "phil-hendrie-show-2001-11-20-hour-3-bootleg", "f": "Phil Hendrie Show - 2001-02-23 - Hour 3.mp3", "d": 2332}]},
+{"name": "imus, 2010-02-22, 2010-02-23", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-02-22", "i": "kcaa-imus-20100222", "f": "kcaa-imus-20100222.mp3", "d": 7478},
+{"sh": "imus", "dt": "2010-02-23", "i": "kcaa-imus-20100223", "f": "kcaa-imus-20100223.mp3", "d": 7478}]},
+{"name": "imus, 2010-02-24, 2011-02-24", "hours": 4.2, "files": [
+{"sh": "imus", "dt": "2010-02-24", "i": "kcaa-imus-20100224", "f": "kcaa-imus-20100224.mp3", "d": 7478},
+{"sh": "imus", "dt": "2011-02-24", "i": "kcaa-imus-20110224", "f": "kcaa-imus-20110224.mp3", "d": 7482}]},
+{"name": "imus, 2010-02-26", "hours": 2.1, "files": [
+{"sh": "imus", "dt": "2010-02-26", "i": "kcaa-imus-20100226", "f": "kcaa-imus-20100226.mp3", "d": 7478}]},
+{"name": "laporte, 2004-02-28, 2004-02-29", "hours": 3.4, "files": [
+{"sh": "laporte", "dt": "2004-02-28", "i": "The_Tech_Guy_Audio_17", "f": "20040228-1.mp3", "d": 1963},
+{"sh": "laporte", "dt": "2004-02-28", "i": "The_Tech_Guy_Audio_17", "f": "20040228-2.mp3", "d": 1899},
+{"sh": "laporte", "dt": "2004-02-28", "i": "The_Tech_Guy_Audio_17", "f": "20040228-3.mp3", "d": 1946},
+{"sh": "laporte", "dt": "2004-02-29", "i": "The_Tech_Guy_Audio_18", "f": "20040229-1.mp3", "d": 2141},
+{"sh": "laporte", "dt": "2004-02-29", "i": "The_Tech_Guy_Audio_18", "f": "20040229-2.mp3", "d": 2099},
+{"sh": "laporte", "dt": "2004-02-29", "i": "The_Tech_Guy_Audio_18", "f": "20040229-3.mp3", "d": 2037}]},
+{"name": "leykis, 2004-02-23", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-23", "i": "TomLeykis", "f": "Leykis20040223_Hr1.sexInTheCity.mp3", "d": 2158},
+{"sh": "leykis", "dt": "2004-02-23", "i": "TomLeykis", "f": "Leykis20040223_Hr2.sexInTheCity.mp3", "d": 2148},
+{"sh": "leykis", "dt": "2004-02-23", "i": "TomLeykis", "f": "Leykis20040223_Hr3.blackEyeForWhiteGuys.mp3", "d": 2162},
+{"sh": "leykis", "dt": "2004-02-23", "i": "TomLeykis", "f": "Leykis20040223_Hr4.womensFinances.mp3", "d": 2170}]},
+{"name": "leykis, 2006-02-21", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2006-02-21", "i": "Leykis2006A", "f": "Leykis-2006-02-21_Hr1-DontInvestWithGF-hi.mp3", "d": 2194},
+{"sh": "leykis", "dt": "2006-02-21", "i": "Leykis2006A", "f": "Leykis-2006-02-21_Hr2-WorstRoommateStories-hi.mp3", "d": 2186},
+{"sh": "leykis", "dt": "2006-02-21", "i": "Leykis2006A", "f": "Leykis-2006-02-21_Hr3-TomsTheDadYouNeverHad-hi.mp3", "d": 2184},
+{"sh": "leykis", "dt": "2006-02-21", "i": "Leykis2006A", "f": "Leykis-2006-02-21_Hr4-DateEndingComments-hi.mp3", "d": 2188}]},
+{"name": "leykis, 2004-02-25", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-25", "i": "TomLeykis", "f": "Leykis20040225_Hr1.puttingOffMarriage.mp3", "d": 2354},
+{"sh": "leykis", "dt": "2004-02-25", "i": "TomLeykis", "f": "Leykis20040225_Hr2.puttingOffMarriage.mp3", "d": 2099},
+{"sh": "leykis", "dt": "2004-02-25", "i": "TomLeykis", "f": "Leykis20040225_Hr3.womenNotEqual.mp3", "d": 2146},
+{"sh": "leykis", "dt": "2004-02-25", "i": "TomLeykis", "f": "Leykis20040225_Hr4.ifFianceMaimed.mp3", "d": 2155}]},
+{"name": "leykis, 2004-02-26", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2004-02-26", "i": "TomLeykis", "f": "Leykis20040226_Hr1.beingAGentleman.mp3", "d": 2193},
+{"sh": "leykis", "dt": "2004-02-26", "i": "TomLeykis", "f": "Leykis20040226_Hr2.backgroundChecks.mp3", "d": 2183},
+{"sh": "leykis", "dt": "2004-02-26", "i": "TomLeykis", "f": "Leykis20040226_Hr3.101.mp3", "d": 2141},
+{"sh": "leykis", "dt": "2004-02-26", "i": "TomLeykis", "f": "Leykis20040226_Hr4.101.mp3", "d": 2191}]},
+{"name": "leykis, 2007-02-23", "hours": 2.4, "files": [
+{"sh": "leykis", "dt": "2007-02-23", "i": "tom-leykis-klsx-show-pt-9", "f": "Leykis-2007-02-23_Hr1-OpenPhones.mp3", "d": 2171},
+{"sh": "leykis", "dt": "2007-02-23", "i": "tom-leykis-klsx-show-pt-9", "f": "Leykis-2007-02-23_Hr2-OpenPhones.mp3", "d": 2192},
+{"sh": "leykis", "dt": "2007-02-23", "i": "tom-leykis-klsx-show-pt-9", "f": "Leykis-2007-02-23_Hr3-OpenPhones.mp3", "d": 2179},
+{"sh": "leykis", "dt": "2007-02-23", "i": "tom-leykis-klsx-show-pt-9", "f": "Leykis-2007-02-23_Hr4-OpenPhones.mp3", "d": 2174}]},
+{"name": "limbaugh, 2010-02-22, 2010-02-23", "hours": 3.7, "files": [
+{"sh": "limbaugh", "dt": "2010-02-22", "i": "rush-limbaugh-radio-show-2010-02-22", "f": "rush-limbaugh-radio-show-2010-02-22-hour-1.mp3", "d": 2212},
+{"sh": "limbaugh", "dt": "2010-02-22", "i": "rush-limbaugh-radio-show-2010-02-22", "f": "rush-limbaugh-radio-show-2010-02-22-hour-2.mp3", "d": 2258},
+{"sh": "limbaugh", "dt": "2010-02-22", "i": "rush-limbaugh-radio-show-2010-02-22", "f": "rush-limbaugh-radio-show-2010-02-22-hour-3.mp3", "d": 2070},
+{"sh": "limbaugh", "dt": "2010-02-23", "i": "rush-limbaugh-radio-show-2010-02-23", "f": "rush-limbaugh-radio-show-2010-02-23-hour-1.mp3", "d": 2213},
+{"sh": "limbaugh", "dt": "2010-02-23", "i": "rush-limbaugh-radio-show-2010-02-23", "f": "rush-limbaugh-radio-show-2010-02-23-hour-2.mp3", "d": 2266},
+{"sh": "limbaugh", "dt": "2010-02-23", "i": "rush-limbaugh-radio-show-2010-02-23", "f": "rush-limbaugh-radio-show-2010-02-23-hour-3.mp3", "d": 2208}]},
+{"name": "limbaugh, 2010-02-24, 2010-02-25", "hours": 3.7, "files": [
+{"sh": "limbaugh", "dt": "2010-02-24", "i": "rush-limbaugh-radio-show-2010-02-24", "f": "rush-limbaugh-radio-show-2010-02-24-hour-1.mp3", "d": 2215},
+{"sh": "limbaugh", "dt": "2010-02-24", "i": "rush-limbaugh-radio-show-2010-02-24", "f": "rush-limbaugh-radio-show-2010-02-24-hour-2.mp3", "d": 2136},
+{"sh": "limbaugh", "dt": "2010-02-24", "i": "rush-limbaugh-radio-show-2010-02-24", "f": "rush-limbaugh-radio-show-2010-02-24-hour-3.mp3", "d": 2121},
+{"sh": "limbaugh", "dt": "2010-02-25", "i": "rush-limbaugh-radio-show-2010-02-25", "f": "rush-limbaugh-radio-show-2010-02-25-hour-1.mp3", "d": 2212},
+{"sh": "limbaugh", "dt": "2010-02-25", "i": "rush-limbaugh-radio-show-2010-02-25", "f": "rush-limbaugh-radio-show-2010-02-25-hour-2.mp3", "d": 2272},
+{"sh": "limbaugh", "dt": "2010-02-25", "i": "rush-limbaugh-radio-show-2010-02-25", "f": "rush-limbaugh-radio-show-2010-02-25-hour-3.mp3", "d": 2212}]},
+{"name": "limbaugh, 2010-02-26", "hours": 1.8, "files": [
+{"sh": "limbaugh", "dt": "2010-02-26", "i": "rush-limbaugh-radio-show-2010-02-26", "f": "rush-limbaugh-radio-show-2010-02-26-hour-1.mp3", "d": 2142},
+{"sh": "limbaugh", "dt": "2010-02-26", "i": "rush-limbaugh-radio-show-2010-02-26", "f": "rush-limbaugh-radio-show-2010-02-26-hour-2.mp3", "d": 2258},
+{"sh": "limbaugh", "dt": "2010-02-26", "i": "rush-limbaugh-radio-show-2010-02-26", "f": "rush-limbaugh-radio-show-2010-02-26-hour-3.mp3", "d": 2137}]},
+{"name": "maxa, 2025-01-11", "hours": 1.5, "files": [
+{"sh": "maxa", "dt": "2025-01-11", "i": "bcn84gz4su9vwml1x9bfh8st5sdrv8gc2kuiprzu", "f": "1srce53nxgyiusy-rmaxa_sat_20250111a.mp3", "d": 2736},
+{"sh": "maxa", "dt": "2025-01-11", "i": "qh5ttmvqe83cemanejglcbm0a5g4ayznjmlzetwf", "f": "1srce53nxgyiusy-rmaxa_sat_20250111b.mp3", "d": 2736}]},
+{"name": "mitd, 2018-02-21", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-02-21", "i": "Heather-Wade-2018-Archive", "f": "2018/20180221 - MITD - Joshua P Warren - Hacking Reality.mp3", "d": 11674}]},
+{"name": "mitd, 2018-02-27", "hours": 3.2, "files": [
+{"sh": "mitd", "dt": "2018-02-27", "i": "Heather-Wade-2018-Archive", "f": "2018/20180227 - MITD - Vic Cundiff - Dogman Encounters.mp3", "d": 11588}]},
+{"name": "mitdbell, 2015-11-30", "hours": 2.4, "files": [
+{"sh": "mitdbell", "dt": "2015-11-30", "i": "Art-Bell_Midnight_In_the_Desert", "f": "2015-11-30 - Art Bell MITD - Ken Gerhard Flying Humanoids.mp3", "d": 8595}]},
+{"name": "imus, 2011-02-18", "hours": 2.1, "files": [
+{"sh": "imus", "dt": "2011-02-18", "i": "kcaa-imus-20110218", "f": "kcaa-imus-20110218.mp3", "d": 7462}]},
+{"name": "c2c, 2000-02-24", "hours": 2.7, "files": [
+{"sh": "c2c", "dt": "2000-02-24", "i": "ultimate-ultimate-art-bell-collection", "f": "2000-02-24 - Coast to Coast AM with Art Bell - SETI Project - Seth Shostak.mp3", "d": 9632}]},
+{"name": "c2c, 2001-02-19", "hours": 2.9, "files": [
+{"sh": "c2c", "dt": "2001-02-19", "i": "ultimate-ultimate-art-bell-collection", "f": "2001-02-19 - Coast to Coast AM with Art Bell - UFO Expert - Don Ecker.mp3", "d": 10613}]}]}

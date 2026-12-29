@@ -17,12 +17,15 @@ concurrency:
 permissions:
   contents: read
 
+# The checks are one list, tools/ci.js, which npm run ci runs whole anywhere else (audit T7). Here two jobs share it, side
+# by side, each with a machine of its own, and publish waits for both: the checks that need no browser, and the six that
+# need Chrome (audit O20, 29 Dec 2026: in one job after another they had grown from 11 minutes to 20 in three weeks, and a
+# takedown waits as long as anything else). Each check is a group in its step's log, a failure an annotation, and its
+# seconds are printed beside its usual (tools/ci-seconds.json). The limits leave room for growth, and a hung browser still
+# can't hold a runner for six hours (audit O3, O9).
 jobs:
-  build-and-test:
+  checks:
     runs-on: ubuntu-latest
-    # A run took 11 to 14 minutes in the week of 7 Dec 2026, and grows with the libraries: tools/ci.js prints each check's
-    # seconds beside its usual (tools/ci-seconds.json). 30 leaves room; a hung browser still can't hold a runner for six
-    # hours (audit O3, O9).
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,14 +44,35 @@ jobs:
           python -m pip install -q --require-hashes -r requirements/review.txt
       # The news review page's checks mix a day's news with it (tools/test_review.py; audit T16, 21 Dec 2026). A pull
       # request fails without it; on main the run says so and goes on, so an outage of Ubuntu's mirrors holds no publish.
+      # On a slow evening the mirror sent its 45 MB at 150 kB a second, and five minutes weren't enough (25 Dec 2026). On
+      # 28 December it stalled, six minutes over one file: a try gets two minutes now, and the last one five. apt keeps
+      # what it has fetched, as in library-survey.yml.
       - name: Install ffmpeg
-        continue-on-error: ${{ github.event_name != 'pull_request' }}
-        timeout-minutes: 5
-        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
-      # Everything else is one list, tools/ci.js, which npm run ci runs here and anywhere else (audit T7): each check
-      # is a group in this step's log, a failure an annotation.
-      - name: Build, test and lint (npm run ci)
-        run: npm run ci
+        continue-on-error: ${{ github.ref == 'refs/heads/main' }}
+        timeout-minutes: 10
+        run: |
+          command -v ffmpeg && exit
+          for secs in 120 120 300; do sudo timeout $secs sh -c 'dpkg --configure -a; apt-get update -q && apt-get install -y -q ffmpeg' && break; done
+          command -v ffmpeg
+      - name: Build, test and lint (npm test)
+        run: npm test
+
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: The page in Chrome (npm run test:chrome)
+        run: npm run test:chrome
         env:
           CHROME_PATH: /usr/bin/google-chrome
           # Four pages at a time on the runner's four cores, not six: the playback checks keep real time (audit T8).
@@ -60,27 +84,44 @@ jobs:
   # push sometimes landed last, taking the newer one off the site until the next publish. A newer run waits for the one
   # publishing; and a run whose commit main has already moved past, and whose successor is on the site, doesn't push.
   # Every run waits its turn, in order (queue: max, up to 100): by default a group holds one waiting run and cancels it
-  # when another queues, as happened when six merges came in 70 seconds on 9 Dec (audit O12, 14 Dec 2026).
+  # when another queues, as happened when six merges came in 70 seconds on 9 Dec (audit O12, 14 Dec 2026). A preview's
+  # publish waits its turn in the same line (preview.yml): its push would stop GitHub Pages' run for this one (audit O19).
+  # Never in a fork, whose copy would publish itself under this site's address (LICENSING.md, Publishing a copy of your own).
   publish:
-    needs: build-and-test
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: [checks, chrome]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !github.event.repository.fork
     runs-on: ubuntu-latest
-    timeout-minutes: 15 # the build, the push, and up to five minutes for GitHub Pages to serve it
+    timeout-minutes: 55 # the build, the push, and up to 40 minutes for GitHub Pages to serve it, which takes it one or two
     concurrency:
       group: publish-site
       cancel-in-progress: false
       queue: max
     permissions:
       contents: write
+      actions: read # how GitHub Pages' own run is getting on (tools/pages.py live)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # it pushes with the token by name, to gh-pages alone
       - name: Build
         run: python3 tools/build.py
+      # A publish tags its commit once the site serves it (below). One whose wait ended before that left its build without
+      # a tag, though the site served it minutes later, so this looks at the build that's on the site before it goes
+      # (audit O19: two builds of the week to 29 Dec 2026 had none). It never holds the publish back.
+      - name: Tag the build on the site now, if its own publish didn't
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git ls-remote --tags "https://github.com/${GITHUB_REPOSITORY}.git" 'refs/tags/site/*' > "$RUNNER_TEMP/tags.txt"
+          read -r tag short <<< "$(python3 tools/pages.py untagged "$RUNNER_TEMP/tags.txt")"
+          [ -n "$tag" ] || { echo "The build on the site has its tag."; exit 0; }
+          gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/$tag" -f sha="$(gh api "repos/${GITHUB_REPOSITORY}/commits/$short" --jq .sha)" --silent
+          echo "Tagged $tag, which its own publish didn't" | tee -a "$GITHUB_STEP_SUMMARY"
       # The site replaces gh-pages whole, all but the branch previews under preview/ (Preview a branch, audit O2):
-      # tools/pages.py carries over those whose branches are still on GitHub. It replaces gh-pages only if it is still
-      # the commit read here, so a preview published meanwhile isn't lost: the publish starts again on top of it.
+      # tools/pages.py carries over those whose branches are still on GitHub with something main lacks. It replaces
+      # gh-pages only if it is still the commit read here, so a preview published meanwhile isn't lost: the publish
+      # starts again on top of it.
       - name: Push the site to gh-pages, keeping the branch previews
         id: push
         env:
@@ -109,18 +150,24 @@ jobs:
             git -C dist init -q -b gh-pages
             git -C dist add -A
             git -C dist -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Publish ${GITHUB_SHA::7}"
-            if git -C dist push -q --force-with-lease="gh-pages:${old}" "$url" gh-pages; then echo "published=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+            if git -C dist push -q --force-with-lease="gh-pages:${old}" "$url" gh-pages; then
+              printf 'published=yes\npushed=%s\n' "$(git -C dist rev-parse HEAD)" >> "$GITHUB_OUTPUT"; exit 0
+            fi
             sleep $((try * 10))
           done
           echo "::error::gh-pages kept moving under the publish; run CI on main again"; exit 1
       # GitHub Pages deploys gh-pages in a run of its own, and that can fail (13 Dec 2026: "Deployment failed, try again
       # later", the site 5 h 52 min behind its branch). So the publish isn't done until the live site serves this build,
-      # or a later one of main's: its version.json, asked past the cache every ten seconds for up to five minutes
-      # (audit O13). If it never does, the run goes red, untagged, and a re-run publishes again, so a takedown is off the
-      # air when CI says it is (docs/runbook.md).
+      # or a later one of main's: its version.json, asked past the cache every ten seconds (audit O13), for as long as
+      # GitHub Pages' run is in line or under way (audit O19: with a fixed five minutes, one publish in five ended red over
+      # a site that served it minutes later). If it never does, the run goes red, untagged, and a re-run publishes again, so
+      # a takedown is off the air when CI says it is (docs/runbook.md).
       - name: Wait for the site to serve it
         if: steps.push.outputs.published == 'yes'
-        run: python3 tools/pages.py live "$GITHUB_SHA" 300
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUSHED: ${{ steps.push.outputs.pushed }}
+        run: python3 tools/pages.py live "$GITHUB_SHA" "$PUSHED"
       # The tag is a rollback's bookmark, not the publish: a tag GitHub refuses (it has, with 403, for a commit main had
       # moved past to a merge that changed a workflow) is a warning, and the run, which has published, stays green.
       - name: Tag the commit it published

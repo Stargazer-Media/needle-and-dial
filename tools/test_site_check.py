@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Tests tools/site_check.py, the check that next week's schedule is on the live site, against saved pages and a
 folder of snapshots, at a fixed time: late on Sunday 6 Dec 2026 (Eastern), when next week is the one from 7 Dec.
 
@@ -8,7 +9,7 @@ import datetime, json, os, pathlib, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from ndlib import STARTS, date_week, snapshot_hash, week_date  # noqa: E402
+from ndlib import STARTS, TABLE, date_week, snapshot_hash, week_date  # noqa: E402
 from site_check import backstop  # noqa: E402
 
 BODY = '{}'  # each test snapshot's file, unless a test gives another
@@ -89,11 +90,14 @@ expect('a page that doesn\'t name its drafts', run(ALL, page(['2026-11-30', '202
        1, 'unpublished', 'doesn\'t name its draft of the week from 2026-11-30, the week from 2026-12-07')
 
 
-# A station on the air with no lineup next week (audit O15, 21 Dec 2026): WEMP, from its first week (src/stations.json),
+# A talk station on the air with no lineup next week (audit O15, 21 Dec 2026): from its first week (src/stations.json),
 # when no run drafted its week. Everything else is on the site, so only this says it.
-WEMP = STARTS['wemp']
-BEFORE, AFTER = (week_date(date_week(WEMP) + n) for n in (-1, 1))
-QUIET, TALKS = '{"catalog":{"wemp":{"k":"wemp","sl":[]}}}', '{"catalog":{"wemp":{"k":"wemp","sl":[{"a":0}]}}}'
+TALK = {s['key']: s['call'] for s in TABLE['stations'] if s['type'] == 'talk'}
+
+
+def drafted(**lineups):
+    # a week's draft with a lineup for each of them, but for those given here
+    return json.dumps({'catalog': {key: {'k': key, 'sl': lineups.get(key, [{'a': 0}])} for key in TALK}})
 
 
 def night(monday):
@@ -101,15 +105,18 @@ def night(monday):
     return f'{datetime.date.fromisoformat(monday) - datetime.timedelta(days=1)}T21:37:00-05:00'
 
 
-def wemp_page(monday, body):
+def talk_page(monday, body):
     before = week_date(date_week(monday) - 1)
     return run([before, monday], page([before, monday], files=True, drafts={monday: snapshot_hash(body.encode())}), night(monday), bodies={monday: body})
 
 
-expect("WEMP's first week with no lineup", wemp_page(WEMP, QUIET), 1, 'silent', f'Next week ({WEMP}) is on the site with no lineup for WEMP', 'off the air all week', 'docs/runbook.md')
-expect("WEMP's second week with no catalog of its own", wemp_page(AFTER, '{"catalog":{}}'), 1, 'silent', 'no lineup for WEMP')
-expect("WEMP's first week with its lineup", wemp_page(WEMP, TALKS), 0, 'ok')
-expect("the week before WEMP's first", wemp_page(BEFORE, QUIET), 0, 'ok')
+for KEY, CALL in TALK.items():
+    FIRST = STARTS[KEY]
+    expect(f"{CALL}'s first week with no lineup", talk_page(FIRST, drafted(**{KEY: []})), 1, 'silent', f'Next week ({FIRST}) is on the site with no lineup for {CALL}', 'off the air all week', 'docs/runbook.md')
+    expect(f"{CALL}'s first week with its lineup", talk_page(FIRST, drafted()), 0, 'ok')
+    expect(f'the week before {CALL} starts', talk_page(week_date(date_week(FIRST) - 1), drafted(**{KEY: []})), 0, 'ok')
+AFTER = week_date(date_week(max(STARTS[key] for key in TALK)) + 1)
+expect('a week with no catalog of theirs', talk_page(AFTER, '{"catalog":{}}'), 1, 'silent', 'no lineup for ' + ' or '.join(TALK.values()))
 
 
 # A timed run acts only within 48 hours of next week (audit O10, 14 Dec 2026): one GitHub started at 05:07 UTC on
@@ -120,21 +127,21 @@ def utc(text):
 
 for when, status, want in [('2026-12-14T05:07', 'undrafted', 'none'),      # the run that drafted 21 Dec's
                            ('2026-12-14T05:07', 'unpublished', 'none'),
-                           ('2026-12-12T14:17', 'undrafted', 'all'),       # Saturday's first backstop, on time
-                           ('2026-12-12T14:17', 'unpublished', 'publish'),
-                           ('2026-12-12T14:17', 'unreadable', 'publish'),
-                           ('2026-12-12T14:17', 'ok', 'none'),
-                           ('2026-12-13T13:17', 'undrafted', 'all'),       # Saturday's second, 17 hours late
+                           ('2026-12-12T20:17', 'undrafted', 'all'),       # the first backstop, Saturday's, on time
+                           ('2026-12-12T20:17', 'unpublished', 'publish'),
+                           ('2026-12-12T20:17', 'unreadable', 'publish'),
+                           ('2026-12-12T20:17', 'ok', 'none'),
+                           ('2026-12-13T23:17', 'undrafted', 'all'),       # the last, Sunday's at 06:17, 17 hours late
                            ('2026-12-14T04:59', 'undrafted', 'all'),       # a minute before the week turns
                            ('2026-12-12T05:00', 'undrafted', 'all'),       # 48 hours before it, to the minute
                            ('2026-12-12T04:59', 'undrafted', 'none'),      # a minute more
                            ('2026-12-10T12:00', 'undrafted', 'none'),     # a Thursday
-                           ('2026-12-12T14:17', 'silent', 'none')]:       # for someone to look at: another run would draft the same
+                           ('2026-12-12T20:17', 'silent', 'none')]:       # for someone to look at: another run would draft the same
     if backstop(utc(when), status) != want:
         fails.append(f'backstop at {when} UTC, {status}: {backstop(utc(when), status)}, not {want}')
 for name, got, want in [('--plan, Monday 05:07 UTC, next week undrafted', run(ALL + ['2026-12-14'], page(['2026-12-14']), '2026-12-14T05:07:00+00:00', plan=True), (0, 'none')),
-                        ('--plan, Saturday, next week undrafted', run(ALL[:2], page(['2026-11-30']), '2026-12-05T14:17:00+00:00', plan=True), (0, 'all')),
-                        ('--plan, Saturday, drafted, not republished', run(ALL, page(['2026-11-30']), '2026-12-05T14:17:00+00:00', plan=True), (0, 'publish'))]:
+                        ('--plan, Saturday, next week undrafted', run(ALL[:2], page(['2026-11-30']), '2026-12-05T20:17:00+00:00', plan=True), (0, 'all')),
+                        ('--plan, Saturday, drafted, not republished', run(ALL, page(['2026-11-30']), '2026-12-05T20:17:00+00:00', plan=True), (0, 'publish'))]:
     if got != want:
         fails.append(f'{name}: {got}, not {want}')
 

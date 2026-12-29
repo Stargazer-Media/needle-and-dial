@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Builds the site into dist/.
 
 dist/index.html  the page; it fetches the schedule snapshots it needs from beside it
@@ -7,9 +8,11 @@ dist/catalog.json the catalog as it stands in catalog/, which the tools and chec
 dist/audio/announcements/  the stations' approved announcements (audio/announcements, from tools/voices),
                  listed on the page by station and kind with where each one's voice ends
 dist/audio/jingles/  the approved jingles (audio/jingles, from tools/jingles): legal IDs over a music bed
-dist/audio/news/  the newscasts the page's weeks air (named in catalog/news.json, from the news-audio branch): see news_audio
+dist/audio/news/  the newscasts and the stations' weather that the page's weeks air (named in catalog/news.json and
+                 catalog/weather.json, from the news-audio and weather-audio branches): see news_audio
 dist/fonts/       the page's fonts (fonts/), self-hosted
-dist/about.html, updates.html, credits.html, left-off.html  the site's pages beside the radio (tools/site_pages.py)
+dist/about.html, updates.html, credits.html, left-off.html, 404.html  the site's pages beside the radio (tools/site_pages.py)
+dist/app.webmanifest, sw.js  what makes the site an app a phone or computer can install (tools/app.py)
 
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
 --debug also writes dist/index-debug.html, with the event log on unless the address says
@@ -36,8 +39,10 @@ import shutil
 import subprocess
 import sys
 
+import page_weight  # noqa: E402
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, head_catalog, head_tags, in_effect, load_snapshots, news_files, page_template, script_json, snapshot_hash, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, bare, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, lean, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_policy
+from site_pages import popups, write_pages  # noqa: E402
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -95,12 +100,13 @@ def announcements():
             # By kind: legal IDs, sweepers (the Jukebox's year lines among them), the please-stand-by (trouble), and the promos with what the page joins
             # to them (src/engine.js promoTake): each promo's line and zone, the opener, each name's key; where its voice
             # starts too (v0), so the page joins two takes a breath apart; and the newscasts' opens and closes (news), joined the same way.
+            # An introduction's parts (introTake) are joined so too: its town (from), its year (aired) and what's said after them (after), each by its key.
             kind = {'legal': 'legal', 'promo': 'promo', 'opener': 'opener', 'name': 'names', 'trouble': 'trouble', 'signon': 'signon', 'signoff': 'signoff',
-                    'open': 'news', 'close': 'news', 'wxopen': 'news', 'wxclose': 'news'}.get(c['kind'], 'sweeper')
+                    'open': 'news', 'close': 'news', 'wxopen': 'news', 'wxclose': 'news', 'from': 'from', 'aired': 'aired', 'after': 'after'}.get(c['kind'], 'sweeper')
             out.setdefault(st['key'], {}).setdefault(kind, []).append(
                 {'id': c['id'], 'file': f"audio/announcements/{c['file']}?v={hashlib.sha256(body).hexdigest()[:10]}", 'end': c['voice'][1], **({'yr': c['year']} if c.get('year') else {}),
-                 **({'v0': c['voice'][0]} if kind in ('promo', 'opener', 'names', 'news') else {}), **({'p': c['promo'], 'z': c.get('zone', '')} if kind == 'promo' else {}),
-                 **({'nm': c['name']} if kind == 'names' else {})})
+                 **({'v0': c['voice'][0]} if kind in ('promo', 'opener', 'names', 'news', 'from', 'aired', 'after') else {}), **({'p': c['promo'], 'z': c.get('zone', '')} if kind == 'promo' else {}),
+                 **({'nm': c['name']} if kind in ('names', 'from', 'aired', 'after') else {})})
     # A newscast's takes are a news service's, not a station's: no legal ID to miss.
     bare = [st['call'] for st in json.loads((src / 'manifest.json').read_text(encoding='utf-8'))['stations'] if st.get('fmt') != 'news' and not out.get(st['key'], {}).get('legal')]
     print('announcements:', sum(len(v) for k in out.values() for v in k.values()), 'approved takes for', len(out), 'stations'
@@ -158,40 +164,47 @@ def announcements():
 shutil.rmtree(ROOT / 'dist' / 'audio', ignore_errors=True)
 shutil.rmtree(ROOT / 'dist' / 'jukebox', ignore_errors=True)  # the Jukebox's weekly records, written again below
 shutil.rmtree(ROOT / 'dist' / 'weeks', ignore_errors=True)  # the page's weeks, likewise
-# The page's fonts, served from beside it (fonts/: Limelight, Oswald and Newsreader under the SIL Open Font License).
+# The page's typeface, served from beside it (fonts/: Archivo, under the SIL Open Font License).
 shutil.rmtree(ROOT / 'dist' / 'fonts', ignore_errors=True)
 shutil.copytree(ROOT / 'fonts', ROOT / 'dist' / 'fonts')
-# The site's icons and the picture a shared link shows (icons/, drawn by tools/icons.js, audit C5).
+# The stations' posters (posters/, printed by tools/posters.py).
+shutil.rmtree(ROOT / 'dist' / 'posters', ignore_errors=True)
+shutil.copytree(ROOT / 'posters', ROOT / 'dist' / 'posters', ignore=shutil.ignore_patterns('*.md'))
+# The site's icons and the picture a shared link shows (icons/, made by tools/logo.py and tools/icons.js, audit C5).
 shutil.rmtree(ROOT / 'dist' / 'icons', ignore_errors=True)
 shutil.copytree(ROOT / 'icons', ROOT / 'dist' / 'icons')
 # Everything the build writes into the page's scripts is JSON from script_json, with every '<' escaped (audit S5), and
 # goes in with fill_page, in one pass over the template (page_html, below).
-ann = script_json(announcements())
+TAKES = announcements()
+ann = script_json(TAKES)
 
 
 def news_audio(cats):
-    """The newscasts the page's weeks air (catalog/news.json, each week's in its snapshot: ndlib.news_week), copied to
-    dist/audio/news/ from audio/news/, which the build fills from the news-audio branch, where the run that records them
-    keeps them, or from the copy the site serves (tools/news/store.py; audio/news/ itself isn't committed), each named by
-    its content as the takes are, and checked against its name. A week that names a newscast the build can't find isn't
-    published: its station would play the interval signal in the news's place. The site on the air keeps the build before,
-    until the newscast is there (docs/runbook.md)."""
-    want = set().union(*(news_files(c) for c in cats)) if cats else set()
-    if not want:
-        return
+    """The newscasts the page's weeks air (catalog/news.json, each week's in its snapshot: ndlib.news_week) and the
+    stations' weather (catalog/weather.json, ndlib.weather_week), copied to dist/audio/news/ from audio/news/, which the
+    build fills from the news-audio and weather-audio branches, where the runs that record them keep them, or from the
+    copy the site serves (tools/news/store.py; audio/news/ itself isn't committed), each named by its content as the takes
+    are, and checked against its name. A week that names a recording the build can't find isn't published: its station
+    would play the interval signal in its place. The site on the air keeps the build before, until the recording is there
+    (docs/runbook.md)."""
     sys.path.insert(0, str(ROOT / 'tools' / 'news'))
     import store  # noqa: E402
     src, dst = ROOT / 'audio' / 'news', ROOT / 'dist' / 'audio' / 'news'
-    missing, err = sorted(f for f in want if not (src / f).is_file() or not store.as_named(f, (src / f).read_bytes())), ''
-    if missing:
-        missing, err = store.get(missing, src)
-    if missing:
-        sys.exit(f"news: {len(missing)} of the {len(want)} newscasts the page's weeks name are neither on the news-audio branch nor on the site, as their names say: "
-                 f"{', '.join(missing[:5])}{' …' if len(missing) > 5 else ''}{f' ({err})' if err else ''}. docs/runbook.md says what to do")
-    dst.mkdir(parents=True, exist_ok=True)
-    for f in sorted(want):
-        shutil.copyfile(src / f, dst / f)
-    print('news:', len(want), 'newscasts for', ', '.join(sorted({dy for c in cats for dy in (c.get('news') or {}).get('d', {})})))
+    for key, files, what, branch in (('news', news_files, 'newscasts', store.BRANCH), ('weather', weather_files, 'weather reports', 'weather-audio')):
+        want = set().union(*(files(c) for c in cats)) if cats else set()
+        if not want:
+            continue
+        missing, err = sorted(f for f in want if not (src / f).is_file() or not store.as_named(f, (src / f).read_bytes())), ''
+        if missing:
+            missing, err = store.get(missing, src, (branch, store.SITE))
+        if missing:
+            sys.exit(f"{key}: {len(missing)} of the {len(want)} {what} the page's weeks name are neither on the {branch} branch nor on the site, as their names say: "
+                     f"{', '.join(missing[:5])}{' …' if len(missing) > 5 else ''}{f' ({err})' if err else ''}. docs/runbook.md says what to do")
+        dst.mkdir(parents=True, exist_ok=True)
+        for f in sorted(want):
+            shutil.copyfile(src / f, dst / f)
+        days = sorted({dy for c in cats for dy in (c.get(key) or {}).get('d', {})})
+        print(f'{key}:', len(want), what, 'for', ', '.join(days) if len(days) < 9 else f'{days[0]} to {days[-1]}')
 
 
 news_audio([s['catalog'] for s in page] + ([cat] if {'--preview', '--next'} & set(sys.argv[1:]) else []))
@@ -201,13 +214,13 @@ rp = ROOT / 'catalog' / 'rights.json'
 rj = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else {}
 rights = script_json({'licences': rj.get('licences', {}), 'items': rj.get('items', {})})
 # The page: src/index.template.html, with its own script (src/page/, its parts joined: ndlib.page_template) written in
-# where it says __PAGE__ (audit M9), the same script byte for byte as when it was one block.
-tpl = page_template()
+# where it says __PAGE__ (audit M9), and served without the source's comments (ndlib.lean, audit P10).
+tpl = lean(page_template())
 # The schedule engine (src/engine/, its parts joined: ndlib.engine_source) goes in whole, between the markers
 # tools/test_playback.js finds in a built page, with its station table (src/stations.json) written in where the engine
 # require()s it (audit M2). The engine is code, written in as it is: it may not hold the sequences that would end its
 # script element or keep it from ending.
-engine = engine_source()
+engine = bare(engine_source())
 REQUIRE = "require('./stations.json')"
 assert engine.count(REQUIRE) == 1 and not any(x in engine.lower() for x in ('</script', '<!--', '<script'))
 ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// ==/ENGINE=='
@@ -215,16 +228,16 @@ ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// =
 
 def page_html(weeks, build, debug=False, preview=None):
     """The page: the template with the engine, its weeks (inline_for: each written in, or its file's name, which the
-    head asks for as it is read), the announcements, the credits, the build's name, whether the debug log is on, and a preview's
-    note (or none) written in. Search engines may list only the live page, and that only once src/site.json says so
+    head asks for as it is read), the announcements, the credits, the pop-ups, the footer's links to the site's accounts, the build's name, whether the debug log is on, whether
+    the installed app keeps a copy of the site (offline, in src/site.json), and a preview's note (or none) written in. Search engines may list only the live page, and that only once src/site.json says so
     (audit C5): a preview or a debug copy, never. Last, the page's content policy, with its own script's hash (audit
     S4)."""
     assert re.fullmatch(r'[0-9A-Za-z+ :.-]+', build), build  # it goes in a quoted string as it is
     listed = SITE['listed'] and preview is None and not debug
     files = [w['src'] for w in weeks if 'src' in w]
     assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # the head asks for each as it is
-    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights,
-                                       '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__PREVIEW__': script_json(preview)}))
+    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css() + '\n' + page_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights, '__POPUPS__': script_json(POPUPS), '__FOLLOW__': follow(),
+                                       '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__KEEP__': 'true' if SITE['offline'] else 'false', '__PREVIEW__': script_json(preview)}))
 
 
 # Later snapshots go on the page as just the stations, and the items' levels, that differ from the one
@@ -376,7 +389,16 @@ def inline_for(weeks, files=False):
     return slim
 
 
+def on_air(t):
+    """The stations on the air at a moment (in seconds since 1970) by the weeks the page has: those whose first week has
+    come, a talk station only with a lineup."""
+    s = next((s for s in reversed(page) if week_start(date_week(s['from'])).timestamp() <= t), page[0])
+    w = date_week(s['from'])
+    return {st['key'] for st in TABLE['stations'] if st['key'] in s['catalog'] and on_dial(st, w)} - {st['key'] for st in no_lineup(s['catalog'], w)}
+
+
 BUILD = build_id()
+POPUPS = popups()
 catalog = inline_for(page, files=True)
 # Each week names its draft, the hash of its snapshot file (snap), which tools/site_check.py compares with main's: a
 # week drafted again reads as unpublished until the page carries the new draft (audit O11, 14 Dec 2026).
@@ -386,8 +408,10 @@ catalog = [dict(w, snap=DRAFTS[w['from']]) if w['from'] in DRAFTS else w for w i
 BRANCH = sys.argv[sys.argv.index('--branch') + 1] if '--branch' in sys.argv[1:-1] else None
 LABEL = {'note': f"A preview of the branch {BRANCH}, built {BUILD}: not the live site, and gone once the branch is.", 'limiter': False} if BRANCH else None
 html = page_html(catalog, BUILD, preview=LABEL)
-# Beside the page, its build: an open page asks for it every hour, and loads a newer one (audit A2, 3 Dec)
-(ROOT / 'dist' / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
+# Beside the page, its build: an open page asks for it every ten minutes, and loads a newer one (audit A2, 3 Dec). One
+# that's playing doesn't until it's turned off, so its pop-ups are here too, for it to show (src/page/19-popup.js): a
+# station's once this build has the week that puts it on the air.
+(ROOT / 'dist' / 'version.json').write_text(json.dumps({'build': BUILD, 'popups': [p for p in POPUPS if set(p['stations']) <= on_air(p['at'])]}, ensure_ascii=False) + '\n', encoding='utf-8')
 # The site's own domain (src/site.json), for GitHub Pages, which reads it from CNAME at the site's root. CI replaces
 # gh-pages whole on every publish, so the file comes with each build, or the domain would fall off at the next one.
 HOST = SITE['url'].split('/')[2]
@@ -395,8 +419,11 @@ if not HOST.endswith('.github.io'):
     (ROOT / 'dist' / 'CNAME').write_text(HOST + '\n', encoding='utf-8')
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 # Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Credits and What doesn't air.
-from site_pages import write_pages  # noqa: E402
 PAGE_BYTES = write_pages(ROOT / 'dist')
+# Last, what makes the site an app (tools/app.py), as it lists each file above that the installed app keeps.
+from app import write_app  # noqa: E402
+from pages import slug  # noqa: E402
+APP = write_app(ROOT / 'dist', catalog, TAKES, slug(BRANCH) if BRANCH else '')
 if '--debug' in sys.argv[1:]:
     (ROOT / 'dist' / 'index-debug.html').write_text(page_html(catalog, BUILD, debug=True, preview=LABEL), encoding='utf-8')
 if '--preview' in sys.argv[1:]:
@@ -415,20 +442,40 @@ if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'library' / 'clocks_imus
     # measurements put WEMP's shows' breaks. It plays the Archive's files, as the radio does, so it lives on the site.
     subprocess.run([sys.executable, str(ROOT / 'research' / 'wemp' / 'listen.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'spots' / 'page.py').exists():
-    # dist/listen/spots.html: the commercials and announcements for WEMP's breaks, to hear and to mark any to leave out
+    # dist/listen/spots.html and spots-kotw.html: the commercials and announcements for WEMP's breaks and KOTW's, to hear
+    # and to mark any to leave out
     subprocess.run([sys.executable, str(ROOT / 'research' / 'spots' / 'page.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
+if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'easter' / 'picks.json').exists():
+    # dist/listen/easter.html: Easter's programs (catalog/easter.json), to hear before they air
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'easter' / 'listen.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
+if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'library' / 'sermons.json').exists():
+    # dist/listen/sermons.html: the Gramophone's sermons, to hear before they air
+    subprocess.run([sys.executable, str(ROOT / 'research' / 'library' / 'listen.py'), '--out', str(ROOT / 'dist' / 'listen')], check=True)
+if '--preview' in sys.argv[1:] and (ROOT / 'research' / 'kotw' / 'clips.py').exists():
+    # dist/listen/kotw.html and wemp.html: short clips of the places 840's drafted weeks stop their shows, to spot-check by ear
+    for station in ('kotw', 'wemp'):
+        subprocess.run([sys.executable, str(ROOT / 'research' / 'kotw' / 'clips.py'), '--station', station, '--out', str(ROOT / 'dist' / 'listen')], check=True)
 if '--next' in sys.argv[1:]:
-    # dist/next.html: the live page with the station the catalog has and the snapshots don't yet (a new station,
-    # before its first week) on the dial, with its levels, for trying it on a phone before it goes on the air.
-    new = [k for k in cat if all(k not in s['catalog'] for s in page)]
-    extra = catalog_levels({k: cat[k] for k in new})
-    weeks = [dict(s, catalog=dict(s['catalog'], **{k: cat[k] for k in new}), levels=dict(s.get('levels') or {}, **extra)) for s in page]
-    names = {'mission': 'Mission Control (KAPO, 1200 AM)', 'jukebox': 'The Jukebox (WJBX, 1170 AM)'}
-    note = (f"{', '.join(names.get(k, k) for k in new) or 'Nothing new'} isn't on the live site yet: this copy adds it to this week's schedule. "
-            "Everything else is the live schedule.")
+    # dist/next.html: the live page with the stations the catalog has and the snapshots don't yet (a new station,
+    # before its first week) on the dial, with their levels, for trying them on a phone before they go on the air. One whose
+    # weeks are laid out one by one (a talk station's: 87.9 and 558) plays its first, on the same days and hours.
+    table = {st['key']: st for st in TABLE['stations']}
+    new = {key: cat[key] for key in cat if all(key not in s['catalog'] for s in page)}
+    for key in new:
+        if table.get(key, {}).get('type') == 'talk':
+            lib = json.loads((ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))
+            new[key] = talk_week(lib, date_week(min(lib['weeks'])))
+    extra = catalog_levels(new)
+    weeks = [dict(s, catalog=dict(s['catalog'], **new), levels=dict(s.get('levels') or {}, **extra)) for s in page]
+    called = [f"{st['f']} {st['band']}" if st.get('free') else f"{st['name']} ({st['call']}, {st['f']} {st['band']})" for st in (table[key] for key in new if key in table)]
+    many = len(called) > 1
+    note = (f"{' and '.join(called)} {'aren’t' if many else 'isn’t'} on the live site yet: this copy adds {'their first weeks' if many else 'its first week'} to this week's schedule. "
+            if called else 'Nothing here is new. ') + 'Everything else is the live schedule.'
     (ROOT / 'dist' / 'next.html').write_text(page_html(inline_for(weeks), build_id() + ' next', preview={'note': note, 'limiter': False}), encoding='utf-8')
     print('next: adds', ', '.join(new) or 'nothing', 'with levels for', sum(len(v) for v in extra.values()), 'files')
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])
 print('week', k, '(' + week_date(k) + '); snapshots on the page:', ', '.join(s['from'] for s in page))
 print('pages:', ', '.join(f'{n} {b} bytes' for n, b in PAGE_BYTES.items()))
+print('app: keeps', *(('nothing (offline, in src/site.json)',) if not APP[0] else (APP[0], 'files,', APP[1], 'bytes')))
 print('html bytes', len(html.encode()), '| weeks beside it:', ', '.join(f"{w['from']} {(ROOT / 'dist' / w['src']).stat().st_size} bytes" for w in catalog))
+print(*page_weight.report(ROOT / 'dist')[0], sep='\n')  # audit P10; the check of its own in tools/ci.js warns when one is over its budget

@@ -1,4 +1,5 @@
 // src/page/15-report.js, part of the page's own script (audit M9): the Report link: an email to reports@ about what's on.
+// SPDX-License-Identifier: MPL-2.0
 /* ---------- Report: a listener flags what's on, for review ---------- */
 // The Report link on the card writes an email to reports@ in the listener's mail app (Matt's call of 7 Dec 2026: a
 // report needs no GitHub account), with what's playing filled in, read at the moment the link is pressed; the listener
@@ -21,7 +22,7 @@ function reportFields() {
   return {
     subject: ('Report: ' + S.call + ' · ' + (isMedia(seg) ? d.title : d.kick || d.title)).slice(0, 120),
     lines: [
-      ['Station', `${S.call} ${S.fLabel} · ${nameOf(S)}`],
+      ['Station', `${S.call} ${S.fRest} · ${nameOf(S)}`],
       ['Playing', said(S, seg) + (F ? ` (filler, in place of “${c.seg.t || 'the scheduled recording'}”, which wouldn’t play)` : '')],
       ['Recording', isMedia(seg) ? ia(seg.id, seg.f) : 'None: a station sound the page makes itself'],
       ['Time in the recording', fmtDur((seg.skip || 0) + Math.max(0, off - (seg.lead || 0))) + ' of ' + fmtDur((seg.skip || 0) + seg.d - (seg.lead || 0))], // in the Archive file

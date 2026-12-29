@@ -1,0 +1,2820 @@
+{
+ "set": {
+  "laugh": [
+   {
+    "at": [
+     -7,
+     "19:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1947-1948",
+    "f": "JB 1948-03-21 The Benny printing press - Ronald Colman wins the Oscar.mp3",
+    "d": 1800,
+    "t": "Ronald Colman Wins the Oscar",
+    "n": "The Jack Benny Program",
+    "y": "1948-03-21",
+    "say": "Aired on this date and at this hour in 1948, the night after Ronald Colman won his Oscar. Next Sunday’s show takes up the story."
+   },
+   {
+    "at": [
+     -7,
+     "19:31"
+    ],
+    "i": "OTRR_Mel_Blanc_Singles",
+    "f": "The_Mel_Blanc_Show_47-04-08_ep32_Easter_Egg_Hunt.mp3",
+    "d": 1486,
+    "t": "The Easter Egg Hunt",
+    "n": "The Mel Blanc Show",
+    "y": "1947-04-08",
+    "say": "Mel Blanc hides a prize egg in the town’s Easter egg hunt, and then has to find the money for the prize.",
+    "j": 62
+   },
+   {
+    "at": [
+     -7,
+     "20:00"
+    ],
+    "i": "edgar-bergen-1937-12-12-32-guest-mae-west",
+    "f": "Edgar Bergen 1944-04-02 (322) Guest - Orson Welles, Jane Powell.mp3",
+    "d": 1800,
+    "t": "Orson Welles and Jane Powell",
+    "n": "Edgar Bergen and Charlie McCarthy",
+    "y": "1944-04-02",
+    "say": "Easter’s a week off, so Orson Welles has written a play: he’s the rabbit, and Charlie’s a wise owl. The recording breaks off early. First aired on Palm Sunday 1944, on NBC, at this hour.",
+    "j": 804
+   },
+   {
+    "at": [
+     -7,
+     "20:30"
+    ],
+    "i": "The_Red_Skelton_Show",
+    "f": "500402_283_Looking_For_Talent.mp3",
+    "d": 1767,
+    "t": "Looking for Talent",
+    "n": "The Red Skelton Show",
+    "y": "1950-04-02",
+    "say": "Junior’s club, the Skunk Patrol, wants a flag for its clubhouse, so Red goes looking for talent for a benefit show next Sunday. First aired on Palm Sunday 1950, on CBS, at this hour.",
+    "j": 95
+   },
+   {
+    "at": [
+     -6,
+     "18:30"
+    ],
+    "i": "OTRR_Harris_Faye_Singles",
+    "f": "PhilHarris51-03-25173FrankieAndEasterDinner.mp3",
+    "d": 1771,
+    "t": "Frankie and Easter Dinner",
+    "n": "The Phil Harris–Alice Faye Show",
+    "y": "1951-03-25",
+    "say": "Home from church on Easter Sunday, and Frankie Remley turns up for dinner in yellow shoes. First aired Easter Sunday 1951.",
+    "j": 146
+   },
+   {
+    "at": [
+     -6,
+     "20:00"
+    ],
+    "i": "dc51e3d8-e168-445c-a25a-0415089add84",
+    "f": "95ab5159a2d2fc3f72bcc107afbe8c0e7a64718d04ee7c9b12cbb5802d4e3fe2.mp3",
+    "d": 1791,
+    "t": "An Easter Bunny for Susie",
+    "n": "Ethel and Albert",
+    "y": "1950-04-24",
+    "say": "Susie’s Easter bunny from Grandma comes two weeks late, by express, and it’s a live one. Ethel and Albert are down in the coal bin with it till three in the morning. First aired in April 1950.",
+    "j": 259
+   },
+   {
+    "at": [
+     -6,
+     "20:30"
+    ],
+    "i": "the-burns-and-allen-show-1934-09-26-2-leaving-for-america",
+    "f": "The Burns and Allen Show 1943-04-20 (29) Broke Uncle Hubert.mp3",
+    "d": 1296,
+    "t": "Broke Uncle Hubert",
+    "n": "The Burns and Allen Show",
+    "y": "1943-04-20",
+    "say": "George won’t pay for an Easter outfit, but a rich Uncle Hubert he’s made up sends Gracie $50, and she wants to meet him. First aired on the Tuesday of Holy Week, 1943.",
+    "j": 90
+   },
+   {
+    "at": [
+     -5,
+     "18:30"
+    ],
+    "i": "OTRR_Life_with_Luigi_Singles",
+    "f": "Life with Luigi 1952-04-08 (168) Easter Birthday Party.mp3",
+    "d": 1791,
+    "t": "The Easter Birthday Party",
+    "n": "Life with Luigi",
+    "y": "1952-04-08",
+    "say": "Luigi has saved $40 to give all his friends an Easter dinner, and Pasquale has other ideas. First aired on the Tuesday of Holy Week, 1952.",
+    "j": 110
+   },
+   {
+    "at": [
+     -5,
+     "20:00"
+    ],
+    "i": "Milton_Berle_47-48",
+    "f": "MiltonBerle48-03-23-55-SaluteToSpring.mp3",
+    "d": 1686,
+    "t": "Salute to Spring",
+    "n": "The Milton Berle Show",
+    "y": "1948-03-23",
+    "say": "Berle salutes spring, with a night at the opera, a song about a rabbit, and “Easter Parade.” Aired on this date and at this hour in 1948, on NBC.",
+    "j": 607
+   },
+   {
+    "at": [
+     -5,
+     "20:30"
+    ],
+    "i": "BabySnooksOldTimeRadio",
+    "f": "Bsnks1951-03-20EasterOutfitaka1951-20-5104EasterBonnet-daddyNeedsALoan-loanForEasterOutfit.mp3",
+    "d": 1736,
+    "t": "Easter Bonnet",
+    "n": "The Baby Snooks Show",
+    "y": "1951-03-20",
+    "say": "Daddy tries to borrow $300 for everyone’s Easter outfits, and Snooks wants a chocolate bunny on her bonnet. First aired on the Tuesday of Holy Week, 1951, on NBC, at this hour.",
+    "j": 69
+   },
+   {
+    "at": [
+     -5,
+     "21:00"
+    ],
+    "i": "The_Bob_Hope_Program",
+    "f": "490405_-_Jack_Kirkwood_Tom_Sawyer_Sketch.mp3",
+    "d": 1683,
+    "t": "Jack Kirkwood, and Tom Sawyer",
+    "n": "The Bob Hope Show",
+    "y": "1950-04-04",
+    "say": "Bob flies to New York tonight for his first television show, on Easter Sunday, and Doris Day helps him pack. First aired on the Tuesday of Holy Week, 1950, on NBC, at this hour.",
+    "j": 25
+   },
+   {
+    "at": [
+     -5,
+     "21:30"
+    ],
+    "i": "BDP_FibberMcGee",
+    "f": "Fibber McGee and Molly 48-03-23 Fibber Dress For Molly.mp3",
+    "d": 1770,
+    "t": "Molly's Easter Creation",
+    "n": "Fibber McGee and Molly",
+    "y": "1948-03-23",
+    "say": "Molly wins an Easter dress made just for her by Henri, Wistful Vista’s leading couturier, and McGee comes along to help him design it. Aired on this date and at this hour in 1948, on NBC.",
+    "j": 193
+   },
+   {
+    "at": [
+     -5,
+     "22:00"
+    ],
+    "i": "the-pepsodent-show-01-23-1945-guest-marilyn-maxwell-uso-naval-air-station-quonse",
+    "f": "The Pepsodent Show (04-01-1947) (Guests - Eddie Cantor, Trudy Ewan) (Broadcast from El Monte High School, El Monte, California).mp3",
+    "d": 1792,
+    "t": "Eddie Cantor",
+    "n": "The Bob Hope Show",
+    "y": "1947-04-01",
+    "say": "Eddie Cantor’s the guest, Vera Vague’s worn out from her Easter shopping, and Bob’s all set for the parade. First aired on the Tuesday of Holy Week, 1947, on NBC, at this hour.",
+    "j": 144
+   },
+   {
+    "at": [
+     -4,
+     "16:30"
+    ],
+    "i": "01950e71-07bd-4597-bd72-8db9c5752907",
+    "f": "The Couple Next Door 1958-04-02 (068) Chickens And Rabbits - b76c13cf788d1e75.mp3",
+    "d": 860,
+    "t": "Chickens and Rabbits",
+    "n": "The Couple Next Door",
+    "y": "1958-04-02",
+    "say": "Grandma’s Easter present for Betsy comes by express, and it’s two live rabbits. First aired on the Wednesday of Holy Week, 1958.",
+    "j": 88
+   },
+   {
+    "at": [
+     -4,
+     "16:45"
+    ],
+    "i": "5e3b229c-3016-4d46-98fe-15c2554a308d",
+    "f": "The Couple Next Door 1960-04-13 (596) Betsy New Easter Bonnet - c02393bc65f31419.mp3",
+    "d": 852,
+    "t": "Betsy New Easter Bonnet",
+    "n": "The Couple Next Door",
+    "y": "1960-04-13",
+    "say": "Betsy asks Daddy for a new Easter bonnet, after Mommy’s said no. First aired on the Wednesday of Holy Week, 1960.",
+    "j": 49
+   },
+   {
+    "at": [
+     -4,
+     "18:30"
+    ],
+    "i": "TheGreatGildersleeveTheWillardWatermanYears",
+    "f": "1953-04-01 Easter Sunrise Service.mp3",
+    "d": 1790,
+    "t": "Easter Sunrise Service",
+    "n": "The Great Gildersleeve",
+    "y": "1953-04-01",
+    "say": "The day before Easter in Summerfield, with the whole family getting up at 4 AM for the sunrise service. First aired on the Wednesday of Holy Week, 1953."
+   },
+   {
+    "at": [
+     -4,
+     "20:00"
+    ],
+    "i": "a74d569e-0b45-480b-ad00-d3bc16d43c51",
+    "f": "68e132619ab1ca72591c4267f2067f7ed2400c79b528966f29f97ea83379f74f.mp3",
+    "d": 1787,
+    "t": "Unpaid Utility Bills",
+    "n": "The Jack Carson Show",
+    "y": "1947-04-02",
+    "say": "He’s named one of radio’s ten best-dressed men and plans to lead the Easter parade, until a bill collector comes for the clothes. First aired in Holy Week 1947, on CBS, at this hour.",
+    "j": 468
+   },
+   {
+    "at": [
+     -4,
+     "21:00"
+    ],
+    "i": "fred-allen-radio-show",
+    "f": "1936-04-08 Hortense's Dilemma.mp3",
+    "d": 3569,
+    "t": "Hortense's Dilemma",
+    "n": "The Fred Allen Show",
+    "y": "1936-04-08",
+    "say": "Town Hall Tonight, the full hour. The Easter egg orders are in, and Hortense the hen won’t lay. First aired on the Wednesday of Holy Week, 1936, on NBC, at this hour.",
+    "j": 974
+   },
+   {
+    "at": [
+     -3,
+     "16:30"
+    ],
+    "i": "98331064-44b1-4a55-8e23-8c7140f583a0",
+    "f": "The Couple Next Door 1958-04-03 (069) Sick Rabbits - 29b4ed8590ff50fc.mp3",
+    "d": 833,
+    "t": "Sick Rabbits",
+    "n": "The Couple Next Door",
+    "y": "1958-04-03",
+    "say": "It’s three in the morning, and Betsy’s Easter rabbits don’t look well at all. First aired on the Thursday of Holy Week, 1958.",
+    "j": 381
+   },
+   {
+    "at": [
+     -3,
+     "16:45"
+    ],
+    "i": "203f5273-e052-46bd-8988-aa40affb1679",
+    "f": "The Couple Next Door 1960-04-14 (597) Mr Piper, The Easter Bunny - 3a28ee3a244abe05.mp3",
+    "d": 822,
+    "t": "Mr. Piper, the Easter Bunny",
+    "n": "The Couple Next Door",
+    "y": "1960-04-14",
+    "say": "The boss’s wife needs a big pink Easter bunny for the orphans’ egg hunt, and Mr. Piper won’t be one for anybody. First aired on the Thursday of Holy Week, 1960.",
+    "j": 113
+   },
+   {
+    "at": [
+     -3,
+     "18:30"
+    ],
+    "i": "OTRR_Father_Knows_Best_Singles",
+    "f": "Father Knows Best (075) 1951-03-22 Stranded Strangers.mp3",
+    "d": 1757,
+    "t": "Stranded Strangers",
+    "n": "Father Knows Best",
+    "y": "1951-03-22",
+    "say": "New Easter outfits, and stranded strangers asked to stay for Easter. First aired on the Thursday of Holy Week, 1951.",
+    "j": 383
+   },
+   {
+    "at": [
+     -3,
+     "19:00"
+    ],
+    "i": "the-burns-and-allen-show-1934-09-26-2-leaving-for-america",
+    "f": "The Burns and Allen Show 1947-04-03 (31) Easter Hat War Council.mp3",
+    "d": 1761,
+    "t": "Easter Hat War Council",
+    "n": "The Burns and Allen Show",
+    "y": "1947-04-03",
+    "say": "George won’t pay for an Easter hat, so Gracie calls the wives of Beverly Hills to a council of war. First aired on the Thursday of Holy Week, 1947.",
+    "j": 52
+   },
+   {
+    "at": [
+     -3,
+     "20:30"
+    ],
+    "i": "TheBurnsAllenShow",
+    "f": "480325_Gracie_Buys_George_an_Easter_Outfit.mp3",
+    "d": 1780,
+    "t": "George's Easter Outfit",
+    "n": "The Burns and Allen Show",
+    "y": "1948-03-25",
+    "say": "Gracie wants to surprise George with an Easter suit, and needs $100 from George to buy it. Aired on this date and at this hour in 1948, on NBC.",
+    "j": 84
+   },
+   {
+    "at": [
+     -2,
+     "16:15"
+    ],
+    "i": "fmm15minuteseries",
+    "f": "540416McgeeIsEasterEggChairman.mp3",
+    "d": 860,
+    "t": "Dyeing Twelve Dozen Easter Eggs",
+    "n": "Fibber McGee and Molly",
+    "y": "1954-04-16",
+    "say": "McGee sends Molly to a matinee, so he and the boys can dye twelve dozen Easter eggs in her kitchen. First aired on Good Friday 1954.",
+    "j": 307
+   },
+   {
+    "at": [
+     -2,
+     "16:30"
+    ],
+    "i": "2b6f84a4-07e1-49d9-847f-bd250d021fb0",
+    "f": "The Couple Next Door 1958-04-04 (070) Church On Good Friday - f216fd6d2581da02.mp3",
+    "d": 781,
+    "t": "Church on Good Friday",
+    "n": "The Couple Next Door",
+    "y": "1958-04-04",
+    "say": "The whole family’s off to church on Good Friday, and there’s something familiar about her new suit. First aired on Good Friday 1958.",
+    "j": 41
+   },
+   {
+    "at": [
+     -2,
+     "16:45"
+    ],
+    "i": "cf9af1d5-7bcc-4695-9524-9329a30aa263",
+    "f": "The Couple Next Door 1960-04-15 (598) Good Friday Church Service - c25a2215f24848e6.mp3",
+    "d": 836,
+    "t": "Good Friday Church Service",
+    "n": "The Couple Next Door",
+    "y": "1960-04-15",
+    "say": "Church is at one on Good Friday, and nobody can find the fur stole, or the car keys. First aired on Good Friday 1960.",
+    "j": 469
+   },
+   {
+    "at": [
+     -2,
+     "18:30"
+    ],
+    "i": "60b24355-56fc-4158-8a78-a3acd707ca52",
+    "f": "The Great Gildersleeve 57-04-16 (xxx) Family Prepares For Easter - a0bd951503cdead3.mp3",
+    "d": 1354,
+    "t": "The Family Prepares for Easter",
+    "n": "The Great Gildersleeve",
+    "y": "1957-04-16",
+    "say": "Gildersleeve gathers Leroy’s friends around the organ and tells them the story of the Crucifixion and Easter morning. First aired in Holy Week 1957.",
+    "j": 27
+   },
+   {
+    "at": [
+     -2,
+     "20:00"
+    ],
+    "i": "Amos_N_Andy",
+    "f": "The_Amos_n_Andy_Show_44-04-07_ep027_Dating_Club_Disaster.mp3",
+    "d": 1613,
+    "t": "Dating Club Disaster",
+    "n": "Amos 'n' Andy",
+    "y": "1944-04-07",
+    "say": "Sapphire’s leaving the Kingfish for good. Then Reverend Johnson stops by, and has them say their wedding vows again. First aired on Good Friday 1944.",
+    "j": 1220
+   },
+   {
+    "at": [
+     -2,
+     "20:30"
+    ],
+    "i": "MartinAndLewis_OldTimeRadio",
+    "f": "MartinLewisShow520411_065_VirginiaMayo.mp3",
+    "d": 1785,
+    "t": "Virginia Mayo",
+    "n": "The Martin and Lewis Show",
+    "y": "1952-04-11",
+    "say": "Jerry’s lost his Easter egg, and in “A Streetcar Named Max,” with Virginia Mayo, he’s the streetcar. First aired on Good Friday 1952, on NBC, at this hour.",
+    "j": 203
+   },
+   {
+    "at": [
+     -2,
+     "21:00"
+    ],
+    "i": "bickersons_202103",
+    "f": "Bickersons_-_Easter_Parade_(OTR).mp3",
+    "d": 629,
+    "t": "Easter Parade",
+    "n": "The Bickersons",
+    "y": "1948-03-26",
+    "say": "It’s three in the morning, Easter’s two days off, and Blanche hasn’t got a new hat. Aired on this date in 1948, on CBS’s Old Gold Show.",
+    "j": 528
+   },
+   {
+    "at": [
+     -2,
+     "21:12"
+    ],
+    "i": "bob-and-ray-1948-08-26-roving-reporter-ray-goulding",
+    "f": "Bob and Ray 1960-04-15 (210) One Fellas Family.mp3",
+    "d": 896,
+    "t": "One Fella's Family: Garnished Wages",
+    "n": "Bob and Ray",
+    "y": "1960-04-15",
+    "say": "The Gourmet Club drops its sandwich, and “One Feller’s Family” hides its Easter eggs. First aired on Good Friday 1960, on CBS.",
+    "j": 566
+   },
+   {
+    "at": [
+     -2,
+     "21:30"
+    ],
+    "i": "The_Red_Skelton_Show",
+    "f": "490415_247_How_Red_Is_At_Home.mp3",
+    "d": 1802,
+    "t": "How Red Is at Home",
+    "n": "The Red Skelton Show",
+    "y": "1949-04-15",
+    "say": "His wife’s found a hat for Easter, so Red goes down to the French shop to surprise her with it. The surprise is on him. First aired on Good Friday 1949, on NBC, at this hour.",
+    "j": 78
+   },
+   {
+    "at": [
+     -2,
+     "22:01"
+    ],
+    "i": "1503c0c8-cc2a-4927-bc09-2d81d2c80764",
+    "f": "1945-03-30-065EasterHat - 4d3c2b4ae629f570.mp3",
+    "d": 1735,
+    "t": "Easter Hat",
+    "n": "Amos 'n' Andy",
+    "y": "1945-03-30",
+    "say": "Sapphire wants a new Easter hat, so the Kingfish and Andy make one and pass it off as the latest from Paris. First aired on Good Friday 1945, on NBC, at this hour.",
+    "j": 90
+   },
+   {
+    "at": [
+     -1,
+     "18:30"
+    ],
+    "i": "581d17ed-fdab-474c-85a9-d2dac7ba089b",
+    "f": "cbb336ebc04b2a21a6ef6fd4e878296cdf12512015f1d28fb025ac4dcda2c4bc.mp3",
+    "d": 1782,
+    "t": "The Easter Bunny Suit",
+    "n": "The Phil Harris–Alice Faye Show",
+    "y": "1947-04-06",
+    "say": "Phil’s made to wear a pink velvet bunny suit for the children’s Easter party, and then the police pull him over. First aired Easter Sunday 1947, when it was still The Fitch Bandwagon.",
+    "j": 60
+   },
+   {
+    "at": [
+     -1,
+     "20:00"
+    ],
+    "i": "BDP_LifeOfRiley",
+    "f": "Life of Riley 194  03-27-48 THE GIANT EASTER BUNNY - FERTILIZER.mp3",
+    "d": 1771,
+    "t": "The Giant Easter Bunny and the Fertilizer",
+    "n": "The Life of Riley",
+    "y": "1948-03-27",
+    "say": "Riley’s sure his homemade fertilizer has grown a five-foot rabbit, just in time for the lodge’s Easter party. Aired on this date and at this hour in 1948, on NBC.",
+    "j": 324
+   },
+   {
+    "at": [
+     -1,
+     "20:30"
+    ],
+    "i": "c4d6617f-6590-4d5c-bd1f-df4b2050d5d2",
+    "f": "8fb0c8590978e8a379fb7468e63c6cea8e815646d69ca03f4d46ff6639269227.mp3",
+    "d": 1789,
+    "t": "Skelton's Flea Circus",
+    "n": "The Red Skelton Show",
+    "y": "1939-04-08",
+    "say": "Easter greetings, spring cleaning, and Red’s flea circus, bound for the New York World’s Fair. First aired the night before Easter 1939, on NBC, at this hour, when the show was Avalon Time.",
+    "j": 47
+   },
+   {
+    "at": [
+     -1,
+     "21:30"
+    ],
+    "i": "my-favorite-husband-1949-09-30-55-womens-club-election",
+    "f": "My Favorite Husband 1951-03-24 (123) Iris and Liz's Easter.mp3",
+    "d": 1767,
+    "t": "Iris and Liz's Easter",
+    "n": "My Favorite Husband",
+    "y": "1951-03-24",
+    "say": "Liz and Iris can have new Easter outfits, if they can get back into a size 12 first. First aired the night before Easter 1951, on CBS, at this hour.",
+    "j": 112
+   },
+   {
+    "at": [
+     0,
+     "00:00"
+    ],
+    "i": "20d80de0-8837-4e45-b3c5-520d46630ad2",
+    "f": "eddie_cantor_chase_and_sanborn_1934-04-01_ill_do_anything_for_you_1934_04_01 - c1321fc0e478bdb9.mp3",
+    "d": 2104,
+    "t": "I'll Do Anything for You",
+    "n": "The Eddie Cantor Show",
+    "y": "1934-04-01",
+    "say": "Easter Sunday was April Fools’ Day too, and Eddie’s uncle has a hen that lays colored eggs. First aired Easter Sunday 1934.",
+    "j": 91
+   },
+   {
+    "at": [
+     0,
+     "00:37"
+    ],
+    "i": "TheEddieCantorShow",
+    "f": "1937-03-28 - 28) Guest - Igor Gorin.mp3",
+    "d": 1782,
+    "t": "With Igor Gorin",
+    "n": "The Eddie Cantor Show",
+    "y": "1937-03-28",
+    "say": "Aired on this date, when Easter Sunday was March 28 too: there are eggs hidden in the studio, and the baritone Igor Gorin’s called up out of the audience to sing.",
+    "j": 69
+   },
+   {
+    "at": [
+     0,
+     "01:08"
+    ],
+    "i": "ChaseAndSanbornHour",
+    "f": "Chase and Sanborn Program 1943-04-25 - A Spoof On 'Showboat' (with Irene Dunne).mp3",
+    "d": 1751,
+    "t": "Irene Dunne",
+    "n": "Edgar Bergen and Charlie McCarthy",
+    "y": "1943-04-25",
+    "say": "Irene Dunne’s in her Easter outfit, Charlie’s in love, and they put on a Show Boat of their own. First aired Easter Sunday 1943.",
+    "j": 648
+   },
+   {
+    "at": [
+     0,
+     "01:39"
+    ],
+    "i": "town-hall-tonight-1938-06-08-232-music-publisher-needs-a-tune",
+    "f": "Texaco Star Theater 1943-04-25 (420) Guest - Bela Lugosi.mp3",
+    "d": 1771,
+    "t": "Bela Lugosi",
+    "n": "The Fred Allen Show",
+    "y": "1943-04-25",
+    "say": "Who wore what in the Easter parade, and Fred goes to see a house that Bela Lugosi has to let. First aired Easter Sunday 1943. This is the Armed Forces’ copy.",
+    "j": 84
+   },
+   {
+    "at": [
+     0,
+     "02:10"
+    ],
+    "i": "fred-allen-radio-show",
+    "f": "1944-04-09 The Pekingese of the Basketvilles.mp3",
+    "d": 1672,
+    "t": "Fetlock Bones, with Reginald Gardiner",
+    "n": "The Fred Allen Show",
+    "y": "1944-04-09",
+    "say": "The Easter parade again, and then a case for the great detective Fetlock Bones, with Reginald Gardiner. First aired Easter Sunday 1944.",
+    "j": 54
+   },
+   {
+    "at": [
+     0,
+     "02:40"
+    ],
+    "i": "my-favorite-husband-1949-09-30-55-womens-club-election",
+    "f": "My Favorite Husband 1950-04-09 (82) Hobbies.mp3",
+    "d": 1519,
+    "t": "Hobbies",
+    "n": "My Favorite Husband",
+    "y": "1950-04-09",
+    "say": "First aired Easter Sunday 1950. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "03:07"
+    ],
+    "i": "4602674d-ca12-473d-9334-5dfe938911e6",
+    "f": "Meet Corliss Archer 50-04-09 (20) Mr. Archer's New Suit Given to the Salvation Army - 02ac556f49c130d2.mp3",
+    "d": 1377,
+    "t": "Mr. Archer's New Suit Given to the Salvation Army",
+    "n": "Meet Corliss Archer",
+    "y": "1950-04-09",
+    "say": "First aired Easter Sunday 1950. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "03:32"
+    ],
+    "i": "a-a-1948-11-14-183-tourist-sightseeing-agency-aka-ny-sightseeing-agency-aka-andy",
+    "f": "A&A 1954-04-18 #382 Andy Jilted by Teresa Wilson.mp3",
+    "d": 1760,
+    "t": "Andy Jilted by Teresa Wilson",
+    "n": "Amos 'n' Andy",
+    "y": "1954-04-18",
+    "say": "Their own Easter wishes to open, and then Andy’s jilted. First aired Easter Sunday 1954.",
+    "j": 70
+   },
+   {
+    "at": [
+     0,
+     "04:03"
+    ],
+    "i": "f47a7dbd-5f5c-4bb8-8f95-be3822f94890",
+    "f": "My Little Margie 55-xx-xx Stolen Pearls - 4a4b868885be2f32.mp3",
+    "d": 1479,
+    "t": "Stolen Pearls",
+    "n": "My Little Margie",
+    "y": "1955-04-10",
+    "say": "First aired Easter Sunday 1955. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "04:30"
+    ],
+    "i": "fmm15min",
+    "f": "550410 The Mystery Movie.mp3",
+    "d": 862,
+    "t": "Horror Movie at the Bijou",
+    "n": "Fibber McGee and Molly",
+    "y": "1955-04-10",
+    "say": "First aired Easter Sunday 1955. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "07:00"
+    ],
+    "i": "BDP_GreatGildersleeve",
+    "f": " Great Gildersleeve, The 43-04-25 Rabbits.mp3",
+    "d": 1770,
+    "t": "Rabbits",
+    "n": "The Great Gildersleeve",
+    "y": "1943-04-25",
+    "say": "Leroy buys rabbits for Easter, and by Easter morning they’ve got out. First aired Easter Sunday 1943.",
+    "j": 87
+   },
+   {
+    "at": [
+     0,
+     "07:32"
+    ],
+    "i": "AdventuresOfOzzie_Harriet",
+    "f": "Ozzie_and_Harriet_490417_193_Easter_Show.mp3",
+    "d": 1842,
+    "t": "Easter Show",
+    "n": "The Adventures of Ozzie and Harriet",
+    "y": "1949-04-17",
+    "say": "The Nelsons mean to be up for the sunrise service this Easter, so each of them secretly sets the clock ahead. First aired Easter Sunday 1949.",
+    "j": 16
+   },
+   {
+    "at": [
+     0,
+     "08:04"
+    ],
+    "i": "edgar-bergen-1937-12-12-32-guest-mae-west",
+    "f": "Edgar Bergen 1946-04-21 (404) Margaret O'Brien.mp3",
+    "d": 1777,
+    "t": "Margaret O'Brien",
+    "n": "Edgar Bergen and Charlie McCarthy",
+    "y": "1946-04-21",
+    "say": "Margaret O’Brien wants to know if rabbits lay Easter eggs, so she and Charlie set out for Bunnyville to see. First aired Easter Sunday 1946.",
+    "j": 29
+   },
+   {
+    "at": [
+     0,
+     "08:35"
+    ],
+    "i": "TheLifeOfRiley",
+    "f": "Lor1944-04-09013RileyIsBestDressedMantopVolume.mp3",
+    "d": 1778,
+    "t": "Riley Is Best Dressed Man",
+    "n": "The Life of Riley",
+    "y": "1944-04-09",
+    "say": "There’s $200 for the best-dressed man in the Easter parade, and Uncle Baxter means to win it in clothes that aren’t his. First aired Easter Sunday 1944.",
+    "j": 85
+   },
+   {
+    "at": [
+     0,
+     "09:06"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1932-1934",
+    "f": "JB 1934-04-01 Guest Alois Havrilla - The Eternal Triangle.mp3",
+    "d": 1160,
+    "t": "Guest Alois Havrilla: The Eternal Triangle",
+    "n": "The Jack Benny Program",
+    "y": "1934-04-01",
+    "say": "His oldest Easter to survive, in his Chevrolet days, missing its opening: a new suit, and Mary off looking for colored eggs. First aired Easter Sunday 1934.",
+    "j": 46
+   },
+   {
+    "at": [
+     0,
+     "09:30"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1935-1936",
+    "f": "JB 1936-04-12 From Cleveland - Ah, Wilderness.mp3",
+    "d": 1560,
+    "t": "From Cleveland: Ah, Wilderness",
+    "n": "The Jack Benny Program",
+    "y": "1936-04-12",
+    "say": "From the stage in Cleveland, with an Easter poem from Mary.",
+    "j": 9
+   },
+   {
+    "at": [
+     0,
+     "10:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1936-1937",
+    "f": "JB 1937-03-28 The Train Ride To Hollywood.mp3",
+    "d": 1770,
+    "t": "The Train Ride to Hollywood",
+    "n": "The Jack Benny Program",
+    "y": "1937-03-28",
+    "say": "Aired on this date, when Easter Sunday was March 28 too: the gang’s on a train to Hollywood, and Mary won’t stop reading her Easter poem.",
+    "j": 8
+   },
+   {
+    "at": [
+     0,
+     "10:30"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1937-1938",
+    "f": "JB 1938-04-17 Easter Show.mp3",
+    "d": 1770,
+    "t": "Easter Show",
+    "n": "The Jack Benny Program",
+    "y": "1938-04-17",
+    "say": "Jack’s in a new Easter outfit, and the shoes squeak.",
+    "j": 5
+   },
+   {
+    "at": [
+     0,
+     "11:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1938-1939",
+    "f": "JB 1939-04-09 Easter Show - 'Four Girls In White'.mp3",
+    "d": 1770,
+    "t": "Easter Show: Four Girls in White",
+    "n": "The Jack Benny Program",
+    "y": "1939-04-09",
+    "say": "An Easter bunny’s poem, and Kenny Baker’s late from an egg hunt.",
+    "j": 4
+   },
+   {
+    "at": [
+     0,
+     "11:30"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1939-1940",
+    "f": "JB 1940-03-24 Trailer Of Pinocchio.mp3",
+    "d": 1740,
+    "t": "Trailer of Pinocchio",
+    "n": "The Jack Benny Program",
+    "y": "1940-03-24",
+    "say": "Andy Devine drops in to show off his new Easter suit.",
+    "j": 5
+   },
+   {
+    "at": [
+     0,
+     "12:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1940-1941",
+    "f": "JB 1941-04-13 Jack Prepares For Appearance On The Quiz Kids.mp3",
+    "d": 1770,
+    "t": "Jack Prepares for The Quiz Kids",
+    "n": "The Jack Benny Program",
+    "y": "1941-04-13",
+    "say": "The day before his trip to The Quiz Kids. First aired Easter Sunday 1941, and never mentions it."
+   },
+   {
+    "at": [
+     0,
+     "12:30"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1941-1942",
+    "f": "JB 1942-04-05 Don Won't Read Jack's Jell-O Commercial.mp3",
+    "d": 1710,
+    "t": "Don Won't Read Jack's Jell-O Commercial",
+    "n": "The Jack Benny Program",
+    "y": "1942-04-05",
+    "say": "Jack’s suspenders gave way in the Easter parade.",
+    "j": 82
+   },
+   {
+    "at": [
+     0,
+     "13:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1942-1943",
+    "f": "JB 1943-04-25 Jack's swimming pool - Rochester's horse is in the Kentucky Derby.mp3",
+    "d": 1770,
+    "t": "Jack's Swimming Pool",
+    "n": "The Jack Benny Program",
+    "y": "1943-04-25",
+    "say": "Was that “White Christmas” or “Easter Parade”? Phil’s band takes a vote.",
+    "j": 170
+   },
+   {
+    "at": [
+     0,
+     "13:30"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1943-1944",
+    "f": "JB 1944-04-09 Repairing Jack's sidewalk.mp3",
+    "d": 1605,
+    "t": "Repairing Jack's Sidewalk",
+    "n": "The Jack Benny Program",
+    "y": "1944-04-09",
+    "say": "Jack can’t settle on what to wear in the Easter parade, and there’s the sidewalk to fix. First aired Easter Sunday 1944.",
+    "j": 80
+   },
+   {
+    "at": [
+     0,
+     "14:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1944-1945",
+    "f": "JB 1945-04-01 How Jack Met Phil Harris (AFRS).mp3",
+    "d": 1770,
+    "t": "How Jack Met Phil Harris",
+    "n": "The Jack Benny Program",
+    "y": "1945-04-01",
+    "say": "First aired Easter Sunday 1945, and never mentions it. This is the Armed Forces’ copy."
+   },
+   {
+    "at": [
+     0,
+     "14:30"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1945-1946",
+    "f": "JB 1946-04-21 Aboard the Saratoga (4 days before it sank).mp3",
+    "d": 1770,
+    "t": "Aboard the USS Saratoga",
+    "n": "The Jack Benny Program",
+    "y": "1946-04-21",
+    "say": "From the deck of the aircraft carrier USS Saratoga, three months before she was sunk in the atom-bomb tests at Bikini.",
+    "j": 416
+   },
+   {
+    "at": [
+     0,
+     "15:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1946-1947",
+    "f": "JB 1947-04-06 Jack Asks Goldwyn To Do Jack's Life.mp3",
+    "d": 1770,
+    "t": "Jack Asks Goldwyn to Do His Life Story",
+    "n": "The Jack Benny Program",
+    "y": "1947-04-06",
+    "say": "Rochester hides the eggs, so Jack can have fun on Easter Sunday.",
+    "j": 107
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1948-1949",
+    "f": "JB 1949-04-17 A Walk Through The Easter Parade.mp3",
+    "d": 1770,
+    "t": "A Walk Through The Easter Parade",
+    "n": "The Jack Benny Program",
+    "y": "1949-04-17",
+    "say": "Jack and Mary stroll down Wilshire Boulevard and meet everybody they know, the walk he took on the air most Easters after.",
+    "j": 70
+   },
+   {
+    "at": [
+     0,
+     "16:00"
+    ],
+    "i": "TheJackBennyProgram",
+    "f": "1950-04-09-728FiftyCentsToABum.mp3",
+    "d": 1796,
+    "t": "Jack Gives 50 Cents to a Bum",
+    "n": "The Jack Benny Program",
+    "y": "1950-04-09",
+    "say": "With Frank Fontaine. First aired Easter Sunday 1950."
+   },
+   {
+    "at": [
+     0,
+     "16:32"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1950-1951",
+    "f": "JB 1951-03-25 Sunset Boulevard.mp3",
+    "d": 1770,
+    "t": "Sunset Boulevard",
+    "n": "The Jack Benny Program",
+    "y": "1951-03-25",
+    "say": "“Jack Bunny” opens the show, and then it’s Sunset Boulevard.",
+    "j": 111
+   },
+   {
+    "at": [
+     0,
+     "17:02"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1951-1952",
+    "f": "JB 1952-04-13 Jack and Mary walk in the Easter parade.mp3",
+    "d": 1770,
+    "t": "Jack and Mary Walk in the Easter Parade",
+    "n": "The Jack Benny Program",
+    "y": "1952-04-13",
+    "say": "The stroll down Wilshire Boulevard again, and a boy with an Easter bunny. First aired Easter Sunday 1952.",
+    "j": 127
+   },
+   {
+    "at": [
+     0,
+     "17:32"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1952-1953",
+    "f": "JB 1953-04-05 Easter parade.mp3",
+    "d": 1620,
+    "t": "Easter Parade",
+    "n": "The Jack Benny Program",
+    "y": "1953-04-05",
+    "say": "What to wear for the walk, and a theater showing Easter Parade again. First aired Easter Sunday 1953.",
+    "j": 8
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1953-1954",
+    "f": "JB 1954-04-18 Easter parade.mp3",
+    "d": 1770,
+    "t": "Easter Parade",
+    "n": "The Jack Benny Program",
+    "y": "1954-04-18",
+    "say": "Jack’s in a white suit this time, and the boy still has his rabbit. First aired Easter Sunday 1954.",
+    "j": 93
+   },
+   {
+    "at": [
+     0,
+     "18:30"
+    ],
+    "i": "OTRR_Jack_Benny_Singles_1954-1955",
+    "f": "JB 1955-04-10 Easter Parade.mp3",
+    "d": 1770,
+    "t": "Easter Parade",
+    "n": "The Jack Benny Program",
+    "y": "1955-04-10",
+    "say": "The walk once more, on his last Easter on radio.",
+    "j": 97
+   },
+   {
+    "at": [
+     0,
+     "19:00"
+    ],
+    "i": "53a9eb54-0a68-4b06-9a7a-83702c4e4e89",
+    "f": "1948-03-28_649 - 3cec295d77b04ba6.mp3",
+    "d": 1756,
+    "t": "Your Money or Your Life",
+    "n": "The Jack Benny Program",
+    "y": "1948-03-28",
+    "say": "Seventy-nine years later to the day and the hour, Easter Sunday again: “Your money or your life.”",
+    "j": 759
+   },
+   {
+    "at": [
+     0,
+     "19:31"
+    ],
+    "i": "4e6c29e1-f468-4323-b906-e2ccefcc43d3",
+    "f": "5110cb8c18b8836edbe6c576905f79aacb43f10c05c257e5c26a18101d54b8aa.mp3",
+    "d": 1789,
+    "t": "Coloring Easter Eggs",
+    "n": "The Phil Harris–Alice Faye Show",
+    "y": "1948-03-28",
+    "say": "What NBC aired next that same night, when it was still The Fitch Bandwagon: Phil washes his hair with the egg dye, just before church.",
+    "j": 130
+   },
+   {
+    "at": [
+     0,
+     "20:01"
+    ],
+    "i": "OTRR_Our_Miss_Brooks_Singles",
+    "f": "Our Miss Brooks 1949-04-17 (037) Easter Outfit.mp3",
+    "d": 1710,
+    "t": "Easter Outfit",
+    "n": "Our Miss Brooks",
+    "y": "1949-04-17",
+    "say": "Miss Brooks spends her Easter vacation behind a store counter, to pay for a dress to wear in the Easter parade. First aired Easter Sunday 1949.",
+    "j": 32
+   },
+   {
+    "at": [
+     0,
+     "20:30"
+    ],
+    "i": "fred-allen-radio-show",
+    "f": "1948-03-28 Husband and Wife Radio Show.mp3",
+    "d": 1764,
+    "t": "Husband and Wife Radio Show",
+    "n": "The Fred Allen Show",
+    "y": "1948-03-28",
+    "say": "Still Easter Sunday 1948, on NBC, at this hour: Fred’s been in the parade, and then he writes a breakfast show for Mr. and Mrs. James Mason.",
+    "j": 53
+   },
+   {
+    "at": [
+     0,
+     "21:00"
+    ],
+    "i": "OTRR_Harris_Faye_Singles",
+    "f": "PhilHarris50-04-09139TheEasterBunny.mp3",
+    "d": 1798,
+    "t": "The Easter Bunny",
+    "n": "The Phil Harris–Alice Faye Show",
+    "y": "1950-04-09",
+    "say": "Phil Harris tells the children about the Easter Bunny, who drives up with his reindeer and comes down the chimney. First aired Easter Sunday 1950.",
+    "j": 9
+   },
+   {
+    "at": [
+     0,
+     "21:32"
+    ],
+    "i": "OTRR_Our_Miss_Brooks_Singles",
+    "f": "Our Miss Brooks 1950-04-09 (087) Easter Egg Dye.mp3",
+    "d": 1769,
+    "t": "Easter Egg Dye",
+    "n": "Our Miss Brooks",
+    "y": "1950-04-09",
+    "say": "Easter breakfast at Miss Brooks’s, with eggs in Walter Denton’s homemade dye. First aired Easter Sunday 1950.",
+    "j": 15
+   },
+   {
+    "at": [
+     0,
+     "22:03"
+    ],
+    "i": "Amos_N_Andy",
+    "f": "The_Amos_n_Andy_Show_50-04-09_ep239_Sapphires_Easter_Outfit.mp3",
+    "d": 1731,
+    "t": "Sapphire's Easter Outfit",
+    "n": "Amos 'n' Andy",
+    "y": "1950-04-09",
+    "say": "Sapphire needs something new for the Easter parade, and there’s a fellow named Slim she says she should have married. First aired Easter Sunday 1950.",
+    "j": 56
+   },
+   {
+    "at": [
+     0,
+     "22:33"
+    ],
+    "i": "e6c46ead-c97f-4f6e-a851-36d60b24ab66",
+    "f": "the_red_skelton_show_1950-04-09_skunk_patrols_easter_benefit_show - bf16224e40f4f899.mp3",
+    "d": 1777,
+    "t": "The Skunk Patrol's Easter Benefit Show",
+    "n": "The Red Skelton Show",
+    "y": "1950-04-09",
+    "say": "It’s the night of the Skunk Patrol’s benefit show, for a flag for its clubhouse, and Junior won’t wear the bunny suit. First aired Easter Sunday 1950.",
+    "j": 51
+   },
+   {
+    "at": [
+     0,
+     "23:04"
+    ],
+    "i": "fred-allen-radio-show",
+    "f": "1942-04-05 Forum for the Forlorn.mp3",
+    "d": 3216,
+    "t": "Forum for the Forlorn",
+    "n": "The Fred Allen Show",
+    "y": "1942-04-05",
+    "say": "His full hour from Easter Sunday 1942, with Victor Moore, and Kenny Baker singing “Ave Maria,” as he did every Easter.",
+    "j": 183
+   }
+  ],
+  "whodunit": [
+   {
+    "at": [
+     -2,
+     "20:30"
+    ],
+    "i": "OTRR_This_Is_Your_FBI_Singles",
+    "f": "This Is Your FBI 50-04-07 (262) The Mercy Manhunt.mp3",
+    "d": 1779,
+    "t": "The Mercy Manhunt",
+    "n": "This Is Your FBI",
+    "y": "1950-04-07",
+    "say": "An agent spends his own days off looking for a mother’s son, thought dead. First aired on Good Friday 1950, on ABC, at this hour.",
+    "j": 120
+   },
+   {
+    "at": [
+     0,
+     "15:00"
+    ],
+    "i": "RockyJordan",
+    "f": "RJ_50-04-09_ep075-Holiday_Weekend.mp3",
+    "d": 1795,
+    "t": "Holiday Weekend",
+    "n": "Rocky Jordan",
+    "y": "1950-04-09",
+    "say": "First aired Easter Sunday 1950. The sponsor hopes you had pineapple juice with your Easter breakfast.",
+    "j": 1406
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "BDP_TheSaint",
+    "f": "Saint, The 51-03-25 The Formula.mp3",
+    "d": 1770,
+    "t": "Formula for Death",
+    "n": "The Saint",
+    "y": "1951-03-25",
+    "say": "First aired Easter Sunday 1951. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "16:00"
+    ],
+    "i": "YTJD1958JanuarytoJune",
+    "f": "YTJD 1958-04-06 Eastern-Western Matter AFRS#683 (1st PSA Medal of Honor).mp3",
+    "d": 1531,
+    "t": "The Eastern-Western Matter",
+    "n": "Yours Truly, Johnny Dollar",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "16:30"
+    ],
+    "i": "YTJD1959JanuarytoJune",
+    "f": "YTJD 1959-03-29 Jimmy Carter Matter WROW.mp3",
+    "d": 1495,
+    "t": "The Jimmy Carter Matter",
+    "n": "Yours Truly, Johnny Dollar",
+    "y": "1959-03-29",
+    "say": "First aired Easter Sunday 1959. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "17:00"
+    ],
+    "i": "OTRR_YoursTrulyJohnnyDollar_Singles",
+    "f": "YTJD 1960-04-17 684 The Deadly Swamp Matter.mp3",
+    "d": 1514,
+    "t": "The Deadly Swamp Matter",
+    "n": "Yours Truly, Johnny Dollar",
+    "y": "1960-04-17",
+    "say": "First aired Easter Sunday 1960. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "17:30"
+    ],
+    "i": "OTRR_YoursTrulyJohnnyDollar_Singles",
+    "f": "YTJD 1961-04-02 732 The Wrong Sign Matter.mp3",
+    "d": 1429,
+    "t": "The Wrong Sign Matter",
+    "n": "Yours Truly, Johnny Dollar",
+    "y": "1961-04-02",
+    "say": "First aired Easter Sunday 1961. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "YTJD1962JanuarytoMayKramer",
+    "f": "YTJD 1962-04-22 Skidmore Matter WCCO-Minneapolis.mp3",
+    "d": 1500,
+    "t": "The Skidmore Matter",
+    "n": "Yours Truly, Johnny Dollar",
+    "y": "1962-04-22",
+    "say": "First aired Easter Sunday 1962. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "18:30"
+    ],
+    "i": "BDP_NickCarter",
+    "f": "Nick Carter, Master Detective  #247 03-28-48 The Case Of The Martyred Rat.mp3",
+    "d": 1703,
+    "t": "The Case of the Martyred Rat",
+    "n": "Nick Carter, Master Detective",
+    "y": "1948-03-28",
+    "say": "As it aired on Easter Sunday 1948, on Mutual, at this hour."
+   },
+   {
+    "at": [
+     0,
+     "19:00"
+    ],
+    "i": "a12aded0-7df6-4483-98dd-8e68ec27ec08",
+    "f": "480328 - 239c4d5d573ff9cb.mp3",
+    "d": 1754,
+    "t": "The Disappearance of Lady Frances Carfax",
+    "n": "Sherlock Holmes",
+    "y": "1948-03-28",
+    "say": "Still Easter Sunday 1948, on Mutual, at this hour. Dr. Watson’s in a new Easter suit, from the sponsor.",
+    "j": 35
+   },
+   {
+    "at": [
+     0,
+     "20:30"
+    ],
+    "i": "OTRR_Man_Called_X_Singles",
+    "f": "Man Called X 48-03-28 (52) A Ruby for Pearl.mp3",
+    "d": 1324,
+    "t": "A Ruby for Pearl",
+    "n": "The Man Called X",
+    "y": "1948-03-28",
+    "say": "Also from Easter Sunday 1948, on CBS, at this hour. Herbert Marshall stars."
+   }
+  ],
+  "midnight": [
+   {
+    "at": [
+     -1,
+     "22:00"
+    ],
+    "i": "OTRR_Whistler_Singles",
+    "f": "Whistler_54-04-18_ep618_Days_of_Fear.mp3",
+    "d": 1326,
+    "t": "Days of Fear",
+    "n": "The Whistler",
+    "y": "1954-04-18",
+    "say": "Roseanne’s sure her stepmother murdered her father, and by the night before Easter she thinks she’s next. First aired Easter Sunday 1954.",
+    "j": 833
+   },
+   {
+    "at": [
+     0,
+     "14:00"
+    ],
+    "i": "b9032bda-3b39-4211-bbb7-41cb37cbfc0c",
+    "f": "1938-04-17 - The Blind Beggar Dies - 6b6ea82af8fe2e0b.mp3",
+    "d": 1721,
+    "t": "The Blind Beggar Dies",
+    "n": "The Shadow",
+    "y": "1938-04-17",
+    "say": "First aired Easter Sunday 1938. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "14:30"
+    ],
+    "i": "ab7e47bf-da00-43f4-a7b6-deafd45b5b56",
+    "f": "The Shadow 1940-03-24 (192) The Plot That Failed - 09418f3d3557b565.mp3",
+    "d": 1767,
+    "t": "The Plot That Failed",
+    "n": "The Shadow",
+    "y": "1940-03-24",
+    "say": "Margo has 400 Easter eggs to boil and dye by morning, and a professor’s looking for the Shadow. First aired Easter Sunday 1940.",
+    "j": 193
+   },
+   {
+    "at": [
+     0,
+     "15:00"
+    ],
+    "i": "the-shadow-1938-10-09-141-death-stalks-the-shadow",
+    "f": "The Shadow 1941-04-13 (223) Death on the Rails.mp3",
+    "d": 1767,
+    "t": "Death on the Rails",
+    "n": "The Shadow",
+    "y": "1941-04-13",
+    "say": "First aired Easter Sunday 1941, with a happy Easter from the coal dealers at the end.",
+    "j": 1756
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "the-shadow-1938-10-09-141-death-stalks-the-shadow",
+    "f": "The Shadow 1946-04-21 (368) The Gorilla Man.mp3",
+    "d": 1763,
+    "t": "The Gorilla Man",
+    "n": "The Shadow",
+    "y": "1946-04-21",
+    "say": "First aired Easter Sunday 1946. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "16:00"
+    ],
+    "i": "OTRR_CBS_Radio_Workshop_Singles",
+    "f": "CBS_Radio_Workshop_57-04-21_ep64_The_Son_of_Man.mp3",
+    "d": 1471,
+    "t": "The Son of Man",
+    "n": "CBS Radio Workshop",
+    "y": "1957-04-21",
+    "say": "The Passion in the words of the four Gospels, to Bach’s B minor Mass and St. Matthew Passion. First aired Easter Sunday 1957.",
+    "j": 5
+   },
+   {
+    "at": [
+     0,
+     "16:30"
+    ],
+    "i": "TSP570421",
+    "f": "Suspense 1957-04-21 Chicken Feed AFRS#627.mp3",
+    "d": 1800,
+    "t": "Chicken Feed",
+    "n": "Suspense",
+    "y": "1957-04-21",
+    "say": "First aired Easter Sunday 1957. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "17:00"
+    ],
+    "i": "the-shadow-1938-10-09-141-death-stalks-the-shadow",
+    "f": "The Shadow 1949-04-17 (482) Death and the Easter Bonnet.mp3",
+    "d": 1767,
+    "t": "Death and the Easter Bonnet",
+    "n": "The Shadow",
+    "y": "1948-03-28",
+    "say": "As it aired on Easter Sunday 1948, on Mutual, at this hour: Margo finds just the Easter bonnet she’s been after, and there’s something hidden in it.",
+    "j": 129
+   },
+   {
+    "at": [
+     0,
+     "17:30"
+    ],
+    "i": "5eba6ef2-6876-47e4-819a-f5dd75b4c304",
+    "f": "aa86a4784c077edc106a3db6678ddc575c1e3c8444dab566167f26b51d82aa72.mp3",
+    "d": 1772,
+    "t": "Shadow of the Wings",
+    "n": "Quiet, Please",
+    "y": "1949-04-17",
+    "say": "A sick little girl has a visitor no one else can see, who tells her about the first Passover. First aired Easter Sunday 1949, on ABC, at this hour."
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "TSP600417",
+    "f": "Suspense 1960-04-17 Tonight at Five Fifty-Five AFRTS#782.mp3",
+    "d": 1489,
+    "t": "Tonight at 5:55",
+    "n": "Suspense",
+    "y": "1960-04-17",
+    "say": "First aired Easter Sunday 1960, and off the air in Albany, New York, with that evening’s CBS news after it.",
+    "j": 1567
+   },
+   {
+    "at": [
+     0,
+     "18:35"
+    ],
+    "i": "TSP620422",
+    "f": "Suspense 1962-04-22 The Curse of Kamashek NETWORK AIRCHECK.mp3",
+    "d": 1438,
+    "t": "The Curse of Kamoshek",
+    "n": "Suspense",
+    "y": "1962-04-22",
+    "say": "First aired Easter Sunday 1962. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "19:00"
+    ],
+    "i": "BDP_Suspense",
+    "f": "Suspense 58-04-06 Just One Happy Little Family (AFRS).mp3",
+    "d": 1440,
+    "t": "Just One Happy Little Family",
+    "n": "Suspense",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "19:30"
+    ],
+    "i": "TSP590329",
+    "f": "Suspense 1959-03-29 John Barbey and Son NETWORK.mp3",
+    "d": 1503,
+    "t": "John Barbey and Son",
+    "n": "Suspense",
+    "y": "1959-03-29",
+    "say": "First aired Easter Sunday 1959. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "20:00"
+    ],
+    "i": "The_Chase_OTR",
+    "f": "The_Chase_530405.mp3",
+    "d": 1772,
+    "t": "Johnny and Ellen, Killer and Hostage",
+    "n": "The Chase",
+    "y": "1953-04-05",
+    "say": "First aired Easter Sunday 1953. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "22:00"
+    ],
+    "i": "OTRR_Escape_Singles",
+    "f": "Escape_48-03-28_-034-_A_Shipment_of_Mute_Fate_-Harry_Bartell-.mp3",
+    "d": 1754,
+    "t": "A Shipment of Mute Fate (Harry Bartell)",
+    "n": "Escape",
+    "y": "1948-03-28",
+    "say": "As it aired on Easter Sunday 1948, on CBS, at this hour: a deadly snake loose on a ship."
+   }
+  ],
+  "saddle": [
+   {
+    "at": [
+     -2,
+     "20:00"
+    ],
+    "i": "OTRR_Tales_of_the_Texas_Rangers_Single",
+    "f": "Tales of the Texas Rangers 1951-03-25 (36) Breakdown.mp3",
+    "d": 1770,
+    "t": "Breakdown",
+    "n": "Tales of the Texas Rangers",
+    "y": "1951-03-25",
+    "say": "The case opens on Good Friday, March 26, 1937, ninety years ago to the day, and runs to the eve of Easter.",
+    "j": 58
+   },
+   {
+    "at": [
+     0,
+     "14:00"
+    ],
+    "i": "BDP_Gunsmoke",
+    "f": "Gunsmoke #208 56-04-01 How To Sell A Ranch.mp3",
+    "d": 1471,
+    "t": "How to Sell a Ranch",
+    "n": "Gunsmoke",
+    "y": "1956-04-01",
+    "say": "First aired Easter Sunday 1956. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "14:30"
+    ],
+    "i": "OTRR_Gunsmoke_Singles",
+    "f": "Gunsmoke 57-04-21 (263) Bear Trap.mp3",
+    "d": 1481,
+    "t": "Bear Trap",
+    "n": "Gunsmoke",
+    "y": "1957-04-21",
+    "say": "First aired Easter Sunday 1957. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "15:00"
+    ],
+    "i": "BDP_Gunsmoke",
+    "f": "Gunsmoke 58-04-06 Yorky.mp3",
+    "d": 1500,
+    "t": "Yorky",
+    "n": "Gunsmoke",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "gunsmoke-610319-ep-467-joe-phy",
+    "f": "Gunsmoke 590329 Ep364  Laurie's Suitor.mp3",
+    "d": 1763,
+    "t": "Laurie's Suitor",
+    "n": "Gunsmoke",
+    "y": "1959-03-29",
+    "say": "First aired Easter Sunday 1959. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "16:00"
+    ],
+    "i": "BDP_Gunsmoke",
+    "f": "Gunsmoke 60-04-17 Solomon River (29).mp3",
+    "d": 1741,
+    "t": "Solomon River",
+    "n": "Gunsmoke",
+    "y": "1960-04-17",
+    "say": "First aired Easter Sunday 1960. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "16:30"
+    ],
+    "i": "OTRR_Gunsmoke_Singles",
+    "f": "Gunsmoke 61-04-02 (469) Chester's Inheritance.mp3",
+    "d": 1453,
+    "t": "Chester's Inheritance",
+    "n": "Gunsmoke",
+    "y": "1961-04-02",
+    "say": "First aired Easter Sunday 1961. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "OTRR_Challenge_of_the_Yukon_Singles",
+    "f": "COTY 51-03-25 (0862) Old Faithful.mp3",
+    "d": 1868,
+    "t": "Old Faithful",
+    "n": "Challenge of the Yukon",
+    "y": "1951-03-25",
+    "say": "First aired Easter Sunday 1951. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "19:00"
+    ],
+    "i": "3e1d2e60-c6d2-4d31-adff-061560a3ae04",
+    "f": "2f703203228d4b8c6c02cc6ec55de5010691883fae4bff1af2f6a2ba285e5674.mp3",
+    "d": 1487,
+    "t": "Powder River Kid",
+    "n": "Frontier Gentleman",
+    "y": "1958-04-06",
+    "say": "First aired Easter Sunday 1958. It never mentions the day."
+   },
+   {
+    "at": [
+     0,
+     "19:30"
+    ],
+    "i": "OTRR_Romance_Ranchos_Singles",
+    "f": "Romance_of_the_Ranchos_42-04-05_ep30_Rancho_San_Pasqual.mp3",
+    "d": 1697,
+    "t": "Rancho San Pasqual",
+    "n": "Romance of the Ranchos",
+    "y": "1942-04-05",
+    "say": "The “Easter Day” ranch that became Pasadena, and how it was given on Easter Sunday 1826. First aired Easter Sunday 1942.",
+    "j": 124
+   },
+   {
+    "at": [
+     0,
+     "20:00"
+    ],
+    "i": "OTRR_The_Six_Shooter_Singles",
+    "f": "1954-04-15 Ep 29 Crisis At Easter Creek.mp3",
+    "d": 1790,
+    "t": "Crisis at Easter Creek",
+    "n": "The Six Shooter",
+    "y": "1954-04-15",
+    "say": "James Stewart rides into a town called Easter Creek, which has no church, and no organ for its Easter service.",
+    "j": 146
+   }
+  ],
+  "nocturne": [
+   {
+    "at": [
+     -7,
+     "10:00"
+    ],
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Valet will ich dir geben, BWV 735 and 736",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0735.mp3|240|Valet will ich dir geben, BWV 735",
+     "BWV0736.mp3|330|Valet will ich dir geben, BWV 736"
+    ],
+    "say": "Bach’s settings of the Palm Sunday hymn “All Glory, Laud and Honor”."
+   },
+   {
+    "at": [
+     -2,
+     "15:00"
+    ],
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Chorales for Good Friday, from the Orgelbüchlein, BWV 618–624, and BWV 727",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0618.mp3|249|O Lamm Gottes, unschuldig, BWV 618",
+     "BWV0619.mp3|62|Christe, du Lamm Gottes, BWV 619",
+     "BWV0620.mp3|119|Christus, der uns selig macht, BWV 620",
+     "BWV0621.mp3|89|Da Jesus an dem Kreuze stund, BWV 621",
+     "BWV0622.mp3|415|O Mensch, bewein dein Sünde groß, BWV 622",
+     "BWV0623.mp3|51|Wir danken dir, Herr Jesu Christ, daß du für uns gestorben bist, BWV 623",
+     "BWV0624.mp3|87|Hilf Gott, daß mir's gelinge, BWV 624",
+     "BWV0727.mp3|138|Herzlich tut mich verlangen, BWV 727"
+    ],
+    "say": "The Passion chorales of the Little Organ Book, at the ninth hour."
+   },
+   {
+    "at": [
+     -2,
+     "20:00"
+    ],
+    "i": "uso20100529",
+    "c": "Johannes Brahms",
+    "n": "Ein deutsches Requiem, Op. 45",
+    "p": "University of Chicago Symphony Orchestra",
+    "t": [
+     "uso20100529-005-brahms-ein-deutsches-requiem-mvtI.mp3|572|I. Selig sind, die da Leid tragen",
+     "uso20100529-006-brahms-ein-deutsches-requiem-mvtII.mp3|852|II. Denn alles Fleisch",
+     "uso20100529-007-brahms-ein-deutsches-requiem-mvtIII.mp3|566|III. Herr, lehre doch mich",
+     "uso20100529-008-brahms-ein-deutsches-requiem-mvtIV.mp3|306|IV. Wie lieblich sind deine Wohnungen",
+     "uso20100529-009-brahms-ein-deutsches-requiem-mvtV.mp3|389|V. Ihr habt nun Traurigkeit",
+     "uso20100529-010-brahms-ein-deutsches-requiem-mvtVI.mp3|712|VI. Denn wir haben hie",
+     "uso20100529-011-brahms-ein-deutsches-requiem-mvtVII.mp3|571|VII. Selig sind die Toten"
+    ],
+    "say": "First sung complete (but for one movement) in Bremen Cathedral on Good Friday 1868."
+   },
+   {
+    "at": [
+     0,
+     "00:00"
+    ],
+    "i": "MusopenCollectionAsFlac",
+    "c": "Nikolai Rimsky-Korsakov",
+    "n": "Russian Easter Festival Overture, Op. 36",
+    "p": "Czech National Symphony Orchestra",
+    "t": [
+     "Rimsky-Korsakov_RussianOverture/NikolaiRimsky-korsakov-RussianEasterFestivalOvertureOp.36.mp3|936|"
+    ],
+    "say": "From Holy Saturday’s dark to Easter morning’s bells, on Russian church chants."
+   },
+   {
+    "at": [
+     0,
+     "07:00"
+    ],
+    "i": "BachOrganWorksByJamesKibbie",
+    "c": "Johann Sebastian Bach",
+    "n": "Chorales for Easter, from the Orgelbüchlein, BWV 625–630, and BWV 718 and 695",
+    "p": "James Kibbie",
+    "t": [
+     "BWV0625.mp3|69|Christ lag in Todesbanden, BWV 625",
+     "BWV0626.mp3|43|Jesus Christus, unser Heiland, der den Tod überwand, BWV 626",
+     "BWV0627.mp3|211|Christ ist erstanden, BWV 627",
+     "BWV0628.mp3|43|Erstanden ist der heil'ge Christ, BWV 628",
+     "BWV0629.mp3|51|Erschienen ist der herrliche Tag, BWV 629",
+     "BWV0630.mp3|74|Heut triumphieret Gottes Sohn, BWV 630",
+     "BWV0718.mp3|280|Christ lag in Todesbanden, BWV 718",
+     "BWV0695.mp3|241|Fantasia super Christ lag in Todesbanden, BWV 695"
+    ],
+    "say": "Bach’s Easter chorales, at sunrise."
+   },
+   {
+    "at": [
+     0,
+     "20:00"
+    ],
+    "i": "uso20080601",
+    "c": "Gustav Mahler",
+    "n": "Symphony No. 2 in C minor 'Resurrection'",
+    "p": "University of Chicago Symphony Orchestra",
+    "t": [
+     "uso20080601-01-mahler-symphony2-mvtI.mp3|1315|I. Allegro maestoso",
+     "uso20080601-02-mahler-symphony2-mvtII.mp3|604|II. Andante moderato",
+     "uso20080601-03-mahler-symphony2-mvtIII.mp3|697|III. In ruhig fliessender Bewegung",
+     "uso20080601-04-mahler-symphony2-mvtIV.mp3|266|IV. Urlicht",
+     "uso20080601-05-mahler-symphony2-mvtV.mp3|2016|V. Im Tempo des Scherzos"
+    ],
+    "say": "The “Resurrection” Symphony, complete."
+   }
+  ],
+  "tapers": [
+   {
+    "at": [
+     0,
+     "20:00"
+    ],
+    "i": "gd1969-04-06.142124.fm.ordon.smith.miller.clugston.flac1648",
+    "a": "Grateful Dead",
+    "d": "1969-04-06",
+    "v": "Avalon Ballroom",
+    "c": "San Francisco, CA",
+    "t": [
+     "Gd69-04-06T01GoodMorningLittleSchoolgirl.mp3|473|Good Morning Little Schoolgirl",
+     "Gd69-04-06T02BeatItOnDownTheLine.mp3|210|Beat It On Down The Line",
+     "Gd69-04-06T03ItsAllOverBabyBlue.mp3|475|It's All Over Now, Baby Blue",
+     "Gd69-04-06T04ImAKingBee.mp3|466|I'm A King Bee",
+     "Gd69-04-06T05Cryptical-drums.mp3|131|Cryptical Envelopment > Drums >",
+     "Gd69-04-06T06TheOtherOne.mp3|652|The Other One >",
+     "Gd69-04-06T07CrypticalEnvelopment.mp3|614|Cryptical Envelopment >",
+     "Gd69-04-06T08DeathDontHaveNoMercy.mp3|712|Death Don't Have No Mercy",
+     "Gd69-04-06T09TurnOnYourLovelight.mp3|1506|Turn On Your Lovelight",
+     "Gd69-04-06T10ViolaLeeBlues.mp3|772|Viola Lee Blues"
+    ],
+    "say": "Played on Easter Sunday 1969 and sent out live over KPFA-FM, Berkeley. The tape opens a few minutes into the show."
+   }
+  ],
+  "storytime": [
+   {
+    "at": [
+     -6,
+     "18:00"
+    ],
+    "i": "story_candy_rabbit_cs_librivox",
+    "f": "candyrabbit_01_hope_64kb.mp3",
+    "d": 591,
+    "t": "The Story of a Candy Rabbit, chapter 1: Is He in Fairyland?",
+    "a": "Laura Lee Hope",
+    "say": "A children’s serial for Holy Week, two chapters an evening: a candy rabbit from a store’s Easter counter, and the children who find him."
+   },
+   {
+    "at": [
+     -6,
+     "18:11"
+    ],
+    "i": "story_candy_rabbit_cs_librivox",
+    "f": "candyrabbit_02_hope_64kb.mp3",
+    "d": 676,
+    "t": "The Story of a Candy Rabbit, chapter 2: The Rabbit's New Home",
+    "a": "Laura Lee Hope",
+    "say": "The Candy Rabbit, continued."
+   },
+   {
+    "at": [
+     -6,
+     "19:00"
+    ],
+    "i": "waifsandstrays_1303_librivox",
+    "f": "waifsandstrays_01_henry_64kb.mp3",
+    "d": 1379,
+    "t": "The Red Roses of Tonia",
+    "a": "O. Henry",
+    "say": "Two Texas ranchers race to bring Tonia an Easter hat in time for church."
+   },
+   {
+    "at": [
+     -5,
+     "18:00"
+    ],
+    "i": "story_candy_rabbit_cs_librivox",
+    "f": "candyrabbit_03_hope_64kb.mp3",
+    "d": 499,
+    "t": "The Story of a Candy Rabbit, chapter 3: The Bad Cat",
+    "a": "Laura Lee Hope",
+    "say": "The Candy Rabbit, continued."
+   },
+   {
+    "at": [
+     -5,
+     "18:09"
+    ],
+    "i": "story_candy_rabbit_cs_librivox",
+    "f": "candyrabbit_04_hope_64kb.mp3",
+    "d": 538,
+    "t": "The Story of a Candy Rabbit, chapter 4: Up in the Air",
+    "a": "Laura Lee Hope",
+    "say": "The Candy Rabbit, continued."
+   },
+   {
+    "at": [
+     -5,
+     "19:00"
+    ],
+    "i": "short_story_053_1212_librivox",
+    "f": "shortstory053_12_peasantmarey_js_64kb.mp3",
+    "d": 827,
+    "t": "The Peasant Marey",
+    "a": "Fyodor Dostoevsky",
+    "say": "Easter week in a Siberian prison camp, and a kindness remembered from childhood."
+   },
+   {
+    "at": [
+     -4,
+     "18:00"
+    ],
+    "i": "story_candy_rabbit_cs_librivox",
+    "f": "candyrabbit_05_hope_64kb.mp3",
+    "d": 692,
+    "t": "The Story of a Candy Rabbit, chapter 5: The Organ Grinder",
+    "a": "Laura Lee Hope",
+    "say": "The Candy Rabbit, continued."
+   },
+   {
+    "at": [
+     -4,
+     "18:12"
+    ],
+    "i": "story_candy_rabbit_cs_librivox",
+    "f": "candyrabbit_06_hope_64kb.mp3",
+    "d": 415,
+    "t": "The Story of a Candy Rabbit, chapter 6: The Peddler's Basket",
+    "a": "Laura Lee Hope",
+    "say": "The Candy Rabbit, continued."
+   },
+   {
+    "at": [
+     -4,
+     "19:00"
+    ],
+    "i": "childrensshortworks050_2208_librivox",
+    "f": "csw050_selfishgiant_jbm_64kb.mp3",
+    "d": 704,
+    "t": "The Selfish Giant",
+    "a": "Oscar Wilde",
+    "say": "It is always winter in the Giant’s garden, until the children come back."
+   },
+   {
+    "at": [
+     -3,
+     "18:00"
+    ],
+    "i": "story_candy_rabbit_cs_librivox",
+    "f": "candyrabbit_07_hope_64kb.mp3",
+    "d": 457,
+    "t": "The Story of a Candy Rabbit, chapter 7: In the Bathtub",
+    "a": "Laura Lee Hope",
+    "say": "The Candy Rabbit, continued."
+   },
+   {
+    "at": [
+     -3,
+     "18:09"
+    ],
+    "i": "story_candy_rabbit_cs_librivox",
+    "f": "candyrabbit_08_hope_64kb.mp3",
+    "d": 464,
+    "t": "The Story of a Candy Rabbit, chapter 8: In a Wheelbarrow",
+    "a": "Laura Lee Hope",
+    "say": "The Candy Rabbit, continued."
+   },
+   {
+    "at": [
+     -3,
+     "19:00"
+    ],
+    "i": "shortstorycollection062_1512_librivox",
+    "f": "shortstory062_15_bishop_64kb.mp3",
+    "d": 1922,
+    "t": "The Bishop",
+    "a": "Anton Chekhov",
+    "say": "A bishop’s last days, from the eve of Palm Sunday to the eve of Easter."
+   },
+   {
+    "at": [
+     -2,
+     "15:00"
+    ],
+    "i": "short_story_010_librivox",
+    "f": "student_chekov_arc_64kb.mp3",
+    "d": 596,
+    "t": "The Student",
+    "a": "Anton Chekhov",
+    "say": "On the night of Good Friday, a student tells two widows by a fire how Peter denied Christ."
+   },
+   {
+    "at": [
+     -2,
+     "15:11"
+    ],
+    "i": "spc154_1604_librivox",
+    "f": "spc154_goodfriday_ta_64kb.mp3",
+    "d": 228,
+    "t": "Good Friday, 1613. Riding Westward",
+    "a": "John Donne",
+    "say": "Donne’s poem for the day, right after."
+   },
+   {
+    "at": [
+     -2,
+     "18:00"
+    ],
+    "i": "story_candy_rabbit_cs_librivox",
+    "f": "candyrabbit_09_hope_64kb.mp3",
+    "d": 580,
+    "t": "The Story of a Candy Rabbit, chapter 9: At the Party",
+    "a": "Laura Lee Hope",
+    "say": "The Candy Rabbit, continued."
+   },
+   {
+    "at": [
+     -2,
+     "18:11"
+    ],
+    "i": "story_candy_rabbit_cs_librivox",
+    "f": "candyrabbit_10_hope_64kb.mp3",
+    "d": 658,
+    "t": "The Story of a Candy Rabbit, chapter 10: In a Boy's Pocket",
+    "a": "Laura Lee Hope",
+    "say": "The Candy Rabbit, continued."
+   },
+   {
+    "at": [
+     -2,
+     "19:00"
+    ],
+    "i": "christlegends_1607_librivox",
+    "f": "christ_legends_11_lagerlof_64kb.mp3",
+    "d": 884,
+    "t": "Robin Redbreast",
+    "a": "Selma Lagerlöf",
+    "say": "How the robin came by its red breast, on the day of the Crucifixion."
+   },
+   {
+    "at": [
+     -1,
+     "19:00"
+    ],
+    "i": "short_story_056_1307_librivox",
+    "f": "shortstory056_03_candle_cs_64kb.mp3",
+    "d": 1770,
+    "t": "The Candle",
+    "a": "Leo Tolstoy",
+    "say": "Serfs are ordered out to plow at Easter, and one of them brings a candle."
+   },
+   {
+    "at": [
+     0,
+     "18:00"
+    ],
+    "i": "childrensshortworks048_2202_librivox",
+    "f": "csw048_taleofpeterrabbit_rj_64kb.mp3",
+    "d": 410,
+    "t": "The Tale of Peter Rabbit",
+    "a": "Beatrix Potter",
+    "say": "The children’s hour is all rabbits."
+   },
+   {
+    "at": [
+     0,
+     "18:10"
+    ],
+    "i": "childrensshortworks049_2206_librivox",
+    "f": "csw049_benjaminbunny_ar_64kb.mp3",
+    "d": 572,
+    "t": "The Tale of Benjamin Bunny",
+    "a": "Beatrix Potter",
+    "say": "Peter goes back for his clothes."
+   },
+   {
+    "at": [
+     0,
+     "18:20"
+    ],
+    "i": "collectionofbeatrixpotterstories_1409_librivox",
+    "f": "collectionofbeatrixpotterstories_06_potter_64kb.mp3",
+    "d": 468,
+    "t": "The Tale of the Flopsy Bunnies",
+    "a": "Beatrix Potter",
+    "say": "And Benjamin’s own family."
+   },
+   {
+    "at": [
+     0,
+     "18:30"
+    ],
+    "i": "childrensshortworks06_1005_librivox",
+    "f": "kidsshortworks006_01thevelveteenrabbit_jp_64kb.mp3",
+    "d": 1525,
+    "t": "The Velveteen Rabbit",
+    "a": "Margery Williams",
+    "say": "The whole of it."
+   },
+   {
+    "at": [
+     0,
+     "19:00"
+    ],
+    "i": "strictlybusiness_2002_librivox",
+    "f": "strictlybusiness_04_henry_64kb.mp3",
+    "d": 1043,
+    "t": "The Day Resurgent",
+    "a": "O. Henry",
+    "say": "Easter Sunday in New York: a young man asks all over town what the day means, and finds out at home."
+   }
+  ],
+  "numbers": [
+   {
+    "at": [
+     -2,
+     "20:00"
+    ],
+    "i": "WBNY2010",
+    "f": "BADFRIDAY.mp3",
+    "d": 1037.0,
+    "t": "WBNY",
+    "a": "WBNY",
+    "x": "Bad Friday",
+    "g": "o",
+    "say": "Commander Bunny’s station, on Good Friday."
+   },
+   {
+    "at": [
+     0,
+     "00:00"
+    ],
+    "i": "ShortwavePirateRadio",
+    "f": "EccentricShortwave6925Usb0412z-0432z04-24-11.mp3",
+    "d": 1188.0,
+    "t": "Eccentric Shortwave",
+    "a": "Eccentric Shortwave",
+    "x": "Easter Sunday 2011 · 6925 kHz USB",
+    "g": "n",
+    "say": "Music alone, picked up just after midnight as Easter Sunday 2011 began."
+   },
+   {
+    "at": [
+     0,
+     "00:20"
+    ],
+    "i": "ShortwavePirateRadio",
+    "f": "EccentricShortwave6925Usb0440z-0508z04-24-11.mp3",
+    "d": 1676.0,
+    "t": "Eccentric Shortwave",
+    "a": "Eccentric Shortwave",
+    "x": "Easter Sunday 2011 · 6925 kHz USB",
+    "g": "n",
+    "say": "More from the same night."
+   },
+   {
+    "at": [
+     0,
+     "00:50"
+    ],
+    "i": "Httparchive.orgdetailsShortwavePirateRadioCont2",
+    "f": "HotRadio6925Usb0430z-0456z04-20-14.mp3",
+    "d": 1574.0,
+    "t": "Hot Radio",
+    "a": "Hot Radio",
+    "x": "Easter Sunday 2014 · 6925 kHz USB",
+    "g": "n",
+    "say": "Music alone, picked up half an hour into Easter Sunday 2014."
+   },
+   {
+    "at": [
+     0,
+     "01:20"
+    ],
+    "i": "wddr-drunken-dj-radio-6950-usb-0414.11-utc-9-apr-2023",
+    "f": "WDDR Drunken DJ Radio 6950 USB 0414.11 UTC 9 APR 2023.mp3",
+    "d": 4984.0,
+    "t": "WDDR",
+    "a": "WDDR",
+    "x": "Easter Sunday 2023 · 6950 kHz USB",
+    "g": "n",
+    "say": "Music, and hardly a word, from the first hours of Easter Sunday 2023."
+   },
+   {
+    "at": [
+     0,
+     "09:00"
+    ],
+    "i": "ShortwavePirateRadio",
+    "f": "Wldj6925Usb1231z-1300z04-04-10.mp3",
+    "d": 1790.0,
+    "t": "WLDJ",
+    "a": "WLDJ",
+    "x": "Easter Sunday 2010 · 6925 kHz USB",
+    "g": "n",
+    "say": "Half an hour of music, picked up on Easter morning 2010."
+   },
+   {
+    "at": [
+     0,
+     "09:35"
+    ],
+    "i": "ShortwavePirateRadio",
+    "f": "BarnyardRadio6945Usb2357z-0119z04-04_05-10.mp3",
+    "d": 4918.0,
+    "t": "Barnyard Radio",
+    "a": "Barnyard Radio",
+    "x": "Easter Sunday 2010 · 6945 kHz USB",
+    "g": "n",
+    "say": "Music, from the evening of Easter Sunday 2010."
+   },
+   {
+    "at": [
+     0,
+     "11:00"
+    ],
+    "i": "kracker-radio",
+    "f": "2011-0424 rji .mp3",
+    "d": 3612.0,
+    "t": "Radio Jamba International",
+    "a": "Radio Jamba International",
+    "x": "Easter Sunday · 24 Apr 2011",
+    "g": "o",
+    "say": "Radio Jamba’s Easter Sunday of 2011, with “Peter Cottontail”."
+   },
+   {
+    "at": [
+     0,
+     "12:10"
+    ],
+    "i": "wwbr-worldwide-basement-radio-6925-am-2331.43-utc-31-mar-2024-k-8-bmz",
+    "f": "WWBR Worldwide Basement Radio 6925 AM 2331.43 UTC 31 MAR 2024 (K8BMZ).mp3",
+    "d": 2702.0,
+    "t": "WWBR Worldwide Basement Radio",
+    "a": "WWBR Worldwide Basement Radio",
+    "x": "Easter Sunday 2024 · 6925 kHz AM",
+    "g": "n",
+    "say": "Music, from the evening of Easter Sunday 2024."
+   },
+   {
+    "at": [
+     0,
+     "13:00"
+    ],
+    "i": "WBNY2009",
+    "f": "WBNYEASTEREXPLAINED09.mp3",
+    "d": 2586.8,
+    "t": "WBNY",
+    "a": "WBNY",
+    "x": "Easter Explained · 2009",
+    "g": "o",
+    "say": "Commander Bunny explains Easter."
+   },
+   {
+    "at": [
+     0,
+     "14:00"
+    ],
+    "i": "WBNY2010",
+    "f": "WBNYEASTER2010.mp3",
+    "d": 1647.0,
+    "t": "WBNY",
+    "a": "WBNY",
+    "x": "Easter · 2010",
+    "g": "o",
+    "say": "The rabbit station’s own holiday."
+   },
+   {
+    "at": [
+     0,
+     "14:30"
+    ],
+    "i": "WBNY2010",
+    "f": "WBNYEASTER2012.mp3",
+    "d": 1944.0,
+    "t": "WBNY",
+    "a": "WBNY",
+    "x": "Easter · 2012",
+    "g": "o",
+    "say": "And again two years on, live from a bar in Lansing, Michigan."
+   },
+   {
+    "at": [
+     0,
+     "15:05"
+    ],
+    "i": "CaptainMorganOffAir6924.8am4-4-10",
+    "f": "CaptainMorgan.mp3",
+    "d": 1329.0,
+    "t": "Captain Morgan Shortwave",
+    "a": "Captain Morgan Shortwave",
+    "x": "Easter Sunday 2010 · 6924.8 kHz AM",
+    "g": "n",
+    "say": "Music and a little talk, from Easter Sunday 2010."
+   },
+   {
+    "at": [
+     0,
+     "15:30"
+    ],
+    "i": "kracker-radio",
+    "f": "2009-0411 rji club 32 easter show.mp3",
+    "d": 1908.0,
+    "t": "Radio Jamba International",
+    "a": "Radio Jamba International",
+    "x": "Club 32 Easter Show · 11 Apr 2009",
+    "g": "o",
+    "say": "A pirate’s Easter dance party, from the night before Easter 2009."
+   },
+   {
+    "at": [
+     0,
+     "16:05"
+    ],
+    "i": "kracker-radio",
+    "f": "2009-0412 rji.mp3",
+    "d": 2079.0,
+    "t": "Radio Jamba International",
+    "a": "Radio Jamba International",
+    "x": "Easter Sunday · 12 Apr 2009",
+    "g": "o",
+    "say": "The next night: Easter Sunday 2009."
+   },
+   {
+    "at": [
+     0,
+     "16:40"
+    ],
+    "i": "kracker-radio",
+    "f": "2010-0404 rji.mp3",
+    "d": 3744.0,
+    "t": "Radio Jamba International",
+    "a": "Radio Jamba International",
+    "x": "Easter Sunday · 4 Apr 2010",
+    "g": "o",
+    "say": "And Easter Sunday 2010, after a visit from the Easter Bunny."
+   },
+   {
+    "at": [
+     0,
+     "19:00"
+    ],
+    "i": "kipm-via-undercover-radio-6960-am-2251.42-utc-9-apr-2023",
+    "f": "KIPM via Undercover Radio 6960 AM 2251.42 UTC 9 APR 2023.mp3",
+    "d": 1697.0,
+    "t": "KIPM via Undercover Radio",
+    "a": "KIPM via Undercover Radio",
+    "x": "Easter Sunday 2023 · 6960 kHz AM",
+    "g": "n",
+    "say": "The stars and our place among them, picked up at 6:51 PM Eastern on Easter Sunday 2023."
+   },
+   {
+    "at": [
+     0,
+     "19:30"
+    ],
+    "i": "damn-skippy-6925-usb-2334.43-utc-9-apr-2023",
+    "f": "Damn Skippy 6925 USB 2334.43 UTC 9 APR 2023.mp3",
+    "d": 1689.0,
+    "t": "Damn Skippy",
+    "a": "Damn Skippy",
+    "x": "Easter Sunday 2023 · 6925 kHz USB",
+    "g": "n",
+    "say": "Music, picked up at 7:34 the same evening."
+   },
+   {
+    "at": [
+     0,
+     "20:00"
+    ],
+    "i": "xerox-6935-am-0004.18-utc-1-apr-2024-k-1-vl",
+    "f": "XEROX 6935 AM 0004.18 UTC 1 APR 2024 (K1VL).mp3",
+    "d": 2082.0,
+    "t": "XEROX",
+    "a": "XEROX",
+    "x": "Easter Sunday 2024 · 6935 kHz AM",
+    "g": "n",
+    "say": "A reggae chart, picked up at 8:04 PM on Easter Sunday 2024."
+   },
+   {
+    "at": [
+     0,
+     "20:40"
+    ],
+    "i": "ShortwavePirateRadio",
+    "f": "DeadCatRadio6925Usb0112z-0155z04-13-09.mp3",
+    "d": 2597.0,
+    "t": "Dead Cat Radio",
+    "a": "Dead Cat Radio",
+    "x": "Easter Sunday 2009 · 6925 kHz USB",
+    "g": "n",
+    "say": "Music, picked up at 9:12 PM on Easter Sunday 2009."
+   },
+   {
+    "at": [
+     0,
+     "21:25"
+    ],
+    "i": "ShortwavePirateRadioCont",
+    "f": "RenegadeRadio6925Usb0201z-0251z04-09-12.mp3",
+    "d": 2963.0,
+    "t": "Renegade Radio",
+    "a": "Renegade Radio",
+    "x": "Easter Sunday 2012 · 6925 kHz USB",
+    "g": "n",
+    "say": "Rock, and a host whose batteries are running down, picked up at 10:01 PM on Easter Sunday 2012."
+   },
+   {
+    "at": [
+     0,
+     "22:15"
+    ],
+    "i": "kipm-via-undercover-radio-6935-usb-0203.44-utc-10-apr-2023",
+    "f": "KIPM via Undercover Radio 6935 USB 0203.44 UTC 10 APR 2023.mp3",
+    "d": 4403.0,
+    "t": "KIPM via Undercover Radio",
+    "a": "KIPM via Undercover Radio",
+    "x": "Easter Sunday 2023 · 6935 kHz USB",
+    "g": "n",
+    "say": "KIPM again: diamond hunters, and a night in the jungle, picked up at 10:03 PM on Easter Sunday 2023."
+   },
+   {
+    "at": [
+     0,
+     "23:30"
+    ],
+    "i": "foxy-am-6880-am-0319.33-utc-10-apr-2023",
+    "f": "Foxy AM 6880 AM 0319.33 UTC 10 APR 2023.mp3",
+    "d": 1247.0,
+    "t": "Foxy AM",
+    "a": "Foxy AM",
+    "x": "Easter Sunday 2023 · 6880 kHz AM",
+    "g": "n",
+    "say": "House music, and a wish for a wonderful Easter, picked up at 11:19 PM on Easter Sunday 2023."
+   }
+  ]
+ },
+ "gramophone": {
+  "palm": [
+   "palms1897|palms1897.mp3|87|1897|The Palms|Arthur Pryor, trombone",
+   "78_hosanna-in-the-highest_haydn-quartette_gbia0362657a|Hosanna In The Highest - Haydn Quartette.mp3|108|1898|Hosanna in the Highest|Haydn Quartet",
+   "78_the-palms_harry-macdonough_gbia0072976a|The Palms - Harry Macdonough.mp3|157|1903|The Palms|Harry Macdonough",
+   "HosannaColumbiaAffre|Hosanna Columbia Affre.mp3|145|1904|Hosanna|Agustarello Affre",
+   "78_les-rameaux-the-palms_pol-planon-victor-orchestra-j-faure_gbia0243410a|Les Rameaux (The Palms) - Pol Plançon - Victor Orchestra.mp3|242|1906|Les Rameaux (The Palms)|Pol Plançon",
+   "78_hosanna_george-alexander-jules-granier_gbia3029382a|HOSANNA - GEORGE ALEXANDER - Jules Granier.mp3|167|1910|Hosanna|George Alexander",
+   "78_the-palms_j-faure_gbia0423887b|The Palms - J. Faure.mp3|211|1914|The Palms|Thomas Chalmers",
+   "78_hosanna_arthur-middleton-jules-granier_gbia0300547a|HOSANNA! - ARTHUR MIDDLETON - Jules Granier.mp3|280|1916|Hosanna!|Arthur Middleton",
+   "78_les-rameaux-the-palms_marcel-journet-faure_gbia0253441a|Les Rameaux (The Palms) - Marcel Journet.mp3|189|1925|Les Rameaux (The Palms)|Marcel Journet",
+   "edison-80854_01_10448|cusb_ed_80854_01_10448_0a.mp3|268|1925|The Palms|Frederick Kinsley, organ",
+   "78_hosanna_giovanni-martinelli-jules-granier_gbia0520751b|Hosanna - Giovanni Martinelli - Jules Granier.mp3|260|1926|Hosanna|Giovanni Martinelli",
+   "78_the-palms-les-rameaux_john-mccormack-j-faure_gbia0281844b|The Palms (Les Rameaux) - John McCormack.mp3|186|1926|The Palms (Les Rameaux)|John McCormack"
+  ],
+  "friday": [
+   "78_crucifixus_320_08|Crucifixus - Alessandro Moreschi - Gioacchino Rossini.mp3|184|1902|Crucifixus|Alessandro Moreschi",
+   "78_crucifix_emma-eames-emilio-de-gogorza-victor-orchestra-j-faure_gbia7028329a|Crucifix - Emma Eames - Emilio de Gogorza.mp3|171|1907|Crucifix|Emma Eames and Emilio de Gogorza",
+   "78_st-luke-2333-to-38-and-calvary_sweeney_gbia0023250b|St. Luke 23:33 to 38 and Calvary - Sweeney.mp3|297|1914|St. Luke 23:33 to 38 and Calvary|Rev. J. Wilbur Chapman and Quartet",
+   "78_crucifix_john-young-and-frederick-wheeler-j-faure_gbia0197271a|CRUCIFIX - JOHN YOUNG and FREDERICK WHEELER.mp3|211|1915|Crucifix|John Young and Frederick Wheeler",
+   "78_crucifix_john-mccormack-reinald-werrenrath-f-w-rosier-j-faure_gbia0017802a|Crucifix - John McCormack - Reinald Werrenrath.mp3|189|1917|Crucifix|John McCormack and Reinald Werrenrath",
+   "78_cujus-animam_jacques-urlus-rossini_gbia3008886b|CUJUS ANIMAM - JACQUES URLUS - Rossini.mp3|267|1917|Cujus Animam|Jacques Urlus",
+   "78_gethsemane_robert-e-clark-b-d-ackley_gbia0197111a|Gethsemane - ROBERT E. CLARK - B. D. Ackley.mp3|205|1917|Gethsemane|Robert E. Clark",
+   "78_all-the-way-to-calvary_homer-rodeheaver-ackley_gbia0401636b|ALL THE WAY TO CALVARY - HOMER RODEHEAVER.mp3|189|1922|All the Way to Calvary|Homer Rodeheaver",
+   "78_calvary_edward-merrick_gbia3041512b|CALVARY - Edward Merrick.mp3|211|1922|Calvary|Edward Merrick",
+   "78_on-calvary_wiseman-sextet-wiseman_gbia0011061a|On Calvary - Wiseman Sextet - Wiseman.mp3|194|1923|On Calvary|Wiseman Sextet",
+   "6498-9b-parsifal-prelude|6499b-500 Parsifal Good Friday Spell.mp3|661|1925|Parsifal: Good Friday Spell|San Francisco Symphony, Alfred Hertz"
+  ],
+  "easter": [
+   "78_open-the-gates-of-the-temple_evan-williams-knapp-crosby_gbia0115178a|Open the Gates of the Temple - Evan Williams.mp3|246|1910|Open the Gates of the Temple|Evan Williams",
+   "78_christ-arose_madame-deering-miss-amy-augarde-messrs-ernest-pike-peter-dawson-willi_gbia0038846b|Christ Arose - Madame Deering - Miss Amy Augarde.mp3|163|1911|Christ Arose|Madame Deering, Amy Augarde, Ernest Pike and Peter Dawson",
+   "78_jesus-christ-is-risen-to-day_besses-o-th-barn-band_gbia3036775b|Jesus Christ is risen to-day - Besses o' th' Barn Band.mp3|206|1912|Jesus Christ Is Risen To-Day|Besses o' th' Barn Band",
+   "78_jesus-christ-is-risen-to-day_gbia0087535a|Jesus Christ is Risen To-Day.mp3|273|1915|Jesus Christ Is Risen To-Day|Metropolitan Quartet",
+   "78_the-day-of-resurrection_gbia0078117b|The Day of Resurrection.mp3|201|1915|The Day of Resurrection|Metropolitan Quartet",
+   "78_i-know-that-my-redeemer-liveth_julia-heinrich-handel_gbia0087524a|I Know That My Redeemer Liveth - Julia Heinrich.mp3|272|1915|I Know That My Redeemer Liveth|Julia Heinrich",
+   "78_open-the-gates-of-the-temple_harry-williamson-crosby-knapp_gbia0023227a|Open The Gates Of The Temple - Harry Williamson.mp3|245|1915|Open the Gates of the Temple|Hardy Williamson",
+   "78_ye-happy-bells-of-easter-day_the-carol-singers_gbia0527197a|YE HAPPY BELLS OF EASTER DAY - THE CAROL SINGERS.mp3|239|1916|Ye Happy Bells of Easter Day|The Carol Singers",
+   "78_gloria-easter-hymn_arthur-middleton-a-buzzi-peccia_gbia0176809b|Gloria (Easter Hymn) - ARTHUR MIDDLETON - A. Buzzi.mp3|233|1916|Gloria (Easter Hymn)|Arthur Middleton",
+   "78_bells-of-joy-easter-carol_the-carol-singers-john-shepherd_gbia0083496a|Bells of Joy - Easter Carol - The Carol Singers.mp3|227|1917|Bells of Joy (Easter Carol)|The Carol Singers",
+   "78_victory-easter-carol_the-carol-singers-r-m-neal_gbia0083496b|Victory - Easter Carol - The Carol Singers.mp3|205|1917|Victory (Easter Carol)|The Carol Singers",
+   "78_easter-chimes_creatore-and-his-band-charles-kunkel_gbia0083299a|Easter Chimes - Creatore and His Band - Charles Kunkel.mp3|266|1918|Easter Chimes|Creatore's Band",
+   "78_easter-fantasia_peerless-orchestra-m-l-lake_gbia0083299b|Easter Fantasia - Peerless Orchestra - M. L. Lake.mp3|248|1918|Easter Fantasia|Peerless Orchestra",
+   "edison-50877_01_7888|cusb_ed_50877_01_7888_0b.mp3|224|1921|Easter Carols|William B. Murray, the bells of Old Trinity, New York",
+   "78_the-lord-is-risen_robert-c-dyrenforth-robert-gayler-arthur-sullivan_gbia0264787b|The Lord Is Risen - ROBERT C. DYRENFORTH.mp3|247|1921|The Lord Is Risen|Robert C. Dyrenforth",
+   "edison-80675_01_8156|cusb_ed_80675_01_8156_0a.mp3|253|1921|Consider the Lilies|Robert C. Dyrenforth",
+   "78_christ-the-lord-is-risen-to-day_louise-homer-charles-wesley_gbia0051823a|Christ the Lord is Risen To-day - Louise Homer.mp3|202|1922|Christ the Lord Is Risen To-Day|Louise Homer",
+   "78_alleluja-jezus-yje_karol-dembek-wincenty-czerwiski_gbia0377329a|ALLELUJA! JEZUS ŹYJE! - Karol Dembek - Wincenty Czerwiński.mp3|198|1922|Alleluja! Jezus żyje!|Karol Dembek",
+   "78_wstal-pan-chrystus_karol-dembek-wincenty-czerwiski_gbia0377329b|WSTAL PAN CHRYSTUS - Karol Dembek - Wincenty Czerwiński.mp3|193|1922|Wstał Pan Chrystus|Karol Dembek",
+   "78_resurrection-of-jesus_biederwolf_gbia3011730b|RESURRECTION OF JESUS - Biederwolf.mp3|204|1922|The Resurrection of Jesus|Rev. William E. Biederwolf||sermon",
+   "sigrid-onegin-alleluja-brunswick-15070-1923|Sigrid Onégin - Alleluja (Brunswick15070) (1923).mp3|182|1923|Alleluja|Sigrid Onégin",
+   "78_the-resurrection_charles-harrison-harry-rowe-shelley_gbia3018191b|THE RESURRECTION - CHARLES HARRISON - HARRY ROWE SHELLEY.mp3|207|1924|The Resurrection|Charles Harrison",
+   "alleluiada676|Alleluia DA 676.mp3|154|1924|Alleluia: A Joyous Easter Hymn|Frieda Hempel",
+   "nonconformist-choir-sing-alleluia-forth|Nonconformist Choir - Sing Alleluia Forth.mp3|163|1926|Sing Alleluia Forth|Nonconformist Choir Union",
+   "78_a-alleluia-the-strive-is-oer-b-alleluia-c-all-people-that-on-earth-d_gbia7000310a|(a) \"ALLELUIA\"-The Strive is o'er; (b) \"A - HERBERT DAWSON.mp3|186|1926|Alleluia! The Strife Is O'er; Old Easter Hymn; All People That on Earth Do Dwell|Herbert Dawson, organ",
+   "78_a-christ-the-lord-is-risen-to-day-b-jesus-lives-no-longer-now-c-jesus-chr_gbia7000310b|(a) Christ, the Lord is risen to-day; (b) - HERBERT DAWSON.mp3|202|1926|Christ, the Lord, Is Risen To-Day; Jesus Lives! No Longer Now; Jesus Christ Is Risen To-Day|Herbert Dawson, organ"
+  ],
+  "hours": {
+   "palm": [
+    "08:00",
+    "09:00"
+   ],
+   "friday": [
+    "15:00",
+    "16:00"
+   ],
+   "easter": [
+    "08:00",
+    "10:00"
+   ]
+  }
+ },
+ "jukebox": {
+  "hours": {
+   "palm": [
+    "08:00",
+    "20:00"
+   ],
+   "friday": [
+    "12:00",
+    "15:00"
+   ],
+   "easter": [
+    "08:00",
+    "20:00"
+   ]
+  },
+  "also": {
+   "palm": [],
+   "friday": [
+    "loc-jukebox-714675-calvary",
+    "loc-jukebox-132052-calvary",
+    "loc-jukebox-122812-there-is-a-green-hill-far-away",
+    "loc-jukebox-650938-there-is-a-green-hill-far-away",
+    "loc-jukebox-18022-the-seven-last-words-of-christ",
+    "loc-jukebox-134508-inflammatus",
+    "loc-jukebox-134146-cujus-animam",
+    "loc-jukebox-665185-were-you-there",
+    "loc-jukebox-37477-old-rugged-cross",
+    "loc-jukebox-72459-the-appeal-of-the-crucified"
+   ],
+   "easter": [
+    "loc-jukebox-817450-smile-and-show-your-dimple",
+    "loc-jukebox-655890-the-bunnies-at-bunnyville-center",
+    "loc-jukebox-131545-i-know-that-my-redeemer-liveth",
+    "loc-jukebox-763061-hallelujah-chorus",
+    "loc-jukebox-751572-hallelujah-chorus",
+    "loc-jukebox-337398-cavalleria-rusticana-intermezzo",
+    "loc-jukebox-42567-april-showers",
+    "loc-jukebox-751387-the-holy-city"
+   ]
+  }
+ },
+ "poems": [
+  [
+   "spc190_1904_librivox",
+   "spc190_easter_lcw_64kb.mp3",
+   62,
+   "Easter",
+   "Edmund Spenser"
+  ],
+  [
+   "spc191_1905_librivox",
+   "spc191_easterwings_ks_64kb.mp3",
+   68,
+   "Easter Wings",
+   "George Herbert"
+  ],
+  [
+   "spc200_2002_librivox",
+   "spc200_resurrectionpossible_cc_64kb.mp3",
+   50,
+   "The Resurrection Possible and Probable",
+   "Robert Herrick"
+  ],
+  [
+   "spc263_2505_librivox",
+   "spc263_uponeasterday_pds_64kb.mp3",
+   74,
+   "Upon Easter Day",
+   "Richard Crashaw"
+  ],
+  [
+   "spc250_2404_librivox",
+   "spc250_eastercarol_lcw_64kb.mp3",
+   69,
+   "An Easter Carol",
+   "Christina Rossetti"
+  ],
+  [
+   "short_poetry_collection_104_librivox",
+   "spc104_considerliliesfield_rossetti_hp_64kb.mp3",
+   83,
+   "Consider the Lilies of the Field",
+   "Christina Rossetti"
+  ],
+  [
+   "spc249_2403_librivox",
+   "spc249_easterday_rs_64kb.mp3",
+   54,
+   "Easter Day",
+   "Oscar Wilde"
+  ],
+  [
+   "spc142_1504_librivox",
+   "spc142_easterdaytwo_el_64kb.mp3",
+   127,
+   "Easter Day II",
+   "Arthur Hugh Clough"
+  ],
+  [
+   "spc266_2508_librivox",
+   "spc266_easter_plm_64kb.mp3",
+   27,
+   "Easter",
+   "Joyce Kilmer"
+  ],
+  [
+   "short_poetry_085_1002_librivox",
+   "easter1916_yeats_lkp_64kb.mp3",
+   172,
+   "Easter, 1916",
+   "William Butler Yeats"
+  ],
+  [
+   "easter_flower_2204.poem_librivox",
+   "easterflower_mckay_bk_64kb.mp3",
+   67,
+   "The Easter Flower",
+   "Claude McKay"
+  ],
+  [
+   "easternight_2504.poem_librivox",
+   "easternight_meynell_sah_64kb.mp3",
+   59,
+   "Easter Night",
+   "Alice Meynell"
+  ],
+  [
+   "spc276_2606_librivox",
+   "spc276_oneasterday_lcw_64kb.mp3",
+   84,
+   "On Easter Day",
+   "Celia Thaxter"
+  ],
+  [
+   "shortpoetry123_1309_librivox",
+   "spc123_easterangels_dw_64kb.mp3",
+   108,
+   "Easter Angels",
+   "Phillips Brooks"
+  ],
+  [
+   "shortpoetry123_1309_librivox",
+   "spc123_eastercarol_dw_64kb.mp3",
+   92,
+   "An Easter Carol",
+   "Phillips Brooks"
+  ],
+  [
+   "shortpoetry123_1309_librivox",
+   "spc123_easterflower_dw_64kb.mp3",
+   105,
+   "The Easter Flower",
+   "Phillips Brooks"
+  ],
+  [
+   "spc178_1804_librivox",
+   "spc178_easterroad_bm_64kb.mp3",
+   139,
+   "Easter Road",
+   "Henry van Dyke"
+  ],
+  [
+   "spc202_2004_librivox",
+   "spc202_aftertheresurrection_bk_64kb.mp3",
+   173,
+   "After the Resurrection",
+   "Lucy Larcom"
+  ],
+  [
+   "easter_gleams_1704_librivox",
+   "eastergleams_01_larcom_64kb.mp3",
+   79,
+   "Ring, Happy Bells!",
+   "Lucy Larcom"
+  ],
+  [
+   "easter_gleams_1704_librivox",
+   "eastergleams_05_larcom_64kb.mp3",
+   136,
+   "Sunrise",
+   "Lucy Larcom"
+  ],
+  [
+   "easter_carols_1704_librivox",
+   "eastercarols_13_hopkins_64kb.mp3",
+   68,
+   "Ring, Easter Carols",
+   "Louisa Parsons Hopkins"
+  ],
+  [
+   "easter_carols_1704_librivox",
+   "eastercarols_09_hopkins_64kb.mp3",
+   84,
+   "An Easter Angel",
+   "Louisa Parsons Hopkins"
+  ],
+  [
+   "easter_carols_1704_librivox",
+   "eastercarols_16_hopkins_64kb.mp3",
+   51,
+   "Easter Lilies",
+   "Louisa Parsons Hopkins"
+  ],
+  [
+   "easter_carols_1704_librivox",
+   "eastercarols_11_hopkins_64kb.mp3",
+   110,
+   "The Bluebird",
+   "Louisa Parsons Hopkins"
+  ],
+  [
+   "spc192_1906_librivox",
+   "spc192_resurrection_lcw_64kb.mp3",
+   65,
+   "The Resurrection",
+   "Benjamin Copeland"
+  ],
+  [
+   "spc275_2605_librivox",
+   "spc275_easter_lcw_64kb.mp3",
+   134,
+   "Easter",
+   "Margaret E. Sangster"
+  ],
+  [
+   "spc262_2504_librivox",
+   "spc262_easterchords_lcw_64kb.mp3",
+   170,
+   "Easter Chords",
+   "Margaret E. Sangster"
+  ],
+  [
+   "spc178_1804_librivox",
+   "spc178_splendoroflilies_tp_64kb.mp3",
+   102,
+   "The Splendor of Lilies",
+   "Margaret E. Sangster"
+  ],
+  [
+   "spc251_2405_librivox",
+   "spc251_eastermorn_mlm_64kb.mp3",
+   63,
+   "Easter Morn",
+   "Elizabeth H. Connor"
+  ],
+  [
+   "emeraldstorybook_2106_librivox",
+   "emeraldstorybook_60_various_64kb.mp3",
+   116,
+   "The Legend of the Easter Lily",
+   "Ada M. Skinner"
+  ],
+  [
+   "emeraldstorybook_2106_librivox",
+   "emeraldstorybook_65_various_64kb.mp3",
+   116,
+   "The Spirit of Easter",
+   "Helen Keller"
+  ],
+  [
+   "emeraldstorybook_2106_librivox",
+   "emeraldstorybook_64_various_64kb.mp3",
+   150,
+   "A Child's Easter",
+   "Annie Trumbull Slosson"
+  ],
+  [
+   "emeraldstorybook_2106_librivox",
+   "emeraldstorybook_62_various_64kb.mp3",
+   223,
+   "In the Garden: An Easter Prelude",
+   "W. M. L. Jay"
+  ],
+  [
+   "hymnsofearlychurch_1406_librivox",
+   "hymnsofearlychurch_39_brownlie_64kb.mp3",
+   124,
+   "Finita jam sunt prælia",
+   "John Brownlie, from the Latin"
+  ],
+  [
+   "short_poetry_collection_106_1203_librivox",
+   "spc106_donkey_chesterton_nlb_64kb.mp3",
+   70,
+   "The Donkey",
+   "G. K. Chesterton"
+  ],
+  [
+   "spc191_1905_librivox",
+   "spc191_prayerinspring_ps_64kb.mp3",
+   67,
+   "A Prayer in Spring",
+   "Robert Frost"
+  ],
+  [
+   "spc201_2003_librivox",
+   "spc201_springandall_wt_64kb.mp3",
+   99,
+   "Spring and All (By the road to the contagious hospital)",
+   "William Carlos Williams"
+  ],
+  [
+   "shortpoetry_027_librivox",
+   "years_browning_pab_64kb.mp3",
+   47,
+   "The Year's at the Spring",
+   "Robert Browning"
+  ],
+  [
+   "spc264_2506_librivox",
+   "spc264_linesinearlyspring_wt_64kb.mp3",
+   89,
+   "Lines Written in Early Spring",
+   "William Wordsworth"
+  ],
+  [
+   "short_poetry_105_librivox",
+   "spc105_tothefirstrobin_alcott_nb_64kb.mp3",
+   50,
+   "To the First Robin",
+   "Louisa May Alcott"
+  ],
+  [
+   "spc179_1805_librivox",
+   "spc179_crocuses_mtf_64kb.mp3",
+   90,
+   "The Crocuses",
+   "Frances E. W. Harper"
+  ],
+  [
+   "spc179_1805_librivox",
+   "spc179_enkindledspring_ps_64kb.mp3",
+   75,
+   "The Enkindled Spring",
+   "D. H. Lawrence"
+  ],
+  [
+   "spc144_1506_librivox",
+   "spc144_todaffodils_wt_64kb.mp3",
+   63,
+   "To Daffodils",
+   "Robert Herrick"
+  ],
+  [
+   "shortpoetry_042_librivox",
+   "april_emerson_add_64kb.mp3",
+   78,
+   "April",
+   "Ralph Waldo Emerson"
+  ],
+  [
+   "spc262_2504_librivox",
+   "spc262_springinnewhampshire_pfs_64kb.mp3",
+   52,
+   "Spring in New Hampshire",
+   "Claude McKay"
+  ],
+  [
+   "shortpoetry_023_librivox",
+   "to_spring_blake_add_64kb.mp3",
+   87,
+   "To Spring",
+   "William Blake"
+  ],
+  [
+   "spc264_2506_librivox",
+   "spc264_springsong_cms_64kb.mp3",
+   68,
+   "Spring Song",
+   "Paul Laurence Dunbar"
+  ],
+  [
+   "spc256_2410_librivox",
+   "spc256_holysnowdrops_rfs_64kb.mp3",
+   55,
+   "The Holy Snowdrops",
+   "George MacDonald"
+  ],
+  [
+   "spc228_2206_librivox",
+   "spc228_atspringdawn_wt_64kb.mp3",
+   69,
+   "At the Spring Dawn",
+   "Angelina Weld Grimké"
+  ],
+  [
+   "spc175_1801_librivox",
+   "spc175_prayeratsunrise_ps_64kb.mp3",
+   87,
+   "Prayer at Sunrise",
+   "James Weldon Johnson"
+  ]
+ ],
+ "open": 1
+}

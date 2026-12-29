@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Playback test: does the radio keep going across program changes with the screen locked?
 //
 // It drives the built page in headless Chrome and imitates a phone browser that is strict
@@ -9,6 +10,7 @@
 //   node tools/test_playback.js [path/to/index.html]
 //   ND_LOG=1 prints each page's debug log; ND_QS=audio=direct adds to the page's query string;
 //   ND_ONLY=<part of a check's name> runs just the checks that match; ND_PAR=n runs n at a time (6);
+//   ND_SLOW=ms makes each page take that much longer to open, as a slow machine does (GitHub's Mac, audit T18);
 //   ND_DAYS=n runs them n days on, against the week the page schedules then; ND_DAYS=turn, 25 minutes before the
 //   next week's turn (the nightly sweep through the week, .github/workflows/playback-sweep.yml, audit T12).
 //
@@ -18,13 +20,14 @@
 //
 // Needs Chrome (CHROME_PATH, or /usr/bin/google-chrome) and playwright-core. ND_BROWSER=firefox or webkit runs the
 // checks in Playwright's own build of that engine instead (npx playwright-core install firefox webkit; audit T4):
-// .github/workflows/playback-browsers.yml does, every night. A check that needs Chrome's own tools (its accessibility
-// tree, its style counter) says so there, and runs what it can without them.
+// .github/workflows/playback-firefox.yml and playback-mac.yml do, every night. A check that needs Chrome's own tools
+// (its accessibility tree, its style counter) says so there, and runs what it can without them.
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+const noPopups = require('./no_popups.js');
 
 const htmlPath = process.argv.slice(2).find((x) => !x.startsWith('--')) || path.join(__dirname, '..', 'dist', 'index.html');
 const ENGINE = (process.env.ND_BROWSER || 'chromium').toLowerCase(), CHROME = ENGINE === 'chromium';
@@ -66,7 +69,7 @@ const code = HTML.split('// ==ENGINE==')[1].split('// ==/ENGINE==')[0];
 const OWN = JSON.parse(HTML.split('<script id="catalog" type="application/json">')[1].split('</script>')[0]);
 const FILES = Array.isArray(OWN) ? OWN.filter((s) => s && s.src).map((s) => s.src) : [];
 const snapshotted = Array.isArray(OWN); // pages built before weekly snapshots inline one catalog
-const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${/function assembleWeek/.test(code) ? ', assembleWeek' : ''}${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function weekStart/.test(code) ? ', weekStart, weekAt' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''}${/function annSoft/.test(code) ? ', annSoft, softWeek' : ''} };`)(null);
+const api = new Function('CAT', code + `\nreturn { STATIONS, parseCatalog, makeScheduler, ia${/function introTake/.test(code) ? ', introTake' : ''}${/function assembleWeek/.test(code) ? ', assembleWeek' : ''}${snapshotted ? ', loadSnapshots, schedulerFor, EPOCH, WEEK, weekOf' : ''}${/function weekStart/.test(code) ? ', weekStart, weekAt' : ''}${/function annPick/.test(code) ? ', annPick, annChime' : ''}${/const annChoose/.test(code) ? ', annChoose' : ''}${/function annSoft/.test(code) ? ', annSoft, softWeek' : ''} };`)(null);
 // The weeks as the page has them once its files are in: each week's file, its stations' records from their own files
 // (dist/parts/, audit P5), put together as the page puts them (tools/page_weeks.js). The checks schedule from them.
 const INLINE = snapshotted ? require('./page_weeks.js').pageWeeks(htmlPath, api).weeks : OWN;
@@ -104,6 +107,9 @@ function thisWeek(extra) {
   for (const s of INLINE.slice(1)) { if (api.weekOf(s.from) > w) break; cat = s.partial ? Object.assign({}, cat, s.catalog) : s.catalog; ex = s.exclude || ex; }
   return [Object.assign({ from: new Date(weekStart(w) * 1000).toISOString().slice(0, 10), exclude: ex, catalog: JSON.parse(JSON.stringify(cat)) }, extra)];
 }
+// The FM presets as they come: 87.9 has the fourth key from the first week it's on the dial (4 January 2027); until then
+// that key holds no station.
+const FM_BANK = [CALL.nocturne, CALL.freeform, CALL.tapers, ((thisWeek()[0].catalog.fm879 || {}).sl || []).length ? CALL.fm879 : 4, 5, 6];
 // A check's own page: the built page with these weeks written in.
 const inlined = (snaps) => HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/</g, '\\u003c') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>');
 // The page's weeks, from beside it (dist/weeks/). The first `fails` requests for each file get that status (a 503,
@@ -164,7 +170,7 @@ const SCEN = [
   tw ? { name: 'record, station ID, record at the turn of the week', at: end(tw.c), first: tw.c, log: ANN ? new RegExp(`→ ${S.call} id at 0 of ${tw.n1.seg.d} s: (jingle-\\d|legal-\\d( and the chime)?)\\n`) : null,
     checks: [[tw.n1.start + 4, (ps) => ps.some((p) => p.carrier && isClip(p) && !p.loop) || 'expected the ID clip on the carrier'], [tw.n2.start + 5, playingUrl(url(tw.n2.seg))]] }
     : { name: 'record, station ID, record at the turn of the week', at: end(b.c), first: b.c, checks: [[b.c.start + 1, () => `no turn of the week in the next four with a record, ${S.call}'s legal ID and a record`]] },
-  { name: 'record shorter than its slot', at: end(a.c), first: a.c, len: { [url(a.c.seg)]: a.c.seg.d - 6 },
+  { name: 'record shorter than its slot', at: end(a.c), first: a.c, len: { [url(a.c.seg)]: a.c.seg.d - 6 }, not: /loading it again/, // it has come to its own end
     checks: [[end(a.c) - 3, playingLoop], [a.n1.start + 5, playingUrl(url(a.n1.seg))]] },
   // after two retries, eight seconds apart, the station's own filler takes the rest of the slot
   { name: 'next record never loads', at: end(f.c), first: f.c, failAlways: [url(f.n1.seg)],
@@ -189,8 +195,11 @@ function wavFor(sc, u) {
 
 // ---- runs in the page before its own scripts
 function init({ offset, strict, timers, unmute, storage, fast }) {
-  const realNow = Date.now.bind(Date);
-  Date.now = () => realNow() + offset;
+  const realNow = Date.now.bind(Date), BACK = 'nd-test-back';
+  // What the opening took too long comes off the clock (T.back, which open() calls just before Power), through a reload too.
+  let back = 0;
+  try { back = +sessionStorage.getItem(BACK) || 0; } catch (e) {} // a blank page has nowhere to keep it
+  Date.now = () => realNow() + offset - back;
   // Saved settings to start from (the check of damaged ones), written before the page's own scripts read them.
   if (storage && location.protocol === 'http:') for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
   // Waits of half a minute or more pass a hundred times faster (the check of the Jukebox's tries, five minutes
@@ -204,7 +213,7 @@ function init({ offset, strict, timers, unmute, storage, fast }) {
   // Background timers: 'slow' fires at most once a second (what Chrome does), 'off' never fires.
   const SI = window.setInterval.bind(window);
   window.setInterval = (fn, ms, ...args) => { let last = 0; return SI(() => { if (hidden) { const t = performance.now(); if (timers === 'off' || t - last < 1000) return; last = t; } fn(...args); }, ms); };
-  const T = (window.__T = { players: new Set(), refused: [], csp: [] });
+  const T = (window.__T = { players: new Set(), refused: [], csp: [], back: (ms) => { back += ms; sessionStorage.setItem(BACK, back); } });
   // Anything the page's content policy refuses (audit S4): every check fails on one, so every check is a run with
   // the policy on.
   addEventListener('securitypolicyviolation', (e) => T.csp.push(`${e.effectiveDirective} ${e.blockedURI || ''}${e.sample ? ' “' + e.sample.slice(0, 40) + '”' : ''}`.trim()), true);
@@ -235,22 +244,30 @@ const pageNow = (page) => page.evaluate(() => Date.now() / 1000);
 async function until(page, t) { for (;;) { if ((await pageNow(page)) >= t) return; await sleep(200); } }
 const players = (page) => page.evaluate(() => [...window.__T.players].filter((m) => !m.paused && !m.ended).map((m) => ({ src: m.currentSrc, t: m.currentTime, loop: m.loop, carrier: !!(window.SKY && window.SKY.A && window.SKY.A.el === m) })));
 
+// How long a page may take to open before the wait comes off its clock, and how long its first record then has to start (ms).
+// A check says how long before its moment its page opens (sc.lead). GitHub's Mac takes 5 s and more to open one, and 40 for
+// a page with every week written into it, so the record the page was to open in had ended before Power was pressed: 13 of
+// the 14 times its checks failed in the week to 29 December 2026 (audit T18).
+const OPENING = 3000, FIRST = ENGINE === 'webkit' ? 15000 : 8000;
 async function open(browser, sc, opt) {
   const ctx = await browser.newContext(opt.ua ? { userAgent: opt.ua } : {});
   const failed = new Set(), slowed = new Set(), stalled = new Set(), crates = [], asked = new Map();
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
-  await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: sc.html || HTML }));
+  await ctx.route('http://nd.test/**', async (r) => { if (process.env.ND_SLOW && r.request().resourceType() === 'document') await sleep(+process.env.ND_SLOW); return r.fulfill({ status: 200, contentType: 'text/html', body: sc.html || HTML }); });
   await ctx.route('https://archive.org/download/**', async (route) => {
     const ru = route.request().url();
-    // A slow network keeps the file loading: its first request waits 2.5 s. Only the first, so a load takes
+    // A slow network keeps the file loading: its first request waits 2.5 s, or sc.slowFor ms. Only the first, so a load takes
     // about as long however many range requests the browser makes for it (two or three, as it chooses).
-    if (sc.slow && route.request().method() === 'GET' && !slowed.has(ru) && (sc.slow instanceof Set ? sc.slow.has(ru) : sc.slow.test(ru))) { slowed.add(ru); await sleep(2500); }
+    if (sc.slow && route.request().method() === 'GET' && !slowed.has(ru) && (sc.slow instanceof Set ? sc.slow.has(ru) : sc.slow.test(ru))) { slowed.add(ru); await sleep(sc.slowFor || 2500); }
     const req = route.request(), u = req.url(), h = { 'content-type': 'audio/wav', 'accept-ranges': 'bytes', 'access-control-allow-origin': '*' };
     if (sc.failAll || (sc.failAlways && sc.failAlways.includes(u))) return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not found' });
     if (req.method() === 'GET' && sc.failOnce && sc.failOnce.includes(u) && !failed.has(u)) { failed.add(u); return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'not found' }); }
     // A stalled connection: the file's first request gets no answer at all (until the check is over).
     if (req.method() === 'GET' && sc.stallFirst && sc.stallFirst.includes(u) && !stalled.has(u)) { stalled.add(u); await sleep(60000); try { await route.abort(); } catch (e) {} return; }
-    const buf = wavFor(sc, u);
+    const mp3 = sc.mp3 && sc.mp3[u], buf = mp3 || wavFor(sc, u); // a made-up MP3 of the check's own
+    if (mp3) h['content-type'] = 'audio/mpeg';
+    const own = sc.onRange && (await sc.onRange(u, req.headers()['range'] || '', req.resourceType() === 'fetch')); // a check's own answer: a status, or how many bytes at most
+    if (own && own < 1000) return route.fulfill({ status: own, headers: { ...h }, body: own === 200 ? buf : '' });
     if (req.method() === 'HEAD') return route.fulfill({ status: 200, headers: { ...h, 'content-length': String(buf.length) }, body: '' });
     // A server that answers a range request with the whole file (audit A14): no seek into it takes.
     if (sc.noRanges && sc.noRanges.has(u)) return route.fulfill({ status: 200, headers: { ...h, 'accept-ranges': 'none' }, body: buf });
@@ -258,7 +275,7 @@ async function open(browser, sc, opt) {
     if (!m) return route.fulfill({ status: 200, headers: h, body: buf });
     // At most 512 KB an answer, as some servers do: the player asks again as it needs more. Sending whole
     // files through the test browser's control channel slowed every other check down.
-    const s = m[1] ? +m[1] : 0, e = Math.min(m[2] ? +m[2] : Infinity, buf.length - 1, s + 524287);
+    const s = m[1] ? +m[1] : 0, e = Math.min(m[2] ? +m[2] : Infinity, buf.length - 1, s + (own || 524288) - 1);
     return route.fulfill({ status: 206, headers: { ...h, 'content-range': `bytes ${s}-${e}/${buf.length}` }, body: buf.subarray(s, e + 1) });
   });
   // The page's check that the Archive can be reached at all, when a recording won't load: it can, unless the
@@ -268,6 +285,7 @@ async function open(browser, sc, opt) {
   // of a recording that won't load, not found. After the page's own route, so it comes first.
   await ctx.route('http://nd.test/audio/**', (r) => {
     const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
+    if (sc.news && /\/audio\/news\//.test(r.request().url())) return r.fulfill({ status: 200, contentType: 'audio/wav', body: sc.news }); // a news recording of the check's own
     if (sc.annFail || !fs.existsSync(f)) return r.fulfill({ status: 404, body: 'not found' });
     return r.fulfill({ status: 200, contentType: 'audio/mpeg', body: fs.readFileSync(f) });
   });
@@ -280,7 +298,8 @@ async function open(browser, sc, opt) {
     return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
   });
   await serveWeeks(ctx);
-  await ctx.addInitScript(init, { offset: Math.round((sc.at - (sc.lead || 14)) * 1000 - Date.now()), strict: opt.strict, timers: opt.timers, unmute: !!sc.unmute, storage: sc.storage || null, fast: !!sc.fast });
+  const t0 = Date.now(); // the page's clock says sc.lead before sc.at from here
+  await ctx.addInitScript(init, { offset: Math.round((sc.at - (sc.lead || 14)) * 1000 - t0), strict: opt.strict, timers: opt.timers, unmute: !!sc.unmute, storage: sc.storage || null, fast: !!sc.fast });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', pageError(errors));
@@ -290,11 +309,13 @@ async function open(browser, sc, opt) {
   // With the set off a key only moves the pointer (power first), so Power, a tap, turns it on there once it's moved.
   await page.click(`#presets button[data-key="${S.key}"]`);
   await page.waitForFunction((f) => Math.abs(window.SKY.R.f[window.SKY.R.band] - f) < 0.01, S.f, { timeout: 5000 }).catch(() => {});
+  const over = Date.now() - t0 - OPENING;
+  if (over > 0) await page.evaluate((ms) => window.__T.back(ms), over);
   await page.click('#power');
   if (sc.tune) await page.evaluate(([b, f]) => window.SKY.sweepTo(b, f, 1), sc.tune); // then over to the station the check is about
-  const firstUrl = url(sc.first.seg);
+  const firstUrl = url(sc.first.seg), t1 = Date.now();
   let started = false;
-  for (let i = 0; i < 40 && !started; i++) { started = (await players(page)).some((p) => p.src === firstUrl && p.t > 0.2); if (!started) await sleep(200); }
+  while (!started && Date.now() - t1 < FIRST) { started = (await players(page)).some((p) => p.src === firstUrl && p.t > 0.2); if (!started) await sleep(200); }
   return { ctx, page, errors, started, crates };
 }
 async function finish(t, name, problems) {
@@ -315,6 +336,7 @@ async function run(browser, sc, opt) {
   const problems = [];
   for (const [at, check] of sc.checks) { await until(t.page, at); const r = check(await players(t.page)); if (r !== true) problems.push(`at ${(at - sc.at).toFixed(0)} s: ${r}`); }
   if (sc.log && !sc.log.test(await t.page.evaluate(() => window.SKY.log()))) problems.push('the log should have ' + sc.log);
+  if (sc.not && sc.not.test(await t.page.evaluate(() => window.SKY.log()))) problems.push("the log shouldn't have " + sc.not);
   return finish(t, `${sc.name} · ${opt.label}`, problems);
 }
 
@@ -361,11 +383,11 @@ async function presetBanks(browser) {
   if ((await page.evaluate(() => window.SKY.TUNED && window.SKY.TUNED.call)) !== CALL.rocket) problems.push('preset 3 did not tune ' + CALL.rocket);
   await page.click('#bFM'); await sleep(800);
   const fm = await bank();
-  if (fm.join() !== [CALL.nocturne, CALL.freeform, CALL.tapers, 4, 5, 6].join()) problems.push('FM bank is ' + fm.join());
+  if (fm.join() !== FM_BANK.join()) problems.push('FM bank is ' + fm.join());
   await page.click('#presets button[data-slot="1"]'); await sleep(1500); // the band switch left the pointer where it was: on to Free Form
   // The hold is a real press at the button's spot on screen: bring the bank to the top, above the debug
   // panel pinned to the bottom of the window (whether it covered the button depended on the card's height).
-  await page.evaluate(() => document.querySelector('#presets').scrollIntoView({ block: 'start' })); await sleep(100);
+  await page.evaluate(() => document.querySelector('#presets').scrollIntoView({ block: 'start', behavior: 'instant' })); await sleep(100);
   const box = await page.locator('#presets button[data-slot="3"]').boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2;
   const under = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('#presets button[data-slot="3"]') ? '' : (e ? e.id || e.className || e.tagName : 'nothing'); }, [cx, cy]);
   if (under) problems.push('something covers preset 4: ' + under);
@@ -387,7 +409,7 @@ async function presetUndo(browser) {
   const { page } = t, problems = [];
   const bank = () => page.evaluate(() => [...document.querySelectorAll('#presets button')].map((b) => b.querySelector('b').textContent));
   const hold = async (slot) => {
-    await page.evaluate(() => document.querySelector('#presets').scrollIntoView({ block: 'start' })); await sleep(100);
+    await page.evaluate(() => document.querySelector('#presets').scrollIntoView({ block: 'start', behavior: 'instant' })); await sleep(100);
     const box = await page.locator(`#presets button[data-slot="${slot}"]`).boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down(); await sleep(900); await page.mouse.up(); await sleep(250);
   };
@@ -452,23 +474,27 @@ async function bankTools(browser) {
   const shown = (sel) => page.evaluate((x) => { const e = document.querySelector(x); return !!e && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0; }, sel);
   if (await shown('#presetReset')) problems.push('Reset shows while the AM bank is the one it came with');
   await page.click('#bFM'); await sleep(300); await page.click('#presets button[data-slot="1"]'); await sleep(1500);
-  await page.keyboard.press('Shift+Digit4'); await sleep(300);
+  await page.keyboard.press('Shift+Digit5'); await sleep(300); // a key that comes empty: a station saved over puts Undo where Reset and Share go, for 10 s
   const custom = await bank();
-  if (custom !== [CALL.nocturne, CALL.freeform, CALL.tapers, CALL.freeform, 5, 6].join()) problems.push('Shift+4 saved the FM bank as ' + custom);
+  if (custom !== [...FM_BANK.slice(0, 4), CALL.freeform, 6].join()) problems.push('Shift+5 saved the FM bank as ' + custom);
   if (!(await shown('#presetReset')) || !(await shown('#presetShare'))) problems.push('Reset and Share do not show once the FM bank is changed');
   const names = await page.evaluate(() => ['#presetReset', '#presetShare'].map((x) => document.querySelector(x).getAttribute('aria-label')));
   if (names.join() !== 'Reset the FM presets,Share the FM presets') problems.push('Reset and Share are named ' + names.join(' / '));
   const link = await page.evaluate(() => window.SKY.bankLink('FM')), fq = (k) => api.STATIONS.find((x) => x.key === k).f.toFixed(1);
-  if (!link.endsWith(`#FM=${fq('nocturne')},${fq('freeform')},${fq('tapers')},${fq('freeform')}`)) problems.push('the FM link is ' + link);
+  if (!link.endsWith(`#FM=${fq('nocturne')},${fq('freeform')},${fq('tapers')},${FM_BANK[3] === CALL.fm879 ? fq('fm879') : ''},${fq('freeform')}`)) problems.push('the FM link is ' + link);
   await page.click('#presetShare'); await sleep(400);
-  if (!/Link copied|address bar/.test(await page.evaluate(() => document.querySelector('#sr').textContent))) problems.push('Share did not say where the link went');
+  const heard = () => page.evaluate(() => document.querySelector('#sr').textContent);
+  if (!/Link copied|address bar/.test(await heard())) problems.push('Share did not say where the link went');
+  // pressed as the dial comes to rest, before the station there has been named: its name, a moment later, stays unsaid
+  await page.click('#presets button[data-slot="0"]'); await sleep(700); await page.click('#presetShare'); await sleep(2500);
+  if (!/Link copied|address bar/.test(await heard())) problems.push('the station’s name took the place of what Share said: ' + (await heard()));
   await page.click('#presetReset'); await sleep(300);
   const reset = await bank(), r = await page.evaluate(() => ({ undo: !document.querySelector('.undo-box').hidden, focus: document.activeElement.id }));
-  if (reset !== [CALL.nocturne, CALL.freeform, CALL.tapers, 4, 5, 6].join()) problems.push('Reset left the FM bank as ' + reset);
+  if (reset !== FM_BANK.join()) problems.push('Reset left the FM bank as ' + reset);
   if (!r.undo || r.focus !== 'undo') problems.push(`after Reset, Undo is ${r.undo ? '' : 'not '}offered and the focus is on #${r.focus}`);
   await page.keyboard.press('Control+z'); await sleep(300);
   if ((await bank()) !== custom) problems.push('Ctrl+Z after Reset left the FM bank as ' + (await bank()));
-  // the link, opened (audit S8): the dial shows AM and a line under the keys asks, Use or Keep mine, with the keys as
+  // the link, opened (audit S8): the dial shows AM and a line at the top asks, Use them or Keep mine, with the keys as
   // they were until then and the address dropping the link. Use: the AM keys take its frequencies, with Undo. Keep
   // mine: nothing changes, then or after a reload.
   const am = (k) => String(api.STATIONS.find((x) => x.key === k).f), mine = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'gramophone'].map((k) => CALL[k]).join();
@@ -584,13 +610,17 @@ async function stallRetry(browser) {
   return finish(t, 'a stalled first request: asked again after 6 s, then played', problems);
 }
 
+// For 1.2 s after power-on the card and the tab's title say the set is warming up, and they're drawn twice a second, so
+// a check that reads them waits for the station's own (1.2 s from here was too soon in Firefox, 24 Dec 2026).
+const cardUp = (page) => page.waitForFunction(() => document.querySelector('#card').dataset.state === 'tuned', null, { timeout: 5000 }).catch(() => {});
+
 // What assistive technology and the browser tab are told: the tab's title, the tuning knob's value, and the
 // station rows' names and descriptions.
 async function labelsCheck(browser) {
   const sc = { at: end(a.c), first: a.c, lead: 40 };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];
-  await sleep(1200);
+  await sleep(1200); await cardUp(page);
   const st = await page.evaluate(() => ({
     title: document.title, dial: document.querySelector('#dial').getAttribute('aria-valuetext'),
     knob: document.querySelector('#tuneKnob').getAttribute('aria-valuetext'), knobNow: document.querySelector('#tuneKnob').getAttribute('aria-valuenow'),
@@ -639,21 +669,18 @@ async function licenseCard(browser) {
   const sc = { at: c.start + 60, first: c, lead: 40, tune: ['FM', KF.f] };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];
-  await sleep(1200);
+  await sleep(1200); await cardUp(page);
   const card = await page.evaluate(() => { const r = document.querySelector('#card .prights'), l = r && r.querySelector('.plic');
     return { rights: r ? r.textContent : '', lic: l ? l.textContent : '', shown: l ? l.getBoundingClientRect().right <= r.getBoundingClientRect().right + 0.5 : false,
       links: [...document.querySelectorAll('#card .prights a')].map((a) => ({ href: a.href, rel: a.rel })) }; });
   const r = (RIGHTS.items || {})[c.seg.id], L = r && RIGHTS.licences[r[0]], name = L ? L[0] : c.seg.l;
   if (!name) problems.push(`no license known for ${c.seg.id}: Free Form's catalog gives every album one`);
-  else if (card.lic.replace(/ ↗$/, '') !== name || !card.shown) problems.push(`the card's rights line should end with “${name}”, in view: “${card.rights}”`);
+  else if (card.lic !== name || !card.shown) problems.push(`the card's rights line should end with “${name}”, in view: “${card.rights}”`);
   if (L && !(card.links.length === 1 && card.links[0].href === L[1] && /license/.test(card.links[0].rel))) problems.push(`the card should link ${L[1]} as its license: ${JSON.stringify(card.links)}`);
   if (!L && card.links.length) problems.push('a license link with no link to give');
   return finish(t, 'the card names the license and links it: a Free Form track', problems);
 }
 
-// With the radio off, the page should rest (audit P1, 2 Dec): its power glow animates only opacity, which the browser
-// runs off the main thread. The old box-shadow pulse restyled the page every frame, about 60 times a second; the
-// page's own clock, guide and Radio Log come to a few.
 // A page left open learns of a new build (audit A2, 3 Dec): back in the foreground it asks for version.json, and with
 // a newer build out, a radio that's off loads it at once; one that's playing shows the update line instead, and loads
 // the newer build when it's turned off.
@@ -846,8 +873,10 @@ async function radioLogUndrafted(browser) {
   };
   const day = (t, k) => t.page.evaluate((k) => {
     document.querySelector(`#rlDays button[data-day="${k}"]`).click();
-    const body = document.querySelector('#rlBody'); // every hour's listings, the folded ones hidden
-    return { at: [...body.querySelectorAll('li')].map((li) => +li.dataset.at), text: body.textContent };
+    const body = document.querySelector('#rlBody'), hour = [...body.querySelectorAll('.rl-hour')].find((e) => e.getClientRects().length); // every hour's listings, the folded ones hidden
+    // Safari used to print the first hour's top a second time, over the line above the columns.
+    const twice = !!hour && hour.getClientRects()[0].top < body.firstElementChild.getBoundingClientRect().bottom;
+    return { at: [...body.querySelectorAll('li')].map((li) => +li.dataset.at), text: body.textContent, twice };
   }, k);
   const close = async (t, label) => { logs.push(`--- ${label}\n` + (await t.page.evaluate(() => (window.SKY ? window.SKY.log() : '')))); for (const e of t.errors) problems.push(`${label}: page error: ${e}`); await t.ctx.close(); };
   const SOON = 'Next week’s programs are posted on Saturday.';
@@ -856,6 +885,7 @@ async function radioLogUndrafted(browser) {
   else {
     const today = await day(t, 0), sunday = await day(t, 5), monday = await day(t, 6);
     if (!today.at.length) problems.push('this week only: Tuesday lists nothing');
+    if (today.twice || sunday.twice) problems.push('the Radio Log prints its first hour over the line above it');
     if (!sunday.at.length || sunday.text.includes(SOON)) problems.push(`this week only: Sunday lists ${sunday.at.length} programs${sunday.text.includes(SOON) ? ' and says next week\'s come on Saturday' : ''}`);
     if (monday.at.length || !monday.text.includes(SOON)) problems.push(`this week only: next Monday lists ${monday.at.length} programs, and says ${JSON.stringify(monday.text.slice(0, 80))}`);
   }
@@ -894,11 +924,11 @@ async function partsLate(browser) {
   else {
     const before = await rows();
     if (before.includes('gramophone')) problems.push('the Gramophone is on the dial before its file is in');
-    // and the stations whose records ride in the week's own file (840's), each while it has its frequency
-    const partKeys = OWN[0].parts.map((src) => JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), src), 'utf8')).k);
-    const inWeek = await page.evaluate((pk) => window.SKY.STATIONS.filter((S) => !pk.includes(S.key) && (!S.sun || window.SKY.holds(S, Date.now() / 1000))).map((S) => S.key), partKeys);
-    const want = OWN[0].parts.length - 1 + inWeek.length;
-    if (before.length !== want) problems.push(`${before.length} stations on the dial before the Gramophone's file is in; expected every other station with a part, ${OWN[0].parts.length - 1} (the Jukebox's records aren't served here)${inWeek.length ? ', and ' + inWeek.join(', ') + ' from the week\'s own file' : ''}`);
+    // Every other station with something to play this week: not a talk station before its first week, whose file has no
+    // lineup, nor the one of 840's two that hasn't the frequency now.
+    const plays = OWN[0].parts.map((src) => JSON.parse(fs.readFileSync(path.join(path.dirname(htmlPath), src), 'utf8'))).filter((d) => d.k !== 'gramophone' && !(d.c.sh && !(d.c.sl || []).length)).map((d) => d.k);
+    const off = await page.evaluate(() => window.SKY.STATIONS_ALL.filter((S) => S.sun && !window.SKY.holds(S, Date.now() / 1000)).map((S) => S.key)), want = plays.filter((k) => !off.includes(k));
+    if (before.slice().sort().join() !== want.slice().sort().join()) problems.push(`on the dial before the Gramophone's file is in: ${before.join(', ')}; expected every other station with something to play (the Jukebox's records aren't served here): ${want.join(', ')}`);
     const card = await page.evaluate(() => { window.SKY.power(true); return new Promise((ok) => setTimeout(() => { window.SKY.sweepTo('AM', 1340, 1); setTimeout(() => ok(document.querySelector('#card').textContent), 600); }, 1500)); }); // past the warm-up
     if (!/WGPN 1340 AM: tuning in/.test(card)) problems.push(`the needle on 1340 AM before the Gramophone's file is in: “${card.slice(0, 120)}”`);
     await page.waitForFunction(() => [...document.querySelectorAll('#rows .row')].some((el) => el.dataset.key === 'gramophone'), null, { timeout: 12000 }).catch(() => {});
@@ -1068,22 +1098,53 @@ async function newBuild(browser) {
   await ctx.close();
   return { name, ok: !problems.length, problems, log: '' };
 }
-async function idleRestyle(browser) {
-  const name = 'an idle page restyles a few times a second, not every frame';
-  const ctx = await browser.newContext(), problems = [], errors = [];
+// A page with its posters, its graphics chip under the name given, and a count of how often its poster is drawn and of
+// the fades its root starts.
+async function withPosters(ctx, chip) {
+  const file = (r) => { const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname)); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: 'not found' }); };
   await ctx.route('http://nd.test/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: HTML }));
-  await ctx.route('http://nd.test/jukebox/**', (r) => {
-    const f = path.join(path.dirname(htmlPath), decodeURIComponent(new URL(r.request().url()).pathname));
-    return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: 'not found' });
-  });
+  for (const d of ['jukebox', 'posters']) await ctx.route(`http://nd.test/${d}/**`, file);
   await ctx.route('https://archive.org/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await serveWeeks(ctx);
+  await ctx.addInitScript((name) => {
+    window.__prints = window.__fades = 0; addEventListener('transitionrun', (e) => { if (e.target === document.documentElement) window.__fades++; });
+    const G = window.WebGLRenderingContext && WebGLRenderingContext.prototype; if (!G) return; const { drawArrays, getParameter } = G;
+    G.drawArrays = function (...a) { window.__prints++; return drawArrays.apply(this, a); };
+    G.getParameter = function (k) { const v = getParameter.call(this, k); return k === 0x9246 || (k === this.RENDERER && v !== 'WebKit WebGL') ? name : v; }; // 0x9246: the chip's own name, from the extension Chrome gives it by
+  }, chip);
+}
+// The poster is drawn live where a graphics chip does the drawing. Where there's none it's the one printed beforehand:
+// drawn on the processor, the live one took the time the radio needs, and the sound came in late (GitHub's own machines,
+// 27 Dec 2026). And the page's inks change at once: a fade of them restyles all of the page at every frame.
+async function posterWays(browser) {
+  let name = 'the poster: drawn live with a graphics chip, printed beforehand without one'; const problems = [], errors = [];
+  for (const chip of ['A Graphics Chip', 'SwiftShader']) {
+    const ctx = await browser.newContext(), live = chip !== 'SwiftShader'; await withPosters(ctx, chip);
+    const page = await ctx.newPage(); page.on('pageerror', pageError(errors)); await page.goto('http://nd.test/');
+    const now = () => page.evaluate(() => ({ prints: window.__prints, fades: window.__fades, flat: document.querySelector('#radio').classList.contains('nogl'), art: document.querySelector('#art').style.backgroundImage, call: document.querySelector('#room').style.maskImage }));
+    await sleep(1500); const one = await now(); await page.keyboard.press('2'); await sleep(1500); const two = await now();
+    if (live && !(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl')))) name += ' (no WebGL here, so only the printed one)';
+    else if (live && (one.flat || two.flat || !one.prints || two.prints <= one.prints)) problems.push(`with a chip, the poster isn't drawn live: ${JSON.stringify([one, two])}`);
+    else if (!live && !(one.flat && two.flat && !two.prints && /posters\/\w+\.webp/.test(one.art) && /posters\/\w+-call\.svg/.test(one.call) && one.art !== two.art && one.call !== two.call)) problems.push(`with no chip, the poster isn't the printed one: ${JSON.stringify([one, two])}`);
+    if (two.fades) problems.push("the page's inks fade as the station changes: every frame of that restyles the whole page");
+    await ctx.close();
+  }
+  for (const e of errors) problems.push('page error: ' + e);
+  return { name, ok: !problems.length, problems, log: '' };
+}
+// With the radio off, the page should rest (audit P1, 2 Dec): nothing on it moves, so its style is worked out again only
+// for its own clock, guide and Radio Log, a few times a second, where a glow on the Power key once made it 60; and its
+// poster, once it's printed, isn't printed again.
+async function idleRestyle(browser) {
+  const name = 'an idle page restyles a few times a second, not every frame, and leaves its poster alone';
+  const ctx = await browser.newContext(), problems = [], errors = []; await withPosters(ctx, 'A Graphics Chip');
   const page = await ctx.newPage();
   page.on('pageerror', pageError(errors));
   await page.goto('http://nd.test/');
-  await sleep(1500);
-  if (!(await page.evaluate(() => document.getAnimations().some((a) => a.animationName === 'pulse' && a.playState === 'running')))) problems.push("the power key's glow isn't running, so this check proves nothing");
-  // Chrome's own count of style recalculations: outside Chrome, the glow running is all this checks.
+  await sleep(2500);
+  const moving = () => page.evaluate(() => ({ prints: window.__prints, names: document.getAnimations().filter((a) => a.playState === 'running').map((a) => a.animationName || a.transitionProperty || 'something') }));
+  const first = await moving();
+  // Chrome's own count of style recalculations: outside Chrome, the page standing still is all this checks.
   let n = 'not counted outside Chrome';
   if (CHROME) {
     const cdp = await ctx.newCDPSession(page);
@@ -1093,7 +1154,10 @@ async function idleRestyle(browser) {
     await sleep(10000);
     n = (await restyles()) - before;
     if (n > 200) problems.push(`${n} style recalculations in 10 s with the radio off: something animates on the main thread every frame`);
-  }
+  } else await sleep(3000);
+  const last = await moving();
+  if (first.names.length || last.names.length) problems.push(`with the radio off, something moves: ${[...first.names, ...last.names].join(', ')}`);
+  if (last.prints > first.prints + 1) problems.push(`with the radio off, the poster was printed ${last.prints - first.prints} times more after it settled`);
   for (const e of errors) problems.push('page error: ' + e);
   await ctx.close();
   return { name: name + (CHROME ? ` (${n} in 10 s)` : ` (${n})`), ok: !problems.length, problems, log: '' };
@@ -1136,7 +1200,7 @@ async function lockWhileLoading(browser, ua) {
   if (!/paused as the screen locked while loading; restarting/.test(s.log)) problems.push('no restart in the log');
   if (ua && !/audio direct, with keep-alive/.test(s.log)) problems.push('expected direct audio with the keep-alive on iPhone');
   // On iPhone the volume dial stays, fixed at its default: turning it changes nothing, and a tap says why.
-  const knob = await page.evaluate(() => { const k = document.querySelector('#volKnob'), before = window.SKY.R.vol; k.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); k.scrollIntoView({ block: 'start' }); return { fixed: k.classList.contains('fixed') && k.getAttribute('aria-disabled') === 'true', before, after: window.SKY.R.vol }; });
+  const knob = await page.evaluate(() => { const k = document.querySelector('#volKnob'), before = window.SKY.R.vol; k.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); k.scrollIntoView({ block: 'start', behavior: 'instant' }); return { fixed: k.classList.contains('fixed') && k.getAttribute('aria-disabled') === 'true', before, after: window.SKY.R.vol }; });
   await page.click('#volKnob', { timeout: 5000, force: true }); // a real tap, above the debug panel (force: Playwright won't tap what's marked disabled)
   knob.label = await page.evaluate(() => document.querySelector('#volKnob').nextElementSibling.textContent);
   if (ua && !(knob.fixed && knob.before === 0.75 && knob.after === 0.75 && /Phone buttons/.test(knob.label))) problems.push('on iPhone the volume dial should stay at its default and point to the phone’s buttons: ' + JSON.stringify(knob));
@@ -1149,7 +1213,11 @@ async function lockWhileLoading(browser, ua) {
 // schedule. Both stations' files load slowly here (the first request for each waits 2.5 s).
 const MIDNIGHT = api.STATIONS.find((s) => s.key === 'midnight');
 async function tuneInLead(browser) {
-  const sc = { at: end(a.c), first: a.c, lead: 60, len: {} };
+  // The page opens when both are well into a recording and stay in it: one that has just begun plays from its start point, with
+  // nothing to aim at.
+  const amid = (S2, t) => { const c = SCH.at(S2, t); return media(c) && t - c.start > 10 && SCH.at(S2, t + 12).start === c.start; };
+  const lead = [60, 52, 44, 36, 28, 20].find((s) => amid(WHODUNIT, end(a.c) - s) && amid(MIDNIGHT, end(a.c) - s)) || 60;
+  const sc = { at: end(a.c), first: a.c, lead, len: {} };
   for (const S2 of [WHODUNIT, MIDNIGHT]) for (let t = sc.at - 65; t < sc.at + 5; t++) { const c = SCH.at(S2, t); if (media(c)) sc.len[url(c.seg)] = c.seg.nd || c.seg.d; }
   sc.slow = new Set(Object.keys(sc.len));
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
@@ -1382,6 +1450,7 @@ const SCH_LV = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_LV)) : nu
 // falls a second or more behind, and the file that should end in the 2 s gap sometimes ran past it (4 Dec 2026). There
 // each 78 is cut to 10 s, which keeps that drift well inside the gap (to about 12% slow); the check is the same.
 const GAP_SOUND = ENGINE === 'webkit' ? 10 : 20;
+const GAP_LEAD = ENGINE === 'webkit' ? GAP_SOUND - 1 : GAP_SOUND / 2 + 2; // how long before its end a page opens in one: early in WebKit's short ones, so it has time to start (audit T18)
 const INLINE_GAP = snapshotted ? thisWeek({ gap: 2 }) : null;
 if (snapshotted) {
   const g78 = api.parseCatalog(INLINE_GAP[0].catalog).g78, LV = {};
@@ -1422,14 +1491,19 @@ async function promoJoin(browser) {
 // for :34 at the half hour; the network's between its own open and close; one whose takes aren't all there, the day's
 // file alone. Whodunit's sweepers stand in for the takes, and a tone for the day's file. The card marks each as written
 // for the site (audit C9).
+// A tone in stereo for a news recording of so many seconds, as the anchors' recordings are read at 24000.
+function newsTone(secs) {
+  const sr = 24000, n = Math.round(secs * sr), body = Buffer.alloc(44 + 2 * n);
+  body.write('RIFF', 0); body.writeUInt32LE(36 + 2 * n, 4); body.write('WAVEfmt ', 8); body.writeUInt32LE(16, 16); body.writeUInt16LE(1, 20); body.writeUInt16LE(1, 22);
+  body.writeUInt32LE(sr, 24); body.writeUInt32LE(2 * sr, 28); body.writeUInt16LE(2, 32); body.writeUInt16LE(16, 34); body.write('data', 36); body.writeUInt32LE(2 * n, 40);
+  for (let i = 0; i < n; i++) body.writeInt16LE(Math.round(9000 * Math.sin(2 * Math.PI * 330 * i / sr)), 44 + 2 * i);
+  return body;
+}
 async function newsJoin(browser) {
   const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [], name = 'news: each newscast between its open and close, WEMP News’ timed for the half hour';
-  const BODY = 20, sr = 24000, n = BODY * sr, body = Buffer.alloc(44 + 2 * n);
-  body.write('RIFF', 0); body.writeUInt32LE(36 + 2 * n, 4); body.write('WAVEfmt ', 8); body.writeUInt32LE(16, 16); body.writeUInt16LE(1, 20); body.writeUInt16LE(1, 22);
-  body.writeUInt32LE(sr, 24); body.writeUInt32LE(2 * sr, 28); body.writeUInt16LE(2, 32); body.writeUInt16LE(16, 34); body.write('data', 36); body.writeUInt32LE(2 * n, 40);
-  for (let i = 0; i < n; i++) body.writeInt16LE(Math.round(9000 * Math.sin(2 * Math.PI * 330 * i / sr)), 44 + 2 * i);
+  const BODY = 20, body = newsTone(BODY);
   await t.ctx.route('http://nd.test/audio/news/**', (r) => r.fulfill({ status: 200, contentType: 'audio/wav', body }));
   const w = await page.evaluate(async (BODY) => {
     const K = window.SKY, S = K.STATIONS_ALL.find((s) => s.key === 'wemp'), sw = (K.ANN.whodunit || {}).sweeper || [];
@@ -1466,6 +1540,78 @@ async function newsJoin(browser) {
   }
   return finish(t, name, problems);
 }
+// The stations' period weather (src/engine/05-weather.js): this week with a report for each day, and the next, which a
+// check run just before the week's turn reaches into; a tone stands in for the voice, 1.2 s short of its slot. With the
+// screen locked, a show on Whodunit, then its station's report as one readied clip, then what's next; the card gives the
+// station, and the date the forecast is as of. Mission Control's report sits between the Quindar tones. And on the
+// Gramophone, a record that loads late and runs over into the report: the report starts then, from its first word, and
+// plays to its last, past its own slot, before the sweeper. So does the show's on a machine that plays slower than real
+// time, as WebKit on the Mac runner does, where the show runs over too, and the page may stop the report 4 s past its slot.
+const WX_BODY = 16.3, WX_KEYS = ['whodunit', 'gramophone', 'mission'];
+const withWeather = (snaps) => {
+  const c = snaps[0].catalog, d = {};
+  for (let i = -1; i < 14; i++) { const day = new Date(Date.parse(snaps[0].from) + i * 86400000).toISOString().slice(0, 10); d[day] = Object.fromEntries(WX_KEYS.map((k) => [k, `test-${k}.wav|${WX_BODY}|1954${day.slice(4)}`])); }
+  c.weather = { d };
+  return snaps;
+};
+const INLINE_WX = snapshotted ? withWeather(thisWeek({ gap: 2, brk: 12 })) : null;
+if (snapshotted) INLINE_WX[0].levels = INLINE_GAP[0].levels; // the Gramophone's 78s cut to GAP_SOUND, as the load gap's check has them
+const HTML_WX = snapshotted ? inlined(INLINE_WX) : HTML;
+const SCH_WX = snapshotted ? api.schedulerFor(api.loadSnapshots(INLINE_WX)) : null;
+async function weatherPlay(browser, late) {
+  const name = late ? "the weather: a record that ran over, then the station's report from its first word to its last" : "the weather: a station's report after a show, with the screen locked, and Mission Control's between its tones";
+  const K = late ? S : api.STATIONS.find((x) => x.key === 'whodunit'), nx = (c) => SCH_WX.at(K, c.start + c.seg.d + 0.01);
+  let c = SCH_WX.at(K, tnow() + 90), n1 = nx(c), n2 = nx(n1);
+  const rec = (x) => x.seg.k === 'music' && x.seg.lead === 2 && Math.abs(x.seg.d - (GAP_SOUND + 2)) < 0.05;
+  let before = null; // late: the record before the slow one, which the page opens in
+  for (let k = 0; k < 9000 && !(n1.seg.k === 'news' && media(c) && (late ? before && rec(before) && rec(c) && n2.seg.k === 'imaging' : c.seg.d > 60)); k++) { before = c; c = n1; n1 = n2; n2 = nx(n2); }
+  if (n1.seg.k !== 'news') return { name, ok: false, problems: [`no report on ${K.call} within reach`], log: '' };
+  const first = late ? before : c, sound = (x) => (x.seg.skip || 0) + x.seg.d - (x.seg.lead || 0);
+  const sc = { at: end(first), first, lead: late ? GAP_LEAD : 30, html: HTML_WX, tune: late ? null : ['AM', K.f], news: newsTone(WX_BODY), len: { [url(first.seg)]: sound(first) + 3, [url(c.seg)]: sound(c) + 3 } };
+  if (late) { sc.slow = new Set([url(c.seg)]); sc.slowFor = 3600; }
+  const t = await open(browser, sc, { strict: true, timers: 'slow' });
+  const { page } = t, problems = [];
+  if (!late) await page.evaluate(() => window.__lock());
+  // The report as it plays: when it was first seen, how far into it that was, and the furthest it got.
+  await until(page, n1.start - 0.5);
+  let from = null, far = 0, when = 0;
+  for (const stop = end(n1) + 5; (await pageNow(page)) < stop; await sleep(150)) {
+    const x = await page.evaluate(() => { const A = window.SKY.A; return { kind: A.kind, at: A.el ? A.el.currentTime : 0, on: !!A.el && !A.el.paused, blob: A.src.startsWith('blob:'), now: Date.now() / 1000 }; });
+    if (x.kind !== 'news') { if (from) break; continue; }
+    if (!x.blob) { problems.push('the report should play as readied, not straight from its file'); break; }
+    if (x.on && x.at > 0) { from = from || x; far = Math.max(far, x.at); when = x.now; }
+  }
+  if (!from) problems.push('the report never played');
+  else {
+    const lag = from.now - from.at - n1.start, over = late || /letting it finish/.test(await page.evaluate(() => window.SKY.log().split(' news at ')[0]));
+    if (over ? !(lag > (late ? 0.5 : -1) && lag < 4.5) : !(Math.abs(lag) < 1)) problems.push(`the report started ${lag.toFixed(1)} s after its slot opened${over ? '; the recording before it ran over by 4 s at most' : ''}`);
+    if (!(far > WX_BODY - 0.35 || when > end(n1) + 3.5)) problems.push(`the report was cut ${far.toFixed(1)} s in, its voice ${WX_BODY} s`);
+    if (late && lag > n1.seg.d - WX_BODY && !(when > end(n1))) problems.push('a report that starts that late should run past its slot');
+  }
+  await until(page, n2.start + (late ? 6 : 4));
+  const log = await page.evaluate(() => window.SKY.log()), after = log.slice(log.search(new RegExp(`→ ${K.call} news at `)));
+  if (!new RegExp(`→ ${K.call} news at \\d+ of ${n1.seg.d} s: news/test-${K.key}\\.wav\\n`).test(log)) problems.push(`no line for ${K.call}'s report of ${n1.seg.d} s: ${(/.* news at .*/.exec(log) || ['none for any'])[0]}`);
+  if (!new RegExp(`→ ${K.call} ${n2.seg.k === 'id' || n2.seg.k === 'imaging' ? n2.seg.k : n2.seg.k === 'interval' ? '.*interval' : '\\S+'}`).test(after.slice(after.indexOf('\n')))) problems.push('nothing after the report: ' + after.split('\n').slice(0, 4).join(' | '));
+  if (/couldn't ready|news\/\S+, straight from its file/.test(log)) problems.push('unexpected: ' + /.*(couldn't ready|news\/\S+, straight from its file).*/.exec(log)[0]);
+  if (!late) {
+    const w = await page.evaluate(async ([seg, BODY]) => {
+      const K = window.SKY, W = K.STATIONS_ALL.find((s) => s.key === 'whodunit'), M = K.STATIONS_ALL.find((s) => s.key === 'mission'), d = K.describe(W, seg);
+      const g = Object.assign({}, seg, { nw: 'mission-wx', nf: 'test-mission.wav', d: 19 }), pick = K.newsPick(M, g), e = K.annPrep(M, pick, g.d);
+      for (let i = 0; i < 100 && !e.ready && !e.failed; i++) await new Promise((r) => setTimeout(r, 100));
+      if (!e.ready) return { err: "Mission Control's report was never ready" };
+      const b = new DataView(await window.__T.bytes(e.url)), sr = b.getUint32(24, true), n = (b.byteLength - 44) / 2;
+      const peak = (t0, t1) => { let m = 0; for (let i = Math.max(0, Math.round(t0 * sr)); i < Math.min(n, Math.round(t1 * sr)); i++) m = Math.max(m, Math.abs(b.getInt16(44 + 2 * i, true)) / 32768); return m; };
+      return { card: [d.kick, d.title, d.line, d.lic && d.lic.name].join(' / '), q: pick.q, down: peak(0.02, 0.23), hush: peak(0.27, 0.48), voice: peak(0.6, BODY), open: peak(BODY + 0.55, BODY + 0.78), up: peak(BODY + 0.82, BODY + 1.03), after: peak(BODY + 1.12, n / sr) };
+    }, [n1.seg, WX_BODY]).catch((e) => ({ err: String(e) }));
+    if (w.err) problems.push(w.err);
+    else {
+      const asOf = new Date(n1.seg.ns + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+      if (w.card !== `Weather / ${K.call} weather / The forecast as of ${asOf} / Written for Needle & Dial`) problems.push('the card: ' + w.card);
+      if (!w.q || !(w.down > 0.02) || !(w.hush < 0.01) || !(w.voice > 0.1) || !(w.open < 0.01) || !(w.up > 0.02) || !(w.after < 0.002)) problems.push("Mission Control's report should sit between the Quindar tones: " + JSON.stringify(w));
+    }
+  }
+  return finish(t, name, problems);
+}
 // A promo whose take doesn't fit what's left of its break, a record having run into it (a friend's iPhone, 9 Dec 2026:
 // KRCT's serials promo gave way at 10:30 PM, its voice 9.2 s of the 10 s break): the page says so in its log, which
 // tools/check_log.js reads, and a sweeper takes the break.
@@ -1489,6 +1635,37 @@ async function promoGiveWay(browser) {
   }
   return finish(t, name, problems);
 }
+// The break before another town's show plays its introduction (src/engine.js introTake): its town and its year, two
+// recordings joined, the chime after them; not ready in time, the station's sweeper. KOTW, whose own takes may not be
+// approved yet, with Whodunit's sweepers standing in for them.
+async function introPlay(browser) {
+  const sc = { at: end(a.c), first: a.c, lead: 40, len: {} };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' });
+  const { page } = t, problems = [], name = 'introduction: a show from another town, by its town and year; a sweeper when it isn’t ready';
+  const sw = await page.evaluate(() => (window.SKY.ANN.whodunit || {}).sweeper || []);
+  const ann = { sweeper: sw.slice(0, 1), from: [Object.assign({}, sw[1], { id: 'from-wkac', nm: 'wkac' })], aired: [Object.assign({}, sw[2], { id: 'aired-2011', nm: '2011' })] };
+  const seg = { k: 'imaging', d: 30, n: 0, fr: ['wkac', '2011', ''] }, pick = sw.length > 2 && api.introTake(ann, seg);
+  const r = !pick ? { err: 'no introduction from Whodunit’s sweepers' } : await page.evaluate(async ([ann, seg, pick]) => {
+    const K = window.SKY, S = K.STATIONS_ALL.find((s) => s.key === 'kotw');
+    if (!S) return { err: 'KOTW isn’t in the station table' };
+    K.ANN.kotw = ann;
+    const start = () => K.annStart(S, seg, { start: Date.now() / 1000 }, false, 'KOTW imaging at 0 of 30 s');
+    start();
+    const e = K.annPrep(S, pick, seg.d);
+    for (let i = 0; i < 150 && !e.ready && !e.failed; i++) await new Promise((r) => setTimeout(r, 100));
+    if (!e.ready) return { err: 'the introduction was never ready' };
+    start();
+    return { playing: K.A.src === e.url, log: K.log(), sweeper: ann.sweeper[0].id };
+  }, [ann, seg, pick]).catch((e) => ({ err: String(e) }));
+  if (r.err) problems.push(r.err);
+  else {
+    const said = r.log.split('\n').filter((l) => /KOTW imaging/.test(l)), at = (re) => said.findIndex((l) => re.test(l));
+    const late = at(/from-wkac\+aired-2011 wasn't ready, a sweeper instead/), instead = at(new RegExp(`→ KOTW imaging at 0 of 30 s: ${r.sweeper}`)), ready = at(/→ KOTW imaging at 0 of 30 s: from-wkac\+aired-2011 and the chime/);
+    if (late < 0 || instead < late) problems.push('not ready yet, a sweeper should take the break, and the log say so: ' + (said.join(' | ') || 'nothing for KOTW'));
+    if (ready < instead || ready < 0 || !r.playing) problems.push('once ready, the introduction should play, and the log say so: ' + (said.join(' | ') || 'nothing for KOTW'));
+  }
+  return finish(t, name, problems);
+}
 async function gapPlay(browser) {
   const name = 'load gap: start points, late loads, the gap';
   if (!SCH_GAP) return { name, ok: true, problems: [], log: '' };
@@ -1497,7 +1674,7 @@ async function gapPlay(browser) {
   const nx = (c) => SCH_GAP.at(S, c.start + c.seg.d + 0.01), rec = (c) => c.seg.k === 'music' && c.seg.lead === 2 && Math.abs(c.seg.d - (GAP_SOUND + 2)) < 0.05;
   let c = SCH_GAP.at(S, tnow() + 90), n1 = nx(c), n2 = nx(n1), n3 = nx(n2);
   for (let k = 0; k < 2000 && !(rec(c) && rec(n1) && rec(n2) && rec(n3)); k++) { c = n1; n1 = n2; n2 = n3; n3 = nx(n3); }
-  const sc = { at: n1.start, first: c, lead: GAP_SOUND / 2 + 2, html: HTML_GAP, slow: new Set([url(n2.seg)]), // the page opens mid-record
+  const sc = { at: n1.start, first: c, lead: GAP_LEAD, html: HTML_GAP, slow: new Set([url(n2.seg)]), // the page opens mid-record
     len: { [url(c.seg)]: SKIP + GAP_SOUND + 3, [url(n1.seg)]: SKIP + GAP_SOUND + 0.5, [url(n2.seg)]: SKIP + GAP_SOUND + 3, [url(n3.seg)]: SKIP + GAP_SOUND + 3 } };
   const t = await open(browser, sc, { strict: false, timers: 'slow' });
   const { page } = t, problems = [];
@@ -1509,7 +1686,7 @@ async function gapPlay(browser) {
   await until(page, n2.start + 1);
   const lf = await page.evaluate(() => window.SKY.A.lastFade || null), out = SKIP + GAP_SOUND;
   if (!lf || lf.src !== url(n1.seg)) problems.push('the first record never faded out: ' + JSON.stringify(lf));
-  else if (!(lf.at > out - 0.6 && lf.at < out + 0.1)) problems.push(`the first record faded out at ${lf.at.toFixed(2)} s, its sound ends at ${out} s`);
+  else if (!(lf.at > out - 0.25 && lf.at < out + 0.1)) problems.push(`the first record faded out at ${lf.at.toFixed(2)} s, its sound ends at ${out} s`);
   await until(page, n3.start + 5);
   const log = await page.evaluate(() => window.SKY.log());
   const starts = [...log.matchAll(/playing media from ([\d.]+) s \(start point ([\d.]+) s\), ([\d.]+) s (behind|ahead of) the schedule/g)].map((m) => ({ from: +m[1], sp: +m[2], lag: (m[4] === 'behind' ? 1 : -1) * +m[3] }));
@@ -1966,7 +2143,7 @@ async function markupTitle(browser) {
   let hits = 0;
   for (const s of snaps) for (const st of lists(s.catalog)) st.e = st.e.map((x) => { const p = typeof x === 'string' ? x.split('|') : null; if (!p || p[0] !== id || p[1] !== file) return x; hits++; p[4] = TITLE; return p.join('|'); });
   if (!hits) return { name, ok: false, problems: [`no catalog entry for ${id}|${file}`], log: '' };
-  const t = await open(browser, { at: end(a.c), first: a.c, html: inlined(snaps) }, { strict: false, timers: 'slow' });
+  const t = await open(browser, { at: end(a.c), first: a.c, lead: 40, html: inlined(snaps) }, { strict: false, timers: 'slow' }); // GitHub's Mac can take 12 s to start the page: the record has to be on still
   const { page } = t, problems = [];
   let st; // the card is drawn a few times a second: it may not show the record yet
   for (let i = 0; i < 25 && !(st && st.card.includes('Argyle')); i++) { if (st) await sleep(200); st = await page.evaluate(() => ({ card: document.querySelector('#card').textContent, ran: window.__ran, el: !!document.querySelector('.nd-test') })); }
@@ -2120,6 +2297,148 @@ async function feedJump(browser) {
   return finish(t, name, problems);
 }
 
+// A stretch of a recording played by its bytes (src/page/08-bytes.js; Matt's notes on KOTW's clips, 23 Dec 2026: 840's
+// shows came back from a break in the middle of a sentence, or of a commercial). A made-up hour on the Gramophone's
+// place on the dial: a record, a stretch of a tape, a record for the break, the tape's next stretch, a record. The tape's
+// frames carry their numbers, so the check knows which it was given.
+const { made, numbered, byOf } = require('./made_mp3.js');
+const TAPE = made(1500, { rates: [1, 3, 5, 9], tag: 'Xing' }), TAPE_ID = 'made-up-tape', TAPE_FILE = 'A tape.mp3', TAPE_URL = api.ia(TAPE_ID, TAPE_FILE);
+const SPAN = (a, b) => ({ k: 'prog', id: TAPE_ID, f: TAPE_FILE, t: 'A tape', a: 'A host', d: 2 + Math.ceil(b - a), lead: 2, skip: a, out: b, rng: [a, b], by: byOf(TAPE, a, b), gain: -3 });
+// Puts the made-up programs on, the first at t0: the page's schedule for the Gramophone is these from then on.
+const putOn = (page, segs, t0) => page.evaluate(([segs, t0]) => {
+  const { SCH, STATIONS } = window.SKY, S = STATIONS.find((x) => x.key === 'gramophone'), at = SCH.at.bind(SCH), starts = [];
+  let t = t0; for (const x of segs) { starts.push(t); t += x.d; }
+  SCH.at = (X, now) => { if (X !== S || now < t0 || now >= t) return at(X, now); let i = 0; while (i < segs.length - 1 && now >= starts[i + 1]) i++; return { seg: segs[i], segs, i, start: starts[i], off: now - starts[i], week: at(X, now).week }; };
+}, [segs, t0]);
+const pieceNow = (page) => page.evaluate(async () => {
+  const K = window.SKY, A = K.A, P = A.piece, b = P ? new Uint8Array(await window.__T.bytes(P.url)) : null;
+  return { kind: A.kind, piece: P && { from: P.from, to: P.to, at: P.at, last: P.last }, head: b ? [...b.subarray(0, 40)] : null, bytes: b ? b.length : 0, here: A.el.currentTime + A.off, want: Date.now() / 1000 - A.t0, paused: A.el.paused, blob: A.el.currentSrc.startsWith('blob:'), src: A.src, gain: A.pre ? A.pre.gain.value : 1, faded: A.lastFade || null, card: document.querySelector('#card').textContent, log: K.log() };
+});
+async function bytesPlay(browser, ua) {
+  const name = 'a stretch of a tape: loaded ahead by its bytes, on its second, and nothing after its end' + (ua ? ' · iPhone' : '');
+  const asked = [], rec = (n) => { const x = [a.n1, b.c, b.n2][n - 1]; return Object.assign({}, x.seg, { d: 14 + n, lead: 0, skip: 0, out: undefined }); };
+  const segs = [rec(1), SPAN(412.9, 432.4), rec(2), SPAN(640.2, 652.7), rec(3)], sc = { at: end(a.c), first: a.c, lead: 30, mp3: { [TAPE_URL]: TAPE.all }, onRange: (u, r) => { if (u === TAPE_URL) asked.push(r); return 0; } };
+  const t = await open(browser, sc, { strict: !!ua, timers: 'slow', ua }), { page } = t, problems = [];
+  const t0 = (await pageNow(page)) + 1, starts = []; let at = t0; for (const x of segs) { starts.push(at); at += x.d; }
+  await putOn(page, segs, t0);
+  await until(page, starts[1] - 1);
+  if (!asked.length) problems.push('the stretch was not asked for ahead of its slot');
+  for (const [k, seg] of [[1, segs[1]], [3, segs[3]]]) {
+    await until(page, starts[k] + 5);
+    const p = await pieceNow(page), first = p.head ? numbered(p.head, 0) * TAPE.long : -1;
+    if (!p.piece || !p.blob || p.paused) { problems.push(`stretch ${(k + 1) / 2}: not playing by its bytes: ${JSON.stringify({ kind: p.kind, piece: p.piece, blob: p.blob, paused: p.paused })}`); continue; }
+    if (Math.abs(first - seg.skip) > (ua ? 0.03 : 0.2) || Math.abs(first - p.piece.from) > 0.03) problems.push(`stretch ${(k + 1) / 2}: its first frame is ${first.toFixed(3)} s; it starts at ${seg.skip} s (said ${p.piece.from.toFixed(3)})`);
+    if (!p.piece.last || Math.abs(p.piece.to - seg.out) > 0.03) problems.push(`stretch ${(k + 1) / 2}: it should go to ${seg.out} s, and does to ${p.piece.to.toFixed(3)}`);
+    if (!(p.here - p.want > -0.6 && p.here - p.want < 1.6)) problems.push(`stretch ${(k + 1) / 2}: at ${p.here.toFixed(2)} s, ${(p.here - p.want).toFixed(2)} s ahead of the schedule; expected up to a second, half its load gap`);
+    if (PARAMS && !(p.gain > 0.95)) problems.push(`stretch ${(k + 1) / 2}: faded in to ${p.gain.toFixed(2)}`);
+    await until(page, starts[k + 1] + 3);
+    const q = await pieceNow(page);
+    if (q.piece || q.src === TAPE_URL) problems.push(`after stretch ${(k + 1) / 2} the tape was still on`);
+    if (!ua && !(q.faded && q.faded.src === TAPE_URL && q.faded.at > seg.out - 0.12 && q.faded.at <= seg.out)) problems.push(`stretch ${(k + 1) / 2} should fade in its last tenth of a second, before ${seg.out} s: ${JSON.stringify(q.faded)}`);
+  }
+  const log = await page.evaluate(() => window.SKY.log());
+  if (asked.length !== 2) problems.push(`the tape's two stretches should take a request each, not ${asked.length}: ${asked.join(', ')}`);
+  if (asked.length && !asked.every((r) => { const [x, y] = /(\d+)-(\d+)/.exec(r).slice(1).map(Number); return y - x < TAPE.all.length / 8; })) problems.push('a request for more than the stretch: ' + asked.join(', '));
+  if (!/file ended in the gap before the next item\n[^\n]*→ silence/.test(log)) problems.push('its end, in the gap before the next item, should be followed by silence');
+  if (/resync|interval signal|file is shorter|couldn't be had|instead/.test(log)) problems.push('unexpected: ' + /.*(resync|interval signal|file is shorter|couldn't be had|instead).*/.exec(log)[0]);
+  return finish(t, name, problems);
+}
+// A recording whose sound goes on to its file's last moment, as a quarter of them do (24 Dec 2026: the radio left up to half
+// a second off every one, and the last word off nearly every show of KOTW's): the page's own fade waits for its end, and the
+// player goes on to it, though its slot has most of a second to spare after that. One of 840's shows, which its catalog
+// gives its last second (rng), and any other station's recording. With a phone's screen locked, another station's is left
+// just before its file runs out, so the player never stops. Tuned in to partway, in a file whose second half has fewer
+// bytes to a second than its first, Chrome's clock is some 2.8 s ahead of the sound: it runs out by itself then.
+async function wholePlay(browser, how, ua) {
+  const name = { show: 'a whole show of 840\'s: to its last second', rec: 'a recording with no quiet after it: to its last second', locked: 'a recording with no quiet after it, the screen locked: left just before its file runs out', partway: 'a recording with no quiet after it, tuned in to partway: to its last second, whatever the player\'s clock says', 'partway, locked': 'a recording with no quiet after it, tuned in to partway, the screen locked: left by the player\'s clock' }[how] + (ua ? ' · iPhone' : '');
+  const partway = how.startsWith('partway'), locked = how.endsWith('locked'), show = partway ? made(90, { rates: [9], late: [7], tag: 'Xing', toc: false }) : made(20.2, { rates: [9], tag: 'Info' }), file = 'A whole show.mp3', url = api.ia(TAPE_ID, file), out = partway ? 90 : 20.2;
+  const rec = (n) => Object.assign({}, [a.n1, b.c][n - 1].seg, { d: 14 + n, lead: 0, skip: 0, out: undefined });
+  const segs = [rec(1), Object.assign({ k: 'prog', id: TAPE_ID, f: file, t: 'A whole show', a: 'A host', d: 2 + Math.ceil(out), lead: 2, skip: 0, out, gain: -3 }, how === 'show' ? { rng: [0, out] } : {}), rec(2)];
+  const t = await open(browser, { at: end(a.c), first: a.c, lead: 30, mp3: { [url]: show.all } }, { strict: !!ua, timers: 'slow', ua }), { page } = t, problems = [];
+  const t0 = (await pageNow(page)) + 1 - (partway ? segs[0].d + segs[1].d - 18 : 0), starts = t0 + segs[0].d; // partway: 17 s before its slot is over
+  await putOn(page, segs, t0);
+  await page.evaluate(() => { const A = window.SKY.A, s = window.__at = {}; window.__over = []; A.el.addEventListener('ended', () => window.__over.push([A.src, A.el.currentTime]), true); const at = () => { if (A.kind === 'media' && !A.el.seeking) s[A.src] = A.el.currentTime; }; setInterval(at, 20); A.el.addEventListener('timeupdate', at); }); // where each recording was left: a locked screen slows the timer down, not the event
+  if (how === 'partway') await page.evaluate(() => { const A = window.SKY.A, was = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'ended').get; Object.defineProperty(A.el, 'ended', { get() { return was.call(this) || (A.dur > 0 && this.currentTime >= A.dur); } }); }); // over by the clock, as WebKit has it
+  await until(page, partway ? starts + segs[1].d - 8 : starts + 8);
+  if (locked) await page.evaluate(() => window.__lock());
+  const p = await pieceNow(page);
+  if (p.src !== url || p.paused || p.piece) problems.push(`the recording isn't playing whole: ${JSON.stringify({ kind: p.kind, src: p.src, paused: p.paused, piece: p.piece })}`);
+  await until(page, starts + segs[1].d + (!partway ? 3 : locked ? 2.4 : 6)); // Chrome's clock is 2.8 s ahead of its sound here
+  const q = await pieceNow(page), over = (await page.evaluate(() => window.__over)).find((x) => x[0] === url), last = await page.evaluate((u) => window.__at[u], url);
+  if (locked) {
+    if (over && !partway) problems.push(`the file ran out, at ${over[1].toFixed(2)} s, with the screen locked`);
+    if (!(last > show.secs - 1.2)) problems.push(`the recording, ${show.secs.toFixed(2)} s long, was left at ${last && last.toFixed(2)} s`);
+  } else if (!over || (!partway && over[1] < show.secs - 0.1)) problems.push(`the recording, ${show.secs.toFixed(2)} s long, ${over ? `was over at ${over[1].toFixed(2)} s` : `was left at ${last && last.toFixed(2)} s`}`);
+  if (how === 'partway' && q.faded && q.faded.src === url) problems.push(`it was faded out by the player's clock: ${JSON.stringify(q.faded)}`);
+  if (!ua && !partway && !(q.faded && q.faded.src === url && q.faded.at > out - 0.12 && q.faded.at <= out)) problems.push(`it should fade in its last tenth of a second, before ${out} s: ${JSON.stringify(q.faded)}`);
+  if (q.src === url) problems.push('the recording was still on after its slot');
+  return finish(t, name, problems);
+}
+// Tuned in partway through a stretch, on a line that takes its time: it starts once enough has come, on the schedule, and
+// goes on from the same frame with the rest. Paused by the phone a while and started again, it goes on from where the
+// schedule is. A server that answers with the whole file, or not at all: the recording itself plays, as it did before. A
+// player that won't have its sound, twice, as WebKit on Linux now and then won't: it's asked again.
+async function bytesTuneIn(browser, how) {
+  const name = 'a stretch of a tape, tuned in to partway' + { slow: ', on a slow line: from where the schedule is, then the rest', whole: ', from a server that ignores ranges: the recording itself', gone: ', its bytes refused: the recording itself', twice: ', the player refusing its sound twice: asked again' }[how];
+  const seg = SPAN(312.9, how === 'slow' ? 572.9 : 1212.9); let n = 0;
+  const sc = { at: end(a.c), first: a.c, lead: 30, mp3: { [TAPE_URL]: TAPE.all }, onRange: async (u, r, own) => { // own: the page's own request for the stretch's bytes, not the player's for the file
+    if (u !== TAPE_URL) return 0;
+    if (how === 'whole' && own) return 200;
+    if (how === 'gone' && own) return 403;
+    if (how === 'slow') { n++; await sleep(n > 1 ? 4000 : 300); return n > 1 ? 0 : 200000; } // some 20 s of it, then the rest
+    return 0;
+  } };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' }), { page } = t, problems = [];
+  if (how === 'twice') await page.evaluate(() => { const make = URL.createObjectURL.bind(URL); let n = 0; URL.createObjectURL = (b) => { const u = make(b); if (b.type === 'audio/mpeg' && n++ < 2) URL.revokeObjectURL(u); return u; }; }); // its first two files aren't there to play
+  const now = await pageNow(page);
+  await putOn(page, [seg, Object.assign({}, a.c.seg, { d: 60, lead: 0, skip: 0 })], now - 200);
+  await sleep(how === 'slow' ? 3500 : 9000);
+  const p = await pieceNow(page);
+  if (how === 'slow') {
+    if (!p.piece || p.piece.last) problems.push('it should start with what has come: ' + JSON.stringify(p.piece));
+    else {
+      if (Math.abs(p.here - p.want) > 0.8) problems.push(`tuned in ${(p.here - p.want).toFixed(2)} s off the schedule`);
+      const to = p.piece.to; await sleep((to - p.here + 2.5) * 1000);
+      const q = await pieceNow(page);
+      if (!q.piece || !q.piece.last || Math.abs(numbered(q.head, 0) * TAPE.long - to) > 0.2 || Math.abs(q.piece.at - to) > 0.03) problems.push(`it should go on from ${to.toFixed(2)} s with all the rest: ${JSON.stringify(q.piece)}`);
+      // The Mac runner's WebKit plays slow (GAP_SOUND, above): it was 1.4 s behind after 50 s of it, 24 Dec 2026.
+      if (Math.abs(q.here - q.want) > (ENGINE === 'webkit' ? 3 : 1)) problems.push(`going on, it's ${(q.here - q.want).toFixed(2)} s off the schedule`);
+    }
+  } else if (how === 'twice') {
+    if (!p.piece || !p.piece.last || !p.blob || p.paused || Math.abs(p.here - p.want) > 1) problems.push('its bytes should be playing, on the schedule: ' + JSON.stringify({ kind: p.kind, piece: p.piece, blob: p.blob, here: p.here, want: p.want, paused: p.paused }));
+  } else if (p.piece || p.src !== TAPE_URL || p.blob || p.paused) problems.push('the recording itself should be playing: ' + JSON.stringify({ kind: p.kind, piece: p.piece, blob: p.blob, paused: p.paused }));
+  if (how === 'slow') {
+    await page.evaluate(() => window.SKY.A.el.pause()); await sleep(6500); await page.evaluate(() => window.SKY.A.el.play()); await sleep(2500);
+    const q = await pieceNow(page);
+    if (!q.piece || Math.abs(q.here - q.want) > 0.8 || q.paused) problems.push(`after a pause it should go on from where the schedule is: ${JSON.stringify({ kind: q.kind, piece: q.piece, here: q.here, want: q.want, paused: q.paused })}`);
+  } else if (how === 'twice') { const n = (p.log.match(/its bytes wouldn't play: again/g) || []).length; if (n !== 2 || /the recording itself instead/.test(p.log)) problems.push(`the log should say twice that it was asked again, not ${n} times`); }
+  else if (!/couldn't be had \((the whole file came|HTTP 403)\): the recording itself instead/.test(p.log)) problems.push('the log should say why: ' + p.log.split('\n').slice(-6).join(' | '));
+  return finish(t, name, problems);
+}
+// Tuned in to as a tape ends, while its bytes are still coming: it goes on to its last second. The tape's last mark is its
+// end, 7 s after the one before it, and the page took them for 30 s, so it called what had come the whole of the rest and
+// left the last second or more off (24 Dec 2026).
+async function bytesEnding(browser) {
+  const name = 'a stretch of a tape, tuned in to as it ends, its bytes still coming: to its last second', out = 186.8;
+  const tape = made(187, { rates: [1, 3, 5, 9], tag: 'Xing' }), file = 'A tape that ends.mp3', url = api.ia(TAPE_ID, file), half = Math.round((tape.at[Math.round(180 / tape.long)] + tape.all.length) / 2); let n = 0;
+  const sc = { at: end(a.c), first: a.c, lead: 30, mp3: { [url]: tape.all }, onRange: async (u, r, own) => { // half of its last 7 s, then the rest
+    if (u !== url || !own) return 0;
+    if (n++) { await sleep(1500); return 0; }
+    return half - +/(\d+)-/.exec(r)[1];
+  } };
+  const t = await open(browser, sc, { strict: false, timers: 'slow' }), { page } = t, problems = [];
+  const seg = Object.assign(SPAN(60, out), { f: file, by: byOf(tape, 60, out) }), t0 = (await pageNow(page)) - seg.d + 18;
+  await putOn(page, [seg, Object.assign({}, a.c.seg, { d: 60, lead: 0, skip: 0 })], t0);
+  await sleep(4000);
+  const p = await pieceNow(page);
+  if (!p.piece || p.piece.last || p.src !== url || p.paused || !(p.piece.to > 181 && p.piece.to < 185)) problems.push('it should start with what has come, and know that it isn\'t all: ' + JSON.stringify({ kind: p.kind, piece: p.piece, src: p.src, paused: p.paused }));
+  await until(page, t0 + seg.d + 2);
+  const q = await pieceNow(page), f = q.faded;
+  if (!(f && f.src === url && f.at > out - 0.12 && f.at <= out)) problems.push(`it should go on to its last tenth of a second, before ${out} s, and fade there: ${JSON.stringify(f)}`);
+  if (q.src === url) problems.push('the tape was still on after its slot');
+  return finish(t, name, problems);
+}
+
 async function clockSync(browser, skewMs, slowMs = 0) {
   const ctx = await browser.newContext();
   await ctx.route(/fonts\.(googleapis|gstatic)\.com|archive\.org/, (r) => r.abort());
@@ -2141,9 +2460,9 @@ async function clockSync(browser, skewMs, slowMs = 0) {
 
 (async () => {
   // Chrome as installed, muted and playing without a tap; or Playwright's Firefox or WebKit, Firefox likewise.
-  const browser = await (CHROME ? pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] })
+  const browser = noPopups(await (CHROME ? pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] })
     : ENGINE === 'firefox' ? pw.firefox.launch({ firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'media.volume_scale': '0.0' } })
-      : pw.webkit.launch());
+      : pw.webkit.launch()));
   console.log(`${ENGINE} ${browser.version()}`);
   if (SHIFT) console.log(`the checks' clock: ${new Date(tnow() * 1000).toISOString()} (ND_DAYS=${process.env.ND_DAYS}, ${(SHIFT / 86400).toFixed(4)} days on)`);
   const OPTS = [
@@ -2153,7 +2472,10 @@ async function clockSync(browser, skewMs, slowMs = 0) {
   ];
   const jobs = [], only = (process.env.ND_ONLY || '').toLowerCase(), want = (n) => n.toLowerCase().includes(only);
   for (const sc of SCEN) for (const opt of OPTS) if ((opt.lock || sc === SCEN[0] || sc === SCEN[1]) && want(sc.name + ' · ' + opt.label)) jobs.push([sc.name + ' · ' + opt.label, () => run(browser, sc, opt)]);
-  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['a server that ignores ranges: three seeks, then on from where it is', () => seekIgnored(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)], ['news: each newscast between its open and close, WEMP News’ timed for the half hour', () => newsJoin(browser)], ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
+  const extra = [['tune away and back, outside pause, power off and on', () => handling(browser)], ['paused while loading at lock time, restarted', () => lockWhileLoading(browser)], ['paused while loading at lock time, restarted · iPhone', () => lockWhileLoading(browser, IPHONE)], ['tuning in starts in step with the schedule', () => tuneInLead(browser)], ['load gap: start points, late loads, the gap', () => gapPlay(browser)], ['a record in parts: no second part when the first won’t load', () => partsPlay(browser)], ['station break in the station’s voice', () => annPlay(browser)], ['station break in the station’s voice · audio=direct', () => annPlay(browser, false, 'audio=direct')], ['station break in the station’s voice: a recording that won’t load', () => annPlay(browser, true)], ['legal ID at the top of the hour', () => annPlay(browser, false, '', 'id')], ['a file reported ended early is loaded again, once', () => falseEnd(browser)], ['preset banks: press, hold, keys, reload', () => presetBanks(browser)], ['preset saved over another: Undo and Ctrl+Z', () => presetUndo(browser)], ['one pointer, power first: a key with the set off, the band switch', () => onePointer(browser)], ['presets: Reset, Share, and a bank from a link', () => bankTools(browser)], ['the Archive out of reach: said so, then cleared', () => archiveOutage(browser)], ['the Archive out of reach for a minute: please stand by, again three minutes on', () => standbyPlay(browser)], ['a stalled first request: asked again after 6 s, then played', () => stallRetry(browser)], ['a server that ignores ranges: three seeks, then on from where it is', () => seekIgnored(browser)], ['labels: tab title, tuning knob value, station rows, lock screen', () => labelsCheck(browser)], ['the card names the license and links it: a Free Form track', () => licenseCard(browser)], ['report link: what is playing when pressed', () => reportLink(browser)], ['promo: an opener and its line, joined into one break', () => promoJoin(browser)], ['promo: one that doesn’t fit what’s left of a late break gives way, and says so', () => promoGiveWay(browser)],
+    ['introduction: a show from another town, by its town and year; a sweeper when it isn’t ready', () => introPlay(browser)], ['news: each newscast between its open and close, WEMP News’ timed for the half hour', () => newsJoin(browser)],
+    ["the weather: a station's report after a show, with the screen locked, and Mission Control's between its tones", () => weatherPlay(browser)], ["the weather: a record that ran over, then the station's report from its first word to its last", () => weatherPlay(browser, true)],
+    ['levels: skip point and gain', () => levelsPlay(browser)], ['levels: skip point and gain · direct audio', () => levelsPlay(browser, 'audio=direct')], ['limiter: the gain with it and without', () => limiterPlay(browser)], ['limiter: the gain with it and without · limiter=0', () => limiterPlay(browser, 'limiter=0')], ['limiter: the gain with it and without · audio=direct', () => limiterPlay(browser, 'audio=direct')], ["limiter: its settings in this browser's limiter", () => limiterSettings(browser)], ['preview: the banner and the limiter switch', () => previewPlay(browser)],
     ['Mission Control: a tape stops for the legal ID between the Quindar tones', () => feedPlay(browser)],
     ['soft legal ID read over a concert at the top of the hour', () => softPlay(browser)], ['soft legal ID read over a concert at the top of the hour · iPhone', () => softPlay(browser, IPHONE)],
     ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away', () => softPlay(browser, null, true)], ['soft legal ID read over a concert at the top of the hour: tuned in after :00, then away · iPhone', () => softPlay(browser, IPHONE, true)],
@@ -2164,6 +2486,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ["saved settings damaged: the page starts as if they weren't there, and plays on", () => savedDamaged(browser)],
     ["a record's title holds markup and <!--<script: the page plays it and shows the title as written", () => markupTitle(browser)],
     ['the content policy: injected markup runs no script, and nothing loads from elsewhere', () => policyRefuses(browser)],
+    ['the poster: drawn live with a graphics chip, printed beforehand without one', () => posterWays(browser)],
     ['an idle page restyles a few times a second, not every frame', () => idleRestyle(browser)],
     ['a newer build: loaded at once with the radio off, and on power-off while playing', () => newBuild(browser)],
     ["the fade's level, worked out, agrees with the gain's own", () => fadeModel(browser)],
@@ -2176,6 +2499,11 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['a story in parts: the dial and the Radio Log name the story, the card the story and its part', () => storyInParts(browser)],
     ["a record in parts: the card and the dial's row give the side", () => recordSides(browser)],
     ['Mission Control: a tape jumps over its dead air', () => feedJump(browser)],
+    ["a whole show of 840's: to its last second", () => wholePlay(browser, 'show')], ["a whole show of 840's: to its last second · iPhone", () => wholePlay(browser, 'show', IPHONE)],
+    ['a recording with no quiet after it: to its last second', () => wholePlay(browser, 'rec')], ['a recording with no quiet after it: to its last second · iPhone', () => wholePlay(browser, 'rec', IPHONE)],
+    ['a recording with no quiet after it, the screen locked · iPhone', () => wholePlay(browser, 'locked', IPHONE)], ['a recording with no quiet after it, tuned in to partway', () => wholePlay(browser, 'partway')], ['a recording with no quiet after it, tuned in to partway, the screen locked · iPhone', () => wholePlay(browser, 'partway, locked', IPHONE)],
+    ['a stretch of a tape: loaded ahead by its bytes', () => bytesPlay(browser)], ['a stretch of a tape: loaded ahead by its bytes · iPhone', () => bytesPlay(browser, IPHONE)],
+    ['a stretch of a tape, tuned in to as it ends', () => bytesEnding(browser)], ['a stretch of a tape, tuned in to partway, on a slow line', () => bytesTuneIn(browser, 'slow')], ['a stretch of a tape, tuned in to partway, from a server that ignores ranges', () => bytesTuneIn(browser, 'whole')], ['a stretch of a tape, tuned in to partway, its bytes refused', () => bytesTuneIn(browser, 'gone')], ['a stretch of a tape, tuned in to partway, its sound refused twice', () => bytesTuneIn(browser, 'twice')],
     ['sleep timer: at night it fades and turns the radio off; a touch keeps it on; Always, Off, the setting kept', () => sleepTimer(browser)],
     ['clock sync, server 90 s', () => clockSync(browser, 90000)], ['clock sync, server -45 s', () => clockSync(browser, -45000)], ['clock sync, server 0.8 s', () => clockSync(browser, 800)], ['clock sync, server 0.8 s from the device, slow round trip', () => clockSync(browser, 800, 4000)]];
   if (!process.argv.includes('--old')) for (const [n, f] of extra) if (want(n)) jobs.push([n, f]);

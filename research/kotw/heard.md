@@ -1,6 +1,6 @@
 # What KOTW's candidate shows are
 
-A few minutes from each of 208 recordings (`listen.json`, in four rounds) were turned into text on GitHub's servers (`listen.py`) and read on 21 and 22 December 2026, to learn what each show is and what its file names mean. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
+A few minutes from each of some 400 recordings (`listen.json`, in twelve rounds), and the last minutes or the whole of a few, were turned into text on GitHub's servers (`listen.py`) and read on 21 and 22 December 2026, to learn what each show is and what its file names mean. The 344 recordings measured for KOTW's first weeks (`clocks_sample.json`) were turned into text whole, to find their own breaks. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
 
 Lengths are the typical ones in `research/library/kotw_*.md`, where the counts are. "Its own time" is when the show's hosts say it aired, or its dates show; a show with time checks sounds right only at the same hour. The days and times KOTW would use, and Matt's calls on them, are in the lineup, not here.
 
@@ -8,9 +8,12 @@ Lengths are the typical ones in `research/library/kotw_*.md`, where the counts a
 
 | Letters | Show | What it is | Length | Its own time |
 | --- | --- | --- | --- | --- |
-| GMC | Good Morning Clarksville | Two hosts with news, weather, school closings and guests, and network and state news | 2:43 | Weekdays, 6 to 9 AM |
+| GMC | Good Morning Clarksville | Two hosts with news, weather, school closings and guests, and network and state news. In 21 January 2015's, 1:26:05 to 1:36:17 is as loud with hum as with voices, and left out | 2:43 | Weekdays, 6 to 9 AM |
 | ST | Sports Talk | A host and callers on the area's teams | 2:01 | Monday and Thursday afternoons |
-| MYB | Mind Your Business | Talk with the owners and managers of local firms | 1:01 | Wednesday, the lunch hour |
+| MYB | Mind Your Business | Talk with the owners and managers of local firms. Not 21 January 2015's: a third of it is as loud with hum as with voices | 1:01 | Wednesday, the lunch hour |
+| DD, LWDD | Maximize Your Health | A Clarksville chiropractor and a co-host, 2013 and 2014 | 0:59 | Wednesday |
+| THT | True Health Talk | The same chiropractor's, 2016 | 0:55 | Saturday |
+| OR | Operation Rescue | The animal shelter and pet rescue groups | 0:28 to 0:33 | Monday, 12:30 PM |
 | CIR | Clarksville in Review | Civic guests; one file is another weekend show with live music | 1:55 | Saturday, 8 to 10 AM |
 | MWR, RER | Fort Campbell Fridays | What's on for families at the Army post | 0:29 | Friday |
 | TWT | Talk with Tara | Guests on family, food and health; some hours are Fort Campbell's recreation office | 1:57 | Friday |
@@ -26,7 +29,7 @@ Lengths are the typical ones in `research/library/kotw_*.md`, where the counts a
 | The Spirit | | A Christian hour with commercial gospel songs | 0:59 | Weekdays |
 | CA, AP, CHS | | Games: Clarksville Academy, Austin Peay State, Clarksville High | 2 to 3 h | |
 
-Not for KOTW: LONG (politics and hard news), Grace (a Bible call-in on one church's teaching), THT, OR and DD (a chiropractor's shows), 101 and Top Spot (a mortgage office's and a realtor's shows), TRR (a podcast with strong language).
+Not for KOTW: LONG (politics and hard news), Grace (a Bible call-in on one church's teaching), 101 and Top Spot (a mortgage office's and a realtor's shows), TRR (a podcast with strong language).
 
 ## WKAC 1080, Athens, Alabama
 
@@ -38,6 +41,7 @@ Not for KOTW: LONG (politics and hard news), Grace (a Bible call-in on one churc
 | Collin Daly, Ben Harrison | The county commission | 0:55 | Weekdays, 10 AM, about twice a month |
 | Cody Gross, Allen Creasy | A high school football coach's hour | 0:55 | Thursday, 10 AM, in season |
 | Mark White | Volunteers and good works; some hours are heavy | 0:29 to 0:59 | Friday morning |
+| Tennessee Valley Spotlight, Ali Turner's hours (2019 to 2021; some posted as WKAC Monday) | Local people, history and faith, and in about half of them politics, the pandemic or cures, with a guest at the half hour | 0:54 | Monday, 10 AM |
 | All About Horses | Horses, with a local host and commercials | 0:30 | Monday |
 | Two Thrifty Sisters | Saving money | 0:29 | Tuesday |
 | PlayAction | Local athletes and coaches | 0:30 | Wednesday |
@@ -46,7 +50,7 @@ Not for KOTW: LONG (politics and hard news), Grace (a Bible call-in on one churc
 | Hays Mill, Stephen Moll, New Hope | Churches of Christ, a Bible lesson each | 0:28 to 0:30 | Sunday |
 | Jerrod Hester | Money and investing | 0:19 | Friday, about 9:45 AM |
 
-Not for KOTW: WKAC Monday, which is Tennessee Valley Spotlight by another name (party politics, most weeks).
+Not for KOTW: Tennessee Valley Spotlight's years with three hosts, to the spring of 2019 (party politics, most weeks).
 
 ## KDTH 1370, Dubuque, Iowa
 
@@ -65,7 +69,7 @@ Not for KOTW: WKAC Monday, which is Tennessee Valley Spotlight by another name (
 | Your Town | Two or three local guests, a file a guest or a file a day | 0:26 a day | Weekdays |
 | Cooking with Julia | A kitchen call-in, often with a guest cook | 0:40 | Saturday morning |
 | Garden Talk | A garden call-in | 1:16 | Saturday morning |
-| Take Five, Heart of the Arts | Five-minute interviews, a few of them political | 0:05 | Weekdays |
+| Take Five, Heart of the Arts | Five-minute interviews, a few of them political, most with the same bank's commercial in the middle | 0:05 | Weekdays |
 | Central Oregon Insights | Public affairs | 0:15 to 0:30 | Sunday |
 
 ## KORN 1490, Mitchell, South Dakota
@@ -127,7 +131,12 @@ Tapes of small stations with the records left in, most of them posted by collect
 | KCLN 1390, Clinton, Iowa, May 2024 | Oldies, local weather and commercials, farm news | 3:56 | |
 | KWPC 860, Muscatine, Iowa, March 2024 | Older country, local news, today's national commercials | 0:17 to 0:37 a file | |
 | KWMT, Fort Dodge, Iowa, 2023 and 2025 | Older country, few breaks | 1:03 | |
-| KKOW 860, Pittsburg, Kansas, 28 November 2012 | Older country by request, feed-store commercials, a Christmas song | 1:03 | Weekdays, noon |
+| KKOW 860, Pittsburg, Kansas, 28 November 2012 | Older country by request, a farm feature, the story behind a record. It airs in eight pieces, 29 minutes in all: its network and local news, forecasts, farm markets, a football report, commercials and three Christmas records are left out (`heard.json`) | 1:03 | Weekdays, noon |
+| WXXQ 98.5, Freeport and Rockford, Illinois, 1996 and 1997 | Hot country with contests, callers' requests and local commercials: a Friday night and a countdown posted by their host, and a breakfast show with a forecast every ten minutes | 1:30 to 2:04 | Evenings, and a weekday from 7 AM |
+| WOW, Omaha, Nebraska, August 1991 | Radio Ranch: country late on a Sunday, local news at 11 | 1:33 | Sunday, 10:30 PM to midnight |
+| KBCW 1470, Brooklyn Park, Minnesota, 14 October 1991 | "Real Country": nearly all records, a feature album, a few callers' requests | 1:25 | |
+| KCLC 89.1, St. Charles, Missouri, 10 and 12 June 2002 | Bluegrass by request from Lindenwood University's station, with a calendar of the area's festivals, weather, and a minute or two of ABC News in the Monday tape | 3:03 each | Monday and Wednesday evenings |
+| WOLT 103.3, Greer, South Carolina, December 2009 | Country Earl, who also runs a restaurant: classic country, his sponsors on the phone or in his own words. It's full of Christmas from end to end, so it airs from 5 to 25 December alone. Cut (`heard.json`): the two plugs in which he gives his home number | 1:20 | A Sunday evening |
 
 Not for KOTW: KYTC, Northwood, Iowa (its long file is an American Top 40 rerun), KSOU, Sioux Center, Iowa (current hits, late at night), the item called KDCQ, Coos Bay (its longest file is a Knoxville station).
 
@@ -142,7 +151,7 @@ Not for KOTW: KYTC, Northwood, Iowa (its long file is an American Top 40 rerun),
 | Solid Gold Country | Older country records with short lives of the singers | 1:59 |
 | Riders Radio Theater | Riders in the Sky's western songs and comedy serial | 0:29 |
 | Country Cookin' | The Army Reserve's show: an interview, records and recruiting spots | 0:24 |
-| Mostly Music, Dusty Records, Perfectly Frank (KSAV, Internet radio) | A theme a week; comic oldies; Sinatra | 1:00 |
+| Mostly Music; Rockin' in Rhythm; The Swing Museum, Jan Eberle; Dusty Records; Perfectly Frank (KSAV, Internet radio) | A theme a week, in the first two; swing; comic oldies; Sinatra | 1:00 |
 | Sunday Morning Gospel Jubilee, WBYW, Grand Rapids, Michigan, 1993 | Southern gospel records | 3:14 |
 | Southern Gospel Today, 2018 | Southern gospel records | 1:01 |
 | The Appalachian Sunday Morning, Danny Hensley | Southern and bluegrass gospel records, made live on Sunday mornings around Claxton, Tennessee | 2:00 |
@@ -155,6 +164,10 @@ Not for KOTW: KYTC, Northwood, Iowa (its long file is an American Top 40 rerun),
 | Country Music Time | The Air Force's quarter hour: country played live, with recruiting words | 0:15 |
 
 Not for KOTW: the polka sets (internet parties, some of them crude), Silver Eagle (a file a song), Momma T's Gospel Hour (community radio, only partly gospel), the 2025 Sounds of Sinatra recording (mostly commercials), Iowa Basement Tapes (punk), Sagebrush Variety Show (satire and politics, from Boise).
+
+## The Chicago White Sox, 1970 to 1979
+
+Forty-four broadcasts in one item, some from the other team's station, most with their commercials and the talk before and after. Each was heard at its start, its middle and its end: 39 are whole. The other five: 13 April 1978 is too faint to follow; 20 September 1974, 15 April 1978 and 20 August 1972 stop before the last out (the last with two out in the ninth); and the tape of 9 April 1977 has six innings of its game and then the end of another. Fifteen of the whole ones run on into something else, and `heard.json` says where the game is over.
 
 ## Sundays
 

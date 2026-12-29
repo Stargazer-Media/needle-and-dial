@@ -8,9 +8,26 @@
   waiting for it.
 - The Jukebox's records for each week come in a file of their own, in `jukebox/`, fetched once the page is up. Until
   this week's arrive, WJBX waits off the dial.
-- A page left open asks for `version.json` every hour and whenever it comes back to the front. With a newer build out,
-  a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when switched off
-  (audit A2).
+- A page left open asks for `version.json` every ten minutes and whenever it comes back to the front. With a newer build
+  out, a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when switched
+  off (audit A2).
+- Every new station and every major feature is announced in a pop-up over the radio, to those who knew the site
+  before, once each and for a day at most (Matt, 27 and 28 December 2026; `src/page/19-popup.js`). It's there for any
+  of them who opens the page on its day, from midnight Eastern to midnight, and comes up by itself on a page that's
+  already open: a station's when the station comes on the dial, and a feature's with the build that brings it, which a
+  page that's playing hears of from `version.json`. It waits until nobody has touched the page for five seconds, and
+  until the tab is in view. The radio plays on under it. However it's closed (Close, Escape, a press beside it, tuning
+  in, its link to Updates), that browser never shows it again. Left up, it's there at the next visit that day, and
+  once the day is over it goes by itself, when nobody has touched the page for a minute.
+- Who knew the site before: the browser keeps when it first came (`needle-dial.came`, in `src/page/03-dial-memory.js`),
+  and one that has the dial's memory from before that was kept (28 December 2026) counts as having been here. The first
+  visit lasts twelve hours from then, however often the page is opened. Whoever first came once an announcement's day had
+  begun never sees that one: it was there when they came. A browser that keeps nothing is always on its first visit, and
+  so is Safari's after [seven days without a press on the site](https://webkit.org/tracking-prevention/), when it clears
+  what a site has kept; the site put on an iPhone as an app is spared that.
+  [adding-a-station.md](adding-a-station.md#say-its-new) says what gets one, and how to write it.
+- The site put on a device as an app takes the weeks and their records from its own copy of the site, and everything
+  it plays from the network, as a browser does: [docs/app.md](app.md) says how, and why.
 
 ## The dial and the presets
 
@@ -47,12 +64,64 @@
   where it is and says so once in its log, rather than seeking five times a second for the rest of the slot (audit
   A14; the playback check "a server that ignores ranges").
 
+## A stretch out of a recording
+
+840's shows stop for the station's own breaks and come back after them, so its recordings start at a second in their
+middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 23 Dec 2026).
+
+- A browser finds a second in an MP3 by a rough table at the file's head, or by the file's size alone. Of the 395
+  recordings 840 cuts, 108 landed more than 0.3 s off in Chrome, some by most of a minute, and the page can't tell: a
+  show came back in the middle of a sentence, or of a commercial.
+- So the catalog gives such a stretch `by`: the byte each half minute of it starts at, from `tools/mp3_marks.py`, which
+  reads a recording frame by frame on GitHub's servers (`library-survey.yml`'s `marks_` parts). The page asks the
+  Archive for those bytes alone in the three minutes before the stretch is due, finds the frame its first second is in,
+  and plays them to its last as a file of their own. It starts and stops on its second in every browser, and nothing
+  past its end can sound.
+- Tuned in to partway, it starts once enough has come to last until the rest has, and goes on with that from the same
+  frame. Whether there is a rest it tells by the last frame that has come, not by the marks: a recording's last mark is
+  its end, and that can be a few seconds after the one before it. The page took any two for half a minute apart until 24
+  Dec 2026, so someone who tuned in as a tape ended could miss its last seconds.
+- Three requests that fail, or a server that answers with the whole file, and the recording itself plays, from where the
+  browser puts the second. So it does when the player won't have the sound; but WebKit on Linux refuses about one such
+  file in seven for no reason and takes it when asked again (24 Dec 2026), so it's asked up to five times more.
+- Its fade out is set once its end is less than 0.6 s away, never when it starts. Safari on a Mac says it's playing
+  0.4 to 0.9 s before any sound comes, and keeps time from there on, so a fade out set at the start came that much too
+  soon: KOTW's page of clips did that until 24 Dec 2026 (`research/kotw/late.js` measures it in Safari itself,
+  `library-survey.yml`'s parts `late_1` and `late_2`).
+- KOTW's ball games have no `by`: at an hour or more a stretch, they're too much for a phone to hold. Nor does a
+  recording that plays from its first second to its last with nothing stopping it, which needs none.
+- Those end on their last second all the same, as every recording does (below).
+
+## How a recording ends
+
+- A recording fades out just as its sound ends, in the 0.3 s of quiet the levels leave after it (`fadeOutNearEnd`,
+  `FADE`). The page then moves on, before the last half second of the file: a player sitting at its end is a stopped
+  player, and a phone with its screen locked may not let a stopped one start again.
+- More than a quarter of what airs in a week has next to no quiet after it: a 78 cut tight, a concert's track that runs
+  on into the next, a talk show whose host's last word is its last sound (6,005 of the 20,554 recordings on the other
+  thirteen stations in the week of 21 December 2026). Those fade over their last hundredths of a second and run out by
+  themselves (`toLast`), as does whatever 840 plays with its seconds given (`rng`). Until 24 December 2026 the page left
+  up to the last half second off them all, and with it the last word off many of KOTW's shows.
+- Once the player has sought to a second in the file, as when a listener tunes in partway, its clock can be a second or
+  more from the sound (above), and a fade by that clock takes the end off. So such a recording isn't faded then: it runs
+  out by itself, up to 4 s past its slot (`byItself`, `finishing`), and only then is it cut, as any late one is. It's
+  over when the player's `ended` event comes: in WebKit `el.ended` is true as soon as its clock is at the file's length.
+- A file shorter than it's listed at runs out by itself too, and isn't taken for one that Safari says has ended when it
+  hasn't, which is loaded again (`onEnded`): that rule goes by the length the file's own head gives.
+- With a phone's screen locked (or its browser behind another app), a recording like that is still left up to half a
+  second early, for the same reason. 840's shows aren't: they say their last word in that half second.
+- The playback checks play made-up recordings to their ends. `library-survey.yml`'s parts `played_13` to `played_18`
+  record a dozen of the Archive's as a branch's preview plays them, half from their start and half tuned in to partway,
+  in the six browsers `played_1` to `played_6` use, and find the last second heard of each (`research/kotw/played.js
+  --others`).
+
 ## Levels
 
 Each file plays from its level entry (`catalog/levels.json`, frozen into each week's snapshot), where it has one:
 
 - It starts past any silence at its head, keeping 0.3 s of it, and the schedule gives it its true length less the
-  silence at its tail.
+  silence at its tail. An old radio show also loses hiss of 50 seconds or more before its first sound or after its
+  last: a dozen have some, up to nine minutes of it.
 - Its gain brings it toward −20 LUFS, turning down as far as needed and turning up until its true peak would pass
   −1 dBTP by 6 dB.
 - Before the gain, a high-pass at 20 Hz takes out any DC offset or rumble below hearing. One LibriVox reading sits a
@@ -72,8 +141,8 @@ Each file plays from its level entry (`catalog/levels.json`, frozen into each we
 ## When a recording fails
 
 If a recording won't load after two retries eight seconds apart, or ends more than a minute early, the station fills
-the rest of its slot with its own filler (78s and ads, poems, interludes, vault tracks or songs) instead of the
-interval signal, skipping any filler that won't load either.
+the rest of its slot with its own filler (78s and ads, poems, interludes, vault tracks, songs, or on 840 its breaks'
+commercials and announcements) instead of the interval signal, skipping any filler that won't load either.
 
 If the whole Archive is out of reach (three recordings failing within three minutes, a quick check that can't reach
 it, or the device offline), the card says so, the station plays its interval signal, and the radio tries the program
@@ -98,7 +167,8 @@ be off the network. A retry that falls due while it's being said waits until it 
   recording that fits, or one that won't load, plays the chime alone.
 - A promo (`docs/schedule.md`) plays the take for the listener's own clock. One with an opener before it or a name
   after it is two recordings joined into one WAV (`annJoin`), readied ahead like any break; not ready when its break
-  comes, it gives way to the station's sweeper, logged as such.
+  comes, it gives way to the station's sweeper, logged as such. KOTW's introduction before another town's show, its town
+  and its year, is made and gives way the same.
 - A station with jingles (`audio/jingles`: its legal IDs over a public-domain record that comes in under the voice and
   rises for the record's last chord) takes its legal IDs in turn at the top of the hour, each as its jingle, or as the
   voice alone for a line too long for its bed or whose jingle awaits approval. A jingle needs its whole length to fit
@@ -151,5 +221,5 @@ legal ID read over it at :00 instead of stopping for it (`docs/schedule.md`).
   every week, to hear the ID in the track break as before. Either way this page's KTPA and Nocturne then run on a
   schedule of their own, not everyone else's.
 - `?debug=1&days=n` plays the schedule n days on, to hear a later week before it airs, and
-  `?debug=1&at=<time>` plays it from that moment, within 60 days either way.
+  `?debug=1&at=<time>` plays it from that moment, within 120 days either way.
 - `?selftest=1` measures the limiter, the high-pass and the fades in the browser at hand and copies the results.

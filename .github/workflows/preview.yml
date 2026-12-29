@@ -1,8 +1,8 @@
 # Publishes a branch's build beside the live site, at preview/<branch>/, and puts the link on its pull request (audit
 # O2, 4 Dec 2026). Give a pull request the label preview: its branch is published then, and again after each push
 # while the label stays. A branch without a pull request: Actions, Preview a branch, Run workflow, on the branch. A
-# preview lasts until its branch is deleted: CI's publish keeps the previews of branches still on GitHub
-# (tools/pages.py), so merging, which deletes the branch, takes its preview down at the next publish.
+# preview lasts until its branch is merged or deleted: CI's publish keeps the previews of branches still on GitHub with
+# something main lacks (tools/pages.py), so the next publish after a merge takes the preview down.
 #
 # The preview is the branch's own page, saying at its foot that it's a preview, with its debug copy, the levels
 # preview and the next-station page (tools/build.py --branch --debug --preview --next). It's on the live site's
@@ -17,8 +17,10 @@ on:
 permissions:
   contents: read
 
+# A newer run of a branch cancels the one before it. A pull request from a fork gets no preview (build, below), and its
+# run has a group of its own: its branch can have the name of one of this repository's, whose preview it would cancel.
 concurrency:
-  group: preview-${{ github.head_ref || github.ref_name }}
+  group: preview-${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && github.run_id || github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 env:
@@ -59,10 +61,17 @@ jobs:
 
   # The one job that writes: to gh-pages, under preview/<slug>/ alone, and a comment on the branch's pull request. It
   # runs nothing from the build, which it copies as it is.
+  # It waits in one line with main's publishes (ci.yml; audit O19, 29 Dec 2026): each push to gh-pages stops GitHub Pages'
+  # run for the push before, so a preview's, just after main's, kept main's build off the site for minutes and ended its
+  # publish red. Main's holds its place until the site serves it.
   publish:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: publish-site
+      cancel-in-progress: false
+      queue: max
     permissions:
       contents: write
       pull-requests: write

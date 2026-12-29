@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
 """Christmas picks: from the survey (found.json), what each station plays from 14 Dec to New Year's Day.
 
 Matt's calls (1 Dec 2026): 14 Dec to New Year's Day; a few holiday programs a day, building to Christmas Eve and
@@ -13,8 +14,9 @@ looked up there, and every new file measured.
              the survey can't tell a Christmas show from an ordinary one that aired that week.
   storytime  LibriVox's Christmas readings in English: stories (6 1/2 to 60 minutes, as Story Hour's run) and poems
              (under 5 minutes), "file|seconds|title|author" under their item
-  gramophone the Christmas 78s to look up: one record per title and performer, the most played; and the hymns Matt
-             keeps for Christmas (GRAMOPHONE_HYMNS), one of them a single side of an album, by its file
+  gramophone the Christmas 78s to look up: one record per title and performer, the most played; the hymns Matt
+             keeps for Christmas (GRAMOPHONE_HYMNS), one of them a single side of an album, by its file; and the
+             sermons kept for it (research/library/sermons.json), with the mark that lets one of them air a week
   tapers     the New Year's Eve concerts to look up, by the bands the station plays
   jukebox    WJBX's Christmas sides, from the library
 """
@@ -141,8 +143,11 @@ def gramophone(found):
         if k not in best or (d.get('downloads') or 0) > (best[k].get('downloads') or 0): best[k] = d
     out = [{'item': d['item'], 'title': d.get('title'), 'creator': d.get('creator'), 'year': d.get('year')} for d in best.values()]
     have = {x['item'] for x in out}
-    return out + [dict({'item': h[0], 'title': h[1], 'creator': h[2], 'year': h[3]}, **({'file': h[4]} if len(h) > 4 else {}))
-                  for h in GRAMOPHONE_HYMNS if h[0] not in have]
+    with open(os.path.join(os.path.dirname(HERE), 'library', 'sermons.json'), encoding='utf-8') as f:
+        sermons = [r for r in json.load(f)['season'] if r['for'] == 'Christmas']
+    return (out + [dict({'item': h[0], 'title': h[1], 'creator': h[2], 'year': h[3]}, **({'file': h[4]} if len(h) > 4 else {}))
+                   for h in GRAMOPHONE_HYMNS if h[0] not in have]
+            + [{'item': r['i'], 'title': r['t'], 'creator': r['a'], 'year': r['y'], 'file': r['f'], 'mark': 'sermon'} for r in sermons])
 
 
 def tapers(found):

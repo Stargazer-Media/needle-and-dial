@@ -24,7 +24,7 @@ Four things together, each one confirmed as something every design decision prot
 
 - **A live, shared schedule.** Every station runs on a fixed weekly schedule computed from the same starting moment, so everyone tuned to a station hears the same moment. There is no pausing, skipping or picking an episode.
 - **Real stations.** Each station has call letters, its own announcer and jingles, legal IDs at the top of the hour, sweepers, vintage commercials and interludes between programs, and dramas that start on the hour or half hour, the way a real station hit its marks.
-- **Physical radio controls.** A dial and tuning knob across AM and FM, six presets, seek, a band switch, power, and static between stations.
+- **Physical radio controls.** A dial and tuning knob across AM, FM and shortwave, six presets, seek, a band switch, power, and static between stations.
 - **Real archival audio.** Genuine recordings streamed straight from the Internet Archive, matched to each station's era and format.
 
 ## Operating Context
@@ -36,26 +36,28 @@ Four things together, each one confirmed as something every design decision prot
 
 ## Capabilities and Constraints
 
-- **Stations (ten):** WHOX Whodunit (AM 640, crime and detectives), WGHO Midnight (AM 760, suspense and the supernatural), KRCT Rocket (AM 900, golden-age science fiction), KRIE Prairie (AM 1070, westerns), WHAH Laugh Line (AM 1240, golden-age comedy), WGPN The Gramophone (AM 1340, 78 rpm records 1898–1925), WPGE Story Hour (AM 1500, short stories and poems read aloud), WNOT Nocturne (FM 89.5, classical, complete works), KFRF Free Form (FM 93.3, netlabel music under Creative Commons), KTPA The Taper's Section (FM 101.9, full concerts from the Live Music Archive).
-- **Controls:** drag the dial or the tuning knob; press a preset, or hold one to save the station you're on; seek; switch bands; power. Keyboard: ← → to tune (Shift seeks), 1–6 for presets (Shift saves), B for bands, Space for power. One tuning pointer serves both bands, and power comes first (the owner's decisions).
+- **Stations (thirteen, in `src/stations.json`):** WHOX Whodunit (AM 640, crime and detectives), WGHO Midnight (AM 760, suspense and the supernatural), KRCT Rocket (AM 900, golden-age science fiction), KRIE Prairie (AM 1070, westerns), WJBX The Jukebox (AM 1170, records of 1900 to 1925, a year a week), KAPO Mission Control (AM 1200, NASA's mission feed), WHAH Laugh Line (AM 1240, golden-age comedy), WGPN The Gramophone (AM 1340, 78 rpm records from 1898), WPGE Story Hour (AM 1500, short stories and poems read aloud), WNOT Nocturne (FM 89.5, classical, complete works), KFRF Free Form (FM 93.3, netlabel music under Creative Commons), KTPA The Taper's Section (FM 101.9, full concerts from the Live Music Archive) and 6925 (shortwave, pirates and numbers stations). From Monday 11 January 2027 two more share AM 840: KOTW Hometown Radio by day and WEMP News/Talk by night.
+- **Controls:** drag the dial or the tuning knob; press a preset, or hold one to save the station you're on; seek; switch bands; power. Keyboard: ← → to tune (Shift seeks), 1–6 for presets (Shift saves), B for bands, Space for power. One tuning pointer serves all three bands, and power comes first (the owner's decisions).
 - **Finding something to hear:** the radio's rules stay (programs play on schedule; nothing is skipped or chosen), and lists make stations easy to find: the "On the dial" list and the Radio Log switch the radio on and tune it in one tap.
 - **Station sound:** each station's breaks use its own recorded announcer and jingles; the page's own sounds (the ID chime, the interval tune) and every recording are matched in loudness. iPhone and iPad play the audio directly, so the page cannot set their volume. The phone's lock screen shows what's playing.
-- **Reporting:** a Report link on the radio's card opens a GitHub issue form with what was playing filled in.
-- **Technical:** one static page on GitHub Pages; no server until a planned Cloudflare Worker (the listener's city and weather, Phase 3). Playback must keep going with the screen locked on iPhone and Android. Budget is $0 a month before launch.
+- **Reporting:** a Report link on the radio's ticket writes an email to the site, in the listener's own mail app, with what was playing filled in.
+- **Technical:** one static page on GitHub Pages, with no server. Playback must keep going with the screen locked on iPhone and Android. Budget is $0 a month before launch.
 - **Rights:** programs are not hosted here; only the stations' announcements and jingles are. Every station carries rights notes, and jingle beds are public domain.
 - **Terminology:** station, call letters, legal ID, sweeper, jingle, bed, station break, preset, band, dial, Radio Log, "On the dial".
-- **Undecided:** the first new stations (Mission Control, National Jukebox, Numbers & Pirates) come after the announcement and jingle systems are live; the listener's city in the IDs and weather wait for Phase 3; the domain name isn't chosen.
+- **Deferred:** a live and local station, with the listener's own city in the IDs and the weather (the owner, 27 December 2026). Instead the stations keep their cities, and from 11 January 2027 twelve of them give their own city's weather from the year of one of their shows, about once an hour between programs (`docs/weather.md`).
 
 ## Brand Commitments
 
 - Name: Needle & Dial.
-- Call letters are fictional. W stations are licensed to New York and K stations to Los Angeles, until the listener's city arrives in Phase 3.
+- The logo (Matt, 27 December 2026): the needle as a red tower, standing through the dial, a long low house whose windows are its marks. It goes wherever the site stands for itself: beside its name, its icon, what a shared link shows, and its accounts on other networks (DESIGN.md).
+- Each station has a poster of its own: four inks, a building that is the station, and a face for its call letters (DESIGN.md).
+- Call letters are fictional. W stations are licensed to New York and K stations to Los Angeles, and three have a town of their own: WJBX Camden, New Jersey, KAPO Houston and KOTW Ottumwa, Iowa. The stations keep their cities and their IDs (the owner, 27 December 2026).
 - Each station has its own synthetic announcer voice (Kokoro) and jingles; the scripts are in `tools/voices/scripts.txt`. The site says the voices are synthetic.
 - Needle & Dial is a prototype, not affiliated with the Internet Archive, and asks listeners to donate to the Archive.
 
 ## Evidence on Hand
 
-- The working prototype at https://mattforney.github.io/needle-and-dial/, the ten stations' catalogs (`catalog/`), 80 approved announcements (`audio/announcements/`) and 29 approved jingles (`audio/jingles/`).
+- The site at https://needleanddial.com/, in its testers' beta (public beta Monday 11 January 2027, launch Monday 1 February 2027), the stations' catalogs (`catalog/`), and their approved announcements and jingles (`audio/`).
 - There are no testimonials, listener numbers, press or usage data; nothing may claim them.
 
 ## Product Principles
@@ -68,5 +70,5 @@ Four things together, each one confirmed as something every design decision prot
 
 ## Accessibility & Inclusion
 
-- The redesign must pass Impeccable's audit and a keyboard and screen-reader check before it ships (the roadmap's Gate C).
-- Every control already has a keyboard path (listed above), which the redesign must keep.
+- Every change to the look must pass the keyboard, screen-reader and contrast checks (Gate C, `tools/gate_c.js`), which CI runs.
+- Every control has a keyboard path (listed above), and keeps it.

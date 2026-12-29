@@ -1,4 +1,5 @@
 // src/page/07-soft-id.js, part of the page's own script (audit M9): the soft legal ID over a program of music, the limiter switch, shortwave's static.
+// SPDX-License-Identifier: MPL-2.0
 /* The soft legal ID (src/engine.js softWeek; Matt's idea and call, 30 Nov). Where a program of music runs through the
    top of the hour, the recording playing then carries the moment (sid), and the station's plain legal ID is read over
    it at :00 (annSoft), the voice alone, while the program plays on. Through Web Audio the voice is mixed into the
@@ -144,8 +145,8 @@ function initAudio() {
   el.addEventListener('playing', () => {
     A.lockRetry = 0;
     let note = '';
-    if (A.seekAt) { const s = (performance.now() - A.seekAt) / 1000, lag = wantPos() - el.currentTime; A.seekAt = 0; noteLoad(s); note = ` after ${s.toFixed(1)} s, ${Math.abs(lag).toFixed(1)} s ${lag >= 0 ? 'behind' : 'ahead of'} the schedule`; }
-    else if (A.kind === 'media' && A.shown !== A.src) note = ` from ${el.currentTime.toFixed(1)} s (start point ${A.skip.toFixed(1)} s), ${sched(el.currentTime)}`;
+    if (A.seekAt) { const s = (performance.now() - A.seekAt) / 1000, lag = wantPos() - here(); A.seekAt = 0; if (!A.piece) noteLoad(s); note = ` after ${s.toFixed(1)} s, ${Math.abs(lag).toFixed(1)} s ${lag >= 0 ? 'behind' : 'ahead of'} the schedule`; }
+    else if (A.kind === 'media' && A.shown !== A.src) note = ` from ${here().toFixed(1)} s (start point ${A.skip.toFixed(1)} s), ${sched(here())}`;
     if (A.kind === 'media' && A.shown !== A.src) { fadeIn(); archiveAnswered(A.src); }
     if (A.shown !== A.src) { A.shown = A.src; dlog('playing ' + A.kind + note); }
     else if (A.waitAt) dlog(`back after ${((performance.now() - A.waitAt) / 1000).toFixed(1)} s of buffering`); // for tools/check_log.js

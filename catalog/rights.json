@@ -1,13 +1,13 @@
 {
- "made": "2026-12-22",
+ "made": "2026-12-29",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 32,
-  "creative commons": 386,
-  "items": 5314,
-  "no licence stated": 2291,
-  "public domain dedication": 188,
-  "public domain mark": 2417
+  "cc0": 40,
+  "creative commons": 563,
+  "items": 12205,
+  "no licence stated": 8954,
+  "public domain dedication": 312,
+  "public domain mark": 2336
  },
  "other licences": {},
  "licences": {
@@ -115,9 +115,17 @@
    "CC BY-ND 2.0 UK",
    "https://creativecommons.org/licenses/by-nd/2.0/uk/"
   ],
+  "by-nd/3.0": [
+   "CC BY-ND 3.0",
+   "https://creativecommons.org/licenses/by-nd/3.0/"
+  ],
   "by-nd/3.0/de": [
    "CC BY-ND 3.0 DE",
    "https://creativecommons.org/licenses/by-nd/3.0/de/"
+  ],
+  "by-nd/3.0/us": [
+   "CC BY-ND 3.0 US",
+   "https://creativecommons.org/licenses/by-nd/3.0/us/"
   ],
   "by-nd/4.0": [
    "CC BY-ND 4.0",
@@ -160,6 +168,58 @@
   "001netlabel-jazz-01-recorcholis": [
    "by-nc-nd/3.0",
    "Claudio Perez P. 001 Records Netlabel"
+  ],
+  "0707TheRogueUnitNov.92006": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "1110KbndRadioNews05-07-10TakeFiveBethlehemInnUpdate": [
+   "by-nd/3.0/us",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNews10-14-10TakeFivePhysiciansAgreement": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNews10-19-10TakeFiveHydroVolt": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNews11-11-10TakeFiveParkwaySafety": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNews11-12-10TakeFiveHomelessness": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNews11-4-10TakeFiveRepresentativeGeneWhisnantOnSplit": [
+   "by-nd/3.0",
+   "1110 KBND Radio News"
+  ],
+  "1110KbndRadioNews7-20-10RegionalHealthAuthority": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
+  ],
+  "1110KbndRadioNewsTakeFive03-15-10OregonCongressmanGregWaldenOn": [
+   "by-nd/3.0/us",
+   "1110 KBND Radio News"
+  ],
+  "1110KbndRadioNewsTakeFive03-16-10CougarHunting": [
+   "by-nd/3.0/us",
+   "1110 KBND Radio News"
+  ],
+  "1110KbndRadioNewsTakeFive05-10-10PartnersInProsecution": [
+   "by-nd/3.0/us",
+   "1110 KBND Radio News"
+  ],
+  "1110KbndRadioNewsTakeFive06-04-10LoanRefinance": [
+   "by-nd/3.0/us",
+   "1110 KBND Radio News"
+  ],
+  "1110KbndRadioNewsTakeFive09-23-10Agewise": [
+   "by-nd/3.0",
+   "1110 kbnd radio news"
   ],
   "12rec.024": [
    "by-nc-sa/2.5",
@@ -213,6 +273,10 @@
    "Rob Chapman"
   ],
   "25.12.66-mike-a-and-dlt-part-2": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
+  "390_20240203": [
    "by-nd/4.0",
    "Rob Chapman"
   ],
@@ -290,15 +354,14 @@
    "by-sa/3.0",
    "Gianluca Luisi / onclassical.com"
   ],
+  "Allied_Radio_Artists_radio_jingles": [
+   "by-nc-nd/3.0"
+  ],
   "BLUnderwood_The_Maze_of_Shadows": [
    "by-nc/2.5",
    "BLUnderwood"
   ],
   "BOCHF6.925MHz30AUG132315Z": [
-   "by-nc-sa/3.0",
-   "SWLing.com"
-  ],
-  "BOCHF6.92MHz01SEP130220Z": [
    "by-nc-sa/3.0",
    "SWLing.com"
   ],
@@ -317,6 +380,22 @@
   "BSXE0002": [
    "by-nc-nd/3.0",
    "Tha Silent Partner"
+  ],
+  "BaR08041949": [
+   "by-nc-nd/3.0",
+   "BNRToast"
+  ],
+  "BaR19490802": [
+   "by-nc-nd/3.0",
+   "BNRToast"
+  ],
+  "BaR19490901": [
+   "by-nc-nd/3.0",
+   "BNRToast"
+  ],
+  "BaR19490902": [
+   "by-nc-nd/3.0",
+   "BNRToast"
   ],
   "BachOrganWorksByJamesKibbie": [
    "by-nc-nd/3.0",
@@ -338,6 +417,10 @@
    "by-sa/2.0/uk",
    "Martha Goldstein"
   ],
+  "BnRWHDH08111949": [
+   "by-nc-nd/4.0",
+   "BNRToast"
+  ],
   "Brass_Islands_of_Dub": [
    "by-nc-nd/3.0",
    "Mikuś"
@@ -356,10 +439,6 @@
   "COMPLETE_MOZART_PIANO_SONATAS": [
    "by-nc-nd/2.5",
    "Mr. S D Rodrian"
-  ],
-  "ChannelZ6.925MHz29NOV130940Z": [
-   "by-nc-sa/3.0",
-   "SWLing.com"
   ],
   "Complete_Chopin_Nocturnes": [
    "by-nc-nd/2.5",
@@ -456,6 +535,9 @@
    "by-nc-nd/4.0",
    "Jazz One Beats"
   ],
+  "DavidLynchSoundtracks": [
+   "by-nc-nd/3.0"
+  ],
   "Delta050664S1T3X": [
    "by/3.0"
   ],
@@ -476,6 +558,10 @@
    "by-nc-nd/2.0",
    "East Island"
   ],
+  "EarthFirstRadio": [
+   "by-nc-nd/3.0/us",
+   "Earth First! Radio"
+  ],
   "EnglishManShortwaveNumbersStation27May2012": [
    "by-nc-sa/3.0",
    "SWLing.com"
@@ -483,6 +569,9 @@
   "EntertainmentForTheBraindead-Roadkillaaahh.009": [
    "by-nc-sa/3.0",
    "Julia Kotowski"
+  ],
+  "FolkHorror": [
+   "by-nc-nd/3.0"
   ],
   "HILIV003": [
    "by-nc-nd/3.0",
@@ -557,6 +646,10 @@
   "Liebestraum": [
    "by/2.0/uk"
   ],
+  "LiquidRadio-ShortwavePirateRadio-16December2012": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
   "LovelyBallet001": [
    "by-nc-nd/3.0",
    "Presented By The Silent Ballet"
@@ -599,6 +692,14 @@
    "by-nc/3.0",
    "Melcher Tschiemer"
   ],
+  "MindsEar001Headcheese": [
+   "by-nc/3.0",
+   "Ernestus Jiminy Chald"
+  ],
+  "MindsEar041Skinless": [
+   "by-nc/4.0",
+   "Ernestus Jiminy Chald"
+  ],
   "NS019": [
    "by-nc-sa/4.0",
    "pEACEFANg"
@@ -623,6 +724,78 @@
    "by-nc-sa/4.0",
    "Art Sonic"
   ],
+  "NightRide-V100-PoliceSpying": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V101-UrbanExploration": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V102-JunkDrawer": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V103-ThatTimeIAlmostDied": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V104-ResistanceRedux": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V13-PlayingWithFire": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V26-RisingWater": [
+   "by-nc-sa/3.0/us",
+   "Night Ride"
+  ],
+  "NightRide-V30-Trainhopping": [
+   "by-nc-sa/3.0",
+   "Night Ride - Wes Modes"
+  ],
+  "NightRide-V35-Security": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V42-Numbers": [
+   "by-nc-sa/3.0/us",
+   "Night Ride"
+  ],
+  "NightRide-V47-MadScientist": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V55-PointOfView": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V57-Resistance": [
+   "by-nc-sa/3.0/us",
+   "Night Ride"
+  ],
+  "NightRide-V59-Fight": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V64-Watts": [
+   "by-nc-sa/3.0/us",
+   "Night Ride"
+  ],
+  "NightRide-V84-Homeless": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "NightRide-V99-TheAirbornToxicEvent": [
+   "by-nc-sa/3.0",
+   "Night Ride"
+  ],
+  "Nightride-V29-TheImpossibleReallyExists": [
+   "by-sa/3.0/us",
+   "Night Ride"
+  ],
   "NumbersStation--6949Khz": [
    "by-nc-sa/3.0",
    "SWLing.com"
@@ -636,6 +809,10 @@
    "Old Time Radio Researchers Group"
   ],
   "OTRR_Black_Museum_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Blue_Beetle_Singles": [
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
@@ -777,6 +954,10 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Magic_Island_Singles": [
+   "by-nc-nd/2.5",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Mel_Blanc_Singles": [
    "by-nc-nd/3.0",
    "Old Time Radio Researchers Group"
@@ -865,8 +1046,68 @@
    "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
   ],
+  "OTRR_Strange_Dr_Weird_Singles": [
+   "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
   "OTRR_Suspense_Singles": [
    "by-nc-nd/3.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1942": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1943": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1944": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1948": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1952": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1954": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1955": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1956": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1957": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1958": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1959": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1960": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1961": [
+   "by-nc-nd/4.0",
+   "Old Time Radio Researchers Group"
+  ],
+  "OTRR_Suspense_Singles_By_Year_1962": [
+   "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
   ],
   "OTRR_The_Devil_And_Mr_O_Singles": [
@@ -893,6 +1134,48 @@
    "by-nc-nd/2.5",
    "Old Time Radio Researchers Group"
   ],
+  "OTR_DICKTRACY": [
+   "by-nc-nd/3.0/us"
+  ],
+  "OtherSideOfTheTracksAcidWesterns": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksAngeloBadalamenti": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksEightiesElectro": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksFellini": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksGiallo": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksIrokeKayokyoku": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksKrautrockFilmScores": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksOnFrscMysticalAustralia": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksPianoThemes": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksVintageSurfSoundtracks": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideOfTheTracksZdenekLiska": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideoftheTracksOuterSpace": [
+   "by-nc-nd/3.0"
+  ],
+  "OtherSideoftheTracksonFRSCAlainGoraguer": [
+   "by-nc-nd/3.0"
+  ],
   "Otrr_Dangerous_Assignment_Singles": [
    "by-nc-nd/4.0",
    "Old Time Radio Researchers Group"
@@ -904,12 +1187,16 @@
   "PL007": [
    "by-nc-nd/2.5/ch"
   ],
+  "PirateCatRadio-theBlurtAndErnoShow": [
+   "by-nc-nd/3.0",
+   "Paul Arensburg"
+  ],
   "PoodleplayArkestra-TheoryOfColour": [
    "by-nc-nd/3.0",
    "Poodleplay Arkestra"
   ],
-  "RadioPaisano6.925MHz11OCT132330Z": [
-   "by-sa/3.0",
+  "RadioRoninShortwave-Friday10-06-2012": [
+   "by-nc-sa/3.0",
    "SWLing.com"
   ],
   "Ray_Garrido_-_Tropicotrip": [
@@ -920,7 +1207,22 @@
    "by-nc-nd/3.0",
    "Koan"
   ],
+  "SfLeagueOfPissedOffVotersRadio109MelissaGriffinsElectionPreview": [
+   "by-nc-sa/3.0/us",
+   "SF League of Pissed off Voters on Pirate Cat Radio"
+  ],
+  "SfLeagueOfPissedOffVotersRadioAshrafCassiemWesternCape": [
+   "by-nc-sa/3.0/us",
+   "SF League of Pissed off Voters on Pirate Cat Radio"
+  ],
+  "SfLeagueOfPissedOffVotersRadioWriterStephenElliotMayorAgnos": [
+   "by-nc-sa/3.0/us",
+   "SF League of Pissed off Voters on Pirate Cat Radio"
+  ],
   "SixtySixNorth_ConvergenceVol1": [
+   "by-nc-nd/3.0"
+  ],
+  "SpyFilmSamples": [
    "by-nc-nd/3.0"
   ],
   "Starfrosch-DubLife": [
@@ -930,13 +1232,83 @@
    "by-nc-sa/3.0",
    "Mastertoaster Recordings"
   ],
+  "TheClock": [
+   "by-nc-sa/2.5",
+   "The Clock"
+  ],
+  "TheCrystalShip6.925504MHz26Feb130": [
+   "by-nc-sa/3.0",
+   "swling.com"
+  ],
   "TheDangerGirlStarship-Teenager": [
    "by-nc-nd/3.0",
    "The Danger Girl Starship"
   ],
+  "TheRogueUnit3-2-07": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "TheRogueUnit5-4-07": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "TheRogueUnit6-1-07": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "TheThinManOTR": [
+   "by-nd/3.0"
+  ],
   "The_Four_Seasons_Vivaldi-10361": [
    "by-sa/3.0",
    "John Harrison with the Wichita State University Chamber Players, John Harriso…"
+  ],
+  "ThereminsInFilm": [
+   "by-nc-nd/3.0"
+  ],
+  "TodayInHistoryFriFeb192016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryFriJan222016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryMonFeb082016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryMonJan112016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryThuFeb112016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryThuJan282016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryTueFeb022016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryTueFeb232016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryTueJan122016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryWedFeb172016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "TodayInHistoryWedJan272016": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
   ],
   "UNIDPirate6.955MHz31DEC132200Z": [
    "by-nc-sa/3.0",
@@ -950,6 +1322,10 @@
    "by/2.5",
    "1984"
   ],
+  "UnidPirateRadioStation-6925KhzAm-08dec12": [
+   "by-nc-sa/3.0",
+   "SWLing.com"
+  ],
   "Vkrsnl037CandlegravityAMomentForMyself": [
    "by-nc-nd/3.0",
    "Candlegravity"
@@ -962,9 +1338,9 @@
    "by-nc-nd/3.0",
    "Ishtar"
   ],
-  "WolverineRadio-ShortwavePirateRadio-6.925Mhz-17Feb13": [
-   "by-nc-sa/3.0",
-   "SWLing.com"
+  "aa-13.12.67": [
+   "by-nd/4.0",
+   "Buster Pearson"
   ],
   "aa-14.12.67": [
    "by-nd/4.0",
@@ -1009,6 +1385,10 @@
   "badpanda096": [
    "by-nc-sa/3.0",
    "memotone"
+  ],
+  "banquetcanningspotaculars": [
+   "by-nc-nd/4.0",
+   "D\"arcy Advertising, St Louis, MO USA"
   ],
   "basket-case-02": [
    "by-nc-nd/4.0",
@@ -1101,6 +1481,14 @@
   "ca485_dv": [
    "by-nc-nd/3.0",
    "Diversion Voice"
+  ],
+  "caroline-6-hrs": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
+  "christmas-caroline": [
+   "by-nd/4.0",
+   "Rob Chapman"
   ],
   "cocacola125thvarious1980sradiospots": [
    "by-nc-nd/4.0",
@@ -1265,6 +1653,10 @@
    "by-nc-nd/2.0",
    "[frec007]"
   ],
+  "glc1967": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
   "halloween-radiospots": [
    "by-nc-nd/4.0",
    "Demolition Kitchen Video"
@@ -1372,6 +1764,10 @@
    "by-nc-nd/3.0",
    "Various Artists"
   ],
+  "north-1965": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
   "north-american-shortwave-pirates-v1": [
    "by-nd/4.0"
   ],
@@ -1395,7 +1791,23 @@
    "by-nd/3.0/de",
    "E. Davydov"
   ],
+  "perfumed-garden-19.7.67-plus-2": [
+   "by-nd/4.0",
+   "Monni Aldous/Andy Lewis"
+  ],
   "perfumed-garden-22-jul-67": [
+   "by-nd/4.0",
+   "Monni Aldous/Andy Lewis"
+  ],
+  "pg-12-july": [
+   "by-nd/4.0",
+   "Monni Aldous/Andy Lewis"
+  ],
+  "pg-14-july": [
+   "by-nd/4.0",
+   "Monni Aldous/Andy Lewis"
+  ],
+  "pg-18-july": [
    "by-nd/4.0",
    "Monni Aldous/Andy Lewis"
   ],
@@ -1445,6 +1857,198 @@
   "qd4235": [
    "by-nc/2.5"
   ],
+  "radio4all-100077": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-100277": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101422": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101426": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101430": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101434": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101438": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101444": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-101452": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-107773": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
+  "radio4all-107944": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
+  "radio4all-111704": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
+  "radio4all-113517": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113518": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113519": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113520": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113521": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113522": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113523": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113524": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113525": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113526": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113527": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113528": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113529": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113530": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113531": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113532": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113533": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113534": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113535": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113536": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113537": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113538": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113561": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113562": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-113563": [
+   "by-nc-nd/3.0",
+   "KCHW FM"
+  ],
+  "radio4all-121623": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
+  "radio4all-121698": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
+  "radio4all-96073": [
+   "by-nc-sa/3.0",
+   "Danny Hensley"
+  ],
+  "radio4all-97012": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97127": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97239": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97346": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97452": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97543": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97642": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
+  "radio4all-97843": [
+   "by-nc-nd/3.0",
+   "Out of the Woods Radio"
+  ],
   "rain014": [
    "by-nc-nd/2.5",
    "Martin Dot"
@@ -1456,6 +2060,14 @@
   "rco20101205": [
    "by-nc-nd/3.0/us",
    "Eric Pancer"
+  ],
+  "rni-raid-sunday-1": [
+   "by-nd/4.0",
+   "Rob Chapman/Buster Pearson"
+  ],
+  "rni-ray-cooper": [
+   "by-nd/4.0",
+   "Buster Pearson"
   ],
   "rocky-horror-picture-show-radiospots": [
    "by-nc-nd/4.0",
@@ -1523,6 +2135,10 @@
    "by-nc-sa/3.0",
    "Zero Call"
   ],
+  "stranger_mutiny_radio": [
+   "by-nc-sa/4.0",
+   "The Stranger"
+  ],
   "sub048": [
    "by-nd-nc/1.0",
    "Zen Savauge"
@@ -1542,6 +2158,86 @@
   "the-captains-bags": [
    "by-nd/4.0",
    "Captain Ganja"
+  ],
+  "the-rogue-unit-4-6-2007": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "therogueunit61808": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "therogueunit82907": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "therogueunitfinalshow10-22-08": [
+   "by-nc-nd/4.0",
+   "The Commander"
+  ],
+  "tihpodcastFriFeb052021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastFriJan152021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastFriJan292021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastMonFeb012021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastMonFeb152021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastMonFeb262018": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastMonJan142019": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastMonJan202020": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastSatJan262019": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastSunFeb032019": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastSunFeb092020": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastSunFeb252018": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastThuFeb242022": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastTueFeb162021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastTueJan212020": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
+  ],
+  "tihpodcastWedFeb102021": [
+   "by-nc-sa/4.0",
+   "Matt Greene"
   ],
   "top.12": [
    "by-nc-nd/3.0",
@@ -1655,12 +2351,13 @@
    "by-nc-nd/3.0",
    "Eric Pancer"
   ],
-  "voiceofcommunism": [
-   "by-nd/4.0"
-  ],
   "waag_rel149": [
    "by-nc-nd/4.0",
    "Cousin Silas"
+  ],
+  "wrigleysspearmintgumradiospots": [
+   "by-nc-nd/4.0",
+   "Wm Wrigley Jr Company"
   ]
  }
 }

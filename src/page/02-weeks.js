@@ -1,4 +1,5 @@
 // src/page/02-weeks.js, part of the page's own script (audit M9): the weeks the page plays: this week's and those drafted, their stations' records, the Jukebox's, a later week as it comes.
+// SPDX-License-Identifier: MPL-2.0
 // The weeks the page plays (audit A3, 4 Dec): this week's schedule and any drafted for later weeks. On the site each
 // is a file of its own beside the page (dist/weeks/, named by its content, so a browser's copy of an older week is
 // never taken for it), which the head asks for as it is read (EARLY_WEEKS), so it comes alongside the page; the radio
@@ -76,7 +77,7 @@ async function loadWeeks(list) {
 // that are. A station whose file isn't in yet waits off the dial (LATE) and comes on as it arrives (partsIn); one
 // that doesn't come is asked for again 2, 10 and 60 seconds on, then every five minutes, as a week's file is. A file
 // not there at all is one a newer build replaced: before the radio starts the page loads that build, once, as for a
-// week's file; after, the hourly check (checkBuild) sees to it.
+// week's file; after, the check for a newer build (checkBuild) sees to it.
 const PARTS = {}, PART_BUSY = new Map(), PART_WAIT = 2500, PART_NAPS = new Set(), CRATES = new Map(); // CRATES: the Jukebox's records by week, once in
 let PARTS_LIVE = false, PARTS_T = 0; // the radio started: a part in from now on is put in place (partsIn), soon after
 const partsSoon = () => { if (!PARTS_T) PARTS_T = setTimeout(() => { PARTS_T = 0; partsIn(); }, 150); };
@@ -128,7 +129,6 @@ const STATIONS_ALL = STATIONS.slice(), LATE = new Map(), OFF = new Set();
 const snapFor = (w) => SNAPS.reduce((p, s) => (s.week <= w ? s : p), SNAPS[0]);
 const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
 const andList = (a) => (a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
-const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 // The years in the station table's lines that move at New Year's: {last} in the Gramophone's format line, the year of
 // the latest records it plays in week w, and {pd} in a rights line, the latest year whose recordings are in the US
 // public domain that week, 101 before the year the week starts in (tools/ndlib.py gramophone_crate).
@@ -136,7 +136,7 @@ const pdYear = (w) => new Date(weekStart(w) * 1000).getUTCFullYear() - 101;
 const lastYear = (w) => { const ys = (snapFor(w).P.g78 || []).map((r) => +r.y).filter(Boolean); return ys.length ? Math.max(...ys) : pdYear(w); };
 const fmtText = (S, w) => S.fmt.replace('{last}', () => lastYear(w));
 // A station's format line, with the year the Jukebox plays in week w ("this week, 1916").
-const fmtOf = (S, w) => { const y = S.songs && snapFor(w).P[S.songs + 'Year']; return y ? `${fmtText(S, w)} · this week, ${String(y).replace('-', '–')}` : fmtText(S, w); };
+const fmtOf = (S, w) => { const y = S.songs && snapFor(w).P[S.songs + 'Year']; return y ? `${fmtText(S, w)}: this week, ${String(y).replace('-', '–')}` : fmtText(S, w); };
 // The Jukebox's records: a file for each week beside the page (the build's crates), fetched once the page is up, so
 // the page stays as light as it was. Each goes into its week's catalog as the snapshot's own lists did (levels,
 // load gap, files held out); when this week's are in, the station comes on the dial. A file that doesn't come is
