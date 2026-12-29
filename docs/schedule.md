@@ -287,6 +287,30 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     there is, ten of them The Alan Young Show's. Of the other sets' 39, 21 gave way, 14 only run loud, and four stay
     damaged: The Weird Circle's "The Oblong Box" (one pop), The Six Shooter's "Revenge at Harness Creek" (its last
     second), The Lone Ranger's "Stingaree", and Secrets of Scotland Yard's "Romantic Murderer", which breaks off.
+- The other 110 series came from the OTRR's sets, many of them at 32 or 64 kb/s, and collectors have posted clearer
+  transfers of a good few since: the Ron Bowser–John Dunning Project, the Suspense, Whistler, Big Story and Casey
+  Projects, a set of Gunsmoke at 256 kb/s. The clearest copy of each show airs (Matt's yes, 28 Dec 2026), at Christmas and
+  Easter too: 3,372 of the 13,399 gave way.
+  - `research/comedies/clearer.py` finds them. `older.json` has each series' other sets, those with three of its shows or
+    more, and how the radio index opens its titles. A show's copies are the files of its date there, and of its title.
+  - Four shows of each series were measured first, in every copy, as `hear.py` does it (`library-survey.yml`'s `clearest_`
+    parts), which left out the sets that sounded clearly worse than what was on. Then every show was, in its few most
+    promising copies (the `clearer_` parts). A run takes up only what the earlier ones haven't settled.
+  - A copy takes the place of the one on the air if it sounds clearly better (`MORE`), and by more than that if its bit rate
+    is under 48 kb/s and the other's isn't, or if it lacks some of the show, its commercials for one (`CUT`); or if it's
+    whole, or fits the clock, where the other isn't or doesn't, and sounds about as good. What collectors write in a file's
+    name counts too (`NOTES`): a disc that skips, an opening that's missing, a station that played it again in 1974 with
+    commercials of its own. One too long for the next show to wait for never does (`LATE`).
+  - A speech recognizer first hears a minute of both, a third of the way in, and one nearer the end if that leaves it open,
+    to be sure they're one broadcast, and the copy's opening, for a host of our own day. Where the two differ in length by 3
+    in a hundred or more, the times of the words they share tell which runs slow or fast (`timed`; the `clearpace_` parts do
+    it for those an earlier run heard without). The right speed is the one at which either copy comes nearer to a show's
+    length, and a copy at another has to sound far better (`astray`).
+  - `clearer.py --swaps` lists them in `research/library/clearer_swaps.json.gz`, and `build.py otr` and `build.py christmas`
+    put them on the air, each under its set's title and date (Easter's are changed in `research/easter/picks.json`). A
+    series goes on from the episode it had reached, whichever copy of it was on (`_otr_start` in `tools/ndlib.py`).
+    `never` in `older.json` names a copy that isn't to be used, and why. One that a later list hasn't any more, say because
+    measuring it found it damaged, is under `back` there, and the build puts the set's own recording on the air again.
 
 ## Rocket's hour of science
 
