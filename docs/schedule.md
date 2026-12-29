@@ -270,8 +270,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   Challenge of the Yukon, Melody Ranch, The Roy Rogers Show, Buck Rogers and Murder at Midnight.
   `research/classics/series.json` has their uploads, dates and titles, its `README.md` says what's in and what was left
   out, and `build.py otr` takes their recordings from `research/library/classicpicks.json.gz`. Of two copies that sound
-  nearly alike, the one kept is the one that fits its half hour. Of the 6,109 broadcasts, 65 went to a sound copy once
-  they were measured from end to end, and 10 damaged ones stay, for want of a better. The measuring also says how long a
+  nearly alike, the one kept is the one that fits its half hour. Of the 5,985 that play all year, 65 went to a sound copy
+  once they were measured from end to end, and 10 damaged ones stay, for want of a better. The measuring also says how long a
   recording really is, where its page has it wrong (`lengths` in `hear.py`), and a sound copy goes before a damaged one
   that's only a little clearer.
 - A damaged recording gives way to a sound copy of the same broadcast on all five stations, and where the Archive has

@@ -211,14 +211,15 @@ def listed():
     items, cfgs, out, hurt = read(FOUND)['items'], config(), [], hear.faults()
     worse = {at for at, g in gained().items() if promise(*at) < WORSE and max(g) < MORE}
     with open(hear.MEASURED, encoding='utf-8') as f:
-        rate = {(m['id'], m['f']): m['kbps'] for m in json.load(f)['files'] if m.get('kbps')}
+        full = {(m['id'], m['f']): m for m in json.load(f)['files'] if m.get('dur')}
     for name, shows in aired().items():
         found = held(name, cfgs[name], items)
         known = {(c['i'], c['f']): c for c in found}
         for e, cs in zip(shows, matched(name, shows, found), strict=True):
-            its = {**known.get((e['i'], e['f']), {'i': e['i'], 'f': e['f'], 'x': bool(copies.INDEX.match(e['i']))}), 's': round(e['secs'])}
-            its['k'] = rate.get((e['i'], e['f'])) or its.get('k') or 0
-            room, seen, others = slot(e['secs']), [its], []
+            m = full.get((e['i'], e['f']), {})  # what it really runs: a page guesses at the length of a file whose bit rate varies
+            its = {**known.get((e['i'], e['f']), {'i': e['i'], 'f': e['f'], 'x': bool(copies.INDEX.match(e['i']))}), 's': round(m.get('dur') or e['secs'])}
+            its['k'] = m.get('kbps') or its.get('k') or 0
+            room, seen, others = slot(its['s']), [its], []
             for c in sorted(cs, key=lambda c: (c['x'], -c['k'], c['i'], c['f'])):  # a set's before the radio index's of the same file
                 poor = (name, c['i']) in worse or c['x'] and hear.tier(c['k']) < hear.tier(its['k']) and (its['i'], its['f']) not in hurt
                 if not poor and not any(abs(o['s'] - c['s']) <= 1 and abs(o['k'] - c['k']) <= 1 for o in seen):
@@ -246,10 +247,10 @@ def sampled(rows, sources):
     return out
 
 
-def chosen(row, sample=False):
+def chosen(row, sample=False, secs=None):
     """The copies of a show to measure: the one on the air, and the few that promise most, by what the sample found of their
-    sets and by bit rate."""
-    cs = as_copies(row)
+    sets and by bit rate. secs: how long an earlier run found they are (before())."""
+    cs = [{**c, 's': min(c['s'], (secs or {}).get((c['i'], c['f']), c['s']))} for c in as_copies(row)]
     if sample:  # one of each source, the best bit rates first
         out, seen = [cs[0]], {cs[0]['i']}
         for c in sorted(cs[1:], key=lambda c: (-hear.tier(c['k']), c['x'], -c['k'])):
@@ -295,15 +296,17 @@ def minute(c, other, at, rate):
 
 
 def before():
-    """What earlier runs found: how each copy sounds, {(item, file): hear.quality()}, and what was heard of each pair, {(the one
-    on the air, the other): its row}."""
-    sounds, pairs = {}, {}
+    """What earlier runs found: how each copy sounds, {(item, file): hear.quality()}; what was heard of each pair, {(the one on
+    the air, the other): its row}; and how long each copy runs, {(item, file): seconds}, where its page has it longer."""
+    sounds, pairs, secs = {}, {}, {}
     for p in sorted(glob.glob(os.path.join(LIBRARY, 'clear*_[0-9]*.json.gz'))):
         for r in read(p)['shows']:
             at = [tuple(c[:2]) for c in r['c']]
             sounds.update({k: c[4] for k, c in zip(at, r['c'], strict=True) if c[4]})
             pairs.update({(at[0], at[h['n']]): h for h in r.get('heard', [])})
-    return sounds, pairs
+            for k, c in zip(at, r['c'], strict=True):
+                secs[k] = min(c[2], secs.get(k, c[2]))
+    return sounds, pairs, secs
 
 
 def sounding(cs, sounds, off, lens):
@@ -329,14 +332,20 @@ def settled(cs, qs, slot, pairs):
     return True, None
 
 
-def measured(rows, sample, sounds, pairs):
+def measured(rows, sample, sounds, pairs, secs):
     """Each row's copies, measured, a few rows ahead of whoever takes them, with what's to be heard of each: whichever is first."""
     import listen
     t0, off, lens = time.time(), hear.faults(), hear.lengths()
 
     def fetched(r):
-        cs, words = chosen(r, sample), {}
-        known = {(c['i'], c['f']): sounds.get((c['i'], c['f'])) or hear.measured(c) for c in cs}
+        cs, words, known = chosen(r, sample, secs), {}, {}
+        for c in cs:
+            q = sounds.get((c['i'], c['f'])) or hear.measured(c)
+            if not q:  # a file that ends well before its page says, perhaps: a third sooner
+                short = {**c, 's': c['s'] * 2 // 3}
+                if q := hear.measured(short):
+                    c['s'] = short['s']
+            known[c['i'], c['f']] = q
         qs = sounding(cs, known, off, lens)
         ns = [] if sample else better(cs, qs, r['slot'])
         try:
@@ -405,10 +414,10 @@ def swaps():
     """The better copies, for build.py: {year: {station: {series: [[the item, file and seconds of the recording the set has,
     and the better one's], ...]}}, seasons: the same of what plays at Christmas or Easter alone}. A copy plays for one show
     alone, so one that two shows would take goes to neither, and is named: they may be one broadcast that's on the air twice."""
-    (sounds, pairs), off, lens = before(), hear.faults(), hear.lengths()
+    (sounds, pairs, secs), off, lens = before(), hear.faults(), hear.lengths()
     taken, gains, left = defaultdict(list), defaultdict(list), 0
     for r in read(LIST)['shows']:
-        cs = chosen(r)
+        cs = chosen(r, secs=secs)
         qs = sounding(cs, sounds, off, lens)
         done, n = settled(cs, qs, r['slot'], pairs)
         left += not done
@@ -441,18 +450,18 @@ def main():
     part, parts = map(int, [a for a in sys.argv[1:] if not a.startswith('--')][:2])
     sample, t0, done, ears = '--sample' in sys.argv, time.time(), [], None
     out = os.path.join(LIBRARY, f"{'clearest' if sample else 'clearer'}_{part}.json.gz")
-    rows, (sounds, pairs) = read(LIST)['shows'], before()
+    rows, (sounds, pairs, secs) = read(LIST)['shows'], before()
     if sample:
         rows = sampled(rows, lambda i: 'index' if copies.INDEX.match(i) else i)
     else:
         off, lens = hear.faults(), hear.lengths()
-        rows = [r for r in rows if not settled(cs := chosen(r), sounding(cs, sounds, off, lens), r['slot'], pairs)[0]]
+        rows = [r for r in rows if not settled(cs := chosen(r, secs=secs), sounding(cs, sounds, off, lens), r['slot'], pairs)[0]]
         rows.sort(key=lambda r: -max(promise(r['n'], c[0]) for c in r['c'][1:]))  # those with the most to gain first, in case time runs out
         import listen
         ears = listen.Listener()
     mine = rows[(part - 1) % parts::parts]
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} shows', flush=True)
-    for r, cs, qs, ns, words in measured(mine, sample, sounds, pairs):
+    for r, cs, qs, ns, words in measured(mine, sample, sounds, pairs, secs):
         print(f"\n## {r['s']} | {r['n']} | {r['d']} | {r['t']}", flush=True)
         for n, (c, q) in enumerate(zip(cs, qs, strict=True)):
             print(f"{'*' if n == 0 else '+' if n in ns else ' '} {c['k']:3d} kb/s {c['s'] / 60:4.1f} min " + (f"score {hear.score(c, q):5.1f} clean {q['voice'] - q['floor']:4.1f} (voice {q['voice']}, floor {q['floor']}) top {q['top']} clip {q['clip']}{' hurt %.0f' % q['hurt'] if q.get('hurt') else ''}" if q else 'not measured')
