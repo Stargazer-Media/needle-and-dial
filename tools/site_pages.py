@@ -235,9 +235,8 @@ def about(k, pd, last):
         written += (" So is the weather most stations give between shows: their own city's, as NOAA's records have it for the same date in the year "
                     "one of their shows comes from, and the radio marks that too.")
     warned = ' and '.join(f"{esc(s['call'])}'s" for s in alerts_on(k))
-    if warned:
-        written += (f" So are {warned} emergency alerts: a test each month and, on a few days, a warning the "
-                    "National Weather Service gave on that day in 1999, which a computer's voice reads. None is for today, and the real alert tones are never played.")
+    alerts = (f"<p>{warned} emergency alerts are made for the site too: a test each month and, on a few days, a warning the National Weather Service gave "
+              "on that day in 1999, which a computer's voice reads. None is for today, and the real alert tones are never played.</p>\n") if warned else ''
     return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.<span class="app-out"> It can be an app, too: <a href="./#apph">put it on your phone or computer</a>.</span></p>
 <h2>The stations</h2>
 <table class="dial"><thead><tr><th scope="col">Station</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead><tbody>
@@ -251,7 +250,8 @@ def about(k, pd, last):
 <p>Recordings their uploaders shared, under the license each gives where there is one: the radio names it, with the credit it asks for. On the Jukebox and the Gramophone, records published in {pd} or earlier, which are out of copyright in the US. On Nocturne, works published in {pd + 5} or earlier, in recordings their performers put in the public domain or under Creative Commons.</p>
 <p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 558, 87.9 and 6925 play pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
 <h2>What's synthetic</h2>
-<p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written} Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
+<p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written}</p>
+{alerts}<p>Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
 <h2>When something's wrong</h2>
 <p>Press Report by email, under the program's title, while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
 <h2>The code</h2>
