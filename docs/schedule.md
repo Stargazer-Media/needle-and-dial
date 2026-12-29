@@ -652,7 +652,7 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
 - **WEMP's weekdays** (Matt's calls of 10 Dec 2026, night), Eastern: This Morning with Gordon Deal 5 to 6 AM, Imus in
   the Morning 6 to 10, Rush Limbaugh 3 to 6 PM (heard from KOTW's sign-off), Tom Leykis 6 to 10 PM, Phil Hendrie 10 PM to
   1 AM. `tools/wemp_weekdays.py` drafts them from the sixth survey pass's every day of each show
-  (`research/library/<show>.json.gz`, branch `stations-survey-6`): the same date in a year sharing the calendar (1998's
+  (`research/library/<show>.json.gz`): the same date in a year sharing the calendar (1998's
   first, then 2009's and 2015's for 2026); else the same weekday within three days of the date, an original before a
   repeat, the year nearest 1998 first; else the same weekday at the nearest time of year the show has (Gordon Deal's
   playable mornings are June and July 2022's, 29 of them, so from the week of 15 February 2027 they start over: the same

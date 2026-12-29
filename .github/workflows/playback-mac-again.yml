@@ -1,0 +1,38 @@
+# Asks for a Mac again when GitHub had none to give for Playback on a Mac (audit T18, 29 Dec 2026). Such a job ends after
+# fifteen minutes in line without having run a step, and leaves the run red as if a check had failed: 37 of 75 did in the
+# week before. This starts that run's job again, up to three times. A run whose checks failed, or that someone stopped,
+# stays as it ended. It checks nothing out, so it runs nothing of the branch the run was for.
+name: Another Mac for the playback checks
+
+on:
+  workflow_run:
+    workflows: [Playback on a Mac]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  again:
+    if: >-
+      github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 4 &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # starts the job again
+      checks: read # why it ended, in the job's own note
+    steps:
+      - name: Again, if no Mac came
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          for job in $(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN}/jobs" --jq '.jobs[] | select(.conclusion != "success") | .id'); do
+            if gh api "repos/${GITHUB_REPOSITORY}/check-runs/${job}/annotations" --jq '.[].message' | grep -q 'not acquired by Runner'; then
+              gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN}/rerun-failed-jobs" --silent
+              echo "No Mac came for it: asked again" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "It had its Mac, or someone stopped it: it stays as it ended"
