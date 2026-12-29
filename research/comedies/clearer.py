@@ -427,21 +427,21 @@ def paced(part, parts):
         said, _ = ears.model.transcribe(x, language='en', beam_size=1, condition_on_previous_text=False, word_timestamps=True)
         return [(w.start, re.sub(r"[^a-z0-9']", '', w.word.lower())) for s in said for w in s.words or ()]
 
-    def got(job):
-        return job, [minutes(job[1], job[2], at, more, listen.SR) for at, more in PLACES]
+    def got(job, place=0):
+        return job, minutes(job[1], job[2], *PLACES[place], listen.SR)
     mine = todo[part - 1::parts]
     print(f'share {part} of {parts}: {len(mine)} of {len(todo)} pairs', flush=True)
     with ThreadPoolExecutor(6) as pool:
         for ahead in range(0, len(mine), 12):  # a dozen fetched while the last dozen's heard
             for x in [pool.submit(got, job) for job in mine[ahead:ahead + 12]]:
                 try:
-                    (r, a, b, h), places = x.result()
-                    each = [p for p in (pace(*map(words, pair)) for pair in places) if p]
+                    job, pair = x.result()
+                    rate = pace(*map(words, pair)) or pace(*map(words, got(job, 1)[1]))  # the second place, if the first has too few words
                 except Exception as e:  # noqa: BLE001  (one pair mustn't lose the rest)
                     print(f'FAILED {type(e).__name__}: {str(e)[:200]}', flush=True)
                     continue
-                rate = each and min(each, key=lambda p: abs(p - 1)) or None  # where the two places differ, one has something cut out of it
-                print(f"{r['n']} | {r['d']} | {r['t'][:40]} | {a['s'] / 60:.1f} to {b['s'] / 60:.1f} min | pace {each} | {b['f'][-80:]}", flush=True)
+                r, a, b, h = job
+                print(f"{r['n']} | {r['d']} | {r['t'][:40]} | {a['s'] / 60:.1f} to {b['s'] / 60:.1f} min | pace {rate} | {b['f'][-80:]}", flush=True)
                 done.append({**{k: r[k] for k in 'sntd'}, 'slot': r['slot'], 'c': [[c['i'], c['f'], c['s'], c['k'], sounds[c['i'], c['f']]] for c in (a, b)], 'heard': [{'n': 1, 'same': h['same'], 'later': h['later'], 'pace': rate}]})
             if time.time() - t0 > hear.HOURS * 3600:
                 break
