@@ -70,7 +70,6 @@
 "XMinusOne56-10-31073SamThisIsYou.mp3|1745|Sam, This Is You|1956-10-31",
 "XMinusOne56-11-07074AppointmentInTomorrow.mp3|1651|Appointment in Tomorrow|1956-11-07",
 "XMinusOne56-11-21076ChainOfCommand.mp3|1707|Chain of Command|1956-11-21",
-"XMinusOne56-12-05078ThereWillComeSoftRains-ZeroHour.mp3|1779|There Will Come Soft Rains - Zero Hour|1956-12-05",
 "XMinusOne56-12-12079Hostess.mp3|1694|Hostess|1956-12-12",
 "XMinusOne56-12-19080TheReluctantHeroes.mp3|1719|The Reluctant Heroes|1956-12-19",
 "XMinusOne57-01-02082TheMoonIsGreen.mp3|1707|The Moon Is Green|1957-01-02",
@@ -113,21 +112,21 @@
 "XMinusOne57-12-19122DoubleDare.mp3|1202|Double Dare|1957-12-19",
 "XMinusOne58-01-02124PrimeDifference.mp3|1186|Prime Difference|1958-01-02",
 "XMinusOne73-01-27xxxTheIronChancellor.mp3|1568|The Iron Chancellor|"]},
-{"i":"a677c0a3-8319-48de-92f5-481f88c05e21","n":"X Minus One","e":[
-"1955-09-15  The Castaways - aa8c6d089c78a732.mp3|1319|The Castaways|1955-09-15"]},
 {"i":"XMinus1B","n":"X Minus One","e":[
 "xminusone_560703_MrCostelloHero.mp3|1713|Mr Costello, Hero|1956-07-03",
-"xminusone_561010_Colony.mp3|1733|Colony|1956-10-10"]},
+"xminusone_561010_Colony.mp3|1733|Colony|1956-10-10",
+"xminusone_561205_ThereWillComeSoftRainsZHour.mp3|1721|There Will Come Soft Rains - Zero Hour|1956-12-05"]},
 {"i":"2e4012bd-1d49-490b-add4-6855eb0c1746","n":"X Minus One","e":[
 "e0e933ed90f40baaf2b026de642afa196f92bdceecbc9a538eff0d11c30a3c72.mp3|1708|Surface Tension|1956-08-28"]},
 {"i":"X-Minus-One","n":"X Minus One","e":[
 "1957-08-15  At The Post.mp3|1323|At the Post|1957-08-15"]},
 {"i":"c801ff12-a839-4027-816a-6d274366181c","n":"X Minus One","e":[
 "cc2d6f2f5a463cd7d41c87f2dc554f456f05dab5abdf743433ec8f7f5e2b1f24.mp3|1318|Gray Flannel Armor|1958-01-09"]},
+{"i":"a677c0a3-8319-48de-92f5-481f88c05e21","n":"X Minus One","e":[
+"1955-09-15  The Castaways - aa8c6d089c78a732.mp3|1319|The Castaways|1955-09-15"]},
 {"i":"OTRR_Dimension_X_Singles","n":"Dimension X","e":[
 "Dimension_X_1950-04-15__02_WithFoldedHands.mp3|1765|With Folded Hands|1950-04-15",
 "Dimension_X_1950-04-29__04_NoContact.mp3|1467|No Contact|1950-04-29",
-"Dimension_X_1950-05-13__06_AlmostHuman.mp3|1758|Almost Human|1950-05-13",
 "Dimension_X_1950-05-20__07_TheLostRace.mp3|1779|The Lost Race|1950-05-20",
 "Dimension_X_1950-06-10__10_TheGreenHillsOfEarth.mp3|1554|The Green Hills Of Earth|1950-06-10",
 "Dimension_X_1950-06-24__12_DestinationMoon.mp3|1704|Destination Moon|1950-06-24",
@@ -138,11 +137,9 @@
 "Dimension_X_1950-07-28__17_PottersOfFirsk.mp3|1669|Potters Of Firsk|1950-07-28",
 "Dimension_X_1950-08-04__18_PerigisWonderfulDolls.mp3|1749|Perigis Wonderful Dolls|1950-08-04",
 "Dimension_X_1950-08-11__19_TheCastaways.mp3|1809|The Castaways|1950-08-11",
-"Dimension_X_1950-08-18__20_TheMartianChronicals.mp3|1819|The Martian Chronicals|1950-08-18",
 "Dimension_X_1950-08-25__21_TheParade.mp3|1820|The Parade|1950-08-25",
 "Dimension_X_1950-09-08__23_TheOuterLimit.mp3|1678|Dimension-X(#01)Th|1950-09-08",
 "Dimension_X_1950-09-15__24_HelloTomorrow.mp3|1741|Hello Tomorrow|1950-09-15",
-"Dimension_X_1950-09-22__25_DrGrimshawsSanitorium.mp3|1823|Dr Grimshaws Sanitorium|1950-09-22",
 "Dimension_X_1950-09-29__26_AndTheMoonBeStillAsBright.mp3|1780|And The Moon Be Still As Bright|1950-09-29",
 "Dimension_X_1950-10-28__27_NoContact.mp3|1787|No Contact|1950-10-28",
 "Dimension_X_1950-11-05__28_TheProfessorWasAThief.mp3|1821|The Professor Was AThief|1950-11-05",
@@ -172,9 +169,13 @@
 "Dimension X #008 50-05-27 To The Future.mp3|1751|To The Future|1950-05-27",
 "Dimension X #009 50-06-03 The Embassy.mp3|1769|Embassy|1950-06-03",
 "Dimension X #011 50-06-17 There Will Come Soft Rains & Zero Hour.mp3|1760|There Will Come Soft Rain-Zero Hour|1950-06-17",
+"Dimension X #020 50-08-18 The Martian Chronicles.mp3|1666|The Martian Chronicals|1950-08-18",
 "Dimension X #022 50-09-01 The Roads Must Roll.mp3|1744|The Roads Must Roll|1950-09-01",
+"Dimension X #025 50-09-22 Dr. Grimshaw's Sanatorium.mp3|1722|Dr Grimshaws Sanitorium|1950-09-22",
 "Dimension X #038 51-06-24 Child's Play.mp3|1458|Childs Play|1951-06-24",
 "Dimension X #039 51-07-12 Time And Time Again.mp3|1750|Time And Time Again|1951-07-12"]},
+{"i":"1a413d66-5eba-47cf-a00a-87858f7ddd24","n":"Dimension X","e":[
+"Dimension X 500513 06 Almost Human (2) - b9ea42e616a0d228.mp3|1837|Almost Human|1950-05-13"]},
 {"i":"OTRR_Space_Patrol_Singles","n":"Space Patrol","e":[
 "Space_Patrol_52-11-29_009_The_Electronic_Burglar.mp3|1694|The Electronic Burglar|1952-11-29",
 "Space_Patrol_52-12-06_010_The_Space_Shark.mp3|3463|The Space Shark|1952-12-06",
@@ -198,7 +199,6 @@
 "Space_Patrol_54-01-09_067_In_the_Claw_of_Venus.mp3|1728|In the Claw of Venus|1954-01-09",
 "Space_Patrol_54-01-16_068_The_Exiles_from_Denebola.mp3|1516|The Exiles from Denebola|1954-01-16",
 "Space_Patrol_54-01-23_069_The_Martian_Masquerade.mp3|1744|The Martian Masquerade|1954-01-23",
-"Space_Patrol_54-01-30_070_The_Treasure_of_Mount_Rolcab.mp3|1711|The Treasure of Mount Rolcab|1954-01-30",
 "Space_Patrol_54-02-06_071_The_Strange_Case_Of_Pilot_Prentiss.mp3|1415|The Strange Case of Pilot Prentiss|1954-02-06",
 "Space_Patrol_54-02-13_072_Revenge_of_Dr_Yeager.mp3|1729|Revenge of Dr Yeager|1954-02-13",
 "Space_Patrol_54-02-20_073_The_Visitor_from_Galaxy_9.mp3|1517|The Visitor from Galaxy 9|1954-02-20",
@@ -257,6 +257,7 @@
 "Space Patrol #060 52-11-22 The Giant Bubble.mp3|1770|The Giant Bubble|1952-11-22",
 "Space Patrol #067 53-01-10 The Sleep Walker.mp3|1770|The Sleep Walker|1953-01-10",
 "Space Patrol #072 53-02-14 The Mysterious Meteor.mp3|1769|The Mysterious Meteor|1953-02-14",
+"Space Patrol #075 53-03-07 The Seed Crystals of Zeldabran.mp3|1770|The Seed Crystals of Zeldabran|1953-03-07",
 "Space Patrol #076 53-03-14 The Magic Space Pictures.mp3|1770|The Magic Space Pictures|1953-03-14",
 "Space Patrol #077 53-03-21 The Caverns of Venus.mp3|1770|The Caverns of Venus|1953-03-21",
 "Space Patrol #078 53-03-28 The Forgotten City.mp3|1770|The Forgotten City|1953-03-28",
@@ -281,15 +282,14 @@
 "Space Patrol #110 53-11-07 Cyclone in Outer Space.mp3|1770|Cyclone in Outer Space|1953-11-07",
 "Space Patrol #113 53-11-28 The Revolt of the Space Rats.mp3|1770|The Revolt of the Space Rats|1953-11-28",
 "Space Patrol #114 53-12-05 Bacaratti's Secret Weapon.mp3|1770|Baccarati's Secret Weapon|1953-12-05",
-"Space Patrol #115 53-12-12 The Lost Condor.mp3|1770|The Lost Condor|1953-12-12"]},
-{"i":"ca2e7e03-16e8-487f-8cf5-c0b5933a86e1","n":"Space Patrol","e":[
-"8674b5b211b0a338dd5614d4515b946ffaf75ba85b9bc59bf35997e925ebedd4.mp3|1686|The City of the Sun|1952-11-08"]},
-{"i":"61d7e5d3-b565-460c-87da-df3ae42d8a39","n":"Space Patrol","e":[
-"f970b632153653e8824ab036d7aa6e9db552af2632979d209c5da41907f43d27.mp3|1714|The Seed Crystals of Zeldabran|1953-03-07"]},
+"Space Patrol #115 53-12-12 The Lost Condor.mp3|1770|The Lost Condor|1953-12-12",
+"Space Patrol #122 54-01-30 The Treasure of Mount Rollcab.mp3|1770|The Treasure of Mount Rolcab|1954-01-30"]},
 {"i":"db2d7148-2303-4ad2-862b-62176de78338","n":"Space Patrol","e":[
 "Space Patrol 540731 096 The Galaxy Trade Association - 3d61abbc974a31c9.mp3|1459|The Galaxy Trade Association|1954-07-31"]},
 {"i":"f0bc8b54-7178-4961-9692-1f1e1d716798","n":"Space Patrol","e":[
 "550101_118_Ambush_In_Space - 8a556c0e0a5f9d75.mp3|1666|Ambush in Space|1955-01-01"]},
+{"i":"ca2e7e03-16e8-487f-8cf5-c0b5933a86e1","n":"Space Patrol","e":[
+"8674b5b211b0a338dd5614d4515b946ffaf75ba85b9bc59bf35997e925ebedd4.mp3|1686|The City of the Sun|1952-11-08"]},
 {"i":"OTRR_Planet_Man_Ver2_Singles","n":"Planet Man","e":[
 "Planet_Man_50-xx-xx_ep02_Orbit_the_Moon.mp3|702|Orbit the Moon|",
 "Planet_Man_50-xx-xx_ep03_Cosmic_Communicator.mp3|721|Cosmic Communicator|",
@@ -446,7 +446,6 @@
 "520124_08_Shanghaied.mp3|1439|Shanghaied on a Deep Spacer (Part 2)|1952-01-24",
 "520129_09_Operation_Hide_Seek.mp3|1392|Operation: Hide and Seek (Part 1)|1952-01-29",
 "520207_12_Doomed_Cargo.mp3|1413|Doomed Carto (Part 2)|1952-02-07",
-"520221_16_Ice_Caves_Of_Pluto.mp3|1591|Ice Caves of Pluto|1952-02-21",
 "520226_17_Trial_In_Space.mp3|1466|Trial in Space (Part 1)|1952-02-26",
 "520228_18_Trial_In_Space_HQ.mp3|1408|Trial in Space (Part 2)|1952-02-28",
 "520304_19_Asteroid_Of_Danger_HQ.mp3|1398|Asteroid of Danger (Part 1)|1952-03-04",
@@ -480,6 +479,8 @@
 "520612_48_Satellite_Of_Death.mp3|1444|Satellite of Death (Part 2)|1952-06-12",
 "520617_49_Pursuit_Of_Danger.mp3|1398|Pursuit of Danger (Part 1)|1952-06-17",
 "520619_50_Pursuit_Of_Danger.mp3|1479|Pursuit of Danger (Part 2)|1952-06-19"]},
+{"i":"27b33e2d-5804-4f78-a6ab-0680c745404b","n":"Tom Corbett, Space Cadet","e":[
+"64a1b2f0e4c82c3a4e1003bbb595bdfc83a1346c8d7414f434f57daebeacca8e.mp3|1436|Ice Caves of Pluto|1952-02-21"]},
 {"i":"Adventures_In_Research_KDKA","n":"Adventures in Research","b":"nonfiction","e":[
 "096 - 450106 - Eyes and Ears for the Millions-Telegraph & Radio.mp3|984|Telegraphy|1944-11-28",
 "347 - 490920 - The Tractor That Needs No Road.mp3|839|The Tractor That Needs No Road|1949-09-20",
@@ -559,9 +560,8 @@
 {"i":"Exploring_Tomorrow","n":"Exploring Tomorrow","e":[
 "ET_58-01-15_0006_First_Contact.mp3|1183|First Contact|1958-01-22",
 "ET_58-04-16_0019_Planet_Of_Geniuses_Aka_Ge.mp3|1166|Planet of Geniuses|1958-04-16",
-"ET_58-04-23_0020_The_Secret_With_All_The_Trappings.mp3|1218|The Secret That Cannot Be Cracked|1958-04-23"]},
-{"i":"5c0907af-0c82-5dcf-adac-c5041c2d0776","n":"Exploring Tomorrow","e":[
-"Exploring Tomorrow The Trouble With Robots (Hunting Lodge) - 2550eba906355c8e.mp3|1166|Hunting Lodge|1958-05-28"]},
+"ET_58-04-23_0020_The_Secret_With_All_The_Trappings.mp3|1218|The Secret That Cannot Be Cracked|1958-04-23",
+"ET_58-05-28_0025_The_Trouble_With_Robots_A.mp3|1195|Hunting Lodge|1958-05-28"]},
 {"i":"totradio","n":"Tales of Tomorrow","e":[
 "01BetelgeuseBridge.mp3|1567|Betelgeuse Bridge|1953-01-15",
 "02TheOtherNow.mp3|1784|The Other Now|1953-01-22",
@@ -594,8 +594,8 @@
 "Beyond Tomorrow 50-04-05 (1) Requiem - 7b1d4d771fc4d6b6.mp3|1665|Requiem|1950-04-05"]},
 {"i":"BeyondTomorrow500418TheOuterLimit","n":"Beyond Tomorrow","e":[
 "Beyond Tomorrow 50-04-18 The Outer Limit.mp3|1762|The Outer Limit|1950-04-18"]},
-{"i":"beyondtomorrow_201707","n":"Beyond Tomorrow","e":[
-"03IncidentAtSwitchpath.mp3|1682|Incident At Switchpath|1950-04-11"]},
+{"i":"b28a2ee1-9fce-4ddb-8742-f8159b95f4f5","n":"Beyond Tomorrow","e":[
+"Beyond Tomorrow 50-04-11 (2) Incident at Switch Path - a37e6c1affdcc19d.mp3|1799|Incident At Switchpath|1950-04-11"]},
 {"i":"Tom-Corbett-Space-Cadet","n":"Tom Corbett, Space Cadet","e":[
 "520115_05_Space_Station_Of_Danger.mp3|1466|Space Station of Danger (Part 1)|1952-01-15"]},
 {"i":"07ed03f7-8530-4500-95ae-0957e1449215","n":"Tom Corbett, Space Cadet","e":[

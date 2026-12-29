@@ -147,7 +147,7 @@
    [
     "03-24",
     "18:30",
-    "Otrr_The_Great_Gildersleeve_Singles/The Great Gildersleeve 53-04-01 (492) Easter Sunrise Service.mp3"
+    "TheGreatGildersleeveTheWillardWatermanYears/1953-04-01 Easter Sunrise Service.mp3"
    ],
    [
     "03-24",
@@ -489,7 +489,7 @@
    [
     "03-28",
     "16:00",
-    "OTRR_YoursTrulyJohnnyDollar_Singles/YTJD 1958-04-06 581 The Eastern-Western Matter [AFRTS].mp3"
+    "YTJD1958JanuarytoJune/YTJD 1958-04-06 Eastern-Western Matter AFRS#683 (1st PSA Medal of Honor).mp3"
    ],
    [
     "03-28",
@@ -514,7 +514,7 @@
    [
     "03-28",
     "18:30",
-    "OTRR_Nick_Carter_Master_Detective_Singles/Nick Carter 48-03-28 (333) The Case of the Martyred Rat.mp3"
+    "BDP_NickCarter/Nick Carter, Master Detective  #247 03-28-48 The Case Of The Martyred Rat.mp3"
    ],
    [
     "03-28",
@@ -561,7 +561,7 @@
    [
     "03-28",
     "16:30",
-    "OTRR_Suspense_Singles/Suspense 570421 695 Chicken Feed (64-44) 13243 27m34s.mp3"
+    "TSP570421/Suspense 1957-04-21 Chicken Feed AFRS#627.mp3"
    ],
    [
     "03-28",
@@ -1068,10 +1068,10 @@
     ]
    },
    {
-    "i": "Otrr_The_Great_Gildersleeve_Singles",
+    "i": "TheGreatGildersleeveTheWillardWatermanYears",
     "n": "The Great Gildersleeve",
     "e": [
-     "The Great Gildersleeve 53-04-01 (492) Easter Sunrise Service.mp3|1726|Easter Sunrise Service|1953-04-01"
+     "1953-04-01 Easter Sunrise Service.mp3|1790|Easter Sunrise Service|1953-04-01"
     ]
    },
    {
@@ -1484,12 +1484,10 @@
     ]
    },
    {
-    "i": "OTRR_YoursTrulyJohnnyDollar_Singles",
+    "i": "YTJD1958JanuarytoJune",
     "n": "Yours Truly, Johnny Dollar",
     "e": [
-     "YTJD 1958-04-06 581 The Eastern-Western Matter [AFRTS].mp3|1438|The Eastern-Western Matter|1958-04-06",
-     "YTJD 1960-04-17 684 The Deadly Swamp Matter.mp3|1514|The Deadly Swamp Matter|1960-04-17",
-     "YTJD 1961-04-02 732 The Wrong Sign Matter.mp3|1429|The Wrong Sign Matter|1961-04-02"
+     "YTJD 1958-04-06 Eastern-Western Matter AFRS#683 (1st PSA Medal of Honor).mp3|1531|The Eastern-Western Matter|1958-04-06"
     ]
    },
    {
@@ -1500,6 +1498,14 @@
     ]
    },
    {
+    "i": "OTRR_YoursTrulyJohnnyDollar_Singles",
+    "n": "Yours Truly, Johnny Dollar",
+    "e": [
+     "YTJD 1960-04-17 684 The Deadly Swamp Matter.mp3|1514|The Deadly Swamp Matter|1960-04-17",
+     "YTJD 1961-04-02 732 The Wrong Sign Matter.mp3|1429|The Wrong Sign Matter|1961-04-02"
+    ]
+   },
+   {
     "i": "YTJD1962JanuarytoMayKramer",
     "n": "Yours Truly, Johnny Dollar",
     "e": [
@@ -1507,10 +1513,10 @@
     ]
    },
    {
-    "i": "OTRR_Nick_Carter_Master_Detective_Singles",
+    "i": "BDP_NickCarter",
     "n": "Nick Carter, Master Detective",
     "e": [
-     "Nick Carter 48-03-28 (333) The Case of the Martyred Rat.mp3|1608|The Case of the Martyred Rat|1948-03-28"
+     "Nick Carter, Master Detective  #247 03-28-48 The Case Of The Martyred Rat.mp3|1703|The Case of the Martyred Rat|1948-03-28"
     ]
    },
    {
@@ -1569,12 +1575,10 @@
     ]
    },
    {
-    "i": "OTRR_Suspense_Singles",
+    "i": "TSP570421",
     "n": "Suspense",
     "e": [
-     "Suspense 570421 695 Chicken Feed (64-44) 13243 27m34s.mp3|1654|Chicken Feed|1957-04-21",
-     "Suspense 600417 849 Tonight at 5 -55 (64-32) 16059 32m53s.mp3|2014|Tonight at 5:55|1960-04-17",
-     "Suspense 620422 922 The Curse of Kamoshek (64-44) 11093 22m17s.mp3|1378|The Curse of Kamoshek|1962-04-22"
+     "Suspense 1957-04-21 Chicken Feed AFRS#627.mp3|1800|Chicken Feed|1957-04-21"
     ]
    },
    {
@@ -1582,6 +1586,14 @@
     "n": "Quiet, Please",
     "e": [
      "aa86a4784c077edc106a3db6678ddc575c1e3c8444dab566167f26b51d82aa72.mp3|1772|Shadow of the Wings|1949-04-17"
+    ]
+   },
+   {
+    "i": "OTRR_Suspense_Singles",
+    "n": "Suspense",
+    "e": [
+     "Suspense 600417 849 Tonight at 5 -55 (64-32) 16059 32m53s.mp3|2014|Tonight at 5:55|1960-04-17",
+     "Suspense 620422 922 The Curse of Kamoshek (64-44) 11093 22m17s.mp3|1378|The Curse of Kamoshek|1962-04-22"
     ]
    },
    {

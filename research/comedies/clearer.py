@@ -54,7 +54,10 @@ STATIONS = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 MORE = 4  # of hear.score(), how much better a copy must be to take the place of the one on the air
 THIN = 3  # and how much more than that at a bit rate under 48 kb/s where it's over: a cleaner copy measures so there too (29 Dec
 # 2026: a voice with hiss came within half a decibel at 32 kb/s of itself at 128), but its hiss swims
-CUT, SHORT = 4, 75  # and how much more for one that many seconds shorter: its commercials may be cut out, as the armed forces' are
+CUT, SPARE, EACH = 4, 30, 15  # what a copy's score() loses for what it lacks beside the longest that fits the show's room: nothing for the
+# first half minute, a tape's ends, and then a point for each quarter minute, up to four, for its commercials may be cut out, as the
+# armed forces' are. So a copy with all of a show goes before one that sounds a little better, and may take the place of a shorter one
+SHORT = 75  # seconds: a copy so much longer than the one on the air is measured however many others there are
 SAMPLE, MOST = 4, 6  # shows of a series in a sample, and the most copies of a show measured, the one on the air among them
 WORSE = -6  # of hear.score(), on average: a sampled set this much worse than what's on the air isn't measured further
 TRIES = 3  # the copies heard of a show, the best first, till one is its broadcast
@@ -206,7 +209,11 @@ def matched(name, shows, found):
 
 
 def slot(secs):
-    return min(copies.SLOTS, key=lambda s: abs(s - secs))
+    """The room a show has on the air, by how long the recording there runs: a quarter hour if it fits in one, give or take a
+    tape's speed and ends, or else a half hour or an hour, whichever is nearer. A show of 20 minutes was a half hour's, without
+    its commercials or a part of it, so a longer copy may have them."""
+    quarter, half, hour = copies.SLOTS
+    return quarter if secs <= copies.OVER * quarter else half if secs < (half + hour) / 2 else hour
 
 
 def config():
@@ -288,29 +295,31 @@ def chosen(row, sample=False, secs=None, sounds=None):
                 out.append(c)
         return out[:MOST]
     rest = sorted(cs[1:], key=lambda c: (-promise(row['n'], c['i']), -hear.tier(c['k']), c['x'], -c['k']))
-    return [cs[0], *rest[:MOST - 1], *(c for c in rest[MOST - 1:] if sounds and sounds.get((c['i'], c['f'])))]
+    return [cs[0], *rest[:MOST - 1], *(c for c in rest[MOST - 1:] if sounds and sounds.get((c['i'], c['f'])) or c['s'] > cs[0]['s'] + SHORT)]
 
 
 def better(cs, qs, slot):
     """The copies that would take the place of the one on the air, the first, by their numbers, the best first: those that
-    sound clearly better (MORE), and a whole one, or one that fits the station's clock, that sounds about as good as one that
-    isn't or doesn't (hear.choose's own rules, among all of them)."""
+    sound clearly better (MORE), counting what each lacks of the show (CUT); and one that has all of it, or fits the station's
+    clock, and sounds about as good, where the one on the air hasn't or doesn't (hear.whole, hear.stands_in). The order is
+    hear.choose's, among all of them."""
     if not qs[0]:
         return []  # the one on the air couldn't be measured this time: nothing to compare with
     now, left, out = hear.score(cs[0], qs[0]), list(range(len(cs))), []
+    air = [hear.airs(c, q) for c, q in zip(cs, qs, strict=True)]
+    most = min(max((secs for secs, q in zip(air, qs, strict=True) if q and secs <= copies.OVER * slot), default=slot), slot - 30)
+    lacks = [min(CUT, max(0, most - secs - SPARE) / EACH) for secs in air]
+    qs = [q and {**q, 'hurt': q.get('hurt', 0) + less} for q, less in zip(qs, lacks, strict=True)]
     while True:
         n = hear.choose([cs[k] for k in left], [qs[k] for k in left], slot)
         if n is None or left[n] == 0:
             return out
         k = left.pop(n)
-        if hear.airs(cs[k], qs[k]) > slot + LATE >= hear.airs(cs[0], qs[0]):
+        if air[k] > slot + LATE >= air[0]:
             continue
         full = hear.whole([cs[0], cs[k]], slot, [qs[0], qs[k]])
-        fits = hear.step(hear.airs(cs[k], qs[k])) < hear.step(hear.airs(cs[0], qs[0]))
-        thin = hear.tier(cs[k]['k']) < 1 <= hear.tier(cs[0]['k'])
-        cut = hear.airs(cs[k], qs[k]) < hear.airs(cs[0], qs[0]) - SHORT
-        need = MORE + (CUT if cut else 0) if 0 in full and not fits else -hear.GIVE / 2
-        if hear.score(cs[k], qs[k]) >= now + need + (THIN if thin else 0):
+        need = -hear.GIVE / 2 if 0 not in full or hear.stands_in(air[k], air[0], slot) else MORE - lacks[0]
+        if hear.score(cs[k], qs[k]) >= now + need + (THIN if hear.tier(cs[k]['k']) < 1 <= hear.tier(cs[0]['k']) else 0):
             out.append(k)
 
 
@@ -405,6 +414,14 @@ def settled(cs, qs, slot, pairs):
     return True, None
 
 
+def timed(ears, pair):
+    """How fast the second of two copies runs beside the first (pace()), by a minute or more of each, word by word with its time."""
+    def words(x):
+        said, _ = ears.model.transcribe(x, language='en', beam_size=1, condition_on_previous_text=False, word_timestamps=True)
+        return [(w.start, re.sub(r"[^a-z0-9']", '', w.word.lower())) for s in said for w in s.words or ()]
+    return pace(*map(words, pair))
+
+
 def paced(part, parts):
     """The copies that would be taken and are longer or shorter than the ones on the air, heard again beside them, word by word
     with its time, for how fast each runs (pace()): clearpace_N.json.gz, where before() finds it."""
@@ -423,10 +440,6 @@ def paced(part, parts):
             if same(h) and 'pace' not in h:
                 todo.append((r, cs[0], cs[n], h))
 
-    def words(x):
-        said, _ = ears.model.transcribe(x, language='en', beam_size=1, condition_on_previous_text=False, word_timestamps=True)
-        return [(w.start, re.sub(r"[^a-z0-9']", '', w.word.lower())) for s in said for w in s.words or ()]
-
     def got(job, place=0):
         return job, minutes(job[1], job[2], *PLACES[place], listen.SR)
     mine = todo[part - 1::parts]
@@ -436,7 +449,7 @@ def paced(part, parts):
             for x in [pool.submit(got, job) for job in mine[ahead:ahead + 12]]:
                 try:
                     job, pair = x.result()
-                    rate = pace(*map(words, pair)) or pace(*map(words, got(job, 1)[1]))  # the second place, if the first has too few words
+                    rate = timed(ears, pair) or timed(ears, got(job, 1)[1])  # the second place, if the first has too few words
                 except Exception as e:  # noqa: BLE001  (one pair mustn't lose the rest)
                     print(f'FAILED {type(e).__name__}: {str(e)[:200]}', flush=True)
                     continue
@@ -490,17 +503,18 @@ def measured(rows, sample, sounds, pairs, secs):
                     print(f'FAILED {type(e).__name__}: {str(e)[:300]}', flush=True)
 
 
-def heard(ears, cs, ns, words, pairs):
-    """Hears the better copies beside the one on the air, till one is the same broadcast and nobody of our own day introduces
-    it. ([{n: its number, same: how much of a minute the two share, at each place heard, said: that minute's sketches, the
-    one's on the air and its own, later: what a later host says in its opening}], and which it is, or None)."""
+def heard(ears, cs, qs, ns, words, pairs):
+    """Hears the better copies beside the one on the air, till one is the same broadcast, nobody of our own day introduces it,
+    and it runs at its speed. ([{n: its number, same: how much of a minute the two share, at each place heard, said: that
+    minute's sketches, the one's on the air and its own, later: what a later host says in its opening, pace: how fast it runs
+    beside the one on the air, if it's longer or shorter}], and which it is, or None)."""
     import listen
     out = []
     for n in ns[:TRIES]:
         a, b = cs[0], cs[n]
         if known := pairs.get(((a['i'], a['f']), (b['i'], b['f']))):
             out.append({**known, 'n': n})
-            if same(known):
+            if same(known) and not astray(known, cs, qs, n):
                 return out, n
             continue
         try:
@@ -517,6 +531,8 @@ def heard(ears, cs, ns, words, pairs):
                     break
                 print(f"  ON THE AIR, {at}: {' '.join(texts[0].split()[:60])}\n  THE COPY, {at}: {' '.join(texts[1].split()[:80])}", flush=True)
             if same(row):
+                if unlike(cs, qs, n):
+                    row['pace'] = timed(ears, (x, y)) or timed(ears, minutes(a, b, *PLACES[len(row['same']) % 2], listen.SR))  # there, or at the other place
                 text = listen.blot(ears.hear(opens)[0])
                 row['later'] = sorted({m.lower() for m in hear.MODERN.findall(text)})
                 if row['later']:
@@ -525,8 +541,10 @@ def heard(ears, cs, ns, words, pairs):
             print(f"FAILED {cs[n]['i']}/{cs[n]['f']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
             continue
         out.append(row)
-        print(f"HEARD {n}: shares {row['same']}{'' if not row['later'] else ', LATER ' + ', '.join(row['later'])}{'' if same(row) or row['later'] else ', NOT THE SAME'}", flush=True)
-        if same(row):
+        wrong = same(row) and astray(row, cs, qs, n)
+        print(f"HEARD {n}: shares {row['same']}{'' if not row['later'] else ', LATER ' + ', '.join(row['later'])}{f', pace {row["pace"]}' if 'pace' in row else ''}"
+              f"{', OFF ITS SPEED' if wrong else '' if same(row) or row['later'] else ', NOT THE SAME'}", flush=True)
+        if same(row) and not wrong:
             return out, n
     return out, None
 
@@ -595,7 +613,7 @@ def main():
                   + f" {c['i']}/{c['f']}", flush=True)
         row = {**{k: r[k] for k in 'sntd'}, 'slot': r['slot'], 'c': [[c['i'], c['f'], c['s'], c['k'], q and {k: q[k] for k in ('voice', 'floor', 'top', 'clip')}] for c, q in zip(cs, qs, strict=True)]}
         if ns:
-            row['heard'], row['to'] = heard(ears, cs, ns, words, pairs)
+            row['heard'], row['to'] = heard(ears, cs, qs, ns, words, pairs)
         done.append(row)
     again = {tuple(r['c'][0][:2]) for r in done}
     was = [r for r in read(out)['shows'] if tuple(r['c'][0][:2]) not in again] if not sample and os.path.exists(out) else []

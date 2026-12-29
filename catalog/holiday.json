@@ -83,19 +83,31 @@
     ]
    },
    {
-    "i": "OTRR_Broadway_Is_My_Beat_Singles",
+    "i": "19a9073e-3ab1-4643-9a36-ac565378db7b",
     "n": "Broadway Is My Beat",
     "e": [
-     "BIMB 49-12-24 (015) Nick Norman and Santa Claus.mp3|1771|Nick Norman and Santa Claus|1949-12-24|xm"
+     "bb034c7dc68f068ca01adafa9919bdccd1db9649f7e437fba25559436a4870c9.mp3|1768|Nick Norman and Santa Claus|1949-12-24|xm"
     ]
    },
    {
     "i": "OTRR_Let_George_Do_It_Singles",
     "n": "Let George Do It",
     "e": [
-     "LGDI 50-12-25 (224) Santa Claus in Glass.mp3|1850|Santa Claus in Glass|1950-12-25|xm",
-     "LGDI 51-01-29 (229) Christmas in January.mp3|1861|Christmas in January|1951-01-29|xm",
      "LGDI 51-12-24 (276) Christmas Letter.mp3|1721|Christmas Letter|1951-12-24|xm"
+    ]
+   },
+   {
+    "i": "f370e5d3-152e-4973-9496-518189dbda4a",
+    "n": "Let George Do It",
+    "e": [
+     "let_george_do_it_1950_12_25_let_george_do_it_1950_12_25_224_santa_claus_in_glass - a8b080f9c7f515ca.mp3|1816|Santa Claus in Glass|1950-12-25|xm"
+    ]
+   },
+   {
+    "i": "let-george-do-it-49-10-24-rose-pedal-staircase",
+    "n": "Let George Do It",
+    "e": [
+     "Let George Do It 51-01-29 Christmas in January.mp3|1770|Christmas in January|1951-01-29|xm"
     ]
    },
    {
@@ -139,9 +151,21 @@
     "i": "OTRR_Casey_Crime_Photographer_Singles",
     "n": "Casey, Crime Photographer",
     "e": [
-     "Casey46-12-19164ChristmasShopping.mp3|1770|Christmas Shopping|1946-12-19|xm",
-     "Casey47-12-25217TheSantaClausOfBumsBlvd.mp3|1744|The Santa Claus of Bums' Blvd|1947-12-25|xm",
-     "Casey48-01-01218HotNewYearsParty.mp3|1702|Hot New Year's Party|1948-01-01|ny"
+     "Casey46-12-19164ChristmasShopping.mp3|1770|Christmas Shopping|1946-12-19|xm"
+    ]
+   },
+   {
+    "i": "BDP_CaseyCrimePhotographer",
+    "n": "Casey, Crime Photographer",
+    "e": [
+     "Casey, Crime Photographer 47-12-25 The Santa Claus of Bums Blvd.mp3|1770|The Santa Claus of Bums' Blvd|1947-12-25|xm"
+    ]
+   },
+   {
+    "i": "casey480101",
+    "n": "Casey, Crime Photographer",
+    "e": [
+     "Casey 1948-01-01 Hot New Year's Party (Repeat of #94).mp3|1775|Hot New Year's Party|1948-01-01|ny"
     ]
    },
    {
@@ -403,7 +427,6 @@
     "e": [
      "The Great Gildersleeve 44-12-24 (149) Twas the Night Before Christmas.mp3|1788|Twas the Night Before Christmas|1944-12-24|xm",
      "The Great Gildersleeve 46-12-25 (231) Christmas Caroling at Gildersleeve's.mp3|1773|Christmas Caroling at Gildersleeve's|1946-12-25|xm",
-     "The Great Gildersleeve 47-12-24 (270) Leroy's Christmas Dog.mp3|1665|Leroy's Christmas Dog|1947-12-24|xm",
      "The Great Gildersleeve 51-12-19 (426) Christmas Show.mp3|1774|Christmas Show|1951-12-19|xm",
      "The Great Gildersleeve 53-12-16 (529) Gildy and Hooker Feud at Christmas.mp3|1784|Gildy and Hooker Feud at Christmas|1953-12-16|xm"
     ]
@@ -425,6 +448,7 @@
      " Great Gildersleeve, The 45-12-30 New Years's Date.mp3|1770|New Year's Eve at Home|1945-12-30|ny",
      " Great Gildersleeve, The 47-01-01 THE NEW YEAR'S PARTY.mp3|1770|Big New Year's Costume Ball|1947-01-01|ny",
      " Great Gildersleeve, The 47-12-10 Christmas Shopping.mp3|1771|Christmas Shopping|1947-12-10|xm",
+     " Great Gildersleeve, The 47-12-24 Leroy's Christmas Dog.mp3|1771|Leroy's Christmas Dog|1947-12-24|xm",
      " Great Gildersleeve, The 47-12-31 Ney Years Eve Parties.mp3|1771|New Year's Eve Parties|1947-12-31|ny",
      " Great Gildersleeve, The 48-12-01 Leroy's Holiday Job.mp3|1771|Leroy's Holiday Job|1948-12-01|xm",
      " Great Gildersleeve, The 48-12-09 Disappearing Christmas Presents.mp3|1771|Disappearing Christmas Presents|1948-12-08|xm",
@@ -523,9 +547,15 @@
     "i": "OTRR_Life_with_Luigi_Singles",
     "n": "Life with Luigi",
     "e": [
-     "Life with Luigi 1948-12-14 (011) Luigi Gets Job as Santa Claus.mp3|1735|Luigi Gets Job as Santa Claus|1948-12-14|xm",
      "Life with Luigi 1949-12-27 (063) New Year's Phone Call.mp3|1770|New Year's Phone Call|1949-12-27|ny",
      "Life with Luigi 1950-12-19 (107) A Christmas Present for Pasquale.mp3|1784|A Christmas Present for Pasquale|1950-12-19|xm"
+    ]
+   },
+   {
+    "i": "life_with_luigi_202010",
+    "n": "Life with Luigi",
+    "e": [
+     "481214 011 Santa Claus Luigi.mp3|1785|Luigi Gets Job as Santa Claus|1948-12-14|xm"
     ]
    },
    {
