@@ -79,7 +79,7 @@ async function labelInName(page, cdp) {
 const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); return b; })();
 
 (async () => {
-  const types = { '.html': 'text/html', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.json': 'application/json' };
+  const types = { '.html': 'text/html', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.json': 'application/json', '.xml': 'application/xml', '.css': 'text/css' };
   const server = http.createServer((req, res) => { const f = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname === '/' ? '/' + path.basename(htmlPath) : new URL(req.url, 'http://x').pathname)); if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); }).listen(0);
   const base = `http://localhost:${server.address().port}/`;
   const browser = noPopups(await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] }));
@@ -341,6 +341,19 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
         await sctx.close();
       }
     }
+  }
+  // What a browser shows of the RSS feed (tools/feed.py) has the same style, but axe-core can't read it, as its root isn't html.
+  // So this asks the two things its own layout could get wrong, from a computer's window to a phone's by way of 200% zoom.
+  for (const [w, h] of [[1440, 900], [640, 400], [360, 740], [320, 568]]) {
+    const sctx = await browser.newContext({ viewport: { width: w, height: h } }), sp = await sctx.newPage();
+    await sp.goto(base + 'feed.xml'); await sleep(300);
+    const { wide, words, under } = await sp.evaluate(() => {
+      const e = document.documentElement, pic = document.querySelector('.art').getBoundingClientRect(), all = [...document.querySelectorAll('.home, .head > :not(.art)')].filter((x) => x.checkVisibility());
+      const boxes = (x) => { const r = document.createRange(); r.selectNodeContents(x); return [...r.getClientRects()]; };
+      return { wide: e.scrollWidth - e.clientWidth, words: all.map((x) => x.textContent), under: all.filter((x) => boxes(x).some((b) => b.right > pic.left && b.left < pic.right && b.bottom > pic.top && b.top < pic.bottom)).map((x) => x.textContent.slice(0, 40)) };
+    });
+    check(`feed.xml: a browser shows what it's for at ${w} px, with nothing under its picture, and nothing scrolls sideways`, words.length === 5 && !under.length && wide <= 1, `${words.length} lines of words, ${under.length ? `“${under.join('”, “')}” under its picture` : 'none under its picture'}, ${wide} px of sideways scroll`);
+    await sctx.close();
   }
 
   await browser.close(); server.close();

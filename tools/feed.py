@@ -37,11 +37,11 @@ AGENT = 'needle-and-dial feed check (github.com/Stargazer-Media/needle-and-dial)
 # what's in a namespace of its own. Its links are a page's: the way back finds the radio's own window (site_pages.page).
 SHOWN = """<xhtml:div xml:lang="en">
 <xhtml:meta name="viewport" content="width=device-width, initial-scale=1"/><xhtml:title>Follow by RSS · Needle &amp; Dial</xhtml:title>
-<xhtml:div class="top"><xhtml:a class="home" href="./#radio" target="radio">Needle &amp; Dial</xhtml:a></xhtml:div>
-<xhtml:div class="head"><xhtml:h1>Follow by RSS</xhtml:h1>
+<xhtml:header class="top"><xhtml:a class="home" href="./#radio" target="radio">Needle &amp; Dial</xhtml:a></xhtml:header>
+<xhtml:main class="head"><xhtml:h1>Follow by RSS</xhtml:h1>
 <xhtml:p class="lede">An RSS reader is an app that collects new posts from the sites you follow. Add this address to yours, and each update to Needle &amp; Dial comes to you there, with nothing to sign up for.</xhtml:p>
-<xhtml:p class="at"><xhtml:a href="{feed}">{url}{feed}</xhtml:a></xhtml:p>
-<xhtml:p><xhtml:a href="updates.html">Read the updates here</xhtml:a></xhtml:p><xhtml:i class="art"/></xhtml:div>
+<xhtml:p class="at"><xhtml:a href="{feed}">{url}<xhtml:wbr/>{feed}</xhtml:a></xhtml:p>
+<xhtml:p><xhtml:a href="updates.html">Read the updates here</xhtml:a></xhtml:p><xhtml:i class="art"/></xhtml:main>
 </xhtml:div>"""
 
 
@@ -101,7 +101,7 @@ def style():
         assert n, f'the pages\' style has no {was} of its own'
     return css + """
 channel{display:block}channel>*{display:none}
-.head{flex:1}.head p{max-width:46ch}.lede~p{margin:18px 0 0;font-size:17px}.lede~.at{font-weight:800;font-size:clamp(18px,1.7vw,21px);overflow-wrap:anywhere}
+.head{flex:1}.head p{max-width:min(46ch,100% - var(--art) - 12px)}@media(max-width:599px){.head p{max-width:none}}.lede~p{margin:18px 0 0;font-size:17px}.lede~.at{font-weight:800;font-size:clamp(18px,1.7vw,21px);overflow-wrap:anywhere}
 """
 
 
