@@ -548,7 +548,7 @@ SAID = [('a copy whose tape runs slow by 4 in a hundred', [(3 + 1.04 * t, w) for
 for what, words, want in SAID:
     two = [(day, *zip(*(alike.timed(ws), alike.timed(ws)), strict=True)) for day, ws in (('1949-01-02', first), ('1950-01-01', words))]
     got = len(set(alike.groups(two)))
-    check(got == want, f"{what} of a show, under another date: {got} broadcasts, not {want}, by how they keep time ({alike.pace([(a, b) for (a, _), (b, _) in zip(first, words, strict=True)])})")
+    check(got == want, f"{what} of a show, under another date: {got} broadcasts, not {want}, by how they keep time ({alike.pace([[(a, b) for (a, _), (b, _) in zip(first, words, strict=True)]])})")
 print(f"the comedies' copies: {len(CHOICES) + len(FAULTS) + len(SAID) + 17} choices tried")
 
 # An episode that only its story keeps for a holiday (series.json's holiday) is off the year-round schedule, and one whose

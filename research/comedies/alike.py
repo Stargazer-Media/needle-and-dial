@@ -12,14 +12,13 @@ two copies of a recording keep time with each other, whatever their tapes' speed
 """
 import hashlib
 import re
-import statistics
 from collections import Counter, defaultdict
 
 NUMBERS = 40  # to a sketch
 RARE = 6  # a number is rare if this many of its series' dates have it, or fewer
 EACH, BOTH = 0.15, 0.5  # of the rare numbers: how many the opening must share and the middle too, and the two together
-SPEED, DRIFT = 0.1, 0.5  # how much slower or faster one copy of a recording may run than another, and by how many seconds, in the middle, the
-# times of its words may be off what that makes them: more, and it's another performance of the script
+SPEED, OFF, KEPT = 0.13, 0.3, 0.75  # how much slower or faster one copy of a recording may run than another; how many seconds a word may be off what that
+# makes it, the recognizer's own slips; and how many of the words the two share, of 1, keep to it: fewer, and it's another performance of the script
 ALONE = 0.3  # or how many one of the two, of a pair there's another reason to think is one (groups' known)
 
 
@@ -49,17 +48,29 @@ def timed(words):
     return least, [round(at[n], 1) for n in least]
 
 
-def pace(pairs):
-    """How two recordings' words keep time, from when each of those they share is said in one and in the other: (how much longer
-    the second takes, 1.02 for a tape that runs slow by 2 in a hundred, and how many seconds off that the middle one of them is),
-    or None if they're too few or too close together to say. Two copies of one recording keep within a fifth of a second or
-    so; two performances of a script, however alike the actors say it, drift apart."""
-    slopes = [(y - v) / (x - u) for k, (u, v) in enumerate(pairs) for x, y in pairs[k + 1:] if abs(x - u) >= 5]
-    if len(slopes) < 6:
+def in_step(pairs, rate):
+    """The most of the words that two recordings share that are said as far apart in one as in the other, once its tape runs
+    at that rate (1.02: slow by 2 in a hundred), from when each is said in the two."""
+    by, first, most = sorted(y - rate * x for x, y in pairs), 0, 0
+    for n, off in enumerate(by):
+        while off - by[first] > 2 * OFF:
+            first += 1
+        most = max(most, n - first + 1)
+    return most
+
+
+def pace(parts):
+    """How two recordings' words keep time, from when each of those they share is said in one and in the other, a list for
+    each stretch: (how much longer the second takes, 1.02 for a tape that runs slow by 2 in a hundred, and how many of the
+    words, of 1, keep to that), or None if there are too few to say. Two copies of one recording run at one rate all
+    through, but for a cut between the stretches; two performances of a script, however alike the actors say it, don't."""
+    many = sum(map(len, parts))
+    if many < 8:
         return None
-    rate = statistics.median(slopes)
-    start = statistics.median(y - rate * x for x, y in pairs)
-    return round(rate, 3), round(statistics.median(abs(y - rate * x - start) for x, y in pairs), 2)
+    rates = sorted((1 + n / 250 for n in range(round(-250 * SPEED), round(250 * SPEED) + 1)), key=lambda r: abs(r - 1))
+    kept = {r: sum(in_step(p, r) for p in parts) for r in rates}
+    best = max(rates, key=kept.get)  # of two as good, the nearer to 1
+    return round(best, 3), round(kept[best] / many, 2)
 
 
 def shares(heard):
@@ -85,16 +96,16 @@ def shares(heard):
 
 
 def performed(a, b):
-    """Whether two recordings that share their words are two performances of a script, and not one: whether the words keep
-    no time with each other (pace()) in either stretch. Only where when they're said is known, and enough of them."""
+    """Whether two recordings that share their words are two performances of a script, and not one: whether fewer of the
+    words than KEPT keep time with each other at any one rate (pace()). Only where when they're said is known, and enough of
+    them."""
     if any(len(x) < 3 or not x[2] for x in (a, b)):
         return False
-    found = []
-    for part in range(len(a[1])):
-        x, y = (dict(zip(r[1][part], r[2][part], strict=True)) for r in (a, b))
-        found.append(pace([(x[n], y[n]) for n in x if n in y]))
-    found = [f for f in found if f]
-    return bool(found) and not any(abs(rate - 1) <= SPEED and off <= DRIFT for rate, off in found)
+    parts = []
+    for x, y in zip(*([dict(zip(ns, at, strict=True)) for ns, at in zip(r[1], r[2], strict=True)] for r in (a, b)), strict=True):
+        parts.append([(x[n], y[n]) for n in x if n in y])
+    found = pace(parts)
+    return bool(found) and found[1] < KEPT
 
 
 def groups(heard, known=(), apart=(), one=()):
@@ -114,10 +125,8 @@ def groups(heard, known=(), apart=(), one=()):
         dates = heard[a][0], heard[b][0]
         if dates in apart or dates[::-1] in apart:
             continue
-        if dates[0] != dates[1] and performed(heard[a], heard[b]):
-            continue
         said = dates[0] == dates[1] or dates in known or dates[::-1] in known
-        if (min(opening, middle) >= EACH and opening + middle >= BOTH) or (said and max(opening, middle) >= ALONE):
+        if ((min(opening, middle) >= EACH and opening + middle >= BOTH) or (said and max(opening, middle) >= ALONE)) and (dates[0] == dates[1] or not performed(heard[a], heard[b])):
             a, b = sorted((first(a), first(b)))
             of[b] = a
     for date in one:

@@ -13,9 +13,9 @@ title, a transcription that was sent out again two years later. So a broadcast c
   - it's the series' own: another star's program under its name in the radio index is left out by the days that the series
     ran on (days), by its name (not), by its length or by hand (out);
 
-and the shows on the air that might be the same recording all the same are heard beside it (beside): those with a title like
-its own or a date near it, and, where the titles are catalogers' (cataloged), every one that its own set hasn't got too. pick.py
-then goes by what's said in them, and leaves out each that's on the air.
+and every show of its series that's on the air is heard beside it, for it may be one of them all the same: an uploader's date
+can be years off, and a cataloger's title his own. pick.py then goes by what's said in them, and leaves out each that's on
+the air.
 
     python3 research/comedies/lacking.py [SERIES]     lists what a series lacks, and how many shows would be heard beside it
 """
@@ -34,8 +34,8 @@ if __name__ == '__main__':
 import clearer  # noqa: E402
 import copies  # noqa: E402
 
-CLOSE, SAME = 0.6, 0.8  # how much two titles share, of 1, to be worth hearing beside each other, and to be one show's
-NEAR, WEEK = 14, 7  # days: how far off its date an uploader may have a show; and how near a show has to be to be heard beside one
+CLOSE, SAME = 0.6, 0.8  # how much two titles share, of 1, to be worth a look, and to be one show's
+NEAR = 14  # days: how far off its date an uploader may have a show whose title says which it is
 TEST = re.compile(r'\baud(?:ition)?\d?\b|\brehears|\btest\b|\bpilot\b|\brecording session\b', re.I)
 FEW = {'case', 'matter', 'adventure', 'episode', 'show', 'part', 'with', 'guest', 'guests', 'in', 'for', 'on', 'at'}  # words that tell no title from another
 
@@ -108,34 +108,19 @@ def lacks(name, cfg, items):
     return out
 
 
-def beside(cfg, shows, found, lacking):
-    """The places of the shows on the air to hear beside what's lacking: all that might be the same recording."""
-    def sets(*cs):  # the radio index isn't one: it has one recording under two dates as often as not
-        return {c['i'] for c in cs if not copies.INDEX.match(c['i'])}
-    having = [sets(e, *cs) for e, cs in zip(shows, found, strict=True)]
-    out = set()
-    for b, near in lacking:
-        mine = sets(*b['c'])
-        out |= {n for _, n in near} | {n for n, e in enumerate(shows) if b['d'] and e['d'] and apart(e['d'], b['d']) <= WEEK}
-        if cfg.get('cataloged'):
-            out |= {n for n, its in enumerate(having) if not mine & its}
-    return sorted(out)
-
-
 def kept(name, cfg, items):
     """The broadcasts to hear, as copies.kept() gives them: those that a series lacks, in the order to hear them ('first': 0,
-    or 2 for a holiday's, that wait for their season), and with them the shows on the air to hear beside them ('air': 'year', or
-    'season' for one that plays at Christmas or Easter alone, first: 1), each with the one copy that plays."""
-    shows, was = aired()[name], clearer.config()[name]
-    lacking = [(b, near) for why, b, near in lacks(name, cfg, items) if not why]
-    year_round = [(b, near) for b, near in lacking if not holiday(b)]
+    or 2 for a holiday's, that wait for their season), and with them, if any but a holiday's is lacking, all its shows on the
+    air ('air': 'year', or 'season' for one that plays at Christmas or Easter alone, first: 1), each with the one copy that
+    plays."""
+    lacking = [b for why, b, _ in lacks(name, cfg, items) if not why]
     rates = {**{(i, f[0]): f[2] for i, x in items.items() for f in x['files']}, **{(m['id'], m['f']): m['kbps'] for m in clearer.hear.records() if m.get('kbps')}}
     air = []
-    for n in beside(cfg, shows, clearer.matched(name, shows, clearer.held(name, was, items)), year_round) if year_round else ():
-        e, (i, f, secs) = shows[n], shows[n]['now']
+    for e in aired()[name] if not all(map(holiday, lacking)) else ():
+        i, f, secs = e['now']
         c = {'i': i, 'f': f, 's': secs, 'k': rates.get((i, f), 0), 't': e['t'], 'x': bool(copies.INDEX.match(i)), 'tag': ''}
         air.append({'d': e['d'], 'n': 0, 't': e['t'], 'c': [c], 'slot': clearer.slot(secs), 'air': 'year' if e['year'] else 'season', 'first': 1})
-    return [{**b, 'first': 2 * holiday(b)} for b, _ in lacking] + air
+    return [{**b, 'first': 2 * holiday(b)} for b in lacking] + air
 
 
 if __name__ == '__main__':
