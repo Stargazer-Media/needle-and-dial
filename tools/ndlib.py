@@ -555,7 +555,8 @@ def _otr_better():
     (research/library/swaps.json) and those that have been posted clearer since (clearer_swaps.json.gz)."""
     lib = ROOT / 'research' / 'library'
     was = {'/'.join(x['now'][:2]): '/'.join(x['was']) for v in json.loads((lib / 'swaps.json').read_text(encoding='utf-8')).values() if isinstance(v, list) for x in v}
-    for by in json.loads(gzip.decompress((lib / 'clearer_swaps.json.gz').read_bytes()))['year'].values():
+    found = json.loads(gzip.decompress((lib / 'clearer_swaps.json.gz').read_bytes()))
+    for by in (x for part in ('back', 'year') for x in found.get(part, {}).values()):  # back: a copy taken off the air again since
         was.update({f'{r[3]}/{r[4]}': f'{r[0]}/{r[1]}' for rows in by.values() for r in rows})
     return was
 

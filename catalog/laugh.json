@@ -12,7 +12,6 @@
 "The Great Gildersleeve 42-05-03 (036) Ship Christening.mp3|1785|Ship Christening|1942-05-03",
 "The Great Gildersleeve 42-05-10 (037) Mystery Voice.mp3|1790|Mystery Voice|1942-05-10",
 "The Great Gildersleeve 42-05-17 (038) College Chum Visits.mp3|1790|College Chum Visits|1942-05-17",
-"The Great Gildersleeve 42-11-29 (058) Attend the Theatre  (better sound - no commls).mp3|1328|Attend the Theatre - Date with a Star|1942-11-29",
 "The Great Gildersleeve 43-01-03 (063) Wanting to Marry Leila.mp3|1464|Wanting to Marry Leila|1943-01-03",
 "The Great Gildersleeve 43-04-11 (077) Auto Accident with Judge Hooker.mp3|1762|Auto Accident with Judge Hooker|1943-04-11",
 "The Great Gildersleeve 43-09-12 (091) War Bond Drive.mp3|1762|War Bond Drive|1943-09-12",
@@ -159,6 +158,7 @@
 " Great Gildersleeve, The 42-11-01 A Pal for Leroy.mp3|1771|A Pal to Leroy|1942-11-01",
 " Great Gildersleeve, The 42-11-08 A Quiet Evening at Home.mp3|1770|Quiet Evening at Home|1942-11-08",
 " Great Gildersleeve, The 42-11-15 College Chum's Son.mp3|1771|College Chum's Son Visits|1942-11-15",
+" Great Gildersleeve, The 42-11-29 Attending THE Theater.mp3|1771|Attend the Theatre - Date with a Star|1942-11-29",
 " Great Gildersleeve, The 42-12-06 THE Toothache.mp3|1771|Toothache|1942-12-06",
 " Great Gildersleeve, The 43-01-10 A Visit from THE McGees.mp3|1771|Fibber McGee and Molly Visit|1943-01-10",
 " Great Gildersleeve, The 43-01-17 Womens Club Speech.mp3|1771|Women's Club Speaker|1943-01-17",
@@ -1068,6 +1068,7 @@
 "Ac431202-TripToPalmSprings080.mp3|1780|Trip to Palm Springs with Veronica Lake|1943-12-02",
 "Ac441109-CostelloBuysAHorse302.mp3|1651|Lou's Race Horse, Peanut Butter|1944-11-09",
 "Ac470313-LouGoesToRacetrack119.mp3|1782|Lou Goes to the Racetrack to Lose Money|1947-03-13",
+"Ac480310-CostelloPaysIncomeTax288.mp3|1102|Costello Pays Income Tax|1948-03-10",
 "Ac481028-SamShovelPrivateDetective119.mp3|1787|Sam Shovel - Tony's Home Permanent|1948-10-28"]},
 {"i":"e809620e-8828-4894-a499-16f77ac17587","n":"The Abbott and Costello Show","e":[
 "abbot_and_costello_show_19xx-xx-xx_football_game_with_harold_peary - ba579f6e8998b1d2.mp3|1598|Football Game with Harold Peary|1944-01-20"]},
@@ -1089,8 +1090,6 @@
 "AbbottAndCostello47-10-01FirstShowForAbc - 2efb889cf5109738.mp3|1789|First Show for ABC|1947-10-01"]},
 {"i":"AbbottCostello04-14-49","n":"The Abbott and Costello Show","e":[
 "AbbottCostello48-04-14249SamShovel-CaseOfTheRussianDiplomatOrRedSailsInTheSunset.mp3|1764|Sam Shovel - Case Of The Russian Diplomat|1949-04-14"]},
-{"i":"AbbottCostelloRadio","n":"The Abbott and Costello Show","e":[
-"Ac480310-CostelloPaysIncomeTax288.mp3|1102|Costello Pays Income Tax|1948-03-10"]},
 {"i":"OTRR_Father_Knows_Best_Singles","n":"Father Knows Best","e":[
 "Father Knows Best (020) 1950-01-05 Safety Campaign.mp3|1794|Safety Campaign|1950-01-05",
 "Father Knows Best (021) 1950-01-12 Elusive Card Game.mp3|1771|Elusive Card Game|1950-01-12",
@@ -1674,6 +1673,7 @@
 "A Day in the Life of Dennis Day (069) 1948-03-17 Dennis Enters Mr. Anderson in a Baby Picture Contest.mp3|1789|Dennis Enters Mr. Anderson in a Baby Picture Contest|1948-03-17",
 "A Day in the Life of Dennis Day (070) 1948-03-24 Dennis Tries to Save Weaverville from a Land Grab.mp3|1759|Dennis Tries to Save Weaverville from a Land Grab|1948-03-24",
 "A Day in the Life of Dennis Day (071) 1948-04-07 Keeping the Radio Station on the Air.mp3|1653|Keeping the Radio Station on the Air|1948-04-07",
+"A Day in the Life of Dennis Day (081) 1948-06-16 The Great Gambini.mp3|1739|The Great Gambini|1948-06-16",
 "A Day in the Life of Dennis Day (083) 1948-06-30 Dennis Donates to the New Gym.mp3|1786|Dennis Donates to the New Gym|1948-06-30",
 "A Day in the Life of Dennis Day (086) 1948-09-11 Dennis Impersonates a French Count.mp3|1763|Dennis Impersonates a French Count|1948-09-11",
 "A Day in the Life of Dennis Day (087) 1948-09-18 Dennis and Mr. Anderson Go to a Party.mp3|1782|Dennis and Mr. Anderson Go to a Party|1948-09-18",
@@ -1681,6 +1681,7 @@
 "A Day in the Life of Dennis Day (089) 1948-10-02 The Runaway.mp3|1778|The Runaway|1948-10-02",
 "A Day in the Life of Dennis Day (090) 1948-10-09 Dennis Tries to Steal Football Plays.mp3|1757|Dennis Tries to Steal Football Plays|1948-10-09",
 "A Day in the Life of Dennis Day (091) 1948-10-16 Dennis Sells Mrs. Anderson Worthless Property.mp3|1757|Dennis Sells Mrs. Anderson Worthless Property|1948-10-16",
+"A Day in the Life of Dennis Day (093) 1948-10-30 Dennis is Accused of Stealing Diamond Earrings.mp3|1794|Dennis is Accused of Stealing Diamond Earrings|1948-10-30",
 "A Day in the Life of Dennis Day (098) 1948-12-04 Dennis Helps Mr. Anderson Get Old Fan Letters.mp3|1794|Dennis Helps Mr. Anderson Get Old Fan Letters|1948-12-04",
 "A Day in the Life of Dennis Day (104) 1949-01-15 Dennis's Invitation is Cancelled.mp3|1777|Dennis's Invitation is Cancelled|1949-01-15",
 "A Day in the Life of Dennis Day (106) 1949-01-29 The Black Mark.mp3|1758|The Black Mark|1949-01-29",
@@ -1698,12 +1699,9 @@
 "490514_121_Room_Rent_Due.mp3|1474|Dennis's Room Rent is Due|1949-05-14",
 "490611_125_Dennis_Finds_The_Morgan_Treasure.mp3|1499|Dennis Finds the Morgan Treasure|1949-06-11"]},
 {"i":"dennis-day-show-1947-03-26-25-the-andersons-want-to-buy-a-new-house","n":"A Day in the Life of Dennis Day","e":[
+"Dennis Day Show 1949-02-12 (108) Dennis and Mildred Plan to Elope.mp3|1744|The Plan to Elope|1949-02-12",
+"Dennis Day Show 1949-04-16 (117) Dennis and Mrs Anderson Both Run for Political Office.mp3|1833|Running for Political Office|1949-04-16",
 "Dennis Day Show 1950-06-03 (168) Movie Double.mp3|1558|Dennis Gets a Job at Ronald Kinkead's Stand|1950-06-03"]},
-{"i":"dennis_day","n":"A Day in the Life of Dennis Day","e":[
-"480616_081_Bill_Calhoun,_an_Old_Shipmate,_Visits.mp3|1722|The Great Gambini|1948-06-16",
-"481030_093_Dennis_Is_Accused_of_Stealing_Mrs_Andersons_Earrings.mp3|1768|Dennis is Accused of Stealing Diamond Earrings|1948-10-30",
-"490212_108_Dennis_and_Mildred_Plan_to_Elope.mp3|1744|The Plan to Elope|1949-02-12",
-"490416_117_Dennis_and_Mrs_Anderson_Both_Run_for_Political_Office.mp3|1833|Running for Political Office|1949-04-16"]},
 {"i":"OTRR_Damon_Runyon_Singles","n":"The Damon Runyon Theatre","e":[
 "Damon_Runyon__4x-xx-xx_ep01_Tobias_the_Terrible.mp3|1616|Tobias the Terrible|",
 "Damon_Runyon__4x-xx-xx_ep02_Little_Miss_Marker.mp3|1606|Little Miss Marker|",
@@ -2602,6 +2600,7 @@
 "JB 1934-05-18 Jack is taking a taxi to the show - a visit to the Parkers.mp3|1140|Jack is taking a taxi to the show - a visit to the Parkers|1934-05-18",
 "JB 1934-07-20 Who Killed Mr. Stooge - part 5.mp3|1682|Who Killed Mr. Stooge - part 5|1934-07-20",
 "JB 1934-08-31 The House of Benny.mp3|1800|The House of Benny|1934-08-31",
+"JB 1934-09-21 School Days - part 3.mp3|1200|School Days - part 3|1934-09-21",
 "JB 1934-09-28 Last show of season - Rise of the House of Rawchild.mp3|1200|Last show of season - Rise of the House of Rawchild|1934-09-28",
 "JB 1934-10-14 First show for Jell-O - Jack Benny - Grocery Store Owner - part 1.mp3|1080|First show for Jell-O - Jack Benny - Grocery Store Owner - part 1|1934-10-14",
 "JB 1934-10-21 Jack Benny - Grocery Store Owner - part 2 - Jack receives a Service Award from Radio Stars Magazine.mp3|1320|Jack Benny - Grocery Store Owner - part 2 - Jack receives a Service Award from Radio Stars Magazine|1934-10-21",
@@ -2615,9 +2614,6 @@
 "Jack Benny Show, The 34-08-03 The Murderer Of Mr. Stooge Confesses (Segment).mp3|1062|The Stooge Murder Case - part 1- to New York on the 20th Century Ltd.|1934-08-03",
 "Jack Benny Show, The 34-08-24 The Rise Of The House Of Rawchild.mp3|1345|The House of Rawchild|1934-08-24",
 "Jack Benny Show, The 34-10-28 Benny's Of Wimpole Street.mp3|1246|The Bennys of Wimpole Street - Jack is a political commentator|1934-10-28"]},
-{"i":"PDP_JackBenny","n":"The Jack Benny Program","e":[
-"Jack Benny Show, The 34-09-21 School Days (Part 3_Missing Parts).mp3|1236|School Days - part 3|1934-09-21",
-"Jack Benny Show, The 36-06-14 Opening Of Bennymount Films.mp3|1246|Opening of Bennymount Studios|1936-06-14"]},
 {"i":"OTRR_Jack_Benny_Singles_1935-1936","n":"The Jack Benny Program","e":[
 "JB 1935-11-03 Open Up That Golden Gate - Kenny Baker's first show.mp3|1770|Open Up That Golden Gate - Kenny Baker's first show|1935-11-03",
 "JB 1936-01-19 Jack and Johnny Green in jail.mp3|1760|Jack and Johnny Green in jail|1936-01-19",
@@ -2634,6 +2630,7 @@
 "JB 1936-05-17 Everybody's not so hot.mp3|900|Everybody's not so hot|1936-05-17",
 "JB 1936-05-24 Jack leaves New York for California - a visit from the travel agent.mp3|990|Jack leaves New York for California - a visit from the travel agent|1936-05-24",
 "JB 1936-06-07 Guests Leo Robin and Ralph Rainger - Jack forms Bennymount Films.mp3|960|Guests Leo Robin and Ralph Rainger - Jack forms Bennymout Films|1936-06-07",
+"JB 1936-06-14 Opening of Bennymount Studios.mp3|1200|Opening of Bennymount Studios|1936-06-14",
 "JB 1936-06-21 Last show of the season - vacation plans.mp3|1080|Last show of the season - vacation plans|1936-06-21"]},
 {"i":"OTRR_Jack_Benny_Singles_1932-1934","n":"The Jack Benny Program","e":[
 "JB 1933-01-01 Review of 1932.mp3|890|Review of 1932|1933-01-01",

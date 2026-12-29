@@ -1457,12 +1457,13 @@ def in_order(e):
     return (e.split('|') + [''] * 4)[3] or '9999', e
 
 
-def swaps(key):
+def swaps(key, parts=('year',)):
     """The recordings of a station's sets whose place another copy of the same broadcast takes: the damaged ones, each with
     the sound copy found for it (swaps.json), then those that somebody has posted clearer since (clearer_swaps.json.gz, which
     research/comedies/clearer.py writes). [{was, now, and a title and date where the set has them wrong}]"""
-    found = load('clearer_swaps')['year'].get(key, {})
-    return [*read('research', 'library', 'swaps.json').get(key, []), *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for n, rows in found.items() for r in rows)]
+    found = load('clearer_swaps')
+    return [*read('research', 'library', 'swaps.json').get(key, []),
+            *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for part in parts for n, rows in found.get(part, {}).get(key, {}).items() for r in rows)]
 
 
 def unswapped(rows, changes):
@@ -1529,7 +1530,7 @@ def otr(screen):
         # best_copies chooses them, so a second build makes the same catalog.
         cfgs = more().get(key, {})
         added, kept_back = picked(key)
-        cat['s'] = [x for x in unswapped(cat['s'], swaps(key)) if x['n'] not in cfgs and x['n'] not in added]
+        cat['s'] = [x for x in unswapped(cat['s'], swaps(key, ('back', 'year'))) if x['n'] not in cfgs and x['n'] not in added]
         for x in cat['s']:
             rows = [e.split('|') for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
             x['e'] = ['|'.join([*q[:2], RETITLED.get(q[0], unnoted(q[2])), *q[3:]]) for q in rows]

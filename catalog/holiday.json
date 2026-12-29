@@ -201,8 +201,6 @@
      "Suspense 481223 320 Holiday Story (128-44) 28517 30m04s.mp3|1804|Holiday Story|1948-12-23|xm",
      "Suspense 501221 408 Christmas for Carole (136-44) 29616 29m40s.mp3|1780|Christmas for Carole|1950-12-21|xm",
      "Suspense 570113 681 Russian New Year (128-44) 26503 27m56s.mp3|1676|Russian New Year|1957-01-13|ny",
-     "Suspense 581221 782 Out for Christmas (128-44) 23617 24m30s.mp3|1491|Out for Christmas|1958-12-21|xm",
-     "Suspense 591220 832 A Korean Christmas Carol (128-44) 18766 19m40s.mp3|1160|A Korean Christmas Carol|1959-12-20|xm",
      "Suspense 611217 905 Yuletide Miracle (128-44) 22503 23m18s.mp3|1419|Yuletide Miracle|1961-12-17|xm"
     ]
    },
@@ -211,6 +209,20 @@
     "n": "Suspense",
     "e": [
      "Suspense 1953-12-21 Twas the Night Before Christmas.mp3|1765|'Twas The Night Before Christmas|1953-12-21|xm"
+    ]
+   },
+   {
+    "i": "OTRR_Suspense_Singles_By_Year_1958",
+    "n": "Suspense",
+    "e": [
+     "Suspense 581221 782 Out for Christmas (128-44) 23617 24m30s.mp3|1491|Out for Christmas|1958-12-21|xm"
+    ]
+   },
+   {
+    "i": "TSP591220",
+    "n": "Suspense",
+    "e": [
+     "Suspense 1959-12-20 A Korean Christmas Carol NETWORK WROW.mp3|1443|A Korean Christmas Carol|1959-12-20|xm"
     ]
    },
    {

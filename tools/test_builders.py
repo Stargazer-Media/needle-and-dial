@@ -590,7 +590,9 @@ tried = 0
 for key in lib.STATIONS:
     on = {(s['i'], e.split('|')[0]): (s['n'], *e.split('|')[2:]) for s in json.loads((ROOT / 'catalog' / f'{key}.json').read_text(encoding='utf-8'))['s'] for e in s['e']}
     listed = lib.swaps(key)
-    gone = {tuple(x['was']) for x in listed}
+    gone, now = ({tuple(x[k][:2]) for x in listed} for k in ('was', 'now'))
+    off = {at for x in lib.swaps(key, ('back',)) if (at := tuple(x['now'][:2])) not in now}
+    check(not off & on.keys(), f"{key}: {len(off & on.keys())} copies are on the air that the list hasn't any more, such as {sorted(off & on.keys())[:2]}")
     for x in listed:
         tried += 1
         at = tuple(x['now'][:2])
@@ -634,6 +636,10 @@ got = [clearer.same({'same': share, 'later': later}) for share, later in (([0.3]
 check(got == [True, True, False, True, False], f'clearer.py: one broadcast by what a minute of two copies shares, at one place or at both, and no host of our own day ({got})')
 got = clearer.better([copy(128), copy(128, 1915)], [sounds(25), sounds(45)], 1800)
 check(got == [], f"clearer.py: a copy too long for the station's next show to wait for doesn't take the place of one that isn't ({got})")
+names = [f'{n}.mp3' for n in range(40)]
+got = [clearer.share(names, part, 4, str) for part in (1, 2, 3, 4)]
+check(sorted(x for one in got for x in one) == sorted(names) and clearer.share(names[5:], 2, 4, str) == [x for x in got[1] if x in names[5:]],
+      f"clearer.py: each machine's part of a run, whatever else has been found since ({[len(one) for one in got]})")
 said = [(0.4 * k, f'w{k}') for k in range(150)]
 slow = [(3 + 1.06 * t, w) for t, w in said if w not in ('w20', 'w21', 'w90')]
 got = [clearer.pace(said, slow), clearer.pace(said, [(t + (30 if t > 40 else 0), w) for t, w in said]), clearer.pace(said, [(t, f'other{w}') for t, w in said])]

@@ -37,6 +37,7 @@ import re
 import statistics
 import sys
 import time
+import zlib
 from collections import Counter, defaultdict
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
@@ -421,6 +422,12 @@ def timed(ears, pair):
     return pace(*map(words, pair))
 
 
+def share(ones, part, parts, name):
+    """One machine's part of a run's shows, by the names of their recordings: their places in the list move when what another
+    machine or run has found is saved before this one starts."""
+    return [x for x in ones if zlib.crc32(name(x).encode()) % parts == part - 1]
+
+
 def paced(part, parts):
     """The copies that would be taken and are longer or shorter than the ones on the air, heard again beside them, word by word
     with its time, for how fast each runs (pace()): clearpace_N.json.gz, where before() finds it."""
@@ -441,7 +448,7 @@ def paced(part, parts):
 
     def got(job, place=0):
         return job, minutes(job[1], job[2], *PLACES[place], listen.SR)
-    mine = todo[part - 1::parts]
+    mine = share(todo, part, parts, lambda x: x[1]['f'])
     print(f'share {part} of {parts}: {len(mine)} of {len(todo)} pairs', flush=True)
     with ThreadPoolExecutor(6) as pool:
         for ahead in range(0, len(mine), 12):  # a dozen fetched while the last dozen's heard
@@ -550,8 +557,9 @@ def heard(ears, cs, qs, ns, words, pairs):
 
 def swaps():
     """The better copies, for build.py: {year: {station: {series: [[the item, file and seconds of the recording the set has,
-    and the better one's], ...]}}, seasons: the same of what plays at Christmas or Easter alone}. A copy plays for one show
-    alone, so one that two shows would take goes to neither, and is named: they may be one broadcast that's on the air twice."""
+    and the better one's], ...]}}, seasons: the same of what plays at Christmas or Easter alone, back: the same of what an
+    earlier list had and this one hasn't, for the build to take off the air}. A copy plays for one show alone, so one that two
+    shows would take goes to neither, and is named: they may be one broadcast that's on the air twice."""
     (sounds, pairs, secs), off, lens = before(), hear.faults(), hear.lengths()
     taken, gains, left = defaultdict(list), defaultdict(list), 0
     for r in read(LIST)['shows']:
@@ -562,7 +570,7 @@ def swaps():
         if n is not None:
             taken[cs[n]['i'], cs[n]['f']].append((r, cs[0], qs[0], cs[n], qs[n]))
     shows = {(e['i'], e['f']): (f"{name}, {e['t']}", e['year']) for name, es in every().items() for e in es}
-    out = {part: {s: defaultdict(list) for s in STATIONS} for part in ('year', 'seasons')}
+    out = {part: {s: defaultdict(list) for s in STATIONS} for part in ('back', 'year', 'seasons')}
     for at, ones in sorted(taken.items()):
         if len(ones) > 1 or at in shows:
             print(f"TWICE {at[0]}/{at[1]}: {'; '.join(r['n'] + ', ' + r['t'] + ' ' + r['d'] for r, *_ in ones)}{', and on the air as ' + shows[at][0] if at in shows else ''}")
@@ -570,6 +578,11 @@ def swaps():
         (r, a, x, c, q), = ones
         out['year' if shows[a['i'], a['f']][1] else 'seasons'][r['s']][r['n']].append([a['i'], a['f'], a['s'], *at, round(hear.airs(c, q))])
         gains[r['n']].append((hear.score(c, q) - hear.score(a, x), a['k'], c['k']))
+    now = {tuple(r[3:5]) for part in out.values() for by in part.values() for rows in by.values() for r in rows}
+    for part in read(SWAPS).values() if os.path.exists(SWAPS) else ():
+        for s, by in part.items():
+            for n, rows in by.items():
+                out['back'][s][n] += [r for r in rows if tuple(r[3:5]) not in now and r not in out['back'][s][n]]
     write(SWAPS, out)
     for n, g in sorted(gains.items(), key=lambda x: -len(x[1])):
         print(f"{n}: {len(g)} better, by {sum(x[0] for x in g) / len(g):.1f}, from {sum(x[1] for x in g) / len(g):.0f} to {sum(x[2] for x in g) / len(g):.0f} kb/s")
@@ -603,7 +616,7 @@ def main():
         rows.sort(key=lambda r: -max(promise(r['n'], c[0]) for c in r['c'][1:]))  # those with the most to gain first, in case time runs out
         import listen
         ears = listen.Listener()
-    mine = rows[(part - 1) % parts::parts]
+    mine = share(rows, part, parts, lambda r: r['c'][0][1])
     print(f'share {part} of {parts}: {len(mine)} of {len(rows)} shows', flush=True)
     for r, cs, qs, ns, words in measured(mine, sample, sounds, pairs, secs):
         print(f"\n## {r['s']} | {r['n']} | {r['d']} | {r['t']}", flush=True)

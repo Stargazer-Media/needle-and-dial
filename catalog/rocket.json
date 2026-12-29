@@ -17,6 +17,7 @@
 "XMinusOne55-08-25015ColdEquations.mp3|1438|Cold Equations|1955-08-25",
 "XMinusOne55-09-01016Shanghaied.mp3|1376|Shanghaied|1955-09-01",
 "XMinusOne55-09-08017TheMartianDeathMarch.mp3|1406|The Martian Death March|1955-09-08",
+"XMinusOne55-09-15018TheCastaways.mp3|1326|The Castaways|1955-09-15",
 "XMinusOne55-09-22019AndTheMoonBeStillAsBright.mp3|1440|And the Moon Be Still as Bright|1955-09-22",
 "XMinusOne55-10-06020FirstContact.mp3|1374|First Contact|1955-10-06",
 "XMinusOne55-10-20021ChildsPlay.mp3|1388|Child's Play|1955-10-20",
@@ -78,7 +79,6 @@
 "XMinusOne57-01-23085OpenWarfare.mp3|1286|Open Warfare|1957-01-23",
 "XMinusOne57-01-30086Caretaker.mp3|1328|Caretaker|1957-01-30",
 "XMinusOne57-02-06087VenusIsAMansWorld.mp3|1341|Venus Is a Man's World|1957-02-06",
-"XMinusOne57-02-13088TheTrap.mp3|1327|The Trap|1957-02-13",
 "XMinusOne57-02-20089FieldStudy.mp3|1334|Field Study|1957-02-20",
 "XMinusOne57-02-27090RealGone.mp3|1340|Real Gone|1957-02-27",
 "XMinusOne57-03-06091TheSeventhVictim.mp3|1333|The Seventh Victim|1957-03-06",
@@ -118,12 +118,12 @@
 "xminusone_561205_ThereWillComeSoftRainsZHour.mp3|1721|There Will Come Soft Rains - Zero Hour|1956-12-05"]},
 {"i":"2e4012bd-1d49-490b-add4-6855eb0c1746","n":"X Minus One","e":[
 "e0e933ed90f40baaf2b026de642afa196f92bdceecbc9a538eff0d11c30a3c72.mp3|1708|Surface Tension|1956-08-28"]},
+{"i":"XMinusOneJHMC","n":"X Minus One","e":[
+"X Minus One 570213 The Trap AFRTS.mp3|1497|The Trap|1957-02-13"]},
 {"i":"X-Minus-One","n":"X Minus One","e":[
 "1957-08-15  At The Post.mp3|1323|At the Post|1957-08-15"]},
 {"i":"c801ff12-a839-4027-816a-6d274366181c","n":"X Minus One","e":[
 "cc2d6f2f5a463cd7d41c87f2dc554f456f05dab5abdf743433ec8f7f5e2b1f24.mp3|1318|Gray Flannel Armor|1958-01-09"]},
-{"i":"a677c0a3-8319-48de-92f5-481f88c05e21","n":"X Minus One","e":[
-"1955-09-15  The Castaways - aa8c6d089c78a732.mp3|1319|The Castaways|1955-09-15"]},
 {"i":"OTRR_Dimension_X_Singles","n":"Dimension X","e":[
 "Dimension_X_1950-04-15__02_WithFoldedHands.mp3|1765|With Folded Hands|1950-04-15",
 "Dimension_X_1950-04-29__04_NoContact.mp3|1467|No Contact|1950-04-29",
@@ -185,7 +185,6 @@
 "Space_Patrol_53-01-31_018_The_Top_Secret_D-Ray.mp3|1733|The Top Secret D-Ray|1953-01-31",
 "Space_Patrol_53-02-07_019_Crash_Landing.mp3|1702|Crash Landing|1953-02-07",
 "Space_Patrol_53-02-21_021_The_Moon_Beetles.mp3|1754|The Moon Beetles|1953-02-21",
-"Space_Patrol_53-02-28_022_The_Strange_Gift_of_the_New_Star.mp3|1662|The Strange Gift of the New Star|1953-02-28",
 "Space_Patrol_53-04-04_027_The_Vanishing_Lake.mp3|1414|The Vanishing Lake|1953-04-04",
 "Space_Patrol_53-04-25_030_The_Prisoners_of_Pluto.mp3|1683|The Prisoners of Pluto|1953-04-25",
 "Space_Patrol_53-05-30_035_The_Immortal_Brain.mp3|1788|The Immortal Brain|1953-05-30",
@@ -253,10 +252,12 @@
 "Space_Patrol_55-03-19_129_The_Fugitive_from_Tolarma.mp3|1749|The Fugitive from Tolarma|1955-03-19"]},
 {"i":"BDP_Space_Patrol","n":"Space Patrol","e":[
 "Space Patrol #056 52-10-25 The Hole in Empty Space.mp3|1770|The Hole in Empty Space|1952-10-25",
+"Space Patrol #058 52-11-08 The City of the Sun.mp3|1770|The City of the Sun|1952-11-08",
 "Space Patrol #059 52-11-15 The Queen of Space.mp3|1770|The Queen of Space|1952-11-15",
 "Space Patrol #060 52-11-22 The Giant Bubble.mp3|1770|The Giant Bubble|1952-11-22",
 "Space Patrol #067 53-01-10 The Sleep Walker.mp3|1770|The Sleep Walker|1953-01-10",
 "Space Patrol #072 53-02-14 The Mysterious Meteor.mp3|1769|The Mysterious Meteor|1953-02-14",
+"Space Patrol #074 53-02-28 The Strange Gift of the New Star.mp3|1770|The Strange Gift of the New Star|1953-02-28",
 "Space Patrol #075 53-03-07 The Seed Crystals of Zeldabran.mp3|1770|The Seed Crystals of Zeldabran|1953-03-07",
 "Space Patrol #076 53-03-14 The Magic Space Pictures.mp3|1770|The Magic Space Pictures|1953-03-14",
 "Space Patrol #077 53-03-21 The Caverns of Venus.mp3|1770|The Caverns of Venus|1953-03-21",
@@ -288,8 +289,6 @@
 "Space Patrol 540731 096 The Galaxy Trade Association - 3d61abbc974a31c9.mp3|1459|The Galaxy Trade Association|1954-07-31"]},
 {"i":"f0bc8b54-7178-4961-9692-1f1e1d716798","n":"Space Patrol","e":[
 "550101_118_Ambush_In_Space - 8a556c0e0a5f9d75.mp3|1666|Ambush in Space|1955-01-01"]},
-{"i":"ca2e7e03-16e8-487f-8cf5-c0b5933a86e1","n":"Space Patrol","e":[
-"8674b5b211b0a338dd5614d4515b946ffaf75ba85b9bc59bf35997e925ebedd4.mp3|1686|The City of the Sun|1952-11-08"]},
 {"i":"OTRR_Planet_Man_Ver2_Singles","n":"Planet Man","e":[
 "Planet_Man_50-xx-xx_ep02_Orbit_the_Moon.mp3|702|Orbit the Moon|",
 "Planet_Man_50-xx-xx_ep03_Cosmic_Communicator.mp3|721|Cosmic Communicator|",
