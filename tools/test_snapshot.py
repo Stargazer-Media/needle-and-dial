@@ -348,6 +348,10 @@ check(names(c1, 'Tiny') == ['t2.mp3', 't0.mp3', 't1.mp3'], 'a series within its 
 check(names(ndlib.otr_crate(olib, k1, {'Mid': ['after', 'mid/m299.mp3', '1950-01-01']}), 'Mid')[0] == 'm000.mp3', 'after its last episode, a series comes round to its first')
 check(names(ndlib.otr_crate(olib, k1, {'Big': ['after', 'big/gone.mp3', '1945-06-01']}), 'Big')[0] == 'b0312.mp3', 'after an episode gone from the library, the first aired after it')
 check(names(ndlib.otr_crate(olib, k1, {'Big': ['after', 'big/gone.mp3', '']}), 'Big')[0] == 'b0000.mp3', 'an undated episode gone: the series from its start')
+better, ndlib._otr_better = ndlib._otr_better, lambda: {'big/b0007.mp3': 'other/clean.mp3', 'other/clean.mp3': 'big/gone.mp3'}
+check([names(ndlib.otr_crate(olib, k1, {'Big': [how, 'big/gone.mp3', '']}), 'Big')[0] for how in ('after', 'at')] == ['b0008.mp3', 'b0007.mp3'],
+      'an undated episode whose place a better copy has taken since, and another that one\'s: the series goes on from there')
+ndlib._otr_better = better
 check(json.loads(json.dumps(olib))['s'][0]['e'][0].startswith('b0000'), 'the library itself unchanged')
 # A series in two sets (the Jack Benny Program, a set a season): one share, its episodes in air-date order across both.
 two = {'k': 'laugh', 's': [{'i': 's1', 'n': 'JB', 'e': [f'a{j:02d}.mp3|1800|A|1946-{j % 12 + 1:02d}-01' for j in range(12)]},
