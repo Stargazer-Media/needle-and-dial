@@ -165,7 +165,7 @@ approved by the stream-only list (`catalog/review/stream-only.json`). KDMT's ite
 business-talk station's air, its IDs and ads included, not one money show; the BBC's stay off WEMP as public
 broadcasting.
 
-**Drafted.** `tools/wemp_weekdays.py` (on the wemp-weekdays branch) matches each weekday on the air to a day of its show:
+**Drafted.** `tools/wemp_weekdays.py` matches each weekday on the air to a day of its show:
 the same date in a year sharing the calendar (Limbaugh's and Hendrie's 2009 for 2026), else the same weekday within three
 days, else the same weekday at the nearest time of year (Gordon Deal's summer of 2022). Every weekday of the beta's three
 weeks has its five shows.
