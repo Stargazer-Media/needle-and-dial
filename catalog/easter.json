@@ -397,7 +397,7 @@
    [
     "03-28",
     "16:00",
-    "OTRR_Jack_Benny_Singles_1949-1950/JB 1950-04-09 Jack gives 50 cents to a bum.mp3"
+    "TheJackBennyProgram/1950-04-09-728FiftyCentsToABum.mp3"
    ],
    [
     "03-28",
@@ -576,7 +576,7 @@
    [
     "03-28",
     "18:00",
-    "OTRR_Suspense_Singles/Suspense 600417 849 Tonight at 5 -55 (64-32) 16059 32m53s.mp3"
+    "TSP600417/Suspense 1960-04-17 Tonight at Five Fifty-Five AFRTS#782.mp3"
    ],
    [
     "03-28",
@@ -1388,10 +1388,10 @@
     ]
    },
    {
-    "i": "OTRR_Jack_Benny_Singles_1949-1950",
+    "i": "TheJackBennyProgram",
     "n": "The Jack Benny Program",
     "e": [
-     "JB 1950-04-09 Jack gives 50 cents to a bum.mp3|1937|Jack Gives 50 Cents to a Bum|1950-04-09"
+     "1950-04-09-728FiftyCentsToABum.mp3|1796|Jack Gives 50 Cents to a Bum|1950-04-09"
     ]
    },
    {
@@ -1589,10 +1589,16 @@
     ]
    },
    {
+    "i": "TSP600417",
+    "n": "Suspense",
+    "e": [
+     "Suspense 1960-04-17 Tonight at Five Fifty-Five AFRTS#782.mp3|1489|Tonight at 5:55|1960-04-17"
+    ]
+   },
+   {
     "i": "OTRR_Suspense_Singles",
     "n": "Suspense",
     "e": [
-     "Suspense 600417 849 Tonight at 5 -55 (64-32) 16059 32m53s.mp3|2014|Tonight at 5:55|1960-04-17",
      "Suspense 620422 922 The Curse of Kamoshek (64-44) 11093 22m17s.mp3|1378|The Curse of Kamoshek|1962-04-22"
     ]
    },
