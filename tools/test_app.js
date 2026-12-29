@@ -151,6 +151,12 @@ async function installing() {
   await until("the link's question", () => app.evaluate(() => !document.querySelector('.link-box').hidden)).catch(() => {});
   const asks = await app.evaluate(() => [window.MARK, document.querySelector('.link-box').hidden, location.href]);
   check('opened again by a link to a set of presets, it stays as it is and asks whether to use them', asks[0] === 1 && !asks[1] && asks[2] === site.url && ctx.pages().length === 2, asks);
+  const dial = () => app.evaluate(() => [window.MARK, window.SKY.R.band, Math.round(window.SKY.R.f[window.SKY.R.band] * 10) / 10, location.href]).then(String);
+  for (const [link, want] of [['1240', 'AM,1240'], ['#93.3', 'FM,93.3'], ['640/', 'AM,640']]) {
+    await launch(site.url + link);
+    await until('the needle to get there', async () => await dial() === `1,${want},${site.url}`, 5000).catch(() => {});
+    check(`and by a station's address, ${link}, it tunes there as it is`, await dial() === `1,${want},${site.url}` && ctx.pages().length === 2, await dial());
+  }
   await launch(site.url + 'about.html');
   await until('the page the link names', async () => (await over(app)).page === 'About').catch(() => {});
   const named = [await over(app), await app.evaluate(() => window.MARK), app.url()];

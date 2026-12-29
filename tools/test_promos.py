@@ -84,18 +84,23 @@ check(opened == sorted([(k2, ln) for k2, lines in promos.OPENED.items() for ln i
 check(not wins(w, 'whodunit', 'tonight') and not wins(w, 'storytime', 'mysteries'), 'no line with a day of its own before the blocks')
 
 # Easter, in the year its catalog is built for: each station's line from the Monday before until the first of its Easter
-# Sunday programs, or the one it names, and every station's greeting from 6 AM Eastern on Easter Sunday to midnight Pacific
+# Sunday programs, or the one it names, and every station's greeting from 6 AM Eastern on Easter Sunday to midnight Pacific;
+# 840's two by 1999's Easter, a week later
 if promos.EASTER.exists():
     firsts = promos.easter_firsts(json.loads(promos.EASTER.read_text(encoding='utf-8')))
-    day = next(iter(firsts.values()))[0]
-    monday, k = day - datetime.timedelta(days=6), date_week((day - datetime.timedelta(days=6)).isoformat())
-    w, before, after = (promos.windows(k + n, {}) for n in (0, -1, 1))
-    L = round((week_start(k + 1) - week_start(k)).total_seconds())
-    check(monday.weekday() == 0 and w['from'] == monday.isoformat(), f'Easter Sunday ends its week: {day}')
+    theirs = next(iter(firsts.values()))[0]
     check(set(promos.EASTER_NAMES) <= set(firsts), f'the programs those lines name are on Easter Sunday: {sorted(set(promos.EASTER_NAMES) - set(firsts))}')
+    check(not set(promos.EASTER_840) & set(firsts) and all(day - theirs == datetime.timedelta(days=7) for day, _ in promos.EASTER_840.values()), f"840's Easter is a week after {theirs}: {promos.EASTER_840}")
+    firsts.update(promos.EASTER_840)
     for key in promos.STATION_KEYS:
-        want = [[0, round(at(k, day.isoformat()) + firsts[key][1] * 3600), 'easter', '', 0]] if key in firsts and promos.has_line(key, 'easter') and firsts[key][1] < 24 else []
-        check(wins(w, key, 'easter') == want, f'{key}: its Easter line from Monday until the first of its Easter Sunday programs: {wins(w, key, "easter")}')
+        day, until = firsts.get(key, (theirs, 24))
+        monday = day - datetime.timedelta(days=6)
+        k = date_week(monday.isoformat())
+        w, before, after = (promos.windows(k + n, {}) for n in (0, -1, 1))
+        L = round((week_start(k + 1) - week_start(k)).total_seconds())
+        check(monday.weekday() == 0 and w['from'] == monday.isoformat(), f'{key}: Easter Sunday ends its week: {day}')
+        want = [[0, round(at(k, day.isoformat()) + until * 3600), 'easter', '', 0]] if promos.has_line(key, 'easter') and until < 24 else []
+        check(wins(w, key, 'easter') == want, f'{key}: its Easter line from Monday until the first of its Easter Sunday programs, or the one it names: {wins(w, key, "easter")}')
         greets = promos.has_line(key, 'easter-greeting')
         check(wins(w, key, 'easter-greeting') == ([[at(k, day.isoformat(), '06:00'), L, 'easter-greeting', '', 0]] if greets else [])
               and wins(after, key, 'easter-greeting') == ([[0, 3 * 3600, 'easter-greeting', '', 0]] if greets else []),

@@ -50,13 +50,15 @@ HEARD = os.path.join(ROOT, 'research', 'kotw', 'heard.json')
 WHOLE = {'bps', 'drjazz', 'jamboree', 'mostly', 'rhythm', 'swing', 'frank', 'dusty', 'countdown', 'appalachian', 'edge', 'cmt', 'solidgold', 'harvey', 'science', 'history', 'bugs', 'pets', 'chamber', 'farm',
          'newsmakers', 'father', 'yourtown', 'takefive', 'votts', 'garden', 'julia', 'riders', 'quizbowl', 'sears', 'mutual', 'mystery', 'genmills', 'unshackled', 'gospel', 'moll', 'haysmill', 'newhope', 'kornsports',
          'basketball', 'football', 'baseball', 'softball', 'volleyball', 'legion', 'sox',
+         'sunrise', 'osceola', 'grassroots', 'twinetime', 'goodfriday', 'peeps',  # Easter's
          'clay'}  # its host thanks each sponsor for "that good word", so the spots belong to it
 # Of those, one whose station left its breaks in some: a stretch that reads like one, this many seconds or longer, is for
 # someone to read (doubts()), since a banker's advice does too.
 ASKED, DOUBT = {'yourtown'}, 60
 # Shows that are mostly records: a song's end is the place to stop.
 RECORDS = {'bps', 'drjazz', 'jamboree', 'mostly', 'rhythm', 'swing', 'frank', 'dusty', 'countdown', 'appalachian', 'edge', 'cmt', 'solidgold', 'mintz', 'clay', 'standard', 'wpxn', 'bigbroadcast', 'riders',
-           'wlng', 'maddaddy', 'kvik', 'kcln', 'wgqr', 'kinkel', 'wxxq', 'wow', 'krcs', 'kbcw', 'wolt', 'kkow', 'kclc', 'wsbs'}
+           'wlng', 'maddaddy', 'kvik', 'kcln', 'wgqr', 'kinkel', 'wxxq', 'wow', 'krcs', 'kbcw', 'wolt', 'kkow', 'kclc', 'wsbs',
+           'osceola', 'polka', 'mellow', 'grassroots', 'twinetime'}  # Easter's
 NEWS = {'standard', 'wpxn', 'wlng', 'mintz', 'wow', 'krcs', 'wsbs'}  # tapes with a newscast in them, which KOTW's own takes the place of
 # Tapes whose hosts give the time: those that keep their own clock on KOTW (tools/kotw_week.py's 'live'), and an evening's
 # in several files, which play in the order of it.

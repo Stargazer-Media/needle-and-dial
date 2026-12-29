@@ -102,7 +102,7 @@ BUILDS = [
      ['catalog/storytime.json']),
     # And the commercials and announcements for WEMP's breaks and KOTW's (audit A16, 22 Dec 2026), and the old-time radio
     # stations' commercials (27 Dec), into their catalogs as they stand.
-    ('research/spots/build.py', [], ['research/spots', 'research/library/spots.json.gz', 'tools/wemp_week.py', 'tools/wemp_points.py', 'tools/mp3_marks.py', 'tools/ndlib.py',
+    ('research/spots/build.py', [], ['research/spots', 'research/library/spots.json.gz', 'tools/wemp_week.py', 'tools/wemp_days.py', 'tools/wemp_points.py', 'tools/mp3_marks.py', 'tools/ndlib.py',
                                      'src/stations.json', 'src/site.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json'],
      ['catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json']),
     # And the AM and FM pirates' weeks (Matt's go of 27 Dec 2026), from what plan558.py and plan879.py laid out.

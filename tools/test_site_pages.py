@@ -18,6 +18,7 @@
 4. Credits links every upload a station on About's list plays (the Jukebox's by their collection) and every jingle's bed,
    and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
    shows that has a host, by the host or by name; one without has where it's from in the station's list.
+   Every station has an address of its own (640/), which sends on to the radio and names a picture of the station.
 5. What doesn't air adds up, and no page names a recording that's held: neither its identifier nor its file.
 6. Every page's footer, the radio's too, links the Archive's donate page and the site's accounts on other networks, each
    at an address on the network it names and in a tab of its own.
@@ -26,6 +27,7 @@ import base64
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import re
 import sys
@@ -35,7 +37,7 @@ from zoneinfo import ZoneInfo
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from ndlib import ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
-from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, uploads  # noqa: E402
+from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, day_there, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -146,6 +148,31 @@ for path in sorted(DIST.rglob('*.html')):
     away += re.findall(r'@import[^;]*?//([^/"\')]+)', text)
     check(not away, f'{name}: takes something from {sorted(set(away))}')
 
+# Every station has an address of its own, by its number on the dial (addresses, in tools/site_pages.py): the page there
+# sends on to the radio, and does nothing else, under a policy that lets it do nothing else; it says what the station is,
+# and names a picture of it that's there, 1200 by 630 and under 300 KB, past which some apps show none.
+places = {}
+for s in TABLE['stations']:
+    if on_dial(s, week_index(now()) + 1):
+        places.setdefault(f"{s['f']:g}", []).append(s)
+built = {d.name for d in DIST.iterdir() if d.is_dir() and re.fullmatch(r'[\d.]+', d.name)}
+check(built == set(places), f'addresses: {sorted(built ^ set(places))} built or missing against the stations on the dial by next week')
+for f in sorted(built & set(places), key=float):
+    text = (DIST / f / 'index.html').read_text(encoding='utf-8')
+    p, name = parse(text), f'{f}/index.html'
+    check(not p.bad and not p.stack and p.links == [f'../#{f}'], f"{name}: links {p.links}, or tags that don't close as they open")
+    scripts, styles = (re.findall(rf'<{t}>(.*?)</{t}>', text, re.S) for t in ('script', 'style'))
+    check(scripts == [f"location.replace('../#{f}')"] and len(re.findall(r'<script', text)) == 1, f'{name}: its scripts are {scripts}')
+    csp = next((m['content'] for m in p.metas if m.get('http-equiv') == 'Content-Security-Policy'), '')
+    check("default-src 'none'" in csp and 'unsafe' not in csp and all(sha(x) in csp for x in scripts + styles), f'{name}: its policy, {csp!r}')
+    said = {m.get('property') or m.get('name'): m['content'] for m in p.metas if 'content' in m}
+    check(said.get('og:url') == f"{SITE['url']}{f}/" and f'<link rel="canonical" href="{SITE["url"]}{f}/">' in text, f'{name}: says it is {said.get("og:url")}')
+    check(said.get('twitter:card') == 'summary_large_image' and all(x['call'] in said.get('og:image:alt', '') and (len(places[f]) > 1 or x['name'] == x['call'] or x['name'] in said.get('og:title', '')) for x in places[f]), f'{name}: {said.get("og:title")!r} and {said.get("og:image:alt")!r} don\'t name what\'s there')
+    pic = pathlib.Path(DIST / said.get('og:image', '').removeprefix(SITE['url']).split('?')[0])
+    data = pic.read_bytes() if pic.is_file() else b''
+    size = next(((int.from_bytes(m[2]), int.from_bytes(m[1])) for m in [re.search(rb'\xff[\xc0\xc2]..\x08(..)(..)', data, re.S)] if m), None)
+    check(size == (1200, 630) and len(data) < 300_000, f'{name}: its picture, {pic.name}, is {size}, {len(data)} bytes (node tools/icons.js --links)')
+
 # The radio links the four pages.
 for f, _ in PAGES:
     check(f in index.links, f'index.html: no link to {f}')
@@ -199,6 +226,11 @@ soon = re.findall(r'data-date="([^"]+)"', up.split('id="soon"')[1].split('id="pa
 past = re.findall(r'data-date="([^"]+)"', up.split('id="past"')[1]) if 'id="past"' in up else []
 check(soon == sorted(soon) and past == sorted(past, reverse=True), f'updates.html: out of order ({soon} | {past})')
 check(not soon or not past or min(soon) > max(past), 'updates.html: something coming dated before an update')
+kept = os.environ.get('ND_NOW')
+for at, day in (('2027-01-04T04:59Z', '2027-01-03'), ('2027-01-04T05:00Z', '2027-01-04')):
+    os.environ['ND_NOW'] = at
+    check(day_there() == day, f"updates.html: a build at {at} takes it for {day_there()} in New York, where it's {day}: tomorrow's update would be under So far")
+os.environ.pop('ND_NOW') if kept is None else os.environ.update(ND_NOW=kept)
 # The pop-ups, over the radio's page (src/page/19-popup.js). A browser keeps the names of those it has shown for good, so a
 # name used twice would hide the second.
 radio, by = (DIST / 'index.html').read_text(encoding='utf-8'), {s['key']: s for s in TABLE['stations']}
@@ -245,6 +277,8 @@ missing = [i for i in uploads('ads', ads) if i.replace('&', '&amp;') not in link
 check(not missing, f"credits.html: {len(missing)} of the old-time stations' commercials' uploads not linked ({missing[:3]})")
 made = {'sh': {'gmc': {'n': 'Good Morning Clarksville', 'of': 'WJZM in Clarksville, Tennessee'}}, 'weeks': {'2026-12-21': [{'sh': 'gmc', 'dt': '2015-12-23', 'p': [{'i': 'GMC122315'}]}]}}
 check(uploads('kotw', made) == {'GMC122315': ['Good Morning Clarksville, WJZM in Clarksville, Tennessee: 23 December 2015']}, f'credits.html: a show from another town as {uploads("kotw", made)}')
+made = {'sh': {'hendrie': {'n': 'The Phil Hendrie Show', 'a': 'Phil Hendrie'}}, 'weeks': {'2027-03-29': [{'sh': 'hendrie', 'dt': '1998-04-09', 'p': [{'i': 'phskfi1998'}, {'i': 'phskfi1998', 'dt': '1998-04-00'}]}]}}
+check(uploads('wemp', made) == {'phskfi1998': ['The Phil Hendrie Show: April 1998, 9 April 1998']}, f'credits.html: a recording with a date of its own as {uploads("wemp", made)}')
 check('https://archive.org/details/hessel-digital-library' in cred, 'credits.html: the Jukebox\'s collection not credited')
 for st in json.loads((ROOT / 'audio' / 'jingles' / 'manifest.json').read_text(encoding='utf-8'))['stations']:
     if st['key'] in on and any(c.get('approved') for c in st['clips']):
