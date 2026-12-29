@@ -9,10 +9,9 @@ comes back where it has got to, as on a live station. So no week's schedule, bre
 listener who misses one has missed nothing of the program but what the alert covered.
 
 The pirates (558, 87.9 and 6925) have none, since no pirate carries the government's alerts, and neither will a station
-from outside the United States. The other American stations may follow, each with what its own year had: the Emergency
-Alert System from 1997, the Emergency Broadcast System from 1963, CONELRAD from 1951, and nothing before that. How the
-system works, and what each station would get, is in the assessment Matt went by, [Emergency alerts on the American
-stations](https://claude.ai/artifact/L9iyAqVM7oKYq82eXuqPF8).
+from outside the United States. A new American station gets them where they suit it ([below](#a-new-stations-alerts)), and
+the others already on the dial may follow. How the system works, and what each of those would get, is in the assessment
+Matt went by, [Emergency alerts on the American stations](https://claude.ai/artifact/L9iyAqVM7oKYq82eXuqPF8).
 
 ## What airs
 
@@ -33,6 +32,27 @@ ones, which are WEMP's. Their days and minutes are the radio's own.
 
 There are no alerts for the whole country. None was ever given for a real emergency in those years, and a made-up one
 could frighten somebody.
+
+## A new station's alerts
+
+Every new American station but a pirate gets alerts like these, if they're appropriate to it. That's a standing order (Matt,
+29 December 2026), so they're planned with the station, and nobody has to ask for them. Which ones goes by the year the
+station keeps, the one its weather goes by ([weather.md](weather.md)):
+
+| Its year | The system then | What it gets |
+|---|---|---|
+| 1997 on | Emergency Alert System | a test once a month, and the real warnings its own town had that year, each on its date |
+| 1963 to 1996 | Emergency Broadcast System | the weekly "This is only a test", and real warnings if the Weather Service's own text can be had: the Mesonet's go back to 1986 |
+| 1951 to 1963 | CONELRAD | at most a short announcement of where to tune in an attack, since it wasn't meant for storms |
+| before 1951 | none | nothing |
+
+Whatever the year, no real tones, nothing for the whole country, and Matt hears each one before it airs. If it isn't plain
+that they suit a station, he decides.
+
+KOTW and WEMP both keep 1999, and the code takes that for granted. A station of another year needs its own year and system in
+`tools/alerts.py` (`KEYS`, and the rules for a title and a day) and its test, in what the card says (`alertWords` in
+`src/page/07-alerts.js`, and the bulletin's link in `16-rendering.js`), in About and Credits (`tools/site_pages.py`), and in
+the terms, which name the two stations as well.
 
 ## The real tones are never played
 

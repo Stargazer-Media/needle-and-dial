@@ -71,6 +71,10 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
   takes Matt approves put on the air with `python3 tools/voices/approve.py <recording> <key> --takes ...`.
 - [ ] Jingles, if it gets them: beds found and auditioned with `tools/jingles/beds.py` (the Jingle beds workflow), the
   pick in `tools/jingles/jingles.json`, and the ones Matt approves put on the air with `python3 tools/jingles/approve.py`.
+- [ ] Its emergency alerts, if it's an American station, it isn't a pirate, and they suit it. That's a standing order
+  (Matt, 29 December 2026: "new American stations (excluding pirate stations) will have similar emergency alerts if
+  appropriate"), so nobody has to ask for them. Which it gets, and what to change for them:
+  [A new station's alerts](alerts.md#a-new-stations-alerts).
 
 ## 6. Hear it, then launch it
 
