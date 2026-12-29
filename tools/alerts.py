@@ -5,7 +5,8 @@ Service gave for their towns in 1999, at the minute they were given or, where 84
 they still stood. An alert breaks into whatever is on; the program runs on under it, unheard, and comes back where it
 has got to (src/page/07-alerts.js), so no week's schedule knows of it.
 
-The copy is alerts/KEY.md: what each alert is called, when it airs (Central time) and what's said, a line a part:
+The copy is alerts/KEY.md: what each alert is called, when it airs (Central time, or "none", which keeps it off the air) and
+what's said, a line a part:
 
   announcer: ...   the station's own announcer, in the voice that reads its IDs (tools/voices/scripts.txt)
   computer: ...    a computer's voice of the time, for the Weather Service's words (espeak-ng; "say:" lines, above the
@@ -52,7 +53,7 @@ def read(key, path=None):
     for n, line in enumerate(lines, 1):
         m = re.fullmatch(r'(say|airs|title|link|announcer|computer): (\S.*)', line)
         if line.startswith('## '):
-            cur = {'id': f'{key}-{line[3:]}', 'slug': line[3:], 'airs': [], 'title': '', 'link': '', 'parts': []}
+            cur = {'id': f'{key}-{line[3:]}', 'slug': line[3:], 'airs': None, 'title': '', 'link': '', 'parts': []}
             out['alerts'].append(cur)
         elif not line or line.startswith(('# ', 'Sources: ')):
             continue
@@ -61,9 +62,9 @@ def read(key, path=None):
             out['say'][name] = ph
         elif m and cur and m[1] == 'airs':
             try:
-                cur['airs'] = [datetime.datetime.strptime(x, '%Y-%m-%d %H:%M').replace(tzinfo=CENTRAL) for x in m[2].split(', ')]
+                cur['airs'] = [] if m[2] == 'none' else [datetime.datetime.strptime(x, '%Y-%m-%d %H:%M').replace(tzinfo=CENTRAL) for x in m[2].split(', ')]
             except ValueError:
-                bad.append(f'line {n}: airs: "2027-04-08 18:17", Central time, or several with a comma between')
+                bad.append(f'line {n}: airs: "2027-04-08 18:17", Central time, or several with a comma between, or "none"')
         elif m and cur and m[1] in ('title', 'link'):
             cur[m[1]] = m[2]
         elif m and cur and m[1] in ('announcer', 'computer'):
@@ -82,7 +83,7 @@ def problems(key, a):
     """What's wrong with an alert. A warning says, before and after, whose it was and the day of 1999 it's from, so that
     nobody takes it for today's, and airs on that day of the year; a test says it is one, first and last."""
     told = [t for k, t in a['parts'] if k == 'announcer']
-    if not (a['airs'] and a['title'] and len(told) > 1 and any(k == 'bells' for k, _ in a['parts'])):
+    if not (a['airs'] is not None and a['title'] and len(told) > 1 and any(k == 'bells' for k, _ in a['parts'])):
         return ['it needs its times (airs), a title, bells, and the announcer before and after']
     out = [] if KEYS[key] in told[0] else [f'its first words name the station, "{KEYS[key]}"']
     if any(t.minute == 0 for t in a['airs']):
@@ -96,7 +97,7 @@ def problems(key, a):
         return [*out, 'its name is "test", or the day of its warning (1999-04-08)']
     words, shown = said_day(day)
     said = ' '.join(t for k, t in a['parts'] if k == 'computer')
-    if day.year != 1999 or [(t.month, t.day) for t in a['airs']] != [(day.month, day.day)] or a['airs'][0].weekday() != day.weekday():
+    if day.year != 1999 or len(a['airs']) > 1 or any((t.month, t.day, t.weekday()) != (day.month, day.day, day.weekday()) for t in a['airs']):
         out.append(f'it airs once, on {day:%B} {day.day}, in a year with the days of 1999')
     if words not in told[0] or words not in told[-1]:
         out.append(f'the announcer gives its day before and after ("{words}")')
@@ -235,23 +236,21 @@ def loud(x, rate, np):
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr.decode())[-1])
 
 
-def tones(path):
-    """How much of a recording's sound, at the most in any quarter second that isn't silence, is an alert's real tones: the
-    share that 853 and 960 Hz each have at least of, and the share within the data bursts' two tones (1,562.5 and 2,083.3
-    Hz). The real ones measure about 0.5 and 1."""
-    import numpy as np
-    rate, x = 16000, pcm(['-i', path], np, 16000)
+def tones(x, rate, np):
+    """How much of a sound, at the most in any quarter second that isn't silence, is an alert's real tones: the share that
+    853 and 960 Hz each have at least of, the buzz, and the share that 1,562.5 and 2,083.3 Hz do, which the bursts of data
+    switch between. The real ones measure about 0.5 and 0.2 (tools/test_alerts.py), speech and bells under 0.12 and 0.04."""
     n = rate // 4
     f, w, most = np.fft.rfftfreq(n, 1 / rate), np.hanning(n), [0.0, 0.0]
     for i in range(0, len(x) - n, n // 2):
         p = np.abs(np.fft.rfft(x[i:i + n] * w)) ** 2
         if p.sum() > 1e-3 * n:
-            near = lambda hz, by, p=p: float(p[np.abs(f - hz) <= by].sum() / p.sum())  # noqa: E731
-            most = [max(most[0], min(near(853, 12), near(960, 12))), max(most[1], min(near(1562.5, 300), near(2083.3, 300)) * 2)]
+            has = [float(p[np.abs(f - hz) <= 12].sum() / p.sum()) for hz in (853, 960, 1562.5, 2083.3)]
+            most = [max(most[0], min(has[:2])), max(most[1], min(has[2:]))]
     return [round(m, 3) for m in most]
 
 
-TONES = [0.25, 0.7]  # the most of either (tones) that a recording may have
+TONES = [0.25, 0.08]  # the most of either (tones) that a recording may have
 
 
 def record(out, only=(), again=False):
@@ -298,7 +297,7 @@ def record(out, only=(), again=False):
             w.writeframes((np.clip(mix, -1, 1) * 32767).astype('<i2').tobytes())
         level(wav, mp3, RATE)
         os.remove(wav)
-        end, has = round(voiced(mp3)[1] + 0.2, 2), tones(mp3)
+        end, has = round(voiced(mp3)[1] + 0.2, 2), tones(pcm(['-i', mp3], np, 16000), 16000, np)
         if end > MOST or any(x > y for x, y in zip(has, TONES, strict=True)):
             sys.exit(f"{a['id']}: {end} s, of {MOST} at the most; an alert's real tones in it, {has}, of {TONES} at the most")
         made[a['id']] = {'file': a['id'] + '.mp3', 'sha256': file_hash(mp3), 'copy': copy_hash(a, say, v['voice']), 'end': end, 'parts': marks, 'tones': has, 'voice': v['voice'],
