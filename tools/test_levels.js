@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Tests the rules that turn loudness measurements into catalog/levels.json (tools/levels.js).
 //   node tools/test_levels.js
-const { derive, gainFor, review } = require('./levels.js');
+const { derive, gainFor, programs, review } = require('./levels.js');
 let fail = 0;
 const eq = (got, want, what) => { if (JSON.stringify(got) !== JSON.stringify(want)) { fail++; console.log(`FAIL ${what}: got ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); } };
 
@@ -37,6 +37,24 @@ eq(derive(m, { gain: -2, gain0: -2, first: false, last: true }), [-2, 0, 97.3], 
 eq(derive(Object.assign({}, m, { dur: 10, lead_silent: 6, tail_silent: 3 })), null, 'almost all silence: no entry');
 eq(derive(Object.assign({}, m, { dur: 3, lead_silent: 0.3, tail_silent: 0, I: -12.6, TP: -2.9 })), [-7.4, 0, 3], 'a sound bite of three seconds is no silence: it gets its gain');
 eq(derive(Object.assign({}, m, { dur: 4, lead_silent: 3.5, tail_silent: 0 })), null, 'but four seconds with half a second of sound is');
+// Christmas's and Easter's works and concerts are programs in parts too, in lists of their own while the regular ones do
+// without them (audit A18, 29 Dec 2026): from their catalogs, every part of each has its program's gain, and only its first
+// and its last are trimmed.
+{
+  const fs = require('fs'), path = require('path'), { parseCatalog } = require('../src/engine.js');
+  const read = (k) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'catalog', k + '.json'), 'utf8'));
+  const C = Object.fromEntries(['ads', 'gramophone', 'whodunit', 'midnight', 'rocket', 'saddle', 'laugh', 'storytime', 'tapers', 'freeform', 'nocturne', 'mission', 'jukebox', 'numbers'].map((k) => [k, read(k)]));
+  for (const season of ['holiday', 'easter']) {
+    const P = parseCatalog(Object.assign({}, C, { holiday: read(season) })), whole = [...P.hol_nocturne, ...P.hol_shows].filter((w) => w.items.length > 1);
+    const loud = new Map(whole.flatMap((w) => w.items).map((it, i) => [it.id + '/' + it.f, Object.assign({}, m, { id: it.id, f: it.f, I: -30 + (i % 13), TP: -12 })])); // no two neighbours as loud
+    const parts = programs([...loud.values()], Object.assign({}, P, { works: [], shows: [] }));
+    const wrong = whole.filter((w) => {
+      const es = w.items.map((it) => { const k = it.id + '/' + it.f; return derive(loud.get(k), parts.get(k)); });
+      return new Set(es.map((e) => e[0])).size > 1 || es.some((e, i) => e[1] !== (i ? 0 : 1.7) || e[2] !== (i < es.length - 1 ? 100 : 97.3));
+    });
+    eq([whole.length > 4, wrong.length], [true, 0], `${season}: a gain for each of the season's works and concerts, its pauses kept`);
+  }
+}
 // A tape (Mission Control's): its pauses, then its dead air, both inside what plays.
 const tape = Object.assign({}, m, { pz: [1, 40.2, 99], gaps: [[0, 2], [30, 48.5], [60, 63], [90, 100], [96, 100]] });
 eq(derive(tape), [5, 1.7, 97.3, 5, [40.2], [[30, 48.5], [90, 97.3]]], 'a tape: pauses and dead air between skip and out, 5 s or more of it there');
