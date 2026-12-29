@@ -11,6 +11,8 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
     survey found, and a game is in its season.
   - The weekly chain drafts a week of KOTW's only from its first on, and where neither the catalog nor a snapshot has it;
     what nobody has measured of it goes to the survey in groups a job takes at once (research/kotw/unmeasured.py).
+  - A day's chosen programs (research/kotw/days.json) are on at their hours, with its usual ones around them, and on no day
+    before it.
   - Eight weeks in a row play no episode twice, a holiday's morning show only on that holiday, and never two weeks running a
     show as long to the second as the last (often the same one, posted again).
   - A show stops at its own breaks and nowhere else, one of records at a silence between two songs too. A break is found
@@ -20,9 +22,10 @@ out (kotw_layout.py) and where a recording may stop (kotw_points.py).
   - The catalog has the bytes of every stretch cut out of a recording that's marked, by which the page loads it.
   - Every town and year the shows from other towns can be introduced by has its line in the announcer's scripts, each line
     there is some show's, and the recordings approved so far fit the break before a show.
-  - Three whole weeks drafted, what isn't measured on made-up points, pass the drafter's own checks and play through the
-    engine as they were laid out (tools/test_kotw_air.js): the winter's shortest days, the week the clocks change in, and
-    one whose sunrise is about the top of the hour and whose ball games run up to the sunset.
+  - Four whole weeks drafted, what isn't measured on made-up points, pass the drafter's own checks and play through the
+    engine as they were laid out (tools/test_kotw_air.js): the winter's shortest days, the week the clocks change in, Holy
+    Week, with everything chosen for it on, and one whose sunrise is about the top of the hour and whose ball games run up
+    to the sunset.
   - Every week in catalog/kotw.json does too, on recordings that are measured, with nothing in them still to read.
 
   python3 tools/test_kotw_week.py
@@ -157,6 +160,9 @@ got = hour(show('fades', (1000, math.inf), (3400, 1), (3600, 0)), show('next', (
 check(got == [(0, 1), (3, 4)], f'a show left with 200 s of it after its next place to stop, and another after it: {got}')
 got = hour(show('unbroken', (2900, 0)))
 check(got == [(0, 1)], f'48 minutes of records with no place to stop, and nothing else for the hour: {got}')
+long, other = show('unbroken', (2900, 0)), show('next', (900, 0), (1800, 0), (3000, 0))
+got = [hour(xs, other)[0] for xs in (long, [dict(x, must=True) for x in long])]
+check(got[0][0] > 0 and got[1] == (0, 1), f'the same with another show after it, which goes first unless the long one was chosen for the day: {got}')
 for n in range(25):  # a morning show near its own clock, from 6:15
     atoms, zero = made_up('morning', 9000, own=14, keep=0.75), 900
     marks = sorted([LY.Mark(h * 3600, LY.TOP) for h in (1, 2)] + [LY.Mark(h * 3600 + 2700, LY.NEWS, True) for h in (0, 1, 2)], key=lambda m: m.t)
@@ -219,6 +225,25 @@ for k in range(8):
             if key in ('horses', 'danw', 'markw', 'tailgate', 'julia', 'garden'):  # once a week
                 check(long.get(key) != round(ep['secs']), f"{day}: {key} {ep['dt']} is as long, to the second, as the week before's")
                 long[key] = round(ep['secs'])
+# Programs chosen for a day (research/kotw/days.json): in their own hours, which its usual blocks give up, and on no day before
+# it; one that's no episode, or could be several, is said
+listed, KW.CHOSEN, day = KW.CHOSEN, {}, dt.date(2027, 3, 11)
+usual = KW.blocks(day, 0, 1440)
+ep = next(ep for d, _, got in KW.plan('2027-03-08', KW.Airing(surveys, KW.read_points())) for key, ep, _ in got if d.weekday() == 0 and key == 'votts')
+KW.CHOSEN = {day: [(630, 690, 'hour', [('pets', None), ('votts', ep['dt'])])]}
+want = [x for x in usual if x[1] <= 600 or x[0] >= 720] + [(600, 630, *next(x[2:] for x in usual if x[0] == 600)), (630, 690, 'hour', ['pets', 'votts']), (690, 720, *next(x[2:] for x in usual if x[0] == 660))]
+check(KW.blocks(day, 0, 1440) == sorted(want, key=lambda x: x[0]) and KW.blocks(day + dt.timedelta(days=7), 0, 1440) != want, f"a day's chosen block among its usual ones: {KW.blocks(day, 0, 1440)}")
+got = [(d, a) for d, (a, *_), eps in KW.plan('2027-03-08', KW.Airing(surveys, KW.read_points())) for _, x, _ in eps if x['p'] == ep['p']]
+check(got == [(day, 630)], f"an episode chosen for {day} at 10:30 is on at {got}")
+for which in ('no such day', '20'):
+    try:
+        KW.Airing(surveys).found('votts', which)
+        check(False, f'an episode chosen as {which!r}')
+    except SystemExit as err:
+        check('votts' in str(err), f'an episode chosen as {which!r}: {err}')
+KW.CHOSEN = listed
+for day, bs in listed.items():
+    check(all(a < e and how in ('hour', 'music', 'live', 'game') for a, e, how, _ in bs) and all(x[1] <= y[0] + 10 for x, y in zip(bs, bs[1:], strict=False)), f"{day}: its chosen blocks, in order: {bs}")
 # KOTW's first week has its tapes of stations much like it, each once, before those blocks' own records or in place of their
 # show; no other week has any
 starts, tapes = ndlib.STARTS.pop('kotw', None), ('wsbs', 'krcs', 'partyline', 'auction')
@@ -282,6 +307,8 @@ again = KW.Day(dt.date(2026, 12, 30), [], {})
 again.rows = [(33000, 33200, [{'key': 'pets'}])]
 check(not again.feature(33600, 33940, 45, Only('pets')) and again.feature(35100, 35440, 45, Only('pets')), 'pets for adoption twice in half an hour, or not even half an hour after')
 check(again.feature(33600, 34800, 45, Only('pets')) and not again.feature(33600, 34800, 45, Only('chamber')), 'twenty minutes of nothing, when there are pets for adoption; or June\'s Chamber of Commerce notes in it')
+late = [KW.Day(dt.date(2026, 12, 30), [], {}).feature(31500 + wait, 32397, 45, Only('pets')) for wait in (KW.LY.LATE, KW.LY.LATE + 1)]
+check([rows[0][0] for rows in late if rows] == [31500 + KW.LY.LATE + KW.LY.NEWS, 31500 + KW.LY.LATE + 46], f'the 8:45 news in the last break that may hold it, and a feature after it; a second later, a feature alone: {late}')
 often = KW.Day(dt.date(2026, 12, 30), [], {})
 often.rows = [(t, t + 200, [{'key': 'pets'}]) for t in range(43200, 43200 + KW.MOST * 3600, 3600)]
 check(not often.feature(33600, 33940, 45, Only('pets')) and often.feature(33600, 34800, 45, Only('pets')), f'pets for adoption more than {KW.MOST} times in a day, or minutes of nothing in their place')
@@ -434,6 +461,15 @@ check(all(some not in e['p'] for e in KW.Airing({}, {f'{some[0]}/{some[1]}': {'o
 stretch = lambda a, b: {'x': ('one', 0), 'a': a, 'b': b, 'q': 0, 'last': False, 'hard': b == 9000, 'keep': 5}  # noqa: E731
 got = [KW.Day.playable(xs) for xs in ([stretch(0, 600), stretch(700, 1500), stretch(1500, 5000), stretch(5100, 9000)], [stretch(0, 4000), stretch(4000, 9000)], [stretch(0, 600), stretch(700, 1500)])]
 check([len(x) for x in got] == [2, 0, 2] and got[0][-1]['last'] and got[0][-1]['hard'] and got[0][-1]['q'] == math.inf and not got[2][-1]['last'], f"a show up to its first stretch that's too long for any hour: {got}")
+# A church service that goes out whole begins so many seconds later that the hour's legal ID comes in a pause of its own; not
+# one whose pause is too far from the hour, nor a ball game, which has none
+service = {'dt': '1981-04-19', 'p': [('an-item', 'a service.mp3', 3441)], 'secs': 3441}
+for places, want in (([[500.75, 'song'], [700.0, 'song']], (65, 500.75)), ([[300.0, 'song']], (0, 565.75)), ([], (0, 565.75))):
+    known = {'an-item/a service.mp3': {'d': 3440.9, 'cut': [[0, 0.75]], 'at': places}}
+    t, _, xs = KW.Day(dt.date(2027, 4, 4), [(360, 480, 'game', [('sunrise', service, False)])], known).rows[0]
+    begins, at_seven = t - (KW.sun(dt.date(2027, 4, 4))[0] * 60 + KW.ANTHEM + KW.LY.JOIN), xs[0]['a'] + 7 * 3600 - 1 - t
+    check((begins, at_seven) == want and len(xs) == 1, f"a service with pauses at {places} begins {begins} s late and is at {at_seven} s when the hour's ID comes, for {want}")
+
 # A stretch cut out of a marked recording has its bytes, unless it's over an hour (a ball game); its seconds keep their hundredths
 kept, files = [500, *[480000] * 400], [('an-item', 'marked.mp3', 12000.0), ('an-item', 'other.mp3', 900.0)]
 slot = {'a': 36000, 'e': 43200, 'sh': 'yourtown', 'dt': '2011-12-28', 'ep': {'p': files}, 'p': [(0, 0, 11999.8, 36000), (0, 10718.76, 11000.2, 36300), (0, 100, 3800, 36700), (0, 0, 200.05, 40500), (1, 20.5, 400, 40800)]}
@@ -483,9 +519,10 @@ def whole(monday):
             json.dump(dict(cat, sh=KW.shows(slots), weeks={monday: slots}), f)
         bad = KW.checks(monday, slots) + played(path)
     for day, _, laid_out in days:
+        bad += [f'{day}: {note}' for note in laid_out.notes if 'chosen' in note]
         rows = [(0, laid_out.on), *((t, over) for t, over, _ in laid_out.rows), (laid_out.off, 0)]
         for (_, over), (t, _) in zip(rows, rows[1:], strict=False):
-            if t - over > 12 * 60:
+            if t - over > 13 * 60:  # a few minutes before an hour's news and a few after, at most
                 bad.append(f'{day}: {(t - over) / 60:.0f} minutes without a show from {over // 3600}:{over % 3600 // 60:02d}')
         t, over, xs = laid_out.rows[0]
         if over - t < KW.LY.BRIEF:
@@ -499,7 +536,7 @@ def whole(monday):
 
 with open(os.path.join(ROOT, 'catalog', 'kotw.json'), encoding='utf-8') as f:
     cat = json.load(f)
-WHOLE = ('2026-12-28', '2027-03-08', '2027-07-19')
+WHOLE = ('2026-12-28', '2027-03-08', '2027-03-29', '2027-07-19')
 with multiprocessing.get_context('fork').Pool(len(WHOLE)) as pool:
     for monday, wrong in zip(WHOLE, pool.map(whole, WHOLE, chunksize=1), strict=True):
         for bad in wrong:
