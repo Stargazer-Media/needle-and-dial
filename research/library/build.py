@@ -255,7 +255,7 @@ def unnoted(t):
     clipped end; an episode's unknown number; and Mr. and Mrs. North's players."""
     u = re.sub(r'^UNTITLED \(aka-([^;)]+).*$', r'\1', t)
     u = re.sub(r'\s*\(\d+-\d+\)\s*\d+\s+\d+m\d+s\b.*$|\s*[\[(]\s*aka\b.*$|\s+aka-.*$|\s+-{3,}\s.*$|\s*\(?(?i:clipped (?:open|end|clos)ing)\b.*$', '', u)
-    u = re.sub(r'\s*\[(?!part |pt |first |last |1st |2nd )[^\]]*(?:\]+|$)(?:\s*\(\d\)$)?|\s*\([^)]*$|\s+ep\s?AFRT?S$|\s+Rerun \d{6}$', '', u)
+    u = re.sub(r'\s*\[(?!(?i:part|pt|first|last|1st|2nd) )[^\]]*(?:\]+|$)(?:\s*\(\d\)$)?|\s*\([^)]*$|\s+ep\s?AFRT?S$|\s+Rerun \d{6}$', '', u)
     u = re.sub(r'^(?:LGDI\s*-+\s*|epx+\s+(?:ep)?(?=[A-Z])|\((?:x+|Aud)\)\s*)+', '', u)
     u = re.sub(r'^\(?(?:Denning|Curtin) (?:and|&) (?:Britton|Frost)\)?\s*-\s*', '', u)
     u = re.sub(r'^TCOT\b', 'The Case of the', re.sub(r'^TCO\b', 'The Case of', u)).strip(' -')

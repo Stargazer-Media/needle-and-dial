@@ -555,6 +555,16 @@ for kind, stem in (('comedies', 'comedypicks'), ('classics', 'classicpicks')):
     check(not amiss, f'the {kind}: kept for a holiday by hand yet on the year-round schedule, or the other way about: {amiss}')
     print(f'the {kind}: {len(by_hand)} episodes kept for a holiday by hand, or let go by it')
 
+# 10b. The older series' titles, without the notes on their files that the sets' names leave on them, in the function and in
+# the catalogs as they stand.
+NOTED = {'Eve (128-48) 29169 30m46s AFRS': 'Eve', 'The Lester Matson Matter [AFRTS]': 'The Lester Matson Matter', 'The Doubtful Dairy Matter [AFRTS': 'The Doubtful Dairy Matter',
+         'Bargain in Death (aka-The Racket)': 'Bargain in Death', 'UNTITLED (aka-The Lost Ring); more': 'The Lost Ring', '(xxx) Family Prepares For Easter': 'Family Prepares For Easter',
+         'TCOT Missing Heiress': 'The Case of the Missing Heiress', 'The Cinder Dick [Part 2]': 'The Cinder Dick [Part 2]', 'The Long Night (Part 1)': 'The Long Night (Part 1)', 'Beneficiary -- Death': 'Beneficiary -- Death'}
+got = {t: lib.unnoted(t) for t in NOTED}
+check(got == NOTED, f"unnoted: a title without its file's notes ({[(t, g) for t, g in got.items() if g != NOTED[t]]})")
+noted = [(s['n'], e.split('|')[2]) for k in OTR for s in json.loads((ROOT / 'catalog' / f'{k}.json').read_text(encoding='utf-8'))['s'] for e in s['e'] if lib.unnoted(e.split('|')[2]) != e.split('|')[2]]
+check(not noted, f"a title on the old-time stations with a note of its file's still on it: {noted[:5]}")
+
 # 11. Another copy of a broadcast in the place of its set's: a dated one's in a row after its set's, with the others from the
 # same item; one without a date, or one of two the same day, between the two halves of the set; another file of the same set
 # where the first was; the copy of a copy where that was changed in turn; and a set made whole again before the next build.
