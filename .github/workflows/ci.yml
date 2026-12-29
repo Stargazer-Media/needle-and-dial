@@ -20,10 +20,10 @@ permissions:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    # A run took 11 to 14 minutes in the week of 7 Dec 2026, and grows with the libraries: tools/ci.js prints each check's
-    # seconds beside its usual (tools/ci-seconds.json). 30 leaves room; a hung browser still can't hold a runner for six
-    # hours (audit O3, O9).
-    timeout-minutes: 30
+    # A run took 11 to 14 minutes in the week of 7 Dec 2026, and 20 to 25 at the month's end: it grows with the libraries,
+    # and tools/ci.js prints each check's seconds beside its usual (tools/ci-seconds.json). 40 leaves room; a hung browser
+    # still can't hold a runner for six hours (audit O3, O9).
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,11 +41,16 @@ jobs:
           python -m pip install -q --require-hashes -r requirements/review.txt
       # The news review page's checks mix a day's news with it (tools/test_review.py; audit T16, 21 Dec 2026). A pull
       # request fails without it; on main the run says so and goes on, so an outage of Ubuntu's mirrors holds no publish.
-      # On a slow evening the mirror sent its 45 MB at 150 kB a second, and five minutes weren't enough (25 Dec 2026).
+      # On a slow evening the mirror sent its 45 MB at 150 kB a second, and five minutes weren't enough (25 Dec 2026). On
+      # 28 December it stalled, six minutes over one file: a try gets two minutes now, and the last one five. apt keeps
+      # what it has fetched, as in library-survey.yml.
       - name: Install ffmpeg
         continue-on-error: ${{ github.event_name != 'pull_request' }}
         timeout-minutes: 10
-        run: command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+        run: |
+          command -v ffmpeg && exit
+          for secs in 120 120 300; do sudo timeout $secs sh -c 'dpkg --configure -a; apt-get update -q && apt-get install -y -q ffmpeg' && break; done
+          command -v ffmpeg
       # Everything else is one list, tools/ci.js, which npm run ci runs here and anywhere else (audit T7): each check
       # is a group in this step's log, a failure an annotation.
       - name: Build, test and lint (npm run ci)

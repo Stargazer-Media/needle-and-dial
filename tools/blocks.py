@@ -9,9 +9,16 @@ of one week of the run, each on the weekday it first aired (from its air date), 
 air-date order. A series that moved nights moves with them. A series at the end of its run rests for as many weeks as
 it ran, then starts again, and its slots go back to the rotation meanwhile. A night's order is by length of run,
 longest first, after the known original slots (fixed: Jack Benny at 7 on Sundays, The Lone Ranger at 7:30, Johnny
-Dollar's 1955-56 serial at 8). A serial, or a series of fewer than `short` episodes, plays only there (slotOnly), and
-leaves the rotation: no part of a serial turns up out of place. A serial with no dates (Planet Man) is a strip, its
-chapters in order on the days it names. Undated episodes of other series stay in the rotation alone.
+Dollar's 1955-56 serial at 8). A series named in `begin` starts its run with the week of that date, when it took the
+night and hour it's known for (Laugh Line's comedies of the 1946-47 season), and the weeks before it come at the run's
+end: Fibber McGee and Molly would otherwise have been two years on Mondays first. A serial, or a series of fewer than
+`short` episodes, plays only there (slotOnly), and leaves the rotation: no part of a serial turns up out of place. A
+serial with no dates (Planet Man) is a strip, its chapters in order on the days it names. Undated episodes of other
+series stay in the rotation alone, or come after the run, one a week, where the rotation doesn't play the series. A
+series named in `later` comes to the evenings on the Monday given, its run from its start then, so the short runs take
+turns through the year: all of Whodunit's at once would crowd its nights, and what a crowded night sheds is the big
+names, as the rotation plays them too. Till its Monday the rotation plays it, one of fewer than `short` episodes too;
+only a serial waits.
 
 Marathons. Saturday and Sunday afternoons each hold one series for one to three hours by the length of its run, from
 where its last marathon ended, the stations' series in turn, longest run first. A series' first marathon starts
@@ -22,7 +29,8 @@ them as the engine will (the engine's clock rules: a program of up to 14:50 on a
 :30, up to 59:50 on :00): the fixed ones on their marks, a quarter-hour show in the quarter hour after a fixed one of
 that length (Johnny Dollar's serial, then a 15-minute show of the night), and the rest in order, each in the first slot
 it fits from the night's start. So a crowded night sheds its least-run series that the rotation plays anyway, never a
-serial or a short series, before it would run past the window's 'over'.
+serial or a short series, before it would run past the window's 'over'. Where an early window runs over, the day's next
+starts when it ends.
 
     python3 tools/blocks.py --week 2027-01-04 [--station whodunit]   # a week's nights and marathons, as text
 """
@@ -31,6 +39,7 @@ import datetime
 import json
 import math
 import sys
+from collections import Counter
 from functools import lru_cache
 from zoneinfo import ZoneInfo
 
@@ -111,22 +120,29 @@ def series(key, lib):
     return out
 
 
-def slot_only(key, S):
-    """The series that play only in their slots: the serials named, and every series of fewer than `short` episodes."""
-    return set(CFG.get('slotOnly', {}).get(key, [])) | {n for n, x in S.items() if len(x['eps']) < CFG['short']}
+def slot_only(key, S, k=None):
+    """The series that play only in their slots: the serials named, and every series of fewer than `short` episodes; of
+    those, in schedule week k if it's given, only the ones that have joined the evenings by then (later)."""
+    waiting = {n for n, y in CFG.get('later', {}).get(key, {}).items() if k is not None and k < date_week(y)}
+    return set(CFG.get('slotOnly', {}).get(key, [])) | ({n for n, x in S.items() if len(x['eps']) < CFG['short']} - waiting)
 
 
-def crate_lib(key, lib, aired=()):
-    """A station's library for the rotation's crate in a block week: without the series that play only in their
-    slots, without a serial's episodes in the series it was a run of, and without the episodes the week's prime time
-    and marathons play (aired: (item, line) pairs), so nothing plays twice in the week. The crate's series pick up
-    after an episode left out this way as after any other gone from the library (ndlib._otr_start)."""
+def crate_lib(key, lib, aired=(), k=None):
+    """A station's library for the rotation's crate in a block week, week k: without the series that play only in their
+    slots (slot_only), without a serial's episodes in the series it was a run of, and without the episodes the week's
+    prime time and marathons play (aired: (item, line) pairs), so nothing plays twice in the week. The crate's series
+    pick up after an episode left out this way as after any other gone from the library (ndlib._otr_start)."""
     S = series(key, lib)
-    out = {(i, e) for n in slot_only(key, S) for i, e in S.get(n, {'eps': []})['eps']} | set(aired)
+    out = {(i, e) for n in slot_only(key, S, k) for i, e in S.get(n, {'eps': []})['eps']} | set(aired)
     for name in CFG.get('serials', {}).get(key, {}):
         out |= set(S.get(name, {'eps': []})['eps'])
     sets = [dict(s, e=[e for e in s['e'] if (s['i'], e) not in out]) for s in lib['s']]
     return dict(lib, s=[s for s in sets if s['e']])
+
+
+def dated(e):
+    """Whether an episode line has its whole air date, not none or only the year."""
+    return len(ndlib._air(e)) >= 10
 
 
 def _weeks(eps):
@@ -134,12 +150,18 @@ def _weeks(eps):
     order. Undated episodes have no place in it."""
     by = {}
     for i, e in eps:
-        y = ndlib._air(e)[:10]
-        if len(y) < 10 or y == '9999':
+        if not dated(e):
             continue
+        y = ndlib._air(e)[:10]
         d = datetime.date.fromisoformat(y)
         by.setdefault(d - datetime.timedelta(days=d.weekday()), []).append((d.weekday(), y, i, e))
     return [[(w, i, e) for w, _y, i, e in sorted(v, key=lambda z: z[1])] for _m, v in sorted(by.items())]
+
+
+def _begun(weeks, day):
+    """A run (_weeks) from the week of its first broadcast on or after `day`, the weeks before that at its end."""
+    n = next((w for w, wk in enumerate(weeks) if ndlib._air(wk[-1][2])[:10] >= day), 0)
+    return weeks[n:] + weeks[:n]
 
 
 def _turn(n, j):
@@ -184,6 +206,20 @@ def _place(items, a, x, pb0, held=()):
     return starts
 
 
+def _marks(items, pb0):
+    """The night's items with the marks they can keep (at): one whose mark an earlier one's program runs into (an hour of
+    Edgar Bergen's at 8 on Sundays, and Fred Allen's at 8:30), or on which the clock can't start it (an hour's program at
+    half past), goes in with the rest of the night instead."""
+    held = []
+    for it in sorted((it for it in items if it.get('at') is not None), key=lambda it: it['at']):
+        pb = break_for(it['d'], pb0)
+        if can_start(it['d'], it['at'], pb) and all(it['at'] >= e for e in held):
+            held.append(it['at'] + pb + it['d'])
+        else:
+            it['at'] = None
+    return items
+
+
 def _fit(items, a, x, pb0, keep, held=()):
     """The night's items that fit before x: while one doesn't, the last-ranked item the rotation plays anyway (not in
     keep) leaves the night, and the rest are placed again. An item in keep that still doesn't fit is dropped too:
@@ -209,15 +245,20 @@ def strips_of(key):
 
 def _runs(key, S):
     """Each series' run as prime time plays it, week by week: [[(weekday, item, line)]]. A strip's (strips_of) are its
-    episodes in order, a week's worth to each week; the rest, the weeks they first aired (_weeks)."""
-    strips = strips_of(key)
+    episodes in order, a week's worth to each week; the rest, the weeks they first aired (_weeks), from the week the
+    settings start them at (begin) or their first. One that plays only in its slots (slot_only) has its undated episodes
+    after those, one a week, on the weekday it aired most, as nothing else would play them."""
+    strips, begin, keep = strips_of(key), CFG.get('begin', {}).get(key, {}), slot_only(key, S)
     out = {}
     for name, x in S.items():
         if name in strips:
             days, eps = [DAYS.index(d) for d in strips[name]], x['eps']
             out[name] = [[(d, i, e) for d, (i, e) in zip(days, eps[w * len(days):(w + 1) * len(days)], strict=False)] for w in range(math.ceil(len(eps) / len(days)))]
         else:
-            out[name] = _weeks(x['eps'])
+            out[name] = _begun(_weeks(x['eps']), begin.get(name, ''))
+            if out[name] and name in keep:
+                day = Counter(d for wk in out[name] for d, _i, _e in wk).most_common(1)[0][0]
+                out[name] += [[(day, i, e)] for i, e in x['eps'] if not dated(e)]
     return out
 
 
@@ -229,10 +270,11 @@ def tonight(key, lib, k, S=None, runs=None):
         return {}
     S = S if S is not None else series(key, lib)
     runs = runs if runs is not None else _runs(key, S)
-    j = k - date_week(START)
+    later = CFG.get('later', {}).get(key, {})
     out = {d: [] for d in range(7)}
     for name, weeks in runs.items():
-        w = _turn(len(weeks), j) if weeks else None
+        j = k - date_week(later.get(name, START))
+        w = _turn(len(weeks), j) if weeks and j >= 0 else None
         if w is not None:
             for d, i, e in weeks[w]:
                 out[d].append((name, i, e))
@@ -253,11 +295,13 @@ def nights(key, lib, k, pb0, held=()):
     named = {n for w in wins for n in w.get('series', [])}
     out = []
     for d in range(7):
+        end = 0  # where the window before this one ended: later than this one starts, on a day it runs over
         for w in wins:
             mine = [z for z in due[d] if z[0] in w['series']] if 'series' in w else [z for z in due[d] if z[0] not in named]
             if not mine:
                 continue
             a, e = _span(k, d, w['from'], w['to'])
+            a = max(a, math.ceil(end / 60) * 60)
             x = min(max(e, _span(k, d, w['from'], w['over'])[1]), int((week_start(k + 1) - week_start(k)).total_seconds()))  # a night ends with its week
             items = []
             for name, i, line in mine:
@@ -265,10 +309,12 @@ def nights(key, lib, k, pb0, held=()):
                 mark = at(k, d, f[1]) if f and DAYS[d] in f[0] and a <= at(k, d, f[1]) < x else None
                 items.append({'name': name, 'show': S[name]['show'], 'i': i, 'e': line, 'd': length(i, line), 'at': mark, 'run': len(S[name]['eps'])})
             # fixed first, then by length of run, longest first (a series' own episodes keep their order)
+            _marks(items, pb0)
             items.sort(key=lambda it: (it['at'] is None, -it['run'], it['name']))
             items = _fit(items, a, x, pb0, keep, held)
             if held and not items:
                 continue  # the season's have the whole evening
+            end = max((B + break_for(it['d'], pb0) + it['d'] for it, B in zip(items, _place(items, a, x, pb0, held), strict=True) if B is not None), default=0)
             out.append({'a': a, 'e': e, 'x': x, 'p': [{'i': it['i'], 'n': it['show'], 'e': it['e'], **({'at': it['at']} if it['at'] is not None else {})} for it in items]})
     return out
 

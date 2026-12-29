@@ -16,7 +16,7 @@ const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.type ===
 // spaced (spaceWeek): each new round of a station's programs starts with half of them that weren't among the last
 // round's final half, so none comes back sooner than half a round on (an old-time radio series' episodes, within
 // their series); buildStation's pick then holds them apart in time.
-function programStream(S, P, r, spaced, recent = []) {
+function programStream(S, P, r, spaced, recent, week) {
   let q = [];
   const drawn = [], take = () => { const x = q.shift(); drawn.push(x); return x; };
   if (recent.length) { // the week before's last programs (buildStation's before), as if drawn just now, oldest first
@@ -35,9 +35,13 @@ function programStream(S, P, r, spaced, recent = []) {
   if (S.key === 'storytime') return () => { if (!q.length) q = P.stories.length && P.stories[0].crate ? P.stories.slice() : round(P.stories); return take(); };
   if (S.key === 'numbers') return () => { if (!q.length) q = round(P.pirates); return { items: [take()], meta: null }; };
   const series = P[S.key]; let last = -1;
+  // In a week with no crate of its own the last one's plays again (crate: the week it's for), each series opening after
+  // what the week before ended on: with late starts Rocket's crate, all the science fiction it has for its days, runs out
+  // some hours before the week does and starts over, and its first shows would be back within the night.
+  const ended = new Set(series.length && series[0].crate && series[0].crate !== week ? recent : []), late = (x) => ended.has(progKey(x));
   // A series' episodes for the next round: a serial's in order; another's shuffled, spaced as a station's rounds are.
   const order = (s) => {
-    if (s.serial) return s.eps.slice();
+    if (s.serial) return [...s.eps.filter((x) => !late(x)), ...s.eps.filter(late)];
     const fresh = shuffle(s.eps, r);
     if (!spaced) return fresh;
     const half = Math.floor(s.eps.length / 2), mine = new Set(s.eps), recent = new Set(drawn.filter((x) => mine.has(x)).slice(-half)), head = new Set(fresh.filter((x) => !recent.has(x)).slice(0, half));
@@ -175,7 +179,7 @@ function buildWeek(S, week, P, soft, before) {
   // started, by its first recording, the week before's last ones too (before).
   const spaced = spaceWeek(week), GAP = spaced ? SPACE : 0, keyOf = (b) => progKey(b.pg.items[0]);
   const aired = new Map(spaced && before ? before.map(([k, ago]) => [k, -ago]) : []);
-  const next = programStream(S, P, r, spaced, spaced && before ? before.map(([k]) => k) : []), who = (b) => b.pg.items[0].a, waiting = [];
+  const next = programStream(S, P, r, spaced, spaced && before ? before.map(([k]) => k) : [], week), who = (b) => b.pg.items[0].a, waiting = [];
   const hq = holTargets(S, week, P).map((h) => (h.pg ? h : { at: h.at, end: h.end, pg: { items: [h.item], meta: null }, exact: h.exact }));
   // a week with classics at set times (HOL_SET), and those classics
   const setWeek = hq.some((h) => h.set), setKeys = new Set(hq.filter((h) => h.set).map((h) => holKey(h.pg.items[0])));
@@ -199,6 +203,8 @@ function buildWeek(S, week, P, soft, before) {
   const fillsAt = (x) => (kfill && kidsHours.some(([a, e]) => x >= a && x < e) ? kfill : holFill(x) || pools);
   // the shortest gap a fill can count on: the 20th-percentile item of its finest pool
   const least = Math.min(...pools.map((pl) => pl.pool.a.map((x) => x.d).sort((x, y) => x - y)[Math.floor(pl.pool.a.length / 5)]));
+  const late = !!S.late && lateWeek(week); // a program may start right behind one that ran past its mark (lateStart)
+  const starts = (x, pb) => startFor(S, x, t, least, pb, soft, wins, late); // when a program would have its station break
   let last = null;
   for (;;) {
     while (waiting.length < 6) { const pg = next(); waiting.push({ pg, d: pg.items.reduce((a, x) => a + x.d, 0) - (pg.items[0].lead || 0), passed: 0 }); } // d: the program, from its first sound
@@ -209,7 +215,7 @@ function buildWeek(S, week, P, soft, before) {
     let pick = -1, best = Infinity, stale = -1, ago = -1;
     waiting.forEach((b, i) => {
       if (waiting.findIndex((x) => who(x) === who(b)) !== i) return;
-      const pb = breakFor(S, b.d, PB), B = startFor(S, b, t, least, pb, soft, wins);
+      const pb = breakFor(S, b.d, PB), B = starts(b, pb);
       if (B + pb + b.d + ID * (Math.ceil((b.d + pb) / HOUR) + 1) > L) return;
       const cost = B - t + (who(b) === last && !b.pg.items[0].sr ? 600 : 0) - 120 * b.passed;
       const since = aired.has(keyOf(b)) ? B - aired.get(keyOf(b)) : Infinity;
@@ -224,7 +230,7 @@ function buildWeek(S, week, P, soft, before) {
     const span = (h) => h.pg.items.reduce((a, x) => a + x.d, 0) - (h.pg.items[0].lead || 0);
     // (one on the hour, top: a countdown serial's chapter, has its station break there, the legal ID, as a program
     // starting at :00 does)
-    const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.top ? h.at : h.at - hpb) : startFor(S, { pg: h.pg, d: hd }, t, least, hpb, soft, wins));
+    const holStart = (h, hd, hpb) => (h.exact ? Math.max(Math.ceil(t), h.top ? h.at : h.at - hpb) : starts({ pg: h.pg, d: hd }, hpb));
     for (let i = 0; i < hq.length; ) { const h = hq[i], hd = span(h); if (holStart(h, hd, breakFor(S, hd, PB)) < h.end) i++; else hq.splice(i, 1); }
     // In a week of program blocks, or one with classics at set times, a pick that would run into the next program with
     // an exact time (a night's, a classic's) gives way to the cheapest of the others waiting that ends before it, where
@@ -232,13 +238,13 @@ function buildWeek(S, week, P, soft, before) {
     // go to poems behind a story of an hour and a half).
     if ((nightsOn || setWeek) && pick >= 0) {
       const ex = hq.find((x) => x.exact);
-      const endOf = (w) => { const wpb = breakFor(S, w.d, PB); return startFor(S, w, t, least, wpb, soft, wins) + wpb + w.d; };
+      const endOf = (w) => { const wpb = breakFor(S, w.d, PB); return starts(w, wpb) + wpb + w.d; };
       const exB = ex ? (ex.top ? ex.at : ex.at - breakFor(S, span(ex), PB)) : Infinity;
       if (ex && endOf(waiting[pick]) > exB) {
         let alt = -1, cheapest = Infinity;
         waiting.forEach((w, i) => {
           if (waiting.findIndex((x) => who(x) === who(w)) !== i || endOf(w) > exB) return;
-          const B = startFor(S, w, t, least, breakFor(S, w.d, PB), soft, wins);
+          const B = starts(w, breakFor(S, w.d, PB));
           const cost = B - t + (who(w) === last && !w.pg.items[0].sr ? 600 : 0) - 120 * w.passed;
           if ((aired.has(keyOf(w)) ? B - aired.get(keyOf(w)) : Infinity) >= GAP && cost < cheapest) { cheapest = cost; alt = i; }
         });
@@ -252,9 +258,9 @@ function buildWeek(S, week, P, soft, before) {
         const h = hq[0], hd = span(h), hpb = breakFor(S, hd, PB), hB = holStart(h, hd, hpb);
         let due;
         if (pick < 0) due = hB + hpb + hd + ID * (Math.ceil((hd + hpb) / HOUR) + 1) <= L;
-        else { const w = waiting[pick], wpb = breakFor(S, w.d, PB), WB = startFor(S, w, t, least, wpb, soft, wins), WE = WB + wpb + w.d; due = WB >= h.at - 900 || WE > h.at + 900; if (!due) nextE = WE; }
+        else { const w = waiting[pick], wpb = breakFor(S, w.d, PB), WB = starts(w, wpb), WE = WB + wpb + w.d; due = WB >= h.at - 900 || WE > h.at + 900; if (!due) nextE = WE; }
         if (due) { next = h; nextE = hB + hpb + hd; }
-      } else if (pick >= 0) { const w = waiting[pick], wpb = breakFor(S, w.d, PB); nextE = startFor(S, w, t, least, wpb, soft, wins) + wpb + w.d; }
+      } else if (pick >= 0) { const w = waiting[pick], wpb = breakFor(S, w.d, PB); nextE = starts(w, wpb) + wpb + w.d; }
       // So too, in a week with classics at set times, a holiday program due next that would run into one: another of
       // the day's goes first, the first that ends before it, where one does (on Christmas Eve and Day every hour is the
       // holiday's).
@@ -273,7 +279,7 @@ function buildWeek(S, week, P, soft, before) {
       break;
     }
     if (!b) { b = waiting.splice(pick, 1)[0]; waiting.forEach((x) => x.passed++); }
-    const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.top ? b.at : b.at - pb) : startFor(S, b, t, least, pb, soft, wins);
+    const pb = breakFor(S, b.d, PB), B = b.at != null ? Math.max(Math.ceil(t), b.top ? b.at : b.at - pb) : starts(b, pb);
     aired.set(keyOf(b), B);
     const pl = fillsAt(t), mixed = S.mix && pl.length > 1 && r() < S.mix ? [pl[1], pl[0], ...pl.slice(2)] : pl; // mix: the share of gaps that open with the second pool
     // Filler that runs through a top of the hour stops for the legal ID on it, as the week's last hours do (the

@@ -49,10 +49,19 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - Every program has a minute of its own (`set`), as Christmas's classics do, and plays once. The day's other programs
     are the station's own.
   - Easter Sunday also has shows that first aired on an Easter Sunday and never mention it (Matt's call of 27 Dec 2026):
-    all of Jack Benny's in order on Laugh Line, in the afternoon Gunsmoke on Prairie, Johnny Dollar on Whodunit and
-    Suspense on Midnight, and on 6925 every pirate in its library heard on an Easter Sunday, 18 shows from 2009 to 2024.
-    6925's day is laid out in three runs, from midnight, 9 AM and 7 PM Eastern, each on the hour and each show a few
-    minutes after the last: a show has to end before a set time, so one set alone leaves up to half an hour to the fill.
+    all of Jack Benny's on Laugh Line, in order from 9:06 AM; from the afternoon on, Gunsmoke, Challenge of the Yukon and
+    Frontier Gentleman on Prairie, Johnny Dollar and The Saint on Whodunit, and The Shadow, Suspense and The Chase on
+    Midnight; and on 6925 every pirate in its library heard on an Easter Sunday, 18 shows from 2009 to 2024. 6925's day
+    is laid out in three runs, from midnight, 9 AM and 7 PM Eastern, each on the hour and each show a few minutes after
+    the last: a show has to end before a set time, so one set alone leaves up to half an hour to the fill.
+  - From Palm Sunday to the Saturday, each of Laugh Line's evenings has three to seven Easter comedies, many at the hours
+    their networks gave them, and from Wednesday to Good Friday its afternoons have The Couple Next Door's.
+  - Laugh Line's Easter Sunday is comedies from other Easters nearly all day (Matt's ask of 27 Dec 2026, for the series
+    added in January 2027): the night's by year from midnight, 1934 to 1955; the morning's, from 7, and the evening's,
+    after Benny, all about the day; and Fred Allen's full hour of 1942 to close it.
+  - In 1948 Easter was on 28 March as in 2027, so that Holy Week's days of the week are the same, and its Easter shows
+    air on their own dates, at the hours their networks gave them: Fibber McGee and Molly on Tuesday at 9:30 PM Eastern,
+    say, and The Shadow on Easter Sunday at 5.
   - One that falls in an evening's block takes its slot, and the evening goes on around it (`held` in
     `tools/blocks.py`, `setSpans` in the engine). A marathon, or a window of Story Hour's kinds of story, that it runs
     into gives way whole; the children's hour goes round it as an evening does, with children's stories, and children's
@@ -82,6 +91,13 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - up to 14:50 long: on a quarter hour
   - up to 29:50: on :00 or :30
   - up to 59:50: on :00
+- On the five old-time radio stations, from the week of 4 January 2027, a program also starts late: right behind one that
+  ran up to two minutes past its half hour or quarter hour, where it still ends before its own next mark (`schedule.late`
+  in `src/stations.json`, and `late` on the station's line; `lateStart` in `src/engine.js`). It began with Laugh Line,
+  and Matt had it switched on for the other four too (28 Dec 2026). Many of the old recordings run a few seconds over
+  thirty minutes, and each left half an hour of records behind it: 33 hours of Laugh Line's first week, and 10
+  with this; on the other four, 77 hours in all, and 35. The top of the hour is always on time, and so are the
+  evenings' known marks.
 - The break is 10 seconds. From the week of 7 December it is 12 (a snapshot's `brk`), so the longest recorded
   announcements fit it with the load gap after them. Before a program those 2 seconds would push out of its slot (a
   29:49 episode would otherwise need a whole hour), it stays 10.
@@ -105,12 +121,12 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - Mission Control's sits between its Quindar tones, and the short pieces in its gap are packed again around it.
   - A station repeats the day's report all day, the day turning at midnight in its city.
   - In the week of 11 January that's all 168 hours on the Gramophone and the Jukebox, about 160 on Free Form, Story Hour,
-    Nocturne and Rocket, about 140 on Whodunit, Midnight, Laugh Line and Prairie, 68 on the Taper's Section and 41 on
-    Mission Control.
+    Nocturne and Rocket, 130 to 140 on Whodunit, Midnight and Prairie, about 100 on Laugh Line, 68 on the
+    Taper's Section and 41 on Mission Control.
 - **Spacing**: from the week of 7 December, a program doesn't start again within 12 hours of its last start on its
   station, where the station has another it could start instead (`schedule.spacing` in `src/stations.json`). Some
-  libraries are small (37 works on Nocturne, all of Rocket's 143 hours a week), and without it a work could come back
-  within the hour.
+  libraries are small (37 works on Nocturne, the 130 or so hours Rocket plays by day), and without it a work could come
+  back within the hour.
   - Each new round of a station's programs, or of a series' episodes, starts with half that weren't among the last
     round's final half.
   - It holds across the week boundary: the page's first week carries what each station started in the last 12 hours
@@ -173,31 +189,35 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
 
 ## The old-time radio stations
 
-- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026), from
-  143 hours on Rocket to about 1,950 on Whodunit: more than a week holds, and more than a page should carry.
+- Whodunit, Midnight, Rocket, Prairie and Laugh Line play every episode of the series Matt picked (5 Dec 2026, and the
+  classics missing until then, 27 Dec), from about 530 hours on Rocket to about 3,960 on Laugh Line: more than a week
+  holds, and more than a page should carry.
 - So each week's snapshot takes a crate of each station's (`otr_crate` in `tools/ndlib.py`; `otrCrate` in
   `src/stations.json`): 180 hours of episodes, shared among its series by their hours on file, none more than a quarter
-  of the 180 (its surplus shared among the others) and none less than an hour. A station whose whole library is less
-  than 180 hours (Rocket) takes all of it. A series is a name across its Archive sets: the Jack Benny Program's ten
-  seasons, each a set, are one series.
+  of the 180 (its surplus shared among the others) and none less than an hour. A station with less than 180 hours to
+  share out (Rocket, whose serials keep to its evenings) takes all of it. A series is a name across its Archive sets: the
+  Jack Benny Program's ten seasons, each a set, are one series.
 - Each series' share is its next episodes in air-date order (undated ones after the dated), from where the week before
-  left it, round from its last episode to its first. A week airs about 130 to 145 hours of programs, less than its
+  left it, round from its last episode to its first. A week airs about 145 to 153 hours of programs, less than its
   crate, so when drafting a week the engine plays the week before as the page does (`tools/left_off.js`,
   `crateLeftOff` in `src/engine.js`) and finds, for each series, the last of its crate's episodes that week played:
   the week's share starts after it. A series the week before didn't reach starts where that week's share did. So no
   episode is skipped, a serial's chapters follow one another from week to week, and a series comes round again only
-  once it has played through: on Rocket, whose library is about what a week airs, about once a week.
+  once it has played through: on Rocket, where that's about what a week airs, about once a week. With late starts Rocket
+  plays all the science fiction in its crate some hours before the week ends and starts it over, so a few shows air twice,
+  six days apart; where the next week has no crate of its own, each series opens after what the week before ended on
+  (`programStream` in `src/engine/05-rotation.js`), so none is back within hours.
 - Within the week each series plays its share in that order, its sets' episodes as one run, and the station spreads its
   series through the week: each next episode comes from a series drawn by how many it has left, not the series just
   drawn while another has some. Christmas and New Year's programs play beside the crate and aren't counted in it.
-- The episodes added on 5 Dec leave out those for a holiday (Christmas, New Year's, Easter, Thanksgiving, Halloween,
-  Valentine's, or anything broadcast from 20 to 31 December): the Christmas and New Year's ones are in the Christmas
-  programming, and those picked for Easter in Easter's. The few the stations already played stay on the year round, as
+- The episodes added on 5 Dec leave out those for a holiday (Christmas, New Year's, Easter with its Palm Sunday and Good
+  Friday, Thanksgiving, Halloween, Valentine's, or anything broadcast from 20 to 31 December): the Christmas and New
+  Year's ones are in the Christmas programming, and those picked for Easter in Easter's. The few the stations already played stay on the year round, as
   Matt asked.
 - A series Matt asked to have, or have more of, beyond the OTRR's sets (`research/library/more.json`, 5 Dec) comes from
   the uploads named there: on Rocket, more 2000 Plus; Exploring Tomorrow, Tales of Tomorrow, Beyond Tomorrow, Tom
-  Corbett, Space Cadet and Buck Rogers in the 25th Century; and its nonfiction (below). Uploads of the broadcasts
-  only: not copies mirrored from podcasts, which can carry a host's introduction, nor records or TV soundtracks.
+  Corbett and Space Cadet; and its nonfiction (below). Uploads of the broadcasts only: not copies mirrored from
+  podcasts, which can carry a host's introduction, nor records or TV soundtracks.
   - The copies of one episode are one episode however they name it: by its title, the names in its brackets or after
     an "aka", its part ("Part 1", "001", "p1"), its number where the series' titles number episodes, and the aliases
     `more.json` gives where an upload renamed one ("No Way Out" and "Overpopulation"). Of them it keeps one, the
@@ -205,6 +225,68 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     first (Measure a library, `more`), with the title and date of the first upload listed that has the episode.
   - A radio index's upload (an item a broadcast) goes by its catalogers' title and date: its files are named by
     hashes, and their tags sometimes name another show.
+- Laugh Line's classic comedies (Matt's yes of 27 Dec 2026) are the ones the first survey missed, because it read the
+  OTRR's sets alone: Fibber McGee and Molly, Burns and Allen, Bob Hope, Red Skelton, Fred Allen, Edgar Bergen and
+  Charlie McCarthy, The Life of Riley, Ozzie and Harriet, My Favorite Husband and 31 more series, 8,227 broadcasts
+  from every uploader the Archive has. `research/comedies/` picks them:
+  - `series.json` gives each series its uploads, years and lengths, and `find.py` reads them
+    (`research/library/comedies.md` says what there is). `copies.py` puts every copy of a broadcast together by the
+    date it aired, and leaves out rehearsals, auditions, fragments, guest spots on other programs, podcasts, records
+    and TV soundtracks, and copies with no date where a series has dated ones.
+  - About one upload in twenty is under another day's date, and collectors keep a list of them
+    (sites.google.com/site/otrerrors). `series.json` has the right date of each (`wrong`; `dates` for one file), and
+    what else is put right by hand: a title (`titles`; `named` for one file), a daily serial dated by its episode's
+    number, one a weekday (`counted`, The Goldbergs), or whose sets number it apart, matched by each recording's length
+    (`right`, Easy Aces), a script that was done again years later (`again`), a date whose recordings are all of one
+    broadcast though they share no words where they're heard (`one`), the slot a series had when most of its recordings
+    are a part of one (`slot`, The Bickersons), and what stays out, with why (`out`): a star's summer stand-ins and
+    vacation weeks, and other programs filed under the show's name.
+  - `hear.py`, on GitHub's servers (`library-survey.yml`'s `comedyheard_` parts), measures the best few copies of each
+    broadcast in three places and takes the one whose voices stand clearest of the noise. Two faults that measure can't
+    hear count against a copy: a bit rate under 24 kb/s, which cuts the quiet between words to nothing and warbles the
+    words, and sound recorded too loud for the file, which distorts. A whole broadcast goes before one with its
+    commercials or its songs cut out, as the armed forces' copies have, unless the shorter one sounds far better. A
+    speech recognizer then hears its opening and a minute from its middle, to tell whether it's the show it says it is,
+    whether somebody of our own day introduces it, and whether two dates hold one recording (`alike.py`). Its later runs
+    hear what's still in doubt: every copy of those, and of the dates named in `hear`, and the recording goes to the
+    date most of its copies are under. The words stay in the run's log.
+  - A copy's faults may lie between the places where it was measured, so what the measuring for loudness finds, from end
+    to end, counts against it too (`hurt` in `hear.py`): bursts of noise from damaged spots, a file whose format changes
+    partway, one that breaks off. After a measuring run, `hear.py` and `pick.py` are run again, and a sound copy takes
+    its place (28 Dec 2026: 194 of them). Not one under 24 kb/s that wouldn't be the best otherwise, though: a burst is
+    over in a moment, and a warble never is.
+  - `doubles.py` reads those logs for the doubles that misses: a network's repeat, with a new opening, or a copy whose
+    start is cut off. Kept once: NBC's repeats of Fibber McGee and Molly in 1955 and 1956, and a story told again every
+    year in the same words (Lum and Abner's at Christmas).
+  - `pick.py` writes the recording of each (`research/library/comedypicks.json.gz`), and `research/library/build.py otr`
+    puts them in the catalog, less those for a holiday, which are kept for their seasons: one whose title names the day,
+    in its season, and anything broadcast from 20 to 31 December but the chapters of a running story (`serial` in
+    `series.json`: Lum and Abner, The Goldbergs), which would leave a hole in it every year. `holiday` there names by
+    hand those only their words tell: a turkey shoot kept for Thanksgiving, a show of 30 December that has nothing of
+    the season let go.
+- The classic series missing from Whodunit, Midnight, Rocket and Prairie (Matt's yes of 27 Dec 2026), The Shadow,
+  Superman, Sherlock Holmes, The Cisco Kid and 67 more, were found and picked the same way, by the same scripts run with
+  `--classics` (`library-survey.yml`'s `classicheard_` parts), and so were five that were on already but not whole:
+  Challenge of the Yukon, Melody Ranch, The Roy Rogers Show, Buck Rogers and Murder at Midnight.
+  `research/classics/series.json` has their uploads, dates and titles, its `README.md` says what's in and what was left
+  out, and `build.py otr` takes their recordings from `research/library/classicpicks.json.gz`. Of two copies that sound
+  nearly alike, the one kept is the one that fits its half hour. Of the 6,109 broadcasts, 65 went to a sound copy once
+  they were measured from end to end, and 10 damaged ones stay, for want of a better. The measuring also says how long a
+  recording really is, where its page has it wrong (`lengths` in `hear.py`), and a sound copy goes before a damaged one
+  that's only a little clearer.
+- A damaged recording gives way to a sound copy of the same broadcast on all five stations, and where the Archive has
+  none it stays on the air as it is (Matt's yes, 28 Dec 2026). The measuring for loudness gives only a recording's
+  highest peak, and a very loud one's goes as far past full scale with nothing wrong with it. So
+  `research/comedies/damage.py` (`library-survey.yml`'s `damage_` parts) reads every copy of each suspect
+  (`research/library/damaged.json`) from one end to the other: how long and how far it's past full scale, and how often
+  the decoder could make nothing of a part. The one on the air and the best of the others are heard, and what's said in
+  them compared, to be sure they're one broadcast.
+  - The comedies' and the classics' picking goes by what it found (`faults` in `hear.py`). The other sets' swaps are in
+    `research/library/swaps.json`, each with what was wrong with the first, and `build.py otr` makes them.
+  - Of the comedies' 64 suspects 28 gave way, 13 only run loud or have one slight spot, and 23 are damaged in every copy
+    there is, ten of them The Alan Young Show's. Of the other sets' 39, 21 gave way, 14 only run loud, and four stay
+    damaged: The Weird Circle's "The Oblong Box" (one pop), The Six Shooter's "Revenge at Harness Creek" (its last
+    second), The Lone Ranger's "Stingaree", and Secrets of Scotland Yard's "Romantic Murderer", which breaks off.
 
 ## Rocket's hour of science
 
@@ -236,26 +318,50 @@ places every one and every station's week ends when it should.
 - **Prime time** (Eastern; a window's `over` is how late a crowded night may run, a Sunday's no later than midnight,
   when its week ends: audit O16, 21 Dec 2026):
 
-  | Station | Evening | Earlier, for children |
+  | Station | Evening | Earlier |
   |---|---|---|
-  | Whodunit | 7 to 11 PM | |
-  | Midnight | 9 PM to 1 AM | |
-  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM: Space Patrol, Tom Corbett, Buck Rogers, Planet Man |
-  | Prairie | 8 to 11 PM | 5 to 8 PM: The Lone Ranger, Challenge of the Yukon, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Lightning Jim |
-  | Laugh Line | 7 to 10 PM | |
+  | Whodunit | 6 to 11 PM | 5 to 6 PM, the daily serials: Perry Mason, I Love a Mystery, Dick Tracy, The Shadow of Fu Manchu |
+  | Midnight | 9 PM to 1 AM | 5 to 6 PM: Chandu the Magician on weekdays, The Shadow on Sundays |
+  | Rocket | 8 to 10 PM (after its hour of science) | 5 to 7 PM, for children: Superman, Space Patrol, Tom Corbett, Buck Rogers, Flash Gordon, Planet Man, Magic Island, The Blue Beetle |
+  | Prairie | 8 to 11 PM | 5 to 8 PM, for children: The Lone Ranger, Challenge of the Yukon, The Cisco Kid, Wild Bill Hickok, Hopalong Cassidy, The Roy Rogers Show, Melody Ranch, Red Ryder, Tom Mix, Tennessee Jed, Bobby Benson, Straight Arrow, Sky King, The Silver Eagle, Lightning Jim |
+  | Laugh Line | 7 to 10 PM | 5 to 7 PM, the daily fifteen-minute shows: Lum and Abner, Fibber McGee and Molly's daily run of 1953 to 1956, Vic and Sade, Easy Aces, The Goldbergs, The Couple Next Door, Bob and Ray, Beulah, Ethel and Albert |
 
 - A night plays each series' next week of its first run: the episodes of one week, each on the weekday it first aired
   (from its air date), a week of the run a week, in air-date order. A series that moved nights moves with them; one at
   the end of its run rests as many weeks as it ran, its slots going back to the rotation, then starts again. A night's
   order is by length of run, longest first, after the known original slots (`fixed`): the Jack Benny Program at 7 PM
-  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, and Johnny Dollar's 1955 to 1956 serial at
-  8 on weeknights. A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so
-  no chapter turns up out of place; Planet Man, a serial without dates, is a strip (`strips`), its chapters in order on
-  weeknights. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call of
-  6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
-  Adventures of Frank Race, Box 13 and Bold Venture; Midnight's Obsession, The Devil and Mr. O, The Weird Circle, Murder
-  at Midnight, The Sealed Book and Chet Chetter's Tales from the Morgue; Prairie's Frontier Town and Lightning Jim;
-  Laugh Line's The Damon Runyon Theatre and Bright Star.
+  on Sundays, The Lone Ranger at 7:30 on Mondays, Wednesdays and Fridays, Johnny Dollar's 1955 to 1956 serial at 8 on
+  weeknights, and Laugh Line's at their network times of the 1946 to 1947 season: on Tuesdays, say, Amos 'n' Andy at
+  9, Fibber McGee and Molly at 9:30, Bob Hope at 10 and Red Skelton at 10:30 (Jimmy Durante's is 10 on Fridays, his
+  hour until 1946, since most of his recordings are too long to start at half past). Of the comedies added on 27 Dec,
+  those whose night came only later in their run start it there (`begin`), with their earlier years after their last:
+  Fibber McGee and Molly on 5 September 1939, with a season of Tuesdays at 9:30, not with two and a half years of
+  Mondays. So does the Jack Benny Program, on 14 October 1934, the first of its Sundays at 7 (28 Dec), for a Sunday
+  evening that's whole from the first week. The classics added to the other stations the same month have the hours of
+  Radio Mirror's listings of 1940 to 1951: The Shadow at 5:30 on Sundays, Superman at 5:15 on weekdays (three a week
+  until 1942), Sherlock Holmes at 8:30 on Mondays and Gang Busters at 9 on Saturdays; and some start partway, on the
+  night or with the chapter they're known for: Sherlock Holmes in May 1944, on Mondays, and I Love a Mystery with "The
+  Thing That Cries in the Night". A known slot that the show before it runs into, or that the clock's rules can't start
+  it on, is given up for that night, and the show goes in with the rest: a recording a few seconds over 29:50 can't
+  start at half past, as nearly all of Red Skelton's first season of Tuesdays are, so his run starts with the second, on
+  15 September 1942.
+- Whodunit's early hour may run on to 6:30, and the evening then starts when it ends. That takes a day with four serials,
+  one of them too long for its quarter hour, or with one of I Love a Mystery's half hours: two in all of 2027.
+- Whodunit alone has about 80 series, more than its evenings hold at once. So the big names and the newest series start
+  with the blocks, and the others with short runs join on Mondays spread through the year (`later`, a date a series),
+  each when the ones before it have made room; until then the rotation plays them. Only a serial waits altogether: The
+  Shadow of Fu Manchu, until the serials' hour has room for its three chapters a week.
+- A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so no chapter turns
+  up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day; Planet
+  Man, a serial without dates, is a strip (`strips`), its chapters in order on weeknights, and so are Easy Aces, whose
+  copies have numbers and no dates, Magic Island and Tennessee Jed, on weekdays, and The Blue Beetle, on Wednesdays
+  and Fridays. An episode without a date, of a series that plays only in its slots, comes after the rest of its run, on
+  the weekday the series aired most. A series without dates, most of them syndicated on disc, has a night of its own (`weekly`, Matt's call
+  of 6 Dec), an episode a week in the library's order: Whodunit's Secrets of Scotland Yard, The Black Museum, The
+  Adventures of Frank Race, Box 13, Bold Venture, Mystery Is My Hobby and That Hammer Guy; Midnight's Obsession, The
+  Devil and Mr. O, The Weird Circle, The Sealed Book, Chet Chetter's Tales from the Morgue and Dark Venture; Prairie's
+  Frontier Town, Lightning Jim, Frontier Fighters, Dr. Sixgun and Melody Ranch, whose undated half follows its dated
+  one; Laugh Line's The Damon Runyon Theatre, Bright Star and Meet Corliss Archer.
 - **Marathons.** Saturday and Sunday from 1 PM, each station plays one series for one to three hours by the length of
   its run (200 episodes or more, three; 100, two; 26, one), from where its last marathon ended, the series in turn,
   longest run first. A series' first marathon starts halfway through its run, so its marathons and its evenings don't
@@ -365,8 +471,17 @@ one (`nl` in `research/pirates/ships.py`).
   is in London, except on the ships off Holland, which kept its time: an hour ahead in winter from 1971. Their tapes are set
   back that hour, and so are Caroline's from after she crossed to England where a name goes by Holland's clock (`hollands`
   in `ships.py`). A tape already under way when the one before it ends is joined in progress, as a listener turning the dial
-  would. A tape without hours fills in where none with them is left, near the hours its DJs kept. A tape of Christmas, of a
-  station's first or last day, or of the night a ship went down waits for its date.
+  would. A tape without hours fills in where none with them is left, near the hours its DJs kept.
+- **558: the days the ships are remembered for.** A tape of a station's first or last day, of the night a ship went down or
+  of Christmas waits for its own date (`KEPT`, `DAYS` and `FEASTS` in `plan558.py`), and on that day it comes before any
+  other. So 24 May is Laser 558's, with what survives of its first day, in 1984, and its birthday a year later for the rest;
+  and John Peel's last night on Radio London starts at midnight on 14 August. The small hours count as the night before's,
+  as the schedule's day goes from 5 AM to 5 AM in London. The same day's other tapes aren't on in the nine weeks before it.
+- **558: one show, one tape.** The collectors copied each other's tapes, and a show can be on the Archive five times, under
+  names that don't agree on its day. `copies.py` finds the copies by their sound, from the Archive's pictures of it: 394 of
+  2,729 tapes were copies of others (28 Dec 2026), and 219 of the rest share a stretch with another. `ships.py` keeps the
+  longest copy, or the one whose name says the most, with the day and the hours that most of them give, and two tapes that
+  share a stretch aren't on within nine weeks of each other. When tapes are added, `copies.py` has to run again.
 - **87.9: Pirate Cat's shows are on when they were**, by the day of the week and the hour. Its recordings run from 7 March
   2010 to 16 February 2011, and 2010's days of the week are 2027's, so from 8 March each show is on on its own date;
   January and February replay 2011's, and 18 February to 6 March, which nobody recorded, November's. The other cities' shows,
@@ -375,7 +490,7 @@ one (`nl` in `research/pirates/ships.py`).
   more is left out (`quiet.json`, which `quiet.py` reads from the Archive's own pictures of each recording's sound).
 - **Easter** (Matt's ask of 27 Dec 2026; Easter Sunday is 28 March in 2027). 558 replays Radio Caroline's Top 500 of Easter
   1984 from Good Friday to Easter Monday, each part at its own hour, with Friday's and Monday's on again that night, as
-  Caroline ran Friday's. On Easter Sunday every tape but two short ones was made on an Easter Sunday, from 1964 to 1984.
+  Caroline ran Friday's. On Easter Sunday every tape but a short one was made on an Easter Sunday, from 1964 to 1984.
   Those hours are laid out by hand (`opening.json`), and the countdown's second hearing is the one exception to the nine
   weeks. 87.9 has Pirate Cat's own Easter weekend, 2 to 5 April 2010, a week early, and the weekend before it a week late
   (`EASTER` in `plan879.py`), with two of Boulder's Easter shows. A show named for Easter waits for Easter Sunday.
@@ -848,9 +963,11 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   so a line names only what that week plays: the Christmas lines until their moments (A Christmas Carol's until 6 PM
   on Christmas Eve) and the seasonal ones until the Christmas programs end; in the week before the blocks, the lines
   with no day of their own, after the opener ("Starting January fourth."); in a block week, a "tonight" line from
-  6 AM until its block on the days the block plays, so "today" is one day in all four zones, the marathon lines until
+  6 AM until its block on the days the block plays, so "today" is one day in all four zones, and another the same way
+  for the earlier hours (`EARLY`: the children's shows, the daily serials, Chandu), the marathon lines until
   their start with the week's series, the writer of the week until Sunday's hour, Johnny Dollar's line in a week the
-  serial plays all five weeknights, the Lone Ranger's on the days he rides at 7:30.
+  serial plays all five weeknights, and a show's own on the days it plays at the hour it's known for (`KNOWN`): the
+  Lone Ranger's at 7:30, The Shadow's at 5:30 on Sundays, Superman's at 5:15, Sherlock Holmes's at 8:30 on Mondays.
 - `promoPass` in `src/engine.js` gives each such break to the line whose window holds it that aired longest ago, none
   again within four hours (`PROMO_SPACE`): the same for every listener.
 - The page plays the take for the listener's clock (`promoTake`, `promoZone`): a line that names a time was recorded

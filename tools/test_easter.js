@@ -34,7 +34,8 @@ for k in range(first, last + 2):
     pb = ndlib.break_for(k) or blocks.ID
     libs = {key: json.loads((ndlib.ROOT / 'catalog' / (key + '.json')).read_text(encoding='utf-8')) for key in ndlib.OTR}
     row = lambda nt, m: {'a': nt['a'], 'x': nt['x'], 'm': m, 'p': [p['i'] + '/' + p['e'].split('|')[0] for p in nt['p']]}
-    plain[ndlib.week_date(k)] = {key: [row(nt, 0) for nt in blocks.nights(key, lib, k, pb)] + [row(nt, 1) for nt in blocks.marathons(key, lib, k, pb)] for key, lib in libs.items()}
+    due = {key: [[i + '/' + e.split('|')[0] for _n, i, e in eps] for _d, eps in sorted(blocks.tonight(key, lib, k).items())] for key, lib in libs.items()}
+    plain[ndlib.week_date(k)] = {key: [dict(row(nt, 0), due=due[key][int(nt['a'] // 86400)]) for nt in blocks.nights(key, lib, k, pb)] + [row(nt, 1) for nt in blocks.marathons(key, lib, k, pb)] for key, lib in libs.items()}
 json.dump({'raw': out, 'plain': plain}, sys.stdout)`], { cwd: ROOT, maxBuffer: 1 << 28 }).toString());
 const snaps = api.loadSnapshots(drafted.raw), SCH = api.schedulerFor(snaps), W = drafted.raw.map((s) => api.weekOf(s.from));
 let fail = 0;
@@ -119,22 +120,23 @@ if (H.gramophone) {
   ok('one sermon a week on the Gramophone, Easter\'s own on Easter Sunday, and none on another station');
 }
 for (const [key, kind] of [['storytime', 'poem'], ['laugh', 'music']]) {
-  const own = all[key].filter((g) => g.hk && g.k === kind);
-  if (kind === 'poem' ? H.storytime && H.storytime.p.length && !own.length : H.gramophone && !own.length) bad(`${S(key).call}: no Easter ${kind === 'poem' ? 'poems' : 'records'} between programs on Easter Sunday`);
+  const fills = all[key].filter((g) => g.k === kind && H.fill.some(([md]) => md === day(g.at).slice(5))), own = fills.filter((g) => g.hk);
+  if (kind === 'poem' ? H.storytime && H.storytime.p.length && !own.length : H.gramophone && fills.length && !own.length) bad(`${S(key).call}: no Easter ${kind === 'poem' ? 'poems' : 'records'} between programs on Easter Sunday`);
   else ok(`${S(key).call}: ${own.length} Easter ${kind === 'poem' ? 'poems' : 'records'} between its programs on Easter Sunday`);
 }
 
-// The evenings and marathons: those of the week, but round Easter's programs at set times.
+// The evenings and marathons: those of the week, but round Easter's programs at set times. An evening that gives one of its
+// marks to Easter's may have room for another of the night's that it hadn't.
 let round = 0, shed = 0;
 for (const s of drafted.raw) for (const [key, windows] of Object.entries(drafted.plain[s.from])) {
   const w = api.weekOf(s.from), start = api.weekStart(w), segs = all[key].filter((g) => g.at >= start && g.at < api.weekStart(w + 1));
   const mine = new Map((s.catalog[key].n || []).map((nt) => [nt.a, nt.p.map((q) => q.i + '/' + q.e.split('|')[0])]));
   const spans = segs.filter((g) => set.has(keyOf(g))).map((g) => [g.at - start, g.at + g.d - start]);
-  for (const { a, x, m, p } of windows) {
+  for (const { a, x, m, p, due } of windows) {
     const hit = spans.some(([from, to]) => a < to && x > from), got = mine.get(a) || [], here = `${key}, week of ${s.from}: the ${m ? 'marathon' : 'evening'} at ${clock(start + a)} on ${day(start + a)}`;
-    if (!hit ? got.join() !== p.join() : m ? got.length : got.some((q) => !p.includes(q))) bad(`${here} ${hit ? 'plays into an Easter program' : 'isn\'t as it would be without Easter'}`);
+    if (!hit ? got.join() !== p.join() : m ? got.length : got.some((q) => !due.includes(q))) bad(`${here} ${hit ? 'plays into an Easter program' : 'isn\'t as it would be without Easter'}`);
     for (const q of got) if (segs.filter((g) => g.gr && keyOf(g) === q && g.at - start >= a - 60 && g.at - start < x).length !== 1) bad(`${here}: ${q} isn't heard in it`);
-    if (hit && !m) { round++; shed += p.length - got.length; }
+    if (hit && !m) { round++; shed += p.filter((q) => !got.includes(q)).length; }
   }
 }
 ok(`the regular evenings and marathons, ${round} evenings going round Easter's programs, which leave no room for ${shed} of theirs`);

@@ -62,7 +62,7 @@ h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92
 .lede{margin:0;font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;text-wrap:pretty}
 /* Its text, on plain paper: each part's heading beside what it heads */
 .text{position:relative;background:var(--grain) var(--paper)}
-.text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}
+.text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}#past{scroll-margin-top:56px}
 h2{align-self:start;position:sticky;top:18px;margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}@media(min-width:1200px){h2{font-size:30px}}
 h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0 0 14px;max-width:54ch}p,li{text-wrap:pretty}@media(display-mode:standalone){.app-out{display:none}}
@@ -229,7 +229,7 @@ def about(k, pd, last):
 <h2>One schedule for everyone</h2>
 <p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
 <h2>Where the sound comes from</h2>
-<p>Every program and every record streams from its page on the Internet Archive, and the radio links each one to its page: the site itself serves only the stations' announcements, jingles{', newscasts and weather' if wx else ' and newscasts'}. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
+<p>Every program and every record streams from its page on the Internet Archive, and the radio links each one to its page: the site itself serves only the stations' announcements, jingles{', newscasts and weather' if wx else ' and newscasts'}. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, the Ron Bowser–John Dunning Project, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
 <h2>What plays</h2>
 <p>Recordings their uploaders shared, under the license each gives where there is one: the radio names it, with the credit it asks for. On the Jukebox and the Gramophone, records published in {pd} or earlier, which are out of copyright in the US. On Nocturne, works published in {pd + 5} or earlier, in recordings their performers put in the public domain or under Creative Commons.</p>
 <p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 558, 87.9 and 6925 play pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
@@ -245,7 +245,7 @@ def about(k, pd, last):
 MOVE = """(() => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
   const soon = document.getElementById('soon'), past = document.getElementById('past');
   if (!soon || !past) return;
-  [...soon.querySelectorAll('article')].filter((a) => a.dataset.date <= today).forEach((a) => past.prepend(a));
+  past.prepend(...[...soon.querySelectorAll('article')].filter((a) => a.dataset.date <= today).sort((a, b) => b.dataset.date.localeCompare(a.dataset.date)));
   if (!soon.querySelector('article')) document.getElementById('soonh').closest('section').hidden = true; })();"""
 
 
@@ -253,25 +253,26 @@ POP_DAYS = 1  # how long an update's pop-up goes on showing, from its day: a day
 
 
 def popups():
-    """The updates that show themselves in a box over the radio, once each (popup, in src/updates.json; the page's part of
-    it is src/page/19-popup.js), newest first, those past showing left out. Each has its name (id), which a browser keeps
-    once its box has been closed; when it shows from and until, in seconds since 1970, from 00:00 Eastern on its day, as a
-    week starts and a new station with it; its title and its words; its stations; and its link, words and a place on the
-    page, if it has one."""
+    """The updates that show themselves in a box over the radio, once each (popup, in src/updates.json; the page's
+    part of it is src/page/19-popup.js), newest first, those past showing left out. Each has its name (id), which a
+    browser keeps once its box has been closed; when it shows from and until, in seconds since 1970, from 00:00
+    Eastern on its day, as a week starts and a new station with it; its title, the update's unless it has its own, and
+    its words; its stations; and its link, words and a place on the page, if it has one."""
     out = []
     for e in json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']:
-        if 'popup' in e:
+        if isinstance(e.get('popup'), dict):  # one of its own; a name there is another update's, which speaks for this one too
             p, day = e['popup'], datetime.date.fromisoformat(e['date'])
             into = datetime.timedelta(days=day.weekday())  # its week's Monday to it: the clocks change after a Sunday's midnight
             at = int((week_start(date_week((day - into).isoformat())) + into).timestamp())
-            out.append({'id': p['id'], 'at': at, 'until': at + POP_DAYS * 86400, 'title': typeset(e['title']), 'text': typeset(p['text']),
+            out.append({'id': p['id'], 'at': at, 'until': at + POP_DAYS * 86400, 'title': typeset(p.get('title', e['title'])), 'text': typeset(p['text']),
                         'stations': p.get('stations', []), **({'link': p['link']} if 'link' in p else {})})
     return sorted((p for p in out if p['until'] > now().timestamp()), key=lambda p: -p['at'])
 
 
 def updates(today):
-    """src/updates.json's entries: those dated after `today` under Coming up, soonest first, the rest newest first.
-    MOVE keeps it so after the build, on the reader's day."""
+    """src/updates.json's entries: those dated after `today` under Coming up, soonest first, the rest newest first, those of
+    a day in the file's own order. MOVE keeps it so after the build, on the reader's day. A pop-up's More in Updates goes to
+    past, so on the day it opens on what the pop-up announced."""
     entries = json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']
     fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %B %Y')  # noqa: E731
     item = lambda e: (f'<article data-date="{e["date"]}"><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
@@ -335,8 +336,9 @@ def uploads(key, c):
     out = {}
     add = lambda i, what: out.setdefault(i, []).append(what)  # noqa: E731
     if key in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh'):
-        for s in c['s']:
-            add(s['i'], s.get('n') or s['i'])
+        for s in c['s']:  # a set by its series; an upload of one broadcast, as a radio index's are, by that broadcast too
+            n = s.get('n') or s['i']
+            add(s['i'], f"{n}: {s['e'][0].split('|')[2]}" if len(s['e']) == 1 else n)
     elif key == 'storytime':
         for s in c['s'] + c.get('p', []):
             if s.get('n'):  # a book or a collection by its name (the holiday programs')
@@ -633,6 +635,9 @@ def left_off():
            '<p>Whodunit, Midnight, Rocket, Prairie, Laugh Line and Story Hour play the series and collections a person picked, with no word list. '
            'Their Christmas, New Year\'s and Easter episodes wait for the holiday programs. Story Hour keeps to stories of 5 to 55 minutes; a story by a writer known '
            'for dialect stories waits for a listen before it airs; and where volunteers read the same story more than once, the cleanest reading plays.</p>',
+           '<p>Forty of Laugh Line\'s series, Fibber McGee and Molly and Bob Hope among them, have been posted by many people. Each of their broadcasts plays from its '
+           'clearest copy, by measurement. One with no copy clear enough to follow stays off, and so does a recording that turned out, when a speech recognizer heard it, '
+           'to be another show, or another day\'s under the wrong date.</p>',
            '<h2>Nocturne</h2>',
            '<p>A work plays only if it was published early enough to be in the US public domain, and the same goes for an arrangement or an orchestration, '
            'unless a US military band made it: a federal work, in the public domain from the start. '

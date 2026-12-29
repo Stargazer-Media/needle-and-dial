@@ -19,20 +19,23 @@ marathon's series, the writer of the week), '' for none; opener is 1 for a line 
   Eve; Apollo 8 until 7:11 PM that evening (FEED_BREAKS in src/engine.js); from 26 Dec the New Year's Eve concert until
   9 PM on the 31st, and New Year's Day's until 8 PM on the 1st. Rocket's hour of science from 14 Dec on, every week.
 - The week before the program blocks' first (28 Dec): the lines with no day of their own, after the opener.
-- A block week: each station's shows line; a "tonight" line (Story Hour's and the Gramophone's lines all week) on the
-  days its evening block has programs, from 6 AM until the block starts, so "today" is one day in all four zones;
-  the marathon lines until their start, with the week's series; the writer of the week until Sunday's hour; Johnny
-  Dollar's line in a week the 1955-56 serial plays all five weeknights at 8, until Friday's; the Lone Ranger's on the
-  days he rides at 7:30, until then. The Gramophone's sacred hour line opens with "Starting Sunday, January tenth." in
-  the two weeks before its first hour.
+- A block week: each station's shows line, and its second in a week that plays every show it names (MORE); a "tonight"
+  line (Story Hour's and the Gramophone's lines all week) on the days its evening block has programs, from 6 AM until the
+  block starts, so "today" is one day in all four zones, and one for the earlier block of a station that has one (EARLY)
+  the same way; the marathon lines until their start, with the week's series; the writer of the week until Sunday's hour;
+  Johnny Dollar's line in a week the 1955-56 serial plays all five weeknights at 8, until Friday's; a show's own at the
+  hour it's known for (KNOWN: the Lone Ranger at 7:30, The Shadow at 5:30 on Sundays) on the days it plays then, until it
+  does. The Gramophone's sacred hour line opens with "Starting Sunday, January tenth." in the two weeks before its first
+  hour.
 - Holiday greetings (Matt's calls of 9 Dec 2026), every station's: its Christmas greeting from 6 AM Eastern on Christmas
   Eve to 3 AM Eastern on the 26th, and its New Year's from 6 AM on New Year's Eve to 3 AM on 2 January (midnight
   Pacific), so each is heard on its two days, and only then, in all four mainland zones.
 - Easter (catalog/easter.json, in the year it's built for): the line of each station that has one ("easter"), from the
   Monday before until the first of its Easter Sunday programs starts, or on Whodunit and Prairie, whose afternoon starts
-  with shows the line doesn't name, the first it does (EASTER_NAMES); and every station's greeting ("easter-greeting")
-  from 6 AM Eastern on Easter Sunday to 3 AM on the Monday. 840's two stations keep 1999's calendar, so theirs go by its
-  Easter, a week later in 2027: until the program each one's line names (EASTER_840).
+  with shows the line doesn't name, the first it does (EASTER_NAMES), and on the pirates, whose Easter is in their own
+  weeks, EASTER_PIRATES; and every station's greeting ("easter-greeting") from 6 AM Eastern on Easter Sunday to 3 AM on
+  the Monday. 840's two stations keep 1999's calendar, so theirs go by its Easter, a week later in 2027: until the program
+  each one's line names (EASTER_840).
 """
 import datetime
 import json
@@ -55,11 +58,24 @@ SCRIPTS = (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8'
 VOICED = set(re.findall(r'^== (?!news )(\w+) ', SCRIPTS, re.M))  # a station's block, not a newscast's
 NO_GREETINGS = {'wemp', 'kotw', 'am558', 'fm879'}
 SEASON = ('whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone', 'nocturne')
-KIDS = {'rocket': 'cadets', 'saddle': 'buckaroos'}  # the line for an evening window of children's series
+# The line for an evening's earlier window, of its own series: children's, or the daily quarter hours of Laugh Line and
+# Whodunit; Midnight's has one series at a time, so a line for each: Chandu's here, The Shadow's below.
+EARLY = {'rocket': 'cadets', 'saddle': 'buckaroos', 'laugh': 'quarters', 'whodunit': 'chapters', 'midnight': {'Chandu the Magician': 'chandu'}}
+KNOWN = {'saddle': {'The Lone Ranger': 'ranger'}, 'whodunit': {'Sherlock Holmes': 'holmes'}, 'midnight': {'The Shadow': 'shadow'}, 'rocket': {'The Adventures of Superman': 'superman'}}
+# The series a station's second line of its shows names ("more", for those added in January 2027). A series that plays only
+# in its slots rests between its runs (tools/blocks.py), and the line with it: Flash Gordon's 31 chapters are half a year's.
+MORE = {'whodunit': ['The Saint', 'Sherlock Holmes', 'The Green Hornet', 'Gang Busters'],
+        'midnight': ['The Shadow', 'Lights Out'],
+        'rocket': ['The Adventures of Superman', 'Flash Gordon', 'Buck Rogers in the 25th Century'],
+        'saddle': ['The Cisco Kid', 'Red Ryder', 'Tom Mix and His Ralston Straight Shooters'],
+        'laugh': ['Fibber McGee and Molly', 'The Burns and Allen Show', 'The Bob Hope Show', 'The Red Skelton Show']}
 OPENED = {'whodunit': ['shows'], 'midnight': ['shows'], 'rocket': ['shows'], 'saddle': ['shows'], 'laugh': ['shows'],
           'storytime': ['kinds', 'children', 'scifi', 'ghosts']}
 APOLLO = (19, 11)  # Apollo 8's tape on Christmas Eve, Eastern (FEED_BREAKS)
 EASTER_NAMES = {'whodunit': 'Nick Carter 48-03-28', 'saddle': 'Crisis At Easter Creek'}  # the program a station's Easter line runs until, by its file's name
+# The pirates' Easter is in their own weeks (research/pirates), not the season's catalog. What each one's line runs until, in
+# hours from Easter Sunday's midnight: 558's Top 500 starts on Good Friday at 5 AM, and Boulder's Easter show on Sunday at 2 PM.
+EASTER_PIRATES = {'am558': 5 - 48, 'fm879': 14}
 # 840's Easter, and the hours from its midnight, Eastern, to the program each one's line names: KOTW's sign-on, the sunrise
 # service's (it's off the air from Saturday's sunset), and WEMP's Coast to Coast AM of Good Friday night, at 1 AM on Saturday
 EASTER_840 = {'kotw': (datetime.date(2027, 4, 4), 0), 'wemp': (datetime.date(2027, 4, 4), -23)}
@@ -86,7 +102,7 @@ def easter_firsts(cat):
         out[key] = [int(at[:2]) + int(at[3:]) / 60 for d, at, name in rows if d == md and EASTER_NAMES.get(key, '') in name]
     for key, rows in cat['only'].items():
         out[key] = out.get(key, []) + [r[4] for r in rows if r[0] == md]
-    return {key: (day, min(v)) for key, v in out.items() if v}
+    return {key: (day, min(v)) for key, v in out.items() if v} | {key: (day, h) for key, h in EASTER_PIRATES.items()}
 
 
 def windows(k, cat):
@@ -145,20 +161,26 @@ def windows(k, cat):
         if not nights:
             continue
         add(key, 0, L, 'shows')
-        kids = {w['from'] for w in blocks.CFG['prime'][key] if 'series' in w}
+        if set(MORE[key]) <= {s['n'] for s in cat[key].get('s', [])} | {p['n'] for nt in nights for p in nt['p']}:
+            add(key, 0, L, 'more')
+        early = {w['from'] for w in blocks.CFG['prime'][key] if 'series' in w}
         dollar = set()
         for nt in nights:
             t = clock(nt['a'])
             if t.strftime('%H:%M') == blocks.CFG['marathon']['from'] and t.strftime('%a') in blocks.CFG['marathon']['days']:
                 add(key, 0, nt['a'], t.strftime('%A').lower(), slug(nt['p'][0]['n']) if nt['p'] else '')
                 continue
-            add(key, morning(nt['a']), nt['a'], KIDS[key] if t.strftime('%H:%M') in kids else 'tonight')
+            line = EARLY[key] if t.strftime('%H:%M') in early else 'tonight'
+            if isinstance(line, dict):
+                line = next((line[p['n']] for p in nt['p'] if p['n'] in line), None)
+            if line:
+                add(key, morning(nt['a']), nt['a'], line)
             for p in nt['p']:
                 if 'at' not in p:
                     continue
                 m = clock(p['at'])
-                if key == 'saddle' and p['n'] == 'The Lone Ranger':
-                    add(key, morning(p['at']), p['at'], 'ranger')
+                if p['n'] in KNOWN.get(key, {}):
+                    add(key, morning(p['at']), p['at'], KNOWN[key][p['n']])
                 if key == 'whodunit' and m.strftime('%H:%M') == '20:00' and m.weekday() < 5:
                     dollar.add(m.weekday())
         if dollar == set(range(5)):

@@ -55,7 +55,7 @@ has the commands.
 
 A recording that turns out not to be what its name says (another day, another station, in Dutch) goes into
 `research/pirates/fixes.json`, with what it is, or with why it's out. If a week that hasn't been drafted yet airs it, `python3 research/pirates/plan558.py
---mend <Monday> <item>/<file>` lays out just the hours it had, the rest of the week as it stands. Then
+--mend <Monday> <item>/<file>` (`plan879.py` for 87.9's) lays out just the hours it had, the rest of the week as it stands. Then
 `python3 research/pirates/build.py` makes the catalogs again.
 
 ## Weekly snapshots

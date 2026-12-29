@@ -55,10 +55,21 @@ pron: Regan /ɹˈiɡən/
 promo season: Through the holidays, the detectives work their Christmas cases. Whodunit, six-forty.
 opener: Starting January fourth.
 promo shows: Dragnet, Philip Marlowe, Johnny Dollar and the rest, as they first aired, on the nights they aired. Whodunit, six-forty.
-promo tonight et: Tonight from seven to eleven Eastern: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
-promo tonight ct: Tonight from six to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
-promo tonight mt: Tonight from five to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
-promo tonight pt: Today from four to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+# The classic series added in January 2027, waiting for Matt to hear them: the evening's new hours, the shows, the
+# serials, Sherlock Holmes on Mondays, and the marathons' names below.
+promo tonight et: Tonight from six to eleven Eastern: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo tonight ct: Tonight from five to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo tonight mt: Today from four to nine: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo tonight pt: Today from three to eight: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
+promo more: The Saint, Sherlock Holmes, The Green Hornet and Gang Busters, as they first aired. Whodunit, six-forty.
+promo chapters et: Today from five to six Eastern: the detective serials, a chapter at a time. Whodunit, six-forty.
+promo chapters ct: Today from four to five: the detective serials, a chapter at a time. Whodunit, six-forty.
+promo chapters mt: Today from three to four: the detective serials, a chapter at a time. Whodunit, six-forty.
+promo chapters pt: Today from two to three: the detective serials, a chapter at a time. Whodunit, six-forty.
+promo holmes et: Tonight at eight-thirty Eastern: Sherlock Holmes, as it first aired. Whodunit, six-forty.
+promo holmes ct: Tonight at seven-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.
+promo holmes mt: Tonight at six-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.
+promo holmes pt: This evening at five-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.
 # Johnny Dollar's line shortened 9 Dec 2026 (Matt's call): its voice ran 9.1 to 9.5 s of a 10 s break, so a break a record
 # ran into had no room for it.
 promo dollar et: Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
@@ -107,9 +118,27 @@ name philo-vance: An hour of Philo Vance.
 name whitehall-1212: An hour of Whitehall one-two-one-two.
 name the-big-story: An hour of The Big Story.
 name crime-club: An hour of Crime Club.
+name the-green-hornet: Three hours of The Green Hornet.
+name sherlock-holmes: Two hours of Sherlock Holmes.
+name gang-busters: An hour of Gang Busters.
+name mystery-is-my-hobby: An hour of Mystery Is My Hobby.
+name the-fbi-in-peace-and-war: An hour of The FBI in Peace and War.
+name rocky-jordan: An hour of Rocky Jordan.
+name night-beat: An hour of Night Beat.
+name i-was-a-communist-for-the-fbi: An hour of I Was a Communist for the FBI.
+name michael-shayne: An hour of Michael Shayne.
+name the-saint: An hour of The Saint.
+name charlie-chan: An hour of Charlie Chan.
+name mr-chameleon: An hour of Mister Chameleon.
+name crime-does-not-pay: An hour of Crime Does Not Pay.
+name big-town: An hour of Big Town.
+name adventures-by-morse: An hour of Adventures by Morse.
+name bulldog-drummond: An hour of Bulldog Drummond.
+name the-fat-man: An hour of The Fat Man.
+name the-avenger: An hour of The Avenger.
 promo christmas-greeting: Merry Christmas from Whodunit, six-forty. Even private eyes take Christmas off.
 promo newyear-greeting: Happy New Year from Whodunit, six-forty. Another year, another case.
-promo easter: Easter Sunday, two cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.
+promo easter: Easter Sunday, three cases as they first aired on Easter Sunday, nineteen forty-eight. Whodunit, six-forty.
 promo easter-greeting: Happy Easter from Whodunit, six-forty. Somebody hid the eggs, and we mean to find out who.
 
 == midnight af_nicole seven-sixty
@@ -124,6 +153,8 @@ sweeper: If you hear footsteps, it's probably just the radio. Probably. Midnight
 trouble: Midnight, seven-sixty. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Molle /mOlˈA/
+pron: Oboler's /ˈObələɹz/
+pron: Chandu /ʃændˈu/
 promo season: Even Midnight keeps Christmas: suspense for the season. Midnight, seven-sixty.
 opener: Starting January fourth.
 promo shows: Suspense and The Whistler, as they first aired. Midnight, seven-sixty.
@@ -131,6 +162,17 @@ promo tonight et: Tonight, nine to one Eastern: suspense as it first aired. Midn
 promo tonight ct: Tonight, eight to midnight: suspense as it first aired. Midnight, seven-sixty.
 promo tonight mt: Tonight, seven to eleven: suspense as it first aired. Midnight, seven-sixty.
 promo tonight pt: Tonight, six to ten: suspense as it first aired. Midnight, seven-sixty.
+# The classic series added in January 2027, waiting for Matt to hear them: the shows, The Shadow on Sundays,
+# Chandu on weekdays, and the marathons' names below.
+promo more: The Shadow and Lights Out, as they first aired. Midnight, seven-sixty.
+promo shadow et: Today at five-thirty Eastern: The Shadow, as it first aired. Midnight, seven-sixty.
+promo shadow ct: Today at four-thirty: The Shadow, as it first aired. Midnight, seven-sixty.
+promo shadow mt: Today at three-thirty: The Shadow, as it first aired. Midnight, seven-sixty.
+promo shadow pt: Today at two-thirty: The Shadow, as it first aired. Midnight, seven-sixty.
+promo chandu et: Today at five Eastern: Chandu the Magician, as it first aired. Midnight, seven-sixty.
+promo chandu ct: Today at four: Chandu the Magician, as it first aired. Midnight, seven-sixty.
+promo chandu mt: Today at three: Chandu the Magician, as it first aired. Midnight, seven-sixty.
+promo chandu pt: Today at two: Chandu the Magician, as it first aired. Midnight, seven-sixty.
 promo saturday et: Midnight, seven-sixty. Saturday at one Eastern:
 promo saturday ct: Midnight, seven-sixty. Saturday at noon:
 promo saturday mt: Midnight, seven-sixty. Saturday morning at eleven:
@@ -154,6 +196,20 @@ name strange-wills: An hour of Strange Wills.
 name dark-fantasy: An hour of Dark Fantasy.
 name the-devil-and-mr-o: An hour of The Devil and Mister O.
 name the-sealed-book: An hour of The Sealed Book.
+name the-shadow: Three hours of The Shadow.
+name the-witchs-tale: An hour of The Witch's Tale.
+name lights-out: An hour of Lights Out.
+name quiet-please: An hour of Quiet, Please.
+name murder-at-midnight: An hour of Murder at Midnight.
+name the-hall-of-fantasy: An hour of The Hall of Fantasy.
+name the-haunting-hour: An hour of The Haunting Hour.
+name the-clock: An hour of The Clock.
+name the-chase: An hour of The Chase.
+name arch-obolers-plays: An hour of Arch Oboler's Plays.
+name the-hermits-cave: An hour of The Hermit's Cave.
+name the-unexpected: An hour of The Unexpected.
+name the-strange-dr-weird: An hour of The Strange Doctor Weird.
+name diary-of-fate: An hour of Diary of Fate.
 promo christmas-greeting: Merry Christmas from Midnight, seven-sixty. Mind what's waiting under the tree.
 promo newyear-greeting: Happy New Year from Midnight, seven-sixty. Leave the old year behind, and don't look back.
 promo easter: Easter weekend: a sleepless night, and a snake loose at sea. Midnight, seven-sixty.
@@ -191,6 +247,12 @@ promo tonight et: Tonight from eight to ten Eastern: science fiction as it first
 promo tonight ct: Tonight from seven to nine: science fiction as it first aired. Rocket, nine hundred.
 promo tonight mt: Tonight from six to eight: science fiction as it first aired. Rocket, nine hundred.
 promo tonight pt: Today from five to seven: science fiction as it first aired. Rocket, nine hundred.
+# The classic series added in January 2027, waiting for Matt to hear them: the shows, and Superman on weekdays.
+promo more: Superman, Flash Gordon and Buck Rogers, as they first aired. Rocket, nine hundred.
+promo superman et: Today at five-fifteen Eastern: The Adventures of Superman, as it first aired. Rocket, nine hundred.
+promo superman ct: Today at four-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.
+promo superman mt: Today at three-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.
+promo superman pt: Today at two-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.
 promo saturday et: Rocket, nine hundred. Saturday at one Eastern:
 promo saturday ct: Rocket, nine hundred. Saturday at noon:
 promo saturday mt: Rocket, nine hundred. Saturday morning at eleven:
@@ -221,6 +283,7 @@ trouble: Prairie, ten-seventy. We're experiencing technical difficulties. Please
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Ranchos /ɹˈænʧOz/
 pron: Hopalong /hˈɑpəlˌɔŋ/
+pron: Ralston /ɹˈɔlstən/
 promo season: Christmas on the range, with Gunsmoke, the Lone Ranger and the rest. Prairie, ten-seventy.
 opener: Starting January fourth.
 promo shows: Gunsmoke, Have Gun, Will Travel and the Lone Ranger, as they first aired. Prairie, ten-seventy.
@@ -236,6 +299,8 @@ promo tonight et: Tonight from eight to eleven Eastern: westerns as they first a
 promo tonight ct: Tonight from seven to ten: westerns as they first aired. Prairie, ten-seventy.
 promo tonight mt: Tonight from six to nine: westerns as they first aired. Prairie, ten-seventy.
 promo tonight pt: Today from five to eight: westerns as they first aired. Prairie, ten-seventy.
+# The classic series added in January 2027, waiting for Matt to hear them: the shows, and the marathons' names below.
+promo more: The Cisco Kid, Red Ryder and Tom Mix, as they first aired. Prairie, ten-seventy.
 promo saturday et: Prairie, ten-seventy. Saturday at one Eastern:
 promo saturday ct: Prairie, ten-seventy. Saturday at noon:
 promo saturday mt: Prairie, ten-seventy. Saturday morning at eleven:
@@ -259,6 +324,12 @@ name lightning-jim: An hour of Lightning Jim.
 name fort-laramie: An hour of Fort Laramie.
 name the-six-shooter: An hour of The Six Shooter.
 name romance-of-the-ranchos: An hour of Romance of the Ranchos.
+name the-cisco-kid: Three hours of The Cisco Kid.
+name red-ryder: An hour of Red Ryder.
+name frontier-fighters: An hour of Frontier Fighters.
+name frontier-gentleman: An hour of Frontier Gentleman.
+name tom-mix-and-his-ralston-straight-shooters: An hour of Tom Mix and His Ralston Straight Shooters.
+name dr-sixgun: An hour of Doctor Sixgun.
 promo christmas-greeting: Merry Christmas from Prairie, ten-seventy. Pull up a chair by the stove.
 promo newyear-greeting: Happy New Year from Prairie, ten-seventy. Here's to new trails.
 promo easter: Easter Sunday, James Stewart rides into a town called Easter Creek. Prairie, ten-seventy.
@@ -276,6 +347,10 @@ sweeper: Seventy-five years of timing, and it still kills. Laugh Line, twelve-fo
 trouble: Laugh Line, twelve-forty. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
 pron: Blanc /blˈæŋk/ /blˈaŋk/
+pron: McGee /məɡˈi/
+pron: Amos 'n' Andy /ˈAməs ən ˈændi/
+pron: Durante /dəɹˈænti/
+pron: Bickersons /bˈɪkəɹsənz/
 promo season: Christmas with Jack Benny, Gildersleeve and the gang, all through the holidays. Laugh Line, twelve-forty.
 opener: Starting January fourth.
 promo shows: Jack Benny, Our Miss Brooks and Gildersleeve, as they first aired. Laugh Line, twelve-forty.
@@ -283,6 +358,13 @@ promo tonight et: Tonight from seven to ten Eastern: the comedies, as they first
 promo tonight ct: Tonight from six to nine: the comedies, as they first aired. Laugh Line, twelve-forty.
 promo tonight mt: Tonight from five to eight: the comedies, as they first aired. Laugh Line, twelve-forty.
 promo tonight pt: Today from four to seven: the comedies, as they first aired. Laugh Line, twelve-forty.
+# The classic comedies added in January 2027, approved 28 Dec 2026: the shows, the daily quarter hours, and the marathons'
+# names below.
+promo more: Fibber McGee and Molly, Burns and Allen, Bob Hope and Red Skelton, as they first aired. Laugh Line, twelve-forty.
+promo quarters et: Today from five to seven Eastern: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.
+promo quarters ct: Today from four to six: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.
+promo quarters mt: Today from three to five: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.
+promo quarters pt: Today from two to four: the daily comedies, fifteen minutes at a time. Laugh Line, twelve-forty.
 promo saturday et: Laugh Line, twelve-forty. Saturday at one Eastern:
 promo saturday ct: Laugh Line, twelve-forty. Saturday at noon:
 promo saturday mt: Laugh Line, twelve-forty. Saturday morning at eleven:
@@ -308,6 +390,34 @@ name the-mel-blanc-show: An hour of The Mel Blanc Show.
 name the-harold-peary-show: An hour of The Harold Peary Show.
 name bright-star: An hour of Bright Star.
 name old-gold-comedy-theater: An hour of Old Gold Comedy Theater.
+name fibber-mcgee-and-molly: Three hours of Fibber McGee and Molly.
+name bob-and-ray: Three hours of Bob and Ray.
+name amos-n-andy: Three hours of Amos 'n' Andy.
+name the-fred-allen-show: Three hours of The Fred Allen Show.
+name the-burns-and-allen-show: Three hours of The Burns and Allen Show.
+name the-red-skelton-show: Three hours of The Red Skelton Show.
+name edgar-bergen-and-charlie-mccarthy: Three hours of Edgar Bergen and Charlie McCarthy.
+name the-life-of-riley: Three hours of The Life of Riley.
+name you-bet-your-life: Two hours of You Bet Your Life.
+name the-eddie-cantor-show: Two hours of The Eddie Cantor Show.
+name the-bob-hope-show: Two hours of The Bob Hope Show.
+name the-aldrich-family: Two hours of The Aldrich Family.
+name my-favorite-husband: An hour of My Favorite Husband.
+name the-adventures-of-ozzie-and-harriet: An hour of The Adventures of Ozzie and Harriet.
+name the-martin-and-lewis-show: An hour of The Martin and Lewis Show.
+name the-judy-canova-show: An hour of The Judy Canova Show.
+name it-pays-to-be-ignorant: An hour of It Pays to Be Ignorant.
+name a-date-with-judy: An hour of A Date with Judy.
+name the-alan-young-show: An hour of The Alan Young Show.
+name the-adventures-of-archie-andrews: An hour of The Adventures of Archie Andrews.
+name the-henry-morgan-show: An hour of The Henry Morgan Show.
+name blondie: An hour of Blondie.
+name the-jimmy-durante-show: An hour of The Jimmy Durante Show.
+name ethel-and-albert: An hour of Ethel and Albert.
+name the-magnificent-montague: An hour of The Magnificent Montague.
+name the-milton-berle-show: An hour of The Milton Berle Show.
+name beulah: An hour of Beulah.
+name the-bickersons: An hour of The Bickersons.
 promo christmas-greeting: Merry Christmas from Laugh Line, twelve-forty. Our jokes keep longer than the fruitcake.
 promo newyear-greeting: Happy New Year from Laugh Line, twelve-forty. New year, same old jokes.
 promo easter: An Easter show every evening this week, and on Easter Sunday, Jack Benny's Easters, one after another. Laugh Line, twelve-forty.
@@ -734,6 +844,8 @@ sweeper: Three miles out, with a thousand records aboard. Five-five-eight.
 sweeper: If the record skips, blame the weather. Five-five-eight.
 sweeper: No license, no neighbors, no way to the shops. Five-five-eight.
 sweeper: Force nine gales and number one hits. Five-five-eight.
+promo easter: Easter weekend, Radio Caroline counts down its Top Five Hundred, as it did in nineteen eighty-four. Five-five-eight.
+promo easter-greeting: Happy Easter from five-five-eight. No rabbits aboard, just gulls.
 trouble: Five-five-eight. We're experiencing technical difficulties. Please stand by.
 # Its introductions, as KOTW's: the ship's or the fort's line, then the year's, before every tape.
 # A tape with no year ends with the archive's line.
@@ -796,6 +908,8 @@ sweeper: Run by volunteers, fueled by espresso. Eighty-seven nine.
 sweeper: San Francisco's pirates, and their friends from Boulder to Brooklyn. Eighty-seven nine.
 sweeper: If it sounds like they're making it up as they go, they are. Eighty-seven nine.
 sweeper: Small transmitter, big mouths. Eighty-seven nine.
+promo easter: Easter weekend, the way Pirate Cat Radio spent it in twenty-ten, with an Easter show from Boulder. Eighty-seven nine.
+promo easter-greeting: Happy Easter from eighty-seven nine. The café's open, and so is the microphone.
 trouble: Eighty-seven nine. We're experiencing technical difficulties. Please stand by.
 # Its introductions, before a show from another city. Pirate Cat's own have the station's name instead.
 from glr: From Green Light Radio in Boulder, Colorado,

@@ -4,7 +4,7 @@
 // that's open already, but not for anyone new to the site; that it waits for its stations, for a hand on the radio, for a
 // tab that's out of sight and for a page that lies over the radio; that every way of closing it closes it for good, and
 // the end of its day too; that the radio plays on under it; and that one only a newer build has offers to load that
-// build. Then that they fit, on eight screens: these, and the page's own, whose words in src/updates.json are for a phone
+// build. Then that they fit, on nine screens: these, and the page's own, whose words in src/updates.json are for a phone
 // too.
 //
 //   node tools/test_popups.js [words]     (only the checks whose names hold the words; build first with tools/build.py)
@@ -25,7 +25,7 @@ if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BRO
 const root = path.join(__dirname, '..', 'dist');
 const TYPES = { '.html': 'text/html', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.js': 'text/javascript' };
 const AXE = fs.readFileSync(path.join(path.dirname(require.resolve('axe-core/package.json')), 'axe.min.js'), 'utf8');
-const SCREENS = [[375, 553], [360, 640], [390, 664], [844, 390], [700, 560], [768, 1024], [1280, 720], [1440, 900]]; // the first is an iPhone SE's, with Safari's bars
+const SCREENS = [[375, 553], [360, 640], [390, 664], [844, 390], [700, 560], [683, 640], [768, 1024], [1280, 720], [1440, 900]]; // the first is an iPhone SE's, with Safari's bars; 683 by 640 is half of a small laptop's
 const HTML = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), [BLOCK, OWN] = /<script id="popups" type="application\/json">([^]*?)<\/script>/.exec(HTML);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(ask, ms = 8000) { const t = Date.now(); for (;;) { const v = await ask(); if (v || Date.now() - t > ms) return v; await sleep(50); } }
@@ -38,14 +38,14 @@ const came = (hours) => ({ 'needle-dial.came': String(Math.floor(Date.now() / 10
 // what a screen reader calls it, where the keyboard is, and whether the page under it is held still.
 const box = (page) => page.evaluate(() => {
   const b = document.querySelector('#pop'), all = (s) => [...b.querySelectorAll(s)], said = (a) => (b.getAttribute(a) || '').split(' ').map((id) => (document.getElementById(id) || { textContent: '' }).textContent).join(' ');
-  return !b.open ? { up: false } : { up: true, over: b.matches(':modal'), titles: all('h2').map((x) => x.textContent), words: all('section p:first-of-type').map((x) => x.textContent), posters: all('.rp').map((x) => x.dataset.key), tunes: all('.pop-tune').length, named: said('aria-labelledby'), told: said('aria-describedby'), at: document.activeElement.id, held: document.documentElement.classList.contains('under') };
+  return !b.open ? { up: false } : { up: true, over: b.matches(':modal'), titles: all('h2').map((x) => x.textContent), words: all('section p:first-of-type').map((x) => x.textContent), posters: all('.rp').map((x) => x.dataset.key), stamps: all('.presets button').map((x) => x.textContent), tunes: all('[data-tune]').length, named: said('aria-labelledby'), told: said('aria-describedby'), at: document.activeElement.id, held: document.documentElement.classList.contains('under') };
 });
 const isUp = async (page) => (await box(page)).up, comes = (page, ms) => until(() => isUp(page), ms), goes = (page) => until(async () => !(await isUp(page)), 2000);
 const differs = (got, want) => Object.entries(want).filter(([k, v]) => JSON.stringify(got[k]) !== JSON.stringify(v)).map(([k, v]) => `${k} is ${JSON.stringify(got[k])}, not ${JSON.stringify(v)}`).join('; ');
 const radio = (page) => page.evaluate(() => { const { R, TUNED, A } = window.SKY; return { on: R.on, band: R.band, f: R.f[R.band], tuned: TUNED ? TUNED.key : '', plays: !!A.el && !A.el.paused }; });
 const play = async (page, key = 'rocket') => { await page.evaluate((k) => { const S = window.SKY.STATIONS.find((x) => x.key === k); window.SKY.power(true); window.SKY.sweepTo(S.band, S.f, 1); }, key); return until(async () => { const r = await radio(page); return r.tuned === key && r.plays; }); };
 const ask = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); // as a tab brought back does: the page looks for a newer build, and for a pop-up
-const meant = () => sleep(700); // a press in a pop-up's first moment isn't for it
+const meant = (page) => page.evaluate(() => new Promise((r) => { requestAnimationFrame(() => setTimeout(r)); })).then(() => sleep(700)); // a press in a pop-up's first moment, once it's drawn, isn't for it
 // A page that's open and set up two seconds or more before its pop-up's minute, or before the end of its pop-up's day. A
 // slow machine is given twice as long, and twice again, until it is: GitHub's Mac took more than five seconds to open one
 // (28 Dec 2026), and it was up already.
@@ -70,14 +70,14 @@ const CHECKS = [
   // 2026). So on the way to Updates it never says so here.
   ['however it is closed, it never comes back; a press on its words, or a drag that ends beside it, leaves it up', async (v) => {
     const wrong = [], page = await v.visit([pop('a', ['rocket'])]);
-    const ways = { Close: () => page.click('#popShut'), Escape: () => page.keyboard.press('Escape'), 'a press beside it': () => page.mouse.click(8, 8), 'Tune in': () => page.click('.pop-tune'), 'More in Updates': async () => { await page.evaluate(() => addEventListener('close', (e) => e.stopImmediatePropagation(), true)); await page.click('.pop-foot a'); await page.waitForURL(/updates\.html$/); } };
+    const ways = { Close: () => page.click('#popShut'), Escape: () => page.keyboard.press('Escape'), 'a press beside it': () => page.mouse.click(8, 8), 'Tune in': () => page.click('.pop-tune'), 'More in Updates': async () => { await page.evaluate(() => addEventListener('close', (e) => e.stopImmediatePropagation(), true)); await page.click('.pop-foot a'); await page.waitForURL(/updates\.html#past$/); } };
     for (const [way, close] of Object.entries(ways)) {
       if (!await comes(page)) { wrong.push(`not there to close by ${way}`); break; }
-      await meant();
+      await meant(page);
       if (way === 'Close') {
         const h = await page.locator('#pop-h0').boundingBox();
         await page.mouse.click(h.x + 5, h.y + 5); await page.mouse.down(); await page.mouse.move(8, 8); await page.mouse.up(); await sleep(100);
-        if (!await isUp(page)) { wrong.push('closed by a press on its words, or a drag'); await v.again(page); await comes(page); await meant(); }
+        if (!await isUp(page)) { wrong.push('closed by a press on its words, or a drag'); await v.again(page); await comes(page); await meant(page); }
       }
       await close();
       if (way !== 'More in Updates' && !await goes(page)) wrong.push(`${way} left it up`);
@@ -92,7 +92,7 @@ const CHECKS = [
     await comes(page); await v.again(page);
     if (!await comes(page)) return 'gone at the next visit, though nobody closed it';
     const other = await v.tab(); if (!await comes(other)) return 'not in the second tab';
-    await meant(); await other.click('#popShut');
+    await meant(other); await other.click('#popShut');
     return !await goes(page) && 'still up in the first tab';
   }],
   ["its day over, one left up goes by itself, but not from under whoever is reading it, and isn't there at the next visit", async (v) => {
@@ -121,7 +121,7 @@ const CHECKS = [
     await sleep(300);
     if (!await isUp(page)) wrong.push('a key meant for the radio closed it');
     wrong.push(differs(await radio(page), before));
-    await meant(); await page.keyboard.press('Escape'); await goes(page);
+    await meant(page); await page.keyboard.press('Escape'); await goes(page);
     wrong.push(differs(await radio(page), before));
     return wrong.filter(Boolean).join('; ');
   }],
@@ -147,22 +147,31 @@ const CHECKS = [
     return !await comes(page) && 'it never came';
   }],
   ["a press in its first moment, meant for what it covers, does nothing", async (v) => {
-    const page = await v.visit([pop('a', ['rocket'])], { first: () => { const show = HTMLDialogElement.prototype.showModal; HTMLDialogElement.prototype.showModal = function () { show.call(this); if (this.id === 'pop') setTimeout(() => { for (const s of ['#popShut', '.pop-tune', '.pop-foot a']) this.querySelector(s).click(); window.PRESSED = true; }); }; } });
-    await page.waitForFunction(() => window.PRESSED); await sleep(200);
-    if (!await isUp(page) || (await radio(page)).on || !page.url().endsWith('/')) return 'it answered one';
-    await meant(); await page.click('#popShut');
+    // On a machine that takes longer to draw the box than that moment is, as GitHub's Mac did (28 Dec 2026).
+    const page = await v.visit([pop('a', ['rocket'])], { first: () => { const show = HTMLDialogElement.prototype.showModal; HTMLDialogElement.prototype.showModal = function () { show.call(this); if (this.id !== 'pop') return; for (const t = performance.now(); performance.now() - t < 800;); setTimeout(() => { for (const s of ['#popShut', '.pop-tune', '.pop-foot a']) this.querySelector(s).click(); window.PRESSED = true; }); }; } });
+    await until(() => page.evaluate(() => window.PRESSED).catch(() => true)); await sleep(200);
+    if (!page.url().endsWith('/') || !await isUp(page) || (await radio(page)).on) return 'it answered one';
+    await meant(page); await page.click('#popShut');
     return !await goes(page) && 'and nothing closes it after that';
   }],
   ['Tune in turns the radio on, at that station; two that share a frequency share a press', async (v) => {
     const page = await v.visit([pop('a', ['rocket', 'laugh'])]);
-    await comes(page); await meant(); await page.click('.pop-tune[data-tune="laugh"]');
+    await comes(page); await meant(page); await page.click('.pop-tune[data-tune="laugh"]');
     if (!await until(async () => { const r = await radio(page); return r.on && r.tuned === 'laugh'; })) return `the radio is at ${JSON.stringify(await radio(page))}`;
     const two = await v.tab('?popup=840', [pop('840', ['kotw', 'wemp'], 3600)]); await comes(two);
     return differs(await box(two), { up: true, posters: ['kotw', 'wemp'], tunes: 1 });
   }],
+  ['more than two stations are stamps, as the presets are: each says what a press does, and tunes in and closes it', async (v) => {
+    const page = await v.visit([pop('a', ['laugh', 'rocket', 'nocturne'])]); await comes(page);
+    const off = differs(await box(page), { up: true, posters: [], tunes: 3, stamps: ['Tune in to WHAH 1240 AM Laugh Line', 'Tune in to KRCT 900 AM Rocket', 'Tune in to WNOT 89.5 FM Nocturne'] });
+    if (off) return off;
+    await meant(page); await page.click('.pop [data-tune="nocturne"]');
+    if (!await goes(page)) return 'still up after the press';
+    return !await until(async () => { const r = await radio(page); return r.on && r.band === 'FM' && r.tuned === 'nocturne'; }) && `the radio is at ${JSON.stringify(await radio(page))}`;
+  }],
   ["a feature's has a press that goes to it", async (v) => {
     const page = await v.visit([pop('a', [], -60, { link: ['See the Radio Log', '#log'] })]);
-    await comes(page); await meant(); await page.click('.pop-go'); await goes(page);
+    await comes(page); await meant(page); await page.click('.pop-go'); await goes(page);
     return !await until(() => page.evaluate(() => Math.abs(document.querySelector('#log').getBoundingClientRect().top) < 80)) && "the page isn't at the Radio Log";
   }],
   ["one only a newer build has comes up on a page that's playing, and loads that build when it's asked to", async (v) => {
@@ -172,7 +181,7 @@ const CHECKS = [
     await page.evaluate(() => { window.MARK = 1; }); await ask(page);
     if (!await comes(page)) return 'it never came';
     const b = await box(page), wrong = differs(b, { titles: ['The news of new'], posters: [], tunes: 0 }); if (wrong) return wrong;
-    await meant(); await page.click('[data-load]');
+    await meant(page); await page.click('[data-load]');
     return !await until(() => page.evaluate(() => !window.MARK && !!window.SKY).catch(() => false)) && 'the page never loaded again';
   }],
   ['a newer build waits until the pop-up is closed', async (v) => {
@@ -185,9 +194,9 @@ const CHECKS = [
   }],
   ["looked over before its day (?popup=), or in a rehearsal, it isn't used up", async (v) => {
     const pops = [pop('b', ['rocket'], 3600), pop('a', ['rocket'])], page = await v.visit(pops, { at: '?popup=a,b' }), wrong = [];
-    await comes(page); wrong.push(differs(await box(page), { titles: ['The news of b', 'The news of a'] })); await meant(); await page.click('#popShut'); await goes(page);
+    await comes(page); wrong.push(differs(await box(page), { titles: ['The news of b', 'The news of a'] })); await meant(page); await page.click('#popShut'); await goes(page);
     await v.again(page, '?popup=a,b'); await sleep(600); if (await isUp(page)) wrong.push('back in the same tab');
-    const later = await v.tab('?debug=1&days=0.02'); await comes(later); wrong.push(differs(await box(later), { titles: ['The news of a'] })); await meant(); await later.click('#popShut'); await goes(later);
+    const later = await v.tab('?debug=1&days=0.02'); await comes(later); wrong.push(differs(await box(later), { titles: ['The news of a'] })); await meant(later); await later.click('#popShut'); await goes(later);
     const real = await v.tab(); await comes(real); wrong.push(differs(await box(real), { titles: ['The news of a'] }));
     return wrong.filter(Boolean).join('; ');
   }],
@@ -208,42 +217,68 @@ const CHECKS = [
     const page = await v.visit([pop('a', ['rocket'])]);
     await page.evaluate(() => localStorage.setItem('needle-dial.popups', '{"a')); await v.again(page);
     if (!await comes(page)) return 'not shown over damaged storage';
-    await meant(); await page.click('#popShut'); await goes(page); await v.again(page); await sleep(600);
+    await meant(page); await page.click('#popShut'); await goes(page); await v.again(page); await sleep(600);
     if (await isUp(page)) return 'back, after damaged storage';
     await page.addInitScript(() => { for (const f of ['getItem', 'setItem']) Storage.prototype[f] = () => { throw new DOMException('refused', 'SecurityError'); }; }); await v.again(page); await sleep(600);
     return await isUp(page) && 'shown in a browser that keeps nothing';
   }],
   // One by itself shows whole, on each screen, with nothing over anything else and room for a thumb on each press. Two show
   // every Tune in on a tablet and a computer. On a phone they scroll, but the way out stays, and the first's Tune in shows,
-  // and the second's title, to say there's more. The last Tune in ends clear of the rule over the way out.
+  // and the second's title, to say there's more: the longest there may be on one phone, and the page's own on every screen,
+  // as closing the box closes both. The last Tune in ends clear of the rule over the way out.
   ['the longest there may be, and each of the page’s own, fits a small phone, a phone on its side, a tablet and a computer', async (v) => {
     const long = { title: 'Two new stations on 1240', text: 'Words of the usual length, as many of them as there may be. '.repeat(5).slice(0, 279) + '.' }, wrong = [];
-    const own = JSON.parse(OWN), made = [pop('one', ['rocket'], -60, long), pop('two', ['rocket', 'laugh'], -60, long), pop('fact', [], -60, { ...long, link: ['See the Radio Log', '#log'] })];
+    const own = JSON.parse(OWN), made = [pop('one', ['rocket'], -60, long), pop('two', ['rocket', 'laugh'], -60, long), pop('fact', [], -60, { ...long, link: ['See the Radio Log', '#log'] }), pop('six', ['laugh', 'whodunit', 'midnight', 'rocket', 'saddle', 'jukebox'], -60, long)];
     const page = await v.visit([...own, ...made], { at: '?popup=none' });
-    for (const ids of [...[...own, ...made].map((p) => [p.id]), ['one', 'two'], ...(own.length > 1 ? [own.map((p) => p.id)] : [])]) {
+    const days = [...new Set(own.map((p) => p.at))].map((at) => own.filter((p) => p.at === at).map((p) => p.id)).filter((ids) => ids.length > 1); // the page's own that come on the same day, so in one box
+    for (const ids of [...[...own, ...made].map((p) => [p.id]), ['one', 'two'], ['two', 'six'], ...days]) {
       await v.fresh(page, `?popup=${ids}`); await comes(page);
       for (const [width, height] of SCREENS) {
         await page.setViewportSize({ width, height }); await page.evaluate(() => new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); }));
-        const off = await page.evaluate((alone) => {
+        const off = await page.evaluate(([alone, own, spare]) => {
           const b = document.querySelector('#pop'), of = (s) => [...b.querySelectorAll(s)].map((e) => [e.textContent.trim().slice(0, 24), e.getBoundingClientRect()]), out = [], B = b.getBoundingClientRect();
-          const parts = [...of('h2'), ...of('section p'), ...of('.pop-tune'), ...of('a.pop-go'), ...of('.pop-foot button'), ...of('.pop-foot a')], inside = ([, r]) => r.top >= B.top && r.bottom <= B.bottom && r.left >= B.left && r.right <= B.right;
+          const parts = [...of('h2'), ...of('section p'), ...of('[data-tune]'), ...of('a.pop-go'), ...of('.pop-foot button'), ...of('.pop-foot a')], inside = ([, r]) => r.top >= B.top && r.bottom <= B.bottom && r.left >= B.left && r.right <= B.right;
+          const peek = own ? 16 : innerWidth === 390 ? 24 : 0; // px of the second's title that have to show
           if (B.top < 0 || B.left < 0 || B.right > innerWidth || B.bottom > innerHeight || document.documentElement.scrollWidth > innerWidth) out.push('the box is wider or taller than the window');
-          for (const x of alone ? parts : [...of('.pop-foot button'), ...of('.pop-foot a'), ...(innerWidth === 390 ? of('#pop-h1').map(([t, r]) => [t, { ...r.toJSON(), bottom: r.top + 24 }]) : [])]) if (!inside(x) || (!alone && x[1].bottom > document.querySelector('.pop-foot').getBoundingClientRect().top && b.querySelector('#pop-h1').textContent.startsWith(x[0]))) out.push(`“${x[0]}” is out of it`);
+          for (const x of alone ? parts : [...of('.pop-foot button'), ...of('.pop-foot a'), ...(peek ? of('#pop-h1').map(([t, r]) => [t, { ...r.toJSON(), bottom: r.top + peek }]) : [])]) if (!inside(x) || (!alone && x[1].bottom > document.querySelector('.pop-foot').getBoundingClientRect().top && b.querySelector('#pop-h1').textContent.startsWith(x[0]))) out.push(`“${x[0]}” is out of it`);
           if (alone) for (const [i, [s, p]] of parts.entries()) for (const [t, q] of parts.slice(i + 1)) if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push(`“${s}” is over “${t}”`);
           if (!alone) {
-            const words = b.querySelector('#popIn'), room = () => { const top = b.querySelector('.pop-foot').getBoundingClientRect().top; return of('.pop-tune').map(([, r]) => Math.round(top - r.bottom)); };
+            const words = b.querySelector('#popIn'), room = () => { const top = b.querySelector('.pop-foot').getBoundingClientRect().top; return of('[data-tune]').map(([, r]) => Math.round(top - r.bottom)); };
             const show = innerWidth >= 768 && innerHeight >= 720 ? room() : innerWidth === 390 ? room().slice(0, 1) : [];
             if (show.some((px) => px < 0)) out.push(`a Tune in is cut off (${show} px to spare)`);
             words.scrollTop = 1e6; if (b.classList.contains('long') && room().pop() < 10) out.push(`scrolled to the end, the last Tune in is ${room().pop()} px from the rule`); words.scrollTop = 0;
           }
-          for (const [t, r] of [...of('.pop-tune'), ...of('a.pop-go'), ...of('.pop-foot button'), ...of('.pop-foot a')]) if (r.height < 44) out.push(`“${t}” is ${Math.round(r.height)} px tall`);
-          if (alone && b.classList.contains('long')) out.push('it scrolls');
-          let to = B.top, bare = 0; for (const [, r] of of('h2,section p,.rp,.pop-go,.pop-foot button,.pop-foot a').sort((x, y) => x[1].top - y[1].top)) { bare = Math.max(bare, r.top - to); to = Math.max(to, r.bottom); }
+          for (const [t, r] of [...of('[data-tune]'), ...of('a.pop-go'), ...of('.pop-foot button'), ...of('.pop-foot a')]) if (r.height < 44) out.push(`“${t}” is ${Math.round(r.height)} px tall`);
+          const left = innerHeight - 24 - B.height, line = parseFloat(getComputedStyle(b.querySelector('section p')).lineHeight);
+          if (alone && b.classList.contains('long')) out.push('it scrolls'); else if (spare && left < line) out.push(`it has ${Math.round(left)} px to spare, and in Safari its words may take a line more, ${Math.round(line)}`);
+          let to = B.top, bare = 0; for (const [, r] of of('h2,section p,.rp,.presets button,.pop-go,.pop-foot button,.pop-foot a').sort((x, y) => x[1].top - y[1].top)) { bare = Math.max(bare, r.top - to); to = Math.max(to, r.bottom); }
           if (alone && Math.max(bare, B.bottom - to) > 48) out.push(`${Math.round(Math.max(bare, B.bottom - to))} px of it are bare`);
           return out;
-        }, ids.length === 1);
+        }, [ids.length === 1, days.includes(ids), ENGINE !== 'webkit' && ids.length === 1 && own.some((p) => p.id === ids[0])]);
         if (off.length) wrong.push(`${ids} at ${width} by ${height}: ${off.join(', ')}`);
       }
+    }
+    return wrong.join('; ');
+  }],
+  // Updates has the day's entries under Coming up until the day, and a script of its own moves them (MOVE, in
+  // tools/site_pages.py). So its clock is set to noon on each day still to come that has a pop-up, and to today. Its headings
+  // stay in sight beside what they head, in a wide window, so the first entry itself has to be in the window, date and all.
+  ['More in Updates opens on what it announced, the first of the day at the top, and in a tab of its own while the radio plays', async (v) => {
+    const page = await v.visit([pop('a', ['rocket'])]); await comes(page);
+    const link = await page.evaluate(() => { const a = document.querySelector('.pop-foot a'), off = a.target; window.SKY.power(true); return { to: a.getAttribute('href'), off, on: a.target }; }), wrong = [];
+    if (link.off || link.on !== '_blank') wrong.push(`the link's target is “${link.off}” with the radio off and “${link.on}” with it on`);
+    const { entries } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'updates.json'), 'utf8')), today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    const flat = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s/g, ' ');
+    for (const day of new Set([today, ...entries.filter((e) => e.popup && e.date > today).map((e) => e.date)])) {
+      const news = await v.ctxs[0].newPage(); let got; await news.clock.setFixedTime(new Date(`${day}T17:00:00Z`));
+      for (const [width, height] of [[390, 664], [1280, 800]]) {
+        await news.setViewportSize({ width, height }); await news.goto('about:blank'); await news.goto(new URL(link.to, page.url()).href); await news.evaluate(() => document.fonts.ready);
+        got = await news.evaluate(() => { const first = document.querySelector('#past article'), top = (e) => e.getBoundingClientRect().top; return { titles: [...document.querySelectorAll('#past h3')].map((x) => x.textContent), seen: top(first) >= 0 && top(first.closest('section').querySelector('h2')) >= 0 && first.querySelector('h3').getBoundingClientRect().bottom <= innerHeight }; });
+        if (!got.seen) wrong.push(`on ${day} it doesn't open on them, ${width} px wide`);
+      }
+      const want = entries.filter((e) => e.date <= day).sort((a, b) => b.date.localeCompare(a.date)).map((e) => flat(e.title)), at = want.findIndex((t, i) => t !== flat(got.titles[i] || ''));
+      if (at >= 0 || got.titles.length !== want.length) wrong.push(`on ${day}, number ${at + 1} is “${got.titles[at]}”, not “${want[at]}”`);
+      await news.close();
     }
     return wrong.join('; ');
   }],

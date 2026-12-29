@@ -42,13 +42,13 @@ function parseCatalog(C) {
   // An old-time radio station's week from a crate ('o', tools/ndlib.py otr_crate, from the week of 7 Dec 2026): each
   // series' episodes as the crate gives them, the next in air-date order, and played in that order. A series in several
   // Archive sets (the Jack Benny Program, a set a season) comes as runs of each set's episodes, in that order, and plays
-  // as one series. Each series carries the mark ('crate'), so holding out a file (excludeFiles) keeps it.
+  // as one series. Each series carries the week its crate is for ('crate'), so holding out a file (excludeFiles) keeps it.
   for (const key of OTR) {
     const o = C[key].o != null, out = [], by = new Map();
     for (const s of C[key].s) {
       const eps = s.e.map(e => { const [f, d, t, y] = sp(e); return Object.assign({ k: 'prog', id: s.i, f, d: +d, t, a: s.n, y }, s.n === 'Planet Man' ? { sr: 1 } : {}); });
       if (o && by.has(s.n)) { by.get(s.n).eps.push(...eps); continue; }
-      const x = Object.assign({ series: s.n, serial: o || s.n === 'Planet Man', eps }, o ? { crate: 1 } : {}, s.b ? { blk: s.b } : {});
+      const x = Object.assign({ series: s.n, serial: o || s.n === 'Planet Man', eps }, o ? { crate: C[key].o } : {}, s.b ? { blk: s.b } : {});
       out.push(x);
       if (o) by.set(s.n, x);
     }
