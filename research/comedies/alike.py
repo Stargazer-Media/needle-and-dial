@@ -19,10 +19,16 @@ EACH, BOTH = 0.15, 0.5  # of the rare numbers: how many the opening must share a
 ALONE = 0.3  # or how many one of the two, of a pair there's another reason to think is one (groups' known)
 
 
-def sketch(text):
-    """What's said in a stretch, as the least few of a number for each four words in a row."""
+def fours(text):
+    """What's said in a stretch, as a number for each four words in a row."""
     ws = re.findall(r"[a-z0-9']+", text.lower())
-    return sorted({int(hashlib.blake2b(' '.join(ws[k:k + 4]).encode(), digest_size=3).hexdigest(), 16) for k in range(len(ws) - 3)})[:NUMBERS]
+    return {int(hashlib.blake2b(' '.join(ws[k:k + 4]).encode(), digest_size=3).hexdigest(), 16) for k in range(len(ws) - 3)}
+
+
+def sketch(text):
+    """The least few of those numbers. Only of two stretches about as long can they be laid side by side: a longer one's
+    least few lie closer together."""
+    return sorted(fours(text))[:NUMBERS]
 
 
 def shares(heard):

@@ -52,10 +52,15 @@ THIN = 3  # and how much more than that at a bit rate under 48 kb/s where it's o
 SAMPLE, MOST = 4, 6  # shows of a series in a sample, and the most copies of a show measured, the one on the air among them
 WORSE = -6  # of hear.score(), on average: a sampled set this much worse than what's on the air isn't measured further
 TRIES = 3  # the copies heard of a show, the best first, till one is its broadcast
-PLACES = (0.3, 0.7)  # where in a show two copies are compared, the second if the first won't do: not at its start or its middle, whose
-# standard opening and sponsor's message run for weeks
-SAME = 0.15  # of what's said there, the least two copies of one broadcast share: noisy ones of 28 Dec 2026 had 0.23 and up, and two shows nothing
+PLACES = ((0.3, 10), (0.7, 90))  # where in a show two copies are compared, and how many seconds more are heard of one on either side:
+# the second if the first leaves it open. Not at its start or its middle, whose opening and sponsor's message run for weeks
+SURE, SAME = 0.25, 0.08  # of what's said there, four words in a row, how much two copies of one broadcast share: so much at one place, or
+# so much at both, for a noisy one is half misheard. Two shows share a turn of phrase, or a sponsor's message at one of the two
 APART = 10  # days: a file under a show's title and another date, further off than that, is another performance
+# What collectors write in a file's name, and what it takes off hear.score(): low quality, a disc that skips, a show without its
+# opening or its close; and one that's clipped there, or has its commercials cut, as the armed forces' (AFRS, AFRTS) have
+NOTES = ((re.compile(r'\bV?LQ\b|\b(?:disc|wire|tape) skips|\bno (?:open|clos)|(?:open|clos)\w*(?: tease)? missing|missing (?:open|clos)|\([^)]*\b(?:(?<!fixed )(?<!fixed, )skips|scratch|squeal|crackl|distort)', re.I), 20),
+         (re.compile(r'\bclipped\b|\([^)]*\b(?:cut|clip)\b|\bedited\b|\bAFRT?S', re.I), 4))
 # Sound that somebody has worked over by machine, or cut: not the broadcast's own
 WORKED = re.compile(r'restored|enhanced|remaster|denoise|cleaned ?up|noise.?reduc|commercial.?free|no.?commercials|minus.?(?:shows|openings)|normali[sz]ed|sound.?improved|re-?creation|recreated', re.I)
 
@@ -291,19 +296,12 @@ def better(cs, qs, slot):
             out.append(k)
 
 
-def one(a, b):
-    """How much of what's said in one stretch another has too, from 0 to 1, by the sketches of their words."""
-    return round(len(set(a) & set(b)) / min(len(a), len(b)), 2) if a and b else 0
-
-
-def minute(c, other, at, rate):
-    """A minute of a copy, some way through it (at), to compare with another's: of the shorter of the two just that, and of the
-    longer as much more as could be cut from the shorter before it, and ten seconds either side."""
-    more = c['s'] - other['s']
-    start, secs = at * min(c['s'], other['s']), hear.MIDDLE
-    if more > 0:
-        start, secs = start - 10, secs + 20 + min(180, more)
-    return hear.stretch(c['i'], c['f'], max(0, start), secs, rate)
+def minutes(a, b, at, more, rate):
+    """A minute of each of two copies, some way through them (at): of the shorter just that, and of the longer some seconds more
+    on either side, and as much as could be cut from the shorter before it."""
+    short, long = sorted((a, b), key=lambda c: c['s'])
+    start, cut = at * short['s'], min(180, long['s'] - short['s'])
+    return [hear.stretch(c['i'], c['f'], start, hear.MIDDLE, rate) if c is short else hear.stretch(c['i'], c['f'], max(0, start - more), hear.MIDDLE + 2 * more + cut, rate) for c in (a, b)]
 
 
 def before():
@@ -321,13 +319,25 @@ def before():
     return sounds, pairs, secs
 
 
+def noted(name):
+    """What a collector's own note in a file's name takes off its score, for the ear hears what three places don't tell."""
+    return next((off for pattern, off in NOTES if pattern.search(name)), 0)
+
+
 def sounding(cs, sounds, off, lens):
-    """What's known of how each copy sounds, with what measuring it from end to end has found (hear.faults, hear.lengths)."""
-    return [(q := sounds.get((c['i'], c['f']))) and {**q, **{k: x[c['i'], c['f']] for k, x in (('hurt', off), ('airs', lens)) if (c['i'], c['f']) in x}} for c in cs]
+    """What's known of how each copy sounds, with what measuring it from end to end has found (hear.faults, hear.lengths) and
+    what its collector says of it (noted)."""
+    out = []
+    for c in cs:
+        at = c['i'], c['f']
+        q, hurt = sounds.get(at), off.get(at, 0) + noted(c['f'])
+        out.append(q and {**q, **({'hurt': hurt} if hurt else {}), **({'airs': lens[at]} if at in lens else {})})
+    return out
 
 
 def same(h):
-    return h['same'][-1] >= SAME and not h['later']
+    """Whether two copies are one broadcast, by what they share, and nobody of our own day introduces the other."""
+    return (max(h['same']) >= SURE or len(h['same']) > 1 and min(h['same']) >= SAME) and not h['later']
 
 
 def settled(cs, qs, slot, pairs):
@@ -363,7 +373,7 @@ def measured(rows, sample, sounds, pairs, secs):
         try:
             if ns and ((cs[0]['i'], cs[0]['f']), (cs[ns[0]]['i'], cs[ns[0]]['f'])) not in pairs:
                 a, b = cs[0], cs[ns[0]]
-                words = {ns[0]: [minute(a, b, PLACES[0], listen.SR), minute(b, a, PLACES[0], listen.SR), hear.stretch(b['i'], b['f'], 0, hear.OPENING, listen.SR)]}
+                words = {ns[0]: [*minutes(a, b, *PLACES[0], listen.SR), hear.stretch(b['i'], b['f'], 0, hear.OPENING, listen.SR)]}
         except Exception as e:  # noqa: BLE001  (heard when its turn comes, or not at all)
             print(f'FAILED {type(e).__name__}: {str(e)[:160]}', flush=True)
         return r, cs, qs, ns, words
@@ -396,18 +406,19 @@ def heard(ears, cs, ns, words, pairs):
                 return out, n
             continue
         try:
-            x, y, opens = words.get(n) or [minute(a, b, PLACES[0], listen.SR), minute(b, a, PLACES[0], listen.SR), hear.stretch(b['i'], b['f'], 0, hear.OPENING, listen.SR)]
+            x, y, opens = words.get(n) or [*minutes(a, b, *PLACES[0], listen.SR), hear.stretch(b['i'], b['f'], 0, hear.OPENING, listen.SR)]
             row = {'n': n, 'same': [], 'said': [], 'later': []}
-            for at in PLACES:
+            for at, more in PLACES:
                 if row['same']:
-                    x, y = minute(a, b, at, listen.SR), minute(b, a, at, listen.SR)
+                    x, y = minutes(a, b, at, more, listen.SR)
                 texts = [listen.blot(ears.hear(z)[0]) for z in (x, y)]
+                fours = [alike.fours(t) for t in texts]
                 row['said'].append([alike.sketch(t) for t in texts])
-                row['same'].append(one(*row['said'][-1]))
-                if row['same'][-1] >= SAME:
+                row['same'].append(round(len(fours[0] & fours[1]) / min(map(len, fours)), 2) if all(fours) else 0)
+                if row['same'][-1] >= SURE:
                     break
                 print(f"  ON THE AIR, {at}: {' '.join(texts[0].split()[:60])}\n  THE COPY, {at}: {' '.join(texts[1].split()[:80])}", flush=True)
-            if row['same'][-1] >= SAME:
+            if same(row):
                 text = listen.blot(ears.hear(opens)[0])
                 row['later'] = sorted({m.lower() for m in hear.MODERN.findall(text)})
                 if row['later']:
@@ -416,7 +427,7 @@ def heard(ears, cs, ns, words, pairs):
             print(f"FAILED {cs[n]['i']}/{cs[n]['f']}: {type(e).__name__}: {str(e)[:160]}", flush=True)
             continue
         out.append(row)
-        print(f"HEARD {n}: shares {row['same']}{'' if not row['later'] else ', LATER ' + ', '.join(row['later'])}{'' if row['same'][-1] >= SAME else ', NOT THE SAME'}", flush=True)
+        print(f"HEARD {n}: shares {row['same']}{'' if not row['later'] else ', LATER ' + ', '.join(row['later'])}{'' if same(row) or row['later'] else ', NOT THE SAME'}", flush=True)
         if same(row):
             return out, n
     return out, None
