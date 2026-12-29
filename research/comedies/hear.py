@@ -85,7 +85,8 @@ SPARE = 75  # seconds a copy may be shorter than another, or than the show's slo
 HARSH = 5  # samples in a thousand at full scale: louder than the recording can hold, so its loud words are distorted
 GIVE = 4  # how much less clean (score()) a copy that fits the clock may be than a better one that doesn't
 HUSH = 200  # seconds past one of CLOCK's, at most, that a copy may be brought back from by the silence at its ends
-END = 60  # seconds heard of the end of a copy that runs well past its broadcast's others
+END = 60  # seconds heard of the end of a copy that runs well past its broadcast's others, or short of its slot (SHORT)
+SHORT = 5 / 6  # of its slot: a half hour's show under 25 minutes is one that a rebroadcast had cut, with its ending, or one that breaks off
 
 
 def tier(k):
@@ -446,9 +447,10 @@ def measured_before(c, cs, known, off):
                  and off.get((o['i'], o['f']), 0) <= off.get((c['i'], c['f']), 0)), c)
 
 
-def trailing(c, q, h, over):
-    """Whether the end of a copy is still to be heard: it runs well past the broadcast's others, and not by its silence alone."""
-    return 'ends' not in h and over - (c['s'] - airs(c, q)) > SPARE
+def trailing(c, q, h, over, short=False):
+    """Whether the end of a copy is still to be heard: it runs well past the broadcast's others, and not by its silence alone,
+    or it's well short of its slot, and may break off (short: lacking.py says so)."""
+    return 'ends' not in h and (short or over - (c['s'] - airs(c, q)) > SPARE)
 
 
 def fit(h):
@@ -476,12 +478,12 @@ def wanted(known, only=()):
                 best = choose(cs, qs, slot, clock) if all(old) else None  # one that hasn't opened yet is tried again
                 if best is None or (qs[best]['clip'] < HARSH and 'hurt' not in qs[best]):  # where even the best is that distorted, or damaged, look at every other one
                     break
-            over, look = [overrun(c, b) for c in cs], [looked(c, b, clock) for c in cs]
+            over, look, short = [overrun(c, b) for c in cs], [looked(c, b, clock) for c in cs], b.get('short', False)
             if best is not None:
                 ns = [n for n, q in enumerate(qs) if q] if every else [best]
-                if all(old[n]['h'] and not trailing(cs[n], qs[n], old[n]['h'], over[n]) for n in ns) and not any(q and secs and 'airs' not in q for q, secs in zip(qs, look, strict=True)):
+                if all(old[n]['h'] and not trailing(cs[n], qs[n], old[n]['h'], over[n], short) for n in ns) and not any(q and secs and 'airs' not in q for q, secs in zip(qs, look, strict=True)):
                     continue
-            out.append({'b': what, 'first': b.get('first', 0), 'air': 'air' in b, 'slot': slot, 'c': cs, 'every': every, 'clock': clock, 'over': over, 'look': look, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
+            out.append({'b': what, 'first': b.get('first', 0), 'air': 'air' in b, 'slot': slot, 'c': cs, 'every': every, 'clock': clock, 'over': over, 'short': short, 'look': look, 'was': [(x['q'], x['h']) if x else (None, None) for x in old]})
     return sorted(out, key=lambda w: w['first'])  # what matters most, in case time runs out
 
 
@@ -540,9 +542,9 @@ def main():
                 later, year = ({m.lower() for m in rx.findall(opens)} for rx in (MODERN, YEAR))
                 print(f"COPY {w['c'][k]['i']}/{w['c'][k]['f']}\nOPENS {' '.join(opens.split()[:150])}\nMIDDLE {' '.join(middle.split()[:100])}", flush=True)
                 h = {'says': len(says.findall(opens + ' ' + middle)), 'words': [len(opens.split()), len(middle.split())], 'later': bool(later), 'modern': sorted(later | year), 'sketch': [first, second], 'at': [at, then]}
-            if trailing(w['c'][k], qs[k], h, w['over'][k]) and (y := closing(w['c'][k], w['over'][k])) is not None:
+            if trailing(w['c'][k], qs[k], h, w['over'][k], w['short']) and (y := closing(w['c'][k], w['over'][k])) is not None:
                 ends = listen.blot(' '.join(t.strip() for _, t in spoken(ears, [y], listen.SR)[0]))
-                print(f"ENDS {w['c'][k]['i']}/{w['c'][k]['f']}, {w['over'][k]} s past the others\n     {ends}", flush=True)
+                print(f"ENDS {w['c'][k]['i']}/{w['c'][k]['f']}, {w['c'][k]['s']} s, {w['over'][k]} past the others\n     {ends}", flush=True)
                 h = {**h, 'ends': len(ends.split())}
             row['heard'].append({**h, 'n': k})
             if all(fit(h)) and not w['every']:

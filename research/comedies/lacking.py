@@ -110,7 +110,7 @@ def lacks(name, cfg, items):
 
 def kept(name, cfg, items):
     """The broadcasts to hear, as copies.kept() gives them: those that a series lacks, in the order to hear them ('first': 0,
-    or 2 for a holiday's, that wait for their season), and with them, if any but a holiday's is lacking, all its shows on the
+    or 2 for a holiday's, that wait for their season; 'short' where its longest copy may break off), and with them, if any but a holiday's is lacking, all its shows on the
     air ('air': 'year', or 'season' for one that plays at Christmas or Easter alone, first: 1), each with the one copy that
     plays, and as its set has it ('own': [item, file, seconds, title, date]). One that series.json has a doubt of (hear, wrong)
     comes with its other copies: where another show's recording plays under its name, its own may be among them."""
@@ -125,7 +125,7 @@ def kept(name, cfg, items):
         c = {'i': i, 'f': f, 's': secs, 'k': rates.get((i, f), 0), 't': e['t'], 'x': bool(copies.INDEX.match(i)), 'tag': ''}
         more = [{**o, 'tag': ''} for o in cs if (o['i'], o['f']) != (i, f)] if (e['d'] or e['t']) in doubted else []
         air.append({'d': e['d'], 'n': 0, 't': e['t'], 'c': [c, *more], 'slot': clearer.slot(secs), 'air': 'year' if e['year'] else 'season', 'own': [e['i'], e['f'], round(e['secs']), e['t'], e['d']], 'first': 1})
-    return [{**b, 'first': 2 * holiday(b)} for b in lacking] + air
+    return [{**b, 'first': 2 * holiday(b), 'short': max(c['s'] for c in b['c']) < clearer.hear.SHORT * b['slot']} for b in lacking] + air
 
 
 if __name__ == '__main__':
