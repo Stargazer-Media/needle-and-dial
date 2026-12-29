@@ -8,7 +8,7 @@ code is welcome.
 Reporting it takes none of what follows.
 
 - **A broken recording, a wrong title, or something that shouldn't play:** press Report by email on the radio's card
-  while it plays, or [file a report here](https://github.com/mattforney/needle-and-dial/issues/new?template=report.yml).
+  while it plays, or [file a report here](https://github.com/Stargazer-Media/needle-and-dial/issues/new?template=report.yml).
 - **A recording you hold the rights to:** write to takedown@needleanddial.com.
 - **A security problem:** please keep it out of the public issues. [SECURITY.md](.github/SECURITY.md) says where to send it.
 
@@ -18,7 +18,7 @@ Reporting it takes none of what follows.
   or anything a keyboard or a screen reader can't reach.
 - Tests, and corrections to the docs.
 - Anything bigger, or a change to how the site looks or works: please
-  [open an issue](https://github.com/mattforney/needle-and-dial/issues/new) first, so your work doesn't go to waste.
+  [open an issue](https://github.com/Stargazer-Media/needle-and-dial/issues/new) first, so your work doesn't go to waste.
 
 What's on the air is Matt's to decide: the stations, what each plays and when, and what's kept off. So are the announcers,
 the jingles and the news. Ideas for them are welcome, in an issue or at info@needleanddial.com, but please don't send

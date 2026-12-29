@@ -2,7 +2,7 @@
 
 If you find a security problem in Needle & Dial, on the site (<https://needleanddial.com>) or in this repository, please report it privately, not in a public issue:
 
-- On GitHub, [report a vulnerability](https://github.com/mattforney/needle-and-dial/security/advisories/new).
+- On GitHub, [report a vulnerability](https://github.com/Stargazer-Media/needle-and-dial/security/advisories/new).
 - Without a GitHub account, write to reports@needleanddial.com, with "Security" in the subject.
 
 Say what you found, where, and how to see it happen.
