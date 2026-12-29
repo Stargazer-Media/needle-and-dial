@@ -559,7 +559,7 @@ class Day:
         """The rows of a feature to fill the time from over to end, none sounding for a while after over; none where it's
         too short for one, or nothing fits. One that's been measured, where there is one; and where there would be nothing
         else for minutes on end, even a voice heard in the last half hour. tuned: it's among records."""
-        news, long = [m for m in marks(self.day, over - LY.LATE, end) if m.news], end - over > NOTHING
+        news, long = [m for m in marks(self.day, over - LY.LATE - 1, end) if m.news], end - over > NOTHING
         if end - over - sum(m.hold for m in news) < GAP and not long:
             return []
         begins = max([over + after, *(m.back(over) for m in news if m.t < over + LY.EARLY)])  # KOTW News, first in the break

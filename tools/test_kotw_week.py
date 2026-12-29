@@ -307,6 +307,8 @@ again = KW.Day(dt.date(2026, 12, 30), [], {})
 again.rows = [(33000, 33200, [{'key': 'pets'}])]
 check(not again.feature(33600, 33940, 45, Only('pets')) and again.feature(35100, 35440, 45, Only('pets')), 'pets for adoption twice in half an hour, or not even half an hour after')
 check(again.feature(33600, 34800, 45, Only('pets')) and not again.feature(33600, 34800, 45, Only('chamber')), 'twenty minutes of nothing, when there are pets for adoption; or June\'s Chamber of Commerce notes in it')
+late = [KW.Day(dt.date(2026, 12, 30), [], {}).feature(31500 + wait, 32397, 45, Only('pets')) for wait in (KW.LY.LATE, KW.LY.LATE + 1)]
+check([rows[0][0] for rows in late if rows] == [31500 + KW.LY.LATE + KW.LY.NEWS, 31500 + KW.LY.LATE + 46], f'the 8:45 news in the last break that may hold it, and a feature after it; a second later, a feature alone: {late}')
 often = KW.Day(dt.date(2026, 12, 30), [], {})
 often.rows = [(t, t + 200, [{'key': 'pets'}]) for t in range(43200, 43200 + KW.MOST * 3600, 3600)]
 check(not often.feature(33600, 33940, 45, Only('pets')) and often.feature(33600, 34800, 45, Only('pets')), f'pets for adoption more than {KW.MOST} times in a day, or minutes of nothing in their place')
