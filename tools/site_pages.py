@@ -246,7 +246,7 @@ def about(k, pd, last):
 <h2>When something's wrong</h2>
 <p>Press Report by email, under the program's title, while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
 <h2>The code</h2>
-<p>Needle &amp; Dial's code is open source, under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it or suggest a change <a href="https://github.com/mattforney/needle-and-dial">on GitHub</a>. The license doesn't cover the announcements, jingles, newscasts and weather reports, the site's name and logo, or the recordings, which belong to their owners.</p>"""
+<p>Needle &amp; Dial's code is open source, under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it or suggest a change <a href="https://github.com/Stargazer-Media/needle-and-dial">on GitHub</a>. The license doesn't cover the announcements, jingles, newscasts and weather reports, the site's name and logo, or the recordings, which belong to their owners.</p>"""
 
 
 # ---- Updates ---------------------------------------------------------------------------------------------------------

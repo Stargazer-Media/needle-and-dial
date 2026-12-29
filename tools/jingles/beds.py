@@ -46,7 +46,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, 'research'))
 import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
 SR = 24000  # the announcements' own rate
-UA = 'needle-and-dial-beds/1 (+https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial-beds/1 (+https://github.com/Stargazer-Media/needle-and-dial)'
 
 # What to look for, by station: the 78 rpm collection for music recorded in 1925 or earlier, and items
 # released into the public domain (Musopen's recordings, NASA's sounds, CC0 netlabel releases). A station

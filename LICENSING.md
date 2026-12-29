@@ -43,6 +43,6 @@ You're welcome to, with a name and a voice of its own:
    `src/stations.json`, `icons/` and `posters/`.
 3. Change the addresses, so that your listeners' reports and takedown requests reach you: the site's, and its accounts'
    on other networks, in `src/site.json`, the mail addresses in `src/page/15-report.js`, `src/index.template.html`,
-   `tools/site_pages.py` and `.github/SECURITY.md`, and the repository's wherever `mattforney/needle-and-dial` appears.
-   The Internet Archive reads that last one, in the tools' requests, to know whose they are.
+   `tools/site_pages.py` and `.github/SECURITY.md`, and the repository's wherever `Stargazer-Media/needle-and-dial`
+   appears. The Internet Archive reads that last one, in the tools' requests, to know whose they are.
 4. Keep the license lines, and link to your own source where the page names this repository.

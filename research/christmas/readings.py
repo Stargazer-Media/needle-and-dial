@@ -35,7 +35,7 @@ sys.path.insert(0, HERE)
 import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
 import details  # noqa: E402  (the readings as the programming titles them)
 
-UA = 'needle-and-dial Christmas readings (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial Christmas readings (https://github.com/Stargazer-Media/needle-and-dial)'
 OUT = os.path.join(HERE, 'readings.json')
 # Titles that are one work under other names: Clement C. Moore's poem.
 SAME = re.compile(r'visit from (st|saint) nicholas|^twas the night before christmas|^the night before christmas$')

@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
 import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
-UA = 'needle-and-dial Christmas details (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial Christmas details (https://github.com/Stargazer-Media/needle-and-dial)'
 MIDNIGHT = re.compile(r'auld lang|countdown|midnight celebration|happy new year|new year', re.I)  # not "After Midnight", a song
 # The Gramophone plays music: talking records (recitations, sketches) by their performers, and an item that's a
 # compilation of many records, are left out of its Christmas ones.
