@@ -20,9 +20,10 @@ const alerting = () => { const x = SOFT.on; return x && x.alert && (x.src ? nowS
 const alertWords = (a) => ({ kick: 'Emergency Alert System · ' + a.d, title: a.t, line: a.u ? 'The National Weather Service’s warning of that day. It is not a warning for today.' : 'Stations ran one every month in 1999. This one is the radio’s own, not part of the real system.' });
 // What the station has on: the alert, or the item given, as describe says it.
 const onNow = (S, seg) => { const a = S === TUNED && alerting(); return a ? alertWords(a) : describe(S, seg); };
-// One has begun or ended: the lock screen and a screen reader are told, and the card changes at its next turn.
+// One has begun, or ended (a null): the lock screen and a screen reader are told, and the card is drawn again.
 function alertTurn(S, a) {
-  if (a) $('#sr').textContent = S.call + ' ' + S.fRest + ': ' + [alertWords(a).kick, a.t, alertWords(a).line].join('. ');
-  if (PLAY.S === S && PLAY.seg) setMediaSession(S, PLAY.seg);
+  const seg = PLAY.S === S && PLAY.seg, w = a && alertWords(a);
+  if (a || seg) $('#sr').textContent = S.call + ' ' + S.fRest + ': ' + (a ? [w.kick, a.t, w.line].join('. ') : describe(S, seg).title);
+  if (seg) setMediaSession(S, seg);
   render();
 }

@@ -2314,7 +2314,7 @@ async function alertPlay(browser, ua, how) {
     await until(page, T + take.end + 2);
     const s2 = await st();
     onTime(s2, 'after the alert');
-    if (s2.on || !back(s2) || s2.voices.length || s2.title === al.t || /1999/.test(s2.lock)) bad(`after the alert the record should be heard again, and the card be its own: ${JSON.stringify(s2)}`);
+    if (s2.on || !back(s2) || s2.voices.length || s2.title === al.t || /1999/.test(s2.lock) || /1999/.test(s2.sr)) bad(`after the alert the record should be heard again, and the card be its own: ${JSON.stringify(s2)}`);
   }
   const log = await page.evaluate(() => window.SKY.log()), line = [...log.matchAll(/alert: \S+ “Tornado warning of 1999, Some County, Iowa”(.*, (?:from a player|the program).*)/g)].pop();
   if (how === 'gone' ? line || !/couldn't ready \S+ alert for its minute/.test(log) : !line || !(ua ? /, from a player of its own, the program muted$/ : /, the program silent under it$/).test(line[1]) || (how === 'late') !== /, joined \d+\.\d s in/.test(line[1])) bad('the alert’s line in the log: ' + (line ? line[0] : 'none'));
