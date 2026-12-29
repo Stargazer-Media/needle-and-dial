@@ -905,7 +905,8 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   after one of its breaks. A feature fills five minutes or more their breaks leave empty (one from near its own time of
   year, Your Town or KBND's five-minute Take Five first; pets for adoption or insects from any, where nothing else fits;
   no short one twice in half an hour nor over four times a day unless there'd be nothing else for minutes); a ball game
-  plays whole, the legal ID alone on the hour, unless the sunset ends it.
+  plays whole, the legal ID alone on the hour, unless the sunset ends it. So does a church service, begun up to two
+  minutes later than it could be, so that the ID comes in a pause of its own (an `at` in `research/kotw/heard.json`).
 - **Introductions** (Matt's call of 22 Dec 2026). Those shows say their own call letters and run their own towns' local
   commercials, so the break before each one introduces it, every time: "From WKAC in Athens, Alabama, as it aired in
   2011." It's two recordings of KOTW's announcer, joined as a promo's parts are (`introTake` in

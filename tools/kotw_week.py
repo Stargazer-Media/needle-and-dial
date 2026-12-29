@@ -480,6 +480,7 @@ ANTHEM = 80  # seconds of sign-on, and of sign-off
 OPEN = 90  # seconds of break before a block that doesn't start on the hour
 SOON = 240  # and what there has to be between that and the top of the hour for the block to start before the news
 GAME = 120  # and from the top of the hour to a ball game's first sound: the legal ID and commercials, no news
+PAUSE = 120  # the most a church service waits to begin, for the hour's ID to come in a pause of its own
 GAP = 300  # seconds without a show, not counting its news, that a feature goes into
 NOTHING = 344  # and with its news, seconds that one has to: past 360 the engine's commercials stop (src/engine's TALK_FILL_MAX)
 WHOLE = 360  # a show shorter than this has no breaks but its own
@@ -677,12 +678,16 @@ class Day:
         return [*xs[:n - 1], dict(xs[n - 1], last=True, q=math.inf, hard=True)] if 0 < n < len(xs) else xs[:n]
 
     def game(self, a, e, got):
-        """A ball game, its broadcast whole, which the engine stops for the legal ID alone on the hour; then what follows."""
+        """A ball game, its broadcast whole, which the engine stops for the legal ID alone on the hour; then what follows.
+        A church service goes out the same way, begun so many seconds later that the ID comes in a pause of its own."""
         if not got:
             return
         t = self.opens(a, game=True)
         for part in LY.parts(atoms(*got[0][:2], self.points)):
             whole = dict(part[0], b=part[-1]['b'])
+            room = 3599 - t % 3600  # what it has before the first hour's ID
+            wait = min((room - at for at in (x['b'] - whole['a'] for x in part[:-1]) if at <= room), default=0)
+            t += math.ceil(wait) if wait <= PAUSE else 0
             over = t + math.ceil(LY.secs(whole))
             for _ in range(2):  # the legal ID and the liner at each top of the hour it crosses
                 over = t + math.ceil(LY.secs(whole)) + LY.HOURLY * (over // 3600 - t // 3600)

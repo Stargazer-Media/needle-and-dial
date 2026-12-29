@@ -461,6 +461,15 @@ check(all(some not in e['p'] for e in KW.Airing({}, {f'{some[0]}/{some[1]}': {'o
 stretch = lambda a, b: {'x': ('one', 0), 'a': a, 'b': b, 'q': 0, 'last': False, 'hard': b == 9000, 'keep': 5}  # noqa: E731
 got = [KW.Day.playable(xs) for xs in ([stretch(0, 600), stretch(700, 1500), stretch(1500, 5000), stretch(5100, 9000)], [stretch(0, 4000), stretch(4000, 9000)], [stretch(0, 600), stretch(700, 1500)])]
 check([len(x) for x in got] == [2, 0, 2] and got[0][-1]['last'] and got[0][-1]['hard'] and got[0][-1]['q'] == math.inf and not got[2][-1]['last'], f"a show up to its first stretch that's too long for any hour: {got}")
+# A church service that goes out whole begins so many seconds later that the hour's legal ID comes in a pause of its own; not
+# one whose pause is too far from the hour, nor a ball game, which has none
+service = {'dt': '1981-04-19', 'p': [('an-item', 'a service.mp3', 3441)], 'secs': 3441}
+for places, want in (([[500.75, 'song'], [700.0, 'song']], (65, 500.75)), ([[300.0, 'song']], (0, 565.75)), ([], (0, 565.75))):
+    known = {'an-item/a service.mp3': {'d': 3440.9, 'cut': [[0, 0.75]], 'at': places}}
+    t, _, xs = KW.Day(dt.date(2027, 4, 4), [(360, 480, 'game', [('sunrise', service, False)])], known).rows[0]
+    begins, at_seven = t - (KW.sun(dt.date(2027, 4, 4))[0] * 60 + KW.ANTHEM + KW.LY.JOIN), xs[0]['a'] + 7 * 3600 - 1 - t
+    check((begins, at_seven) == want and len(xs) == 1, f"a service with pauses at {places} begins {begins} s late and is at {at_seven} s when the hour's ID comes, for {want}")
+
 # A stretch cut out of a marked recording has its bytes, unless it's over an hour (a ball game); its seconds keep their hundredths
 kept, files = [500, *[480000] * 400], [('an-item', 'marked.mp3', 12000.0), ('an-item', 'other.mp3', 900.0)]
 slot = {'a': 36000, 'e': 43200, 'sh': 'yourtown', 'dt': '2011-12-28', 'ep': {'p': files}, 'p': [(0, 0, 11999.8, 36000), (0, 10718.76, 11000.2, 36300), (0, 100, 3800, 36700), (0, 0, 200.05, 40500), (1, 20.5, 400, 40800)]}
