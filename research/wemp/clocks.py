@@ -57,7 +57,7 @@ EXTEND = int(30 * FPS)  # how far past its hits a match is followed at a time
 SIL_DB, SIL_REL, SIL_MIN = -50.0, 25.0, 3  # silence: under -50 dBFS, or 25 dB under the median, for 3 level frames
 CHG_FRAME, CHG_NFFT, CHG_W = SR // 4, 2048, 3  # what's playing: 0.25 s frames, and the seconds compared either side
 CHG_EDGES = np.round(np.geomspace(100, 3900, 25) / SR * CHG_NFFT).astype(int)  # 24 bands' FFT bins
-UA = 'needle-and-dial clocks survey (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial clocks survey (https://github.com/Stargazer-Media/needle-and-dial)'
 
 
 def download(item, name, dest, tries=4):

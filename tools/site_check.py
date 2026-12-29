@@ -63,7 +63,7 @@ def page_weeks(html):
 def fetch(url):
     """The live page, fresh: a query string GitHub Pages' cache hasn't seen."""
     req = urllib.request.Request(f'{url}?site-check={int(time.time())}',
-                                 headers={'User-Agent': 'needle-and-dial site check (github.com/mattforney/needle-and-dial)'})
+                                 headers={'User-Agent': 'needle-and-dial site check (github.com/Stargazer-Media/needle-and-dial)'})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode('utf-8')
 

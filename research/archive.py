@@ -16,7 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-REPO = 'https://github.com/mattforney/needle-and-dial'
+REPO = 'https://github.com/Stargazer-Media/needle-and-dial'
 BUSY = {429, 500, 502, 503, 504}
 OPEN = urllib.request.urlopen  # what makes the request; a test puts a fake one here
 SLEEP = time.sleep
