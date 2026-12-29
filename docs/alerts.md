@@ -65,8 +65,8 @@ announcer: That was the National Weather Service's tornado warning of April eigh
 - `airs` is Central time, several with commas between, or `none`.
 - The announcer is the station's own, and gives the station, the day and the year before a warning, and whose it was and the
   day again after it. The title has the year too. Nobody should take one for today's.
-- The computer's voice reads the Weather Service's own words, shortened to under a minute, as stations' machines read them
-  from the late 1990s. It's espeak-ng's, and `say:` lines at the top of the file give it the names it gets wrong.
+- The computer's voice reads the Weather Service's own words, shortened to under a minute, as machines read them on the
+  Service's own radio from 1997. It's espeak-ng's, and `say:` lines at the top of the file give it the names it gets wrong.
 - `link` is the bulletin itself, at the Iowa Environmental Mesonet, and the radio's card links to it.
 - `Sources:` says what the copy was checked against. Nothing reads it but people.
 
@@ -92,7 +92,8 @@ The page plays an alert as it plays the [soft legal ID](playback.md#the-soft-leg
 nothing in place of 10 dB down (`src/page/07-alerts.js`, `07-soft-id.js`). It's fetched in the minute before. One that isn't
 there in time joins when it comes, and if it never does, the program is never silenced. Tuned in partway, an alert is joined
 where it has got to. While it's on, the card, the browser's tab, the phone's lock screen, a screen reader and a problem report
-say what it is and its year, and that it's not a warning for today.
+say what it is and its year, and that it's not a warning for today. The Radio Log doesn't list alerts, as no station's
+listings did.
 
 In a debug log it's a line, `alert: KOTW “Monthly test”, in 7.9 s, the program silent under it`, and `tools/check_log.js`
 reports on them.
