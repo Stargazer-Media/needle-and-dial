@@ -27,7 +27,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
-const UA = 'NeedleAndDial-ArchiveCheck/1.0 (+https://github.com/mattforney/needle-and-dial)';
+const UA = 'NeedleAndDial-ArchiveCheck/1.0 (+https://github.com/Stargazer-Media/needle-and-dial)';
 const APPROVALS = 'catalog/review/stream-only.json';
 const UNHEALTHY = 0.25; // more than this share unchecked: the run can't be trusted
 

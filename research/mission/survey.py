@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from scrub import scrub  # noqa: E402
 import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
-UA = 'needle-and-dial Mission Control survey (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial Mission Control survey (https://github.com/Stargazer-Media/needle-and-dial)'
 
 def get(url, tries=4):
     return archive.get(url, UA, tries=tries, timeout=60, pause=2, post=scrub)  # no e-mail address saved (research/scrub.py, audit S2)

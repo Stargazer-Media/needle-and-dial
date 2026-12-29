@@ -16,7 +16,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import archive  # noqa: E402  (the Archive requests every script makes, audit M4)
-UA = 'needle-and-dial Mission Control survey (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial Mission Control survey (https://github.com/Stargazer-Media/needle-and-dial)'
 RATE = 16000
 MISSIONS = ['Apollo8', 'Apollo9', 'Apollo10', 'Apollo11Audio', 'Apollo12Audio', 'Apollo14', 'Apollo15', 'Apollo16', 'Apollo17']
 

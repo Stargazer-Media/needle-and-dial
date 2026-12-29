@@ -44,7 +44,7 @@ const { pipeline } = require('stream/promises');
 const ROOT = path.join(__dirname, '..');
 const RATE = 48000, HP = 20;
 const SILENT = -50, QUIET = 25;
-const UA = 'needle-and-dial loudness survey (+https://github.com/mattforney/needle-and-dial)';
+const UA = 'needle-and-dial loudness survey (+https://github.com/Stargazer-Media/needle-and-dial)';
 const ia = (id, file) => 'https://archive.org/download/' + encodeURIComponent(id) + '/' + file.split('/').map(encodeURIComponent).join('/');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const r1 = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 10) / 10);

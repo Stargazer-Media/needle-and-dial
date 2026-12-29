@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from ndlib import head_catalog, in_effect, load_snapshots, now, week_index  # noqa: E402
 
 OUT = os.path.join(ROOT, 'catalog', 'rights.json')
-UA = 'needle-and-dial licences and credits (https://github.com/mattforney/needle-and-dial)'
+UA = 'needle-and-dial licences and credits (https://github.com/Stargazer-Media/needle-and-dial)'
 AUDIO = re.compile(r'\.(mp3|flac|ogg|oga|wav|m4a|aiff?|shn)$', re.I)
 NOT_STATIONS = {'measurements.json', 'levels.json', 'rights.json', 'jukebox.json', 'numbers.json'}  # the last two: their weeks
 
