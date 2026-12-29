@@ -51,8 +51,10 @@ def plain(text):
     return typeset(text).replace('&', '&#x26;').replace('<', '&#x3C;').replace('>', '&#x3E;')
 
 
-def whole(html):
-    """A post's text with each link's address whole: a reader shows it far from the site."""
+def whole(post):
+    """A post's text for a reader, which shows it far from the site: each link's address is whole, and each paragraph has a line
+    to itself, as a reader's list shows the start of a post without its tags."""
+    html = '\n'.join(f'<p>{x}</p>' for x in prose(post['text']))
     return re.sub(r'(<a href=")([^"]*)', lambda m: m[1] + urllib.parse.urljoin(SITE['url'], m[2]), html)
 
 
@@ -73,7 +75,7 @@ def feed(today, entries, listed):
 <link>{SITE['url']}updates.html#{p['at']}</link>
 <guid>{SITE['url']}updates.html#{p['at']}</guid>
 <pubDate>{midnight(p['date'])}</pubDate>
-<description>{esc(whole(''.join(f'<p>{x}</p>' for x in prose(p['text']))), quote=False)}</description>
+<description>{esc(whole(p), quote=False)}</description>
 </item>
 """ for p in out_by(today, entries))
     robots = '' if listed else '<xhtml:meta name="robots" content="noindex"/>\n'  # as on the pages, until the launch (src/site.json)

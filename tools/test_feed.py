@@ -47,7 +47,7 @@ today = built.replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo('America
 due, got = [p for p in posts(entries) if p['date'] <= today], items(text)
 check(due and [i['title'] for i in got] == [typeset(p['title']) for p in due], f'the feed has {[i["title"] for i in got]}, and by {today} these had come: {[p["title"] for p in due]}')
 for i, p in zip(got, due, strict=False):
-    check(re.sub(r'<[^>]+>', '', i['description']) == re.sub(r'<[^>]+>', '', ''.join(prose(p['text']))), f"{p['title']}: its words aren't the page's")
+    check(re.sub(r'<[^>]+>', '', i['description']) == re.sub(r'<[^>]+>', '', '\n'.join(prose(p['text']))), f"{p['title']}: its words aren't the page's")
 ch = ET.fromstring(text).find('channel')
 check(ch.findtext('title') == 'Needle & Dial' and ch.findtext('link') == HOME and ch.findtext('description'), "the feed doesn't say whose it is")
 me = ch.find('atom:link', NS)
@@ -72,13 +72,13 @@ check('<?xml-stylesheet type="text/css" href="feed.css"?>' in text and all((DIST
 check(css.count('{') == css.count('}') and not re.search(r'(?m)^(html|body)\b', css), "feed.css: a rule of the pages' html or body was left as it was")
 
 # 4. Made-up posts: the day each goes in, its time, its links, and its name when the file changes around it.
-made = [{'date': '2027-07-02', 'title': 'Late', 'text': 'l'}, {'date': '2027-07-01', 'title': 'Two & "three" <b>', 'text': ['a & b', 'see [About](about.html), [640](./#640) or [us](mailto:us@example.com)']},
+made = [{'date': '2027-07-02', 'title': 'Late', 'text': 'l'}, {'date': '2027-07-01', 'title': 'Two & "three" <b>', 'text': ['a & b', 'see [About](about.html), [640](./#640) or [us](mailto:info@needleanddial.com)']},
         {'date': '2027-07-01', 'popup': {'id': 'x', 'title': 'P', 'text': 'p'}}, {'date': '2027-01-04', 'title': 'Early', 'text': 'e', 'soon': True}]
 make = lambda day, them=made, listed=False: items(rss.feed(day, them, listed))  # noqa: E731
 check([[i['title'] for i in make(d)] for d in ('2027-01-03', '2027-01-04', '2027-07-01', '2027-07-02')] == [[], ['Early'], ['Two & “three” <b>', 'Early'], ['Late', 'Two & “three” <b>', 'Early']], 'a post goes in too soon, too late or out of order')
 two, early = make('2027-07-01')
 check([two['pubDate'], early['pubDate']] == ['Thu, 01 Jul 2027 04:00:00 GMT', 'Mon, 04 Jan 2027 05:00:00 GMT'], f"midnight Eastern: {two['pubDate']} and {early['pubDate']}")
-check(two['description'] == f'<p>a &amp; b</p><p>see <a href="{HOME}about.html">About</a>, <a href="{HOME}#640">640</a> or <a href="mailto:us@example.com">us</a></p>', f'its text is {two["description"]}')
+check(two['description'] == f'<p>a &amp; b</p>\n<p>see <a href="{HOME}about.html">About</a>, <a href="{HOME}#640">640</a> or <a href="mailto:info@needleanddial.com">us</a></p>', f'its text is {two["description"]}')
 check('noindex' in rss.feed('2027-07-01', made, False) and 'noindex' not in rss.feed('2027-07-01', made, True), "search engines are asked to leave it out after the launch, or aren't before it")
 names = {i['title']: i['guid'] for i in make('2027-07-01')}
 more = [{'date': '2027-07-01', 'title': 'Another', 'text': 'n'}] + [dict(e, title='Two, in other words') if e.get('title', '').startswith('Two') else e for e in made]
