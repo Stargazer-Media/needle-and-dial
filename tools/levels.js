@@ -59,11 +59,16 @@ function derive(m, part) {
   if (Array.isArray(m.gaps)) e.push(m.gaps.map(([a, b]) => [Math.max(a, skip), Math.min(b, out)]).filter(([a, b]) => b - a >= GAP_MIN)); // dead air on a tape: a sixth
   return e;
 }
-// Programs in parts, from the catalog: each work's movements (Nocturne) and each concert's tracks (the Taper's Section).
-function programs(meas) {
-  const root = path.join(__dirname, '..'), CAT = JSON.parse(fs.readFileSync(path.join(root, 'dist/catalog.json'), 'utf8'));
-  const P = require(path.join(root, 'src/engine.js')).parseCatalog(CAT), byKey = new Map(meas.map((m) => [m.id + '/' + m.f, m])), parts = new Map();
-  for (const prog of [...P.works, ...P.shows]) {
+// Programs in parts, from next week's catalog as the build left it: each work's movements (Nocturne) and each concert's
+// tracks (the Taper's Section), a season's too. Near Christmas or Easter those the season plays are out of the regular
+// lists and in lists of their own, and each of their parts had a gain to itself, its pauses trimmed (audit A18, 29 Dec 2026).
+const headCatalog = () => {
+  const root = path.join(__dirname, '..');
+  return require(path.join(root, 'src/engine.js')).parseCatalog(JSON.parse(fs.readFileSync(path.join(root, 'dist/catalog.json'), 'utf8')));
+};
+function programs(meas, P = headCatalog()) {
+  const byKey = new Map(meas.map((m) => [m.id + '/' + m.f, m])), parts = new Map();
+  for (const prog of [...P.works, ...P.shows, ...(P.hol_nocturne || []), ...(P.hol_shows || [])]) {
     const ms = prog.items.map((it) => byKey.get(it.id + '/' + it.f)).filter((m) => m && !m.error && m.I != null && m.I > -70 && m.dur > 0);
     if (prog.items.length < 2 || !ms.length) continue;
     // loudness of the parts together: their energy, weighted by length
@@ -115,4 +120,4 @@ function main([src = path.join(__dirname, '..', 'catalog', 'measurements.json'),
 }
 
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { derive, gainFor, review, dump, TARGET, PEAK, PAD, LIMIT };
+module.exports = { derive, gainFor, programs, review, dump, TARGET, PEAK, PAD, LIMIT };
