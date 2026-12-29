@@ -138,12 +138,10 @@
 "Dimension_X_1950-08-04__18_PerigisWonderfulDolls.mp3|1749|Perigis Wonderful Dolls|1950-08-04",
 "Dimension_X_1950-08-11__19_TheCastaways.mp3|1809|The Castaways|1950-08-11",
 "Dimension_X_1950-08-25__21_TheParade.mp3|1820|The Parade|1950-08-25",
-"Dimension_X_1950-09-08__23_TheOuterLimit.mp3|1678|Dimension-X(#01)Th|1950-09-08",
 "Dimension_X_1950-09-15__24_HelloTomorrow.mp3|1741|Hello Tomorrow|1950-09-15",
 "Dimension_X_1950-09-29__26_AndTheMoonBeStillAsBright.mp3|1780|And The Moon Be Still As Bright|1950-09-29",
 "Dimension_X_1950-10-28__27_NoContact.mp3|1787|No Contact|1950-10-28",
 "Dimension_X_1950-11-05__28_TheProfessorWasAThief.mp3|1821|The Professor Was AThief|1950-11-05",
-"Dimension_X_1950-11-12__29_Shanghied.mp3|1824|Shanghied|1950-11-12",
 "Dimension_X_1950-11-19__30_Competition.mp3|1758|Competition|1950-11-19",
 "Dimension_X_1950-11-26__31_Universe.mp3|1814|Universe|1950-11-26",
 "Dimension_X_1951-01-07__33_MarsIsHeaven.mp3|1520|Mars Is Heaven|1951-01-07",
@@ -172,11 +170,14 @@
 "Dimension X #015 50-07-14 The Man In The Moon.mp3|1745|The Man In The Moon|1950-07-14",
 "Dimension X #020 50-08-18 The Martian Chronicles.mp3|1666|The Martian Chronicals|1950-08-18",
 "Dimension X #022 50-09-01 The Roads Must Roll.mp3|1744|The Roads Must Roll|1950-09-01",
+"Dimension X #023 50-09-08 The Outer Limit.mp3|1760|Dimension-X(#01)Th|1950-09-08",
 "Dimension X #025 50-09-22 Dr. Grimshaw's Sanatorium.mp3|1722|Dr Grimshaws Sanitorium|1950-09-22",
 "Dimension X #038 51-06-24 Child's Play.mp3|1458|Childs Play|1951-06-24",
 "Dimension X #039 51-07-12 Time And Time Again.mp3|1750|Time And Time Again|1951-07-12"]},
 {"i":"1a413d66-5eba-47cf-a00a-87858f7ddd24","n":"Dimension X","e":[
 "Dimension X 500513 06 Almost Human (2) - b9ea42e616a0d228.mp3|1837|Almost Human|1950-05-13"]},
+{"i":"Dimension-X","n":"Dimension X","e":[
+"Dimx_e029_Shanghied.mp3|1725|Shanghied|1950-11-12"]},
 {"i":"OTRR_Space_Patrol_Singles","n":"Space Patrol","e":[
 "Space_Patrol_52-11-29_009_The_Electronic_Burglar.mp3|1694|The Electronic Burglar|1952-11-29",
 "Space_Patrol_52-12-06_010_The_Space_Shark.mp3|3463|The Space Shark|1952-12-06",
@@ -187,7 +188,6 @@
 "Space_Patrol_53-02-07_019_Crash_Landing.mp3|1702|Crash Landing|1953-02-07",
 "Space_Patrol_53-02-21_021_The_Moon_Beetles.mp3|1754|The Moon Beetles|1953-02-21",
 "Space_Patrol_53-04-04_027_The_Vanishing_Lake.mp3|1414|The Vanishing Lake|1953-04-04",
-"Space_Patrol_53-04-25_030_The_Prisoners_of_Pluto.mp3|1683|The Prisoners of Pluto|1953-04-25",
 "Space_Patrol_53-05-30_035_The_Immortal_Brain.mp3|1788|The Immortal Brain|1953-05-30",
 "Space_Patrol_53-07-04_040_The_Winged_Spies_of_Venus.mp3|1486|The Winged Spies of Venus|1953-07-04",
 "Space_Patrol_53-09-26_052_Target_Jupiter.mp3|1741|Target Jupiter|1953-09-26",
@@ -263,6 +263,7 @@
 "Space Patrol #076 53-03-14 The Magic Space Pictures.mp3|1770|The Magic Space Pictures|1953-03-14",
 "Space Patrol #077 53-03-21 The Caverns of Venus.mp3|1770|The Caverns of Venus|1953-03-21",
 "Space Patrol #078 53-03-28 The Forgotten City.mp3|1770|The Forgotten City|1953-03-28",
+"Space Patrol #030 53-04-25 The Prisoners of Pluto.mp3|1770|The Prisoners of Pluto|1953-04-25",
 "Space Patrol #031 53-05-02 The Venus Space Factory.mp3|1770|The Venus Space Factory|1953-05-02",
 "Space Patrol #032 53-05-09 The Cosmic Ray Detector.mp3|1770|The Cosmic Ray Detector|1953-05-09",
 "Space Patrol #033 53-05-16 The Secret of Sub-Level Seven.mp3|1770|The Secret of Sub-Level 7|1953-05-16",
@@ -560,8 +561,9 @@
 {"i":"Exploring_Tomorrow","n":"Exploring Tomorrow","e":[
 "ET_58-01-15_0006_First_Contact.mp3|1183|First Contact|1958-01-22",
 "ET_58-04-16_0019_Planet_Of_Geniuses_Aka_Ge.mp3|1166|Planet of Geniuses|1958-04-16",
-"ET_58-04-23_0020_The_Secret_With_All_The_Trappings.mp3|1218|The Secret That Cannot Be Cracked|1958-04-23",
-"ET_58-05-28_0025_The_Trouble_With_Robots_A.mp3|1195|Hunting Lodge|1958-05-28"]},
+"ET_58-04-23_0020_The_Secret_With_All_The_Trappings.mp3|1218|The Secret That Cannot Be Cracked|1958-04-23"]},
+{"i":"e3e46a55-b012-4b32-83a3-9b0cb5e37478","n":"Exploring Tomorrow","e":[
+"4f3e470e3d70c212c38bdc065711bb7121a354b62ea56b1f90e6f9835a081609.mp3|1171|Hunting Lodge|1958-05-28"]},
 {"i":"totradio","n":"Tales of Tomorrow","e":[
 "01BetelgeuseBridge.mp3|1567|Betelgeuse Bridge|1953-01-15",
 "02TheOtherNow.mp3|1784|The Other Now|1953-01-22",
