@@ -95,8 +95,10 @@ create a pop-up message announcing new stations when they go live and new major 
 implemented"), so nobody has to ask for one: it's written with the station or the feature and goes in with it, in the
 same pull request.
 
-Whatever listeners would notice has an update in `src/updates.json`, dated the day it reaches them; the Updates page
-has it under Coming up until then. Each update is one of three things, and says which:
+Whatever listeners would notice has an update in `src/updates.json`, dated the day it reaches them. Its post is on the
+Updates page from midnight Eastern on that day and out of sight until then, so it can go in weeks ahead (`"soon": true`
+lists it under Coming up in the meantime). Its text is a paragraph, or a list of them, with any link written
+`[words](address)`. Each update is one of three things, and says which:
 
 - **A major one has a `popup`.** A new station always is. So is a feature that people who listen every week would be
   sorry to have missed: a hundred series joining the dial, a holiday's programs, the stations' weather, the radio as an
@@ -104,6 +106,9 @@ has it under Coming up until then. Each update is one of three things, and says 
 - **One that another's pop-up speaks for has that one's name:** `"popup": "classics"`. That's for updates of the same
   day that are one piece of news to a listener, such as the comedies and the mysteries that came together.
 - **A small one says `"major": false`:** more of what's there already, one station's hour, a fix, a change of looks.
+
+When the day's post has the news of two pop-ups in it, the second is an entry of its own with only a date and a `popup`,
+which then needs a title.
 
 `tools/test_updates.py` fails a pull request with a new station that no pop-up names on its first day, or an update
 that is none of the three. On main it only warns, so a publish never waits for an announcement.
