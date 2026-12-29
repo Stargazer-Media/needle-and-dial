@@ -241,6 +241,12 @@ def distinctive(key):
     return any(w not in GENERIC for w in key.split())
 
 
+# What a file's notes leave on a title: Suspense's own before the services' tags ("Eve (128-48) 29169 30m46s AFRS"), a note
+# whose bracket went with the one at the title's end ("The Lester Matson Matter [AFRTS]", the reporter of a Big Story), a
+# clipped end, and an episode's unknown number ("epxxx epDenning and Britton")
+LEFT_ON = re.compile(r'\s*\(\d+-\d+\)\s*\d+\s+\d+m\d+s\b.*$|\s*\(?(?i:clipped (?:open|end|clos)ing)\b.*$|\s*[\[(][^\])]*$|^epx+\s+(?:ep)?(?=[A-Z])|\s+ep\s?AFRT?S$')
+
+
 def episode_title(raw, fname, series):
     """An episode's title, from the survey's (raw) or, where that's empty, the series' name or still dated, its file's:
     without the series, air date and number the file names lead with, notes in brackets that carry a date ("Repeat of
@@ -283,6 +289,7 @@ def episode_title(raw, fname, series):
         t = re.sub(r'^(?:ep\s*\d+\W*|#\s*\d+\s*|\((?:\d+|x+)\)\W*|\d{3}\s*-\s*|0\d\s+(?=[A-Z][a-z]))', '', t.strip(), flags=re.I)
         # and after it: a run's place ("Ep01of12-1939-04"), a note on the sound
         t = re.sub(r'\s*ep\d+of\d+.*$|\s*\((?:poor|bad|low)[^)]*\)', '', t, flags=re.I)
+        t = LEFT_ON.sub('', t)
         t = re.sub(r'^(.+?),\s*(the|a|an)$', lambda m: m.group(2).capitalize() + ' ' + m.group(1), t.strip(), flags=re.I)  # "Insect, the"
         return re.sub(r'\s+', ' ', t).strip(' -_')
     for t in (tidy(raw), tidy(fname)):
@@ -1510,7 +1517,8 @@ def otr(screen):
         added, kept_back = picked(key)
         cat['s'] = [x for x in unswapped(cat['s'], swaps(key)) if x['n'] not in cfgs and x['n'] not in added]
         for x in cat['s']:
-            x['e'] = [e for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
+            rows = [e.split('|') for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
+            x['e'] = ['|'.join([*q[:2], LEFT_ON.sub('', q[2]) or q[2], *q[3:]]) for q in rows]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
         order = [s['i'] for s in cat['s']]

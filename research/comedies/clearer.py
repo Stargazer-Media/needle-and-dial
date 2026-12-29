@@ -11,17 +11,21 @@ his yes to comparing these show by show and swapping in the better ones is of 28
     python3 research/comedies/clearer.py --list         every show on the air of those series, with its other copies
     python3 research/comedies/clearer.py 1 4 --sample   a few shows of each, all their copies measured, a share of four
     python3 research/comedies/clearer.py 1 12           every show, measured, and the better copy heard beside the one on the air
+    python3 research/comedies/clearer.py 1 12 --pace    those that are longer or shorter than the one on the air, heard beside
+                                                        it word by word, for how fast each runs
     python3 research/comedies/clearer.py --swaps        the better ones into research/library/clearer_swaps.json.gz, which
                                                         python3 research/library/build.py otr --no-screen puts on the air
 
 older.json names each series' sets, and how the radio index opens its titles; older.json.gz (research/library) has what they
-hold, as find.py reads it. A set posted since is added by its name there, an item of the index's too. A show's copies are the files under its date there, and those under its title: a set may have it
-a week off. So before one takes the place of the one on the air, a speech recognizer hears the same minute of both, and they
-have to be the same broadcast by what's said (alike.py). A copy that isn't clearly better stays out: MORE.
+hold, as find.py reads it. A set posted since is added by its name there, an item of the index's too. A show's copies are the
+files under its date there, and those under its title: a set may have it a week off. So before one takes the place of the one
+on the air, a speech recognizer hears the same minute of both, and they have to be the same broadcast by what's said
+(alike.py). A copy that isn't clearly better stays out (MORE), as does one that runs slow or fast (OFF), or too long for the
+station's clock (LATE).
 
 The words go to the run's log and nowhere else; what's saved, in research/library/clearer_N.json.gz (clearest_N for a
-sample), is the numbers. Runs on GitHub's servers (library-survey.yml's clearer_ and clearest_ parts). Needs ffmpeg and
-requirements/listen.txt.
+sample, clearpace_N for how fast they run), is the numbers. Runs on GitHub's servers (library-survey.yml's clearer_,
+clearest_ and clearpace_ parts). Needs ffmpeg and requirements/listen.txt.
 """
 import difflib
 import functools
@@ -30,6 +34,7 @@ import gzip
 import json
 import os
 import re
+import statistics
 import sys
 import time
 from collections import Counter, defaultdict
@@ -58,10 +63,18 @@ PLACES = ((0.3, 10), (0.7, 90))  # where in a show two copies are compared, and 
 SURE, SAME = 0.25, 0.08  # of what's said there, four words in a row, how much two copies of one broadcast share: so much at one place, or
 # so much at both, for a noisy one is half misheard. Two shows share a turn of phrase, or a sponsor's message at one of the two
 APART = 10  # days: a file under a show's title and another date, further off than that, is another performance
+LATE = 110  # seconds past its slot, at most, that a station's next show can wait for one (two minutes: docs/schedule.md). A longer copy
+# would leave half an hour to fill, so it never takes the place of one that isn't
+OFF, FAR, NEVER = 0.03, 12, 0.08  # a copy that runs slow or fast by so much (0.03 is half a semitone) must sound so much better, and by
+# so much isn't taken at all, where the one on the air is nearer to a length the networks gave a show (SPANS, in seconds)
+SPANS = (870, 1470, 1770, 3570)
 # What collectors write in a file's name, and what it takes off hear.score(): low quality, a disc that skips, a show without its
-# opening or its close; and one that's clipped there, or has its commercials cut, as the armed forces' (AFRS, AFRTS) have
-NOTES = ((re.compile(r'\bV?LQ\b|\b(?:disc|wire|tape) skips|\bno (?:open|clos)|(?:open|clos)\w*(?: tease)? missing|missing (?:open|clos)|\([^)]*\b(?:(?<!fixed )(?<!fixed, )skips|scratch|squeal|crackl|distort)', re.I), 20),
-         (re.compile(r'\bclipped\b|\([^)]*\b(?:cut|clip)\b|\bedited\b|\bAFRT?S', re.I), 4))
+# opening or its close, one that a station played in the 1970s or 80s, with its own commercials (K101 in San Francisco), or that
+# another program's host brings on (the armed forces' Mystery Playhouse); and one that's clipped there, that has its commercials
+# cut, as the armed forces' (AFRS, AFRTS) and Audio Arts' of the 1970s have, or a noisy disc, or the news on its end
+NOTES = ((re.compile(r'\bV?LQ\b|\bskips\b(?<!repair skips)(?<!fixed skips)(?<!fixed, skips)|\bno (?:op\b|open|clos)|(?:open|clos)\w*(?: tease)? missing|missing (?:open|clos)|\([^)]*\b(?:sc[ra]+tch|squeal|crackl|distort|damaged?\b|severe)'
+                     r'|\bK101\b|19[78]0s\b|mystery ?playhouse|skips\.mp3$', re.I), 20),
+         (re.compile(r'\bclipped\b|\([^)]*\b(?:cut|clip)\b|\bedited\b|\bAF(?:RT?|TR)S|\baudio arts\b|\bskip ?(?:at|@|in)|\bdisc noise|\([^)]*\b(?:static|noisy)\b|static\.mp3$|\bno credits\b|\+ ?(?:local )?news|\bwith news\b', re.I), 4))
 # Sound that somebody has worked over by machine, or cut: not the broadcast's own
 WORKED = re.compile(r'restored|enhanced|remaster|denoise|cleaned ?up|noise.?reduc|commercial.?free|no.?commercials|minus.?(?:shows|openings)|normali[sz]ed|sound.?improved|re-?creation|recreated', re.I)
 
@@ -290,6 +303,8 @@ def better(cs, qs, slot):
         if n is None or left[n] == 0:
             return out
         k = left.pop(n)
+        if hear.airs(cs[k], qs[k]) > slot + LATE >= hear.airs(cs[0], qs[0]):
+            continue
         full = hear.whole([cs[0], cs[k]], slot, [qs[0], qs[k]])
         fits = hear.step(hear.airs(cs[k], qs[k])) < hear.step(hear.airs(cs[0], qs[0]))
         thin = hear.tier(cs[k]['k']) < 1 <= hear.tier(cs[0]['k'])
@@ -343,18 +358,98 @@ def same(h):
     return (max(h['same']) >= SURE or len(h['same']) > 1 and min(h['same']) >= SAME) and not h['later']
 
 
+def pace(a, b):
+    """How much longer what's said takes in one copy (b) than in another (a), 1.05 for a tape that runs slow by 5 in a hundred:
+    the middle one of what each two words, 10 seconds apart or more, say of it, with nothing cut from either between them. Each
+    is a list of (when a word starts, the word). None if they have too few in common."""
+    blocks = difflib.SequenceMatcher(None, [w for _, w in a], [w for _, w in b], autojunk=False).get_matching_blocks()
+    at = [(a[m.a + k][0], b[m.b + k][0]) for m in blocks if m.size > 1 for k in range(m.size)]
+    runs = [at[:1]]
+    for (u, v), (x, y) in zip(at, at[1:], strict=False):
+        if abs((y - v) - (x - u)) > 1 + 0.15 * (x - u):  # a second more than any tape's speed would make: a cut
+            runs.append([])
+        runs[-1].append((x, y))
+    each = [(y - v) / (x - u) for run in runs for n, (u, v) in enumerate(run) for x, y in run[n + 1:] if x - u >= 10]
+    return round(statistics.median(each), 3) if len(each) >= 12 else None
+
+
+def unlike(cs, qs, n):
+    """Whether a copy's length is another than the one's on the air by OFF or more, so it may run slow or fast beside it."""
+    return abs(hear.airs(cs[n], qs[n]) / hear.airs(cs[0], qs[0]) - 1) >= OFF
+
+
+def astray(h, cs, qs, n):
+    """Whether a copy runs off its speed, by what was heard of the two (h, with their pace) or, where that isn't known, by their
+    lengths alone, and doesn't sound so much better that it's worth it."""
+    if not unlike(cs, qs, n):
+        return False
+    was, now = (hear.airs(cs[k], qs[k]) for k in (0, n))
+    rate = h.get('pace') or now / was
+    far = [min(abs(x / span - 1) for span in SPANS) for x in (was, now)]
+    if abs(rate - 1) < OFF or far[1] <= far[0]:
+        return False
+    return abs(rate - 1) >= NEVER or hear.score(cs[n], qs[n]) < hear.score(cs[0], qs[0]) + FAR
+
+
 def settled(cs, qs, slot, pairs):
     """Whether a show has nothing left to hear: every copy measured, and those better than the one on the air heard, down to the
-    first that's the same broadcast; and that one's number, or None."""
+    first that's the same broadcast and runs at its speed; and that one's number, or None."""
     if not all(qs):
         return False, None
     for n in better(cs, qs, slot)[:TRIES]:
         h = pairs.get(((cs[0]['i'], cs[0]['f']), (cs[n]['i'], cs[n]['f'])))
         if not h:
             return False, None
-        if same(h):
+        if same(h) and not astray(h, cs, qs, n):
             return True, n
     return True, None
+
+
+def paced(part, parts):
+    """The copies that would be taken and are longer or shorter than the ones on the air, heard again beside them, word by word
+    with its time, for how fast each runs (pace()): clearpace_N.json.gz, where before() finds it."""
+    import listen
+    (sounds, pairs, secs), off, lens, t0, done, ears = before(), hear.faults(), hear.lengths(), time.time(), [], listen.Listener()
+    todo = []
+    for r in read(LIST)['shows']:
+        cs = [c for n, c in enumerate(chosen(r, secs=secs, sounds=sounds)) if n == 0 or sounds.get((c['i'], c['f']), True)]
+        qs = sounding(cs, sounds, off, lens)
+        if not all(qs):
+            continue
+        for n in better(cs, qs, r['slot'])[:TRIES]:
+            h = pairs.get(((cs[0]['i'], cs[0]['f']), (cs[n]['i'], cs[n]['f'])))
+            if not h or same(h) and not unlike(cs, qs, n):
+                break
+            if same(h) and 'pace' not in h:
+                todo.append((r, cs[0], cs[n], h))
+
+    def words(x):
+        said, _ = ears.model.transcribe(x, language='en', beam_size=1, condition_on_previous_text=False, word_timestamps=True)
+        return [(w.start, re.sub(r"[^a-z0-9']", '', w.word.lower())) for s in said for w in s.words or ()]
+
+    def got(job):
+        return job, [minutes(job[1], job[2], at, more, listen.SR) for at, more in PLACES]
+    mine = todo[part - 1::parts]
+    print(f'share {part} of {parts}: {len(mine)} of {len(todo)} pairs', flush=True)
+    with ThreadPoolExecutor(6) as pool:
+        for ahead in range(0, len(mine), 12):  # a dozen fetched while the last dozen's heard
+            for x in [pool.submit(got, job) for job in mine[ahead:ahead + 12]]:
+                try:
+                    (r, a, b, h), places = x.result()
+                    each = [p for p in (pace(*map(words, pair)) for pair in places) if p]
+                except Exception as e:  # noqa: BLE001  (one pair mustn't lose the rest)
+                    print(f'FAILED {type(e).__name__}: {str(e)[:200]}', flush=True)
+                    continue
+                rate = each and min(each, key=lambda p: abs(p - 1)) or None  # where the two places differ, one has something cut out of it
+                print(f"{r['n']} | {r['d']} | {r['t'][:40]} | {a['s'] / 60:.1f} to {b['s'] / 60:.1f} min | pace {each} | {b['f'][-80:]}", flush=True)
+                done.append({**{k: r[k] for k in 'sntd'}, 'slot': r['slot'], 'c': [[c['i'], c['f'], c['s'], c['k'], sounds[c['i'], c['f']]] for c in (a, b)], 'heard': [{'n': 1, 'same': h['same'], 'later': h['later'], 'pace': rate}]})
+            if time.time() - t0 > hear.HOURS * 3600:
+                break
+    out = os.path.join(LIBRARY, f'clearpace_{part}.json.gz')
+    was = read(out)['shows'] if os.path.exists(out) else []
+    again = {tuple(map(tuple, (c[:2] for c in r['c']))) for r in done}
+    write(out, {'shows': [r for r in was if tuple(map(tuple, (c[:2] for c in r['c']))) not in again] + done})
+    print(f'{len(done)} pairs in {(time.time() - t0) / 60:.0f} minutes', flush=True)
 
 
 def measured(rows, sample, sounds, pairs, secs):
@@ -477,6 +572,9 @@ def main():
         print(len(rows), 'shows with another copy,', sum(len(r['c']) - 1 for r in rows), 'copies')
         return
     part, parts = map(int, [a for a in sys.argv[1:] if not a.startswith('--')][:2])
+    if '--pace' in sys.argv:
+        paced(part, parts)
+        return
     sample, t0, done, ears = '--sample' in sys.argv, time.time(), [], None
     out = os.path.join(LIBRARY, f"{'clearest' if sample else 'clearer'}_{part}.json.gz")
     rows, (sounds, pairs, secs) = read(LIST)['shows'], before()
