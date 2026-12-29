@@ -95,7 +95,7 @@ def site_url():
 def live_version(url):
     """The live site's version.json, fresh: a query string GitHub Pages' cache hasn't seen; '' if it can't be had."""
     req = urllib.request.Request(f'{url}version.json?pages-check={time.time_ns()}',
-                                 headers={'User-Agent': 'needle-and-dial publish check (github.com/mattforney/needle-and-dial)'})
+                                 headers={'User-Agent': 'needle-and-dial publish check (github.com/Stargazer-Media/needle-and-dial)'})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             return r.read().decode('utf-8', 'replace')
