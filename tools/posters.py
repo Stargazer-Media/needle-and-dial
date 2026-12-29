@@ -202,11 +202,16 @@ def print_grain():
 
 
 def print_sheets(folder):
-    """Each station's picture again as tools/icons.js needs it, KEY.png: 512 px with room for the lettering, standing on
-    the strip of dial along its foot."""
+    """Each station's picture again as tools/icons.js needs it, with room for the lettering, standing on the strip of dial
+    along its foot: KEY.png, 512 px, for a phone's lock screen; and for a link to the station KEY-wide.png, 1200 x 630 px,
+    or, for one of the two that share a frequency by the sun, KEY-half.png, half of that, the night's in its night inks."""
     for s in TABLE['stations']:
-        plates = Image.open(OUT / f"{s['key']}-plates.webp").convert('RGBA')
-        printed(plates, s['inks'], (512, 512), (194, 130, 304), 5.6, wave=wavelength(s)).save(folder / f"{s['key']}.png")
+        plates, wave = Image.open(OUT / f"{s['key']}-plates.webp").convert('RGBA'), wavelength(s)
+        printed(plates, s['inks'], (512, 512), (194, 130, 304), 5.6, wave=wave).save(folder / f"{s['key']}.png")
+        if 'sun' in s:
+            printed(plates, s['inks'], (600, 630), (118, 165, 364), 6.4, night=s['sun'] == 'night', wave=wave * 1.25).save(folder / f"{s['key']}-half.png")
+        else:
+            printed(plates, s['inks'], (1200, 630), (652, 30, 500), 8, wave=wave * 1.6).save(folder / f"{s['key']}-wide.png")
 
 
 def letters(station, face):

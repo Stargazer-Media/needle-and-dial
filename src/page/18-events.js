@@ -115,11 +115,14 @@ if (FIXED_VOL) {
 takeSharedBank();
 // The app, open already and asked to open again (launch_handler, in tools/app.py), by a press on its icon or on a link to
 // the site: it comes to the front as it is, the radio playing on. A link to a bank of presets is offered at its top,
-// as on a page just opened, one to another of the site's pages opens over it, and any other is followed.
+// as on a page just opened, one to a station tunes it there, by its short address too, one to another of the site's pages
+// opens over it, and any other is followed.
 if (window.launchQueue) launchQueue.setConsumer(({ targetURL }) => {
   const to = targetURL && new URL(targetURL);
   if (!to || openPage(to.href)) return;
-  if (to.pathname !== location.pathname) location.assign(to); else if (to.hash) { takeSharedBank(to.hash); if (LINKED.b) closePage(); }
+  const here = new URL('./', location.href), short = to.href.startsWith(here.href) ? '#' + to.pathname.slice(here.pathname.length).replace(/\/$/, '') : '';
+  if (tuneLink(LINK.test(short) ? short : to.hash)) closePage();
+  else if (to.pathname !== location.pathname && !LINK.test(short)) location.assign(to); else if (to.hash) { takeSharedBank(to.hash); if (LINKED.b) closePage(); }
 });
 setBand(R.band, true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === R.sleep); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
