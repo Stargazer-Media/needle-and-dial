@@ -609,9 +609,10 @@ def copy(k, secs=1770):
 
 
 tries = [(copy(128), sounds(25), copy(128), sounds(28)), (copy(128), sounds(25), copy(128), sounds(30)), (copy(128), sounds(25), copy(32), sounds(33)), (copy(128), sounds(25), copy(32), sounds(37)),
-         (copy(128, 1300), sounds(25), copy(128), sounds(25)), (copy(128, 1300), sounds(25), copy(128), sounds(20)), (copy(32), sounds(25), copy(128), None)]
+         (copy(128, 1300), sounds(25), copy(128), sounds(25)), (copy(128, 1300), sounds(25), copy(128), sounds(20)), (copy(32), sounds(25), copy(128), None),
+         (copy(128), sounds(25), copy(128, 1640), sounds(31)), (copy(128), sounds(25), copy(128, 1640), sounds(34)), (copy(128, 1810), sounds(25), copy(128, 1700), sounds(26))]
 got = [clearer.better([a, b], [x, y], 1800) for a, x, b, y in tries]
-check(got == [[], [1], [], [1], [1], [], []], f'clearer.py: a copy that sounds clearly better, more so at a low bit rate, or a whole one about as good ({got})')
+check(got == [[], [1], [], [1], [1], [], [], [], [1], [1]], f'clearer.py: a copy that sounds clearly better, more so at a low bit rate or cut short, or a whole one, or one that fits the clock, about as good ({got})')
 got = [clearer.noted(f'{n}.mp3') for n in ('64-09-09 The Decoration (sl clipped end) LQ', '64-09-09 The Decoration (clipped close)', '58-06-08 The River AFRS#982', '55-05-17 The Big Squealer', '52-10-19 The Cut Price')]
 check(got == [20, 4, 4, 0, 0], f"clearer.py: what a collector's note in a file's name takes off, and a title's own words don't ({got})")
 got = [clearer.same({'same': share, 'later': later}) for share, later in (([0.3], []), ([0.1, 0.09], []), ([0.1, 0.02], []), ([0.05, 0.4], []), ([0.9], ['podcast']))]

@@ -49,6 +49,7 @@ STATIONS = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
 MORE = 4  # of hear.score(), how much better a copy must be to take the place of the one on the air
 THIN = 3  # and how much more than that at a bit rate under 48 kb/s where it's over: a cleaner copy measures so there too (29 Dec
 # 2026: a voice with hiss came within half a decibel at 32 kb/s of itself at 128), but its hiss swims
+CUT, SHORT = 4, 75  # and how much more for one that many seconds shorter: its commercials may be cut out, as the armed forces' are
 SAMPLE, MOST = 4, 6  # shows of a series in a sample, and the most copies of a show measured, the one on the air among them
 WORSE = -6  # of hear.score(), on average: a sampled set this much worse than what's on the air isn't measured further
 TRIES = 3  # the copies heard of a show, the best first, till one is its broadcast
@@ -292,7 +293,9 @@ def better(cs, qs, slot):
         full = hear.whole([cs[0], cs[k]], slot, [qs[0], qs[k]])
         fits = hear.step(hear.airs(cs[k], qs[k])) < hear.step(hear.airs(cs[0], qs[0]))
         thin = hear.tier(cs[k]['k']) < 1 <= hear.tier(cs[0]['k'])
-        if hear.score(cs[k], qs[k]) >= now + (MORE if 0 in full and not fits else -hear.GIVE / 2) + (THIN if thin else 0):
+        cut = hear.airs(cs[k], qs[k]) < hear.airs(cs[0], qs[0]) - SHORT
+        need = MORE + (CUT if cut else 0) if 0 in full and not fits else -hear.GIVE / 2
+        if hear.score(cs[k], qs[k]) >= now + need + (THIN if thin else 0):
             out.append(k)
 
 
