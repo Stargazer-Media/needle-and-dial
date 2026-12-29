@@ -245,7 +245,8 @@ def distinctive(key):
 # Titles that say nothing but a note, or have the show's own name before them, by file
 RETITLED = {'Crime Classics 1954-06-30 (051) Good Evening, My Name is Jack the Ripper (AFRTS).mp3': 'Good Evening, My Name Is Jack the Ripper',
             'Suspense48-01-10SamSpadeTheKandiTooth.mp3': 'The Kandy Tooth', "My Friend Irma 19xx-xx-xx (xxx) Al Manages Murderin' Mushy (AFRS).mp3": "Al Manages Murderin' Mushy",
-            'My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator.mp3': 'Boss Runs for State Senator'}
+            'My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator.mp3': 'Boss Runs for State Senator',
+            'Mr_and_Mrs_North_44-04-12_CandF_-_Murder_Threatened_epMystery_Playhouse.mp3': 'Murder Threatened'}
 
 
 def unnoted(t):
@@ -254,7 +255,7 @@ def unnoted(t):
     whole or with the last bracket gone, but for a part's; its other names ("(aka-The Racket)") and all that follows them; a
     clipped end; an episode's unknown number; and Mr. and Mrs. North's players."""
     u = re.sub(r'^UNTITLED \(aka-([^;)]+).*$', r'\1', t)
-    u = re.sub(r'\s*\(\d+-\d+\)\s*\d+\s+\d+m\d+s\b.*$|\s*[\[(]\s*aka\b.*$|\s+aka-.*$|\s+-{3,}\s.*$|\s*\(?(?i:clipped (?:open|end|clos)ing)\b.*$', '', u)
+    u = re.sub(r'\s*\(\d+-\d+\)\s*\d+\s+(?:\d+\s+)?\d+m\d+s\b.*$|\s*[\[(]\s*aka\b.*$|\s+aka-.*$|\s+-{3,}\s.*$|\s*\(?(?i:clipped (?:open|end|clos)ing)\b.*$', '', u)
     u = re.sub(r'\s*\[(?!(?i:part|pt|first|last|1st|2nd) )[^\]]*(?:\]+|$)(?:\s*\(\d\)$)?|\s*\([^)]*$|\s+ep\s?AFRT?S$|\s+Rerun \d{6}$', '', u)
     u = re.sub(r'^(?:LGDI\s*-+\s*|epx+\s+(?:ep)?(?=[A-Z])|\((?:x+|Aud)\)\s*)+', '', u)
     u = re.sub(r'^\(?(?:Denning|Curtin) (?:and|&) (?:Britton|Frost)\)?\s*-\s*', '', u)

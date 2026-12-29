@@ -11,6 +11,7 @@ same words.
 """
 import hashlib
 import re
+import statistics
 from collections import Counter, defaultdict
 
 NUMBERS = 40  # to a sketch
@@ -19,16 +20,43 @@ EACH, BOTH = 0.15, 0.5  # of the rare numbers: how many the opening must share a
 ALONE = 0.3  # or how many one of the two, of a pair there's another reason to think is one (groups' known)
 
 
+def number(words):
+    return int(hashlib.blake2b(' '.join(words).encode(), digest_size=3).hexdigest(), 16)
+
+
 def fours(text):
     """What's said in a stretch, as a number for each four words in a row."""
     ws = re.findall(r"[a-z0-9']+", text.lower())
-    return {int(hashlib.blake2b(' '.join(ws[k:k + 4]).encode(), digest_size=3).hexdigest(), 16) for k in range(len(ws) - 3)}
+    return {number(ws[k:k + 4]) for k in range(len(ws) - 3)}
 
 
 def sketch(text):
     """The least few of those numbers. Only of two stretches about as long can they be laid side by side: a longer one's
     least few lie closer together."""
     return sorted(fours(text))[:NUMBERS]
+
+
+def timed(words):
+    """The same of words that each have the second they start at, [(second, word), ...]: (the sketch, the seconds its numbers'
+    four words start at, the first time they're said)."""
+    ws, at = [(t, w) for t, said in words for w in re.findall(r"[a-z0-9']+", said.lower())], {}
+    for k in range(len(ws) - 3):
+        at.setdefault(number(w for _, w in ws[k:k + 4]), ws[k][0])
+    least = sorted(at)[:NUMBERS]
+    return least, [round(at[n], 1) for n in least]
+
+
+def pace(pairs):
+    """How two recordings' words keep time, from when each of those they share is said in one and in the other: (how much longer
+    the second takes, 1.02 for a tape that runs slow by 2 in a hundred, and how many seconds off that the middle one of them is),
+    or None if they're too few or too close together to say. Two copies of one recording keep within a fifth of a second or
+    so; two performances of a script, however alike the actors say it, drift apart."""
+    slopes = [(y - v) / (x - u) for k, (u, v) in enumerate(pairs) for x, y in pairs[k + 1:] if abs(x - u) >= 5]
+    if len(slopes) < 6:
+        return None
+    rate = statistics.median(slopes)
+    start = statistics.median(y - rate * x for x, y in pairs)
+    return round(rate, 3), round(statistics.median(abs(y - rate * x - start) for x, y in pairs), 2)
 
 
 def shares(heard):
