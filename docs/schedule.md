@@ -791,8 +791,9 @@ carries none of the station, not even a daytimer's sign-on and sign-off (`talk_w
   - *Days with programs chosen for them* (`research/kotw/days.json`): Holy Week and Easter Monday of 2027, by 1999's
     calendar, whose Easter is 4 April (Matt's OK of the lineup, 28 Dec 2026). A day there has blocks of its own, from and
     to, each with its shows and their episodes, by date or by a part of a recording's name; a show named alone has the
-    episode the rules below pick. They take their hours from the day's usual blocks, which keep the rest, and no day before
-    has a chosen episode, so the week still drafts itself in its turn. Eight of Easter's shows are from stations KOTW has
+    episode the rules below pick. They take their hours from the day's usual blocks, which keep the rest; an hour of records
+    may pass over a tape that fits it badly, but never one chosen for it; and no day before has a chosen episode, so the week
+    still drafts itself in its turn. Eight of Easter's shows are from stations KOTW has
     nothing else of: `tools/kotw_shows.py` names their recordings one by one (`eps`).
   - *Left out:* little. A show airs whoever was on it, politicians, candidates and people with something to sell or a cure
     to argue for too (Matt, 25 Dec 2026, who brought back the interviews, the mornings and the hours of Ali Turner's that
