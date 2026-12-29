@@ -1489,10 +1489,11 @@ def at_christmas(key):
 
 
 def without_older(rows):
-    """A station's sets without the broadcasts that were added to its older series, by this run's picks or an earlier one's."""
+    """A station's sets without the broadcasts that were added to its older series, by this run's picks or an earlier one's,
+    nor the shows that come off (doubles()), by their titles and dates: a double's file may be playing under the other's."""
     found = older_picks()
-    its = {tuple(r[:2]) for part in ('series', 'back') for picks in found[part].values() for r in picks}
-    return [{**x, 'e': e} for x in rows if (e := [line for line in x['e'] if (x['i'], line.split('|')[0]) not in its])]
+    its, off = {tuple(r[:2]) for part in ('series', 'back') for picks in found[part].values() for r in picks}, {(n, *r[3:5]) for n, picks in found['twice'].items() for r in picks}
+    return [{**x, 'e': e} for x in rows if (e := [line for line in x['e'] if (x['i'], line.split('|')[0]) not in its and (x['n'], *(line.split('|') + ['', ''])[2:4]) not in off])]
 
 
 def with_older(rows):

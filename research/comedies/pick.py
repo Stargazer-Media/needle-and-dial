@@ -86,7 +86,7 @@ def settled(rows, wrong=None, again=(), one=(), clock=None):
     where a serial's give the story's order, before a date, and to either before neither; then to the one that more of its
     copies are of, less those that aren't, then to the date with more copies, then to one where it's whole, then to the
     better-sounding. A show that's on the air has its recording before any that isn't, and of two that are, the earlier: a
-    recording can be played again, and not before it's made. The other date takes another recording heard under it, if there is one. It's played from the best copy of
+    recording can be played again, and not before it's made; one with a date before one with none. The other date takes another recording heard under it, if there is one. It's played from the best copy of
     it, whichever date that was under: a wrong date, or a title with no date, may be on the best there is, and so may one where
     the recognizer missed the name that it made out in another. again has the pairs of dates (or of the titles of those with
     none) that are two broadcasts of one script and not one recording, and one the dates (or numbers) whose recordings are all
@@ -110,8 +110,9 @@ def settled(rows, wrong=None, again=(), one=(), clock=None):
 
     def claim(at):
         r, hs = rows[at[0]], of[at]
-        return ('air' in r['b'], dates[at[1]].isdisjoint((wrong or {}).get(r['b']['d'], ())), aired(at[0]), max(map(hear.fit, hs)), bool(r['b']['n']), bool(r['b']['d']),
-                -days[at[0]].toordinal() if 'air' in r['b'] and r['b']['d'] else 0, 2 * len(hs) - len(r['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
+        air = 'air' in r['b']
+        return (air, dates[at[1]].isdisjoint((wrong or {}).get(r['b']['d'], ())), air and bool(r['b']['d']), aired(at[0]), max(map(hear.fit, hs)), bool(r['b']['n']), bool(r['b']['d']),
+                -days[at[0]].toordinal() if air and r['b']['d'] else 0, 2 * len(hs) - len(r['heard']), len({round(c['s'] / 3) for c in r['b']['c']}),
                 any(h['n'] in r['whole'] for h in hs), max(hear.score(r['cs'][h['n']], r['qs'][h['n']]) for h in hs))
 
     def best(group, slot):  # of those nobody of our own day introduces

@@ -732,6 +732,14 @@ really, lib.older_picks = lib.older_picks, lambda: {'series': {}, 'now': {'Suspe
 ours = [[x['was'], x['now'][:2]] for parts in (('year',), ('back', 'year')) for x in lib.swaps('midnight', parts) if x['now'][1] in ('1b.mp3', '1c.mp3')]
 check(ours == [[['set', '2.mp3'], ['on', '1b.mp3']], [['set', '1.mp3'], ['on', '1b.mp3']], [['on', '1b.mp3'], ['on', '1c.mp3']], [['set', '2.mp3'], ['on', '1b.mp3']]],
       f"swaps: none for a show that comes off, but where the last build's are undone ({ours})")
+# The better copy of the two is often the later show's own file, so once it plays under the earlier's name a build and a
+# picking have to know the one from the other: by title and date.
+lib.older_picks = lambda: {'series': {}, 'now': {'Suspense': [['on', 'a.mp3', 1770, 'on', 'b.mp3', 1765]]}, 'back': {}, 'undone': {}, 'twice': {'Suspense': [['on', 'b.mp3', 1765, 'Over the Hills', '1950-02-06']]}}
+sets, builds = [{'i': 'on', 'n': 'Suspense', 'e': ['a.mp3|1770|The Long Walk|1950-01-02', 'b.mp3|1765|Over the Hills|1950-02-06']}], []
+for _ in range(2):
+    mine = [[x for x in lib.swaps('midnight', parts) if x['n'] == 'Suspense' and x['was'][0] == 'on'] for parts in (('back', 'year'), ('year',))]
+    builds.append(lib.swapped(lib.unswapped(lib.without_older(builds[-1] if builds else sets), mine[0]), mine[1]))
+check(builds == [[{'i': 'on', 'n': 'Suspense', 'e': ['b.mp3|1765|The Long Walk|1950-01-02']}]] * 2, f"a show that comes off, whose file plays under the other's name, once built and once built again ({builds})")
 lib.older_picks = really
 
 print(f'{len(fails)} FAILURES' if fails else 'ALL BUILDER TESTS PASSED')
