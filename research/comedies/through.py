@@ -73,15 +73,18 @@ def seasonal():
     return lambda name, date, title: by_hand[name][date or title] if (date or title) in by_hand[name] else build.for_season(title, date)
 
 
-def picked(air):
-    """What's to be heard through, {(item, file): (its series, date, title, its length)}: the shows picked (pick.py), and the
-    recordings that take the place of ones on the air (air), as the shows those were."""
+def picked(air, lens):
+    """What's to be heard through, {(item, file): (its series, date, title, its length)}: the shows picked (pick.py); the
+    recordings that take the place of ones on the air (air, their lengths in lens), as the shows those were; and those on
+    the air that series.json asks for ("whole"), so that two of one script can be laid beside each other from end to end."""
     with gzip.open(os.path.join(hear.LIBRARY, copies.STEM + 'picks.json.gz'), 'rt', encoding='utf-8') as f:
         found = json.load(f)
     out = {(i, name_): (n, date, title, secs) for n, rows in found['series'].items() for i, name_, secs, title, date in rows}
     for r in (r for rows in found['now'].values() for r in rows):
         if its := air.get(tuple(r[:2])) or air.get(tuple(r[3:5])):  # by either, for the catalogs may have the new one already
             out[tuple(r[3:5])] = (*its, r[5])
+    whole = {n: set(cfg.get('whole', ())) for n, cfg in copies.series().items()}
+    out.update({at: (*v, lens[at]) for at, v in air.items() if at not in out and whole.get(v[0], set()) & {v[1], v[2]}})
     return out
 
 
@@ -164,7 +167,7 @@ def main():
     from faster_whisper import BatchedInferencePipeline
     lens = {}
     air = on_air(lens)
-    picks = picked(air)
+    picks = picked(air, lens)
     wanted = {**air, **{at: v[:3] for at, v in picks.items()}}
     others, usual = stretches(wanted)
     out, own = os.path.join(hear.LIBRARY, f'olderthrough_{part}.json.gz'), {'heard': [], 'more': []}
