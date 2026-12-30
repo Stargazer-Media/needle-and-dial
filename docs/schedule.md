@@ -311,12 +311,37 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     `never` in `older.json` names a copy that isn't to be used, and why. One that a later list hasn't any more, say because
     measuring it found it damaged, is under `back` there, and the build puts the set's own recording on the air again.
 
+- Those sets also hold broadcasts that the 110 series lacked, and they play too (Matt's yes, 29 Dec 2026): 498 in 53 of the
+  series, 223 hours of them, from 4 January 2027. The Lone Ranger got 137, Duffy's Tavern 65, Philo Vance 45, Adventures in
+  Research 35. Another 381 are listed for their holidays, Christmas most of all.
+  - `research/comedies/lacking.py` lists them, from the settings in `research/older/series.json`: what none of a series' shows
+    on the air shares a copy, a date or a title with. By file names some 1,700 looked so.
+  - Many of those were on the air all the same, under another date or title: an uploader's slip, a cataloger's own words for a
+    show that never had a title. So `hear.py --older` (`library-survey.yml`'s `olderheard_` parts) heard them and every show
+    of their series beside them, some 12,000 in all, and `pick.py --older` goes by the words. Two that share their rarest
+    words (`alike.py`) are one recording if those come at the same moments, and two performances of one script if they
+    don't. More than 700 were on the air already.
+  - `through.py` (the `olderthrough_` parts) then heard each new one from start to end, for what two short stretches can't
+    tell: a show with its opening cut, or a repeat behind another sponsor's commercials. Laid beside each other, one
+    recording keeps its distance from the other from the first minute to the last, or drifts at one steady rate if it ran
+    slow, while the distance between two performances wanders with the cast. That found some 65 more on the air already.
+    `twins` in `series.json` has those pairs, `through` the shows on the air to hear whole beside them.
+  - Left out, besides: other programs filed under a series' name; auditions, a television soundtrack and recordings that break
+    off; what's too faint to follow; and what survives only as a later station played it, with that station's commercials
+    (eight Lone Rangers of the 1970s, from Dallas).
+  - The same listening found shows that were on the air twice, one recording under two dates. 45 have come off, and 21 more
+    play from a recording of their own that another set had. What's said in it tells whose a recording is (`wrong`).
+  - They're in `research/library/olderpicks.json.gz`: the new ones (`series`), a show's own recording where it had another's
+    (`now`) and the shows that come off (`twice`), with what an earlier list had and this one hasn't (`back`, `undone`), so
+    `build.py otr` can take it back. A show on the air that turns out to be a holiday's, whatever its title says, comes off
+    by `holiday` in `series.json`.
+
 ## Rocket's hour of science
 
 - Rocket plays period science programs in an hour of their own, 7 to 8 PM Eastern every evening (Matt's call, 5 Dec):
   Adventures in Research (Westinghouse, 1943 to 1955), Excursions in Science (General Electric), Science Magazine of
   the Air, Exploring the Unknown, The Human Adventure (its science and, Matt's call of 5 Dec, its history) and Men of
-  Vision, about 37 hours.
+  Vision, about 57 hours.
   The fiction plays around it, never in it (`blocks` on Rocket's line in `src/stations.json`; a series in it is marked
   `b` in Rocket's catalog, from `more.json`'s `block`).
 - The engine (`blockTargets` in `src/engine.js`) takes the block's episodes in its crate's order, each series' next,
