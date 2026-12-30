@@ -180,6 +180,12 @@ const CHECKS = [
     const two = await v.tab('?popup=840', [pop('840', ['kotw', 'wemp'], 3600)]); await comes(two);
     return differs(await box(two), { up: true, posters: ['kotw', 'wemp'], tunes: 1 });
   }],
+  ["a show's title in its words is in italics, and nothing else in them is taken for HTML", async (v) => {
+    const page = await v.visit([pop('a', ['rocket'], -60, { title: 'More *Gunsmoke*', text: '*Amos ’n’ Andy* & <b>more</b>, or *The Shadow*.' })]); await comes(page);
+    const got = await page.evaluate(() => [...document.querySelectorAll('#pop h2, #pop section p')].map((x) => [x.innerHTML, ...[...x.querySelectorAll('i')].map((i) => getComputedStyle(i).fontStyle)].join(' ')));
+    const want = ['More <i>Gunsmoke</i> italic', '<i>Amos ’n’ Andy</i> &amp; &lt;b&gt;more&lt;/b&gt;, or <i>The Shadow</i>. italic italic'];
+    return got.join() !== want.join() && `it has ${got.join(' | ')}`;
+  }],
   ['more than two stations are stamps, as the presets are: each says what a press does, and tunes in and closes it', async (v) => {
     const page = await v.visit([pop('a', ['laugh', 'rocket', 'nocturne'])]); await comes(page);
     const off = differs(await box(page), { up: true, posters: [], tunes: 3, stamps: ['Tune in to WHAH 1240 AM Laugh Line', 'Tune in to KRCT 900 AM Rocket', 'Tune in to WNOT 89.5 FM Nocturne'] });
@@ -279,17 +285,18 @@ const CHECKS = [
     }
     return wrong.join('; ');
   }],
-  // Updates has each post out of sight until its day, and a script of its own shows it (SHOW, in tools/site_pages.py). So its
-  // clock is set to noon on each day still to come that has a pop-up, and to today. Its headings stay in sight beside what
-  // they head, in a wide window, so the first post itself has to be in the window, date and all, with no rule over it.
+  // Updates has each post out of sight until its time, and a script of its own shows it (SHOW, in tools/site_pages.py). A
+  // day's posts are spread over it, so its clock is set to late in the evening on each day still to come that has a pop-up, and
+  // today. Its headings stay in sight beside what they head, in a wide window, so the first post itself has to be in the
+  // window, date and all, with no rule over it.
   ["More in Updates opens on the day's post, at the top, and in a tab of its own while the radio plays", async (v) => {
     const page = await v.visit([pop('a', ['rocket'])]); await comes(page);
     const link = await page.evaluate(() => { const a = document.querySelector('.pop-foot a'), off = a.target; window.SKY.power(true); return { to: a.getAttribute('href'), off, on: a.target }; }), wrong = [];
     if (link.off || link.on !== '_blank') wrong.push(`the link's target is “${link.off}” with the radio off and “${link.on}” with it on`);
     const { entries } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'updates.json'), 'utf8')), today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-    const flat = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s/g, ' ');
+    const flat = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s/g, ' ').replace(/\*/g, '');
     for (const day of new Set([today, ...entries.filter((e) => e.popup && e.date > today).map((e) => e.date)])) {
-      const news = await v.ctxs[0].newPage(); let got; await news.clock.setFixedTime(new Date(`${day}T17:00:00Z`));
+      const news = await v.ctxs[0].newPage(); let got; await news.clock.setFixedTime(new Date(Date.parse(`${day}T12:00:00Z`) + 15.5 * 3600e3)); // 10:30 PM in New York, or 11:30
       for (const [width, height] of [[390, 664], [1280, 800]]) {
         await news.setViewportSize({ width, height }); await news.goto('about:blank'); await news.goto(new URL(link.to, page.url()).href); await news.evaluate(() => document.fonts.ready);
         got = await news.evaluate(() => { const posts = [...document.querySelectorAll('#past article')].filter((x) => x.checkVisibility()), [first] = posts, top = (e) => e.getBoundingClientRect().top; return { titles: posts.map((x) => x.querySelector('h3').textContent), seen: top(first) >= 0 && top(first.closest('section').querySelector('h2')) >= 0 && first.querySelector('h3').getBoundingClientRect().bottom <= innerHeight, bare: getComputedStyle(first).borderTopWidth === '0px' }; });
@@ -302,7 +309,7 @@ const CHECKS = [
     return wrong.join('; ');
   }],
   ['a post under Coming up goes from there on its day, and the heading with the last of them, but not the way to the RSS feed', async (v) => {
-    const page = await v.visit([]), wrong = [], posts = ['2027-05-03', '2027-05-04'].map((day) => `<article data-date="${day}"><h3>${day}</h3></article>`), built = fs.readFileSync(path.join(root, 'updates.html'), 'utf8');
+    const page = await v.visit([]), wrong = [], posts = ['2027-05-03', '2027-05-04'].map((day) => `<article data-live="${Date.parse(`${day}T04:01Z`) / 1000}"><h3>${day}</h3></article>`), built = fs.readFileSync(path.join(root, 'updates.html'), 'utf8');
     const body = built.replace(/(<section><header><h2>Coming up[^]*?<\/section>\s*)?(<section>)(<header><h2>)So far([^]*?<\/header>)/, (all, soon, section, head, rss) => `${section}${head}Coming up${rss}<div><div id="soon">${posts.join('')}</div></div></section>${section}${head}So far${rss}`);
     for (const [day, want] of [['2027-05-03T04:00:59Z', 'Coming up, 2027-05-03, 2027-05-04'], ['2027-05-03T04:01Z', 'Coming up, 2027-05-04'], ['2027-05-04T17:00Z', '']]) { // 59 seconds past midnight in New York, 12:01 AM there, and noon the next day or so
       const news = await v.ctxs[0].newPage(); await news.clock.setFixedTime(new Date(day));

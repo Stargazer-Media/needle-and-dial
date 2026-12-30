@@ -43,15 +43,16 @@ function openPage(href, again) {
   return true;
 }
 // What's pressed in the page: a link to another opens it in the same frame; one to the radio, or to a place on its page, goes
-// back there; any other takes a window of its own. And a press, a key or a scroll in it counts as one on the radio's page: for
-// the sleep timer, and for a radio the phone or browser paused.
+// back there, and one to a station, as a post on Updates has, tunes in to it as well; any other takes a window of its own. And
+// a press, a key or a scroll in it counts as one on the radio's page: for the sleep timer, and for a radio the phone or
+// browser paused.
 function overPage(d) {
   for (const [ev, as] of [['pointerdown', 'pointerdown'], ['keydown', 'pointerdown'], ['wheel', 'wheel']]) d.addEventListener(ev, () => document.dispatchEvent(new Event(as)), { capture: true, passive: true });
   d.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePage(); });
   d.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a || !plain(e)) return;
-    if (a.href.split('#')[0] === new URL('./', location.href).href) { e.preventDefault(); closePage(a.hash); } else if (openPage(a.href)) e.preventDefault(); else a.target = /^http/.test(a.protocol) ? '_blank' : '_top';
+    if (a.href.split('#')[0] === new URL('./', location.href).href) { const S = linkedStation(a.hash); e.preventDefault(); closePage(S ? '#radio' : a.hash); if (S) tuneIn(S); } else if (openPage(a.href)) e.preventDefault(); else a.target = /^http/.test(a.protocol) ? '_blank' : '_top';
   });
 }
 function closePage(hash = '') {

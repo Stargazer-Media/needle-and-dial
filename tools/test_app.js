@@ -208,6 +208,12 @@ async function pages() {
   await frame().click('.rss a'); const again = await comes('Follow by RSS');
   await frame().click('a[href="./#radio"]'); const home = await goes();
   check('the RSS feed lies over it too, with its ways to Updates and back, and the radio plays on', [feed, again].every((f) => f.page === 'Follow by RSS') && playing.plays && posts.page === 'Updates' && posts.steps === feed.steps && home.plays && !home.left && ctx.pages().length === windows, [feed, playing, posts, again, home]);
+  // A new station's post on Updates ends with a ticket to it (tools/site_pages.py). A press on one goes back to the radio, at the
+  // top of its page, on and at that station. The posts wait for their days, so one is brought out here, for Laugh Line.
+  await foot('updates'); await comes('Updates'); await until('the whole page', () => frame().evaluate(() => document.readyState === 'complete')); await app.evaluate(() => window.SKY.power(false));
+  await frame().evaluate(() => { const a = document.querySelector('.tune'); a.closest('article').hidden = false; a.setAttribute('href', './#1240'); }); await frame().click('.tune');
+  const there = await goes(); await until('the needle to get there', async () => (await radio()).dial === 1240, 5000).catch(() => {}); const tuned = await radio();
+  check('a ticket on Updates goes back to the radio, on and at its station', !there.left && tuned.plays && tuned.dial === 1240 && tuned.y < 60 && ctx.pages().length === windows, [there, tuned]);
   await foot('about'); await comes('About');
 
   await app.evaluate(() => { window.SKY.SLEEP.touched -= 3600; window.SKY.A.held = true; window.SKY.A.el.pause(); });

@@ -168,6 +168,9 @@ const CHECKS = [
     if (!/about\.html$/.test(apart.url()) || !await still()) return `About opened at ${apart.url()}, the radio ${await still() ? 'on' : 'gone'}`;
     await apart.click('nav a[href="updates.html"]'); await apart.waitForURL(/updates/); await apart.click('nav li:first-child a');
     if (!await until(async () => await still() && !await scrolled(page), 4000) || ctx.pages().length !== 2) return `Radio didn't go back to the one playing (${ctx.pages().length} tabs)`;
+    // A ticket at the end of a new station's post (tools/site_pages.py), which waits for its day, is brought out here for Laugh Line
+    await apart.evaluate(() => { const a = document.querySelector('.tune'); a.closest('article').hidden = false; a.setAttribute('href', './#1240'); }); await apart.click('.tune');
+    if (!await until(async () => await still() && await freq(page) === 1240, 4000) || ctx.pages().length !== 2) return `a ticket on Updates left the one playing at ${await freq(page)} (${ctx.pages().length} tabs)`;
     await apart.click('footer a[href="./#legal"]');
     return !await until(async () => await still() && Math.abs((await boxOf(page, '#legal')).y) < 60, 4000) && `the privacy link left #legal ${Math.round((await boxOf(page, '#legal')).y)} px off`;
   }],
