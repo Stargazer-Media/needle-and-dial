@@ -295,12 +295,13 @@ def read_updates():
 
 def popups():
     """The updates that show themselves in a box over the radio, once each (popup, in src/updates.json; the page's
-    part of it is src/page/19-popup.js), newest first, those past showing left out. Each has its name (id), which a
-    browser keeps once its box has been closed; when it shows from and until, in seconds since 1970, from 12:01 AM
-    Eastern on its day (LIVE), when its post is there to go to; its title, the update's unless it has its own, and its
+    part of it is src/page/19-popup.js), newest first, those past showing left out. Two of a day share the box, and the
+    one whose post goes live first (posts) is at its top: a new station's, whose post is there from the day's first
+    minute. Each has its name (id), which a browser keeps once its box has been closed; when it shows from and until, in
+    seconds since 1970, from 12:01 AM Eastern on its day (LIVE); its title, the update's unless it has its own, and its
     words; its stations; and its link, words and a place on the page, if it has one."""
     out = []
-    for e in read_updates():
+    for e in reversed(read_updates()):
         if isinstance(e.get('popup'), dict):  # one of its own; a name there is another update's, which speaks for this one too
             p, day = e['popup'], datetime.date.fromisoformat(e['date'])
             into = datetime.timedelta(days=day.weekday())  # its week's Monday to it: the clocks change after a Sunday's midnight
@@ -388,10 +389,10 @@ def posts(entries):
 
 def updates(t, entries):
     """The posts. One that goes live after t is out of sight until then, but for one that says "soon": true, which is under
-    Coming up in the meantime, the soonest first, without a ticket, as its station can't be had yet. SHOW keeps it so after
-    the build. A pop-up's More in Updates goes to past, so
-    on its day it opens on that day's post. Under the first heading in sight is the way to the feed (Matt, 29 Dec 2026), which
-    each has, as the first goes once nothing is coming up."""
+    Coming up in the meantime, the soonest first, without a ticket, as its station can't be had yet. SHOW keeps it so
+    after the build. A pop-up's More in Updates goes to past, so on its day it opens on that day's news. Under the first
+    heading in sight is the way to the feed (Matt, 29 Dec 2026), which each has, as the first goes once nothing is coming
+    up."""
     news = posts(entries)
     ahead = sorted((e for e in news if e['live'] > t and e.get('soon')), key=lambda e: e['live'])
     fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %B %Y')  # noqa: E731

@@ -315,7 +315,8 @@ for name, e in pops.items():
     left = at + POP_DAYS * 86400 - now().timestamp()  # of its day, which can end between the build and this check
     check(len(due) == (left > 0) or (len(due) == 1 and left > -3600), f'index.html: the pop-up {name} is there {len(due)} times')
     check(all((x['at'], x['until'], x['title'], x['text'], x['stations']) == (at, at + POP_DAYS * 86400, typeset(p.get('title') or e['title']), typeset(p['text']), p.get('stations', [])) for x in due), f"index.html: the pop-up {name} isn't as src/updates.json has it")
-check([x['at'] for x in shown] == sorted((x['at'] for x in shown), reverse=True) and all(x['id'] in pops for x in shown), "index.html: its pop-ups aren't the newest first, or aren't in src/updates.json")
+turn = sorted((e['popup']['id'] for e in reversed(own)), key=lambda name: pops[name]['date'], reverse=True)  # a day's as their posts go live, the last in the file first
+check([x['id'] for x in shown] == [name for name in turn if name in {x['id'] for x in shown}], f"index.html: its pop-ups, {[x['id'] for x in shown]}, aren't the newest first, and a day's in the order that their posts go live")
 version = json.loads((DIST / 'version.json').read_text(encoding='utf-8'))
 check(f"const BUILD = '{version['build']}';" in radio and all(x in shown for x in version['popups']), "version.json: its build or its pop-ups aren't the page's")
 

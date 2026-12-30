@@ -166,6 +166,17 @@ components:
     textColor: "{colors.whox-ground}"
     padding: "9px 10px 8px"
     typography: "{typography.foot}"
+  station-ticket:
+    backgroundColor: "{colors.whox-ground}"
+    textColor: "{colors.whox-key}"
+    rounded: "{rounded.none}"
+    width: "262px"
+    height: "92px"
+  station-ticket-go:
+    backgroundColor: "{colors.whox-key}"
+    textColor: "{colors.whox-ground}"
+    rounded: "{rounded.none}"
+    width: "94px"
   tuning-knob:
     rounded: "{rounded.round}"
     size: "124px"
@@ -238,7 +249,7 @@ A device in its dark setting gets another print, not a dimmed one. The station's
 
 ## Typography
 
-**The page's face:** Archivo, a variable grotesque (weights 400 to 900, widths 75% to 125%), served from beside the page (`fonts/`, SIL Open Font License) with an Arial fallback sized to it, so the swap barely moves a line.
+**The page's face:** Archivo, a variable grotesque (weights 400 to 900, widths 75% to 125%), served from beside the page (`fonts/`, SIL Open Font License) with an Arial fallback sized to it, so the swap barely moves a line. Its italic (weights 400 to 800, one width) is for the names of shows in Updates' posts and in the pop-ups (Matt, 29 December 2026), and a page without one doesn't fetch it.
 
 **The stations' faces:** each station's call letters are drawn once, as an outline (WHOX's is `posters/whodunit-call.svg`), from a typeface that fits it: WHOX in Alfa Slab One, WGHO in Creepster, KRIE in Rye, WGPN in Limelight. "face" in `src/stations.json` names them all, and Credits thanks them. They're pictures, not fonts: nothing else is ever set in them, and the page loads none. A face with hairlines is cut from its smallest size (WNOT's Bodoni Moda, at 6 points), so no stroke gets lost on a phone.
 
@@ -285,7 +296,7 @@ Everything hangs on one column, 1240px at most, with a gutter of max(2.4vw, 14px
 
 ## Elevation & Depth
 
-Flat. Ink lies on paper, and the only depth is what printing has: one ink over another, dots, the paper's grain, and a plate a hair out of register. Two things are objects lying on the sheet rather than printed on it: the stamps, which have a small soft shadow of their own (`drop-shadow(0 1px 1.5px rgba(45,22,8,.34))`), and the ticket, which has a notch punched at each end of its perforation and no shadow at all.
+Flat. Ink lies on paper, and the only depth is what printing has: one ink over another, dots, the paper's grain, and a plate a hair out of register. Two things are objects lying on the sheet rather than printed on it: the stamps, which have a small soft shadow of their own (`drop-shadow(0 1px 1.5px rgba(45,22,8,.34))`), and the tickets, for what's on and to a new station, which have a notch punched at each end of the perforation and no shadow at all.
 
 **The Flat Ink Rule.** No gradients, glows, bevels, glass or blurs, and no offset hard-edged shadows either: that's another decade's poster. A shade is made of dots. The one fade is the big call letters' own, dots of the key ink that thicken toward their foot, inside an edge that stays clean.
 
@@ -352,7 +363,7 @@ Close, Escape, a phone's Back and a swipe from its edge all go back to where the
 ### The Pop-Up
 Every new station, and every major feature, says so once to those who knew the site before, on a sheet of stock over the radio, which plays on (Matt, 27 and 28 December 2026; `src/page/19-popup.js`): a title at 36px (27px on phones), a few sentences, the station's own poster with **Tune in** on a block of key ink under it, then **Close** and the way to Updates. The radio's page goes into the shade behind it, and a shade is a screen of dots, in the key ink by day and in the station's night ground by night, when the sheet has a line of the paper's color around it.
 
-In a wide window the words are on the left with the way out under them, and the posters, 200px wide, on the right. On a phone the posters go under the words, and in a low window they shrink, so Tune in shows without scrolling. More than two stations, up to six, are stamps instead, the presets' own, with a thin line of shade round them by day, when their paper is the sheet's: two abreast beside the words and three abreast on a phone, with **Press one to tune in** in the place left empty in the sheet, or under it. Two announcements share the sheet, the newest first, with a 4px rule between them, and their posters are smaller, 150px down to 90px as the window gets lower, so a tablet or a computer shows both whole. On a phone they scroll, and the way out stays where it is under a rule of its own; the first's posters are small enough there that the second's title always shows, because closing the box closes both. **More in Updates** opens that page on the day's own news. Close is a tint of the key ink, and under the pointer a block of it: a deeper tint would take its lettering below 4.5:1 by night. It's simply there, with no entrance, for a day at most, and once it's closed it never comes back.
+In a wide window the words are on the left with the way out under them, and the posters, 200px wide, on the right. On a phone the posters go under the words, and in a low window they shrink, so Tune in shows without scrolling. More than two stations, up to six, are stamps instead, the presets' own, with a thin line of shade round them by day, when their paper is the sheet's: two abreast beside the words and three abreast on a phone, with **Press one to tune in** in the place left empty in the sheet, or under it. Two announcements share the sheet, the one whose post is out first at the top, with a 4px rule between them, and their posters are smaller, 150px down to 90px as the window gets lower, so a tablet or a computer shows both whole. On a phone they scroll, and the way out stays where it is under a rule of its own; the first's posters are small enough there that the second's title always shows, because closing the box closes both. **More in Updates** opens that page on the day's own news. Close is a tint of the key ink, and under the pointer a block of it: a deeper tint would take its lettering below 4.5:1 by night. It's simply there, with no entrance, for a day at most, and once it's closed it never comes back.
 
 ### The Footer
 The colophon, on the key ink: the fine print and, on the radio's page, the way to the other pages over it. Beside that on all five pages, or under it where there's no room, is **Follow Needle & Dial**: the site's RSS feed by RSS's logo, on the left (Matt, 29 December 2026), and its accounts on other networks by theirs (27 December), 32px each and spread as wide as the line over them. They're the one thing on the site in plain white, by day and by night, because they aren't the site's to ink: Facebook allows its logo in its own blue or in white and in no color of a site's own, X in black or in white, and Instagram in any one color. RSS's can take a site's own colors, and here it goes with the rest. Each keeps at least half its width clear all around, as Facebook and Instagram ask, so a fifth would need smaller logos or a second line. In colors the reader has set for every page they take the text's.
@@ -361,6 +372,10 @@ The colophon, on the key ink: the fine print and, on the radio's page, the way t
 About, Updates, Credits and What doesn't air (`tools/site_pages.py`): each opens on a poster in four inks of its own ("print", "pages"), the logo's building standing on a floor of the second color, with the title on the same ground and its waves crossing all of it. On What doesn't air it's silent ("silent"): no waves. It is too on the page for an address the site doesn't have (`404.html`), Nothing on this frequency, which is the poster alone. Then comes each part's heading beside what it heads, on stock. Credits' parts carry their stations' posters, and About's stations their stamps' pictures.
 
 Updates has the way to its **RSS feed** under its first heading, by RSS's logo in the page's key ink and Follow by RSS (Matt, 29 December 2026). The feed is for a reader, but a browser that opens it shows what it's for, on the Updates poster as high as the window (`tools/feed.py`), and not the bare code that browsers show otherwise.
+
+A **post** there is its date, its title, its picture and its words, 540px wide at most, between hairlines (Matt, 29 December 2026: "posts should use images where appropriate"). Its **picture** (`icons/posts/`, printed by `tools/icons.js`) is twice as wide as it's high and is the posters of the stations the post is about, edge to edge, each in its own four inks with its call letters over it and its number, or what the post says of it, on a block of its key ink along the foot. What they share is on a plate of stock across the middle (840 AM). A post about the site itself has the logo, printed the same way, and the RSS feed's has RSS's. By night each is its night print, inside the stamps' cut edge. Only a picture that looks as if it can be pressed goes anywhere, as RSS's logo does, and under the pointer that one lifts 2px.
+
+A new station's post ends with a **ticket** to it (Matt, the same day: "include a button at the end that directly links to the new station"). The station's stamp is its stub, call letters, number, building and name strip, and past a perforation, on a block of the station's key ink, is **Tune in**: 262px by 92px, the two of one post side by side, each filling the line on a phone. A notch is punched at each end of the perforation, as in the ticket for what's on. Two stations at one number share a ticket, their stubs side by side, or one over the other where a phone has no room for both, with one Tune in. Under the pointer it lifts 2px, as a stamp does, with no shadow, and pressed it goes down 1px. It's a link, so it opens the radio on that station, or tunes the one that's playing.
 
 ### Pictures Off the Site
 The **icon** is the logo (above), printed by `tools/logo.py`; the one Android cuts to a phone's own shape has more ground around it. The pictures an **install window** shows are the page itself (`tools/app_pictures.js`). A **shared link** shows the name over a street of five stations' buildings, with the logo's standing over them (`tools/icons.js`). A station's **lock-screen picture** is its poster, square, with its call letters, its frequency and name, and the needle on its spot on its band's dial.

@@ -1,8 +1,8 @@
-# Puts a post in the site's RSS feed on its day (29 Dec 2026). The Updates page shows each post from 12:01 AM Eastern on its
-# day by itself, however long ago the site was built, but the feed is a file (tools/feed.py), and has the post only once the
-# site is published after that. So this looks every three hours for a post whose day has come that the live feed hasn't got,
-# and if there's one it starts CI on main, which publishes the site. Nearly always there's none, or a merge has put it there
-# already, and the look takes seconds.
+# Puts a post in the site's RSS feed in its time (29 Dec 2026). The Updates page shows each post by itself, from 12:01 AM
+# Eastern on its day or from later that day, however long ago the site was built, but the feed is a file (tools/feed.py), and
+# has the post only once the site is published after that. So this looks every three hours for a post whose time has come that
+# the live feed hasn't got, and if there's one it starts CI on main, which publishes the site. Nearly always there's none, or a
+# merge has put it there already, and the look takes seconds.
 name: Post to the feed
 
 on:
@@ -39,7 +39,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           due=$(python3 tools/feed.py due 330)
-          if [ -z "$due" ]; then echo "The feed has every post whose day has come."; exit 0; fi
+          if [ -z "$due" ]; then echo "The feed has every post whose time has come."; exit 0; fi
           printf 'Due in the feed:\n\n%s\n\n' "$due" | tee -a "$GITHUB_STEP_SUMMARY"
           since=${due%% *} # the newest one's time, which comes first
           busy=$(gh run list --workflow ci.yml --branch main --limit 20 --json status,event,createdAt --jq "map(select(.status != \"completed\" and .event != \"pull_request\" and .createdAt >= \"$since\")) | length")

@@ -97,15 +97,17 @@ leaves 28 for everything else, the organization's other repositories among it.
 
 ## A post's day in the RSS feed
 
-The Updates page shows each post from 12:01 AM Eastern on its day by itself, however long ago the site was built. Its RSS
-feed can't: it's a file (`feed.xml`, from `tools/feed.py`), which has a post once the site is published after that.
+The Updates page shows each post in its time by itself, however long ago the site was built: from 12:01 AM Eastern on its
+day, or from later that day if it has several ([when](adding-a-station.md#say-its-new)). Its RSS feed can't: it's a file
+(`feed.xml`, from `tools/feed.py`), which has a post once the site is published after that.
 
 Post to the feed (`.github/workflows/feed.yml`) sees to it. Every three hours it compares `src/updates.json` with the live
 feed (`python3 tools/feed.py due`), and if a post is due it starts CI on `main`, unless CI has begun there since the post
 went live. Nearly always nothing is due and it's done in seconds, and on a day with a merge the merge has published the
 post. GitHub starts timed runs hours late, so one that comes in the five and a half hours before a post goes live waits
 for it, and the post is in the feed about 20 minutes after it's on the page. When none comes then, the next puts it there,
-some hours into the day. To have it sooner: Actions, Post to the feed, Run workflow, that evening or any time after.
+some hours later. To have it sooner: Actions, Post to the feed, Run workflow, in the hours before the post or any time
+after.
 
 ## The count of who wrote what
 

@@ -13,7 +13,7 @@ photograph.
   "face" in `src/stations.json` names them, and the site's Credits page thanks them.
 - **The logo** is printed by `tools/logo.py` from plates of its own (`icons/logo-plates.webp`): beside the site's name
   (`mark.webp`), as the site's icon and in the picture a shared link shows, which `tools/icons.js` letters, as it does
-  each station's for the lock screen. Those are in `icons/`.
+  each station's for the lock screen and those of the posts on Updates. Those are in `icons/`.
 
 They aren't covered by the code's license: see [LICENSING.md](../LICENSING.md). What a new station's picture has to
 be is in [docs/adding-a-station.md](../docs/adding-a-station.md), step 4, and how a poster is put together in

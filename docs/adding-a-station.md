@@ -81,16 +81,16 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
 - [ ] `python3 tools/build.py --next` writes `dist/next.html`: the live schedule with the new station on the dial.
   The label `preview` on the pull request puts it, and the branch's page, on the site for a phone (see
   [workflows.md](workflows.md)).
-- [ ] Its update in `src/updates.json`, dated its first day: its post on Updates, which Matt reads first, and its pop-up.
-  [Say it's new](#say-its-new), below, says how. CI fails without it.
+- [ ] Its update in `src/updates.json`, dated its first day: its post on Updates, which Matt reads first, and its
+  pop-up. [Say it's new](#say-its-new), below, says how. CI fails without it.
 - [ ] Merge. Saturday's draft takes the catalog as it stands, so the station airs from the Monday after.
 - [ ] To bring it into a week already drafted: `python3 tools/snapshot.py --add <key> --week <Monday>`, which leaves
   every other station as drafted (see [runbook.md](runbook.md)).
 
 ## Say it's new
 
-Every new station, and every major feature, is announced twice, by two standing orders of Matt's, so nobody has to ask for
-either:
+Every new station, and every major feature, is announced twice, by two standing orders of Matt's, so nobody has to ask
+for either:
 
 - **In a post on Updates** (29 December 2026: "any new station or major update to the site (major enough that it would
   visibly alter/add functionality for users) automatically gets a post on the Updates page").
@@ -99,27 +99,48 @@ either:
   every time one is implemented").
 
 Both are written with the station or the feature and go in with it, in the same pull request, as one update in
-`src/updates.json`: a `date`, a `title`, its `text` (a paragraph, or a list of them, with any link written
-`[words](address)`) and its `popup`.
+`src/updates.json`: a `date`, a `title`, its `text` (a paragraph, or a list of them), its `picture` and its `popup`.
 
-**Matt reads the post before the merge.** Paste its words in the thread, for him to copy and rewrite, with a picture of it
-on the page ("The posts should be drafted before going live/being scheduled so I can review them and modify if
-necessary", and "draft Update posts are sent to me here as text in addition to images", both 29 December 2026). What he
-sends back goes in word for word.
+**Matt reads the post before the merge.** Paste its words in the thread, for him to copy and rewrite, with a picture of
+it on the page ("The posts should be drafted before going live/being scheduled so I can review them and modify if
+necessary", and "draft Update posts are sent to me here as text in addition to images", both 29 December 2026). He may
+send back his own version, and that goes in. A slip in it, of the pen or of fact, is put right, and he's told of each.
 
-Its `date` is the day it goes live, at 12:01 AM Eastern. Until then the page keeps it out of sight, so it can go in weeks
-ahead (`"soon": true` lists it under Coming up in the meantime).
+**How a post is written** is by his rules of the same day, for his words as for a draft:
 
-- **A new station's** is its first day: the post is there a minute after the station.
-- **A feature's** is the day it's merged, so that its post goes live with it. If the merge slips to another day, date it
-  again first. In the evening there isn't a day left for the pop-up. So the post keeps the day and has the pop-up's name
-  (`"popup": "rss"`), and the pop-up goes in an entry of its own, dated the day after, with only a date and a `popup`,
-  which then needs a title.
+- **It has a picture**, where one fits ("posts should use images where appropriate"), and a new station's always has
+  one: `"picture": {"name": "840", "alt": "…"}`, with what it shows in words (`alt`) for who can't see it. It's printed
+  from the posters of the stations the post is about, by day and by night: give it a line in `POSTS`, in
+  `tools/icons.js`, which says how, then `node tools/icons.js --posts 840`. If it looks as if it can be pressed, say
+  where that goes (`"to": "feed.xml"`).
+- **It has links** to what it names ("posts should use hyperlinks where appropriate"), written `[words](address)`. A
+  station's address is its number on the dial, `[Whodunit 640](640)`, and opens the radio there. An account of the
+  site's is its network's name, `[Facebook](Facebook)`.
+- **The names of shows are in italics** ("proper names (such as the names of shows) should be italicized, in line with
+  grammar rules"), written `*Gunsmoke*`. So are those of books, films, albums, newspapers and ships. An episode's, a
+  song's or a story's is in quotation marks, and a station's, a person's or a character's is plain: the Shadow is on
+  *The Shadow*.
+- **A new station's ends with a ticket to it**, which opens the radio there ("for any post announcing a new station,
+  include a button at the end that directly links to the new station"): `"stations": ["kotw", "wemp"]`. Two at one number
+  share one.
+
+Its `date` is the day it goes live, at 12:01 AM Eastern. Until then the page keeps it out of sight, so it can go in
+weeks ahead (`"soon": true` lists it under Coming up in the meantime).
+
+- **Several on one day are spread over it**, by themselves ("stagger them to avoid overwhelming users' feeds"): of two,
+  the second goes live at 12:01 PM Eastern, and of three, the others at 8:01 AM and 4:01 PM. The file has the newest at
+  the top, so the lowest of a day's goes first.
+- **A new station's** is its first day, and it's the lowest of that day's, so that the post is there a minute after the
+  station. (On 11 January 2027 Matt had the welcome go before 840's.)
+- **A feature's** is the day it's merged, so that its post goes live with it, or in its turn if that day has others. If
+  the merge slips to another day, date it again first. In the evening there isn't a day left for the pop-up. So the post
+  keeps the day and has the pop-up's name (`"popup": "rss"`), and the pop-up goes in an entry of its own, dated the day
+  after, with only a date and a `popup`, which then needs a title.
 - **A feature that's merged ahead**, as a holiday's programs or the emergency alerts were, has the day listeners first
   have it.
 
-The site's RSS feed has it soon after the page ([how](workflows.md#a-posts-day-in-the-rss-feed)). Once it's out, its words
-can still be put right, but leave its date alone: readers know it by that, and would show it again.
+The site's RSS feed has it soon after the page ([how](workflows.md#a-posts-day-in-the-rss-feed)). Once it's out, its
+words can still be put right, but leave its date alone: readers know it by that, and would show it again.
 
 Each update is one of three things, and says which:
 
@@ -141,13 +162,15 @@ To write a pop-up:
   has had, since a browser keeps the ones it has closed.
 - Its title is the update's, or one of its own (`"title"`) if that one is too long or the pop-up speaks for others too.
   Either is short enough for two lines.
-- Its `text` has 280 letters at most: what this is, for someone who has never heard of it.
+- Its `text` has 280 letters at most: what this is, for someone who has never heard of it. A show's name is in italics
+  here too.
 - One or two `stations` are posters to press, and three to six are stamps. A feature that isn't on a few stations can
   have a `link` to its place on the page instead: `["See the Radio Log", "#log"]`.
 - It shows for a day from 12:01 AM Eastern on its date, and never again. A station's waits by itself until all its
   `stations` are on the dial, so a launch that's hours late holds it back, but one that slips by a day or more needs the
   date moved, or nobody sees it.
-- Two of the same day share the box, in the order they have in the file: put the bigger news first.
+- Two of the same day share the box, from its first minute, whatever time their posts have. The one whose post goes live
+  first is at the top.
 - Look it over with `?popup=840` after the page's address (`?popup=pirates,classics` for two), by day and by night, on
   a phone too. `tools/test_popups.js` opens each on nine screens, and those of a day together. It asks for a line to
   spare, since Safari may take one more for the same words than Chrome does.

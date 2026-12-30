@@ -16,9 +16,9 @@ src/updates.json:
 3. A pop-up has a post. It's in the same update, but for a feature merged in the evening, whose post is there at once and
    whose pop-up has the whole day after: that post is in the update of the day before, and gives the pop-up's name.
 
-docs/adding-a-station.md says which is which and how to write them. tools/test_site_pages.py checks what's in a post and in a
-pop-up, and tools/test_popups.js how a pop-up shows and that it fits. A pull request fails on this. On main it only warns (tools/ci.js), as a
-publish shouldn't wait for an announcement.
+docs/adding-a-station.md says which is which and how to write them. tools/test_site_pages.py checks what's in a post and in
+a pop-up, and tools/test_popups.js how a pop-up shows and that it fits. A pull request fails on this. On main it only warns
+(tools/ci.js), as a publish shouldn't wait for an announcement.
 """
 import datetime
 import json
