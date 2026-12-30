@@ -241,8 +241,27 @@
   "840": {
    "title": "Emergency alerts on 840",
    "key": "nd-alerts-840",
+   "stations": [
+    "kotw",
+    "wemp"
+   ],
    "intro": "<p>A test for each station, and five real warnings of 1999. Each plays as it will on the air, and its words light up as they're read.</p>\n<p>Mark any that should change, with a note if it helps, and send me the line at the bottom.</p>",
    "notes": "<p>An alert breaks into whatever is on. The program goes silent, runs on underneath, and comes back where it would have been.</p>\n<p>The bells are a teletype's. A real alert has bursts of data and a buzz there, which the FCC allows only in a real emergency or a real test.</p>\n<p>The announcers are the stations' own. The computer reads the Weather Service's own words, shortened, as the machines that took over its broadcasts in the late 1990s did.</p>\n<p>An alert marked Change is recorded again, alone, and comes back on this page unmarked. The rest keep your marks.</p>"
+  },
+  "seven": {
+   "title": "Emergency alerts on seven more stations",
+   "key": "nd-alerts-seven",
+   "stations": [
+    "whodunit",
+    "midnight",
+    "rocket",
+    "saddle",
+    "mission",
+    "freeform",
+    "tapers"
+   ],
+   "intro": "<p>Four tests, three notices and five real warnings, in the order they first air. Each plays as it will on the air, and its words light up as they're read.</p>\n<p>Mark any that should change, with a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>An alert breaks into whatever is on. The program goes silent, runs on underneath, and comes back where it would have been.</p>\n<p>On Midnight and Mission Control, the static is their transmitter going off, on and off again. That's how a weekly test opened in 1965 and 1971. The tone that came next is left out, as the real tones are everywhere.</p>\n<p>The weekly tests' words are the FCC's own, the monthly ones' are Los Angeles County's, and the warnings' are the Weather Service's, shortened. The notices are in the radio's words: 640 and 1240 really were the two places to tune.</p>\n<p>The computer here sounds nearer to a person than 840's does. By 2007, the Weather Service's machines did too.</p>\n<p>An alert marked Change is recorded again, alone, and comes back on this page unmarked. The rest keep your marks.</p>"
   }
  }
 }

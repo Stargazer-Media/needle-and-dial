@@ -63,8 +63,9 @@ A recording that turns out not to be what its name says (another day, another st
 Some of what airs is made weeks ahead, by someone, and when it runs out nothing fails: KOTW's week is drafted from the
 catalog all the same, and about half of it is the interval signal; a show of WEMP's that nobody has read stops by the clock;
 and the news and the weather just aren't there. So `tools/weeks_left.py` counts how many weeks after next week are ready
-(audit O21, 29 December 2026): KOTW's and WEMP's shows with their breaks read, 840's news, the stations' weather, and 558's
-and 87.9's weeks. That day there were seven of the first four, through Sunday 28 February 2027.
+(audit O21, 29 December 2026): KOTW's and WEMP's shows with their breaks read, 840's news, the stations' weather, 558's and
+87.9's weeks, and the dates of the monthly emergency tests and notices. That day there were seven of the first four, through
+Sunday 28 February 2027.
 
 The count is at the end of Saturday's report. The Live site check that evening opens an issue labelled `weeks-left` once
 fewer than three are left of anything, which is three weeks before the last of it airs, and closes it when there are three

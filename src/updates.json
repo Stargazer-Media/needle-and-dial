@@ -24,12 +24,6 @@
     "If you still encounter problems with a recording, you can use the Report button to shoot us an email. You can also give us a shout on [Facebook](Facebook), [Instagram](Instagram), or [X](X), where you can keep up to date on what we're doing. [Our RSS feed](feed.xml) also keeps you up to date, if you use an RSS reader.",
     "Whether you're new to Needle & Dial or a beta tester, happy listening!"],
    "popup": {"id": "launch", "title": "Needle & Dial is out of beta", "text": "Thank you for listening through the holidays and January, while the radio was being tested, and thank you to everyone who reported what went wrong. The test is over, and the radio plays on."}},
-  {"date": "2027-01-13", "title": "Emergency alerts on 840",
-   "text": [
-    "KOTW and WEMP break into their programs for emergency alerts now, as American stations did in 1999. Once a month it's a test, by day on KOTW one month and by night on WEMP the next. KOTW has the first today, at 10:18 AM Central.",
-    "On five days of the year it's a real warning, one the National Weather Service gave on that day in 1999, read by a computer's voice: for a tornado near Ottumwa in April, say, or for the floods Tropical Storm Floyd brought to New York in September.",
-    "The program goes silent, runs on underneath, and comes back where it has got to. The announcer and the screen both give the alert's date in 1999, so nobody takes one for today's, and the tones of a real alert are never played."],
-   "popup": {"id": "alerts", "stations": ["kotw", "wemp"], "text": "KOTW and WEMP now break into their programs for alerts, as stations did in 1999. Most are monthly tests, the first on KOTW this morning. A few are real warnings from the same day in 1999, such as one for a tornado near Ottumwa. The screen says which, and none is ever for today."}},
   {"date": "2027-01-11", "title": "Welcome to Needle & Dial",
    "picture": {"name": "welcome", "alt": "Every station's building, each on a color of its own: a ship, a diner, a haunted house, a skyscraper, a giant ear of corn, a rocket, a boot, a jukebox, a radio dish, a clown's face, a gramophone, a book for a roof, a coffee cup, a grand piano, headphones, a tape deck and a trawler. Last comes the site's own, a red tower with a ring on top, standing in a dial."},
    "text": [
@@ -56,6 +50,15 @@
     "All station weather reports are read by the stations' own announcers, based on records from [NOAA](https://www.ncei.noaa.gov/).",
     "Stay dry."],
    "popup": {"id": "weather", "title": "Weather from another year", "stations": ["whodunit", "storytime", "mission"], "text": "Between shows, about once an hour, twelve stations give the weather their city had on this date in another year. Whodunit has New York in 1954, when *21st Precinct* was on the air. Story Hour has New York in 1915, and Mission Control has Houston in 1971, the year of Apollo 14."}},
+  {"date": "2027-01-05", "title": "Emergency alerts are now on your dial",
+   "picture": {"name": "alerts", "alt": "\"This is only a test.\" The words stand beside the building of KAPO, Mission Control 1200: a big radio dish on a long, low house."},
+   "text": [
+    "Starting today, seven of our stations break into their programs for emergency alerts, just as real radio stations in the U.S. do. Most are tests. The first one will air today on Free Form 93.3 at 1:25 PM Eastern.",
+    "[Free Form 93.3](93.3) (2010) and [The Taper's Section 101.9](101.9) (2007) test the Emergency Alert System once a month. [Midnight 760](760) (1965) and [Mission Control 1200](1200) (1971) have the weekly test of the system before it: \"This is only a test.\" On [Whodunit 640](640), [Rocket 900](900), and [Prairie 1070](1070), it's 1954, so once a month they tell you where to tune if the commies were invading.",
+    "On ten days a year, you hear real warnings that the National Weather Service gave on the same date in the station's year, read by a computer voice. Alerts include [a tornado near Long Beach in January 2010](https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=TORLOX&e=201001192036), [Tropical Storm Floyd's floods around New York in September 1999](https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=FFWNYC&e=199909162042), and more.",
+    "The program runs on silently underneath, so it comes back where it would have been, just like real radio stations do. The screen gives the year each alert is from, because none of them is ever for today. The real alert tones are never played.",
+    "Remember to [duck and cover](https://archive.org/details/DuckandC1951)."],
+   "popup": {"id": "alerts", "title": "Emergency alerts", "stations": ["freeform", "tapers"], "text": "Seven stations now break into their programs for emergency alerts, as stations did in the year each one keeps. Most are tests, the first on Free Form 93.3 at 1:25 PM Eastern. A few are real weather warnings from the same date back then, and none is for today."}},
   {"date": "2027-01-04", "title": "558 AM and 87.9 FM are now on your dial",
    "picture": {"name": "pirates", "alt": "Two stations' posters. On 558 AM, Pirate ships, a ship that's a radio, bunting up to its mast. On 87.9 FM, Pirate radio, a café that's a coffee cup, a black cat on its rim."},
    "text": [

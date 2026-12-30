@@ -212,7 +212,7 @@ def news_audio(cats):
 
 
 news_audio([s['catalog'] for s in page] + ([cat] if {'--preview', '--next'} & set(sys.argv[1:]) else []))
-# The emergency alerts on 840 (tools/alerts.py, docs/alerts.md): those of the next months, for the page to break into its
+# The emergency alerts (tools/alerts.py, docs/alerts.md): those of the next months, for the page to break into its
 # programs with, and their recordings, copied to dist/audio/alerts/. One whose recording isn't of its copy stays off the air.
 ALERTS, files, waiting = alerts.on_air(now)
 for f in files:

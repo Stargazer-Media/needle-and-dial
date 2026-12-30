@@ -264,9 +264,10 @@ with tempfile.TemporaryDirectory() as tmp:
         if run('alerts', out, '--preset', p):
             m = re.search(r'<script id="data" type="application/json">(.*?)</script>', whole(out, f'alerts {p}', r'<script id="data" type="application/json">(.*?)</script>'), re.S)
             d = json.loads(m.group(1)) if m else {'alerts': [], 'stations': {}}
-            want = [x['id'] for x in sorted((x for _, x, _ in alerts.every()[0] if x['airs']), key=lambda x: x['airs'][0])]
+            mine = [(alerts.first(k, x), x) for k, x, _ in alerts.every()[0] if k in PRESETS['alerts'][p]['stations']]
+            want = [x['id'] for t, x in sorted((m for m in mine if m[0]), key=lambda m: m[0])]
             check([x['id'] for x in d['alerts']] == want and all((out / x['file']).is_file() and (out / d['stations'][x['key']]['stamp']).is_file() for x in d['alerts']), f"alerts {p}: each alert, with its recording and its station's stamp: {[x['id'] for x in d['alerts']]}")
-            check(all(q['text'] and 0 <= q['at'][0] < q['at'][1] <= x['len'] + 1 for x in d['alerts'] for q in x['parts']) and all(('test' in x['id']) != bool(x['link']) for x in d['alerts']), f'alerts {p}: the words, their places and the bulletins')
+            check(all(q['text'] and 0 <= q['at'][0] < q['at'][1] <= x['len'] + 1 for x in d['alerts'] for q in x['parts']) and all(x['id'].endswith(('-test', '-notice')) != bool(x['link']) for x in d['alerts']), f'alerts {p}: the words, their places and the bulletins')
     # a new station's wording from a file
     copy = tmp / 'copy.json'
     copy.write_text(json.dumps({k: v for k, v in PRESETS['beds']['jukebox'].items()}), encoding='utf-8')

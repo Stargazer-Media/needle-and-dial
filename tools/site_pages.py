@@ -30,6 +30,7 @@ import re
 import shutil
 from zoneinfo import ZoneInfo
 
+import alerts
 from ndlib import FEED, ROOT, SITE, TABLE, date_week, feed_link, follow, head_catalog, icon_links, jukebox_christmas, lifted, logo, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
 
 esc = html.escape
@@ -154,8 +155,11 @@ def weather_by(k):
 
 
 def alerts_on(k):
-    """The stations listed in schedule week k that give emergency alerts (alerts/KEY.md, docs/alerts.md)."""
-    return [s for s in stations(k) if (ROOT / 'alerts' / f"{s['key']}.md").exists()]
+    """Whether a station listed in schedule week k gives emergency alerts by then or in the week after (tools/alerts.py,
+    docs/alerts.md): the pages tell of them from the week before the first, as they list a station."""
+    listed = {s['key'] for s in stations(k)}
+    firsts = [alerts.first(key, a) for key, a, _ in alerts.every()[0] if key in listed]
+    return any(t and week_index(t) <= k + 1 for t in firsts)
 
 
 def years(k):
@@ -251,9 +255,9 @@ def about(k, pd, last):
     if wx:
         written += (" So is the weather most stations give between shows: their own city's, as NOAA's records have it for the same date in the year "
                     "one of their shows comes from, and the radio marks that too.")
-    warned = ' and '.join(f"{esc(s['call'])}'s" for s in alerts_on(k))
-    alerts = (f"<p>{warned} emergency alerts are made for the site too: a test each month and, on a few days, a warning the National Weather Service gave "
-              "on that day in 1999, which a computer's voice reads. None is for today, and the real alert tones are never played.</p>\n") if warned else ''
+    warned = ("<p>Some stations break into their programs for emergency alerts, as American stations did in the year each one keeps. They're made for the site too: tests, a "
+              "notice of where to tune in an attack and, on a few days, a warning the National Weather Service gave on that date, which a computer's voice reads. "
+              'None is for today, and the real alert tones are never played.</p>\n') if alerts_on(k) else ''
     return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.<span class="app-out"> It can be an app, too: <a href="./#apph">put it on your phone or computer</a>.</span></p>
 <h2>The stations</h2>
 <table class="dial"><thead><tr><th scope="col">Station</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead><tbody>
@@ -268,7 +272,7 @@ def about(k, pd, last):
 <p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 558, 87.9 and 6925 play pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
 <h2>What's synthetic</h2>
 <p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written}</p>
-{alerts}<p>Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
+{warned}<p>Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
 <h2>When something's wrong</h2>
 <p>Press Report by email, under the program's title, while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
 <h2>The code</h2>
@@ -599,9 +603,10 @@ def credits(k, pd):
         out.append('<h2 id="weather">The weather</h2><p>The weather reports are written for the site from the public-domain records of the '
                    '<a href="https://www.ncei.noaa.gov/">National Centers for Environmental Information</a>, part of NOAA: its Global Historical Climatology Network Daily and Integrated Surface Database.</p>')
     if alerts_on(k):
-        out.append('<h2 id="alerts">The emergency alerts</h2><p>The warnings are the National Weather Service\'s own of 1999, in the public domain and shortened for the air, '
+        out.append('<h2 id="alerts">The emergency alerts</h2><p>The warnings are the National Weather Service\'s own, in the public domain and shortened for the air, '
                    'from the bulletins kept by the <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a> at Iowa State University. '
-                   'The computer\'s voice is made with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>.</p>')
+                   'The tests use the words the FCC and Los Angeles County gave stations for theirs. '
+                   'The computer\'s voice of 1999 is made with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>, and that of 2007 and 2010 with Kokoro.</p>')
     seen = set()
     for s in listed:
         c = catalog(s['key'])
