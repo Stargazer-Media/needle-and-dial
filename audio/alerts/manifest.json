@@ -1,6 +1,590 @@
 {
  "note": "The emergency alerts' recordings, made by tools/alerts.py from alerts/*.md (docs/alerts.md): what each was made from, where it ends, its parts, and the most of an alert's real tones in it, which stays near none.",
  "alerts": {
+  "whodunit-notice": {
+   "file": "whodunit-notice.mp3",
+   "sha256": "024587092ab2688b7ffb77dff34703d7d6c452ba8ef4861efa34f5d3b66baf3b",
+   "copy": "0f161ca058",
+   "end": 32.78,
+   "parts": [
+    [
+     "announcer",
+     0.15,
+     23.48
+    ],
+    [
+     "announcer",
+     23.98,
+     32.72
+    ]
+   ],
+   "tones": [
+    0.036,
+    0.008
+   ],
+   "voice": "am_adam",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "twelve forty",
+     "1240"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "twelve forty conelrad",
+     "1240 connellrad"
+    ]
+   ]
+  },
+  "midnight-test": {
+   "file": "midnight-test.mp3",
+   "sha256": "8a37feaaf7a9a2bf8d7fa6f4a4fa366f77757f089e99c5d70b6e1fa54d91c264",
+   "copy": "60e846225c",
+   "end": 68.85,
+   "parts": [
+    [
+     "announcer",
+     0.15,
+     17.84
+    ],
+    [
+     "carrier",
+     18.34,
+     33.34
+    ],
+    [
+     "announcer",
+     33.94,
+     68.79
+    ]
+   ],
+   "tones": [
+    0.053,
+    0.011
+   ],
+   "voice": "af_nicole",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "stations",
+     "station"
+    ]
+   ]
+  },
+  "rocket-notice": {
+   "file": "rocket-notice.mp3",
+   "sha256": "a9dfb7c42dcb3df3cf11760793cb7c4673905f6fc1915a579fe2b554576e6b54",
+   "copy": "c9fa2d3ba4",
+   "end": 31.35,
+   "parts": [
+    [
+     "announcer",
+     0.15,
+     22.35
+    ],
+    [
+     "announcer",
+     22.85,
+     31.29
+    ]
+   ],
+   "tones": [
+    0.006,
+    0.003
+   ],
+   "voice": "bm_daniel",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "twelve forty",
+     "1240"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "twelve forty conelrad",
+     "1240 conrad"
+    ]
+   ]
+  },
+  "saddle-notice": {
+   "file": "saddle-notice.mp3",
+   "sha256": "10dba9341369171fe414955b68672a4889cd577ed652683b9176d97321fb962d",
+   "copy": "1207651e72",
+   "end": 39.34,
+   "parts": [
+    [
+     "announcer",
+     0.15,
+     28.49
+    ],
+    [
+     "announcer",
+     28.99,
+     39.29
+    ]
+   ],
+   "tones": [
+    0.027,
+    0.002
+   ],
+   "voice": "am_michael",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "twelve forty",
+     "1240"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "twelve forty conelrad",
+     "1240 connellrad"
+    ]
+   ]
+  },
+  "mission-test": {
+   "file": "mission-test.mp3",
+   "sha256": "a8263d3624c8d0852f824305821365a831ee67955f6aa762574e3b9c12e62a50",
+   "copy": "6b15cda7e3",
+   "end": 45.53,
+   "parts": [
+    [
+     "announcer",
+     0.15,
+     9.19
+    ],
+    [
+     "carrier",
+     9.69,
+     24.69
+    ],
+    [
+     "announcer",
+     25.29,
+     45.48
+    ]
+   ],
+   "tones": [
+    0.015,
+    0.014
+   ],
+   "voice": "am_eric",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": []
+  },
+  "freeform-test": {
+   "file": "freeform-test.mp3",
+   "sha256": "96bc542123bdac81e029f73ee2faf70a6701ba568c83f8ab5775b6ba7cb9485c",
+   "copy": "6380dbdb9d",
+   "end": 33.06,
+   "parts": [
+    [
+     "announcer",
+     0.15,
+     7.5
+    ],
+    [
+     "bells",
+     8.0,
+     10.28
+    ],
+    [
+     "announcer",
+     10.63,
+     33.0
+    ]
+   ],
+   "tones": [
+    0.016,
+    0.002
+   ],
+   "voice": "af_bella",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": []
+  },
+  "freeform-2010-01-19": {
+   "file": "freeform-2010-01-19.mp3",
+   "sha256": "e27aca807aabaa85cc49bcb196fe69fed1e7b66515ac5b1e6c66e6ea61e371c0",
+   "copy": "6c0a3f41cd",
+   "end": 61.38,
+   "parts": [
+    [
+     "bells",
+     0.15,
+     2.43
+    ],
+    [
+     "announcer",
+     2.78,
+     16.41
+    ],
+    [
+     "computer",
+     16.91,
+     47.31
+    ],
+    [
+     "bells",
+     47.76,
+     48.78
+    ],
+    [
+     "announcer",
+     49.13,
+     61.33
+    ]
+   ],
+   "tones": [
+    0.047,
+    0.005
+   ],
+   "voice": "af_bella",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "twelve thirty two",
+     "1232"
+    ],
+    [
+     "you are",
+     "youre"
+    ]
+   ]
+  },
+  "freeform-2010-02-06": {
+   "file": "freeform-2010-02-06.mp3",
+   "sha256": "7c61b78d34bbf253dd6aadd62d827965b088ae4c933295e05267775b5d99e197",
+   "copy": "03e952c0e9",
+   "end": 71.71,
+   "parts": [
+    [
+     "bells",
+     0.15,
+     2.43
+    ],
+    [
+     "announcer",
+     2.78,
+     18.96
+    ],
+    [
+     "computer",
+     19.46,
+     57.76
+    ],
+    [
+     "bells",
+     58.21,
+     59.23
+    ],
+    [
+     "announcer",
+     59.58,
+     71.65
+    ]
+   ],
+   "tones": [
+    0.034,
+    0.008
+   ],
+   "voice": "af_bella",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "tujunga",
+     "tunga"
+    ],
+    [
+     "ca ada",
+     "cuyatta"
+    ]
+   ]
+  },
+  "freeform-2010-10-19": {
+   "file": "freeform-2010-10-19.mp3",
+   "sha256": "bfb8328fc63ca39f18bfb2ec5d2ee1304653acdcffaeddafefe7d0584c7966fb",
+   "copy": "75ba8ebee4",
+   "end": 70.76,
+   "parts": [
+    [
+     "bells",
+     0.15,
+     2.43
+    ],
+    [
+     "announcer",
+     2.78,
+     17.15
+    ],
+    [
+     "computer",
+     17.65,
+     56.24
+    ],
+    [
+     "bells",
+     56.69,
+     57.71
+    ],
+    [
+     "announcer",
+     58.06,
+     70.7
+    ]
+   ],
+   "tones": [
+    0.049,
+    0.006
+   ],
+   "voice": "af_bella",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": []
+  },
+  "tapers-test": {
+   "file": "tapers-test.mp3",
+   "sha256": "d653e9fda4d3bb9e2af8697eb3190d22c132e5ffa1b5ff7bb479986d27356007",
+   "copy": "46c710f62c",
+   "end": 29.8,
+   "parts": [
+    [
+     "announcer",
+     0.15,
+     6.46
+    ],
+    [
+     "bells",
+     6.96,
+     9.24
+    ],
+    [
+     "announcer",
+     9.59,
+     29.74
+    ]
+   ],
+   "tones": [
+    0.039,
+    0.004
+   ],
+   "voice": "bf_lily",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "",
+     "thank you"
+    ]
+   ]
+  },
+  "tapers-2007-09-01": {
+   "file": "tapers-2007-09-01.mp3",
+   "sha256": "4e71aedc29b6187260dbddeab4a11cc2975407c0d214ece0ff6e2662840824d9",
+   "copy": "a3da99b5d6",
+   "end": 60.95,
+   "parts": [
+    [
+     "bells",
+     0.15,
+     2.43
+    ],
+    [
+     "announcer",
+     2.78,
+     14.66
+    ],
+    [
+     "computer",
+     15.16,
+     48.49
+    ],
+    [
+     "bells",
+     48.94,
+     49.96
+    ],
+    [
+     "announcer",
+     50.31,
+     60.9
+    ]
+   ],
+   "tones": [
+    0.054,
+    0.006
+   ],
+   "voice": "bf_lily",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "zero pm",
+     "p m"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "",
+     "hundred"
+    ],
+    [
+     "",
+     "angeles"
+    ]
+   ]
+  },
+  "tapers-2007-09-21": {
+   "file": "tapers-2007-09-21.mp3",
+   "sha256": "3f31b6fd034a5652780b13dd6190e0753857199737bd6a62cc5827a43341bbb9",
+   "copy": "f0e67e4d3e",
+   "end": 70.19,
+   "parts": [
+    [
+     "bells",
+     0.15,
+     2.43
+    ],
+    [
+     "announcer",
+     2.78,
+     15.64
+    ],
+    [
+     "computer",
+     16.14,
+     56.89
+    ],
+    [
+     "bells",
+     57.34,
+     58.36
+    ],
+    [
+     "announcer",
+     58.71,
+     70.14
+    ]
+   ],
+   "tones": [
+    0.025,
+    0.008
+   ],
+   "voice": "bf_lily",
+   "made": {
+    "model": "hexgrad/Kokoro-82M",
+    "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "kokoro": "0.9.4",
+    "espeak-ng": "1.52.0"
+   },
+   "off": [
+    [
+     "ten thirty five",
+     "1035"
+    ],
+    [
+     "",
+     "storm"
+    ],
+    [
+     "ten forty five",
+     "1045"
+    ],
+    [
+     "ten fifty five",
+     "1055"
+    ],
+    [
+     "eleven ten",
+     "1110"
+    ],
+    [
+     "eleven fifteen",
+     "1115"
+    ]
+   ]
+  },
   "kotw-test": {
    "file": "kotw-test.mp3",
    "sha256": "4780b52f0a7efa1e3464ddd0373cda2a360c5725068b70506975d789d3626018",
