@@ -51,6 +51,7 @@
     "Thank you for tuning in."],
    "popup": "840"},
   {"date": "2027-01-05", "title": "Emergency alerts are now on your dial",
+   "picture": {"name": "alerts", "alt": "\"This is only a test.\" The words stand beside the building of KAPO, Mission Control 1200: a big radio dish on a long, low house."},
    "text": [
     "Starting today, seven of our stations break into their programs for emergency alerts, just as real radio stations in the U.S. do. Most are tests. The first one will air today on Free Form 93.3 at 1:25 PM Eastern.",
     "[Free Form 93.3](93.3) (2010) and [The Taper's Section 101.9](101.9) (2007) test the Emergency Alert System once a month. [Midnight 760](760) (1965) and [Mission Control 1200](1200) (1971) have the weekly test of the system before it: \"This is only a test.\" On [Whodunit 640](640), [Rocket 900](900), and [Prairie 1070](1070), it's 1954, so once a month they tell you where to tune if the commies were invading.",

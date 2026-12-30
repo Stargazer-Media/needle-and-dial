@@ -118,13 +118,15 @@ p{position:absolute;left:52px;top:306px;margin:0;font-weight:700;font-size:37px;
 // ---- The posts' pictures
 // Each is what its post is about, in the inks it has on the site: the posters of its stations side by side, as they hang on
 // the wall (DESIGN.md), each with a line under its call letters, its name unless there's another, and one on its band, and
-// over them, on a plate of plain paper, what they share (plate); every station's at once (all); or the site's own logo or
-// RSS's, printed as a building is (mark). By night every one is another print, as everything on the site is.
+// over them, on a plate of plain paper, what they share (plate); every station's at once (all); or one thing by itself, with
+// what it says beside it (mark, say): the site's own logo or RSS's, printed as a building is, or a station's building. By
+// night every one is another print, as everything on the site is.
 const POST = { w: 1200, h: 600, band: 86 };
 const POSTS = {
   rss: { mark: 'rss' },
   pirates: { on: [['am558', '', '558 AM'], ['fm879', '', '87.9 FM']] },
   classics: { on: ['laugh', 'whodunit', 'midnight', 'rocket', 'saddle'] },
+  alerts: { mark: 'mission', say: '<h1 style="top:52px">This is<br>only a<br>test.</h1>' }, // the weekly test's own words, 1971's
   welcome: { all: true },
   840: { on: [['kotw', '', 'Sunrise to sunset'], ['wemp', '', 'Sunset to sunrise']], plate: '840 <i>AM</i>' },
   // The weather those stations give on the day itself, 11 January (weather/): the day's high, and what the air was full of
@@ -148,7 +150,8 @@ function postCard(name, night) {
   const letters = (S) => `background:${inks(S).call};-webkit-mask-image:url(${data('image/svg+xml', ROOT, 'posters', S.key + '-call.svg')})`;
   const on = P.all ? [...STATIONS.map((S) => [S.key]), ['logo']] : (P.on || []).map((x) => (Array.isArray(x) ? x : [x, '', String(byKey(x).f)])).map(([key, say, ...x]) => [key, say || (P.on && P.on.length < 4 ? nameOf(byKey(key)) : ''), ...x]);
   const w = P.all ? 200 : POST.w / on.length, few = on.length < 4;
-  const body = P.mark ? `<div class="mark" style="background:${pic(name)}">${P.say || ''}</div>`
+  const one = byKey(P.mark); // whose poster it is, where it's a station's
+  const body = P.mark ? `<div class="mark" style="background:${pic(name)}${one ? `;color:${inks(one).key}` : ''}">${P.say || ''}${one ? `<i class="call" style="${letters(one)}"></i>` : ''}</div>`
     : P.all ? on.map(([key], i) => `<div class="tile" style="left:${(i % 6) * w}px;top:${Math.floor(i / 6) * w}px;background:${pic(`${name}-${key}`)}">${key === 'logo' ? '' : `<i class="call" style="${letters(byKey(key))}"></i>`}</div>`).join('')
       : on.map(([key, say, foot, kind], i) => { const S = byKey(key), I = inks(S); return `<div class="col" style="left:${i * w}px;color:${I.key};background:${pic(`${name}-${key}`)}">${kind === 'snow' ? snow(w, paper) : ''}<i class="call" style="${letters(S)}"></i><b>${say}</b><span style="background:${I.key};color:${I.ground}">${esc(foot)}</span></div>`; }).join('') + (P.plate ? `<div class="plate" style="background:${paper};color:${byKey(on[0][0]).inks[3]}">${P.plate}</div>` : '');
   return `<!doctype html><meta charset="utf-8"><style>${TYPE}
@@ -158,7 +161,7 @@ body{width:${POST.w}px;height:${POST.h}px}.col,.tile{position:absolute;overflow:
 .col span{position:absolute;inset:auto 0 0;height:${POST.band}px;display:grid;place-items:center;font-weight:900;font-stretch:118%;font-size:50px;line-height:1;letter-spacing:-.04em}
 .tile{width:${w}px;height:${w}px}.tile .call{left:12px;top:12px;width:112px;height:30px}
 .plate{position:absolute;left:50%;top:${few ? 236 : 126}px;transform:translateX(-50%);padding:14px 26px 17px;font-weight:900;font-stretch:118%;font-size:96px;line-height:.9;letter-spacing:-.045em;white-space:nowrap}.plate i{font-style:normal;font-size:.5em}
-.mark{position:absolute;inset:0;color:${night ? lifted(LOGO[0]) : LOGO[3]}}.mark h1{position:absolute;left:44px;top:120px;margin:0;font-weight:900;font-stretch:125%;font-size:140px;line-height:.86;letter-spacing:-.055em}.mark p{position:absolute;left:52px;top:380px;margin:0;font-weight:700;font-size:40px;line-height:1.2;letter-spacing:-.015em}
+.mark{position:absolute;inset:0;color:${night ? lifted(LOGO[0]) : LOGO[3]}}.mark h1{position:absolute;left:44px;top:120px;margin:0;font-weight:900;font-stretch:125%;font-size:140px;line-height:.86;letter-spacing:-.055em}.mark .call{left:50px;bottom:44px;width:300px;height:64px;-webkit-mask-position:0 100%}.mark p{position:absolute;left:52px;top:380px;margin:0;font-weight:700;font-size:40px;line-height:1.2;letter-spacing:-.015em}
 </style>${body}`;
 }
 // What tools/posters.py prints under a post's picture, by day or by night: [its name, whose, its size, where the picture
