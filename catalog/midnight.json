@@ -379,6 +379,7 @@
 {"i":"TSP431102","n":"Suspense","e":[
 "Suspense 1943-11-02 Statement of Employee Henry Wilson NETWORK.mp3|1777|Statement of Employee Henry Wilson|1943-11-02"]},
 {"i":"BDP_Suspense","n":"Suspense","e":[
+"Suspense 40-07-22 The Lodger CBS FORCAST #4 SHOW.mp3|1770|The Lodger (Forecast)|1940-07-22",
 "Suspense 43-12-09 The Night Reveals THURS.mp3|1770|The Night Reveals|1943-12-09",
 "Suspense 43-12-16 Wet Saturday (2nd broadcast) THURS.mp3|1770|Wet Saturday|1943-12-16",
 "Suspense 44-01-20 A World of Darkness THURS.mp3|1770|A World of Darkness|1944-01-20",
@@ -436,7 +437,6 @@
 "Suspense 58-04-06 Just One Happy Little Family (AFRS).mp3|1440|Just One Happy Little Family|1958-04-06",
 "Suspense 58-04-20 Alibi Me (AFRS).mp3|1458|Alibi Me|1958-04-20",
 "Suspense 58-06-22 The Last Kilometer (AFRS).mp3|1504|The Last Kilometer|1958-06-22",
-"Suspense 58-07-13 The Long Night.mp3|1770|The Long Night|1958-07-13",
 "Suspense 59-03-15 Death in Box 234.mp3|1470|Death in Box 234|1959-03-15",
 "Suspense 59-03-22 Script By Mark Brady.mp3|1493|Script by Mark Brady|1959-03-22",
 "Suspense 59-06-21 Ivy is A Lovely Name.mp3|1495|Ivy Is a Lovely Name For A Girl|1959-06-21",
@@ -466,7 +466,8 @@
 {"i":"440420","n":"Suspense","e":[
 "Suspense 1944-04-20 The Palmer Method EC NETWORK.mp3|1770|The Palmer Method|1944-04-20"]},
 {"i":"SuspenseRoma43to44","n":"Suspense","e":[
-"Suspense_1944-05-04_The_Dark_Tower_wOrsonWelles UPGRADE-3 EC Thursday.mp3|1778|The Dark Tower|1944-05-04"]},
+"Suspense_1944-05-04_The_Dark_Tower_wOrsonWelles UPGRADE-3 EC Thursday.mp3|1778|The Dark Tower|1944-05-04",
+"Suspense_1944-06-01_FugueInCMinor_wVPrice-ILupino EC Thursday.mp3|1779|Fugue in C-Minor|1944-06-01"]},
 {"i":"OTRR_Suspense_Singles_By_Year_1944","n":"Suspense","e":[
 "Suspense 440518 092 Donovan's Brain, Part One (128-44) 28258 29m48s.mp3|1788|Donovan's Brain, Part One|1944-05-18",
 "Suspense 440608 095 Case History on Edgar Lowndes (128-44) 28494 30m03s.mp3|1803|Case History on Edgar Lowndes|1944-06-08"]},
@@ -1291,6 +1292,8 @@
 "Suspense 1962-09-23 At the Point of a Needle NETWORK WROW.mp3|1440|At the Point of a Needle|1962-09-23"]},
 {"i":"TSP620930","n":"Suspense","e":[
 "Suspense 1962-09-30 Devilstone NETWORK WROW.mp3|1486|Devilstone|1962-09-30"]},
+{"i":"SUSPENSE5","n":"Suspense","e":[
+"510315StrangeForAKiller.mp3|1350|Strange, for a Killer|1951-03-15"]},
 {"i":"OTRR_Escape_Singles","n":"Escape","e":[
 "Escape_47-07-07_-001-_The_Man_Who_Would_Be_King_-Raymond_Lawrence-.mp3|1775|The Man Who Would Be King (Raymond Lawrence)|1947-07-07",
 "Escape_47-07-14_-002-_Operation_Fleur_De_Lys.mp3|1771|Operation Fleur De Lys|1947-07-14",
@@ -1448,7 +1451,6 @@
 "Escape_54-07-17_-218-_Eye_of_Evil.mp3|1771|Eye of Evil|1954-07-17",
 "Escape_54-07-24_-219-_Flood_on_the_Goodwins_-Vic_Perrin-.mp3|1710|Flood on the Goodwins (Vic Perrin)|1954-07-24",
 "Escape_54-07-31_-220-_Night_of_the_Guns.mp3|1440|Night of the Guns|1954-07-31",
-"Escape_54-08-07_-221-_The_Price_of_the_Head_-Hans_Conreid-.mp3|1770|The Price of the Head (Hans Conreid)|1954-08-07",
 "Escape_54-08-14_-222-_The_Coward.mp3|1763|The Coward|1954-08-14",
 "Escape_54-08-21_-223-_Two_and_Two_Make_Four.mp3|1775|Two and Two Make Four|1954-08-21",
 "Escape_54-08-28_-224-_The_King_of_Owanatu.mp3|1744|The King of Owanatu|1954-08-28",
@@ -1517,7 +1519,7 @@
 "Escape_510718_145_Macao_64-44_29m27s_13810.mp3|1768|Macao|1951-07-18",
 "Escape_510801_147_The_Gladiator_64-44_29m24s_13787.mp3|1765|The Gladiator|1951-08-01"]},
 {"i":"Escape_page3","n":"Escape","e":[
-"Escape_521019_153_Price_Of_The_Head_64-44_29m23s_13780.mp3|1764|The Price of the Head (William Conrad)|1952-10-19",
+"Escape_521019_153_Price_Of_The_Head_64-44_29m23s_13780.mp3|1764|The Price of the Head|1952-10-19",
 "Escape_530426_180_The_Derelick_64-44_29m21s_13760.mp3|1761|The Derelict|1953-04-26",
 "Escape_530510_182_The_Vessel_Of_Wrath_64-44_29m22s_13773.mp3|1763|The Vessel of Wrath|1953-05-10",
 "Escape_540911_226_Carnival_In_Vienna_64-44_29m43s_13935.mp3|1784|Carnival in Vienna|1954-09-11"]},
@@ -1576,7 +1578,6 @@
 "Whistler_46-04-01_ep201_Three_Times_a_Sinner.mp3|1771|Three Times a Sinner|1946-04-01",
 "Whistler_46-04-08_ep202_Terror_Stricken.mp3|1773|Terror Stricken|1946-04-08",
 "Whistler_46-05-06_ep206_Bright_Horizon.mp3|1472|Bright Horizon|1946-05-06",
-"Whistler_46-05-20_ep208_Broken_Chain.mp3|1753|Broken Chain|1946-05-20",
 "Whistler_46-07-15_ep216_Custom_Built_Blond.mp3|1777|Custom Built Blond|1946-07-15",
 "Whistler_46-08-05_ep219_Bullet_Proof.mp3|1728|Bullet Proof|1946-08-05",
 "Whistler_46-08-19_ep221_Delivery_Guaranteed.mp3|1770|Delivery Guaranteed|1946-08-19",
@@ -1584,7 +1585,6 @@
 "Whistler_47-01-13_ep242_The_Choice.mp3|1771|The Choice|1947-01-13",
 "Whistler_47-01-27_ep244_Night_Melody.mp3|1771|Night Melody|1947-01-27",
 "Whistler_47-02-03_ep245_Seven_Steps_to_Murder.mp3|1772|Seven Steps to Murder|1947-02-03",
-"Whistler_47-02-12_epxxx_Seven_Steps_To_Murder_-_East_Coast_Broadcast.mp3|1281|Seven Steps To Murder (East Coast Broadcast)|1947-02-12",
 "Whistler_47-02-24_ep248_Eight_to_Twelve.mp3|1771|Eight to Twelve|1947-02-24",
 "Whistler_47-04-21_ep256_Backlash.mp3|1771|Backlash|1947-04-21",
 "Whistler_47-05-26_ep261_Fateful_Friday.mp3|1771|Fateful Friday|1947-05-26",
@@ -1619,7 +1619,6 @@
 "Whistler_49-06-26_ep369_Final_Decree.mp3|1769|Final Decree|1949-06-26",
 "Whistler_49-07-10_ep371_Front_Man.mp3|1769|Front Man|1949-07-10",
 "Whistler_49-09-11_ep380_Brief_Pause_for_Murder.mp3|1771|Brief Pause for Murder|1949-09-11",
-"Whistler_49-12-04_ep392_Impulse.mp3|1382|Impulse|1949-12-04",
 "Whistler_50-03-19_ep407_Oriana_Affair.mp3|1764|Oriana Affair|1950-03-19",
 "Whistler_50-04-09_ep410_Dark_Voyage.mp3|1763|Dark Voyage|1950-04-09",
 "Whistler_50-04-23_ep412_Return_with_the_Spray.mp3|1774|Return with the Spray|1950-04-23",
@@ -1689,13 +1688,10 @@
 "Whistler_54-05-30_ep624_That_Cutlerville_Affair.mp3|1434|That Cutlerville Affair|1954-05-30",
 "Whistler_54-07-18_ep631_Mister_Pettibones_Last_Journey.mp3|1471|Mister Pettibone's Last Journey|1954-07-18",
 "Whistler_54-07-25_ep632_Anything_for_a_Friend.mp3|1592|Anything for a Friend|1954-07-25",
-"Whistler_54-10-03_ep642_Stolen_Letter.mp3|1497|Stolen Letter|1954-10-03",
-"Whistler_54-12-12_ep652_The_Prosecutor.mp3|1798|The Prosecutor|1954-12-12",
 "Whistler_55-01-23_ep658_One_Dark_Night.mp3|1600|One Dark Night|1955-01-23",
 "Whistler_55-02-06_ep660_Whirlpool.mp3|1421|Whirlpool|1955-02-06",
 "Whistler_55-02-13_ep661_Element_X.mp3|1271|Element X|1955-02-13",
 "Whistler_55-02-24_ep663_Bright_Boy.mp3|1473|Bright Boy|1955-02-24",
-"Whistler_55-03-03_ep664_The_Alibi_.mp3|1732|The Alibi|1955-03-03",
 "Whistler_55-03-10_ep665_Seven_Steps_to_Murder.mp3|1479|Seven Steps to Murder|1955-03-10",
 "Whistler_55-03-24_ep667_Backfire.mp3|1262|Backfire|1955-03-24",
 "Whistler_55-04-28_ep672_Letters_from_Aaron_Burr.mp3|1465|Letters from Aaron Burr|1955-04-28",
@@ -1707,8 +1703,7 @@
 "Whistler_55-07-07_ep682_The_Big_Prison.mp3|1517|The Big Prison|1955-07-07",
 "Whistler_55-08-18_ep688_A_Present_for_Ricky.mp3|1456|A Present for Ricky|1955-08-18",
 "Whistler_55-08-25_ep689_Little_Red_Book.mp3|1360|Little Red Book|1955-08-25",
-"Whistler_55-09-08_ep690_Design_for_Murder.mp3|1453|Design for Murder|1955-09-08",
-"Whistler_xx-xx-xx_epxxx_Kaleidoscope_epAFRTS.mp3|1810|Kaleidoscope|"]},
+"Whistler_55-09-08_ep690_Design_for_Murder.mp3|1453|Design for Murder|1955-09-08"]},
 {"i":"Whistler1942Sustained","n":"The Whistler","e":[
 "Whistler 1942-05-16 1 Retribution.mp3|1775|Retribution|1942-05-16",
 "Whistler 1942-06-13 5 The Shrunken Head.mp3|1775|Shrunken Head|1942-06-13",
@@ -1796,16 +1791,24 @@
 "Whistler 1946-06-10 211 Quiet Sunday.mp3|1775|Quiet Sunday|1946-06-10",
 "Whistler 1946-06-17 212 The Affair at Stony Ridge NETWORK.mp3|1775|Affair at Stoney Ridge|1946-06-17",
 "Whistler 1946-06-24 213 The Blind Bet.mp3|1775|Blind Bet|1946-06-24"]},
+{"i":"TheWhistler1946","n":"The Whistler","e":[
+"Whistler_460520_Broken_Chain.mp3|1512|Broken Chain|1946-05-20",
+"Whistler_461202_Blind_Impulse.mp3|1752|Blind Impulse|1946-12-02"]},
 {"i":"Whistler1946JulytoSeptember","n":"The Whistler","e":[
 "Whistler 1946-07-01 214 Solid Citizen.mp3|1771|Solid Citizen|1946-07-01",
 "Whistler 1946-07-08 215 Confession.mp3|1775|Confession|1946-07-08",
+"Whistler 1946-07-22 217 Star Shadow AIRCHECK VLQ (edited, clipped open & close).mp3|1451|Star Shadow|1946-07-22",
 "Whistler 1946-07-29 218 Sell-Out.mp3|1775|The Sell-Out|1946-07-29",
 "Whistler 1946-08-12 220 Stolen Murder.mp3|1775|Stolen Murder|1946-08-12",
+"Whistler 1946-08-26 222 Brief Pause for Murder.mp3|1775|Brief Pause for Murder|1946-08-26",
 "Whistler 1946-09-02 223 Stranger in the House.mp3|1776|Stranger in the House|1946-09-02",
 "Whistler 1946-09-09 224 Witness at the Fountain.mp3|1776|Witness at the Fountain|1946-09-09",
 "Whistler 1946-09-16 225 The Brass Ring.mp3|1775|The Brass Ring|1946-09-16"]},
 {"i":"WhistlerSummer1946","n":"The Whistler","e":[
-"Whistler 1946-08-21 SUM46-8 The Broken Chain.mp3|1775|Broken Chain (East Coast Broadcast)|1946-08-21"]},
+"Whistler 1946-07-24 SUM46-4 My Love Comes Home.mp3|1775|My Love Comes Home|1946-04-29",
+"Whistler 1946-08-07 SUM46-6 Lucky Night.mp3|1774|Lucky Night|1946-08-07",
+"Whistler 1946-08-21 SUM46-8 The Broken Chain.mp3|1775|Broken Chain (East Coast Broadcast)|1946-08-21",
+"Whistler 1946-09-25 SUM46-13 Stranger in the House.mp3|1775|Stranger in the House|1946-09-25"]},
 {"i":"Whistler1946OctobertoDecember","n":"The Whistler","e":[
 "Whistler 1946-10-07 228 A Present for Ricky.mp3|1775|A Present for Ricky|1946-10-07",
 "Whistler 1946-10-14 229 Weak Sister NETWORK.mp3|1775|Weak Sister|1946-10-14",
@@ -1863,6 +1866,7 @@
 "Whistler 1948-04-28 309 Tough Guy.mp3|1775|Tough Guy|1948-04-28",
 "Whistler 1948-05-12 311 Chain Reaction.mp3|1775|Chain Reaction|1948-05-12",
 "Whistler 1948-05-19 312 Murder on Margin.mp3|1775|Murder on Margin|1948-05-19",
+"Whistler 1948-05-26 313 Incident at Hemsley AFRS (disc scratch).mp3|1498|Incident at Hemsley|1948-05-26",
 "Whistler 1948-06-02 314 Stranger in the House.mp3|1775|Stranger in the House|1948-06-02",
 "Whistler 1948-06-16 316 Concerto of Death.mp3|1775|Concerto of Death|1948-06-16",
 "Whistler 1948-06-30 317 Small Town Girl.mp3|1775|Small Town Girl|1948-06-30"]},
@@ -1874,6 +1878,7 @@
 "Whistler 1948-08-18 323 Bright Future NETWORK (disc noise).mp3|1775|Bright Future|1948-08-18",
 "Whistler 1948-08-25 324 Trio of Rogues.mp3|1775|Trio of Rogues|1948-08-25",
 "Whistler 1948-09-01 325 Payment in Full.mp3|1775|Payment in Full|1948-09-01",
+"Whistler 1948-09-08 326 The Great Zantini AFRS#38.mp3|1536|The Great Zantini|1948-09-08",
 "Whistler 1948-09-29 329 Conspiracy NETWORK.mp3|1774|Conspiracy|1948-09-29"]},
 {"i":"Whistler1948OctobertoDecember","n":"The Whistler","e":[
 "Whistler 1948-10-03 330 The Big Gamble.mp3|1774|Big Gamble|1948-10-03",
@@ -1927,6 +1932,7 @@
 "Whistler 1949-11-13 388 Incident at Pebble Cove.mp3|1775|Incident at Pebble Cove|1949-11-13",
 "Whistler 1949-11-20 389 Letters from Aaron Burr.mp3|1775|Letters from Aaron Burr|1949-11-20",
 "Whistler 1949-11-27 390 The Clever Mr Farley NETWORK.mp3|1775|Clever Mister Farley|1949-11-27",
+"Whistler 1949-12-04 391 Impulse.mp3|1773|Impulse|1949-12-04",
 "Whistler 1949-12-11 392 Swan Song.mp3|1775|Swan Song|1949-12-11",
 "Whistler 1949-12-18 393 Patroness of Murder.mp3|1775|Patroness of Murder|1949-12-18"]},
 {"i":"Whistler1950JantoMarch","n":"The Whistler","e":[
@@ -2014,8 +2020,13 @@
 {"i":"Whistler1952JulytoDecember","n":"The Whistler","e":[
 "Whistler 1952-07-06 526 Triple Play AUDIO ARTS.mp3|1710|Triple Play|1952-07-06",
 "Whistler 1952-08-03 530 Dark Island NETWORK (clipped close).mp3|1463|Dark Island|1952-08-03",
-"Whistler 1952-10-19 541 The Prosecutor AFRS.mp3|1797|The Prosecutor|1952-10-19"]},
+"Whistler 1952-08-10 531 The Havana Lee AUDIO ARTS AFRTS#99.mp3|1813|The Havana Lee|1952-08-10",
+"Whistler 1952-10-19 541 The Prosecutor AFRS.mp3|1797|The Prosecutor|1952-10-19",
+"Whistler 1952-10-26 542 No Questions Asked AUDIO ARTS AFRTS#101.mp3|1836|No Questions Asked|1952-10-26"]},
 {"i":"Whistler1953Signal","n":"The Whistler","e":[
+"Whistler 1953-01-04 552 The Late Mr Phelps AFRS.mp3|1531|The Late Mr Phelps|1953-01-04",
+"Whistler 1953-08-16 583 Curtain AFRS#287.mp3|1547|The Curtain|1953-08-16",
+"Whistler 1953-09-06 586 Conspiracy At North River AFRS#290.mp3|1535|Conspiracy at North River|1953-09-06",
 "Whistler 1953-11-15 596 Fading Star USAFE.mp3|1345|Fading Star|1953-11-15",
 "Whistler 1953-11-22 597 Perilous Meeting USAFE.mp3|1363|Perilous Meeting|1953-11-22"]},
 {"i":"Whistler1954JanToJune","n":"The Whistler","e":[
@@ -2029,16 +2040,31 @@
 {"i":"Whistler1954Julyto1955February","n":"The Whistler","e":[
 "Whistler 1954-08-01 633 Borrowed Future AFRS#335.mp3|1567|Borrowed Future|1954-08-01",
 "Whistler 1954-08-22 636 Traveling Companion AFRS.mp3|1577|Traveling Companion|1954-08-22",
+"Whistler 1954-09-12 639 Landslide USAFE.mp3|1395|Landslide|1954-09-12",
 "Whistler 1954-09-19 640 Song Team AFRS#342.mp3|1539|Song Team|1954-09-19",
 "Whistler 1954-10-17 644 Last Request AFRS#346.mp3|1790|Last Request|1954-10-17",
 "Whistler 1955-02-20 662 Undercurrent AFRS#366.mp3|1542|Undercurrent|1955-02-20"]},
 {"i":"whistlerUSAFEairchecks","n":"The Whistler","e":[
+"Whistler 540711 Out of the Past USAFE home mic rec VLQ.mp3|1352|Out of the Past|1954-07-11",
 "Whistler 540829 Quadrangle USAFE.mp3|1387|Quadrangle|1954-08-29",
+"Whistler 541010 Stolen Letter USAFE.mp3|1514|Stolen Letter|1954-10-03",
+"Whistler 550303 Alibi USAFE.mp3|1258|The Alibi|1955-03-03",
+"Whistler 550317 A Matter of Odds USAFE.mp3|1262|A Matter of Odds|1955-03-17",
 "Whistler 550331 The Ambassador USAFE.mp3|1264|The Ambassador|1955-03-31",
+"Whistler 550414 A Trip to Aunt Sarah's USAFE.mp3|1242|Trip to Aunt Sarah's|1955-04-14",
 "Whistler 550421 Incident at Chalk Point USAFE.mp3|1273|Incident at Chalk Point|1955-04-21",
 "Whistler 550512 Night Melody USAFE.mp3|1259|Night Melody|1955-05-12",
+"Whistler 550616 The Two Lives of Colby Fletcher USAFE.mp3|1271|Two Lives of Colby Fletcher|1955-06-16",
 "Whistler 550804 The Havana Lee USAFE.mp3|1340|The Havana Lee|1955-08-04",
 "Whistler 550811 Marked Man USAFE.mp3|1309|Marked Man|1955-08-11"]},
+{"i":"WhistlerHFC","n":"The Whistler","e":[
+"Whistler 1947-09-17 HFC-28 Death and the Emperor AUDIO ARTS AFRTS#113.mp3|1807|Death and the Emperor|1947-09-17",
+"Whistler 1947-11-12 HFC-36 The Stolen Chance.mp3|1751|The Stolen Chance|1947-11-12",
+"Whistler 1947-12-03 HFC-39 The Professor And The Fox AUDIO ARTS.mp3|1625|The Professor and the Fox|1947-12-03",
+"Whistler 1948-05-05 HFC-61 A Concerto For Death WCBS-NY AIRCHECK.mp3|1785|Concerto of Death (East Coast Broadcast)|1948-05-05"]},
+{"i":"Whistler1955National","n":"The Whistler","e":[
+"Whistler 1955-04-07 NATL-7 Search for an Unknown USAFE (dialogue dropouts @12m21s,16m,20m).mp3|1272|Search for an Unknown|1955-04-07",
+"Whistler 1955-06-23 NATL-18 The Cliffs of Weyrum USAFE.mp3|1271|The Cliffs of Wayrum|1955-06-23"]},
 {"i":"OTRR_Inner_Sanctum_Mysteries_Singles","n":"Inner Sanctum Mysteries","e":[
 "Inner Sanctum  41-01-07 Amazing Death Of Mrs Putnam.mp3|1516|Amazing Death Of Mrs Putnam|1941-01-07",
 "Inner Sanctum  41-08-03 The Tell-Tale Heart.mp3|1599|The Tell-Tale Heart|1941-08-03",
@@ -2150,6 +2176,7 @@
 "Inner Sanctum  52-09-21 The Corpse Nobody Loved.mp3|1404|The Corpse Nobody Loved|1952-09-21",
 "Inner Sanctum  52-09-28 The Dead Walk at Night.mp3|1386|The Dead Walk at Night|1952-09-28"]},
 {"i":"TheInnerSanctum19411943","n":"Inner Sanctum Mysteries","e":[
+"Inner_Sanctum_410211_Mystery_of_the_Howling_Dog.mp3|1921|The Mystery of the Howling Dog|1941-02-11",
 "Inner_Sanctum_411207_Island_of_Death.mp3|1783|Island of Death|1941-12-07",
 "Inner_Sanctum_430307_Black_Sea_Gull.mp3|1790|Black Sea Gull|1943-03-07"]},
 {"i":"78cddf46-e116-43d3-b744-30722bbb4d22","n":"Inner Sanctum Mysteries","e":[
@@ -2184,7 +2211,8 @@
 {"i":"9005029a-90e4-4652-bcda-3d1857efb7bd","n":"Inner Sanctum Mysteries","e":[
 "a2247b228fb84d4e799739973e4d5aba3d246e7920aadaef148aed350bcfc9f1.mp3|1513|Pattern for Fear|1949-07-04"]},
 {"i":"TheInnerSanctum1950Thru1952","n":"Inner Sanctum Mysteries","e":[
-"Inner_Sanctum_500123_Hitchhicking_Corpse.mp3|1496|The Hitch-Hiking Corpse|1950-01-23"]},
+"Inner_Sanctum_500123_Hitchhicking_Corpse.mp3|1496|The Hitch-Hiking Corpse|1950-01-23",
+"Inner_Sanctum_510205_Snow_White_Scarf.mp3|1749|The Snow White Scarf|1951-02-05"]},
 {"i":"cb3dd0b2-900c-4491-ba48-116cbc3611cb","n":"Inner Sanctum Mysteries","e":[
 "Inner Sanctum 500130 459 Skeleton Bay - dfeddab39cc7ac6a.mp3|1772|Skeleton Bay|1950-01-30"]},
 {"i":"9f89f2f7-3e65-4db3-a968-c445ce73be45","n":"Inner Sanctum Mysteries","e":[
@@ -2195,17 +2223,22 @@
 "Inner Sanctum 520824 521 No Rest For The Dead - 888655d076d4c75c.mp3|1798|No Rest for the Dead|1952-08-24"]},
 {"i":"bb9de2c6-61e3-41e3-8944-2a7723a503eb","n":"Inner Sanctum Mysteries","e":[
 "Inner_Sanctum_520831_Strange_Passenger - dc07d6972f4bf902.mp3|1431|Strange Passenger|1952-08-31"]},
+{"i":"TheInnerSanctum1945","n":"Inner Sanctum Mysteries","e":[
+"Inner_Sanctum_450306_The_Lost_Refrain.mp3|1322|The Lost Refrain|1945-03-06"]},
+{"i":"5586383b-ed9f-48b6-b99a-455a03f84f3b","n":"Inner Sanctum Mysteries","e":[
+"Inner Sanctum - 48.08.30_Next Time I Live - e114762fee9175d7.mp3|1535|Next Time I Live|1948-08-30"]},
+{"i":"is-750801-onyx-eye","n":"Inner Sanctum Mysteries","e":[
+"IS490411 Murder Off Record Mason Adams Elspeth Eric.mp3|1527|Murder Off the Record|1949-04-11"]},
 {"i":"OTRR_Mysterious_Traveler_Singles","n":"The Mysterious Traveler","e":[
 "Mysterious Traveler 44-02-27 (013) The Good Die Young.mp3|1709|The Good Die Young|1944-02-27",
 "Mysterious Traveler 44-04-09 (019) Beware of Tomorrow.mp3|1650|Beware of Tomorrow|1944-04-09",
 "Mysterious Traveler 44-04-16 (020) The Accusing Corpse.mp3|1678|The Accusing Corpse|1944-04-16",
 "Mysterious Traveler 44-07-02 (031) The Queen of the Cats.mp3|1761|The Queen of the Cats|1944-07-02",
-"Mysterious Traveler 45-03-10 (064) The Case of Charles Foster.mp3|1757|The Case of Charles Foster|1945-03-10",
 "Mysterious Traveler 45-03-24 (066) Death Comes for Adolf Hitler.mp3|1747|Death Comes for Adolph Hitler|1945-03-24",
 "Mysterious Traveler 45-03-31 (067) Murder Goes Free.mp3|1699|Murder Goes Free|1945-03-31",
 "Mysterious Traveler 46-09-01 (075) No One on the Line.mp3|1794|No One on the Line|1946-09-01",
 "Mysterious Traveler 46-09-08 (076) The Symphony of Death.mp3|1730|The Symphony of Death|1946-09-08",
-"Mysterious Traveler 47-01-12 (086) No Grave Can Hold Me.mp3|1775|No Grave Can Hold Me|1947-01-12",
+"Mysterious Traveler 49-06-14 (208) No Grave Can Hold Me.mp3|1733|No Grave Can Hold Me|1947-01-12",
 "Mysterious Traveler 47-03-09 (094) The Woman in Black.mp3|1739|The Woman in Black|1947-03-09",
 "Mysterious Traveler 47-05-25 (105) Mind over Murder.mp3|1808|Mind over Murder|1947-05-25",
 "Mysterious Traveler 47-06-15 (108) Death Is the Judge.mp3|1764|Death Is the Judge|1947-06-15",
@@ -2226,7 +2259,6 @@
 "Mysterious Traveler 48-11-11 (177) Till Death Do Us Part.mp3|1499|Till Death Do Us Part|1948-11-11",
 "Mysterious Traveler 49-01-06 (185) The Devil and the Deep Blue Sea.mp3|1486|The Devil and the Deep Blue Sea|1949-01-06",
 "Mysterious Traveler 49-04-19 (200) Out of the Past.mp3|1509|Out of the Past|1949-04-19",
-"Mysterious Traveler 49-06-14 (208) No Grave Can Hold Me.mp3|1733|No Grave Can Hold Me|1949-06-14",
 "Mysterious Traveler 50-03-14 (246) The Big Brain.mp3|1767|The Big Brain|1950-03-14",
 "Mysterious Traveler 50-04-04 (249) The Man from Singapore.mp3|1784|The Man from Singapore|1950-04-04",
 "Mysterious Traveler 50-04-18 (251) Death at 50 Fathoms.mp3|1769|Death at 50 Fathoms|1950-04-18",
@@ -2243,13 +2275,17 @@
 "Mysterious Traveler 52-06-17 (360) The Green Plague.mp3|1632|The Green Plague|1952-06-17"]},
 {"i":"TheMysteriousTraveler_201611","n":"The Mysterious Traveler","e":[
 "440130_009_The_House_of_Death.mp3|1671|The House of Death|1944-01-30",
-"470907_119_Vacation_from_Life.mp3|1786|Vacation from Life|1947-09-07"]},
+"470907_119_Vacation_from_Life.mp3|1786|Vacation from Life|1947-09-07",
+"480504_152_They_Who_Sleep.mp3|1629|They Who Sleep|1948-05-04",
+"520602_The_Haunted_Trailer.mp3|1796|The Haunted Trailer|1952-06-03"]},
 {"i":"BDP_MysteriousTraveler","n":"The Mysterious Traveler","e":[
 "Mysterious Traveler #042 44-09-24 DEATH LAUGHS LAST (RB REEL 2481).mp3|1691|Death Laughs Last|1944-09-24",
 "Mysterious Traveler #055 45-01-06 THEY WHO SLEEP (RB REEL 2481).mp3|1835|They Who Sleep|1945-01-06",
+"Mysterious Traveler #065 45-03-17 BLOOD MONEY (RB REEL 2481).mp3|1778|The Case of Charles Foster|1945-03-10",
 "Mysterious Traveler #074 46-08-25 Death is the Visitor.mp3|1770|Death Is the Visitor|1946-08-18",
 "Mysterious Traveler #099 47-04-13 Dark Destiny.mp3|1770|Dark, Dark Destiny|1947-04-13",
 "Mysterious Traveler #161 48-07-06 The Man Who Vanished.mp3|1770|The Man Who Vanished|1948-07-06",
+"Mysterious Traveler 49-08-02 The Planet Zevius.mp3|2004|The Planet Zevius|1949-08-02",
 "Mysterious Traveler #225 49-10-11 The Last Survivor-2.mp3|1770|The Last Survivor|1949-10-11",
 "Mysterious Traveler #237 50-01-10 Survival of the Fittest.mp3|1770|Survival of the Fittest|1950-01-10",
 "Mysterious Traveler #241 50-02-07 The Man Who Tried to Save Lincoln.mp3|1770|The Man Who Tried to Save Lincoln|1950-02-07",
@@ -2537,6 +2573,7 @@
 "T5 650528 215 The Protective Circle AFRTS#199.mp3|1454|The Protective Circle|1965-05-28",
 "T5 650531 216 Lake Toplitz AFRTS#200.mp3|1426|Lake Toplitz|1965-05-31",
 "T5 650602 218 Noose of Pearls AFRTS#201.mp3|1502|Noose of Pearls|1965-06-02",
+"T5 650603 219 And Dream No More AFRTS#202.mp3|1253|And Dream No More|1965-06-03",
 "T5 650604 220 Untrue Confession (clipped open) LQ.mp3|1202|Untrue Confession|1965-06-04",
 "T5 650607 221 Two Came Back (sl clipped close).mp3|1210|Two Came Back|1965-06-07",
 "T5 650610 224 The Wishing Stone.mp3|1242|The Wishing Stone|1965-06-10",
@@ -2745,7 +2782,6 @@
 "Molle_1946-04-26_Doctor_and_the_Lunatic.mp3|1772|The Doctor and the Lunatic|1946-04-26",
 "Molle_1946-05-03_Murder_Without_Crime.mp3|1776|Murder Without Crime|1946-05-03",
 "Molle_1946-05-10_Further_Adventures_of_Kenny_Andrews.mp3|1777|The Further Adventures of Kenny Andrews|1946-05-10",
-"Molle_1946-05-31_Witness_for_the_Prosecution_AFRS_MystPhs.mp3|1517|Witness for the Prosecution|1946-05-31",
 "Molle_1946-06-07_Female_of_the_Species_AFRS_MystPhs_210.mp3|1512|Female of the Species|1946-06-07",
 "Molle_1946-06-14_The_Adventure_of_the_Fallen_Angels_AFRS_MystPhs.mp3|1506|Adventure of the Fallen Angels|1946-06-14",
 "Molle_1946-06-21_Hands_of_Mr_Ottermole.mp3|1774|The Hands of Dr Ottermoll|1946-06-21",
@@ -2755,7 +2791,6 @@
 "Molle_1946-11-29_Radio_Patrol.mp3|1847|Radio Patrol|1946-11-29",
 "Molle_1947-01-17_Corpus_Delicti_AFRS_MystPhs.MP3|1481|Corpus Delicti|1947-01-17",
 "Molle_1947-02-07_Bride_Wore_Black.mp3|1765|The Bride Wore Black|1947-02-07",
-"Molle_1947-03-28_Triangle_of_Death.mp3|1755|Triangle of Death|1947-03-28",
 "Molle_1947-04-18_Kenny_Angles_and_the_Queen_of_Diamonds.mp3|1668|Kenny 'Angles' Andrews Returns|1947-04-18",
 "Molle_1947-05-30_Double_Cross.mp3|1776|The Double-Cross|1947-05-30",
 "Molle_1947-07-04_Challenge_to_the_Listener_AFRS_MystPhs.mp3|1512|Challenge to the Listener|1947-07-04",
@@ -2769,6 +2804,10 @@
 "Molle_1948-06-25_Doctor_Discord_2nd_half.mp3|861|Doctor Discord|1948-06-25"]},
 {"i":"f2e9e1cd-20e4-4b3b-9929-b77aa7e31a48","n":"Molle Mystery Theatre","e":[
 "1946-05-17 Mollé Mystery Theatre - Killer, Come Back to Me - 100896269412a660.mp3|1797|Killer, Come Back to Me|1946-05-17"]},
+{"i":"447cee80-dcf2-43be-94ff-4631fbbfe0be","n":"Molle Mystery Theatre","e":[
+"17c5349b995c64367ccc2f83284e6808ab7d19e2191858adc3eaf776ccf5985d.mp3|1488|Witness for the Prosecution|1946-05-31"]},
+{"i":"3923b8d3-40ca-4427-852b-7a3b76fed507","n":"Molle Mystery Theatre","e":[
+"molle_mystery_theater_1948-02-06_triangle_of_death - 2814c8af4030a7e6.mp3|1784|Triangle of Death|1947-03-28"]},
 {"i":"BDP_MMT","n":"Molle Mystery Theatre","e":[
 "Molle Mystery Theatre 47-06-27 - Talk Them To Death.mp3|1905|Talk Them to Death|1947-06-27",
 "Molle Mystery Theatre 48-04-30 Make No Mistake (JD REEL 0884).mp3|1835|Make No Mistake|1948-04-30"]},
@@ -2825,8 +2864,10 @@
 "Obsession 3 The Blackout Killer.mp3|1664|Obsession 3 The Blackout Killer|",
 "Obsession 38 Solitary Genius.mp3|1413|Obsession 38 Solitary Genius|",
 "Obsession 4 Murder Deferred (aka Second Best).mp3|1806|Obsession 4 Murder Deferred|",
-"Obsession 47 Ebb Tide.mp3|1780|Obsession 47 Ebb Tide|",
-"Obsession 48 Little Man of Destiny (aka Napoleon Bonaparte).mp3|1782|Obsession 48 Little Man of Destiny|",
+"Obsession 47 Ebb Tide.mp3|1780|Obsession 47 Ebb Tide|"]},
+{"i":"2b2baf95-459f-4825-82fa-23551279df31","n":"Obsession","e":[
+"5887cc0f5e06e8dcef2e1fd282e1cffb9f1c57dfa3d2b72df485a15511a309a4.mp3|1770|Obsession 48 Little Man of Destiny|"]},
+{"i":"OTRR_Obsession_Singles","n":"Obsession","e":[
 "Obsession 5 Hunting Party (aka Holiday House) (AFRS).mp3|1432|Obsession 5 Hunting Party|",
 "Obsession 51 The Peacock Screen (AFRS).mp3|1532|Obsession 51 The Peacock Screen|",
 "Obsession 52 Kiss Of Kismet.mp3|1348|Obsession 52 Kiss Of Kismet|",

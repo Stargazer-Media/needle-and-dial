@@ -5,7 +5,6 @@
 "Gunsmoke 52-08-30 (019) The Juniper Tree.mp3|1774|The Juniper Tree|1952-08-30",
 "Gunsmoke 52-09-06 (020) The Brothers.mp3|1760|The Brothers|1952-09-06",
 "Gunsmoke 52-09-20 (022) Drop Dead.mp3|1783|Drop Dead|1952-09-20",
-"Gunsmoke 52-10-03 (024) Cain.mp3|1787|Cain|1952-10-03",
 "Gunsmoke 52-10-10 (025) Hinka-Do.mp3|1760|Hinka-Do|1952-10-10",
 "Gunsmoke 52-10-17 (026) Lochinvar.mp3|1778|Lochinvar|1952-10-17",
 "Gunsmoke 52-10-24 (027) The Mortgage.mp3|1791|The Mortgage|1952-10-24",
@@ -102,7 +101,7 @@
 "Gunsmoke 61-04-23 (472) Father and Son.mp3|1214|Father and Son|1961-04-23"]},
 {"i":"gunsmoke-610319-ep-467-joe-phy","n":"Gunsmoke","e":[
 "Gunsmoke 520524 Ep005  Ben Slade's Saloon.mp3|1778|Ben Slade's Saloon|1952-05-24",
-"Gunsmoke 520531 Ep006  Carmen.mp3|1795|Carmen|1952-05-31",
+"Gunsmoke 520517 Ep004  Dodge City Killer.mp3|1779|Carmen|1952-05-31",
 "Gunsmoke 520607 Ep007  Buffalo Hunters.mp3|1789|Buffalo Killers|1952-06-07",
 "Gunsmoke 520712 Ep012  Boughten Bride.mp3|1788|The Boughten Bride|1952-07-12",
 "Gunsmoke 520719 Ep013  Doc Holiday.mp3|1796|Doc Holiday|1952-07-19",
@@ -112,6 +111,7 @@
 "Gunsmoke 520816 Ep017  Lynching.mp3|1781|The Lynching|1952-08-16",
 "Gunsmoke 520823 Ep018  Shakespeare.mp3|1774|Shakespeare|1952-08-23",
 "Gunsmoke 520927 Ep023  Railroad.mp3|1531|The Railroad|1952-09-26",
+"Gunsmoke 530207 Ep042  Cain.mp3|1783|Cain|1952-10-03",
 "Gunsmoke 521031 Ep028  Overland Express.mp3|1784|Overland Express|1952-10-31",
 "Gunsmoke 521107 Ep029  Tara.mp3|1781|Tara|1952-11-07",
 "Gunsmoke 521121 Ep031  Fingered.mp3|1792|Fingered|1952-11-21",
@@ -119,7 +119,6 @@
 "Gunsmoke 521213 Ep034  Post Martin.mp3|1784|Post Martin|1952-12-13",
 "Gunsmoke 530110 Ep038  Word Of Honor.mp3|1781|Word of Honor|1953-01-10",
 "Gunsmoke 530124 Ep040  Old Lady.mp3|1787|The Old Lady|1953-01-24",
-"Gunsmoke 530207 Ep042  Cain.mp3|1783|Cain|1953-02-07",
 "Gunsmoke 530214 Ep043  Round-Up.mp3|1772|The Round-Up|1953-02-14",
 "Gunsmoke 530221 Ep044  Meshougah.mp3|1783|Meshougah|1953-02-21",
 "Gunsmoke 530228 Ep045  Trojan War.mp3|1778|Trojan War|1953-02-28",
@@ -164,7 +163,6 @@
 "Gunsmoke 540320 Ep100  Old Friend.mp3|1471|Old Friend|1954-03-20",
 "Gunsmoke 540327 Ep101  Blood Money.mp3|1474|Blood Money (Sam Edwards)|1954-03-27",
 "Gunsmoke 540403 Ep102  Mr And Mrs Amber.mp3|1472|Mr. and Mrs. Amber (Helen Kleeb)|1954-04-03",
-"Gunsmoke 540410 Ep103  Greater Love.mp3|1469|Greater Love (John Dehner)|1954-04-10",
 "Gunsmoke 540424 Ep105  Murder Warrant.mp3|1477|Murder Warrant|1954-04-24",
 "Gunsmoke 540508 Ep107  Constable.mp3|1477|The Constable|1954-05-08",
 "Gunsmoke 540522 Ep109  Monopoly.mp3|1488|Monopoly|1954-05-22",
@@ -267,6 +265,7 @@
 "Gunsmoke 590830 Ep386  Shooting Stopover.mp3|1709|Shooting Stopover|1959-08-30",
 "Gunsmoke 590906 Ep387  Matt's Decision.mp3|1486|Matt's Decision|1959-09-06",
 "Gunsmoke 600320 Ep415  Constable.mp3|1379|The Constable (Barlett Robinson)|1960-03-20",
+"Gunsmoke 600403 Ep417  Greater Love-Xtalk.mp3|1475|Greater Love (Vic Perrin)|1960-04-03",
 "Gunsmoke 600424 Ep420  Stage Snatch.mp3|1467|Stage Snatch|1960-04-24",
 "Gunsmoke 600508 Ep422  Wrong Man.mp3|1486|Wrong Man|1960-05-08",
 "Gunsmoke 600807 Ep435  Old Fool.mp3|1413|Old Fool|1960-08-07",
@@ -289,6 +288,7 @@
 "Gunsmoke #065 53-07-18 WILD WEST .mp3|1771|Wild West|1953-07-18",
 "Gunsmoke #066 53-07-25 HICKOCK .mp3|1771|Hickock|1953-07-25",
 "Gunsmoke #067 53-08-01 BOY.mp3|1771|Boy|1953-08-01",
+"Gunsmoke 60-04-03 GREATER LOVE (25).mp3|1501|Greater Love (John Dehner)|1954-04-10",
 "Gunsmoke #150 55-02-26 Crack-Up.mp3|1771|Crack-Up (John Dehner)|1955-02-26",
 "Gunsmoke #153 55-03-19 The Mistake.mp3|1770|The Mistake|1955-03-19",
 "Gunsmoke #154 55-03-26 Horse Deal.mp3|1771|Horse Deal|1955-03-26",
@@ -423,7 +423,6 @@
 "Gunsmoke 60-02-28 Prescribed Killing.mp3|1741|Prescribed Killing|1960-02-28",
 "Gunsmoke 60-03-06 Blood Money (28.30).mp3|1710|Blood Money (John Dehner)|1960-03-06",
 "Gunsmoke 60-03-13 The Oaded Gun (24.30).mp3|1471|Unloaded Gun|1960-03-13",
-"Gunsmoke 60-04-03 GREATER LOVE (25).mp3|1501|Greater Love (Vic Perrin)|1960-04-03",
 "Gunsmoke 60-04-10 Dave's Lesson (25).mp3|1501|Dave's Lesson|1960-04-10",
 "Gunsmoke 60-04-17 Solomon River (29).mp3|1741|Solomon River|1960-04-17",
 "Gunsmoke 60-05-01 NETTIE SITTON (25).mp3|1500|Nettie Sitton|1960-05-01",
@@ -462,6 +461,12 @@
 "Gunsmoke 560527 Ep216 Man Hunter - 290da54d3cba2aa0.mp3|1482|Man Hunter|1956-05-27"]},
 {"i":"41720f09-cef0-4fb5-b7f2-d5abbc4d5515","n":"Gunsmoke","e":[
 "Gunsmoke 561111 Ep240 Pretty Mama - b47fb38617c036f7.mp3|1493|Pretty Mama|1956-11-11"]},
+{"i":"c1f854b1-2e76-4454-b411-cd491822a201","n":"Gunsmoke","e":[
+"gunsmoke_1952-05-17_dodge_city_killer - 27fb338a87a0a33a.mp3|1300|Dodge City Killer|1952-05-17"]},
+{"i":"311ce284-362a-41ef-948e-fc69a9948550","n":"Gunsmoke","e":[
+"gunsmoke_1952-06-28_the_ride_back - 4a3e3ed8b1c2ea80.mp3|1775|The Ride Back|1952-06-28"]},
+{"i":"95957770-82ba-4a48-bdcc-5404463768f3","n":"Gunsmoke","e":[
+"Gunsmoke 1960-06-19 (428) Homely Girl AFRTS#399 - 80f764ce0d66fdd5.mp3|1493|Homely Girl|1960-06-19"]},
 {"i":"OTRR_Have_Gun_Singles","n":"Have Gun – Will Travel","e":[
 "Have Gun—Will Travel 1958-11-23 (001) Strange Vendetta.mp3|1469|Strange Vendetta|1958-11-23",
 "Have Gun—Will Travel 1958-11-30 (002) Road to Wickenburg.mp3|1468|Road to Wickenburg|1958-11-30",
@@ -653,6 +658,8 @@
 "Tales of the Texas Rangers 1952-08-31 (93) Misplaced Person.mp3|1772|Misplaced Person|1952-08-31",
 "Tales of the Texas Rangers 1952-09-07 (94) Alibi.mp3|1778|Alibi|1952-09-07",
 "Tales of the Texas Rangers 1952-09-14 (95) Drive-In.mp3|1779|Drive-In|1952-09-14"]},
+{"i":"66ac5ad4-cf29-49b7-aee6-b5dcbc6f20c3","n":"Tales of the Texas Rangers","e":[
+"the_texas_rangers_1950-04-19_just_a_number - 4c9f1bb6353acbdf.mp3|1728|Just a Number|1950-07-08"]},
 {"i":"OTRR_The_Six_Shooter_Singles","n":"The Six Shooter","e":[
 "1953-09-20 Ep 01 Jenny.mp3|1704|Jenny|1953-09-20",
 "1953-09-27 Ep 02 The Coward.mp3|1771|The Coward|1953-09-27",
@@ -877,7 +884,6 @@
 "TheLoneRanger38-10-120891LittleBear.mp3|1701|Little Bear|1938-10-12",
 "TheLoneRanger38-10-140892OldAndyClarksMule.mp3|1762|Old Andy Clark's Mule|1938-10-14",
 "TheLoneRanger38-10-210895OrphansOfTheWest.mp3|1758|Orphans of the West|1938-10-21",
-"TheLoneRanger38-10-240896CourseOfBitterCreek.mp3|1755|Course of Bitter Creek|1938-10-24",
 "TheLoneRanger38-10-260897TheDeserter.mp3|1693|The Deserter|1938-10-26",
 "TheLoneRanger38-10-280898NesterAccused.mp3|1748|Nester Accused|1938-10-28",
 "TheLoneRanger38-10-310899TrailAtElDorado.mp3|1756|Trail at El Dorado|1938-10-31",
@@ -2295,7 +2301,6 @@
 "TheLoneRanger49-12-072635BulletsOnBootHill.mp3|1759|Bullets On Boot Hill|1949-12-07",
 "TheLoneRanger49-12-092636IndianCampaign.mp3|1761|Indian Campaign|1949-12-09",
 "TheLoneRanger49-12-122637TheYoungGentleman.mp3|1762|The Young Gentleman|1949-12-12",
-"TheLoneRanger49-12-142638AtTheCountOfThree.mp3|1749|At the Count of Three|1949-12-14",
 "TheLoneRanger49-12-192640LawmansBadge.mp3|1754|Lawman's Badge|1949-12-19",
 "TheLoneRanger50-02-012659TheAdventureOfTheMissionBellsri.mp3|1209|The Adventure of the Mission Bell (SRI)|1950-02-01",
 "TheLoneRanger50-02-132664TheGaycat.mp3|1765|The Gaycat|1950-02-13",
@@ -2325,7 +2330,6 @@
 "TheLoneRanger50-05-152703TheSquire.mp3|1751|The Squire|1950-05-15",
 "TheLoneRanger50-05-172704MessageInACanteen.mp3|1733|Message in a Canteen|1950-05-17",
 "TheLoneRanger50-05-192705TheHomesteaders.mp3|1741|The Homesteaders|1950-05-19",
-"TheLoneRanger50-05-222706TheTribalTalisman.mp3|1770|The Tribal Talisman|1950-05-22",
 "TheLoneRanger50-05-312710TheSheriffsWife.mp3|1743|The Sheriff's Wife|1950-05-31",
 "TheLoneRanger50-06-052712DoubleCattleDrive.mp3|1756|Double Cattle Drive|1950-06-05",
 "TheLoneRanger50-06-072713TheCimmaronKid.mp3|1776|The Cimmaron Kid|1950-06-07",
@@ -2342,7 +2346,6 @@
 "TheLoneRanger50-08-092740TheSpikedGun.mp3|1766|The Spiked Gun|1950-08-09",
 "TheLoneRanger50-08-112741RanchersInArms.mp3|1752|Ranchers in Arms|1950-08-11",
 "TheLoneRanger50-08-162743SanPedroBoss.mp3|1732|San Pedro Boss|1950-08-16",
-"TheLoneRanger50-08-182744TraitorInTheFold.mp3|1714|Traitor in the Fold|1950-08-18",
 "TheLoneRanger50-08-212745SpecialDelivery.mp3|1612|Special Delivery|1950-08-21",
 "TheLoneRanger50-08-232746FeudOnTheRange.mp3|1738|Feud on the Range|1950-08-23",
 "TheLoneRanger50-08-282748HomerWithTwoGuns.mp3|1710|Homer with Two Guns|1950-08-28",
@@ -2434,7 +2437,6 @@
 "TheLoneRanger52-01-252969UnwelcomeVisitors.mp3|1764|Unwelcome Visitors|1952-01-25",
 "TheLoneRanger52-01-282970SummerDawn.mp3|1791|Summer Dawn|1952-01-28",
 "TheLoneRanger52-01-302971StrangerOnATrain.mp3|1778|Stranger on a Train|1952-01-30",
-"TheLoneRanger52-02-082975TheColdCreekCase.mp3|1742|The Cold Creek Case|1952-02-08",
 "TheLoneRanger52-02-112976ShadowOfDeath.mp3|1744|Shadow of Death|1952-02-11",
 "TheLoneRanger52-02-132977Snowbound.mp3|1750|Snowbound|1952-02-13",
 "TheLoneRanger52-02-152978ParoledMan.mp3|1755|Paroled Man|1952-02-15",
@@ -2592,7 +2594,6 @@
 "TheLoneRanger54-08-273374CrimeWavesri.mp3|1248|Crime Wave (SRI)|1954-08-27",
 "TheLoneRanger54-09-083115DaybreakAtCrossTrails.mp3|1483|Daybreak at Cross Trails|1954-09-08",
 "TheLoneRanger54-09-103116BootsAndABloodhound.mp3|1486|Boots and a Bloodhound|1954-09-10",
-"TheLoneRanger54-09-133117AChurchForPalemos.mp3|1471|A Church for Palemos|1954-09-13",
 "TheLoneRanger54-09-153118PayDirtInOutlaws.mp3|1530|Pay Dirt in Outlaws|1954-09-15",
 "TheLoneRanger54-09-173119TheGunpowder.mp3|1471|The Gunpowder|1954-09-17",
 "TheLoneRanger54-09-203120FreightLineScheme.mp3|1435|Freight Line Scheme|1954-09-20",
@@ -2607,8 +2608,6 @@
 "TheLoneRanger54-10-083128ReturnOfCavendish-GeneralMills.mp3|1437|Return of Cavendish - Buick|1954-10-08",
 "TheLoneRanger54-10-113129Turnabout.mp3|1478|Turnabout|1954-10-11",
 "TheLoneRanger54-10-133130RookieTexasRanger.mp3|1453|Rookie Texas Ranger|1954-10-13",
-"TheLoneRanger54-10-183132ConferenceWithGeneralLee.mp3|1477|Conference with General Lee|1954-10-18",
-"TheLoneRanger54-10-273136TheVigilantes.mp3|1453|The Vigilantes|1954-10-27",
 "TheLoneRanger54-10-293137LoyalBetrayer.mp3|1471|Loyal Betrayer|1954-10-29",
 "TheLoneRanger54-11-013138EndOfTheTrail.mp3|1491|End of the Trail|1954-11-01",
 "TheLoneRanger54-11-033139InkysAdventure.mp3|1514|Inky's Adventure|1954-11-03",
@@ -2637,14 +2636,10 @@
 "TheLoneRanger55-01-213173TwoWeeksToGo.mp3|1421|Two Weeks to Go|1955-01-21",
 "TheLoneRanger55-01-243174TheLastOfTheCarsonGang.mp3|1421|The Last of the Carson Gang|1955-01-24",
 "TheLoneRanger55-01-263175RefundForThunder.mp3|1458|Refund for Thunder|1955-01-26",
-"TheLoneRanger55-01-283176TheEmissary.mp3|1484|The Emissary|1955-01-28",
 "TheLoneRanger55-01-313177HeritageOfTreason.mp3|1383|Heritage of Treason|1955-01-31",
-"TheLoneRanger55-03-143195TheInferno.mp3|1449|The Inferno|1955-03-14",
 "TheLoneRanger55-04-223112StrangersFromTheEast.mp3|1396|Strangers From The East|1955-04-22",
 "TheLoneRanger55-04-253213DanReidsReturn.mp3|1401|Dan Reid's Return|1955-04-25",
 "TheLoneRanger55-04-273214DanReidsFightForLife.mp3|1510|Dan Reid's Fight For Life|1955-04-27",
-"TheLoneRanger55-04-293215TheVindictiveCorrys.mp3|1473|The Vindictive Corrys|1955-04-29",
-"TheLoneRanger55-05-043217MysteryHotel.mp3|1404|Mystery Hotel|1955-05-04",
 "TheLoneRanger55-05-063218DeadlineFive-fifteen.mp3|1428|Deadline Five-Fifteen|1955-05-06",
 "TheLoneRanger55-05-093219Drought.mp3|1546|Drought|1955-05-09",
 "TheLoneRanger55-05-113220RendezvousAtTheLittleBigHorn.mp3|1395|Rendezvous at the Little Big Horn|1955-05-11",
@@ -2734,7 +2729,6 @@
 "TheLoneRanger55-09-153280TheSheepskinCoat.mp3|1344|The Sheepskin Coat|1955-09-15",
 "TheLoneRanger55-09-162782TheWash-out.mp3|1377|The Wash-Out|1955-09-16",
 "TheLoneRanger55-09-193281GoodIndian.mp3|1337|Good Indian|1955-09-19",
-"TheLoneRanger55-09-213282BankRobbery.mp3|1443|Bank Robbery|1955-09-21",
 "TheLoneRanger55-09-222785TheRoadShow.mp3|1396|The Road Show|1955-09-22",
 "TheLoneRanger55-09-232787OldNedsAdventure.mp3|1234|Old Ned's Adventure|1955-09-23",
 "TheLoneRanger55-09-263283TheBlackPatch.mp3|1256|The Black Patch|1955-09-26",
@@ -2789,7 +2783,6 @@
 "TheLoneRanger56-01-063323DeathTrail.mp3|1376|Death Trail|1956-01-06",
 "TheLoneRanger56-01-093324TwoLittleMen.mp3|1374|Two Little Men|1956-01-09",
 "TheLoneRanger56-01-102861DressedToDie.mp3|1443|Dressed to Die|1956-01-10",
-"TheLoneRanger56-01-113325InterruptedJourney.mp3|1282|Interrupted Journey|1956-01-11",
 "TheLoneRanger56-01-122865TheNewNeighbor.mp3|1392|The New Neighbor|1956-01-12",
 "TheLoneRanger56-01-133326WhenDeathWaits.mp3|1391|When Death Waits|1956-01-13",
 "TheLoneRanger56-01-172867HuntersHollow.mp3|1468|Hunter's Hollow|1956-01-17",
@@ -2862,6 +2855,7 @@
 "Lone_Ranger_38-08-26_ep0871_Jailed_for_Rustling.mp3|1761|Jailed for Rustling|1938-08-26",
 "Lone_Ranger_38-10-05_ep0888_Water_For_Cows_and_Sheep.mp3|1693|Maggie McGee's Ranch|1938-10-05",
 "Lone_Ranger_38-10-19_ep0894_A_False_Story.mp3|1742|Bridge Explosion|1938-10-19",
+"Lone_Ranger_38-10-23_ep0896_Indian_Agent_Kidnapped.mp3|1780|Course of Bitter Creek|1938-10-24",
 "Lone_Ranger_39-01-27_ep0937_Tresle_Of_Death.mp3|1743|Trestle of Death|1939-01-27",
 "Lone_Ranger_41-02-14_ep1258_The_Roundup_at_Coronodo.mp3|1757|The Roundup at Coronodo|1941-02-14",
 "Lone_Ranger_41-09-08_ep1346_Two_Men_for_One_Crime.mp3|1769|Two Men for One Crime|1941-09-08",
@@ -2948,14 +2942,22 @@
 "TheLoneRanger48-02-022346BreakneckCanyon - 7b3e7bd706232412.mp3|1751|Breakneck Canyon|1948-02-02"]},
 {"i":"39339ab7-3cb6-4b3b-9718-de75da531458","n":"The Lone Ranger","e":[
 "TheLoneRanger48-02-062348MaHenryTakesAHand - 4b18a430f3c37031.mp3|1775|Ma Henry Takes a Hand|1948-02-06"]},
+{"i":"94fb9c9e-1982-4d6a-b3da-b516456ef9bf","n":"The Lone Ranger","e":[
+"Lone Ranger 49-12-16 2639 Spanish Gold - bcb7a0a882b9bbe1.mp3|1760|At the Count of Three|1949-12-14"]},
 {"i":"12f0f9ea-14a2-4fb5-9af5-173984aa8e30","n":"The Lone Ranger","e":[
 "Lone_Ranger_50-04-03_ep2685_The_Indian_Governor - c9dc2747fa468149.mp3|1725|The Indian Govenor|1950-04-03"]},
+{"i":"826526ad-fc18-42b8-b5c6-c8da82152cec","n":"The Lone Ranger","e":[
+"the_lone_ranger_1945-10-12_the_iron_horse - c9363bc61d41f55d.mp3|1732|The Tribal Talisman|1950-05-22"]},
+{"i":"52ecabae-4918-4ae7-8889-0c67468d1132","n":"The Lone Ranger","e":[
+"the_lone_ranger_19xx-xx-xx_rusty_drake - e765392ff8f912c0.mp3|1679|Traitor in the Fold|1950-08-18"]},
 {"i":"ca8ccf17-18a5-43ab-b812-2b322f44be13","n":"The Lone Ranger","e":[
 "Lone_Ranger_52-01-16_ep2965_Two_Boys_and_Their_Dad - ea7287c76dbbd941.mp3|1758|Two Boys and Their Dad|1952-01-16"]},
 {"i":"a42d7e48-46cf-4a1b-93ed-1b72761bbfdd","n":"The Lone Ranger","e":[
 "Lone_Ranger_52-01-18_ep2966_The_Sheriff_from_Texas - 60273064efd43e50.mp3|1756|The Sheriff from Texas|1952-01-18"]},
 {"i":"0f13e76d-8b77-4179-bef2-71e44a2803c4","n":"The Lone Ranger","e":[
 "Lone_Ranger_52-01-23_ep2968_In_His_Fathers_Footsteps - 189393fbb5116622.mp3|1758|In His Fathers Footsteps|1952-01-23"]},
+{"i":"0a5c8e88-f524-42b5-91b4-9b909d5cadd3","n":"The Lone Ranger","e":[
+"Lone_Ranger_52-02-18_ep2979_The_Lawless_Lawmen - fb09aca12ba2b66c.mp3|1750|The Cold Creek Case|1952-02-08"]},
 {"i":"0e470c70-958b-46bb-af27-fc228aca2bb7","n":"The Lone Ranger","e":[
 "TheLoneRanger52-05-073013TheTurningPoint - c277247a7d5d1501.mp3|1756|The Turning Point|1952-05-07"]},
 {"i":"09be47e8-5404-4059-a0d9-621b21358163","n":"The Lone Ranger","e":[
@@ -2964,14 +2966,304 @@
 "TheLoneRanger53-06-103184TheForestOfMissingMen - f6e1ad5d213d4c94.mp3|1784|The Forest Of Missing Men|1953-06-10"]},
 {"i":"8e7b7d19-26e1-4f18-807a-98dd4d21772a","n":"The Lone Ranger","e":[
 "TheLoneRanger53-06-143186NewMarshalLaw - 1babfea6c645890d.mp3|1788|New Marshal Law|1953-06-14"]},
+{"i":"a9a22bac-e6dc-434f-9878-80ff11378867","n":"The Lone Ranger","e":[
+"Lone_Ranger_53-01-05_ep3117_A_Church_for_Palemos - 8fc041fb47cc7060.mp3|1480|A Church for Palemos|1954-09-13"]},
+{"i":"6efbba38-9b59-4f03-a196-d2b55bc33962","n":"The Lone Ranger","e":[
+"the_lone_ranger_1953-02-18_the_vigilantes - bce54ff5fba544ab.mp3|1475|The Vigilantes|1954-10-27"]},
 {"i":"12b7a5f3-601c-4b76-b97e-bec78eb7b2f7","n":"The Lone Ranger","e":[
 "the_lone_ranger_1955-01-12_trail_of_the_rustling_boss - 453e0270d4753d27.mp3|1496|Trail Of The Rustling Boss|1955-01-12"]},
+{"i":"f39713b1-06a6-4a42-8913-8fd9cee15c2c","n":"The Lone Ranger","e":[
+"Lone Ranger 53-05-22 3176 The Emissary - f6068ae5bff36fe4.mp3|1480|The Emissary|1955-01-28"]},
+{"i":"f53df892-2ac4-42d9-8a7f-ca93fdb27efb","n":"The Lone Ranger","e":[
+"Lone Ranger 53-07-06 3195 The Inferno - 86d97f66e3d25e22.mp3|1458|The Inferno|1955-03-14"]},
+{"i":"e7aa0f7e-af7e-4af1-bc5e-7dd4a2b06b6d","n":"The Lone Ranger","e":[
+"TheLoneRanger46-11-082153MaskedDeputy - e500a64eeb544ad6.mp3|1446|The Vindictive Corrys|1955-04-29"]},
+{"i":"3853e785-812b-41f3-8c42-28e0e38b3135","n":"The Lone Ranger","e":[
+"Lone_Ranger_530826_(3217)_Mystery_Hotel_(OTR) - ff8b92474a8323e3.mp3|1411|Mystery Hotel|1955-05-04"]},
+{"i":"7e5065d8-cd60-4710-9114-a30b66f7e5f3","n":"The Lone Ranger","e":[
+"Lone Ranger 53-02-13 3134 The Sure-Thing Man - 3f441cc017adbaf9.mp3|1473|Bank Robbery|1955-09-21"]},
 {"i":"1137b388-c0fa-41b0-a3e1-fab6295f50c2","n":"The Lone Ranger","e":[
 "TheLoneRanger50-12-202797AsTheArrowPoints - 3c1bcc3fb0217f59.mp3|1760|As the Arrow Points|1955-10-13"]},
+{"i":"b1ce9c52-34ad-4d05-961f-f33deeec0f2c","n":"The Lone Ranger","e":[
+"Lone_Ranger_54-05-05_ep3325_Interrupted_Journey - 6cd92b78d93d9a0b.mp3|1282|Interrupted Journey|1956-01-11"]},
 {"i":"25e62b05-57fc-47e4-9681-13601ad737bb","n":"The Lone Ranger","e":[
 "TheLoneRanger56-02-153341FieryDeathTrap - d267dd5233388161.mp3|1393|Fiery Death Trap|1956-02-15"]},
 {"i":"05a27291-4122-4ec9-a407-bc5454f8753b","n":"The Lone Ranger","e":[
 "TheLoneRanger56-02-232918TheStrayWagon - bffb4cbba0c7ccf1.mp3|1388|The Stray Wagon|1956-02-23"]},
+{"i":"3ab60b41-ec0e-435c-a8bd-81accafe1625","n":"The Lone Ranger","e":[
+"Lone Ranger 44-01-17 1715 The Murder Kid - 49d55c6d50e105b8.mp3|1724|The Murder Kid|1944-01-17"]},
+{"i":"688d7b40-9595-4735-81ea-d5aea05492fa","n":"The Lone Ranger","e":[
+"Lone Ranger 45-02-16 1885 The Brass Whistle - 063d0f9f1957c32f.mp3|1782|The Brass Whistle|1945-02-16"]},
+{"i":"b1fdc0c2-1740-4e1d-8f5d-16a50f8a36ed","n":"The Lone Ranger","e":[
+"Lone Ranger 45-09-07 1970  Gideons Party Night - 000048507a25ee89.mp3|1775|Gideon's Party Night|1945-09-07"]},
+{"i":"f82821cc-a9f1-4592-8d95-978f0d69ff2d","n":"The Lone Ranger","e":[
+"Lone Ranger 46-06-12 2089 Greater Than Fear - c4c351ea96b37634.mp3|1790|Greater Than Fear|1946-06-12"]},
+{"i":"0cdbc983-06a8-42ad-b67d-7021ef3308f9","n":"The Lone Ranger","e":[
+"Lone_Ranger_47-01-17_ep2183_The_Butterfield_Stage-Meteor_II - 6211a9d78c392712.mp3|1774|The Butterfield Stage Meteor II|1947-01-17"]},
+{"i":"d58b743f-0564-4871-9b7d-c5db305ff0f6","n":"The Lone Ranger","e":[
+"Lone_Ranger_47-01-20_ep2184_The_Silver_Bullet_-_Meteor_III - e7e4de6bdcc9b465.mp3|1765|The Silver Bullet Meteor III|1947-01-20"]},
+{"i":"7a38fe80-58bd-4a78-b2d9-0a2ae7e4c510","n":"The Lone Ranger","e":[
+"Lone_Ranger_47-01-22_ep2185_Rays_of_the_Sun_-_Meteor_IV - 386e6d5925fa34bb.mp3|1772|Rays of the Sun Meteor IV|1947-01-22"]},
+{"i":"44e24590-0bff-4034-a6b6-13e3e7bde9d8","n":"The Lone Ranger","e":[
+"Lone Ranger 47-01-24 2186 Spirit Valley - 9da392ec259e60b7.mp3|1799|Spirit Valley|1947-01-24"]},
+{"i":"22347205-e47c-4ca4-8609-db7f7c44d696","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-01-27_my_son_comes_home - ce6aeed30eb7512b.mp3|1789|My Son Comes Home|1947-01-27"]},
+{"i":"72707a48-353d-407b-90cf-c18a8e49c539","n":"The Lone Ranger","e":[
+"Lone Ranger 47-01-29 2188 Tomahawk Cut - 002b18a6649fc833.mp3|1793|Tomahawk Cut|1947-01-29"]},
+{"i":"0713baf5-7744-43b6-a455-f9c46f67f119","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-01-31_stage_line_schemer - f339fe382a18cc54.mp3|1788|Stage Line Schemer|1947-01-31"]},
+{"i":"60477839-36c6-4d9c-bad4-cc9e5ed0f400","n":"The Lone Ranger","e":[
+"Lone Ranger 47-02-10 2193 Silas Turnbulls Legacy - 963c224d7d3c2d25.mp3|1797|Silas Turnbull's Legacy|1947-02-10"]},
+{"i":"e355eb10-9adc-4a99-8d82-64ae322221b4","n":"The Lone Ranger","e":[
+"Lone Ranger 47-02-12 2194 Gunpowders Grave - 8c5e87d010137cfa.mp3|1793|Gunpowder's Grave|1947-02-12"]},
+{"i":"f2ae0a47-6912-4308-8704-efbd3331d3b8","n":"The Lone Ranger","e":[
+"Lone Ranger 47-02-14 2195 The Little Readhead - 4c27a12f387da9da.mp3|1798|The Little Redhead|1947-02-14"]},
+{"i":"53132797-7afe-4e65-b2dd-c9a1dbfa8b15","n":"The Lone Ranger","e":[
+"Lone_Ranger_470217_(2196)_Mine_of_the_Silver_Bullets_(OTR) - 106b9be18ca9431a.mp3|1787|Mine of the Silver Bullets|1947-02-17"]},
+{"i":"6002fc9b-103c-41ce-8ce4-e0475e105523","n":"The Lone Ranger","e":[
+"Lone Ranger 47-02-19 2197 Thunder Moves a Stagecoach - 3e633ecaf9a3cb50.mp3|1792|Thunder Moves a Stagecoach|1947-02-19"]},
+{"i":"3eaaa238-07c5-4fa4-8bba-2ac0b8b66df0","n":"The Lone Ranger","e":[
+"Lone Ranger 47-02-24 2199 Cane Creek Strategy - 73a0092fa995d4c0.mp3|1791|Cane Creek Strategy|1947-02-24"]},
+{"i":"1997dfc8-0fe3-4672-ab2d-a8aa61284f31","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-02-26_lone_ranger_-_pony_rider - 3d9285e0bcc5a1ed.mp3|1793|Pony Rider|1947-02-26"]},
+{"i":"f11fe2ac-2349-4954-87ef-60eb1c78cf08","n":"The Lone Ranger","e":[
+"Lone Ranger 47-02-28 2201 Jacks Horse Blackie - 3bd9aababecb704e.mp3|1794|Jack's Horse Blackie|1947-02-28"]},
+{"i":"d6a1e583-2f41-4b87-8796-5ecc80a043c2","n":"The Lone Ranger","e":[
+"Lone Ranger 470303 2202 Runaway Railroad [Engineer Jim Anderson] - 22049d641ddf3743.mp3|1760|Runaway Railroad|1947-03-03"]},
+{"i":"57c73c45-593c-42ef-88a3-bd79c54f500b","n":"The Lone Ranger","e":[
+"Lone_Ranger_470305_(2203)_Tombstone_(OTR) - dfe48a858e94110c.mp3|1796|Tombstone Newton|1947-03-05"]},
+{"i":"b909ab5e-b5b9-4b0f-bd61-2692a2cb8faf","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-03-07_back_to_the_fold - 9e0534b781fb29d3.mp3|1787|Back to the Fold|1947-03-07"]},
+{"i":"498ac9df-b09a-4178-96e6-76e1cca3afb1","n":"The Lone Ranger","e":[
+"Lone Ranger 47-03-14 2207 Red Clay And Doc Jenkins - aea98adadb5b2035.mp3|1794|Red Clay and Doc Jenkins|1947-03-14"]},
+{"i":"e3e0d7a3-8265-4404-91a2-fa70412624dd","n":"The Lone Ranger","e":[
+"Lone Ranger 47-03-17 2208 Long Trail's End - 61974c3209a0cbed.mp3|1793|Long Trail's End|1947-03-17"]},
+{"i":"a2620198-8082-4d12-83ec-bd354e36e1bc","n":"The Lone Ranger","e":[
+"Lone Ranger 47-03-19 2209 Thunder Martin's Murder Charge - 0d71baf96a2f3d85.mp3|1794|Thunder Martin's Murder Charge|1947-03-19"]},
+{"i":"6241adec-1abe-4c50-bee8-a1faafb25d02","n":"The Lone Ranger","e":[
+"Lone Ranger 47-03-21 2210 The Last Run - 1057856b8fe3ee3a.mp3|1793|The Last Run|1947-03-21"]},
+{"i":"7c410083-aab3-4bb6-9f79-28669e42f145","n":"The Lone Ranger","e":[
+"Lone Ranger 47-03-24 2211 Chinaman's Chance - b6e0ef015680341e.mp3|1795|Chinaman's Chance|1947-03-24"]},
+{"i":"df1fcae9-9db6-419f-a18a-efc85fb6ed5e","n":"The Lone Ranger","e":[
+"Lone Ranger 47-03-28 2213 Boy and a Dog - f5f397b46c28e0f6.mp3|1796|Boy and a Dog|1947-03-28"]},
+{"i":"04340764-9aca-4f07-a0ef-31aacd442eb2","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-04-04_old_joes_niece - 1a0af458a8652fde.mp3|1792|Old Joe's Niece|1947-04-04"]},
+{"i":"5a450fa1-4659-4fc3-a50c-f659a7f4cbd7","n":"The Lone Ranger","e":[
+"Lone Ranger 47-04-07 2217 New Start - fc5f7bd621439940.mp3|1781|New Start|1947-04-07"]},
+{"i":"a428319f-63be-426d-aa4c-1f8685a234f7","n":"The Lone Ranger","e":[
+"Lone Ranger 470411 2219 Jason, Called Joe {Mark Weaver} ABC (64-44) - d924e6224f2aa28d.mp3|1761|Jason, Called Joe|1947-04-11"]},
+{"i":"73ba3f96-7d0a-47c8-90a9-6e1f077dfd20","n":"The Lone Ranger","e":[
+"Lone Ranger 47-04-14 2220 Banker Bensons Wallet - 86f4a26148408450.mp3|1793|Banker Benson's Wallet|1947-04-14"]},
+{"i":"5a409048-1dbd-485f-94e7-d6dc1d85d862","n":"The Lone Ranger","e":[
+"Lone Ranger 47-04-16 2221 The Railroad Trestle - f7754f36405df69f.mp3|1789|The Railroad Trestle|1947-04-16"]},
+{"i":"b9020e91-0fce-44ed-90bb-7815a12092db","n":"The Lone Ranger","e":[
+"Lone Ranger 47-04-18 2222 Pasture Land - 350d98be7274b9d2.mp3|1791|Pasture Land|1947-04-18"]},
+{"i":"4805c1c7-3397-409c-ba5c-004e582b775f","n":"The Lone Ranger","e":[
+"Lone Ranger 47-04-21 2223 Hawks Nest - 0163c0ac8f394452.mp3|1790|Hawk's Nest|1947-04-21"]},
+{"i":"401878eb-3612-498c-ad7b-f55f70caf208","n":"The Lone Ranger","e":[
+"Lone Ranger 47-04-25 2225 Sunset Gun - caf501e131f1883f.mp3|1797|Sunset Gun|1947-04-25"]},
+{"i":"163839ef-9f23-4f9f-8026-240d1bb4abe5","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-04-30_mr_gulliver - 5be64283972477bf.mp3|1789|Mr. Gulliver|1947-04-30"]},
+{"i":"af74a744-056e-4131-a3e2-87cafc323992","n":"The Lone Ranger","e":[
+"Lone Ranger 47-05-05 2229 Water Hole Clue - e10eeac5080ede91.mp3|1793|Water Hole Clue|1947-05-05"]},
+{"i":"77c3b427-4982-483c-a541-0a05fab1e78b","n":"The Lone Ranger","e":[
+"Lone Ranger 470507 2230 When Justice and Duty Meet {Jim Black} (64-44) - 01d59bcbcd1d4d49.mp3|1781|When Justice and Duty Meet|1947-05-07"]},
+{"i":"96352ba4-81ac-44be-b4b4-40193ebd3f69","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-09-03_frontier_town_judge - 391521d0128fb252.mp3|1792|Frontier Town Judge|1947-09-03"]},
+{"i":"238ae58e-f771-415e-8445-b253f3551c77","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-09-05_frontier_town_lawyer - e2287c6239c6da2c.mp3|1742|Frontier Town Lawyer|1947-09-05"]},
+{"i":"08baed59-3482-4fd5-b41f-3614cf3153ff","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-09-08_frontier_town_frameup - 3b91be5d8284b748.mp3|1768|Frontier Town Frameup|1947-09-08"]},
+{"i":"fb17050c-d970-4994-b3d1-5dc0d1f93b3a","n":"The Lone Ranger","e":[
+"Lone Ranger 470910 2284 Doc Drummond's Strange Case - fe65196458b7c6ef.mp3|1754|Doc Drummond's Strange Case|1947-09-10"]},
+{"i":"b9801db6-6ba1-478c-a094-0dae5d51a7a4","n":"The Lone Ranger","e":[
+"Lone Ranger 470912 2285 Masquerade For A Killer - 2bfbed1e251efc19.mp3|1742|Masquerade for a Killer|1947-09-12"]},
+{"i":"f0c39a1c-9d5d-42e1-b475-8df868d0c79c","n":"The Lone Ranger","e":[
+"Lone Ranger 470917 2287 Barnaby Boggs' Dilemma - 6a148886db0f3f72.mp3|1771|Barnaby Boggs' Dilemma|1947-09-17"]},
+{"i":"62b3bef0-8789-4fdb-97ef-5e8726c01c62","n":"The Lone Ranger","e":[
+"Lone Ranger 470919 2288 Double Cross - f60575cf75a4d922.mp3|1762|Double Cross|1947-09-19"]},
+{"i":"125a0bab-3495-4dd0-ad37-26bbcc1dac0a","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-09-22_law_girl - 9f2570a3f9ad8e41.mp3|1764|Law Girl|1947-09-22"]},
+{"i":"531228b7-570b-4eda-9b38-feb4bbe74507","n":"The Lone Ranger","e":[
+"Lone Ranger 470924 2290 Fiasco - 88ebd33794ff5068.mp3|1768|Fiasco|1947-09-24"]},
+{"i":"0fe61c9d-06ae-48fe-b567-07dcf61f78c5","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-10-03_city_of_masks - 359ea13803fc1b86.mp3|1745|City of Masks|1947-10-03"]},
+{"i":"99bcfc63-de82-4cba-b659-80f01cc0fe5e","n":"The Lone Ranger","e":[
+"Lone Ranger 471006 2295 The Emperor of California - 64baea144028fe58.mp3|1759|The Emperor of California|1947-10-06"]},
+{"i":"0976d8f5-7607-41b6-ac1d-f5a0be710fb7","n":"The Lone Ranger","e":[
+"Lone Ranger 471010 2297 Summons In Silver - ffc4dfc07829473e.mp3|1754|Summons in Silver|1947-10-10"]},
+{"i":"1dcbe205-9f05-44e8-9661-706d2a078245","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-10-17_big_man - f86d5d3f1c8a4145.mp3|1785|Big Man|1947-10-17"]},
+{"i":"60de131e-a1e3-4575-bf93-e52236348878","n":"The Lone Ranger","e":[
+"Lone Ranger 471020 2301 Driver's Boy - a46e4f8dc6e4267a.mp3|1746|Driver's Boy|1947-10-20"]},
+{"i":"06dd504b-aabb-466f-aa88-cb1a7c759352","n":"The Lone Ranger","e":[
+"the_lone_ranger_1947-10-22_wanted_for_treason - 8d9bd2be01ecf68f.mp3|1796|Wanted for Treason|1947-10-22"]},
+{"i":"05c82da4-ed7b-42ab-93ee-70fb3e4e3811","n":"The Lone Ranger","e":[
+"the_lone_ranger_1948-12-01_the_unholy_three - 08172ec247b1db8e.mp3|1759|The Unholy Three|1948-12-01"]},
+{"i":"aacbf9b9-9d0a-420a-b2cf-5f20d6b2ae99","n":"The Lone Ranger","e":[
+"Lone Ranger 48-12-06 2478 The Big Baldy - b099749c09890148.mp3|1764|The Big Baldy|1948-12-06"]},
+{"i":"6e14c3da-6cb3-4327-a965-0f2639eaa206","n":"The Lone Ranger","e":[
+"Lone_Ranger_48-12-10_ep2480_Daniel_and_El_Diablo - aa80f1663bd66c5a.mp3|1763|Daniel and El Diablo|1948-12-10"]},
+{"i":"cc6a5bce-6fbf-4a85-a903-1a293a101540","n":"The Lone Ranger","e":[
+"Lone Ranger 48-12-15 2482 Last Chance Mine - 3e6b6494fdab671e.mp3|1760|Last Chance Mine|1948-12-15"]},
+{"i":"21c95986-77f6-4b48-9f20-255c7176c936","n":"The Lone Ranger","e":[
+"the_lone_ranger_1948-12-17_the_big_drive - a9b6d49a78ceb83d.mp3|1767|The Big Drive|1948-12-17"]},
+{"i":"9e2fdbaa-c601-4800-9aad-b3d0450d4534","n":"The Lone Ranger","e":[
+"the_lone_ranger_1949-01-03_lawmans_legacy - 993c0adaba87944d.mp3|1751|Lawman's Legacy|1949-01-03"]},
+{"i":"a1332516-a6b6-49a1-a2df-a68db322d06a","n":"The Lone Ranger","e":[
+"Lone Ranger 490105 2491 New Neighbors {Walt Freeman} (64-44) - d91868f3d531e4c8.mp3|1755|New Neighbors|1949-01-05"]},
+{"i":"085941b7-139d-44e2-8560-a08e67f3a185","n":"The Lone Ranger","e":[
+"Lone_Ranger_490107_(2492)_Man_Of_Goodwill_(OTR) - a957c954ed422458.mp3|1754|Man of Goodwill|1949-01-07"]},
+{"i":"0836049c-342f-40fd-acf4-f691230eba3c","n":"The Lone Ranger","e":[
+"the_lone_ranger_1949-01-10_don_mike_and_estrellita - 0ea09b1e5d6c038d.mp3|1751|Don Mike and Estrellita|1949-01-10"]},
+{"i":"4c498372-1ffa-40ae-b672-35d38e10653d","n":"The Lone Ranger","e":[
+"Lone Ranger 49-01-14 2495 The Boss of Cedar Bend - 06f2a77fe77390fe.mp3|1758|The Boss of Cedar Bend|1949-01-14"]},
+{"i":"0cb6e5ba-4f7c-4f1d-99db-a7c189e804a0","n":"The Lone Ranger","e":[
+"the_lone_ranger_1949-01-19_ring_number_1 - 497a0d867b329929.mp3|1760|Ring Number 1|1949-01-19"]},
+{"i":"3076b6c4-dc25-4b79-ac84-bda174f2566d","n":"The Lone Ranger","e":[
+"the_lone_ranger_1949-01-21_the_black_box - 12e051c1617d0fe4.mp3|1753|The Black Box|1949-01-21"]},
+{"i":"4090a530-cb17-4adc-840b-eb07a1cf55b8","n":"The Lone Ranger","e":[
+"Lone Ranger 490124 2499 Matilda's Kittens {Gus Baxter and Joe Dunn} (64-44) - c3b85df3e4e3e48c.mp3|1757|Matilda's Kittens|1949-01-24"]},
+{"i":"874d598b-3a4a-44f6-9d54-793f0ef2c2e6","n":"The Lone Ranger","e":[
+"Lone_Ranger_490126_(2500)_ChoctawPass_(OTR) - bea1e7c0ee1c91f3.mp3|1761|Choctaw Pass|1949-01-26"]},
+{"i":"65964c26-e0e3-481b-9f49-370d70b0df01","n":"The Lone Ranger","e":[
+"Lone Ranger 49-01-28 2501 Ned Franklins Grand-dad - 3c431361b01e1e06.mp3|1761|Ned Franklin's Grand Dad|1949-01-28"]},
+{"i":"6ba2759d-4469-46ee-97ff-18b441ebed1a","n":"The Lone Ranger","e":[
+"Lone Ranger 49-01-31 2502  Fugitive from Injustice - 19b5d37f6c0c2685.mp3|1758|Fugitive from Injustice|1949-01-31"]},
+{"i":"5a81b765-5edd-484b-9fd7-847dbd7085fd","n":"The Lone Ranger","e":[
+"Lone Ranger 49-02-04 2504 Pop Travis Letter - 01ab31ed9fe64090.mp3|1760|Pop Travis Letter|1949-02-04"]},
+{"i":"35181b25-3c15-4a8b-b64f-fcffbf07915b","n":"The Lone Ranger","e":[
+"Lone Ranger 49-02-07 2505 The Bunkhouse Trap - 6c8eb98fd2b94a42.mp3|1761|The Bunkhouse Trap|1949-02-07"]},
+{"i":"4ad1d2f9-98ca-49bf-8572-1560a213957c","n":"The Lone Ranger","e":[
+"the_lone_ranger_1949-02-11_girl_from_saint_louis - 17d4054f6215b9cc.mp3|1760|Girl from Saint Louis|1949-02-11"]},
+{"i":"719ce3c1-0b91-4103-970d-c565afa229e2","n":"The Lone Ranger","e":[
+"Lone Ranger 49-02-14 2508 Abilene Trail - bbc57efd6a58ec17.mp3|1761|Abilene Trail|1949-02-14"]},
+{"i":"a9af2767-3e2b-4769-b4d1-9bcf47751fb6","n":"The Lone Ranger","e":[
+"Lone Ranger 49-02-18 2510 The Hero Worshipper - 50b6eba3d74a7d4c.mp3|1755|The Hero Worshipper|1949-02-18"]},
+{"i":"ba5e71d7-3d95-4258-a719-f73b08401da8","n":"The Lone Ranger","e":[
+"Lone Ranger 49-02-21 2511 Surprise for Red Dolan - aa087f446575805d.mp3|1759|Surprise for Red Dolan|1949-02-21"]},
+{"i":"5525da65-0f76-40e8-ace9-8f859caf34d2","n":"The Lone Ranger","e":[
+"Lone Ranger 49-02-25 2513 Apache Treachery  - 8e88b2516f86814f.mp3|1763|Apache Treachery|1949-02-25"]},
+{"i":"362ba923-3447-4eea-92ac-781602146d87","n":"The Lone Ranger","e":[
+"Lone Ranger 49-02-28 2514 Night Train - 7bd826325cb4a2fc.mp3|1752|Night Train|1949-02-28"]},
+{"i":"76210ca9-6204-43bd-9826-e20e189bc677","n":"The Lone Ranger","e":[
+"Lone Ranger 49-03-02 2515 Rifes Underground - 2c15d8d1a2a0741b.mp3|1754|Rifles Underground|1949-03-02"]},
+{"i":"729af6ea-82b0-44bf-bdf0-aa288ba1e654","n":"The Lone Ranger","e":[
+"Lone Ranger 49-03-07 2517 A Cake for Skinner - ab412691d4af8a40.mp3|1760|A Cake for Skinner|1949-03-07"]},
+{"i":"56260548-e8af-4bf0-95b5-94c017346686","n":"The Lone Ranger","e":[
+"Lone Ranger 490309 2518 The White Buffalo {Matt Madrigo} (64-44) - 302b1ebf0dee936e.mp3|1751|The White Buffalo|1949-03-09"]},
+{"i":"29b9cbed-7e66-418d-9129-09b45c6188ef","n":"The Lone Ranger","e":[
+"the_lone_ranger_1949-03-14_exiled - d6a3931f429cee6b.mp3|1757|Exiled|1949-03-14"]},
+{"i":"07cb7bf4-a488-4036-9ca6-13cee3b23ecc","n":"The Lone Ranger","e":[
+"the_lone_ranger_1949-03-16_the_whimsical_bandit - cd59ce7e2a4c075b.mp3|1764|The Whimsical Bandit|1949-03-16"]},
+{"i":"c314d52a-0293-4597-9853-3e7a7f89534e","n":"The Lone Ranger","e":[
+"Lone Ranger 49-03-18 2522 Horse Thieves Of Devil's Mesa - 88c4fc0da957a67d.mp3|1759|Horse Thieves of Devil's Mesa|1949-03-18"]},
+{"i":"386fd6b4-2741-4a5a-b96e-11c5cba239fd","n":"The Lone Ranger","e":[
+"the_lone_ranger_1950-01-06_running_iron_dodge - 3e849b890826dcda.mp3|1397|Running Iron Dodge|1950-01-06"]},
+{"i":"56e13bf5-4590-4208-83c8-ab5679db7894","n":"The Lone Ranger","e":[
+"the_lone_ranger_1950-01-23_the_would_be_outlaw - 8183471732b7a77f.mp3|1402|The Would Be Outlaw|1950-01-23"]},
+{"i":"32553507-a069-47a6-8735-b3b1d1128237","n":"The Lone Ranger","e":[
+"the_lone_ranger_1950-08-14_the_smiling_caballero - dac74de39adf46e3.mp3|1264|The Smiling Caballero|1950-08-14"]},
+{"i":"e9da59f4-da5f-4cae-8609-fb26aba706bd","n":"The Lone Ranger","e":[
+"the_lone_ranger_1951-01-19_the_midnight_rider - b4215d842a932851.mp3|1372|The Midnight Rider|1951-01-19"]},
+{"i":"4843c4dc-c654-43cc-a7b3-6f2ce264f82d","n":"The Lone Ranger","e":[
+"the_lone_ranger_1951-03-02_special_edition - 792f8bd693c07c93.mp3|1380|Special Edition|1951-03-02"]},
+{"i":"ae99ad7f-5a31-48c9-a13b-23cc4f050923","n":"The Lone Ranger","e":[
+"Lone Ranger, The 510404 2842 The Big River [The Carter Gang Plans Riverboat Robberies] - 6180c8bd4a5f6c87.mp3|1665|The Big River|1951-04-04"]},
+{"i":"fe104fa0-3c50-453c-98a9-ddc82fb67b8a","n":"The Lone Ranger","e":[
+"Lone_Ranger_51-04-23_ep2850_Stand-Ins_for_Murder - 620ce4e3d7c68b66.mp3|1730|Stand Ins for Murder|1951-04-23"]},
+{"i":"f059fd9e-67d5-4d66-a3d4-6c355a82e643","n":"The Lone Ranger","e":[
+"the_lone_ranger_1951-06-08_death_will_out - 55d695fa34df79b5.mp3|1407|The Death Will Out|1951-06-08"]},
+{"i":"0be2a8c3-9a56-4288-9dfb-d4fa8d31d469","n":"The Lone Ranger","e":[
+"Lone_Ranger_51-07-23_ep2889_The_Rescue - 820731f399983631.mp3|1751|The Rescue|1951-07-23"]},
+{"i":"a3a7ef06-3368-4b4f-aa23-d4956cb5c007","n":"The Lone Ranger","e":[
+"Lone Ranger 511029 #2931-2155 The Great Bend Settlement AFRS - 76edd5068aa86bc9.mp3|1584|The Great Bend Settlement|1951-10-29"]},
+{"i":"26bf2784-d080-4bd6-bec8-48852a2820e6","n":"The Lone Ranger","e":[
+"Lone_Ranger_51-11-21_ep2941_The_Hold-Up_at_Sandy_Point - 1a70e008225b21da.mp3|1455|The Hold Up at Sandy Point|1951-11-21"]},
+{"i":"8e3bafc6-4127-46b3-83b8-94dc782917fe","n":"The Lone Ranger","e":[
+"Lone Ranger 52-03-10 2988 Stalled Armistice - e86da6c38f87c000.mp3|1792|Stalled Armistice|1952-03-10"]},
+{"i":"a5205c8e-b0ea-46b9-b3d0-7ed86bab8242","n":"The Lone Ranger","e":[
+"the_lone_ranger_1952-08-18_the_slave_runner - 2ada338251af6156.mp3|1232|The Slave Runner|1952-08-18"]},
+{"i":"f6d0b7dc-16e5-4efb-858d-e69736f97e08","n":"The Lone Ranger","e":[
+"Lone Ranger 53-01-28 3127 The Big Blow-Up - 2732cdd212039866.mp3|1464|The Big Blow Up|1953-01-28"]},
+{"i":"7e7e9aae-35cd-4f25-9587-bf393567875a","n":"The Lone Ranger","e":[
+"Lone_Ranger_53-03-02_ep3141_Squint-Eye - f04d34f5eea3856c.mp3|1499|Squint Eye|1953-03-02"]},
+{"i":"848e5930-7313-40c2-9fe7-1cef9e894f83","n":"The Lone Ranger","e":[
+"Lone Ranger 53-03-13 3146 The Man on the Ridge - 4d9ec020b22f13fd.mp3|1498|The Man on the Ridge|1953-03-13"]},
+{"i":"b43e3868-8fa9-4c77-9446-38710001a3d3","n":"The Lone Ranger","e":[
+"Lone Ranger 53-03-16 3147 Ambush - 426bb08d23c8bdfa.mp3|1492|Ambush|1953-03-16"]},
+{"i":"f2872458-3c67-4e53-9b9d-dd17da5a7cfe","n":"The Lone Ranger","e":[
+"Lone Ranger 53-03-27 3152 The Laws Deputy - 3ed212f040f8de5b.mp3|1506|The Law's Deputy|1953-03-27"]},
+{"i":"3ce28186-2653-4840-8cff-a80509ca7b76","n":"The Lone Ranger","e":[
+"Lone_Ranger_53-04-15_ep3160_The_Killers_Gun - d687dc3009073c2b.mp3|1507|The Killer's Gun|1953-04-15"]},
+{"i":"1d403da1-f8bb-4ffd-b7e8-7938443fa4b8","n":"The Lone Ranger","e":[
+"Lone_Ranger_53-04-20_ep3162_Interrupted_Journey - 9a28d8f5274023d8.mp3|1384|Interrupted Journey|1953-04-20"]},
+{"i":"2f57691c-553d-4de3-bac7-70a61b261d2a","n":"The Lone Ranger","e":[
+"Lone_Ranger_53-04-22_ep3163_The_Outlaw_Town - d5326a47bb861d29.mp3|1497|The Outlaw Town|1953-04-22"]},
+{"i":"7072ac96-b5ae-48a1-8382-797f7a922cd7","n":"The Lone Ranger","e":[
+"Lone_Ranger_53-04-24_ep3164_The_Partnership - 1108412fa5a8e2e8.mp3|1485|The Partnership|1953-04-24"]},
+{"i":"08fc1bb2-07bf-44f1-9cdd-59a5f47afa74","n":"The Lone Ranger","e":[
+"Lone_Ranger_53-05-01_ep3167_Slated_for_Death - 1f365bc511993ce6.mp3|1478|Slated for Death|1953-05-01"]},
+{"i":"83d625ff-f2bf-413b-967e-36388671c8ca","n":"The Lone Ranger","e":[
+"Lone Ranger 53-06-22 3189 The Living Dead - d6f140205bd50d9c.mp3|1793|The Living Dead|1953-06-22"]},
+{"i":"e1f6a47d-77e0-41a7-9848-d5acd1e4b15a","n":"The Lone Ranger","e":[
+"Lone Ranger 53-06-26 3191The Stolen Stagecoach - 06117342abdbc1a9.mp3|1470|The Stolen Stagecoach|1953-06-26"]},
+{"i":"41a78733-f6af-4cae-95c6-063516e3238c","n":"The Lone Ranger","e":[
+"Lone Ranger 53-06-29 3192 Crisis At Elbow Bend - 2d08f583fd27e719.mp3|1469|Crisis at Elbow Bend|1953-06-29"]},
+{"i":"8c5c1ab5-fcaf-454d-bcc4-0d0292082871","n":"The Lone Ranger","e":[
+"Lone Ranger 53-07-01 3193 A Delay In Meeting - 3abf8547503cbceb.mp3|1481|A Delay in Meeting|1953-07-01"]},
+{"i":"5d284f60-c528-4afa-bfd8-ec6544ce0867","n":"The Lone Ranger","e":[
+"Lone Ranger 53-07-03 3194 Babyface Robinson - a309cd87e71825ee.mp3|1477|Babyface Robinson|1953-07-03"]},
+{"i":"822b6b6a-9577-4558-978a-d39e6f835202","n":"The Lone Ranger","e":[
+"Lone Ranger 53-07-10 3197 Jornada Del Muerto - ddc24c76fa759596.mp3|1459|Jornada Del Muerto|1953-07-10"]},
+{"i":"84f35dd4-8cbb-456d-a52e-90657bcb71c2","n":"The Lone Ranger","e":[
+"Lone Ranger 53-07-15 3199 Deception - c13ab64fdb49d36c.mp3|1466|Deception|1953-07-15"]},
+{"i":"cd20c4eb-fba0-4c40-a855-8001406fc595","n":"The Lone Ranger","e":[
+"Lone Ranger 53-07-20 3201The Man Behind The Gang - 89ec3186858cce04.mp3|1475|The Man Behind the Gang|1953-07-20"]},
+{"i":"c9218f8b-333f-4701-bb11-0786fc7eb9b8","n":"The Lone Ranger","e":[
+"Lone Ranger 53-07-27 3204 Aftermath Of The Little Big Horn - 666d5b4431ff2655.mp3|1479|Aftermath of the Little Big Horn|1953-07-27"]},
+{"i":"55755ac4-c831-4193-a10c-2a480872502b","n":"The Lone Ranger","e":[
+"Lone Ranger 53-07-29 3205 The Imposter - 585a624bd7eed988.mp3|1785|The Imposter|1953-07-29"]},
+{"i":"27151867-00ca-47a8-a347-123a468acf00","n":"The Lone Ranger","e":[
+"The Lone Ranger 1953-08-05 A Reward For Sam - 0a5bf91c08fcfb5d.mp3|1792|A Reward for Sam|1953-08-05"]},
+{"i":"988e45a3-a328-459f-86dd-3ded7874672c","n":"The Lone Ranger","e":[
+"Lone Ranger 53-08-10 3210 A Man Missing - 461b13e4679fca9b.mp3|1792|A Man Missing|1953-08-10"]},
+{"i":"72fca727-0267-46b1-a1c5-7724fffca037","n":"The Lone Ranger","e":[
+"Lone Ranger 53-08-12 3211 A Change Of Brands - 88cd567bff147867.mp3|1787|A Change of Brands|1953-08-12"]},
+{"i":"14cd6836-8e25-49d9-a08b-c4487623244b","n":"The Lone Ranger","e":[
+"Lone_Ranger_530814_(3212)_Strangers_from_the_East_(OTR) - ac24b7988ea629b5.mp3|1793|Strangers from the East|1953-08-14"]},
+{"i":"135c3172-cef6-49c6-8bc0-d0569e4c336d","n":"The Lone Ranger","e":[
+"Lone_Ranger_530831_Drought_(OTR) - 434d937b318e80a9.mp3|1546|The Valley Drought|1953-08-31"]},
+{"i":"cf960338-2bfa-467a-bf03-4bf8cad34089","n":"The Lone Ranger","e":[
+"Lone Ranger 54-03-19 3305 The Black Terror - 375dcedea5413461.mp3|1794|The Black Terror|1954-03-19"]},
+{"i":"2822852e-c741-45cf-a4e5-a4f78b9838a9","n":"The Lone Ranger","e":[
+"the_lone_ranger_1954-03-26_vengeance - aedaa597074a27d3.mp3|1779|Vengeance|1954-03-26"]},
+{"i":"02b2472d-5f4f-4288-bb90-9efee118b65c","n":"The Lone Ranger","e":[
+"Lone_Ranger_54-04-12_ep3315_Go-Between - 084f56a0e47e0d54.mp3|1384|Go Between|1954-04-12"]},
+{"i":"5a89e9ce-d8b7-4ef4-9151-474aa70d6e3e","n":"The Lone Ranger","e":[
+"Lone Ranger 54-04-26 3321 The Courageous Coward - 91b53a629b8613f1.mp3|1792|The Courageous Coward|1954-04-26"]},
+{"i":"4b65f5ed-7583-4266-b5a9-c42da8e03969","n":"The Lone Ranger","e":[
+"Lone_Ranger_54-06-14_ep3342_The_Army_Mule - 6586a689797b16d4.mp3|1477|The Army Mule|1954-06-14"]},
+{"i":"744b66c2-e5e7-4a4a-88e6-4ebe402181f0","n":"The Lone Ranger","e":[
+"the_lone_ranger_1954-06-25_race_against_sunrise - d0fddad377a43af1.mp3|1392|Race Against Sunrise|1954-06-25"]},
+{"i":"ebc51bfc-842a-4c76-bf5a-773fb870c89d","n":"The Lone Ranger","e":[
+"Lone Ranger 54-06-30 3349 Delayed Justice - c257743c06bfacbe.mp3|1778|Delayed Justice|1954-06-30"]},
+{"i":"6166b5fc-1e9e-4701-81e3-bc44d266417b","n":"The Lone Ranger","e":[
+"the_lone_ranger_1954-08-09_the_runaway - b0279114b240e693.mp3|1399|The Runaway|1954-08-09"]},
+{"i":"1a1d3533-bb6d-470c-a0ea-32582f85f786","n":"The Lone Ranger","e":[
+"the_lone_ranger_1955-06-01_boundary_cheaters - 333b6053feccd341.mp3|1336|The Law That Failed|1955-06-01"]},
+{"i":"7ff00f43-3a36-4953-8df8-b689cd67dea3","n":"The Lone Ranger","e":[
+"the_lone_ranger_1956-04-15_golden_cargo - 40307a9b9bea80f6.mp3|1409|Fugitive|1956-04-16"]},
+{"i":"f50bfb8b-77f1-4940-a731-0eb2b9c2cf7c","n":"The Lone Ranger","e":[
+"Lone Ranger 56-04-17 2657 Comanche Raid (NBC) - 5e5188c04af9402a.mp3|1401|Comanche Raid|1956-04-17"]},
+{"i":"e1816e82-56de-4fb4-a019-2885d4df09c0","n":"The Lone Ranger","e":[
+"Lone Ranger 56-04-18 3369  Hombre from Mexico (NBC) - 3da8e09af258011b.mp3|1413|Hombre from Mexico|1956-04-18"]},
+{"i":"f889cc63-c36c-4366-99f2-c90707f1b792","n":"The Lone Ranger","e":[
+"Lone Ranger 56-04-19 2658 Run On The Bank (NBC) - 22c777168191cac9.mp3|1406|Run on the Bank|1956-04-19"]},
+{"i":"963d841f-5da2-4101-8e70-3d5dafaba06b","n":"The Lone Ranger","e":[
+"the_lone_ranger_1956-04-20_friend_in_need - ae8699d9f098fc85.mp3|1406|Friend in Need|1956-04-20"]},
+{"i":"3c994523-ef14-4a37-888c-52ca790a567c","n":"The Lone Ranger","e":[
+"Lone Ranger 56-04-23 3371 Renegade Leader - 98b96e9c4fd12be0.mp3|1406|Renegade Leader|1956-04-23"]},
 {"i":"OTRR_Wild_Bill_Hickock_Singles","n":"Wild Bill Hickok","e":[
 "Wild Bill Hickok 51-04-01 (001) First Show.mp3|1489|First Show|1951-04-01",
 "Wild Bill Hickok 51-04-08 (002) The Missouri Kid.mp3|1465|The Missouri Kid|1951-04-08",
@@ -3181,7 +3473,6 @@
 "WildBillHickok54-04-07224SheriffSadieBlake.mp3|1550|Sheriff Sadie Blake|1954-04-07",
 "WildBillHickok54-04-09225WiresToTheWest.mp3|1550|Wires to the West|1954-04-09",
 "WildBillHickok54-04-14226LivinLightning.mp3|1560|Livin' Lightning|1954-04-14",
-"WildBillHickok54-04-16227TheTrapAtPistolSprings.mp3|1510|The Trap at Pistol Springs|1954-04-16",
 "WildBillHickok54-04-21228HighPressureKillers.mp3|1556|High Pressure Killers|1954-04-21",
 "WildBillHickok54-04-23229TriggerTreachery.mp3|1550|Trigger Treachery|1954-04-23",
 "WildBillHickok54-04-28230TheMissingReporter.mp3|1550|The Missing Reporter|1954-04-28",
@@ -3225,6 +3516,8 @@
 "Wild_Bill_Hickok_521029_100_The_Jaws_of_the_Law.MP3|1467|The Jaws of the Law|1952-10-29"]},
 {"i":"64d6243c-9316-4a87-9b95-451208c78901","n":"Wild Bill Hickok","e":[
 "Wild Bill Hickok_52-11-26_(108)_Red River Mutiny - c652ae4fa23a56bd.mp3|1568|The Red River Mutiny|1952-11-26"]},
+{"i":"WildBill5","n":"Wild Bill Hickok","e":[
+"WBHickock_540115_ep201_Bullets_in_the_Blizzard.mp3|1489|Bullets in the Blizzard|1954-01-15"]},
 {"i":"OTRR_Hopalong_Singles","n":"Hopalong Cassidy","e":[
 "Hopalong Cassidy 50-01-01 (001) Dead Man's Hand.mp3|1725|Dead Man's Hand|1950-01-01",
 "Hopalong Cassidy 50-01-08 (002) The Rainmaker of Eagle Nest Mountain.mp3|1770|The Rainmaker of Eagle Nest Mountain|1950-01-08",
@@ -3374,6 +3667,7 @@
 "001-AllStarWesternTheatre-MissEastGoesWest08-11-46.mp3|1768|Miss East Goes West with Jean Rogers|1946-08-11",
 "002-AllStarWesternTheatre-RoseOfSanAntone08-18-46.mp3|1768|Rose Of San Antoine with Jimmy Wakely|1946-08-18",
 "004-AllStarWesternTheatre-BackToOldWyoming09-01-46.mp3|1765|First Song - Back to Old Wyoming|1946-09-01",
+"005-AllStarWesternTheatre-DudeRanchSerenade09-08-46.mp3|1776|Dude Ranch Serenade|1946-09-08",
 "006-AllStarWesternTheatre-ClemNormanStory09-15-46.mp3|1766|Clem Norman's Story with Ken Curtis|1946-09-15",
 "007-AllStarWesternTheatre-Drifty09-22-46.mp3|1768|First Song - Drifting with Tim Holt|1946-09-22",
 "008-AllStarWesternTheatre-TheCowboyDentist09-29-46.mp3|1766|The Cowboy Dentist with Smiley Burnett|1946-09-29",

@@ -260,7 +260,9 @@ RETITLED = {'Crime Classics 1954-06-30 (051) Good Evening, My Name is Jack the R
             'My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator.mp3': 'Boss Runs for State Senator',
             'Mr_and_Mrs_North_44-04-12_CandF_-_Murder_Threatened_epMystery_Playhouse.mp3': 'Murder Threatened',
             'Dimension_X_1951-08-30__46_Marrionettes_Inc.mp3': 'Marionettes, Inc.', 'Dimension_X_1950-09-08__23_TheOuterLimit.mp3': 'The Outer Limit',
-            "The Great Gildersleeve 56-xx-xx Doye O'Dell's Dude Ranch (AFRTS 498).mp3": "Doye O'Dell's Dude Ranch"}
+            "The Great Gildersleeve 56-xx-xx Doye O'Dell's Dude Ranch (AFRTS 498).mp3": "Doye O'Dell's Dude Ranch",
+            'The Great Gildersleeve 48-09-15 (295) Taking Care of Baby.mp3': 'Taking Care of Baby', '520207_12_Doomed_Cargo.mp3': 'Doomed Cargo (Part 2)',
+            'Escape_52-10-19_-153-_The_Price_of_the_Head_-William_Conrad-.mp3': 'The Price of the Head'}
 
 
 def unnoted(t):
