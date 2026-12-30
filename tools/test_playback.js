@@ -1583,7 +1583,7 @@ async function weatherPlay(browser, late) {
   }
   if (!from) problems.push('the report never played');
   else {
-    const lag = from.now - from.at - n1.start, over = late || /letting it finish/.test(await page.evaluate(() => window.SKY.log().split(' news at ')[0]));
+    const lag = from.now - from.at - n1.start, over = late || /letting it finish/.test((await page.evaluate(() => window.SKY.log())).split(`→ ${K.call} news at `)[0]);
     if (over ? !(lag > (late ? 0.5 : -1) && lag < 4.5) : !(Math.abs(lag) < 1)) problems.push(`the report started ${lag.toFixed(1)} s after its slot opened${over ? '; the recording before it ran over by 4 s at most' : ''}`);
     if (!(far > WX_BODY - 0.35 || when > end(n1) + 3.5)) problems.push(`the report was cut ${far.toFixed(1)} s in, its voice ${WX_BODY} s`);
     if (late && lag > n1.seg.d - WX_BODY && !(when > end(n1))) problems.push('a report that starts that late should run past its slot');
@@ -1592,7 +1592,10 @@ async function weatherPlay(browser, late) {
   const log = await page.evaluate(() => window.SKY.log()), after = log.slice(log.search(new RegExp(`→ ${K.call} news at `)));
   if (!new RegExp(`→ ${K.call} news at \\d+ of ${n1.seg.d} s: news/test-${K.key}\\.wav\\n`).test(log)) problems.push(`no line for ${K.call}'s report of ${n1.seg.d} s: ${(/.* news at .*/.exec(log) || ['none for any'])[0]}`);
   if (!new RegExp(`→ ${K.call} ${n2.seg.k === 'id' || n2.seg.k === 'imaging' ? n2.seg.k : n2.seg.k === 'interval' ? '.*interval' : '\\S+'}`).test(after.slice(after.indexOf('\n')))) problems.push('nothing after the report: ' + after.split('\n').slice(0, 4).join(' | '));
-  if (/couldn't ready|news\/\S+, straight from its file/.test(log)) problems.push('unexpected: ' + /.*(couldn't ready|news\/\S+, straight from its file).*/.exec(log)[0]);
+  // Where it opens, on the Gramophone, a slow machine is for a moment before it's tuned here, and if a report is on there it's
+  // tuned in to partway: that one plays straight from its file, and should.
+  const odd = new RegExp(`.*(?:couldn't ready|→ ${K.call} news at .*, straight from its file).*`).exec(log);
+  if (odd) problems.push('unexpected: ' + odd[0]);
   if (!late) {
     const w = await page.evaluate(async ([seg, BODY]) => {
       const K = window.SKY, W = K.STATIONS_ALL.find((s) => s.key === 'whodunit'), M = K.STATIONS_ALL.find((s) => s.key === 'mission'), d = K.describe(W, seg);
