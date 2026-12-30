@@ -97,7 +97,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   and Matt had it switched on for the other four too (28 Dec 2026). Many of the old recordings run a few seconds over
   thirty minutes, and each left half an hour of records behind it: 33 hours of Laugh Line's first week, and 10
   with this; on the other four, 77 hours in all, and 35. The top of the hour is always on time, and so are the
-  evenings' known marks.
+  evenings' known marks. Rocket's hour of science goes by it too.
 - The break is 10 seconds. From the week of 7 December it is 12 (a snapshot's `brk`), so the longest recorded
   announcements fit it with the load gap after them. Before a program those 2 seconds would push out of its slot (a
   29:49 episode would otherwise need a whole hour), it stays 10.
@@ -195,8 +195,10 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
 - So each week's snapshot takes a crate of each station's (`otr_crate` in `tools/ndlib.py`; `otrCrate` in
   `src/stations.json`): 180 hours of episodes, shared among its series by their hours on file, none more than a quarter
   of the 180 (its surplus shared among the others) and none less than an hour. A station with less than 180 hours to
-  share out (Rocket, whose serials keep to its evenings) takes all of it. A series is a name across its Archive sets: the
-  Jack Benny Program's ten seasons, each a set, are one series.
+  share out (Rocket, whose serials keep to its evenings) takes all of it. Rocket's hour of science has a share apart, twice
+  the seven hours it can play in a week: with the fiction's, its 57 hours on file would crowd some of that out, and what's
+  left would come round again within the week. A series is a name across its Archive sets: the Jack Benny Program's ten
+  seasons, each a set, are one series.
 - Each series' share is its next episodes in air-date order (undated ones after the dated), from where the week before
   left it, round from its last episode to its first. A week airs about 145 to 153 hours of programs, less than its
   crate, so when drafting a week the engine plays the week before as the page does (`tools/left_off.js`,
@@ -284,9 +286,8 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   - The comedies' and the classics' picking goes by what it found (`faults` in `hear.py`). The other sets' swaps are in
     `research/library/swaps.json`, each with what was wrong with the first, and `build.py otr` makes them.
   - Of the comedies' 64 suspects 28 gave way, 13 only run loud or have one slight spot, and 23 are damaged in every copy
-    there is, ten of them The Alan Young Show's. Of the other sets' 39, 21 gave way, 14 only run loud, and four stay
-    damaged: The Weird Circle's "The Oblong Box" (one pop), The Six Shooter's "Revenge at Harness Creek" (its last
-    second), The Lone Ranger's "Stingaree", and Secrets of Scotland Yard's "Romantic Murderer", which breaks off.
+    there is, ten of them The Alan Young Show's. Of the other sets' 39, 21 gave way, 14 only run loud, and three more got a
+    sound copy with the clearer ones below. That leaves one, Secrets of Scotland Yard's "Romantic Murderer", which breaks off.
 - The other 110 series came from the OTRR's sets, many of them at 32 or 64 kb/s, and collectors have posted clearer
   transfers of a good few since: the Ron Bowser–John Dunning Project, the Suspense, Whistler, Big Story and Casey
   Projects, a set of Gunsmoke at 256 kb/s. The clearest copy of each show airs (Matt's yes, 28 Dec 2026), at Christmas and
@@ -312,20 +313,47 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     `never` in `older.json` names a copy that isn't to be used, and why. One that a later list hasn't any more, say because
     measuring it found it damaged, is under `back` there, and the build puts the set's own recording on the air again.
 
+- Those sets also hold broadcasts that the 110 series lacked, and they play too (Matt's yes, 29 Dec 2026): 498 in 53 of the
+  series, 223 hours of them, from 4 January 2027. The Lone Ranger got 137, Duffy's Tavern 65, Philo Vance 45, Adventures in
+  Research 35. Another 381 are listed for their holidays, Christmas most of all.
+  - `research/comedies/lacking.py` lists them, from the settings in `research/older/series.json`: what none of a series' shows
+    on the air shares a copy, a date or a title with. By file names some 1,700 looked so.
+  - Many of those were on the air all the same, under another date or title: an uploader's slip, a cataloger's own words for a
+    show that never had a title. So `hear.py --older` (`library-survey.yml`'s `olderheard_` parts) heard them and every show
+    of their series beside them, some 14,000 in all, and `pick.py --older` goes by the words. Two that share their rarest
+    words (`alike.py`) are one recording if those come at the same moments, and two performances of one script if they
+    don't.
+  - `through.py` (the `olderthrough_` parts) then heard each new one from start to end, for what two short stretches can't
+    tell: a show with its opening cut, or a repeat behind another sponsor's commercials. Laid beside each other, one
+    recording keeps its distance from the other from the first minute to the last, or drifts at one steady rate if it ran
+    slow, while the distance between two performances wanders with the cast. `twins` in `series.json` has the pairs that
+    turned out to be one, `through` the shows on the air to hear whole beside the new ones. In all, 729 were on the air
+    already.
+  - Left out, besides: other programs filed under a series' name; auditions, a television soundtrack and recordings that break
+    off; what's too faint to follow; and what survives only as a later station played it, with that station's commercials
+    (eight Lone Rangers of the 1970s, from Dallas).
+  - The same listening found shows that were on the air twice, one recording under two dates. 45 have come off, and 21 more
+    play from a recording of their own that another set had. What's said in it tells whose a recording is (`wrong`).
+  - They're in `research/library/olderpicks.json.gz`: the new ones (`series`), a show's own recording where it had another's
+    (`now`) and the shows that come off (`twice`), with what an earlier list had and this one hasn't (`back`, `undone`), so
+    `build.py otr` can take it back. A show on the air that turns out to be a holiday's, whatever its title says, comes off
+    by `holiday` in `series.json`.
+
 ## Rocket's hour of science
 
 - Rocket plays period science programs in an hour of their own, 7 to 8 PM Eastern every evening (Matt's call, 5 Dec):
   Adventures in Research (Westinghouse, 1943 to 1955), Excursions in Science (General Electric), Science Magazine of
   the Air, Exploring the Unknown, The Human Adventure (its science and, Matt's call of 5 Dec, its history) and Men of
-  Vision, about 37 hours.
+  Vision, about 57 hours.
   The fiction plays around it, never in it (`blocks` on Rocket's line in `src/stations.json`; a series in it is marked
   `b` in Rocket's catalog, from `more.json`'s `block`).
 - The engine (`blockTargets` in `src/engine.js`) takes the block's episodes in its crate's order, each series' next,
   the series drawn as a crate's are, and puts each in at the first moment after the one before that the station's
-  clock allows (a quarter hour's show on a quarter hour, a half hour's on a half hour), the first on the hour with the
-  legal ID, as many as end within the hour; the fill takes the rest. Nothing else may start in the hour or run into
-  it (`startFor`). The block's series are in the station's crate with the rest, and where a week left each of them
-  (`crateLeftOff`) counts the block's plays, so the hour goes through them in order from week to week.
+  clock allows (a quarter hour's show on a quarter hour, a half hour's on a half hour, or late, right behind one that ran
+  up to two minutes past its own mark), the first on the hour with the legal ID, as many as end within the hour; the
+  fill takes the rest. Nothing else may start in the hour or run into it (`startFor`). The block's series are in the
+  station's crate with the rest, and where a week left each of them (`crateLeftOff`) counts the block's plays, so the
+  hour goes through them in order from week to week.
 
 
 ## Program blocks: the evenings, from 4 Jan 2027
@@ -376,7 +404,9 @@ places every one and every station's week ends when it should.
   each when the ones before it have made room; until then the rotation plays them. Only a serial waits altogether: The
   Shadow of Fu Manchu, until the serials' hour has room for its three chapters a week.
 - A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so no chapter turns
-  up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day; Planet
+  up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day. Rocket's
+  Exploring Tomorrow, with 25 shows, plays in the rotation too (`stays`): the station has less than a week's shows, and
+  without that series 30 of them would air twice within a week, where four do. Planet
   Man, a serial without dates, is a strip (`strips`), its chapters in order on weeknights, and so are Easy Aces, whose
   copies have numbers and no dates, Magic Island and Tennessee Jed, on weekdays, and The Blue Beetle, on Wednesdays
   and Fridays. An episode without a date, of a series that plays only in its slots, comes after the rest of its run, on

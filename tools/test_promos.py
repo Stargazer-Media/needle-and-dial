@@ -6,17 +6,23 @@ tools/promos.py works out when each station's lines may air, week by week, and t
 (src/engine.js promoPass, checked in tools/test_engine.js). Here: the Christmas lines' windows in the holiday weeks, the
 openers' week, Easter's in the year its catalog is for, a block week's lines from a stand-in week's nights (the evening blocks, the marathons with their series,
 the writer of the week, Johnny Dollar's serial, the shows with an hour of their own), that every line and name the windows can ask for
-is in tools/voices/scripts.txt for its station, in every zone where it names a time, and that every promo fits a
-station break, with its opener or its longest name joined to it (the built page's takes: python3 tools/build.py first).
+is in tools/voices/scripts.txt for its station, in every zone where it names a time, that every take on the air says its
+line there, and that every promo fits a station break, with its opener or its longest name joined to it (the built page's
+takes: python3 tools/build.py first).
 """
 import datetime
 import json
+import pathlib
 import re
+import sys
 
 import blocks
 import promos
 import ndlib
 from ndlib import ROOT, date_week, week_start
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / 'voices'))
+import package  # noqa: E402
 
 fails = []
 
@@ -196,6 +202,14 @@ for st in blocks.CFG['prime']:
 lib = json.loads((ROOT / 'catalog' / 'storytime.json').read_text(encoding='utf-8'))
 want = {promos.slug(a) for a in blocks.writers(lib)}
 check(want <= set(names.get('storytime', {})), f'storytime: writers with no name recorded: {sorted(want - set(names.get("storytime", {})))[:5]}')
+
+# A take on the air says its line. One whose line has changed since would still say the old words, as "An hour of Duffy's
+# Tavern" before a marathon of two, once the series had more shows (29 Dec 2026).
+said = {(b['station']['key'], L['id']): L['text'] for b in package.read_scripts()[1] for L in b['lines']}
+for x in json.loads((ROOT / 'audio' / 'announcements' / 'manifest.json').read_text(encoding='utf-8'))['stations']:
+    for c in x['clips']:
+        now = said.get((x['key'], c['id']), c['text'])
+        check(now == c['text'] or not c.get('approved'), f'{x["key"]} {c["id"]}: the take on the air says "{c["text"]}", and its line is "{now}" now: record it, and put it in once Matt has heard it')
 
 # Every promo fits a station break (7 Dec 2026: the Gramophone's opener and its sacred-hour line ran 9.8 to 10 s, so
 # the line would never have aired). A break holds BREAK - GAP seconds for the take and its tail (src/engine.js

@@ -336,6 +336,11 @@ check(abs(sh[0] - CAP * H) < 1e-9 and abs(sh[1] - CAP * H) < 1e-9 and sh[2] == 1
 check(ndlib.otr_shares({'s': [{'n': 'A', 'e': ['a|60']}, {'n': 'X', 'e': [f'x{j}|1800' for j in range(3000)]}]})[0] == 1 / 60, 'a series shorter than the floor plays whole')
 small = {'s': [{'n': 'Big', 'e': [f'b{j}|1800' for j in range(200)]}, {'n': 'Small', 'e': [f's{j}|1800' for j in range(40)]}]}
 check(ndlib.otr_shares(small) == [100.0, 20.0], "a station whose library is within the crate's hours has all of it, a series over a quarter of them too")
+# Rocket's hour of science: its series share twice the week's seven hours, however long they run, and the fiction has the rest.
+hour = {'k': 'rocket', 's': [{'n': 'Fiction', 'e': [f'f{j}|1800' for j in range(260)]}, *({'n': n, 'b': 'nonfiction', 'e': [f'{n}{j}|900' for j in range(m)]} for n, m in (('Fact', 200), ('Lab', 40), ('Rare', 2)))]}
+theirs = ndlib.otr_shares(hour)
+check(theirs[0] == 130 and [round(h, 2) for h in theirs[1:]] == [11.57, 2.31, 0.12], f"a block's series share {ndlib.OTR_CRATE['block']} weeks of its hours, and the station's others all they have within the rest ({theirs})")
+check(ndlib.otr_shares({'k': 'rocket', 's': [hour['s'][0], dict(hour['s'][2], e=hour['s'][2]['e'][:20])]}) == [130.0, 5.0], "a block's series within those hours play whole")
 k1 = 10
 names = lambda c, n: [e.split('|')[0] for x in c['s'] if x['n'] == n for e in x['e']]  # noqa: E731
 c0 = ndlib.otr_crate(olib, k1)

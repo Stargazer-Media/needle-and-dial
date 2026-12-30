@@ -121,11 +121,23 @@ def load(name):
 MORE = os.path.join(HERE, 'more.json')  # series Matt asked for more of (5 Dec), by station: the uploads of them to add
 # Files a set holds that aren't its series': a Phil Harris show among the OTRR's 2000 Plus singles, and among Sam Spade's
 # the BBC's programs of decades later, a half hour about him and a Maltese Falcon in four parts that's on sale today
-# (Matt took all five off, 28 Dec 2026).
+# (Matt took all five off, 28 Dec 2026). And The Halls of Ivy's audition of June 1949, with other actors, which was on
+# the air twice: the broadcasts began on 6 January 1950. And shows that another series here has on the air under its own
+# name: ten of Abbott and Costello's with their Sam Shovel, and Fred Allen's and Burns and Allen's jokes on Sam Spade,
+# all filed under him; a Suspense that he's only in the frame of; and the Jack Benny Program of 11 November 1934, whose
+# play is Charlie Chan in Radio City, filed under Chan.
 NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3'),
                   ('OTRR_Sam_Spade_Singles', 'BbcSamSpade-TheOriginalPrivateEye.mp3'),
                   *(('OTRR_Sam_Spade_Singles', f'BbcSaturdayNightTheater-D.HammettsMalteseFalcon{n}-4.mp3') for n in range(1, 5)),
-                  ('OTRR_Harris_Faye_Singles', '01 Alice Faye Audio Bio.mp3'), ('OTRR_Harris_Faye_Singles', '02 Phil Harris Audio Bio.mp3')}  # told by someone of our own day
+                  ('OTRR_Harris_Faye_Singles', '01 Alice Faye Audio Bio.mp3'), ('OTRR_Harris_Faye_Singles', '02 Phil Harris Audio Bio.mp3'),  # told by someone of our own day
+                  *(('OTRR_Halls_Of_Ivy_Singles', f'HallsOfIvy49-06-{day}xxxDrHallsReappointment.mp3') for day in (22, 23)),
+                  ('c6fe9c6f-c1b6-4c81-be7a-38b0a2c27405', '4f2c4e1a2f1a3f9b08e1280f09fce760a7a92f91ddbb55e21c09e0d697ea359c.mp3'),
+                  *(('OTRR_Sam_Spade_Singles', f + '.mp3') for f in (
+                      'ACSamShovel48-10-28240CaseOfABoyNamedTony', 'ACSamShovel48-11-11242SorryWrongRhumba', 'ACSamShovel48-11-18243CaseOfTheRussianDiplomat',
+                      'ACSamShovel48-12-02245CaseOfTheCurbstoneMurder', 'ACSamShovel48-12-09246CaseOfTwoGunGertie', 'ACSamShovel48-12-16247ItWasTimeForAChange',
+                      'ACSamShovel49-01-27253GeneralCustersLastHamburger', 'ACSamShovel49-03-03258CaughtWithHisPrintsDown', 'ACSamShovel49-04-28266TonysHomePermanent',
+                      'ACSamShovel49-05-19265DustBeMyDestiny', 'FredAllen1948-11-07SamShovelPrivateEye', 'BurnsAllen1949-02-10SamSpade', 'Suspense46-12-05TheHouseInCypressCanyon')),
+                  ('charlie-chan-charlies-daughter-is-kidnapped', 'Charlie Chan - Charlie_Chan_in_Radio_City.mp3')}
 
 
 def more():
@@ -245,20 +257,30 @@ def distinctive(key):
 # Titles that say nothing but a note, or have the show's own name before them, by file
 RETITLED = {'Crime Classics 1954-06-30 (051) Good Evening, My Name is Jack the Ripper (AFRTS).mp3': 'Good Evening, My Name Is Jack the Ripper',
             'Suspense48-01-10SamSpadeTheKandiTooth.mp3': 'The Kandy Tooth', "My Friend Irma 19xx-xx-xx (xxx) Al Manages Murderin' Mushy (AFRS).mp3": "Al Manages Murderin' Mushy",
-            'My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator.mp3': 'Boss Runs for State Senator'}
+            'My Friend Irma 19yy-mm-dd (xxx) Boss Runs for State Senator.mp3': 'Boss Runs for State Senator',
+            'Mr_and_Mrs_North_44-04-12_CandF_-_Murder_Threatened_epMystery_Playhouse.mp3': 'Murder Threatened',
+            'Dimension_X_1951-08-30__46_Marrionettes_Inc.mp3': 'Marionettes, Inc.', 'Dimension_X_1950-09-08__23_TheOuterLimit.mp3': 'The Outer Limit',
+            "The Great Gildersleeve 56-xx-xx Doye O'Dell's Dude Ranch (AFRTS 498).mp3": "Doye O'Dell's Dude Ranch",
+            'The Great Gildersleeve 48-09-15 (295) Taking Care of Baby.mp3': 'Taking Care of Baby', '520207_12_Doomed_Cargo.mp3': 'Doomed Cargo (Part 2)',
+            'Escape_52-10-19_-153-_The_Price_of_the_Head_-William_Conrad-.mp3': 'The Price of the Head'}
 
 
 def unnoted(t):
     """A title without the notes on its file that episode_title left on: what Suspense's have before the services' tags ("Eve
     (128-48) 29169 30m46s AFRS"), notes in square brackets ("The Lester Matson Matter [AFRTS]", the reporter of a Big Story),
     whole or with the last bracket gone, but for a part's; its other names ("(aka-The Racket)") and all that follows them; a
-    clipped end; an episode's unknown number; and Mr. and Mrs. North's players."""
+    clipped end, a repeat's number, how long it is; an episode's unknown number, or its number on a transcription; who pressed
+    or cut the copy ("Crime Wave (SRI)", "LQ (edited)"); the quotes round all of it; and Mr. and Mrs. North's players."""
     u = re.sub(r'^UNTITLED \(aka-([^;)]+).*$', r'\1', t)
-    u = re.sub(r'\s*\(\d+-\d+\)\s*\d+\s+\d+m\d+s\b.*$|\s*[\[(]\s*aka\b.*$|\s+aka-.*$|\s+-{3,}\s.*$|\s*\(?(?i:clipped (?:open|end|clos)ing)\b.*$', '', u)
+    u = re.sub(r'\s+ep(?:aka-|Ending Cut\b).*$|\s*\((?:(?:Poss a |\d\w\w )?repeat(?: of # ?\d+)?|no script #\d+ produced|opening cut|cut open|\d+ ?min(?: in middle missing)?'
+               r'|Mystery Playhouse #\d+|pre-cut, not final version|Ben Wright\)|First DENNING & BRITTON episode)\)', '', u, flags=re.I)
+    u = re.sub(r'^(?:#\d+\s*-\s*)?"([^"]+)"$', r'\1', u)
+    u = re.sub(r'\s*\(\d+-\d+\)\s*\d+\s+(?:\d+\s+)?\d+m\d+s\b.*$|\s*[\[(]\s*aka\b.*$|\s+aka-.*$|\s+-{3,}\s.*$|\s*\(?(?i:clipped (?:open|end|clos)ing)\b.*$', '', u)
     u = re.sub(r'\s*\[(?!(?i:part|pt|first|last|1st|2nd) )[^\]]*(?:\]+|$)(?:\s*\(\d\)$)?|\s*\([^)]*$|\s+ep\s?AFRT?S$|\s+Rerun \d{6}$', '', u)
     u = re.sub(r'^(?:LGDI\s*-+\s*|epx+\s+(?:ep)?(?=[A-Z])|\((?:x+|Aud)\)\s*)+', '', u)
     u = re.sub(r'^\(?(?:Denning|Curtin) (?:and|&) (?:Britton|Frost)\)?\s*-\s*', '', u)
-    u = re.sub(r'^TCOT\b', 'The Case of the', re.sub(r'^TCO\b', 'The Case of', u)).strip(' -')
+    u = re.sub(r'\s*\((?:SRI|FEN|HSG Syndication)\)$|(?:\s+LQ\b)?(?:\s*\(edited\))?$', '', u)
+    u = re.sub(r'^T?COT\b', 'The Case of the', re.sub(r'^TCO\b', 'The Case of', u)).strip(' -')
     return u or t
 
 
@@ -1416,6 +1438,13 @@ def best_copies(key, cat, data, meas):
 HOLIDAYS = (('01-01', '01-08'), ('02-07', '02-21'), ('03-15', '04-30'), ('10-20', '12-31'))  # New Year's, Valentine's Day, Easter, and from Halloween to Christmas
 
 
+def for_season(t, d):
+    """Whether a picked episode is kept for a holiday: by its title, unless it aired out of that holiday's season (HOLIDAYS), or
+    from 20 to 31 December, unless it's one chapter of a story in parts."""
+    return bool(((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or
+                (len(d) == 10 and '12-20' <= d[5:] <= '12-31' and not re.search(r', Part \d+ of \d+$', t)))
+
+
 def picked(key):
     """A station's series beyond the OTRR's sets (Matt's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording of
     each broadcast that research/comedies picked, in the order they aired (Laugh Line's comedypicks.json.gz, with
@@ -1438,7 +1467,9 @@ def picked(key):
         for i, f, secs, t, d in rows:
             if '|' in f:
                 why['a file name the catalogs can\'t hold'] += 1
-            elif by_hand[d or t] if (d or t) in by_hand else not serial and (((kind_of(t, d) or holiday_title(t)) and (len(d) != 10 or any(a <= d[5:] <= b for a, b in HOLIDAYS))) or (len(d) == 10 and '12-20' <= d[5:] <= '12-31' and not re.search(r', Part \d+ of \d+$', t))):
+            elif (i, f) in NOT_THE_SERIES:
+                why['not of its series'] += 1
+            elif by_hand[d or t] if (d or t) in by_hand else not serial and for_season(t, d):
                 why['holiday'] += 1
             else:
                 # A set's episodes go together, but those without a date, which play in this order, one after another
@@ -1452,6 +1483,62 @@ def picked(key):
     return dict(sorted(out.items(), key=lambda x: -sum(len(r['e']) for r in x[1]))), why
 
 
+def older_picks():
+    """What research/comedies/pick.py found that the stations' older series lacked (Matt's yes, 29 Dec 2026): {series: {name:
+    [[item, file, seconds, title, date], ...]}, now: the shows on the air that it found a clearer copy of, or their own
+    recording, where another's was playing ({name: [[item, file, seconds, the other's three], ...]}), back and undone, the
+    same of what an earlier run found and the last hasn't, and twice: those that come off ({name: [[item, file, seconds, title,
+    date], ...]}), since they were on the air already under another date, or are a holiday's by what's in them}."""
+    found = load('olderpicks') if os.path.exists(os.path.join(HERE, 'olderpicks.json.gz')) else {}
+    return {part: found.get(part, {}) for part in ('series', 'now', 'back', 'undone', 'twice')}
+
+
+def doubles():
+    """The shows that come off (older_picks()'s twice), {(item, file)}, as their sets have them: where one recording was on
+    the air under two dates, one of the two; and a holiday's that nothing in its title or date gives away."""
+    return {tuple(r[:2]) for rows in older_picks()['twice'].values() for r in rows}
+
+
+def at_christmas(key):
+    """What a station plays at Christmas and New Year's (catalog/holiday.json), {(item, file)}: never the year round too, as
+    four of its sets' shows did that were on the air before for_season() kept such back."""
+    return {(x['i'], e.split('|')[0]) for x in read('catalog', 'holiday.json').get(key, {}).get('s', []) for e in x['e']}
+
+
+def without_older(rows):
+    """A station's sets without the broadcasts that were added to its older series, by this run's picks or an earlier one's,
+    nor the shows that come off (doubles()), by their titles and dates: a double's file may be playing under the other's."""
+    found = older_picks()
+    its, off = {tuple(r[:2]) for part in ('series', 'back') for picks in found[part].values() for r in picks}, {(n, *r[3:5]) for n, picks in found['twice'].items() for r in picks}
+    return [{**x, 'e': e} for x in rows if (e := [line for line in x['e'] if (x['i'], line.split('|')[0]) not in its and (x['n'], *(line.split('|') + ['', ''])[2:4]) not in off])]
+
+
+def with_older(rows):
+    """A station's sets with the broadcasts that its older series lacked, each in its item's row of the series, or in one of the
+    item's own after the series' last; and why any that's left out is, a holiday's by its title and date or by hand
+    (research/older/series.json's holiday, as picked() has it). The stations put a series in the order it aired."""
+    why, by, of = defaultdict(int), defaultdict(dict), read('research', 'older', 'series.json')['series']
+    for n, x in enumerate(rows):
+        by[x['n']][x['i']] = n
+    after = defaultdict(list)
+    for name, picks in older_picks()['series'].items():
+        if name not in by:
+            continue
+        last, runs, by_hand = max(by[name].values()), {}, of.get(name, {}).get('holiday', {})
+        for i, f, secs, t, d in picks:
+            if '|' in f:
+                why['a file name the catalogs can\'t hold'] += 1
+            elif by_hand[d or t] if (d or t) in by_hand else for_season(t, d):
+                why['holiday'] += 1
+            else:
+                run = rows[by[name][i]] if i in by[name] else runs.setdefault(i, {**rows[last], 'i': i, 'e': []})
+                run['e'].append(f'{f}|{secs}|{RETITLED.get(f, unnoted(t))}|{d}')
+        after[last] = list(runs.values())
+    for x in rows:
+        x['e'].sort(key=lambda e: in_order(e)[0])  # the undated ones as they were
+    return [r for n, x in enumerate(rows) for r in (x, *after[n])], why
+
+
 def in_order(e):
     """Where an episode's line comes in its set: by its date, those without one last."""
     return (e.split('|') + [''] * 4)[3] or '9999', e
@@ -1460,24 +1547,41 @@ def in_order(e):
 def swaps(key, parts=('year',)):
     """The recordings of a station's sets whose place another copy of the same broadcast takes: the damaged ones, each with
     the sound copy found for it (swaps.json), then those that somebody has posted clearer since (clearer_swaps.json.gz, which
-    research/comedies/clearer.py writes). [{was, now, and a title and date where the set has them wrong}]"""
-    found = load('clearer_swaps')
-    return [*read('research', 'library', 'swaps.json').get(key, []),
-            *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for part in parts for n, rows in found.get(part, {}).get(key, {}).items() for r in rows)]
+    research/comedies/clearer.py writes). [{was, now, and a title and date where the set has them wrong}] Of the shows that
+    come off (doubles(), and other programs'), only where they're to be undone. The older series' own picks say which date they're for (on), since
+    the recording that goes to one show may have been another's till now, which has its own from then on."""
+    found, older, its = load('clearer_swaps'), older_picks(), {s['n'] for s in read('catalog', key + '.json')['s']}
+    out = [*read('research', 'library', 'swaps.json').get(key, []),
+           *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:]} for part in parts for n, rows in found.get(part, {}).get(key, {}).items() for r in rows),
+           *({'n': n, 'was': r[:2], 'secs': r[2], 'now': r[3:6], 'on': r[6]} for part in parts for n, rows in older.get({'year': 'now', 'back': 'undone'}.get(part), {}).items() if n in its for r in rows)]
+    off, left = doubles() | NOT_THE_SERIES if parts == ('year',) else set(), []
+    for x in out:
+        if tuple(x['was']) in off or 'on' not in x and tuple(x['now'][:2]) in off:
+            off.add(tuple(x['now'][:2]))  # the copy of a copy too
+        else:
+            left.append(x)
+    return left
+
+
+def change_of(its, date):
+    """Of the changes that took a recording's place, or that put it in one, the one for the show on the air on a date."""
+    day = date if len(date) == 10 else ''
+    return next((x for x in its if x.get('on') == day), None) or next((x for x in its if 'on' not in x), None)
 
 
 def unswapped(rows, changes):
     """A station's sets as they were before the changes, so that a second build makes the same catalog: each copy's
     recording back in its set, where the change says how long it is (secs). Otherwise the copy is only taken out, and otr()
     finds the recording in its set again. A set that a change had split in two is whole again."""
-    back, out, again = {tuple(x['now'][:2]): x for x in changes}, {}, set()
+    back, out, again = defaultdict(list), {}, set()
+    for x in changes:
+        back[tuple(x['now'][:2])].insert(0, x)
     for s in rows:
         for e in s['e']:
             (name, _secs, rest), x = e.split('|', 2), None
-            at = (s['i'], name)
-            while at in back:
-                x = back[at]
-                at = tuple(x['was'])
+            at, date = (s['i'], name), (rest.split('|') + [''])[1]
+            while last := change_of(back.get(at, ()), date):
+                x, at = last, tuple(last['was'])
             if x is None or x.get('secs'):
                 out.setdefault((at[0], s['n']), {**s, 'i': at[0], 'e': []})['e'].append(e if x is None else f"{at[1]}|{x['secs']}|{rest}")
                 again |= {(at[0], s['n'])} if x else set()
@@ -1491,7 +1595,9 @@ def swapped(rows, changes):
     turn), under the same title and date. A dated one's in a row after its set's, with the others that come from the same
     item; one without a date, whose series plays in its sets' order, or one of two the same day, between the two halves of
     its set."""
-    to = {tuple(x['was']): x for x in changes}
+    to = defaultdict(list)
+    for x in changes:
+        to[tuple(x['was'])].insert(0, x)
     days = Counter((s['n'], (e.split('|') + [''] * 4)[3]) for s in rows for e in s['e'])
     out, left = [], set(to)
     for s in rows:
@@ -1499,7 +1605,7 @@ def swapped(rows, changes):
         for e in s['e']:
             name, _secs, t, d = (e.split('|') + [''] * 4)[:4]
             at, secs = (s['i'], name), None
-            while x := to.get(at):
+            while x := change_of(to.get(at, ()), d):
                 left.discard(at)
                 at, secs, t, d = tuple(x['now'][:2]), x['now'][2], x.get('t', t), x.get('d', d)
             if secs is None or at[0] == s['i']:
@@ -1530,9 +1636,11 @@ def otr(screen):
         # best_copies chooses them, so a second build makes the same catalog.
         cfgs = more().get(key, {})
         added, kept_back = picked(key)
-        cat['s'] = [x for x in unswapped(cat['s'], swaps(key, ('back', 'year'))) if x['n'] not in cfgs and x['n'] not in added]
+        cat['s'] = [x for x in unswapped(without_older(cat['s']), swaps(key, ('back', 'year'))) if x['n'] not in cfgs and x['n'] not in added]
+        off = doubles() | at_christmas(key)
+        freed = [(n, r[4], compact(r[3])) for n, rows in older_picks()['twice'].items() for r in rows]  # nor another file of one that came off
         for x in cat['s']:
-            rows = [e.split('|') for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES]
+            rows = [e.split('|') for e in x['e'] if (x['i'], e.split('|')[0]) not in NOT_THE_SERIES | off]
             x['e'] = ['|'.join([*q[:2], RETITLED.get(q[0], unnoted(q[2])), *q[3:]]) for q in rows]
         keep, meta = best_copies(key, cat, data, meas)
         by = {s['i']: s for s in cat['s']}
@@ -1570,11 +1678,17 @@ def otr(screen):
                 if (sid, fname) in NOT_THE_SERIES:
                     why['not of its series'] += 1
                     continue
+                if (sid, fname) in off:
+                    why['on the air under another date, or at Christmas'] += 1
+                    continue
                 t = TITLES.get((sid, episode_title(raw, fname, name)), episode_title(raw, fname, name))
                 d = date or date_in(raw) or date_in(fname) or ''
                 t = TITLES.get((sid, t, d), t)
                 t, d = meta.get((sid, fname), (t, d))
                 t = RETITLED.get(fname, unnoted(t))
+                if any((n, day) == (name, d if len(d) == 10 else '') and (compact(t) == its or day and (compact(t) in its or its in compact(t))) for n, day, its in freed):
+                    why['on the air under another date, or at Christmas'] += 1
+                    continue
                 bad = 'untitled' if not t else otr_eligible(fname, secs, t, d, serial, cfg.get('minutes'))
                 if not bad and not keep.get((sid, fname)) and ((len(d) == 10 and d in dates[name]) or (len(d) != 10 and compact(t) in titles[name])):
                     bad = 'a second copy'
@@ -1594,8 +1708,9 @@ def otr(screen):
                 order.append(sid)
         old = [i for i in order if i in {s['i'] for s in cat['s']}]
         new = sorted((i for i in order if i not in old), key=lambda i: -len(by[i]['e']))
-        cat['s'] = swapped([by[i] for i in old + new], swaps(key)) + [run for runs in added.values() for run in runs]
-        for k, v in kept_back.items():
+        its, not_added = with_older(swapped([by[i] for i in old + new], swaps(key)))
+        cat['s'] = its + [run for runs in added.values() for run in runs]
+        for k, v in [*kept_back.items(), *not_added.items()]:
             why[k] += v
         dump_catalog(cat, 'catalog', key + '.json')
         hours = sum(int(e.split('|')[1]) for s in cat['s'] for e in s['e']) / 3600
