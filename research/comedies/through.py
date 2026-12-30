@@ -12,6 +12,7 @@ words, to tell which. pick.py takes those that are one from series.json's "twins
 
 And a show on the air may have nothing in its opening or its middle to know it by: the Lone Ranger's opens with the same words
 every week, and at its middle the curtain falls on the first act. Those of the same series are heard at two other places first.
+So is any that a show turns out to be like, for the two may share a commercial at both and nothing else.
 
     python3 research/comedies/through.py 2 24 --older     # the second of 24 shares (library-survey.yml's olderthrough_ parts)
 
@@ -46,6 +47,7 @@ OTHERS, MORE = 9, 0.3  # and where the stretch is another series', whose usual w
 STILL = 45  # seconds with no words, worth saying
 WORDY = 15  # the rare numbers that a recording's opening or its middle needs, for its doubles to be told by; and with fewer,
 PLACES = ((0.3, 'a third'), (0.7, 'two thirds'))  # where else it's heard, for as long as its middle was
+LOOK = 3  # how many of those that a show is like are heard there too
 LINE = 4000  # letters of a line in the log
 
 
@@ -72,7 +74,8 @@ def saved(stem, part):
 
 def stretches(wanted):
     """What's rare in its series of each stretch heard of those recordings (wanted: {(item, file): (series, date, title)}), in
-    any of the listenings: [(its item and file, which stretch, the numbers, when each is said or None, its series)]."""
+    any of the listenings: [(its item and file, which stretch, the numbers, when each is said or None, its series)]; and
+    what isn't, {(series, number)}."""
     heard, dates, out = defaultdict(dict), defaultdict(set), []
     for r in (r for s in ('older', 'comedy', 'classic') for r in saved(s + 'heard', 'heard')):
         for h in r.get('heard', []):
@@ -85,11 +88,17 @@ def stretches(wanted):
         name, date, title = wanted[at]
         for n in {n for ns, _ in parts.values() for n in ns}:
             dates[name, n].add(date or title)
+    usual = {k for k, its in dates.items() if len(its) > alike.RARE}
     for at, parts in heard.items():
         for which, (ns, secs) in parts.items():
-            rare = [k for k, n in enumerate(ns) if len(dates[wanted[at][0], n]) <= alike.RARE]
-            out.append((at, which, [ns[k] for k in rare], [secs[k] for k in rare] if secs else None, wanted[at][0]))
-    return out
+            out.append(rarely(at, which, ns, secs, wanted[at][0], usual))
+    return out, usual
+
+
+def rarely(at, which, ns, secs, name, usual):
+    """One of stretches()' rows, of all the numbers heard in that stretch."""
+    rare = [k for k, n in enumerate(ns) if (name, n) not in usual]
+    return at, which, [ns[k] for k in rare], [secs[k] for k in rare] if secs else None, name
 
 
 def alikes(places, others, name, own):
@@ -138,7 +147,7 @@ def main():
     lens = {}
     air = on_air(lens)
     wanted = {**air, **{at: v[:3] for at, v in picks.items()}}
-    others = stretches(wanted)
+    others, usual = stretches(wanted)
     out, own = os.path.join(hear.LIBRARY, f'olderthrough_{part}.json.gz'), {'heard': [], 'more': []}
     if os.path.exists(out):
         with gzip.open(out, 'rt', encoding='utf-8') as f:
@@ -149,17 +158,19 @@ def main():
     for at, _, ns, _, name in others:
         if name in of and at in air:
             most[at] = max(most[at], len(ns))
-    more = sorted(at for at, n in most.items() if n < WORDY)
+    had = {tuple(r['c']) for r in saved('olderthrough', 'more')}
+    more = sorted(at for at, n in most.items() if n < WORDY and at not in had)
     mine = [[('more', at) for at in more[(part - 1) % parts::parts]], [('heard', at) for at in todo[(part - 1) % parts::parts]]]
     sets, ears, t0, rows = copies.series(), BatchedInferencePipeline(model=listen.Listener().model), time.time(), {'heard': [], 'more': []}
     print(f'share {part} of {parts}: {len(mine[1])} of {len(todo)} shows, beside {len(others)} stretches of {len({s[0] for s in others})} recordings, '
           f'and {len(mine[0])} of {len(more)} on the air with too little to know them by', flush=True)
 
+    def two(at):
+        return [hear.stretch(*at, lens[at] * place, hear.MIDDLE, listen.SR) for place, _ in PLACES]
+
     def fetched(what, at):
         try:
-            if what == 'heard':
-                return what, at, hear.stretch(*at, 0, picks[at][3] + 60, listen.SR)
-            return what, at, [hear.stretch(*at, lens[at] * place, hear.MIDDLE, listen.SR) for place, _ in PLACES]
+            return what, at, hear.stretch(*at, 0, picks[at][3] + 60, listen.SR) if what == 'heard' else two(at)
         except Exception as e:
             raise OSError(f'{at[0]}/{at[1]}: {type(e).__name__}: {str(e)[:160]}') from e
 
@@ -178,6 +189,16 @@ def main():
         said = [(t, w) for t, word in hear.spoken(ears, [x], listen.SR)[0] for w in alike.plain_words(word)]
         text, places = ' '.join(w for _, w in said), alike.places(said)
         found = alikes(places, others, name, at)
+        for other in list(dict.fromkeys(o[0] for *_, o in found if o[0] in air and o[0] not in had))[:LOOK]:
+            try:
+                rows['more'].append(row := elsewhere(other, two(other)))
+            except Exception as e:  # noqa: BLE001  (what's found stands without it)
+                print(f'FAILED {other[0]}/{other[1]}: {type(e).__name__}: {str(e)[:160]}', flush=True)
+                continue
+            had.add(other)
+            its = [rarely(other, w, ns, then, air[other][0], usual) for (_, w), ns, then in zip(PLACES, row['sketch'], row['at'], strict=True)]
+            others.extend(its)
+            found = sorted(found + alikes(places, its, name, at), key=lambda x: (-x[0], x[4][:2]))
         says = [m.start() for m in re.finditer(sets[name]['says'], text, re.I)]
         ends = len(x) / listen.SR
         minute = [t for t, w in said for _ in range(len(w) + 1)]  # when each letter of the text is said
@@ -189,6 +210,9 @@ def main():
         for a, b in zip(times, times[1:], strict=False):
             if b - a >= STILL:
                 print(f'NO WORDS {a / 60:.1f} to {b / 60:.1f} min')
+        for place, where in PLACES:
+            k = next((k for k, (t, _) in enumerate(said) if t >= place * ends), 0)
+            print(f"AT {where.upper()} {listen.blot(' '.join(w for _, w in said[k:k + 60]))}")
         print(f"ENDS {listen.blot(' '.join(w for _, w in said[-45:]))}")
         for share, many, start, step, (other, which, part_, _, _) in found[:12]:
             n, d, t = wanted[other]
