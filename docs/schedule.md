@@ -97,7 +97,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   and Matt had it switched on for the other four too (28 Dec 2026). Many of the old recordings run a few seconds over
   thirty minutes, and each left half an hour of records behind it: 33 hours of Laugh Line's first week, and 10
   with this; on the other four, 77 hours in all, and 35. The top of the hour is always on time, and so are the
-  evenings' known marks.
+  evenings' known marks. Rocket's hour of science goes by it too.
 - The break is 10 seconds. From the week of 7 December it is 12 (a snapshot's `brk`), so the longest recorded
   announcements fit it with the load gap after them. Before a program those 2 seconds would push out of its slot (a
   29:49 episode would otherwise need a whole hour), it stays 10.
@@ -321,10 +321,11 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
   `b` in Rocket's catalog, from `more.json`'s `block`).
 - The engine (`blockTargets` in `src/engine.js`) takes the block's episodes in its crate's order, each series' next,
   the series drawn as a crate's are, and puts each in at the first moment after the one before that the station's
-  clock allows (a quarter hour's show on a quarter hour, a half hour's on a half hour), the first on the hour with the
-  legal ID, as many as end within the hour; the fill takes the rest. Nothing else may start in the hour or run into
-  it (`startFor`). The block's series are in the station's crate with the rest, and where a week left each of them
-  (`crateLeftOff`) counts the block's plays, so the hour goes through them in order from week to week.
+  clock allows (a quarter hour's show on a quarter hour, a half hour's on a half hour, or late, right behind one that ran
+  up to two minutes past its own mark), the first on the hour with the legal ID, as many as end within the hour; the
+  fill takes the rest. Nothing else may start in the hour or run into it (`startFor`). The block's series are in the
+  station's crate with the rest, and where a week left each of them (`crateLeftOff`) counts the block's plays, so the
+  hour goes through them in order from week to week.
 
 
 ## Program blocks: the evenings, from 4 Jan 2027
