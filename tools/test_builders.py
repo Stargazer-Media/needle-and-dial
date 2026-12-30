@@ -554,7 +554,28 @@ for what, words, want in SAID:
     two = [(day, *zip(*(alike.timed(ws), alike.timed(ws)), strict=True)) for day, ws in (('1949-01-02', first), ('1950-01-01', words))]
     got = len(set(alike.groups(two)))
     check(got == want, f"{what} of a show, under another date: {got} broadcasts, not {want}, by how they keep time ({alike.pace([[(a, b) for (a, _), (b, _) in zip(first, words, strict=True)]])})")
-print(f"the comedies' copies: {len(CHOICES) + len(FAULTS) + len(SAID) + 17} choices tried")
+# Nor are two weeks' shows with one sponsor's message in both: it's read out again at the same pace, but no closer than that,
+# where a recording's words come to a tenth of a second (closely). Two of one title are, by what one stretch has in common, and
+# so are two that series.json says are one (its twins), whose stretches have hardly any words in common.
+reread = [(t + 0.18 * (n % 4 - 1.5), w) for n, (t, w) in enumerate(first)]
+both = [[(t, u) for (t, _), (u, _) in zip(first, reread, strict=True)]]
+got = len(set(alike.groups([(day, *zip(*(alike.timed(ws), alike.timed(ws)), strict=True)) for day, ws in (('1949-01-02', first), ('1949-01-09', reread))])))
+check(got == 2 and alike.pace(both)[1] == 1 and alike.closely(both) == 0.5, f'a message read again a week later: {got} broadcasts, by how it keeps time ({alike.pace(both)}, {alike.closely(both)} closely)')
+TALES = 'he walked a long way over the hills that night', 'nobody goes near the salt marsh after dark any more', 'the ferry was late and the fog came in from the sea', 'my uncle kept a parrot that could say the alphabet'
+pair = [('1949-01-02', [alike.sketch(TALES[0]), alike.sketch(TALES[1])]), ('1951-05-06', [alike.sketch(TALES[0]), alike.sketch(TALES[2])]), ('1952-01-01', [alike.sketch(TALES[3]), alike.sketch(TALES[3])])]
+for told, want in (({}, 3), ({'known': [('1949-01-02', '1951-05-06')]}, 2), ({'known': [('1949-01-02', '1952-01-01')]}, 3), ({'same': [('1952-01-01', '1949-01-02')]}, 2), ({'same': [('1952-01-01', '1948-01-01')]}, 3)):
+    got = len(set(alike.groups(pair, **told)))
+    check(got == want, f'three recordings, two with one opening, told {told}: {got} broadcasts, not {want}')
+# A stretch of one recording is found in the whole of another, cut elsewhere and with its tape running slow; not where the
+# show only has the same words in it, said at other times (alike.inside, for research/comedies/through.py).
+tale = [(1.5 * n, f'spoken{n}') for n in range(400)]
+numbers, seconds = alike.timed([(t - 300, w) for t, w in tale if 300 <= t < 390])
+for what, words, want in (('cut 100 seconds later, and slow by 4 in a hundred', [(1.04 * (t - 100), w) for t, w in tale if t >= 100], len(numbers)),
+                          ('told over at another pace', [(t * (1 + (n % 11) / 5), w) for n, (t, w) in enumerate(tale)], 0)):
+    start, step = alike.inside(numbers, seconds, alike.places(words))
+    check(len(step) == want if want else len(step) < 8, f'a stretch of a show in the whole of one {what}: {len(step)} of {len(numbers)} words in step, from {start} s')
+    check(not want or abs(start - 208) < 1.5, f'a stretch that starts at 208 seconds is found at {start}')
+print(f"the comedies' copies: {len(CHOICES) + len(FAULTS) + len(SAID) + 25} choices tried")
 
 # An episode that only its story keeps for a holiday (series.json's holiday) is off the year-round schedule, and one whose
 # title or day only seems to be a holiday's is on it (research/library/build.py, picked).
@@ -708,6 +729,8 @@ rows = [told('1950-01-02', 'The Long Walk', 'he walked a long way over the hills
 out, twins, _ = pick.settled(rows)
 check(out == {0: (1, 0), 2: (2, 0)} and twins == {1: 0} and pick.clearer_one(rows[0], rows[1], 0) and not pick.clearer_one(rows[1], rows[0], 0),
       f"pick.py: a show on the air found again under another date stays under its own, from the clearer copy, and a new one is added ({out}, {twins})")
+twins = pick.settled(rows, same=[('1950-01-02', '1951-06-11')])[1]
+check(twins == {1: 0, 2: 0}, f'pick.py: a new show that series.json says is one on the air (twins) is left out ({twins})')
 # Of two shows on the air that are one recording, the later comes off, and the earlier plays from the better of the two
 # copies; unless the later has a recording of its own among its other copies, which then plays under its name (hear and wrong
 # in series.json have those listened to). The build leaves out what comes off, and the swaps of it.
