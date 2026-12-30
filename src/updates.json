@@ -73,14 +73,12 @@
     "Both stations air programming as it went out on the airwaves: uncensored and sometimes crude. Listen at your own discretion. And don't tell the FCC."],
    "stations": ["am558", "fm879"],
    "popup": {"id": "pirates", "title": "Two new pirate stations", "stations": ["am558", "fm879"], "text": "558 AM is the pirate ships and sea forts that played pop to Britain without a license: Radio Caroline, Radio London, Laser 558 and a dozen more. 87.9 FM is Pirate Cat Radio of San Francisco in its last year, with other cities' pirates in between. Some of it is crude or offensive."}},
-  {"date": "2026-12-30",
-   "popup": {"id": "rss", "title": "Follow Needle & Dial by RSS", "text": "News of the site now goes out by RSS too, so you can follow it in an RSS reader as you would a blog, with nothing to sign up for. Press the RSS logo at the foot of the page for the address to give your reader.", "link": ["Go to the RSS logo", "#followh"]}},
-  {"date": "2026-12-29", "title": "Follow Needle & Dial by RSS",
+  {"date": "2026-12-30", "title": "Follow Needle & Dial by RSS",
    "picture": {"name": "rss", "alt": "Follow by RSS: its logo, a dot with two waves going out from it.", "to": "feed.xml"},
    "text": [
     "Everything posted on this page now goes out [by RSS](feed.xml) too, so you can follow the site in an RSS reader as you would a blog, with nothing to sign up for.",
     "Press the RSS logo, here or at the foot of any page, for the address to give your reader."],
-   "popup": "rss"},
+   "popup": {"id": "rss", "text": "News of the site now goes out by RSS too, so you can follow it in an RSS reader as you would a blog, with nothing to sign up for. Press the RSS logo at the foot of the page for the address to give your reader.", "link": ["Go to the RSS logo", "#followh"]}},
   {"date": "2026-12-29", "title": "Needle & Dial is coming soon",
    "text": "The public beta opens on Monday, January 11, 2027. News of the site will be posted here.",
    "major": false}
