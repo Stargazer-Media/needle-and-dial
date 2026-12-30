@@ -269,8 +269,8 @@ def unnoted(t):
     """A title without the notes on its file that episode_title left on: what Suspense's have before the services' tags ("Eve
     (128-48) 29169 30m46s AFRS"), notes in square brackets ("The Lester Matson Matter [AFRTS]", the reporter of a Big Story),
     whole or with the last bracket gone, but for a part's; its other names ("(aka-The Racket)") and all that follows them; a
-    clipped end, a repeat's number, how long it is; an episode's unknown number, or its number on a transcription; the quotes
-    round all of it; and Mr. and Mrs. North's players."""
+    clipped end, a repeat's number, how long it is; an episode's unknown number, or its number on a transcription; who pressed
+    or cut the copy ("Crime Wave (SRI)", "LQ (edited)"); the quotes round all of it; and Mr. and Mrs. North's players."""
     u = re.sub(r'^UNTITLED \(aka-([^;)]+).*$', r'\1', t)
     u = re.sub(r'\s+ep(?:aka-|Ending Cut\b).*$|\s*\((?:(?:Poss a |\d\w\w )?repeat(?: of # ?\d+)?|no script #\d+ produced|opening cut|cut open|\d+ ?min(?: in middle missing)?'
                r'|Mystery Playhouse #\d+|pre-cut, not final version|Ben Wright\)|First DENNING & BRITTON episode)\)', '', u, flags=re.I)
@@ -279,7 +279,8 @@ def unnoted(t):
     u = re.sub(r'\s*\[(?!(?i:part|pt|first|last|1st|2nd) )[^\]]*(?:\]+|$)(?:\s*\(\d\)$)?|\s*\([^)]*$|\s+ep\s?AFRT?S$|\s+Rerun \d{6}$', '', u)
     u = re.sub(r'^(?:LGDI\s*-+\s*|epx+\s+(?:ep)?(?=[A-Z])|\((?:x+|Aud)\)\s*)+', '', u)
     u = re.sub(r'^\(?(?:Denning|Curtin) (?:and|&) (?:Britton|Frost)\)?\s*-\s*', '', u)
-    u = re.sub(r'^TCOT\b', 'The Case of the', re.sub(r'^TCO\b', 'The Case of', u)).strip(' -')
+    u = re.sub(r'\s*\((?:SRI|FEN|HSG Syndication)\)$|(?:\s+LQ\b)?(?:\s*\(edited\))?$', '', u)
+    u = re.sub(r'^T?COT\b', 'The Case of the', re.sub(r'^TCO\b', 'The Case of', u)).strip(' -')
     return u or t
 
 
