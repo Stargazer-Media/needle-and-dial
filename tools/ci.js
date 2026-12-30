@@ -63,6 +63,7 @@ const CHECKS = [
   ['The voice model is pinned', 'python3 tools/test_voice_model.py'],
   ['The news: its copy, its time in the break, where its recordings are kept and what goes on the air', 'python3 tools/test_news.py'],
   ["The stations' weather: its copy against NOAA's figures, its recordings and what goes on the air", 'python3 tools/test_weather.py'],
+  ['The emergency alerts: their copy, their recordings with no real alert tone in them, and when they air', 'python3 tools/test_alerts.py'],
   ["The catalog builders make what is committed, and 6925's rules hold", 'python3 tools/test_builders.py', { warnOnly: 'workflow_dispatch' }],
   ['The live-site check', 'python3 tools/test_site_check.py'],
   ["The weeks ahead: the nightly rehearsal, and how many are left of what's made by hand", 'python3 tools/test_ahead.py'],

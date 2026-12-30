@@ -16,16 +16,16 @@ function lastRecording(S, t) { // the last recording on S's schedule that starte
 function reportFields() {
   const S = TUNED;
   if (!S) return { subject: 'Report', lines: [['Site version', BUILD]] };
-  const now = nowS(), c = SCH.at(S, now), F = filling() && PLAY.S === S ? FILL.cur : null, seg = F ? F.it : c.seg, off = F ? now - F.at : c.off;
-  const d = describe(S, seg), when = new Date(now * 1000);
+  const now = nowS(), c = SCH.at(S, now), F = filling() && PLAY.S === S ? FILL.cur : null, seg = F ? F.it : c.seg, off = F ? now - F.at : c.off, al = alerting();
+  const d = onNow(S, seg), when = new Date(now * 1000);
   const prev = F && FILL.i >= 2 ? { seg: FILL.items[FILL.i - 2], end: F.at } : lastRecording(S, c.start);
   return {
-    subject: ('Report: ' + S.call + ' · ' + (isMedia(seg) ? d.title : d.kick || d.title)).slice(0, 120),
+    subject: ('Report: ' + S.call + ' · ' + (al || isMedia(seg) ? d.title : d.kick || d.title)).slice(0, 120),
     lines: [
       ['Station', `${S.call} ${S.fRest} · ${nameOf(S)}`],
-      ['Playing', said(S, seg) + (F ? ` (filler, in place of “${c.seg.t || 'the scheduled recording'}”, which wouldn’t play)` : '')],
-      ['Recording', isMedia(seg) ? ia(seg.id, seg.f) : 'None: a station sound the page makes itself'],
-      ['Time in the recording', fmtDur((seg.skip || 0) + Math.max(0, off - (seg.lead || 0))) + ' of ' + fmtDur((seg.skip || 0) + seg.d - (seg.lead || 0))], // in the Archive file
+      ['Playing', al ? [d.kick, d.title].join(' · ') + ', over ' + said(S, seg) : said(S, seg) + (F ? ` (filler, in place of “${c.seg.t || 'the scheduled recording'}”, which wouldn’t play)` : '')],
+      ['Recording', al ? new URL(al.f, document.baseURI).href : isMedia(seg) ? ia(seg.id, seg.f) : 'None: a station sound the page makes itself'],
+      ['Time in the recording', al ? fmtDur(now - al.at) + ' of ' + fmtDur(al.end) : fmtDur((seg.skip || 0) + Math.max(0, off - (seg.lead || 0))) + ' of ' + fmtDur((seg.skip || 0) + seg.d - (seg.lead || 0))], // in the Archive file
       ['Aired', when.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short' }) + ' · ' + when.toISOString().slice(0, 19) + 'Z'],
       ['Just before', prev && now - prev.end < 600 ? `${said(S, prev.seg)} · ended ${fmtDur(now - prev.end)} before this report · ${ia(prev.seg.id, prev.seg.f)}` : ''],
       ['Site version', BUILD],

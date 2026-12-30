@@ -257,6 +257,16 @@ with tempfile.TemporaryDirectory() as tmp:
             check(all(sound[x['at'][0]:sum(x['at'])] == b'ID3' + k.encode() and x['source'].startswith("NOAA's record: high ") for k, x in got.items()) and all((out / s['stamp']).is_file() for s in d['stations']), f'weather {p}: its recordings, figures and stamps')
             check([k for k, x in got.items() if x['stale']] == ['rocket'], f"weather {p}: a report recorded from older words says so, and only that: {[k for k, x in got.items() if x['stale']]}")
             check(got.get('whodunit', {}).get('date') == '11 January 1954' and '5.4 in. of snow' in got['whodunit']['source'], f"weather {p}: each with its own date and figures: {got.get('whodunit')}")
+    # the emergency alerts: every one with a time to air, in that order, each part's words with its place in the recording
+    import alerts
+    for p in PRESETS['alerts']:
+        out = tmp / f'alerts-{p}'
+        if run('alerts', out, '--preset', p):
+            m = re.search(r'<script id="data" type="application/json">(.*?)</script>', whole(out, f'alerts {p}', r'<script id="data" type="application/json">(.*?)</script>'), re.S)
+            d = json.loads(m.group(1)) if m else {'alerts': [], 'stations': {}}
+            want = [x['id'] for x in sorted((x for _, x, _ in alerts.every()[0] if x['airs']), key=lambda x: x['airs'][0])]
+            check([x['id'] for x in d['alerts']] == want and all((out / x['file']).is_file() and (out / d['stations'][x['key']]['stamp']).is_file() for x in d['alerts']), f"alerts {p}: each alert, with its recording and its station's stamp: {[x['id'] for x in d['alerts']]}")
+            check(all(q['text'] and 0 <= q['at'][0] < q['at'][1] <= x['len'] + 1 for x in d['alerts'] for q in x['parts']) and all(('test' in x['id']) != bool(x['link']) for x in d['alerts']), f'alerts {p}: the words, their places and the bulletins')
     # a new station's wording from a file
     copy = tmp / 'copy.json'
     copy.write_text(json.dumps({k: v for k, v in PRESETS['beds']['jukebox'].items()}), encoding='utf-8')
