@@ -27,6 +27,7 @@ function popsDue() {
   return [...own, ...newer].filter((p) => !shut.has(p.id)).sort((a, b) => b.at - a.at);
 }
 const popStamp = (S) => `<button type="button" data-tune="${S.key}" data-key="${S.key}"><span class="sr">Tune in to </span><b>${S.call}</b> <span class="kf1">${esc(S.fRest)}</span> <span class="kl">${esc(nameOf(S))}</span></button>`;
+const marked = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i>$1</i>'); // a show's title is written *so* there
 // One's words, and under or beside them its stations' posters, a press on which tunes in (840's two share a frequency, and
 // so a press), or its link to the feature on this page. More than two are a sheet of stamps, as the presets are.
 function popHTML(p, i) {
@@ -35,7 +36,7 @@ function popHTML(p, i) {
   const many = at.size > 2, posters = [...at.values()].map((on) => (many ? popStamp(stationAt(on[0].band, on[0].f) || on[0]) : `<button type="button" class="pop-tune near" data-tune="${on[0].key}"><span class="pop-on">${on.map((S) => `<span class="rp" data-key="${S.key}"><b>${S.call}</b> <i>${esc(S.fLabel)}</i></span>`).join(' ')}</span> <span class="pop-go">Tune in</span></button>`));
   const more = p.newer ? '<p>This comes with a new version of the site, which loads when you next turn the radio off. Loading it now turns the radio off.</p><button type="button" class="pop-go" data-load>Load it now</button>'
     : p.link ? `<a class="pop-go" href="${esc(p.link[1])}">${esc(p.link[0])}</a>` : '';
-  return `<section><div class="pop-say"><h2 id="pop-h${i}" tabindex="-1">${esc(p.title)}</h2><p id="pop-p${i}">${esc(p.text)}</p>${more}</div>${posters.length ? `<div class="pop-st${many ? ' presets' : ''}">${posters.join('')}${many ? '<p class="pop-how">Press one to tune in.</p>' : ''}</div>` : ''}</section>`;
+  return `<section><div class="pop-say"><h2 id="pop-h${i}" tabindex="-1">${marked(p.title)}</h2><p id="pop-p${i}">${marked(p.text)}</p>${more}</div>${posters.length ? `<div class="pop-st${many ? ' presets' : ''}">${posters.join('')}${many ? '<p class="pop-how">Press one to tune in.</p>' : ''}</div>` : ''}</section>`;
 }
 function popLong() { // whether there's more than the window has room for, asked without the room at the end that being long gives it
   POP.classList.remove('long');

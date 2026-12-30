@@ -168,6 +168,9 @@ const CHECKS = [
     if (!/about\.html$/.test(apart.url()) || !await still()) return `About opened at ${apart.url()}, the radio ${await still() ? 'on' : 'gone'}`;
     await apart.click('nav a[href="updates.html"]'); await apart.waitForURL(/updates/); await apart.click('nav li:first-child a');
     if (!await until(async () => await still() && !await scrolled(page), 4000) || ctx.pages().length !== 2) return `Radio didn't go back to the one playing (${ctx.pages().length} tabs)`;
+    // A ticket at the end of a new station's post (tools/site_pages.py), which waits for its day, is brought out here for Laugh Line
+    await apart.evaluate(() => { const a = document.querySelector('.tune'); a.closest('article').hidden = false; a.setAttribute('href', './#1240'); }); await apart.click('.tune');
+    if (!await until(async () => await still() && await freq(page) === 1240, 4000) || ctx.pages().length !== 2) return `a ticket on Updates left the one playing at ${await freq(page)} (${ctx.pages().length} tabs)`;
     await apart.click('footer a[href="./#legal"]');
     return !await until(async () => await still() && Math.abs((await boxOf(page, '#legal')).y) < 60, 4000) && `the privacy link left #legal ${Math.round((await boxOf(page, '#legal')).y)} px off`;
   }],
@@ -184,13 +187,17 @@ const CHECKS = [
   }]),
   // A station's address, needleanddial.com/640, opens the radio with the needle there, and leaves nothing in the address
   // that would put it back there later (src/page/03-dial-memory.js).
-  ["a station's address opens the radio on it, off, and the dial is the listener's from then on", ['phone', 'desk'], async ({ ctx, page, base }) => {
+  ["a station's address opens the radio on it, off, saying how to hear it, and the dial is the listener's from then on", ['phone', 'desk'], async ({ ctx, page, base }) => {
+    const says = async (what) => until(async () => (await own.evaluate(() => document.querySelector('#card .ptitle').textContent)) === what, 2000);
     await page.close(); const own = await ctx.newPage(), at = () => own.evaluate(() => [window.SKY.R.band, Math.round(window.SKY.R.f[window.SKY.R.band] * 10) / 10, window.SKY.R.on, location.href]).then(String);
     for (const [there, want] of [['93.3', 'FM,93.3'], ['1240/', 'AM,1240'], ['6925', 'SW,6925'], ['#640', 'AM,640']]) {
       await own.goto('about:blank'); await own.goto(base + there); await own.waitForURL(base); await own.waitForFunction(() => window.SKY && document.querySelector('#needle').style.left);
       if (await at() !== `${want},false,${base}`) return `${there} opened on ${await at()}`;
+      const hear = { FM: '93.3 FM', AM: `${want.slice(3)} AM`, SW: '6.925 MHz' }[want.slice(0, 2)];
+      if (!await says(`Press power to hear ${hear}.`)) return `${there}: the card doesn't say how to hear ${hear}`;
     }
-    await own.evaluate(() => window.SKY.sweepTo('AM', 1070, 1)); await until(async () => /^AM,1070,/.test(await at())); await sleep(100); await own.reload(); await own.waitForFunction(() => window.SKY);
+    await own.evaluate(() => window.SKY.sweepTo('AM', 1070, 1)); await until(async () => /^AM,1070,/.test(await at())); if (!await says('Press power to warm up the tubes.')) return 'the needle moved off, and the card still says how to hear the station the link named';
+    await sleep(100); await own.reload(); await own.waitForFunction(() => window.SKY);
     return await at() !== `AM,1070,false,${base}` && `moved to 1070 and loaded again, it was on ${await at()}`;
   }],
   ["a link to a station tunes a radio that's open, and it plays on; a number with no station on it changes nothing", ['desk'], async ({ page, base }) => {
