@@ -179,6 +179,9 @@ async function pages() {
   const call = await app.evaluate(() => window.SKY.TUNED.call); await comes('About'); await until('the bar', async () => (await over(app)).bar.startsWith(call)).catch(() => {});
   const about = await over(app), under = await radio();
   check("in the app, About opens over the radio, which plays on, under a bar with the station's name", about.page === 'About' && about.bar.startsWith(call) && under.plays, [about, under]);
+  // A page is shown as it begins to come (look, in src/page/02-pages.js), when there may be too little of it to scroll: the
+  // keys wait for the rest. Pressed before that, on a busy machine, they did nothing (CI, 29 Dec 2026).
+  await until('the whole page', () => frame().evaluate(() => document.readyState === 'complete'));
   await app.keyboard.press('PageDown'); await app.keyboard.press('ArrowRight'); await until('it to scroll', () => frame().evaluate(() => scrollY > 100)).catch(() => {});
   const read = [await frame().evaluate(() => scrollY), (await radio()).dial];
   check('the keyboard scrolls it, and leaves the dial alone', read[0] > 100 && read[1] === under.dial, [read, under]);

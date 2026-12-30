@@ -8,6 +8,7 @@ dist/catalog.json the catalog as it stands in catalog/, which the tools and chec
 dist/audio/announcements/  the stations' approved announcements (audio/announcements, from tools/voices),
                  listed on the page by station and kind with where each one's voice ends
 dist/audio/jingles/  the approved jingles (audio/jingles, from tools/jingles): legal IDs over a music bed
+dist/audio/alerts/  the emergency alerts' recordings (audio/alerts, from tools/alerts.py): see docs/alerts.md
 dist/audio/news/  the newscasts and the stations' weather that the page's weeks air (named in catalog/news.json and
                  catalog/weather.json, from the news-audio and weather-audio branches): see news_audio
 dist/fonts/       the page's fonts (fonts/), self-hosted
@@ -39,6 +40,7 @@ import shutil
 import subprocess
 import sys
 
+import alerts  # noqa: E402
 import page_weight  # noqa: E402
 import promos  # noqa: E402
 from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, bare, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, lean, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_policy
@@ -208,6 +210,14 @@ def news_audio(cats):
 
 
 news_audio([s['catalog'] for s in page] + ([cat] if {'--preview', '--next'} & set(sys.argv[1:]) else []))
+# The emergency alerts on 840 (tools/alerts.py, docs/alerts.md): those of the next months, for the page to break into its
+# programs with, and their recordings, copied to dist/audio/alerts/. One whose recording isn't of its copy stays off the air.
+ALERTS, files, waiting = alerts.on_air(now)
+for f in files:
+    (ROOT / 'dist' / 'audio' / 'alerts').mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / 'audio' / 'alerts' / f, ROOT / 'dist' / 'audio' / 'alerts' / f)
+print('alerts:', sum(map(len, ALERTS.values())), 'to come or just past' + (f"; not recorded as their copy stands: {', '.join(waiting)}" if waiting else ''))
+ALERTS = script_json(ALERTS)
 # Licences and credits for the cards (tools/rights.py, audit C3): the items under a Creative Commons licence, and the
 # licences' names and links.
 rp = ROOT / 'catalog' / 'rights.json'
@@ -236,7 +246,7 @@ def page_html(weeks, build, debug=False, preview=None):
     listed = SITE['listed'] and preview is None and not debug
     files = [w['src'] for w in weeks if 'src' in w]
     assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # the head asks for each as it is
-    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css() + '\n' + page_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights, '__POPUPS__': script_json(POPUPS), '__FOLLOW__': follow(),
+    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css() + '\n' + page_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights, '__ALERTS__': ALERTS, '__POPUPS__': script_json(POPUPS), '__FOLLOW__': follow(),
                                        '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__KEEP__': 'true' if SITE['offline'] else 'false', '__PREVIEW__': script_json(preview)}))
 
 

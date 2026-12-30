@@ -359,6 +359,35 @@ def weather(a):
     print('wrote', out / 'index.html', sum(len(d['reports']) for d in out_days), 'reports for', len(out_days), f'days: {len(files)} files, {sum(f.stat().st_size for f in files) / 1e6:.1f} MB')
 
 
+def alerts(a):
+    """The emergency alerts as Matt hears them before they air (docs/alerts.md): each recording in audio/alerts/, in the
+    order they air, with its words part by part, lit as they're heard, and the bulletin of 1999 it's from."""
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import alerts as al  # noqa: PLC0415
+    w, (found, bad), have, who = wording('alerts', a.preset, a.copy), al.every(), al.manifest(), al.voices()
+    lost = [x['id'] for k, x, say in found if not al.recorded(x, say, who[k]['voice'], have)]
+    if bad or lost:
+        sys.exit('\n'.join(bad) or f"{', '.join(lost)}: not recorded as the copy stands (.github/workflows/alerts.yml)")
+    out = fresh(a.out)
+    table = {s['key']: s for s in json.loads((ROOT / 'src/stations.json').read_text(encoding='utf-8'))['stations']}
+    day, hour, rows = (lambda t: f'{t:%B} {t.day}'), (lambda t: f'{t:%I:%M %p} Central'.lstrip('0')), []
+    for k, x, _ in sorted((f for f in found if f[1]['airs']), key=lambda f: f[1]['airs'][0]):
+        e, ts = have[x['id']], x['airs']
+        when = f'{ts[0]:%A}, {day(ts[0])}, {ts[0].year}, {hour(ts[0])}' if len(ts) == 1 else f"{hour(ts[0])} on {', '.join(day(t) for t in ts[:-1])} and {day(ts[-1])}, {ts[-1].year}"
+        name = f"{x['id']}-{e['sha256'][:8]}.mp3"
+        shutil.copy2(pathlib.Path(al.AUDIO) / e['file'], out / name)
+        rows.append({'id': x['id'], 'key': k, 'title': x['title'], 'airs': f'Airs {when}.', 'link': x['link'], 'file': name, 'rec': e['sha256'][:8], 'len': e['end'],
+                     'parts': [{'kind': kind, 'text': f'{what} of them' if kind == 'bells' else what, 'at': at[1:]} for (kind, what), at in zip(x['parts'], e['parts'], strict=True)]})
+    stations = {}
+    for k in {r['key'] for r in rows}:
+        shutil.copy2(ROOT / 'posters' / f'{k}-stamp.webp', out / f'{k}.webp')
+        stations[k] = {'call': table[k]['call'], 'name': table[k]['name'], 'inks': table[k]['inks'], 'stamp': f'{k}.webp'}
+    page = fill('alerts.html', w)
+    assert page.count('__DATA__') == 1
+    (out / 'index.html').write_text(page.replace('__DATA__', inline({'stations': stations, 'alerts': rows})), encoding='utf-8')
+    print('wrote', out / 'index.html', len(rows), 'alerts')
+
+
 def heard_once(pairs):
     """Introductions, (town, year) pairs that some show has, in which every town and every year is heard: a year of its own
     for each town, then a town for each year left over, the ones heard least."""
@@ -488,7 +517,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split('\n\n', 1)[1])
     sub = ap.add_subparsers(dest='kind', required=True)
     for kind, fn, src in [('audition', audition, 'RENDER_DIR'), ('takes', takes, 'RECORDING_DIR'), ('beds', beds, 'RUN_DIR'), ('jingles', jingles, None), ('promos', promos, 'RECORDING_DIR'), ('intros', intros, 'RECORDING_DIR'), ('sounders', sounders, 'RUN_DIR'),
-                          ('news', news, 'STORE_DIR'), ('weather', weather, 'SHELF_DIR')]:
+                          ('news', news, 'STORE_DIR'), ('weather', weather, 'SHELF_DIR'), ('alerts', alerts, None)]:
         p = sub.add_parser(kind)
         if src:
             p.add_argument('src', metavar=src)

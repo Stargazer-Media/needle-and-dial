@@ -11,7 +11,7 @@
    ?audio=direct does the same anywhere. Tuned in after :00, the voice joins where it has got to if a second and a
    half of it is left; tuned away, paused, or the power off, it stops. */
 const SOFT_DIP = -10, SOFT_DOWN = 0.08, SOFT_UP = 0.3, SOFT_AHEAD = 8; // dB; the dip's time constants, down and back up (s); how far ahead it's set (s)
-const SOFT = { on: null, last: '', told: '', dip: null, bufs: new Map() }; // on: the ID being read; last: the last one started
+const SOFT = { on: null, last: '', told: '', dip: null, bufs: new Map(), bad: -Infinity }; // on: the ID being read; last: the last one started; bad: when the second player last failed on an alert
 // The tuned station's soft legal ID under way, or due within the minute: its moment (at) and its place in the week (n).
 function softNext(S, c, now) {
   for (let j = Math.max(0, c.i - 1); j < Math.min(c.segs.length, c.i + 4); j++) {
@@ -20,14 +20,16 @@ function softNext(S, c, now) {
   }
   return null;
 }
-// A take decoded for the mix, fetched the first time it's asked for; one that failed, again after a minute.
+// A take decoded for the mix, fetched the first time it's asked for; one that failed, again after a minute, or an
+// alert's after ten seconds.
+const softAgain = (take) => (take.id === 'alert' ? 10000 : 60000); // ms
 function softBuf(S, take) {
   let e = SOFT.bufs.get(take.file);
-  if (e && !(e.failed && performance.now() - e.failed > 60000)) return e;
+  if (e && !(e.failed && performance.now() - e.failed > softAgain(take))) return e;
   e = { buf: null, failed: 0 }; SOFT.bufs.set(take.file, e);
   fetch(take.file).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
     .then((b) => new Promise((ok, no) => { try { const p = A.ctx.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); } catch (err) { no(err); } }))
-    .then((buf) => { e.buf = buf; }, (err) => { e.failed = performance.now(); dlog(`couldn't ready ${S.call} ${take.id} for the soft ID: ${(err && err.message) || err}`); });
+    .then((buf) => { e.buf = buf; }, (err) => { e.failed = performance.now(); dlog(`couldn't ready ${S.call} ${take.id === 'alert' ? 'alert for its minute' : take.id + ' for the soft ID'}: ${(err && err.message) || err}`); });
   return e;
 }
 // Where the dip is at audio time t, worked out from what was set (SOFT.dip), as fadeNow does for the fades.
@@ -37,11 +39,11 @@ function dipNow(t) {
   return t < d.t1 ? v1 : 1 + (v1 - 1) * Math.exp(-(t - d.t1) / d.up);
 }
 // The program down to lo from t0 and back up from t1, on the audio clock.
-function dip(lo, t0, t1) {
+function dip(lo, t0, t1, down = SOFT_DOWN, up = SOFT_UP) {
   const p = A.duck.gain, now = A.ctx.currentTime, v0 = dipNow(now);
   t0 = Math.max(now, t0); t1 = Math.max(t0, t1);
-  p.cancelScheduledValues(now); p.setValueAtTime(v0, now); p.setTargetAtTime(lo, t0, SOFT_DOWN); p.setTargetAtTime(1, t1, SOFT_UP);
-  SOFT.dip = { v0, t0, lo, down: SOFT_DOWN, t1, up: SOFT_UP };
+  p.cancelScheduledValues(now); p.setValueAtTime(v0, now); p.setTargetAtTime(lo, t0, down); p.setTargetAtTime(1, t1, up);
+  SOFT.dip = { v0, t0, lo, down, t1, up };
 }
 function softStart(S, x, take, buf, late) {
   SOFT.last = x.key;
@@ -49,24 +51,42 @@ function softStart(S, x, take, buf, late) {
   if (buf) {
     const ctx = A.ctx, t0 = ctx.currentTime + Math.max(0, -late), skip = Math.max(0, late), src = ctx.createBufferSource();
     src.buffer = buf; src.connect(A.vg);
-    src.onended = () => { try { src.disconnect(); } catch (e) {} if (SOFT.on && SOFT.on.src === src) SOFT.on = null; };
+    src.onended = () => { try { src.disconnect(); } catch (e) {} if (x.alert) SOFT.bufs.delete(take.file); if (SOFT.on && SOFT.on.src === src) SOFT.on = null; };
     src.start(t0, skip);
-    dip(Math.pow(10, SOFT_DIP / 20), t0, t0 + Math.max(0, take.end - skip) + 0.1);
-    SOFT.on = { key: x.key, S, take, at: x.at, end: x.at + take.end, src };
-    dlog(`soft ID: ${S.call} ${take.id} over “${x.title}”${late < -0.05 ? `, in ${(-late).toFixed(1)} s` : joined}, the music ${-SOFT_DIP} dB under it`);
+    const t1 = t0 + Math.max(0, take.end - skip), when = late < -0.05 ? `, in ${(-late).toFixed(1)} s` : joined;
+    if (x.alert) dip(0, t0, t1, ALERT_DOWN, ALERT_UP); else dip(Math.pow(10, SOFT_DIP / 20), t0, t1 + 0.1);
+    SOFT.on = { key: x.key, S, take, at: x.at, end: x.at + take.end, src, alert: x.alert };
+    dlog(x.alert ? `alert: ${S.call} “${x.title}”${when}, the program silent under it` : `soft ID: ${S.call} ${take.id} over “${x.title}”${when}, the music ${-SOFT_DIP} dB under it`);
     return;
   }
   const v = A.voice;
   if (A.voiceFile !== take.file) { v.src = take.file; A.voiceFile = take.file; }
-  SOFT.on = { key: x.key, S, take, at: x.at, end: x.at + take.end, el: v };
+  SOFT.on = { key: x.key, S, take, at: x.at, end: x.at + take.end, el: v, alert: x.alert, heard: false };
   const go = () => {
     if (!SOFT.on || SOFT.on.key !== x.key) return; // stopped meanwhile
     const l = nowS() - x.at; if (l > 0.3) { try { v.currentTime = l; } catch (e) {} }
     let p; try { p = v.play(); } catch (e) { p = Promise.reject(e); }
-    if (p && p.then) p.then(null, (e) => { if (e && e.name === 'AbortError') return; dlog(`soft ID refused (its player): ${(e && e.name) || ''} ${(e && e.message) || ''}`.trim()); if (SOFT.on && SOFT.on.key === x.key) SOFT.on = null; });
+    if (p && p.then) p.then(null, (e) => { if (e && e.name === 'AbortError') return; dlog(`${x.alert ? 'alert' : 'soft ID'} refused (its player): ${(e && e.name) || ''} ${(e && e.message) || ''}`.trim()); if (SOFT.on && SOFT.on.key === x.key) { SOFT.on = null; if (x.alert) voiceBad(); } });
   };
   if (late > 0.3 && v.readyState < 1) v.addEventListener('loadedmetadata', go, { once: true }); else go();
-  dlog(`soft ID: ${S.call} ${take.id} over “${x.title}”${joined}, from a player of its own, the music undipped`);
+  const said = `${joined}, from a player of its own, the ${x.alert ? 'program muted' : 'music undipped'}`;
+  if (x.alert) SOFT.on.says = `alert: ${S.call} “${x.title}”${said}`; else dlog(`soft ID: ${S.call} ${take.id} over “${x.title}”${said}`); // an alert's, once it's heard
+}
+// The second player failed on an alert's file, or wouldn't start it: tried again in ten seconds, if the alert is still on.
+// A player told to play a file that then fails counts as playing until it's paused, and wouldn't load the next one ahead.
+function voiceBad() { SOFT.last = ''; SOFT.bad = performance.now(); A.voiceFile = ''; A.voice.pause(); }
+// The second player's own events. An alert counts from when it's heard (alerting): only then is the program muted.
+function voicePlayer(v) {
+  v.preload = 'auto';
+  v.addEventListener('playing', () => { const x = SOFT.on; if (x && x.alert && !x.heard) { x.heard = true; dlog(x.says); tick('voice'); } });
+  v.addEventListener('ended', () => { const x = SOFT.on; SOFT.on = null; if (x && x.alert) tick('voice'); });
+  v.addEventListener('error', () => {
+    const x = SOFT.on, alert = x ? x.alert : /\/alerts\//.test(A.voiceFile);
+    if (x) dlog(`${alert ? 'alert' : 'soft ID'}: ${x.S.call} ${x.take.id} wouldn't load on its player`);
+    else if (alert) dlog("couldn't ready an alert for its minute: its player couldn't load it");
+    SOFT.on = null;
+    if (alert) voiceBad();
+  });
 }
 function softStop(why) {
   const x = SOFT.on; SOFT.on = null; SOFT.last = ''; // back on the station while it's still being read, it joins again
@@ -77,23 +97,26 @@ function softStop(why) {
     p.cancelScheduledValues(now); p.setValueAtTime(v0, now); p.setTargetAtTime(1, now, 0.05); SOFT.dip = { v0, t0: now, lo: v0, down: 1, t1: now, up: 0.05 };
   }
   if (x.el && !x.el.paused) x.el.pause();
-  dlog('soft ID stopped: ' + why);
+  if (x.alert) ALERTED = null; // told again where it's joined again
+  dlog((x.alert ? 'alert' : 'soft ID') + ' stopped: ' + why);
 }
 function softTick(S, c, now) {
   if (SOFT.on && SOFT.on.S !== S) softStop('tuned away');
-  else if (SOFT.on && now > SOFT.on.end + 1) SOFT.on = null; // read
+  else if (SOFT.on && now > SOFT.on.end + 1) { if (SOFT.on.alert) softStop('past its time'); else SOFT.on = null; } // read
   if (A.held || A.blocked) { if (SOFT.on) softStop('paused'); return; }
-  const x = softNext(S, c, now);
+  if (alerting() !== ALERTED) { ALERTED = alerting(); alertTurn(S, ALERTED); }
+  const x = alertNext(S, now) || softNext(S, c, now);
   if (!x || SOFT.last === x.key || (SOFT.on && SOFT.on.key === x.key)) return;
-  const take = annSoft(ANN[S.key] || {}, x.n), late = now - x.at;
+  const take = x.take || annSoft(ANN[S.key] || {}, x.n), late = now - x.at, what = x.alert ? `alert: ${S.call} “${x.title}”` : `soft ID: ${S.call} ${take && take.id}`;
   if (!take) { if (SOFT.told !== x.key) { SOFT.told = x.key; dlog(`soft ID: ${S.call} has no plain legal ID on this page`); } return; }
   if (take.end - late < 1.5) return; // too little of the voice left to join
   if (A.duck) {
     const e = softBuf(S, take);
     if (late < -SOFT_AHEAD) return;
-    if (!e.buf) { if (late >= 0 && SOFT.told !== x.key) { SOFT.told = x.key; dlog(`soft ID: ${S.call} ${take.id} not ready at the top of the hour; it joins when it is`); } return; }
+    if (!e.buf) { if (late >= 0 && SOFT.told !== x.key) { SOFT.told = x.key; dlog(`${what} not ready ${x.alert ? 'in time' : 'at the top of the hour'}; it joins when it is`); } return; }
     softStart(S, x, take, e.buf, late);
   } else if (A.voice) {
+    if (x.alert && performance.now() - SOFT.bad < softAgain(take)) return;
     if (A.voiceFile !== take.file && A.voice.paused) { A.voice.src = take.file; A.voiceFile = take.file; } // the minute before: loading
     if (late >= -0.05) softStart(S, x, take, null, late);
   }
@@ -138,7 +161,7 @@ function initAudio() {
   // Playing straight (an iPhone), the soft legal ID's voice has a player of its own, started by the power tap as the
   // keep-alive is (softTick).
   const voice = ROUTE ? null : new Audio();
-  if (voice) { voice.preload = 'auto'; voice.addEventListener('ended', () => { if (SOFT.on && SOFT.on.el === voice) SOFT.on = null; }); voice.addEventListener('error', () => { if (SOFT.on && SOFT.on.el === voice) { dlog(`soft ID: ${SOFT.on.S.call} ${SOFT.on.take.id} wouldn't load on its player`); SOFT.on = null; } }); }
+  if (voice) voicePlayer(voice);
   Object.assign(A, { ctx, master, sig, toneIn, hifi, am, nf, ng, wo, wg, cg, el, g, dcb, pre, hum, lim, wet, dry, keep, duck, vg, voice });
   el.addEventListener('timeupdate', () => { if (document.hidden) tick('media'); });
   el.addEventListener('loadedmetadata', onMeta);
