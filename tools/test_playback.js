@@ -1592,7 +1592,10 @@ async function weatherPlay(browser, late) {
   const log = await page.evaluate(() => window.SKY.log()), after = log.slice(log.search(new RegExp(`→ ${K.call} news at `)));
   if (!new RegExp(`→ ${K.call} news at \\d+ of ${n1.seg.d} s: news/test-${K.key}\\.wav\\n`).test(log)) problems.push(`no line for ${K.call}'s report of ${n1.seg.d} s: ${(/.* news at .*/.exec(log) || ['none for any'])[0]}`);
   if (!new RegExp(`→ ${K.call} ${n2.seg.k === 'id' || n2.seg.k === 'imaging' ? n2.seg.k : n2.seg.k === 'interval' ? '.*interval' : '\\S+'}`).test(after.slice(after.indexOf('\n')))) problems.push('nothing after the report: ' + after.split('\n').slice(0, 4).join(' | '));
-  if (/couldn't ready|news\/\S+, straight from its file/.test(log)) problems.push('unexpected: ' + /.*(couldn't ready|news\/\S+, straight from its file).*/.exec(log)[0]);
+  // Where it opens, on the Gramophone, a slow machine is for a moment before it's tuned here, and if a report is on there it's
+  // tuned in to partway: that one plays straight from its file, and should.
+  const odd = new RegExp(`.*(?:couldn't ready|→ ${K.call} news at .*, straight from its file).*`).exec(log);
+  if (odd) problems.push('unexpected: ' + odd[0]);
   if (!late) {
     const w = await page.evaluate(async ([seg, BODY]) => {
       const K = window.SKY, W = K.STATIONS_ALL.find((s) => s.key === 'whodunit'), M = K.STATIONS_ALL.find((s) => s.key === 'mission'), d = K.describe(W, seg);

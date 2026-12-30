@@ -28,9 +28,9 @@ import base64
 import datetime
 import hashlib
 import json
-import os
 import pathlib
 import re
+import struct
 import sys
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
@@ -38,7 +38,7 @@ from zoneinfo import ZoneInfo
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from ndlib import ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
-from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, day_there, prose, read_updates, updates, uploads  # noqa: E402
+from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, live_at, marked, picture, posts as posts_of, prose, read_updates, ticket_office, unmarked, updates, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -135,7 +135,7 @@ for name in [*(f for f, _ in PAGES), LOST]:
         if page_ not in ('', './', 'index.html'):
             check((DIST / page_).exists(), f'{name}: a link to {href}, which isn\'t built')
         if frag and target is not None:
-            check(frag in target.ids, f'{name}: a link to {href}, which has no #{frag}')
+            check(frag in target.ids or (target is index and re.fullmatch(r'\d+(\.\d)?', frag)), f'{name}: a link to {href}, which has no #{frag}')  # or a station's number, below
     robots = [m.get('content') for m in p.metas if m.get('name') == 'robots']
     check(robots == ([] if SITE['listed'] and name != LOST else ['noindex']), f'{name}: robots {robots}, listed {SITE["listed"]}')
 
@@ -179,15 +179,16 @@ for f, _ in PAGES:
     check(f in index.links, f'index.html: no link to {f}')
 
 # Every page asks for the Archive, in its footer: a link to its donate page. And it links the site's accounts on other
-# networks (social, in src/site.json), each on the network it names: the addresses are put in by hand.
+# networks (social, in src/site.json), each on the network it names: the addresses are put in by hand. On their left is the
+# site's own RSS feed (tools/feed.py), whose tab keeps hold of the radio's, for its way back.
 HOSTS = {'Facebook': 'www.facebook.com', 'Instagram': 'www.instagram.com', 'X': 'x.com'}
 for s in SITE['social']:
     check(s['url'].startswith(f'https://{HOSTS.get(s["name"])}/'), f'site.json: {s["name"]}\'s address, {s["url"]}, isn\'t on {HOSTS.get(s["name"], "a network this test knows")}')
 for name, text in [('index.html', (DIST / 'index.html').read_text(encoding='utf-8')), *texts.items()]:
     footer = re.search(r'<footer.*?</footer>', text, re.S)
     check(footer and 'href="https://archive.org/donate"' in footer.group(0), f'{name}: no link in its footer to the Archive\'s donate page')
-    follow = re.findall(r'<a href="([^"]+)" target="_blank" rel="noopener" aria-label="([^"]+)"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg></a>', footer.group(0).partition('<nav class="follow"')[2]) if footer else []
-    check(follow == [(s['url'], s['name']) for s in SITE['social']], f'{name}: its footer links {follow}, not the accounts in src/site.json')
+    follow = re.findall(r'<a href="([^"]+)" target="_blank" rel="([^"]+)" aria-label="([^"]+)"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg></a>', footer.group(0).partition('<nav class="follow"')[2]) if footer else []
+    check(follow == [('feed.xml', 'opener', 'RSS'), *((s['url'], 'noopener', s['name']) for s in SITE['social'])], f'{name}: its footer links {follow}, not the feed and then the accounts in src/site.json')
 
 # 3. About and Updates
 about, week = texts.get('about.html', ''), week_index(now())
@@ -224,37 +225,76 @@ for url in ('https://github.com/Stargazer-Media/needle-and-dial', 'https://mozil
 up, entries = texts.get('updates.html', ''), read_updates()
 for e in entries:
     text = e.get('text')
-    post = {'title', 'text'} & set(e) and e.get('title') and text and (isinstance(text, str) or all(text))
+    post = {'date', 'title', 'text'} <= set(e) <= {'date', 'title', 'text', 'picture', 'stations', 'popup', 'major', 'soon'} and e['title'] and text and (isinstance(text, str) or all(text))
     alone = set(e) == {'date', 'popup'} and 'title' in e['popup']  # a pop-up without a post, with a title of its own
     check(re.fullmatch(r'\d{4}-\d\d-\d\d', e.get('date', '')) and (post or alone), f'updates.json: neither a post (a date, a title and a text) nor a pop-up by itself: {json.dumps(e)[:90]}')
 
 
 def posts_on(body):
-    """The posts on Updates, down the page: the heading each is under, whether it's in sight, its day, its title and its text."""
-    return [(head, not out, day, title, text) for head, part in re.findall(r'<h2>(.*?)</h2>(.*?)(?=<h2>|$)', body, re.S)
-            for day, out, title, text in re.findall(r'<article data-date="([^"]+)"( hidden)?>.*?<h3>(.*?)</h3>(.*?)</article>', part, re.S)]
+    """The posts on Updates, down the page: the heading each is under, whether it's in sight, when it goes live, its title and
+    what's under that."""
+    return [(head, not out, int(live), title, text) for head, part in re.findall(r'<h2>(.*?)</h2>(.*?)(?=<h2>|$)', body, re.S)
+            for live, out, title, text in re.findall(r'<article data-live="(\d+)"(?: id="[^"]+")?( hidden)?>.*?<h3>(.*?)</h3>(.*?)</article>', part, re.S)]
 
 
 past, ahead = ([x for x in posts_on(up) if x[0] == head] for head in ('So far', 'Coming up'))
-posts = sorted((e for e in entries if 'text' in e), key=lambda e: e['date'], reverse=True)
-check([x[2:] for x in past] == [(e['date'], typeset(e['title']).replace('&', '&amp;'), ''.join(f'<p>{x}</p>' for x in prose(e['text']))) for e in posts], "updates.html: not every post of src/updates.json, once, newest first")
+posts = posts_of(entries)
+whole = lambda e: picture(e) + ''.join(f'<p>{x}</p>' for x in prose(e['text'])) + ticket_office(e).replace('href="./#', 'target="radio" href="./#')  # noqa: E731
+check(len(posts) == sum('text' in e for e in entries) and [x[2:4] for x in past] == [(e['live'].timestamp(), marked(e['title'])) for e in posts], 'updates.html: not every post of src/updates.json, once, newest first')
+for x, e in zip(past, posts, strict=False):
+    check(x[4].replace(' target="radio"', '') == whole(e).replace(' target="radio"', ''), f"updates.html, {e['title']}: its picture, its text or the way to its station isn't as src/updates.json has it")
 seen = [x[1] for x in past]
-check(any(seen) and seen == sorted(seen), f'updates.html: a post in sight and a newer one, or one of its day, that waits ({seen})')
+check(any(seen) and seen == sorted(seen), f'updates.html: a post that waits is under one in sight ({seen})')
 check([x[2:4] for x in ahead] == [x[2:4] for x, e in reversed([*zip(past, posts, strict=True)]) if e.get('soon') and not x[1]], 'updates.html: what is under Coming up is not what says so, the soonest first')
-check('](' not in up, "updates.html: a link in a post that isn't written [words](address)")
-# The same on made-up entries, from the day before the first of them that waits to the day of the last.
+check('](' not in up and not any('*' in x[3] + x[4] for x in past), "updates.html: a link in a post that isn't written [words](address), or a title that isn't written *so*")
+# What each names: its stations, and those it links to by their number, are on the dial by its day; the marks of its italics
+# are in pairs; and its picture is there by day and by night, as big as the page says (1200 by 600), described in words, and
+# light enough for a phone (icons/posts/, printed by tools/icons.js). No picture is left there that no post has.
+def webp(f):
+    b = f.read_bytes() if f.is_file() else b''
+    return (*(n & 0x3fff for n in struct.unpack('<HH', b[26:30])), len(b)) if b[:4] == b'RIFF' and b[8:16] == b'WEBPVP8 ' else (0, 0, 0)
+
+
+for e in posts:
+    day, says, lines = datetime.date.fromisoformat(e['date']), f"updates.json, {e['title']}", [e['title'], *([e['text']] if isinstance(e['text'], str) else e['text'])]
+    there = {s['key']: f"{s['f']:g}" for s in TABLE['stations'] if on_dial(s, date_week((day - datetime.timedelta(days=day.weekday())).isoformat()))}
+    off = [x for x in e.get('stations', []) if x not in there] + [x for line in lines for x in re.findall(r'\]\((\d[^)]*)\)', line) if x not in there.values()]
+    check(not off, f"{says}: {off} isn't on the dial by {e['date']}")
+    check(all(line.count('*') % 2 == 0 and line.count('[') == line.count('](') for line in lines), f'{says}: a * without its other, or a [ without its address')
+    pic = e.get('picture')
+    check(pic is None or ({'name', 'alt'} <= set(pic) <= {'name', 'alt', 'to'} and 0 < len(pic['alt']) <= 400), f'{says}: its picture needs a name and, in words, what it shows (alt), in 400 letters at most, and can go somewhere (to): {pic}')
+    for end in ('', '-night') if pic else ():
+        w, h, size = webp(DIST / 'icons' / 'posts' / f"{pic['name']}{end}.webp")
+        check((w, h) == (1200, 600) and size < 140_000, f"{says}: icons/posts/{pic['name']}{end}.webp is {w} by {h} and {size} bytes, not a WebP of 1200 by 600 in 140,000 at most (tools/icons.js --posts)")
+left = {f.name for f in (DIST / 'icons' / 'posts').iterdir()} - {f"{e['picture']['name']}{end}.webp" for e in posts if 'picture' in e for end in ('', '-night')}
+check(not left, f'icons/posts/: {sorted(left)}, which no post has')
+# The way to its RSS feed (tools/feed.py), under each heading: the style shows the first in sight, as the one over what's
+# coming goes with the last of it.
+RSS = r'<header><h2>[^<]+</h2><p class="rss"><a href="feed\.xml"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg>Follow by RSS</a></p></header>'
+check(len(re.findall(RSS, up)) == up.count('<h2>') and 'section:not([hidden])~section .rss{display:none}' in up, "updates.html: a heading without the way to the feed under it, or more than one in sight")
+# The same on made-up entries, from the minute before the first of them that waits to the day of the last. Two are of one
+# day, and go live together, in the file's order.
 made = [{'date': '2027-05-04', 'title': 'C', 'text': 'c', 'soon': True}, {'date': '2027-05-03', 'title': 'B', 'text': ['b & b', 'see [About](about.html)'], 'soon': True},
-        {'date': '2027-05-03', 'title': 'D', 'text': 'd'}, {'date': '2027-05-03', 'popup': {'id': 'x', 'title': 'P', 'text': 'p'}}, {'date': '2027-05-01', 'title': 'A', 'text': 'a'}]
-for day, want in (('2027-05-02', 'Coming up: B, C | So far: (C), (B), (D), A'), ('2027-05-03', 'Coming up: C | So far: (C), B, D, A'), ('2027-05-04', 'So far: C, B, D, A')):
-    page_ = updates(day, made)
+        {'date': '2027-05-03', 'title': 'D', 'text': 'd', 'soon': True}, {'date': '2027-05-03', 'popup': {'id': 'x', 'title': 'P', 'text': 'p'}}, {'date': '2027-05-01', 'title': 'A', 'text': 'a'}]
+for day, want in (('2027-05-03T04:00:59+00:00', 'Coming up: B, D, C | So far: (C), (B), (D), A'), ('2027-05-03T04:01:01+00:00', 'Coming up: C | So far: (C), B, D, A'),
+                  ('2027-05-04T04:01+00:00', 'So far: C, B, D, A')):
+    page_ = updates(datetime.datetime.fromisoformat(day), made)
     got = ' | '.join(f'{head}: ' + ', '.join(t if sight else f'({t})' for h, sight, _, t, _ in posts_on(page_) if h == head) for head in re.findall('<h2>(.*?)</h2>', page_))
     check(got == want, f'updates.html on {day}: {got}, not {want}, those out of sight in brackets')
     check('<h3>B</h3><p>b &amp; b</p><p>see <a href="about.html">About</a></p>' in page_, f"updates.html on {day}: a post's paragraphs, or a link in one, are wrong")
-kept = os.environ.get('ND_NOW')
-for at, day in (('2027-01-04T04:59Z', '2027-01-03'), ('2027-01-04T05:00Z', '2027-01-04')):
-    os.environ['ND_NOW'] = at
-    check(day_there() == day, f"updates.html: a build at {at} takes it for {day_there()} in New York, where it's {day}: tomorrow's post would be in sight")
-os.environ.pop('ND_NOW') if kept is None else os.environ.update(ND_NOW=kept)
+# A day's posts all go live at 12:01 AM by New York's clock, summer and winter and on the days it changes (Matt, 30 Dec 2026),
+# each a second after the one under it, for the readers that sort the feed by time.
+for day, want in (('2027-01-04', '05:01'), ('2027-07-04', '04:01'), ('2027-03-14', '05:01'), ('2027-11-07', '04:01')):
+    got = [f'{live_at(day, n):%Y-%m-%d %H:%M:%S}' for n in range(3)]
+    check(got == [f'{day} {want}:0{n}' for n in range(3)], f'{day}: its posts go live at {got}, in UTC, not at {want}')
+# What a post can have, on one made up: a title in italics, a link to a station, to an account of the site's and to a page, a
+# picture by day and by night, and, as it announces 840's two stations and 558, a ticket to each place on the dial.
+page_ = updates(datetime.datetime.fromisoformat('2027-05-04T04:01+00:00'), [{'date': '2027-05-03', 'title': "*Gunsmoke* & more", 'picture': {'name': 'it', 'alt': 'A "boot" & a hat'},
+                 'text': "Hear *Amos 'n' Andy* on [Laugh *Line*](1240), [Nocturne](89.5) or [Facebook](Facebook), & see [About](about.html).", 'stations': ['kotw', 'am558', 'wemp']}])
+face = next(a['url'] for a in SITE['social'] if a['name'] == 'Facebook')
+check('<h3><i>Gunsmoke</i> &amp; more</h3><picture><source media="(prefers-color-scheme:dark)" srcset="icons/posts/it-night.webp"><img src="icons/posts/it.webp" width="1200" height="600" loading="lazy" alt="A “boot” &amp; a hat"></picture>' in page_
+      and f'<p>Hear <i>Amos ’n’ Andy</i> on <a href="./#1240">Laugh <i>Line</i></a>, <a href="./#89.5">Nocturne</a> or <a href="{face}">Facebook</a>, &amp; see <a href="about.html">About</a>.</p><div class="tunes">' in page_, f'updates.html: a post with everything in it comes out as {page_}')
+check([(to, re.sub(r'<[^>]+>', '', words)) for to, words in re.findall(r'<a class="tune" href="([^"]+)">(.*?)</a>', page_)] == [('./#840', 'KOTW 840 AM Hometown Radio WEMP 840 AM News/Talk Tune in'), ('./#558', '558 AM Pirate ships Tune in')], f"updates.html: the tickets to 840 and 558 are {re.findall('<a class=.tune.*?</a>', page_)}")
 # The pop-ups, over the radio's page (src/page/19-popup.js). A browser keeps the names of those it has shown for good, so a
 # name used twice would hide the second.
 radio, by = (DIST / 'index.html').read_text(encoding='utf-8'), {s['key']: s for s in TABLE['stations']}
@@ -264,17 +304,18 @@ check(len(pops) == len(own), 'updates.json: two pop-ups with one name (id)')
 for name, e in pops.items():
     p, day, says = e['popup'], datetime.date.fromisoformat(e['date']), f'updates.json, the pop-up {name}'
     check(re.fullmatch(r'[a-z0-9-]{1,30}', name) and set(p) <= {'id', 'title', 'text', 'stations', 'link'}, f'{says}: its name, or something else in it, is wrong')
-    check(0 < len(p['text']) <= 280, f"{says}: {len(p['text'])} letters, where a phone has room for 280")
+    check(0 < len(unmarked(p['text'])) <= 280, f"{says}: {len(unmarked(p['text']))} letters, where a phone has room for 280")
     check(len(p.get('stations', [])) <= 6, f"{says}: {len(p.get('stations', []))} stations, where its sheet of stamps has room for six")
     week = date_week((day - datetime.timedelta(days=day.weekday())).isoformat())
     check(all(k in by and on_dial(by[k], week) for k in p.get('stations', [])), f"{says}: a station of {p.get('stations')} isn't on the air by {e['date']}")
     check('link' not in p or (len(p['link']) == 2 and p['link'][1].startswith('#') and f'id="{p["link"][1][1:]}"' in radio), f"{says}: its link goes to no place on the radio's page")
-    at = datetime.datetime.combine(day, datetime.time(), ZoneInfo('America/New_York')).timestamp()
+    at = datetime.datetime.combine(day, datetime.time(0, 1), ZoneInfo('America/New_York')).timestamp()  # 12:01 AM, with its post
     due = [x for x in shown if x['id'] == name]
     left = at + POP_DAYS * 86400 - now().timestamp()  # of its day, which can end between the build and this check
     check(len(due) == (left > 0) or (len(due) == 1 and left > -3600), f'index.html: the pop-up {name} is there {len(due)} times')
     check(all((x['at'], x['until'], x['title'], x['text'], x['stations']) == (at, at + POP_DAYS * 86400, typeset(p.get('title') or e['title']), typeset(p['text']), p.get('stations', [])) for x in due), f"index.html: the pop-up {name} isn't as src/updates.json has it")
-check([x['at'] for x in shown] == sorted((x['at'] for x in shown), reverse=True) and all(x['id'] in pops for x in shown), "index.html: its pop-ups aren't the newest first, or aren't in src/updates.json")
+turn = sorted(pops, key=lambda name: pops[name]['date'], reverse=True)
+check([x['id'] for x in shown] == [name for name in turn if name in {x['id'] for x in shown}], f"index.html: its pop-ups, {[x['id'] for x in shown]}, aren't the newest first, and a day's in the file's order")
 version = json.loads((DIST / 'version.json').read_text(encoding='utf-8'))
 check(f"const BUILD = '{version['build']}';" in radio and all(x in shown for x in version['popups']), "version.json: its build or its pop-ups aren't the page's")
 
