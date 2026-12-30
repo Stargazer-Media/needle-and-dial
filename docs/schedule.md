@@ -320,7 +320,7 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     on the air shares a copy, a date or a title with. By file names some 1,700 looked so.
   - Many of those were on the air all the same, under another date or title: an uploader's slip, a cataloger's own words for a
     show that never had a title. So `hear.py --older` (`library-survey.yml`'s `olderheard_` parts) heard them and every show
-    of their series beside them, some 12,000 in all, and `pick.py --older` goes by the words. Two that share their rarest
+    of their series beside them, some 14,000 in all, and `pick.py --older` goes by the words. Two that share their rarest
     words (`alike.py`) are one recording if those come at the same moments, and two performances of one script if they
     don't.
   - `through.py` (the `olderthrough_` parts) then heard each new one from start to end, for what two short stretches can't
