@@ -197,7 +197,7 @@ legal ID read over it at :00 instead of stopping for it (`docs/schedule.md`).
   concerts carry no Creative Commons license (each band's taping policy is the term there).
 - `tools/check_log.js` reports the soft legal IDs in a debug log: how each played, and any the browser refused or that
   weren't ready in time.
-- 840's emergency alerts are played by the same code, with the program silent under them in place of dipped: on an iPhone,
+- The emergency alerts are played by the same code, with the program silent under them in place of dipped: on an iPhone,
   its player is muted once the alert's is heard. [alerts.md](alerts.md) has the rest.
 
 ## iPhone and iPad

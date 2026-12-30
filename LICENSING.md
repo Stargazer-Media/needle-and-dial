@@ -20,7 +20,7 @@ their own can stay closed. The [license](LICENSE) is what counts, not this summa
 | What | Where | Its terms |
 |---|---|---|
 | The announcers' recordings, the jingles and the newscasts' opens and closes | `audio/` | All rights reserved, but for testing (below). The music under the jingles and the opens is in the public domain, and stays so: each `manifest.json` names the recording |
-| The news, the stations' weather and the emergency alerts: their copy and their recordings | `news/`, `weather/`, `alerts/`, `audio/alerts/`, and the `news-audio` and `weather-audio` branches | All rights reserved, but for testing (below). NOAA's figures, in `weather/facts.json`, and the National Weather Service's warnings of 1999, which the alerts shorten, are in the public domain |
+| The news, the stations' weather and the emergency alerts: their copy and their recordings | `news/`, `weather/`, `alerts/`, `audio/alerts/`, and the `news-audio` and `weather-audio` branches | All rights reserved, but for testing (below). NOAA's figures, in `weather/facts.json`, and the National Weather Service's warnings, which the alerts shorten, are in the public domain |
 | The name Needle & Dial, its logo, and the stations' names, call letters and pictures | `icons/`, `posters/`, and wherever they appear | Not licensed: a copy needs its own (below) |
 | What others wrote: the titles, credits, descriptions and other details of recordings, saved from the Internet Archive, the Library of Congress, NASA and other sources | In `catalog/`, `snapshots/` and `research/` | Its owners'. The MPL covers what this project added: which recordings, in what order, the notes and the code |
 | The page's typeface | `fonts/` | The SIL Open Font License, a copy beside it |

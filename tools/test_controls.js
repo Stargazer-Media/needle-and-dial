@@ -244,6 +244,12 @@ const CHECKS = [
     if (tall.size > 1) wrong.push(`the ticket was ${[...tall].join(', ')} px tall`);
     return wrong.join('; ');
   }],
+  // An emergency alert's title says what it is and of what year, so all of it shows. The titles are the copy's, a year of them.
+  ["no emergency alert's title is cut short on a computer's ticket", ['desk'], async ({ page }) => {
+    const copy = path.join(__dirname, '..', 'alerts'), titles = (fs.existsSync(copy) ? fs.readdirSync(copy) : []).flatMap((f) => [...fs.readFileSync(path.join(copy, f), 'utf8').matchAll(/^title: (.+)$/gm)].map((m) => m[1]));
+    await page.setViewportSize({ width: 1280, height: 800 }); await sleep(300);
+    return page.evaluate((all) => { const t = document.querySelector('#card .ptitle'); return all.filter((x) => { t.textContent = x; return t.scrollHeight > t.clientHeight + 2; }).join('; '); }, titles);
+  }],
 ];
 
 (async () => {

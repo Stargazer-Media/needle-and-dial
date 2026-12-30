@@ -10,7 +10,7 @@
    one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
    preview's radio, its listening page), and none takes a style, a script or a font from another site.
 3. About lists every station on the dial, and one from the week before its first, with its date; its newscasts are among
-   what's synthetic from then too, with 840's emergency alerts, and so is the stations' weather from the week before its
+   what's synthetic from then too, and so are the stations' weather and the emergency alerts from the week before their
    first. It links the code and its license, which the radio's page names at its top. Updates has every post, once, newest
    first, those whose day hasn't come out of sight, and under Coming up those that say so (soon). A pop-up over the radio
    (popup, in src/updates.json), which can come with a post or by itself, has a name no other has, words a phone has
@@ -37,6 +37,7 @@ from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import alerts  # noqa: E402
 from ndlib import ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
 from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, day_there, prose, read_updates, updates, uploads  # noqa: E402
 
@@ -208,9 +209,11 @@ for s in TABLE['stations']:
         if s.get('news'):
             named = bool(re.search(rf"{s['call']}'s (and [A-Z]+'s )?newscasts", a))
             check(named == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
-        if (ROOT / 'alerts' / f"{s['key']}.md").exists():
-            named = bool(re.search(rf"{s['call']}'s (and [A-Z]+'s )?emergency alerts", a)) and 'None is for today' in a
-            check(named == ('id="alerts"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its emergency alerts there too soon, or not in time")
+# The emergency alerts (tools/alerts.py): told of from the week before the first of a station on the dial.
+firsts = [week_index(t) for key, a, _ in alerts.every()[0] if (t := alerts.first(key, a)) and on_dial(next(s for s in TABLE['stations'] if s['key'] == key), week_index(t))]
+for n in (2, 1, 0) if firsts else ():
+    a, c = about_page(min(firsts) - n, 1926, 1926), credits_page(min(firsts) - n, 1926)
+    check(('None is for today' in a) == ('id="alerts"' in c) == (n < 2), f"{n} weeks before the first emergency alert: on About or Credits too soon, or not in time")
 # The stations' weather, once it's approved: told of from the week before its first report.
 wx = ROOT / 'catalog' / 'weather.json'
 for n in (2, 1, 0) if wx.exists() else ():

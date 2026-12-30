@@ -90,6 +90,14 @@ def airings(key, a, since, until):
     return out
 
 
+def first(key, a):
+    """The first time an alert airs, or None for one kept off the air."""
+    if a['weekly']:  # its first week's draw, or the next's where that fell before it began
+        since = datetime.datetime.combine(a['weekly'], datetime.time(), STATIONS[key][2])
+        return airings(key, a, since, since + datetime.timedelta(14))[0]
+    return min(a['airs'], default=None)
+
+
 def read(key, path=None):
     """A station's copy: {'say': {name: phonemes}, 'alerts': [{id, airs, title, link, parts, of}]}, and what's wrong with it."""
     out, bad, cur = {'say': {}, 'alerts': []}, [], None

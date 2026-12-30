@@ -14,7 +14,7 @@ Sources: the county's own script for its monthly test, shortened, and its days: 
 
 ## 2010-01-19
 airs: 2027-01-19 14:37
-title: Tornado warning of 2010, south central Los Angeles County
+title: Tornado warning of 2010, Long Beach, California
 link: https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=TORLOX&e=201001192036
 
 bells

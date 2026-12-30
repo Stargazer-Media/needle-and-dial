@@ -360,24 +360,31 @@ def weather(a):
 
 
 def alerts(a):
-    """The emergency alerts as Matt hears them before they air (docs/alerts.md): each recording in audio/alerts/, in the
-    order they air, with its words part by part, lit as they're heard, and the bulletin of 1999 it's from."""
+    """The emergency alerts as Matt hears them before they air (docs/alerts.md): each recording in audio/alerts/ of the
+    wording's stations, in the order they first air, with its words part by part, lit as they're heard, and the bulletin a
+    warning is from."""
     sys.path.insert(0, str(ROOT / 'tools'))
     import alerts as al  # noqa: PLC0415
     w, (found, bad), have, who = wording('alerts', a.preset, a.copy), al.every(), al.manifest(), al.voices()
-    lost = [x['id'] for k, x, say in found if not al.recorded(x, say, who[k]['voice'], have)]
+    mine = w.pop('stations')
+    found = [f for f in found if f[0] in mine]
+    lost = [x['id'] for k, x, say in found if not al.recorded(k, x, say, who[k]['voice'], have)]
     if bad or lost:
         sys.exit('\n'.join(bad) or f"{', '.join(lost)}: not recorded as the copy stands (.github/workflows/alerts.yml)")
     out = fresh(a.out)
     table = {s['key']: s for s in json.loads((ROOT / 'src/stations.json').read_text(encoding='utf-8'))['stations']}
     day, hour, rows = (lambda t: f'{t:%B} {t.day}'), (lambda t: f'{t:%I:%M %p} Central'.lstrip('0')), []
-    for k, x, _ in sorted((f for f in found if f[1]['airs']), key=lambda f: f[1]['airs'][0]):
-        e, ts = have[x['id']], x['airs']
-        when = f'{ts[0]:%A}, {day(ts[0])}, {ts[0].year}, {hour(ts[0])}' if len(ts) == 1 else f"{hour(ts[0])} on {', '.join(day(t) for t in ts[:-1])} and {day(ts[-1])}, {ts[-1].year}"
+    for t, k, x in sorted(((al.first(k, x), k, x) for k, x, _ in found if al.first(k, x)), key=lambda f: f[0]):
+        e, t, left = have[x['id']], t.astimezone(al.CENTRAL), sorted(x['airs'])[1:]
+        when = f'{t:%A}, {day(t)}, {t.year}, {hour(t)}'
+        if x['weekly']:
+            when += ', then once a week, at an hour nobody can foretell'
+        elif left:
+            when += f", then {len(left)} time{'s' if left[1:] else ''} more that year, the next on {day(left[0])} at {hour(left[0])}"
         name = f"{x['id']}-{e['sha256'][:8]}.mp3"
         shutil.copy2(pathlib.Path(al.AUDIO) / e['file'], out / name)
         rows.append({'id': x['id'], 'key': k, 'title': x['title'], 'airs': f'Airs {when}.', 'link': x['link'], 'file': name, 'rec': e['sha256'][:8], 'len': e['end'],
-                     'parts': [{'kind': kind, 'text': f'{what} of them' if kind == 'bells' else what, 'at': at[1:]} for (kind, what), at in zip(x['parts'], e['parts'], strict=True)]})
+                     'parts': [{'kind': kind, 'text': {'bells': f'{what} of them', 'carrier': f'Off, on and off again, {what} seconds each'}.get(kind, what), 'at': at[1:]} for (kind, what), at in zip(x['parts'], e['parts'], strict=True)]})
     stations = {}
     for k in {r['key'] for r in rows}:
         shutil.copy2(ROOT / 'posters' / f'{k}-stamp.webp', out / f'{k}.webp')

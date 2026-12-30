@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
-<meta name="claude:search" content="A listening page for a radio site's emergency alerts: tickets in each station's poster inks, one an alert, with a play button that lights each part's words as it's heard, when it airs, a link to the 1999 bulletin, and buttons to mark it good or for a change, with a note. A line at the bottom sums up the marks to copy.">
+<meta name="claude:search" content="A listening page for a radio site's emergency alerts: tickets in each station's poster inks, one an alert, with a play button that lights each part's words as it's heard, when it airs, a link to a warning's bulletin, and buttons to mark it good or for a change, with a note. A line at the bottom sums up the marks to copy.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +37,7 @@ dl div{padding:3px 6px;margin-inline:-6px}
 dl div.on{background:var(--lit)}
 dt{font-weight:700;font-size:14px}
 dd{margin:0;font-size:16px;text-wrap:pretty}
-dl .bells{display:flex;gap:6px}dl .bells dd{font-size:14px;color:var(--soft)}
+dl :is(.bells,.carrier){display:flex;gap:6px}dl :is(.bells,.carrier) dd{font-size:14px;color:var(--soft)}
 .play{display:flex;justify-content:space-between;align-items:center;width:100%}
 .play i{font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -73,7 +73,7 @@ __NOTES__
   try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { marks = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} };
   const mmss = (x) => `${Math.floor(Math.round(x) / 60)}:${String(Math.round(x) % 60).padStart(2, '0')}`;
-  const WHO = { announcer: 'The announcer', computer: 'The computer', bells: 'Bells' };
+  const WHO = { announcer: 'The announcer', computer: 'The computer', bells: 'Bells', carrier: 'The transmitter' };
   $('wall').innerHTML = D.alerts.map((a) => { const s = D.stations[a.key]; return `<article class="t" data-t="${esc(a.id)}" style="--g:${esc(s.inks[0])};--k:${esc(s.inks[3])}">
     <div class="stub"><img src="${esc(s.stamp)}" alt="" width="66" height="66"><b>${esc(s.call)}</b><small>${esc(s.name)}</small></div>
     <div class="say"><h2>${esc(a.title)}</h2><p>${esc(a.airs)}</p>

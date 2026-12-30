@@ -12,7 +12,7 @@ Sources: the county's own script for its monthly test, shortened, and its days: 
 
 ## 2007-09-01
 airs: 2027-09-01 18:32
-title: Tornado warning of 2007, northeastern Los Angeles County
+title: Tornado warning of 2007, near Palmdale, California
 link: https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=TORLOX&e=200709012331
 
 bells
@@ -25,7 +25,7 @@ Sources: National Weather Service, Oxnard, tornado warning, "EAS activation requ
 
 ## 2007-09-21
 airs: 2027-09-22 00:39
-title: Severe thunderstorm warning of 2007, Santa Monica to Van Nuys
+title: Severe thunderstorm warning of 2007, Santa Monica
 link: https://mesonet.agron.iastate.edu/wx/afos/p.php?pil=SVRLOX&e=200709220538
 
 bells
