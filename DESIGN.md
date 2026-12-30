@@ -249,7 +249,7 @@ Thirteen sizes and no others: 12, 13, 14, 15, 16, 17 and 18px for reading and co
 
 - **Headline** (900, 125% wide, clamp(40px, 7vw, 92px), 0.95): On the dial, Radio Log, How it works, and the titles of the pages beside the radio.
 - **Mark** (900, 125%, 30px; 18px on phones): the site's name, always beside the logo.
-- **Frequency** (900, 125%, 36px; 24px on phones), with the band and the station's name after it at 27px (15px on phones): on the poster, under the call letters.
+- **Frequency** (900, 125%, 36px; 27px in a low window, 24px on phones), with the band and the station's name after it at 27px (21px, and 15px on phones): on the poster, under the call letters.
 - **Call** (900, 112%, 36px): on the ticket's stub.
 - **Title** (800, 24px, 1.08, balanced, two lines at most; 21px on phones): the program on the ticket.
 - **Subhead** (800, 108 to 112%, 21 or 24px): bands, the parts of How it works, and those of the pages beside the radio (30px there in a wide window).
@@ -273,8 +273,8 @@ Everything hangs on one column, 1240px at most, with a gutter of max(2.4vw, 14px
 
 **Below it:** the keyboard's hint; **On the dial**, a wall of every station's poster, whole, six across, with its words under it, by band (AM's twelve in two rows; FM's four and shortwave's one share a row until shortwave has a third station, and then it takes a row of its own); the **Radio Log** on the station's ground, in columns 310px wide; **How it works** on plain stock in two columns; and the colophon on the key ink.
 
-- Under **1240px** everything beside the ticket draws in, to leave its words room. Under **1080px** the ticket takes a row of its own over the controls, and the wall is three across.
-- On a **tablet held upright** the call letters run across the top of the poster, and the picture stands under them at the right, beside the frequency and the name.
+- Under **1240px** everything beside the ticket draws in, to leave its words room. Under **1080px**, as half of a computer's screen is, the ticket takes a row of its own over the controls, the wall is three across, and on the poster the station's name goes under its frequency. The call letters there take the room that the words above and below leave them, never a height of their own, so the two can't be printed over each other. A window like that under 900px tall has the first sentence alone of the line about the site, no clock, and the smaller frequency, with the name beside it from 760px wide up.
+- On a **tablet held upright** (1050px tall or more, and taller than it's wide by a sixth or more) the call letters run across the top of the poster, and the picture stands under them at the right, beside the frequency and the name. A lower window hasn't the height for both.
 - On a **phone** (under 600px) come the poster, the dial (67px), the ticket (146px), Power, the switches and the knob in two rows, and the presets in two rows of three. The poster has the call letters across it with the building under them, or beside it on a phone shorter than 740px. All of it, to the last preset, is on the first screen of a phone 583px tall or more, and every target is 44px tall or more. The wall becomes a list: a whole poster 112px wide with its words beside it.
 - On a **phone on its side** (500px tall or less) the poster is a strip, its call letters beside the frequency, and under the dial the ticket stands between Power over Volume and the knob, all of it on the first screen. The switches, and the six presets in one row, come under them.
 
