@@ -507,6 +507,13 @@ const audit = (label, S, segs) => {
     if (!behind.length || !(fillOf(segs) < fillOf(was))) bad(`${label}: ${behind.length} programs start late, and ${fillOf(segs).toFixed(1)} hours of records fill it, ${fillOf(was).toFixed(1)} without them`);
     console.log(`late starts ${S.call}: ${behind.length} in week ${first}, whose fill is ${fillOf(segs).toFixed(1)} hours of records, not ${fillOf(was).toFixed(1)}`);
   }
+  // Rocket's science hour too (blockTargets): behind a show that ran 46 seconds past the half hour, a quarter hour's starts
+  // at once, and there's time for another; in the week before, and on a station without late starts, it waits for its mark.
+  const S = STATIONS.find((x) => x.key === 'rocket'), [{ name, at }] = S.blocks, eps = [1836, 840, 840].map((d, i) => ({ k: 'prog', id: 'made-up', f: `${i}.mp3`, d, t: '', a: 'made up', y: '' }));
+  const PB = Object.assign(Object.create(P), { blk_rocket: [{ series: 'made up', blk: name, eps }] });
+  const monday = (St, k) => build(St, k, PB).filter((g) => g.id === 'made-up' && g.s < DAY).map((g) => g.s - at * HOUR).join();
+  const got = [monday(S, first), monday({ ...S, late: false }, first), monday(S, first - 1)], want = ['10,1856,2710', '10,2710', '10,2710'];
+  if (got.join() !== want.join()) bad(`late starts in Rocket's block: its hour's shows start at ${got.join('; ')}; expected ${want.join('; ')}`);
 }
 // The weeks (audit C4). Before 7 Dec 2026 a week starts at Monday 00:00 Central Standard Time, 06:00 UTC; from it, at
 // Monday 00:00 Eastern time as the time-zone database has it (America/New_York), daylight saving time and all, for

@@ -111,8 +111,6 @@
 "XMinusOne57-12-19122DoubleDare.mp3|1202|Double Dare|1957-12-19",
 "XMinusOne58-01-02124PrimeDifference.mp3|1186|Prime Difference|1958-01-02",
 "XMinusOne73-01-27xxxTheIronChancellor.mp3|1568|The Iron Chancellor|"]},
-{"i":"d026b0a9-6fd9-4eb8-b1bf-bafd16e34472","n":"X Minus One","e":[
-"x_minus_one_1956-01-18_perigis_wonderful_dolls - a32dad40b1d8ce73.mp3|1689|Perigi's Wonderful Dolls|1956-01-18"]},
 {"i":"XMinus1B","n":"X Minus One","e":[
 "xminusone_560703_MrCostelloHero.mp3|1713|Mr Costello, Hero|1956-07-03",
 "xminusone_561010_Colony.mp3|1733|Colony|1956-10-10",
@@ -121,8 +119,6 @@
 "e0e933ed90f40baaf2b026de642afa196f92bdceecbc9a538eff0d11c30a3c72.mp3|1708|Surface Tension|1956-08-28"]},
 {"i":"XMinusOneJHMC","n":"X Minus One","e":[
 "X Minus One 570213 The Trap AFRTS.mp3|1497|The Trap|1957-02-13"]},
-{"i":"X-Minus-One","n":"X Minus One","e":[
-"1957-08-15  At The Post.mp3|1323|At the Post|1957-08-15"]},
 {"i":"c801ff12-a839-4027-816a-6d274366181c","n":"X Minus One","e":[
 "cc2d6f2f5a463cd7d41c87f2dc554f456f05dab5abdf743433ec8f7f5e2b1f24.mp3|1318|Gray Flannel Armor|1958-01-09"]},
 {"i":"OTRR_Dimension_X_Singles","n":"Dimension X","e":[
@@ -151,11 +147,10 @@
 "Dimension_X_1951-06-17__37_PebbleInTheSky.mp3|1494|Pebble In The Sky|1951-06-17",
 "Dimension_X_1951-07-19__40_DwellersInSilence.mp3|1779|Dwellers In Silence|1951-07-19",
 "Dimension_X_1951-07-26__41_Courtesy.mp3|1763|Courtesy|1951-07-26",
-"Dimension_X_1951-08-02__42_Universe.mp3|1784|Universe|1951-08-02",
 "Dimension_X_1951-08-09__43_Veldt.mp3|1812|Veldt|1951-08-09",
 "Dimension_X_1951-08-16__44_VitalFactor.mp3|1792|Vital Factor|1951-08-16",
 "Dimension_X_1951-08-23__45_UntitledStory.mp3|1805|Untitled Story|1951-08-23",
-"Dimension_X_1951-08-30__46_Marrionettes_Inc.mp3|1683|Dimension-X(#46)Ma|1951-08-30",
+"Dimension_X_1951-08-30__46_Marrionettes_Inc.mp3|1683|Marionettes, Inc.|1951-08-30",
 "Dimension_X_1951-09-08__47_FirstContact.mp3|1353|First Contact|1951-09-08",
 "Dimension_X_1951-09-15__48_TheKaleidoscope.mp3|1772|The Kaleidoscope|1951-09-15",
 "Dimension_X_1951-09-22__49_Requiem.mp3|1867|Requiem|1951-09-22",
@@ -170,7 +165,7 @@
 "Dimension X #015 50-07-14 The Man In The Moon.mp3|1745|The Man In The Moon|1950-07-14",
 "Dimension X #020 50-08-18 The Martian Chronicles.mp3|1666|The Martian Chronicals|1950-08-18",
 "Dimension X #022 50-09-01 The Roads Must Roll.mp3|1744|The Roads Must Roll|1950-09-01",
-"Dimension X #023 50-09-08 The Outer Limit.mp3|1760|Dimension-X(#01)Th|1950-09-08",
+"Dimension X #023 50-09-08 The Outer Limit.mp3|1760|The Outer Limit|1950-09-08",
 "Dimension X #025 50-09-22 Dr. Grimshaw's Sanatorium.mp3|1722|Dr Grimshaws Sanitorium|1950-09-22",
 "Dimension X #038 51-06-24 Child's Play.mp3|1458|Childs Play|1951-06-24",
 "Dimension X #039 51-07-12 Time And Time Again.mp3|1750|Time And Time Again|1951-07-12"]},
@@ -291,6 +286,10 @@
 "Space Patrol 540731 096 The Galaxy Trade Association - 3d61abbc974a31c9.mp3|1459|The Galaxy Trade Association|1954-07-31"]},
 {"i":"f0bc8b54-7178-4961-9692-1f1e1d716798","n":"Space Patrol","e":[
 "550101_118_Ambush_In_Space - 8a556c0e0a5f9d75.mp3|1666|Ambush in Space|1955-01-01"]},
+{"i":"452ff40b-2725-4f6d-92d2-1f2d79197668","n":"Space Patrol","e":[
+"space_patrol_1954-10-09_message_to_arctrona - 05cca42bfe398abe.mp3|1371|Message to Arctrona|1954-10-09"]},
+{"i":"25c675ea-431f-4493-8909-3c794bf93855","n":"Space Patrol","e":[
+"550129_122_Planet_of_Discord - 6f67bc56209f251c.mp3|1617|The Planet of Discord|1955-01-29"]},
 {"i":"OTRR_Planet_Man_Ver2_Singles","n":"Planet Man","e":[
 "Planet_Man_50-xx-xx_ep02_Orbit_the_Moon.mp3|702|Orbit the Moon|",
 "Planet_Man_50-xx-xx_ep03_Cosmic_Communicator.mp3|721|Cosmic Communicator|",
@@ -372,7 +371,7 @@
 "Planet_Man_50-xx-xx_ep78_End_of_Adventure.mp3|702|End of Adventure|"]},
 {"i":"Adventures_In_Research","n":"Adventures in Research","b":"nonfiction","e":[
 "Adventures_in_Research_54-07-06_ep596_A_Piece_Of_Silk.mp3|891|Piece of Silk|1943-02-02",
-"Adventures_in_Research_43-02-09_ep002_Fight_Against_Fire.mp3|892|Fight Against Fire|1943-02-09",
+"Adventures_in_Research_54-05-25_ep590_The_Fight_Against_Fire_epRepeat_of_no2.mp3|878|Fight Against Fire|1943-02-09",
 "Adventures_in_Research_43-02-16_ep003_The_King_of_Ice.mp3|882|The King of Ice|1943-02-16",
 "Adventures_in_Research_43-02-23_ep004_And_Then_the_Night.mp3|877|And Then the Night|1943-02-23",
 "Adventures_in_Research_54-06-08_ep592_I_Scream_You_Scream_epRepeat_no5.mp3|890|I Scream You Scream|1943-03-02",
@@ -382,7 +381,6 @@
 "Adventures_in_Research_54-09-21_ep607_Victory_In_The_Desert_epRepeat_of_no13.mp3|885|Victory in the Desert|1943-04-27",
 "Adventures_in_Research_43-05-11_ep015_The_Recluse_of_Fitzroy_Square.mp3|876|The Recluse of Fitzroy Square|1943-05-11",
 "Adventures_in_Research_44-11-21_ep095_History_of_1st_Regular_Radio_Broadcast.mp3|914|History of 1st Regular Radio Broadcast|1944-11-21",
-"Adventures_in_Research_45-10-16_ep142_A_New_Kind_Of_Movie.mp3|864|A New Kind Of Movie|1945-10-16",
 "Adventures_in_Research_46-05-16_ep173_George_Westinghouse.mp3|864|George Westinghouse|1946-05-16",
 "Adventures_in_Research_46-07-02_ep180_Electronics_in_Communications.mp3|900|Electronics in Communications|1946-07-02",
 "Adventures_in_Research_46-07-09_ep181_Electronics_in_Transportation.mp3|900|Electronics in Transportation|1946-07-09",
@@ -446,7 +444,7 @@
 "520122_07_Shanghaied.mp3|1425|Shanghaied on a Deep Spacer (Part 1)|1952-01-22",
 "520124_08_Shanghaied.mp3|1439|Shanghaied on a Deep Spacer (Part 2)|1952-01-24",
 "520129_09_Operation_Hide_Seek.mp3|1392|Operation: Hide and Seek (Part 1)|1952-01-29",
-"520207_12_Doomed_Cargo.mp3|1413|Doomed Carto (Part 2)|1952-02-07",
+"520207_12_Doomed_Cargo.mp3|1413|Doomed Cargo (Part 2)|1952-02-07",
 "520226_17_Trial_In_Space.mp3|1466|Trial in Space (Part 1)|1952-02-26",
 "520228_18_Trial_In_Space_HQ.mp3|1408|Trial in Space (Part 2)|1952-02-28",
 "520304_19_Asteroid_Of_Danger_HQ.mp3|1398|Asteroid of Danger (Part 1)|1952-03-04",
@@ -508,10 +506,79 @@
 "377 Perkin's Mistake.mp3|880|Perkin's Mistake|",
 "444 - Five Million Dollars Deep (AFRS #37).mp3|935|Five Million Dollars Deep|",
 "445 - The Story of the Wilderness Train (AFRS #38).mp3|933|The Story of the Wilderness Train|"]},
+{"i":"de59ad01-0114-4f8b-8990-fffeae4ec097","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1947-06-17_the_weaver_and_the_wasp - abdd5ed7268d7e11.mp3|885|The Weaver and the Wasp|1947-06-17"]},
+{"i":"f462b702-11bd-4a37-abcc-e2206e31d8db","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1947-06-24_the_missing_planets - 964523749e1be776.mp3|887|The Missing Planets|1947-06-24"]},
+{"i":"9d791540-f54b-446f-836d-8bde77dad1a9","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1947-07-29_the_prompt_comet - e575863f8fa561c0.mp3|889|The Prompt Comet|1947-07-29"]},
+{"i":"3fd69de4-358d-4982-ab8e-a725c85d0544","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1947-11-04_the_hunter_of_hearts - f05822371b2acdc8.mp3|885|The Hunter of Hearts|1947-11-04"]},
+{"i":"4101a7f0-1fe9-4ecd-9c76-1dd9fec9497d","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1947-11-18_the_stone_of_magic - 5e8e635feb095cc6.mp3|889|The Stone of Magic|1947-11-18"]},
+{"i":"2dc79923-aeec-44fd-ba33-6ee7e02fde29","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-03-02_the_vision_of_troy - 640046dfef10ee3f.mp3|910|The Vision of Troy|1948-03-02"]},
+{"i":"39bb55a0-36f2-4d2a-a801-43856f796613","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-03-10_the_magic_cupboard - 86e1932297cd84ef.mp3|905|The Magic Cupboard|1948-03-10"]},
+{"i":"59e0c956-7eb0-498c-b2e8-d8b4b037fcf7","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-06-08_successful_failure - f75497053c2c470c.mp3|886|Successful Failure|1948-06-08"]},
+{"i":"dbfb4573-a896-45e8-a8cb-e6f52c37d9a0","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-06-15_the_cow_that_stopped_a_plague - 027d3451b851dbee.mp3|897|The Cow That Stopped a Plague|1948-06-15"]},
+{"i":"a81cc3c9-08f7-4727-95f4-236ac8c37545","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-06-22_the_broken_mirror - 2ccd03e7312e39c5.mp3|894|The Broken Mirror|1948-06-22"]},
+{"i":"c459ca15-3632-4371-936c-e4f4aabcff62","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-06-29_billion_dollar_wager - d8f7bd6a020ec9f1.mp3|873|Billion Dollar Wager|1948-06-29"]},
+{"i":"d9df3e5c-03a7-44f5-bec4-9e20174288b9","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-07-06_one_speed_ahead - 82d0332905e4e712.mp3|896|One Speed Ahead|1948-07-06"]},
+{"i":"2ae6bb0d-ef87-4d40-9484-297806f8d46c","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-07-13_the_modern_viking - 7571857d3a266968.mp3|858|The Modern Viking|1948-07-13"]},
+{"i":"bf9b13c0-7677-4ee3-a815-59d6dfc23dbc","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-07-20_the_demon_of_devonshire - 18e28d0615d3c03e.mp3|876|The Demon of Devonshire|1948-07-20"]},
+{"i":"ed928e92-c088-4838-b98b-bde67d6aa7e8","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-07-27_when_time_was_money - 52f5af677f0794ad.mp3|846|When Time Was Money|1948-07-27"]},
+{"i":"4ee15592-5c90-4453-aa31-22e4677185f5","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-08-31_a_tooth_for_a_tooth - 1bee5bbbc40bea1a.mp3|880|A Tooth for a Tooth|1948-08-31"]},
+{"i":"64131246-c3ef-4f75-8836-4b10424167e2","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-09-07_the_court_of_death - 5da53a3cd416304d.mp3|895|The Court of Death|1948-09-07"]},
+{"i":"47633206-4f3d-4f12-be49-9387eb374b82","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-09-14_man_of_victory - e2324a21a7d6819a.mp3|915|Man of Victory|1948-09-14"]},
+{"i":"77444fce-0b2b-4355-9374-853f9d6e8a21","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1948-09-21_the_pump_that_didnt_pump - 7e4df5f647e1a303.mp3|899|The Pump That Didn't Pump|1948-09-21"]},
+{"i":"eb6b4bc9-1660-41be-b104-d23f7cca4408","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1949-08-02_one_in_65_billion - 5f6a39c2c61f46eb.mp3|892|One in 65 Billion|1949-08-02"]},
+{"i":"fca1a1f0-ee3d-4ca9-8514-4b871853956b","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1949-08-09_the_place_where_time_begins - 126ee28c6d01d39a.mp3|895|The Place Where Time Begins|1949-08-09"]},
+{"i":"95121b82-d47f-4919-bf92-160d97e80996","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1950-03-28_the_modest_bookbinder - 99554aabfab4ae0a.mp3|878|The Modest Bookbinder|1950-03-28"]},
+{"i":"114783f6-48ac-4d5e-bf5f-991127bf2487","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1950-04-04_prophet_in_tomorrow_unlimited - b6d08a0b7726ca95.mp3|883|Prophet in Tomorrow Unlimited|1950-04-04"]},
+{"i":"376e060e-a2c8-470c-85ed-44400e7a7dd9","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1950-09-05_the_inquisitive_vicar - 8ef5282cb383a47a.mp3|861|The Inquisitive Vicar|1950-09-05"]},
+{"i":"590367ff-876a-4468-8948-3f835db0b00d","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1950-09-12_the_lonely_passenger - bcb56a83b6d35b26.mp3|864|The Lonely Passenger|1950-09-12"]},
+{"i":"c6c22255-662c-4e23-945c-ceb780a91407","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1951-09-18_pirates_pit - 6d72c64d86ac3303.mp3|869|Pirate's Pit|1951-09-18"]},
+{"i":"986f7377-d8a3-4eb8-8c3a-51c8a7c26f9d","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1952-04-29_healer_with_light - 8b34c56f0ae186e5.mp3|866|Healer with Light|1952-04-29"]},
+{"i":"8e97fd50-8f56-4478-9228-c48c35dec5bf","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1952-05-06_light_of_the_ages - 747640e5b8a2c82b.mp3|872|Light of the Ages|1952-05-06"]},
+{"i":"8df3bbac-aca7-4013-980d-4033f8b3fd08","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1953-06-09_death_through_misadventure - acc413c04c2024ed.mp3|869|Death Through Misadventure|1953-06-09"]},
+{"i":"44f83981-0de3-4155-9c11-8868ae39d7cf","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1953-06-16_father_of_medicine - da43165fd1ebc033.mp3|876|Father of Medicine|1953-06-16"]},
+{"i":"621df4c4-65d9-46da-bb22-74b078eda3f0","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1953-07-07_soldier_of_the_soil - e4caa91e78cae983.mp3|871|Soldier of the Soil|1953-07-07"]},
+{"i":"408f99fd-b9cf-49ec-875a-e0f2fc383900","n":"Adventures in Research","b":"nonfiction","e":[
+"Adventures in Research 53-07-14 (545) The Mosquito Doctor - e0d87c12a6ddec51.mp3|899|The Mosquito Doctor|1953-07-14"]},
+{"i":"0c77b120-f221-4692-b22e-a47061e801e4","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1953-09-01_life_in_her_hands - 5bdd53d7faf279f7.mp3|869|Life in Her Hands (The Story of Clara Barton)|1953-09-01"]},
+{"i":"89468dc9-d7c5-49d7-b510-0fd84a79de5b","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1953-09-08_the_visual_telegraph - d1097f64dd36b0ae.mp3|872|The Visual Telegraph|1953-09-08"]},
+{"i":"2b2b80b5-37a2-4d93-aaf7-271dc985a257","n":"Adventures in Research","b":"nonfiction","e":[
+"adventures_in_research_1954-05-18_trial_of_genius - 2e27373be206b1c1.mp3|865|Trial of Genius|1954-05-18"]},
 {"i":"Exploring-Tomororw","n":"Exploring Tomorrow","e":[
 "571211_01_The_Convict.mp3|987|The Convict|1957-12-11",
 "580101_04_Dreams.mp3|1189|Dreams|1958-01-01",
-"580115_05_The_Escape.mp3|1172|The Escape|1958-01-15",
 "580122_07_The_Moon_Is_New.mp3|1102|The Moon Is New|1958-01-22",
 "580129_08_Flashback.mp3|1068|Flashback|1958-01-29",
 "580219_11_The_Last_Doctor.mp3|1008|The Last Doctor|1958-02-19",
@@ -526,9 +593,10 @@
 "580514_23_Time_Heals.mp3|1410|Time Heals|1958-05-14",
 "580521_24_Time_Traveler.mp3|1062|Time Traveler|1958-05-21",
 "580604_26_The_Mountain_of_Diamond.Mp3|1199|The Mountain of Diamond|1958-06-04",
-"580611_27_The_Stranger_With_Roses.mp3|1060|The Stranger With Roses|1958-06-11",
 "580618_28_Space_Baby.mp3|1200|Space Baby|1958-06-18",
 "580625_29_The_Adventure_Of_The_Beauty_Queen.MP3|1196|The Adventure of the Beauty Queen|1958-06-25"]},
+{"i":"67d42b8b-a2a1-5cf0-9eea-09211eb5e179","n":"Exploring Tomorrow","e":[
+"Exploring Tomorrow The Escape - bba3b99ff40d72e6.mp3|1153|The Escape|1958-01-15"]},
 {"i":"ExcursionsInScience","n":"Excursions in Science","b":"nonfiction","e":[
 "Excursions in Science (419) - Science and Technology, 1948.mp3|868|Science and Technology, 1948|1948",
 "Excursions in Science (349) - The Heat Pump.mp3|875|The Heat Pump|",
@@ -558,12 +626,6 @@
 "e911078b41182dd6da3afeadff628f811e855e9c4d8f911456e63668bcc09551.mp3|1799|The Insect|1950-05-17"]},
 {"i":"dfdb342c-63d7-4357-b0ad-e5f1e70ca7ee","n":"2000 Plus","e":[
 "47aeca1839f25e4aadff657822d0d623606de6f3122bad35f65b6c40e1573551.mp3|1838|The Other Man|1950-06-07"]},
-{"i":"Exploring_Tomorrow","n":"Exploring Tomorrow","e":[
-"ET_58-01-15_0006_First_Contact.mp3|1183|First Contact|1958-01-22",
-"ET_58-04-16_0019_Planet_Of_Geniuses_Aka_Ge.mp3|1166|Planet of Geniuses|1958-04-16",
-"ET_58-04-23_0020_The_Secret_With_All_The_Trappings.mp3|1218|The Secret That Cannot Be Cracked|1958-04-23"]},
-{"i":"e3e46a55-b012-4b32-83a3-9b0cb5e37478","n":"Exploring Tomorrow","e":[
-"4f3e470e3d70c212c38bdc065711bb7121a354b62ea56b1f90e6f9835a081609.mp3|1171|Hunting Lodge|1958-05-28"]},
 {"i":"totradio","n":"Tales of Tomorrow","e":[
 "01BetelgeuseBridge.mp3|1567|Betelgeuse Bridge|1953-01-15",
 "02TheOtherNow.mp3|1784|The Other Now|1953-01-22",
@@ -573,21 +635,27 @@
 "2000 Plus 1950-xx-xx (xx) The Flying Saucers.mp3|1751|The Flying Saucers|1950",
 "2000 Plus 1950-06-28 (16) Space Wreck.mp3|1751|Space Wreck|1950-06-28",
 "2000 Plus 1951-xx-xx (xx) The Temple of the Pharaohs.mp3|1765|The Temple of the Pharaohs|1951"]},
-{"i":"tomcsc","n":"Tom Corbett, Space Cadet","e":[
-"04 Landing on Earth.mp3|1352|Landing on Earth|1951-09-01",
-"01 Operation Hide and Seek, Part 2.mp3|1467|Operation: Hide and Seek (Part 2)|1952-01-30",
-"02 Doomed Cargo, Part 1.mp3|1504|Doomed Cargo (Part 1)|1952-02-05"]},
+{"i":"Exploring_Tomorrow","n":"Exploring Tomorrow","e":[
+"ET_58-01-15_0006_First_Contact.mp3|1183|First Contact|1958-01-22",
+"ET_58-04-16_0019_Planet_Of_Geniuses_Aka_Ge.mp3|1166|Planet of Geniuses|1958-04-16"]},
+{"i":"e3e46a55-b012-4b32-83a3-9b0cb5e37478","n":"Exploring Tomorrow","e":[
+"4f3e470e3d70c212c38bdc065711bb7121a354b62ea56b1f90e6f9835a081609.mp3|1171|Hunting Lodge|1958-05-28"]},
 {"i":"Tales_Of_Tomorrow","n":"Tales of Tomorrow","e":[
 "Tales_Of_Tomorrow_53.03.19-012_Girls_From_Earth.mp3|1667|The Girls From Earth|1953-03-19",
 "Tales_Of_Tomorrow_53.03.26-013_The_Old_Die_Rich.mp3|1969|The Old Die Rich|1953-03-26"]},
+{"i":"tomcsc","n":"Tom Corbett, Space Cadet","e":[
+"01 Operation Hide and Seek, Part 2.mp3|1467|Operation: Hide and Seek (Part 2)|1952-01-30",
+"02 Doomed Cargo, Part 1.mp3|1504|Doomed Cargo (Part 1)|1952-02-05"]},
 {"i":"otr_2000Plus","n":"2000 Plus","e":[
 "1950-04-26_0007-21m46s-2000Plus-WhenMachinesWentMad.mp3|1314|When the Machines Went Mad|1950-04-26"]},
 {"i":"2000Plus501115WorldsApart","n":"2000 Plus","e":[
 "2000 Plus 50-11-15 Worlds Apart.mp3|1690|Worlds Apart|1950-11-15"]},
 {"i":"Exploring-Tomororw","n":"Exploring Tomorrow","e":[
 "580205_09_The_Happiness_Effect.mp3|1186|The Happiness Effect|1958-02-05"]},
-{"i":"0644892b-0c02-48bb-a8b5-345e26ee6da0","n":"Exploring Tomorrow","e":[
-"fe29366fad87c9090578f813ddf463fdfb42014cb3a150b1be5590da98c217b6.mp3|1181|Country Boy|1957-12-18"]},
+{"i":"Exploring-Tomororw","n":"Exploring Tomorrow","e":[
+"580611_27_The_Stranger_With_Roses.mp3|1060|Country Boy|1957-12-18"]},
+{"i":"935c7077-a8e8-5827-8796-4d3bace9e72c","n":"Exploring Tomorrow","e":[
+"eff59ecfbc606ced9f91e68244f1d66dec640b1de53d6457bb63aee0151a18c7.mp3|1157|Sourdough|"]},
 {"i":"16af2446-9a06-4a7f-ab1b-7c2cae057fe7","n":"Tales of Tomorrow","e":[
 "7bd3d5dbc1bb7eb84df46af6849d78f9205538a366ca959e708c99c70242161c.mp3|1692|Watchbird|1953-02-19"]},
 {"i":"7c746dcd-86a9-46f9-9a3f-48530a96a0b6","n":"Tales of Tomorrow","e":[
@@ -599,9 +667,8 @@
 {"i":"b28a2ee1-9fce-4ddb-8742-f8159b95f4f5","n":"Beyond Tomorrow","e":[
 "Beyond Tomorrow 50-04-11 (2) Incident at Switch Path - a37e6c1affdcc19d.mp3|1799|Incident At Switchpath|1950-04-11"]},
 {"i":"Tom-Corbett-Space-Cadet","n":"Tom Corbett, Space Cadet","e":[
-"520115_05_Space_Station_Of_Danger.mp3|1466|Space Station of Danger (Part 1)|1952-01-15"]},
-{"i":"07ed03f7-8530-4500-95ae-0957e1449215","n":"Tom Corbett, Space Cadet","e":[
-"23d1ec4e7b672a6ec196b48b30844e33c0ae1e558102117e22b775242eae431f.mp3|1352|Vacation on Venus|1952-01-08"]},
+"520115_05_Space_Station_Of_Danger.mp3|1466|Space Station of Danger (Part 1)|1952-01-15",
+"520515_40_Marooned_With_Death_HQ.mp3|1421|Marooned with Death (Part 2)|1952-05-15"]},
 {"i":"012327ae-ee97-4fd0-b6dd-8709239fa1b5","n":"Excursions in Science","b":"nonfiction","e":[
 "Excursions In Science xxxxxx 148 Elementary Ideas of Physics - 375cd9446919570d.mp3|880|Elementary Ideas of Physics|1947-06-11"]},
 {"i":"2fe21614-f021-4902-b2cb-1cdbc6edd846","n":"Excursions in Science","b":"nonfiction","e":[
@@ -616,6 +683,16 @@
 "80a717254716f45c05f64b1e831424bacf066cdfaea6d2af8a6e28a93137f53f.mp3|878|The Birth of a Planet|1947-02-19"]},
 {"i":"d7a2977f-546e-43a0-9bca-f4ffa9d95d32","n":"Excursions in Science","b":"nonfiction","e":[
 "d0340c4741ff14d3ef698216ee2970aeca5782c922f7a649f119f58ede7618cb.mp3|873|Plain Michael Faraday|"]},
+{"i":"174f2cac-8952-4760-a88e-cff0eb510ed3","n":"Excursions in Science","b":"nonfiction","e":[
+"Excursions In Science xxxxxx 261 The Energy of The Sun - 262e72e83d403acc.mp3|871|The Energy of the Sun|"]},
+{"i":"699d0559-5233-407b-8566-fe39339c11f6","n":"Excursions in Science","b":"nonfiction","e":[
+"fe5a3a24c75f2d56b7ccc60e8bb0847c3f6958ee62b5c2c820b81273c043ca92.mp3|847|Finding Your Way Without Instruments|"]},
+{"i":"7e4a0709-aa0b-4d78-a0a5-603f637fe65a","n":"Excursions in Science","b":"nonfiction","e":[
+"Excursions In Science 4x-xx-xx (146) Human Heredity - f47f5fc772ab3cac.mp3|883|Human Heredity and Genetics|"]},
+{"i":"62a2dfec-aa98-41da-8140-713887e81f12","n":"Excursions in Science","b":"nonfiction","e":[
+"Excursions In Science 4x-xx-xx (145) Mexico's New Volcano - 24f19bbf82a8e833.mp3|875|Mexico's New Volcano (Parícutin)|"]},
+{"i":"570115a1-1529-4181-839d-689e9d67bddc","n":"Excursions in Science","b":"nonfiction","e":[
+"68384f6ccc550fff7562a06cdc831400d9de3eabdbba5c23bb254d5958b8c32c.mp3|911|Superstition and Pseudoscience|"]},
 {"i":"03720dfc-7109-4daa-84bd-926cb175b50a","n":"Science Magazine of the Air","b":"nonfiction","e":[
 "science_magazine_of_the_air_19xx-xx-xx_she_devil - 2e391384689db22b.mp3|1473|She Devil|1942-08-07"]},
 {"i":"39356e2f-e375-4667-a216-ef198a677813","n":"Science Magazine of the Air","b":"nonfiction","e":[
@@ -632,6 +709,38 @@
 "science_magazine_of_the_air_19xx-xx-xx_atomic_energy - d872891f9f326262.mp3|1803|Atomic Energy|"]},
 {"i":"d988f573-60e6-4ce2-b5a0-7efcd8ff3b77","n":"Science Magazine of the Air","b":"nonfiction","e":[
 "f4f7b90c08415346ee0328a02b3cd3f7333e3e349715603123edba16d3571f9f.mp3|1668|Darwin|"]},
+{"i":"bde74af9-9d47-4d9e-9085-519a5d8f7e10","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"3a32d7394bf337a86350fa90317050d19bb123ed2377aa23c161b54bc7b7803d.mp3|1860|Flyers|1942-03-23"]},
+{"i":"fa15b867-7718-4e34-aa23-693d3a930e46","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"science_magazine_of_the_air_19xx-xx-xx_the_bells_toll - 48a745c7b89bb488.mp3|1772|The Bells Toll|"]},
+{"i":"78b00a1b-11fa-4c25-ad5d-2a187ff40f69","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"b3e8beb24f250657e7c612be5d1b1a1be5693aea5bb333d68ae5ce7564f8ea91.mp3|1413|Bone Graft Surgery|"]},
+{"i":"2775adff-a09b-485e-8807-7aabb53e9dad","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"5ad2436c73beb8a06cc1ad837b117a83c61957e612d9abd9cabfd8c0d4b2fcb4.mp3|1490|Diabetes|"]},
+{"i":"0a1da93a-b17a-4331-bbb1-668624d71dec","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"fb490c460b7cec80fc228ba2792ddf55af0bd46375efc9e52e6941ae0190f6e6.mp3|1687|The Doctor and the President|"]},
+{"i":"49febdfc-43b3-499e-b546-27f61d244306","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"science_magazine_of_the_air_19xx-xx-xx_flying_laboratory - 19f6c30d86e7aa05.mp3|1717|Flying Laboratory|"]},
+{"i":"964644c1-ed25-41a0-afc2-965160bfa599","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"1f57abc407d21e82e91467c11f4b178c4431cdb483503275c7359d041b727423.mp3|1835|How Your Baby Grows|"]},
+{"i":"48299650-8de0-49b3-b499-74be58179412","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"SMOTA - 076 - Leonardo Da Vinci - 7425ad130ffd7bd8.mp3|1812|Leonardo Da Vinci|"]},
+{"i":"b0822a56-787c-45ce-98d2-4363f7b384ac","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"c5a8670af8252dd39658d63f86ac2056dcaec49bf2711fa3f10dadd48a6fde6f.mp3|1741|Lights On|"]},
+{"i":"8f3f7ab0-eeaf-4337-999c-58bac7e5069b","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"science_magazine_of_the_air_19xx-xx-xx_listening_in - 06d1a39726f7bb41.mp3|1691|Listening In|"]},
+{"i":"68dfc7da-b6e9-4d5b-abd9-a13898babcfa","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"8d06d91eda1be3ee61960e647b352453a4456fc4edc6ec7f692ce0465c4acc24.mp3|1509|Measurement of Human Intelligence|"]},
+{"i":"8e3fdfaf-e252-4ab3-8783-5ff9340665f0","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"e5f0938be3c8ba9bd37f18b3ec0075ffe20a907aa75bf99c5b4b6d50e9164a87.mp3|1696|Rockets Away|"]},
+{"i":"352ec595-2171-4e59-a362-26207c604166","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"Science Magazine Of The Air xx-xx-xx (100) Scientific Crime Detection - 9da1d3edd526960f.mp3|1405|Scientific Crime Detection|"]},
+{"i":"b5ea1014-2bc8-48ae-a52e-54dc9913b1de","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"c40c3b242ab7670d6b0115147f2e1d338f5593ac765efdbf1ae1d778efa1ccd9.mp3|1693|The Secret War on Wolfram|"]},
+{"i":"48c491c9-4680-4477-aa9b-c42d98078e2c","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"98bac1a40e845e104c8752df35ccd07cb9b671694b46cfb8329bc18b97514f1c.mp3|1684|Sign Language|"]},
+{"i":"68d2a72d-a003-458a-ba24-949fb0cdd60b","n":"Science Magazine of the Air","b":"nonfiction","e":[
+"science_magazine_of_the_air_19xx-xx-xx_time - 3d3fe143e9364ad1.mp3|2100|Time|"]},
 {"i":"116cc929-67c2-4b52-9cce-2ea23c83dd23","n":"Exploring the Unknown","b":"nonfiction","e":[
 "6f309a00ab19186514a1eb13c8a4f17861f1f83b285518586f80c090a11d46f8.mp3|1749|Chain Reaction|1947-10-19"]},
 {"i":"8e01c519-e464-4d6f-8043-dee65cae6ced","n":"Exploring the Unknown","b":"nonfiction","e":[
@@ -652,6 +761,18 @@
 "c296b84f5c69ac8a6dce1321d3e78747bf6ace2043a19d74cb282b168baf131e.mp3|1479|Napoleon Attempts to Invade England|1940-08-10"]},
 {"i":"b305e3b5-d288-4277-8e5c-b9158b499d0c","n":"The Human Adventure","b":"nonfiction","e":[
 "93cda5c356e55e07a0ca531c55c97065b41fd06e56c71a30fd34014a566a99b5.mp3|1435|The Story of Chicago: Frontier to Metropolis|1940-08-24"]},
+{"i":"a0850485-1eb5-4151-a3c4-b171df0ac0fb","n":"The Human Adventure","b":"nonfiction","e":[
+"The Human Adventure 40-07-13 General LaFayette - c597b2dcf3e097c7.mp3|1482|General Lafayette|1940-07-13"]},
+{"i":"0ed8b71b-5749-49c3-8f9c-ee55008b6c1d","n":"The Human Adventure","b":"nonfiction","e":[
+"Human Adventure 400921 xxx Middleton - 1fc28fb3edc49edb.mp3|1468|Middletown|1940-09-21"]},
+{"i":"241346ea-dca6-4922-bfab-c39113193435","n":"The Human Adventure","b":"nonfiction","e":[
+"afrs_collection_1945-10-28_afrs_0068_science_magazine_of_the_air_-_witchcraft - c2cdd98112c90ecc.mp3|1763|Witchcraft|1945-10-28"]},
+{"i":"ebfaae4a-97e8-402c-8e4a-8cb50093e7c6","n":"The Human Adventure","b":"nonfiction","e":[
+"58ff010d81045373dfc1db99b2fc0f51c7559464315e1e02424862841c411115.mp3|1754|Oliver Wendell Holmes|1946-01-23"]},
+{"i":"8e727cf6-7058-46f7-b9ef-f8e18d4bf51b","n":"The Human Adventure","b":"nonfiction","e":[
+"b7c4f42303f22fc82d31d5be761e9e48f45eb3bdcc56eb0bbe06687a658ac41b.mp3|1777|Samuel Pepys|1946-03-15"]},
+{"i":"b376e0ec-f0d0-43b0-b514-9d5a9a911d69","n":"The Human Adventure","b":"nonfiction","e":[
+"fe0dade5475bb22c6a173e3830d36e3ee748dd0e642718e06f80202428dd19ec.mp3|1800|The Einstein Theory|1946-04-12"]},
 {"i":"2af68a58-a3e8-45f8-98bc-8c2957697f1f","n":"Men of Vision","b":"nonfiction","e":[
 "men_of_vision_1937-05-05_roger_bacon - 0a061204e240eb11.mp3|826|Roger Bacon|1937-05-05"]},
 {"i":"ac216de0-5f77-4815-a5d1-e596adfb3ef1","n":"Men of Vision","b":"nonfiction","e":[

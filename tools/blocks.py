@@ -12,7 +12,8 @@ longest first, after the known original slots (fixed: Jack Benny at 7 on Sundays
 Dollar's 1955-56 serial at 8). A series named in `begin` starts its run with the week of that date, when it took the
 night and hour it's known for (Laugh Line's comedies of the 1946-47 season), and the weeks before it come at the run's
 end: Fibber McGee and Molly would otherwise have been two years on Mondays first. A serial, or a series of fewer than
-`short` episodes, plays only there (slotOnly), and leaves the rotation: no part of a serial turns up out of place. A
+`short` episodes, plays only there (slotOnly), and leaves the rotation: no part of a serial turns up out of place. A short
+series in `stays` plays in both: Rocket's rotation has less than a week's shows, and can't spare Exploring Tomorrow's. A
 serial with no dates (Planet Man) is a strip, its chapters in order on the days it names. Undated episodes of other
 series stay in the rotation alone, or come after the run, one a week, where the rotation doesn't play the series. A
 series named in `later` comes to the evenings on the Monday given, its run from its start then, so the short runs take
@@ -121,9 +122,10 @@ def series(key, lib):
 
 
 def slot_only(key, S, k=None):
-    """The series that play only in their slots: the serials named, and every series of fewer than `short` episodes; of
-    those, in schedule week k if it's given, only the ones that have joined the evenings by then (later)."""
-    waiting = {n for n, y in CFG.get('later', {}).get(key, {}).items() if k is not None and k < date_week(y)}
+    """The series that play only in their slots: the serials named, and every series of fewer than `short` episodes but
+    those the rotation keeps (stays); of those, in schedule week k if it's given, only the ones that have joined the
+    evenings by then (later)."""
+    waiting = {n for n, y in CFG.get('later', {}).get(key, {}).items() if k is not None and k < date_week(y)} | set(CFG.get('stays', {}).get(key, []))
     return set(CFG.get('slotOnly', {}).get(key, [])) | ({n for n, x in S.items() if len(x['eps']) < CFG['short']} - waiting)
 
 

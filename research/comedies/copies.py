@@ -18,7 +18,8 @@ else's (Lux Radio Theatre's "Fibber McGee and Molly"), a podcast's copy with its
     python3 research/comedies/copies.py [SERIES]     lists a series' broadcasts with their copies, to look over
 
 The other old-time radio stations lacked as many (The Shadow, Sherlock Holmes, Superman, The Cisco Kid): each of these
-scripts, given --classics, works on those instead (research/classics/series.json; Matt's yes, 27 Dec 2026).
+scripts, given --classics, works on those instead (research/classics/series.json; Matt's yes, 27 Dec 2026). And given
+--older, on what the stations' first 110 series lack (research/older/series.json, lacking.py; his yes, 29 Dec 2026).
 """
 import datetime
 import difflib
@@ -34,7 +35,7 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-WHICH, STEM = ('classics', 'classic') if '--classics' in sys.argv else ('comedies', 'comedy')  # and the files' names: comedies.json.gz, comedyheard_1.json.gz, comedypicks.json.gz
+WHICH, STEM = ('classics', 'classic') if '--classics' in sys.argv else ('older', 'older') if '--older' in sys.argv else ('comedies', 'comedy')  # and the files' names: comedies.json.gz, comedyheard_1.json.gz, comedypicks.json.gz
 SERIES = os.path.join(ROOT, 'research', WHICH, 'series.json')
 FOUND = os.path.join(ROOT, 'research', 'library', WHICH + '.json.gz')
 
@@ -96,6 +97,14 @@ def series():
     with open(SERIES, encoding='utf-8') as f:
         x = json.load(f)
     sets = {n: {**x.get('every', {}), **cfg} for n, cfg in x['series'].items()}
+    if WHICH == 'older':  # their sets, and how the index opens their titles, are the ones compared for clearer copies (clearer.py)
+        with open(os.path.join(HERE, 'older.json'), encoding='utf-8') as f:
+            was = json.load(f)['series']
+        with open(os.path.join(ROOT, 'research', 'library', 'swaps.json'), encoding='utf-8') as f:
+            damaged = [s['was'][:2] for v in json.load(f).values() if isinstance(v, list) for s in v]
+        strangers = [list(at) for at in library_build().NOT_THE_SERIES]  # other programs' files among them, which the build leaves out
+        sets = {n: {**cfg, 'index': [[was[n]['index'], '', '']], 'sets': dict.fromkeys(was[n]['sets'], ''), 'skip': [*cfg.get('skip', []), *(i[:2] for i in was[n].get('never', [])), *damaged, *strangers],
+                    'not': '|'.join(x['not'] for x in (cfg, was[n]) if x.get('not')) or '(?!)'} for n, cfg in sets.items()}
     for cfg in sets.values():
         if 'wrong' in cfg:
             cfg['wrong'] = {d: [right] if isinstance(right, str) else right for d, right in cfg['wrong'].items()}
@@ -201,7 +210,7 @@ def gathered(name, cfg, items):
     """A series' copies as the uploads give them: ({date: [copy]}, [copies with no date], {why: [left out]}). A copy is
     {i: item, f: file, s: seconds, k: kb/s, t: title, x: whether the radio index has it, tag: its title tag}, with its number
     if that's given by hand (n), and a mark on those of a set filled out to round lengths (filled: that set's kb/s) and on
-    those titled by hand (own)."""
+    those titled by hand, or a show of their own in another's item (own)."""
     index = [(re.compile(rf'(?:{rx})(?!\w)[\s:,-]*', re.I), since, until) for rx, since, until in cfg['index']]
     dated, undated, out = defaultdict(list), [], defaultdict(list)
     skip = {tuple(x) if isinstance(x, list) else x for x in cfg.get('skip', [])}
@@ -277,7 +286,7 @@ def gathered(name, cfg, items):
                 out['length'].append(f'{d} {secs / 60:.0f} min {path[:70]}')
                 continue
             c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index and path not in others, 'tag': f[3] if len(f) > 3 else '', **({'n': number} if number else {}), **({'filled': 1} if kb == cfg.get('filled') else {}),
-                 **({'own': 1} if f'{ident}/{path}' in named else {})}
+                 **({'own': 1} if f'{ident}/{path}' in named or (path in others and WHICH == 'older') else {})}
             (dated[d] if d else undated).append(c)
     return dated, undated, out
 

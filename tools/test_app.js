@@ -204,8 +204,10 @@ async function pages() {
 
   await app.evaluate(() => { window.SKY.SLEEP.touched -= 3600; window.SKY.A.held = true; window.SKY.A.el.pause(); });
   await until('the bar to say so', async () => /Paused/.test((await over(app)).bar)).catch(() => {}); const { bar } = await over(app);
-  await frame().click('h1'); await sleep(300);
-  const woke = await app.evaluate(() => ({ since: Date.now() / 1000 - window.SKY.SLEEP.touched, held: window.SKY.A.held, paused: window.SKY.A.el.paused }));
+  // Each recording here is a second long, and at its end the player stands paused until the next one starts, a moment
+  // later: a look in that moment took the radio for a paused one (CI, 30 Dec 2026). So it's looked at again until it plays.
+  let woke; const plays = async () => { woke = await app.evaluate(() => ({ since: Date.now() / 1000 - window.SKY.SLEEP.touched, held: window.SKY.A.held, paused: window.SKY.A.el.paused })); return !woke.held && !woke.paused; };
+  await frame().click('h1'); await sleep(300); await until('the radio to play', plays, 3000).catch(() => {});
   check('a press on it counts as one on the radio, for the sleep timer and for a radio the phone paused', /Paused/.test(bar) && woke.since < 60 && !woke.held && !woke.paused, [bar, woke]);
   site.down = true; await frame().click('nav a[href="left-off.html"]');
   await until('it to say so', async () => /didn’t come/.test((await over(app)).page)).catch(() => {}); const lost = await over(app);

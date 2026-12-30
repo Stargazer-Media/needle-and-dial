@@ -1,13 +1,14 @@
 {
- "made": "2026-12-29",
+ "made": "2026-12-30",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 40,
-  "creative commons": 563,
-  "items": 12205,
-  "no licence stated": 8954,
-  "public domain dedication": 312,
-  "public domain mark": 2336
+  "creative commons": 564,
+  "items": 12519,
+  "no licence stated": 9253,
+  "not found": 2,
+  "public domain dedication": 320,
+  "public domain mark": 2340
  },
  "other licences": {},
  "licences": {
@@ -546,6 +547,10 @@
   ],
   "Deta063064Track1SayWhereSayWhenSayDelta": [
    "by/3.0"
+  ],
+  "DuffysTavern_896": [
+   "by/3.0",
+   "Ed Gardner, Abe Burrows"
   ],
   "EAR010": [
    "by-nc-nd/2.5",

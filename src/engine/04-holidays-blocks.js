@@ -196,13 +196,14 @@ function nightTargets(S, week, P) {
 // The block's episodes, each a program with an exact time: in the crate's order, each series' next, the series drawn
 // by how many each has left and not the last one's where another has some, as a crate's series are drawn
 // (programStream). Of the next six, the one that can start soonest after the one before ends, on the station's clock
-// (a quarter hour's show on a quarter hour, a half hour's on a half hour; on the hour the first, its break the legal
-// ID), goes in, and the block takes as many as end within its hours. A series' episodes keep their order; what the
-// hour has left over, the station's fill takes; what a block doesn't reach waits for the next.
+// (a quarter hour's show on a quarter hour, a half hour's on a half hour, or right behind one that ran past its own, as
+// the rest of the station's do: lateStart; on the hour the first, its break the legal ID), goes in, and the block takes
+// as many as end within its hours. A series' episodes keep their order; what the hour has left over, the station's fill
+// takes; what a block doesn't reach waits for the next.
 function blockTargets(S, week, P) {
   const wins = blockWindows(S, week, P), out = [];
   if (!wins.length) return out;
-  const PB = P.brk || ID, streams = new Map();
+  const PB = P.brk || ID, streams = new Map(), late = !!S.late && lateWeek(week);
   const least = Math.min(...S.fill.map(([name]) => { const a = (P[name] || []).map((x) => x.d).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 5)] : Infinity; }));
   const bad = (g) => g > 60 && g < least;
   for (const [a, e, name] of wins) {
@@ -225,6 +226,7 @@ function blockTargets(S, week, P) {
         const span = it.d - (it.lead || 0), pb = breakFor(S, span, PB);
         let B = Math.ceil(t / 60) * 60;
         while (B < e && (!canStart(S, span, B, pb) || (B > t && bad(B - t)))) B += 60;
+        if (late && lateStart(span, Math.ceil(t), pb)) B = Math.ceil(t);
         if (B + pb + span > e || bad(e - (B + pb + span))) return;
         if (!best || B < best.B) best = { i, B, pb, span };
       });

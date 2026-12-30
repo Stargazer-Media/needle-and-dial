@@ -491,9 +491,24 @@ def otr_shares(lib):
     """Each series' hours in a week's crate: OTR_CRATE's hours shared by the series' hours on file, none more than
     its cap of them (the rest shared again among the others) and none less than its floor, nor more than the series
     holds. A station whose whole library is within the hours has all of it, each series whole, capped or not. A series
-    is a name: the Jack Benny Program's ten seasons, each an Archive set, are one."""
-    hours = [sum(float(e.split('|')[1]) for e in g) / 3600 for g in _otr_series(lib).values()]
-    want, cap, fixed = float(OTR_CRATE['hours']), float(OTR_CRATE['cap']) * float(OTR_CRATE['hours']), {}
+    is a name: the Jack Benny Program's ten seasons, each an Archive set, are one. The series of a block of the day
+    (Rocket's hour of science, 'b') have a share apart, `block` times what the block can play in a week, by their hours
+    alone: with the rest, theirs would take the room of shows that the week does play, and some of those would air twice
+    in it."""
+    series, theirs = _otr_series(lib), {s['n'] for s in lib['s'] if s.get('b')}
+    hours = {n: sum(float(e.split('|')[1]) for e in g) / 3600 for n, g in series.items()}
+    whole, cap = float(OTR_CRATE['hours']), float(OTR_CRATE['cap']) * float(OTR_CRATE['hours'])
+    week = 7 * sum(b['hours'] for s in TABLE['stations'] if s['key'] == lib.get('k') for b in s.get('blocks', []))
+    room = min(float(OTR_CRATE['block']) * week, sum(hours[n] for n in theirs))
+    out = {}
+    for ns, want, most, least in (([n for n in hours if n in theirs], room, room, 0), ([n for n in hours if n not in theirs], whole - room, cap, float(OTR_CRATE['floor']))):
+        out.update(zip(ns, _shared([hours[n] for n in ns], want, most, least), strict=True))
+    return [out[n] for n in hours]
+
+
+def _shared(hours, want, cap, floor):
+    """want hours shared among series by theirs, none more than cap of them nor less than floor (otr_shares)."""
+    fixed = {}
     if sum(hours) <= want:
         return hours
     while True:
@@ -505,7 +520,7 @@ def otr_shares(lib):
         for n in over:
             fixed[n] = cap
     share = [fixed.get(n, (left * hours[n] / pool) if pool else 0) for n in range(len(hours))]
-    return [min(h, max(x, float(OTR_CRATE['floor']))) for h, x in zip(hours, share, strict=True)]
+    return [min(h, max(x, floor)) for h, x in zip(hours, share, strict=True)]
 
 
 def _air(e):
@@ -559,12 +574,21 @@ def otr_left_off(week, snapshots=None):
 @lru_cache(maxsize=1)
 def _otr_better():
     """The recording each better copy on the old-time radio stations took the place of, both as item/file: the damaged ones'
-    (research/library/swaps.json) and those that have been posted clearer since (clearer_swaps.json.gz)."""
+    (research/library/swaps.json), those that have been posted clearer since (clearer_swaps.json.gz), and those that the
+    picking of what the older series lacked found, a show's own recording where another's played among them (olderpicks.json.gz)."""
     lib = ROOT / 'research' / 'library'
     was = {'/'.join(x['now'][:2]): '/'.join(x['was']) for v in json.loads((lib / 'swaps.json').read_text(encoding='utf-8')).values() if isinstance(v, list) for x in v}
     found = json.loads(gzip.decompress((lib / 'clearer_swaps.json.gz').read_bytes()))
     for by in (x for part in ('back', 'year') for x in found.get(part, {}).values()):  # back: a copy taken off the air again since
         was.update({f'{r[3]}/{r[4]}': f'{r[0]}/{r[1]}' for rows in by.values() for r in rows})
+    older = json.loads(gzip.decompress((lib / 'olderpicks.json.gz').read_bytes()))
+    for r in (r for part in ('undone', 'now') for rows in older.get(part, {}).values() for r in rows):
+        new, at = f'{r[3]}/{r[4]}', f'{r[0]}/{r[1]}'
+        before = at
+        while before in was and before != new:
+            before = was[before]
+        if before != new:  # its set's own, back in its place, leads nowhere
+            was[new] = at
     return was
 
 
