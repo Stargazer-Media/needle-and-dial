@@ -195,8 +195,10 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
 - So each week's snapshot takes a crate of each station's (`otr_crate` in `tools/ndlib.py`; `otrCrate` in
   `src/stations.json`): 180 hours of episodes, shared among its series by their hours on file, none more than a quarter
   of the 180 (its surplus shared among the others) and none less than an hour. A station with less than 180 hours to
-  share out (Rocket, whose serials keep to its evenings) takes all of it. A series is a name across its Archive sets: the
-  Jack Benny Program's ten seasons, each a set, are one series.
+  share out (Rocket, whose serials keep to its evenings) takes all of it. Rocket's hour of science has a share apart, twice
+  the seven hours it can play in a week: with the fiction's, its 57 hours on file would crowd some of that out, and what's
+  left would come round again within the week. A series is a name across its Archive sets: the Jack Benny Program's ten
+  seasons, each a set, are one series.
 - Each series' share is its next episodes in air-date order (undated ones after the dated), from where the week before
   left it, round from its last episode to its first. A week airs about 145 to 153 hours of programs, less than its
   crate, so when drafting a week the engine plays the week before as the page does (`tools/left_off.js`,
@@ -320,12 +322,13 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     show that never had a title. So `hear.py --older` (`library-survey.yml`'s `olderheard_` parts) heard them and every show
     of their series beside them, some 12,000 in all, and `pick.py --older` goes by the words. Two that share their rarest
     words (`alike.py`) are one recording if those come at the same moments, and two performances of one script if they
-    don't. More than 700 were on the air already.
+    don't.
   - `through.py` (the `olderthrough_` parts) then heard each new one from start to end, for what two short stretches can't
     tell: a show with its opening cut, or a repeat behind another sponsor's commercials. Laid beside each other, one
     recording keeps its distance from the other from the first minute to the last, or drifts at one steady rate if it ran
-    slow, while the distance between two performances wanders with the cast. That found some 65 more on the air already.
-    `twins` in `series.json` has those pairs, `through` the shows on the air to hear whole beside them.
+    slow, while the distance between two performances wanders with the cast. `twins` in `series.json` has the pairs that
+    turned out to be one, `through` the shows on the air to hear whole beside the new ones. In all, 729 were on the air
+    already.
   - Left out, besides: other programs filed under a series' name; auditions, a television soundtrack and recordings that break
     off; what's too faint to follow; and what survives only as a later station played it, with that station's commercials
     (eight Lone Rangers of the 1970s, from Dallas).
@@ -401,7 +404,9 @@ places every one and every station's week ends when it should.
   each when the ones before it have made room; until then the rotation plays them. Only a serial waits altogether: The
   Shadow of Fu Manchu, until the serials' hour has room for its three chapters a week.
 - A serial, or a series of fewer than 26 episodes (`short`), plays only in its slots (`slotOnly`), so no chapter turns
-  up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day; Planet
+  up out of place, and so do Laugh Line's daily shows, whose quarter hours would leave gaps through the day. Rocket's
+  Exploring Tomorrow, with 25 shows, plays in the rotation too (`stays`): the station has less than a week's shows, and
+  without that series 30 of them would air twice within a week, where four do. Planet
   Man, a serial without dates, is a strip (`strips`), its chapters in order on weeknights, and so are Easy Aces, whose
   copies have numbers and no dates, Magic Island and Tennessee Jed, on weekdays, and The Blue Beetle, on Wednesdays
   and Fridays. An episode without a date, of a series that plays only in its slots, comes after the rest of its run, on
