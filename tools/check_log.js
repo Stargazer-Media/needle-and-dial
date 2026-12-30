@@ -14,7 +14,7 @@
 // verdict on record timing: start points missed, or records running well behind the schedule. Logs from
 // builds that play the stations' recorded announcements (28 Nov on) get one on the station breaks: what
 // each played, and any the page couldn't ready in time; and from 4 Dec on, one on the soft legal IDs read over
-// the music at the top of the hour. A log pasted through a chat app, with a
+// the music at the top of the hour; and one on any emergency alerts (docs/alerts.md). A log pasted through a chat app, with a
 // "[11/26/2026 2:31 PM] Name: " header on each message and lines cut between messages, is fine.
 'use strict';
 const fs = require('fs');
@@ -240,6 +240,30 @@ function softIds(lines, out) {
   return { ok: !problems.length, problems, count: read.length };
 }
 
+// The emergency alerts on 840 (src/page/07-alerts.js): a line for each, "alert: KOTW “Monthly test”, in 7.9 s, the program
+// silent under it" through Web Audio, "…, from a player of its own, the program muted" on an iPhone, and ", joined 1.6 s
+// in" after a tune-in. Refused, not loaded or not ready in time is a failure; a stop is the listener's, and counted.
+// Null for a log with none.
+const ALERT_LINE = /^alert: (\S+) “(.*)”(?:, in [\d.]+ s|, joined ([\d.]+) s in)?, (the program silent under it|from a player of its own, the program muted)$/;
+const ALERT_BAD = [
+  [/^alert refused \(its player\): (.*)$/, (x) => `the browser refused an alert's player: ${x[1]}`],
+  [/^alert: (\S+) alert wouldn't load on its player$/, (x) => `${x[1]}'s alert wouldn't load on its player`],
+  [/^alert: (\S+) “(.*)” not ready in time/, (x) => `${x[1]}'s “${x[2]}” wasn't ready in time`],
+  [/^couldn't ready (\S+) alert for its minute: (.*)$/, (x) => `${x[1] === 'an' ? 'an' : x[1] + "'s"} alert couldn't be readied: ${x[2]}`],
+];
+function alerts(lines, out) {
+  const read = [], problems = [], stops = [];
+  for (const L of lines) {
+    const m = ALERT_LINE.exec(L.msg), bad = !m && ALERT_BAD.find(([re]) => re.test(L.msg)), stop = /^alert stopped: (.*)$/.exec(L.msg);
+    if (m) read.push(`${L.at} ${m[1]} “${m[2]}”${m[3] ? `, joined ${m[3]} s in` : ''}, ${/player of its own/.test(m[4]) ? 'from a player of its own' : 'mixed in'}${L.bg ? ', while locked' : ''}`);
+    else if (bad) problems.push(`${L.at} ${bad[1](bad[0].exec(L.msg))}`);
+    else if (stop) stops.push(stop[1]);
+  }
+  if (!read.length && !problems.length) return null;
+  out.push(`  Alerts           ${read.length ? read.join('; ') : 'none heard'}${stops.length ? `; ${n(stops.length, 'stopped', 'stopped')} (${[...new Set(stops)].join(', ')})` : ''}`);
+  return { ok: !problems.length, problems, count: read.length };
+}
+
 function check(text, opt = {}) {
   const need = (opt.hours ?? 2) * 3600, slow = opt.start ?? 10, quiet = opt.quiet ?? 75, wake = opt.wake ?? 60;
   let { header, lines } = parse(text);
@@ -290,12 +314,13 @@ function check(text, opt = {}) {
   if (!stretches.length) {
     // A desktop run, or a phone that stayed awake: nothing for Gate B, but the record timing still counts.
     out.push('The screen was never locked with the radio on, so this log says nothing about Gate B.');
-    const on = lines.findIndex((L) => L.msg === 'power on'), T = recordTiming(on >= 0 ? lines.slice(on) : lines, lines, out), B = stationBreaks(lines, out), V = softIds(lines, out);
+    const on = lines.findIndex((L) => L.msg === 'power on'), T = recordTiming(on >= 0 ? lines.slice(on) : lines, lines, out), B = stationBreaks(lines, out), V = softIds(lines, out), E = alerts(lines, out);
     out.push('', 'Gate B, locked phone: not tested');
     if (T.timed) out.push('', `Record timing: ${T.timing.length ? 'FAIL' : 'PASS'}`, ...T.timing.map((p) => '  - ' + p));
     if (B) out.push('', `Station breaks: ${B.ok ? 'PASS' : 'FAIL'}`, ...B.problems.map((p) => '  - ' + p));
     if (V) out.push('', `Soft legal IDs: ${V.ok ? 'PASS' : 'FAIL'}`, ...V.problems.map((p) => '  - ' + p));
-    return { ok: false, report: out.join('\n'), problems: ['never locked'], timing: T.timed ? { ok: !T.timing.length, problems: T.timing, starts: T.starts.length } : null, breaks: B, soft: V };
+    if (E) out.push('', `Emergency alerts: ${E.ok ? 'PASS' : 'FAIL'}`, ...E.problems.map((p) => '  - ' + p));
+    return { ok: false, report: out.join('\n'), problems: ['never locked'], timing: T.timed ? { ok: !T.timing.length, problems: T.timing, starts: T.starts.length } : null, breaks: B, soft: V, alerts: E };
   }
   const S = runs.reduce((a, b) => (b.to - b.from > a.to - a.from ? b : a));
   const dur = S.to - S.from, inS = lines.slice(S.i0, S.i1), end = lines[S.i1];
@@ -369,7 +394,7 @@ function check(text, opt = {}) {
     else if (/keep-alive PAUSED/.test(L.msg)) notes.push(`${L.at} the heartbeat found the keep-alive paused`);
   }
 
-  const { timing, starts, timed } = recordTiming(inS, lines, out), B = stationBreaks(lines, out), V = softIds(lines, out);
+  const { timing, starts, timed } = recordTiming(inS, lines, out), B = stationBreaks(lines, out), V = softIds(lines, out), E = alerts(lines, out);
 
   const count = (re) => inS.filter((L) => re.test(L.msg)).length;
   const other = [[/^network stalled/, 'network stall', 'network stalls'], [/^file (ended before|is shorter than) its slot/, 'file ran short of its slot (filled)', 'files ran short of their slot (filled)'], [/^file reported ended at /, 'file reported ended early (loaded again)', 'files reported ended early (loaded again)'], [/^resync/, 'resync', 'resyncs'], [/^scheduler was asleep/, 'scheduler nap', 'scheduler naps'], [/^trying the recording again/, 'retry', 'retries'], [/^retry \d+: stalled/, 'stall retry (asked for the recording again)', 'stall retries (asked for the recording again)']].map(([re, one, many]) => [count(re), one, many]).filter(([k]) => k).map(([k, one, many]) => n(k, one, many));
@@ -382,7 +407,8 @@ function check(text, opt = {}) {
   if (timed) out.push('', `Record timing: ${timing.length ? 'FAIL' : 'PASS'}`, ...timing.map((p) => '  - ' + p));
   if (B) out.push('', `Station breaks: ${B.ok ? 'PASS' : 'FAIL'}`, ...B.problems.map((p) => '  - ' + p));
   if (V) out.push('', `Soft legal IDs: ${V.ok ? 'PASS' : 'FAIL'}`, ...V.problems.map((p) => '  - ' + p));
-  return { ok, report: out.join('\n'), problems, timing: timed ? { ok: !timing.length, problems: timing, starts: starts.length } : null, breaks: B, soft: V, stretch: { from: S.from, to: S.to, dur, wakes: S.wakes.length, longest: S.longest }, changes: changes.length, stops: stops.length };
+  if (E) out.push('', `Emergency alerts: ${E.ok ? 'PASS' : 'FAIL'}`, ...E.problems.map((p) => '  - ' + p));
+  return { ok, report: out.join('\n'), problems, timing: timed ? { ok: !timing.length, problems: timing, starts: starts.length } : null, breaks: B, soft: V, alerts: E, stretch: { from: S.from, to: S.to, dur, wakes: S.wakes.length, longest: S.longest }, changes: changes.length, stops: stops.length };
 }
 
 module.exports = { parse, check };

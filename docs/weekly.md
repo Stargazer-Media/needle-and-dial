@@ -58,6 +58,19 @@ A recording that turns out not to be what its name says (another day, another st
 --mend <Monday> <item>/<file>` (`plan879.py` for 87.9's) lays out just the hours it had, the rest of the week as it stands. Then
 `python3 research/pirates/build.py` makes the catalogs again.
 
+## What's made by hand, and how many weeks are left
+
+Some of what airs is made weeks ahead, by someone, and when it runs out nothing fails: KOTW's week is drafted from the
+catalog all the same, and about half of it is the interval signal; a show of WEMP's that nobody has read stops by the clock;
+and the news and the weather just aren't there. So `tools/weeks_left.py` counts how many weeks after next week are ready
+(audit O21, 29 December 2026): KOTW's and WEMP's shows with their breaks read, 840's news, the stations' weather, and 558's
+and 87.9's weeks. That day there were seven of the first four, through Sunday 28 February 2027.
+
+The count is at the end of Saturday's report. The Live site check that evening opens an issue labelled `weeks-left` once
+fewer than three are left of anything, which is three weeks before the last of it airs, and closes it when there are three
+again. The week's page for reading, `research/kotw/week.md`, says at its top whether someone has laid the week out or it's a
+draft nobody has been through, and how many of its hours are empty.
+
 ## Weekly snapshots
 
 Each week's schedule comes from a frozen copy of the catalog, so the program guide never shifts mid-week. `snapshots/2026-11-30.json` is the catalog in effect from Monday 30 November, 00:00 Central, until the next snapshot's Monday, which from 7 December starts at 00:00 Eastern ([schedule.md](schedule.md#the-week)); a week without a file of its own keeps the one before. Edits to `catalog/` therefore reach the air the following Monday.

@@ -32,7 +32,8 @@ def unsaid(entries, stations):
             if not days or s.get('start', days[0]) not in days:
                 out.append(f"{s['call']} ({s['key']}) is a new station, and no pop-up names it" + (f" on its first day, {s['start']}" if 'start' in s else ''))
     for e in entries:
-        p, what = e.get('popup'), f'"{e["title"]}" ({e["date"]})'
+        p = e.get('popup')
+        what = f'"{e.get("title") or p["id"]}" ({e["date"]})'  # a pop-up without a post has no title but its own
         if e['date'] < RULE:
             continue
         if not p and e.get('major') is not False:

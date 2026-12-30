@@ -22,13 +22,13 @@ let fail = 0; const bad = (m) => { fail++; console.log('FAIL', m); };
 // the first. Parsing it as strict code turns that, and other strict-mode slips, into a failure.
 const page = html.split('<script>').pop().split('</script>')[0];
 try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' + e.message); }
-// The page carries this engine as it stands, its parts joined (src/engine/; api.SOURCE), with its station table written
-// in (audit M2, M7): a page built before a change to the engine or src/stations.json fails here, as does a build that
-// writes them in any other way.
+// The page carries this engine as it stands, its parts joined (src/engine/; api.SOURCE) and its comments left out (audit
+// P10), with its station table written in (audit M2, M7): a page built before a change to the engine or src/stations.json
+// fails here, as does a build that writes them in any other way.
 {
   const inPage = (html.split('// ==ENGINE==\n')[1] || '').split('// ==/ENGINE==')[0];
   const table = JSON.stringify(JSON.parse(fs.readFileSync(__dirname + '/../src/stations.json', 'utf8'))).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  if (inPage !== api.SOURCE.replace("require('./stations.json')", table)) bad('dist/index.html does not carry src/engine/ and src/stations.json as they stand (python3 tools/build.py)');
+  if (inPage !== require('./page_source').bare(api.SOURCE).replace("require('./stations.json')", () => table)) bad('dist/index.html does not carry src/engine/ and src/stations.json as they stand (python3 tools/build.py)');
 }
 // What the build writes into the page's script elements (audit S5): its data blocks hold no '<' at all (each one is
 // written as \u003c), and no script element holds '<!--' or '<script', which would keep the browser from ending it at

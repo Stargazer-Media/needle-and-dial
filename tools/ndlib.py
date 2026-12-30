@@ -189,6 +189,13 @@ def no_lineup(cat, k):
     return [st for st in TABLE['stations'] if st['type'] == 'talk' and on_dial(st, k) and not (cat.get(st['key']) or {}).get('sl')]
 
 
+def by_hand(read, of):
+    """Whether someone has been through a week of a talk station's: the breaks of at least three quarters of what it plays are
+    read (audit O21, 29 Dec 2026). KOTW's seven weeks laid out by hand for January and February 2027 had 82 to 100% of their
+    recordings read; the weeks after them, drafted from the catalog alone, 9 to 29%."""
+    return of > 0 and read >= 0.75 * of
+
+
 def news_week(lib, k):
     """The news for schedule week k (catalog/news.json, src/engine/06-talk.js newsBlock): the days of the week, by the
     Eastern date they air on (d: 'YYYY-MM-DD' to the date the news is as of, src, and its pieces, p: 'file|seconds|length'
@@ -910,7 +917,24 @@ def page_template():
     return tpl.replace('__PAGE__', page_source())
 
 
-PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__POPUPS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__KEEP__', '__PREVIEW__')
+# The source's comments stay out of what's served (audit P10, 29 Dec 2026): they were 57 KB of the page's 204, compressed,
+# which every first visit downloaded. Whoever reads the page's code finds it with them where its first lines say, in src/.
+def bare(code):
+    """A script without its comments: those on lines of their own, and those after a line's code (two slashes with a space
+    on each side). tools/test_page_data.py holds what's left to the same code, token for token, so a string or a pattern
+    that this took for a comment fails there."""
+    return re.sub(r'(?m)^[ \t]*//.*\n|^[ \t]*/\*(?s:.*?)\*/[ \t]*\n|[ \t]+// .*$', '', code)
+
+
+def lean(html):
+    """The page's template as it's served: its scripts bare, and its styles' and its own comments left out where each ends
+    its line. The first, which says whose the source is and where, stays."""
+    html = re.sub(r'(<script>)(.*?)(</script>)', lambda m: m[1] + bare(m[2]) + m[3], html, flags=re.S)
+    html = re.sub(r'(<style>)(.*?)(</style>)', lambda m: m[1] + re.sub(r'(?ms)^[ \t]*/\*.*?\*/[ \t]*\n|[ \t]+/\*[^\n]*?\*/[ \t]*$', '', m[2]) + m[3], html, flags=re.S)
+    return re.sub(r'(?ms)^<!--(?! SPDX-License-Identifier).*?-->\n', '', html)
+
+
+PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__ALERTS__', '__POPUPS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__KEEP__', '__PREVIEW__')
 
 
 def lifted(ink):

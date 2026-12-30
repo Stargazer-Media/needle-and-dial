@@ -129,7 +129,7 @@ def by_break(slots, own):
     """The report's list of the days whose recordings' own breaks have been checked, and of those that haven't."""
     day = lambda s: f"{(dt.date(2001, 1, 1) + dt.timedelta(seconds=s['a'])):%a} {s['a'] % 86400 // 3600:02d}:00 {s['sh']} {s.get('dt', '')}"  # noqa: E731
     rest = [s for s in slots if s not in own]
-    return (['## On their own breaks', '',
+    return ([*([] if ndlib.by_hand(len(own), len(slots)) else [f'A draft nobody has been through: {len(own)} of its {len(slots)} programs stop at their own breaks, the others by the clock.', '']), '## On their own breaks', '',
              "Each of these stops only where the show takes a break itself, as checked with the voice and the music taken apart (`research/wemp/breaks.json`), "
              "whatever its draft below says: " + ('; '.join(f"{day(s)} ({len(s['p'])} stretches)" for s in own) or 'none') + '.', '']
             + (['Not checked yet, so laid out as drafted below: ' + '; '.join(day(s) for s in rest) + '.', ''] if rest else []))

@@ -2,13 +2,12 @@
 """The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates, Credits and What doesn't air. Each
 opens on a poster of its own, the logo's building in the page's inks (DESIGN.md; "print", in
 src/stations.json), over its text on plain paper, and each is static: its content policy lets nothing run but the line
-that puts it over the radio in the app (IN_APP) and, on Updates, a few that move an entry from Coming up to the updates
-on its day. tools/build.py writes them into dist/
-beside the radio's page.
+that puts it over the radio in the app (IN_APP) and, on Updates, a few that show each post from its day on (SHOW).
+tools/build.py writes them into dist/ beside the radio's page.
 
   about.html      what Needle & Dial is, its stations, how the schedule works, where the sound comes from, what is
                   synthetic, what plays, and where the code is
-  updates.html    src/updates.json: what's new, newest first, and what's coming (an entry dated after the build)
+  updates.html    src/updates.json's posts, newest first, each from its day on
   credits.html    each station's sources: every Archive upload it plays, linked, with the credit and licence its
                   card shows (catalog/rights.json); the Jukebox's sides, too many to list, by their collection
   left-off.html   what doesn't air, and why, station by station, from the records the builds keep: counts and
@@ -48,7 +47,8 @@ CSS = """@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125
 :root{--grain:url(posters/grain.webp);--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--rule:color-mix(in srgb,var(--key) 35%,var(--paper));--tint:color-mix(in srgb,var(--key) 12%,var(--paper));--gut:max(2.4vw,14px);--side:max(var(--gut),(100% - 1240px)/2);--sans:Archivo,'Archivo Fallback',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--flood);scrollbar-color:var(--key) var(--paper);overflow-x:clip} /* and body's: without this one a browser takes body's for the window's, which a finger drags sideways over the waves */
-body{margin:0;background:var(--grain) var(--flood);color:var(--key);font:17px/1.55 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}body>footer{flex:1 0 auto;align-content:start}
+body{margin:0;background:var(--grain) var(--flood);color:var(--key);font:17px/1.55 var(--sans);overflow:clip;display:flex;flex-direction:column;min-height:100svh} /* clip: on a short page the waves go on below its end, and it scrolled there */
+body>footer{flex:1 0 auto;align-content:start}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}@media(hover:hover){a:hover{text-decoration-thickness:2px}}
 :focus-visible{outline:3px solid var(--key);outline-offset:3px}
 ::selection{background:var(--key);color:var(--paper)}
@@ -77,7 +77,7 @@ p{margin:0 0 14px;max-width:54ch}p,li{text-wrap:pretty}@media(display-mode:stand
 ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.42}
 ul.plain>.n{padding-right:max(0px,100% - 60ch);display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:0 16px;align-items:baseline}.count{font-weight:900;font-stretch:112%;font-size:21px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
 .call{font-weight:800}a[href*="creativecommons.org/"]{white-space:nowrap}
-article{padding:18px 0 6px;border-top:1px solid var(--rule)}article:first-child{padding-top:0;border-top:0}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
+article{padding:18px 0 6px;border-top:1px solid var(--rule)}article:first-child,[hidden]+article{padding-top:0;border-top:0}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
 summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:inset 0 0 0 2px var(--rim);font-weight:700;cursor:pointer}
 /* A station's row on About, with its preset's picture, and its part of Credits, with its poster */
 [data-key]{--fl:var(--g);--cl:var(--l);--small:var(--sday);--big:var(--day)}
@@ -86,7 +86,7 @@ thead th{font-weight:700;font-size:14px;color:var(--soft)}th.band{padding-top:24
 .dial .call{position:relative;height:66px;padding-left:68px;white-space:nowrap}.dial .call::before{content:"";position:absolute;left:0;top:6px;width:54px;height:54px;background:var(--fl) var(--small) center/cover}.dial .nm{font-weight:700}.dial .nm,.dial .fmt{text-wrap:balance}
 h2[data-key]{display:grid}h2 .nm{display:block}h2[data-key]::before{content:"";grid-area:1/1;width:min(100%,200px);aspect-ratio:10/13;margin-bottom:14px;background:var(--grain),var(--fl) var(--big) center/cover}
 h2[data-key]::after{content:"";grid-area:1/1;width:176px;aspect-ratio:2.9;margin:13px 0 0 12px;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
-footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}
+footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}
 .follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 -6px}
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:36px;height:36px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
 @media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
@@ -136,6 +136,11 @@ def weather_by(k):
     p = ROOT / 'catalog' / 'weather.json'
     lib = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
     return any(weather_week(lib, w)['d'] for w in (k, k + 1))
+
+
+def alerts_on(k):
+    """The stations listed in schedule week k that give emergency alerts (alerts/KEY.md, docs/alerts.md)."""
+    return [s for s in stations(k) if (ROOT / 'alerts' / f"{s['key']}.md").exists()]
 
 
 def years(k):
@@ -229,6 +234,9 @@ def about(k, pd, last):
     if wx:
         written += (" So is the weather most stations give between shows: their own city's, as NOAA's records have it for the same date in the year "
                     "one of their shows comes from, and the radio marks that too.")
+    warned = ' and '.join(f"{esc(s['call'])}'s" for s in alerts_on(k))
+    alerts = (f"<p>{warned} emergency alerts are made for the site too: a test each month and, on a few days, a warning the National Weather Service gave "
+              "on that day in 1999, which a computer's voice reads. None is for today, and the real alert tones are never played.</p>\n") if warned else ''
     return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.<span class="app-out"> It can be an app, too: <a href="./#apph">put it on your phone or computer</a>.</span></p>
 <h2>The stations</h2>
 <table class="dial"><thead><tr><th scope="col">Station</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead><tbody>
@@ -237,27 +245,33 @@ def about(k, pd, last):
 <h2>One schedule for everyone</h2>
 <p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
 <h2>Where the sound comes from</h2>
-<p>Every program and every record streams from its page on the Internet Archive, and the radio links each one to its page: the site itself serves only the stations' announcements, jingles{', newscasts and weather' if wx else ' and newscasts'}. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, the Ron Bowser–John Dunning Project, the Suspense Project, the Whistler Project, the Joe Hehn Memorial Collection, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
+<p>Every program and every record streams from its page on the Internet Archive, and the radio links each one to its page: the site itself serves only the stations' announcements, jingles{', newscasts, weather and alerts' if wx and warned else ', newscasts and weather' if wx else ' and newscasts'}. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, the Ron Bowser–John Dunning Project, the Suspense Project, the Whistler Project, the Joe Hehn Memorial Collection, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
 <h2>What plays</h2>
 <p>Recordings their uploaders shared, under the license each gives where there is one: the radio names it, with the credit it asks for. On the Jukebox and the Gramophone, records published in {pd} or earlier, which are out of copyright in the US. On Nocturne, works published in {pd + 5} or earlier, in recordings their performers put in the public domain or under Creative Commons.</p>
 <p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 558, 87.9 and 6925 play pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
 <h2>What's synthetic</h2>
-<p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written} Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
+<p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written}</p>
+{alerts}<p>Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
 <h2>When something's wrong</h2>
 <p>Press Report by email, under the program's title, while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
 <h2>The code</h2>
-<p>Needle &amp; Dial's code is open source, under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it or suggest a change <a href="https://github.com/Stargazer-Media/needle-and-dial">on GitHub</a>. The license doesn't cover the announcements, jingles, newscasts and weather reports, the site's name and logo, or the recordings, which belong to their owners.</p>"""
+<p>Needle &amp; Dial's code is open source, under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it or suggest a change <a href="https://github.com/Stargazer-Media/needle-and-dial">on GitHub</a>. The license doesn't cover the announcements, jingles, newscasts, weather reports and alerts, the site's name and logo, or the recordings, which belong to their owners.</p>"""
 
 
 # ---- Updates ---------------------------------------------------------------------------------------------------------
-MOVE = """(() => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-  const soon = document.getElementById('soon'), past = document.getElementById('past');
-  if (!soon || !past) return;
-  past.prepend(...[...soon.querySelectorAll('article')].filter((a) => a.dataset.date <= today).sort((a, b) => b.dataset.date.localeCompare(a.dataset.date)));
-  if (!soon.querySelector('article')) document.getElementById('soonh').closest('section').hidden = true; })();"""
+# A post waits for its day, by New York's clock, as its pop-up does. The page has it from the build before, out of sight, and
+# this shows it, so it's there from midnight on, however long ago the site was last built. One that's under Coming up until
+# then goes from there.
+SHOW = """(() => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()), soon = document.getElementById('soon');
+  for (const post of document.querySelectorAll('article')) { const due = post.dataset.date <= today; if (post.closest('#past')) post.hidden = !due; else if (due) post.remove(); }
+  if (soon && !soon.querySelector('article')) soon.closest('section').hidden = true; })();"""
 
 
 POP_DAYS = 1  # how long an update's pop-up goes on showing, from its day: a day at most (Matt, 28 Dec 2026)
+
+
+def read_updates():
+    return json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']
 
 
 def popups():
@@ -267,14 +281,19 @@ def popups():
     Eastern on its day, as a week starts and a new station with it; its title, the update's unless it has its own, and
     its words; its stations; and its link, words and a place on the page, if it has one."""
     out = []
-    for e in json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']:
+    for e in read_updates():
         if isinstance(e.get('popup'), dict):  # one of its own; a name there is another update's, which speaks for this one too
             p, day = e['popup'], datetime.date.fromisoformat(e['date'])
             into = datetime.timedelta(days=day.weekday())  # its week's Monday to it: the clocks change after a Sunday's midnight
             at = int((week_start(date_week((day - into).isoformat())) + into).timestamp())
-            out.append({'id': p['id'], 'at': at, 'until': at + POP_DAYS * 86400, 'title': typeset(p.get('title', e['title'])), 'text': typeset(p['text']),
+            out.append({'id': p['id'], 'at': at, 'until': at + POP_DAYS * 86400, 'title': typeset(p.get('title') or e['title']), 'text': typeset(p['text']),
                         'stations': p.get('stations', []), **({'link': p['link']} if 'link' in p else {})})
     return sorted((p for p in out if p['until'] > now().timestamp()), key=lambda p: -p['at'])
+
+
+def prose(text):
+    """A post's paragraphs (its text, or a list of them), each with its links, which are written [words](address)."""
+    return [re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'<a href="\2">\1</a>', esc(typeset(x))) for x in ([text] if isinstance(text, str) else text)]
 
 
 def day_there():
@@ -282,20 +301,19 @@ def day_there():
     return now().astimezone(ZoneInfo('America/New_York')).date().isoformat()
 
 
-def updates(today):
-    """src/updates.json's entries: those dated after `today` under Coming up, soonest first, the rest newest first, those of
-    a day in the file's own order. MOVE keeps it so after the build, on the reader's day. A pop-up's More in Updates goes to
-    past, so on the day it opens on what the pop-up announced."""
-    entries = json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']
+def updates(today, entries):
+    """src/updates.json's posts, the entries with a text, newest first, those of a day in the file's own order. One dated
+    after `today` is out of sight until then, but for one that says "soon": true, which is under Coming up in the meantime,
+    the soonest first. SHOW keeps it so after the build, on the reader's day. A pop-up's More in Updates goes to past, so on
+    its day it opens on that day's post."""
+    posts = sorted((e for e in entries if 'text' in e), key=lambda e: e['date'], reverse=True)
+    ahead = sorted((e for e in posts if e['date'] > today and e.get('soon')), key=lambda e: e['date'])
     fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %B %Y')  # noqa: E731
-    item = lambda e: (f'<article data-date="{e["date"]}"><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
-                      f'<h3>{esc(typeset(e["title"]))}</h3><p>{esc(typeset(e["text"]))}</p></article>')
-    soon = sorted((e for e in entries if e['date'] > today), key=lambda e: e['date'])
-    past = sorted((e for e in entries if e['date'] <= today), key=lambda e: e['date'], reverse=True)
-    out = '<p class="lede">What\'s new on the dial, newest first.</p>'
-    if soon:
-        out += '<h2 id="soonh">Coming up</h2><div id="soon">' + ''.join(item(e) for e in soon) + '</div>'
-    return out + '<h2>So far</h2><div id="past">' + ''.join(item(e) for e in past) + f'</div><script>{MOVE}</script>'
+    item = lambda e, out='': (f'<article data-date="{e["date"]}"{out}><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
+                              f'<h3>{esc(typeset(e["title"]))}</h3>{"".join(f"<p>{x}</p>" for x in prose(e["text"]))}</article>')
+    return ('<p class="lede">What\'s new on the dial, newest first.</p>'
+            + ('<h2>Coming up</h2><div id="soon">' + ''.join(map(item, ahead)) + '</div>' if ahead else '')
+            + '<h2>So far</h2><div id="past">' + ''.join(item(e, ' hidden' if e['date'] > today else '') for e in posts) + f'</div><script>{SHOW}</script>')
 
 
 # ---- Credits ---------------------------------------------------------------------------------------------------------
@@ -493,6 +511,10 @@ def credits(k, pd):
     if weather_by(k):
         out.append('<h2 id="weather">The weather</h2><p>The weather reports are written for the site from the public-domain records of the '
                    '<a href="https://www.ncei.noaa.gov/">National Centers for Environmental Information</a>, part of NOAA: its Global Historical Climatology Network Daily and Integrated Surface Database.</p>')
+    if alerts_on(k):
+        out.append('<h2 id="alerts">The emergency alerts</h2><p>The warnings are the National Weather Service\'s own of 1999, in the public domain and shortened for the air, '
+                   'from the bulletins kept by the <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a> at Iowa State University. '
+                   'The computer\'s voice is made with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>.</p>')
     seen = set()
     for s in listed:
         c = catalog(s['key'])
@@ -726,7 +748,7 @@ def write_pages(dist):
     today = day_there()
     pages = {
         'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd, last), listed),
-        'updates.html': page('updates.html', 'Updates', "What's new on Needle & Dial.", updates(today), listed),
+        'updates.html': page('updates.html', 'Updates', "What's new on Needle & Dial.", updates(today, read_updates()), listed),
         'credits.html': page('credits.html', 'Credits', 'Where every recording on Needle & Dial comes from, station by station.', credits(k, pd), listed),
         'left-off.html': page('left-off.html', "What doesn't air", 'What Needle & Dial keeps off the air, and why, station by station.', left_off(), listed),
         '404.html': page('404.html', 'Nothing on this frequency', 'A page that isn\'t here.',

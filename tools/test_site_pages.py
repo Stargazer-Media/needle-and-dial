@@ -10,9 +10,10 @@
    one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
    preview's radio, its listening page), and none takes a style, a script or a font from another site.
 3. About lists every station on the dial, and one from the week before its first, with its date; its newscasts are among
-   what's synthetic from then too, and so is the stations' weather from the week before its first. It links the code and
-   its license, which the radio's page names at its top. Updates has every entry, once: what's coming soonest first, then
-   the rest newest first. A pop-up over the radio (popup, in src/updates.json) has a name no other has, words a phone has
+   what's synthetic from then too, with 840's emergency alerts, and so is the stations' weather from the week before its
+   first. It links the code and its license, which the radio's page names at its top. Updates has every post, once, newest
+   first, those whose day hasn't come out of sight, and under Coming up those that say so (soon). A pop-up over the radio
+   (popup, in src/updates.json), which can come with a post or by itself, has a name no other has, words a phone has
    room for, and six stations at most, all on the air by its day; the radio's page has those still to show, each from 00:00
    Eastern on its day, and version.json the ones whose stations this build's weeks put on the air.
 4. Credits links every upload a station on About's list plays (the Jukebox's by their collection) and every jingle's bed,
@@ -37,7 +38,7 @@ from zoneinfo import ZoneInfo
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from ndlib import ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
-from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, day_there, uploads  # noqa: E402
+from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, day_there, prose, read_updates, updates, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -207,6 +208,9 @@ for s in TABLE['stations']:
         if s.get('news'):
             named = bool(re.search(rf"{s['call']}'s (and [A-Z]+'s )?newscasts", a))
             check(named == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
+        if (ROOT / 'alerts' / f"{s['key']}.md").exists():
+            named = bool(re.search(rf"{s['call']}'s (and [A-Z]+'s )?emergency alerts", a)) and 'None is for today' in a
+            check(named == ('id="alerts"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its emergency alerts there too soon, or not in time")
 # The stations' weather, once it's approved: told of from the week before its first report.
 wx = ROOT / 'catalog' / 'weather.json'
 for n in (2, 1, 0) if wx.exists() else ():
@@ -217,19 +221,39 @@ top = (DIST / 'index.html').read_text(encoding='utf-8').split('<title>')[0]
 for url in ('https://github.com/Stargazer-Media/needle-and-dial', 'https://mozilla.org/MPL/2.0/'):
     check(f'href="{url}"' in about, f'about.html: no link to {url}')
     check(url in top, f'index.html: no {url} at its top')
-up = texts.get('updates.html', '')
-entries = json.loads((ROOT / 'src' / 'updates.json').read_text(encoding='utf-8'))['entries']
+up, entries = texts.get('updates.html', ''), read_updates()
 for e in entries:
-    check(re.fullmatch(r'\d{4}-\d\d-\d\d', e['date']) and e['title'] and e['text'], f'updates.json: an entry without a date, title or text ({e.get("title")})')
-    check(up.count(f'<h3>{typeset(e["title"]).replace("&", "&amp;")}</h3>') == 1, f'updates.html: "{e["title"]}" not there once')
-soon = re.findall(r'data-date="([^"]+)"', up.split('id="soon"')[1].split('id="past"')[0]) if 'id="soon"' in up else []
-past = re.findall(r'data-date="([^"]+)"', up.split('id="past"')[1]) if 'id="past"' in up else []
-check(soon == sorted(soon) and past == sorted(past, reverse=True), f'updates.html: out of order ({soon} | {past})')
-check(not soon or not past or min(soon) > max(past), 'updates.html: something coming dated before an update')
+    text = e.get('text')
+    post = {'title', 'text'} & set(e) and e.get('title') and text and (isinstance(text, str) or all(text))
+    alone = set(e) == {'date', 'popup'} and 'title' in e['popup']  # a pop-up without a post, with a title of its own
+    check(re.fullmatch(r'\d{4}-\d\d-\d\d', e.get('date', '')) and (post or alone), f'updates.json: neither a post (a date, a title and a text) nor a pop-up by itself: {json.dumps(e)[:90]}')
+
+
+def posts_on(body):
+    """The posts on Updates, down the page: the heading each is under, whether it's in sight, its day, its title and its text."""
+    return [(head, not out, day, title, text) for head, part in re.findall(r'<h2>(.*?)</h2>(.*?)(?=<h2>|$)', body, re.S)
+            for day, out, title, text in re.findall(r'<article data-date="([^"]+)"( hidden)?>.*?<h3>(.*?)</h3>(.*?)</article>', part, re.S)]
+
+
+past, ahead = ([x for x in posts_on(up) if x[0] == head] for head in ('So far', 'Coming up'))
+posts = sorted((e for e in entries if 'text' in e), key=lambda e: e['date'], reverse=True)
+check([x[2:] for x in past] == [(e['date'], typeset(e['title']).replace('&', '&amp;'), ''.join(f'<p>{x}</p>' for x in prose(e['text']))) for e in posts], "updates.html: not every post of src/updates.json, once, newest first")
+seen = [x[1] for x in past]
+check(any(seen) and seen == sorted(seen), f'updates.html: a post in sight and a newer one, or one of its day, that waits ({seen})')
+check([x[2:4] for x in ahead] == [x[2:4] for x, e in reversed([*zip(past, posts, strict=True)]) if e.get('soon') and not x[1]], 'updates.html: what is under Coming up is not what says so, the soonest first')
+check('](' not in up, "updates.html: a link in a post that isn't written [words](address)")
+# The same on made-up entries, from the day before the first of them that waits to the day of the last.
+made = [{'date': '2027-05-04', 'title': 'C', 'text': 'c', 'soon': True}, {'date': '2027-05-03', 'title': 'B', 'text': ['b & b', 'see [About](about.html)'], 'soon': True},
+        {'date': '2027-05-03', 'title': 'D', 'text': 'd'}, {'date': '2027-05-03', 'popup': {'id': 'x', 'title': 'P', 'text': 'p'}}, {'date': '2027-05-01', 'title': 'A', 'text': 'a'}]
+for day, want in (('2027-05-02', 'Coming up: B, C | So far: (C), (B), (D), A'), ('2027-05-03', 'Coming up: C | So far: (C), B, D, A'), ('2027-05-04', 'So far: C, B, D, A')):
+    page_ = updates(day, made)
+    got = ' | '.join(f'{head}: ' + ', '.join(t if sight else f'({t})' for h, sight, _, t, _ in posts_on(page_) if h == head) for head in re.findall('<h2>(.*?)</h2>', page_))
+    check(got == want, f'updates.html on {day}: {got}, not {want}, those out of sight in brackets')
+    check('<h3>B</h3><p>b &amp; b</p><p>see <a href="about.html">About</a></p>' in page_, f"updates.html on {day}: a post's paragraphs, or a link in one, are wrong")
 kept = os.environ.get('ND_NOW')
 for at, day in (('2027-01-04T04:59Z', '2027-01-03'), ('2027-01-04T05:00Z', '2027-01-04')):
     os.environ['ND_NOW'] = at
-    check(day_there() == day, f"updates.html: a build at {at} takes it for {day_there()} in New York, where it's {day}: tomorrow's update would be under So far")
+    check(day_there() == day, f"updates.html: a build at {at} takes it for {day_there()} in New York, where it's {day}: tomorrow's post would be in sight")
 os.environ.pop('ND_NOW') if kept is None else os.environ.update(ND_NOW=kept)
 # The pop-ups, over the radio's page (src/page/19-popup.js). A browser keeps the names of those it has shown for good, so a
 # name used twice would hide the second.
@@ -249,7 +273,7 @@ for name, e in pops.items():
     due = [x for x in shown if x['id'] == name]
     left = at + POP_DAYS * 86400 - now().timestamp()  # of its day, which can end between the build and this check
     check(len(due) == (left > 0) or (len(due) == 1 and left > -3600), f'index.html: the pop-up {name} is there {len(due)} times')
-    check(all((x['at'], x['until'], x['title'], x['text'], x['stations']) == (at, at + POP_DAYS * 86400, typeset(p.get('title', e['title'])), typeset(p['text']), p.get('stations', [])) for x in due), f"index.html: the pop-up {name} isn't as src/updates.json has it")
+    check(all((x['at'], x['until'], x['title'], x['text'], x['stations']) == (at, at + POP_DAYS * 86400, typeset(p.get('title') or e['title']), typeset(p['text']), p.get('stations', [])) for x in due), f"index.html: the pop-up {name} isn't as src/updates.json has it")
 check([x['at'] for x in shown] == sorted((x['at'] for x in shown), reverse=True) and all(x['id'] in pops for x in shown), "index.html: its pop-ups aren't the newest first, or aren't in src/updates.json")
 version = json.loads((DIST / 'version.json').read_text(encoding='utf-8'))
 check(f"const BUILD = '{version['build']}';" in radio and all(x in shown for x in version['popups']), "version.json: its build or its pop-ups aren't the page's")

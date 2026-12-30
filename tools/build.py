@@ -8,6 +8,7 @@ dist/catalog.json the catalog as it stands in catalog/, which the tools and chec
 dist/audio/announcements/  the stations' approved announcements (audio/announcements, from tools/voices),
                  listed on the page by station and kind with where each one's voice ends
 dist/audio/jingles/  the approved jingles (audio/jingles, from tools/jingles): legal IDs over a music bed
+dist/audio/alerts/  the emergency alerts' recordings (audio/alerts, from tools/alerts.py): see docs/alerts.md
 dist/audio/news/  the newscasts and the stations' weather that the page's weeks air (named in catalog/news.json and
                  catalog/weather.json, from the news-audio and weather-audio branches): see news_audio
 dist/fonts/       the page's fonts (fonts/), self-hosted
@@ -39,8 +40,10 @@ import shutil
 import subprocess
 import sys
 
+import alerts  # noqa: E402
+import page_weight  # noqa: E402
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, bare, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, lean, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_policy
 from site_pages import popups, write_pages  # noqa: E402
 
 cat = head_catalog()
@@ -207,19 +210,27 @@ def news_audio(cats):
 
 
 news_audio([s['catalog'] for s in page] + ([cat] if {'--preview', '--next'} & set(sys.argv[1:]) else []))
+# The emergency alerts on 840 (tools/alerts.py, docs/alerts.md): those of the next months, for the page to break into its
+# programs with, and their recordings, copied to dist/audio/alerts/. One whose recording isn't of its copy stays off the air.
+ALERTS, files, waiting = alerts.on_air(now)
+for f in files:
+    (ROOT / 'dist' / 'audio' / 'alerts').mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / 'audio' / 'alerts' / f, ROOT / 'dist' / 'audio' / 'alerts' / f)
+print('alerts:', sum(map(len, ALERTS.values())), 'to come or just past' + (f"; not recorded as their copy stands: {', '.join(waiting)}" if waiting else ''))
+ALERTS = script_json(ALERTS)
 # Licences and credits for the cards (tools/rights.py, audit C3): the items under a Creative Commons licence, and the
 # licences' names and links.
 rp = ROOT / 'catalog' / 'rights.json'
 rj = json.loads(rp.read_text(encoding='utf-8')) if rp.exists() else {}
 rights = script_json({'licences': rj.get('licences', {}), 'items': rj.get('items', {})})
 # The page: src/index.template.html, with its own script (src/page/, its parts joined: ndlib.page_template) written in
-# where it says __PAGE__ (audit M9), the same script byte for byte as when it was one block.
-tpl = page_template()
+# where it says __PAGE__ (audit M9), and served without the source's comments (ndlib.lean, audit P10).
+tpl = lean(page_template())
 # The schedule engine (src/engine/, its parts joined: ndlib.engine_source) goes in whole, between the markers
 # tools/test_playback.js finds in a built page, with its station table (src/stations.json) written in where the engine
 # require()s it (audit M2). The engine is code, written in as it is: it may not hold the sequences that would end its
 # script element or keep it from ending.
-engine = engine_source()
+engine = bare(engine_source())
 REQUIRE = "require('./stations.json')"
 assert engine.count(REQUIRE) == 1 and not any(x in engine.lower() for x in ('</script', '<!--', '<script'))
 ENGINE = '// ==ENGINE==\n' + engine.replace(REQUIRE, script_json(TABLE)) + '// ==/ENGINE=='
@@ -235,7 +246,7 @@ def page_html(weeks, build, debug=False, preview=None):
     listed = SITE['listed'] and preview is None and not debug
     files = [w['src'] for w in weeks if 'src' in w]
     assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # the head asks for each as it is
-    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css() + '\n' + page_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights, '__POPUPS__': script_json(POPUPS), '__FOLLOW__': follow(),
+    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css() + '\n' + page_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights, '__ALERTS__': ALERTS, '__POPUPS__': script_json(POPUPS), '__FOLLOW__': follow(),
                                        '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__KEEP__': 'true' if SITE['offline'] else 'false', '__PREVIEW__': script_json(preview)}))
 
 
@@ -477,3 +488,4 @@ print('week', k, '(' + week_date(k) + '); snapshots on the page:', ', '.join(s['
 print('pages:', ', '.join(f'{n} {b} bytes' for n, b in PAGE_BYTES.items()))
 print('app: keeps', *(('nothing (offline, in src/site.json)',) if not APP[0] else (APP[0], 'files,', APP[1], 'bytes')))
 print('html bytes', len(html.encode()), '| weeks beside it:', ', '.join(f"{w['from']} {(ROOT / 'dist' / w['src']).stat().st_size} bytes" for w in catalog))
+print(*page_weight.report(ROOT / 'dist')[0], sep='\n')  # audit P10; the check of its own in tools/ci.js warns when one is over its budget
