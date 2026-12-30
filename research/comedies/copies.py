@@ -209,7 +209,7 @@ def gathered(name, cfg, items):
     """A series' copies as the uploads give them: ({date: [copy]}, [copies with no date], {why: [left out]}). A copy is
     {i: item, f: file, s: seconds, k: kb/s, t: title, x: whether the radio index has it, tag: its title tag}, with its number
     if that's given by hand (n), and a mark on those of a set filled out to round lengths (filled: that set's kb/s) and on
-    those titled by hand (own)."""
+    those titled by hand, or a show of their own in another's item (own)."""
     index = [(re.compile(rf'(?:{rx})(?!\w)[\s:,-]*', re.I), since, until) for rx, since, until in cfg['index']]
     dated, undated, out = defaultdict(list), [], defaultdict(list)
     skip = {tuple(x) if isinstance(x, list) else x for x in cfg.get('skip', [])}
@@ -285,7 +285,7 @@ def gathered(name, cfg, items):
                 out['length'].append(f'{d} {secs / 60:.0f} min {path[:70]}')
                 continue
             c = {'i': ident, 'f': path, 's': secs, 'k': kb, 't': t, 'x': by_index and path not in others, 'tag': f[3] if len(f) > 3 else '', **({'n': number} if number else {}), **({'filled': 1} if kb == cfg.get('filled') else {}),
-                 **({'own': 1} if f'{ident}/{path}' in named else {})}
+                 **({'own': 1} if f'{ident}/{path}' in named or (path in others and WHICH == 'older') else {})}
             (dated[d] if d else undated).append(c)
     return dated, undated, out
 

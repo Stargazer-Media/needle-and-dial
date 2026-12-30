@@ -5,7 +5,8 @@
 hear.py hears the opening of a recording and a minute of its middle, and alike.py finds its doubles by what's rare in those.
 But a copy cut in another place has neither where the other has it, and a noisy opening comes out as other words each time:
 of the first 702 shows picked for the older series, on 29 Dec 2026, some 90 were on the air already, most of them under
-another title. So this hears the whole of each one, and looks in it for the opening and the middle of every other recording
+another title. So this hears the whole of each one that would air the year round (a holiday's are left until its programs are
+picked), and looks in it for the opening and the middle of every other recording
 heard, its own series' first and then all the old-time radio stations'. Where it has a good part of either, four words in a row
 and as far apart as they're said there, the two are one recording, or have a sponsor's message in common: the log has the
 words, to tell which. pick.py takes those that are one from series.json's "twins".
@@ -62,6 +63,25 @@ def on_air(lens=None):
                     out[x['i'], rec] = x['n'], date, title
                     if lens is not None:
                         lens[x['i'], rec] = float(secs)
+    return out
+
+
+def seasonal():
+    """Whether a show picked is kept for a holiday, (its series, date, title): by the library build's rule, or by hand
+    (series.json's holiday)."""
+    build, by_hand = copies.library_build(), {n: cfg.get('holiday', {}) for n, cfg in copies.series().items()}
+    return lambda name, date, title: by_hand[name][date or title] if (date or title) in by_hand[name] else build.for_season(title, date)
+
+
+def picked(air):
+    """What's to be heard through, {(item, file): (its series, date, title, its length)}: the shows picked (pick.py), and the
+    recordings that take the place of ones on the air (air), as the shows those were."""
+    with gzip.open(os.path.join(hear.LIBRARY, copies.STEM + 'picks.json.gz'), 'rt', encoding='utf-8') as f:
+        found = json.load(f)
+    out = {(i, name_): (n, date, title, secs) for n, rows in found['series'].items() for i, name_, secs, title, date in rows}
+    for r in (r for rows in found['now'].values() for r in rows):
+        if its := air.get(tuple(r[:2])) or air.get(tuple(r[3:5])):  # by either, for the catalogs may have the new one already
+            out[tuple(r[3:5])] = (*its, r[5])
     return out
 
 
@@ -142,10 +162,9 @@ def main():
     part, parts = int(part), int(parts)
     import listen
     from faster_whisper import BatchedInferencePipeline
-    with gzip.open(os.path.join(hear.LIBRARY, copies.STEM + 'picks.json.gz'), 'rt', encoding='utf-8') as f:
-        picks = {(i, name_): (n, date, title, secs) for n, rows in json.load(f)['series'].items() for i, name_, secs, title, date in rows}
     lens = {}
     air = on_air(lens)
+    picks = picked(air)
     wanted = {**air, **{at: v[:3] for at, v in picks.items()}}
     others, usual = stretches(wanted)
     out, own = os.path.join(hear.LIBRARY, f'olderthrough_{part}.json.gz'), {'heard': [], 'more': []}
@@ -153,7 +172,8 @@ def main():
         with gzip.open(out, 'rt', encoding='utf-8') as f:
             own = json.load(f)
     done = {tuple(r['c'][:2]) for r in saved('olderthrough', 'heard')}
-    todo = [at for at, v in sorted(picks.items(), key=lambda x: (x[1][:3], x[0])) if at not in done and (not only or v[0] in only)]
+    waits = seasonal()
+    todo = [at for at, v in sorted(picks.items(), key=lambda x: (x[1][:3], x[0])) if at not in done and (not only or v[0] in only) and not waits(*v[:3])]
     of, most = {picks[at][0] for at in todo}, defaultdict(int)
     for at, _, ns, _, name in others:
         if name in of and at in air:
