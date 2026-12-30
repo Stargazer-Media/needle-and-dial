@@ -81,7 +81,7 @@ def picked(air, lens):
         found = json.load(f)
     out = {(i, name_): (n, date, title, secs) for n, rows in found['series'].items() for i, name_, secs, title, date in rows}
     for r in (r for rows in found['now'].values() for r in rows):
-        if its := air.get(tuple(r[:2])) or air.get(tuple(r[3:5])):  # by either, for the catalogs may have the new one already
+        if its := next((v for at in (r[:2], r[3:5]) if (v := air.get(tuple(at))) and (v[1] if len(v[1]) == 10 else '') == r[6]), None):  # by either, for the catalogs may have the new one already
             out[tuple(r[3:5])] = (*its, r[5])
     asked = {n: set(cfg.get('through', ())) for n, cfg in copies.series().items()}
     out.update({at: (*v, lens[at]) for at, v in air.items() if at not in out and asked.get(v[0], set()) & {v[1], v[2]}})

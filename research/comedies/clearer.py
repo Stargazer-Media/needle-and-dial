@@ -109,8 +109,9 @@ def every():
     out, seen = defaultdict(list), set()
     was = {tuple(r[3:5]): r[:3] for part in read(SWAPS).values() for by in part.values() for rows in by.values() for r in rows} if os.path.exists(SWAPS) else {}
     picks = copies.library_build().older_picks()
-    older = {tuple(r[3:5]): r[:3] for rows in picks['now'].values() for r in rows}  # and one whose clearer copy turned up later, by pick.py --older
+    older = {(*r[3:5], r[6]): r[:3] for rows in picks['now'].values() for r in rows}  # and one whose clearer copy turned up later, by pick.py --older
     off = {(n, *r[3:5]) for n, rows in picks['twice'].items() for r in rows}  # those to come off, where no build has yet: such a copy may be theirs
+    strangers = copies.library_build().NOT_THE_SERIES  # and other programs' files, the same
     for name in (*STATIONS, 'holiday', 'easter'):
         with open(os.path.join(CATALOG, name + '.json'), encoding='utf-8') as f:
             its = json.load(f)
@@ -118,9 +119,9 @@ def every():
             for x in sets:
                 for e in x['e']:
                     rec, secs, title, date = (e.split('|') + [''] * 4)[:4]
-                    ident, rec, secs = (x['i'], rec, secs) if (x['n'], title, date) in off else older.get((x['i'], rec), (x['i'], rec, secs))
+                    ident, rec, secs = (x['i'], rec, secs) if (x['n'], title, date) in off else older.get((x['i'], rec, date if len(date) == 10 else ''), (x['i'], rec, secs))
                     ident, rec, secs = was.get((ident, rec), (ident, rec, secs))
-                    if (ident, rec) not in seen:
+                    if (ident, rec) not in seen and (ident, rec) not in strangers:
                         seen.add((ident, rec))
                         out[x['n']].append({'s': s, 'i': ident, 'f': rec, 'secs': float(secs), 't': title, 'd': date if len(date) == 10 else '', 'year': name in STATIONS})
     for name, rows in picks['twice'].items():

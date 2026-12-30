@@ -9,9 +9,10 @@ With --classics, the series the other old-time radio stations lacked (research/c
 With --older, what their first 110 series lacked (research/older/series.json, lacking.py): olderpicks.json.gz. A broadcast
 whose recording is on the air already, under another date or title, is left out; and beside the picks go the shows on the air
 that another copy takes the place of, one of those left out that's clearer, or a show's own recording where another's was
-playing under its name ("now": [[item, file, seconds, the other one's three], ...]); those that are another's recording and
-have none of their own, for the build to take off ("twice": [[item, file, seconds, title, date], ...], as their sets have
-them); and what an earlier run found of the first two and this one doesn't ("back", "undone"), for it to undo.
+playing under its name ("now": [[item, file, seconds, the other one's three, its date], ...]); those for the build to take
+off ("twice": [[item, file, seconds, title, date], ...], as their sets have them), which are another's recording and have
+none of their own, or a holiday's though neither title nor date says so (series.json's holiday); and what an earlier run
+found of the first two and this one doesn't ("back", "undone"), for it to undo.
 
 Left out, by what was heard: a broadcast none of whose copies would open; one too noisy or muffled to follow (faint()); one
 with no recording but another date's (settled()); and those series.json's "out" names, each with why, by hand, after the log
@@ -167,6 +168,9 @@ def picks(say=None):
         for b in kept(name, cfg, items):
             when, on_air = hear.when(b), 'air' in b
             what = f"{name} | {when} | {b['t']}{' | on the air' if on_air else ''}"
+            if on_air and b['air'] == 'year' and cfg.get('holiday', {}).get(when or b['t']):
+                off[name].append(b['own'])  # it stays among the rest, for its recording to be known under another date too
+                say.append(f"a holiday's by what's in it: {what}")
             if not on_air and (when in cfg.get('out', {}) or b['t'] in cfg.get('out', {})):
                 why['by hand'] += 1
                 continue
@@ -190,7 +194,7 @@ def picks(say=None):
             both = 'air' in rows[n]['b']  # which only another on the air goes before
             why['on the air twice' if both else 'on the air already' if 'air' in rows[other]['b'] else 'a recording again'] += 1
             say.append(f"{'on the air twice' if both else 'again'}: {rows[n]['what']} = {rows[other]['what'].split(' | ', 1)[1]}")
-            if both and rows[n]['b']['air'] == rows[other]['b']['air'] == 'year':
+            if both and rows[n]['b']['air'] == rows[other]['b']['air'] == 'year' and rows[n]['b']['own'] not in off[name]:
                 off[name].append(rows[n]['b']['own'])
         out[name] = []
         for n, (m, k) in sorted(chosen.items()):
@@ -205,7 +209,7 @@ def picks(say=None):
                     say.append(f"clearer: {r['what']} by {hear.score(c, rows[m]['qs'][k]) - hear.score(was, r['qs'][0]):.0f}, {was['k']} to {c['k']} kb/s: {rows[m]['what'].split(' | ', 1)[1]}")
                 else:
                     continue
-                now[name].append([was['i'], was['f'], was['s'], c['i'], c['f'], hear.airs(c, rows[m]['qs'][k])])
+                now[name].append([was['i'], was['f'], was['s'], c['i'], c['f'], hear.airs(c, rows[m]['qs'][k]), r['b']['d']])
                 continue
             h = next(h for h in rows[m]['heard'] if h['n'] == k)
             date = '' if r['b']['d'] in cfg.get('remade', ()) else r['b']['d']  # another country's production of the script first heard that day has no date we know
@@ -233,10 +237,10 @@ def main():
     more = {}
     if copies.WHICH == 'older':
         more, had = {'now': now, 'twice': off, 'back': {}, 'undone': {}}, copies.library_build().older_picks()
-        for new, was, gone, at in ((got, 'series', 'back', slice(0, 2)), (now, 'now', 'undone', slice(3, 5))):
+        for new, was, gone, at in ((got, 'series', 'back', (0, 1)), (now, 'now', 'undone', (3, 4, 6))):
             for name in {**had[was], **had[gone]}:
-                its = {tuple(r[at]) for r in new.get(name, [])}
-                if old := [r for r in had[was].get(name, []) + had[gone].get(name, []) if tuple(r[at]) not in its]:
+                its = {tuple(r[k] for k in at) for r in new.get(name, [])}
+                if old := [r for r in had[was].get(name, []) + had[gone].get(name, []) if tuple(r[k] for k in at) not in its]:
                     more[gone][name] = old
     with gzip.GzipFile(OUT, 'wb', mtime=0) as f:
         f.write(json.dumps({'series': got, **more}, ensure_ascii=False, separators=(',', ':')).encode())

@@ -102,7 +102,8 @@ def series():
             was = json.load(f)['series']
         with open(os.path.join(ROOT, 'research', 'library', 'swaps.json'), encoding='utf-8') as f:
             damaged = [s['was'][:2] for v in json.load(f).values() if isinstance(v, list) for s in v]
-        sets = {n: {**cfg, 'index': [[was[n]['index'], '', '']], 'sets': dict.fromkeys(was[n]['sets'], ''), 'skip': [*cfg.get('skip', []), *(i[:2] for i in was[n].get('never', [])), *damaged],
+        strangers = [list(at) for at in library_build().NOT_THE_SERIES]  # other programs' files among them, which the build leaves out
+        sets = {n: {**cfg, 'index': [[was[n]['index'], '', '']], 'sets': dict.fromkeys(was[n]['sets'], ''), 'skip': [*cfg.get('skip', []), *(i[:2] for i in was[n].get('never', [])), *damaged, *strangers],
                     'not': '|'.join(x['not'] for x in (cfg, was[n]) if x.get('not')) or '(?!)'} for n, cfg in sets.items()}
     for cfg in sets.values():
         if 'wrong' in cfg:

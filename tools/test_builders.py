@@ -630,6 +630,14 @@ again = [{**x, 'secs': 1700} for x in changes]
 got = [lib.unswapped(lib.swapped(sets, again), again)]
 got.append(lib.swapped(got[0], again))
 check(got == [sets, lib.swapped(sets, again)], f'unswapped: each recording back in its set, where the change says how long it is, and the same sets from a second build ({got})')
+# A recording that was another show's goes to the one whose it is, while the other gets its own: each change is for a date.
+pair = [{'i': 'set', 'n': 'A', 'e': [line(1, '1950-01-01'), line(2, '1950-01-02')]}]
+moves = [{'n': 'A', 'secs': 1700, 'was': was, 'now': now, **on} for was, now, on in (
+    (['set', '2.mp3'], ['clear', '2b.mp3', 1720], {}), (['clear', '2b.mp3'], ['own', '2c.mp3', 1730], {'on': '1950-01-02'}), (['set', '1.mp3'], ['clear', '2b.mp3', 1720], {'on': '1950-01-01'}))]
+moves[1]['secs'] = 1720
+got = lib.swapped(pair, moves)
+check(sorted((s['i'], *s['e']) for s in got) == [('clear', '2b.mp3|1720|Story 1|1950-01-01'), ('own', '2c.mp3|1730|Story 2|1950-01-02')] and lib.unswapped(got, moves) == pair
+      and lib.unswapped(lib.swapped(pair, moves[:1]), moves) == pair, f"swapped: another show's recording to the one whose it is, and back again ({got}, {lib.unswapped(got, moves)})")
 # What an older series lacked (olderpicks.json.gz, research/comedies/pick.py --older) goes in with its item's others, by its
 # date, or in a row of the item's own after the series' last; a holiday's doesn't; and a second build starts without them.
 found = {'A': [['dated', '0.mp3', 1700, 'Story 0 (repeat)', '1949-12-01'], ['more', '5b.mp3', 1710, 'Story 5', '1950-01-05'], ['more', 'x.mp3', 1700, 'The Christmas Story', '1950-12-24']],
@@ -650,8 +658,12 @@ for key in lib.STATIONS:
     check(not (other := lib.NOT_THE_SERIES & on.keys()), f"{key}: {len(other)} files on the air aren't their series', such as {sorted(other)[:2]}")
     for x in listed:
         tried += 1
-        at = tuple(x['now'][:2])
-        check(tuple(x['was']) not in on and (at in gone or at in on and on[at] == (x['n'], x.get('t', on[at][1]), x.get('d', on[at][2]))), f"{key}: the better copy of {x['n']}'s {x['was'][1]} isn't the one on the air")
+        was, at = tuple(x['was']), tuple(x['now'][:2])
+        if 'on' in x:  # what it took the place of may be another show's by now
+            fits = [(v := on.get(k)) and (v[0], v[2] if len(v[2]) == 10 else '') == (x['n'], x['on']) for k in (was, at)] in ([None, True], [False, True])
+        else:
+            fits = was not in on and (at in gone or at in on and on[at] == (x['n'], x.get('t', on[at][1]), x.get('d', on[at][2])))
+        check(fits, f"{key}: the better copy of {x['n']}'s {x['was'][1]} isn't the one on the air")
 print(f'the recordings whose place another copy took: {tried}')
 
 # 12. What makes a copy better than the one on the air (research/comedies/clearer.py): a show's copies are the files of its
@@ -770,16 +782,16 @@ was = pick.copies.WHICH, pick.copies.series, pick.copies.found, pick.hear.before
 pick.copies.WHICH, pick.copies.series, pick.copies.found, pick.hear.before, lacking.kept = 'older', lambda: {'A Series': {}}, dict, lambda: (known, {}), lambda *_: bs
 _, _, now, off = pick.picks()
 pick.copies.WHICH, pick.copies.series, pick.copies.found, pick.hear.before, lacking.kept = was
-check(now == {'A Series': [['on', 'a.mp3', 1770, 'on', 'b.mp3', 1770], ['on', 'c.mp3', 1770, 'on', 'd.mp3', 1770]]} and off == {'A Series': [['on', 'b.mp3', 1770, 'Over the Hills', '1950-02-06']]},
+check(now == {'A Series': [['on', 'a.mp3', 1770, 'on', 'b.mp3', 1770, '1950-01-02'], ['on', 'c.mp3', 1770, 'on', 'd.mp3', 1770, '1950-03-06']]} and off == {'A Series': [['on', 'b.mp3', 1770, 'Over the Hills', '1950-02-06']]},
       f"pick.py: of two shows on the air from one recording the later comes off, but for one with its own ({dict(now)}, {dict(off)})")
-really, lib.older_picks = lib.older_picks, lambda: {'series': {}, 'now': {'Suspense': [['set', '1.mp3', 1770, 'on', '1b.mp3', 1770], ['on', '1b.mp3', 1770, 'on', '1c.mp3', 1770], ['set', '2.mp3', 1770, 'on', '1b.mp3', 1770]]},
+really, lib.older_picks = lib.older_picks, lambda: {'series': {}, 'now': {'Suspense': [['set', '1.mp3', 1770, 'on', '1b.mp3', 1770, ''], ['on', '1b.mp3', 1770, 'on', '1c.mp3', 1770, ''], ['set', '2.mp3', 1770, 'on', '1b.mp3', 1770, '']]},
                                                          'back': {}, 'undone': {}, 'twice': {'Suspense': [['set', '1.mp3', 1770, 'One', '1950-01-02']]}}
 ours = [[x['was'], x['now'][:2]] for parts in (('year',), ('back', 'year')) for x in lib.swaps('midnight', parts) if x['now'][1] in ('1b.mp3', '1c.mp3')]
 check(ours == [[['set', '2.mp3'], ['on', '1b.mp3']], [['set', '1.mp3'], ['on', '1b.mp3']], [['on', '1b.mp3'], ['on', '1c.mp3']], [['set', '2.mp3'], ['on', '1b.mp3']]],
       f"swaps: none for a show that comes off, but where the last build's are undone ({ours})")
 # The better copy of the two is often the later show's own file, so once it plays under the earlier's name a build and a
 # picking have to know the one from the other: by title and date.
-lib.older_picks = lambda: {'series': {}, 'now': {'Suspense': [['on', 'a.mp3', 1770, 'on', 'b.mp3', 1765]]}, 'back': {}, 'undone': {}, 'twice': {'Suspense': [['on', 'b.mp3', 1765, 'Over the Hills', '1950-02-06']]}}
+lib.older_picks = lambda: {'series': {}, 'now': {'Suspense': [['on', 'a.mp3', 1770, 'on', 'b.mp3', 1765, '1950-01-02']]}, 'back': {}, 'undone': {}, 'twice': {'Suspense': [['on', 'b.mp3', 1765, 'Over the Hills', '1950-02-06']]}}
 sets, builds = [{'i': 'on', 'n': 'Suspense', 'e': ['a.mp3|1770|The Long Walk|1950-01-02', 'b.mp3|1765|Over the Hills|1950-02-06']}], []
 for _ in range(2):
     mine = [[x for x in lib.swaps('midnight', parts) if x['n'] == 'Suspense' and x['was'][0] == 'on'] for parts in (('back', 'year'), ('year',))]
