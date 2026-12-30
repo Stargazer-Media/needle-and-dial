@@ -13,8 +13,8 @@
   off (audit A2).
 - Every new station and every major feature is announced in a pop-up over the radio, to those who knew the site
   before, once each and for a day at most (Matt, 27 and 28 December 2026; `src/page/19-popup.js`). It's there for any
-  of them who opens the page on its day, from midnight Eastern to midnight, and comes up by itself on a page that's
-  already open: a station's when the station comes on the dial, and a feature's with the build that brings it, which a
+  of them who opens the page on its day, from 12:01 AM Eastern, as its post on Updates is, and comes up by itself on a
+  page that's already open: a station's when the station comes on the dial, and a feature's with the build that brings it, which a
   page that's playing hears of from `version.json`. It waits until nobody has touched the page for five seconds, and
   until the tab is in view. The radio plays on under it. However it's closed (Close, Escape, a press beside it, tuning
   in, its link to Updates), that browser never shows it again. Left up, it's there at the next visit that day, and
@@ -197,7 +197,7 @@ legal ID read over it at :00 instead of stopping for it (`docs/schedule.md`).
   concerts carry no Creative Commons license (each band's taping policy is the term there).
 - `tools/check_log.js` reports the soft legal IDs in a debug log: how each played, and any the browser refused or that
   weren't ready in time.
-- 840's emergency alerts are played by the same code, with the program silent under them in place of dipped: on an iPhone,
+- The emergency alerts are played by the same code, with the program silent under them in place of dipped: on an iPhone,
   its player is muted once the alert's is heard. [alerts.md](alerts.md) has the rest.
 
 ## iPhone and iPad

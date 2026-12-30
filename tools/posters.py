@@ -28,6 +28,8 @@ it in inks of its own). And grain.webp, the grain of the stock, which every flat
   python3 tools/posters.py --letters KEY face.ttf  its call letters in that face
   python3 tools/posters.py --sheets folder         the prints under the lock-screen pictures, for tools/icons.js, which
                                                    letters them
+  python3 tools/posters.py --prints folder         those under the pictures of the posts on Updates, likewise: the ones
+                                                   that folder's prints.json asks for (print_asked)
 
 A new station's picture can come later: until it does, --cut KEY posters/plain-plates.webp gives it a transmitter hut
 and its mast in its own inks. Needs numpy and Pillow, with scipy for a drawing and fontTools for the letters; nothing in
@@ -126,10 +128,10 @@ def dots(amount, cell, angle, x, y):
     return np.clip((amount * 1.06 - .03 - .5 + .25 * (np.cos(u) + np.cos(v))) * cell / 1.7 + .5, 0, 1) * (amount > .015)
 
 
-def printed(plates, inks, size, at, cell, night=False, wave=0, cut_out=False, solid=1.1):
+def printed(plates, inks, size, at, cell, night=False, wave=0, cut_out=False, solid=1.1, ring=(.5, .42)):
     """A poster, size (across, down) in px: the ground, a transmitter's waves on it (wave px apart; 0 for none), the
     picture's paper, its three inks in dots and its drawing. at is where the picture's square stands: its left, its
-    top, its side. By night the key ink is the ground. Drawn at twice the size. cut_out leaves the ground clear, and an
+    top, its side; ring is where on it the waves come from, in parts of its side. By night the key ink is the ground. Drawn at twice the size. cut_out leaves the ground clear, and an
     ink over solid has no pinholes left in it, which in a small print are only noise."""
     w, h = size[0] * 2, size[1] * 2
     y, x = np.mgrid[0:h, 0:w].astype(np.float32) / 2
@@ -142,7 +144,7 @@ def printed(plates, inks, size, at, cell, night=False, wave=0, cut_out=False, so
     line = (whole * (1 - (clear if night else ramp(.85, .95, p[..., 3]))))[..., None]
     out = np.ones((h, w, 3), np.float32) * (key if night else ground)
     if wave:
-        r = np.hypot(x - at[0] - at[2] * .5, y - at[1] - at[2] * .42)
+        r = np.hypot(x - at[0] - at[2] * ring[0], y - at[1] - at[2] * ring[1])
         ring = np.clip((.5 + .5 * np.cos(r * 2 * math.pi / wave)) * 1.5 - .62, 0, 1) * .55 * np.clip(1.25 - r / (max(size) * .95), 0, 1)
         d = dots(ring, cell * 1.25, 22, x, y)[..., None]
         out = out * (1 - d) + d * (key * .74 + first * .26 if night else ground * .82 + first * .18)
@@ -214,6 +216,46 @@ def print_sheets(folder):
             printed(plates, s['inks'], (1200, 630), (652, 30, 500), 8, wave=wave * 1.6).save(folder / f"{s['key']}-wide.png")
 
 
+def feed_plates():
+    """RSS's logo as a building's plates are, on the grid of its 24 (src/logos/rss.svg): its dot and its two quarter rings, in
+    the first colour, the key ink shading each toward its lower edge, inside a drawn line."""
+    n = PLATES * 2
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32) / n * 25.6 - .8  # with room round it for the line
+    r, dot = np.hypot(x, 24 - y), np.hypot(x - 3.292, y - 20.708)
+    inside = np.maximum(3.292 - dot, np.minimum(np.minimum(x, 24 - y), np.maximum(2.332 - abs(r - 13.577), 2.4 - abs(r - 21.6))))  # how far in from an edge, less than 0 outside
+    low = np.where(dot < 3.4, .5 + (y - 20.708 - (x - 3.292)) / 9.3, np.where(r < 17, (15.909 - r) / 4.664, (24 - r) / 4.8)).clip(0, 1)
+    on = np.where(inside > .3, LEVELS[2], np.where(inside > -.12, LEVELS[0], 0))
+    plates = np.dstack([np.where(inside > 0, v, 0) * 255 for v in (.62 + .38 * low, low * 0, np.clip(low * 1.5 - .86, 0, .62))] + [on]).astype(np.uint8)
+    return Image.fromarray(plates, 'RGBA').resize((PLATES, PLATES), Image.BOX)
+
+
+def fog(size, foot, cell):
+    """Fog lying over a print, as a mask for the paper that shows through there: banks of it in dots, thickest near the
+    ground, foot px down."""
+    w, h = size[0] * 2, size[1] * 2
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32) / 2
+    much = sum(a * np.exp(-((y - foot + up + 7 * np.sin(x / 47 + up)) / thick) ** 2) * (.72 + .28 * np.sin(x / 71 + up * 2)) for up, thick, a in ((18, 22, 1), (78, 17, .85), (136, 13, .6)))
+    return Image.fromarray((dots(np.clip(much, 0, .9), cell, 45, x, y) * 255).astype(np.uint8)).resize(size, Image.LANCZOS)
+
+
+def print_asked(folder):
+    """The prints that prints.json asks for, a list there: each a name, whose picture it is (a station's key, 'logo' or
+    'rss'), its size, where the picture's square stands on it, how far apart its dots are, whether it's by night, and
+    whether fog lies over it."""
+    of, print_ = {s['key']: s for s in TABLE['stations']}, TABLE['print']
+    for name, key, size, at, cell, night, foggy in json.loads((folder / 'prints.json').read_text(encoding='utf-8')):
+        if key == 'rss':
+            plates, inks, wave, ring = feed_plates(), print_['pages']['updates'], 58, (.16, .84)
+        elif key == 'logo':
+            plates, inks, wave, ring = Image.open(ROOT / 'icons' / 'logo-plates.webp').convert('RGBA'), print_['logo'], 62, (.5, .2864)
+        else:
+            plates, inks, wave, ring = Image.open(OUT / f'{key}-plates.webp').convert('RGBA'), of[key]['inks'], wavelength(of[key]) * at[2] / 320, (.5, .42)
+        im = printed(plates, inks, size, at, cell, night, wave, ring=ring)
+        if foggy:
+            im.paste(PAPER_NIGHT if night else PAPER, mask=fog(size, at[1] + at[2], cell * 1.3))
+        im.save(folder / f'{name}.png')
+
+
 def letters(station, face):
     """The call letters as one outline, 1,000 units wide, for the page to ink."""
     from fontTools.pens.boundsPen import BoundsPen
@@ -243,9 +285,12 @@ def main():
     ap.add_argument('--cut', nargs='+', metavar='KEY PICTURE [DRAWING]')
     ap.add_argument('--letters', nargs=2, metavar=('KEY', 'FACE'))
     ap.add_argument('--sheets', type=Path, metavar='FOLDER')
+    ap.add_argument('--prints', type=Path, metavar='FOLDER')
     a = ap.parse_args()
     if a.sheets:
         return print_sheets(a.sheets)
+    if a.prints:
+        return print_asked(a.prints)
     stations, pages = {s['key']: s for s in TABLE['stations']}, TABLE['print']['pages']
     if a.letters:
         letters(stations[a.letters[0]], a.letters[1])

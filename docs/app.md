@@ -31,7 +31,8 @@ browser.
 **About, Updates, Credits and What doesn't air lie over the radio** (Matt, 27 December 2026; `src/page/02-pages.js`).
 The app has one window, and a page that took the radio's place in it turned the radio off. Each opens in a frame over
 it instead, under a bar with the station, what's on and Close, and the radio plays on. In a browser they still take a
-tab of their own while it plays.
+tab of their own while it plays. The site's RSS feed, which a browser shows as a page (`tools/feed.py`), lies over the radio
+too.
 
 - **The way back** is Close, Escape, a phone's Back or a swipe from its edge, and it goes to where the radio's page was.
   The page is one step in the browser's history however many of the four are read, so one Back is always the radio.

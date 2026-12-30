@@ -13,6 +13,7 @@ dist/audio/news/  the newscasts and the stations' weather that the page's weeks 
                  catalog/weather.json, from the news-audio and weather-audio branches): see news_audio
 dist/fonts/       the page's fonts (fonts/), self-hosted
 dist/about.html, updates.html, credits.html, left-off.html, 404.html  the site's pages beside the radio (tools/site_pages.py)
+dist/feed.xml, feed.css, favicon.ico  the Updates page's posts, for an RSS reader, and how a browser shows them (tools/feed.py)
 dist/app.webmanifest, sw.js  what makes the site an app a phone or computer can install (tools/app.py)
 
 ND_NOW=2026-12-01T12:00Z overrides the build's idea of now, for testing week changes.
@@ -45,6 +46,7 @@ import page_weight  # noqa: E402
 import promos  # noqa: E402
 from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, bare, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, lean, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_policy
 from site_pages import popups, write_pages  # noqa: E402
+from feed import write_feed  # noqa: E402
 
 cat = head_catalog()
 blob = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
@@ -210,7 +212,7 @@ def news_audio(cats):
 
 
 news_audio([s['catalog'] for s in page] + ([cat] if {'--preview', '--next'} & set(sys.argv[1:]) else []))
-# The emergency alerts on 840 (tools/alerts.py, docs/alerts.md): those of the next months, for the page to break into its
+# The emergency alerts (tools/alerts.py, docs/alerts.md): those of the next months, for the page to break into its
 # programs with, and their recordings, copied to dist/audio/alerts/. One whose recording isn't of its copy stays off the air.
 ALERTS, files, waiting = alerts.on_air(now)
 for f in files:
@@ -430,6 +432,8 @@ if not HOST.endswith('.github.io'):
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 # Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Credits and What doesn't air.
 PAGE_BYTES = write_pages(ROOT / 'dist')
+# And its feed, the Updates page's posts for an RSS reader (tools/feed.py).
+FEED_POSTS = write_feed(ROOT / 'dist')
 # Last, what makes the site an app (tools/app.py), as it lists each file above that the installed app keeps.
 from app import write_app  # noqa: E402
 from pages import slug  # noqa: E402
@@ -486,6 +490,7 @@ if '--next' in sys.argv[1:]:
 print('catalog bytes', len(blob.encode()), 'sha256', hashlib.sha256(blob.encode()).hexdigest()[:16])
 print('week', k, '(' + week_date(k) + '); snapshots on the page:', ', '.join(s['from'] for s in page))
 print('pages:', ', '.join(f'{n} {b} bytes' for n, b in PAGE_BYTES.items()))
+print('feed:', FEED_POSTS, 'post' if FEED_POSTS == 1 else 'posts')
 print('app: keeps', *(('nothing (offline, in src/site.json)',) if not APP[0] else (APP[0], 'files,', APP[1], 'bytes')))
 print('html bytes', len(html.encode()), '| weeks beside it:', ', '.join(f"{w['from']} {(ROOT / 'dist' / w['src']).stat().st_size} bytes" for w in catalog))
 print(*page_weight.report(ROOT / 'dist')[0], sep='\n')  # audit P10; the check of its own in tools/ci.js warns when one is over its budget

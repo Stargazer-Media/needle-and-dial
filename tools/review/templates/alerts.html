@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITLE__</title>
-<meta name="claude:search" content="A listening page for a radio site's emergency alerts: tickets in each station's poster inks, one an alert, with a play button that lights each part's words as it's heard, when it airs, a link to the 1999 bulletin, and buttons to mark it good or for a change, with a note. A line at the bottom sums up the marks to copy.">
+<meta name="claude:search" content="A listening page for a radio site's emergency alerts: tickets in each station's poster inks, one an alert, with a play button that lights each part's words as it's heard, when it airs, a link to a warning's bulletin, and buttons to mark it good or for a change, with a note. A line at the bottom sums up the marks to copy.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +37,7 @@ dl div{padding:3px 6px;margin-inline:-6px}
 dl div.on{background:var(--lit)}
 dt{font-weight:700;font-size:14px}
 dd{margin:0;font-size:16px;text-wrap:pretty}
-dl .bells{display:flex;gap:6px}dl .bells dd{font-size:14px;color:var(--soft)}
+dl :is(.bells,.carrier){display:flex;gap:6px}dl :is(.bells,.carrier) dd{font-size:14px;color:var(--soft)}
 .play{display:flex;justify-content:space-between;align-items:center;width:100%}
 .play i{font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -48,9 +48,10 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50
 .mark input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--stock)}
 .mark.bad input:checked+span{background:var(--stop);border-color:var(--stop);color:light-dark(#fff6e6,#2a191c)}
 textarea{font:16px Archivo,Arial,sans-serif;width:100%;min-height:44px;padding:9px 10px;border:2px solid var(--rule);background:transparent;color:var(--ink);border-radius:0;resize:vertical}
+textarea::placeholder{color:var(--soft);opacity:1}
 button:focus-visible,a:focus-visible,textarea:focus-visible,.mark input:focus-visible+span{outline:3px solid var(--stop);outline-offset:2px}
 footer{color:var(--soft);font-size:15px;padding-block:20px 28px;border-top:2px solid var(--ink)}
-footer p{max-width:68ch;margin:0 0 8px}
+footer p{max-width:54ch;margin:0 0 8px}
 .sum{position:sticky;bottom:0;background:var(--ink);color:var(--stock);padding:10px max(2.4vw,16px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .sum output{flex:1 1 240px;font-size:15px;line-height:1.35;max-height:4.2em;overflow:auto}
 .sum button{border-color:var(--stock)}
@@ -73,7 +74,7 @@ __NOTES__
   try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { marks = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} };
   const mmss = (x) => `${Math.floor(Math.round(x) / 60)}:${String(Math.round(x) % 60).padStart(2, '0')}`;
-  const WHO = { announcer: 'The announcer', computer: 'The computer', bells: 'Bells' };
+  const WHO = { announcer: 'The announcer', computer: 'The computer', bells: 'Bells', carrier: 'The transmitter' };
   $('wall').innerHTML = D.alerts.map((a) => { const s = D.stations[a.key]; return `<article class="t" data-t="${esc(a.id)}" style="--g:${esc(s.inks[0])};--k:${esc(s.inks[3])}">
     <div class="stub"><img src="${esc(s.stamp)}" alt="" width="66" height="66"><b>${esc(s.call)}</b><small>${esc(s.name)}</small></div>
     <div class="say"><h2>${esc(a.title)}</h2><p>${esc(a.airs)}</p>

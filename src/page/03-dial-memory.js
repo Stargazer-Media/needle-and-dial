@@ -23,12 +23,15 @@ try {
 // A link to one station, by its number on the dial: needleanddial.com/#840, which its short address, needleanddial.com/840,
 // sends on to (tools/site_pages.py). A page it opens starts with the needle there; on one that's open already the needle goes
 // there, the radio playing on or staying off (tuneLink). A number that's no station's, or one's that isn't on the air yet,
-// leaves the dial as it was. The address drops the number either way, so that loaded again the page goes by the dial.
+// leaves the dial as it was. The address drops the number either way, so that loaded again the page goes by the dial. A post
+// on Updates about a new station ends with such a link, which says Tune in, so to a radio that's off the card says how to hear
+// that station (ASKED, in render) while the needle's on it, not how to find another.
 const LINK = /^#(\d{2,5}(?:\.\d)?)$/;
 const linkedStation = (hash) => { const m = LINK.exec(hash); return (m && [...STATIONS, ...LATE.values()].find((S) => S.f === Number(m[1]))) || null; };
+let ASKED = null;
 const dropLink = () => { if (LINK.test(location.hash)) try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} };
-{ const S = linkedStation(location.hash); if (S) { R.band = S.band; R.f[S.band] = S.f; } dropLink(); }
-function tuneLink(hash) { const S = linkedStation(hash); dropLink(); if (S) sweepTo(S.band, S.f); return !!S; }
+{ const S = ASKED = linkedStation(location.hash); if (S) { R.band = S.band; R.f[S.band] = S.f; } dropLink(); }
+function tuneLink(hash) { const S = linkedStation(hash); dropLink(); if (S) { ASKED = S; sweepTo(S.band, S.f); } return !!S; }
 addEventListener('hashchange', () => { if (LINK.test(location.hash)) tuneLink(location.hash); });
 // When this browser first came here, in seconds since 1970, for the pop-ups that say what's new, which only those who knew
 // the site before see (src/page/19-popup.js). It's asked before the page keeps anything, as a look at the page is enough

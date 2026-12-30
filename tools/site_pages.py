@@ -7,7 +7,7 @@ tools/build.py writes them into dist/ beside the radio's page.
 
   about.html      what Needle & Dial is, its stations, how the schedule works, where the sound comes from, what is
                   synthetic, what plays, and where the code is
-  updates.html    src/updates.json's posts, newest first, each from its day on
+  updates.html    src/updates.json's posts, newest first, each from its day on, and the way to its RSS feed (tools/feed.py)
   credits.html    each station's sources: every Archive upload it plays, linked, with the credit and licence its
                   card shows (catalog/rights.json); the Jukebox's sides, too many to list, by their collection
   left-off.html   what doesn't air, and why, station by station, from the records the builds keep: counts and
@@ -30,7 +30,8 @@ import re
 import shutil
 from zoneinfo import ZoneInfo
 
-from ndlib import ROOT, SITE, TABLE, date_week, follow, head_catalog, icon_links, jukebox_christmas, lifted, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
+import alerts
+from ndlib import FEED, ROOT, SITE, TABLE, date_week, feed_link, follow, head_catalog, icon_links, jukebox_christmas, lifted, logo, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
 
 esc = html.escape
 BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
@@ -43,6 +44,7 @@ PRINT = TABLE['print']
 # A page's style: its inks first (page_inks), then the same type, paper and blocks of ink as the radio's page.
 CSS = """@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
 @font-face{font-family:Archivo;font-weight:400 900;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0300-0303,U+0305-0307,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:italic;font-weight:400 800;font-display:swap;src:url(fonts/archivo-italic-latin.woff2) format('woff2')}
 @font-face{font-family:'Archivo Fallback';src:local('Arial'),local('Helvetica');size-adjust:98%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%}
 :root{--grain:url(posters/grain.webp);--soft:color-mix(in srgb,var(--key) 74%,var(--paper));--rule:color-mix(in srgb,var(--key) 35%,var(--paper));--tint:color-mix(in srgb,var(--key) 12%,var(--paper));--gut:max(2.4vw,14px);--side:max(var(--gut),(100% - 1240px)/2);--sans:Archivo,'Archivo Fallback',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -71,31 +73,45 @@ h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92
 /* Its text, on plain paper: each part's heading beside what it heads */
 .text{position:relative;background:var(--grain) var(--paper)}
 .text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}#past{scroll-margin-top:56px}
-h2{align-self:start;position:sticky;top:18px;margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}@media(min-width:1200px){h2{font-size:30px}}
+h2,.text header{align-self:start;position:sticky;top:18px}h2{margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}@media(min-width:1200px){h2{font-size:30px}}
 h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0 0 14px;max-width:54ch}p,li{text-wrap:pretty}@media(display-mode:standalone){.app-out{display:none}}
 ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.42}
 ul.plain>.n{padding-right:max(0px,100% - 60ch);display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:0 16px;align-items:baseline}.count{font-weight:900;font-stretch:112%;font-size:21px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
 .call{font-weight:800}a[href*="creativecommons.org/"]{white-space:nowrap}
-article{padding:18px 0 6px;border-top:1px solid var(--rule)}article:first-child,[hidden]+article{padding-top:0;border-top:0}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
+.rss{margin:-6px 0 0}.rss a{display:inline-flex;align-items:center;gap:9px;min-height:48px;font-weight:700}.rss svg{flex:none;width:20px;height:20px;fill:currentColor}section:not([hidden])~section .rss{display:none} /* under the first heading in sight */
+article{scroll-margin-top:20px;padding:26px 0 14px;border-top:1px solid var(--rule)}article:first-child,[hidden]+article{padding-top:0;border-top:0}article h3{max-width:526px}article h3+p{margin-top:8px}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
+picture{display:block;max-width:54ch;margin:12px 0 16px}.pic{display:block;max-width:54ch;margin:12px 0 16px}.pic picture{margin:0}@media(hover:hover){.pic:hover{translate:0 -2px}}picture img{display:block;width:100%;height:auto;outline:2px solid var(--rim);outline-offset:-2px}
+/* The way to a new station, at the end of its post: a ticket to it, notched and perforated as the radio's own is. Its stub is
+   the station's stamp, as the presets are, and past the perforation is what a press does. A frequency that two share has a
+   stub for each, on a phone one over the other */
+.tunes{display:flex;flex-wrap:wrap;gap:14px 16px;max-width:54ch;margin:20px 0 18px}.tune{--go:94px;flex:1 1 250px;max-width:362px;text-decoration:none}.tune:has(.stub+.stub){max-width:440px}
+.tk{position:relative;display:flex;height:92px;--at:calc(100% - var(--go) + 1.5px);--cut:#0000 7.5px,#000 8px;-webkit-mask:radial-gradient(circle at var(--at) 0,var(--cut)),radial-gradient(circle at var(--at) 100%,var(--cut));-webkit-mask-composite:source-in;mask:radial-gradient(circle at var(--at) 0,var(--cut)),radial-gradient(circle at var(--at) 100%,var(--cut));mask-composite:intersect}
+.tk::after{content:"";position:absolute;inset:0;z-index:3;--ring:#0000 7.5px,var(--rim) 8px 9.5px,#0000 10px;background:radial-gradient(circle at var(--at) 0,var(--ring)),radial-gradient(circle at var(--at) 100%,var(--ring));box-shadow:inset 0 0 0 2px var(--rim)} /* by night its cut edge, round the notches too */
+.stub{position:relative;flex:1 1 0;background:var(--fl);color:var(--tx)}.stub::before{content:"";position:absolute;inset:0;z-index:2;background:var(--grain)}.stub b{position:absolute;left:12px;top:11px;width:calc(100% - 82px);max-width:104px;height:28px;overflow:hidden;color:transparent;background:var(--cl);-webkit-mask:var(--cal) 0 0/contain no-repeat;mask:var(--cal) 0 0/contain no-repeat}
+.stub::after{content:"";position:absolute;right:6px;bottom:24px;width:64px;height:64px;background:var(--small) center bottom/contain no-repeat}
+.stub span{position:absolute;z-index:1;left:12px;top:44px;font-weight:800;font-size:14px;line-height:18px}.stub span+span{inset:auto 0 0;padding:0 12px;background:var(--tx);color:var(--fl);font-weight:700;font-stretch:88%;line-height:24px;white-space:nowrap}
+.go{flex:none;display:grid;place-items:center;width:var(--go);background:radial-gradient(circle,var(--fl) 1.2px,#0000 1.6px) 0 50%/3px 7px repeat-y,var(--grain) var(--tx);color:var(--fl);font-weight:800;font-size:18px}
+@media(hover:hover){.tune:hover .tk{translate:0 -2px}}.tune:active .tk{translate:0 1px}@media(max-width:543px){.tune,.tune:has(.stub+.stub){max-width:none}}
+@media(max-width:459px){.tune:has(.stub+.stub) .tk{display:grid;grid-template-columns:minmax(0,1fr) var(--go);height:auto}.tune:has(.stub+.stub) .stub{height:92px}.tune:has(.stub+.stub) .go{grid-area:1/2/3}}
 summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:inset 0 0 0 2px var(--rim);font-weight:700;cursor:pointer}
 /* A station's row on About, with its preset's picture, and its part of Credits, with its poster */
-[data-key]{--fl:var(--g);--cl:var(--l);--small:var(--sday);--big:var(--day)}
+[data-key]{--fl:var(--g);--tx:var(--k);--cl:var(--l);--small:var(--sday);--big:var(--day)}
 table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}th,td{padding:7px 18px 7px 0;border-top:1px solid var(--rule);text-align:left}thead th,tr:first-child>.band{border-top:0}
 thead th{font-weight:700;font-size:14px;color:var(--soft)}th.band{padding-top:24px;font-weight:800;font-stretch:112%;font-size:18px;letter-spacing:-.02em}
 .dial .call{position:relative;height:66px;padding-left:68px;white-space:nowrap}.dial .call::before{content:"";position:absolute;left:0;top:6px;width:54px;height:54px;background:var(--fl) var(--small) center/cover}.dial .nm{font-weight:700}.dial .nm,.dial .fmt{text-wrap:balance}
 h2[data-key]{display:grid}h2 .nm{display:block}h2[data-key]::before{content:"";grid-area:1/1;width:min(100%,200px);aspect-ratio:10/13;margin-bottom:14px;background:var(--grain),var(--fl) var(--big) center/cover}
 h2[data-key]::after{content:"";grid-area:1/1;width:176px;aspect-ratio:2.9;margin:13px 0 0 12px;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
 footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}
-.follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 -6px}
-.follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:36px;height:36px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
-@media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
-@media(max-width:899px){.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}h2{position:static}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
+.follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 -8px}
+.follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:32px;height:32px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
+@media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--tx:var(--n);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
+@media(max-width:899px){.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:108px}h2,.text header{position:static}.rss{margin-bottom:10px}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
 @media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}nav ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}nav li:first-child{position:absolute;top:9px;right:var(--side)}
   .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}
   .dial,.dial tbody,.dial tr,.dial td,.dial th{display:block}.dial thead{display:none}.dial tr{position:relative;min-height:70px;padding:7px 0 7px 68px;border-top:1px solid var(--rule)}.dial tr:has(.band){min-height:0;padding:20px 0 6px;border:0}
   .dial td,.dial th,.dial .band{height:auto;padding:0;border:0}.dial .call{position:static;height:auto;padding:0}.dial .call::before{top:8px}.dial .fmt{font-size:15px;color:var(--soft)}ul.plain>.n{grid-template-columns:3.2em minmax(0,1fr);gap:0 12px}}
-@media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,.dial .call::before,h2[data-key]::before,h2[data-key]::after{forced-color-adjust:none}}"""
+@media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,.dial .call::before,h2[data-key]::before,h2[data-key]::after,.tk{forced-color-adjust:none}}"""
 
 
 def page_inks(name):
@@ -139,8 +155,11 @@ def weather_by(k):
 
 
 def alerts_on(k):
-    """The stations listed in schedule week k that give emergency alerts (alerts/KEY.md, docs/alerts.md)."""
-    return [s for s in stations(k) if (ROOT / 'alerts' / f"{s['key']}.md").exists()]
+    """Whether a station listed in schedule week k gives emergency alerts by then or in the week after (tools/alerts.py,
+    docs/alerts.md): the pages tell of them from the week before the first, as they list a station."""
+    listed = {s['key'] for s in stations(k)}
+    firsts = [alerts.first(key, a) for key, a, _ in alerts.every()[0] if key in listed]
+    return any(t and week_index(t) <= k + 1 for t in firsts)
 
 
 def years(k):
@@ -163,8 +182,9 @@ def policy(page):
 
 
 def sections(body):
-    """A page's text in its parts: each heading, if it has one, and what it heads."""
-    parts = (re.fullmatch(r'(<h2\b.*?</h2>)?\s*(.*?)\s*', x, re.S).groups('') for x in re.split(r'(?=<h2\b)', body))
+    """A page's text in its parts: each heading, if it has one, and what it heads. One with something of its own under it is
+    in a header with that (Updates)."""
+    parts = (re.fullmatch(r'(<header>.*?</header>|<h2\b.*?</h2>)?\s*(.*?)\s*', x, re.S).groups('') for x in re.split(r'(?=<header>)|(?<!<header>)(?=<h2\b)', body))
     return '\n'.join(f'<section>{head}\n<div>{text}</div></section>' for head, text in parts if head or text)
 
 
@@ -195,6 +215,7 @@ def page(name, title, desc, body, listed, inks=None):
 <meta name="theme-color" content="{ground}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{ink}" media="(prefers-color-scheme: dark)">
 {icon_links()}
+{feed_link()}
 <link rel="manifest" href="app.webmanifest">
 {robots}{'' if lost else canonical}<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>{page_inks(key)}{posters}{CSS}</style>
@@ -234,9 +255,9 @@ def about(k, pd, last):
     if wx:
         written += (" So is the weather most stations give between shows: their own city's, as NOAA's records have it for the same date in the year "
                     "one of their shows comes from, and the radio marks that too.")
-    warned = ' and '.join(f"{esc(s['call'])}'s" for s in alerts_on(k))
-    alerts = (f"<p>{warned} emergency alerts are made for the site too: a test each month and, on a few days, a warning the National Weather Service gave "
-              "on that day in 1999, which a computer's voice reads. None is for today, and the real alert tones are never played.</p>\n") if warned else ''
+    warned = ("<p>Some stations break into their programs for emergency alerts, as American stations did in the year each one keeps. They're made for the site too: tests, a "
+              "notice of where to tune in an attack and, on a few days, a warning the National Weather Service gave on that date, which a computer's voice reads. "
+              'None is for today, and the real alert tones are never played.</p>\n') if alerts_on(k) else ''
     return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.<span class="app-out"> It can be an app, too: <a href="./#apph">put it on your phone or computer</a>.</span></p>
 <h2>The stations</h2>
 <table class="dial"><thead><tr><th scope="col">Station</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead><tbody>
@@ -251,7 +272,7 @@ def about(k, pd, last):
 <p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 558, 87.9 and 6925 play pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
 <h2>What's synthetic</h2>
 <p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written}</p>
-{alerts}<p>Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
+{warned}<p>Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
 <h2>When something's wrong</h2>
 <p>Press Report by email, under the program's title, while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
 <h2>The code</h2>
@@ -259,11 +280,13 @@ def about(k, pd, last):
 
 
 # ---- Updates ---------------------------------------------------------------------------------------------------------
-# A post waits for its day, by New York's clock, as its pop-up does. The page has it from the build before, out of sight, and
-# this shows it, so it's there from midnight on, however long ago the site was last built. One that's under Coming up until
-# then goes from there.
-SHOW = """(() => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()), soon = document.getElementById('soon');
-  for (const post of document.querySelectorAll('article')) { const due = post.dataset.date <= today; if (post.closest('#past')) post.hidden = !due; else if (due) post.remove(); }
+# A post waits for 12:01 AM on its day, by New York's clock (Matt, 29 Dec 2026), and its pop-up with it: a new station has been
+# on the air for a minute by then. A day's go live together (the day after: "if there are multiple posts scheduled for a day,
+# publish them all at 12:01 am Eastern"). The page has each from the build before, out of sight, and SHOW shows it in its time,
+# however long ago the site was last built. One that's under Coming up until then goes from there.
+LIVE = 60  # seconds into its day
+SHOW = """(() => { const now = Date.now() / 1000, soon = document.getElementById('soon');
+  for (const post of document.querySelectorAll('article')) { const due = post.dataset.live <= now; if (post.closest('#past')) post.hidden = !due; else if (due) post.remove(); }
   if (soon && !soon.querySelector('article')) soon.closest('section').hidden = true; })();"""
 
 
@@ -276,44 +299,112 @@ def read_updates():
 
 def popups():
     """The updates that show themselves in a box over the radio, once each (popup, in src/updates.json; the page's
-    part of it is src/page/19-popup.js), newest first, those past showing left out. Each has its name (id), which a
-    browser keeps once its box has been closed; when it shows from and until, in seconds since 1970, from 00:00
-    Eastern on its day, as a week starts and a new station with it; its title, the update's unless it has its own, and
-    its words; its stations; and its link, words and a place on the page, if it has one."""
+    part of it is src/page/19-popup.js), newest first, those past showing left out. Two of a day share the box, in the
+    file's order, as their posts are on Updates. Each has its name (id), which a browser keeps once its box has been
+    closed; when it shows from and until, in seconds since 1970, from 12:01 AM Eastern on its day (LIVE); its title, the
+    update's unless it has its own, and its words; its stations; and its link, words and a place on the page, if it has
+    one."""
     out = []
     for e in read_updates():
         if isinstance(e.get('popup'), dict):  # one of its own; a name there is another update's, which speaks for this one too
             p, day = e['popup'], datetime.date.fromisoformat(e['date'])
             into = datetime.timedelta(days=day.weekday())  # its week's Monday to it: the clocks change after a Sunday's midnight
-            at = int((week_start(date_week((day - into).isoformat())) + into).timestamp())
+            at = int((week_start(date_week((day - into).isoformat())) + into).timestamp()) + LIVE
             out.append({'id': p['id'], 'at': at, 'until': at + POP_DAYS * 86400, 'title': typeset(p.get('title') or e['title']), 'text': typeset(p['text']),
                         'stations': p.get('stations', []), **({'link': p['link']} if 'link' in p else {})})
     return sorted((p for p in out if p['until'] > now().timestamp()), key=lambda p: -p['at'])
 
 
+def address(to):
+    """A link's address as an update has it: a number is a station's on the dial, and opens the radio there (LINK, in
+    src/page/03-dial-memory.js), and a network's name is the site's account on it (social, in src/site.json)."""
+    return f'./#{to}' if re.fullmatch(r'\d{2,5}(\.\d)?', to) else next((a['url'] for a in SITE['social'] if a['name'] == to), to)
+
+
+def marked(text):
+    """A line of an update as src/updates.json has it, in HTML: *a show's title* is in italics, and [words](address) is a
+    link."""
+    html = re.sub(r'\*([^*]+)\*', r'<i>\1</i>', esc(typeset(text)))
+    return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'<a href="{address(m[2])}">{m[1]}</a>', html)
+
+
+def unmarked(text):
+    """The same line as plain text, for where there's no HTML."""
+    return re.sub(r'\*([^*]+)\*', r'\1', text)
+
+
 def prose(text):
-    """A post's paragraphs (its text, or a list of them), each with its links, which are written [words](address)."""
-    return [re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'<a href="\2">\1</a>', esc(typeset(x))) for x in ([text] if isinstance(text, str) else text)]
+    """A post's paragraphs (its text, or a list of them)."""
+    return [marked(x) for x in ([text] if isinstance(text, str) else text)]
 
 
-def day_there():
-    """Today in New York, the day the Updates page goes by: a build after 7 or 8 PM there is already on tomorrow in UTC."""
-    return now().astimezone(ZoneInfo('America/New_York')).date().isoformat()
+def picture(post):
+    """A post's picture, if it has one: icons/posts/, by day and by night (tools/icons.js prints them), and what's in it, for
+    who can't see it (alt). One that looks as if it can be pressed, as RSS's logo does, goes somewhere (to)."""
+    if 'picture' not in post:
+        return ''
+    name, alt, to = post['picture']['name'], esc(typeset(post['picture']['alt'])), post['picture'].get('to')
+    html = (f'<picture><source media="(prefers-color-scheme:dark)" srcset="icons/posts/{name}-night.webp">'
+            f'<img src="icons/posts/{name}.webp" width="{PICTURE[0]}" height="{PICTURE[1]}" loading="lazy" alt="{alt}"></picture>')
+    return f'<a class="pic" href="{address(to)}">{html}</a>' if to else html
 
 
-def updates(today, entries):
-    """src/updates.json's posts, the entries with a text, newest first, those of a day in the file's own order. One dated
-    after `today` is out of sight until then, but for one that says "soon": true, which is under Coming up in the meantime,
-    the soonest first. SHOW keeps it so after the build, on the reader's day. A pop-up's More in Updates goes to past, so on
-    its day it opens on that day's post."""
-    posts = sorted((e for e in entries if 'text' in e), key=lambda e: e['date'], reverse=True)
-    ahead = sorted((e for e in posts if e['date'] > today and e.get('soon')), key=lambda e: e['date'])
+PICTURE = 1200, 600  # px
+
+
+def tickets(post):
+    """The way to each new station that a post announces (stations), at its end (Matt, 29 Dec 2026): for each number on the dial
+    that, the link's words where there's no ticket (the feed's), and the stations there, 840's two at one."""
+    on = {}
+    for s in (next(s for s in TABLE['stations'] if s['key'] == key) for key in post.get('stations', [])):
+        on.setdefault(f"{s['f']:g}", []).append(s)
+    who = lambda s: name_of(s) if s.get('free') else f"{s['call']}, {name_of(s)}"  # noqa: E731
+    return [(f, f'Tune in to {flabel(there[0])}: {" and ".join(map(who, there))}', there) for f, there in on.items()]
+
+
+def ticket_office(post):
+    """Those tickets on the page. Its call letters are a picture of them over their text, as on a poster, and a pirate's that's
+    named for its frequency has only AM or FM under that."""
+    stub = lambda s: f'<span class="stub" data-key="{s["key"]}"><b>{esc(s["call"])}</b> <span>{esc(flabel(s).removeprefix(s["call"] + " "))}</span> <span>{esc(typeset(name_of(s)))}</span></span> '  # noqa: E731
+    out = ''.join(f'<a class="tune" href="./#{f}"><span class="tk">{"".join(map(stub, there))}<span class="go" data-key="{there[-1]["key"]}">Tune in</span></span></a>' for f, _, there in tickets(post))
+    return f'<div class="tunes">{out}</div>' if out else ''
+
+
+def live_at(day, nth=0):
+    """When a day's posts go live, in UTC: at 12:01 AM in New York (LIVE), but each a second after the one under it (nth, from the
+    bottom), as an RSS reader puts them in order by their times."""
+    clock = datetime.datetime.combine(datetime.date.fromisoformat(day), datetime.time()) + datetime.timedelta(seconds=LIVE + nth)
+    return clock.replace(tzinfo=ZoneInfo('America/New_York')).astimezone(datetime.timezone.utc)
+
+
+def posts(entries):
+    """src/updates.json's posts, the entries with a text, newest first, and a day's in the file's order. Each has when it goes
+    live (live), and its place on Updates (at), the address that the feed gives it too (tools/feed.py): its day, and with
+    others of that day under it, a number. So a post keeps its place when another goes in above it, or its words change, and
+    a reader that has shown it doesn't take it for a new one."""
+    out, had = [], collections.Counter()
+    for e in reversed([e for e in entries if 'text' in e]):
+        day, nth = e['date'], had[e['date']]
+        out.append(dict(e, live=live_at(day, nth), at=day + (f'-{nth + 1}' if nth else '')))
+        had[day] += 1
+    return sorted(out, key=lambda e: e['live'], reverse=True)
+
+
+def updates(t, entries):
+    """The posts. One that goes live after t is out of sight until then, but for one that says "soon": true, which is under
+    Coming up in the meantime, the soonest first, without a ticket, as its station can't be had yet. SHOW keeps it so
+    after the build. A pop-up's More in Updates goes to past, so on its day it opens on that day's news. Under the first
+    heading in sight is the way to the feed (Matt, 29 Dec 2026), which each has, as the first goes once nothing is coming
+    up."""
+    news = posts(entries)
+    ahead = sorted((e for e in news if e['live'] > t and e.get('soon')), key=lambda e: e['date'])
     fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %B %Y')  # noqa: E731
-    item = lambda e, out='': (f'<article data-date="{e["date"]}"{out}><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
-                              f'<h3>{esc(typeset(e["title"]))}</h3>{"".join(f"<p>{x}</p>" for x in prose(e["text"]))}</article>')
+    head = lambda title: f'<header><h2>{title}</h2><p class="rss"><a href="{FEED}">{logo("RSS")}Follow by RSS</a></p></header>'  # noqa: E731
+    item = lambda e, more='', way=ticket_office: (f'<article data-live="{e["live"].timestamp():.0f}"{more}><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
+                               f'<h3>{marked(e["title"])}</h3>{picture(e)}{"".join(f"<p>{x}</p>" for x in prose(e["text"]))}{way(e)}</article>')
     return ('<p class="lede">What\'s new on the dial, newest first.</p>'
-            + ('<h2>Coming up</h2><div id="soon">' + ''.join(map(item, ahead)) + '</div>' if ahead else '')
-            + '<h2>So far</h2><div id="past">' + ''.join(item(e, ' hidden' if e['date'] > today else '') for e in posts) + f'</div><script>{SHOW}</script>')
+            + (head('Coming up') + '<div id="soon">' + ''.join(item(e, way=lambda e: '') for e in ahead) + '</div>' if ahead else '')
+            + head('So far') + '<div id="past">' + ''.join(item(e, f' id="{e["at"]}"' + (' hidden' if e['live'] > t else '')) for e in news) + f'</div><script>{SHOW}</script>')
 
 
 # ---- Credits ---------------------------------------------------------------------------------------------------------
@@ -512,9 +603,10 @@ def credits(k, pd):
         out.append('<h2 id="weather">The weather</h2><p>The weather reports are written for the site from the public-domain records of the '
                    '<a href="https://www.ncei.noaa.gov/">National Centers for Environmental Information</a>, part of NOAA: its Global Historical Climatology Network Daily and Integrated Surface Database.</p>')
     if alerts_on(k):
-        out.append('<h2 id="alerts">The emergency alerts</h2><p>The warnings are the National Weather Service\'s own of 1999, in the public domain and shortened for the air, '
+        out.append('<h2 id="alerts">The emergency alerts</h2><p>The warnings are the National Weather Service\'s own, in the public domain and shortened for the air, '
                    'from the bulletins kept by the <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a> at Iowa State University. '
-                   'The computer\'s voice is made with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>.</p>')
+                   'The tests use the words the FCC and Los Angeles County gave stations for theirs. '
+                   'The computer\'s voice of 1999 is made with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>, and that of 2007 and 2010 with Kokoro.</p>')
     seen = set()
     for s in listed:
         c = catalog(s['key'])
@@ -745,10 +837,9 @@ def write_pages(dist):
     k = week_index(now())
     pd, last = years(k)
     listed = SITE['listed']
-    today = day_there()
     pages = {
         'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd, last), listed),
-        'updates.html': page('updates.html', 'Updates', "What's new on Needle & Dial.", updates(today, read_updates()), listed),
+        'updates.html': page('updates.html', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed),
         'credits.html': page('credits.html', 'Credits', 'Where every recording on Needle & Dial comes from, station by station.', credits(k, pd), listed),
         'left-off.html': page('left-off.html', "What doesn't air", 'What Needle & Dial keeps off the air, and why, station by station.', left_off(), listed),
         '404.html': page('404.html', 'Nothing on this frequency', 'A page that isn\'t here.',
