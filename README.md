@@ -133,7 +133,7 @@ python3 tools/test_ahead.py       # the nightly rehearsal of the weeks ahead, th
 python3 tools/rehearse.py         # the ten weeks ahead, drafted and checked at their own clocks (audit T17); --weeks 2 for two
 python3 tools/weeks_left.py       # how many weeks are left of what's made by hand (audit O21)
 python3 tools/test_pages.py       # branch previews: their folders' names, and which a publish keeps
-python3 tools/test_updates.py     # what's new says so: every new station and every major feature has its pop-up, on its first day
+python3 tools/test_updates.py     # what's new says so: every new station and every major feature has its post on Updates and its pop-up, on its first day
 python3 tools/test_feed.py        # the RSS feed: each post from its day on, whole, with a name that never changes; and which the live feed lacks
 python3 tools/test_lanes.py       # the machines that listening and measuring may hold: how a run's jobs are dealt to the lanes, and that every workflow takes them
 python3 tools/test_credits.py     # the count of who wrote what: its rules, on small histories made for it, and the threads' table

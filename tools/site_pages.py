@@ -262,12 +262,13 @@ def about(k, pd, last):
 
 
 # ---- Updates ---------------------------------------------------------------------------------------------------------
-# A post waits for its day, by New York's clock, as its pop-up does. The page has it from the build before, out of sight, and
-# this shows it, so it's there from midnight on, however long ago the site was last built. One that's under Coming up until
-# then goes from there.
-SHOW = """(() => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date()), soon = document.getElementById('soon');
+# A post waits for 12:01 AM on its day, by New York's clock (Matt, 29 Dec 2026), and its pop-up with it: a new station has been
+# on the air for a minute by then. The page has the post from the build before, out of sight, and SHOW shows it, however long
+# ago the site was last built. One that's under Coming up until then goes from there.
+LIVE = 60  # seconds into its day
+SHOW = """(() => { const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(Date.now() - LIVE), soon = document.getElementById('soon');
   for (const post of document.querySelectorAll('article')) { const due = post.dataset.date <= today; if (post.closest('#past')) post.hidden = !due; else if (due) post.remove(); }
-  if (soon && !soon.querySelector('article')) soon.closest('section').hidden = true; })();"""
+  if (soon && !soon.querySelector('article')) soon.closest('section').hidden = true; })();""".replace('LIVE', f'{LIVE}e3')
 
 
 POP_DAYS = 1  # how long an update's pop-up goes on showing, from its day: a day at most (Matt, 28 Dec 2026)
@@ -280,15 +281,15 @@ def read_updates():
 def popups():
     """The updates that show themselves in a box over the radio, once each (popup, in src/updates.json; the page's
     part of it is src/page/19-popup.js), newest first, those past showing left out. Each has its name (id), which a
-    browser keeps once its box has been closed; when it shows from and until, in seconds since 1970, from 00:00
-    Eastern on its day, as a week starts and a new station with it; its title, the update's unless it has its own, and
-    its words; its stations; and its link, words and a place on the page, if it has one."""
+    browser keeps once its box has been closed; when it shows from and until, in seconds since 1970, from 12:01 AM
+    Eastern on its day (LIVE), when its post is there to go to; its title, the update's unless it has its own, and its
+    words; its stations; and its link, words and a place on the page, if it has one."""
     out = []
     for e in read_updates():
         if isinstance(e.get('popup'), dict):  # one of its own; a name there is another update's, which speaks for this one too
             p, day = e['popup'], datetime.date.fromisoformat(e['date'])
             into = datetime.timedelta(days=day.weekday())  # its week's Monday to it: the clocks change after a Sunday's midnight
-            at = int((week_start(date_week((day - into).isoformat())) + into).timestamp())
+            at = int((week_start(date_week((day - into).isoformat())) + into).timestamp()) + LIVE
             out.append({'id': p['id'], 'at': at, 'until': at + POP_DAYS * 86400, 'title': typeset(p.get('title') or e['title']), 'text': typeset(p['text']),
                         'stations': p.get('stations', []), **({'link': p['link']} if 'link' in p else {})})
     return sorted((p for p in out if p['until'] > now().timestamp()), key=lambda p: -p['at'])
@@ -300,8 +301,9 @@ def prose(text):
 
 
 def day_there():
-    """Today in New York, the day the Updates page goes by: a build after 7 or 8 PM there is already on tomorrow in UTC."""
-    return now().astimezone(ZoneInfo('America/New_York')).date().isoformat()
+    """Today in New York, the day the Updates page goes by, from 12:01 AM on (LIVE): a build after 7 or 8 PM there is already on
+    tomorrow in UTC."""
+    return (now() - datetime.timedelta(seconds=LIVE)).astimezone(ZoneInfo('America/New_York')).date().isoformat()
 
 
 def posts(entries):

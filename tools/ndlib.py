@@ -1000,14 +1000,14 @@ def logo(name):
 
 
 def follow():
-    """Follow Needle & Dial, in the footer of the radio's page and of each page beside it: the site's accounts on other
-    networks (social, in src/site.json), and last its RSS feed, each opening in a tab of its own, so the radio plays on. Each
-    is its logo, and the link gives its name to a screen reader. The pages' styles print all of them in white, the one colour
-    the three networks each allow (DESIGN.md). The feed is the site's own, so its tab keeps hold of the radio's, and its way
-    back goes there (tools/site_pages.py, page)."""
+    """Follow Needle & Dial, in the footer of the radio's page and of each page beside it: the site's RSS feed, on the left
+    (Matt, 29 Dec 2026), and its accounts on other networks (social, in src/site.json), each opening in a tab of its own, so
+    the radio plays on. Each is its logo, and the link gives its name to a screen reader. The pages' styles print all of them
+    in white, the one colour the three networks each allow (DESIGN.md). The feed is the site's own, so its tab keeps hold of
+    the radio's, and its way back goes there (tools/site_pages.py, page)."""
     assert all(re.fullmatch(r'https://[^\s"<>&]+', s['url']) for s in SITE['social']), SITE['social']
     links = ''.join(f'<a href="{url}" target="_blank" rel="{rel}" aria-label="{name}">{logo(name)}</a>'
-                    for name, url, rel in [*((s['name'], s['url'], 'noopener') for s in SITE['social']), ('RSS', FEED, 'opener')])
+                    for name, url, rel in [('RSS', FEED, 'opener'), *((s['name'], s['url'], 'noopener') for s in SITE['social'])])
     return f'<nav class="follow" aria-labelledby="followh"><p id="followh">Follow Needle &amp; Dial</p><div>{links}</div></nav>'
 
 

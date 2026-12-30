@@ -10,10 +10,12 @@ anything"): the Updates page's posts (src/updates.json), for an RSS reader. tool
              (https://developer.chrome.com/docs/web-platform/deprecating-xslt)
   favicon.ico  the icon of the tab that shows it: a feed can't name one, so the browser looks at the site's root
 
-The page shows a post from midnight Eastern on its day by itself, however long ago the site was built. The feed is a file, so
+The page shows a post from 12:01 AM Eastern on its day by itself, however long ago the site was built. The feed is a file, so
 it has the post once the site is next published. .github/workflows/feed.yml sees to that, by asking
 
-  python3 tools/feed.py due      the posts whose day has come that the live site's feed hasn't got, a line each
+  python3 tools/feed.py due      the posts whose day has come that the live site's feed hasn't got, a line each: when it went
+                                 live, in UTC, and its title
+  python3 tools/feed.py due 330  the same, but first, if a post goes live in the next 330 minutes, it waits for that
 
 tools/test_feed.py tests it.
 """
@@ -29,8 +31,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
-from ndlib import FEED, ROOT, SITE, typeset
-from site_pages import CSS, day_there, esc, page_inks, posts, prose, read_updates
+from ndlib import FEED, ROOT, SITE, now, typeset
+from site_pages import CSS, LIVE, day_there, esc, page_inks, posts, prose, read_updates
 
 ATOM, XHTML = 'http://www.w3.org/2005/Atom', 'http://www.w3.org/1999/xhtml'
 AGENT = 'needle-and-dial feed check (github.com/Stargazer-Media/needle-and-dial)'
@@ -60,9 +62,15 @@ def whole(post):
     return re.sub(r'(<a href=")([^"]*)', lambda m: m[1] + urllib.parse.urljoin(SITE['url'], m[2]), html)
 
 
-def midnight(day):
-    """When a day starts in New York, as a feed gives the time."""
-    return email.utils.format_datetime(datetime.datetime.combine(datetime.date.fromisoformat(day), datetime.time(), ZoneInfo('America/New_York')).astimezone(datetime.timezone.utc), usegmt=True)
+def live_at(day):
+    """When a day's posts go live, in UTC: 12:01 AM in New York."""
+    return datetime.datetime.combine(datetime.date.fromisoformat(day), datetime.time(0, LIVE // 60), ZoneInfo('America/New_York')).astimezone(datetime.timezone.utc)
+
+
+def dated(post):
+    """A post's time, as a feed gives it. A day's second, which stands above its first (site_pages.posts), is a minute later,
+    and so on, since a reader puts them in the order of their times."""
+    return email.utils.format_datetime(live_at(post['date']) + datetime.timedelta(minutes=int(post['at'][11:] or 1) - 1), usegmt=True)
 
 
 def out_by(today, entries):
@@ -76,7 +84,7 @@ def feed(today, entries, listed):
 <title>{plain(p['title'])}</title>
 <link>{SITE['url']}updates.html#{p['at']}</link>
 <guid>{SITE['url']}updates.html#{p['at']}</guid>
-<pubDate>{midnight(p['date'])}</pubDate>
+<pubDate>{dated(p)}</pubDate>
 <description>{esc(whole(p), quote=False)}</description>
 </item>
 """ for p in out_by(today, entries))
@@ -100,9 +108,9 @@ def style():
     """feed.css: the pages' own style (site_pages.CSS), the feed's root in the place of html and what it shows in the place of
     body, on a poster as high as the window."""
     css = page_inks('updates') + CSS
-    for was, now in (('html', 'rss'), ('body', 'channel>div')):
-        css, n = re.subn(rf'(?m)^{was}(?=[{{>])', now, css)
-        assert n, f'the pages\' style has no {was} of its own'
+    for theirs, here in (('html', 'rss'), ('body', 'channel>div')):
+        css, n = re.subn(rf'(?m)^{theirs}(?=[{{>])', here, css)
+        assert n, f'the pages\' style has no {theirs} of its own'
     return css + """
 channel{display:block}channel>*{display:none}
 .head{flex:1}.head p{max-width:min(46ch,100% - var(--art) - 12px)}@media(max-width:599px){.head p{max-width:none}}.lede~p{margin:18px 0 0;font-size:17px}.lede~.at{font-weight:800;font-size:clamp(18px,1.7vw,21px);overflow-wrap:anywhere}
@@ -142,17 +150,27 @@ def live_feed(tries=3, wait=20, home=SITE['url']):
     raise err
 
 
+def wait_for_next(entries, minutes, sleep=time.sleep):
+    """Waits for the next post to go live, if that's in the next so many minutes."""
+    ahead = min(((live_at(p['date']), p['title']) for p in posts(entries) if live_at(p['date']) > now()), default=None)
+    if ahead and (left := (ahead[0] - now()).total_seconds()) <= minutes * 60:
+        print(f'waiting {left / 60:.0f} minutes for "{ahead[1]}"', file=sys.stderr, flush=True)
+        sleep(left + 1)
+
+
 def main(argv):
-    if argv != ['due']:
+    if argv[:1] != ['due'] or len(argv) > 2 or not all(x.isdigit() for x in argv[1:]):
         print(__doc__.strip(), file=sys.stderr)
         return 2
+    if argv[1:]:
+        wait_for_next(read_updates(), int(argv[1]))
     try:
         live = live_feed()
     except OSError as e:  # the site itself is away: not for this to say (tools/site_check.py)
         print(f'the live feed can\'t be read: {e}', file=sys.stderr)
         return 0
     for p in missing(live or '<rss/>', day_there(), read_updates()):
-        print(p['date'], p['title'])
+        print(f'{live_at(p["date"]):%Y-%m-%dT%H:%M:%SZ}', p['title'])
     return 0
 
 

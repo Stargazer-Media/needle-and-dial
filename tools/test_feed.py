@@ -3,15 +3,17 @@
 """The site's RSS feed (tools/feed.py): python3 tools/test_feed.py, after python3 tools/build.py
 
 The built feed has the posts of src/updates.json whose day had come when it was built, whole, and none of the others; a post
-goes in at midnight Eastern, summer and winter, and keeps its name whatever goes in around it or is done to its words, so no
+goes in at 12:01 AM Eastern, summer and winter, and keeps its name whatever goes in around it or is done to its words, so no
 reader shows it twice; its links are whole addresses, and lead to it on Updates; what a browser shows of the feed has
-everything it names; and what .github/workflows/feed.yml asks, which posts the live feed lacks, is answered right.
+everything it names; and what .github/workflows/feed.yml asks, which posts the live feed lacks, is answered right, once the
+next has gone live if that's soon.
 """
 import contextlib
 import datetime
 import http.server
 import io
 import json
+import os
 import pathlib
 import re
 import sys
@@ -43,7 +45,7 @@ def items(text):
 # 1. The built feed, against src/updates.json on the day it was built (in version.json).
 text, entries = (DIST / FEED).read_text(encoding='utf-8'), read_updates()
 built = datetime.datetime.strptime(re.search(r'\d{4}-\d\d-\d\d \d\d:\d\dZ', json.loads((DIST / 'version.json').read_text(encoding='utf-8'))['build'])[0], '%Y-%m-%d %H:%MZ')
-today = built.replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo('America/New_York')).date().isoformat()
+today = (built.replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo('America/New_York')) - datetime.timedelta(minutes=1)).date().isoformat()
 due, got = [p for p in posts(entries) if p['date'] <= today], items(text)
 check(due and [i['title'] for i in got] == [typeset(p['title']) for p in due], f'the feed has {[i["title"] for i in got]}, and by {today} these had come: {[p["title"] for p in due]}')
 for i, p in zip(got, due, strict=False):
@@ -78,13 +80,14 @@ made = [{'date': '2027-07-02', 'title': 'Late', 'text': 'l'}, {'date': '2027-07-
 make = lambda day, them=made, listed=False: items(rss.feed(day, them, listed))  # noqa: E731
 check([[i['title'] for i in make(d)] for d in ('2027-01-03', '2027-01-04', '2027-07-01', '2027-07-02')] == [[], ['Early'], ['Two & “three” <b>', 'Early'], ['Late', 'Two & “three” <b>', 'Early']], 'a post goes in too soon, too late or out of order')
 two, early = make('2027-07-01')
-check([two['pubDate'], early['pubDate']] == ['Thu, 01 Jul 2027 04:00:00 GMT', 'Mon, 04 Jan 2027 05:00:00 GMT'], f"midnight Eastern: {two['pubDate']} and {early['pubDate']}")
+check([two['pubDate'], early['pubDate']] == ['Thu, 01 Jul 2027 04:01:00 GMT', 'Mon, 04 Jan 2027 05:01:00 GMT'], f"12:01 AM Eastern: {two['pubDate']} and {early['pubDate']}")
 check(two['description'] == f'<p>a &amp; b</p>\n<p>see <a href="{HOME}about.html">About</a>, <a href="{HOME}#640">640</a> or <a href="mailto:info@needleanddial.com">us</a></p>', f'its text is {two["description"]}')
 check('noindex' in rss.feed('2027-07-01', made, False) and 'noindex' not in rss.feed('2027-07-01', made, True), "search engines are asked to leave it out after the launch, or aren't before it")
 names = {i['title']: i['guid'] for i in make('2027-07-01')}
 more = [{'date': '2027-07-01', 'title': 'Another', 'text': 'n'}] + [dict(e, title='Two, in other words') if e.get('title', '').startswith('Two') else e for e in made]
-after = {i['title']: i['guid'] for i in make('2027-07-01', more)}
+after, times = ({i['title']: i[k] for i in make('2027-07-01', more)} for k in ('guid', 'pubDate'))
 check(after['Two, in other words'] == names['Two & “three” <b>'] == f'{HOME}updates.html#2027-07-01' and after['Early'] == names['Early'] and after['Another'] == f'{HOME}updates.html#2027-07-01-2', f'a post changes its name when another goes in above it, or its words change: {names}, then {after}')
+check([times['Another'], times['Two, in other words'], times['Early']] == ['Thu, 01 Jul 2027 04:02:00 GMT', two['pubDate'], early['pubDate']], f"a day's second post isn't a minute after its first, or moves its time: {times}")
 
 # 5. What the live feed lacks (feed.py due), from a site of our own: nothing on most days; what has come since it was
 # published; all of it where there's no feed; and no answer from a site that's away.
@@ -108,7 +111,7 @@ real = rss.live_feed
 
 
 def asked(day, them=made):
-    """What feed.py due says on a day, and its exit code."""
+    """What feed.py due says on a day, its exit code, and what it puts on the log."""
     out, err = io.StringIO(), io.StringIO()
     rss.day_there, rss.read_updates = lambda: day, lambda: them
     rss.live_feed = lambda: real(tries=2, wait=0, home=f'http://127.0.0.1:{server.server_port}/')
@@ -118,13 +121,22 @@ def asked(day, them=made):
 
 
 check(asked('2027-06-30')[:2] == (0, []), f"nothing is due, and it says {asked('2027-06-30')}")
-check(asked('2027-07-02')[:2] == (0, ['2027-07-02 Late', '2027-07-01 Two & "three" <b>']), f"two have come, and it says {asked('2027-07-02')}")
+check(asked('2027-07-02')[:2] == (0, ['2027-07-02T04:01:00Z Late', '2027-07-01T04:01:00Z Two & "three" <b>']), f"two have come, and it says {asked('2027-07-02')}")
 live['/feed.xml'] = (404, '')
-check(asked('2027-01-05')[:2] == (0, ['2027-01-04 Early']), f"a site with no feed: {asked('2027-01-05')}")
+check(asked('2027-01-05')[:2] == (0, ['2027-01-04T05:01:00Z Early']), f"a site with no feed: {asked('2027-01-05')}")
 live['/feed.xml'] = (503, 'busy')
 code, said, why = asked('2027-07-02')
 check((code, said) == (0, []) and "can't be read" in why, f"a site that's away: {code}, {said}, {why}")
 server.shutdown()
+
+# 6. Its wait (feed.py due 330): until a second past the next post's 12:01 AM, if that's no further off than it was told.
+for at, want in (('2027-07-01T22:30Z', None), ('2027-07-01T22:31Z', 330 * 60 + 1), ('2027-07-02T04:00Z', 61), ('2027-07-02T04:01Z', None), ('2027-01-04T05:00Z', 61)):
+    slept, was = [], os.environ.get('ND_NOW')
+    os.environ['ND_NOW'] = at
+    with contextlib.redirect_stderr(io.StringIO()):
+        rss.wait_for_next(made, 330, slept.append)
+    os.environ.pop('ND_NOW') if was is None else os.environ.update(ND_NOW=was)
+    check(slept == ([] if want is None else [want]), f'at {at} it waits {slept} seconds, not {want}')
 
 if fails:
     sys.exit(f'feed: {len(fails)} failed')

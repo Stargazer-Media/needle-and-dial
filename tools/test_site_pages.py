@@ -179,7 +179,7 @@ for f, _ in PAGES:
     check(f in index.links, f'index.html: no link to {f}')
 
 # Every page asks for the Archive, in its footer: a link to its donate page. And it links the site's accounts on other
-# networks (social, in src/site.json), each on the network it names: the addresses are put in by hand. Last there is the
+# networks (social, in src/site.json), each on the network it names: the addresses are put in by hand. On their left is the
 # site's own RSS feed (tools/feed.py), whose tab keeps hold of the radio's, for its way back.
 HOSTS = {'Facebook': 'www.facebook.com', 'Instagram': 'www.instagram.com', 'X': 'x.com'}
 for s in SITE['social']:
@@ -188,7 +188,7 @@ for name, text in [('index.html', (DIST / 'index.html').read_text(encoding='utf-
     footer = re.search(r'<footer.*?</footer>', text, re.S)
     check(footer and 'href="https://archive.org/donate"' in footer.group(0), f'{name}: no link in its footer to the Archive\'s donate page')
     follow = re.findall(r'<a href="([^"]+)" target="_blank" rel="([^"]+)" aria-label="([^"]+)"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg></a>', footer.group(0).partition('<nav class="follow"')[2]) if footer else []
-    check(follow == [*((s['url'], 'noopener', s['name']) for s in SITE['social']), ('feed.xml', 'opener', 'RSS')], f'{name}: its footer links {follow}, not the accounts in src/site.json and the feed')
+    check(follow == [('feed.xml', 'opener', 'RSS'), *((s['url'], 'noopener', s['name']) for s in SITE['social'])], f'{name}: its footer links {follow}, not the feed and then the accounts in src/site.json')
 
 # 3. About and Updates
 about, week = texts.get('about.html', ''), week_index(now())
@@ -256,7 +256,7 @@ for day, want in (('2027-05-02', 'Coming up: B, C | So far: (C), (B), (D), A'), 
     check(got == want, f'updates.html on {day}: {got}, not {want}, those out of sight in brackets')
     check('<h3>B</h3><p>b &amp; b</p><p>see <a href="about.html">About</a></p>' in page_, f"updates.html on {day}: a post's paragraphs, or a link in one, are wrong")
 kept = os.environ.get('ND_NOW')
-for at, day in (('2027-01-04T04:59Z', '2027-01-03'), ('2027-01-04T05:00Z', '2027-01-04')):
+for at, day in (('2027-01-04T05:00Z', '2027-01-03'), ('2027-01-04T05:01Z', '2027-01-04')):  # 12:00 and 12:01 AM
     os.environ['ND_NOW'] = at
     check(day_there() == day, f"updates.html: a build at {at} takes it for {day_there()} in New York, where it's {day}: tomorrow's post would be in sight")
 os.environ.pop('ND_NOW') if kept is None else os.environ.update(ND_NOW=kept)
@@ -274,7 +274,7 @@ for name, e in pops.items():
     week = date_week((day - datetime.timedelta(days=day.weekday())).isoformat())
     check(all(k in by and on_dial(by[k], week) for k in p.get('stations', [])), f"{says}: a station of {p.get('stations')} isn't on the air by {e['date']}")
     check('link' not in p or (len(p['link']) == 2 and p['link'][1].startswith('#') and f'id="{p["link"][1][1:]}"' in radio), f"{says}: its link goes to no place on the radio's page")
-    at = datetime.datetime.combine(day, datetime.time(), ZoneInfo('America/New_York')).timestamp()
+    at = datetime.datetime.combine(day, datetime.time(0, 1), ZoneInfo('America/New_York')).timestamp()  # 12:01 AM, with its post
     due = [x for x in shown if x['id'] == name]
     left = at + POP_DAYS * 86400 - now().timestamp()  # of its day, which can end between the build and this check
     check(len(due) == (left > 0) or (len(due) == 1 and left > -3600), f'index.html: the pop-up {name} is there {len(due)} times')

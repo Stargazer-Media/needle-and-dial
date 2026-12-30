@@ -304,8 +304,8 @@ const CHECKS = [
   ['a post under Coming up goes from there on its day, and the heading with the last of them, but not the way to the RSS feed', async (v) => {
     const page = await v.visit([]), wrong = [], posts = ['2027-05-03', '2027-05-04'].map((day) => `<article data-date="${day}"><h3>${day}</h3></article>`), built = fs.readFileSync(path.join(root, 'updates.html'), 'utf8');
     const body = built.replace(/(<section><header><h2>Coming up[^]*?<\/section>\s*)?(<section>)(<header><h2>)So far([^]*?<\/header>)/, (all, soon, section, head, rss) => `${section}${head}Coming up${rss}<div><div id="soon">${posts.join('')}</div></div></section>${section}${head}So far${rss}`);
-    for (const [day, want] of [['2027-05-02', 'Coming up, 2027-05-03, 2027-05-04'], ['2027-05-03', 'Coming up, 2027-05-04'], ['2027-05-04', '']]) {
-      const news = await v.ctxs[0].newPage(); await news.clock.setFixedTime(new Date(`${day}T17:00:00Z`));
+    for (const [day, want] of [['2027-05-03T04:00:59Z', 'Coming up, 2027-05-03, 2027-05-04'], ['2027-05-03T04:01Z', 'Coming up, 2027-05-04'], ['2027-05-04T17:00Z', '']]) { // 59 seconds past midnight in New York, 12:01 AM there, and noon the next day or so
+      const news = await v.ctxs[0].newPage(); await news.clock.setFixedTime(new Date(day));
       await news.route('**/updates.html', (r) => r.fulfill({ status: 200, contentType: 'text/html', body })); await news.goto(new URL('updates.html', page.url()).href);
       const got = await news.evaluate(() => [...document.querySelector('#soon').closest('section').querySelectorAll('h2, h3')].filter((x) => x.checkVisibility()).map((x) => x.textContent).join(', '));
       if (got !== want) wrong.push(`on ${day} it has “${got}”, not “${want}”`);
