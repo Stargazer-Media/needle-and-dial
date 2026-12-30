@@ -78,7 +78,7 @@ for key, wins in cfg['prime'].items():
             check(len(w[t]) == 5 and w[t][2] == ':', f'prime {key}: {t} {w[t]!r}')
         for n in w.get('series', []):
             check(n in names, f'prime {key}: no series {n!r}')
-for part in ('fixed', 'begin', 'later', 'slotOnly', 'strips', 'weekly'):
+for part in ('fixed', 'begin', 'later', 'slotOnly', 'stays', 'strips', 'weekly'):
     for key, v in cfg.get(part, {}).items():
         names = set(blocks.series(key, LIBS[key]))
         for n in v:
@@ -176,6 +176,8 @@ for key in OTR:
     lines = {(s['i'], e) for s in crate['s'] for e in s['e']}
     for name in blocks.slot_only(key, S):
         check(not (set(S[name]['eps']) & lines), f'{key}: {name} plays only in its slots, but the crate has it')
+    for name in cfg.get('stays', {}).get(key, []):
+        check(len(S[name]['eps']) < cfg['short'] and set(S[name]['eps']) <= lines, f'{key}: {name} stays in the rotation, so it should be a short series, and all in the crate')
     for name, c in cfg.get('serials', {}).get(key, {}).items():
         check(not any(c['from'] <= ndlib._air(e)[:10] <= c['to'] for i, e in lines if i in {x[0] for x in S[name]['eps']} and (i, e) in set(S[name]['eps'])),
               f'{key}: the crate has a part of {name}')
