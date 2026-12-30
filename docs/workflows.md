@@ -97,9 +97,9 @@ leaves 28 for everything else, the organization's other repositories among it.
 
 ## A post's day in the RSS feed
 
-The Updates page shows each post in its time by itself, however long ago the site was built: from 12:01 AM Eastern on its
-day, or from later that day if it has several ([when](adding-a-station.md#say-its-new)). Its RSS feed can't: it's a file
-(`feed.xml`, from `tools/feed.py`), which has a post once the site is published after that.
+The Updates page shows each post by itself from 12:01 AM Eastern on its day ([when](adding-a-station.md#say-its-new)),
+however long ago the site was built. Its RSS feed can't: it's a file (`feed.xml`, from `tools/feed.py`), which has a post
+once the site is published after that.
 
 Post to the feed (`.github/workflows/feed.yml`) sees to it. Every three hours it compares `src/updates.json` with the live
 feed (`python3 tools/feed.py due`), and if a post is due it starts CI on `main`, unless CI has begun there since the post

@@ -285,10 +285,10 @@ const CHECKS = [
     }
     return wrong.join('; ');
   }],
-  // Updates has each post out of sight until its time, and a script of its own shows it (SHOW, in tools/site_pages.py). A
-  // day's posts are spread over it, so its clock is set to late in the evening on each day still to come that has a pop-up, and
-  // today. Its headings stay in sight beside what they head, in a wide window, so the first post itself has to be in the
-  // window, date and all, with no rule over it.
+  // Updates has each post out of sight until its day, and a script of its own shows it (SHOW, in tools/site_pages.py). So its
+  // clock is set to the day's second minute, on each day still to come that has a pop-up, and today. Its headings stay in
+  // sight beside what they head, in a wide window, so the first post itself has to be in the window, date and all, with no
+  // rule over it.
   ["More in Updates opens on the day's post, at the top, and in a tab of its own while the radio plays", async (v) => {
     const page = await v.visit([pop('a', ['rocket'])]); await comes(page);
     const link = await page.evaluate(() => { const a = document.querySelector('.pop-foot a'), off = a.target; window.SKY.power(true); return { to: a.getAttribute('href'), off, on: a.target }; }), wrong = [];
@@ -296,7 +296,7 @@ const CHECKS = [
     const { entries } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'updates.json'), 'utf8')), today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
     const flat = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s/g, ' ').replace(/\*/g, '');
     for (const day of new Set([today, ...entries.filter((e) => e.popup && e.date > today).map((e) => e.date)])) {
-      const news = await v.ctxs[0].newPage(); let got; await news.clock.setFixedTime(new Date(Date.parse(`${day}T12:00:00Z`) + 15.5 * 3600e3)); // 10:30 PM in New York, or 11:30
+      const news = await v.ctxs[0].newPage(); let got; await news.clock.setFixedTime(new Date(`${day}T05:02:00Z`)); // 12:02 AM in New York, or 1:02 in summer
       for (const [width, height] of [[390, 664], [1280, 800]]) {
         await news.setViewportSize({ width, height }); await news.goto('about:blank'); await news.goto(new URL(link.to, page.url()).href); await news.evaluate(() => document.fonts.ready);
         got = await news.evaluate(() => { const posts = [...document.querySelectorAll('#past article')].filter((x) => x.checkVisibility()), [first] = posts, top = (e) => e.getBoundingClientRect().top; return { titles: posts.map((x) => x.querySelector('h3').textContent), seen: top(first) >= 0 && top(first.closest('section').querySelector('h2')) >= 0 && first.querySelector('h3').getBoundingClientRect().bottom <= innerHeight, bare: getComputedStyle(first).borderTopWidth === '0px' }; });

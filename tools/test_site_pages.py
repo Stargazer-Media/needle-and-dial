@@ -276,20 +276,20 @@ check(not left, f'icons/posts/: {sorted(left)}, which no post has')
 RSS = r'<header><h2>[^<]+</h2><p class="rss"><a href="feed\.xml"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg>Follow by RSS</a></p></header>'
 check(len(re.findall(RSS, up)) == up.count('<h2>') and 'section:not([hidden])~section .rss{display:none}' in up, "updates.html: a heading without the way to the feed under it, or more than one in sight")
 # The same on made-up entries, from the minute before the first of them that waits to the day of the last. Two are of one
-# day: the last of them in the file goes live at 12:01 AM, and the other at noon.
+# day, and go live together, in the file's order.
 made = [{'date': '2027-05-04', 'title': 'C', 'text': 'c', 'soon': True}, {'date': '2027-05-03', 'title': 'B', 'text': ['b & b', 'see [About](about.html)'], 'soon': True},
-        {'date': '2027-05-03', 'title': 'D', 'text': 'd'}, {'date': '2027-05-03', 'popup': {'id': 'x', 'title': 'P', 'text': 'p'}}, {'date': '2027-05-01', 'title': 'A', 'text': 'a'}]
-for day, want in (('2027-05-03T04:00:59+00:00', 'Coming up: B, C | So far: (C), (B), (D), A'), ('2027-05-03T04:01+00:00', 'Coming up: B, C | So far: (C), (B), D, A'),
-                  ('2027-05-03T16:01+00:00', 'Coming up: C | So far: (C), B, D, A'), ('2027-05-04T04:01+00:00', 'So far: C, B, D, A')):
+        {'date': '2027-05-03', 'title': 'D', 'text': 'd', 'soon': True}, {'date': '2027-05-03', 'popup': {'id': 'x', 'title': 'P', 'text': 'p'}}, {'date': '2027-05-01', 'title': 'A', 'text': 'a'}]
+for day, want in (('2027-05-03T04:00:59+00:00', 'Coming up: B, D, C | So far: (C), (B), (D), A'), ('2027-05-03T04:01:01+00:00', 'Coming up: C | So far: (C), B, D, A'),
+                  ('2027-05-04T04:01+00:00', 'So far: C, B, D, A')):
     page_ = updates(datetime.datetime.fromisoformat(day), made)
     got = ' | '.join(f'{head}: ' + ', '.join(t if sight else f'({t})' for h, sight, _, t, _ in posts_on(page_) if h == head) for head in re.findall('<h2>(.*?)</h2>', page_))
     check(got == want, f'updates.html on {day}: {got}, not {want}, those out of sight in brackets')
     check('<h3>B</h3><p>b &amp; b</p><p>see <a href="about.html">About</a></p>' in page_, f"updates.html on {day}: a post's paragraphs, or a link in one, are wrong")
-# A day's posts are spread over it, by New York's clock, summer and winter (Matt, 29 Dec 2026: two at 12:01 AM and 12:01 PM,
-# three at 12:01 AM, 8:01 AM and 4:01 PM), so a day on which the clocks change has them at those hours too.
-for day, want in (('2027-01-04', ['05:01', '17:01']), ('2027-01-11', ['05:01', '13:01', '21:01']), ('2027-02-01', ['05:01']), ('2027-07-04', ['04:01', '12:01', '20:01']), ('2027-03-14', ['05:01', '16:01'])):
-    got = [live_at(day, n, len(want)) for n in range(len(want))]
-    check([f'{x:%Y-%m-%d %H:%M:%S}' for x in got] == [f'{day} {x}:00' for x in want], f"{day}: its {len(want)} posts go live at {[f'{x:%d %H:%M:%S}' for x in got]}, in UTC, not at {want}")
+# A day's posts all go live at 12:01 AM by New York's clock, summer and winter and on the days it changes (Matt, 30 Dec 2026),
+# each a second after the one under it, for the readers that sort the feed by time.
+for day, want in (('2027-01-04', '05:01'), ('2027-07-04', '04:01'), ('2027-03-14', '05:01'), ('2027-11-07', '04:01')):
+    got = [f'{live_at(day, n):%Y-%m-%d %H:%M:%S}' for n in range(3)]
+    check(got == [f'{day} {want}:0{n}' for n in range(3)], f'{day}: its posts go live at {got}, in UTC, not at {want}')
 # What a post can have, on one made up: a title in italics, a link to a station, to an account of the site's and to a page, a
 # picture by day and by night, and, as it announces 840's two stations and 558, a ticket to each place on the dial.
 page_ = updates(datetime.datetime.fromisoformat('2027-05-04T04:01+00:00'), [{'date': '2027-05-03', 'title': "*Gunsmoke* & more", 'picture': {'name': 'it', 'alt': 'A "boot" & a hat'},
@@ -317,8 +317,8 @@ for name, e in pops.items():
     left = at + POP_DAYS * 86400 - now().timestamp()  # of its day, which can end between the build and this check
     check(len(due) == (left > 0) or (len(due) == 1 and left > -3600), f'index.html: the pop-up {name} is there {len(due)} times')
     check(all((x['at'], x['until'], x['title'], x['text'], x['stations']) == (at, at + POP_DAYS * 86400, typeset(p.get('title') or e['title']), typeset(p['text']), p.get('stations', [])) for x in due), f"index.html: the pop-up {name} isn't as src/updates.json has it")
-turn = sorted((e['popup']['id'] for e in reversed(own)), key=lambda name: pops[name]['date'], reverse=True)  # a day's as their posts go live, the last in the file first
-check([x['id'] for x in shown] == [name for name in turn if name in {x['id'] for x in shown}], f"index.html: its pop-ups, {[x['id'] for x in shown]}, aren't the newest first, and a day's in the order that their posts go live")
+turn = sorted(pops, key=lambda name: pops[name]['date'], reverse=True)
+check([x['id'] for x in shown] == [name for name in turn if name in {x['id'] for x in shown}], f"index.html: its pop-ups, {[x['id'] for x in shown]}, aren't the newest first, and a day's in the file's order")
 version = json.loads((DIST / 'version.json').read_text(encoding='utf-8'))
 check(f"const BUILD = '{version['build']}';" in radio and all(x in shown for x in version['popups']), "version.json: its build or its pop-ups aren't the page's")
 
