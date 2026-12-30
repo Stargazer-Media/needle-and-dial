@@ -28,9 +28,14 @@ def number(words):
     return int(hashlib.blake2b(' '.join(words).encode(), digest_size=3).hexdigest(), 16)
 
 
+def plain_words(text):
+    """What's said as the words that count: without capitals or marks."""
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
 def fours(text):
     """What's said in a stretch, as a number for each four words in a row."""
-    ws = re.findall(r"[a-z0-9']+", text.lower())
+    ws = plain_words(text)
     return {number(ws[k:k + 4]) for k in range(len(ws) - 3)}
 
 
@@ -43,11 +48,20 @@ def sketch(text):
 def timed(words):
     """The same of words that each have the second they start at, [(second, word), ...]: (the sketch, the seconds its numbers'
     four words start at, the first time they're said)."""
-    ws, at = [(t, w) for t, said in words for w in re.findall(r"[a-z0-9']+", said.lower())], {}
+    ws, at = [(t, w) for t, said in words for w in plain_words(said)], {}
     for k in range(len(ws) - 3):
         at.setdefault(number(w for _, w in ws[k:k + 4]), ws[k][0])
     least = sorted(at)[:NUMBERS]
     return least, [round(at[n], 1) for n in least]
+
+
+def places(said):
+    """Where a recording has each four words in a row, all through it: {their number: [(the second, the first word's place),
+    ...]}. said is its words as plain_words() has them, each with the second it starts at."""
+    out = defaultdict(list)
+    for k in range(len(said) - 3):
+        out[number(w for _, w in said[k:k + 4])].append((said[k][0], k))
+    return out
 
 
 RATES = sorted((1 + n / 250 for n in range(round(-250 * SPEED), round(250 * SPEED) + 1)), key=lambda r: abs(r - 1))
@@ -62,6 +76,23 @@ def in_step(pairs, rate, off_by=OFF):
             first += 1
         most = max(most, n - first + 1)
     return most
+
+
+def inside(part, at, where):
+    """How much of a stretch of one recording another has, heard right through: (the second of the other that the stretch
+    would start at, the most of its numbers that are said there as far apart as in the stretch, at any one rate). part has
+    the stretch's numbers and at when each is said in it; where is the other's places()."""
+    pairs, best = [(x, y, n) for n, x in zip(part, at, strict=True) for y, _ in where.get(n, ())], (None, frozenset())
+    for rate in RATES:
+        by, first, having = sorted((y - rate * x, n) for x, y, n in pairs), 0, Counter()
+        for off, n in by:
+            having[n] += 1
+            while off - by[first][0] > 2 * OFF:
+                having[by[first][1]] -= 1
+                first += 1
+            if having[n] == 1 and sum(c > 0 for c in having.values()) > len(best[1]):
+                best = by[first][0], frozenset(k for k, c in having.items() if c)
+    return best
 
 
 def pace(parts):

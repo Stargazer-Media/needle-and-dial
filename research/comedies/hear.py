@@ -62,7 +62,7 @@ import copies  # noqa: E402
 RATE = 32000  # samples a second to measure at: nothing here has a voice above 16 kHz
 PLACES, STRETCH = (0.22, 0.5, 0.78), 20  # where in a copy it's measured, and the seconds of each
 OPENING, MIDDLE = 90, 60  # seconds heard of the one picked, from its start and from its middle
-PIECE = 30  # seconds the recognizer takes in at a time
+PIECE, AT_ONCE = 30, 16  # seconds the recognizer takes in at a time, and how many such pieces side by side
 EVERY = 8  # the most copies heard of a broadcast whose recording is another date's too
 HOURS = 4.6  # how long a share may run
 # A later station's, collector's or podcast's introduction, by words that the programs themselves don't use: "it brings back
@@ -282,7 +282,7 @@ def spoken(ears, stretches, rate):
         pieces += [{'start': now + t, 'end': now + min(t + PIECE, secs)} for t in range(0, math.ceil(secs), PIECE)]
         now += secs
     out = [[] for _ in stretches]
-    for s in ears.transcribe(np.concatenate(stretches), language='en', beam_size=1, word_timestamps=True, clip_timestamps=pieces, batch_size=len(pieces))[0]:
+    for s in ears.transcribe(np.concatenate(stretches), language='en', beam_size=1, word_timestamps=True, clip_timestamps=pieces, batch_size=min(len(pieces), AT_ONCE))[0]:
         for w in s.words or ():
             n = bisect.bisect(begins, w.start + 0.01) - 1
             out[n].append((w.start - begins[n], w.word))
