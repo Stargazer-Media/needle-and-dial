@@ -48,9 +48,10 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50
 .mark input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--stock)}
 .mark.bad input:checked+span{background:var(--stop);border-color:var(--stop);color:light-dark(#fff6e6,#2a191c)}
 textarea{font:16px Archivo,Arial,sans-serif;width:100%;min-height:44px;padding:9px 10px;border:2px solid var(--rule);background:transparent;color:var(--ink);border-radius:0;resize:vertical}
+textarea::placeholder{color:var(--soft);opacity:1}
 button:focus-visible,a:focus-visible,textarea:focus-visible,.mark input:focus-visible+span{outline:3px solid var(--stop);outline-offset:2px}
 footer{color:var(--soft);font-size:15px;padding-block:20px 28px;border-top:2px solid var(--ink)}
-footer p{max-width:68ch;margin:0 0 8px}
+footer p{max-width:54ch;margin:0 0 8px}
 .sum{position:sticky;bottom:0;background:var(--ink);color:var(--stock);padding:10px max(2.4vw,16px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .sum output{flex:1 1 240px;font-size:15px;line-height:1.35;max-height:4.2em;overflow:auto}
 .sum button{border-color:var(--stock)}
