@@ -121,11 +121,14 @@ def load(name):
 MORE = os.path.join(HERE, 'more.json')  # series Matt asked for more of (5 Dec), by station: the uploads of them to add
 # Files a set holds that aren't its series': a Phil Harris show among the OTRR's 2000 Plus singles, and among Sam Spade's
 # the BBC's programs of decades later, a half hour about him and a Maltese Falcon in four parts that's on sale today
-# (Matt took all five off, 28 Dec 2026).
+# (Matt took all five off, 28 Dec 2026). And The Halls of Ivy's audition of June 1949, with other actors, which was on
+# the air twice: the broadcasts began on 6 January 1950.
 NOT_THE_SERIES = {('OTRR_2000_Plus_Singles', 'subtest/Phil Harris 47-01-19 (017) Interior Decorator.mp3'),
                   ('OTRR_Sam_Spade_Singles', 'BbcSamSpade-TheOriginalPrivateEye.mp3'),
                   *(('OTRR_Sam_Spade_Singles', f'BbcSaturdayNightTheater-D.HammettsMalteseFalcon{n}-4.mp3') for n in range(1, 5)),
-                  ('OTRR_Harris_Faye_Singles', '01 Alice Faye Audio Bio.mp3'), ('OTRR_Harris_Faye_Singles', '02 Phil Harris Audio Bio.mp3')}  # told by someone of our own day
+                  ('OTRR_Harris_Faye_Singles', '01 Alice Faye Audio Bio.mp3'), ('OTRR_Harris_Faye_Singles', '02 Phil Harris Audio Bio.mp3'),  # told by someone of our own day
+                  ('OTRR_Halls_Of_Ivy_Singles', 'HallsOfIvy49-06-22xxxDrHallsReappointment.mp3'),
+                  ('c6fe9c6f-c1b6-4c81-be7a-38b0a2c27405', '4f2c4e1a2f1a3f9b08e1280f09fce760a7a92f91ddbb55e21c09e0d697ea359c.mp3')}
 
 
 def more():
