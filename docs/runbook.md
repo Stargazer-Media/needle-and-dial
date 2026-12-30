@@ -186,6 +186,13 @@ A station's weather is the same, a report a station a day in `catalog/weather.js
 week on the air, the station's ads and interludes are dealt again from that moment). A station without a report for a day
 fills its gaps as it did before there was any.
 
+## Keep an emergency alert off the air
+
+An old tornado warning shouldn't play on a day of real ones. In `alerts/kotw.md` or `alerts/wemp.md`, change that alert's
+`airs` line to `none`, or take the one date out of a test's, and merge it: the page has no more of it once the site is
+published ([alerts.md](alerts.md)). A page already open loads the new build when the radio is next turned off, so somebody
+listening through may still hear it.
+
 ## Act on a takedown or a report
 
 Rights holders and listeners report through the Report link on the radio's card, or by mail to reports@ or

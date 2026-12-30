@@ -112,7 +112,7 @@ function startSeg(S, c, cont) {
   else { const k = clip('interval', S); carry(k.url, 'interval', c.start, k.len, true, what); }
   clip('id', S); clip('interval', S); annAhead(S, c);
   setMediaSession(S, seg);
-  if (!justTold()) $('#sr').textContent = S.call + ' ' + S.fRest + ': ' + describe(S, seg).title;
+  if (!justTold() && !alerting()) $('#sr').textContent = S.call + ' ' + S.fRest + ': ' + describe(S, seg).title;
   if (lost) { dlog(`${S.call}: “${seg.t}” follows a part that wouldn’t load`); startFiller('the part before it would not load'); }
 }
 function warmNext(c) {
@@ -165,7 +165,7 @@ function levels(S, s) {
   const skyOn = !!(locked && S.sky && A.g), sky = skyOn ? skyFade(nowS()) : 1, sunk = skyOn ? 1 - sky : 0; // sunk: how far it has faded, 0 to 0.55
   if (A.g) { ramp(A.sig.gain, on * sky, skyOn ? 0.25 : 0.05); ramp(A.g.gain, A.fade * A.lvl, A.fade ? 0.05 : 1.2); }
   else {
-    const v = MUTE ? 0 : Math.min(1, on * A.fade * A.lvl * R.vol * R.vol * sleepGain()), mu = MUTE || !locked; if (Math.abs(A.el.volume - v) > 0.005) A.el.volume = v; if (A.el.muted !== mu) A.el.muted = mu;
+    const v = MUTE ? 0 : Math.min(1, on * A.fade * A.lvl * R.vol * R.vol * sleepGain()), mu = MUTE || !locked, under = mu || !!alerting(); if (Math.abs(A.el.volume - v) > 0.005) A.el.volume = v; if (A.el.muted !== under) A.el.muted = under; // under an alert, silent
     const vv = MUTE ? 0 : Math.min(1, on * R.vol * R.vol * sleepGain()); if (A.voice) { if (Math.abs(A.voice.volume - vv) > 0.005) A.voice.volume = vv; if (A.voice.muted !== mu) A.voice.muted = mu; } // the soft ID's player
   }
   const n = (am ? (R.tone === 'am' ? 0.035 : 0) : 0) + (am ? 0.4 : sw ? 0.3 : 0.28) * Math.pow(1 - s, 1.7) + (skyOn ? (0.015 + 0.06 * sunk) * on : 0);
