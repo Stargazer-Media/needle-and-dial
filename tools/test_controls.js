@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 // The radio in the hand, on the built page in headless Chrome: what a finger, a mouse, a wheel and a few keys do to the
-// dial, the knob, the volume and the presets; the ways around the site while the radio plays; and how the first screen
-// and the ticket fit. The keyboard and the screen reader are Gate C's (tools/gate_c.js), and what's heard is the
-// playback checks' (tools/test_playback.js). Each of these was wrong, or nearly, when the design was gone over in
+// dial, the knob, the volume and the presets; the ways around the site while the radio plays; and how the first screen,
+// the poster and the ticket fit. The keyboard and the screen reader are Gate C's (tools/gate_c.js), and what's heard is
+// the playback checks' (tools/test_playback.js). Each of these was wrong, or nearly, when the design was gone over in
 // December 2026: a needle that ran ahead of the finger, a scroll that retuned the radio, a link that turned it off.
 //
 //   node tools/test_controls.js [words]     (only the checks whose names hold the words; build first with tools/build.py)
@@ -228,6 +228,32 @@ const CHECKS = [
     }
     return wrong.join('; ');
   }]),
+  // On the poster the words, the call letters and the building each have a place of their own. In December 2026 a window
+  // half a computer's screen wide had the frequency printed over the call letters, or the letters up against the line about
+  // the site, and the building no bigger than a stamp's. (On a phone they share: the building stands behind the words.)
+  ["every station's words, call letters and building keep clear of each other on the poster, whatever the window", ['desk'], async ({ page }) => {
+    const wrong = [];
+    for (const [width, height] of [[600, 501], [683, 641], [768, 740], [1024, 698], [600, 900], [768, 954], [864, 920], [960, 911], [960, 950], [1079, 1049], [600, 1100], [820, 1180], [1024, 1292], [1080, 740]]) {
+      await page.setViewportSize({ width, height });
+      wrong.push(...await page.evaluate(async () => {
+        const { STATIONS, R, holds, sweepTo } = window.SKY, bad = [], frame = () => new Promise((r) => requestAnimationFrame(r)), box = (s) => document.querySelector(s).getBoundingClientRect();
+        const lines = (s) => { const g = document.createRange(); g.selectNodeContents(document.querySelector(s)); return [...g.getClientRects()].filter((r) => r.width > 1); };
+        const meet = (a, b, gap) => a.left < b.right + gap && b.left < a.right + gap && a.top < b.bottom + gap && b.top < a.bottom + gap;
+        for (const S of STATIONS.filter((x) => holds(x, Date.now() / 1000))) {
+          sweepTo(S.band, S.f, 1); for (let n = 0; n < 90 && (R.band !== S.band || Math.abs(R.f[S.band] - S.f) > 1e-6); n++) await frame();
+          // The letters stand on the foot of their room, as large as it lets them; the building's box has air of its own.
+          const call = new Image(); call.src = `posters/${S.key}-call.svg`; await call.decode();
+          const tall = call.naturalHeight / call.naturalWidth, room = box('#room'), w = Math.min(room.width, room.height / tall), art = box('#art'), side = Math.min(art.width, art.height);
+          const parts = [['the line about the site', [...lines('header.top .sub'), ...lines('header.top .clock')], 3], ['the call letters', [new DOMRect(room.left, room.bottom - w * tall, w, w * tall)], 3], ['the frequency and the name', lines('#num'), 3], ['the building', [art], 0]];
+          const out = parts.flatMap(([a, A, p], i) => parts.slice(i + 1).filter(([, B, q]) => A.some((x) => B.some((y) => meet(x, y, Math.min(p, q))))).map(([b]) => `${a} on ${b}`));
+          if (!document.querySelector('#num i')) out.push('no name under its call letters'); if (side < box('#poster').height * .3) out.push(`a building ${Math.round(side)} px tall`);
+          if (out.length) bad.push(`${S.key} at ${innerWidth} by ${innerHeight}: ${out.join(', ')}`);
+        }
+        return bad;
+      }));
+    }
+    return wrong.slice(0, 5).join('; ') + (wrong.length > 5 ? `; and ${wrong.length - 5} more` : '');
+  }],
   // The ticket is one height whatever it says, and no line on it is cut through: each is all there, or not there.
   ['every station fits the ticket, no line cut through', ['phone', 'desk'], async ({ page }) => {
     const tall = new Set(), wrong = [];

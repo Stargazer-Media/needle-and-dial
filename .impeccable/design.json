@@ -344,6 +344,14 @@
     "value": "1079px"
    },
    {
+    "name": "tablet-upright",
+    "value": "1050px tall or more, 6/7 or narrower, 600 to 1079px wide"
+   },
+   {
+    "name": "low-tablet",
+    "value": "501 to 899px tall, 600 to 1079px wide"
+   },
+   {
     "name": "narrow-tablet",
     "value": "759px"
    },
