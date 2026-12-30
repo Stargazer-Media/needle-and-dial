@@ -127,20 +127,20 @@ send back his own version, and that goes in. A slip in it, of the pen or of fact
 Its `date` is the day it goes live, at 12:01 AM Eastern. Until then the page keeps it out of sight, so it can go in
 weeks ahead (`"soon": true` lists it under Coming up in the meantime).
 
-- **Several on one day are spread over it**, by themselves ("stagger them to avoid overwhelming users' feeds"): of two,
-  the second goes live at 12:01 PM Eastern, and of three, the others at 8:01 AM and 4:01 PM. The file has the newest at
-  the top, so the lowest of a day's goes first.
-- **A new station's** is its first day, and it's the lowest of that day's, so that the post is there a minute after the
-  station. (On 11 January 2027 Matt had the welcome go before 840's.)
-- **A feature's** is the day it's merged, so that its post goes live with it, or in its turn if that day has others. If
-  the merge slips to another day, date it again first. In the evening there isn't a day left for the pop-up. So the post
-  keeps the day and has the pop-up's name (`"popup": "rss"`), and the pop-up goes in an entry of its own, dated the day
-  after, with only a date and a `popup`, which then needs a title.
+- **Several on one day go live together** (30 December 2026: "if there are multiple posts scheduled for a day, publish
+  them all at 12:01 am Eastern"). They're on the page in the file's order, so the one that matters most goes at the top
+  of its day's, as a new station's does. (On 11 January 2027 the welcome is over 840's.)
+- **A new station's** is its first day, so that the post is there a minute after the station.
+- **A feature's** is the day it's merged, so that its post goes live with it. If the merge slips to another day, date it
+  again first. In the evening there isn't a day left for the pop-up. So the post keeps the day and has the pop-up's name
+  (`"popup": "rss"`), and the pop-up goes in an entry of its own, dated the day after, with only a date and a `popup`,
+  which then needs a title.
 - **A feature that's merged ahead**, as a holiday's programs or the emergency alerts were, has the day listeners first
   have it.
 
 The site's RSS feed has it soon after the page ([how](workflows.md#a-posts-day-in-the-rss-feed)). Once it's out, its
-words can still be put right, but leave its date alone: readers know it by that, and would show it again.
+words can still be put right, but leave its date alone, and put another of that day above it, never under it: readers
+know it by its date and its place from the bottom of that day's, and would show it again.
 
 Each update is one of three things, and says which:
 
@@ -169,8 +169,7 @@ To write a pop-up:
 - It shows for a day from 12:01 AM Eastern on its date, and never again. A station's waits by itself until all its
   `stations` are on the dial, so a launch that's hours late holds it back, but one that slips by a day or more needs the
   date moved, or nobody sees it.
-- Two of the same day share the box, from its first minute, whatever time their posts have. The one whose post goes live
-  first is at the top.
+- Two of the same day share the box, in the file's order, as on Updates.
 - Look it over with `?popup=840` after the page's address (`?popup=pirates,classics` for two), by day and by night, on
   a phone too. `tools/test_popups.js` opens each on nine screens, and those of a day together. It asks for a line to
   spare, since Safari may take one more for the same words than Chrome does.

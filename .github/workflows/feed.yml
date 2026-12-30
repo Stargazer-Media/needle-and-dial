@@ -1,8 +1,8 @@
-# Puts a post in the site's RSS feed in its time (29 Dec 2026). The Updates page shows each post by itself, from 12:01 AM
-# Eastern on its day or from later that day, however long ago the site was built, but the feed is a file (tools/feed.py), and
-# has the post only once the site is published after that. So this looks every three hours for a post whose time has come that
-# the live feed hasn't got, and if there's one it starts CI on main, which publishes the site. Nearly always there's none, or a
-# merge has put it there already, and the look takes seconds.
+# Puts a post in the site's RSS feed on its day (29 Dec 2026). The Updates page shows each post by itself, from 12:01 AM
+# Eastern on its day, however long ago the site was built, but the feed is a file (tools/feed.py), and has the post only once
+# the site is published after that. So this looks every three hours for a post whose day has come that the live feed hasn't
+# got, and if there's one it starts CI on main, which publishes the site. Nearly always there's none, or a merge has put it
+# there already, and the look takes seconds.
 name: Post to the feed
 
 on:

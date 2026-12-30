@@ -277,9 +277,9 @@ def about(k, pd, last):
 
 # ---- Updates ---------------------------------------------------------------------------------------------------------
 # A post waits for 12:01 AM on its day, by New York's clock (Matt, 29 Dec 2026), and its pop-up with it: a new station has been
-# on the air for a minute by then. A day's posts are spread over the day (live_at). The page has each from the build before,
-# out of sight, and SHOW shows it in its time, however long ago the site was last built. One that's under Coming up until then
-# goes from there.
+# on the air for a minute by then. A day's go live together (the day after: "if there are multiple posts scheduled for a day,
+# publish them all at 12:01 am Eastern"). The page has each from the build before, out of sight, and SHOW shows it in its time,
+# however long ago the site was last built. One that's under Coming up until then goes from there.
 LIVE = 60  # seconds into its day
 SHOW = """(() => { const now = Date.now() / 1000, soon = document.getElementById('soon');
   for (const post of document.querySelectorAll('article')) { const due = post.dataset.live <= now; if (post.closest('#past')) post.hidden = !due; else if (due) post.remove(); }
@@ -295,13 +295,13 @@ def read_updates():
 
 def popups():
     """The updates that show themselves in a box over the radio, once each (popup, in src/updates.json; the page's
-    part of it is src/page/19-popup.js), newest first, those past showing left out. Two of a day share the box, and the
-    one whose post goes live first (posts) is at its top: a new station's, whose post is there from the day's first
-    minute. Each has its name (id), which a browser keeps once its box has been closed; when it shows from and until, in
-    seconds since 1970, from 12:01 AM Eastern on its day (LIVE); its title, the update's unless it has its own, and its
-    words; its stations; and its link, words and a place on the page, if it has one."""
+    part of it is src/page/19-popup.js), newest first, those past showing left out. Two of a day share the box, in the
+    file's order, as their posts are on Updates. Each has its name (id), which a browser keeps once its box has been
+    closed; when it shows from and until, in seconds since 1970, from 12:01 AM Eastern on its day (LIVE); its title, the
+    update's unless it has its own, and its words; its stations; and its link, words and a place on the page, if it has
+    one."""
     out = []
-    for e in reversed(read_updates()):
+    for e in read_updates():
         if isinstance(e.get('popup'), dict):  # one of its own; a name there is another update's, which speaks for this one too
             p, day = e['popup'], datetime.date.fromisoformat(e['date'])
             into = datetime.timedelta(days=day.weekday())  # its week's Monday to it: the clocks change after a Sunday's midnight
@@ -366,25 +366,24 @@ def ticket_office(post):
     return f'<div class="tunes">{out}</div>' if out else ''
 
 
-def live_at(day, nth=0, of=1):
-    """When a day's posts go live, in UTC: the first at 12:01 AM in New York (LIVE), and the others spread evenly over the day,
-    so that nobody's reader has them all at once (Matt, 29 Dec 2026). Of two the second is at 12:01 PM, and of three the
-    others are at 8:01 AM and 4:01 PM."""
-    clock = datetime.datetime.combine(datetime.date.fromisoformat(day), datetime.time()) + datetime.timedelta(seconds=LIVE + 86400 * nth // of)
+def live_at(day, nth=0):
+    """When a day's posts go live, in UTC: at 12:01 AM in New York (LIVE), but each a second after the one under it (nth, from the
+    bottom), as an RSS reader puts them in order by their times."""
+    clock = datetime.datetime.combine(datetime.date.fromisoformat(day), datetime.time()) + datetime.timedelta(seconds=LIVE + nth)
     return clock.replace(tzinfo=ZoneInfo('America/New_York')).astimezone(datetime.timezone.utc)
 
 
 def posts(entries):
-    """src/updates.json's posts, the entries with a text, newest first, as the file has them: of a day's, the last there goes
-    live first. Each has when it does (live), and its place on Updates (at), the address that the feed gives it too
-    (tools/feed.py): its day, and from a day's second post on a number. So a post keeps its place when another goes in above
-    it, or its words change, and a reader that has shown it doesn't take it for a new one."""
-    out, days, had = [], collections.Counter(e['date'] for e in entries if 'text' in e), collections.Counter()
+    """src/updates.json's posts, the entries with a text, newest first, and a day's in the file's order. Each has when it goes
+    live (live), and its place on Updates (at), the address that the feed gives it too (tools/feed.py): its day, and with
+    others of that day under it, a number. So a post keeps its place when another goes in above it, or its words change, and
+    a reader that has shown it doesn't take it for a new one."""
+    out, had = [], collections.Counter()
     for e in reversed([e for e in entries if 'text' in e]):
         day, nth = e['date'], had[e['date']]
-        out.append(dict(e, live=live_at(day, nth, days[day]), at=day + (f'-{nth + 1}' if nth else '')))
+        out.append(dict(e, live=live_at(day, nth), at=day + (f'-{nth + 1}' if nth else '')))
         had[day] += 1
-    return sorted(reversed(out), key=lambda e: e['live'], reverse=True)
+    return sorted(out, key=lambda e: e['live'], reverse=True)
 
 
 def updates(t, entries):
@@ -394,7 +393,7 @@ def updates(t, entries):
     heading in sight is the way to the feed (Matt, 29 Dec 2026), which each has, as the first goes once nothing is coming
     up."""
     news = posts(entries)
-    ahead = sorted((e for e in news if e['live'] > t and e.get('soon')), key=lambda e: e['live'])
+    ahead = sorted((e for e in news if e['live'] > t and e.get('soon')), key=lambda e: e['date'])
     fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %B %Y')  # noqa: E731
     head = lambda title: f'<header><h2>{title}</h2><p class="rss"><a href="{FEED}">{logo("RSS")}Follow by RSS</a></p></header>'  # noqa: E731
     item = lambda e, more='', way=ticket_office: (f'<article data-live="{e["live"].timestamp():.0f}"{more}><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731

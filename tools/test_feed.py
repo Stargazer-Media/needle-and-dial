@@ -3,10 +3,10 @@
 """The site's RSS feed (tools/feed.py): python3 tools/test_feed.py, after python3 tools/build.py
 
 The built feed has the posts of src/updates.json that were out when it was built, whole, and none of the others; a post goes in
-at 12:01 AM Eastern, summer and winter, or, where its day has more than one, in its turn; it keeps its name whatever goes in
-around it or is done to its words, so no reader shows it twice; its links and its picture have whole addresses; what a browser
-shows of the feed has everything it names; and what .github/workflows/feed.yml asks, which posts the live feed lacks, is
-answered right, once the next has gone live if that's soon.
+at 12:01 AM Eastern, summer and winter, with the others of its day; it keeps its name whatever goes in above it or is done to
+its words, so no reader shows it twice; its links and its picture have whole addresses; what a browser shows of the feed has
+everything it names; and what .github/workflows/feed.yml asks, which posts the live feed lacks, is answered right, once the
+next has gone live if that's soon.
 """
 import contextlib
 import datetime
@@ -95,10 +95,10 @@ check(two['description'] == (f'<p><img src="{HOME}icons/posts/it.webp" width="12
 check('noindex' in rss.feed(when(NOON), made, False) and 'noindex' not in rss.feed(when(NOON), made, True), "search engines are asked to leave it out after the launch, or aren't before it")
 names = {i['title']: i['guid'] for i in make(NOON)}
 more = [{'date': '2027-07-01', 'title': 'Another', 'text': 'n'}] + [dict(e, title='Two, in other words') if e.get('title', '').startswith('Two') else e for e in made]
-check([i['title'] for i in make(NOON, more)] == ['Two, in other words', 'Early'], "a day's second post doesn't wait for 12:01 PM")
-after, times = ({i['title']: i[k] for i in make('2027-07-01T16:01', more)} for k in ('guid', 'pubDate'))
+check([i['title'] for i in make('2027-07-01T04:01:01', more)] == ['Another', 'Two, in other words', 'Early'], "a day's posts aren't all there at 12:01 AM, in the file's order")
+after, times = ({i['title']: i[k] for i in make(NOON, more)} for k in ('guid', 'pubDate'))
 check(after['Two, in other words'] == names[TWO] == f'{HOME}updates.html#2027-07-01' and after['Early'] == names['Early'] and after['Another'] == f'{HOME}updates.html#2027-07-01-2', f'a post changes its name when another goes in above it, or its words change: {names}, then {after}')
-check([times['Another'], times['Two, in other words'], times['Early']] == ['Thu, 01 Jul 2027 16:01:00 GMT', two['pubDate'], early['pubDate']], f"a day's second post isn't twelve hours after its first, or moves its time: {times}")
+check([times['Another'], times['Two, in other words'], times['Early']] == ['Thu, 01 Jul 2027 04:01:01 GMT', two['pubDate'], early['pubDate']], f"a day's upper post isn't a second after the one under it, or moves its time: {times}")
 
 # 5. What the live feed lacks (feed.py due), from a site of our own: nothing on most days; what has come since it was
 # published; all of it where there's no feed; and no answer from a site that's away.
@@ -141,7 +141,7 @@ check((code, said) == (0, []) and "can't be read" in why, f"a site that's away: 
 server.shutdown()
 
 # 6. Its wait (feed.py due 330): until a second past the next post's time, if that's no further off than it was told.
-for at, want in (('2027-07-01T22:30', None), ('2027-07-01T22:31', 330 * 60 + 1), ('2027-07-02T04:00', 61), ('2027-07-02T04:01', None), ('2027-01-04T05:00', 61), ('2027-07-01T16:00', 61)):
+for at, want in (('2027-07-01T22:30', None), ('2027-07-01T22:31', 330 * 60 + 1), ('2027-07-02T04:00', 61), ('2027-07-02T04:01', None), ('2027-01-04T05:00', 61), ('2027-07-01T04:00', 61), ('2027-07-01T16:00', None)):
     slept, rss.now = [], lambda at=at: when(at)
     with contextlib.redirect_stderr(io.StringIO()):
         rss.wait_for_next(more, 330, slept.append)
