@@ -75,7 +75,7 @@ def faint(q, words):
     return clean < FAINT[0] or top < FAINT[1] or ((clean < DULL[0] or top < DULL[1]) and words[1] < 60)
 
 
-def settled(rows, wrong=None, again=(), one=(), clock=None):
+def settled(rows, wrong=None, again=(), one=(), clock=None, named=(), same=()):
     """Which copy each of a series' broadcasts is played from, {its place in rows: (the place of the broadcast the copy was
     under, the copy's number)}; those with only another's recording, {its place: that other's}; and the copies under each
     that turned out to be another's, {its place: {the copy's number}}.
@@ -90,13 +90,17 @@ def settled(rows, wrong=None, again=(), one=(), clock=None):
     it, whichever date that was under: a wrong date, or a title with no date, may be on the best there is, and so may one where
     the recognizer missed the name that it made out in another. again has the pairs of dates (or of the titles of those with
     none) that are two broadcasts of one script and not one recording, and one the dates (or numbers) whose recordings are all
-    of one broadcast, though they don't sound it."""
+    of one broadcast, though they don't sound it. named has the pairs of places in rows whose titles are alike (namesakes()):
+    their openings alone, or their middles, are sign enough that they're one (alike.groups' known). same has the pairs of dates
+    (or titles) that are one recording by what's said in them, read by eye, though too little of it is heard in both."""
     heard = [(n, h) for n, r in enumerate(rows) for h in r['heard'] if h['n'] in r['clear']]
     of, copies_of = defaultdict(list), defaultdict(list)  # {(a broadcast, a recording): what was heard of it there}, {a recording: [(a broadcast, what was heard of it there)]}
     on = {hear.when(r['b']) or r['b']['t']: n for n, r in enumerate(rows)}
-    known, apart = {(on[a], on[b]) for a, right in (wrong or {}).items() for b in right if a in on and b in on}, {(on[a], on[b]) for a, b in again if a in on and b in on}
-    same = [n for n, r in enumerate(rows) if hear.when(r['b']) in one]
-    for (n, h), group in zip(heard, alike.groups([(n, h['sketch'], h.get('at')) for n, h in heard], known, apart, same), strict=True):
+    known = {(on[a], on[b]) for a, right in (wrong or {}).items() for b in right if a in on and b in on} | set(named)
+    apart = {(on[a], on[b]) for a, b in again if a in on and b in on}
+    whole = [n for n, r in enumerate(rows) if hear.when(r['b']) in one]
+    alone = [(on[a], on[b]) for a, b in same if a in on and b in on]
+    for (n, h), group in zip(heard, alike.groups([(n, h['sketch'], h.get('at')) for n, h in heard], known, apart, whole, alone), strict=True):
         of[n, group].append(h)
         copies_of[group].append((n, h))
     dates = {group: {rows[n]['b']['d'] for n, _ in its} for group, its in copies_of.items()}
@@ -127,6 +131,15 @@ def settled(rows, wrong=None, again=(), one=(), clock=None):
         if taken.get(group) != n:
             strays[n] |= {h['n'] for h in hs}
     return out, {n: taken[group] for n, group in of if n not in out}, strays
+
+
+def namesakes(name, rows):
+    """The pairs of a series' broadcasts, by their places in rows, that go by one title, one of them or both not on the air:
+    the same show, by its title, under a date that somebody got wrong, or a script the series did again."""
+    import lacking
+    words = lacking.usual(name, lacking.aired()[name])
+    bare = [lacking.bare(r['b']['t'], words) for r in rows]
+    return {(n, m) for n, r in enumerate(rows) if 'air' not in r['b'] for m, other in enumerate(rows) if n != m and ('air' in other['b'] or m > n) and lacking.like(bare[n], bare[m]) >= lacking.SAME}
 
 
 def own(r, strays, right=None):
@@ -171,7 +184,8 @@ def picks(say=None):
                 say.append(f"too faint ({qs[n]['voice'] - qs[n]['floor']:.0f} dB, {qs[n]['top']} kHz, {cs[n]['k']} kb/s): {what}")
                 continue
             rows.append({'b': b, 'cs': cs, 'qs': qs, 'heard': heard, 'clear': clear, 'whole': hear.whole(cs, b['slot'], qs), 'what': what})
-        chosen, twins, strays = settled(rows, cfg.get('wrong'), cfg.get('again', ()), cfg.get('one', ()), cfg.get('clock'))
+        chosen, twins, strays = settled(rows, cfg.get('wrong'), cfg.get('again', ()), cfg.get('one', ()), cfg.get('clock'),
+                                       namesakes(name, rows) if copies.WHICH == 'older' else (), cfg.get('twins', ()))
         for n, other in sorted(twins.items()):
             both = 'air' in rows[n]['b']  # which only another on the air goes before
             why['on the air twice' if both else 'on the air already' if 'air' in rows[other]['b'] else 'a recording again'] += 1

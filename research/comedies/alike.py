@@ -19,6 +19,8 @@ RARE = 6  # a number is rare if this many of its series' dates have it, or fewer
 EACH, BOTH = 0.15, 0.5  # of the rare numbers: how many the opening must share and the middle too, and the two together
 SPEED, OFF, KEPT = 0.13, 0.3, 0.75  # how much slower or faster one copy of a recording may run than another; how many seconds a word may be off what that
 # makes it, the recognizer's own slips; and how many of the words the two share, of 1, keep to it: fewer, and it's another performance of the script
+CLOSE, NEAR = 0.12, 0.65  # and in each stretch by itself, how close most of them come where it's one recording: a sponsor's message read again a week later keeps
+# to within OFF for the most part, but not to that
 ALONE = 0.3  # or how many one of the two, of a pair there's another reason to think is one (groups' known)
 
 
@@ -48,12 +50,15 @@ def timed(words):
     return least, [round(at[n], 1) for n in least]
 
 
-def in_step(pairs, rate):
+RATES = sorted((1 + n / 250 for n in range(round(-250 * SPEED), round(250 * SPEED) + 1)), key=lambda r: abs(r - 1))
+
+
+def in_step(pairs, rate, off_by=OFF):
     """The most of the words that two recordings share that are said as far apart in one as in the other, once its tape runs
     at that rate (1.02: slow by 2 in a hundred), from when each is said in the two."""
     by, first, most = sorted(y - rate * x for x, y in pairs), 0, 0
     for n, off in enumerate(by):
-        while off - by[first] > 2 * OFF:
+        while off - by[first] > 2 * off_by:
             first += 1
         most = max(most, n - first + 1)
     return most
@@ -67,10 +72,14 @@ def pace(parts):
     many = sum(map(len, parts))
     if many < 8:
         return None
-    rates = sorted((1 + n / 250 for n in range(round(-250 * SPEED), round(250 * SPEED) + 1)), key=lambda r: abs(r - 1))
-    kept = {r: sum(in_step(p, r) for p in parts) for r in rates}
-    best = max(rates, key=kept.get)  # of two as good, the nearer to 1
+    kept = {r: sum(in_step(p, r) for p in parts) for r in RATES}
+    best = max(RATES, key=kept.get)  # of two as good, the nearer to 1
     return round(best, 3), round(kept[best] / many, 2)
+
+
+def closely(parts):
+    """How many of the words, of 1, keep to within CLOSE of the rate that suits their stretch best."""
+    return round(sum(max(in_step(p, r, CLOSE) for r in RATES) for p in parts) / sum(map(len, parts)), 2)
 
 
 def shares(heard):
@@ -97,37 +106,45 @@ def shares(heard):
 
 def performed(a, b):
     """Whether two recordings that share their words are two performances of a script, and not one: whether fewer of the
-    words than KEPT keep time with each other at any one rate (pace()). Only where when they're said is known, and enough of
-    them."""
+    words than KEPT keep time with each other at any one rate (pace()), or fewer than NEAR keep it closely. Only where when
+    they're said is known, and enough of them."""
     if any(len(x) < 3 or not x[2] for x in (a, b)):
         return False
     parts = []
     for x, y in zip(*([dict(zip(ns, at, strict=True)) for ns, at in zip(r[1], r[2], strict=True)] for r in (a, b)), strict=True):
         parts.append([(x[n], y[n]) for n in x if n in y])
     found = pace(parts)
-    return bool(found) and found[1] < KEPT
+    return bool(found) and (found[1] < KEPT or closely(parts) < NEAR)
 
 
-def groups(heard, known=(), apart=(), one=()):
+def groups(heard, known=(), apart=(), one=(), same=()):
     """A number for each recording of a series, the same for those of one broadcast (shares()). Of two under one date, or
     under two that are one broadcast's by somebody else's word (known, pairs of dates), the opening alone is sign enough, or
     the middle: a copy with its start cut off has the same words at another place, and a noisy one half of them misheard.
     apart has pairs of dates that aren't one, however alike: a script the show did again. one has dates whose recordings are
     all of one broadcast, by hand: a copy with the opening commercial and one without can have no words in common there, nor
-    in their middles, which come two minutes apart."""
+    in their middles, which come two minutes apart. same has pairs of dates whose recordings are one for that reason, by hand
+    too: the two of them that are most alike, or the first heard of each."""
     of = list(range(len(heard)))
 
     def first(k):
         while of[k] != k:
             k = of[k]
         return k
-    for (a, b), (opening, middle) in shares(heard).items():
+    alikes = shares(heard)
+    for (a, b), (opening, middle) in alikes.items():
         dates = heard[a][0], heard[b][0]
         if dates in apart or dates[::-1] in apart:
             continue
         said = dates[0] == dates[1] or dates in known or dates[::-1] in known
         if ((min(opening, middle) >= EACH and opening + middle >= BOTH) or (said and max(opening, middle) >= ALONE)) and (dates[0] == dates[1] or not performed(heard[a], heard[b])):
             a, b = sorted((first(a), first(b)))
+            of[b] = a
+    for pair in same:
+        its = [[k for k, (d, *_) in enumerate(heard) if d == date] for date in pair]
+        if all(its):
+            most = max(((x, y) for x in its[0] for y in its[1]), key=lambda two: (max(alikes.get(tuple(sorted(two)), (0,))), -sum(two)))
+            a, b = sorted(map(first, most))
             of[b] = a
     for date in one:
         its = sorted({first(k) for k, (d, *_) in enumerate(heard) if d == date})
