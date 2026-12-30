@@ -236,5 +236,13 @@
    "intro": "<p>Twelve stations give the weather of their own city, on the same date in the year one of their shows comes from, each read by its own announcer. The first day is open below; press a day to open it, or pick one station to hear it day after day.</p>\n<p>There's no need to hear them all. Mark any that should change, with a note if it helps, and send me the line at the bottom.</p>",
    "notes": "<p>A station gives the day's report about once an hour, in the gap after a show, where there's room for it. No show moves to make way.</p>\n<p>Every figure is what NOAA recorded in that city on that date, and the line under each report says what that was. New York before 1954 has no hourly record, so those reports say nothing of the sky or the wind.</p>\n<p>A report marked Change is written or said another way and recorded again, alone, and comes back on this page unmarked. The rest keep their recordings and your marks.</p>"
   }
+ },
+ "alerts": {
+  "840": {
+   "title": "Emergency alerts on 840",
+   "key": "nd-alerts-840",
+   "intro": "<p>A test for each station, and five real warnings of 1999. Each plays as it will on the air, and its words light up as they're read.</p>\n<p>Mark any that should change, with a note if it helps, and send me the line at the bottom.</p>",
+   "notes": "<p>An alert breaks into whatever is on. The program goes silent, runs on underneath, and comes back where it would have been.</p>\n<p>The bells are a teletype's. A real alert has bursts of data and a buzz there, which the FCC allows only in a real emergency or a real test.</p>\n<p>The announcers are the stations' own. The computer reads the Weather Service's own words, shortened, as the machines that took over its broadcasts in the late 1990s did.</p>\n<p>An alert marked Change is recorded again, alone, and comes back on this page unmarked. The rest keep your marks.</p>"
+  }
  }
 }
