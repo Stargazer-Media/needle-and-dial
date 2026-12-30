@@ -89,8 +89,8 @@ def settled(rows, wrong=None, again=(), one=(), clock=None, named=(), same=()):
     recording can be played again, and not before it's made; one with a date before one with none. The other date takes another recording heard under it, if there is one. It's played from the best copy of
     it, whichever date that was under: a wrong date, or a title with no date, may be on the best there is, and so may one where
     the recognizer missed the name that it made out in another. again has the pairs of dates (or of the titles of those with
-    none) that are two broadcasts of one script and not one recording, and one the dates (or numbers) whose recordings are all
-    of one broadcast, though they don't sound it. named has the pairs of places in rows whose titles are alike (namesakes()):
+    none) that are two broadcasts of one script and not one recording (a date paired with itself: two are filed under it), and
+    one the dates (or numbers) whose recordings are all of one broadcast, though they don't sound it. named has the pairs of places in rows whose titles are alike (namesakes()):
     their openings alone, or their middles, are sign enough that they're one (alike.groups' known). same has the pairs of dates
     (or titles) that are one recording by what's said in them, read by eye, though too little of it is heard in both."""
     heard = [(n, h) for n, r in enumerate(rows) for h in r['heard'] if h['n'] in r['clear']]

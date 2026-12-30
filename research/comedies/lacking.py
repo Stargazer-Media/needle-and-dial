@@ -113,11 +113,14 @@ def kept(name, cfg, items):
     or 2 for a holiday's, that wait for their season; 'short' where its longest copy may break off), and with them, if any but a holiday's is lacking, all its shows on the
     air ('air': 'year', or 'season' for one that plays at Christmas or Easter alone, first: 1), each with the one copy that
     plays, and as its set has it ('own': [item, file, seconds, title, date]). One that series.json has a doubt of (hear, wrong)
-    comes with its other copies: where another show's recording plays under its name, its own may be among them."""
+    comes with its other copies, but for those it skips and under the dates it puts right: where another show's recording plays
+    under its name, its own may be among them."""
     lacking = [b for why, b, _ in lacks(name, cfg, items) if not why]
     rates = {**{(i, f[0]): f[2] for i, x in items.items() for f in x['files']}, **{(m['id'], m['f']): m['kbps'] for m in clearer.hear.records() if m.get('kbps')}}
     air, shows, doubted = [], aired()[name] if not all(map(holiday, lacking)) else [], clearer.hear.doubted(cfg)
-    others = clearer.matched(name, shows, clearer.held(name, clearer.config()[name], items)) if any((e['d'] or e['t']) in doubted for e in shows) else [()] * len(shows)
+    fixed, skip = cfg.get('dates', {}), {tuple(x) for x in cfg.get('skip', []) if isinstance(x, list)}  # as copies.gathered() has them
+    held = [{**c, 'd': fixed.get(f"{c['i']}/{c['f']}", fixed.get(c['i'], c['d']))} for c in clearer.held(name, clearer.config()[name], items) if (c['i'], c['f']) not in skip]
+    others = clearer.matched(name, shows, held) if any((e['d'] or e['t']) in doubted for e in shows) else [()] * len(shows)
     lens = clearer.hear.lengths() if shows else {}  # half an hour that its page has down as an hour has nothing at its page's halfway
     for e, cs in zip(shows, others, strict=True):
         i, f, secs = e['now']

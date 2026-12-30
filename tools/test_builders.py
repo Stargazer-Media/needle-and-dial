@@ -566,6 +566,11 @@ pair = [('1949-01-02', [alike.sketch(TALES[0]), alike.sketch(TALES[1])]), ('1951
 for told, want in (({}, 3), ({'known': [('1949-01-02', '1951-05-06')]}, 2), ({'known': [('1949-01-02', '1952-01-01')]}, 3), ({'same': [('1952-01-01', '1949-01-02')]}, 2), ({'same': [('1952-01-01', '1948-01-01')]}, 3)):
     got = len(set(alike.groups(pair, **told)))
     check(got == want, f'three recordings, two with one opening, told {told}: {got} broadcasts, not {want}')
+# A date that series.json pairs with itself (again) has recordings of two performances under it, and only those that keep time
+# are one: told nothing, all of a date's are.
+for (what, words, want), told in ((x, t) for x in SAID for t in ((), {('1949-01-02', '1949-01-02')})):
+    got = len(set(alike.groups([('1949-01-02', *zip(*(alike.timed(ws), alike.timed(ws)), strict=True)) for ws in (first, words)], apart=told)))
+    check(got == (want if told else 1), f"{what} of a show, under the same date{', which has two' if told else ''}: {got} broadcasts")
 # A stretch of one recording is found in the whole of another, cut elsewhere and with its tape running slow; not where the
 # show only has the same words in it, said at other times (alike.inside, for research/comedies/through.py).
 tale = [(1.5 * n, f'spoken{n}') for n in range(400)]
@@ -575,7 +580,7 @@ for what, words, want in (('cut 100 seconds later, and slow by 4 in a hundred', 
     start, step = alike.inside(numbers, seconds, alike.places(words))
     check(len(step) == want if want else len(step) < 8, f'a stretch of a show in the whole of one {what}: {len(step)} of {len(numbers)} words in step, from {start} s')
     check(not want or abs(start - 208) < 1.5, f'a stretch that starts at 208 seconds is found at {start}')
-print(f"the comedies' copies: {len(CHOICES) + len(FAULTS) + len(SAID) + 25} choices tried")
+print(f"the comedies' copies: {len(CHOICES) + len(FAULTS) + 3 * len(SAID) + 25} choices tried")
 
 # An episode that only its story keeps for a holiday (series.json's holiday) is off the year-round schedule, and one whose
 # title or day only seems to be a holiday's is on it (research/library/build.py, picked).
@@ -642,6 +647,7 @@ for key in lib.STATIONS:
     gone, now = ({tuple(x[k][:2]) for x in listed} for k in ('was', 'now'))
     off = {at for x in lib.swaps(key, ('back',)) if (at := tuple(x['now'][:2])) not in now}
     check(not off & on.keys(), f"{key}: {len(off & on.keys())} copies are on the air that the list hasn't any more, such as {sorted(off & on.keys())[:2]}")
+    check(not (other := lib.NOT_THE_SERIES & on.keys()), f"{key}: {len(other)} files on the air aren't their series', such as {sorted(other)[:2]}")
     for x in listed:
         tried += 1
         at = tuple(x['now'][:2])
@@ -715,6 +721,22 @@ rows = lacking.lacks('A Series', cfg, {'a-set': {'title': 'A Series', 'files': [
 got = {f"{b['d'][2:]} {b['t']}": why for why, b, _ in rows}
 check(got == {n: why for n, why in FILES.items() if why is not None}, f'lacking.py: what a series lacks, and why the rest is no loss ({got})')
 check([b['t'] for why, b, _ in rows if not why and lacking.holiday(b)] == ['The Christmas Tree'], 'lacking.py: of those, the one that waits for Christmas')
+# The other copies of a show on the air are to be heard where series.json doubts it (hear), under the dates it puts right and
+# without the files it skips, as those of a show that's lacking are; and one that it names under through is heard right through.
+import through  # noqa: E402
+
+was = lacking.clearer.held, lacking.clearer.config
+lacking.clearer.held = lambda *_: [{'i': 'b-set', 'f': f, 's': 1770, 'k': 64, 't': 'Unknown', 'd': '1950-01-02', 'x': False} for f in ('a.mp3', 'b.mp3', 'c.mp3')]
+lacking.clearer.config = lambda: {'A Series': {}}
+its = lacking.kept('A Series', {**cfg, 'hear': ['1950-01-02', '1950-01-09'], 'dates': {'b-set/b.mp3': '1950-01-09'}, 'skip': [['b-set', 'c.mp3']]}, {'a-set': {'title': 'A Series', 'files': [['A Series 50-02-13 The Salt Marsh.mp3', 1770, 64]]}})
+lacking.clearer.held, lacking.clearer.config = was
+got = {b['d']: [c['f'] for c in b['c'] if c['i'] == 'b-set'] for b in its if 'air' in b and len(b['c']) > 1}
+check(got == {'1950-01-02': ['a.mp3'], '1950-01-09': ['b.mp3']}, f'lacking.py: the other copies of two shows on the air, one with its date put right and one skipped: {got}')
+was = through.copies.series, through.copies.STEM
+through.copies.series, through.copies.STEM = lambda: {'A Series': {'through': ['1950-01-09', 'A Man of Iron']}}, 'older'
+got = {f for _, f in through.picked({(e['i'], e['f']): ('A Series', e['d'], e['t']) for e in shows}, {(e['i'], e['f']): 1770 for e in shows}) if f in {e['f'] for e in shows}}
+through.copies.series, through.copies.STEM = was
+check(got == {'1.mp3', '2.mp3'}, f'through.py: the shows on the air that series.json asks for, by date or title: {got}')
 
 
 def told(d, t, words, clean, air=False):

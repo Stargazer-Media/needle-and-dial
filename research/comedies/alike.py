@@ -135,27 +135,28 @@ def shares(heard):
     return {(a, b): tuple(got[which] / min(len(rare[a][which]), len(rare[b][which])) if got[which] else 0 for which in (0, 1)) for (a, b), got in both.items()}
 
 
-def performed(a, b):
+def performed(a, b, unsure=False):
     """Whether two recordings that share their words are two performances of a script, and not one: whether fewer of the
     words than KEPT keep time with each other at any one rate (pace()), or fewer than NEAR keep it closely. Only where when
-    they're said is known, and enough of them."""
+    they're said is known, and enough of them: else unsure."""
     if any(len(x) < 3 or not x[2] for x in (a, b)):
-        return False
+        return unsure
     parts = []
     for x, y in zip(*([dict(zip(ns, at, strict=True)) for ns, at in zip(r[1], r[2], strict=True)] for r in (a, b)), strict=True):
         parts.append([(x[n], y[n]) for n in x if n in y])
     found = pace(parts)
-    return bool(found) and (found[1] < KEPT or closely(parts) < NEAR)
+    return found[1] < KEPT or closely(parts) < NEAR if found else unsure
 
 
 def groups(heard, known=(), apart=(), one=(), same=()):
     """A number for each recording of a series, the same for those of one broadcast (shares()). Of two under one date, or
     under two that are one broadcast's by somebody else's word (known, pairs of dates), the opening alone is sign enough, or
     the middle: a copy with its start cut off has the same words at another place, and a noisy one half of them misheard.
-    apart has pairs of dates that aren't one, however alike: a script the show did again. one has dates whose recordings are
-    all of one broadcast, by hand: a copy with the opening commercial and one without can have no words in common there, nor
-    in their middles, which come two minutes apart. same has pairs of dates whose recordings are one for that reason, by hand
-    too: the two of them that are most alike, or the first heard of each."""
+    apart has pairs of dates that aren't one, however alike: a script the show did again. A date paired with itself there has
+    recordings of two such broadcasts under it, and only those that keep time with each other are one. one has dates whose
+    recordings are all of one broadcast, by hand: a copy with the opening commercial and one without can have no words in
+    common there, nor in their middles, which come two minutes apart. same has pairs of dates whose recordings are one for
+    that reason, by hand too: the two of them that are most alike, or the first heard of each."""
     of = list(range(len(heard)))
 
     def first(k):
@@ -165,10 +166,11 @@ def groups(heard, known=(), apart=(), one=(), same=()):
     alikes = shares(heard)
     for (a, b), (opening, middle) in alikes.items():
         dates = heard[a][0], heard[b][0]
-        if dates in apart or dates[::-1] in apart:
+        its_own, twice = dates[0] == dates[1], dates in apart or dates[::-1] in apart
+        if twice and not its_own:
             continue
-        said = dates[0] == dates[1] or dates in known or dates[::-1] in known
-        if ((min(opening, middle) >= EACH and opening + middle >= BOTH) or (said and max(opening, middle) >= ALONE)) and (dates[0] == dates[1] or not performed(heard[a], heard[b])):
+        said = its_own or dates in known or dates[::-1] in known
+        if ((min(opening, middle) >= EACH and opening + middle >= BOTH) or (said and max(opening, middle) >= ALONE)) and (its_own and not twice or not performed(heard[a], heard[b], twice)):
             a, b = sorted((first(a), first(b)))
             of[b] = a
     for pair in same:
