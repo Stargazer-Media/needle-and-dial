@@ -188,9 +188,9 @@ fills its gaps as it did before there was any.
 
 ## Keep an emergency alert off the air
 
-An old tornado warning shouldn't play on a day of real ones. In `alerts/kotw.md` or `alerts/wemp.md`, change that alert's
-`airs` line to `none`, or take the one date out of a test's, and merge it: the page has no more of it once the site is
-published ([alerts.md](alerts.md)). A page already open loads the new build when the radio is next turned off, so somebody
+An old tornado warning shouldn't play on a day of real ones, nor a notice about an attack in a war. In the station's file in
+`alerts/`, change that alert's `airs` line to `none`, or take the one date out of a test's, and merge it: the page has no
+more of it once the site is published ([alerts.md](alerts.md#keeping-one-off-the-air)). A page already open loads the new build when the radio is next turned off, so somebody
 listening through may still hear it.
 
 ## Act on a takedown or a report

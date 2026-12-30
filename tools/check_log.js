@@ -240,7 +240,7 @@ function softIds(lines, out) {
   return { ok: !problems.length, problems, count: read.length };
 }
 
-// The emergency alerts on 840 (src/page/07-alerts.js): a line for each, "alert: KOTW “Monthly test”, in 7.9 s, the program
+// The emergency alerts (src/page/07-alerts.js): a line for each, "alert: KOTW “Monthly test”, in 7.9 s, the program
 // silent under it" through Web Audio, "…, from a player of its own, the program muted" on an iPhone, and ", joined 1.6 s
 // in" after a tune-in. Refused, not loaded or not ready in time is a failure; a stop is the listener's, and counted.
 // Null for a log with none.

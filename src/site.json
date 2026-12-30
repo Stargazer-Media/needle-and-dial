@@ -10,5 +10,5 @@
     {"name": "Instagram", "url": "https://www.instagram.com/needleanddial/"},
     {"name": "X", "url": "https://x.com/needleanddial"}
   ],
-  "socialNote": "The site's accounts on other networks, which every page's footer links in this order (tools/ndlib.py, follow). All three are the site's own accounts (27 Dec 2026). Should one ever move, change its address here, and nothing else has to change."
+  "socialNote": "The site's accounts on other networks, which every page's footer links in this order, after its RSS feed (tools/ndlib.py, follow). All three are the site's own accounts (27 Dec 2026). Should one ever move, change its address here, and nothing else has to change."
 }

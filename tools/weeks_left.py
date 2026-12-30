@@ -13,6 +13,7 @@ there. So this counts, for each, the weeks after next week (which Saturday draft
   840's news        catalog/news.json, a week with all its seven days
   the weather       catalog/weather.json, the same
   558's and 87.9's  catalog/am558.json and catalog/fm879.json: laid out months ahead (docs/weekly.md)
+  the alerts        alerts/*.md, whose monthly tests and notices air on dates that somebody wrote there (docs/alerts.md)
 
   python3 tools/weeks_left.py [--now ISO-TIME] [--report dist/weeks-left.md]
 
@@ -31,6 +32,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import alerts  # noqa: E402
 import kotw_week as KW  # noqa: E402
 from ndlib import ROOT, STARTS, by_hand, date_week, now, week_date, week_index  # noqa: E402
 
@@ -84,6 +86,13 @@ def days_ready(days):
     return lambda k: all((datetime.date.fromisoformat(week_date(k)) + datetime.timedelta(days=i)).isoformat() in days for i in range(7))
 
 
+def alerts_ready(found):
+    """The emergency alerts (tools/alerts.py): whether a week is no later than the last test or notice of any station whose copy
+    gives them dates. A weekly test never runs out, and a year at once is plenty to count."""
+    last = [week_index(max(a['airs'])) for _, a, _ in found if a['slug'] in ('test', 'notice') and a['airs']]
+    return lambda k: all(k <= x for x in last)
+
+
 def count(at, tmp):
     """[(what, where its steps are, weeks left, the last of them or None, whether there may be more), ...]"""
     k, start = week_index(at) + 2, lambda key: date_week(STARTS[key])
@@ -94,7 +103,8 @@ def count(at, tmp):
             ("840's news", 'docs/news.md', days_ready(cat['news']['d']), talk, None),
             ("the stations' weather", 'docs/weather.md, "The next batch"', days_ready(cat['weather']['d']), min(date_week(min(cat['weather']['d'])), k), None),
             ("558's shows", 'docs/weekly.md, "87.9\'s and 558\'s weeks"', lambda w: bool(cat['am558']['weeks'].get(week_date(w))), start('am558'), None),
-            ("87.9's shows", 'docs/weekly.md, "87.9\'s and 558\'s weeks"', lambda w: bool(cat['fm879']['weeks'].get(week_date(w))), start('fm879'), None)]
+            ("87.9's shows", 'docs/weekly.md, "87.9\'s and 558\'s weeks"', lambda w: bool(cat['fm879']['weeks'].get(week_date(w))), start('fm879'), None),
+            ("the emergency alerts' dates", 'docs/alerts.md, "What airs"', alerts_ready(alerts.every()[0]), k, 52)]
     return [(what, where, *left(ready, k, first, most), most) for what, where, ready, first, most in rows]
 
 
@@ -118,7 +128,7 @@ def report(rows, at):
         out.append(f"- {'**' if n < LEAST else ''}{what[0].upper()}{what[1:]}: {n}{' or more' if n == most else ''} week{'' if n == 1 else 's'}{till}{'**' if n < LEAST else ''} ({where})")
     if any(n < LEAST for _, _, n, _, _ in rows):
         out += ['', "Nothing stops when these run out. A week of KOTW's or WEMP's that nobody has been through is drafted all the same: KOTW's is about half "
-                "interval signal, and WEMP's shows stop by the clock. Days without their news or weather go without."]
+                "interval signal, and WEMP's shows stop by the clock. Days without their news or weather go without, and so do months without their emergency tests and notices."]
     return '\n'.join(out) + '\n'
 
 
