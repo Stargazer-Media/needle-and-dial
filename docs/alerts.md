@@ -1,7 +1,7 @@
 # Emergency alerts
 
 The American stations break into their programs for emergency alerts, each as a station of the year it keeps would have
-(Matt's idea of 29 Dec 2026, and his calls that day: KOTW and WEMP first, then the seven others that kept such a system). A
+(Matt's idea and calls of 29 Dec 2026: KOTW and WEMP first, then the seven others that kept such a system). A
 station's year is the one its weather goes by ([weather.md](weather.md)); 840's is 1999. The first alert is Free Form's, on
 Tuesday 5 January 2027, at 12:25 PM Central.
 
@@ -72,7 +72,7 @@ could frighten somebody.
 
 Every new American station but a pirate gets alerts like these, if they're appropriate to it. That's a standing order (Matt,
 29 December 2026), so they're planned with the station, and nobody has to ask for them. Which ones goes by the year the
-station keeps, as in the first table above. If it isn't plain that they suit a station, he decides, and he hears each one
+station keeps, as in the first table above. If it isn't plain that they suit a station, Matt decides. Matt hears each one
 before it airs.
 
 1. A line in `STATIONS`, in `tools/alerts.py`: the station as its announcer says it, its year and its time zone. The rest, the
