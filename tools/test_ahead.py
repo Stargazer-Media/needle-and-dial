@@ -95,6 +95,8 @@ MONDAY = '2027-01-11'
 seven = [(datetime.date(2027, 1, 11) + datetime.timedelta(days=i)).isoformat() for i in range(7)]
 check('a week has news with its seven days', W.days_ready(set(seven))(date_week(MONDAY)))
 check('and not with six', W.days_ready(set(seven[:6]))(date_week(MONDAY)), False)
+dated = [(key, {'slug': slug, 'airs': [datetime.datetime.fromisoformat(f'2027-{d}T12:00-06:00') for d in days]}, {}) for key, slug, days in [('a', 'test', ('01-05', '02-23')), ('b', 'notice', ('01-06', '02-03')), ('c', '1999-01-04', ('01-04',)), ('d', 'test', ())]]
+check("the alerts' dates, to the last of the station that runs out first, a warning's day and a weekly test aside", W.left(W.alerts_ready(dated), date_week('2027-01-11'), most=52), (4, date_week('2027-02-01')))
 slot = lambda *files: {'p': [{'i': 'item', 'e': f'{f}|100|x|0|90'} for f in files]}  # noqa: E731
 points = {f'item/{f}': {'read': True} for f in 'abc'} | {'item/d': {}}
 kotw = W.talk_ready({'weeks': {MONDAY: [slot('a', 'b'), slot('b', 'c', 'd')], '2027-01-18': [slot('a', 'd'), slot('e', 'f')]}}, points)

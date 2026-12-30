@@ -1583,7 +1583,7 @@ async function weatherPlay(browser, late) {
   }
   if (!from) problems.push('the report never played');
   else {
-    const lag = from.now - from.at - n1.start, over = late || /letting it finish/.test(await page.evaluate(() => window.SKY.log().split(' news at ')[0]));
+    const lag = from.now - from.at - n1.start, over = late || /letting it finish/.test((await page.evaluate(() => window.SKY.log())).split(`→ ${K.call} news at `)[0]);
     if (over ? !(lag > (late ? 0.5 : -1) && lag < 4.5) : !(Math.abs(lag) < 1)) problems.push(`the report started ${lag.toFixed(1)} s after its slot opened${over ? '; the recording before it ran over by 4 s at most' : ''}`);
     if (!(far > WX_BODY - 0.35 || when > end(n1) + 3.5)) problems.push(`the report was cut ${far.toFixed(1)} s in, its voice ${WX_BODY} s`);
     if (late && lag > n1.seg.d - WX_BODY && !(when > end(n1))) problems.push('a report that starts that late should run past its slot');
@@ -1592,7 +1592,10 @@ async function weatherPlay(browser, late) {
   const log = await page.evaluate(() => window.SKY.log()), after = log.slice(log.search(new RegExp(`→ ${K.call} news at `)));
   if (!new RegExp(`→ ${K.call} news at \\d+ of ${n1.seg.d} s: news/test-${K.key}\\.wav\\n`).test(log)) problems.push(`no line for ${K.call}'s report of ${n1.seg.d} s: ${(/.* news at .*/.exec(log) || ['none for any'])[0]}`);
   if (!new RegExp(`→ ${K.call} ${n2.seg.k === 'id' || n2.seg.k === 'imaging' ? n2.seg.k : n2.seg.k === 'interval' ? '.*interval' : '\\S+'}`).test(after.slice(after.indexOf('\n')))) problems.push('nothing after the report: ' + after.split('\n').slice(0, 4).join(' | '));
-  if (/couldn't ready|news\/\S+, straight from its file/.test(log)) problems.push('unexpected: ' + /.*(couldn't ready|news\/\S+, straight from its file).*/.exec(log)[0]);
+  // Where it opens, on the Gramophone, a slow machine is for a moment before it's tuned here, and if a report is on there it's
+  // tuned in to partway: that one plays straight from its file, and should.
+  const odd = new RegExp(`.*(?:couldn't ready|→ ${K.call} news at .*, straight from its file).*`).exec(log);
+  if (odd) problems.push('unexpected: ' + odd[0]);
   if (!late) {
     const w = await page.evaluate(async ([seg, BODY]) => {
       const K = window.SKY, W = K.STATIONS_ALL.find((s) => s.key === 'whodunit'), M = K.STATIONS_ALL.find((s) => s.key === 'mission'), d = K.describe(W, seg);
@@ -2282,7 +2285,7 @@ async function alertPlay(browser, ua, how) {
   const take = ANN && ANN.kotw && ANN.kotw.legal[2];
   if (!take || !HTML.includes('<script id="alerts"')) return { name, ok: false, problems: ['the page has no alerts, or no take of KOTW’s to make one with'], log: '' };
   const { c } = find(tnow() + 60, (x) => media(x) && x.seg.d - (x.seg.lead || 0) > 60), T = Math.ceil(c.start + 30), rec = url(c.seg);
-  const file = how === 'gone' ? 'audio/alerts/none.mp3' : take.file, al = { at: T, end: take.end, f: file, t: 'Tornado warning of 1999, Some County, Iowa', d: 'April 8, 1999', u: 'https://mesonet.agron.iastate.edu/wx/afos/' };
+  const file = how === 'gone' ? 'audio/alerts/none.mp3' : take.file, al = { at: T, end: take.end, f: file, t: 'Tornado warning of 1999, Some County, Iowa', d: 'April 8, 1999', s: 'Emergency Alert System', l: 'Not a warning for today. It’s from that day.', u: 'https://mesonet.agron.iastate.edu/wx/afos/' };
   const sc = { at: T, first: c, lead: 14, unmute: true, len: { [rec]: (c.seg.skip || 0) + c.seg.d + 5 } }; // unmuted: the check looks at what the page itself mutes
   wavFor(sc, rec);
   const t = await open(browser, sc, { strict: true, timers: 'slow', ua });
@@ -2296,7 +2299,7 @@ async function alertPlay(browser, ua, how) {
       kick: q('.kicker'), title: q('.ptitle'), line: q('.pline'), links: q('.links'), len: q('.prog span:last-child'), tab: document.title, lock: md ? md.title + ' | ' + md.album : '', sr: document.querySelector('#sr').textContent, mail: decodeURIComponent((document.querySelector('#card .report') || {}).href || '') };
   }, file.split('?')[0]);
   const silent = (s) => (ua ? s.muted : !PARAMS || s.duck < 0.02), back = (s) => (ua ? !s.muted : !PARAMS || s.duck > 0.97);
-  const told = (s) => s.on && s.title === al.t && s.kick.includes(al.d) && /^Not a warning for today/.test(s.line) && s.links.includes('The 1999 bulletin') && s.tab.includes('of 1999') && /of 1999.*Not a warning for today/.test(s.lock) && /1999.*Not a warning for today/.test(s.sr);
+  const told = (s) => s.on && s.title === al.t && s.kick === al.d + ' · ' + al.s && /^Not a warning for today/.test(s.line) && s.links.includes('The 1999 bulletin') && s.tab.includes('of 1999') && /of 1999.*Not a warning for today/.test(s.lock) && /1999.*Not a warning for today/.test(s.sr);
   const onTime = (s, when) => { if (s.src !== rec || s.paused || Math.abs(s.late) > 4) bad(`${when}, the record should be playing where the schedule has it: ${s.paused ? 'stopped, ' : ''}${s.late.toFixed(1)} s behind, ${decodeURIComponent(s.src.split('/').pop()).slice(0, 50)}`); };
   if (how === 'late') { // off the station before it begins, back on it 2 s in, over to Free Form while it's still heard
     await until(page, T - 6);

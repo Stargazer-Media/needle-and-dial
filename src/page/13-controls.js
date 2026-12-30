@@ -66,7 +66,7 @@ function power(on) {
   if (on && !A.ctx) { try { initAudio(); } catch (e) { $('#card').innerHTML = '<div class="trouble">This browser could not start audio.</div>'; dlog('audio failed to start: ' + e); return; } }
   R.on = on; $('#radio').dataset.on = on; $('#power').setAttribute('aria-pressed', on);
   if (on) {
-    SLEEP.touched = nowS(); SLEEP.from = SLEEP.offAt = 0;
+    ASKED = null; SLEEP.touched = nowS(); SLEEP.from = SLEEP.offAt = 0;
     wake(); applyBandNoise(); warmT = nowS(); TUNE_SAY = performance.now() + 1200; TUNED = null; PEND = null; PLAY = { key: '' }; A.held = A.blocked = false;
     // Both players start inside the tap. Browsers that are strict about background audio
     // remember which players a tap started, and later let only those carry on.

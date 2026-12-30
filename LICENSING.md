@@ -20,11 +20,12 @@ their own can stay closed. The [license](LICENSE) is what counts, not this summa
 | What | Where | Its terms |
 |---|---|---|
 | The announcers' recordings, the jingles and the newscasts' opens and closes | `audio/` | All rights reserved, but for testing (below). The music under the jingles and the opens is in the public domain, and stays so: each `manifest.json` names the recording |
-| The news, the stations' weather and the emergency alerts: their copy and their recordings | `news/`, `weather/`, `alerts/`, `audio/alerts/`, and the `news-audio` and `weather-audio` branches | All rights reserved, but for testing (below). NOAA's figures, in `weather/facts.json`, and the National Weather Service's warnings of 1999, which the alerts shorten, are in the public domain |
+| The news, the stations' weather and the emergency alerts: their copy and their recordings | `news/`, `weather/`, `alerts/`, `audio/alerts/`, and the `news-audio` and `weather-audio` branches | All rights reserved, but for testing (below). NOAA's figures, in `weather/facts.json`, and the National Weather Service's warnings, which the alerts shorten, are in the public domain |
 | The name Needle & Dial, its logo, and the stations' names, call letters and pictures | `icons/`, `posters/`, and wherever they appear | Not licensed: a copy needs its own (below) |
 | What others wrote: the titles, credits, descriptions and other details of recordings, saved from the Internet Archive, the Library of Congress, NASA and other sources | In `catalog/`, `snapshots/` and `research/` | Its owners'. The MPL covers what this project added: which recordings, in what order, the notes and the code |
 | The page's typeface | `fonts/` | The SIL Open Font License, a copy beside it |
 | Facebook's, Instagram's and X's logos | `src/logos/` | Trademarks of Meta and X Corp., here to link to the site's accounts and for that alone. Each network's brand rules say how they may be used. The files are drawn from [Simple Icons](https://simpleicons.org/), which has put its own in the public domain (CC0) |
+| RSS's logo | `src/logos/rss.svg` | The usual icon for a feed, free for anyone to use for one ([the Mozilla Foundation's guidelines](https://www.mozilla.org/en-US/foundation/feed-icon-guidelines/)). From Simple Icons too |
 | The recordings the stations play | Not here: they stream from the Internet Archive | Their uploaders' and rights holders'. `catalog/rights.json` lists those under a Creative Commons license |
 | The packages the tools use | Not here: `package.json` and `requirements/` name them | Each its own |
 

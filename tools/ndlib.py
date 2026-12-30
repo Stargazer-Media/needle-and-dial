@@ -928,8 +928,10 @@ def page_source():
 
 def typeset(html):
     """A page's own words with a printer's apostrophes and quotes, for the keyboard's: in the text between its tags, never
-    in a tag, a comment, a script or a style. A recording's title keeps its own, since it comes escaped (&#x27;)."""
-    curl = lambda x: re.sub(r'"([^"\n]+)"', r'“\1”', re.sub(r"(?<=\w)'|^'(?=s\b)", '’', x))  # noqa: E731
+    in a tag, a comment, a script or a style. One before a word is for a letter left out in 'n' alone (Amos 'n' Andy), and
+    one after a * is after a title (*Gunsmoke*'s, in src/updates.json). A recording's title keeps its own, since it comes
+    escaped (&#x27;)."""
+    curl = lambda x: re.sub(r'"([^"\n]+)"', r'“\1”', re.sub(r"(?<=[\w*])'|^'(?=s\b)|'(?=n\b)", '’', x))  # noqa: E731
     return ''.join(x if x.startswith('<') else curl(x) for x in re.split(r'(<!--.*?-->|<(?:script|style)\b.*?</(?:script|style)>|<[^>]*>)', html, flags=re.S))
 
 
@@ -983,7 +985,7 @@ def poster_css():
 def page_css():
     """For the radio's page, the inks of each of the site's other pages (print, in src/stations.json), as poster_css has the
     stations': in the app, one coming in over the radio has its own ground from the start (src/page/02-pages.js)."""
-    return '\n'.join(f'[data-key="{name}"]{{--g:{ground};--k:{key};--n:{lifted(ground)}}}' for name, (ground, _, _, key) in TABLE['print']['pages'].items())
+    return '\n'.join(f'[data-key="{name}"]{", [data-key=%s]" % json.dumps(FEED) if name == "updates" else ""}{{--g:{ground};--k:{key};--n:{lifted(ground)}}}' for name, (ground, _, _, key) in TABLE['print']['pages'].items())
 
 
 def versioned(path):
@@ -1000,26 +1002,38 @@ def icon_links():
 
 
 def head_tags(listed):
-    """The head's tags that the build writes in: the site's icons, and those that name its address (audit C5), which are
+    """The head's tags that the build writes in: the site's icons, its feed, and those that name its address (audit C5), which are
     its canonical address, and the address and picture a shared link shows, which must be whole addresses; and, on a
     page search engines should leave out, a noindex tag. The site's other tags (its description, colour) are in the
     template."""
     url = SITE['url']
     assert re.fullmatch(r'https://[^\s"<>&]+/', url), url
-    tags = [icon_links(), f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{url}icons/share.jpg">']
+    tags = [icon_links(), feed_link(), f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">', f'<meta property="og:image" content="{url}icons/share.jpg">']
     return '\n'.join((['<meta name="robots" content="noindex">'] if not listed else []) + tags)
 
 
+FEED = 'feed.xml'  # the Updates page's posts, for an RSS reader (tools/feed.py)
+
+
+def feed_link():
+    """The feed, in every page's head, where a reader that's given the site's address looks for it."""
+    return f'<link rel="alternate" type="application/rss+xml" title="Needle &amp; Dial" href="{FEED}">'
+
+
+def logo(name):
+    """Another network's logo, or RSS's (src/logos), as it's written into a page. Whatever it's on says what it is."""
+    return (ROOT / 'src' / 'logos' / f'{name.lower()}.svg').read_text(encoding='utf-8').strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
+
+
 def follow():
-    """Follow Needle & Dial, in the footer of the radio's page and of each page beside it: the site's accounts on other
-    networks (social, in src/site.json), each opening in a tab of its own, so the radio plays on. Each is its network's
-    logo (src/logos, by its name in small letters), and the link gives its name to a screen reader. The pages' styles
-    print all of them in white, the one colour the three networks each allow (DESIGN.md)."""
+    """Follow Needle & Dial, in the footer of the radio's page and of each page beside it: the site's RSS feed, on the left
+    (Matt, 29 Dec 2026), and its accounts on other networks (social, in src/site.json), each opening in a tab of its own, so
+    the radio plays on. Each is its logo, and the link gives its name to a screen reader. The pages' styles print all of them
+    in white, the one colour the three networks each allow (DESIGN.md). The feed is the site's own, so its tab keeps hold of
+    the radio's, and its way back goes there (tools/site_pages.py, page)."""
     assert all(re.fullmatch(r'https://[^\s"<>&]+', s['url']) for s in SITE['social']), SITE['social']
-    links = ''
-    for s in SITE['social']:
-        logo = (ROOT / 'src' / 'logos' / f'{s["name"].lower()}.svg').read_text(encoding='utf-8').strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
-        links += f'<a href="{s["url"]}" target="_blank" rel="noopener" aria-label="{s["name"]}">{logo}</a>'
+    links = ''.join(f'<a href="{url}" target="_blank" rel="{rel}" aria-label="{name}">{logo(name)}</a>'
+                    for name, url, rel in [('RSS', FEED, 'opener'), *((s['name'], s['url'], 'noopener') for s in SITE['social'])])
     return f'<nav class="follow" aria-labelledby="followh"><p id="followh">Follow Needle &amp; Dial</p><div>{links}</div></nav>'
 
 
