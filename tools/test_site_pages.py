@@ -263,7 +263,7 @@ for e in posts:
     check(not off, f"{says}: {off} isn't on the dial by {e['date']}")
     check(all(line.count('*') % 2 == 0 and line.count('[') == line.count('](') for line in lines), f'{says}: a * without its other, or a [ without its address')
     pic = e.get('picture')
-    check(pic is None or (set(pic) == {'name', 'alt'} and 0 < len(pic['alt']) <= 400), f'{says}: its picture needs a name and, in words, what it shows (alt), in 400 letters at most: {pic}')
+    check(pic is None or ({'name', 'alt'} <= set(pic) <= {'name', 'alt', 'to'} and 0 < len(pic['alt']) <= 400), f'{says}: its picture needs a name and, in words, what it shows (alt), in 400 letters at most, and can go somewhere (to): {pic}')
     for end in ('', '-night') if pic else ():
         w, h, size = webp(DIST / 'icons' / 'posts' / f"{pic['name']}{end}.webp")
         check((w, h) == (1200, 600) and size < 140_000, f"{says}: icons/posts/{pic['name']}{end}.webp is {w} by {h} and {size} bytes, not a WebP of 1200 by 600 in 140,000 at most (tools/icons.js --posts)")
@@ -295,7 +295,7 @@ page_ = updates(datetime.datetime.fromisoformat('2027-05-04T04:01+00:00'), [{'da
 face = next(a['url'] for a in SITE['social'] if a['name'] == 'Facebook')
 check('<h3><i>Gunsmoke</i> &amp; more</h3><picture><source media="(prefers-color-scheme:dark)" srcset="icons/posts/it-night.webp"><img src="icons/posts/it.webp" width="1200" height="600" loading="lazy" alt="A “boot” &amp; a hat"></picture>' in page_
       and f'<p>Hear <i>Amos ’n’ Andy</i> on <a href="./#1240">Laugh <i>Line</i></a>, <a href="./#89.5">Nocturne</a> or <a href="{face}">Facebook</a>, &amp; see <a href="about.html">About</a>.</p><div class="tunes">' in page_, f'updates.html: a post with everything in it comes out as {page_}')
-check(re.findall(r'<a class="tune" href="([^"]+)" aria-label="([^"]+)">', page_) == [('./#840', 'Tune in to 840 AM: KOTW, Hometown Radio and WEMP, News/Talk'), ('./#558', 'Tune in to 558 AM: Pirate ships')], f"updates.html: the tickets to 840 and 558 are {re.findall('<a class=.tune.*?</a>', page_)}")
+check([(to, re.sub(r'<[^>]+>', '', words)) for to, words in re.findall(r'<a class="tune" href="([^"]+)">(.*?)</a>', page_)] == [('./#840', 'KOTW 840 AM Hometown Radio WEMP 840 AM News/Talk Tune in'), ('./#558', '558 AM Pirate ships Tune in')], f"updates.html: the tickets to 840 and 558 are {re.findall('<a class=.tune.*?</a>', page_)}")
 # The pop-ups, over the radio's page (src/page/19-popup.js). A browser keeps the names of those it has shown for good, so a
 # name used twice would hide the second.
 radio, by = (DIST / 'index.html').read_text(encoding='utf-8'), {s['key']: s for s in TABLE['stations']}

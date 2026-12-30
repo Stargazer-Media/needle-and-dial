@@ -79,17 +79,20 @@ ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;bor
 ul.plain>.n{padding-right:max(0px,100% - 60ch);display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:0 16px;align-items:baseline}.count{font-weight:900;font-stretch:112%;font-size:21px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
 .call{font-weight:800}a[href*="creativecommons.org/"]{white-space:nowrap}
 .rss{margin:-6px 0 0}.rss a{display:inline-flex;align-items:center;gap:9px;min-height:48px;font-weight:700}.rss svg{flex:none;width:20px;height:20px;fill:currentColor}section:not([hidden])~section .rss{display:none} /* under the first heading in sight */
-article{scroll-margin-top:20px;padding:26px 0 14px;border-top:1px solid var(--rule)}article:first-child,[hidden]+article{padding-top:0;border-top:0}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
-picture{display:block;max-width:54ch;margin:12px 0 16px}picture img{display:block;width:100%;height:auto;outline:2px solid var(--rim);outline-offset:-2px}
-/* The way to a new station, at the end of its post: a ticket to it. Its stub is the station's stamp, as the presets are (a
-   frequency that two share has a stub for each), and past the perforation is what a press does */
+article{scroll-margin-top:20px;padding:26px 0 14px;border-top:1px solid var(--rule)}article:first-child,[hidden]+article{padding-top:0;border-top:0}article h3{max-width:526px}article h3+p{margin-top:8px}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
+picture{display:block;max-width:54ch;margin:12px 0 16px}.pic{display:block;max-width:54ch;margin:12px 0 16px}.pic picture{margin:0}@media(hover:hover){.pic:hover{translate:0 -2px}}picture img{display:block;width:100%;height:auto;outline:2px solid var(--rim);outline-offset:-2px}
+/* The way to a new station, at the end of its post: a ticket to it, notched and perforated as the radio's own is. Its stub is
+   the station's stamp, as the presets are, and past the perforation is what a press does. A frequency that two share has a
+   stub for each, on a phone one over the other */
 .tunes{display:flex;flex-wrap:wrap;gap:14px 16px;max-width:54ch;margin:20px 0 18px}.tune{--go:94px;flex:1 1 250px;max-width:362px;text-decoration:none}.tune:has(.stub+.stub){max-width:440px}
-.tk{display:flex;height:92px;--cut:#0000 7.5px,#000 8px;-webkit-mask:radial-gradient(circle at calc(100% - var(--go)) 0,var(--cut)),radial-gradient(circle at calc(100% - var(--go)) 100%,var(--cut));-webkit-mask-composite:source-in;mask:radial-gradient(circle at calc(100% - var(--go)) 0,var(--cut)),radial-gradient(circle at calc(100% - var(--go)) 100%,var(--cut));mask-composite:intersect}
-.stub{position:relative;flex:1 1 0;background:var(--grain) var(--fl);color:var(--tx)}.stub::before{content:"";position:absolute;left:12px;top:11px;width:calc(100% - 82px);max-width:104px;height:28px;background:var(--cl);-webkit-mask:var(--cal) 0 0/contain no-repeat;mask:var(--cal) 0 0/contain no-repeat}
+.tk{position:relative;display:flex;height:92px;--at:calc(100% - var(--go) + 1.5px);--cut:#0000 7.5px,#000 8px;-webkit-mask:radial-gradient(circle at var(--at) 0,var(--cut)),radial-gradient(circle at var(--at) 100%,var(--cut));-webkit-mask-composite:source-in;mask:radial-gradient(circle at var(--at) 0,var(--cut)),radial-gradient(circle at var(--at) 100%,var(--cut));mask-composite:intersect}
+.tk::after{content:"";position:absolute;inset:0;z-index:3;--ring:#0000 7.5px,var(--rim) 8px 9.5px,#0000 10px;background:radial-gradient(circle at var(--at) 0,var(--ring)),radial-gradient(circle at var(--at) 100%,var(--ring));box-shadow:inset 0 0 0 2px var(--rim)} /* by night its cut edge, round the notches too */
+.stub{position:relative;flex:1 1 0;background:var(--fl);color:var(--tx)}.stub::before{content:"";position:absolute;inset:0;z-index:2;background:var(--grain)}.stub b{position:absolute;left:12px;top:11px;width:calc(100% - 82px);max-width:104px;height:28px;overflow:hidden;color:transparent;background:var(--cl);-webkit-mask:var(--cal) 0 0/contain no-repeat;mask:var(--cal) 0 0/contain no-repeat}
 .stub::after{content:"";position:absolute;right:6px;bottom:24px;width:64px;height:64px;background:var(--small) center bottom/contain no-repeat}
-.stub b{position:absolute;z-index:1;left:12px;top:44px;font-weight:800;font-size:14px;line-height:18px}.stub span{position:absolute;inset:auto 0 0;padding:0 12px;background:var(--tx);color:var(--fl);font-weight:700;font-stretch:88%;font-size:14px;line-height:24px;white-space:nowrap}
-.go{flex:none;display:grid;place-items:center;width:var(--go);background:var(--grain) var(--tx);border-left:3px dotted var(--fl);color:var(--fl);font-weight:800;font-size:18px}
-@media(hover:hover){.tune:hover .tk{translate:0 -2px}}.tune:active .tk{translate:0 1px}
+.stub span{position:absolute;z-index:1;left:12px;top:44px;font-weight:800;font-size:14px;line-height:18px}.stub span+span{inset:auto 0 0;padding:0 12px;background:var(--tx);color:var(--fl);font-weight:700;font-stretch:88%;line-height:24px;white-space:nowrap}
+.go{flex:none;display:grid;place-items:center;width:var(--go);background:radial-gradient(circle,var(--fl) 1.2px,#0000 1.6px) 0 50%/3px 7px repeat-y,var(--grain) var(--tx);color:var(--fl);font-weight:800;font-size:18px}
+@media(hover:hover){.tune:hover .tk{translate:0 -2px}}.tune:active .tk{translate:0 1px}@media(max-width:543px){.tune,.tune:has(.stub+.stub){max-width:none}}
+@media(max-width:459px){.tune:has(.stub+.stub) .tk{display:grid;grid-template-columns:minmax(0,1fr) var(--go);height:auto}.tune:has(.stub+.stub) .stub{height:92px}.tune:has(.stub+.stub) .go{grid-area:1/2/3}}
 summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:inset 0 0 0 2px var(--rim);font-weight:700;cursor:pointer}
 /* A station's row on About, with its preset's picture, and its part of Credits, with its poster */
 [data-key]{--fl:var(--g);--tx:var(--k);--cl:var(--l);--small:var(--sday);--big:var(--day)}
@@ -332,12 +335,13 @@ def prose(text):
 
 def picture(post):
     """A post's picture, if it has one: icons/posts/, by day and by night (tools/icons.js prints them), and what's in it, for
-    who can't see it (alt)."""
+    who can't see it (alt). One that looks as if it can be pressed, as RSS's logo does, goes somewhere (to)."""
     if 'picture' not in post:
         return ''
-    name, alt = post['picture']['name'], esc(typeset(post['picture']['alt']))
-    return (f'<picture><source media="(prefers-color-scheme:dark)" srcset="icons/posts/{name}-night.webp">'
+    name, alt, to = post['picture']['name'], esc(typeset(post['picture']['alt'])), post['picture'].get('to')
+    html = (f'<picture><source media="(prefers-color-scheme:dark)" srcset="icons/posts/{name}-night.webp">'
             f'<img src="icons/posts/{name}.webp" width="{PICTURE[0]}" height="{PICTURE[1]}" loading="lazy" alt="{alt}"></picture>')
+    return f'<a class="pic" href="{address(to)}">{html}</a>' if to else html
 
 
 PICTURE = 1200, 600  # px
@@ -345,7 +349,7 @@ PICTURE = 1200, 600  # px
 
 def tickets(post):
     """The way to each new station that a post announces (stations), at its end (Matt, 29 Dec 2026): for each number on the dial
-    its address, what a press does, in words, and the stations there, 840's two at one."""
+    that, the link's words where there's no ticket (the feed's), and the stations there, 840's two at one."""
     on = {}
     for s in (next(s for s in TABLE['stations'] if s['key'] == key) for key in post.get('stations', [])):
         on.setdefault(f"{s['f']:g}", []).append(s)
@@ -354,10 +358,10 @@ def tickets(post):
 
 
 def ticket_office(post):
-    """Those tickets on the page."""
-    stub = lambda s: f'<span class="stub" data-key="{s["key"]}"><b>{esc(flabel(s))}</b><span>{esc(typeset(name_of(s)))}</span></span>'  # noqa: E731
-    out = ''.join(f'<a class="tune" href="./#{f}" aria-label="{esc(typeset(say))}"><span class="tk">{"".join(map(stub, there))}<span class="go" data-key="{there[-1]["key"]}">Tune in</span></span></a>'
-                  for f, say, there in tickets(post))
+    """Those tickets on the page. Its call letters are a picture of them over their text, as on a poster, and a pirate's that's
+    named for its frequency has only AM or FM under that."""
+    stub = lambda s: f'<span class="stub" data-key="{s["key"]}"><b>{esc(s["call"])}</b> <span>{esc(flabel(s).removeprefix(s["call"] + " "))}</span> <span>{esc(typeset(name_of(s)))}</span></span> '  # noqa: E731
+    out = ''.join(f'<a class="tune" href="./#{f}"><span class="tk">{"".join(map(stub, there))}<span class="go" data-key="{there[-1]["key"]}">Tune in</span></span></a>' for f, _, there in tickets(post))
     return f'<div class="tunes">{out}</div>' if out else ''
 
 
@@ -384,17 +388,18 @@ def posts(entries):
 
 def updates(t, entries):
     """The posts. One that goes live after t is out of sight until then, but for one that says "soon": true, which is under
-    Coming up in the meantime, the soonest first. SHOW keeps it so after the build. A pop-up's More in Updates goes to past, so
+    Coming up in the meantime, the soonest first, without a ticket, as its station can't be had yet. SHOW keeps it so after
+    the build. A pop-up's More in Updates goes to past, so
     on its day it opens on that day's post. Under the first heading in sight is the way to the feed (Matt, 29 Dec 2026), which
     each has, as the first goes once nothing is coming up."""
     news = posts(entries)
     ahead = sorted((e for e in news if e['live'] > t and e.get('soon')), key=lambda e: e['live'])
     fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %B %Y')  # noqa: E731
     head = lambda title: f'<header><h2>{title}</h2><p class="rss"><a href="{FEED}">{logo("RSS")}Follow by RSS</a></p></header>'  # noqa: E731
-    item = lambda e, more='': (f'<article data-live="{e["live"].timestamp():.0f}"{more}><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
-                               f'<h3>{marked(e["title"])}</h3>{picture(e)}{"".join(f"<p>{x}</p>" for x in prose(e["text"]))}{ticket_office(e)}</article>')
+    item = lambda e, more='', way=ticket_office: (f'<article data-live="{e["live"].timestamp():.0f}"{more}><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
+                               f'<h3>{marked(e["title"])}</h3>{picture(e)}{"".join(f"<p>{x}</p>" for x in prose(e["text"]))}{way(e)}</article>')
     return ('<p class="lede">What\'s new on the dial, newest first.</p>'
-            + (head('Coming up') + '<div id="soon">' + ''.join(map(item, ahead)) + '</div>' if ahead else '')
+            + (head('Coming up') + '<div id="soon">' + ''.join(item(e, way=lambda e: '') for e in ahead) + '</div>' if ahead else '')
             + head('So far') + '<div id="past">' + ''.join(item(e, f' id="{e["at"]}"' + (' hidden' if e['live'] > t else '')) for e in news) + f'</div><script>{SHOW}</script>')
 
 

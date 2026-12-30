@@ -330,7 +330,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
         const sp = await sctx.newPage(), serr = [];
         sp.on('pageerror', (e) => serr.push(String(e)));
         await sp.goto(base + name); await sp.evaluate(() => document.fonts.ready); await sleep(300);
-        await sp.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+        await sp.evaluate(() => { document.querySelectorAll('details').forEach((d) => { d.open = true; }); document.querySelectorAll('#past article').forEach((a) => { a.hidden = false; }); }); // Updates' posts still to come too
         // Measured before flat takes the waves off: they're wider than any screen, and a phone drags sideways over what sticks
         // out; and on a short page they go on below its end, where it scrolled a screen of nothing else (29 Dec 2026)
         const [wide, past] = await sp.evaluate(() => { const e = document.documentElement; return [e.scrollWidth - e.clientWidth, Math.round(e.scrollHeight - Math.max(e.clientHeight, document.querySelector('body > footer').getBoundingClientRect().bottom + scrollY))]; });

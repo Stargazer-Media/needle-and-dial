@@ -117,8 +117,9 @@ p{position:absolute;left:52px;top:306px;margin:0;font-weight:700;font-size:37px;
 
 // ---- The posts' pictures
 // Each is what its post is about, in the inks it has on the site: the posters of its stations side by side, as they hang on
-// the wall (DESIGN.md), each with a line under its call letters, its name unless there's another, and one on its band; every station's at once (all); or the
-// site's own logo or RSS's, printed as a building is. By night every one is another print, as everything on the site is.
+// the wall (DESIGN.md), each with a line under its call letters, its name unless there's another, and one on its band, and
+// over them, on a plate of plain paper, what they share (plate); every station's at once (all); or the site's own logo or
+// RSS's, printed as a building is (mark). By night every one is another print, as everything on the site is.
 const POST = { w: 1200, h: 600, band: 86 };
 const POSTS = {
   rss: { mark: 'rss' },
@@ -129,14 +130,17 @@ const POSTS = {
   // The weather those stations give on the day itself, 11 January (weather/): the day's high, and what the air was full of
   weather: { on: [['whodunit', 'New York, 1954', '21°', 'snow'], ['storytime', 'New York, 1915', '36°'], ['mission', 'Houston, 1971', '77°', 'fog']] },
   launch: { mark: 'logo', say: '<h1>Needle<br>&amp; Dial</h1><p>Radio from the Internet Archive</p>' },
-  easter: { on: ['laugh', 'storytime', 'nocturne', 'gramophone', 'jukebox'] },
+  easter: { on: ['laugh', 'storytime', 'nocturne', 'gramophone', 'jukebox'], plate: 'March 28' },
+  'easter-840': { on: [['kotw', '', '840 AM'], ['wemp', '', '840 AM']], plate: 'April 4' },
 };
 const byKey = (key) => STATIONS.find((S) => S.key === key);
 const lifted = (ink) => '#' + [1, 3, 5].map((i) => { const [a, b] = [ink, NIGHT].map((h) => parseInt(h.slice(i, i + 2), 16)); return Math.round(a + (b - a) * LIFT).toString(16).padStart(2, '0'); }).join(''); // as ndlib.lifted
-// Snow falling across a poster, w px wide, the same flakes every time. (Fog is printed with it: tools/posters.py.)
+// Snow falling across a poster, w px wide, the same flakes every time, and none on the line under its call letters, which is
+// too small to be read through them. (Fog is printed with it: tools/posters.py.)
 function snow(w, paper) {
   let n = 7; const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647, h = POST.h - POST.band;
-  return `<svg width="${w}" height="${h}" fill="${paper}">${Array.from({ length: 170 }, () => `<circle cx="${(rnd() * w).toFixed(1)}" cy="${(rnd() * h).toFixed(1)}" r="${(1.8 + 4.6 * rnd() ** 2).toFixed(1)}"/>`).join('')}</svg>`;
+  const flakes = Array.from({ length: 170 }, () => [rnd() * w, rnd() * h, 1.8 + 4.6 * rnd() ** 2]).filter(([x, y, r]) => y + r < 136 || y - r > 194 || x - r > 360);
+  return `<svg width="${w}" height="${h}" fill="${paper}">${flakes.map(([x, y, r]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`).join('')}</svg>`;
 }
 function postCard(name, night) {
   const P = POSTS[name], end = night ? '-night' : '', paper = night ? NIGHT : PAPER, pic = (f) => `url(${data('image/png', SHEETS, f + end + '.png')})`;
@@ -153,7 +157,7 @@ body{width:${POST.w}px;height:${POST.h}px}.col,.tile{position:absolute;overflow:
 .col b{position:absolute;left:40px;top:142px;font-weight:800;font-stretch:108%;font-size:40px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
 .col span{position:absolute;inset:auto 0 0;height:${POST.band}px;display:grid;place-items:center;font-weight:900;font-stretch:118%;font-size:50px;line-height:1;letter-spacing:-.04em}
 .tile{width:${w}px;height:${w}px}.tile .call{left:12px;top:12px;width:112px;height:30px}
-.plate{position:absolute;left:50%;top:236px;transform:translateX(-50%);padding:14px 26px 17px;font-weight:900;font-stretch:118%;font-size:96px;line-height:.9;letter-spacing:-.045em;white-space:nowrap}.plate i{font-style:normal;font-size:.5em}
+.plate{position:absolute;left:50%;top:${few ? 236 : 126}px;transform:translateX(-50%);padding:14px 26px 17px;font-weight:900;font-stretch:118%;font-size:96px;line-height:.9;letter-spacing:-.045em;white-space:nowrap}.plate i{font-style:normal;font-size:.5em}
 .mark{position:absolute;inset:0;color:${night ? lifted(LOGO[0]) : LOGO[3]}}.mark h1{position:absolute;left:44px;top:120px;margin:0;font-weight:900;font-stretch:125%;font-size:140px;line-height:.86;letter-spacing:-.055em}.mark p{position:absolute;left:52px;top:380px;margin:0;font-weight:700;font-size:40px;line-height:1.2;letter-spacing:-.015em}
 </style>${body}`;
 }
