@@ -94,7 +94,7 @@ name broadway-is-my-beat: Two hours of Broadway Is My Beat.
 name nick-carter-master-detective: Two hours of Nick Carter, Master Detective.
 name the-man-called-x: Two hours of The Man Called X.
 name the-adventures-of-philip-marlowe: Two hours of The Adventures of Philip Marlowe.
-name dangerous-assignment: Two hours of Dangerous Assignment.
+name dangerous-assignment: An hour of Dangerous Assignment.
 name 21st-precinct: Two hours of Twenty-First Precinct.
 name richard-diamond-private-detective: An hour of Richard Diamond, Private Detective.
 name the-falcon: An hour of The Falcon.
@@ -381,7 +381,7 @@ name the-abbott-and-costello-show: Two hours of The Abbott and Costello Show.
 name life-with-luigi: Two hours of Life with Luigi.
 name father-knows-best: Two hours of Father Knows Best.
 name the-halls-of-ivy: An hour of The Halls of Ivy.
-name duffys-tavern: An hour of Duffy's Tavern.
+name duffys-tavern: Two hours of Duffy's Tavern.
 name my-friend-irma: An hour of My Friend Irma.
 name a-day-in-the-life-of-dennis-day: An hour of A Day in the Life of Dennis Day.
 name the-damon-runyon-theatre: An hour of The Damon Runyon Theatre.

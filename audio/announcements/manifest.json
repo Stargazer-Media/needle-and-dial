@@ -923,21 +923,21 @@
     {
      "kind": "name",
      "name": "dangerous-assignment",
-     "text": "Two hours of Dangerous Assignment.",
+     "text": "An hour of Dangerous Assignment.",
      "id": "name-dangerous-assignment",
-     "spoken": "Two hours of Dangerous Assignment.",
+     "spoken": "An hour of Dangerous Assignment.",
      "file": "whodunit/name-dangerous-assignment.mp3",
-     "seconds": 3.12,
+     "seconds": 2.98,
      "voice": [
-      0.46,
-      2.36
+      0.44,
+      2.21
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-30"
     },
     {
      "kind": "name",
@@ -5845,21 +5845,21 @@
     {
      "kind": "name",
      "name": "duffys-tavern",
-     "text": "An hour of Duffy's Tavern.",
+     "text": "Two hours of Duffy's Tavern.",
      "id": "name-duffys-tavern",
-     "spoken": "An hour of Duffy's Tavern.",
+     "spoken": "Two hours of Duffy's Tavern.",
      "file": "laugh/name-duffys-tavern.mp3",
-     "seconds": 2.5,
+     "seconds": 2.55,
      "voice": [
-      0.46,
-      1.91
+      0.47,
+      1.94
      ],
      "made": {
       "model": "hexgrad/Kokoro-82M",
       "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
       "kokoro": "0.9.4"
      },
-     "approved": "2026-12-07"
+     "approved": "2026-12-30"
     },
     {
      "kind": "name",
