@@ -622,7 +622,7 @@ async function labelsCheck(browser) {
   const { page } = t, problems = [];
   await sleep(1200); await cardUp(page);
   const st = await page.evaluate(() => ({
-    title: document.title, dial: document.querySelector('#dial').getAttribute('aria-valuetext'),
+    title: document.title, dial: document.querySelector('#tuneDial').getAttribute('aria-valuetext'),
     knob: document.querySelector('#tuneKnob').getAttribute('aria-valuetext'), knobNow: document.querySelector('#tuneKnob').getAttribute('aria-valuenow'),
     rows: [...document.querySelectorAll('#rows .row')].map((r) => ({ cur: r.getAttribute('aria-current') })),
   }));

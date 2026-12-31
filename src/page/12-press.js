@@ -117,7 +117,7 @@ function pressSize() {
   const W = Math.round(w * d), H = Math.round(h * d); if (PRESS.gl && (c.width !== W || c.height !== H)) { c.width = W; c.height = H; }
   const mark = of('.mark'), line = of('header.top'), num = of('#num'); if (w < 600) num[2] = Math.min(num[2], 128); // what's written on the poster, which the static keeps off
   const art = of('#art'), clear = Math.max(art[3] * .05, num[1] < art[1] + 8 ? num[1] + num[3] - art[1] : 0); // over the picture: the frequency, on a phone, or a little of the ground
-  Object.assign(PRESS, { w, h, d, art, clear, mark, room: of('#room'), foot: of('#dial')[1] - 34, words: [$('header.top .sub').offsetHeight ? [mark[0], mark[1], line[0] + line[2] - mark[0], line[1] + line[3] - mark[1]] : mark, num] }); pressGo();
+  Object.assign(PRESS, { w, h, d, art, clear, mark, room: of('#room'), foot: of('#tuneDial')[1] - 34, words: [$('header.top .sub').offsetHeight ? [mark[0], mark[1], line[0] + line[2] - mark[0], line[1] + line[3] - mark[1]] : mark, num] }); pressGo();
 }
 // The page's own ink follows the poster's: its ground, its lettering, its two colours, and the browser's own bars where they take one.
 function pressInk(S, on = R.on) {

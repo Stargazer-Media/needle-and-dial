@@ -5,7 +5,7 @@
 The built feed has the posts of src/updates.json that were out when it was built, whole, and none of the others; a post goes in
 at 12:01 AM Eastern, summer and winter, with the others of its day; it keeps its name whatever goes in above it or is done to
 its words, so no reader shows it twice; its links and its picture have whole addresses; what a browser shows of the feed has
-everything it names; and what .github/workflows/feed.yml asks, which posts the live feed lacks, is answered right, once the
+the same posts and everything it names; and what .github/workflows/feed.yml asks, which posts the live feed lacks, is answered right, once the
 next has gone live if that's soon.
 """
 import contextlib
@@ -69,11 +69,16 @@ check([i['link'] for i in got] == [f'{HOME}updates.html#{p["at"]}' for p in due]
 for name in ('index.html', 'about.html', 'updates.html', 'credits.html', 'left-off.html', '404.html'):
     check((DIST / name).read_text(encoding='utf-8').split('</head>')[0].count(f'<link rel="alternate" type="application/rss+xml" title="Needle &amp; Dial" href="{FEED}">') == 1, f"{name}: its head doesn't name the feed")
 
-# 3. What a browser shows of it: its links go somewhere, and its style has the pictures and type that it names.
+# 3. What a browser shows of it: a page like the site's others, with the posts that are out. Its links to the site's own pages go
+# somewhere, those to the radio in the radio's own window, and its style has the pictures and type that it names.
 shown = ch.findall('x:div', NS)
-hrefs = [a.get('href') for d in shown for a in d.iter(f'{{{rss.XHTML}}}a')]
+links = [a for d in shown for a in d.iter(f'{{{rss.XHTML}}}a')]
+own = [a.get('href') for a in links if not re.match('https://|mailto:', a.get('href'))]
+goes = lambda h: any((DIST / (h.split('#')[0].removeprefix('./') or '.') / x).is_file() for x in ('', 'index.html'))  # noqa: E731
 check(len(shown) == 1 and ch[-1] is shown[0], "what a browser shows isn't last in the feed, after everything a reader looks for")
-check(FEED in hrefs and all((DIST / (h.split('#')[0].removeprefix('./') or 'index.html')).is_file() for h in hrefs), f'what a browser shows links to {hrefs}')
+check({FEED, 'updates.html', './#radio'} <= set(own) and all(map(goes, own)), f'what a browser shows links to {own}')
+check(all((a.get('target') == 'radio') == a.get('href').startswith('./#') for a in links), "what a browser shows: a link to the radio that isn't to its own window, or another that is")
+check([''.join(x.itertext()) for d in shown for x in d.iterfind('.//x:article/x:h3', NS)] == [i['title'] for i in got], "what a browser shows hasn't the feed's posts, in their order")
 css = (DIST / 'feed.css').read_text(encoding='utf-8')
 check('<?xml-stylesheet type="text/css" href="feed.css"?>' in text and all((DIST / u).is_file() for u in re.findall(r'url\(([^)]+)\)', css)), 'feed.css names something that isn\'t there')
 check((DIST / 'favicon.ico').is_file(), "the tab that shows the feed has no icon at the site's root")
