@@ -480,7 +480,7 @@ def ticket_office(post):
 def article(post, more='', way=ticket_office):
     """A post as Updates has it, and what a browser shows of the feed (tools/feed.py): its day, its title, its picture, its words
     and the way to its station (way)."""
-    day = datetime.date.fromisoformat(post['date']).strftime('%-d %B %Y')
+    day = datetime.date.fromisoformat(post['date']).strftime('%B %-d, %Y')
     return (f'<article{more}><p class="when"><time datetime="{post["date"]}">{day}</time></p>'
             f'<h3>{marked(post["title"])}</h3>{picture(post)}{"".join(f"<p>{x}</p>" for x in prose(post["text"]))}{way(post)}</article>')
 
@@ -534,8 +534,10 @@ def few(xs, others, n=2):
 
 
 def short(xs, n=2):
+    """'A, B and 3 more', or 'A; B; and 3 more' where one has a comma of its own, as a date does."""
     xs = list(dict.fromkeys(x for x in xs if x))
-    return ', '.join(xs[:n]) + (f' and {len(xs) - n} more' if len(xs) > n else '')
+    to = ';' if len(xs) > 1 and any(',' in x for x in xs[:n]) else ''
+    return f'{to or ","} '.join(xs[:n]) + (f'{to} and {len(xs) - n} more' if len(xs) > n else '')
 
 
 SURNAME = {'Ralph Vaughan Williams': 'Vaughan Williams', 'Antônio Carlos Gomes': 'Carlos Gomes'}
@@ -556,13 +558,22 @@ def works_label(ws):
 
 
 def taped(d):
-    """A recording's date in words, or its month where the day isn't known ("1998-04-00")."""
+    """A recording's date in words, the month first (the owner, 31 December 2026), or its month where the day isn't known
+    ("1998-04-00", "1998-04")."""
     try:
-        if d and re.fullmatch(r'\d{4}-(?!00)\d\d-00', d):
-            return datetime.date.fromisoformat(d[:8] + '01').strftime('%B %Y')
-        return datetime.date.fromisoformat(d).strftime('%-d %B %Y')
+        if d and re.fullmatch(r'\d{4}-(?!00)\d\d(-00)?', d):
+            return datetime.date.fromisoformat(d[:7] + '-01').strftime('%B %Y')
+        return datetime.date.fromisoformat(d).strftime('%B %-d, %Y')
     except (TypeError, ValueError):
         return d
+
+
+def days_of(ds):
+    """A show's days in an upload: the first, and the other or how many more."""
+    ds = list(dict.fromkeys(taped(d) for d in sorted(ds) if d))
+    if len(ds) < 3:
+        return (', and ' if ds and ',' in ds[0] else ' and ').join(ds)
+    return f'{ds[0]}, and {len(ds) - 1} more'
 
 
 def uploads(key, c):
@@ -617,7 +628,7 @@ def uploads(key, c):
             for p in slot['p']:
                 days.setdefault((p['i'], show['n'] + by), set()).add(p.get('dt') or slot.get('dt') or '')  # a recording may have a date of its own
         for (i, show), ds in days.items():
-            on = short([taped(d) for d in sorted(ds)])
+            on = days_of(ds)
             add(i, show + (': ' + on if on else ''))
         for x in c.get('so', []) + c.get('sf', []):  # a daytimer's sign-on and sign-off
             for e in x['e']:
@@ -640,7 +651,7 @@ def spots(runs, ad='commercial'):
     for (i, k), es in by.items():
         what = {'ad': ad, 'psa': 'public service announcement'}[k]
         ys = sorted({p[3] for p in es if len(p) > 3 and p[3]})
-        when = f", {' to '.join(dict.fromkeys((ys[0], ys[-1])))}" if ys else ''
+        when = f", {' to '.join(dict.fromkeys(taped(y) for y in (ys[0], ys[-1])))}" if ys else ''
         whose = [p[2].split(': ')[0] for p in es if len(p) > 2]
         out.append((i, (f'{what.capitalize()}s' if len(es) > 1 else f'A {what}') + when + (f': {short(whose, 3)}' if whose else '')))
     return out
