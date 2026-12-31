@@ -155,10 +155,10 @@
    "app": ["#7da394", "#b3301f", "#46606a", "#2a191c"],
    "privacy": ["#b496a4", "#8f2f3c", "#3f6170", "#2a1a2c"],
    "terms-of-use": ["#b9ab93", "#96392b", "#4d6468", "#26201f"],
-   "404": ["#8c9fa1", "#b0402b", "#43606c", "#18222f"]
+   "lost": ["#8c9fa1", "#b0402b", "#43606c", "#18222f"]
   },
   "logo": ["#7da394", "#b3301f", "#46606a", "#2a191c"],
-  "silent": ["404"],
+  "silent": ["lost"],
   "note": "What the stations' posters are printed on (posters/, DESIGN.md): aged stock by day, and by night, for a device in its dark setting, the paper that shows through the pictures. By night a station's key ink is the ground and its own ground letters it, lifted this far toward the night's paper so the text reads clearly (4.5:1 at the least, on every station). The pages beside the radio (tools/site_pages.py) each have a poster too, the logo's building in inks of their own; everywhere else it's in the logo's (tools/logo.py): WHOX's petrol, the needle's red, slate and the plain key ink."
  },
  "stations": [

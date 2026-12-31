@@ -220,13 +220,15 @@ def foot(name=''):
 
 def page(name, title, desc, body, listed):
     """One page: its poster, with its title and what comes before its first heading, then its text. One that isn't among PAGES
-    (404) is shown for an address at any depth, so its links start at the site's root."""
+    (404) is shown for an address at any depth, so its links start at the site's root. Its inks go by "lost": a name that's
+    a number would come first in the page's station table (JSON.parse), wherever it stands in src/stations.json."""
     lost = name not in dict(PAGES)
+    key = 'lost' if lost else name
     posters = poster_css() + '\n' if ' data-key="' in body else ''  # the stations', where it shows them
     lede, text = [*re.split(r'\s*(?=<header>|<h2\b)', body, maxsplit=1), ''][:2]
     robots = '' if listed else '<meta name="robots" content="noindex">\n'
     canonical = f'<link rel="canonical" href="{esc(SITE["url"] + name)}">\n'
-    ground, _, _, ink = PRINT['pages'][name]
+    ground, _, _, ink = PRINT['pages'][key]
     out = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -240,7 +242,7 @@ def page(name, title, desc, body, listed):
 {feed_link()}
 <link rel="manifest" href="app.webmanifest">
 {robots}{'' if lost else canonical}<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>{page_inks(name)}{posters}{CSS}</style>
+<style>{page_inks(key)}{posters}{CSS}</style>
 </head>
 <body>
 {top(name)}
