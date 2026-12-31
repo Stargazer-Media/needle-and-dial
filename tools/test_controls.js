@@ -49,18 +49,18 @@ async function drag(hand, [x0, y0], [x1, y1], steps = 24) {
 // ---- The checks: a name, the screens each runs on, and what it does on a radio of its own. It returns what's wrong, or nothing.
 const CHECKS = [
   ['a finger or a mouse drags the dial with the needle under it', ['phone', 'tablet', 'desk'], async ({ page, hand, wide }) => {
-    const dial = await boxOf(page, '#dial'), from = await needleAt(page), to = from + wide * .3;
+    const dial = await boxOf(page, '#tuneDial'), from = await needleAt(page), to = from + wide * .3;
     await drag(hand, [from, dial.cy], [to, dial.cy]);
     const under = await until(async () => Math.abs(await needleAt(page) - to) < 3, 1500), at = await needleAt(page); await hand.up();
     return !under && `the pointer at ${Math.round(to)} px, the needle at ${Math.round(at)}`;
   }],
   ["the needle's ring, over the dial's edge, drags the same way", ['phone', 'desk'], async ({ page, hand, wide }) => {
-    const dial = await boxOf(page, '#dial'), y = dial.y - 6, from = await needleAt(page) + 4, to = from + wide * .15;
+    const dial = await boxOf(page, '#tuneDial'), y = dial.y - 6, from = await needleAt(page) + 4, to = from + wide * .15;
     await drag(hand, [from, y], [to, y]);
     const under = await until(async () => Math.abs(await needleAt(page) - to) < 8, 1500), at = await needleAt(page); await hand.up();
     return !under && `the pointer at ${Math.round(to)} px, the needle at ${Math.round(at)}`;
   }],
-  ...['#poster', '#dial'].flatMap((where) => [
+  ...['#poster', '#tuneDial'].flatMap((where) => [
     [`a scroll that starts on ${where} and leans keeps the station`, ['phone'], async ({ page, hand }) => {
       const b = await boxOf(page, where), f0 = await freq(page), y = b.y + b.h * .6;
       await drag(hand, [220, y], [220 + 120, y - 145]); await hand.up(); await until(async () => await scrolled(page) > 60, 1500); await sleep(200);
@@ -76,7 +76,7 @@ const CHECKS = [
       return (zoom < 1.1 || f1 !== f0) && `zoomed ${zoom.toFixed(2)} times, ${f0} became ${f1}`;
     }]]),
   ['a tap beside a station gets it', ['phone'], async ({ page, hand }) => {
-    const dial = await boxOf(page, '#dial'), stops = await spots(page, '#dialSvg .act .stn'), wrong = [];
+    const dial = await boxOf(page, '#tuneDial'), stops = await spots(page, '#dialSvg .act .stn'), wrong = [];
     // On a side where the next station is too far off for the tap to mean that one: the first such place on the dial, the middle one and the last.
     const clear = stops.flatMap(({ x }, i) => [-12, 12].filter((off) => !stops[i + Math.sign(off)] || Math.abs(stops[i + Math.sign(off)].x - x) > 30).map((off) => [x, off]));
     for (const [x, off] of [0, .5, 1].map((k) => clear[Math.round(k * (clear.length - 1))])) {
@@ -155,7 +155,7 @@ const CHECKS = [
   }],
   ['Shift and an arrow seek from the dial, and End is the end of the scale', ['desk'], async ({ page }) => {
     const next = await page.evaluate(() => { const { STATIONS, R } = window.SKY; return Math.min(...STATIONS.filter((S) => S.band === R.band && S.f > R.f[R.band]).map((S) => S.f)); });
-    await page.focus('#dial'); await page.keyboard.press('Shift+ArrowRight');
+    await page.focus('#tuneDial'); await page.keyboard.press('Shift+ArrowRight');
     const sought = await until(async () => await freq(page) === next, 2500); await page.keyboard.press('End'); await sleep(200);
     return (!sought || await freq(page) !== 1700 || await scrolled(page) > 0) && `sought ${sought ? 'well' : 'elsewhere than ' + next}, then End went to ${await freq(page)}, scrolled ${await scrolled(page)} px`;
   }],
@@ -179,7 +179,7 @@ const CHECKS = [
     await page.click('.home'); await page.waitForFunction(() => window.SKY);
     return ctx.pages().length > 1 && `${ctx.pages().length} tabs`;
   }],
-  ...[['phone', 'apph'], ['tablet', 'warnh'], ['desk', 'legal']].map(([screen, id]) => [`a link to #${id} lands on it`, [screen], async ({ page, base }) => {
+  ...[['phone', 'apph'], ['tablet', 'warnh'], ['desk', 'legal'], ['desk', 'dial']].map(([screen, id]) => [`a link to #${id} lands on it`, [screen], async ({ page, base }) => {
     await page.goto('about:blank'); await page.goto(base + '#' + id); await page.waitForFunction(() => window.SKY);
     const at = async () => (await boxOf(page, '#' + id)).y; let y0 = 1e9;
     for (let i = 0, y; i < 12 && (y = await at()) !== y0; i++) { y0 = y; await sleep(500); } // until the page has settled round it
@@ -233,7 +233,7 @@ const CHECKS = [
   // the site, and the building no bigger than a stamp's. (On a phone they share: the building stands behind the words.)
   ["every station's words, call letters and building keep clear of each other on the poster, whatever the window", ['desk'], async ({ page }) => {
     const wrong = [];
-    for (const [width, height] of [[600, 501], [683, 641], [768, 740], [1024, 698], [600, 900], [768, 954], [864, 920], [960, 911], [960, 950], [1079, 1049], [600, 1100], [820, 1180], [1024, 1292], [1080, 740]]) {
+    for (const [width, height] of [[600, 501], [683, 641], [768, 740], [1024, 698], [600, 900], [768, 954], [864, 920], [960, 911], [960, 950], [1079, 1049], [600, 1100], [820, 1180], [1024, 1292], [1080, 740], [1080, 1399], [1080, 1400], [1850, 1980], [600, 1400], [1065, 1800]]) {
       await page.setViewportSize({ width, height });
       wrong.push(...await page.evaluate(async () => {
         const { STATIONS, R, holds, sweepTo } = window.SKY, bad = [], frame = () => new Promise((r) => requestAnimationFrame(r)), box = (s) => document.querySelector(s).getBoundingClientRect();

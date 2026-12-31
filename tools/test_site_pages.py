@@ -10,14 +10,15 @@
    one, finds it; a page the site doesn't list asks not to be indexed, and so does a branch preview's copy. So does
    every other page the build writes (a preview's radio, its listening page), and none takes a style, a script or a
    font from another site.
-3. About lists every station on the dial, and one from the week before its first, with its date; its newscasts are among
-   what's synthetic from then too, and so are the stations' weather and the emergency alerts from the week before their
-   first. It links the code and its license, which the radio's page names at its top. Updates has every post, once, newest
-   first, those whose day hasn't come out of sight, and under Coming up those that say so (soon). A pop-up over the radio
+3. Credits has a part for every station on the dial, and for one from the week before its first, with its date; its
+   newscasts are among what's synthetic on About from then too, and so are the stations' weather and the emergency alerts
+   from the week before their first. About links the code and its license, which the radio's page names at its top. Updates
+   has every post, once, newest first, those whose day hasn't come out of sight, and under Coming up those that say so
+   (soon). A pop-up over the radio
    (popup, in src/updates.json), which can come with a post or by itself, has a name no other has, words a phone has
    room for, and six stations at most, all on the air by its day; the radio's page has those still to show, each from 00:00
    Eastern on its day, and version.json the ones whose stations this build's weeks put on the air.
-4. Credits links every upload a station on About's list plays (the Jukebox's by their collection) and every jingle's bed,
+4. Credits links every upload those stations play (the Jukebox's by their collection) and every jingle's bed,
    and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
    shows that has a host, by the host or by name; one without has where it's from in the station's list.
    Every station has an address of its own (640/), which sends on to the radio and names a picture of the station.
@@ -176,9 +177,11 @@ for f in sorted(built & set(places), key=float):
     size = next(((int.from_bytes(m[2]), int.from_bytes(m[1])) for m in [re.search(rb'\xff[\xc0\xc2]..\x08(..)(..)', data, re.S)] if m), None)
     check(size == (1200, 630) and len(data) < 300_000, f'{name}: its picture, {pic.name}, is {size}, {len(data)} bytes (node tools/icons.js --links)')
 
-# The radio links the four pages.
+# The radio links the four pages, and its links down its own page have somewhere to go.
 for f, _ in PAGES:
     check(f in index.links, f'index.html: no link to {f}')
+for href in index.links:
+    check(not href.startswith('#') or href[1:] in index.ids, f'index.html: a link to {href}, which it doesn\'t have')
 
 # Every page asks for the Archive, in its footer: a link to its donate page. And it links the site's accounts on other
 # networks (social, in src/site.json), each on the network it names: the addresses are put in by hand. On their left is the
@@ -192,35 +195,34 @@ for name, text in [('index.html', (DIST / 'index.html').read_text(encoding='utf-
     follow = re.findall(r'<a href="([^"]+)" target="_blank" rel="([^"]+)" aria-label="([^"]+)"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg></a>', footer.group(0).partition('<nav class="follow"')[2]) if footer else []
     check(follow == [('feed.xml', 'opener', 'RSS'), *((s['url'], 'noopener', s['name']) for s in SITE['social'])], f'{name}: its footer links {follow}, not the feed and then the accounts in src/site.json')
 
-# 3. About and Updates
-about, week = texts.get('about.html', ''), week_index(now())
+# 3. About and Updates, and which stations Credits has
+about, cred, week = texts.get('about.html', ''), texts.get('credits.html', ''), week_index(now())
 on = {s['key'] for s in TABLE['stations'] if on_dial(s, week + 1)}
 for s in TABLE['stations']:
-    row = f'>{s["call"]} · ' in about
-    check(row == (s['key'] in on), f"about.html: {'a' if row else 'no'} row for {s['call']}, {'on' if s['key'] in on else 'not on'} the dial by next week")
-# A station with a first week of its own (src/stations.json, start) comes onto the pages the week before it, with its date
-# (audit C9), and its newscasts, if it has any, with it.
+    part = f'<h2 id="{s["key"]}"' in cred
+    check(part == (s['key'] in on), f"credits.html: {'a' if part else 'no'} part for {s['call']}, {'on' if s['key'] in on else 'not on'} the dial by next week")
+# A station with a first week of its own (src/stations.json, start) comes into Credits the week before it, with its date
+# (audit C9), and its newscasts, if it has any, onto both pages.
 for s in TABLE['stations']:
     for n in (2, 1, 0) if s.get('start') else ():  # weeks before its first
         k = date_week(s['start']) - n
-        a, c = about_page(k, 1926, 1926), credits_page(k, 1926)
-        row = re.search(rf'<tr data-key="{s["key"]}"><td class="call">{re.escape(s["call"])} · .*?</tr>', a)
-        check(bool(row) == (f'<h2 id="{s["key"]}"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: on About or Credits too soon, or not in time")
+        a, c = about_page(k, 1926), credits_page(k, 1926)
         own = re.search(rf'<h2 id="{s["key"]}".*?(?=<h2|$)', c, re.S)  # its part of the Credits: another station may start the week after
-        check(bool(row and '(from ' in row[0]) == bool(own and 'On the air from ' in own[0]) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
+        check(bool(own) == (n < 2), f"{s['call']}, {n} weeks before its first: on Credits too soon, or not in time")
+        check(bool(own and 'On the air from ' in own[0]) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
         if s.get('news'):
             named = bool(re.search(rf"{s['call']}'s (and [A-Z]+'s )?newscasts", a))
             check(named == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
 # The emergency alerts (tools/alerts.py): told of from the week before the first of a station on the dial.
 firsts = [week_index(t) for key, a, _ in alerts.every()[0] if (t := alerts.first(key, a)) and on_dial(next(s for s in TABLE['stations'] if s['key'] == key), week_index(t))]
 for n in (2, 1, 0) if firsts else ():
-    a, c = about_page(min(firsts) - n, 1926, 1926), credits_page(min(firsts) - n, 1926)
+    a, c = about_page(min(firsts) - n, 1926), credits_page(min(firsts) - n, 1926)
     check(('None is for today' in a) == ('id="alerts"' in c) == (n < 2), f"{n} weeks before the first emergency alert: on About or Credits too soon, or not in time")
 # The stations' weather, once it's approved: told of from the week before its first report.
 wx = ROOT / 'catalog' / 'weather.json'
 for n in (2, 1, 0) if wx.exists() else ():
     k = date_week(min(json.loads(wx.read_text(encoding='utf-8'))['d'])) - n
-    check(('So is the weather' in about_page(k, 1926, 1926)) == ('id="weather"' in credits_page(k, 1926)) == (n < 2), f'the weather, {n} weeks before its first: on About or Credits too soon, or not in time')
+    check(('So is the weather' in about_page(k, 1926)) == ('id="weather"' in credits_page(k, 1926)) == (n < 2), f'the weather, {n} weeks before its first: on About or Credits too soon, or not in time')
 # Where the code is, and its license: linked from About, and named at the top of the radio's page, which carries the code.
 top = (DIST / 'index.html').read_text(encoding='utf-8').split('<title>')[0]
 for url in ('https://github.com/Stargazer-Media/needle-and-dial', 'https://mozilla.org/MPL/2.0/'):
@@ -324,7 +326,6 @@ version = json.loads((DIST / 'version.json').read_text(encoding='utf-8'))
 check(f"const BUILD = '{version['build']}';" in radio and all(x in shown for x in version['popups']), "version.json: its build or its pop-ups aren't the page's")
 
 # 4. Credits
-cred = texts.get('credits.html', '')
 linked = set(re.findall(r'href="' + re.escape(ARCHIVE) + r'([^"#?]+)"', cred))
 rights = json.loads((ROOT / 'catalog' / 'rights.json').read_text(encoding='utf-8'))
 for s in TABLE['stations']:
