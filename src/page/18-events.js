@@ -43,7 +43,7 @@ $('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); 
 // what's written there goes to it: a station's call letters, which may stand to the side of its mark, or another band's
 // name. The needle's ring, above the dial, is a handle on it, held where it's taken.
 {
-  const dial = $('#dial'), at = (e) => { const r = dial.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r.width]; };
+  const dial = $('#tuneDial'), at = (e) => { const r = dial.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r.width]; };
   let f = 0, b = '', off = null; // the frequency it's taken from; how far from the needle, by its ring
   const move = (e) => { if (b !== R.band) return; const [x, , w] = at(e); cancelAnimationFrame(SWEEP); R.f[b] = clampF(b, xf(b, x + (off || 0), w)); drawNeedle(); };
   slide(dial, {
@@ -61,7 +61,7 @@ turnKnob($('#tuneKnob'));
 wheeled($('#tuneKnob'), (px) => { nudge(px / 10 * tuneStep()); clearTimeout(afc.t); afc.t = setTimeout(afc, 350); });
 // By the keyboard the dial and the knob are one control: an arrow tunes, and with Shift it seeks, as it does anywhere on
 // the page, and so do Page Up and Page Down; Home and End are the scale's.
-for (const el of [$('#dial'), $('#tuneKnob')]) el.addEventListener('keydown', (e) => {
+for (const el of [$('#tuneDial'), $('#tuneKnob')]) el.addEventListener('keydown', (e) => {
   const dir = /^(Arrow(Right|Up)|PageUp)$/.test(e.key) ? 1 : /^(Arrow(Left|Down)|PageDown)$/.test(e.key) ? -1 : 0, end = ['Home', 'End'].indexOf(e.key);
   if (dir && (e.shiftKey || /^Page/.test(e.key))) seek(dir); else if (dir) nudge(dir * tuneStep()); else if (end >= 0) { nudge(RANGE[R.band][end] - R.f[R.band]); save(); } else return;
   e.preventDefault();
@@ -80,7 +80,7 @@ document.addEventListener('keydown', e => {
   if (OVER.open || POP.open) return; // a page lies over the radio, in the app, or a pop-up
   if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'z' && UNDO.k >= 0 && !e.target.closest('input,textarea,select')) { undoPreset(); e.preventDefault(); return; }
   if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
-  const onCtl = e.target.closest('.knob,#dial');
+  const onCtl = e.target.closest('.knob,#tuneDial');
   if (e.key === ' ' && !e.target.closest('button')) { power(); e.preventDefault(); }
   else if (!onCtl && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const dir = e.key === 'ArrowRight' ? 1 : -1; if (e.shiftKey) seek(dir); else nudge(dir * tuneStep()); e.preventDefault(); }
   else if (e.key === 'b' || e.key === 'B') switchBand(BANDS[(BANDS.indexOf(R.band) + 1) % BANDS.length]);
@@ -104,8 +104,8 @@ syncClock();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - CLOCK.checked > 3600e3) syncClock(); });
 document.addEventListener('freeze', () => dlog('page frozen by the browser'));
 document.addEventListener('resume', () => dlog('page unfrozen'));
-document.addEventListener('keyup', e => { if (!e.target.closest('.knob,#dial') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.shiftKey) { clearTimeout(afc.t); afc.t = setTimeout(afc, 400); } });
-new ResizeObserver(() => drawDial()).observe($('#dial')); new ResizeObserver(fitCard).observe($('#card')); document.fonts.ready.then(fitCard);
+document.addEventListener('keyup', e => { if (!e.target.closest('.knob,#tuneDial') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.shiftKey) { clearTimeout(afc.t); afc.t = setTimeout(afc, 400); } });
+new ResizeObserver(() => drawDial()).observe($('#tuneDial')); new ResizeObserver(fitCard).observe($('#card')); document.fonts.ready.then(fitCard);
 
 if (FIXED_VOL) {
   const k = $('#volKnob'), lbl = k.nextElementSibling; let t = 0;
@@ -127,9 +127,10 @@ if (window.launchQueue) launchQueue.setConsumer(({ targetURL }) => {
 setBand(R.band, true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === R.sleep); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
 renderRadioLog();
-// A link to a place on this page (About's to the app, every page's to the privacy note) lands once the wall and the log have
-// filled in above it: the browser had aimed before that, and with the page's glide (the style's landed) it stopped
-// thousands of pixels short. A page loaded again goes back to where it was.
+// A link to a place on this page lands once the wall and the log have filled in above it: the browser had aimed before that,
+// and with the page's glide (the style's landed) it stopped thousands of pixels short. A page loaded again goes back to where
+// it was. About has such a link to the app and every page one to the privacy note, and #dial is the wall, On the dial, not
+// the tuning dial, which is #tuneDial (Matt, 31 Dec 2026).
 {
   const nav = performance.getEntriesByType('navigation')[0], at = location.hash.length > 1 && (!nav || nav.type === 'navigate') && document.getElementById(location.hash.slice(1));
   if (at) at.scrollIntoView();

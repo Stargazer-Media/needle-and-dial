@@ -132,7 +132,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const faint = stops.filter((s) => s.ring != null && s.ring < 3);
   check(`focus rings stand out 3:1 from what is behind them (${stops.filter((s) => s.ring != null).length} measured in view)`, !faint.length, faint.map((s) => `${s.tag} “${s.name}” ${s.ring.toFixed(1)}:1`).join('; '));
   const order = stops.map((s) => s.id).filter(Boolean);
-  check('the radio comes first in the tab order: dial, power, volume, band, seek, tone, then the presets and the tuning knob', order.slice(0, 11).join(',') === 'dial,power,volKnob,bAM,bFM,bSW,seekDn,seekUp,tHi,tAm,tuneKnob' && stops.slice(10, 16).every((s) => / preset /.test(' ' + s.name + ' ')), stops.slice(0, 17).map((s) => s.id || s.name).join(', '));
+  check('the radio comes first in the tab order: dial, power, volume, band, seek, tone, then the presets and the tuning knob', order.slice(0, 11).join(',') === 'tuneDial,power,volKnob,bAM,bFM,bSW,seekDn,seekUp,tHi,tAm,tuneKnob' && stops.slice(10, 16).every((s) => / preset /.test(' ' + s.name + ' ')), stops.slice(0, 17).map((s) => s.id || s.name).join(', '));
   // Back from the twelfth stop to the first with Shift+Tab, through the same stops in reverse. It starts on the first
   // stop itself: after a blur, Chrome carries on tabbing from wherever the walk above left off.
   if (stops[0] && stops[0].id) await page.focus('#' + stops[0].id);
@@ -161,12 +161,12 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const undoReach = await page.evaluate(() => !document.querySelector('.undo-box').hidden);
   await page.keyboard.press('Control+z'); await sleep(300);
   check('Ctrl+Z undoes it, and says so', undoReach && (await bank())[3] === before[3] && /again/.test(await sr()), `${(await bank())[3]} · ${await sr()}`);
-  await page.focus('#dial'); const d0 = +(await val('#dial'));
+  await page.focus('#tuneDial'); const d0 = +(await val('#tuneDial'));
   for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
-  check('arrow keys move the dial, and its value names the station', +(await val('#dial')) === d0 + 5 && /kilohertz AM/.test(await val('#dial', 'aria-valuetext')), `${d0} → ${await val('#dial')} · ${await val('#dial', 'aria-valuetext')}`);
+  check('arrow keys move the dial, and its value names the station', +(await val('#tuneDial')) === d0 + 5 && /kilohertz AM/.test(await val('#tuneDial', 'aria-valuetext')), `${d0} → ${await val('#tuneDial')} · ${await val('#tuneDial', 'aria-valuetext')}`);
   await page.focus('#tuneKnob'); const k0 = +(await val('#tuneKnob'));
   await page.keyboard.press('ArrowUp');
-  check('the tuning knob turns from the keyboard and gives the same value as the dial', +(await val('#tuneKnob')) === k0 + 1 && (await val('#tuneKnob', 'aria-valuetext')) === (await val('#dial', 'aria-valuetext')), `${k0} → ${await val('#tuneKnob')}`);
+  check('the tuning knob turns from the keyboard and gives the same value as the dial', +(await val('#tuneKnob')) === k0 + 1 && (await val('#tuneKnob', 'aria-valuetext')) === (await val('#tuneDial', 'aria-valuetext')), `${k0} → ${await val('#tuneKnob')}`);
   await page.focus('#volKnob'); const v0 = +(await val('#volKnob'));
   await page.keyboard.press('ArrowDown');
   check('the volume knob turns from the keyboard, and says its value in words', +(await val('#volKnob')) === v0 - 5 && (await val('#volKnob', 'aria-valuetext')) === `${v0 - 5} percent`, `${v0} → ${await val('#volKnob')} · ${await val('#volKnob', 'aria-valuetext')}`);
@@ -342,17 +342,20 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       }
     }
   }
-  // What a browser shows of the RSS feed (tools/feed.py) has the same style, but axe-core can't read it, as its root isn't html.
-  // So this asks the two things its own layout could get wrong, from a computer's window to a phone's by way of 200% zoom.
-  for (const [w, h] of [[1440, 900], [640, 400], [360, 740], [320, 568]]) {
+  // What a browser shows of the RSS feed (tools/feed.py) is a page like those, but axe-core can't read it, as its root isn't html.
+  // So this asks what its own layout could get wrong, from a window as high as a big monitor to a phone's by way of 200% zoom.
+  for (const [w, h] of [[1850, 1980], [1440, 900], [640, 400], [360, 740], [320, 568]]) {
     const sctx = await browser.newContext({ viewport: { width: w, height: h } }), sp = await sctx.newPage();
     await sp.goto(base + 'feed.xml'); await sleep(300);
-    const { wide, words, under } = await sp.evaluate(() => {
+    const { wide, past, words, under, posts } = await sp.evaluate(() => {
       const e = document.documentElement, pic = document.querySelector('.art').getBoundingClientRect(), all = [...document.querySelectorAll('.home, .head > :not(.art)')].filter((x) => x.checkVisibility());
       const boxes = (x) => { const r = document.createRange(); r.selectNodeContents(x); return [...r.getClientRects()]; };
-      return { wide: e.scrollWidth - e.clientWidth, words: all.map((x) => x.textContent), under: all.filter((x) => boxes(x).some((b) => b.right > pic.left && b.left < pic.right && b.bottom > pic.top && b.top < pic.bottom)).map((x) => x.textContent.slice(0, 40)) };
+      return { wide: e.scrollWidth - e.clientWidth, past: Math.round(e.scrollHeight - Math.max(e.clientHeight, document.querySelector('footer').getBoundingClientRect().bottom + scrollY)), words: all.map((x) => x.textContent),
+        under: all.filter((x) => boxes(x).some((b) => b.right > pic.left && b.left < pic.right && b.bottom > pic.top && b.top < pic.bottom)).map((x) => x.textContent.slice(0, 40)),
+        posts: [document.querySelectorAll('item').length, [...document.querySelectorAll('article')].filter((x) => x.checkVisibility()).length] };
     });
-    check(`feed.xml: a browser shows what it's for at ${w} px, with nothing under its picture, and nothing scrolls sideways`, words.length === 5 && !under.length && wide <= 1, `${words.length} lines of words, ${under.length ? `“${under.join('”, “')}” under its picture` : 'none under its picture'}, ${wide} px of sideways scroll`);
+    check(`feed.xml: a browser shows what it's for and its posts at ${w} px, with nothing under its picture, nothing scrolls sideways, and it ends at its footer`, words.length === 4 && posts[0] > 0 && posts[0] === posts[1] && !under.length && wide <= 1 && past <= 1,
+      `${words.length} lines of words, ${posts[1]} of ${posts[0]} posts, ${under.length ? `“${under.join('”, “')}” under its picture` : 'none under its picture'}, ${wide} px of sideways scroll, ${past} px below the footer`);
     await sctx.close();
   }
 

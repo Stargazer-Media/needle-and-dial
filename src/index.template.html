@@ -84,7 +84,7 @@ __POSTERS__
 /* The poster: drawn by the press on a sheet behind the whole first screen */
 .radio{position:relative;background:var(--grain) var(--flood);padding-bottom:16px;overflow:hidden}
 .sheet{position:absolute;inset:0;width:100%;height:100%;display:block}
-.poster{position:relative;height:max(320px,100svh - 333px);width:min(1240px,100% - 2*var(--gut));margin-inline:auto;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.poster:active{cursor:grabbing}
+.poster{position:relative;height:clamp(320px,100svh - 333px,740px);width:min(1240px,100% - 2*var(--gut));margin-inline:auto;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}.poster:active{cursor:grabbing}
 .mark{--m:46px;position:absolute;left:0;top:9px;height:var(--m);padding:11px 0 0 calc(var(--m) + 8px);font-weight:900;font-stretch:125%;font-size:30px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .mark::before{content:"";position:absolute;left:calc(var(--m)*-.075);top:0;width:var(--m);height:var(--m);background:var(--logo) center/contain no-repeat} /* the logo, beside the name and, where there's room, the line under it */
 @media(min-width:1080px){.mark{--m:92px;top:14px;padding-top:6px}header.top{left:calc(max(var(--gut),(100% - 1240px)/2) + 100px);width:min(530px,50% - 108px)}}
@@ -298,6 +298,12 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 @media(min-width:760px) and (max-width:1079px) and (min-height:501px) and (max-height:899px){.num{min-height:0}.num i{display:inline;margin:0 0 0 .7em}}
 /* A tablet held upright: the call letters across the sheet and the picture under them, where there's height for both */
 @media(min-width:600px) and (max-width:1079px) and (min-height:1050px) and (max-aspect-ratio:6/7){header.top{width:min(84%,520px)}.poster{grid-template:clamp(140px,23vw,200px) minmax(0,1fr)/100%;padding:128px 0 26px}.num{align-self:end}.art{width:min(62%,100% - 285px);top:auto;height:calc(100% - 136px - clamp(140px,23vw,200px))}}
+/* A tall window, on a 4K monitor or one held upright: a poster as tall as it, the call letters right across it and the building under them, as large as it goes. A window between that and a usual one has the usual poster at its largest (740px), and the stations come up under the radio */
+@media(min-width:1080px) and (min-height:1400px),(min-width:600px) and (min-height:1400px) and (max-aspect-ratio:61/100){
+  .poster{--h:min(100svh - 333px,1700px);--rh:min(var(--h)*.2,318px);display:block;height:var(--h);padding:0}.room,.num{position:absolute}.room{right:0;top:142px;bottom:auto;height:var(--rh)}
+  .num{top:calc(166px + var(--rh));bottom:auto;min-height:0;font-size:clamp(27px,3.8vw,40px)}.num b{font-size:1.4em}.num i{display:inline;margin:0 0 0 .7em}.art{top:calc(238px + var(--rh));bottom:0;width:100%;height:auto}
+}
+@media(min-width:600px) and (max-width:1079px) and (min-height:1400px) and (max-aspect-ratio:61/100){.poster{--h:min(100svh - 549px,125vw + 240px)}}
 @media(min-width:600px) and (max-width:759px){.deck{grid-template-columns:96px minmax(0,1fr) 104px;column-gap:12px}.power{width:96px;height:96px}.strip{width:96px}.disc{width:104px;height:104px}}
 /* A low window on a computer: a low poster, with the rule and the ticket under it */
 @media(min-width:1080px) and (max-height:500px){header.top .sub,header.top .clock{display:none}.poster{height:max(150px,100svh - 245px)}.mark{--m:36px;top:7px;padding-top:6px;font-size:24px}.room{top:48px;bottom:60px}.num{bottom:17px;font-size:21px}.num b{font-size:27px}.needle::before{width:19px;height:19px;margin:0 0 -8px -9.5px;border-width:3px}}
@@ -322,7 +328,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 /* A phone: the poster, the rule, the ticket and every control on its first screen */
 @media(max-width:599px){
   header.top .sub,header.top .clock{display:none}
-  .radio{padding-bottom:10px}.poster{height:max(132px,min(188px,100svh - 451px),100svh - 527px);width:calc(100% - 24px)} /* the presets on the first screen of a phone 583 px tall or more, the line under them on one of 673 */
+  .radio{padding-bottom:10px}.poster{height:max(132px,min(188px,100svh - 451px),min(100svh - 527px,100vw + 160px));width:calc(100% - 24px)} /* the presets on the first screen of a phone 583 px tall or more, the line under them on one of 673 */
   .mark{--m:31px;font-size:18px;top:6px;padding-top:6px;padding-left:37px}.room{top:38px;bottom:64px;right:55.5%}.num{bottom:15px;font-size:15px}.num b{font-size:24px}.num i{display:block;margin:0;letter-spacing:-.02em}.art{width:54%;top:4px}
   .dial{height:67px}.needle{top:-4px;bottom:-3px}.needle::before{width:17px;height:17px;margin:0 0 -6px -8.5px;border-width:3px}
   .deck{--disc:clamp(56px,18.5vw,84px);grid-template-columns:var(--disc) minmax(0,1fr) var(--disc);grid-template-rows:auto 44px 44px auto auto;gap:8px;width:calc(100% - 20px);padding-top:10px}
@@ -373,7 +379,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
     <div class="num" id="num"></div>
     <div class="art" id="art"></div>
   </div>
-  <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Tuning dial" aria-valuemin="530" aria-valuemax="1700" aria-valuenow="640">
+  <div class="dial" id="tuneDial" role="slider" tabindex="0" aria-label="Tuning dial" aria-valuemin="530" aria-valuemax="1700" aria-valuenow="640">
     <svg id="dialSvg" aria-hidden="true"></svg>
     <div class="needle" id="needle"></div>
   </div>
@@ -395,12 +401,12 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
       <div class="lbl" aria-hidden="true">Tuning</div>
     </div>
     <p class="engrave"><span id="presetHelp"><span aria-hidden="true"><span class="press">Press a preset to tune. </span>Hold one to save this station.</span><span class="sr">Press a preset to tune its station; hold one to save the station you’re on.</span></span><span id="bankTools" hidden> <button type="button" class="eng-btn" id="presetReset">Reset</button> <button type="button" class="eng-btn" id="presetShare">Share</button></span><span class="undo-box" hidden><span id="undoSay"></span> <button type="button" class="undo" id="undo">Undo</button></span></p>
-    <nav class="parts" aria-label="Further down"><a href="#wall">On the dial</a><a href="#log">Radio Log</a><a href="#how">How it works</a><a href="about.html">About</a></nav>
+    <nav class="parts" aria-label="Further down"><a href="#dial">On the dial</a><a href="#log">Radio Log</a><a href="#how">How it works</a><a href="about.html">About</a></nav>
   </div>
 </section>
 <p class="hint"><span>Drag the dial or the poster, or turn the tuning knob, to move between stations.</span> <span class="keys">On a keyboard: <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Left arrow"><path d="M5.5 0v3.4H12v3.2H5.5V10L0 5z"/></svg></kbd> <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Right arrow"><path d="M6.5 0v3.4H0v3.2h6.5V10L12 5z"/></svg></kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span> <span class="app-out">The radio can be an app, too: <a href="#apph">put it on your phone or computer</a>.</span></p>
 
-<section class="log" id="wall" aria-labelledby="logh">
+<section class="log" id="dial" aria-labelledby="logh">
   <h2 id="logh">On the dial</h2>
   <p class="note" id="lognote">Times are in your time zone. Choose a station to tune in.</p>
   <div class="rows" id="rows"></div>
