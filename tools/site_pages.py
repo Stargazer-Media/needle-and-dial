@@ -857,7 +857,7 @@ def write_pages(dist):
         'privacy': page('privacy', 'Privacy policy', 'What Needle & Dial keeps on your device, and who sees your address: its privacy policy.', privacy(), listed),
         'terms-of-use': page('terms-of-use', 'Terms of use', 'The terms of use of Needle & Dial, a free radio site that plays recordings from the Internet Archive.', terms(), listed),
         '404': page('404', 'Nothing on this frequency', 'A page that isn\'t here.',
-                    '<p class="lede">There\'s no page at this address. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False),
+                    '<p class="lede">You\'ve been misled. There\'s nothing here. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False),
     }
     for old in [d for d in dist.iterdir() if d.is_dir() and re.fullmatch(r'[\d.]+', d.name)]:
         shutil.rmtree(old)
