@@ -1,25 +1,27 @@
 # SPDX-License-Identifier: MPL-2.0
-"""The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates, Credits and the fine print. Each opens on a poster of
+"""The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates, Stations and the fine print. Each opens on a poster of
 its own, the logo's building in the page's inks (DESIGN.md; "print", in src/stations.json), over its text on plain paper,
 and each is static: its content policy lets nothing run but the line that puts it over the radio in the app (IN_APP), a few
-on Updates that show each post from its day on (SHOW), and the app's own, for its button (INSTALL). tools/build.py writes
-them into dist/ beside the radio's page.
+on Updates that show each post from its day on (SHOW), one on Stations that puts Tune in where a new station's day was
+(ON_AIR), and the app's own, for its button (INSTALL). tools/build.py writes them into dist/ beside the radio's page.
 A page's address is its file's name without .html (the owner, 31 Dec 2026), and GitHub Pages answers to either, so a link
 shared with it still leads there.
 
   about.html      the owner's own words since 31 Dec 2026: why there's a Needle & Dial, how it works, where the programs come
-                  from, whom to write to and for what, what AI made, where the code is, and a warning about what airs. The
-                  stations are listed on the radio's own page, and not here too
+                  from, whom to write to and for what, what AI made, where the code is, and a warning about what airs
   updates.html    src/updates.json's posts, newest first, each from its day on, and the way to its RSS feed (tools/feed.py)
-  credits.html    each station's sources: every Archive upload it plays, linked, with the credit and licence its
-                  card shows (catalog/rights.json); the Jukebox's sides, too many to list, by their collection
+  stations.html   the stations in dial order, each with its poster, what it plays and a way to tune in, and beside that its
+                  sources: every Archive upload it plays, linked, with the credit and licence its card shows
+                  (catalog/rights.json); the Jukebox's sides, too many to list, by their collection. Until 31 Dec 2026 it
+                  was Credits, with the sources alone (the owner: "The page will combine two functions: the station
+                  directory and the credits")
   app.html        how to put the site on a phone or a computer as an app (docs/app.md), with a button for it where the browser
                   offers to. Until 31 Dec 2026 it stood under How it works, on the radio's page, which links it now
   privacy.html, terms-of-use.html  the privacy policy and the terms of use, each a page of its own since 31 Dec 2026, linked
                   in every page's foot with the part of About on taking a recording off the air (FOOT). Until then all three
                   stood at the end of the radio's page
   404.html        what GitHub Pages shows for an address the site doesn't have
-  left-off.html   sends whoever opens it on to About (MOVED)
+  left-off.html, credits.html  send whoever opens them on to About and to Stations (MOVED)
 
 And each station's own address, for a link to it (28 Dec 2026, the owner: "A link should be able to open one station"):
 
@@ -42,8 +44,8 @@ from ndlib import FEED, ROOT, SITE, TABLE, date_week, feed_link, follow, head_ca
 
 esc = html.escape
 BANDS = ['AM', 'FM', 'SW']
-PAGES = [('about', 'About'), ('updates', 'Updates'), ('credits', 'Credits'), ('app', 'The app'), ('privacy', 'Privacy policy'), ('terms-of-use', 'Terms of use')]  # by address
-NAV, FINE = PAGES[:3], PAGES[4:]  # those linked across the top of each page, and in its foot: the fine print
+PAGES = [('about', 'About'), ('updates', 'Updates'), ('stations', 'Stations'), ('app', 'The app'), ('privacy', 'Privacy policy'), ('terms-of-use', 'Terms of use')]  # by address
+NAV, FINE = [*PAGES[:3], ('app', 'App')], PAGES[4:]  # those linked across the top of each page, and in its foot: the fine print
 ARCHIVE = 'https://archive.org/details/'
 NUMBER = dict(enumerate(['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen']))
 
@@ -82,7 +84,7 @@ h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92
 /* Its text, on plain paper: each part's heading beside what it heads */
 .text{position:relative;background:var(--grain) var(--paper)}
 .text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}#past{scroll-margin-top:56px}
-h2,.text header{align-self:start;position:sticky;top:18px}h2{margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}@media(min-width:1200px){h2{font-size:30px}}
+h2,.text header{align-self:start;position:sticky;top:18px}.text header h2{position:static}h2{margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}@media(min-width:1200px){h2{font-size:30px}}
 h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}p+h3{margin-top:28px}h2[id],h3[id]{scroll-margin-top:24px}
 p{margin:0 0 14px;max-width:54ch}p,li{text-wrap:pretty}
 ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.42}
@@ -103,18 +105,25 @@ picture{display:block;max-width:54ch;margin:12px 0 16px}.pic{display:block;max-w
 @media(hover:hover){.tune:hover .tk{translate:0 -2px}}.tune:active .tk{translate:0 1px}@media(max-width:543px){.tune,.tune:has(.stub+.stub){max-width:none}}
 @media(max-width:459px){.tune:has(.stub+.stub) .tk{display:grid;grid-template-columns:minmax(0,1fr) var(--go);height:auto}.tune:has(.stub+.stub) .stub{height:92px}.tune:has(.stub+.stub) .go{grid-area:1/2/3}}
 summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:inset 0 0 0 2px var(--rim);font-weight:700;cursor:pointer}
-/* A station's part of Credits, with its poster */
+/* A station on Stations: its poster, as On the dial has it, with its frequency along the foot, and beside that its name, what
+   it plays and the way to it, on the ink of that foot. Its credits are beside them, or under them where there's no room */
 [data-key]{--fl:var(--g);--tx:var(--k);--cl:var(--l);--small:var(--sday);--big:var(--day)}
-h2[data-key]{display:grid}h2 .nm{display:block}h2[data-key]::before{content:"";grid-area:1/1;width:min(100%,200px);aspect-ratio:10/13;margin-bottom:14px;background:var(--grain),var(--fl) var(--big) center/cover}
-h2[data-key]::after{content:"";grid-area:1/1;width:176px;aspect-ratio:2.9;margin:13px 0 0 12px;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
+.text:has(.rp)>section{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+header[data-key]{--w:clamp(112px,14vw,184px);display:grid;grid-template-columns:var(--w) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:0 18px;align-items:start}header[data-key]>:not(.rp){grid-column:2}header[data-key] h2{margin-bottom:6px}header[data-key] p{margin-bottom:14px}
+.rp{display:grid;grid-template-columns:minmax(0,1fr);grid-area:1/1/4;background:var(--grain) var(--fl);line-height:1;text-decoration:none}.rp::before{content:"";grid-area:1/1;aspect-ratio:10/13;background:var(--grain),var(--big) center/cover no-repeat}
+.rp b{grid-area:1/1;justify-self:center;width:88%;aspect-ratio:2.9;margin-top:6.5%;overflow:hidden;color:transparent;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
+.rp i{padding:.5em 2px .44em;background:var(--grain) var(--tx);color:var(--fl);text-align:center;font-style:normal;font-weight:800;font-stretch:118%;font-size:max(14px,var(--w)*.098);white-space:nowrap}
+.to{justify-self:start;display:grid;align-content:center;min-height:48px;padding:5px 18px;background:var(--grain) var(--tx);box-shadow:inset 0 0 0 2px var(--rim);color:var(--fl);font-weight:800;font-size:17px;line-height:1.3;text-decoration:none}.to[hidden]{display:none}.from{font-weight:800}
+@media(hover:hover){a.rp:hover,.to:hover{translate:0 -2px}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nb{white-space:nowrap}
 footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}.ways{flex:1 1 560px;margin-block:-11px}.ways ul{gap:0;margin-left:-20px;clip-path:inset(-6px -6px -6px 14px)}.ways li{position:relative;padding-left:20px}.ways li::before{content:"·";position:absolute;left:8px;top:11px;line-height:22px} /* a dot between two links, and none at a line's start, where the clip has it */
 .follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 -8px}
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:32px;height:32px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
 @media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--tx:var(--n);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
-@media(max-width:899px){.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:108px}h2,.text header{position:static}.rss{margin-bottom:10px}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
+@media(display-mode:standalone){.app-out{display:none}}
+@media(max-width:899px){.text>section,.text:has(.rp)>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:108px}h2,.text header{position:static}.rss{margin-bottom:10px}header[data-key]{margin-bottom:18px}}
 @media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}.top ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}.top li:first-child{position:absolute;top:9px;right:var(--side)}
   .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}}
-@media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,h2[data-key]::before,h2[data-key]::after,.tk{forced-color-adjust:none}}"""
+@media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,.rp::before,.tk{forced-color-adjust:none}.rp b{aspect-ratio:auto;color:inherit;background:none;-webkit-mask:none;mask:none;text-align:center}}"""
 
 
 def page_inks(name):
@@ -145,8 +154,8 @@ def stations(k):
 
 
 def since(s, k):
-    """The day a station listed before its first week comes on the air ('11 January 2027'), or None once it's on."""
-    return None if on_dial(s, k) else taped(s['start'])
+    """The day a station listed before its first week comes on the air ('January 11, 2027'), or None once it's on."""
+    return None if on_dial(s, k) else datetime.date.fromisoformat(s['start']).strftime('%B %-d, %Y')
 
 
 def weather_by(k):
@@ -186,8 +195,8 @@ def policy(page):
 
 def sections(body):
     """A page's text in its parts: each heading, if it has one, and what it heads. One with something of its own under it is
-    in a header with that (Updates)."""
-    parts = (re.fullmatch(r'(<header>.*?</header>|<h2\b.*?</h2>)?\s*(.*?)\s*', x, re.S).groups('') for x in re.split(r'(?=<header>)|(?<!<header>)(?=<h2\b)', body))
+    in a header with that (Updates, Stations)."""
+    parts = re.findall(r'(<header\b.*?</header>|<h2\b.*?</h2>)?\s*(.*?)\s*(?=<header\b|<h2\b|\Z)', body, re.S)
     return '\n'.join(f'<section>{head}\n<div>{text}</div></section>' for head, text in parts if head or text)
 
 
@@ -200,8 +209,9 @@ IN_APP = "if(top===self&&matchMedia('(display-mode: standalone)').matches)locati
 def top(name):
     """The top of a page: the logo and the site's name, which lead to the radio, and the way to each of the pages. The radio's
     own window is named radio (src/page/13-controls.js): with one open, playing, the links back go to it (page), by a place on
-    its page, so that it isn't loaded again and plays on; with none, they open it."""
-    links = ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(typeset(t))}</a></li>' for f, t in NAV)
+    its page, so that it isn't loaded again and plays on; with none, they open it. In the app the way to its own page, which
+    says how to install it, is left out."""
+    links = ''.join(('<li class="app-out">' if f == 'app' else '<li>') + f'<a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(typeset(t))}</a></li>' for f, t in NAV)
     return f'<header class="top"><a class="home" href="./#radio">Needle &amp; Dial</a><nav aria-label="Pages"><ul><li><a href="./#radio">Radio</a></li>{links}</ul></nav></header>'
 
 
@@ -225,7 +235,7 @@ def page(name, title, desc, body, listed):
     lost = name not in dict(PAGES)
     key = 'lost' if lost else name
     posters = poster_css() + '\n' if ' data-key="' in body else ''  # the stations', where it shows them
-    lede, text = [*re.split(r'\s*(?=<header>|<h2\b)', body, maxsplit=1), ''][:2]
+    lede, text = [*re.split(r'\s*(?=<header\b|<h2\b)', body, maxsplit=1), ''][:2]
     robots = '' if listed else '<meta name="robots" content="noindex">\n'
     canonical = f'<link rel="canonical" href="{esc(SITE["url"] + name)}">\n'
     ground, _, _, ink = PRINT['pages'][key]
@@ -293,7 +303,7 @@ def about(k, pd):
 <p><a href="app">We also have an app</a> for phones and computers, and we offer <a href="{FEED}">an RSS feed</a> for our Updates page.</p>
 <p>Needle &amp; Dial is 100 percent free. There are no ads (aside from the vintage ones that we include for authenticity), nothing to sign up for, and nothing to buy, just like the Internet was in the before times.</p>
 <h2>Where our programming comes from</h2>
-<p>Our programs, commercials, public service announcements, and records stream from the Internet Archive; none of them are hosted on this site. When one of them plays, the radio links to its page on the Archive, below its title. You can see the <a href="credits">full list of credits</a>. {ours} are the only things served by us. See the “<a href="#ai-disclosure">AI disclosure</a>” section below.</p>
+<p>Our programs, commercials, public service announcements, and records stream from the Internet Archive; none of them are hosted on this site. When one of them plays, the radio links to its page on the Archive, below its title. You can see the <a href="stations">full list of credits</a>. {ours} are the only things served by us. See the “<a href="#ai-disclosure">AI disclosure</a>” section below.</p>
 <p>We are not affiliated with or endorsed by the Internet Archive, but our site wouldn't be possible without the tireless work of its archivists and volunteers. If you like what you hear on our stations, <a href="https://archive.org/donate">please consider giving them a donation</a>.</p>
 <p>Needle &amp; Dial is curated and managed by one person who does it out of their passion for radio. If you'd like to chip in for server, maintenance, and development costs, you can <a href="https://ko-fi.com/needleanddial">tip Needle &amp; Dial</a>. The site will always remain free to all, but we greatly appreciate your support.</p>
 <h2>Contact us</h2>
@@ -510,7 +520,7 @@ def updates(t, entries):
             + head('So far') + '<div id="past">' + ''.join(article(e, live(e) + f' id="{e["at"]}"' + (' hidden' if e['live'] > t else '')) for e in news) + f'</div><script>{SHOW}</script>')
 
 
-# ---- Credits ---------------------------------------------------------------------------------------------------------
+# ---- Stations --------------------------------------------------------------------------------------------------------
 def catalog(key):
     p = ROOT / 'catalog' / f'{key}.json'
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
@@ -659,16 +669,34 @@ def credit_line(i, whats, rights):
     return out + '</li>'
 
 
-def credits(k, pd):
+# A station listed before its first week says when it comes on the air, and ON_AIR puts the way to it there from that moment,
+# however long ago the site was last built, as SHOW does a post on Updates.
+ON_AIR = "for (const day of document.querySelectorAll('[data-from]')) if (day.dataset.from <= Date.now() / 1000) { day.nextElementSibling.hidden = false; day.remove(); }"
+
+
+def entry(s, k, last):
+    """A station as the directory has it: its poster, with its frequency along the foot, as On the dial's are on the radio's
+    page; and beside that its name, what it plays, and the way to it or, before its first week, its day. The poster is the
+    way to it too, for a hand: a screen reader and the Tab key have the one link, and the heading says what's on the poster."""
+    at, day, name = f'./#{s["f"]:g}', since(s, k), esc(typeset(name_of(s)))
+    poster = f'<b>{esc(s["call"])}</b><i>{esc(flabel(s))}</i>'
+    poster = f'<div class="rp" aria-hidden="true">{poster}</div>' if day else f'<a class="rp" href="{at}" tabindex="-1" aria-hidden="true">{poster}</a>'
+    where = flabel(s) if s['name'] == s['call'] else f'{s["call"]}, {flabel(s)}'
+    wait = f'<p class="from" data-from="{int(week_start(date_week(s["start"])).timestamp())}">On the air from <span class="nb">{day}</span></p>' if day else ''
+    return (f'<header data-key="{esc(s["key"])}">{poster}<h2 id="{esc(s["key"])}">{name}<span class="sr">, {esc(where)}</span></h2><p>{esc(typeset(s["fmt"].replace("{last}", str(last))))}</p>'
+            f'{wait}<a class="to" href="{at}"{" hidden" if day else ""}>Tune in<span class="sr"> to {name}</span></a></header>')
+
+
+def directory(k, pd, last):
     listed = stations(k)
     rights = json.loads((ROOT / 'catalog' / 'rights.json').read_text(encoding='utf-8'))
-    out = ['<p class="lede">Every recording on the dial comes from the <a href="https://archive.org/">Internet Archive</a>, uploaded by the people and collections below. '
-           'Each upload is linked to its page; where it carries a Creative Commons license, the credit and the license follow it, as they do on the radio.</p>']
+    out = ['<p class="lede">Here\'s every station on the dial, what it plays, and where its recordings come from. They stream from the <a href="https://archive.org/">Internet Archive</a>, '
+           'and each station lists the uploads it plays, with the credit and the license of any that has them. The <a href="#ads">other credits</a>, from commercials to jingles, come after the stations.</p>']
     for s in listed:
         c = catalog(s['key'])
         if not c:
             continue
-        out.append(f'<h2 id="{esc(s["key"])}" data-key="{esc(s["key"])}"><span>{esc(s["call"])} <span class="nm">{esc(name_of(s))}</span></span></h2><p>{esc(s["rights"].replace("{pd}", str(pd)))}{f" On the air from {since(s, k)}." if since(s, k) else ""}</p>')
+        out.append(f'{entry(s, k, last)}<p>{esc(s["rights"].replace("{pd}", str(pd)))}</p>')
         if s['key'] == 'jukebox':
             out.append(f'<p>{len(c["e"]):,} sides, each its own upload: the copies of the Library of Congress\'s <a href="https://www.loc.gov/collections/national-jukebox/">National Jukebox</a> '
                        'that the <a href="https://archive.org/details/hessel-digital-library">Hessel Digital Library</a> put in the Archive\'s 78 rpm collection, with the Library\'s details of each record. '
@@ -716,7 +744,7 @@ def credits(k, pd):
         if c and s['key'] != 'jukebox':
             seen.update(uploads(s['key'], c))
     keys = {s['key'] for s in TABLE['stations']}
-    for name, head, lede in (('holiday', "Christmas and New Year's", "The holiday programs the stations add from 14 December to New Year's Day, beyond the uploads above."),
+    for name, head, lede in (('holiday', "Christmas and New Year's", "The holiday programs the stations add from December 14 to New Year's Day, beyond the uploads above."),
                              ('easter', 'Easter', 'The programs, records and poems the stations add for Palm Sunday, Holy Week and Easter, beyond the uploads above.')):
         extra = {}
         for key, v in (catalog(name) or {}).items():
@@ -739,8 +767,9 @@ def credits(k, pd):
                        f'<details><summary>{len(extra):,} uploads</summary><ul class="plain">' + ''.join(credit_line(i, w, rights) for i, w in extra.items()) + '</ul></details>')
     faces = [f'{esc(s["call"])}\'s are {esc(s["face"])}' for s in listed]
     out.append('<h2>Voices and type</h2><p>The announcers are synthetic voices made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0).</p>'
-               '<p>The site is set in Archivo. The call letters on each station\'s poster are drawn from a typeface of their own: ' + ', '.join(faces[:-1]) + f' and {faces[-1]}. '
-               'All are under the SIL Open Font License but Special Elite, which is under the Apache License 2.0.</p>')
+               '<p>The site is set in Archivo. The call letters on each station\'s poster are drawn from a typeface of their own: ' + ', '.join(faces[:-1]) + f', and {faces[-1]}. '
+               'All are under the SIL Open Font License but Special Elite, which is under the Apache License 2.0.</p>'
+               f'<script>{ON_AIR}</script>')
     return '\n'.join(out)
 
 
@@ -798,9 +827,10 @@ def address_page(f, there, last):
     return ADDRESS % {**{k: esc(typeset(v)) for k, v in words.items()}, 'ground': ground, 'key': key, 'lit': lifted(ground)}
 
 
-# A page the site had until 31 Dec 2026, and where it sends whoever has its address: What doesn't air counted what's kept off
-# the air, station by station. The code says it (docs/screens.md), so About links that instead (the owner).
-MOVED = {'left-off': 'about'}
+# Two pages the site had until 31 Dec 2026, and where each sends whoever has its address: What doesn't air counted what's kept
+# off the air, station by station. The code says it (docs/screens.md), so About links that instead (the owner). And Credits
+# became Stations.
+MOVED = {'left-off': 'about', 'credits': 'stations'}
 SENDS = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -822,7 +852,7 @@ def write_pages(dist):
     pages = {
         'about': page('about', 'About Needle & Dial', 'Needle & Dial is radio the way you remember it, broadcasting classic radio dramas, 78s, and more via the Internet Archive.', about(k, pd), listed),
         'updates': page('updates', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed),
-        'credits': page('credits', 'Credits', 'Where every recording on Needle & Dial comes from, station by station.', credits(k, pd), listed),
+        'stations': page('stations', 'Stations', 'The stations on Needle & Dial: what each one plays, how to tune in, and where its recordings come from.', directory(k, pd, last), listed),
         'app': page('app', 'The app', 'How to put Needle & Dial on your phone or computer as an app.', the_app(), listed),
         'privacy': page('privacy', 'Privacy policy', 'What Needle & Dial keeps on your device, and who sees your address: its privacy policy.', privacy(), listed),
         'terms-of-use': page('terms-of-use', 'Terms of use', 'The terms of use of Needle & Dial, a free radio site that plays recordings from the Internet Archive.', terms(), listed),
