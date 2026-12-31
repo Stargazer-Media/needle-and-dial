@@ -22,7 +22,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const { parseCatalog, buildStation, weekStart, weekLen, weekOf, HOUR, DAY, centralOffset, applyLevels, applyGap, withBreak, SKELETON } = require(path.join(ROOT, 'src', 'engine.js'));
 const GAP = 2, PB = 12, QUIET = 45, LATE = 480, MARK = 30; // MARK: seconds between two of a stretch's marks (tools/mp3_marks.py)
-const TIMES = ['06:45', '07:45', '08:45', '12:15', '16:00', '17:00']; // KOTW News (Matt's calls of 11 Dec 2026)
+const TIMES = ['06:45', '07:45', '08:45', '12:15', '16:00', '17:00']; // KOTW News (the owner's calls of 11 Dec 2026)
 let fail = 0;
 const bad = (m) => { fail++; if (fail <= 30) console.log('FAIL', m); };
 

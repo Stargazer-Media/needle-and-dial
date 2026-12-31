@@ -1,6 +1,6 @@
 # Survey, sixth pass: does the Archive give a stream-only file to anyone?
 
-Matt's question of 10 Dec 2026: could the radio play the stream-only items (Gordon Deal's 2015 mornings, the weekend advice shows) if our own rule let it? One HEAD request on each file's download address, the one the radio plays, with the Archive's redirect followed, and plain items beside them. Nothing else is tried.
+The owner's question of 10 Dec 2026: could the radio play the stream-only items (Gordon Deal's 2015 mornings, the weekend advice shows) if our own rule let it? One HEAD request on each file's download address, the one the radio plays, with the Archive's redirect followed, and plain items beside them. Nothing else is tried.
 
 | What | Item | Item stream-only | File private | The Archive | Answered from |
 |---|---|---|---|---|---|

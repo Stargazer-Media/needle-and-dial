@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Library survey: what the Internet Archive holds to add to the original ten stations (Matt's call, 4 Dec 2026).
+"""Library survey: what the Internet Archive holds to add to the original ten stations (the owner's call, 4 Dec 2026).
 
 The ten play the libraries chosen in the browser on 25 Nov (research/prototype/README.md): the five old-time radio
 stations six series each and seven to fourteen episodes a series, Story Hour 55 stories, Nocturne 37 works, the
 Taper's Section 11 concerts, Free Form 97 tracks and the Gramophone 195 records. So a program airs six to eight times
 a week, and a record or a track fifteen to twenty-odd. This lists what could join each library, from the sources each
-plays now and under the rights its card states (src/stations.json), for Matt to pick from.
+plays now and under the rights its card states (src/stations.json), for the owner to pick from.
 
 Runs on GitHub's servers (library-survey.yml, a job for each part), since the Archive isn't reachable from where the
 catalogs are planned. Each part writes two files beside this script:
@@ -32,24 +32,24 @@ catalogs are planned. Each part writes two files beside this script:
                Christmas records or the holds: files, lengths, label, performers. A record published in 1926 is public
                domain in the US from 1 Jan 2027 (the Music Modernization Act: 100 years for those of 1923 to 1946)
   nightnews, nighttalk, dayprograms, dayservice
-               the third pass for the stations to come (Matt's calls of 9 Dec: read every kind whole, and leave the
+               the third pass for the stations to come (the owner's calls of 9 Dec: read every kind whole, and leave the
                years open, so modern programs such as Art Bell's are counted with the old): each kind's 400 most
                downloaded items read whole and grouped into series, each series with its items, files, hours, the
                years its titles and file names give, licences and stream-only share
   artbell, nighthosts, spots, smalltown, dayshows
-               the fourth pass (Matt's calls of 9 Dec, evening: a New York clear channel in news and talk at night, a
+               the fourth pass (the owner's calls of 9 Dec, evening: a New York clear channel in news and talk at night, a
                full-service daytimer in Ottumwa, Iowa, by day, both leaning on the 1990s and 2000s): every Art Bell night
                on the Archive by date; the night station's talk hosts and shows of the 1970s to the 2020s; commercials,
                PSAs and short features of every era for the breaks; small stations' own recordings, station by station,
                and local programs; the daytimer's syndicated programs
   mornings, weekends, features
-               the fifth pass (Matt's calls of 10 Dec, evening): WEMP's mornings and weekend specialty hours, and Paul
+               the fifth pass (the owner's calls of 10 Dec, evening): WEMP's mornings and weekend specialty hours, and Paul
                Harvey and 60-Second Science for KOTW, each kind's 400 most downloaded items read whole
   deal, imus, limbaugh, leykis, hendrie, downloads
                the sixth pass (10 Dec, night): every item of each of WEMP's weekday shows read whole, each day's show by
                its date, as artbell does for Bell's nights; and whether the Archive gives a stream-only file to anyone
                (a HEAD on a few files' download addresses, plain ones beside them)
-  newstalk    for the night-time skywave stations to come (Matt's calls of 9 Dec 2026: distant clear-channel stations
+  newstalk    for the night-time skywave stations to come (the owner's calls of 9 Dec 2026: distant clear-channel stations
                in news and talk, as WABC, WGN and WRKO ran): newscasts, commentators, forums, talk hosts, the Voice of
                America and Armed Forces Radio
   fullservice  for the daytimer to come (9 Dec: a small-town full-service station, with news, sports, music programs,
@@ -57,7 +57,7 @@ catalogs are planned. Each part writes two files beside this script:
                sports, country radio shows, gospel and religious radio, homemaker and morning shows, the government's
                transcriptions and public service announcements, and what's left of small stations' own programs
                Each candidate: how many items the Archive has, their years, collections and licences, and the 25 most
-               downloaded read whole (hours, stream-only, licence), for Matt to pick from; nothing is chosen here.
+               downloaded read whole (hours, stream-only, licence), for the owner to pick from; nothing is chosen here.
 
   <part>.json.gz   what was found, for a builder to read
   <part>.md        the summary: counts, lengths, years, and the candidates
@@ -65,7 +65,7 @@ catalogs are planned. Each part writes two files beside this script:
     python3 research/library/survey.py [PART ...]     (all six without one)
 
 Nothing here is screened by a word list: the lists are private (tools/screen.py), so what is picked is screened where
-they are kept. The troupe rule (TROUPE) marks the Gramophone candidates it would hold for Matt to hear.
+they are kept. The troupe rule (TROUPE) marks the Gramophone candidates it would hold for the owner to hear.
 """
 import difflib
 import gzip
@@ -86,7 +86,7 @@ from scrub import scrub  # noqa: E402  (no e-mail address saved, audit S2)
 
 UA = archive.agent('Library survey')
 PAUSE = 0.5  # seconds between metadata requests, since the six parts run at once
-TROUPE = re.compile(r'\b(minstrel|black ?face)', re.I)  # tools/screen.py's: held for Matt to hear, not a verdict
+TROUPE = re.compile(r'\b(minstrel|black ?face)', re.I)  # tools/screen.py's: held for the owner to hear, not a verdict
 
 
 def get(url, tries=4):
@@ -221,8 +221,8 @@ OTR = {'whodunit': 'Whodunit (detectives and crime)', 'midnight': 'Midnight (sus
 # Candidate series for each, matched against every OTRR item's title and identifier with spaces and punctuation
 # ignored. American network and syndicated series of the 1930s to the early 1960s, as the stations play now: no
 # 1970s or 1980s revivals (CBS Radio Mystery Theater, Mindwebs), still under copyright, and no BBC or SABC series.
-# Some are here to be marked, not aired (a builder holds caricature dialect, as Matt's screening principles do).
-# The Jack Benny Program, a set a season: every season, Matt's call of 5 Dec 2026 (the first pass read those from 1945).
+# Some are here to be marked, not aired (a builder holds caricature dialect, as the owner's screening principles do).
+# The Jack Benny Program, a set a season: every season, the owner's call of 5 Dec 2026 (the first pass read those from 1945).
 JACK_BENNY = ['id:OTRR_Jack_Benny_Singles_1932-1934'] + [f'id:OTRR_Jack_Benny_Singles_{y}-{y + 1}' for y in range(1934, 1955)]
 SERIES = {
     'whodunit': ['Adventures of Sam Spade', 'Philip Marlowe', 'Boston Blackie', 'The Fat Man', 'Nick Carter', 'Dragnet', 'Johnny Madero',
@@ -322,7 +322,7 @@ def otr_set(g, stations, downloads, current):
 
 def otrsets():
     """The sets SERIES names by identifier that the first pass hasn't read, added since it ran (Jack Benny's seasons
-    before 1945, Matt's call of 5 Dec), read as the first pass reads its sets, into otrsets.json.gz beside it: the
+    before 1945, the owner's call of 5 Dec), read as the first pass reads its sets, into otrsets.json.gz beside it: the
     library build takes them with the first pass's, which stays as it was."""
     with gzip.open(os.path.join(HERE, 'otr.json.gz'), 'rt', encoding='utf-8') as f:
         first = json.load(f)
@@ -536,7 +536,7 @@ def gramophone():
     L = ['# Library survey: The Gramophone', '',
          f'The Great 78 Project’s {len(recs)} most downloaded records dated 1926 or earlier; {len(cands)} of them not in the catalog, the Christmas records or the holds, '
          f'looked at; {len(ok)} with a file of 100 to 330 seconds, {sum(1 for r in ok.values() if r["date"][:4] == "1926")} of them dated 1926 (public domain from 1 Jan 2027). '
-         f'The troupe rule would hold {sum(1 for r in ok.values() if r["troupe"])} for a listen; Matt has cleared {sum(1 for r in ok.values() if r["cleared"])} already. '
+         f'The troupe rule would hold {sum(1 for r in ok.values() if r["troupe"])} for a listen; the owner has cleared {sum(1 for r in ok.values() if r["cleared"])} already. '
          'None is screened by the word list here.', '',
          'Years: ' + ' · '.join(f'{y} {n}' for y, n in sorted(Counter(r['date'][:4] for r in ok.values()).items())), '',
          'Labels: ' + ' · '.join(f'{x} {n}' for x, n in Counter(r['publisher'] or '?' for r in ok.values()).most_common(25)), '',
@@ -554,7 +554,7 @@ SACRED_Q = ('subject:(sacred OR hymn OR hymns OR religious OR gospel OR spiritua
 
 
 def sacred():
-    """The Great 78 Project's sacred records dated 1926 or earlier (Matt's call of 6 Dec: a Sunday 8 AM hour of sacred
+    """The Great 78 Project's sacred records dated 1926 or earlier (the owner's call of 6 Dec: a Sunday 8 AM hour of sacred
     records on the Gramophone, its 28 held hymns and sacred records filled out with more): hymns, sacred songs,
     spirituals, anthems and the like, by their subjects and titles, most downloaded first, with the 28 for comparison;
     files, lengths, label, performers. Not those in its year-round catalog or the Christmas records, nor one it holds
@@ -606,14 +606,14 @@ def sacred():
     L += ['', f'Failed: {", ".join(bad[:40]) or "none"}']
     write('sacred', {'records': out}, L)
 
-# ---- the second pass (Matt's picks, 5 Dec): beyond the first pass's sources ----------------------------------------
+# ---- the second pass (the owner's picks, 5 Dec): beyond the first pass's sources ----------------------------------------
 OTRR = re.compile(r'^otrr_', re.I)
 GENRES = {'whodunit': 'detective OR mystery OR crime OR police', 'midnight': 'horror OR suspense OR supernatural OR thriller OR mystery',
           'rocket': '"science fiction" OR scifi OR "sci-fi" OR space', 'saddle': 'western OR westerns OR cowboy', 'laugh': 'comedy OR sitcom OR humor OR humour'}
 
 
 def otrmore():
-    """Old-time radio beyond the OTRR's sets: other uploads of every series the five stations play or Matt picked (by
+    """Old-time radio beyond the OTRR's sets: other uploads of every series the five stations play or the owner picked (by
     name, from the first pass's sets), episode by episode; and, for each station, the most downloaded items of its
     kind in the Archive's old-time radio collection that no such series covers, for new series to pick from."""
     with gzip.open(os.path.join(HERE, 'otr.json.gz'), 'rt', encoding='utf-8') as f:
@@ -666,7 +666,7 @@ def otrmore():
     write('otrmore', {'found': found, 'items': items, 'discover': discover}, L)
 
 
-# Period nonfiction Rocket might play beside its science fiction (Matt's question of 5 Dec): science, space and research
+# Period nonfiction Rocket might play beside its science fiction (the owner's question of 5 Dec): science, space and research
 # programs of the 1930s to the 1960s, by name, and what the old-time radio collection files under science.
 SCIENCE_SERIES = ['Adventures in Research', 'Excursions in Science', 'Exploring the Unknown', 'Science Magazine of the Air',
                   'Adventures in Science', 'The Human Adventure', 'The World Is Yours', 'Men of Vision', 'Doctor Fights',
@@ -677,7 +677,7 @@ SCIENCE_SERIES = ['Adventures in Research', 'Excursions in Science', 'Exploring 
 
 
 def rocketfact():
-    """Nonfiction Rocket might add (Matt's question of 5 Dec): each science series by name, the items that carry it and
+    """Nonfiction Rocket might add (the owner's question of 5 Dec): each science series by name, the items that carry it and
     their episodes (file, seconds, title, air date); and the old-time radio collection's items filed under science,
     space or astronomy and not under fiction, for series these names miss."""
     found, want = {}, {}
@@ -723,12 +723,12 @@ def rocketfact():
     write('rocketfact', {'found': found, 'items': items, 'discover': discover}, L)
 
 
-# Science fiction Rocket might add (Matt, 5 Dec): the series he named, and more of 2000 Plus than its OTRR singles.
+# Science fiction Rocket might add (the owner, 5 Dec): the series he named, and more of 2000 Plus than its OTRR singles.
 ROCKET_SF = ['Exploring Tomorrow', 'Tales of Tomorrow', 'Beyond Tomorrow', 'Tom Corbett', 'Space Cadet', 'Buck Rogers', '2000 Plus']
 
 
 def rocketsf():
-    """Science fiction series for Rocket (Matt's picks to survey, 5 Dec): each by name, the items that carry it (the
+    """Science fiction series for Rocket (the owner's picks to survey, 5 Dec): each by name, the items that carry it (the
     OTRR's sets among them) and their episodes (file, seconds, title, air date). A file the Archive gives no length
     for is kept, at 0 seconds, and counted: an OTRR "Maintained" set read as empty in the first pass for want of them."""
     found, want = {}, {}
@@ -924,7 +924,7 @@ SCENES = {'punk and hardcore': r'punk|hardcore|crust|grind|oi!|ska', 'metal': r'
 
 def netlabels():
     """The netlabels collection's Creative Commons albums sorted by scene, for a station of the sounds Free Form
-    doesn't play (Matt, 5 Dec): the 8,000 most downloaded albums, and the tracks of the 400 most downloaded that fit no
+    doesn't play (the owner, 5 Dec): the 8,000 most downloaded albums, and the tracks of the 400 most downloaded that fit no
     Free Form style."""
     top = search('collection:netlabels AND mediatype:audio', 'identifier,creator,title,date,licenseurl,downloads,subject', rows=1000, pages=8)
     cc = [a for a in top if 'creativecommons.org' in text(a.get('licenseurl'))]
@@ -963,7 +963,7 @@ FF_OUT = re.compile(r'noise|grind|crust|punk|hardcore|metal|techno|house|club|tr
 
 
 def freeformmore():
-    """More albums for Free Form (Matt, 5 Dec): the netlabels collection's Creative Commons albums past the 450 the
+    """More albums for Free Form (the owner, 5 Dec): the netlabels collection's Creative Commons albums past the 450 the
     first pass read, none the station plays: those whose subjects or title are in its sound first, then those that
     say nothing of their sound, the 600 most downloaded in all. Tracks, lengths, licence, and the item's description,
     which often says what the subjects don't."""
@@ -1031,7 +1031,7 @@ CLASSICAL_MORE = ('classical OR symphony OR sonata OR concerto OR quartet OR qui
 
 
 def classicalmore():
-    """Creative Commons recordings of classical works on the Archive, for Nocturne (Matt, 5 Dec): audio items whose
+    """Creative Commons recordings of classical works on the Archive, for Nocturne (the owner, 5 Dec): audio items whose
     subjects or title name the repertoire, under a Creative Commons licence or public-domain mark, LibriVox and Musopen
     left out, the 400 most downloaded: tracks, lengths, licence, and the description, which says who plays and where
     the recording comes from (an upload of a commercial or pre-1926 recording is no use, whatever licence it claims)."""
@@ -1180,7 +1180,7 @@ def sections(page):
 
 
 def storyauthors():
-    """Story Hour's stories credited to "Various" or to no one (Matt's ask of 8 Dec 2026: "The Premature Burial
+    """Story Hour's stories credited to "Various" or to no one (the owner's ask of 8 Dec 2026: "The Premature Burial
     (Various)" on the dial, where the Archive's tags on the file say Various), each by its writer as LibriVox's catalog
     page for its collection gives it: the page the item's description links to, its table of sections, the section
     whose number is the file's track, its title checked against the story's, a typist's slip or a writer's name after it aside (or
@@ -1233,7 +1233,7 @@ def storyauthors():
     write('storyauthors', {'authors': found, 'missed': missed}, lines)
 
 
-# ---- Stations to come: the night-time skywave stations and the daytimer (Matt's calls of 9 Dec 2026) --------------
+# ---- Stations to come: the night-time skywave stations and the daytimer (the owner's calls of 9 Dec 2026) --------------
 # Each candidate is a group, a name and an advanced-search query. The Archive is searched by title, creator, subject
 # and collection, so a query catches what is named for its kind; years and collections show what it caught.
 # Most kinds are looked for among radio's own collections (RADIO), since the Archive's podcasts and LibriVox readings
@@ -1334,21 +1334,21 @@ def formats(part, heading, intro, cands):
 
 def newstalk():
     formats('newstalk', 'Survey: news and talk for the night-time skywave stations',
-            "Matt's calls of 9 Dec 2026: after a listener's sunset, distant clear-channel stations in news and talk drift in, as WABC, WGN and WRKO "
+            "The owner's calls of 9 Dec 2026: after a listener's sunset, distant clear-channel stations in news and talk drift in, as WABC, WGN and WRKO "
             "ran. What the Archive has for them, by kind. Rights differ by kind: the government's own (the Voice of America, Armed Forces Radio) are "
             "public domain; network news and talk are the networks' and hosts', as the old-time radio the stations play now is.", NEWSTALK)
 
 
 def fullservice():
     formats('fullservice', 'Survey: a full-service daytimer',
-            "Matt's calls of 9 Dec 2026: a small-town daytimer, full service: news, sports, music programs, talk and local programs (high school "
+            "The owner's calls of 9 Dec 2026: a small-town daytimer, full service: news, sports, music programs, talk and local programs (high school "
             "sports, a swap shop like Dial a Deal), with gospel on Sunday mornings as the Gramophone's sacred hour. What the Archive has for it, by "
             "kind. The government's transcriptions (Treasury, veterans, civil defense, recruiting, the Department of Agriculture) are public domain "
             "works of the US government, though their music and guests may not be; local programs that are gone would be made here, as the "
             "stations' own announcements are.", FULLSERVICE)
 
 
-# ---- The stations to come, read whole (third pass, Matt's calls of 9 Dec 2026) -----------------------------------
+# ---- The stations to come, read whole (third pass, the owner's calls of 9 Dec 2026) -----------------------------------
 # Every kind of the second pass, with no years left out (the Voice of America, airchecks and swap shops had been held
 # to before 1980 or 1966), and modern kinds beside them: Art Bell's Coast to Coast AM and the overnight network talk
 # of the 1970s to 2000s, news under open licences, modern farm, sports, gospel and small-station recordings, and Paul
@@ -1477,7 +1477,7 @@ def inventory(part, heading, intro, cands, read=INVENTORY_READ, spot=None, extra
     write(part, {'kinds': data, **xdata}, L + [''] + sections + xlines)
 
 
-INTRO3 = ("The third pass (Matt's calls of 9 Dec 2026: every kind read whole, the years left open). Each kind's {read} most downloaded "
+INTRO3 = ("The third pass (the owner's calls of 9 Dec 2026: every kind read whole, the years left open). Each kind's {read} most downloaded "
           "items are read whole and grouped into series by creator, or by title without its dates and numbers. Years come from "
           "the titles and file names, so a set uploaded in 2011 of broadcasts from 1944 counts as 1944. Licences are what the "
           "uploaders marked; nothing here is checked for rights, and nothing is picked.")
@@ -1499,7 +1499,7 @@ def dayservice():
     inventory('dayservice', "Survey, third pass: the daytimer's talk, public service and local radio", INTRO3.format(read=INVENTORY_READ), DAY_SERVICE)
 
 
-# ---- The stations to come, fourth pass (Matt's calls of 9 Dec 2026, evening) ------------------------------------------
+# ---- The stations to come, fourth pass (the owner's calls of 9 Dec 2026, evening) ------------------------------------------
 # The night station is a New York clear channel in news and talk, the daytimer a full-service station in Ottumwa, Iowa.
 # Both lean on the 1990s and 2000s, with the 1970s to the 2020s to fill gaps. Coast to Coast AM airs only as Art Bell's
 # show. Breaks run each show's own clock at full length, so the stations need commercials and PSAs of every era.
@@ -1575,7 +1575,7 @@ def artbell():
               'stream-only' if any(s['host'] == 'bell' for s in srcs) else 'unnamed, 2003 on'] += 1
     ok = [x for x in got.values() if 'error' not in x]
     L = ['# Survey, fourth pass: every night of Art Bell on the Archive', '',
-         "Matt's calls of 9 Dec 2026: Coast to Coast AM airs only as Art Bell's show, and each night on the air is matched to a night of "
+         "The owner's calls of 9 Dec 2026: Coast to Coast AM airs only as Art Bell's show, and each night on the air is matched to a night of "
          "it (2026's calendar is 1998's and 2027's is 1999's, so many nights can be the same date and weekday). Every item the search "
          "finds is read whole. A night's date comes from its file names or tags (uploaders differ on whether a show is dated by its "
          "evening or its morning); its host from the file's own name and tags first, then its item's. A night before 2003 that names "
@@ -1720,7 +1720,7 @@ DAY_SHOWS = [
      '"college football" OR nascar OR "motor racing network" OR "performance racing network" OR "indianapolis 500" OR "indy 500" OR "daytona 500" OR '
      '"kentucky derby" OR "world series" OR "rose bowl")'),
 ]
-INTRO4 = ("The fourth pass (Matt's calls of 9 Dec 2026, evening): the night station is a New York clear channel in news and talk and the "
+INTRO4 = ("The fourth pass (the owner's calls of 9 Dec 2026, evening): the night station is a New York clear channel in news and talk and the "
           "daytimer a full-service station in Ottumwa, Iowa, both leaning on the 1990s and 2000s, with the 1970s to the 2020s to fill gaps. "
           "Each kind's {read} most downloaded items are read whole and grouped into series by creator, or by title without its dates and "
           "numbers. Years come from the titles and file names. Licences are what the uploaders marked; nothing here is checked for rights, "
@@ -1796,7 +1796,7 @@ def stationmap():
                       f'{(str(r["years"][0]) + "–" + str(r["years"][2]) + " (" + str(r["years"][1]) + ")") if r["years"] else ""} | '
                       + ' | '.join(str(r['kinds'].get(k, '')) for k, _ in LOCAL_KINDS) + ' |')
     L = ["## Small stations' own recordings, station by station", '',
-         "Matt's calls of 9 Dec 2026: the daytimer is a full-service station in Ottumwa, Iowa, and its local half (swap shops, farm and "
+         "The owner's calls of 9 Dec 2026: the daytimer is a full-service station in Ottumwa, Iowa, and its local half (swap shops, farm and "
          "market reports, obituaries, high school sports, church services) is what the earlier passes found least of. Stations upload "
          "their own recordings to the Archive's Radio Station Archives, each into a collection of its own. Every item there is counted "
          "by that collection, with how many of its titles name each kind of local program (a title can name several). Each of the 400 "
@@ -1812,9 +1812,9 @@ def smalltown():
 
 
 
-# ---- The stations to come, fifth pass (Matt's calls of 10 Dec 2026, evening) ------------------------------------------
+# ---- The stations to come, fifth pass (the owner's calls of 10 Dec 2026, evening) ------------------------------------------
 # WEMP's weekdays: Rush Limbaugh to 6 PM, Tom Leykis 6 to 10, Phil Hendrie 10 to 1 and Art Bell 1 to 5, all Eastern; its
-# mornings (5 to 9 AM) and much of its weekends are open. Matt asks what news and talk the Archive has for the mornings
+# mornings (5 to 9 AM) and much of its weekends are open. The owner asks what news and talk the Archive has for the mornings
 # (the 5 AM hour's network newsmagazines, First Light, America in the Morning and This Morning with Gordon Deal among
 # them, then a morning show, rotated if no one show is deep enough), and for weekend specialty hours (gardening, travel,
 # legal advice and the like). KOTW takes Paul Harvey's three a day and 60-Second Science once a day: their depth, by
@@ -1857,7 +1857,7 @@ FEATURES = [
     ('Features', "Scientific American's 60-Second Science", 'mediatype:audio AND (title:("60-second science" OR "60 second science" OR "sixty second science") '
      'OR creator:"scientific american")'),
 ]
-INTRO5 = ("The fifth pass (Matt's calls of 10 Dec 2026, evening): WEMP's open hours (its mornings, 5 to 9 AM Eastern, and its weekends) and the "
+INTRO5 = ("The fifth pass (the owner's calls of 10 Dec 2026, evening): WEMP's open hours (its mornings, 5 to 9 AM Eastern, and its weekends) and the "
           "features KOTW takes. Each kind's {read} most downloaded items are read whole and grouped into series by creator, or by title without its "
           "dates and numbers. Years come from the titles and file names. Licences are what the uploaders marked; nothing here is checked for "
           "rights, and nothing is picked.")
@@ -1876,7 +1876,7 @@ def features():
               INTRO5.format(read=INVENTORY_READ) + f' A file of {SPOT_MAX} seconds or less counts as a spot; the tables count them apart. '
               'The data keeps every file read, with its length, to sort Harvey into his three daily kinds.', FEATURES, spot=SPOT_MAX)
 
-# ---- WEMP's weekday shows, sixth pass (Matt's calls of 10 Dec 2026, night) --------------------------------------------
+# ---- WEMP's weekday shows, sixth pass (the owner's calls of 10 Dec 2026, night) --------------------------------------------
 # WEMP's weekdays, Eastern time: Gordon Deal 5 to 6 AM, Imus 6 to 10, Limbaugh from WEMP's sign-on to 6 PM, Leykis 6 to
 # 10 PM, Hendrie 10 PM to 1 AM. As for Art Bell's nights (artbell), every item each show's search finds is read whole,
 # and each day's show is found by its date, so a day on the air can be matched to a day of the show and its hours put
@@ -1889,7 +1889,7 @@ WEEKDAY_SHOWS = {
                  r'steyn|walter williams|todd herman|ken matthews|mark belling|roger hedgecock|jason lewis|buck sexton|clay travis|brian kilmeade|tom sullivan'),
     'leykis': ('The Tom Leykis Show', 'mediatype:audio AND (title:leykis OR creator:leykis)', ''),
     'hendrie': ('The Phil Hendrie Show', 'mediatype:audio AND (title:hendrie OR creator:hendrie)', ''),
-    # the seventh pass (11 Dec): Leo Laporte's weekend show, read as the weekday shows are (Matt's call of 10 Dec: Laporte
+    # the seventh pass (11 Dec): Leo Laporte's weekend show, read as the weekday shows are (the owner's call of 10 Dec: Laporte
     # on WEMP's weekend afternoons); "Jake the Tech Guy" is someone else's podcast
     'laporte': ('The Tech Guy', 'mediatype:audio AND title:"tech guy" AND NOT title:jake', ''),
 }
@@ -1912,7 +1912,7 @@ def day_of(s):
     d = f'{y}-{k:02d}-{int(dd):02d}' if k else ''
     return d if d and real_day(d) else ''
 REPEAT = re.compile(r'best of|\bbest-of\b|\bencore\b|\breplay\b|rebroadcast', re.I)
-INTRO6 = ("The sixth pass (Matt's calls of 10 Dec 2026, night): WEMP's weekday shows. As for Art Bell's nights, every item the search "
+INTRO6 = ("The sixth pass (the owner's calls of 10 Dec 2026, night): WEMP's weekday shows. As for Art Bell's nights, every item the search "
           "finds is read whole and each day's show is found by its date: its files' names and tags (in numbers, or with the month's "
           "name), else, for an item of eight files or fewer, the item's title or its own date. A day counts as one the Archive gives anyone when its item isn't stream-only and its files aren't "
           "private, and is played from the item holding the most of it. Guest hosts and repeats are counted only where a file or "
@@ -2023,7 +2023,7 @@ def laporte():
     weekday_show('laporte')
 
 
-# Does the Archive give a stream-only item's file to anyone? (Matt's question of 10 Dec 2026, night: could the radio play
+# Does the Archive give a stream-only item's file to anyone? (the owner's question of 10 Dec 2026, night: could the radio play
 # Gordon Deal's stream-only mornings, or the weekend advice shows?) One HEAD on each file's download address, as the radio
 # would ask for it, the Archive's redirect followed, with plain items beside them. Nothing else is tried: a file the
 # Archive refuses stays refused.
@@ -2045,7 +2045,7 @@ PROBES = [
 def downloads():
     answer = {200: 'gives it', 401: 'asks for a sign-in', 403: 'refuses it', 404: "hasn't got it"}
     rows, L = [], ['# Survey, sixth pass: does the Archive give a stream-only file to anyone?', '',
-                   "Matt's question of 10 Dec 2026: could the radio play the stream-only items (Gordon Deal's 2015 mornings, the weekend "
+                   "The owner's question of 10 Dec 2026: could the radio play the stream-only items (Gordon Deal's 2015 mornings, the weekend "
                    "advice shows) if our own rule let it? One HEAD request on each file's download address, the one the radio plays, with "
                    "the Archive's redirect followed, and plain items beside them. Nothing else is tried.", '',
                    '| What | Item | Item stream-only | File private | The Archive | Answered from |', '|---|---|---|---|---|---|']
@@ -2070,7 +2070,7 @@ def downloads():
     write('downloads', {'probes': rows}, L)
 
 
-# ---- copies of a recording the weekly check found gone (Matt's call of 15 Dec 2026: replace it if the Archive has
+# ---- copies of a recording the weekly check found gone (the owner's call of 15 Dec 2026: replace it if the Archive has
 # another copy, drop it if not) ------------------------------------------------------------------------------------
 GONE = [{'id': 'loc-jukebox-247316-ave-maria', 'loc': '247316', 'title': 'ave maria', 'who': 'hayward', 'year': '1905',
          'what': 'Ave Maria (Gounod), Florence Hayward, Victor 4251, matrix B-2179, 30 Jan 1905: the Jukebox side gone on 12 Dec 2026'}]

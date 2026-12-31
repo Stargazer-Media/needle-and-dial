@@ -26,7 +26,7 @@ function archiveAnswered(src) {
   OUTAGE.fails = [];
   if (OUTAGE.since) { OUTAGE.since = 0; OUTAGE.said = 0; BAD.clear(); BYTES.bad.clear(); dlog('the Archive is answering again'); render(); } // files that failed meanwhile weren't bad
 }
-// Please stand by (Matt's call of 10 Dec 2026). Once the Archive has been out of reach for a minute, the station's
+// Please stand by (the owner's call of 10 Dec 2026). Once the Archive has been out of reach for a minute, the station's
 // announcer says its name and dial and "We're experiencing technical difficulties. Please stand by." (its trouble
 // take), and the interval signal carries on between; again every three minutes until the Archive answers. The take
 // comes from this site, not the Archive, and the tuned station's is kept in memory, readied a few seconds after it's
@@ -156,7 +156,7 @@ function maintain(S, c) {
   if (left < 25 && !PLAY.warm) { PLAY.warm = true; warmNext(c); }
   bytesTick(c);
 }
-// The skywave (Matt's call of 10 Dec 2026): WEMP reaches the dial at night off the ionosphere from New York, so its
+// The skywave (the owner's call of 10 Dec 2026): WEMP reaches the dial at night off the ionosphere from New York, so its
 // signal swells and sinks over seconds, and a little static comes up as it sinks: slow sums of sines, from full
 // strength to about 7 dB down, the same moment for every listener. The recordings themselves are clean. Web Audio only.
 const skyFade = (t) => { const x = 0.5 * Math.sin(t * 0.37 + 1.3) + 0.3 * Math.sin(t * 0.153 + 0.4) + 0.2 * Math.sin(t * 0.061 + 2.1); return 0.45 + 0.55 * (0.5 + 0.5 * x); };

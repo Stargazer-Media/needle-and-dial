@@ -4,7 +4,7 @@
 # "pron:" lines (before its first piece) win over these, and these over the scripts'. A piece is recorded again when a
 # line here changes how a name in it is said (newscopy.read's hash).
 
-# 15 Dec 2026's sample day (Matt, 20 Dec 2026): Giuliani was "jih-YOO-lee-AH-nee", LoBiondo "low-bye-ON-doh"
+# 15 Dec 2026's sample day (the owner, 20 Dec 2026): Giuliani was "jih-YOO-lee-AH-nee", LoBiondo "low-bye-ON-doh"
 pron: Giuliani /ʤuliˈɑni/
 pron: LoBiondo /lObiˈɑndO/
 
@@ -43,7 +43,7 @@ pron: Amman /əmˈɑn/
 pron: Chirac /ʃɪɹˈɑk/
 pron: Diallo /diˈɑlO/
 pron: Amadou /ˈɑmədˌu/
-# Matt, 21 Dec 2026: "amateur" was said wrong (misaki's flapped AM-uh-der); AM-uh-chur
+# The owner, 21 Dec 2026: "amateur" was said wrong (misaki's flapped AM-uh-der); AM-uh-chur
 pron: amateur /ˈæməʧəɹ/
 # 8 to 14 Feb 2027's news (1999's), checked with misaki before recording, 21 Dec 2026
 pron: Holbrooke /hˈOlbɹʊk/

@@ -7,7 +7,7 @@ first half minute, and one that marks it to leave out. The announcers' Easter li
 
     python3 research/easter/listen.py [--out DIR]  # writes DIR/easter.html (tools/build.py --preview: in listen/)
 
-Its times are Central, Matt's.
+Its times are Central, the owner's.
 """
 import argparse
 import datetime

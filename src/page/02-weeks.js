@@ -72,7 +72,7 @@ async function loadWeeks(list) {
   dlog(`the schedule: ${got.map((s) => 'the week of ' + s.from).join(', ')}, in ${Math.round(performance.now() - t0)} ms`);
   return got;
 }
-// Each station's records (audit P5, 8 Dec 2026, Matt's call): a file of their own beside the week's (its parts), all
+// Each station's records (audit P5, 8 Dec 2026, the owner's call): a file of their own beside the week's (its parts), all
 // asked for at once (the head asked for this week's), the radio starting once they're in or after PART_WAIT with those
 // that are. A station whose file isn't in yet waits off the dial (LATE) and comes on as it arrives (partsIn); one
 // that doesn't come is asked for again 2, 10 and 60 seconds on, then every five minutes, as a week's file is. A file

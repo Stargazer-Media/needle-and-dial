@@ -13,11 +13,11 @@
   - a show with no survey is left out, and said so;
   - a show on its own points: Limbaugh's from his stings; Imus's where KCAA's breaks were found, what's left of a
     morning due where it was and again from the top two hours on, a morning not measured on the clock.
-  - Gordon Deal's days on their own points where Matt's calls account for them (deal_points()): every kind of stretch he
+  - Gordon Deal's days on their own points where the owner's calls account for them (deal_points()): every kind of stretch he
     cut cut wherever it recurs, the ad that runs into more where its loudness fits; his breaks where he heard them, else
     after what ended them on his morning; from :06, each stretch due where it was, the breaks cut out of the recording
     taking what the hour lacks; a morning short of a break, or with an ad he hasn't heard, on the clock, its commercials cut;
-  - Phil Hendrie's hours, a file each, on their own points where Matt heard every hour of a day (heard_hours()): each
+  - Phil Hendrie's hours, a file each, on their own points where the owner heard every hour of a day (heard_hours()): each
     from :06 as Deal's hour is; a day with an hour he hasn't heard on the clock;
   - each file as long as the clocks survey measured it, where it did (load_lengths()), on its own points or the clock;
   - a day whose recording isn't the show at all is never picked.
@@ -169,7 +169,7 @@ check("KCAA's breaks cut: 29 min" in md6 and 'from 8 AM (its own points: 3 stret
 md3 = W.markdown(cat3, rows3, _said3, dt.date(2026, 12, 14), 1)
 check('Set aside: Fri 01 Jan 2010, ' in md6 and md6.count('Set aside:') == 1 and 'Set aside:' not in md3,
       'the summary names the morning set aside, under Imus alone')
-# Gordon Deal on his own points where Matt's calls account for a day's breaks: Tuesday's measured, Monday's not
+# Gordon Deal on his own points where the owner's calls account for a day's breaks: Tuesday's measured, Monday's not
 dm = {'2022-06-14': day(0.6, files=1, item='d14'), '2022-06-13': day(0.55, files=1, item='d13')}
 hp = {('d14', 'hour1.mp3'): ([[533.0, 563.0], [1711.0, 1741.0]], [1148.0, 1515.0])}
 cat8, rows8, said8 = W.draft(dt.date(2026, 12, 14), 1, {'deal': dm}, None, None, {'deal': hp})
@@ -224,7 +224,7 @@ with tempfile.TemporaryDirectory() as td:
     check(clock.get(('n', 'n.mp3')) == [[600.0, 630.0], [1100.0, 1172.5]] and clock.get(('u', 'u.mp3')) == [[600.0, 630.0], [1100.0, 1172.5]]
           and ('n', 'n.mp3') not in own and ('u', 'u.mp3') not in own,
           f'a morning short of a break, and one with an ad he hasn\'t heard, on the clock with his commercials cut: {clock}')
-# Phil Hendrie's hours, a file each, on their own points where Matt heard every hour of a day: each from :06, due where it
+# Phil Hendrie's hours, a file each, on their own points where the owner heard every hour of a day: each from :06, due where it
 # was but for the breaks cut out; a day with an hour he hasn't heard on the clock; each file as long as it measured, where
 # it was measured, and as long as listed where it wasn't
 hm = {'1999-12-16': day(1.92, files=3, item='hThu'), '1999-12-15': day(1.92, files=3, item='hWed')}  # 2304 s an hour, as listed
@@ -244,7 +244,7 @@ check([x['e'] for x in we9['p']] == [f'hour{n}.mp3|{s}|Wednesday 15 December 199
 r9 = next(r for r in rows9 if r['date'] == '1999-12-16')
 check(r9['own'] == 9 and r9['joins'] == [[648.0, 1075.0, 1915.0], [665.0], [606.0]], f"Thursday's row: {r9}")
 md9 = W.markdown(cat9, rows9, said9, dt.date(2026, 12, 14), 1)
-check('where Matt heard its breaks, 1 of its 2 days' in md9 and '- Thu 16 Dec 1999: hour 1, breaks at 10:48, 17:55, 31:55; hour 2, breaks at 11:05; hour 3, 1:40–2:10; breaks at 10:06' in md9,
+check('where the owner heard its breaks, 1 of its 2 days' in md9 and '- Thu 16 Dec 1999: hour 1, breaks at 10:48, 17:55, 31:55; hour 2, breaks at 11:05; hour 3, 1:40–2:10; breaks at 10:06' in md9,
       'the summary says so, hour by hour')
 # heard_hours(): his calls on each hour (a held one not), what they cut and where the breaks were; load_lengths(): every
 # clocks survey's recordings as measured, but one it couldn't read

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """KOTW's week: what 840's daytimer airs each day, from sunrise to sunset in Ottumwa, drafted from its lineup.
 
-The lineup is Matt's (his calls of 9 to 12 Dec 2026, and of 22 Dec on the six questions in "KOTW's daytime lineup"): a
+The lineup is the owner's (his calls of 9 to 12 Dec 2026, and of 22 Dec on the six questions in "KOTW's daytime lineup"): a
 small town's full-service station, other small towns' own shows in KOTW's hours. GRID below is that week, in Central
 time. Every hour opens with NND News Radio, commercials and the weather, and KOTW News at its times on weekdays; "after
 that, commercials and fillers as necessary so the programming fits within hour-long blocks". A show stops only at its own
@@ -474,7 +474,7 @@ def sample(plans, most=8.0):
 
 # ---- The week laid out: each day's shows between the news, second by second (tools/kotw_layout.py).
 
-OWN_NEWS = (6 * 60 + 45, 7 * 60 + 45, 8 * 60 + 45, 12 * 60 + 15)  # KOTW News, Monday to Friday, in breaks of its own (Matt's times)
+OWN_NEWS = (6 * 60 + 45, 7 * 60 + 45, 8 * 60 + 45, 12 * 60 + 15)  # KOTW News, Monday to Friday, in breaks of its own (the owner's times)
 WITH_NEWS = (16, 17)  # and the tops of the hour it joins
 ANTHEM = 80  # seconds of sign-on, and of sign-off
 OPEN = 90  # seconds of break before a block that doesn't start on the hour

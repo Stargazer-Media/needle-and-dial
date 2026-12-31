@@ -1,5 +1,5 @@
 {
- "note": "Each review page's wording, by station or batch, as it was when Matt used it (tools/review/build.py). A new station's page takes its wording from a file of the same shape: python3 tools/review/build.py KIND ... --copy FILE.json.",
+ "note": "Each review page's wording, by station or batch, as it was when the owner used it (tools/review/build.py). A new station's page takes its wording from a file of the same shape: python3 tools/review/build.py KIND ... --copy FILE.json.",
  "audition": {
   "numbers": {
    "template": "audition.html",

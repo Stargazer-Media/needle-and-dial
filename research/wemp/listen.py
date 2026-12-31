@@ -3,7 +3,7 @@
 """A listening page for the seventh pass's measurements (research/wemp/clocks.py): a few recordings of each WEMP show,
 each a timeline of the stretches heard again on other days (a spot, a jingle, an ID, a bumper), every stretch with
 buttons that play the moments around its start and its end from the Archive. For checking by ear what the measurements
-say are breaks, before the shows' own clocks are built on them. Above them, short clips to mark (Matt's go-ahead of 18
+say are breaks, before the shows' own clocks are built on them. Above them, short clips to mark (the owner's go-ahead of 18
 Dec 2026, so he needn't hear whole recordings): each break a finder places, right or wrong, and where it can't decide,
 its likeliest spots, a break or not; the marks are kept in the browser and copied out to paste back.
 
@@ -16,7 +16,7 @@ can't play another site's audio.
 import argparse, collections, gzip, json, os, random, re, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# (show, its name, the days to list, a note): the recordings on the page. One leaves it once Matt has heard it and its
+# (show, its name, the days to list, a note): the recordings on the page. One leaves it once the owner has heard it and its
 # clock is adjusted (his call of 17 Dec 2026): Imus's, Heather Wade's, RM World Travel's, Gordon Deal's, Hendrie's five
 # nights and Limbaugh's have. Hendrie's six then on WEMP's clock went on at his call of 18 Dec 2026; his 28 and 29 Dec
 # 2009 moved to the clips to mark (research/wemp/hendrie_checks.json, research/wemp/hendrie_find.py --checks).

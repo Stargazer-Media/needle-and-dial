@@ -6,7 +6,7 @@ The radio starts a stretch of a show by jumping into its recording, and stops it
 steady bitrate a jump is exact. In one whose bitrate varies a browser has only a table in the file's first frame to go
 by, a hundred places each to the nearest 256th of the file, so it lands seconds off, up to half a minute in a long one,
 and its clock stays wrong by as much from there on: the stop is wrong too. research/kotw/measure.py reads a recording
-from its start, so its seconds are the true ones. That's why the first clips Matt heard (23 Dec 2026) stopped in the
+from its start, so its seconds are the true ones. That's why the first clips the owner heard (23 Dec 2026) stopped in the
 middle of sentences that ended, by the measurements, where they should have.
 
 For each recording in jumps.json, [item, file, [seconds asked for]], this downloads it once and says:

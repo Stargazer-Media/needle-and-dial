@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """WEMP's programs chosen for a day (research/wemp/days.json): Holy Thursday to Easter Monday of 2027, by 1999's calendar,
-whose Easter is 4 April (Matt's OK of the lineup, 28 Dec 2026).
+whose Easter is 4 April (the owner's OK of the lineup, 28 Dec 2026).
 
 The drafters (tools/wemp_draft.py, wemp_weekdays.py, wemp_weekends.py) pick a show for each of the week's hours by its date
 and the calendar. over() puts the chosen ones in their hours instead, once a week is drafted (tools/wemp_week.py), from

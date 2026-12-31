@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Christmas details: turns the picks (picks.json, from curate.py, and added.json, Matt's picks of 5 Dec from the
+"""Christmas details: turns the picks (picks.json, from curate.py, and added.json, the owner's picks of 5 Dec from the
 library survey, from research/library/build.py christmas) into catalog/holiday.json, what each station plays from 14
 Dec to New Year's Day, and lists its new files for measuring (dist/holiday-all.json).
 
@@ -152,7 +152,7 @@ def programs(H, picks, added=None):
     return credited(tidy_stories(H))
 
 
-# Readings not in English, from LibriVox's multilingual Christmas collections: Story Hour plays English (Matt's call of
+# Readings not in English, from LibriVox's multilingual Christmas collections: Story Hour plays English (the owner's call of
 # 5 Dec 2026), by their titles and authors. Veni Emmanuel stays: a Latin title on a hymn known in English, and nothing
 # here says which it's read in.
 NOT_ENGLISH = {
@@ -202,7 +202,7 @@ def main():
     H['jukebox'] = {'e': picks['jukebox']}
     mp = os.path.join(ROOT, 'catalog', 'measurements.json')
     if os.path.exists(mp): drop_cut(H, json.load(open(mp)))  # a 78 already measured and found cut off stays out
-    jukebox_sides_out(H)  # the Jukebox's sides are its own at Christmas (Matt's call, 8 Dec 2026)
+    jukebox_sides_out(H)  # the Jukebox's sides are its own at Christmas (the owner's call, 8 Dec 2026)
     os.makedirs(os.path.join(ROOT, 'catalog'), exist_ok=True)
     json.dump(H, open(os.path.join(ROOT, 'catalog', 'holiday.json'), 'w'), ensure_ascii=False, indent=1)
     measure_list(H)
@@ -210,7 +210,7 @@ def main():
 
 # A reading whose title on the Archive is its file's name, where the book's name won't do: the 2007 collection's
 # Gift of the Magi, which as "the_gift_of_the_magi_henry_pb.mp3" got past the comparison of readings and played beside
-# the one it kept (the Saturday check of 12 Dec 2026; Matt's call of 15 Dec: one of them goes).
+# the one it kept (the Saturday check of 12 Dec 2026; the owner's call of 15 Dec: one of them goes).
 TITLE_FIXES = {('christmas_short_works_2007_0712_librivox', 'gift_of_the_magi_henry_pb.mp3_64kb.mp3'): 'The Gift of the Magi'}
 
 
@@ -237,11 +237,11 @@ def tidy_titles(st):
 
 def tidy_stories(H):
     """Story Hour's holiday readings, one reading of each work, story or poem: the one readings.json keeps
-    (readings.py: the cleanest recording, by title and author, Matt's call of 5 Dec), or before it, one poem of each
+    (readings.py: the cleanest recording, by title and author, the owner's call of 5 Dec), or before it, one poem of each
     title."""
     st = H['storytime']
     rp = os.path.join(HERE, 'readings.json')
-    if os.path.exists(rp):  # one reading of each work, the cleanest (readings.py, Matt's call of 5 Dec)
+    if os.path.exists(rp):  # one reading of each work, the cleanest (readings.py, the owner's call of 5 Dec)
         drop = {(x['i'], x['f']) for g in json.load(open(rp, encoding='utf-8'))['groups'] if g.get('keep')
                 for x in g['readings'] if [x['i'], x['f']] != g['keep']}
         for kind in ('s', 'p'):
@@ -272,7 +272,7 @@ AUTHOR_FIXES = {
 }
 SCRIPTURE = re.compile(r'^(\w+ \d+:\d+(?:\s*[-–]\s*\d+)?)\s*\((.+)\)$')  # "Matthew 2:1-12 (Douay-Rheims)"
 # Readings whose file's author tag on the Archive names another reading's writer, credited as LibriVox's catalog page
-# for the collection credits them (the Saturday check of 12 Dec 2026, Matt's call of 15 Dec; checked against the pages by
+# for the collection credits them (the Saturday check of 12 Dec 2026, the owner's call of 15 Dec; checked against the pages by
 # the library survey's christmaswriters, 15 Dec). The tags of 2019's collection give William Henry Bishop, who wrote
 # its "A Christmas Crime", to three of its other readings.
 WRITER_FIXES = {
@@ -284,7 +284,7 @@ WRITER_FIXES = {
 
 
 def credit(tag, book, poem):
-    """A reading's author as Story Hour credits it, from its file's tag on the Archive (Matt's report of 8 Dec 2026: the
+    """A reading's author as Story Hour credits it, from its file's tag on the Archive (the owner's report of 8 Dec 2026: the
     stories of LibriVox's Christmas collections showed as by "Various", and those of 2006 and 2007 with no one: "The
     Conscience Pudding ()"). A tag that is a file name's ("irving_w") gives way to the book's author; "Unknown" is
     credited Anonymous, as a work whose author isn't known usually is; a passage of scripture to the Bible, its verses
@@ -335,7 +335,7 @@ def drop_cut(H, meas):
 
 
 def jukebox_sides_out(H):
-    """The National Jukebox's sides are the Jukebox's at Christmas too, not the Gramophone's (Matt's calls of 8 Dec 2026:
+    """The National Jukebox's sides are the Jukebox's at Christmas too, not the Gramophone's (the owner's calls of 8 Dec 2026:
     the two stations' Christmas lineups differ, and 67 of the Gramophone's 260 Christmas records were Jukebox sides).
     The Jukebox plays every one of them on Christmas Eve and Christmas Day: those its own Christmas list had, and the 28
     carols whose titles don't say Christmas ("Silent night", "Adeste fideles"), which go onto its list, in year order

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Program blocks for the old-time radio stations (Matt's calls, 6 Dec 2026, in the plan "Program blocks for the
+"""Program blocks for the old-time radio stations (the owner's calls, 6 Dec 2026, in the plan "Program blocks for the
 spoken-word stations"), from the Monday src/stations.json names (schedule.blocks.from), in every week that carries
 no Christmas or New Year's programs. tools/ndlib.py head_catalog puts them in each week's snapshot; the page's engine
 (src/engine.js nightTargets) plays them at their times, and the rotation plays the rest of the week as before.
@@ -374,7 +374,7 @@ def _fits(eps, start, hours, pb0):
 
 
 # ---- Story Hour: genre hours and the author of the week ----------------------------------------------------------------
-# Matt's calls of 6 Dec 2026 (the program-blocks plan): each window of the evening holds one genre, by the collection a
+# The owner's calls of 6 Dec 2026 (the program-blocks plan): each window of the evening holds one genre, by the collection a
 # story comes in (its 'g' in catalog/storytime.json: children's, science fiction, ghost and horror, mystery and
 # detective), and Sunday at 9 PM an hour of one writer, a different one each week. The rest of the day is the general
 # short stories and poems, the crate as before (ndlib.story_crate). Each genre's stories stand in a queue, the crate's
@@ -635,7 +635,7 @@ NEAR = 2  # weeks either side of a writer's author hour in which the rest of the
 
 
 def sacred_hours(k, season=None):
-    """The Gramophone's Sunday-morning hour of sacred records in week k (schedule.blocks.sacred, Matt's call of 6 Dec
+    """The Gramophone's Sunday-morning hour of sacred records in week k (schedule.blocks.sacred, the owner's call of 6 Dec
     2026): [(start, end)], seconds into the week, Eastern time; none before the first block week. A season's catalog
     (ndlib.season) may give a day of its own hours in its place (sacred: {MM-DD: [from, to]}, Easter Sunday's)."""
     S = CFG.get('sacred')

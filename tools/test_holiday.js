@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MPL-2.0
-// Checks of the Christmas and New Year's schedule (catalog/holiday.json; Matt's calls, 1 Dec 2026), by the page's
+// Checks of the Christmas and New Year's schedule (catalog/holiday.json; the owner's calls, 1 Dec 2026), by the page's
 // engine, on the weeks the holiday covers as tools/snapshot.py would draft them (14, 21 and 28 Dec), and the week
 // after it (4 Jan):
 //   - holiday programs only on the holiday's days, Christmas ones to 30 Dec and New Year's on the 31st and the 1st
@@ -12,7 +12,7 @@
 //     soft legal ID over it (the band's countdown), the hour's ID in the break after it
 //   - KAPO: Apollo 8's Christmas Eve tape at 7:11 PM Eastern on the 24th (6:11 PM Central, when it began in 1968),
 //     the missions resuming where they stopped
-//   - Rocket: its two Christmas countdown serials (Matt's call, 5 Dec), a chapter a day at their hours, each on the
+//   - Rocket: its two Christmas countdown serials (the owner's call, 5 Dec), a chapter a day at their hours, each on the
 //     month and day it first aired, two a day while they catch up from 7 Dec, the last on Christmas Eve
 //   - every station's weeks whole: segments end to end from Monday 00:00 Eastern to the next
 // The days and hours are Eastern time, the schedule's from 7 Dec 2026 (audit C4).
@@ -92,7 +92,7 @@ for (const [d, r] of Object.entries(per.jukebox)) if (!['2026-12-24', '2026-12-2
 for (const d of ['2026-12-24', '2026-12-25']) if (n('jukebox', d) !== jx) bad(`WJBX ${d}: ${n('jukebox', d)} of its ${jx} Christmas records`);
 ok(`WJBX: its ${jx} Christmas records on Christmas Eve and on Christmas Day, none on other days`);
 
-// A sermon among its Christmas records (Matt's call of 27 Dec 2026: on the holidays too, one a week in all): with every
+// A sermon among its Christmas records (the owner's call of 27 Dec 2026: on the holidays too, one a week in all): with every
 // fourth of them a sermon, still one a week on the Gramophone, in the weeks it plays Christmas records, and no other
 // station's fill.
 {
@@ -125,7 +125,7 @@ if (eve.length !== 5 || eve.some((g, i) => g.n !== i + 1) || !(clock(eve[0].at) 
 if (carol.length !== eve.length) bad(`WPGE: A Christmas Carol's parts on other days: ${carol.filter((g) => day(g.at) !== '2026-12-24').length}`);
 ok(`WPGE: A Christmas Carol, its five parts in order from ${eve[0] ? clock(eve[0].at) : '?'} on Christmas Eve`);
 
-// A few classics at set times (Matt's call of 15 Dec 2026; HOL_SET): each on its day at its minute, Eastern, one on
+// A few classics at set times (the owner's call of 15 Dec 2026; HOL_SET): each on its day at its minute, Eastern, one on
 // the hour right after the legal ID at :00, one off it heard from its minute; a program of its own, once in the season
 // and never as a fill.
 {
@@ -147,7 +147,7 @@ ok(`WPGE: A Christmas Carol, its five parts in order from ${eve[0] ? clock(eve[0
   else ok(`classics at set times: ${n}, each at its minute, a program of its own, once in the season`);
 }
 
-// Story Hour: each Christmas reading by its own author, as the Archive tags its file (Matt's report of 8 Dec 2026:
+// Story Hour: each Christmas reading by its own author, as the Archive tags its file (the owner's report of 8 Dec 2026:
 // "Christmas Crackers (Various)", "The Conscience Pudding ()"): a story by its writer ("Various" only for a set of
 // hymns), a poem by its poet or, where the Archive names none, by no one.
 {
@@ -208,7 +208,7 @@ const stop = before ? (before.skip || 0) + (at - before.at) - (before.lead || 0)
 if (!after || Math.abs((after.skip || 0) - stop) > 5) bad(`KAPO: the tape it broke into (${before ? before.f : '?'}, stopped at ${stop}) resumes ${after ? 'at ' + after.skip + ' from ' + clock(after.at) : 'never'}`);
 ok(`KAPO: Apollo 8's Christmas Eve tape from ${first ? clock(first.at) : '?'}; ${before ? before.id + ' ' + before.f : '?'} picks up at ${after ? clock(after.at) : '?'} where it stopped`);
 
-// One order for the season (Matt's call of 15 Dec 2026; holLists): the days before HOL_ONE_ORDER keep the draws they
+// One order for the season (the owner's call of 15 Dec 2026; holLists): the days before HOL_ONE_ORDER keep the draws they
 // aired with; from it a station's programs of a kind come in one order, each day the next ones on from where the day
 // before stopped (across the weeks too), none twice before all have come round, what the days before played last.
 {

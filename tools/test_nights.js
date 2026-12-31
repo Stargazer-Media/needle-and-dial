@@ -64,11 +64,11 @@ function checkWeek(snap) {
       const key = g.id + '/' + g.f, inHour = BH.some(([a, e]) => g.s >= a && g.s < e);
       if (inHour) { n++; if (!sacred.has(key) && !g.hk) bad(`gramophone ${monday}: ${g.t} in the sacred hour, not one of its sacred records`); }
       else if (sacred.has(key)) bad(`gramophone ${monday}: the sacred record ${g.t} at ${when(g.s)}, outside its hour`);
-      // a title's versions (Matt's call of 7 Dec): one a week
+      // a title's versions (the owner's call of 7 Dec): one a week
       if (marks.has(key)) { if (heard.has(marks.get(key))) bad(`gramophone ${monday}: two versions of ${g.t} in a week`); heard.add(marks.get(key)); }
     }
     if (BH.length && n < 10) bad(`gramophone ${monday}: ${n} records in its Sunday-morning hour`);
-    // One sermon a week, holidays included (Matt's call of 27 Dec 2026): a season's own, or else the crate's, which starts
+    // One sermon a week, holidays included (the owner's call of 27 Dec 2026): a season's own, or else the crate's, which starts
     // within five minutes of the half hour of Sunday's. A season's fills no gap on another station.
     const talks = new Set((P.g78_sacred || []).concat(P.hol_g78 || []).filter((x) => x.g === 'sermon').map((x) => x.id + '/' + x.f));
     const said = segsOf.get('gramophone').filter((g) => g.k === 'music' && talks.has(g.id + '/' + g.f)), at = said.map((g) => `${g.t} at ${when(g.s)}`).join(', ');
@@ -76,7 +76,7 @@ function checkWeek(snap) {
     if (said.length && !said[0].hk && Math.abs(said[0].s - BH[BH.length - 1][0] - 1800) > 300) bad(`gramophone ${monday}: its sermon isn't about the half hour: ${at}`);
     for (const [key, segs] of segsOf) for (const g of segs) if (key !== 'gramophone' && g.hk && talks.has(g.id + '/' + g.f)) bad(`${key} ${monday}: a sermon, ${g.t}, at ${when(g.s)}`);
   }
-  // Story Hour's children's hour (Matt's call of 7 Dec 2026): between its stories only the poems the catalog lists as
+  // Story Hour's children's hour (the owner's call of 7 Dec 2026): between its stories only the poems the catalog lists as
   // children's (pk), and some of them.
   const kids = P.kidPoems || new Set(), hours = (P.night_storytime || []).filter((nt) => nt.g === 'kids');
   if (!kids.size) bad(`storytime ${monday}: no children's poems in the catalog (its pk)`);

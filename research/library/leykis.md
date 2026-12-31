@@ -1,6 +1,6 @@
 # Survey, sixth pass: every day of The Tom Leykis Show on the Archive
 
-The sixth pass (Matt's calls of 10 Dec 2026, night): WEMP's weekday shows. As for Art Bell's nights, every item the search finds is read whole and each day's show is found by its date: its files' names and tags, else, for an item of eight files or fewer, the item's title. A day counts as one the Archive gives anyone when its item isn't stream-only and its files aren't private, and is played from the item holding the most of it. Guest hosts and repeats are counted only where a file or title names them. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked.
+The sixth pass (the owner's calls of 10 Dec 2026, night): WEMP's weekday shows. As for Art Bell's nights, every item the search finds is read whole and each day's show is found by its date: its files' names and tags, else, for an item of eight files or fewer, the item's title. A day counts as one the Archive gives anyone when its item isn't stream-only and its files aren't private, and is played from the item holding the most of it. Guest hosts and repeats are counted only where a file or title names them. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked.
 
 Query: `mediatype:audio AND (title:leykis OR creator:leykis)`
 

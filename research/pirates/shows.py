@@ -11,7 +11,7 @@ the show's name isn't: "Wednesday6to8AM" was on on Tuesdays.
 
 The others: Boulder's Green Light Radio, Santa Cruz's and Olympia's free radio, Austin's KAOS, New York's holiday pirates,
 and Pirate Cat's own earlier years on 87.9. OTHERS says how each show's files are named, which day of the week it was on,
-and the hours that suit it. Nothing is left out for what is said on it (Matt, 27 Dec 2026).
+and the hours that suit it. Nothing is left out for what is said on it (the owner, 27 Dec 2026).
 
 Read by plan879.py and build.py, from the items amfm.py read whole (research/library/pirates_whole_*.json.gz).
 """

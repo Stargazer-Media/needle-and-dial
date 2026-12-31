@@ -7,15 +7,15 @@ const fmtMET = (x) => { const a = Math.abs(x), h = Math.floor(a / 3600), m = Mat
 // The mission's day a tape starts on, counted from liftoff.
 const feedDay = (seg) => Math.floor(Math.max(0, seg.ms) / 86400) + 1;
 // A 78 in parts plays its sides back to back (a catalog line's part n of m, joinParts in src/engine.js): the card's top
-// line and the dial's rows say which side is on, since a record's sides can share a title (The "Daily Dozen"). Matt
+// line and the dial's rows say which side is on, since a record's sides can share a title (The "Daily Dozen"). The owner
 // picked this on 9 Dec 2026.
 const sideOf = (seg, pre, post = '') => (seg.part && seg.part[1] > 1 ? pre + seg.part[0] + ' of ' + seg.part[1] + post : '');
 // A reading's credit on the card: by its author; a source rather than a writer (the Bible, "adapted from the Russian",
-// "traditional") as a source; no author, no credit (Matt's report of 8 Dec 2026: "by  · read by a LibriVox volunteer").
+// "traditional") as a source; no author, no credit (the owner's report of 8 Dec 2026: "by  · read by a LibriVox volunteer").
 const creditOf = (a) => (!a ? '' : /\bbible\b/i.test(a) && /^the\b/i.test(a) ? 'from ' + a.replace(/^The\b/, 'the')
   : /^((adapted|translated) )?from |^traditional$/i.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : 'by ' + a);
 // A story read in parts plays as one program on Story Hour, each part a segment of it, so the dial's rows and the Radio
-// Log name the story, not its first part, and the card names the story with the part now playing (Matt's report of
+// Log name the story, not its first part, and the card names the story with the part now playing (the owner's report of
 // 8 Dec 2026: A Christmas Carol showed as "Preface and Stave 1"; and his ask that the library's stories in parts be
 // named the same way).
 // A story read in parts carries its name on each part (bk): a Christmas serial its book's, its parts titled as the

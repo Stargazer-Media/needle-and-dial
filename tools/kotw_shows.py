@@ -190,11 +190,11 @@ SHOWS = {
     'volleyball': dict(n='High school volleyball', of=KORN, src=[('korn', ['High school volleyball'])], f=r'.', up=1, on={'Mitchell vs Yankton set 1 09-12.MP3': '2014-09-12', 'MheVsBv10908Game1.mp3': '2008-10-09', 'Mitchell vs Pierre 2nd Set 9-2-18.mp3': '2018-09-22'}, len=(55, 130), join='item', nn=1, title=GAME,
                        skip=r'Huron.*/MheVs\.Pierre11-08|/MitchellVsSufuRooseveltVb\.mp3|/MheVsPierre11-08-08Game1Part1|/POSTMATCH #[24]'),  # another game's, or the same set twice
     'legion': dict(n='Baseball', of=KORN, src=[('korn', ['Baseball: high school, Legion, state amateur'])], f=r'.', up=1, len=(80, 175), join='item', nn=1, title=GAME),
-    # The 1970s White Sox (Matt's call of 22 Dec 2026), all 44 heard: 39 whole, one too faint to follow, three that stop
+    # The 1970s White Sox (the owner's call of 22 Dec 2026), all 44 heard: 39 whole, one too faint to follow, three that stop
     # before the last out, and a tape with halves of two games.
     'sox': dict(n='Chicago White Sox baseball', of='the 1970s', fr='sox', src=[('games', ['Chicago White Sox games, the 1970s'])], f=r'.', skip=r'1978 04-13|1974 09-20|1978 04-15|1972 08-20|1977 04-09', len=(95, 200), nn=1,
                 title=r'^\d{4} \d\d-\d\d (.+)\.mp3$'),
-    # Holy Week's and Easter's of 2027 (Matt's OK of 28 Dec 2026): on for those days alone, from stations KOTW has nothing else of
+    # Holy Week's and Easter's of 2027 (the owner's OK of 28 Dec 2026): on for those days alone, from stations KOTW has nothing else of
     'sunrise': dict(n='Easter sunrise service', of='KDHL in Faribault, Minnesota', nn=1,  # an hour with nothing left out, as a ball game is
                     eps=[('1981-04-19', 'easter-sunrise-kdhl-4-19-81', [('Easter Sunrise KDHL 4-19-81.mp3', 3441)])]),
     'osceola': dict(n='Easter music', of='the Christian Church in Osceola, Iowa', fr='osceola',  # a record it had made in Des Moines
@@ -323,7 +323,7 @@ def card(key, file, said=''):
 
 
 def town(key):
-    """How KOTW introduces a show from another town (Matt's call of 22 Dec 2026): its town's line in tools/voices/scripts.txt
+    """How KOTW introduces a show from another town (the owner's call of 22 Dec 2026): its town's line in tools/voices/scripts.txt
     ("from KEY:"), its station's call letters or its own (fr), and the line said after the year, if any (af). None for a
     show made to be heard anywhere, which introduces itself: a network's, a syndicated one's."""
     s = SHOWS[key]

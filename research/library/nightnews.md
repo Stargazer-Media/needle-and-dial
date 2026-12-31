@@ -1,6 +1,6 @@
 # Survey, third pass: news for the night-time skywave stations
 
-The third pass (Matt's calls of 9 Dec 2026: every kind read whole, the years left open). Each kind's 400 most downloaded items are read whole and grouped into series by creator, or by title without its dates and numbers. Years come from the titles and file names, so a set uploaded in 2011 of broadcasts from 1944 counts as 1944. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked.
+The third pass (the owner's calls of 9 Dec 2026: every kind read whole, the years left open). Each kind's 400 most downloaded items are read whole and grouped into series by creator, or by title without its dates and numbers. Years come from the titles and file names, so a set uploaded in 2011 of broadcasts from 1944 counts as 1944. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked.
 
 | Group | Kind | Items found | Read | Series | Hours read | Years (titles and files) | Licensed of those read | Stream-only of those read |
 |---|---|---|---|---|---|---|---|---|

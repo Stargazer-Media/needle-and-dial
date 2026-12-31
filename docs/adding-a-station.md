@@ -21,7 +21,7 @@ that branch, and commits what it made to it.
 - [ ] Their workflows, `<key>-survey.yml` and `<key>-details.yml`, started by hand and saving through
   `save-results.yml` (see [workflows.md](workflows.md)). The `numbers-*` and `jukebox-*` ones are the pattern.
 - [ ] A builder in `research/<key>/` that writes `catalog/<key>.json` from the survey, with what it leaves out and
-  why where Matt can review it (6925's writes `curate.md`). If the titles come from uploaders or old labels, give it a
+  why where the owner can review it (6925's writes `curate.md`). If the titles come from uploaders or old labels, give it a
   word screen that stops without its list (see [screens.md](screens.md)).
 - [ ] Add the builder to `tools/test_builders.py`, which checks it makes what is committed.
 
@@ -68,11 +68,11 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
 - [ ] Its announcer: draft lines as a file like `tools/voices/numbers-draft.json`, auditioned in every voice with
   `tools/voices/audition.py --lines` (the Voice audition workflow) and reviewed on a page from `tools/review/`. Then
   its block in `tools/voices/scripts.txt`, with its please-stand-by (a `trouble:` line), recorded by the Voice package workflow (`tools/voices/package.py`), and the
-  takes Matt approves put on the air with `python3 tools/voices/approve.py <recording> <key> --takes ...`.
+  takes the owner approves put on the air with `python3 tools/voices/approve.py <recording> <key> --takes ...`.
 - [ ] Jingles, if it gets them: beds found and auditioned with `tools/jingles/beds.py` (the Jingle beds workflow), the
-  pick in `tools/jingles/jingles.json`, and the ones Matt approves put on the air with `python3 tools/jingles/approve.py`.
+  pick in `tools/jingles/jingles.json`, and the ones the owner approves put on the air with `python3 tools/jingles/approve.py`.
 - [ ] Its emergency alerts, if it's an American station, it isn't a pirate, and they suit it. That's a standing order
-  (Matt, 29 December 2026: "new American stations (excluding pirate stations) will have similar emergency alerts if
+  (the owner, 29 December 2026: "new American stations (excluding pirate stations) will have similar emergency alerts if
   appropriate"), so nobody has to ask for them. Which it gets, and what to change for them:
   [A new station's alerts](alerts.md#a-new-stations-alerts).
 
@@ -81,7 +81,7 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
 - [ ] `python3 tools/build.py --next` writes `dist/next.html`: the live schedule with the new station on the dial.
   The label `preview` on the pull request puts it, and the branch's page, on the site for a phone (see
   [workflows.md](workflows.md)).
-- [ ] Its update in `src/updates.json`, dated its first day: its post on Updates, which Matt reads first, and its
+- [ ] Its update in `src/updates.json`, dated its first day: its post on Updates, which the owner reads first, and its
   pop-up. [Say it's new](#say-its-new), below, says how. CI fails without it.
 - [ ] Merge. Saturday's draft takes the catalog as it stands, so the station airs from the Monday after.
 - [ ] To bring it into a week already drafted: `python3 tools/snapshot.py --add <key> --week <Monday>`, which leaves
@@ -89,7 +89,7 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
 
 ## Say it's new
 
-Every new station, and every major feature, is announced twice, by two standing orders of Matt's, so nobody has to ask
+Every new station, and every major feature, is announced twice, by two standing orders of the owner's, so nobody has to ask
 for either:
 
 - **In a post on Updates** (29 December 2026: "any new station or major update to the site (major enough that it would
@@ -101,7 +101,7 @@ for either:
 Both are written with the station or the feature and go in with it, in the same pull request, as one update in
 `src/updates.json`: a `date`, a `title`, its `text` (a paragraph, or a list of them), its `picture` and its `popup`.
 
-**Matt reads the post before the merge.** Paste its words in the thread, for him to copy and rewrite, with a picture of
+**The owner reads the post before the merge.** Paste its words in the thread, for him to copy and rewrite, with a picture of
 it on the page ("The posts should be drafted before going live/being scheduled so I can review them and modify if
 necessary", and "draft Update posts are sent to me here as text in addition to images", both 29 December 2026). He may
 send back his own version, and that goes in. A slip in it, of the pen or of fact, is put right, and he's told of each.
@@ -176,9 +176,9 @@ To write a pop-up:
 
 Before it goes on the site:
 
-- **Show Matt pictures of it, on a computer and on a phone, as soon as it's made** (Matt, 28 December 2026: "show me
+- **Show the owner pictures of it, on a computer and on a phone, as soon as it's made** (the owner, 28 December 2026: "show me
   pop-ups when you generate them").
-- **Go over it with [Impeccable](https://github.com/pbakaus/impeccable), and adjust what that finds** (Matt, the same
+- **Go over it with [Impeccable](https://github.com/pbakaus/impeccable), and adjust what that finds** (the owner, the same
   day: "check each pop-up with Impeccable and make adjustments if necessary before they are pushed to the site"). Its
   scan and its measures run on the built page with the pop-up up, at 1280x800 and at 390x844: `impeccable detect
   --viewport 390x844 ADDRESS`, and `impeccable measure align --selector '#pop' --viewport 390x844 ADDRESS`. Its

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """The commercials and public service announcements for the breaks of 840's two stations (audit A16, 22 Dec 2026) and the
-commercials for the old-time radio stations' (27 Dec 2026), into their catalogs as their fill (fl). Matt's calls of 10
+commercials for the old-time radio stations' (27 Dec 2026), into their catalogs as their fill (fl). The owner's calls of 10
 Dec: WEMP can use the ones the survey found, WKLC's of 1999 are KOTW's, and the old-time commercials of the 1940s to 60s
 can join the old-time radio stations' rotation.
 
@@ -21,7 +21,7 @@ announcements of WEMP's that suit its years too (shared()).
 The old-time stations have had 62 commercials since the first prototype, which WEMP's breaks play as well
 (catalog/ads.json, e). picks_otr.json has their titles (first), and what it adds to them (runs) is the old-time stations'
 alone. There a file can be a reel of commercials, with several stretches of it picked, from any second: only a file of a
-steady bit rate, where a browser finds the second it's asked for (old.py --cuts). It also says what there is to ask Matt
+steady bit rate, where a browser finds the second it's asked for (old.py --cuts). It also says what there is to ask the owner
 about a few of them (ask, by title), and which are kept back (later: file, whose, and why: most are for Christmas).
 
 A week not drafted yet carries none of them (tools/ndlib.py talk_week), and a week with a snapshot keeps the ones it was

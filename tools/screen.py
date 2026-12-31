@@ -10,7 +10,7 @@
 
 with their Christmas and New Year's records (catalog/holiday.json) for the Jukebox and the Gramophone, and Easter's for
 those two and 6925 (catalog/easter.json). The other stations' catalogs were never screened by a word list, and 840's (WEMP
-and KOTW) have none either (Matt, 20 Dec 2026). The lists stay outside the repository; Matt keeps them.
+and KOTW) have none either (the owner, 20 Dec 2026). The lists stay outside the repository; the owner keeps them.
 
 The Jukebox and the Gramophone share one list since 2 Dec, word for word; this warns when the two files differ (above
 a "# Gramophone only" line, should the Gramophone ever need a section of its own again). That list reads titles, not
@@ -19,7 +19,7 @@ name instead (TROUPE, as research/jukebox/catalog.py has it).
 
 A builder screens what it adds; this checks what is in the catalogs now, whoever put it there: a record added by
 hand, a list that changed, a station rebuilt without its screen. Run it when a screened catalog changes, and in the
-monthly audit. What Matt has heard and cleared may stay: 6925's recordings (research/numbers/held.json, "cleared"),
+monthly audit. What the owner has heard and cleared may stay: 6925's recordings (research/numbers/held.json, "cleared"),
 the Jukebox's sides and the Gramophone's records (research/jukebox/held.json and research/gramophone/held.json).
 
   python3 tools/screen.py [station ...] [--no-screen] [--show]
@@ -175,19 +175,19 @@ def main(argv):
             if sc.find(text) or TROUPE.search(who):
                 flagged.append((item, f, key in cleared))
         held = []
-        if s in heldj:  # a record held must not be in the catalog, unless Matt has cleared it
+        if s in heldj:  # a record held must not be in the catalog, unless the owner has cleared it
             held = sorted({item for item, _, _, _, _ in entries(s) if item in set(heldj[s]['ids']) - cleared})
         uncleared = [x for x in flagged if not x[2]]
         bad += len(uncleared) + len(held)
         print(f'{s}: screened with {path} ({sc.n} {"words" if sc.anywhere else "patterns"}): {n} recordings, '
-              f'{len(flagged)} flagged' + (f', {len(flagged) - len(uncleared)} of them cleared by Matt' if len(flagged) > len(uncleared) else '')
+              f'{len(flagged)} flagged' + (f', {len(flagged) - len(uncleared)} of them cleared by the owner' if len(flagged) > len(uncleared) else '')
               + (f'; {len(held)} held sides in the library' if held else ''))
         show = (lambda t: t) if a.show else sc.blot
         for item, f, ok in flagged:
             print(f'   {"cleared" if ok else "FLAGGED"}  {show(item)}  {show(f)}')
         for item in held:
             print(f'   HELD     {show(item)}')
-    print('nothing flagged that hasn\'t been cleared' if not bad else f'{bad} flagged and not cleared: take them out, or have Matt listen')
+    print('nothing flagged that hasn\'t been cleared' if not bad else f'{bad} flagged and not cleared: take them out, or have the owner listen')
     return 1 if bad else 0
 
 

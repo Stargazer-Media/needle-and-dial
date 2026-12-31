@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""When each station's promos may air (Matt's calls of 7 Dec 2026, in the doc "Sweepers for the program blocks:
+"""When each station's promos may air (the owner's calls of 7 Dec 2026, in the doc "Sweepers for the program blocks:
 scripts"): for a week, each line's windows, worked out from that week's snapshot, so a line names only what the week
 plays. tools/build.py puts them in each week's file beside the page (the catalog's pw), and the engine (promoPass in
 src/engine.js) gives every other sweeper break whose moment is in a line's window to the line that aired longest ago,
@@ -27,7 +27,7 @@ marathon's series, the writer of the week), '' for none; opener is 1 for a line 
   hour it's known for (KNOWN: the Lone Ranger at 7:30, The Shadow at 5:30 on Sundays) on the days it plays then, until it
   does. The Gramophone's sacred hour line opens with "Starting Sunday, January tenth." in the two weeks before its first
   hour.
-- Holiday greetings (Matt's calls of 9 Dec 2026), every station's: its Christmas greeting from 6 AM Eastern on Christmas
+- Holiday greetings (the owner's calls of 9 Dec 2026), every station's: its Christmas greeting from 6 AM Eastern on Christmas
   Eve to 3 AM Eastern on the 26th, and its New Year's from 6 AM on New Year's Eve to 3 AM on 2 January (midnight
   Pacific), so each is heard on its two days, and only then, in all four mainland zones.
 - Easter (catalog/easter.json, in the year it's built for): the line of each station that has one ("easter"), from the

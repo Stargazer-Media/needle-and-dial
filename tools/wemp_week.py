@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""WEMP's week, drafted from what aired before it: the weekly chain's step (Matt's go-ahead of 19 Dec 2026, "make WEMP's
+"""WEMP's week, drafted from what aired before it: the weekly chain's step (the owner's go-ahead of 19 Dec 2026, "make WEMP's
 week build itself").
 
   python3 tools/wemp_week.py 2027-01-11 [--data research/library] [--catalog catalog/wemp.json] [--check] [--drafts DIR]

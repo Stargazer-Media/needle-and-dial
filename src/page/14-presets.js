@@ -69,7 +69,7 @@ function undoPreset() {
   else { const P = stationAt(b, prev); tell(`Preset ${k + 1} is ${lettersOf(P)}${fLabelOf(b, prev)} again.`); }
   if (back) { const kb = $(`#presets button[data-slot="${k === BANK ? 0 : k}"]`); if (kb) kb.focus(); }
 }
-// Power first (Matt's idea; roadmap, Phase 2): a key pressed with the set off moves the pointer, as a mechanical push
+// Power first (the owner's idea; roadmap, Phase 2): a key pressed with the set off moves the pointer, as a mechanical push
 // button does, and the set stays quiet until Power. The Radio Log and the station rows still switch on and tune in one.
 function pressPreset(k) {
   const pf = PRESETS[R.band][k];

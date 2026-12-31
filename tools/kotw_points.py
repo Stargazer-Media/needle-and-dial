@@ -3,13 +3,13 @@
 """Where KOTW's recordings stop: what of each is the show and what its own station's commercials and news, and the places
 in it where KOTW can break in, found in the measurements (research/kotw/measure.py, on GitHub's servers).
 
-A recording is another small station's air, or a podcast of it, some with that station's breaks left in. Matt can't hear
+A recording is another small station's air, or a podcast of it, some with that station's breaks left in. The owner can't hear
 them all to mark where (his calls of 11 and 18 Dec 2026), so this reads each second for what it's likely to be: a
 commercial that ran all week recurs in the group's other recordings; a commercial's words are an address, a price, a web
 site; a host says a break is coming, and says hello after it. A break is where those add up (split()), its edges put at
 the sentences on either side of it.
 
-KOTW stops a show only where the show takes a break itself, and never in the middle of a segment (Matt's marks on its
+KOTW stops a show only where the show takes a break itself, and never in the middle of a segment (the owner's marks on its
 first clips, 23 Dec 2026): at those breaks, at one that whoever posted the show cut out ("we'll be right back", and at
 once "welcome back"), and in a show of records at the silence between two songs with nobody talking near it (places()).
 

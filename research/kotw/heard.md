@@ -2,7 +2,7 @@
 
 A few minutes from each of some 400 recordings (`listen.json`, in twelve rounds), and the last minutes or the whole of a few, were turned into text on GitHub's servers (`listen.py`) and read on 21 and 22 December 2026, to learn what each show is and what its file names mean. The 344 recordings measured for KOTW's first weeks (`clocks_sample.json`) were turned into text whole, to find their own breaks. Nobody has listened to a whole show yet. The words themselves aren't kept: callers give out their phone numbers, and a song's words aren't ours to print.
 
-Lengths are the typical ones in `research/library/kotw_*.md`, where the counts are. "Its own time" is when the show's hosts say it aired, or its dates show; a show with time checks sounds right only at the same hour. The days and times KOTW would use, and Matt's calls on them, are in the lineup, not here.
+Lengths are the typical ones in `research/library/kotw_*.md`, where the counts are. "Its own time" is when the show's hosts say it aired, or its dates show; a show with time checks sounds right only at the same hour. The days and times KOTW would use, and the owner's calls on them, are in the lineup, not here.
 
 ## WJZM 1400, Clarksville, Tennessee: files named by letters
 

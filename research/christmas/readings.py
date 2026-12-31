@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Story Hour's Christmas readings that the programming has in more than one reading: which one to keep (Matt's call of
+"""Story Hour's Christmas readings that the programming has in more than one reading: which one to keep (the owner's call of
 5 Dec 2026: of duplicate recordings, keep only one, the highest-quality one).
 
     python3 research/christmas/readings.py      # GitHub's servers (the Compare readings workflow): writes readings.json

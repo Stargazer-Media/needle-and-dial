@@ -6,7 +6,7 @@ Made by `tools/wemp_weekdays.py` from the sixth survey pass's every day of each 
 
 35.0 min an hour in its recordings: floats of 6:20.
 
-On its own points (`tools/wemp_weekdays.py`'s `deal_points()`, `tools/wemp_points.py`'s `hour_points()`) where Matt's calls account for its breaks, 8 of its 15 days: from his calls on three mornings (`research/wemp/deal_heard.json`), every kind of stretch he cut cut wherever it recurs (the same 72-second ad and closing 14 seconds on every morning among them), the two breaks cut out of the recording found after the ad and after the 8-second stretch that ended them on 14 June; from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch ending at :59. A morning short of a break, or with an ad he hasn't heard, plays on its clock with its commercials cut:
+On its own points (`tools/wemp_weekdays.py`'s `deal_points()`, `tools/wemp_points.py`'s `hour_points()`) where the owner's calls account for its breaks, 8 of its 15 days: from his calls on three mornings (`research/wemp/deal_heard.json`), every kind of stretch he cut cut wherever it recurs (the same 72-second ad and closing 14 seconds on every morning among them), the two breaks cut out of the recording found after the ad and after the 8-second stretch that ended them on 14 June; from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch ending at :59. A morning short of a break, or with an ad he hasn't heard, plays on its clock with its commercials cut:
 
 Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00 for 6:20, hard 57:50 for 2:10; the slot holds 0.58 h of the show.
 
@@ -43,7 +43,7 @@ Its commercials cut and its breaks cut out of the recording, minutes and seconds
 
 35.0 min an hour in its recordings: floats of 6:20.
 
-On its own points (`tools/wemp_points.py`'s `kcaa_cuts()`) where KCAA's breaks were found in its recordings, 15 of its 15 days: from Matt's calls on two mornings he heard (`research/wemp/imus_heard.json`), KCAA's top of each hour cut, from its first spot after Imus's bumper about :56 to his intro at about :06, and its breaks, its spots and the traffic or news between them; what's left due where it was in its hour, so WEMP's breaks fall where KCAA's did; his two hours again from the top from 8 AM. A day not measured plays on its clock:
+On its own points (`tools/wemp_points.py`'s `kcaa_cuts()`) where KCAA's breaks were found in its recordings, 15 of its 15 days: from the owner's calls on two mornings he heard (`research/wemp/imus_heard.json`), KCAA's top of each hour cut, from its first spot after Imus's bumper about :56 to his intro at about :06, and its breaks, its spots and the traffic or news between them; what's left due where it was in its hour, so WEMP's breaks fall where KCAA's did; his two hours again from the top from 8 AM. A day not measured plays on its clock:
 
 Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00 for 6:20, hard 57:50 for 2:10; the slot holds 2.33 h of the show.
 
@@ -65,7 +65,7 @@ Clock: top 0:00 for 6:00, float 12:00 for 6:20, hard 29:50 for 4:10, float 42:00
 | Thu 31 Dec 2026 | Thu 30 Dec 2010 (KCAA's breaks cut: 52 min) | same weekday, 2010, 1 day earlier | 1.22 | 1 | from 8 AM (its own points: 7 stretches) |
 | Fri 01 Jan 2027 | Fri 04 Jan 2013 (KCAA's breaks cut: 55 min) | same weekday, 2013, 3 days later | 1.16 | 1 | from 8 AM (its own points: 8 stretches) |
 
-Set aside: Fri 01 Jan 2010, KCAA's own programming that New Year's Day, none of it Imus (Matt heard it, 13 Dec 2026).
+Set aside: Fri 01 Jan 2010, KCAA's own programming that New Year's Day, none of it Imus (the owner heard it, 13 Dec 2026).
 
 KCAA's cuts in each morning's recording, from and to, hours, minutes and seconds into the file:
 
@@ -139,7 +139,7 @@ Clock: top 0:00 for 6:00, float 12:00 for 5:40, hard 29:50 for 4:10, float 42:00
 
 39.3 min an hour in its recordings: floats of 4:10.
 
-On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where Matt heard its breaks, 9 of its 15 days: an hour a file, its breaks cut out of the recording (his calls on 23 and 29 Dec 1999's, 22 Dec 2000's, 4 Jan 2002's and 21, 22, 23, 28 and 29 Dec 2009's three hours, `research/wemp/hendrie_heard.json`): in 1999 each a join where the bumper music going out jumps to the music coming back, in 2000 and 2002 where the music fades into a moment's silence and a new song starts, in 2009 where the music fades and a new song starts; from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59; an off-air start he cut trimmed. A day he hasn't heard plays on its clock:
+On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where the owner heard its breaks, 9 of its 15 days: an hour a file, its breaks cut out of the recording (his calls on 23 and 29 Dec 1999's, 22 Dec 2000's, 4 Jan 2002's and 21, 22, 23, 28 and 29 Dec 2009's three hours, `research/wemp/hendrie_heard.json`): in 1999 each a join where the bumper music going out jumps to the music coming back, in 2000 and 2002 where the music fades into a moment's silence and a new song starts, in 2009 where the music fades and a new song starts; from :06, each stretch due where it was, the breaks taking what the hour lacks, its last stretch, the closing bumper, ending at :59; an off-air start he cut trimmed. A day he hasn't heard plays on its clock:
 
 Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00 for 4:10, hard 57:50 for 2:10; the slot holds 1.97 h of the show.
 
@@ -157,7 +157,7 @@ Clock: top 0:00 for 6:00, float 12:00 for 4:10, hard 29:50 for 4:10, float 42:00
 | Fri 25 Dec 2026 | Fri 22 Dec 2000 | same weekday, 2000, 3 days earlier | 1.94 | 3 | — (its own points: 12 segments) |
 | Mon 28 Dec 2026 | Mon 28 Dec 2009 | same date, 2009 | 2.06 | 3 | — (its own points: 12 segments) |
 | Tue 29 Dec 2026 | Tue 29 Dec 2009 | same date, 2009 | 2.05 | 3 | — (its own points: 12 segments) |
-| Wed 30 Dec 2026 | Wed 29 Dec 1999 (what Matt cut: 3 min) | same weekday, 1999, 1 day earlier | 1.92 | 3 | — (its own points: 12 segments) |
+| Wed 30 Dec 2026 | Wed 29 Dec 1999 (what the owner cut: 3 min) | same weekday, 1999, 1 day earlier | 1.92 | 3 | — (its own points: 12 segments) |
 | Thu 31 Dec 2026 | Thu 31 Dec 1998 | same date, 1998 | 1.79 | 1 | 26 min |
 | Fri 01 Jan 2027 | Fri 04 Jan 2002 | same weekday, 2002, 3 days later | 1.96 | 3 | — (its own points: 12 segments) |
 

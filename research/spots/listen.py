@@ -16,7 +16,7 @@ picked or left out. Telephone numbers are blotted even there.
     python3 research/spots/listen.py 2 6 WKLC-WV-Radio-Spots     # and of every spot in one of the survey's items, to pick from
 
 The second is for a set whose files' names say little: WKLC's, 383 recordings of a West Virginia station's own commercials
-of about 1999, half of them named "No title", which Matt gave KOTW's breaks on 10 Dec 2026 (its spotwklc_ parts).
+of about 1999, half of them named "No title", which the owner gave KOTW's breaks on 10 Dec 2026 (its spotwklc_ parts).
 
 Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
 """
