@@ -32,7 +32,7 @@ recordings, or a pull request that changes `audio/`, `news/`, `catalog/` or `sna
    ```
    npm ci
    python3 tools/build.py
-   python3 -m http.server -d dist    # then open http://localhost:8000/
+   node tools/serve.js    # then open http://localhost:8000/
    ```
 
 3. Run the checks: `npm test`, or `npm run ci` for those that need Chrome too. They take about 10 and 20 minutes.

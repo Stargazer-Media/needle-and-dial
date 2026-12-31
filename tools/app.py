@@ -39,8 +39,13 @@ def manifest(slug=''):
     }
 
 
+def file_of(dist, address):
+    """The file a build has at one of the addresses the app keeps."""
+    return dist / ('index.html' if address == './' else f'{address}.html' if address in dict(PAGES) else address.split('?')[0])
+
+
 def kept(dist, weeks, takes):
-    """The files the app keeps, as [path, the first 16 digits of its SHA-256]: the page and the pages beside it; its
+    """The files the app keeps, as [address, the first 16 digits of its SHA-256]: the page and the pages beside it; its
     weeks, their stations' records and the Jukebox's; the typeface and the posters; and each station's "please stand by",
     for when there's no connection to play anything else over. Not the icons, nor the other announcements, which are for
     a radio that's playing."""
@@ -50,8 +55,7 @@ def kept(dist, weeks, takes):
         files += [w['src'], *w.get('parts', []), *([crate['src']] if 'src' in crate else [])]
     files += [f'{d}/{p.name}' for d in ('fonts', 'posters') for p in sorted((dist / d).iterdir()) if p.suffix in ('.woff2', '.webp', '.svg')]
     files += [t['file'] for kinds in takes.values() for t in kinds.get('trouble', [])]
-    body = lambda f: (dist / ('index.html' if f == './' else f.split('?')[0])).read_bytes()  # noqa: E731
-    return [[f, hashlib.sha256(body(f)).hexdigest()[:16]] for f in dict.fromkeys(files)]
+    return [[f, hashlib.sha256(file_of(dist, f).read_bytes()).hexdigest()[:16]] for f in dict.fromkeys(files)]
 
 
 def write_app(dist, weeks, takes, slug=''):
@@ -65,4 +69,4 @@ def write_app(dist, weeks, takes, slug=''):
     src = (ROOT / 'src' / 'sw.js').read_text(encoding='utf-8')
     assert src.count('__COPY__') == 1, 'src/sw.js should hold __COPY__ once'
     (dist / 'sw.js').write_text(src.replace('__COPY__', json.dumps({'name': name, 'files': files}, separators=(',', ':'))), encoding='utf-8')
-    return len(files), sum((dist / ('index.html' if f == './' else f.split('?')[0])).stat().st_size for f, _ in files)
+    return len(files), sum(file_of(dist, f).stat().st_size for f, _ in files)

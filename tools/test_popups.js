@@ -19,11 +19,11 @@ const http = require('http');
 const path = require('path');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
+const { pages } = require('./serve.js');
 
 const ENGINE = (process.env.ND_BROWSER || 'chromium').toLowerCase();
 if (!['chromium', 'firefox', 'webkit'].includes(ENGINE)) throw new Error(`ND_BROWSER=${ENGINE}: chromium, firefox or webkit`);
 const root = path.join(__dirname, '..', 'dist');
-const TYPES = { '.html': 'text/html', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.js': 'text/javascript' };
 const AXE = fs.readFileSync(path.join(path.dirname(require.resolve('axe-core/package.json')), 'axe.min.js'), 'utf8');
 const SCREENS = [[375, 553], [360, 640], [390, 664], [844, 390], [700, 560], [683, 640], [768, 1024], [1280, 720], [1440, 900]]; // the first is an iPhone SE's, with Safari's bars; 683 by 640 is half of a small laptop's
 const HTML = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), [BLOCK, OWN] = /<script id="popups" type="application\/json">([^]*?)<\/script>/.exec(HTML);
@@ -71,7 +71,7 @@ const CHECKS = [
   // 2026). So on the way to Updates it never says so here.
   ['however it is closed, it never comes back; a press on its words, or a drag that ends beside it, leaves it up', async (v) => {
     const wrong = [], page = await v.visit([pop('a', ['rocket'])]);
-    const ways = { Close: () => page.click('#popShut'), Escape: () => page.keyboard.press('Escape'), 'a press beside it': () => page.mouse.click(8, 8), 'Tune in': () => page.click('.pop-tune'), 'More in Updates': async () => { await page.evaluate(() => addEventListener('close', (e) => e.stopImmediatePropagation(), true)); await page.click('.pop-foot a'); await page.waitForURL(/updates\.html#past$/); } };
+    const ways = { Close: () => page.click('#popShut'), Escape: () => page.keyboard.press('Escape'), 'a press beside it': () => page.mouse.click(8, 8), 'Tune in': () => page.click('.pop-tune'), 'More in Updates': async () => { await page.evaluate(() => addEventListener('close', (e) => e.stopImmediatePropagation(), true)); await page.click('.pop-foot a'); await page.waitForURL(/\/updates#past$/); } };
     for (const [way, close] of Object.entries(ways)) {
       if (!await comes(page)) { wrong.push(`not there to close by ${way}`); break; }
       await meant(page);
@@ -313,7 +313,7 @@ const CHECKS = [
     const body = built.replace(/(<section><header><h2>Coming up[^]*?<\/section>\s*)?(<section>)(<header><h2>)So far([^]*?<\/header>)/, (all, soon, section, head, rss) => `${section}${head}Coming up${rss}<div><div id="soon">${posts.join('')}</div></div></section>${section}${head}So far${rss}`);
     for (const [day, want] of [['2027-05-03T04:00:59Z', 'Coming up, 2027-05-03, 2027-05-04'], ['2027-05-03T04:01Z', 'Coming up, 2027-05-04'], ['2027-05-04T17:00Z', '']]) { // 59 seconds past midnight in New York, 12:01 AM there, and noon the next day or so
       const news = await v.ctxs[0].newPage(); await news.clock.setFixedTime(new Date(day));
-      await news.route('**/updates.html', (r) => r.fulfill({ status: 200, contentType: 'text/html', body })); await news.goto(new URL('updates.html', page.url()).href);
+      await news.route('**/updates', (r) => r.fulfill({ status: 200, contentType: 'text/html', body })); await news.goto(new URL('updates', page.url()).href);
       const got = await news.evaluate(() => [...document.querySelector('#soon').closest('section').querySelectorAll('h2, h3')].filter((x) => x.checkVisibility()).map((x) => x.textContent).join(', '));
       if (got !== want) wrong.push(`on ${day} it has “${got}”, not “${want}”`);
       const feed = await news.evaluate(() => [...document.querySelectorAll('.rss a')].filter((x) => x.checkVisibility()).map((x) => `${x.closest('section').querySelector('h2').textContent}: ${x.textContent}`).join(', ')), under = want ? 'Coming up' : 'So far';
@@ -336,10 +336,7 @@ const CHECKS = [
 
 (async () => {
   const words = process.argv.slice(2).join(' ').toLowerCase();
-  const server = http.createServer((req, res) => {
-    const p = decodeURIComponent(new URL(req.url, 'http://x').pathname), f = path.join(root, p === '/' ? 'index.html' : p), have = f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile();
-    res.writeHead(have ? 200 : 404, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); if (have) fs.createReadStream(f).pipe(res); else res.end();
-  }).listen(0);
+  const server = http.createServer(pages(root)).listen(0);
   const base = `http://localhost:${server.address().port}/`;
   const browser = await (ENGINE === 'chromium' ? pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] })
     : ENGINE === 'firefox' ? pw.firefox.launch({ firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0, 'media.volume_scale': '0.0' } }) : pw.webkit.launch());
