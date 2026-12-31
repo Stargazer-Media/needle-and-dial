@@ -14,7 +14,7 @@
 const FEED_REST = 25 * 60, FEED_PAD = 300, FEED_CUT = 600;
 // A tape's dead air (its gaps, measured with its levels): a stretch longer than CLOSE_MIN plays only CLOSE_KEEP
 // at each end, so with the load gap of the jump between them the listener hears about four seconds of quiet
-// where the feed went quiet for minutes, and doesn't take it for a fault (Matt's call, 30 Nov). Two such stretches
+// where the feed went quiet for minutes, and doesn't take it for a fault (the owner's call, 30 Nov). Two such stretches
 // with less than CLOSE_RUN of sound between them close up as one, so the page doesn't load the file again for a
 // click or a burst of static: Apollo 8's tapes, which ran through the crew's sleep, are full of them. Of the 333
 // such bits of sound under 10 s in all the tapes (1 Dec), 186 are under a second, most of them 0.3 s; the rest
@@ -139,7 +139,7 @@ function feedEndsOf(S, P) {
 }
 // Times the feed breaks from the missions' order for a tape at its own hour (seconds since EPOCH), and how long it
 // keeps the air (whole hours, so the feed's tops of the hour stay on the hour): the missions then pick up where they
-// left off, that much later, from then on. Christmas Eve 2026 (Matt's call, 1 Dec): Apollo 8's tape of 24 Dec 1968
+// left off, that much later, from then on. Christmas Eve 2026 (the owner's call, 1 Dec): Apollo 8's tape of 24 Dec 1968
 // from 7:11 PM Eastern (6:11 PM in Houston), when it began, through the broadcast from lunar orbit at about 9:30.
 const FEED_BREAKS = [{ at: Date.UTC(2026, 11, 25, 0, 11) / 1000 - EPOCH, m: 'Apollo8', f: '027-AAA.mp3', d: 4 * HOUR }];
 // The feed's segments in feed time [A, B): each slot overlapping it, whole.

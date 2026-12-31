@@ -1,6 +1,6 @@
 // src/page/07-alerts.js, part of the page's own script (audit M9): the American stations' emergency alerts, tests, notices and warnings of the year each keeps, which break into the program.
 // SPDX-License-Identifier: MPL-2.0
-/* The emergency alerts (docs/alerts.md; Matt's idea and call, 29 Dec 2026). An alert breaks into whatever its station has
+/* The emergency alerts (docs/alerts.md; the owner's idea and call, 29 Dec 2026). An alert breaks into whatever its station has
    on: the program goes silent and runs on under it, so when the alert is over it comes back where it has got to, as on a
    live station, and no schedule moves. It's played as the soft legal ID is, and by the same code (softTick): a voice of
    its own over the program, set on the audio clock ahead of time, or from the second player on an iPhone, where the

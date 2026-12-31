@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-// A stretch of a recording loaded by its bytes (src/page/08-bytes.js, tools/mp3_marks.py; Matt's notes on KOTW's clips, 23
+// A stretch of a recording loaded by its bytes (src/page/08-bytes.js, tools/mp3_marks.py; the owner's notes on KOTW's clips, 23
 // Dec 2026: shows came back in the middle of a sentence, or of a commercial): on made-up MP3s whose every frame carries its
 // number, of a varying bitrate with a table at the head or none, of a steady one, and with something other than sound
 // between two frames, the marks are where each half minute starts, and a stretch cut by them starts on its second's frame

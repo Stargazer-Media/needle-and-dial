@@ -23,7 +23,7 @@
 #   opener:  said just before a promo in the weeks before its programs start ("Starting January fourth.").
 #   name KEY: a name the page says straight after a promo that ends in a colon: a marathon's series, with its
 #            hours, or Story Hour's writer of the week. KEY is the name's slug.
-#   from KEY, aired YEAR, after KEY: an introduction's parts, for a show from another town (Matt's call of 22 Dec 2026, for
+#   from KEY, aired YEAR, after KEY: an introduction's parts, for a show from another town (the owner's call of 22 Dec 2026, for
 #            KOTW): the page says the town's line, then the year's ("aired archive" where a show has no year), then what
 #            the show asks for, if anything, as one. KEY is the show's town, or the show, in tools/kotw_shows.py.
 # Write call letters as they look ("WHOX"); the renderer spells them out for the voice. Write numbers as
@@ -55,7 +55,7 @@ pron: Regan /ɹˈiɡən/
 promo season: Through the holidays, the detectives work their Christmas cases. Whodunit, six-forty.
 opener: Starting January fourth.
 promo shows: Dragnet, Philip Marlowe, Johnny Dollar and the rest, as they first aired, on the nights they aired. Whodunit, six-forty.
-# The classic series added in January 2027, waiting for Matt to hear them: the evening's new hours, the shows, the
+# The classic series added in January 2027, waiting for the owner to hear them: the evening's new hours, the shows, the
 # serials, Sherlock Holmes on Mondays, and the marathons' names below.
 promo tonight et: Tonight from six to eleven Eastern: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
 promo tonight ct: Tonight from five to ten: detective shows as they first aired, each on the night it aired. Whodunit, six-forty.
@@ -70,7 +70,7 @@ promo holmes et: Tonight at eight-thirty Eastern: Sherlock Holmes, as it first a
 promo holmes ct: Tonight at seven-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.
 promo holmes mt: Tonight at six-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.
 promo holmes pt: This evening at five-thirty: Sherlock Holmes, as it first aired. Whodunit, six-forty.
-# Johnny Dollar's line shortened 9 Dec 2026 (Matt's call): its voice ran 9.1 to 9.5 s of a 10 s break, so a break a record
+# Johnny Dollar's line shortened 9 Dec 2026 (the owner's call): its voice ran 9.1 to 9.5 s of a 10 s break, so a break a record
 # ran into had no room for it.
 promo dollar et: Weeknights at eight Eastern: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
 promo dollar ct: Weeknights at seven: Yours Truly, Johnny Dollar, one case a week in five parts, as it aired in the fifties. Whodunit, six-forty.
@@ -162,7 +162,7 @@ promo tonight et: Tonight, nine to one Eastern: suspense as it first aired. Midn
 promo tonight ct: Tonight, eight to midnight: suspense as it first aired. Midnight, seven-sixty.
 promo tonight mt: Tonight, seven to eleven: suspense as it first aired. Midnight, seven-sixty.
 promo tonight pt: Tonight, six to ten: suspense as it first aired. Midnight, seven-sixty.
-# The classic series added in January 2027, waiting for Matt to hear them: the shows, The Shadow on Sundays,
+# The classic series added in January 2027, waiting for the owner to hear them: the shows, The Shadow on Sundays,
 # Chandu on weekdays, and the marathons' names below.
 promo more: The Shadow and Lights Out, as they first aired. Midnight, seven-sixty.
 promo shadow et: Today at five-thirty Eastern: The Shadow, as it first aired. Midnight, seven-sixty.
@@ -227,7 +227,7 @@ sweeper: Strap in. The future's a long way off, and we leave on the hour. Rocket
 sweeper: Coming to you across the void, at the speed of radio. Rocket, nine hundred.
 trouble: Rocket, nine hundred. We're experiencing technical difficulties. Please stand by.
 # Promos, approved 7 Dec 2026 (the block sweepers' scripts): a line with a time in it once for each mainland zone.
-# The serials line shortened 9 Dec 2026 (Matt's wording): its voice ran 8.6 to 9.2 s of a 10 s break, so a break a record
+# The serials line shortened 9 Dec 2026 (the owner's wording): its voice ran 8.6 to 9.2 s of a 10 s break, so a break a record
 # ran into had no room for it.
 promo serials et: Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at four Eastern. Rocket, nine hundred.
 promo serials ct: Till Christmas Eve, two Christmas serials, starting with Jump Jump and the Ice Queen at three. Rocket, nine hundred.
@@ -247,7 +247,7 @@ promo tonight et: Tonight from eight to ten Eastern: science fiction as it first
 promo tonight ct: Tonight from seven to nine: science fiction as it first aired. Rocket, nine hundred.
 promo tonight mt: Tonight from six to eight: science fiction as it first aired. Rocket, nine hundred.
 promo tonight pt: Today from five to seven: science fiction as it first aired. Rocket, nine hundred.
-# The classic series added in January 2027, waiting for Matt to hear them: the shows, and Superman on weekdays.
+# The classic series added in January 2027, waiting for the owner to hear them: the shows, and Superman on weekdays.
 promo more: Superman, Flash Gordon and Buck Rogers, as they first aired. Rocket, nine hundred.
 promo superman et: Today at five-fifteen Eastern: The Adventures of Superman, as it first aired. Rocket, nine hundred.
 promo superman ct: Today at four-fifteen: The Adventures of Superman, as it first aired. Rocket, nine hundred.
@@ -299,7 +299,7 @@ promo tonight et: Tonight from eight to eleven Eastern: westerns as they first a
 promo tonight ct: Tonight from seven to ten: westerns as they first aired. Prairie, ten-seventy.
 promo tonight mt: Tonight from six to nine: westerns as they first aired. Prairie, ten-seventy.
 promo tonight pt: Today from five to eight: westerns as they first aired. Prairie, ten-seventy.
-# The classic series added in January 2027, waiting for Matt to hear them: the shows, and the marathons' names below.
+# The classic series added in January 2027, waiting for the owner to hear them: the shows, and the marathons' names below.
 promo more: The Cisco Kid, Red Ryder and Tom Mix, as they first aired. Prairie, ten-seventy.
 promo saturday et: Prairie, ten-seventy. Saturday at one Eastern:
 promo saturday ct: Prairie, ten-seventy. Saturday at noon:
@@ -678,7 +678,7 @@ promo newyear-greeting: Happy New Year from sixty-nine twenty-five. Still no lic
 promo easter: Easter Sunday: pirates heard on Easters past, and a rabbit with a station of his own. Sixty-nine twenty-five.
 promo easter-greeting: Happy Easter from sixty-nine twenty-five. Still no license. Still hiding eggs.
 
-# 840 (Matt's calls of 9 and 10 Dec 2026): WEMP, News/Talk 840, New York, at night, and KOTW, Hometown Radio 840, a
+# 840 (the owner's calls of 9 and 10 Dec 2026): WEMP, News/Talk 840, New York, at night, and KOTW, Hometown Radio 840, a
 # daytimer in Ottumwa, Iowa, by day. Voices cast and every line kept on 10 Dec, from the voice audition
 # (tools/voices/840-draft.json). Ottumwa, Wapello and Des Moines are said as locals say them: Wapello is WAH-puh-lo, in the
 # University of Iowa's guide to Iowa's names and Iowa Public Radio's (it was wuh-PELL-oh until 25 Dec 2026). Their Easter
@@ -714,7 +714,7 @@ signoff: The sun is setting over Ottumwa, and KOTW now concludes its broadcast d
 trouble: Hometown Radio, eight-forty, KOTW. We're experiencing technical difficulties. Please stand by.
 promo easter: Easter Sunday, we sign on with the sun and a sunrise service. Hometown Radio, eight-forty, KOTW.
 promo easter-greeting: Happy Easter from Hometown Radio, eight-forty, KOTW. The ham's in the oven, and we're on till sundown.
-# Its introductions (Matt's call of 22 Dec 2026, in the doc "KOTW's daytime lineup"): "From WKAC in Athens, Alabama, as it aired
+# Its introductions (the owner's call of 22 Dec 2026, in the doc "KOTW's daytime lineup"): "From WKAC in Athens, Alabama, as it aired
 # in 2011." before each show from another town, every time; the swap shop's adds not to call, as its callers gave their own
 # numbers. A year's line for every year those shows aired in (tools/test_kotw_week.py holds the two together). Osceola is
 # OH-see-OH-luh, in the same two guides.
@@ -934,7 +934,7 @@ aired 2017: as it aired in twenty-seventeen.
 aired 2018: as it aired in twenty-eighteen.
 aired 2019: as it aired in twenty-nineteen.
 
-# 840's newscasts (Matt's calls of 10 Dec 2026, in the 840 doc), each read by its anchor, as cast that day: a block
+# 840's newscasts (the owner's calls of 10 Dec 2026, in the 840 doc), each read by its anchor, as cast that day: a block
 # "== news KEY voice", then the newscast's own lines, recorded once and reused every day, around the day's stories:
 #   open, close:      the newscast's opens and closes; a newscast that gives the time (WEMP News, Eastern) has one for
 #                     each half hour, "open 702" read "seven oh two", on a twelve-hour clock, the same at 7 AM and 7 PM

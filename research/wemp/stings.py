@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """A show's sting, found under its host's voice, in every file of the beta's days of the show.
 
-Matt's note of 12 Dec 2026: Limbaugh's going-to-commercial sting is still in his podcast hours, Rush talking over it:
+The owner's note of 12 Dec 2026: Limbaugh's going-to-commercial sting is still in his podcast hours, Rush talking over it:
 in the first hour of 14 Dec 2009 at about 11:43, 19:02, 33:03 and 36:22, and closing the hour at 36:54. The 19:02 one
 was the hard break for the affiliates' news at :30; the others floated; his last segment ended about a minute before
 the top of the hour. Where the stings are, his breaks were, so they make his clock.
@@ -16,7 +16,7 @@ itself), its z how far it stands above the file's own run of scores (median and 
 
 Run on GitHub's servers, which can reach the Archive (the library survey's stings_<show> parts), over the files of
 research/wemp/clocks_sample.json; research/library/stings_<show>.json.gz has each file's peaks, .md a summary and how
-the reference hour's peaks meet Matt's times.
+the reference hour's peaks meet the owner's times.
 
   python3 research/wemp/stings.py SHOW [--sample FILE] [--local DIR] [--out DIR]
 
@@ -33,7 +33,7 @@ import clocks as CK  # noqa: E402  (downloading and decoding, as the clocks surv
 SR, WIN, HOP, BANDS = CK.SR, 512, 256, 40
 FPS = SR / HOP  # 31.25 frames a second
 LO, HI = 100.0, 3800.0
-# Each show's reference: the file Matt listened to, where he heard the sting, and about how long it is.
+# Each show's reference: the file the owner listened to, where he heard the sting, and about how long it is.
 REF = {'limbaugh': {'i': 'rush-limbaugh-radio-show-2009-12-14', 'f': 'rush-limbaugh-radio-show-2009-12-14-hour-1.mp3',
                     'at': [703, 1142, 1983, 2182, 2214], 'len': 5.0}}
 SLACK = 1.5  # seconds either side of a heard time the sting may start

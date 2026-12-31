@@ -1,5 +1,5 @@
 {
- "note": "The Gramophone's sermons, picked by hand (Matt's calls of 27 Dec 2026: sermons back in its Sunday hour and on the holidays, one a week and no more). air: those that take turns in the hour, a week each, in this order, which keeps any one preacher's weeks apart. season: those kept for a holiday, by its name, which its own picks carry (research/easter, research/christmas). readings: a preacher's records, in the hour or a season's already, that read Scripture or hold a service and don't preach, so they aren't counted. songs: a preacher's records that are sung right through, in the hour as any of its songs are and not counted either. out: those left out, and why. i, f, d, y, t and a are a record's item, file, seconds, year (0 where nobody gives one), title and performer; heard, the day sermons.py heard it right through, before it airs; says, what it says, for the page to hear them on (listen.py). The years of the undated are the Discography of American Historical Recordings' (adp.library.ucsb.edu), but Bob Jones's: Rainbow 1025 is undated there too, and its label's 1019 and 1030 are of 1922. McPherson's was selling by 4 December 1926 (The Talking Machine World, 15 December 1926). Bryan's of 1923 is as of 1910 on the Archive. Burnett's song was recorded on 8 October 1926 and came out on 10 January 1927 (Columbia 14180-D: Discogs, 45worlds), so 1927 is its year.",
+ "note": "The Gramophone's sermons, picked by hand (the owner's calls of 27 Dec 2026: sermons back in its Sunday hour and on the holidays, one a week and no more). air: those that take turns in the hour, a week each, in this order, which keeps any one preacher's weeks apart. season: those kept for a holiday, by its name, which its own picks carry (research/easter, research/christmas). readings: a preacher's records, in the hour or a season's already, that read Scripture or hold a service and don't preach, so they aren't counted. songs: a preacher's records that are sung right through, in the hour as any of its songs are and not counted either. out: those left out, and why. i, f, d, y, t and a are a record's item, file, seconds, year (0 where nobody gives one), title and performer; heard, the day sermons.py heard it right through, before it airs; says, what it says, for the page to hear them on (listen.py). The years of the undated are the Discography of American Historical Recordings' (adp.library.ucsb.edu), but Bob Jones's: Rainbow 1025 is undated there too, and its label's 1019 and 1030 are of 1922. McPherson's was selling by 4 December 1926 (The Talking Machine World, 15 December 1926). Bryan's of 1923 is as of 1910 on the Archive. Burnett's song was recorded on 8 October 1926 and came out on 10 January 1927 (Columbia 14180-D: Discogs, 45worlds), so 1927 is its year.",
  "air": [
   {
    "i": "78_the-man-christ-jesus_evangelist-biederwolf_gbia0549151b",
@@ -225,7 +225,7 @@
    "t": "The Prodigal Son",
    "a": "Rev. Calvin P. Dixon",
    "heard": "2026-12-28",
-   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+   "why": "The Jukebox plays it, and it's left to that station alone (the owner's call of 27 Dec 2026)"
   },
   {
    "i": "loc-jukebox-748153-mysteries",
@@ -235,7 +235,7 @@
    "t": "Mysteries",
    "a": "William Jennings Bryan",
    "heard": "2026-12-28",
-   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+   "why": "The Jukebox plays it, and it's left to that station alone (the owner's call of 27 Dec 2026)"
   },
   {
    "i": "loc-jukebox-675178-as-an-eagle-stirreth-up-her-nest",
@@ -245,7 +245,7 @@
    "t": "As an Eagle Stirreth Up Her Nest",
    "a": "Rev. Calvin P. Dixon",
    "heard": "2026-12-28",
-   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+   "why": "The Jukebox plays it, and it's left to that station alone (the owner's call of 27 Dec 2026)"
   },
   {
    "i": "loc-jukebox-251246-talmage-on-infidelity",
@@ -255,7 +255,7 @@
    "t": "Talmage on Infidelity",
    "a": "Len Spencer",
    "heard": "2026-12-28",
-   "why": "The Jukebox plays it, and it's left to that station alone (Matt's call of 27 Dec 2026)"
+   "why": "The Jukebox plays it, and it's left to that station alone (the owner's call of 27 Dec 2026)"
   },
   {
    "i": "78_a-drumhead-service-part-1_rev-j-r-parkyn-professor-bennetts-temple-choir_gbia0539138a",

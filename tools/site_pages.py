@@ -6,16 +6,16 @@ that puts it over the radio in the app (IN_APP) and, on Updates, a few that show
 tools/build.py writes them into dist/ beside the radio's page.
 
   about.html      what Needle & Dial is, how the schedule works, where the sound comes from, what is synthetic, what
-                  plays, and where the code is. The stations are listed on the radio's own page, and not here too (Matt,
+                  plays, and where the code is. The stations are listed on the radio's own page, and not here too (the owner,
                   31 Dec 2026)
   updates.html    src/updates.json's posts, newest first, each from its day on, and the way to its RSS feed (tools/feed.py)
   credits.html    each station's sources: every Archive upload it plays, linked, with the credit and licence its
                   card shows (catalog/rights.json); the Jukebox's sides, too many to list, by their collection
   left-off.html   what doesn't air, and why, station by station, from the records the builds keep: counts and
-                  reasons, never a title the private word list holds (Matt's call to come on how such a title shows)
+                  reasons, never a title the private word list holds (the owner's call to come on how such a title shows)
   404.html        what GitHub Pages shows for an address the site doesn't have
 
-And each station's own address, for a link to it (28 Dec 2026, Matt: "A link should be able to open one station"):
+And each station's own address, for a link to it (28 Dec 2026, the owner: "A link should be able to open one station"):
 
   640/index.html  needleanddial.com/640, by its number on the dial: it sends whoever opens it on to the radio, which starts
                   with the needle there (src/page/03-dial-memory.js), and tells a network that draws a picture of the link
@@ -277,7 +277,7 @@ def about(k, pd):
 
 
 # ---- Updates ---------------------------------------------------------------------------------------------------------
-# A post waits for 12:01 AM on its day, by New York's clock (Matt, 29 Dec 2026), and its pop-up with it: a new station has been
+# A post waits for 12:01 AM on its day, by New York's clock (the owner, 29 Dec 2026), and its pop-up with it: a new station has been
 # on the air for a minute by then. A day's go live together (the day after: "if there are multiple posts scheduled for a day,
 # publish them all at 12:01 am Eastern"). The page has each from the build before, out of sight, and SHOW shows it in its time,
 # however long ago the site was last built. One that's under Coming up until then goes from there.
@@ -287,7 +287,7 @@ SHOW = """(() => { const now = Date.now() / 1000, soon = document.getElementById
   if (soon && !soon.querySelector('article')) soon.closest('section').hidden = true; })();"""
 
 
-POP_DAYS = 1  # how long an update's pop-up goes on showing, from its day: a day at most (Matt, 28 Dec 2026)
+POP_DAYS = 1  # how long an update's pop-up goes on showing, from its day: a day at most (the owner, 28 Dec 2026)
 
 
 def read_updates():
@@ -350,7 +350,7 @@ PICTURE = 1200, 600  # px
 
 
 def tickets(post):
-    """The way to each new station that a post announces (stations), at its end (Matt, 29 Dec 2026): for each number on the dial
+    """The way to each new station that a post announces (stations), at its end (the owner, 29 Dec 2026): for each number on the dial
     that, the link's words where there's no ticket (the feed's), and the stations there, 840's two at one."""
     on = {}
     for s in (next(s for s in TABLE['stations'] if s['key'] == key) for key in post.get('stations', [])):
@@ -399,7 +399,7 @@ def updates(t, entries):
     """The posts. One that goes live after t is out of sight until then, but for one that says "soon": true, which is under
     Coming up in the meantime, the soonest first, without a ticket, as its station can't be had yet. SHOW keeps it so
     after the build. A pop-up's More in Updates goes to past, so on its day it opens on that day's news. Under the first
-    heading in sight is the way to the feed (Matt, 29 Dec 2026), which each has, as the first goes once nothing is coming
+    heading in sight is the way to the feed (the owner, 29 Dec 2026), which each has, as the first goes once nothing is coming
     up."""
     news = posts(entries)
     ahead = sorted((e for e in news if e['live'] > t and e.get('soon')), key=lambda e: e['date'])
@@ -696,8 +696,8 @@ def left_off():
     gh, nh, lh = read('research', 'gramophone', 'held.json'), read('research', 'numbers', 'held.json'), read('research', 'library', 'held.json')
     hand = read('catalog', 'review', 'held.json').get('files', {})
     why = list((gh.get('why') or {}).values())
-    kind = lambda w: ('copyright' if re.match(r'(?i)copyright|matt\'s call, 3 dec: left out for copyright', w) else  # noqa: E731
-                      'parts' if w.startswith('One part of a record') else 'listen' if w.startswith('For Matt to hear') else
+    kind = lambda w: ('copyright' if re.match(r'(?i)copyright|the owner\'s call, 3 dec: left out for copyright', w) else  # noqa: E731
+                      'parts' if w.startswith('One part of a record') else 'listen' if w.startswith('For the owner to hear') else
                       'copy' if w.startswith('A second copy') else 'broken' if w.startswith('Broken') else 'content')
     k = {x: sum(1 for w in why if kind(w) == x) for x in ('copyright', 'parts', 'listen', 'copy', 'broken', 'content')}
     # Records kept for their season, by the season the reason names, and whether the holiday programs play them yet.

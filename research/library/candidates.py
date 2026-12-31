@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """Library candidates: the library survey's findings (survey.py) sorted into what could go on each of the original ten
-stations, for Matt to pick from (4 Dec 2026). It reads the survey's data beside it and the catalogs, and writes
+stations, for the owner to pick from (4 Dec 2026). It reads the survey's data beside it and the catalogs, and writes
 candidates.json (every candidate with its counts and flags) and candidates.md (the summary).
 
 What it sets aside, station by station, and why:
@@ -22,7 +22,7 @@ What it sets aside, station by station, and why:
                    record waits for the week of 4 Jan 2027 (tools/ndlib.py)
 
 Titles are screened against the private word list the Jukebox and the Gramophone share (~/screen/gramophone.txt, or
-ND_LIBRARY_SCREEN): what it flags is held for Matt to hear, never printed unblotted. The Gramophone's performers go
+ND_LIBRARY_SCREEN): what it flags is held for the owner to hear, never printed unblotted. The Gramophone's performers go
 through the troupe rule too. Without the list the script stops, unless run with --no-screen, which says so.
 
     python3 research/library/candidates.py [--no-screen]
@@ -46,7 +46,7 @@ SEASON = re.compile(r'\b(christmas|xmas|x-mas|santa|noel|yule|new year|easter|th
 NOT_EP = re.compile(r'\b(audition|rehearsal|promo|preview|trailer|incomplete|partial|excerpt|fragment|sample|aircheck|interview|announcement|bloopers?|outtakes?|missing|unaired)\b', re.I)
 PART = re.compile(r'\b(part|pt\.?|chapter|chap\.?)\s*(\d+|one|two|three|four|five|six|i{1,3}|iv|v|vi)\b|\bep\.?\s*\d+\b', re.I)
 SACRED = re.compile(r'\b(christmas|new year|hymn|sacred|religious|gospel|easter|carol)', re.I)
-# Labels that pressed older records years later (1930s to 1950s): their discs are later publications, which Matt's
+# Labels that pressed older records years later (1930s to 1950s): their discs are later publications, which the owner's
 # screening principles keep off whatever the date the Archive gives (copyright before content).
 REISSUE = {'American Music', 'Biltmore', "International Record Collectors' Club", 'Hot Record Society', 'Signature', 'Regal Zonophone',
            'Montgomery Ward', 'Commodore', 'UHCA', 'Jazz Information', 'Circle', 'Riverside', 'Herwin'}
@@ -132,7 +132,7 @@ def otr(F):
 
 
 # ---- Story Hour --------------------------------------------------------------------------------------------------
-# Writers of stories in caricature dialect, held for Matt to hear one before any goes on (his screening principles);
+# Writers of stories in caricature dialect, held for the owner to hear one before any goes on (his screening principles);
 # and writers whose stories sometimes carry slurs the titles don't show, for the screen of the stories' own words.
 DIALECT = re.compile(r'(joel chandler harris|thomas nelson page|octavus roy cohen|hugh wiley|e\. ?k\. means|harris dickson|roark bradford|'
                      r'irwin russell|ruth mcenery stuart|ambrose e\. gonzales|virginia frazer boyle|irvin s\. cobb)', re.I)
@@ -210,7 +210,7 @@ def nocturne():
 
 
 # ---- The Taper's Section -------------------------------------------------------------------------------------------
-# Acts whose sets are known for profanity: marked for Matt's call, not held (no rule on it yet).
+# Acts whose sets are known for profanity: marked for the owner's call, not held (no rule on it yet).
 EXPLICIT = {'Tenacious D', 'Butthole Surfers', 'Supersuckers', 'Hank Williams III', 'Ween'}
 
 

@@ -6,7 +6,7 @@
 //   - Easter's programs, records and poems on its own days and at its own hours only
 //   - the Gramophone's records for Palm Sunday and Easter in the hours of its sacred records those mornings, each once;
 //     the Jukebox's, from every year, on Easter Sunday, each once
-//   - one sermon a week on the Gramophone (Matt's call of 27 Dec 2026): on Easter Sunday Easter's own, the other weeks one
+//   - one sermon a week on the Gramophone (the owner's call of 27 Dec 2026): on Easter Sunday Easter's own, the other weeks one
 //     of the year's; were several of a season's records sermons, still one; and on no other station, as a fill or otherwise
 //   - a poem or a record of Easter's opening the gaps on Easter Sunday, and no other day
 //   - the regular evenings and marathons as they'd be: an evening goes round Easter's programs, whole but for what they
@@ -141,7 +141,7 @@ for (const s of drafted.raw) for (const [key, windows] of Object.entries(drafted
 }
 ok(`the regular evenings and marathons, ${round} evenings going round Easter's programs, which leave no room for ${shed} of theirs`);
 
-// Story Hour's children's hour (Matt's rule of 7 Dec 2026: children's stories, and between them only children's poems)
+// Story Hour's children's hour (the owner's rule of 7 Dec 2026: children's stories, and between them only children's poems)
 // round Easter's stories in it: nothing starts there but those, the hour's own children's stories, and children's poems.
 let hours = 0, stories = 0;
 for (const s of drafted.raw) {

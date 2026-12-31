@@ -6,7 +6,7 @@ The loudness measuring (tools/loudness_survey.js) reads every recording on the a
 decibels or more past full scale the file has, as a rule, a broken spot: a part of it that decodes to a burst of noise, far
 louder than the program. But the highest peak is all it says. A very loud recording's own words go as far past full scale
 with nothing wrong with it, and one burst of a twentieth of a second isn't many. So this reads every copy of each of those
-(research/library/damaged.json; Matt's yes to looking for clean ones, 28 Dec 2026) from one end to the other, and says
+(research/library/damaged.json; the owner's yes to looking for clean ones, 28 Dec 2026) from one end to the other, and says
 
   bursts    where it's past full scale by 2 decibels or more, and 15 or more above its own talk, for how long and how far
   broken    how many times the decoder said that a part of the file made no sense: a sound file has none

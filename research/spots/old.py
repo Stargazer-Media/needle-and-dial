@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """The commercials of the 1930s to 60s that the survey found, heard and measured, to pick the old-time radio stations'
-from (Matt's call of 10 Dec 2026: "old time radio commercials from the 1940-1960s can be added to the commercial
+from (the owner's call of 10 Dec 2026: "old time radio commercials from the 1940-1960s can be added to the commercial
 rotation on the old-time radio stations"; 27 Dec 2026).
 
 The survey (research/library/spots.json.gz) has about a thousand recordings of them in some ninety uploads, and the same

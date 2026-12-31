@@ -3,7 +3,7 @@
 """WEMP's weekends, a draft: Leo Laporte in the afternoons, RM World Travel and Rush Limbaugh in the evenings, Art Bell's
 weekend shows, Heather Wade overnight, and the morning replays.
 
-Matt's calls of 10 and 11 Dec 2026. WEMP's weekends, in Eastern time:
+The owner's calls of 10 and 11 Dec 2026. WEMP's weekends, in Eastern time:
   Saturday 1 to 5 AM   Art Bell's Coast to Coast AM, Friday night's (tools/wemp_draft.py)
   Saturday 5 to 9 AM   the same night of Coast to Coast AM again, from the top: a replay
   Saturday 4 to 7 PM   The Tech Guy with Leo Laporte, a Saturday of its own
@@ -18,12 +18,12 @@ Matt's calls of 10 and 11 Dec 2026. WEMP's weekends, in Eastern time:
   Monday 1 to 5 AM     Heather Wade, Sunday night's
 The weekend's other hours are fill for now: WEMP is heard in them only before KOTW's sign-on and after its sign-off.
 
-Sunday's Limbaugh is Friday's show again, its three hours (Matt's call of 12 Dec 2026; on his own points, Friday's are:
+Sunday's Limbaugh is Friday's show again, its three hours (the owner's call of 12 Dec 2026; on his own points, Friday's are:
 those hours' segments, due where they were). WEMP has him from 3 to 6 PM on weekdays, but 840 is KOTW's until its
 sign-off (5:38 to 9:51 PM Eastern through the year), so WEMP's listeners hear at most the last twenty minutes of his
 third hour: the rest is new to them on Sunday.
 
-Sunday night is Art Bell's Midnight in the Desert from 10 PM to 1 AM (Matt's call of 12 Dec 2026, in place of
+Sunday night is Art Bell's Midnight in the Desert from 10 PM to 1 AM (the owner's call of 12 Dec 2026, in place of
 Dreamland: a two-hour show in under two hours of recording, where Midnight in the Desert ran three and the Archive has
 more of it). The week turns at midnight on Sunday, so its three hours are two slots: its first two in Sunday's, 10 PM
 to midnight, and its third in the next week's Monday midnight to 1 AM. Its recordings have the breaks cut out (2.2 to
@@ -60,14 +60,14 @@ counts if both its hours are there.
 
 The clocks, until each show's own is measured from its recordings: Heather Wade's recordings run about as long as her
 show did, her own breaks in them, twice an hour at about :27:30 and :57:30. Where the clocks survey finds them
-(DATA/clocks_wade.json.gz; Matt's calls, research/wemp/wade_heard.json, give where each pod of commercials begins
+(DATA/clocks_wade.json.gz; the owner's calls, research/wemp/wade_heard.json, give where each pod of commercials begins
 and ends, and a break he heard is cut as he called it: tools/wemp_points.py pods_cuts()), her commercials are cut and
 what's left plays due where it was, so WEMP's breaks fall where hers did. A recording with her breaks cut out of it (her
-Midnight in the Desert of 2 Jan 2018) plays on its own points where Matt heard each break ("break" in
+Midnight in the Desert of 2 Jan 2018) plays on its own points where the owner heard each break ("break" in
 research/wemp/wade_heard.json: tools/wemp_points.py joined()): an hour of hers to an hour of the slot, from :06, her
 half-hour break between its two segments, the last ending at :59. A night whose breaks weren't found plays whole, WEMP
 adding only its top of the hour (6:00, the legal ID and the news). Midnight in the Desert is on its own points (above).
-RM World Travel is on its own points too, its breaks at the same seconds every week: Matt's calls on one Saturday's two
+RM World Travel is on its own points too, its breaks at the same seconds every week: the owner's calls on one Saturday's two
 hours (research/wemp/maxa_heard.json) cut its commercials in every Saturday's (maxa_points()), each hour from :06 with
 its stretches due where they were, the break cut out of the recording taking what the hour lacks (tools/wemp_points.py
 hour_points()); a Saturday whose breaks weren't found has WEMP's breaks around what an hour of it holds, as The Tech
@@ -204,7 +204,7 @@ def maxa_days(survey):
 
 
 def maxa_points(data, heard_path):
-    """RM World Travel's cuts and joins for each hour the clocks survey measured ({(item, file): (cuts, joins)}): Matt's
+    """RM World Travel's cuts and joins for each hour the clocks survey measured ({(item, file): (cuts, joins)}): the owner's
     calls on one Saturday's two hours (research/wemp/maxa_heard.json), the commercials he cut laid as pods over each
     hour's breaks, else cut where the same hour of his (a, b) had them, and the break cut out of the recording at his
     second in every hour of its letter, its breaks coming at the same seconds every week. None without the survey or his
@@ -393,7 +393,7 @@ def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, c
     left out for want of a survey. artbell: the fourth pass's best night of each date; laporte: the seventh pass's best
     day of each date of The Tech Guy; clocks: the clocks survey's measure of Midnight in the Desert; wade_cuts: each of
     Heather Wade's nights' breaks, as wemp_points.pods_load() finds them ({(item, file): cuts or None}); wade_joins:
-    where Matt heard her breaks in a recording that has them cut out ({(item, file): [seconds, ...]}); maxa_pts: RM
+    where the owner heard her breaks in a recording that has them cut out ({(item, file): [seconds, ...]}); maxa_pts: RM
     World Travel's hours' cuts and joins, as maxa_points() finds them; history, sunday: what the weeks before played, and
     the Midnight in the Desert the week before played on its Sunday ('' none, None no week before), wemp_days.aired()'s."""
     wade, maxa = wade_days(survey), maxa_days(survey)
@@ -437,7 +437,7 @@ def draft(monday, weeks, survey, nights, weekdays, artbell=None, laporte=None, c
             b = wade[d]
             f, secs, t = b['files'][0][0], b['files'][0][1], b['files'][0][2]
             cut = (wade_cuts or {}).get((b['id'], f))  # her breaks found: what's left due where it was
-            joins = None if cut else (wade_joins or {}).get((b['id'], f))  # her breaks cut out where Matt heard them: its own points
+            joins = None if cut else (wade_joins or {}).get((b['id'], f))  # her breaks cut out where the owner heard them: its own points
             p = WP.cut_pieces(b['id'], f, secs, t, cut, NIGHT[1] - NIGHT[0]) if cut else None
             p = p or (WP.joined(b['id'], f, secs, t, joins, NIGHT[1] - NIGHT[0]) if joins else None)
             p = p or [{'i': b['id'], 'e': f'{f}|{round(secs)}|{t}'}] + again_pieces(b['id'], f, secs, t, round(min(secs, wroom - secs + WD.SPARE)) if secs < wroom else 0)
@@ -603,7 +603,7 @@ def markdown(cat, rows, said, monday, weeks):
     if own:
         ms = lambda x: f'{int(x) // 60}:{int(x) % 60:02d}'  # noqa: E731
         L += ['', "On its own points (`tools/wemp_weekends.py`'s `maxa_points()`, `tools/wemp_points.py`'s `hour_points()`, from "
-              "Matt's calls on 21 Dec 2024's two hours, `research/wemp/maxa_heard.json`): each hour from :06, its stretches due "
+              "the owner's calls on 21 Dec 2024's two hours, `research/wemp/maxa_heard.json`): each hour from :06, its stretches due "
               "where they were, WEMP's breaks where its commercials are cut, and at the break cut out of the recording what the "
               "hour lacks, so its last stretch ends at :59. Cut, minutes and seconds into each hour, and the break cut out:", '']
         L += [f"- {day(r['day'])}: " + '; '.join(f"hour {n + 1} " + ', '.join(f'{ms(a)}–{ms(b)}' for a, b in c) + ''.join(f', break at {ms(j)}' for j in js)
@@ -635,13 +635,13 @@ def markdown(cat, rows, said, monday, weeks):
     for r in (r for r in rows if r['slot'] == 'wade'):
         n = dt.date.fromisoformat(r['night'])
         again = (f"— (its own points: {r['own']} stretches, her {r['breaks']} breaks cut, {r['cut_min']} min)" if r.get('cuts') else
-                 f"— (its own points: {r['own']} segments, her {len(r['joins'])} breaks as Matt heard them)" if r.get('joins') else
+                 f"— (its own points: {r['own']} segments, her {len(r['joins'])} breaks as the owner heard them)" if r.get('joins') else
                  str(r['again_min']) + ' min' if r['again_min'] else '—')
         L.append(f"| {n:%a %d %b %Y} | " + (f"{r['title']} | {r['show']} | {r['how']} | {r['hours']} | {again} |" if r['date'] else 'none found | | | | |'))
     own = [r for r in rows if r['slot'] == 'wade' and r.get('cuts')]
     if own:
         hms = lambda x: f'{int(x) // 3600}:{int(x) % 3600 // 60:02d}:{int(x) % 60:02d}'  # noqa: E731
-        L += ['', "Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from Matt's calls in "
+        L += ['', "Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from the owner's calls in "
               "`research/wemp/wade_heard.json`: a break he heard as he called it, the others where the commercials he cut lie in "
               "them): each break's commercials cut, what's left due where it was, so WEMP's breaks "
               "fall where hers did. A night whose breaks weren't found keeps WEMP's top of the hour. The cuts, from and to, "
@@ -651,7 +651,7 @@ def markdown(cat, rows, said, monday, weeks):
     if joined:
         hms = lambda x: f'{int(x) // 3600}:{int(x) % 3600 // 60:02d}:{int(x) % 60:02d}'  # noqa: E731
         L += ['', "Her recordings with her breaks cut out, on their own points (`tools/wemp_points.py`'s `joined()`, from where "
-              "Matt heard each break, `research/wemp/wade_heard.json`): an hour of hers to an hour of the slot, from :06, her "
+              "the owner heard each break, `research/wemp/wade_heard.json`): an hour of hers to an hour of the slot, from :06, her "
               "half-hour break between its two segments, the last ending at :59, WEMP's top of the hour where hers was. Her "
               "breaks, hours, minutes and seconds into the file, each hour turning at the second of a pair:", '']
         L += [f"- {dt.date.fromisoformat(r['date']):%a %d %b %Y}: " + ', '.join(f"{hms(j)}{' (the hour)' if k % 2 else ''}" for k, j in enumerate(r['joins']))

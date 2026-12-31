@@ -3,7 +3,7 @@
 The library survey of 4 December 2026 read only the Old Time Radio Researchers' sets, so a series they have no set of never
 came up, however well known: The Shadow, Superman, Sherlock Holmes, The Cisco Kid. `research/library/otr.md` ends each
 station's table with the names it looked for and didn't find. Laugh Line's were added first (`research/comedies/`). These
-are Whodunit's, Midnight's, Rocket's and Prairie's (Matt's yes, 27 December 2026), on the air from the week of 4 January 2027.
+are Whodunit's, Midnight's, Rocket's and Prairie's (the owner's yes, 27 December 2026), on the air from the week of 4 January 2027.
 
 `series.json` has a series each, with what its uploads need: `note`, at its top, says what each setting does. The scripts are
 the comedies', given `--classics`:

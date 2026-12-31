@@ -2,7 +2,7 @@
 # its copy as it stands, its station's announcer in its Kokoro voice, the Weather Service's words in a computer's of the
 # time, and a teletype's bells. Each is measured for an alert's real tones, which none may have, then heard against its copy by a
 # speech recognizer. The recordings are committed to the branch the run is on, for the pull request to bring to main once
-# Matt has heard them. As in weather.yml, the job that records holds a token that can only read, with its packages pinned by
+# the owner has heard them. As in weather.yml, the job that records holds a token that can only read, with its packages pinned by
 # hash and the models at the commits the tools pin; the commit is a job of its own (save-results.yml).
 name: Record the emergency alerts
 

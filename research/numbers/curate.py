@@ -3,7 +3,7 @@
 """6925's library, step 2: from details.json.gz (details.py), the station's catalog, catalog/numbers.json, and the
 list for review, curate.md.
 
-Matt's picks (1 Dec 2026): pirate shows with numbers stations between them, and the extras: other numbers
+The owner's picks (1 Dec 2026): pirate shows with numbers stations between them, and the extras: other numbers
 recordings, shortwave oddities and Sealord's pirate studio recordings. The 1960s British offshore stations, one of those
 extras, moved to 558 AM on 4 January 2027 ("Move 6925's ships to 558", 27 Dec 2026): research/pirates.
 
@@ -11,17 +11,17 @@ Programs (p), each an Archive item's files, by group (g):
   n  North American shortwave pirates heard off the air: listeners' recordings, 15 minutes to 3 hours
   s  Sealord's studio recordings: the shows as the pirates made them
   o  the stations' own recordings: the shows as the pirates put them on the air, from their own copies (Kracker Radio's
-     archive, Captain Ganja's, Radio Azteca's, Kirk Trummel's collections and others; Matt, 2 Dec)
+     archive, Captain Ganja's, Radio Azteca's, Kirk Trummel's collections and others; the owner, 2 Dec)
 Fills (f), what plays between programs, by kind (k):
   num  numbers stations: The Conet Project (Irdial-Discs), and listeners' recordings of others, picked by hand (NUMBERS)
   odd  other signals heard on the band: fishermen, utility and military voice, data, the unidentified
 A program's entry is "file|seconds|station|line": line, what the page shows under the station's name (the frequency,
 mode, date and time it was heard). A fill's is "file|seconds|title|line".
-Held (held.json): stations and recordings that don't air. Matt's rule (2 Dec): offensive content airs, for
-authenticity, under a warning; what's held is decided case by case, by Matt, once he has listened, and what he clears
+Held (held.json): stations and recordings that don't air. The owner's rule (2 Dec): offensive content airs, for
+authenticity, under a warning; what's held is decided case by case, by the owner, once he has listened, and what he clears
 is listed under "cleared". A screen of names and titles for slurs runs on a private term list (SCREEN, outside the
 repository: ~/screen/6925.txt, or ND_SCREEN); what it holds is listed in held.json by identifier and file only, until
-Matt decides. Without the list the script stops, unless it is run with --no-screen, which builds without screening
+the owner decides. Without the list the script stops, unless it is run with --no-screen, which builds without screening
 (what held.json already holds stays held); curate.md says which it was.
 
   python3 research/numbers/curate.py [--no-screen]
@@ -69,7 +69,7 @@ ODD = re.compile(r'pesk|fisher|utility|\bnet\b|military|\busaf\b|\beam\b|\bdata\
                  r'radar|over.?the.?horizon|\bhfgcs\b|skyking|aero|volmet|meteo|digital|\brtty\b|slider|croak|oddity|phonetics|tones?\b|unid_cw', re.I)
 NUM = re.compile(r'number|\bhm ?0?1\b|\buvb|\bmdzhb\b|\b[esvmg]\s?0?\d\d?[a-z]?\b.*station|poacher|rhapsody|cherry ripe', re.I)
 
-# The stations' own recordings (Matt, 2 Dec: "include on-air recordings"): the shows as the pirates put them on the air,
+# The stations' own recordings (the owner, 2 Dec: "include on-air recordings"): the shows as the pirates put them on the air,
 # from their own copies rather than a listener's receiver. Shortwave pirates' archives only, their stations mostly heard
 # off the air in the library above too (an FM pirate's show in one, by its frequency, stays out). Archive item: the station its files are, or None where
 # each file's name gives its own. In this order: a station's own archive first, so a copy also in a collection is the one
@@ -303,7 +303,7 @@ def main(no_screen=False):
     held_path = os.path.join(HERE, 'held.json')
     held = json.load(open(held_path)) if os.path.exists(held_path) else {'stations': {}, 'files': {}}
     hold_st = {canon(k).lower(): v for k, v in held['stations'].items()}
-    cleared = held.get('cleared', {})  # Matt's decisions to air what a rule or the screen held
+    cleared = held.get('cleared', {})  # The owner's decisions to air what a rule or the screen held
     progs, fills, hols, report = defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(list)
     seen = set()
 
@@ -313,7 +313,7 @@ def main(no_screen=False):
         if k in cleared:
             return False
         if k in held['files'] or (hate and hate.search(' '.join([*names, f['name'], f.get('title') or '']))):
-            held['files'].setdefault(k, 'screened: a slur in its name; held until Matt listens')
+            held['files'].setdefault(k, 'screened: a slur in its name; held until the owner listens')
             report['held'].append((ident, k, '(screened)', held['files'][k], round(f['secs'] / 60)))
             return True
         return False

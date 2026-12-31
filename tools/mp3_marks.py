@@ -7,7 +7,7 @@ A browser finds that second in an MP3 by the table in its first frame, a hundred
 nearest 256th of it, or, where there's none, by its size and its bitrate. Where the bitrate varies, or something other
 than sound lies between its frames, it lands seconds off, up to a minute in a three-hour tape, and doesn't know it: of
 the 395 recordings 840's first four drafted weeks play, Chrome was more than 0.3 s off in 108 (research/kotw/jumps.py,
-24 Dec 2026). Shows came back in the middle of a sentence, or of a commercial. That's what Matt heard in KOTW's first
+24 Dec 2026). Shows came back in the middle of a sentence, or of a commercial. That's what the owner heard in KOTW's first
 clips (23 Dec).
 
 So the catalog says which bytes each stretch is (by, from give()), and the page asks the Archive for them alone and

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """WEMP's weeknights, 1 to 5 AM Eastern: Art Bell's Coast to Coast AM, each night the show of the same date.
 
-Matt's calls of 9 and 10 Dec 2026: WEMP, News/Talk 840, New York, is a news and talk station at night; the 1 to 5 AM
+The owner's calls of 9 and 10 Dec 2026: WEMP, News/Talk 840, New York, is a news and talk station at night; the 1 to 5 AM
 block on weeknights is Art Bell's (first 1 to 6, the hours his show aired in the 1990s; cut to 1 to 5 on 10 Dec, since
 the nights on the Archive don't fill five hours and a talk station's broadcast day begins at 5 AM); and each night is matched to a night of his
 show by date, 2026's calendar being 1998's and 2027's being 1999's. A weeknight is Monday to Friday night, its block
@@ -40,11 +40,11 @@ import ndlib  # noqa: E402  (the schedule's weeks, counted as the page counts th
 import c2c_find  # noqa: E402  (Art Bell's breaks, measured)
 import wemp_days  # noqa: E402  (what a catalog has aired, and the programs chosen for a day)
 
-# Coast to Coast AM's clock (Premiere Networks, effective 12 Oct 2011; Matt's upload of 9 Dec 2026), [at, len, kind]
+# Coast to Coast AM's clock (Premiere Networks, effective 12 Oct 2011; the owner's upload of 9 Dec 2026), [at, len, kind]
 # in seconds after the hour, as src/engine/06-talk.js reads a clock.
 C2C_CLOCK = [[0, 360, 'top'], [480, 120, 'float'], [1790, 250, 'hard'], [2280, 120, 'float'], [3470, 130, 'hard']]
 PER_HOUR = 3600 - sum(b[1] for b in C2C_CLOCK)  # 2,620 s of the show an hour
-BLOCK = (1, 5)  # 1 to 5 AM Eastern (Matt's call of 10 Dec 2026; 1 to 6 before)
+BLOCK = (1, 5)  # 1 to 5 AM Eastern (the owner's call of 10 Dec 2026; 1 to 6 before)
 HOLDS = (BLOCK[1] - BLOCK[0]) * PER_HOUR  # the show's seconds the block holds: 10,480
 FULL = 2 * 3600  # a recording shorter than this is a fragment of a night
 SPARE = 900  # the first hour again runs this much past what the block holds, so the engine ends it at a break
@@ -122,7 +122,7 @@ def block_start(night):
     return dt.datetime.combine(morning, dt.time(BLOCK[0]), tzinfo=tz), k
 
 
-# Art Bell's own breaks (Matt's check of 18 Dec 2026: every break on 25 Dec 2002 and a break of each other measured night
+# Art Bell's own breaks (the owner's check of 18 Dec 2026: every break on 25 Dec 2002 and a break of each other measured night
 # right): a measured night's recording cut where its breaks were, the bottom of the hour's and the top's in turn, each
 # hour's first part due at :06 after the top and its second at :34, where the clock's bottom break ends; the breaks
 # between fill what the parts leave. The clock's two floats go: his recordings break twice an hour.
@@ -192,7 +192,7 @@ def markdown(rows, monday, weeks):
              "morning after the night's date, plays the show of the same date in the year sharing the calendar where there is one, "
              f"else the nearest match. Under Coast to Coast AM's clock the block holds {round(HOLDS / 60) // 60} h {round(HOLDS / 60) % 60} min of the show; "
              "a night that runs short plays again from the top to fill it, as the clock's own repeated hour did. A night whose breaks "
-             "the clocks survey measures (`research/wemp/c2c_find.py`; Matt's check of 18 Dec 2026) plays on Art Bell's own breaks "
+             "the clocks survey measures (`research/wemp/c2c_find.py`; the owner's check of 18 Dec 2026) plays on Art Bell's own breaks "
              "instead: cut where they were, the bottom of the hour's and the top's in turn, each hour's first part from :06 and "
              "its second from :34.", '',
              '| Night | Show | Aired | How it matches | Guests or subject | Hours | Again from the top | Breaks |', '|---|---|---|---|---|---|---|---|']

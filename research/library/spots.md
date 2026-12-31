@@ -1,6 +1,6 @@
 # Survey, fourth pass: commercials, PSAs and short features of every era
 
-The fourth pass (Matt's calls of 9 Dec 2026, evening): the night station is a New York clear channel in news and talk and the daytimer a full-service station in Ottumwa, Iowa, both leaning on the 1990s and 2000s, with the 1970s to the 2020s to fill gaps. Each kind's 400 most downloaded items are read whole and grouped into series by creator, or by title without its dates and numbers. Years come from the titles and file names. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked. Here a file of 125 seconds or less counts as a spot: a 30, a 60, or a short feature; the tables count them apart.
+The fourth pass (the owner's calls of 9 Dec 2026, evening): the night station is a New York clear channel in news and talk and the daytimer a full-service station in Ottumwa, Iowa, both leaning on the 1990s and 2000s, with the 1970s to the 2020s to fill gaps. Each kind's 400 most downloaded items are read whole and grouped into series by creator, or by title without its dates and numbers. Years come from the titles and file names. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked. Here a file of 125 seconds or less counts as a spot: a 30, a 60, or a short feature; the tables count them apart.
 
 | Group | Kind | Items found | Read | Series | Hours read | Years (titles and files) | Licensed of those read | Stream-only of those read | Spots (125 s or less) |
 |---|---|---|---|---|---|---|---|---|---|

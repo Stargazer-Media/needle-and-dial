@@ -270,7 +270,7 @@ check(not bad and {'Giuliani', 'LoBiondo'} <= set(common), f'news/pron.txt: {bad
 for k, p in c['p'].items():
     names = {'wempnews-top': {'Giuliani', 'LoBiondo'}, 'wempnews-bottom': {'Giuliani', 'LoBiondo'}, 'kotwnews-wx': {'Ottumwa'}}.get(k, set())
     check(set(p['pron']) == names, f"the sample's {k}: said with {sorted(p['pron'])}, not {sorted(names)}")
-# A piece with no name to say keeps the hash it had before news/pron.txt (its recording stays as Matt heard it)
+# A piece with no name to say keeps the hash it had before news/pron.txt (its recording stays as the owner heard it)
 check(c['p']['nnd-top']['hash'] == hashlib.sha256(json.dumps([c['p']['nnd-top']['text'], []]).encode()).hexdigest()[:12] == '088f555b89d2',
       "the sample's nnd-top: the hash it was recorded with")
 check(newscopy.applies('Giuliani', "Mayor Giuliani's office") and not newscopy.applies('Giuliani', 'the Giulianis') and newscopy.applies('Los Angeles', 'in Los Angeles.'),

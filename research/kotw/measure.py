@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """KOTW's recordings measured for its clocks: where each show took its own breaks, and where it may stop for KOTW's.
 
-KOTW plays other small stations' shows, and every hour of its own has its news, commercials and weather (Matt's calls of
+KOTW plays other small stations' shows, and every hour of its own has its news, commercials and weather (the owner's calls of
 11 Dec 2026), so a recording is cut where its own breaks were and plays around KOTW's. He can't hear them all to say where
 (his calls of 11 and 18 Dec), so this measures them, and the drafter (tools/kotw_week.py) lays each out from what's here.
 

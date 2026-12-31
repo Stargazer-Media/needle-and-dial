@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Nocturne's second round (Matt's picks of 5 Dec 2026 in the doc "More music for Nocturne and Free Form", every row
+"""Nocturne's second round (the owner's picks of 5 Dec 2026 in the doc "More music for Nocturne and Free Form", every row
 marked Add): the works the picked uploads hold, each a program of its own, for research/library/build.py's nocturne
 part. Each work names its upload (i), as Nocturne's first works all came from one.
 
     works()     every work, in the order the doc lists its upload
     christmas() the works the Christmas programming plays too (catalog/holiday.json's nocturne)
 
-The doc marked the sacred works Christmas only, by Matt's rule for the Gramophone. Matt's call of 5 Dec: they play all
+The doc marked the sacred works Christmas only, by the owner's rule for the Gramophone. The owner's call of 5 Dec: they play all
 year as well, and in the Christmas programming. Of them, the Christmas programming takes those of the season (Advent,
 Christmas and the New Year: the chorales on its hymns, Bach's Magnificat), not a requiem or the Passion and Easter
 chorales. A Christmas hymn that wasn't marked (Joy to the World, in a Handel concert) plays only at Christmas, by his rule.
@@ -436,7 +436,7 @@ def singles(items):
     w(i, H, 'Sonata in G minor, for two violas', p, named(tracks_of(items, i, r'two_violas'), ['I. Andante', 'II. Allegro', 'III. Largo', 'IV. Allegro']))
     w(i, H, 'Chandos Anthem No. 6, "As Pants the Hart", HWV 251', p,
       [(f, s, re.sub(r'^.*Cooling Streams - ', '', t).replace('As longs the', 'As pants the')) for f, s, t in tracks_of(items, i, r'Chandos', key=lambda x: natural(x[0][:3]))])
-    # Joy to the World, the congregation's hymn: the Christmas programming's alone (Matt's rule for hymns)
+    # Joy to the World, the congregation's hymn: the Christmas programming's alone (the owner's rule for hymns)
     xmas.append(_work(i, 'Lowell Mason, after Handel', 'Joy to the World', p, named(tracks_of(items, i, r'Joy_to_the_World'), ['Joy to the World'])))
     return out, xmas
 

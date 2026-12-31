@@ -3,7 +3,7 @@
 /* 840's shows stop for the station's own breaks and go on after them, so its recordings start at a second in their middle
    many times a day. A browser finds that second in an MP3 by a rough table at its head, or by its size, and in many of
    these recordings lands seconds off, up to a minute, without knowing it: shows came back in the middle of a sentence, or
-   of a commercial (Matt's notes on KOTW's clips, 23 Dec 2026). So the catalog says which byte each half minute of such a
+   of a commercial (the owner's notes on KOTW's clips, 23 Dec 2026). So the catalog says which byte each half minute of such a
    stretch starts at (by, from tools/mp3_marks.py). The page asks the Archive for the stretch's own bytes during the break
    before it, finds the frame its second is in, and plays them from there to its last, as a file of their own: on its
    second in every browser, with nothing after its end. Tuned in to partway, it starts once enough has come to last until

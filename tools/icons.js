@@ -7,7 +7,7 @@
 //                          the logo's standing over it
 //   stations/KEY.jpg       512 px, square (a JPEG, a third a PNG's weight): a station's picture for the phone's lock screen and the media controls
 //                          (setMediaSession), its poster: its call letters, its frequency and name, and the needle on
-//                          its spot on its band's dial (src/stations.json; Matt picked these four on 9 Dec 2026)
+//                          its spot on its band's dial (src/stations.json; the owner picked these four on 9 Dec 2026)
 //   links/NUMBER.jpg       1200 × 630: what a link to a station shows, its poster with its place on the dial
 //   posts/NAME.webp        1200 × 600, and NAME-night.webp: the picture of a post on Updates (POSTS, below; src/updates.json
 //                          says which post has it, and what's in it for who can't see it)

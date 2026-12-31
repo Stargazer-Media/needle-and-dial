@@ -4,7 +4,7 @@
 series the other old-time radio stations lacked (research/classics/series.json); with --older, of those that the stations'
 first 110 series lack, with the shows on the air that may be the same recordings heard beside them (lacking.py).
 
-copies.py puts every copy of a broadcast together; most have three or four. Matt's rule for one recording posted many
+copies.py puts every copy of a broadcast together; most have three or four. The owner's rule for one recording posted many
 times is to keep the best of them, so this listens to the copies worth it (worth(): the best bit rates there are, and the
 best of those below), a stretch of each at the same places, and measures
 

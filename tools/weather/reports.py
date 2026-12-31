@@ -3,7 +3,7 @@
 """The stations' period weather: its copy, a station a file, weather/KEY.md, and the check of every figure in it
 (docs/weather.md).
 
-Each station gives the weather of its own city on the same date in the year one of its shows comes from (Matt's pick of
+Each station gives the weather of its own city on the same date in the year one of its shows comes from (the owner's pick of
 27 Dec 2026), written ahead from what NOAA recorded there and read by the station's announcer. A file names its city's
 records and its year, then has a report for each day, the day it airs and the date it's about:
 

@@ -2,7 +2,7 @@
 """Tests for the code that decides what airs (audit T1, 2 Dec 2026): python3 tools/test_builders.py
 
 1. Each catalog builder, run in a scratch folder from its committed inputs, makes its committed output again, byte for
-   byte: 6925's library, the Jukebox's, Mission Control's catalog, the Christmas picks and the library build's (Matt's
+   byte: 6925's library, the Jukebox's, Mission Control's catalog, the Christmas picks and the library build's (the owner's
    picks of 5 Dec: the Christmas programming's additions and the programming made again with them; the Gramophone's,
    Free Form's, the Taper's Section's and Nocturne's additions, the last two stations' second round among them; the
    old-time radio stations' and Story Hour's whole libraries, Laugh Line's classic comedies and the other stations'
@@ -77,12 +77,12 @@ BUILDS = [
      ['catalog/jukebox.json', 'research/jukebox/held.json', 'research/jukebox/left-out.json', 'research/jukebox/easter.json']),
     ('research/mission/make_catalog.py', [], ['research/mission'], ['catalog/mission.json']),
     ('research/christmas/curate.py', [], ['research/christmas', 'research/library/sermons.json'], ['research/christmas/picks.json']),
-    # Matt's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).
+    # The owner's picks of 5 Dec added to the Christmas programming, from the library survey's data (research/library).
     ('research/library/build.py', ['christmas'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/holiday.json',
       *[f'catalog/{k}.json' for k in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')]],
      ['research/christmas/added.json', 'catalog/holiday.json']),
-    # Matt's music picks of 5 Dec: the Gramophone's records (and its holds), Free Form's albums (both rounds), the Taper's
+    # The owner's music picks of 5 Dec: the Gramophone's records (and its holds), Free Form's albums (both rounds), the Taper's
     # Section's concerts and Nocturne's Chopin and second-round works, each added to its catalog as it stands, and
     # Nocturne's works of the season in the Christmas programming.
     ('research/library/build.py', ['gramophone', 'freeform', 'tapers', 'nocturne', '--no-screen'],
@@ -99,12 +99,12 @@ BUILDS = [
     ('research/comedies/pick.py', ['--older'], ['research/comedies', 'research/older', 'research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
                                                 *[f'catalog/{k}.json' for k in (*OTR, 'holiday', 'easter')]],
      ['research/library/olderpicks.json.gz']),
-    # And every episode of the old-time radio series Matt picked, each added to its station's catalog as it stands.
+    # And every episode of the old-time radio series the owner picked, each added to its station's catalog as it stands.
     ('research/library/build.py', ['otr'],
      ['research/library', 'research/comedies', 'research/classics', 'research/older', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/measurements.json',
       'catalog/holiday.json', *[f'catalog/{k}.json' for k in OTR]],
      [f'catalog/{k}.json' for k in OTR]),
-    # And Story Hour's whole library (Matt's picks of 5 Dec), one reading of each story by the measuring.
+    # And Story Hour's whole library (the owner's picks of 5 Dec), one reading of each story by the measuring.
     ('research/library/build.py', ['storytime'],
      ['research/library', 'research/christmas', 'research/archive.py', 'tools/screen.py', 'catalog/storytime.json', 'catalog/measurements.json', 'catalog/holiday.json'],
      ['catalog/storytime.json']),
@@ -113,7 +113,7 @@ BUILDS = [
     ('research/spots/build.py', [], ['research/spots', 'research/library/spots.json.gz', 'tools/wemp_week.py', 'tools/wemp_days.py', 'tools/wemp_points.py', 'tools/mp3_marks.py', 'tools/ndlib.py',
                                      'src/stations.json', 'src/site.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json'],
      ['catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json']),
-    # And the AM and FM pirates' weeks (Matt's go of 27 Dec 2026), from what plan558.py and plan879.py laid out.
+    # And the AM and FM pirates' weeks (the owner's go of 27 Dec 2026), from what plan558.py and plan879.py laid out.
     ('research/pirates/build.py', [], ['research/pirates', *[f'research/library/{p.name}' for p in sorted((ROOT / 'research' / 'library').glob('pirates_whole_*.json.gz'))]],
      ['catalog/fm879.json', 'catalog/am558.json']),
     # And Easter's programs, on the dates of the year they stand for.
@@ -298,7 +298,7 @@ check(lib.copy_keys('ET_58-01-22_0007_First_Men_On_The_Moon_aka_The_Moon_is_New'
       "copy_keys: an aka is the episode's other name; a placeholder like (xxx) isn't a name")
 print('copies: one of each episode, the cleanest')
 
-# 8. Story Hour's stories in parts (Matt's report of 8 Dec 2026: A Christmas Carol showed as its first part through all of
+# 8. Story Hour's stories in parts (the owner's report of 8 Dec 2026: A Christmas Carol showed as its first part through all of
 # it): a part by its number in any form, a stave as a Christmas Carol's are, and the name the page gives the program.
 check([lib.roman(w) for w in ('ix', 'xiv', 'xl', 'lxxxix', 'iiii', 'il', '')] == [9, 14, 40, 89, None, None, None], 'roman: numerals to 89, and only numerals')
 check(lib.story_part('The Moonstone, Chapter XIV') == ('The Moonstone', 14, True) and lib.story_part('Wake Not the Dead, Part Eleven') == ('Wake Not the Dead', 11, False)
@@ -316,7 +316,7 @@ parts = [e.split('|') for s in st['s'] for e in s['e'] if len(e.split('|')) > 4]
 check(parts and all(len(p) == 6 and p[5] for p in parts), f"catalog/storytime.json: every story's part names its story ({sum(1 for p in parts if len(p) < 6 or not p[5])} of {len(parts)} don't)")
 print(f'Story Hour: {len(parts)} parts, each with its story\'s name')
 
-# 9. Story Hour's credits (Matt's ask of 8 Dec 2026): a writer without the life dates a tag carries, and a title without
+# 9. Story Hour's credits (the owner's ask of 8 Dec 2026): a writer without the life dates a tag carries, and a title without
 # the writer it's credited to ("A Fable by Mark Twain (Mark Twain)" on the dial); a title naming someone else keeps it.
 check(lib.credit_name('Hans Christian Andersen (1805-1875)') == 'Hans Christian Andersen' and lib.credit_name('Susan Glaspell (1876 - 1948)') == 'Susan Glaspell'
       and lib.credit_name('Mark Twain') == 'Mark Twain', 'credit_name: life dates off, a name as it is')
@@ -330,7 +330,7 @@ check(not doubled and not dated, f'catalog/storytime.json: {len(doubled)} titles
 check(lib.titled_writer('The Sick Physician by Dorothy Canfield (1879-1958)') == 'Dorothy Canfield' and lib.titled_writer('The Wasted Gift by anonymous') == 'Anonymous'
       and lib.titled_writer('It Snows by Enrico Castelnuovo, edited by Edith Wharton') == 'Enrico Castelnuovo' and lib.titled_writer('The Terror by Night') == '',
       'titled_writer: a name after the last "by", an editor aside; "by Night" names no one')
-# One reading of each story, known by its title and writer as Story Hour credits them (Matt's call of 8 Dec, from the
+# One reading of each story, known by its title and writer as Story Hour credits them (the owner's call of 8 Dec, from the
 # week of 14 Dec): no two of the library's stories share both, a story in parts by its name.
 sys.path.insert(0, str(ROOT / 'research' / 'christmas'))
 import readings  # noqa: E402
@@ -340,7 +340,7 @@ check(not twice, f'catalog/storytime.json: {len(twice)} stories in more than one
 various = [p[2] for p in tales if p[3] == 'Various']
 check(not various, f'catalog/storytime.json: {len(various)} stories credited to "Various" ({various[:3]}): one story is by its writer, or no one')
 # A file whose tag names someone other than its writer is credited to its writer, as its title names them, and the
-# title is then without them (TAG_FIXES; Matt's calls of 12 Dec 2026): "Stiffner and Jim (Thirdly, Bill) by Henry
+# title is then without them (TAG_FIXES; the owner's calls of 12 Dec 2026): "Stiffner and Jim (Thirdly, Bill) by Henry
 # Lawson" was "A Highland Seer"'s, two of Anna Cora Mowatt's "Unknown"'s.
 fixed = {p[0]: p for p in tales if p[0] in lib.TAG_FIXES}
 check(len(fixed) == len(lib.TAG_FIXES) and fixed['cb021_15_various_64kb.mp3'][2:4] == ['Stiffner and Jim (Thirdly, Bill)', 'Henry Lawson']
@@ -356,9 +356,9 @@ left = [p[4] for p in sides if (p[0], p[1]) not in tried]
 check(not left, f"the Gramophone: {len(left)} sides not measured ({', '.join(left[:3])}): run the measuring's gramophone library")
 if not left:
     print(f"the Gramophone: all {len(sides)} sides measured, every year's and its Sunday hour's")
-# Its sermons (Matt's calls of 27 Dec 2026): those picked by hand, each with its mark, in the order they take their turns,
+# Its sermons (the owner's calls of 27 Dec 2026): those picked by hand, each with its mark, in the order they take their turns,
 # a week each: no preacher two weeks running, the last week of a round and the first of the next among them. One left out
-# says why, and the Jukebox's sides are left to it (Matt's call, the same day). A preacher's songs are in the hour, unmarked.
+# says why, and the Jukebox's sides are left to it (the owner's call, the same day). A preacher's songs are in the hour, unmarked.
 talks = json.loads((ROOT / 'research' / 'library' / 'sermons.json').read_text(encoding='utf-8'))
 marked, turns = [p for p in sides if p[7:] == ['sermon']], [r['a'] for r in talks['air']]
 check(marked == [[r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a'], '', 'sermon'] for r in talks['air']], "the Gramophone's sermons aren't sermons.json's, in its order, with their mark")
@@ -366,7 +366,7 @@ close = [a for a, b in zip(turns, turns[1:] + turns[:1], strict=True) if a == b]
 check(not close, f"the Gramophone's sermons: {', '.join(close)} two weeks running")
 airs = [r for name in ('air', 'season', 'readings', 'songs') for r in talks[name]]
 check(all(r.get('heard') for r in airs), 'a sermon, a reading or a song to air that has not been heard right through yet (heard in research/library/sermons.json; research/library/sermons.py)')
-check(not [r for r in airs if r['i'].startswith('loc-jukebox')], "one of the Jukebox's sides among the Gramophone's sermons (Matt's call of 27 Dec 2026: they stay the Jukebox's)")
+check(not [r for r in airs if r['i'].startswith('loc-jukebox')], "one of the Jukebox's sides among the Gramophone's sermons (the owner's call of 27 Dec 2026: they stay the Jukebox's)")
 check(all([r['i'], r['f'], str(r['d']), str(r['y']), r['t'], r['a']] in sides for r in talks['songs']), "a preacher's song that isn't among the hour's records, by its year, or is marked as a sermon")
 check(all(r.get('why') for r in talks['out']), 'a sermon left out without saying why (research/library/sermons.json)')
 for r in talks['season']:
@@ -392,7 +392,7 @@ check(easters <= sound, f"Easter's programs: {len(easters - sound)} not measured
 if easters <= sound:
     print(f"Easter's programs: all {len(easters)} recordings measured")
 
-# The Jukebox's records in parts (research/jukebox/catalog.py part_sets; Matt's principle, 3 Dec: a record in parts plays
+# The Jukebox's records in parts (research/jukebox/catalog.py part_sets; the owner's principle, 3 Dec: a record in parts plays
 # whole): a title's part however the Library writes it, and only whole sets, one performer's in one year, marked.
 import importlib.util  # noqa: E402
 spec = importlib.util.spec_from_file_location('jukebox_catalog', ROOT / 'research' / 'jukebox' / 'catalog.py')
@@ -429,7 +429,7 @@ check(len(sets) == len(want) and all(any(f.startswith(w) for f in firsts) for w 
 left = json.loads((ROOT / 'research' / 'jukebox' / 'left-out.json').read_text(encoding='utf-8'))['left out']
 check(left.get('part alone') == 7, f"the Jukebox: {left.get('part alone')} parts alone held, not the 7 whose other parts the library doesn't have")
 check(not any(jbc.part_of(line.split('|')[4]) and len(line.split('|')) < 8 for line in jlib['e']), 'the Jukebox: a titled part plays outside a set')
-# Its Easter records wait for Easter, as the Gramophone's do (Matt's call, 9 Dec): the Gramophone's rule, and Cavalleria's
+# Its Easter records wait for Easter, as the Gramophone's do (the owner's call, 9 Dec): the Gramophone's rule, and Cavalleria's
 # Easter hymn by its first words; not a patriotic song's "resurrection".
 check(jbc.EASTER.pattern.startswith(lib.SACRED_EASTER.pattern), "the Jukebox's Easter rule should begin with the Gramophone's, as it stands")
 titles = [line.split('|')[4] for line in json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))['e']]

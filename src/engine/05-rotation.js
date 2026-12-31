@@ -110,7 +110,7 @@ function buildWeek(S, week, P, soft, before) {
     // the week of 4 Jan 2027): an hour the week's snapshot names (P.blockHours) plays them, not the rotation.
     // From a crate (the week's, tools/ndlib.py sacred_crate) they play in the crate's order.
     // Its sermon (SERMON), the one the week's crate carries, is due at the half hour, as a holiday's record is at its
-    // time (holHour), in the week's last block, Sunday's: one a week (Matt's call of 27 Dec 2026), so not in a week whose
+    // time (holHour), in the week's last block, Sunday's: one a week (the owner's call of 27 Dec 2026), so not in a week whose
     // season has its own.
     const BH = (P.blockHours && P.blockHours[S.key]) || [], own = BH.length && S.blockSongs ? P[S.blockSongs] || [] : [], sermon = own.find((x) => x.g === SERMON);
     const blockPool = own.length ? [poolOf(own.filter((x) => x.g !== SERMON), 1e9, 90, !!own[0].crate)] : null;
@@ -194,7 +194,7 @@ function buildWeek(S, week, P, soft, before) {
   const xfill = !S.fill.some(([name]) => has(name)) ? null : few ? S.fill.flatMap(([name], i) => (has(name) && few.length ? [xpool(name, few[0][2]), pools[i]] : [pools[i]]))
     : S.fill.map(([name, max], i) => (has(name) ? xpool(name, max) : pools[i]));
   // Story Hour's children's hour (its nights of children's stories, from the week of 4 Jan 2027) has only children's
-  // poems between its stories (Matt, 7 Dec 2026): the poems the catalog lists as its children's (P.kidPoems), and only in
+  // poems between its stories (the owner, 7 Dec 2026): the poems the catalog lists as its children's (P.kidPoems), and only in
   // a week that has such a night, so no other week's draws change.
   const kidsHours = S.key === 'storytime' && P.kidPoems && P.kidPoems.size ? P.kidHours || [] : [];
   const kidsList = kidsHours.length ? (P.poems || []).filter((x) => P.kidPoems.has(x.id + '/' + x.f)) : [];
