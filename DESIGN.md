@@ -266,7 +266,7 @@ Thirteen sizes and no others: 12, 13, 14, 15, 16, 17 and 18px for reading and co
 - **Subhead** (800, 108 to 112%, 21 or 24px): bands, the parts of How it works, and those of the pages beside the radio (30px there in a wide window).
 - **Foot** (800, 118%, 18px; 14px on phones): the frequency along the foot of a poster on the wall.
 - **Body** (400, 17px, 1.5, 68 characters at most, which is `54ch`: a `ch` is as wide as a nought, and Archivo's is a wide one), **listing** (16px, 1.3) and **ticket** (15px, 1.3; 14px on phones).
-- **Lede** (500, 18 to 21px, 1.4, `34em` at most, so its lines stay under 80 characters): the words that open a page beside the radio, on its poster.
+- **Lede** (500, 18 to 21px, 1.4, `34em` at most, so its lines stay under 80 characters, and never as far as the picture): the words that open a page beside the radio, on its poster.
 - **Control** (700, 15px): the switches; 17px on Power; 14px under the knobs.
 - **Stamp** (900, 76%, 18px, with the frequency at 13px and the name at 12px, 75% wide): the presets, so a station's whole name fits a key 100px wide.
 

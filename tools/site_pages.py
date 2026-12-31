@@ -77,7 +77,7 @@ nav a{display:block;padding:11px 0;font-weight:700;font-size:16px;line-height:22
 .head .art{right:var(--side);bottom:0;z-index:0;width:var(--art);max-width:none;height:var(--art);background:var(--pic) center/contain no-repeat}
 .head::before{--r:1250px;right:calc(var(--side) + var(--art)*.5 - var(--r));bottom:calc(var(--art)*.714 - var(--r));width:calc(2*var(--r));height:calc(2*var(--r));rotate:22deg;background:radial-gradient(circle,var(--wave) 2px,#0000 2.5px) 0 0/7px 7px;--rings:repeating-radial-gradient(circle,#0000 0 16px,#000 21px 25px,#0000 30px 46px),radial-gradient(closest-side,#000 10%,#0000);-webkit-mask:var(--rings);-webkit-mask-composite:source-in;mask:var(--rings);mask-composite:intersect}
 h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.04em;text-wrap:balance}
-.lede{max-width:34em;margin:0;font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;text-wrap:pretty}.asof{margin:14px 0 0;font-weight:700;font-size:15px}
+.lede{max-width:min(34em,100% - var(--art) - 12px);margin:0;font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;text-wrap:pretty}.asof{margin:14px 0 0;font-weight:700;font-size:15px}
 .getapp{justify-self:start;min-height:48px;margin:20px 0 0;padding:5px 18px;border:0;background:var(--key);color:var(--paper);font:800 17px/1.3 var(--sans);cursor:pointer;touch-action:manipulation}#say{margin:0;font-weight:800;font-size:18px}#say:not(:empty){margin-top:20px}
 /* Its text, on plain paper: each part's heading beside what it heads */
 .text{position:relative;background:var(--grain) var(--paper)}
