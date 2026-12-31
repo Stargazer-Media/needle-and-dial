@@ -49,7 +49,7 @@ Four things together, each one confirmed as something every design decision prot
 ## Brand Commitments
 
 - Name: Needle & Dial.
-- The logo (Matt, 27 December 2026): the needle as a red tower, standing through the dial, a long low house whose windows are its marks. It goes wherever the site stands for itself: beside its name, its icon, what a shared link shows, and its accounts on other networks (DESIGN.md).
+- The logo (the owner, 27 December 2026): the needle as a red tower, standing through the dial, a long low house whose windows are its marks. It goes wherever the site stands for itself: beside its name, its icon, what a shared link shows, and its accounts on other networks (DESIGN.md).
 - Each station has a poster of its own: four inks, a building that is the station, and a face for its call letters (DESIGN.md).
 - Call letters are fictional. W stations are licensed to New York and K stations to Los Angeles, and three have a town of their own: WJBX Camden, New Jersey, KAPO Houston and KOTW Ottumwa, Iowa. The stations keep their cities and their IDs (the owner, 27 December 2026).
 - Each station has its own synthetic announcer voice (Kokoro) and jingles; the scripts are in `tools/voices/scripts.txt`. The site says the voices are synthetic.

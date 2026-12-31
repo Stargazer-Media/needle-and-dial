@@ -12,7 +12,7 @@
   out, a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when switched
   off (audit A2).
 - Every new station and every major feature is announced in a pop-up over the radio, to those who knew the site
-  before, once each and for a day at most (Matt, 27 and 28 December 2026; `src/page/19-popup.js`). It's there for any
+  before, once each and for a day at most (the owner, 27 and 28 December 2026; `src/page/19-popup.js`). It's there for any
   of them who opens the page on its day, from 12:01 AM Eastern, as its post on Updates is, and comes up by itself on a
   page that's already open: a station's when the station comes on the dial, and a feature's with the build that brings it, which a
   page that's playing hears of from `version.json`. It waits until nobody has touched the page for five seconds, and
@@ -67,7 +67,7 @@
 ## A stretch out of a recording
 
 840's shows stop for the station's own breaks and come back after them, so its recordings start at a second in their
-middle many times a day (`src/page/08-bytes.js`; Matt's marks on KOTW's clips, 23 Dec 2026).
+middle many times a day (`src/page/08-bytes.js`; the owner's marks on KOTW's clips, 23 Dec 2026).
 
 - A browser finds a second in an MP3 by a rough table at the file's head, or by the file's size alone. Of the 395
   recordings 840 cuts, 108 landed more than 0.3 s off in Chrome, some by most of a minute, and the page can't tell: a
@@ -148,7 +148,7 @@ If the whole Archive is out of reach (three recordings failing within three minu
 it, or the device offline), the card says so, the station plays its interval signal, and the radio tries the program
 again every 30 seconds. Once that has gone on for a minute, the station's announcer says its name and dial and "We're
 experiencing technical difficulties. Please stand by." (its `trouble:` take in `tools/voices/scripts.txt`), and again
-every three minutes until the Archive answers (Matt's call of 10 Dec 2026). The take comes from this site, and the
+every three minutes until the Archive answers (the owner's call of 10 Dec 2026). The take comes from this site, and the
 tuned station's is readied in memory a few seconds after it's tuned in, since by the time it's needed the device may
 be off the network. A retry that falls due while it's being said waits until it ends.
 
@@ -191,7 +191,7 @@ legal ID read over it at :00 instead of stopping for it (`docs/schedule.md`).
   switched off, it stops, and the music comes back up.
 - Recordings shared under a NoDerivatives license have the ID read over them too: on Nocturne, 205 of its 337 works,
   from 36 of its 83 uploads, are CC BY-NC-ND (`catalog/rights.json`). The audit of 8 Dec 2026 (C7) asked whether a
-  station voice mixed over such a recording in the listener's browser makes an adaptation of it. Matt's call, the same
+  station voice mixed over such a recording in the listener's browser makes an adaptation of it. The owner's call, the same
   day, on an entertainment lawyer's informal advice: it doesn't. The ID leaves the recording itself unchanged, and the
   dip and the separate voice make plain that they are two things. Nothing changes for them; the Taper's Section's
   concerts carry no Creative Commons license (each band's taping policy is the term there).

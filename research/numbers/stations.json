@@ -1,5 +1,5 @@
 {
- "note": "6925's stations, each under one name (audit T2, 3 Dec 2026; Matt went through them the same day): a show filed under a spelling on the right plays under the name on the left. Where listeners spell a station several ways, the name is the one most of its shows use, or the station's own (MAC Shortwave, Captain Morgan Shortwave); a date, time, decade, mode or test caught up in a name comes out, and so does a show's title, which goes to the line under the name instead (titles). research/numbers/curate.py applies this when it builds the catalog, and holds match on these names. tools/test_builders.py fails when two names come within two letters of each other, with or without words such as Radio, or when a name is another's plus a date, time, decade, mode or test, unless the pair is listed under distinct.",
+ "note": "6925's stations, each under one name (audit T2, 3 Dec 2026; the owner went through them the same day): a show filed under a spelling on the right plays under the name on the left. Where listeners spell a station several ways, the name is the one most of its shows use, or the station's own (MAC Shortwave, Captain Morgan Shortwave); a date, time, decade, mode or test caught up in a name comes out, and so does a show's title, which goes to the line under the name instead (titles). research/numbers/curate.py applies this when it builds the catalog, and holds match on these names. tools/test_builders.py fails when two names come within two letters of each other, with or without words such as Radio, or when a name is another's plus a date, time, decade, mode or test, unless the pair is listed under distinct.",
  "names": {
   "77LJS": [
    "77 LJS"
@@ -535,7 +535,7 @@
   [
    "Anarchy 1",
    "Radio Anarchy",
-   "undated studio tapes, and a 2010 show on 4095.5 kHz AM: two stations (Matt, 3 Dec)"
+   "undated studio tapes, and a 2010 show on 4095.5 kHz AM: two stations (the owner, 3 Dec)"
   ],
   [
    "Art Bell Rants 1",
@@ -580,7 +580,7 @@
   [
    "KING (Zeke)",
    "KING Radio",
-   "a 2023 show, and tapes from 1965: apart (Matt, 3 Dec)"
+   "a 2023 show, and tapes from 1965: apart (the owner, 3 Dec)"
   ],
   [
    "KING Radio",
@@ -595,7 +595,7 @@
   [
    "KUSA",
    "KUSA (Zeke)",
-   "2010, and 2024: apart (Matt, 3 Dec)"
+   "2010, and 2024: apart (the owner, 3 Dec)"
   ],
   [
    "Northern Relay Service",
@@ -615,7 +615,7 @@
   [
    "Psyco Radio",
    "Sycko Radio",
-   "a 2007 show, two years before Sycko's first here: apart (Matt, 3 Dec)"
+   "a 2007 show, two years before Sycko's first here: apart (the owner, 3 Dec)"
   ],
   [
    "Radio Caroline",
@@ -630,27 +630,27 @@
   [
    "Radio Dead Man",
    "Radio Deadman",
-   "studio tapes from 1985-86, and a 2012 show: two stations (Matt, 3 Dec)"
+   "studio tapes from 1985-86, and a 2012 show: two stations (the owner, 3 Dec)"
   ],
   [
    "Radio Free Euphonia",
    "Radio Free Euphoria",
-   "Euphonia on the air 2024-26, Euphoria 1992-2012: two stations (Matt, 3 Dec)"
+   "Euphonia on the air 2024-26, Euphoria 1992-2012: two stations (the owner, 3 Dec)"
   ],
   [
    "The Wave",
    "WAVE Radio",
-   "2008, and 2023-24: two stations (Matt, 3 Dec)"
+   "2008, and 2023-24: two stations (the owner, 3 Dec)"
   ],
   [
    "Thunder Chicken Broadcasting Service",
    "Thunder Chicken Radio",
-   "TCBS also carries Trump Radio International: a network, apart (Matt, 3 Dec)"
+   "TCBS also carries Trump Radio International: a network, apart (the owner, 3 Dec)"
   ],
   [
    "WEAK Radio",
    "Weak Ass Radio",
-   "2009-11, and one 2014 show: apart (Matt, 3 Dec)"
+   "2009-11, and one 2014 show: apart (the owner, 3 Dec)"
   ],
   [
    "WLIS via Cloudsplitter Radio",

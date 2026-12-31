@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Phil Hendrie's breaks found without Matt hearing the night: a test of how far his calls carry, his shows from 2007 on
+"""Phil Hendrie's breaks found without the owner hearing the night: a test of how far his calls carry, his shows from 2007 on
 (another clock than 2006's and before, his note of 18 Dec 2026).
 
 Each hour of the 2009 recordings has three breaks cut out of it, a join each: the first about 11 to 16 minutes in, the
@@ -19,7 +19,7 @@ A break is right within 2 seconds of his call.
 
 prints the test forward (from his first night, on the others), with each night left out in turn (from the others), and
 what the finder places on the 2009 hours he hasn't heard. With --checks OUT --nights D,D it writes, for those nights,
-what the listening page asks Matt about: each break it places, to mark right or wrong, and where it places none, the
+what the listening page asks the owner about: each break it places, to mark right or wrong, and where it places none, the
 three likeliest seconds (the deepest dips with music on one side or both), to mark a break or not; a break he has
 settled (his call, or one found that he marked right) gets no clip, and an hour with all three settled none at all.
 

@@ -450,7 +450,7 @@ for x in days:
         h[2] = m
 check(KP.twins(days) == {'an-item/one.mp3': [[300.0, 316.0]], 'an-item/two.mp3': [[510.0, 526.0]]}, f'a commercial that ran on two days: {KP.twins(days)}')
 
-# Nobody is left out for who they are or what they talk about, but by hand, with why (Matt, 25 Dec 2026)
+# Nobody is left out for who they are or what they talk about, but by hand, with why (the owner, 25 Dec 2026)
 talk = measured([[10.0 * k, 10.0 * k + 9, 20, 'o'] for k in range(100)], 1000, 'yourtown')  # each sentence of it marked as about an office or an election, as in the measurements made before then
 check([KP.points(talk, {}, h).get('out', False) for h in ({}, {'out': 'why'})] == [False, True], 'left out, other than by hand')
 some = KS.episodes('yourtown', {})[0]['p'][0]

@@ -215,7 +215,7 @@ function runOrder(label, segs) {
   }
   return true;
 }
-// Stations still being built (840, Matt's calls of 9 and 10 Dec 2026): a talk station whose grid has hours with no
+// Stations still being built (840, the owner's calls of 9 and 10 Dec 2026): a talk station whose grid has hours with no
 // program yet plays its fill, then the interval signal, in them (src/engine/06-talk.js), so the interval signal's
 // minute (MAX_FILLER) doesn't hold for it, and a stretch of hours may list nothing. Each comes off once its grid is full.
 const BUILDING = { wemp: 'its weeknights, weekdays and weekends drafted, fill between them', kotw: 'its weeks drafted one at a time, fill between their programs' };
@@ -461,7 +461,7 @@ const audit = (label, S, segs) => {
     if (w === 0) console.log(`soft ID ${S.call}: ${marks.length} legal IDs read over its programs at :00 in week 0, where it stops ${stops} times without it; ${st.programs} programs, filler ${(st.filler * 100).toFixed(1)}% of the week`);
   }
 }
-// Spacing (src/stations.json schedule.spacing: from the week of 7 Dec 2026, Matt's call, 4 Dec): a program doesn't start
+// Spacing (src/stations.json schedule.spacing: from the week of 7 Dec 2026, the owner's call, 4 Dec): a program doesn't start
 // again within 12 hours of its last start on its station where another could start instead, across the week boundary
 // too, each week taking what the week before started late in it (spacingBefore). Over nine weeks from spacing's first,
 // or from the oldest week in the tree once those before it have moved to their branch (audit P8), chained as the page's
@@ -544,7 +544,7 @@ const audit = (label, S, segs) => {
     audit(label, S, segs); clockAudit(label, S, segs, undefined, ID, S.type === 'feed' ? build(S, k - 1, P) : null);
   }
   // A program running through the clock change, at 2 AM Eastern on the second Sunday of March and the first of
-  // November (Matt's ask, 4 Dec 2026), plays on in real time: every recording of it once, in order, back to back but
+  // November (the owner's ask, 4 Dec 2026), plays on in real time: every recording of it once, in order, back to back but
   // for its legal IDs, as long on the air as its recordings run, neither cut off by the hour the clock skips nor
   // played again in the hour it repeats. The schedule runs on real time from each week's start, so it can't do either;
   // this holds it to that. The legal IDs,
@@ -593,7 +593,7 @@ for (const n of snaps) {
   for (const S of STATIONS) { if (!onAir(S, Ps)) continue; const segs = build(S, w, Ps), at = (k) => api.holTargets(S, w, Ps).filter((h) => h[k]).map((h) => h.at); audit(`${n} ${S.key}`, S, segs); clockAudit(`${n} ${S.key}`, S, segs, null, s.brk || ID, S.type === 'feed' && w ? build(S, w - 1, Ps) : null, { week: w, exact: at('exact'), set: at('set') }); } // a feed or a music station with no records that week isn't on the air
   console.log(`snapshot ${s.from} (week ${w}): ${s.exclude.length} files held out, levels for ${Object.values(s.levels || {}).reduce((k, o) => k + Object.keys(o || {}).length, 0)} files, ${s.gap ? s.gap + ' s load gap' : 'no load gap'}, ${s.brk ? s.brk + ' s station breaks' : 'station breaks of ' + ID + ' s'}`);
 }
-// The old-time commercials (catalog/ads.json; Matt's call of 10 Dec 2026): its first ones (e) are WEMP's too, and those the
+// The old-time commercials (catalog/ads.json; the owner's call of 10 Dec 2026): its first ones (e) are WEMP's too, and those the
 // survey found since (fl) are the old-time radio stations' alone. A week drafted before those came plays as it did; each
 // of them airs its own stretch of its file, under its title, also where a file has several; no gap plays two of one
 // sponsor's; and with this many, none comes round on a station far more often than the rest.
@@ -885,7 +885,7 @@ for (const S of STATIONS) {
   for (const secs of [60, 90, 120, 150, 240]) if (items.some((x) => x.d <= secs)) for (let seed = 1; seed <= 100; seed++) { tries++; if (!fillerFor(S, P, secs, seed).length) none++; }
   if (none) bad(`fillerFor ${S.key}: no filler in ${none} of ${tries} short gaps that something in the pool fits`);
 }
-// Records in parts (Matt's call, 3 Dec: the two parts of Midsummer Night's Dream always back to back). A set plays
+// Records in parts (the owner's call, 3 Dec: the two parts of Midsummer Night's Dream always back to back). A set plays
 // whole, its parts one after another and in order with nothing between them, on The Gramophone and in the program
 // stations' filler, with levels, the load gap and breaks too; with a part held out none of it plays; the stand-in
 // filler keeps a set together, and leaves it out when a part is to be skipped; and the page knows a later part whose
@@ -955,7 +955,7 @@ for (const S of STATIONS) {
     if (!seen) bad('fillerFor: never picked the set in 400 tries');
   }
 }
-// The old-time radio stations' crates (tools/ndlib.py otr_crate, Matt's picks of 5 Dec): next week's catalog carries
+// The old-time radio stations' crates (tools/ndlib.py otr_crate, the owner's picks of 5 Dec): next week's catalog carries
 // a crate for each, every series one series however many Archive sets it spans (the Jack Benny Program's ten seasons),
 // marked so, and the week plays each series' share in the crate's order, from its start again if the week outlasts the
 // crate (Rocket's 143 hours). Holding a file out leaves the rest of the crate as it was.
@@ -995,7 +995,7 @@ for (const S of STATIONS) {
     if (!lo[key] || Object.keys(lo[key]).length !== series.length || wrong.length) bad(`crateLeftOff: ${key}'s marks for ${wrong.map((x) => x.series).join(', ') || 'its series'} aren't where the week left them`);
   }
 }
-// Rocket's block (Matt's call of 5 Dec: its nonfiction in an hour of its own every evening, the fiction around it):
+// Rocket's block (the owner's call of 5 Dec: its nonfiction in an hour of its own every evening, the fiction around it):
 // next week every day's block hour opens with the legal ID and a nonfiction program on the hour, its programs are the
 // block's series' alone and end within it, no other program starts in it or runs into it, each block series plays in
 // its crate's order, and a week without the block's series (a catalog before them) schedules as it did.
@@ -1018,7 +1018,7 @@ for (const S of STATIONS) {
     console.log(`Rocket's block, next week: ${n} programs of ${blk.size} series in its ${hours}-hour block at ${at}:00, every day opened on the hour`);
   }
 }
-// Story Hour's crate (tools/ndlib.py story_crate, Matt's picks of 5 Dec): next week's catalog carries a crate of its
+// Story Hour's crate (tools/ndlib.py story_crate, the owner's picks of 5 Dec): next week's catalog carries a crate of its
 // stories, marked so; the week plays them in the crate's order, each once, a story in parts its parts back to back in
 // order (a legal ID between two, where the top of the hour falls); holding out a part holds out its story. And where
 // the week left off (crateLeftOff): the crate's stories in order, and those the week played.
@@ -1069,7 +1069,7 @@ for (const S of STATIONS) {
   }
   console.log(`fair airplay over four weeks: ${spread.join(', ')}`);
 }
-// Promos (Matt's calls of 7 Dec 2026): every other sweeper break goes to a line whose window holds it, the one that aired
+// Promos (the owner's calls of 7 Dec 2026): every other sweeper break goes to a line whose window holds it, the one that aired
 // longest ago, none again within four hours; the take is the listener's zone's, the opener before and the name after.
 {
   const { promoPass, promoTake, promoZone, annChoose, PROMO_SPACE, PROMO_JOIN, weekOf, HOUR: H } = api;
@@ -1092,7 +1092,7 @@ for (const S of STATIONS) {
   if (!op || op.id !== 'opener+promo-shows' || Math.abs(op.parts[1].at - (1.7 + PROMO_JOIN - 0.3)) > 1e-9 || Math.abs(op.end - (op.parts[1].at + 5)) > 1e-9) bad(`promos: the opener before its line, a breath apart (${op && op.id})`);
   if (promoTake(a, { pr: ['saturday', 'dragnet', 0] }, 'et') !== null || promoTake({ ...a, promo: [...a.promo, { id: 'promo-saturday-et', p: 'saturday', z: 'et', end: 2.6, v0: 0.3 }] }, { pr: ['saturday', 'suspense', 0] }, 'et') !== null) bad('promos: no promo without its line or its name');
   if (annChoose(a, { k: 'imaging', n: 0, pr: ['shows', '', 1] }, 11).id !== 'opener+promo-shows' || annChoose(a, { k: 'imaging', n: 0, pr: ['shows', '', 1] }, 6).id !== 'sweeper-1') bad('promos: a promo that fits its break, the sweeper where it doesn\'t');
-  // Introductions (KOTW's, Matt's call of 22 Dec 2026): a town, its year closer after it than a promo's parts, and what's
+  // Introductions (KOTW's, the owner's call of 22 Dec 2026): a town, its year closer after it than a promo's parts, and what's
   // said after them; a show with no year by way of the Archive; the sweeper where a recording is missing or they don't fit.
   const { introTake, INTRO_JOIN } = api, at0 = (x) => x.toFixed(3);
   const kn = { from: [{ id: 'from-wkac', nm: 'wkac', end: 2.8, v0: 0.2 }], aired: [{ id: 'aired-2011', nm: '2011', end: 2.1, v0: 0.2 }, { id: 'aired-archive', nm: 'archive', end: 2.2, v0: 0.2 }], after: [{ id: 'after-dial', nm: 'dial', end: 3, v0: 0.2 }], sweeper: a.sweeper };
@@ -1138,7 +1138,7 @@ for (const S of STATIONS) {
   if (api.softWeek(api.FIRST.softId - 1) || !api.softWeek(api.FIRST.softId) || api.spaceWeek(api.FIRST.spacing - 1) || !api.spaceWeek(api.FIRST.spacing)) bad('the soft legal ID or spacing should begin in its first week, not before');
 }
 // Story Hour's stories in parts, each part with its story's name (bk: research/library/build.py story_name), by which
-// the page names the whole program, not by its first part (Matt's report of 8 Dec 2026).
+// the page names the whole program, not by its first part (the owner's report of 8 Dec 2026).
 {
   const parted = P.stories.filter((x) => x.items.length > 1), unnamed = parted.filter((x) => x.items.some((it) => !it.bk || it.bk !== x.items[0].bk));
   if (!parted.length) bad('Story Hour: no story in parts in the catalog');

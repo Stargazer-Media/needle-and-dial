@@ -1,6 +1,6 @@
 # Review pages
 
-The pages Matt listens to before a station's voice, takes or jingles go on the air (audit M1, 3 Dec 2026). Each is
+The pages the owner listens to before a station's voice, takes or jingles go on the air (audit M1, 3 Dec 2026). Each is
 one HTML file with its data inline and its MP3s beside it, written to a folder outside the repository, to be
 published as an artifact or opened from a local server (a page opened as a file can't load its MP3s in every
 browser). Nothing here writes into the repository.
@@ -28,7 +28,7 @@ FETCH_HEAD | tar -x -C /tmp/render`). Each of those branches holds only its late
 A page's wording (its title, the station's line, the lede, the summary it copies out) is in `presets.json`: for the
 auditions and takes by station key (`numbers`, `mission`, `jukebox`, and `pilots` for the first audition), for the
 beds and jingles by batch (`seven`, `jukebox`, and `pilots` for the first jingles). Built again from the same run,
-each page comes out as it was when Matt used it.
+each page comes out as it was when the owner used it.
 
 A new station's page takes a file of the same shape as its nearest entry: `--copy tools/review/copy-NEWSTATION.json`
 (for a takes page, keep `--station` too: it picks the station out of the recording). The templates:

@@ -3,7 +3,7 @@
 """The pages to hear the commercials and announcements for 840's breaks on, WEMP's and KOTW's (their catalogs' fl, from
 build.py), and those the old-time radio stations' breaks gain (catalog/ads.json's), each with a button that plays it as
 the station will, past its slate where it has one, and one that marks it to leave out (audit A16, 22 Dec 2026). The marks
-stay in the browser and are copied out as a list to paste back. The ones Matt is asked about (picks_otr.json's ask, each
+stay in the browser and are copied out as a list to paste back. The ones the owner is asked about (picks_otr.json's ask, each
 with what there is to say of it) come first.
 
     python3 research/spots/page.py [--out DIR]     # writes DIR/spots.html, WEMP's, DIR/spots-kotw.html, KOTW's, and

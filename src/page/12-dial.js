@@ -7,7 +7,7 @@ const narrowDial = (W) => W < 700, edgeOf = (W) => Math.max(14, W * .024, (W - 1
 const fx = (band, f, W) => { const [l, r] = padOf(W); return l + (f - RANGE[band][0]) / (RANGE[band][1] - RANGE[band][0]) * (W - l - r); };
 const xf = (band, x, W) => { const [l, r] = padOf(W); return RANGE[band][0] + (x - l) / (W - l - r) * (RANGE[band][1] - RANGE[band][0]); };
 const clampF = (band, f) => Math.min(RANGE[band][1], Math.max(RANGE[band][0], f));
-// One pointer for the three scales, as on a set with a single tuning capacitor (Matt's idea; roadmap, Phase 2): the
+// One pointer for the three scales, as on a set with a single tuning capacitor (the owner's idea; roadmap, Phase 2): the
 // band switch leaves the pointer where it stands and reads the other scale there, so AM 640 is FM 89.4 and SW 6.195.
 const posOf = (band, f) => (f - RANGE[band][0]) / (RANGE[band][1] - RANGE[band][0]);
 const fAt = (band, x) => RANGE[band][0] + x * (RANGE[band][1] - RANGE[band][0]);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """What the older series of the five old-time radio stations lack: the broadcasts that the sets compared for clearer copies
-hold (older.json, clearer.py) and the stations don't play (Matt's yes to adding them, 29 Dec 2026).
+hold (older.json, clearer.py) and the stations don't play (the owner's yes to adding them, 29 Dec 2026).
 
 copies.py, hear.py and pick.py do the work, given --older, as they did for the comedies and the classics: research/older/series.json
 has the settings, research/library/older.json.gz the files. What's different is that most of what those sets hold is on the

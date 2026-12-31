@@ -4,7 +4,7 @@
 
 Their first 110 series came from the Old Time Radio Researchers' sets, many at 32 kb/s, copies of copies. Since then others
 have posted new transfers of the tapes and the discs: the Ron Bowser-John Dunning Project, the Suspense, Whistler and Casey
-Projects, a set of Gunsmoke at 256 kb/s. Matt's rule for one recording posted many times is to keep the best of them, and
+Projects, a set of Gunsmoke at 256 kb/s. The owner's rule for one recording posted many times is to keep the best of them, and
 his yes to comparing these show by show and swapping in the better ones is of 28 Dec 2026.
 
     python3 research/comedies/clearer.py --find         what the sets that older.json has named since the last time hold

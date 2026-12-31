@@ -1,7 +1,7 @@
 # Who wrote Needle & Dial
 
-Matt makes this site with Claude, an AI that comes in several models, and more than one of them has worked on it. This
-folder keeps count of how much of the project each model has written, and how much people have: for Matt's own records,
+One person makes this site with Claude, an AI that comes in several models, and more than one of them has worked on it. This
+folder keeps count of how much of the project each model has written, and how much people have: for the owner's own records,
 and for anyone curious how the site was made.
 
 | File | What it says |
@@ -49,7 +49,7 @@ These are the parts:
   has that work, and the last row of `parts.csv` adds it up. It's counted in tokens, the pieces of words in which a
   model writes. The project's main chat, which hands the work out to the threads, isn't in it: it writes less than a
   thousandth as much as they do.
-- **What Matt did.** The site is his, and he directs it: what it is, how it looks and works, what each station plays and
+- **What the owner did.** The site is his, and he directs it: what it is, how it looks and works, what each station plays and
   when, every voice and jingle, picked by ear, and what stays off the air. None of that is in a table. Where Claude
   typed in words of his, the line counts as Claude's.
 - **Who did the most.** A line that a later model touched is the later model's, however good the first one was. So the

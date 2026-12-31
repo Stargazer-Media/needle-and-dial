@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Christmas picks: from the survey (found.json), what each station plays from 14 Dec to New Year's Day.
 
-Matt's calls (1 Dec 2026): 14 Dec to New Year's Day; a few holiday programs a day, building to Christmas Eve and
+The owner's calls (1 Dec 2026): 14 Dec to New Year's Day; a few holiday programs a day, building to Christmas Eve and
 Christmas Day, each at most once a day; New Year's episodes on 31 Dec and 1 Jan; WJBX mixes its Christmas sides from
 any year into Christmas Eve and Christmas Day; KAPO airs Apollo 8's Christmas Eve tape at its original hour.
 
@@ -14,7 +14,7 @@ looked up there, and every new file measured.
              the survey can't tell a Christmas show from an ordinary one that aired that week.
   storytime  LibriVox's Christmas readings in English: stories (6 1/2 to 60 minutes, as Story Hour's run) and poems
              (under 5 minutes), "file|seconds|title|author" under their item
-  gramophone the Christmas 78s to look up: one record per title and performer, the most played; the hymns Matt
+  gramophone the Christmas 78s to look up: one record per title and performer, the most played; the hymns the owner
              keeps for Christmas (GRAMOPHONE_HYMNS), one of them a single side of an album, by its file; and the
              sermons kept for it (research/library/sermons.json), with the mark that lets one of them air a week
   tapers     the New Year's Eve concerts to look up, by the bands the station plays
@@ -36,7 +36,7 @@ NOT_XMAS = re.compile(r"\bsan(ta|to)?\s+(fe|anita|barbara|monica|rosa|cruz|clara
                       r"annie christmas|\bjingles\b", re.I)
 def jukebox_side(title):
     """Whether a Jukebox side is one of its Christmas sides, by its title: those play on Christmas Eve and Christmas Day
-    (picks), and, from 7 Dec 2026, only then (Matt's call, 6 Dec: tools/ndlib.py jukebox_crate keeps them out of the
+    (picks), and, from 7 Dec 2026, only then (the owner's call, 6 Dec: tools/ndlib.py jukebox_crate keeps them out of the
     Jukebox's ordinary weeks)."""
     return bool((XMAS.search(title) or re.search(r'sleigh|toyland|mistletoe', title, re.I))
                 and not re.search(r'santa lucia|comare santa|mangerico|allah', title, re.I))
@@ -119,7 +119,7 @@ def storytime(found):
     return items
 
 
-# Hymns Matt heard among the records left out of The Gramophone by hand on 25 Nov and kept for Christmas only (3 Dec),
+# Hymns the owner heard among the records left out of The Gramophone by hand on 25 Nov and kept for Christmas only (3 Dec),
 # though their titles don't say Christmas: item, title, performer, year, and for one side of an item whose other sides
 # play all year, its file (its title then the record's own, not the item's).
 GRAMOPHONE_HYMNS = [
@@ -130,7 +130,7 @@ GRAMOPHONE_HYMNS = [
      'The Calvary Choir and the Choir of Boys of St. Andrews Church, N. Y.', 1917),
     ('78_nearer-my-god-to-thee_trinity-mixed-quartette_gbia0330097a', 'NEARER MY GOD TO THEE', 'TRINITY MIXED QUARTETTE', 1921),
     # Rossini's Domine Deus, sung by Caruso: side 1 of a 1920 Victrola album the Archive files as "CARMEN"; Caruso's
-    # other sides on it play all year (Matt's call, 3 Dec)
+    # other sides on it play all year (the owner's call, 3 Dec)
     ('78_carmen-volumes-i-and-ii_enrico-caruso-rossini_gbia8006672', 'Domine Deus (Praise Forever to God, the Father)', 'Enrico Caruso', 1920,
      '01 - Domine Deus (Praise Forever to God, the Fa.mp3'),
 ]

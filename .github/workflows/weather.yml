@@ -1,7 +1,7 @@
 # Records the stations' weather (tools/weather/record.py): each station's reports in weather/, read by its own announcer in
 # their Kokoro voice, a job a station, then heard against their copy by a speech recognizer (tools/weather/listen.py). The
 # recordings go to the weather-audio branch (tools/weather/shelf.py), which holds only the days still to air and the last
-# few. catalog/weather.json names the ones that air, once Matt has OK'd them (tools/weather/approve.py, docs/weather.md).
+# few. catalog/weather.json names the ones that air, once the owner has OK'd them (tools/weather/approve.py, docs/weather.md).
 # As in news.yml, the jobs that record hold a token that can only read, with their packages pinned by hash and the models
 # at the commits the tools pin; the last job (save-results.yml) replaces the branch with what the others leave.
 name: Record the weather

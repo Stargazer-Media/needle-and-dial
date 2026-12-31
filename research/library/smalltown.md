@@ -1,6 +1,6 @@
 # Survey, fourth pass: the daytimer's local programs
 
-The fourth pass (Matt's calls of 9 Dec 2026, evening): the night station is a New York clear channel in news and talk and the daytimer a full-service station in Ottumwa, Iowa, both leaning on the 1990s and 2000s, with the 1970s to the 2020s to fill gaps. Each kind's 400 most downloaded items are read whole and grouped into series by creator, or by title without its dates and numbers. Years come from the titles and file names. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked.
+The fourth pass (the owner's calls of 9 Dec 2026, evening): the night station is a New York clear channel in news and talk and the daytimer a full-service station in Ottumwa, Iowa, both leaning on the 1990s and 2000s, with the 1970s to the 2020s to fill gaps. Each kind's 400 most downloaded items are read whole and grouped into series by creator, or by title without its dates and numbers. Years come from the titles and file names. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked.
 
 | Group | Kind | Items found | Read | Series | Hours read | Years (titles and files) | Licensed of those read | Stream-only of those read |
 |---|---|---|---|---|---|---|---|---|
@@ -333,7 +333,7 @@ Query: `mediatype:audio AND (collection:radiostationarchives OR collection:airch
 
 ## Small stations' own recordings, station by station
 
-Matt's calls of 9 Dec 2026: the daytimer is a full-service station in Ottumwa, Iowa, and its local half (swap shops, farm and market reports, obituaries, high school sports, church services) is what the earlier passes found least of. Stations upload their own recordings to the Archive's Radio Station Archives, each into a collection of its own. Every item there is counted by that collection, with how many of its titles name each kind of local program (a title can name several). Each of the 400 biggest collections' own pages gives its name; the call letters and state come from it. Years are the items' dates.
+The owner's calls of 9 Dec 2026: the daytimer is a full-service station in Ottumwa, Iowa, and its local half (swap shops, farm and market reports, obituaries, high school sports, church services) is what the earlier passes found least of. Stations upload their own recordings to the Archive's Radio Station Archives, each into a collection of its own. Every item there is counted by that collection, with how many of its titles name each kind of local program (a title can name several). Each of the 400 biggest collections' own pages gives its name; the call letters and state come from it. Years are the items' dates.
 
 934,786 items in 245 collections.
 

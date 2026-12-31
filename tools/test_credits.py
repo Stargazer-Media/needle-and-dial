@@ -98,10 +98,10 @@ with project():
     check(parts, [['Part', 'Counted in', 'Total', 'Opus 5.5 %', 'Opus 5.6 %', 'Human %'], ['Everything', 'lines', '10', '80.0', '20.0', '0.0'],
                   ['Page', 'lines', '10', '80.0', '20.0', '0.0']], 'a line that moved, or was set further in, is by whoever wrote it')
 
-# Whose a commit is. Claude's merges don't always name a model, and Matt merges on GitHub, where nothing does.
+# Whose a commit is. Claude's merges don't always name a model, and the owner merges on GitHub, where nothing does.
 with project():
     commit('Opus 5.5', MONDAY, {'tools/a.py': lines('Named', 1), '.github/workflows/ci.yml': ['      - uses: actions/checkout@v6 # the only line about it']})
-    commit('mattforney', MONDAY, {'tools/b.py': lines('By a person', 2)})
+    commit('a-person', MONDAY, {'tools/b.py': lines('By a person', 2)})
     commit('Opus 5.6', MONDAY, {'tools/c.py': lines('Named, and later', 3)})
     commit('dependabot[bot]', MONDAY, {'.github/workflows/ci.yml': ['      - uses: actions/checkout@v7 # the only line about it']})
     commit('github-actions[bot]', MONDAY, {'tools/made.txt': lines('Made by a program', 50)})
@@ -109,7 +109,7 @@ with project():
     git('checkout', '-q', '-b', 'side', 'HEAD~2')
     commit('Haiku 5.5', TUESDAY, {'tools/e.py': lines('On a branch', 10)})
     git('checkout', '-q', 'main')
-    git('merge', '-q', '--no-ff', '-m', 'Merge pull request #1', 'side', by='mattforney', when=TUESDAY)
+    git('merge', '-q', '--no-ff', '-m', 'Merge pull request #1', 'side', by='a-person', when=TUESDAY)
     merge = git('rev-parse', 'HEAD')[:7]
     share, parts, _ = count()
     check(parts[0][3:], ['Opus 5.5 %', 'Opus 5.6 %', 'Haiku 5.5 %', 'Human %'], 'a column for each model, in the order they came, and no bot')

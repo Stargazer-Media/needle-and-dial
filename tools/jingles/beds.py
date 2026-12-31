@@ -118,7 +118,7 @@ QUERIES = {
         'collection:netlabels AND licenseurl:*publicdomain* AND subject:(electronic OR ambient OR electronica OR downtempo)',
         'collection:netlabels AND licenseurl:*publicdomain* AND subject:(indie OR rock OR pop OR folk OR jazz)',
     ],
-    # The stations to come (Matt's calls of 10 Dec 2026): contemporary-sounding beds, not 78s. KOTW, the Ottumwa
+    # The stations to come (the owner's calls of 10 Dec 2026): contemporary-sounding beds, not 78s. KOTW, the Ottumwa
     # daytimer: folk or country. WEMP, the New York news/talk station, and the two newscasts' sounders (NND News Radio's
     # national news, WEMP News's local): news-sounding. And a modern recording of the national anthem, for KOTW's
     # sign-on and sign-off. The US military bands' recordings are works of the US government, public domain whatever
@@ -599,7 +599,7 @@ def jingles(out, recording=None):
 
 
 def sounders(out, recording=None):
-    """Each newscast's opens over its sounder (Matt's picks of 10 Dec 2026, in the 840 doc; NND News Radio's of 21 Dec,
+    """Each newscast's opens over its sounder (the owner's picks of 10 Dec 2026, in the 840 doc; NND News Radio's of 21 Dec,
     as nobody names who wrote the fanfare it had before: audit D5): NND News Radio's tag over the end of its march, WEMP
     News' over the start of its drum cadence, the way its pick in tools/jingles/jingles.json names. A newscast is a news
     service in audio/announcements (fmt news: nnd, wempnews), its pick under the same key with what it's 'for'; every one

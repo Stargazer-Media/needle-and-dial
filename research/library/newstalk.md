@@ -1,6 +1,6 @@
 # Survey: news and talk for the night-time skywave stations
 
-Matt's calls of 9 Dec 2026: after a listener's sunset, distant clear-channel stations in news and talk drift in, as WABC, WGN and WRKO ran. What the Archive has for them, by kind. Rights differ by kind: the government's own (the Voice of America, Armed Forces Radio) are public domain; network news and talk are the networks' and hosts', as the old-time radio the stations play now is.
+The owner's calls of 9 Dec 2026: after a listener's sunset, distant clear-channel stations in news and talk drift in, as WABC, WGN and WRKO ran. What the Archive has for them, by kind. Rights differ by kind: the government's own (the Voice of America, Armed Forces Radio) are public domain; network news and talk are the networks' and hosts', as the old-time radio the stations play now is.
 
 | Group | Candidate | Items | Dated before 1976 | Hours in the 25 most downloaded | Stream-only of those | Licensed (CC or PD) of those | Years | Collections |
 |---|---|---|---|---|---|---|---|---|

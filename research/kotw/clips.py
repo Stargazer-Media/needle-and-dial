@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""The pages of short clips to check KOTW's clocks by, and WEMP's (Matt's calls of 11 and 18 Dec 2026: he can't hear every
+"""The pages of short clips to check KOTW's clocks by, and WEMP's (the owner's calls of 11 and 18 Dec 2026: he can't hear every
 recording to say where its breaks are, so the breaks are measured, and he hears short clips as spot checks). Each clip is
 one place a drafted week stops a show or brings it back, as the listener has it: the last seconds before the stop, then the
 first seconds after, without the commercials between. The clips run one after another; he marks any that's wrong, and the
@@ -17,7 +17,7 @@ back], ...]}}, for a page of the places that have moved since he last heard them
 preview's branch.
 Each half of a clip is loaded and played the way the radio does it, by its own bytes (src/page/08-bytes.js, whose loading
 is copied into the page), so what's heard is what would air: a browser sent to a second of a recording can land seconds
-away from it (Matt's marks on the first clips, 23 Dec 2026). A stretch the catalog has no bytes for has no clip.
+away from it (the owner's marks on the first clips, 23 Dec 2026). A stretch the catalog has no bytes for has no clip.
 The recordings come from the Archive, as the radio's do, so the page lives on the site (a branch preview's build writes
 it, tools/build.py --preview, in listen/).
 """
@@ -43,7 +43,7 @@ import page  # noqa: E402  (the commercials' page, whose look this has)
 import wemp_points as WP  # noqa: E402
 
 BEFORE, AFTER = 8, 9  # seconds of a clip before the stop, and after the show's back
-STATIONS = {  # its call letters, the clock its shows are listed by, that clock's name on its page where it isn't Matt's own, and the last weeks its page covers
+STATIONS = {  # its call letters, the clock its shows are listed by, that clock's name on its page where it isn't the owner's own, and the last weeks its page covers
     'kotw': ('KOTW', KW.CENTRAL, '', 2),
     'wemp': ('WEMP', ZoneInfo('America/New_York'), ' Eastern', 1),
 }

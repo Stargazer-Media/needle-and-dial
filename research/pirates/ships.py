@@ -8,7 +8,7 @@ fixes.json, by item and file. The hours are London's: names that go by Holland's
 Read by build.py, from the items amfm.py read whole (research/library/pirates_whole_*.json.gz). Caroline, Northsea and
 Atlantis were in Dutch for part of the day; those programs stay with the rest of each ship's until they have a station of
 their own, and are marked (nl), so that they can be moved to it. The stations that were in Dutch alone, Veronica, Mi Amigo
-and Monique, wait for it. Nothing is left out for what is said on it (all three Matt's calls, 27 Dec 2026).
+and Monique, wait for it. Nothing is left out for what is said on it (all three the owner's calls, 27 Dec 2026).
 """
 import datetime
 import glob

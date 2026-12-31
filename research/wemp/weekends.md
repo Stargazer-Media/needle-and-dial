@@ -29,7 +29,7 @@ Made by `tools/wemp_weekends.py`. The Tech Guy has the afternoons, 4 to 7 PM Eas
 | Sat 26 Dec 2026 | Sat 28 Dec 2024 | same weekday, 2024, 2 days later | 1.52 | on its own points: 6.0, 5.9 min cut |
 | Sat 02 Jan 2027 | Sat 04 Jan 2025 | same weekday, 2025, 2 days later | 1.52 | on its own points: 6.0, 5.9 min cut |
 
-On its own points (`tools/wemp_weekends.py`'s `maxa_points()`, `tools/wemp_points.py`'s `hour_points()`, from Matt's calls on 21 Dec 2024's two hours, `research/wemp/maxa_heard.json`): each hour from :06, its stretches due where they were, WEMP's breaks where its commercials are cut, and at the break cut out of the recording what the hour lacks, so its last stretch ends at :59. Cut, minutes and seconds into each hour, and the break cut out:
+On its own points (`tools/wemp_weekends.py`'s `maxa_points()`, `tools/wemp_points.py`'s `hour_points()`, from the owner's calls on 21 Dec 2024's two hours, `research/wemp/maxa_heard.json`): each hour from :06, its stretches due where they were, WEMP's breaks where its commercials are cut, and at the break cut out of the recording what the hour lacks, so its last stretch ends at :59. Cut, minutes and seconds into each hour, and the break cut out:
 
 - Sat 19 Dec 2026: hour 1 9:00–10:59, 21:48–22:47, 29:47–32:46, break at 38:47; hour 2 9:00–10:58, 21:48–22:47, 29:47–32:46, break at 38:47
 - Sat 26 Dec 2026: hour 1 9:00–10:59, 21:48–22:47, 29:46–32:45, break at 38:47; hour 2 9:00–10:58, 21:48–22:47, 29:46–32:45, break at 38:47
@@ -81,9 +81,9 @@ Its third hour is the next week's Monday midnight to 1 AM:
 | Sun 20 Dec 2026 | Open Lines - Life Changing Paranormal Experiences | The Kingdom of Nye | Thursday 20 Dec 2018, the same date | 3.99 | — (its own points: 8 stretches, her 7 breaks cut, 27 min) |
 | Sat 26 Dec 2026 | Dr Stephen Braude - Psychokinesis | The Kingdom of Nye | Thursday 27 Dec 2018, 1 day later | 3.98 | — (its own points: 8 stretches, her 7 breaks cut, 27 min) |
 | Sun 27 Dec 2026 | Peter Maxwell Slattery - ECETI Australia | The Kingdom of Nye | Friday 28 Dec 2018, 1 day later | 3.98 | — (its own points: 8 stretches, her 7 breaks cut, 26 min) |
-| Sat 02 Jan 2027 | Wayne Mallows - Vampyre Tales | Midnight in the Desert | Tuesday 2 Jan 2018, the same date | 3.23 | — (its own points: 8 segments, her 7 breaks as Matt heard them) |
+| Sat 02 Jan 2027 | Wayne Mallows - Vampyre Tales | Midnight in the Desert | Tuesday 2 Jan 2018, the same date | 3.23 | — (its own points: 8 segments, her 7 breaks as the owner heard them) |
 
-Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from Matt's calls in `research/wemp/wade_heard.json`: a break he heard as he called it, the others where the commercials he cut lie in them): each break's commercials cut, what's left due where it was, so WEMP's breaks fall where hers did. A night whose breaks weren't found keeps WEMP's top of the hour. The cuts, from and to, hours, minutes and seconds into the file:
+Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from the owner's calls in `research/wemp/wade_heard.json`: a break he heard as he called it, the others where the commercials he cut lie in them): each break's commercials cut, what's left due where it was, so WEMP's breaks fall where hers did. A night whose breaks weren't found keeps WEMP's top of the hour. The cuts, from and to, hours, minutes and seconds into the file:
 
 - Thu 13 Dec 2018: 0:27:53–0:31:34, 0:57:11–1:01:07, 1:26:25–1:30:27, 1:59:13–2:03:17, 2:28:04–2:30:56, 2:58:02–3:01:35, 3:27:18–3:31:19
 - Wed 19 Dec 2018: 0:27:31–0:31:27, 0:57:35–1:01:13, 1:27:48–1:31:42, 1:58:21–2:02:08, 2:28:25–2:32:11, 2:58:35–3:02:30, 3:27:53–3:31:34
@@ -91,7 +91,7 @@ Her nights on their own points (`tools/wemp_points.py`'s `pods_cuts()`, from Mat
 - Thu 27 Dec 2018: 0:27:31–0:31:12, 0:57:17–1:00:50, 1:27:45–1:31:32, 1:57:57–2:01:51, 2:28:41–2:32:27, 2:57:37–3:01:35, 3:28:02–3:31:58
 - Fri 28 Dec 2018: 0:27:45–0:31:23, 0:57:49–1:01:35, 1:27:41–1:31:36, 1:57:52–2:01:39, 2:28:32–2:32:28, 2:57:30–3:01:11, 3:27:35–3:31:09
 
-Her recordings with her breaks cut out, on their own points (`tools/wemp_points.py`'s `joined()`, from where Matt heard each break, `research/wemp/wade_heard.json`): an hour of hers to an hour of the slot, from :06, her half-hour break between its two segments, the last ending at :59, WEMP's top of the hour where hers was. Her breaks, hours, minutes and seconds into the file, each hour turning at the second of a pair:
+Her recordings with her breaks cut out, on their own points (`tools/wemp_points.py`'s `joined()`, from where the owner heard each break, `research/wemp/wade_heard.json`): an hour of hers to an hour of the slot, from :06, her half-hour break between its two segments, the last ending at :59, WEMP's top of the hour where hers was. Her breaks, hours, minutes and seconds into the file, each hour turning at the second of a pair:
 
 - Tue 02 Jan 2018: 0:24:12, 0:47:35 (the hour), 1:11:49, 1:35:33 (the hour), 1:59:17, 2:23:21 (the hour), 2:47:27
 

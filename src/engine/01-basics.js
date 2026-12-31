@@ -49,7 +49,7 @@ function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 // A record in parts (each part's catalog line ends with its place in the set: "1/2", "2/2"; one set to an
 // Archive item on the Gramophone, a set's key on its lines on the Jukebox, whose sides are each an item: setOf)
 // goes into a rotation as one record, its parts in `set`, which plays them back to back, in order (push and
-// fillerFor). With a part missing (held out that week, or skipped as unplayable) none of it plays. Matt's call,
+// fillerFor). With a part missing (held out that week, or skipped as unplayable) none of it plays. The owner's call,
 // 3 Dec: the two parts of Edna Bailey's Story of Midsummer Night's Dream always play together.
 const setOf = (x) => x.ps || x.id;
 function joinParts(list) {
@@ -161,7 +161,7 @@ function canStart(S, d, B, pb = ID) {
 // lead out of the break before it, so the program itself starts where it always would, 10 s after its
 // break, and keeps to the same clock.
 function endOf(B, items, pb = ID, soft = false) { let t = B + pb - (items[0].lead || 0), top = (Math.floor(t / HOUR) + 1) * HOUR; for (const it of items) { if (t + it.d > top) { if (!soft) t += ID; top += HOUR; } t += it.d; } return t; }
-// The soft legal ID (Matt's idea and call, 30 Nov; built 4 Dec 2026). From the Monday TABLE.schedule.softId.from,
+// The soft legal ID (the owner's idea and call, 30 Nov; built 4 Dec 2026). From the Monday TABLE.schedule.softId.from,
 // on a station of music marked softId (the Taper's Section, Nocturne), a program that runs through the top of
 // the hour no longer stops in a break between its tracks for the legal ID: the ID is read over it at :00, the
 // American way, and the program plays straight through. Spoken word keeps its break (Story Hour's long readings,
@@ -175,7 +175,7 @@ function endOf(B, items, pb = ID, soft = false) { let t = B + pb - (items[0].lea
 // buildStation's soft: true or false builds a week with or without it whatever its date (the page's ?softid=1
 // or 0, to hear it before then, or the old way after).
 const softWeek = (k) => k >= FIRST.softId;
-// Spacing (Matt's call, 4 Dec 2026): from the Monday TABLE.schedule.spacing.from, a program doesn't start again
+// Spacing (the owner's call, 4 Dec 2026): from the Monday TABLE.schedule.spacing.from, a program doesn't start again
 // within SPACE (12 hours) of its last start on its station, where the station has another to play instead
 // (buildStation's pick, programStream's rounds). The libraries are small for now, and without it a work on Nocturne
 // could come back within the hour.

@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: MPL-2.0
 """What's new says so, in a post on Updates and in a pop-up: python3 tools/test_updates.py
 
-Matt, 28 December 2026: "I want you to automatically create a pop-up message announcing new stations when they go live and
+The owner, 28 December 2026: "I want you to automatically create a pop-up message announcing new stations when they go live and
 new major features every time one is implemented." And the day after: "any new station or major update to the site (major
 enough that it would visibly alter/add functionality for users) automatically gets a post on the Updates page." So, in
 src/updates.json:
 
 1. A station that wasn't on the air by the first of those days has an update on its own first day (start, in
    src/stations.json): a post, with a pop-up that names it. The post has a picture, and at its end the way to the station
-   (stations), as Matt asked on 29 December 2026: "for any post announcing a new station, include a button at the end that
+   (stations), as the owner asked on 29 December 2026: "for any post announcing a new station, include a button at the end that
    directly links to the new station."
 2. An update dated that day or later has a pop-up of its own (popup), or the name of the one that speaks for it too, of
    the same day, or "major": false, for a small thing.
@@ -26,7 +26,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RULE = '2026-12-28'  # the day of Matt's word
+RULE = '2026-12-28'  # the day of the owner's word
 BEFORE = {'whodunit', 'midnight', 'rocket', 'saddle', 'jukebox', 'mission', 'laugh', 'gramophone', 'storytime', 'nocturne', 'freeform', 'tapers', 'numbers'}  # the stations on the air by then
 
 

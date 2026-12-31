@@ -17,7 +17,7 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   storytime Story Hour's whole library (catalog/storytime.json), not only a week's crate: every story, every reading
             of one until the measuring has chosen (5 Dec 2026), with the voice and floor that choose (vo); and its poems,
             every reading of one the same way (6 Dec)
-  more      every copy of the series Matt asked to have, or have more of (research/library/more.json): those on the air
+  more      every copy of the series the owner asked to have, or have more of (research/library/more.json): those on the air
             and those in the uploads named, with the voice and floor that choose one of each episode (vo)
   spots     the commercials and announcements for WEMP's and KOTW's breaks (their catalogs' fl, from research/spots),
             which their weeks carry only once they're drafted, and the old-time radio stations' (catalog/ads.json's)
