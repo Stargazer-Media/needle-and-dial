@@ -12,7 +12,8 @@ dist/audio/alerts/  the emergency alerts' recordings (audio/alerts, from tools/a
 dist/audio/news/  the newscasts and the stations' weather that the page's weeks air (named in catalog/news.json and
                  catalog/weather.json, from the news-audio and weather-audio branches): see news_audio
 dist/fonts/       the page's fonts (fonts/), self-hosted
-dist/about.html, updates.html, credits.html, left-off.html, 404.html  the site's pages beside the radio (tools/site_pages.py)
+dist/about.html, updates.html, credits.html, app.html, privacy.html, terms-of-use.html, 404.html  the site's pages beside the
+                 radio (tools/site_pages.py)
 dist/feed.xml, feed.css, favicon.ico  the Updates page's posts, for an RSS reader, and how a browser shows them (tools/feed.py)
 dist/app.webmanifest, sw.js  what makes the site an app a phone or computer can install (tools/app.py)
 
@@ -430,7 +431,7 @@ HOST = SITE['url'].split('/')[2]
 if not HOST.endswith('.github.io'):
     (ROOT / 'dist' / 'CNAME').write_text(HOST + '\n', encoding='utf-8')
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
-# Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Credits and What doesn't air.
+# Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Credits, the app's and the fine print.
 PAGE_BYTES = write_pages(ROOT / 'dist')
 # And its feed, the Updates page's posts for an RSS reader (tools/feed.py).
 FEED_POSTS = write_feed(ROOT / 'dist')

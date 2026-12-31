@@ -23,6 +23,7 @@ const http = require('http');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
 const noPopups = require('./no_popups.js');
+const { pages } = require('./serve.js');
 let PNG;
 try { ({ PNG } = require('pngjs')); } catch (e) { PNG = null; }
 const AXE = fs.readFileSync(path.join(path.dirname(require.resolve('axe-core/package.json')), 'axe.min.js'), 'utf8');
@@ -79,8 +80,7 @@ async function labelInName(page, cdp) {
 const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); return b; })();
 
 (async () => {
-  const types = { '.html': 'text/html', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.json': 'application/json', '.xml': 'application/xml', '.css': 'text/css' };
-  const server = http.createServer((req, res) => { const f = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname === '/' ? '/' + path.basename(htmlPath) : new URL(req.url, 'http://x').pathname)); if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); }).listen(0);
+  const server = http.createServer(pages(root, path.basename(htmlPath))).listen(0);
   const base = `http://localhost:${server.address().port}/`;
   const browser = noPopups(await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] }));
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -319,11 +319,12 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     }
   }
 
-  // ---- The pages beside the radio (audit T11, 8 Dec 2026): About, Updates, Credits with its lists open, What
-  // doesn't air, and the one for an address the site doesn't have, through the same axe-core rules on a desktop and a
-  // phone, light and dark, with no sideways scroll, no script error and nothing below the footer. tools/test_site_pages.py
-  // checks their links, policy and counts; this, that they stay usable.
-  for (const name of ['about.html', 'updates.html', 'credits.html', 'left-off.html', '404.html']) {
+  // ---- The pages beside the radio (audit T11, 8 Dec 2026): About, Updates, Credits with its lists open, the app's, the
+  // fine print's two, and the one for an address the site doesn't have, through the same axe-core rules on a desktop and a phone, light and
+  // dark, with no sideways scroll, no script error and nothing below the footer. tools/test_site_pages.py checks their
+  // links, policy and counts; this, that they stay usable.
+  const BESIDE = ['about', 'updates', 'credits', 'app', 'privacy', 'terms-of-use', '404'];
+  for (const name of BESIDE) {
     for (const [w, h] of [[1440, 900], [360, 740]]) {
       for (const scheme of ['light', 'dark']) {
         const sctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, ...(w < 500 ? { isMobile: true, hasTouch: true } : {}) });
@@ -342,20 +343,33 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       }
     }
   }
+  // The words on a page's poster, and those of them that run under its picture. From 600 px up the two stand side by side.
+  const poster = () => {
+    const pic = document.querySelector('.art').getBoundingClientRect(), words = [...document.querySelectorAll('.home, .head > :not(.art)')].filter((x) => x.checkVisibility());
+    const boxes = (x) => { const r = document.createRange(); r.selectNodeContents(x); return [...r.getClientRects()]; };
+    return { words: words.length, under: words.filter((x) => boxes(x).some((b) => b.right > pic.left && b.left < pic.right && b.bottom > pic.top && b.top < pic.bottom)).map((x) => `“${x.textContent.slice(0, 40)}”`) };
+  };
+  {
+    const sctx = await browser.newContext(), sp = await sctx.newPage(), hid = [];
+    for (const name of BESIDE) {
+      await sp.goto(base + name); await sp.evaluate(() => document.fonts.ready);
+      for (const w of [600, 640, 768, 900, 1024]) { await sp.setViewportSize({ width: w, height: 800 }); const { words, under } = await sp.evaluate(poster); if (words < 3 || under.length) hid.push(`${name} at ${w} px: ${under.join(', ') || `${words} lines of words`}`); }
+    }
+    check("the words on each page's poster stay clear of its picture, from 600 px to 1024", !hid.length, hid.join('; '));
+    await sctx.close();
+  }
   // What a browser shows of the RSS feed (tools/feed.py) is a page like those, but axe-core can't read it, as its root isn't html.
   // So this asks what its own layout could get wrong, from a window as high as a big monitor to a phone's by way of 200% zoom.
   for (const [w, h] of [[1850, 1980], [1440, 900], [640, 400], [360, 740], [320, 568]]) {
     const sctx = await browser.newContext({ viewport: { width: w, height: h } }), sp = await sctx.newPage();
     await sp.goto(base + 'feed.xml'); await sleep(300);
-    const { wide, past, words, under, posts } = await sp.evaluate(() => {
-      const e = document.documentElement, pic = document.querySelector('.art').getBoundingClientRect(), all = [...document.querySelectorAll('.home, .head > :not(.art)')].filter((x) => x.checkVisibility());
-      const boxes = (x) => { const r = document.createRange(); r.selectNodeContents(x); return [...r.getClientRects()]; };
-      return { wide: e.scrollWidth - e.clientWidth, past: Math.round(e.scrollHeight - Math.max(e.clientHeight, document.querySelector('footer').getBoundingClientRect().bottom + scrollY)), words: all.map((x) => x.textContent),
-        under: all.filter((x) => boxes(x).some((b) => b.right > pic.left && b.left < pic.right && b.bottom > pic.top && b.top < pic.bottom)).map((x) => x.textContent.slice(0, 40)),
+    const { words, under } = await sp.evaluate(poster), { wide, past, posts } = await sp.evaluate(() => {
+      const e = document.documentElement;
+      return { wide: e.scrollWidth - e.clientWidth, past: Math.round(e.scrollHeight - Math.max(e.clientHeight, document.querySelector('footer').getBoundingClientRect().bottom + scrollY)),
         posts: [document.querySelectorAll('item').length, [...document.querySelectorAll('article')].filter((x) => x.checkVisibility()).length] };
     });
-    check(`feed.xml: a browser shows what it's for and its posts at ${w} px, with nothing under its picture, nothing scrolls sideways, and it ends at its footer`, words.length === 4 && posts[0] > 0 && posts[0] === posts[1] && !under.length && wide <= 1 && past <= 1,
-      `${words.length} lines of words, ${posts[1]} of ${posts[0]} posts, ${under.length ? `“${under.join('”, “')}” under its picture` : 'none under its picture'}, ${wide} px of sideways scroll, ${past} px below the footer`);
+    check(`feed.xml: a browser shows what it's for and its posts at ${w} px, with nothing under its picture, nothing scrolls sideways, and it ends at its footer`, words === 4 && posts[0] > 0 && posts[0] === posts[1] && !under.length && wide <= 1 && past <= 1,
+      `${words} lines of words, ${posts[1]} of ${posts[0]} posts, ${under.join(', ') || 'none'} under its picture, ${wide} px of sideways scroll, ${past} px below the footer`);
     await sctx.close();
   }
 
