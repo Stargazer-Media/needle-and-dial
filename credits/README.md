@@ -19,7 +19,9 @@ A line is by whoever wrote it last. Moving a line, or setting it further in, doe
 - Claude's commits have named the model that made them since the first, on 25 November 2026, and their lines are that
   model's. One that names none, as many of its merges don't, goes with the last one before it that does. A commit
   without Claude's name on it is a person's.
-- A line that a bot has changed, as Dependabot does when it raises a version number, is still by whoever wrote it.
+- A line that a bot has changed, as Dependabot does when it raises a version number, is still by whoever wrote it. So is
+  one changed by a commit that only swaps one word for another everywhere: those are listed in
+  [`.git-blame-ignore-revs`](../.git-blame-ignore-revs), and GitHub's own view of who wrote a line passes over them too.
 - What programs write is left out: the stations' catalogs, the weekly snapshots, the pictures `tools/icons.js` draws,
   the logs the tests read, the lists of exact package versions, the Impeccable plugin's copy of the design, and the
   research's data, with the reports its scripts make of it. A few of the research's tables are kept by hand. They're
