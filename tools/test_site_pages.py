@@ -6,7 +6,7 @@
 
 1. Each page is there, with one content policy that lets in only its own style block, fonts and pictures from the site
    and the app's details, and no script but Updates' own few lines, each by hash.
-2. Each page's navigation names the four pages and marks its own; every link to a page of the site, or to a place on
+2. Each page's navigation names the three pages and marks its own; every link to a page of the site, or to a place on
    one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
    preview's radio, its listening page), and none takes a style, a script or a font from another site.
 3. Credits has a part for every station on the dial, and for one from the week before its first, with its date; its
@@ -21,7 +21,8 @@
    and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
    shows that has a host, by the host or by name; one without has where it's from in the station's list.
    Every station has an address of its own (640/), which sends on to the radio and names a picture of the station.
-5. What doesn't air adds up, and no page names a recording that's held: neither its identifier nor its file.
+5. The Jukebox's record of what it leaves out adds up (research/jukebox/left-out.json, which docs/screens.md links), and no page
+   names a recording that's held: neither its identifier nor its file.
 6. Every page's footer, the radio's too, links the Archive's donate page and the site's accounts on other networks, each
    at an address on the network it names and in a tab of its own.
 """
@@ -40,7 +41,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import alerts  # noqa: E402
 from ndlib import ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
-from site_pages import ARCHIVE, IN_APP, PAGES, POP_DAYS, about as about_page, credits as credits_page, live_at, marked, picture, posts as posts_of, prose, read_updates, ticket_office, unmarked, updates, uploads  # noqa: E402
+from site_pages import ARCHIVE, IN_APP, MOVED, PAGES, POP_DAYS, about as about_page, credits as credits_page, live_at, marked, picture, posts as posts_of, prose, read_updates, ticket_office, unmarked, updates, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -151,6 +152,12 @@ for path in sorted(DIST.rglob('*.html')):
     away += re.findall(r'@import[^;]*?//([^/"\')]+)', text)
     check(not away, f'{name}: takes something from {sorted(set(away))}')
 
+# A page the site had sends whoever has its address on to the page that has what's left of it, and does nothing else.
+for name, to in MOVED.items():
+    text = (DIST / name).read_text(encoding='utf-8') if (DIST / name).is_file() else ''
+    p = parse(text)
+    check(to in dict(PAGES) and name not in dict(PAGES) and p.links == [to] and f'<meta http-equiv="refresh" content="0; url={to}">' in text and '<script' not in text, f'{name}: doesn\'t send on to {to}')
+
 # Every station has an address of its own, by its number on the dial (addresses, in tools/site_pages.py): the page there
 # sends on to the radio, and does nothing else, under a policy that lets it do nothing else; it says what the station is,
 # and names a picture of it that's there, 1200 by 630 and under 300 KB, past which some apps show none.
@@ -176,7 +183,7 @@ for f in sorted(built & set(places), key=float):
     size = next(((int.from_bytes(m[2]), int.from_bytes(m[1])) for m in [re.search(rb'\xff[\xc0\xc2]..\x08(..)(..)', data, re.S)] if m), None)
     check(size == (1200, 630) and len(data) < 300_000, f'{name}: its picture, {pic.name}, is {size}, {len(data)} bytes (node tools/icons.js --links)')
 
-# The radio links the four pages, and its links down its own page have somewhere to go.
+# The radio links the three pages, and its links down its own page have somewhere to go.
 for f, _ in PAGES:
     check(f in index.links, f'index.html: no link to {f}')
 for href in index.links:
@@ -364,15 +371,11 @@ for li in re.findall(r'<li>(.*?)</li>', cred):
         name, deed = rights['licences'][r[0]]
         check(f'<a href="{deed}">{name}</a>' in li, f'credits.html: {m[1]} without its license, {name}')
 
-# 5. What doesn't air
-lo = texts.get('left-off.html', '')
+# 5. What's kept off the air
 jl = json.loads((ROOT / 'research' / 'jukebox' / 'left-out.json').read_text(encoding='utf-8'))
 check(jl['sides'] - jl['plays'] == sum(jl['left out'].values()), f"left-out.json: {jl['sides']} sides, {jl['plays']} play, {sum(jl['left out'].values())} left out")
 juke = json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))
 check(jl['plays'] == len(juke['e']), f"left-out.json: {jl['plays']} play, the Jukebox's catalog has {len(juke['e'])}")
-season = ROOT / 'catalog' / 'easter.json'  # the sides kept for Easter play too, on its days
-kept = {e.split('|')[0] for e in json.loads(season.read_text(encoding='utf-8')).get('jukebox', {'e': []})['e']} - {e.split('|')[0] for e in juke['e']} if season.exists() else set()
-check(f"{jl['plays'] + len(kept):,} of them play" in lo, 'left-off.html: the Jukebox\'s count not there')
 held = set()
 for p in ('research/jukebox/held.json', 'research/gramophone/held.json', 'research/library/held.json'):
     h = json.loads((ROOT / p).read_text(encoding='utf-8'))

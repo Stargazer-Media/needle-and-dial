@@ -28,7 +28,7 @@ the site's name, which the window has already. Pressing its icon while it's open
 playing (`launch_handler`); a link to a bank of presets, opened from elsewhere, is offered at its top as in a
 browser.
 
-**About, Updates, Credits and What doesn't air lie over the radio** (the owner, 27 December 2026; `src/page/02-pages.js`).
+**About, Updates and Credits lie over the radio** (the owner, 27 December 2026; `src/page/02-pages.js`).
 The app has one window, and a page that took the radio's place in it turned the radio off. Each opens in a frame over
 it instead, under a bar with the station, what's on and Close, and the radio plays on. In a browser they still take a
 tab of their own while it plays. The site's RSS feed, which a browser shows as a page (`tools/feed.py`), lies over the radio

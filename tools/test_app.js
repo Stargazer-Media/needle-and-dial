@@ -125,7 +125,7 @@ async function installing() {
   check(`its ${m.icons.length} icons and ${m.screenshots.length} pictures are the sizes it says`, m.icons.length && off.every((x) => !x), off);
   const pages = ['index.html', ...copyOf(DIST).files.map(([f]) => f).filter((f) => f.endsWith('.html'))];
   const without = pages.filter((f) => { const h = fs.readFileSync(path.join(DIST, f), 'utf8'); return !h.includes('<link rel="manifest" href="app.webmanifest">') || !/Content-Security-Policy" content="[^"]*manifest-src 'self'/.test(h); });
-  check(`each of the site's ${pages.length} pages names it, and may load it`, pages.length === 5 && !without.length, without);
+  check(`each of the site's ${pages.length} pages names it, and may load it`, pages.length === 4 && !without.length, without);
   await sleep(1200);
   check('someone listening in a browser gets no worker and no copy, and is told how to install the app', !(await workers(tab)).length && !(await copies(tab)).length && await shown(tab) === '.app-out', [await workers(tab), await copies(tab), await shown(tab)]);
 
@@ -223,7 +223,7 @@ async function pages() {
   let woke; const plays = async () => { woke = await app.evaluate(() => ({ since: Date.now() / 1000 - window.SKY.SLEEP.touched, held: window.SKY.A.held, paused: window.SKY.A.el.paused })); return !woke.held && !woke.paused; };
   await frame().click('h1'); await sleep(300); await until('the radio to play', plays, 3000).catch(() => {});
   check('a press on it counts as one on the radio, for the sleep timer and for a radio the phone paused', /Paused/.test(bar) && woke.since < 60 && !woke.held && !woke.paused, [bar, woke]);
-  site.down = true; await frame().click('nav a[href="left-off.html"]');
+  site.down = true; await frame().click('nav a[href="credits.html"]');
   await until('it to say so', async () => /didn’t come/.test((await over(app)).page)).catch(() => {}); const lost = await over(app);
   site.down = false; await app.click('#overShut'); await goes();
   check("one that can't come says so, and the radio plays on", /didn’t come/.test(lost.page) && (await radio()).plays, lost);

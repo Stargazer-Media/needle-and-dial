@@ -52,7 +52,7 @@ const CHECKS = [
   ['The repository stays small', 'python3 tools/test_repo.py',
     { warnOnly: ['push', 'workflow_dispatch'], why: 'the files are over one of the limits in tools/test_repo.py; the site is whole, so the publish goes on, but every pull request fails until something moves out or the limit does' }],
   ['Licenses and credits for the cards', 'python3 tools/test_rights.py'],
-  ['The pages beside the radio: About, Updates, Credits and What doesn\'t air', 'python3 tools/test_site_pages.py'],
+  ['The pages beside the radio: About, Updates and Credits', 'python3 tools/test_site_pages.py'],
   ["The RSS feed: the Updates page's posts, each from its day", 'python3 tools/test_feed.py'],
   ['Every new station and major feature has its post and its pop-up', 'python3 tools/test_updates.py',
     { warnOnly: ['push', 'workflow_dispatch'], why: 'a new station or a major feature has no post on Updates, or no pop-up (docs/adding-a-station.md, "Say it\'s new"); the site is whole without one, so the publish goes on' }],

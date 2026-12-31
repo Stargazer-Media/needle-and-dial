@@ -66,7 +66,7 @@ check(places == [p['at'] for p in posts(entries)] and len(set(places)) == len(pl
 check([i['link'] for i in got] == [f'{HOME}updates.html#{p["at"]}' for p in due] and all(i['guid'] == i['link'] for i in got), f"the posts' addresses: {[i['link'] for i in got]}")
 
 # 2. Every page's head names the feed, for a reader that's given the site's address.
-for name in ('index.html', 'about.html', 'updates.html', 'credits.html', 'left-off.html', '404.html'):
+for name in ('index.html', 'about.html', 'updates.html', 'credits.html', '404.html'):
     check((DIST / name).read_text(encoding='utf-8').split('</head>')[0].count(f'<link rel="alternate" type="application/rss+xml" title="Needle &amp; Dial" href="{FEED}">') == 1, f"{name}: its head doesn't name the feed")
 
 # 3. What a browser shows of it: a page like the site's others, with the posts that are out. Its links to the site's own pages go

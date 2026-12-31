@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: MPL-2.0
-"""The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates, Credits and What doesn't air. Each
-opens on a poster of its own, the logo's building in the page's inks (DESIGN.md; "print", in
-src/stations.json), over its text on plain paper, and each is static: its content policy lets nothing run but the line
-that puts it over the radio in the app (IN_APP) and, on Updates, a few that show each post from its day on (SHOW).
-tools/build.py writes them into dist/ beside the radio's page.
+"""The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates and Credits. Each opens on a poster of
+its own, the logo's building in the page's inks (DESIGN.md; "print", in src/stations.json), over its text on plain paper,
+and each is static: its content policy lets nothing run but the line that puts it over the radio in the app (IN_APP) and,
+on Updates, a few that show each post from its day on (SHOW). tools/build.py writes them into dist/ beside the radio's page.
 
   about.html      what Needle & Dial is, how the schedule works, where the sound comes from, what is synthetic, what
                   plays, and where the code is. The stations are listed on the radio's own page, and not here too (the owner,
@@ -11,9 +10,8 @@ tools/build.py writes them into dist/ beside the radio's page.
   updates.html    src/updates.json's posts, newest first, each from its day on, and the way to its RSS feed (tools/feed.py)
   credits.html    each station's sources: every Archive upload it plays, linked, with the credit and licence its
                   card shows (catalog/rights.json); the Jukebox's sides, too many to list, by their collection
-  left-off.html   what doesn't air, and why, station by station, from the records the builds keep: counts and
-                  reasons, never a title the private word list holds (the owner's call to come on how such a title shows)
   404.html        what GitHub Pages shows for an address the site doesn't have
+  left-off.html   sends whoever opens it on to About (MOVED)
 
 And each station's own address, for a link to it (28 Dec 2026, the owner: "A link should be able to open one station"):
 
@@ -32,11 +30,11 @@ import shutil
 from zoneinfo import ZoneInfo
 
 import alerts
-from ndlib import FEED, ROOT, SITE, TABLE, date_week, feed_link, follow, head_catalog, icon_links, jukebox_christmas, lifted, logo, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
+from ndlib import FEED, ROOT, SITE, TABLE, date_week, feed_link, follow, head_catalog, icon_links, lifted, logo, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
 
 esc = html.escape
 BANDS = ['AM', 'FM', 'SW']
-PAGES = [('about.html', 'About'), ('updates.html', 'Updates'), ('credits.html', 'Credits'), ('left-off.html', "What doesn't air")]
+PAGES = [('about.html', 'About'), ('updates.html', 'Updates'), ('credits.html', 'Credits')]
 ARCHIVE = 'https://archive.org/details/'
 NUMBER = dict(enumerate(['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen']))
 
@@ -78,7 +76,6 @@ h2,.text header{align-self:start;position:sticky;top:18px}h2{margin:0 0 12px;fon
 h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0 0 14px;max-width:54ch}p,li{text-wrap:pretty}@media(display-mode:standalone){.app-out{display:none}}
 ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.42}
-ul.plain>.n{padding-right:max(0px,100% - 60ch);display:grid;grid-template-columns:4.1em minmax(0,1fr);gap:0 16px;align-items:baseline}.count{font-weight:900;font-stretch:112%;font-size:21px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right}
 .call{font-weight:800}a[href*="creativecommons.org/"]{white-space:nowrap}
 .rss{margin:-6px 0 0}.rss a{display:inline-flex;align-items:center;gap:9px;min-height:48px;font-weight:700}.rss svg{flex:none;width:20px;height:20px;fill:currentColor}section:not([hidden])~section .rss{display:none} /* under the first heading in sight */
 article{scroll-margin-top:20px;padding:26px 0 14px;border-top:1px solid var(--rule)}article:first-child,[hidden]+article{padding-top:0;border-top:0}article h3{max-width:526px}article h3+p{margin-top:8px}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
@@ -106,8 +103,7 @@ footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24
 @media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--tx:var(--n);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
 @media(max-width:899px){.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:108px}h2,.text header{position:static}.rss{margin-bottom:10px}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
 @media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}nav ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}nav li:first-child{position:absolute;top:9px;right:var(--side)}
-  .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}
-  ul.plain>.n{grid-template-columns:3.2em minmax(0,1fr);gap:0 12px}}
+  .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}}
 @media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,h2[data-key]::before,h2[data-key]::after,.tk{forced-color-adjust:none}}"""
 
 
@@ -204,10 +200,10 @@ def foot():
 {follow()}</footer>"""
 
 
-def page(name, title, desc, body, listed, inks=None):
+def page(name, title, desc, body, listed):
     """One page: its poster, with its title and the first paragraph (.lede) on it, then its text. One that isn't among PAGES
-    (404.html) takes another's inks, and is shown for an address at any depth, so its links start at the site's root."""
-    key, lost = inks or name.split('.')[0], name not in dict(PAGES)
+    (404.html) is shown for an address at any depth, so its links start at the site's root."""
+    key, lost = name.split('.')[0], name not in dict(PAGES)
     posters = poster_css() + '\n' if ' data-key="' in body else ''  # the stations', where it shows them
     lede, _, text = body.partition('</p>')
     robots = '' if listed else '<meta name="robots" content="noindex">\n'
@@ -266,7 +262,7 @@ def about(k, pd):
 <p>Every program and every record streams from its page on the Internet Archive, and the radio links each one to its page: the site itself serves only the stations' announcements, jingles{', newscasts, weather and alerts' if wx and warned else ', newscasts and weather' if wx else ' and newscasts'}. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, the Ron Bowser–John Dunning Project, the Suspense Project, the Whistler Project, the Joe Hehn Memorial Collection, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
 <h2>What plays</h2>
 <p>Recordings their uploaders shared, under the license each gives where there is one: the radio names it, with the credit it asks for. On the Jukebox and the Gramophone, records published in {pd} or earlier, which are out of copyright in the US. On Nocturne, works published in {pd + 5} or earlier, in recordings their performers put in the public domain or under Creative Commons.</p>
-<p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="left-off.html">What doesn't air</a> counts them, station by station, and says why. 558, 87.9 and 6925 play pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
+<p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="https://github.com/Stargazer-Media/needle-and-dial/blob/main/docs/screens.md">the code says which, and why</a>, station by station. 558, 87.9 and 6925 play pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
 <h2>What's synthetic</h2>
 <p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written}</p>
 {warned}<p>Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
@@ -644,144 +640,6 @@ def credits(k, pd):
     return '\n'.join(out)
 
 
-# ---- What doesn't air ------------------------------------------------------------------------------------------------
-def read(*p):
-    q = ROOT.joinpath(*p)
-    return json.loads(q.read_text(encoding='utf-8')) if q.exists() else {}
-
-
-JEWISH = ('a Jewish holiday', 'Jewish holidays')
-
-
-def li(n, many, one):
-    """A count, and what it counts: `one` for one, `many` for more."""
-    return f'<li class="n"><span class="count">{n:,}</span> <span>{esc(typeset(many if n != 1 else one))}</span></li>' if n else ''
-
-
-def also(*lines):
-    """What a station plays that a rule would have kept off, or plays only in its season."""
-    lines = [x for x in lines if x]
-    return '<p>Among the ones that play:</p><ul class="plain">' + ''.join(lines) + '</ul>' if lines else ''
-
-
-def jukebox_xmas():
-    """The line under the Jukebox's list: its Christmas sides, which play, but only on Christmas Eve and Day."""
-    lib = read('catalog', 'jukebox.json')
-    n = sum(1 for e in lib.get('e', []) if jukebox_christmas(e.split('|')[4]))
-    if not n:
-        return ''
-    return (f"<p>Its {n:,} Christmas sides play only on Christmas Eve and Christmas Day.</p>" if n > 1 else
-            "<p>Its one Christmas side plays only on Christmas Eve and Christmas Day.</p>")
-
-
-def easter_records(key):
-    """The Archive items of a record station's that Easter's programs play, and no other week does."""
-    kept = {e.split('|')[0] for e in read('research', 'jukebox', 'easter.json').get('e', [])} if key == 'jukebox' else set(read('research', 'gramophone', 'held.json').get('reserved') or {})
-    return kept & {e.split('|')[0] for e in ((catalog('easter') or {}).get(key) or {}).get('e', [])}
-
-
-def easter_days(key):
-    """The days a record station plays its Easter records on, as a sentence says them."""
-    rows = ((catalog('easter') or {}).get('only') or {}).get(key, [])
-    days = [name for kind, name in (('pa', 'Palm Sunday'), ('gf', 'Good Friday'), ('ea', 'Easter Sunday')) if any(r[2] == kind for r in rows)]
-    return ' and '.join([', '.join(days[:-1]), days[-1]]) if len(days) > 1 else ''.join(days)
-
-
-def left_off():
-    jl, jh = read('research', 'jukebox', 'left-out.json'), read('research', 'jukebox', 'held.json')
-    jb, je, ge = dict(jl.get('left out', {})), easter_records('jukebox'), easter_records('gramophone')
-    if je:  # its Easter sides, on the air on Easter's days: those its builder didn't keep for them are parts without the rest
-        n = len(read('research', 'jukebox', 'easter.json')['e'])
-        jl, jb = {**jl, 'plays': jl['plays'] + len(je)}, {**jb, 'part alone': jb.get('part alone', 0) + jb.get('Easter', 0) - n, 'Easter': n - len(je)}
-    gh, nh, lh = read('research', 'gramophone', 'held.json'), read('research', 'numbers', 'held.json'), read('research', 'library', 'held.json')
-    hand = read('catalog', 'review', 'held.json').get('files', {})
-    why = list((gh.get('why') or {}).values())
-    kind = lambda w: ('copyright' if re.match(r'(?i)copyright|the owner\'s call, 3 dec: left out for copyright', w) else  # noqa: E731
-                      'parts' if w.startswith('One part of a record') else 'listen' if w.startswith('For the owner to hear') else
-                      'copy' if w.startswith('A second copy') else 'broken' if w.startswith('Broken') else 'content')
-    k = {x: sum(1 for w in why if kind(w) == x) for x in ('copyright', 'parts', 'listen', 'copy', 'broken', 'content')}
-    # Records kept for their season, by the season the reason names, and whether the holiday programs play them yet.
-    hol = {e.split('|')[0] for e in ((catalog('holiday') or {}).get('gramophone') or {}).get('e', [])}
-    season = collections.Counter((w.split(':')[0], i.split('/')[0] in hol) for i, w in (gh.get('reserved') or {}).items() if i.split('/')[0] not in ge)
-    if ge:  # Easter's records, on the air on its days: the rest of them are other copies of those
-        k['copy'] += season.pop(('Easter only', False), 0)
-    sacred = sum(n for (w, h), n in season.items() if w == 'Sacred' and not h)
-    xmas = sum(n for (w, h), n in season.items() if h)
-    other = sorted(((n, w.replace(' only', '')) for (w, h), n in season.items() if w != 'Sacred' and not h), key=lambda x: (-x[0], x[1]))
-    others = [f"{n} for {JEWISH[n > 1] if w.startswith('A Jewish') else w}" for n, w in other]
-    out = ["<p class=\"lede\">Some recordings don't air on Needle &amp; Dial: some by rules a person set, some after a person has listened to them. "
-           "This page counts them, station by station, and says why, so anyone can check the choices.</p>",
-           "<p>Titles are first checked against a private list of slurs and minstrel-show words. A title it flags is held for a listen, and a person who has "
-           "heard the recording either clears it, and it plays as it is, or holds it. The list stays private, and the titles held for what they say "
-           "aren't printed here.</p>",
-           '<h2>The Jukebox</h2>',
-           f"<p>The Archive holds {jl.get('sides', 0):,} sides from the National Jukebox, and {jl.get('plays', 0):,} of them play. The rest are left off:</p>" if jl else '',
-           '<ul class="plain">',
-           li(jb.get('caricature', 0), 'sides the Library of Congress files under “ethnic characterizations”: dialect and blackface caricature.',
-              'side the Library of Congress files under “ethnic characterizations”: dialect and blackface caricature.'),
-           li(jb.get('title', 0), 'sides whose titles carry a slur or a minstrel-show word.', 'side whose title carries a slur or a minstrel-show word.'),
-           li(jb.get('troupe', 0), 'sides by minstrel troupes and blackface acts, whatever their titles say.', 'side by a minstrel troupe or a blackface act, whatever its title says.'),
-           li(jb.get('heard', 0), 'sides held after a listen, for offensive lyrics.', 'side held after a listen, for offensive lyrics.'),
-           li(jb.get('cut off', 0), 'files the Archive has only the start of, cut off partway.', 'file the Archive has only the start of, cut off partway.'),
-           li(jb.get('another take', 0), 'second takes of a side that plays: the most played take airs.', 'second take of a side that plays: the most played take airs.'),
-           li(jb.get('Easter', 0), 'Easter records, kept for Easter programs, as the Gramophone keeps its own.', 'Easter record, kept for Easter programs, as the Gramophone keeps its own.'),
-           li(jb.get('part alone', 0), "parts of records in parts whose other parts the Library's collection doesn't have: none of a record plays without the rest.",
-              "part of a record in parts whose other parts the Library's collection doesn't have: none of it plays without the rest."),
-           li(jb.get('no sound', 0) + jb.get('length', 0) + jb.get('no file', 0) + jb.get('gone', 0), 'files that are silent, missing, or too short or long to be a whole side.',
-              'file that is silent, missing, or too short or long to be a whole side.'),
-           '</ul>',
-           jukebox_xmas(),
-           f"<p>Its {len(je):,} Easter sides play only on {easter_days('jukebox')}.</p>" if je else '',
-           also(li(len(jh.get('cleared') or {}), 'sides the word list or the genre would have held, cleared after a listen.',
-                   'side the word list or the genre would have held, cleared after a listen.')),
-           '<h2>The Gramophone</h2>',
-           f"<p>The Gramophone's library holds {len((catalog('gramophone') or {}).get('e', [])):,} records. These are kept off the air:</p>",
-           '<ul class="plain">',
-           li(k['content'], 'records held for an offensive title, offensive lyrics, or a title in dialect.', 'record held for an offensive title, offensive lyrics, or a title in dialect.'),
-           li(k['listen'], 'records waiting for a listen, most of them songs that may be sung in dialect.', 'record waiting for a listen: a song that may be sung in dialect.'),
-           li(k['copyright'], "records that are, or may still be, under US copyright: recorded or issued later than the Archive's date says, or with a label too worn to read.",
-              "record that is, or may still be, under US copyright: recorded or issued later than the Archive's date says, or with a label too worn to read."),
-           li(k['parts'], "parts of records in parts whose other parts aren't in the same upload: none of a record plays without the rest.",
-              "part of a record in parts whose other parts aren't in the same upload: none of it plays without the rest."),
-           li(k['copy'], 'second copies of records that play.', 'second copy of a record that plays.'),
-           li(k['broken'], "records whose file at the Archive is broken: mostly silence.", "record whose file at the Archive is broken: mostly silence."),
-           li(sacred, 'hymns and other sacred records, kept off the everyday schedule for a program of sacred music.',
-              'hymn or other sacred record, kept off the everyday schedule for a program of sacred music.'),
-           li(sum(n for n, _ in other), f"records kept for programs in their own seasons: {few(others, '', len(others))}." if other else '',
-              f"record kept for a program in its season: {others[0][2:]}." if other else ''),
-           '</ul>',
-           also(li(len(gh.get('cleared') or {}), 'records cleared after a listen, which the word list, or a likely dialect lyric, had held.',
-                   'record cleared after a listen, which the word list, or a likely dialect lyric, had held.'),
-                li(xmas, "Christmas records that play only in the Christmas and New Year's programs, from 14 December to New Year's Day.",
-                   "Christmas record that plays only in the Christmas and New Year's programs, from 14 December to New Year's Day."),
-                li(len(ge), f"Easter records that play only on {easter_days('gramophone')}.", 'Easter record that plays only at Easter.')),
-           '<h2>The pirate stations</h2>',
-           '<p>Nothing is held for what it says. 558, 87.9 and 6925 play pirate radio as it went out, offensive content included, under <a href="./#warnh">a warning on the radio\'s page</a>. '
-           '558 leaves out the ships\' programs in Dutch and the pirates who broadcast from land, which may get stations of their own. '
-           + (f"Recordings of 6925's that the word list flags get a listen first; {len(nh.get('cleared') or {}):,} have been heard and cleared." if nh.get('cleared') else '') + '</p>',
-           '<h2>Free Form and the Taper\'s Section</h2>',
-           '<p>Every title is checked against the same word list. ' + ('None is held.' if not lh.get('ids') else f"{len(lh.get('ids')):,} are held.") + '</p>',
-           '<h2>The old-time radio stations and Story Hour</h2>',
-           '<p>Whodunit, Midnight, Rocket, Prairie, Laugh Line and Story Hour play the series and collections a person picked, with no word list. '
-           'Their Christmas, New Year\'s and Easter episodes wait for the holiday programs. Story Hour keeps to stories of 5 to 55 minutes; a story by a writer known '
-           'for dialect stories waits for a listen before it airs; and where volunteers read the same story more than once, the cleanest reading plays.</p>',
-           '<p>Forty of Laugh Line\'s series, Fibber McGee and Molly and Bob Hope among them, have been posted by many people. Each of their broadcasts plays from its '
-           'clearest copy, by measurement. One with no copy clear enough to follow stays off, and so does a recording that turned out, when a speech recognizer heard it, '
-           'to be another show, or another day\'s under the wrong date.</p>',
-           '<h2>Nocturne</h2>',
-           '<p>A work plays only if it was published early enough to be in the US public domain, and the same goes for an arrangement or an orchestration, '
-           'unless a US military band made it: a federal work, in the public domain from the start. '
-           'Shostakovich\'s orchestration of Mussorgsky\'s Songs and Dances of Death, made in 1962, stays off, and so does a Khovanshchina prelude from the same concert, '
-           'most likely in his orchestration of 1959.</p>']
-    if hand:
-        names = {x['i']: x['n'] for key in ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh') for x in (catalog(key) or {}).get('s', []) if x.get('n')}
-        out.append('<h2>Taken off by hand</h2><p>Files taken off the air one by one, and why:</p><ul class="plain">'
-                   + ''.join(f'<li><a href="{ARCHIVE}{esc(f.split("/")[0])}">{esc(names.get(f.split("/")[0], f.split("/")[0]))}</a>: {esc(typeset(r))}</li>' for f, r in hand.items()) + '</ul>')
-    out.append('<h2>Recordings the Archive only streams</h2><p>A recording the Archive lets people stream but not download stays off the air until a person has reviewed it.</p>'
-               '<h2>Something missing from this page?</h2><p>If you think a recording that plays should be on this page, press Report by email, under its title, while it plays.</p>')
-    return '\n'.join(x for x in out if x)
-
-
 # ---- A station's address ---------------------------------------------------------------------------------------------
 def addresses(k):
     """Each address, by its number on the dial, with the stations there: those the pages list in week k (stations), 840's
@@ -836,6 +694,23 @@ def address_page(f, there, last):
     return ADDRESS % {**{k: esc(typeset(v)) for k, v in words.items()}, 'ground': ground, 'key': key, 'lit': lifted(ground)}
 
 
+# A page the site had until 31 Dec 2026, and where it sends whoever has its address: What doesn't air counted what's kept off
+# the air, station by station. The code says it (docs/screens.md), so About links that instead (the owner).
+MOVED = {'left-off.html': 'about.html'}
+SENDS = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'">
+<meta http-equiv="refresh" content="0; url=%(to)s">
+<meta name="robots" content="noindex">
+<title>%(title)s · Needle &amp; Dial</title>
+</head>
+<body><p><a href="%(to)s">%(title)s</a></p></body>
+</html>
+"""
+
+
 def write_pages(dist):
     k = week_index(now())
     pd, last = years(k)
@@ -844,9 +719,8 @@ def write_pages(dist):
         'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd), listed),
         'updates.html': page('updates.html', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed),
         'credits.html': page('credits.html', 'Credits', 'Where every recording on Needle & Dial comes from, station by station.', credits(k, pd), listed),
-        'left-off.html': page('left-off.html', "What doesn't air", 'What Needle & Dial keeps off the air, and why, station by station.', left_off(), listed),
         '404.html': page('404.html', 'Nothing on this frequency', 'A page that isn\'t here.',
-                         '<p class="lede">There\'s no page at this address. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False, 'left-off'),
+                         '<p class="lede">There\'s no page at this address. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False),
     }
     for old in [d for d in dist.iterdir() if d.is_dir() and re.fullmatch(r'[\d.]+', d.name)]:
         shutil.rmtree(old)
@@ -856,4 +730,6 @@ def write_pages(dist):
         (dist / f / 'index.html').write_text(out.replace('<meta charset="utf-8">\n', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{policy(out)}">\n', 1), encoding='utf-8')
     for name, body in pages.items():
         (dist / name).write_text(body, encoding='utf-8')
+    for name, to in MOVED.items():
+        (dist / name).write_text(SENDS % {'to': to, 'title': dict(PAGES)[to]}, encoding='utf-8')
     return {n: len(b.encode()) for n, b in pages.items()}
