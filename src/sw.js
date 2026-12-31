@@ -58,15 +58,16 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
   else if (self.registration.navigationPreload) await self.registration.navigationPreload.enable(); // so a page is asked for while the worker is still waking
 })()));
 
-// What's left for the worker: the site's pages, their typeface and their posters, by their addresses without any query.
+// What's left for the worker: the site's pages, their typeface and their posters, by their addresses without any query, nor
+// the .html that an older link to a page has.
 // Each comes from the site, and from the copy if the site can't be reached, has none to give or takes too long; a page
 // from the copy takes the rest of what it needs from there too, without waiting. A reload waits longer: the listener, or
 // the page (checkBuild), has asked for the newest.
 const PATHS = new Set(COPY.files.map(([path]) => new URL(path, HOME).pathname));
 let away = false; // the page on the screen came from the copy
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method === 'GET' && url.origin === HOME.origin && PATHS.has(url.pathname)) e.respondWith(answer(e, url.pathname));
+  const url = new URL(e.request.url), path = url.pathname.replace(/\.html$/, '');
+  if (e.request.method === 'GET' && url.origin === HOME.origin && PATHS.has(path)) e.respondWith(answer(e, path));
 });
 async function answer(e, path) {
   const page = e.request.mode === 'navigate', kept = async () => (await caches.open(COPY.name)).match(path);

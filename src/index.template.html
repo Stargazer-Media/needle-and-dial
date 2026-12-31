@@ -401,7 +401,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
       <div class="lbl" aria-hidden="true">Tuning</div>
     </div>
     <p class="engrave"><span id="presetHelp"><span aria-hidden="true"><span class="press">Press a preset to tune. </span>Hold one to save this station.</span><span class="sr">Press a preset to tune its station; hold one to save the station you’re on.</span></span><span id="bankTools" hidden> <button type="button" class="eng-btn" id="presetReset">Reset</button> <button type="button" class="eng-btn" id="presetShare">Share</button></span><span class="undo-box" hidden><span id="undoSay"></span> <button type="button" class="undo" id="undo">Undo</button></span></p>
-    <nav class="parts" aria-label="Further down"><a href="#dial">On the dial</a><a href="#log">Radio Log</a><a href="#how">How it works</a><a href="about.html">About</a></nav>
+    <nav class="parts" aria-label="Further down"><a href="#dial">On the dial</a><a href="#log">Radio Log</a><a href="#how">How it works</a><a href="about">About</a></nav>
   </div>
 </section>
 <p class="hint"><span>Drag the dial or the poster, or turn the tuning knob, to move between stations.</span> <span class="keys">On a keyboard: <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Left arrow"><path d="M5.5 0v3.4H12v3.2H5.5V10L0 5z"/></svg></kbd> <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Right arrow"><path d="M6.5 0v3.4H0v3.2h6.5V10L12 5z"/></svg></kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span> <span class="app-out">The radio can be an app, too: <a href="#apph">put it on your phone or computer</a>.</span></p>
@@ -489,13 +489,13 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 </section>
 </main>
 <div id="sr" class="sr" aria-live="polite"></div>
-<footer><div><nav class="pages" aria-label="Pages"><a href="about.html">About</a><a href="updates.html">Updates</a><a href="credits.html">Credits</a><a href="https://archive.org/donate" target="_blank" rel="noopener">Donate to the Internet Archive</a></nav>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. Audio and metadata: Internet Archive contributors, Old Time Radio Researchers, LibriVox, the Great 78 Project, the Live Music Archive tapers, Musopen and the netlabels credited on air. Station announcements and newscasts: synthetic voices made with Kokoro. <a href="#legal">Privacy, terms and takedowns</a>.</div>
+<footer><div><nav class="pages" aria-label="Pages"><a href="about">About</a><a href="updates">Updates</a><a href="credits">Credits</a><a href="https://archive.org/donate" target="_blank" rel="noopener">Donate to the Internet Archive</a></nav>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. Audio and metadata: Internet Archive contributors, Old Time Radio Researchers, LibriVox, the Great 78 Project, the Live Music Archive tapers, Musopen and the netlabels credited on air. Station announcements and newscasts: synthetic voices made with Kokoro. <a href="#legal">Privacy, terms and takedowns</a>.</div>
 __FOLLOW__</footer>
 </div>
 
 <dialog class="over" id="over"><div class="pv"><b id="overCall">Off</b><span class="pv-note" id="overSay"></span><button type="button" id="overShut">Close</button></div><p class="wait" id="overNote" role="status"></p></dialog>
 
-<dialog class="pop" id="pop"><div id="popIn"></div><div class="pop-foot"><button type="button" id="popShut">Close</button><a href="updates.html#past">More in Updates</a></div></dialog>
+<dialog class="pop" id="pop"><div id="popIn"></div><div class="pop-foot"><button type="button" id="popShut">Close</button><a href="updates#past">More in Updates</a></div></dialog>
 
 <div class="dbg" id="dbg" hidden><div class="dbg-h"><b>Debug log</b><button id="dbgShare" type="button" hidden>Share</button><button id="dbgCopy" type="button">Copy</button><button id="dbgClear" type="button">Clear</button></div><pre id="dbgLog"></pre></div>
 

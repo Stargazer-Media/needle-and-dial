@@ -76,6 +76,8 @@ the worker is installed it gives the browser a list of what to fetch without it
   opens.
 - **The copy is never ahead of the site.** The page comes from the site whenever the site answers in time, so a new
   build shows the first time the app opens after it, not the second.
+- **It has each page under its short address** (`/about`), the one the site's links use since 31 December 2026, and answers
+  an older link to `/about.html` with it too, as GitHub Pages does.
 
 A file the page needs with no connection goes in `kept()` in `tools/app.py`; one the page asks for while it plays must
 have a route in `src/sw.js` that leaves the worker out. `tools/test_app.js` fails when either is missing.

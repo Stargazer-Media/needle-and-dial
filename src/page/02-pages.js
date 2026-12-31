@@ -7,9 +7,9 @@
    a link from elsewhere, sends it here to do the same (tools/site_pages.py). */
 const OVER = $('#over'), UNDER = { y: 0, at: null }; // the sheet they're on; and the radio's page: how far down it was, and the place on it to go to
 const PAGE_SAY = 700, PAGE_WAIT = 20000; // ms before it says it's getting one, and that it couldn't
-const pageLinks = () => [...document.querySelectorAll('a[href*=".html"]:not([href*="//"])')];
-const fileOf = (href) => href.split(/[?#]/)[0].replace(/\.html$/, ''); // the site answers to either
-const pageLink = (href) => [...pageLinks(), ...document.querySelectorAll('.follow a[href="feed.xml"]')].find((a) => fileOf(a.href) === fileOf(href)); // the radio's own link to it: only a page that has one opens here, and the RSS feed, which has a page's look (tools/feed.py)
+const pageLinks = () => [...document.querySelectorAll('a[href]')].filter((a) => /^[\w-]+(#|$)/.test(a.getAttribute('href'))); // a page's address is its name alone
+const addressOf = (href) => href.split(/[?#]/)[0].replace(/\.html$/, ''); // the site answers to that too, as in older links
+const pageLink = (href) => [...pageLinks(), ...document.querySelectorAll('.follow a[href="feed.xml"]')].find((a) => addressOf(a.href) === addressOf(href)); // the radio's own link to it: only a page that has one opens here, and the RSS feed, which has a page's look (tools/feed.py)
 const plain = (e) => !(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey); // a press that asks for no window or tab of its own
 // Under a sheet that lies over it, the page can't scroll, and what its scrollbar took stays empty, so nothing on it moves.
 function holdPage() {
@@ -21,7 +21,7 @@ function holdPage() {
 function openPage(href, again) {
   const link = pageLink(href); let frame = OVER.querySelector('iframe');
   if (!link || !OVER.showModal) return false;
-  const name = link.textContent || link.getAttribute('aria-label'), key = fileOf(link.getAttribute('href')), was = frame && frame.contentDocument, t0 = performance.now(); let doc = was;
+  const name = link.textContent || link.getAttribute('aria-label'), key = addressOf(link.getAttribute('href')), was = frame && frame.contentDocument, t0 = performance.now(); let doc = was;
   if (frame && OVER.dataset.key === key) { const there = frame.contentWindow; if (/#./.test(href)) there.location.replace(href); else there.scrollTo(0, 0); return true; }
   const note = (say) => { if ($('#overNote').textContent !== say) $('#overNote').textContent = say; };
   dlog(`${name}, over the radio`); note('');
@@ -76,7 +76,7 @@ addEventListener('popstate', (e) => {
   freshen();
 });
 if (APP.matches) {
-  const at = history.state && history.state.over, named = /^#([\w-]+\.html)$/.exec(location.hash);
+  const at = history.state && history.state.over, named = /^#([\w-]+)\.html$/.exec(location.hash);
   if (at) openPage(at, true); // loaded again with a page over it
   else if (named) { history.replaceState(null, '', location.pathname + location.search); openPage(new URL(named[1], location.href).href); }
 }

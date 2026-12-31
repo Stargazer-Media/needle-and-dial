@@ -23,6 +23,7 @@ const http = require('http');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
 const noPopups = require('./no_popups.js');
+const { pages } = require('./serve.js');
 let PNG;
 try { ({ PNG } = require('pngjs')); } catch (e) { PNG = null; }
 const AXE = fs.readFileSync(path.join(path.dirname(require.resolve('axe-core/package.json')), 'axe.min.js'), 'utf8');
@@ -79,8 +80,7 @@ async function labelInName(page, cdp) {
 const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40); return b; })();
 
 (async () => {
-  const types = { '.html': 'text/html', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.json': 'application/json', '.xml': 'application/xml', '.css': 'text/css' };
-  const server = http.createServer((req, res) => { const f = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname === '/' ? '/' + path.basename(htmlPath) : new URL(req.url, 'http://x').pathname)); if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); }).listen(0);
+  const server = http.createServer(pages(root, path.basename(htmlPath))).listen(0);
   const base = `http://localhost:${server.address().port}/`;
   const browser = noPopups(await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] }));
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -323,7 +323,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   // the one for an address the site doesn't have, through the same axe-core rules on a desktop and a phone, light and
   // dark, with no sideways scroll, no script error and nothing below the footer. tools/test_site_pages.py checks their
   // links, policy and counts; this, that they stay usable.
-  for (const name of ['about.html', 'updates.html', 'credits.html', '404.html']) {
+  for (const name of ['about', 'updates', 'credits', '404']) {
     for (const [w, h] of [[1440, 900], [360, 740]]) {
       for (const scheme of ['light', 'dark']) {
         const sctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, ...(w < 500 ? { isMobile: true, hasTouch: true } : {}) });

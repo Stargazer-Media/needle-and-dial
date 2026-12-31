@@ -3,6 +3,8 @@
 its own, the logo's building in the page's inks (DESIGN.md; "print", in src/stations.json), over its text on plain paper,
 and each is static: its content policy lets nothing run but the line that puts it over the radio in the app (IN_APP) and,
 on Updates, a few that show each post from its day on (SHOW). tools/build.py writes them into dist/ beside the radio's page.
+A page's address is its file's name without .html (the owner, 31 Dec 2026), and GitHub Pages answers to either, so a link
+shared with it still leads there.
 
   about.html      what Needle & Dial is, how the schedule works, where the sound comes from, what is synthetic, what
                   plays, and where the code is. The stations are listed on the radio's own page, and not here too (the owner,
@@ -34,7 +36,7 @@ from ndlib import FEED, ROOT, SITE, TABLE, date_week, feed_link, follow, head_ca
 
 esc = html.escape
 BANDS = ['AM', 'FM', 'SW']
-PAGES = [('about.html', 'About'), ('updates.html', 'Updates'), ('credits.html', 'Credits')]
+PAGES = [('about', 'About'), ('updates', 'Updates'), ('credits', 'Credits')]  # by address
 ARCHIVE = 'https://archive.org/details/'
 NUMBER = dict(enumerate(['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen']))
 
@@ -183,7 +185,8 @@ def sections(body):
 
 # In the app a page lies over the radio (src/page/02-pages.js), so one the app is opened on, by a link from elsewhere, gives
 # way to the radio, which puts it there. Without that the app would have no radio in it: its links back open another window.
-IN_APP = "if(top===self&&matchMedia('(display-mode: standalone)').matches)location.replace('./#%s')"
+# The .html, which nobody sees, tells the radio that it's a page, not a place on its own.
+IN_APP = "if(top===self&&matchMedia('(display-mode: standalone)').matches)location.replace('./#%s.html')"
 
 
 def top(name):
@@ -202,13 +205,13 @@ def foot():
 
 def page(name, title, desc, body, listed):
     """One page: its poster, with its title and the first paragraph (.lede) on it, then its text. One that isn't among PAGES
-    (404.html) is shown for an address at any depth, so its links start at the site's root."""
-    key, lost = name.split('.')[0], name not in dict(PAGES)
+    (404) is shown for an address at any depth, so its links start at the site's root."""
+    lost = name not in dict(PAGES)
     posters = poster_css() + '\n' if ' data-key="' in body else ''  # the stations', where it shows them
     lede, _, text = body.partition('</p>')
     robots = '' if listed else '<meta name="robots" content="noindex">\n'
     canonical = f'<link rel="canonical" href="{esc(SITE["url"] + name)}">\n'
-    ground, _, _, ink = PRINT['pages'][key]
+    ground, _, _, ink = PRINT['pages'][name]
     out = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -222,7 +225,7 @@ def page(name, title, desc, body, listed):
 {feed_link()}
 <link rel="manifest" href="app.webmanifest">
 {robots}{'' if lost else canonical}<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>{page_inks(key)}{posters}{CSS}</style>
+<style>{page_inks(name)}{posters}{CSS}</style>
 </head>
 <body>
 {top(name)}
@@ -259,13 +262,13 @@ def about(k, pd):
 <h2>One schedule for everyone</h2>
 <p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
 <h2>Where the sound comes from</h2>
-<p>Every program and every record streams from its page on the Internet Archive, and the radio links each one to its page: the site itself serves only the stations' announcements, jingles{', newscasts, weather and alerts' if wx and warned else ', newscasts and weather' if wx else ' and newscasts'}. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, the Ron Bowser–John Dunning Project, the Suspense Project, the Whistler Project, the Joe Hehn Memorial Collection, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits.html">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
+<p>Every program and every record streams from its page on the Internet Archive, and the radio links each one to its page: the site itself serves only the stations' announcements, jingles{', newscasts, weather and alerts' if wx and warned else ', newscasts and weather' if wx else ' and newscasts'}. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, the Ron Bowser–John Dunning Project, the Suspense Project, the Whistler Project, the Joe Hehn Memorial Collection, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
 <h2>What plays</h2>
 <p>Recordings their uploaders shared, under the license each gives where there is one: the radio names it, with the credit it asks for. On the Jukebox and the Gramophone, records published in {pd} or earlier, which are out of copyright in the US. On Nocturne, works published in {pd + 5} or earlier, in recordings their performers put in the public domain or under Creative Commons.</p>
 <p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="https://github.com/Stargazer-Media/needle-and-dial/blob/main/docs/screens.md">the code says which, and why</a>, station by station. 558, 87.9 and 6925 play pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
 <h2>What's synthetic</h2>
 <p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written}</p>
-{warned}<p>Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits.html#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
+{warned}<p>Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
 <h2>When something's wrong</h2>
 <p>Press Report by email, under the program's title, while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
 <h2>The code</h2>
@@ -696,7 +699,7 @@ def address_page(f, there, last):
 
 # A page the site had until 31 Dec 2026, and where it sends whoever has its address: What doesn't air counted what's kept off
 # the air, station by station. The code says it (docs/screens.md), so About links that instead (the owner).
-MOVED = {'left-off.html': 'about.html'}
+MOVED = {'left-off': 'about'}
 SENDS = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -716,11 +719,11 @@ def write_pages(dist):
     pd, last = years(k)
     listed = SITE['listed']
     pages = {
-        'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd), listed),
-        'updates.html': page('updates.html', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed),
-        'credits.html': page('credits.html', 'Credits', 'Where every recording on Needle & Dial comes from, station by station.', credits(k, pd), listed),
-        '404.html': page('404.html', 'Nothing on this frequency', 'A page that isn\'t here.',
-                         '<p class="lede">There\'s no page at this address. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False),
+        'about': page('about', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd), listed),
+        'updates': page('updates', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed),
+        'credits': page('credits', 'Credits', 'Where every recording on Needle & Dial comes from, station by station.', credits(k, pd), listed),
+        '404': page('404', 'Nothing on this frequency', 'A page that isn\'t here.',
+                    '<p class="lede">There\'s no page at this address. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False),
     }
     for old in [d for d in dist.iterdir() if d.is_dir() and re.fullmatch(r'[\d.]+', d.name)]:
         shutil.rmtree(old)
@@ -729,7 +732,7 @@ def write_pages(dist):
         (dist / f).mkdir()
         (dist / f / 'index.html').write_text(out.replace('<meta charset="utf-8">\n', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{policy(out)}">\n', 1), encoding='utf-8')
     for name, body in pages.items():
-        (dist / name).write_text(body, encoding='utf-8')
+        (dist / f'{name}.html').write_text(body, encoding='utf-8')
     for name, to in MOVED.items():
-        (dist / name).write_text(SENDS % {'to': to, 'title': dict(PAGES)[to]}, encoding='utf-8')
+        (dist / f'{name}.html').write_text(SENDS % {'to': to, 'title': dict(PAGES)[to]}, encoding='utf-8')
     return {n: len(b.encode()) for n, b in pages.items()}

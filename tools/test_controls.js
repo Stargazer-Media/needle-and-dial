@@ -15,9 +15,9 @@ const path = require('path');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
 const noPopups = require('./no_popups.js');
+const { pages } = require('./serve.js');
 
 const root = path.join(__dirname, '..', 'dist');
-const TYPES = { '.html': 'text/html', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.js': 'text/javascript' };
 const SCREENS = { phone: [390, 844], tablet: [820, 1180], desk: [1440, 900] };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // A minute of silence, for every recording the page asks the Archive for.
@@ -164,9 +164,9 @@ const CHECKS = [
   ['a page opened while the radio plays takes a tab of its own, and leads back to it', ['desk'], async ({ ctx, page }) => {
     await page.evaluate(() => { window.__same = true; });
     const still = () => page.evaluate(() => window.__same && window.SKY.R.on);
-    const [apart] = await Promise.all([ctx.waitForEvent('page'), page.click('footer .pages a[href="about.html"]')]); await apart.waitForLoadState();
-    if (!/about\.html$/.test(apart.url()) || !await still()) return `About opened at ${apart.url()}, the radio ${await still() ? 'on' : 'gone'}`;
-    await apart.click('nav a[href="updates.html"]'); await apart.waitForURL(/updates/); await apart.click('nav li:first-child a');
+    const [apart] = await Promise.all([ctx.waitForEvent('page'), page.click('footer .pages a[href="about"]')]); await apart.waitForLoadState();
+    if (!/\/about$/.test(apart.url()) || !await still()) return `About opened at ${apart.url()}, the radio ${await still() ? 'on' : 'gone'}`;
+    await apart.click('nav a[href="updates"]'); await apart.waitForURL(/\/updates$/); await apart.click('nav li:first-child a');
     if (!await until(async () => await still() && !await scrolled(page), 4000) || ctx.pages().length !== 2) return `Radio didn't go back to the one playing (${ctx.pages().length} tabs)`;
     // A ticket at the end of a new station's post (tools/site_pages.py), which waits for its day, is brought out here for Laugh Line
     await apart.evaluate(() => { const a = document.querySelector('.tune'); a.closest('article').hidden = false; a.setAttribute('href', './#1240'); }); await apart.click('.tune');
@@ -175,7 +175,7 @@ const CHECKS = [
     return !await until(async () => await still() && Math.abs((await boxOf(page, '#legal')).y) < 60, 4000) && `the privacy link left #legal ${Math.round((await boxOf(page, '#legal')).y)} px off`;
   }],
   ['with the radio off, a page opens in the same tab, and so does the way back', ['desk'], async ({ ctx, page }) => {
-    await page.evaluate(() => window.SKY.power(false)); await page.click('footer .pages a[href="credits.html"]'); await page.waitForURL(/credits/);
+    await page.evaluate(() => window.SKY.power(false)); await page.click('footer .pages a[href="credits"]'); await page.waitForURL(/\/credits$/);
     await page.click('.home'); await page.waitForFunction(() => window.SKY);
     return ctx.pages().length > 1 && `${ctx.pages().length} tabs`;
   }],
@@ -287,13 +287,7 @@ const CHECKS = [
 
 (async () => {
   const words = process.argv.slice(2).join(' ').toLowerCase();
-  // As GitHub Pages does, a folder's address gets a slash after it and then the page in it, and one with nothing at it 404.html.
-  const server = http.createServer((req, res) => {
-    const p = decodeURIComponent(new URL(req.url, 'http://x').pathname), at = path.join(root, p), dir = at.startsWith(root) && fs.existsSync(at) && fs.statSync(at).isDirectory();
-    if (dir && !p.endsWith('/')) { res.writeHead(301, { location: p + '/' }); res.end(); return; }
-    const f = dir ? path.join(at, 'index.html') : at, have = f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile();
-    res.writeHead(have ? 200 : 404, { 'content-type': have ? TYPES[path.extname(f)] || 'application/octet-stream' : 'text/html' }); fs.createReadStream(have ? f : path.join(root, '404.html')).pipe(res);
-  }).listen(0);
+  const server = http.createServer(pages(root)).listen(0);
   const base = `http://localhost:${server.address().port}/`;
   const browser = noPopups(await pw.chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] }));
   const runs = CHECKS.flatMap(([name, screens, go]) => screens.map((screen) => ({ name: `${screen}: ${name}`, screen, go }))).filter((r) => r.name.toLowerCase().includes(words));
