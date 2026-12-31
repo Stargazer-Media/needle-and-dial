@@ -23,9 +23,9 @@ const path = require('path');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
 const noPopups = require('./no_popups.js');
+const { TYPES, fileAt } = require('./serve.js');
 
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'nd-app-'));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.xml': 'application/xml', '.css': 'text/css' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(what, f, ms = 20000) {
   for (const t0 = Date.now(); ;) { const v = await f(); if (v) return v; if (Date.now() - t0 > ms) throw new Error(`waited ${ms / 1000} s for ${what}`); await sleep(100); }
@@ -44,8 +44,7 @@ async function serve(root) {
     const note = { path: p, method: req.method, copying: req.headers['cache-control'] === 'max-age=0' && req.headers['sec-fetch-dest'] === 'empty', status: 200 }; // copying: the worker's asking, for the copy
     site.log.push(note);
     if (site.slow[p]) await sleep(site.slow[p]);
-    const f = path.join(site.root, p.endsWith('/') ? p + 'index.html' : p), there = f.startsWith(site.root) && fs.existsSync(f) && fs.statSync(f).isFile();
-    const body = site.put[p] || (there ? fs.readFileSync(f) : null), etag = body && `"${crypto.createHash('md5').update(body).digest('hex')}"`;
+    const f = fileAt(site.root, p), body = site.put[p] || (f ? fs.readFileSync(f) : null), etag = body && `"${crypto.createHash('md5').update(body).digest('hex')}"`;
     note.status = site.status[p] || (!body ? 404 : req.headers['if-none-match'] === etag ? 304 : 200);
     res.writeHead(note.status, { 'content-type': TYPES[path.extname(p) || '.html'] || 'application/octet-stream', 'cache-control': 'max-age=600', ...(etag ? { etag } : {}) });
     res.end(note.status === 200 && req.method !== 'HEAD' ? body : undefined);
@@ -123,25 +122,30 @@ async function installing() {
     return size !== sizes ? `${src} is ${size}, not ${sizes}` : purpose === 'maskable' && g.getImageData(0, 0, 1, 1).data[3] !== 255 ? `${src} doesn't fill its square` : '';
   })), [...m.icons, ...m.screenshots]);
   check(`its ${m.icons.length} icons and ${m.screenshots.length} pictures are the sizes it says`, m.icons.length && off.every((x) => !x), off);
-  const pages = ['index.html', ...copyOf(DIST).files.map(([f]) => f).filter((f) => f.endsWith('.html'))];
+  const pages = ['index.html', ...copyOf(DIST).files.map(([f]) => f).filter((f) => /^[\w-]+$/.test(f)).map((f) => `${f}.html`)];
   const without = pages.filter((f) => { const h = fs.readFileSync(path.join(DIST, f), 'utf8'); return !h.includes('<link rel="manifest" href="app.webmanifest">') || !/Content-Security-Policy" content="[^"]*manifest-src 'self'/.test(h); });
-  check(`each of the site's ${pages.length} pages names it, and may load it`, pages.length === 5 && !without.length, without);
+  check(`each of the site's ${pages.length} pages names it, and may load it`, pages.length === 7 && !without.length, [pages, without]);
   await sleep(1200);
-  check('someone listening in a browser gets no worker and no copy, and is told how to install the app', !(await workers(tab)).length && !(await copies(tab)).length && await shown(tab) === '.app-out', [await workers(tab), await copies(tab), await shown(tab)]);
+  check('someone listening in a browser gets no worker and no copy, and is told of the app', !(await workers(tab)).length && !(await copies(tab)).length && await shown(tab) === '.app-out', [await workers(tab), await copies(tab), await shown(tab)]);
 
-  await until("the browser's offer to install it", () => tab.evaluate(() => !document.querySelector('#appGet').hidden));
+  // How to install it is a page of its own (the_app, in tools/site_pages.py), with a button where the browser offers to.
+  const page = () => tab.evaluate(() => ({ button: !document.querySelector('#get').hidden, says: document.querySelector('#say').textContent, steps: !document.querySelector('.text').hidden }));
+  await tab.click('.app-out a[href="app"]'); await tab.waitForURL(site.url + 'app');
+  await until("the browser's offer to install it", async () => (await page()).button);
   const press = await tab.evaluate(async () => {
     let asked = 0;
-    const e = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { asked++; }, userChoice: Promise.resolve({ outcome: 'dismissed' }) }), b = document.querySelector('#appGet');
+    const e = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { asked++; }, userChoice: Promise.resolve({ outcome: 'dismissed' }) }), b = document.querySelector('#get');
     dispatchEvent(e); b.click(); b.click(); await new Promise((r) => setTimeout(r, 50));
     return { asked, held: e.defaultPrevented, gone: b.hidden };
   });
   check('the install button comes with the offer, and a press takes it up, once', press.asked === 1 && press.held && press.gone, press);
+  await tab.evaluate(() => dispatchEvent(new Event('appinstalled'))); const done = await page();
+  check('once the app is installed, its page says so instead of how to', !done.button && !done.steps && /is installed/.test(done.says), done);
 
   await cdp.send('PWA.install', { manifestId: site.url, installUrlOrBundleUrl: site.url });
   await cdp.send('PWA.openCurrentPageInApp', { manifestId: site.url });
-  await until('the page to move into the app', async () => await shown(tab) === '.app-in').catch(() => {});
-  check('installed and moved into its window, the page says how the app works instead', await shown(tab) === '.app-in', await shown(tab));
+  await until('the page to move into the app', () => shown(tab).catch(() => '').then((s) => s === '.app-in')).catch(() => {}); // it's another page by then: the look can fall between the two
+  check("its page, moved into the app's window, gives way to the radio, which says how the app works", await shown(tab) === '.app-in' && tab.url() === site.url, [await shown(tab), tab.url()]);
   const launch = (url) => cdp.send('PWA.launch', { manifestId: site.url, ...(url ? { url } : {}) });
   await launch();
   const app = await until("the app's window", () => ctx.pages().find((p) => p !== tab && p.url() === site.url));
@@ -157,10 +161,12 @@ async function installing() {
     await until('the needle to get there', async () => await dial() === `1,${want},${site.url}`, 5000).catch(() => {});
     check(`and by a station's address, ${link}, it tunes there as it is`, await dial() === `1,${want},${site.url}` && ctx.pages().length === 2, await dial());
   }
-  await launch(site.url + 'about.html');
-  await until('the page the link names', async () => (await over(app)).page === 'About').catch(() => {});
-  const named = [await over(app), await app.evaluate(() => window.MARK), app.url()];
-  check("and by a link to another of the site's pages, it has that over the radio", named[0].page === 'About' && named[1] === 1 && named[2] === site.url, named);
+  for (const [link, title] of [['about', 'About'], ['updates.html', 'Updates']]) { // the second as links had it until 31 Dec 2026
+    await launch(site.url + link);
+    await until('the page the link names', async () => (await over(app)).page === title).catch(() => {});
+    const named = [await over(app), await app.evaluate(() => window.MARK), app.url()];
+    check(`and by a link to another of the site's pages, ${link}, it has that over the radio`, named[0].page === title && named[1] === 1 && named[2] === site.url, named);
+  }
   await ctx.close(); site.close();
 }
 
@@ -173,9 +179,9 @@ async function pages() {
   await ready(app); await app.evaluate(() => { document.querySelector('#pop').close(); window.MARK = 1; window.SKY.power(true); }); await until('a station', () => app.evaluate(() => !!window.SKY.TUNED));
   const radio = () => app.evaluate(() => ({ plays: window.MARK === 1 && window.SKY.R.on, y: Math.round(scrollY), dial: window.SKY.R.f.AM, focus: document.activeElement.getAttribute('href') || document.activeElement.id, left: !!(history.state || document.querySelector('#over iframe')) }));
   const comes = async (name) => { await until(name, async () => (await over(app)).page === name).catch(() => {}); return over(app); }, goes = async () => { await comes(''); await until('the radio', async () => !(await radio()).left).catch(() => {}); await sleep(300); return radio(); };
-  const frame = () => app.frames().find((f) => f.parentFrame()), foot = (page) => app.click(`footer nav a[href="${page}.html"]`);
+  const frame = () => app.frames().find((f) => f.parentFrame()), foot = (page) => app.click(`footer nav a[href="${page}"]`);
 
-  await app.click('.parts a[href="about.html"]');
+  await app.click('.parts a[href="about"]');
   const call = await app.evaluate(() => window.SKY.TUNED.call); await comes('About'); await until('the bar', async () => (await over(app)).bar.startsWith(call)).catch(() => {});
   const about = await over(app), under = await radio();
   check("in the app, About opens over the radio, which plays on, under a bar with the station's name", about.page === 'About' && about.bar.startsWith(call) && under.plays, [about, under]);
@@ -190,21 +196,29 @@ async function pages() {
   await foot('credits'); await comes('Credits'); const from = (await radio()).y;
   await app.click('#overShut'); back.push(await goes());
   await foot('credits'); await comes('Credits'); await app.goBack(); back.push(await goes());
-  check('Escape, Close and the phone\'s Back each go back to the radio as it was, and leave nothing behind', back.every((r) => r.plays && !r.left) && back[0].focus === 'about.html' && from > 1000 && Math.abs(back[1].y - from) < 3 && Math.abs(back[2].y - from) < 3, [from, back]);
+  check('Escape, Close and the phone\'s Back each go back to the radio as it was, and leave nothing behind', back.every((r) => r.plays && !r.left) && back[0].focus === 'about' && from > 1000 && Math.abs(back[1].y - from) < 3 && Math.abs(back[2].y - from) < 3, [from, back]);
 
   await foot('credits'); const first = await comes('Credits');
-  await frame().click('nav a[href="updates.html"]'); const next = await comes('Updates');
+  await frame().click('nav a[href="updates"]'); const next = await comes('Updates');
   await frame().click('nav a[href="./#radio"]'); const top = await goes();
-  await foot('about'); await comes('About'); await frame().click('footer a[href="./#legal"]'); const note = await goes(), at = await app.evaluate(() => Math.round(document.getElementById('legal').getBoundingClientRect().top));
+  await foot('about'); await comes('About'); await frame().click('main a[href="./#dial"]'); const wall = await goes(), at = await app.evaluate(() => Math.round(document.getElementById('dial').getBoundingClientRect().top));
   check('its links to the other pages open in its place, as one step in the history', next.page === 'Updates' && next.steps === first.steps, [first, next]);
-  check('those to the radio, and to the privacy note under it, go there', top.plays && !top.left && top.y < 5 && note.plays && !note.left && Math.abs(at) < 5, [top, note, at]);
+  check('those to the radio, and to a place on its page, go there', top.plays && !top.left && top.y < 5 && wall.plays && !wall.left && Math.abs(at) < 5, [top, wall, at]);
+  // The fine print, linked in the radio's own foot: two pages, and a part of About.
+  const print = [];
+  for (const [href, title, id] of [['privacy', 'Privacy policy'], ['terms-of-use', 'Terms of use'], ['about#takedown', 'About', 'takedown']]) {
+    await app.click(`footer a[href="${href}"]`); const { page } = await comes(title); let y = 0;
+    if (id) await until('the place on it', async () => { y = await frame().evaluate((i) => (document.readyState === 'complete' ? Math.round(document.getElementById(i).getBoundingClientRect().top) : 1e9), id); return y >= 0 && y < 60; }).catch(() => {});
+    await app.click('#overShut'); const left = await goes(); print.push([page, y, left.plays && !left.left]);
+  }
+  check("the fine print in the radio's foot opens over it too, and Takedown requests at its place on About", print.map(([p]) => p).join() === 'Privacy policy,Terms of use,About' && print.every(([, y, ok]) => ok && y >= 0 && y < 60), print);
   await foot('about'); await comes('About');
   const [away] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), frame().click('footer a[href="https://archive.org/donate"]')]);
   check('and those off the site take a window of their own', away && (await over(app)).page === 'About' && (await radio()).plays, away && away.url());
   // The RSS feed, which a browser shows as a page (tools/feed.py), from the radio's own footer and from a page over it.
   await app.click('#overShut'); await goes(); const windows = ctx.pages().length;
   await app.click('footer .follow a[href="feed.xml"]'); const feed = await comes('Follow by RSS'), playing = await radio();
-  await frame().click('a[href="updates.html"]'); const posts = await comes('Updates');
+  await frame().click('a[href="updates"]'); const posts = await comes('Updates');
   await frame().click('.rss a'); const again = await comes('Follow by RSS');
   await frame().click('a[href="./#radio"]'); const home = await goes();
   check('the RSS feed lies over it too, with its ways to Updates and back, and the radio plays on', [feed, again].every((f) => f.page === 'Follow by RSS') && playing.plays && posts.page === 'Updates' && posts.steps === feed.steps && home.plays && !home.left && ctx.pages().length === windows, [feed, playing, posts, again, home]);
@@ -223,7 +237,7 @@ async function pages() {
   let woke; const plays = async () => { woke = await app.evaluate(() => ({ since: Date.now() / 1000 - window.SKY.SLEEP.touched, held: window.SKY.A.held, paused: window.SKY.A.el.paused })); return !woke.held && !woke.paused; };
   await frame().click('h1'); await sleep(300); await until('the radio to play', plays, 3000).catch(() => {});
   check('a press on it counts as one on the radio, for the sleep timer and for a radio the phone paused', /Paused/.test(bar) && woke.since < 60 && !woke.held && !woke.paused, [bar, woke]);
-  site.down = true; await frame().click('nav a[href="left-off.html"]');
+  site.down = true; await frame().click('nav a[href="credits"]');
   await until('it to say so', async () => /didn’t come/.test((await over(app)).page)).catch(() => {}); const lost = await over(app);
   site.down = false; await app.click('#overShut'); await goes();
   check("one that can't come says so, and the radio plays on", /didn’t come/.test(lost.page) && (await radio()).plays, lost);
@@ -236,7 +250,7 @@ async function pages() {
   await app.click('#overShut'); await app.waitForFunction(() => !window.MARK && window.SKY, null, { timeout: 20000 }).catch(() => {});
   check('a newer build waits until the page is closed', reading.join() === 'Updates,1' && await app.evaluate(() => !window.MARK), reading);
   delete site.put['/version.json'];
-  await app.goto(base + 'updates.html'); await ready(app); const alone = await comes('Updates'), url = app.url();
+  await app.goto(base + 'updates'); await ready(app); const alone = await comes('Updates'), url = app.url();
   await frame().click('nav a[href="./#radio"]'); await comes('');
   check('opened on one of the pages, by a link from elsewhere, the app has it over the radio, in the one window', alone.page === 'Updates' && url === base && (await over(app)).page === '' && ctx.pages().filter((p) => p.url().startsWith(base)).length === 1, [alone, url, ctx.pages().map((p) => p.url())]);
   await ctx.close(); site.close();
@@ -245,15 +259,15 @@ async function pages() {
 // ---- A browser that can't be told what to leave alone; and a tab the app has just been installed from.
 async function tabs() {
   const site = await serve(DIST), ctx = await chrome('other'), tab = ctx.pages()[0];
-  const installed = () => tab.evaluate(() => { dispatchEvent(new Event('appinstalled')); return document.querySelector('#appSay').textContent; });
+  const installed = () => tab.evaluate(() => { dispatchEvent(new Event('appinstalled')); });
   site.put['/sw.js'] = Buffer.concat([Buffer.from('delete self.InstallEvent;\n'), fs.readFileSync(path.join(DIST, 'sw.js'))]);
   await go(tab, site.url);
-  const say = await installed();
+  await installed();
   await until('the log to say so', async () => /the app keeps no copy of the site here/.test(await log(tab))).catch(() => {});
   check('a browser with no static routes gets no worker and keeps no copy, and the log says so', /the app keeps no copy of the site here/.test(await log(tab)) && !(await workers(tab)).length && !(await copies(tab)).length, [await workers(tab), await copies(tab)]);
   delete site.put['/sw.js'];
   await go(tab, site.url); await installed(); await taken(tab, copyOf(DIST).name);
-  check('once the app is installed, the tab says so, and has the copy taken for it', /is installed/.test(say), say);
+  check('once the app is installed, a tab with the radio has the copy taken for it', /installed as an app/.test(await log(tab)));
   await ctx.close(); site.close();
 }
 
@@ -305,9 +319,11 @@ self.addEventListener('message', (e) => { if (e.data) for (const t = Date.now();
   await ready(app);
   const cold = await opens(app);
   check('started with the site down, the app opens from its copy: its type, posters, stations and "please stand by"', whole(cold), cold);
-  await app.goto(base + 'credits.html'); await ready(app);
-  await until('Credits', async () => (await over(app)).page === 'Credits').catch(() => {});
-  check("and so do the site's other pages, over the radio", (await over(app)).page === 'Credits' && app.url() === base, [await over(app), app.url()]);
+  for (const [link, title] of [['credits', 'Credits'], ['about.html', 'About']]) {
+    await app.goto(base + link); await ready(app);
+    await until(title, async () => (await over(app)).page === title).catch(() => {});
+    check(`and so do the site's other pages, over the radio, by ${link}`, (await over(app)).page === title && app.url() === base, [await over(app), app.url()]);
+  }
   await ctx.setOffline(true); await go(app, base);
   const card = await app.evaluate(() => document.querySelector('#card .ptitle').textContent);
   check('with the device offline, the card says so', card === 'This device is offline.', card);
@@ -345,7 +361,7 @@ async function renewing() {
   await taken(app, TWO.name); await until('the old copy to go', async () => (await copies(app)).length === 1).catch(() => {});
   const fetched = site.log.filter((x) => x.copying && x.status === 200).map((x) => x.path).sort(), left = await copies(app);
   const said = (await told()).slice(-3);
-  check('a new build is shown as the app opens, and its copy fetches only what changed', shows === 'two' && fetched.every((p) => ['/', '/about.html', '/posters/whodunit.webp'].includes(p)) && fetched.includes('/about.html') && left.join() === TWO.name, { shows, fetched, left });
+  check('a new build is shown as the app opens, and its copy fetches only what changed', shows === 'two' && fetched.every((p) => ['/', '/about', '/posters/whodunit.webp'].includes(p)) && fetched.includes('/about') && left.join() === TWO.name, { shows, fetched, left });
   check('and the log says so, as it did of the first, each thing once', first.join() === 'the app is taking a copy of the site,the app has its new copy of the site' && said.join() === `the app has its copy of the site,${first.join()}`, [first, said]);
   site.down = true;
   check('with the site down after it, the app opens as the new build', await open() === 'two');

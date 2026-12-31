@@ -213,12 +213,10 @@ h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:
 
 /* How it works, on plain paper, and the colophon in the key ink */
 .about{padding:72px max(var(--gut),(100% - 1240px)/2) 56px}.about h2{margin-bottom:22px}.how{columns:2 400px;column-gap:64px;orphans:3;widows:3}.how h3{break-after:avoid}.how li,.how .sleepset,.how .whole{break-inside:avoid}
-.about h3{font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:28px 0 6px}.legal h3:first-child{margin-top:0}
+.about h3{font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:28px 0 6px}
 .about p{margin:0 0 14px;text-wrap:pretty;max-width:54ch}.about .fine{display:block;margin-bottom:6px}
 .sleepset{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}.sleepset button{background:color-mix(in srgb,var(--key) 12%,var(--paper))}
-.getapp button{min-height:48px;padding:5px 18px;border:0;background:var(--key);color:var(--paper);font-weight:800;cursor:pointer;touch-action:manipulation}.getapp button[hidden]{display:none}#appHow>p{margin-top:12px}
 .credits{list-style:none;margin:0;padding:0}.credits li{padding:9px max(0px,100% - 56ch) 9px 0;border-top:1px solid color-mix(in srgb,var(--key) 35%,var(--paper));font-size:16px;line-height:1.42;text-wrap:pretty}.credits li:first-child{border-top:0}
-.legal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);gap:20px 64px;margin-top:48px;padding-top:32px;border-top:4px solid var(--key)}.legal p{font-size:15px;margin-bottom:11px}.legal-date{grid-column:1/-1}.legal-date+div{grid-row:2/4} /* the longest, beside the other two */.legal code{white-space:nowrap;font:700 14px var(--sans)}
 footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background:var(--grain) var(--key);color:var(--paper);padding:34px max(var(--gut),(100% - 1240px)/2) 52px;font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}footer .pages{display:flex;flex-wrap:wrap;gap:0 26px;margin-bottom:10px}footer .pages a{padding:10px 0;font-weight:800;font-size:18px}
 .follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 -8px} /* the site's accounts on other networks, by their logos, spread as wide as the line over them: beside the rest, or under it where there's no room. White is the one colour all three networks allow */
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:32px;height:32px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
@@ -344,7 +342,6 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
   .rl-days .lg{display:none}.rl-days .sm{display:inline}.rl-pick,.rl-sel{width:100%}
   .rows{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:30px}.band[data-band]{--n:1;gap:20px}.band h3{margin-bottom:-4px}
   .row{grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:0 14px;align-items:start}.rp{grid-row:1/-1}.row>:not(.rc),.rn{grid-column:2}.rp i{padding:5px 2px 4px;font-size:14px;font-stretch:100%}.rn{margin-top:0}.slot{margin-top:6px}.slot small{display:inline;margin-right:2px}.slot .t{display:inline}.slot .t::before{content:" "}
-  .legal{grid-template-columns:minmax(0,1fr);margin-top:28px}.legal-date+div{grid-row:auto}
 }
 /* A taller phone: the call letters across the sheet, the building under them */
 @media(max-width:599px) and (min-height:740px){.poster{--rh:clamp(80px,(100svh - 527px)*.3,112px)}.room{right:0;top:42px;bottom:auto;height:var(--rh)}.art{width:100%;top:calc(44px + var(--rh))}.nogl .art{top:calc(44px + var(--rh) + clamp(0px,(100svh - 780px)*.2,14px))}.num{left:0;right:0;bottom:auto;top:calc(48px + var(--rh));display:flex;align-items:baseline;gap:.3em}.num i{margin-left:auto}}
@@ -401,7 +398,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
       <div class="lbl" aria-hidden="true">Tuning</div>
     </div>
     <p class="engrave"><span id="presetHelp"><span aria-hidden="true"><span class="press">Press a preset to tune. </span>Hold one to save this station.</span><span class="sr">Press a preset to tune its station; hold one to save the station you’re on.</span></span><span id="bankTools" hidden> <button type="button" class="eng-btn" id="presetReset">Reset</button> <button type="button" class="eng-btn" id="presetShare">Share</button></span><span class="undo-box" hidden><span id="undoSay"></span> <button type="button" class="undo" id="undo">Undo</button></span></p>
-    <nav class="parts" aria-label="Further down"><a href="#dial">On the dial</a><a href="#log">Radio Log</a><a href="#how">How it works</a><a href="about.html">About</a></nav>
+    <nav class="parts" aria-label="Further down"><a href="#dial">On the dial</a><a href="#log">Radio Log</a><a href="#how">How it works</a><a href="about">About</a></nav>
   </div>
 </section>
 <p class="hint"><span>Drag the dial or the poster, or turn the tuning knob, to move between stations.</span> <span class="keys">On a keyboard: <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Left arrow"><path d="M5.5 0v3.4H12v3.2H5.5V10L0 5z"/></svg></kbd> <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Right arrow"><path d="M6.5 0v3.4H0v3.2h6.5V10L12 5z"/></svg></kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span> <span class="app-out">The radio can be an app, too: <a href="#apph">put it on your phone or computer</a>.</span></p>
@@ -429,19 +426,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
     <p>Hi-Fi plays a recording as it is. Vintage plays it the way an old table radio would, through a small speaker with no deep notes and no high ones. On an iPhone or iPad the programs always play in Hi-Fi.</p>
     <p>The programs aren't hosted here: every one streams straight from the Internet Archive's servers, which is why the dial goes quiet if archive.org is down. Only the stations' announcements, jingles, newscasts, weather and alerts, made for this site, come from here. If you use this, <a href="https://archive.org/donate" target="_blank" rel="noopener">donate to the Archive</a>.</p>
     <p>If something sounds wrong (a broken recording, a wrong title, a long silence), press Report by email, under the program's title. It writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what's playing already filled in: say what's wrong, and send it. Without a mail app, write to that address with the station, the title and when it aired.</p>
-    <div class="app-out">
-      <h3 id="apph">Put it on your phone or computer</h3>
-      <p>Needle &amp; Dial can be an app on your home screen, dock or taskbar: the same radio, in a window of its own, without the browser's bars. It comes straight from this page, not from an app store.</p>
-      <p class="getapp"><button type="button" id="appGet" hidden>Install the app</button></p>
-      <p id="appSay" hidden></p>
-      <div id="appHow"><ul class="credits" aria-labelledby="apph">
-        <li><strong>Android:</strong> open the browser's menu and press Install app, or Add to home screen.</li>
-        <li><strong>iPhone and iPad:</strong> in Safari, press Share, then View More, then Add to Home Screen. Where there's no Share button, it's in the menu beside the address.</li>
-        <li><strong>Windows, or any computer with Chrome or Edge:</strong> press the install button at the right end of the address bar.</li>
-        <li><strong>Mac with Safari:</strong> in the File menu, choose Add to Dock.</li>
-      </ul>
-      <p>On an iPhone or iPad, and in Safari on a Mac, the app starts with the presets the radio came with, not the ones you've saved in the browser.</p></div>
-    </div>
+    <p class="app-out" id="apph">Needle &amp; Dial can also be <a href="app">an app on your phone or computer</a>.</p>
     <div class="app-in">
       <h3>The app</h3>
       <p>This is the same radio as the one at needleanddial.com, and it takes each new version by itself. On most phones and computers it also keeps a copy of the site, so it opens with no connection, but the programs always come over the internet.</p>
@@ -460,42 +445,16 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
     <h3 id="rightsh">Rights, station by station</h3>
     <ul class="credits" id="rightsList" aria-labelledby="rightsh"></ul>
   </div>
-  <div class="legal" id="legal">
-    <p class="legal-date">Privacy, terms and takedowns, as of <span class="nb">30 December 2026</span>.</p>
-    <div>
-      <h3 id="privacyh">Privacy</h3>
-      <p>There's nothing here to sign up for or sign in to. Needle &amp; Dial has no analytics, no advertising and no cookies, and it runs no server of its own. Nothing you do on the site is sent to us.</p>
-      <p><strong>What stays on your device.</strong> Your browser keeps a few settings in its local storage, so the radio comes back as you left it: the band and frequency you were tuned to, the volume and tone, the sleep timer's setting, your presets, when you first came here (what's new is announced only to those who knew the site before), which of those announcements you've closed, and how long your last five tune-ins took to load (the radio uses that to land on the schedule). With the event log turned on (<code>?debug=1</code> in the address), it keeps the log too. If you've installed the site as an app, the app also keeps a copy of the site's pages, pictures and schedule, so that it opens without a connection. None of this leaves your device unless you share it yourself: the log, or your presets as a link (Share, under the presets), which carries their frequencies and nothing else, after a # that browsers don’t send to the site. Clearing the site's data in your browser removes all of it.</p>
-      <p><strong>Who sees your address.</strong> Like any website's host, two services see your IP address. GitHub serves the site, and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>). The Internet Archive serves every recording you hear, and the radio checks with it from time to time that it is reachable. If you are signed in to the Archive in the same browser, it may tie these requests to your account (<a href="https://archive.org/about/terms.php" target="_blank" rel="noopener">the Archive's terms and privacy policy</a>).</p>
-      <p><strong>Reports.</strong> The Report link on the radio writes an email to reports@needleanddial.com in your mail app, with what was playing filled in: the station, the recording and the time into it, when it aired, and the site's version. Nothing is sent until you send it, and it's treated like any mail to the site's addresses, below.</p>
-      <p><strong>Email.</strong> Mail to the site's three addresses, <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>, <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> and <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, is forwarded to the person who runs the site. They see your address and what you write, use them only to answer you and to act on what you report, and don't share them.</p>
-      <p><strong>Changes.</strong> If the site starts doing anything new with data (counting visits, say), this notice changes first, with a new date.</p>
-    </div>
-    <div>
-      <h3 id="termsh">Terms of use</h3>
-      <p>Needle &amp; Dial is a free, non-commercial radio site. It plays recordings from the Internet Archive on a fixed weekly schedule, charges nothing and carries no advertising.</p>
-      <p><strong>The recordings belong to their owners.</strong> Needle &amp; Dial doesn't host them: each one streams from its page on the Internet Archive, and the radio's card links to that page. Where the Archive lists a license, the card names it, with the credit the license asks for. Listening here gives you no rights in a recording. To use one any other way, follow its license or ask whoever holds the rights.</p>
-      <p><strong>What you'll hear.</strong> The recordings are of their time, and some carry its attitudes. The commercials among them are old ones, and nobody pays for them to play. The pirate stations (558, 87.9 and 6925) play pirate radio as it went out: some of it is crude or offensive, and Needle &amp; Dial endorses none of it. The newscasts and the weather are of a date gone by, which the card gives. An emergency alert is a test, or a notice or a warning from years ago, and says so. There's never one here for today: for that, go by your local stations and your phone. All of these, and the station announcements, are read by synthetic voices.</p>
-      <p><strong>As is.</strong> The site comes as it is, with no promise that it will be up, that a recording will play, or that the schedule will stay the same. A recording can drop off the air when the Archive removes it or when we take it down.</p>
-      <p><strong>Rights holders.</strong> If a recording here is yours and you want it off the air, see <a href="#takedownh">If a recording shouldn't be here</a>.</p>
-      <p><strong>Questions.</strong> Write to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
-      <p><strong>Changes.</strong> These terms can change. The date above says when they last did.</p>
-    </div>
-    <div>
-      <h3 id="takedownh">If a recording shouldn't be here</h3>
-      <p>If you uploaded a recording, or hold the rights to one, and want it off a station, press Report by email on the radio's card while it plays and say it's a rights problem, or write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a> with the station, the title and when it aired. It will be taken off the schedule. That part is on us, not the Archive. Removing the file from the Archive itself is a separate request to them, and <a href="https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/" target="_blank" rel="noopener">they explain how to make it</a>.</p>
-    </div>
-  </div>
 </section>
 </main>
 <div id="sr" class="sr" aria-live="polite"></div>
-<footer><div><nav class="pages" aria-label="Pages"><a href="about.html">About</a><a href="updates.html">Updates</a><a href="credits.html">Credits</a><a href="left-off.html">What doesn't air</a><a href="https://archive.org/donate" target="_blank" rel="noopener">Donate to the Internet Archive</a></nav>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. Audio and metadata: Internet Archive contributors, Old Time Radio Researchers, LibriVox, the Great 78 Project, the Live Music Archive tapers, Musopen and the netlabels credited on air. Station announcements and newscasts: synthetic voices made with Kokoro. <a href="#legal">Privacy, terms and takedowns</a>.</div>
+<footer><div><nav class="pages" aria-label="Pages"><a href="about">About</a><a href="updates">Updates</a><a href="credits">Credits</a><a href="https://archive.org/donate" target="_blank" rel="noopener">Donate to the Internet Archive</a></nav>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. Audio and metadata: Internet Archive contributors, Old Time Radio Researchers, LibriVox, the Great 78 Project, the Live Music Archive tapers, Musopen and the netlabels credited on air. Station announcements and newscasts: synthetic voices made with Kokoro. <a href="privacy">Privacy policy</a> · <a href="terms-of-use">Terms of use</a> · <a href="about#takedown">Takedown requests</a>.</div>
 __FOLLOW__</footer>
 </div>
 
 <dialog class="over" id="over"><div class="pv"><b id="overCall">Off</b><span class="pv-note" id="overSay"></span><button type="button" id="overShut">Close</button></div><p class="wait" id="overNote" role="status"></p></dialog>
 
-<dialog class="pop" id="pop"><div id="popIn"></div><div class="pop-foot"><button type="button" id="popShut">Close</button><a href="updates.html#past">More in Updates</a></div></dialog>
+<dialog class="pop" id="pop"><div id="popIn"></div><div class="pop-foot"><button type="button" id="popShut">Close</button><a href="updates#past">More in Updates</a></div></dialog>
 
 <div class="dbg" id="dbg" hidden><div class="dbg-h"><b>Debug log</b><button id="dbgShare" type="button" hidden>Share</button><button id="dbgCopy" type="button">Copy</button><button id="dbgClear" type="button">Clear</button></div><pre id="dbgLog"></pre></div>
 

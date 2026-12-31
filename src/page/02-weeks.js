@@ -37,7 +37,7 @@ async function loadWeeks(list) {
   while (n > 1 && list[n - 1].src && weekStart(weekOf(list[n - 1].from)) - WEEK_LEAD > at) n--;
   LATER.push(...list.slice(n)); list = list.slice(0, n);
   const box = $('#wait'), show = (m) => { $('#waitNote').textContent = m; box.hidden = false; };
-  if (location.protocol === 'file:') { show('Opened as a file, the page can’t fetch its schedule from beside it. Serve the folder instead (python3 -m http.server -d dist) and open the page from there.'); return new Promise(() => {}); }
+  if (location.protocol === 'file:') { show('Opened as a file, the page can’t fetch its schedule from beside it. Serve the folder instead (node tools/serve.js) and open the page from there.'); return new Promise(() => {}); }
   const slow = setTimeout(() => show('This week’s schedule is still on its way. The radio is ready the moment it arrives.'), 4000);
   const naps = new Set(), wake = () => { for (const early of [...naps]) early(); }, seen = () => { if (!document.hidden) wake(); };
   const nap = (sec) => new Promise((ok) => {

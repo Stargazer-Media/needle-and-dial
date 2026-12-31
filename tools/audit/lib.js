@@ -8,18 +8,18 @@ const zlib = require('zlib');
 let pw;
 try { pw = require('playwright-core'); } catch (e) { pw = require('playwright'); }
 const noPopups = require('../no_popups.js');
+const { TYPES, fileAt } = require('../serve.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const DIST = path.join(ROOT, 'dist');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.txt': 'text/plain' };
 
 // Serves a folder the way GitHub Pages does: text gzipped when the browser asks for it, the rest as it is, and
 // range requests answered. Resolves to { base, close }.
 function serve(root = DIST) {
   root = path.resolve(root);
   const server = http.createServer((req, res) => {
-    const p = decodeURIComponent(new URL(req.url, 'http://x').pathname), f = path.join(root, p === '/' ? 'index.html' : p);
-    if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+    const f = fileAt(root, new URL(req.url, 'http://x').pathname);
+    if (!f) { res.writeHead(404); return res.end(); }
     const type = TYPES[path.extname(f)] || 'application/octet-stream', buf = fs.readFileSync(f);
     const h = { 'content-type': type, 'cache-control': 'max-age=600', 'accept-ranges': 'bytes' };
     const range = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');

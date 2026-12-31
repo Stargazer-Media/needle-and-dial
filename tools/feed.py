@@ -82,13 +82,19 @@ def out_by(t, entries):
     return [p for p in posts(entries) if p['live'] <= t]
 
 
+def name_of(post):
+    """A post's name in the feed (guid), by which a reader knows whether it has shown it: its address as it was until 31 Dec
+    2026, with .html, so that no reader shows the first posts again."""
+    return f"{SITE['url']}updates.html#{post['at']}"
+
+
 def feed(t, entries, listed):
-    """feed.xml. A post's address is also its name (guid), by which a reader knows whether it has shown it."""
+    """feed.xml."""
     news = out_by(t, entries)
     items = ''.join(f"""<item>
 <title>{plain(p['title'])}</title>
-<link>{SITE['url']}updates.html#{p['at']}</link>
-<guid>{SITE['url']}updates.html#{p['at']}</guid>
+<link>{SITE['url']}updates#{p['at']}</link>
+<guid isPermaLink="false">{name_of(p)}</guid>
 <pubDate>{email.utils.format_datetime(p['live'], usegmt=True)}</pubDate>
 <description>{esc(whole(p), quote=False)}</description>
 </item>
@@ -134,7 +140,7 @@ def write_feed(dist):
 def missing(live, t, entries):
     """The posts that are out at t and aren't in live, a feed's text."""
     there = {g.text for g in ET.fromstring(live).iter('guid')}
-    return [p for p in out_by(t, entries) if f'{SITE["url"]}updates.html#{p["at"]}' not in there]
+    return [p for p in out_by(t, entries) if name_of(p) not in there]
 
 
 def live_feed(tries=3, wait=20, home=SITE['url']):
