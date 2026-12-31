@@ -515,7 +515,7 @@ def updates(t, entries):
     ahead = sorted((e for e in news if e['live'] > t and e.get('soon')), key=lambda e: e['date'])
     live = lambda e: f' data-live="{e["live"].timestamp():.0f}"'  # noqa: E731
     head = lambda title: f'<header><h2>{title}</h2><p class="rss"><a href="{FEED}">{logo("RSS")}Follow by RSS</a></p></header>'  # noqa: E731
-    return ('<p class="lede">What\'s new on the dial, newest first.</p>'
+    return ('<p class="lede">What\'s new on the dial.</p>'
             + (head('Coming up') + '<div id="soon">' + ''.join(article(e, live(e), way=lambda e: '') for e in ahead) + '</div>' if ahead else '')
             + head('So far') + '<div id="past">' + ''.join(article(e, live(e) + f' id="{e["at"]}"' + (' hidden' if e['live'] > t else '')) for e in news) + f'</div><script>{SHOW}</script>')
 
