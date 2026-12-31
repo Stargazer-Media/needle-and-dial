@@ -328,10 +328,10 @@ def main():
         json.dump({'note': "The Jukebox's Easter records (catalog.py), which wait for Easter Sunday: research/easter/build.py puts them on the air.",
                    'e': [row for _, _, row in ea]}, f, ensure_ascii=False, indent=1)
         f.write('\n')
-    # What the build left out, and why, for the site's list of what doesn't air (tools/site_pages.py): counts only, so
-    # no title the screen holds is written out.
+    # What the build left out, and why, for whoever wants to know what doesn't air (docs/screens.md): counts only, so no
+    # title the screen holds is written out.
     with open(os.path.join(HERE, 'left-out.json'), 'w', encoding='utf-8') as f:
-        json.dump({'note': ('Sides the Jukebox build (catalog.py) leaves out, by reason, for the site\'s list of what doesn\'t air: '
+        json.dump({'note': ('Sides the Jukebox build (catalog.py) leaves out, by reason: '
                             'caricature, the Library\'s "ethnic characterizations" genre; heard, held after the owner listened; title, a slur or a '
                             'minstrel-show word in the title (held.json); troupe, minstrel troupes and blackface acts, by performer; the rest, '
                             'files that are missing, silent, cut off at the Archive, too short or long, of a year outside 1900 to 1925, or a '
