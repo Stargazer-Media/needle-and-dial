@@ -1,5 +1,5 @@
 {
- "note": "The stations' weather, by the day it airs in each station's own city: a report a station, 'file|seconds|date', its recording on the weather-audio branch, where its voice ends, and the date it's about. Put here by tools/weather/approve.py once Matt has OK'd it (docs/weather.md).",
+ "note": "The stations' weather, by the day it airs in each station's own city: a report a station, 'file|seconds|date', its recording on the weather-audio branch, where its voice ends, and the date it's about. Put here by tools/weather/approve.py once the owner has OK'd it (docs/weather.md).",
  "d": {
   "2027-01-11": {
    "whodunit": "wx-whodunit-2027-01-11-2bf545df01.mp3|19.79|1954-01-11",

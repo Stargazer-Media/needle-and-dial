@@ -9,7 +9,7 @@ const TK = { timer: 0, media: 0 };
 const sched = (p) => { const lag = (A.loop && A.len ? wantPos() : nowS() - A.t0) - p; return `${Math.abs(lag).toFixed(1)} s ${lag >= 0 ? 'behind' : 'ahead of'} the schedule`; };
 // The debug log's heartbeat, every 30 s while the radio is on (tools/check_log.js reads it).
 function beat() { const el = A.el, k = A.keep; dlog(`still here: ${A.kind} at ${here().toFixed(1)} s${A.kind === 'media' ? ', ' + sched(here()) : ''}, ${el.paused ? 'PAUSED' : 'playing'}, ready ${el.readyState}${k ? ', keep-alive ' + (k.paused ? 'PAUSED' : 'on') : ''}, engine ${A.ctx.state}, ticks ${TK.timer}/${TK.media}`); }
-// The sleep timer (Matt's calls of 9 Dec 2026): with the radio on and nobody touching it for an hour, the sound fades
+// The sleep timer (the owner's calls of 9 Dec 2026): with the radio on and nobody touching it for an hour, the sound fades
 // over half a minute and the radio turns off, as if its power key were pressed; play, the power key or the lock screen's
 // play brings it back, and the card says the timer turned it off. Night only, the setting it comes with: from 10 PM to
 // 6 AM by the listener's own clock, the hour counting from 10 PM at the earliest, so someone listening through the

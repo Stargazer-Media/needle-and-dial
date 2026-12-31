@@ -1,4 +1,4 @@
-{"note": "KOTW's days with programs chosen for them, Matt's OK of each (tools/kotw_week.py, CHOSEN): a day's blocks, from and to (Central), how each is laid out (its blocks()), and its shows, each with its episode's date or a part of its recording's name, or alone for the one the usual rules pick. They take their hours from the day's usual blocks, and no other day has their episodes first.",
+{"note": "KOTW's days with programs chosen for them, the owner's OK of each (tools/kotw_week.py, CHOSEN): a day's blocks, from and to (Central), how each is laid out (its blocks()), and its shows, each with its episode's date or a part of its recording's name, or alone for the one the usual rules pick. They take their hours from the day's usual blocks, and no other day has their episodes first.",
 "days": {
 "2027-03-31": [
  ["19:00", "20:00", "music", [["clay", "2010-03-31"]]]],

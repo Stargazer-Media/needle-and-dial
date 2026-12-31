@@ -162,7 +162,7 @@ some: the next recording puts back those it should keep. When a file is in neith
 Build, "N of the M newscasts the page's weeks name are neither on the news-audio branch nor on the site", and nothing
 publishes, a takedown included. So first take the lost newscasts off their week (below), which lets everything else
 publish. Then record them again: Actions, Record the news, Run workflow, with their days. Each recording gets a new name, so
-Matt hears it and `tools/news/approve.py` lists it ([news.md](news.md)) before it airs, and
+the owner hears it and `tools/news/approve.py` lists it ([news.md](news.md)) before it airs, and
 `python3 tools/snapshot.py --add news --week <Monday>` puts it into a week already drafted; pin that week again.
 
 The stations' weather is kept the same way, on the `weather-audio` branch, and named by `catalog/weather.json`, so the
@@ -196,7 +196,7 @@ listening through may still hear it.
 ## Act on a takedown or a report
 
 Rights holders and listeners report through the Report link on the radio's card, or by mail to reports@ or
-takedown@needleanddial.com (general questions go to info@), forwarders to Matt's inbox; a held file's reason names a
+takedown@needleanddial.com (general questions go to info@), forwarders to the owner's inbox; a held file's reason names a
 mailed report by its date, never the sender's address; the page's "If a recording shouldn't be here" note sends
 rights holders there. Since 7 Dec 2026 the link writes an email to reports@ in the listener's mail app (no GitHub
 account needed), with what was playing when it was pressed already filled in below the listener's own words: the

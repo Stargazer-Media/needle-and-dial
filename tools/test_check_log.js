@@ -173,7 +173,7 @@ const timed = (from, lag = 0.1, beat = lag) => (ev) => {
 // The same log pasted through a chat app: a header on each message, lines cut between messages.
 {
   const clean = synth(), lines = clean.split('\n'), out = [];
-  let msg = '[11/26/2026 2:31 PM] Matt Forney: ';
+  let msg = '[11/26/2026 2:31 PM] A Listener: ';
   for (let i = 0; i < lines.length; i++) {
     const L = lines[i];
     if (i % 53 === 0) out.push(msg + L); // a message starting on a whole line
@@ -182,7 +182,7 @@ const timed = (from, lag = 0.1, beat = lag) => (ev) => {
   }
   const a = check(clean), b = check(out.join('\n'));
   expect('chat paste: same verdict and counts', b.ok === a.ok && b.changes === a.changes && Math.abs(b.stretch.dur - a.stretch.dur) < 1e-6, b);
-  const cutAtSpace = clean.replace('\n' + clean.split('\n').find((l) => /\[bg\] still here/.test(l)), (m) => m.replace(' [bg]', '\n[11/26/2026 2:31 PM] Matt Forney: [bg]'));
+  const cutAtSpace = clean.replace('\n' + clean.split('\n').find((l) => /\[bg\] still here/.test(l)), (m) => m.replace(' [bg]', '\n[11/26/2026 2:31 PM] A Listener: [bg]'));
   expect('chat paste: a cut at the space after the time', check(cutAtSpace).ok, check(cutAtSpace));
 }
 // The screen lighting up for a few seconds doesn't end the run; a long look does, and so does a reload.

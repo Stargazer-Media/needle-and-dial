@@ -1,7 +1,7 @@
 # The stations' weather
 
 Twelve stations give the weather of their own city, on the same date in the year one of their shows comes from, as
-WEMP's news and weather go by Art Bell's 1999 (Matt's calls of 27 Dec 2026, in place of the old idea of a live and local
+WEMP's news and weather go by Art Bell's 1999 (the owner's calls of 27 Dec 2026, in place of the old idea of a live and local
 station with the listener's own city). It starts on Monday 11 January 2027, with WEMP's and KOTW's news. This is how a
 report gets from NOAA's records to the air. WEMP's and KOTW's own weather goes with their news ([news.md](news.md)), and
 6925 has no city to give it for.
@@ -23,7 +23,7 @@ report gets from NOAA's records to the air. WEMP's and KOTW's own weather goes w
 
 Ten of the twelve have a year that shares 2027's calendar (1909, 1915, 1926, 1937, 1954, 1965, 1971 and 2010), so a
 report's weekday is the listener's too. 2007 and the Jukebox's years don't, and their reports name no weekday. The reasons
-in full, and the picks that came close, are in the doc Matt approved, [A show and a year for each station's
+in full, and the picks that came close, are in the doc the owner approved, [A show and a year for each station's
 weather](https://claude.ai/artifact/RuzYpzjk2nknYXhgWbbM5H).
 
 ## A station's copy
@@ -108,9 +108,9 @@ The recordings are on a branch of their own, `weather-audio` (`tools/weather/she
 days still to air and the last three weeks, with a file a station (`KEY.json`) that gives each report's text, its copy's
 hash, its recording and where its voice ends. Each run replaces the branch with what it keeps, so it has no history.
 
-## Matt's read, then the air
+## The owner's read, then the air
 
-Matt hears the first day of a batch whole, and as many of the rest as he likes, on a review page: a ticket a report, in its
+The owner hears the first day of a batch whole, and as many of the rest as he likes, on a review page: a ticket a report, in its
 station's inks, with what NOAA recorded that day under its words. A mark stays with the recording it was made on. A day's
 recordings go in one file, since an artifact holds 512 files at most, so a batch of any length is one page.
 
@@ -121,7 +121,7 @@ Once he's OK'd them:
 
     python3 tools/weather/approve.py --days 2027-01-11..2027-02-28
 
-lists each day's reports in `catalog/weather.json` (a pull request, merged by Matt), each as `file|seconds|date`: the
+lists each day's reports in `catalog/weather.json` (a pull request, merged by the owner), each as `file|seconds|date`: the
 recording, where its voice ends, and the date it's about. One goes in only as recorded from its copy as it stands. The
 weekend job's snapshot of a week takes in the week's days, and the Sunday before them, whose evening it still is in
 Los Angeles and Houston when the week opens in New York (`tools/ndlib.py weather_week`). The build fetches the files they name
@@ -141,4 +141,4 @@ The first covers 11 January to 28 February 2027, as WEMP's and KOTW's news does.
    1 March leaves out.
 2. `facts.py --save`, then `reports.py` until it finds nothing, and `sounds.py` for the words that would come out wrong.
 3. A pull request with the copy, which records it. Then `listen.py --off`, and another push for any that need it.
-4. Matt hears some of them and OKs them, `approve.py` puts them in the same pull request, and he merges it.
+4. The owner hears some of them and OKs them, `approve.py` puts them in the same pull request, and he merges it.

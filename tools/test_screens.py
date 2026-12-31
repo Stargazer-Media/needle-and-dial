@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """The slur screens fail closed (audit S3, 2 Dec 2026): with their private term list missing, 6925's
 research/numbers/curate.py, the Jukebox's research/jukebox/catalog.py and the library build's screened parts
-(research/library/build.py gramophone and freeform, 5 Dec; its radio and Christmas parts have no list, Matt's call)
+(research/library/build.py gramophone and freeform, 5 Dec; its radio and Christmas parts have no list, the owner's call)
 stop with an error that names --no-screen, before they write anything, and so does tools/screen.py, the check of every screened catalog, which also flags what a
 list names without printing the word, and warns when the Jukebox's and the Gramophone's shared list differ. The troupe
 rule is the same in the Jukebox's builder and in the check. (The lists stay outside the repository, so this runs
@@ -28,7 +28,7 @@ for script, args, env, outs in [('research/numbers/curate.py', [], 'ND_SCREEN', 
     if touched:
         fails.append(f'{script} wrote {", ".join(touched)} before stopping')
 
-# The library build's radio and Christmas parts have no word list (Matt, 5 Dec 2026): it asks for one only for the
+# The library build's radio and Christmas parts have no word list (the owner, 5 Dec 2026): it asks for one only for the
 # parts that have one.
 sys.path.insert(0, os.path.join(ROOT, 'research', 'library'))
 import build  # noqa: E402
@@ -75,7 +75,7 @@ for who, want in [('Minstrels [Victor Records group]', True), ('Imperial Minstre
     if bool(screen.TROUPE.search(who)) != want:
         fails.append(f'the troupe rule {"missed" if want else "caught"} {who}')
 
-# Matt's holds stand without the lists: no record held for the Jukebox or the Gramophone is in that station's
+# The owner's holds stand without the lists: no record held for the Jukebox or the Gramophone is in that station's
 # catalogs (its holiday records included) unless he has cleared it, and none is both held and cleared.
 for st in ('jukebox', 'gramophone'):
     h = json.load(open(os.path.join(ROOT, 'research', st, 'held.json'), encoding='utf-8'))
@@ -87,7 +87,7 @@ for st in ('jukebox', 'gramophone'):
     aired = (set(h['ids']) - set(h.get('cleared', {}))) & on
     if aired:
         fails.append(f'{st}: {len(aired)} held records in the catalog, e.g. {sorted(aired)[0][:40]}')
-    # A record Matt keeps for a season plays only then: never in the year-round catalog, and a Christmas one is
+    # A record the owner keeps for a season plays only then: never in the year-round catalog, and a Christmas one is
     # among the holiday records. It's an item, or one file of an item ("item/file") whose other sides play all year.
     keys = lambda es: {k for p in (e.split('|') for e in es) for k in (p[0], p[0] + '/' + p[1])}
     year_round = keys(json.load(open(os.path.join(ROOT, 'catalog', f'{st}.json'), encoding='utf-8'))['e'])

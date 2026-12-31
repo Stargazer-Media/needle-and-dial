@@ -10,7 +10,7 @@ content, so a piece recorded again is a new file. A piece that runs past the mos
 (newscopy.budget) is read again a little quicker, up to SPEED_MOST; one still too long is listed as over, to cut. Each
 piece is recorded with a seed from its voice and text, so recording it again gives the same reading. With --keep, a
 piece the store already has from the copy as it stands is kept as it is, file and all, so a day where one piece changed
-is recorded again in that piece alone, and the others stay the recordings Matt has heard.
+is recorded again in that piece alone, and the others stay the recordings the owner has heard.
 
 Runs in a GitHub Action (.github/workflows/news.yml), which can reach Kokoro's weights on Hugging Face, and writes
 OUT/<file>.mp3 and OUT/manifest.json: each day's pieces, with the text read, the copy's hash, the file, its length,

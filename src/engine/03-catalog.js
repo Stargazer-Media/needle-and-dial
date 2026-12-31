@@ -7,7 +7,7 @@
 // (research/jukebox/catalog.py part_sets: each Library of Congress side is its own item): see joinParts.
 const jukeItems = (e) => (e || []).map((x) => { const [id, f, d, y, t, a, pt, ps] = x.split('|'); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number), ps } : {}); });
 const OTR = ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']; // the old-time radio stations, each a crate a week
-// The mark the Gramophone's sermons share (Matt's call of 27 Dec 2026: one a week, holidays included). Each week's crate of
+// The mark the Gramophone's sermons share (the owner's call of 27 Dec 2026: one a week, holidays included). Each week's crate of
 // its sacred records carries one (tools/ndlib.py sacred_crate), which buildWeek plays halfway through their hour, unless
 // the week's season has its own, of which holTargets plays one a week. It's due SERMON_LEAD s before the half hour, the
 // record before it running up to four minutes past that, and the hour's sweepers and weather coming in as well.
@@ -26,13 +26,13 @@ function parseCatalog(C) {
   }));
   // The old-time commercials (catalog/ads.json). Its first ones (e), "file|seconds|title", or "file|seconds" in a week drafted
   // before they had titles, play in WEMP's breaks too. The 1940s to 60s ones the survey found (fl, research/spots/picks_otr.json;
-  // Matt's call of 10 Dec 2026) are for the old-time radio stations' alone, which draw on them all (otrads): a week drafted before
+  // the owner's call of 10 Dec 2026) are for the old-time radio stations' alone, which draw on them all (otrads): a week drafted before
   // those came has the first ones by themselves, and plays as it did.
   P.ads = C.ads.e.map((e) => { const [f, d, t] = sp(e); return Object.assign({ k: 'ad', id: C.ads.i, f, d: +d, t: t || adName(f) }, t ? { g: t.split(': ')[0] } : {}); });
   P.otrads = P.ads.concat(spotsOf(C.ads.fl));
   // A record in parts ends its line with its place in the set ("1/2", "2/2"): see joinParts.
   P.g78 = C.gramophone.e.map(e => { const [id, f, d, y, t, a, pt] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record' }, pt ? { part: pt.split('/').map(Number) } : {}); });
-  // The Gramophone's sacred records (s: its hymns, sacred songs and spirituals, Matt's call of 6 Dec 2026), which play
+  // The Gramophone's sacred records (s: its hymns, sacred songs and spirituals, the owner's call of 6 Dec 2026), which play
   // only in its Sunday-morning hour: the hours (w, seconds into the week, as tools/blocks.py works them out in Eastern
   // time) come in a week of program blocks, from the week of 4 Jan 2027. Out of the way of what walks the lists, as brk is.
   // Its Sunday-hour records (s): a line's eighth field marks a title's versions (g), or a sermon (SERMON), and a week's
@@ -55,7 +55,7 @@ function parseCatalog(C) {
     // A block's series (Rocket's nonfiction, 'b' in its catalog): apart, for the block's hours alone (blockTargets).
     P[key] = out.filter((x) => !x.blk);
     P['blk_' + key] = out.filter((x) => x.blk);
-    // Program blocks (tools/blocks.py; Matt's calls of 6 Dec 2026, from the week of 4 Jan 2027): the week's prime time,
+    // Program blocks (tools/blocks.py; the owner's calls of 6 Dec 2026, from the week of 4 Jan 2027): the week's prime time,
     // a night a window of the evening ('n': its start a, its end e and how late it may run x, seconds into the week)
     // with its episodes in order, a known original slot's with its mark (at), and the weekend marathons the same
     // way. Each is marked (gr), so it's no part of the rotation's crate (crateLeftOff). nightTargets plays them.
@@ -63,7 +63,7 @@ function parseCatalog(C) {
   }
   // Story Hour's stories, each a program: a story, or a story read in parts (its files marked n/of after the writer,
   // research/library/build.py), its parts in order, back to back, and none of it if a part is held out ('whole'). A
-  // part carries its story's name after the mark (bk), which the page gives the whole program (Matt's report of 8 Dec
+  // part carries its story's name after the mark (bk), which the page gives the whole program (the owner's report of 8 Dec
   // 2026: A Christmas Carol showed as its first part); a week drafted before the name was there has none.
   // From a crate ('o', tools/ndlib.py story_crate, from the week of 7 Dec 2026) they play in the crate's order, each
   // story marked ('crate') so holding out a file keeps it.
@@ -82,7 +82,7 @@ function parseCatalog(C) {
   // the schedule gives its break (fx: nightTargets plays it there; the rotation fills the air between).
   P.night_storytime = (C.storytime.n || []).map((nt) => ({ a: nt.a, e: nt.e, x: nt.x, g: nt.g, items: nt.p.map((q) => { const [f, d, t, a] = sp(q.e); return { k: 'prog', id: q.i, f, d: +d, t, a: a || q.n || '', x: 'LibriVox', gr: 1, fx: q.s }; }) }));
   P.poems = C.storytime.p.flatMap(s => s.e.map(e => { const [f, d, t, a] = sp(e); return { k: 'poem', id: s.i, f, d: +d, t, a }; }));
-  // Its children's poems (research/library/build.py CHILDREN_POEMS, Matt's call of 7 Dec 2026), for its children's hour.
+  // Its children's poems (research/library/build.py CHILDREN_POEMS, the owner's call of 7 Dec 2026), for its children's hour.
   Object.defineProperty(P, 'kidPoems', { value: new Set(C.storytime.pk || []), enumerable: false }); // out of the way of what walks the lists, as brk is
   // And the hours themselves, [start, end]: a week whose Easter stories leave one no room for its own has it all the same.
   Object.defineProperty(P, 'kidHours', { value: (C.storytime.n || []).filter((nt) => nt.g === 'kids').map((nt) => [nt.a, nt.x]), enumerable: false });
@@ -157,7 +157,7 @@ function parseCatalog(C) {
   if (Hc) {
     const K = Hc.k || 'xm';
     for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) if (Hc[key]) P['hol_' + key] = (Hc[key].s || []).flatMap((s) => s.e.map((e) => { const [f, d, t, y, k] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.n, y, hk: k === 'ny' ? 'ny' : K }; }));
-    // A station's countdown serials (c: Rocket's two, Matt's call of 5 Dec 2026), a chapter a day to Christmas Eve: cdTargets.
+    // A station's countdown serials (c: Rocket's two, the owner's call of 5 Dec 2026), a chapter a day to Christmas Eve: cdTargets.
     for (const key of ['whodunit', 'midnight', 'rocket', 'saddle', 'laugh']) if (Hc[key] && Hc[key].c) P['cd_' + key] = Hc[key].c.map((c) => ({ series: c.n, at: c.at, from: c.from, eps: c.e.map((e, i) => { const [f, d, t, y] = sp(e); return { k: 'prog', id: c.i, f, d: +d, t, a: c.n, y, hk: 'xm', cd: 1, n: i + 1, of: c.e.length }; }) }));
     if (Hc.storytime) {
       // A story read in parts (ser: A Christmas Carol) plays whole and in order, on Christmas Eve; each part carries the
@@ -169,7 +169,7 @@ function parseCatalog(C) {
     // they have one, in a field after (Palm Sunday's, pa, beside Easter's), and a sermon's mark (g) in one after that.
     if (Hc.gramophone) P.hol_g78 = Hc.gramophone.e.map((e) => { const [id, f, d, y, t, a, pt, k, g] = sp(e); return Object.assign({ k: 'music', id, f, d: +d, y, t, a, x: '78 rpm record', hk: k || K }, pt ? { part: pt.split('/').map(Number) } : {}, g ? { g } : {}); });
     if (Hc.jukebox) P.hol_juke = jukeItems(Hc.jukebox.e).map((x, i) => Object.assign(x, { hk: sp(Hc.jukebox.e[i])[8] || K }));
-    // Nocturne's works of the season (Matt's call of 5 Dec 2026), each a program of its movements: holTargets plays a
+    // Nocturne's works of the season (the owner's call of 5 Dec 2026), each a program of its movements: holTargets plays a
     // work whole, as the regular rotation does.
     if (Hc.nocturne && C.nocturne) P.hol_nocturne = Hc.nocturne.w.map((w) => Object.assign(workOf(w, K), { hk: K, d: w.t.reduce((a, e) => a + +sp(e)[1], 0) }));
     if (Hc.tapers) P.hol_shows = Hc.tapers.s.map((s) => ({ meta: { a: s.a, y: s.d, v: s.v, c: s.c, id: s.i }, nye: s.nye, hk: Hc.k || 'ny', items: s.t.map((e, i) => { const [f, d, t] = sp(e); return { k: 'prog', id: s.i, f, d: +d, t, a: s.a, y: s.d, x: s.v + (s.c ? ', ' + s.c : ''), n: i + 1, of: s.t.length, hk: Hc.k || 'ny' }; }) }));

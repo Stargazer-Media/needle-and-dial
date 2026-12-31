@@ -4,7 +4,7 @@
 
 Radio Caroline, Radio Northsea and Radio Atlantis broadcast in Dutch for part of the day, some of it with DJs whose names
 are English (Ron Dolman and Dennis King, 7 January 1973), so a tape's name doesn't always tell (ships.py). 558 airs both,
-and a title says when its tape is in Dutch; the Dutch ones move to a station of their own one day (Matt, 27 Dec 2026). A
+and a title says when its tape is in Dutch; the Dutch ones move to a station of their own one day (the owner, 27 Dec 2026). A
 tape this finds to be in Dutch is marked in fixes.json ("dutch").
 
 Of each of their tapes from 1970 to 1980 this takes stretches of WINDOW seconds spread evenly over it, finds the voices in

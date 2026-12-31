@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""The site's RSS feed (Matt, 29 Dec 2026: "an easy way to allow people to follow the site without signing up for
+"""The site's RSS feed (the owner, 29 Dec 2026: "an easy way to allow people to follow the site without signing up for
 anything"): the Updates page's posts (src/updates.json), for an RSS reader. tools/build.py writes it beside the page.
 
   feed.xml   the posts that are out, newest first, each whole, with its picture and its place on Updates. Every page's head
@@ -36,7 +36,7 @@ ATOM, XHTML = 'http://www.w3.org/2005/Atom', 'http://www.w3.org/1999/xhtml'
 AGENT = 'needle-and-dial feed check (github.com/Stargazer-Media/needle-and-dial)'
 
 # What a browser shows of it (feed.css, below, hides the rest): a page like the others beside the radio (site_pages.page), with
-# the posts as Updates has them (Matt, 31 Dec 2026, on a window as high as a big monitor, which was mostly empty). It's XHTML,
+# the posts as Updates has them (the owner, 31 Dec 2026, on a window as high as a big monitor, which was mostly empty). It's XHTML,
 # which a reader passes over, as RSS lets a feed carry what's in a namespace of its own.
 SHOWN = """<div xml:lang="en">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Follow by RSS · Needle &amp; Dial</title>

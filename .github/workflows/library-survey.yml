@@ -14,18 +14,18 @@ on:
         required: false
         default: ''
       week:
-        # The weekly measuring run (Matt's go-ahead of 18 Dec 2026): a Monday, YYYY-MM-DD, the week after next. WEMP's
+        # The weekly measuring run (the owner's go-ahead of 18 Dec 2026): a Monday, YYYY-MM-DD, the week after next. WEMP's
         # week is drafted as it would be, from the weeks before it in catalog/wemp.json (tools/wemp_week.py --check), and
         # the recordings it plays that the clocks survey hasn't measured join its sample (research/wemp/week_plan.py):
         # their shows' parts run, each measuring all its recordings again with them, and Limbaugh's stings with his.
         # The recordings nobody has listened through yet are, for where their hosts go to a break and come back
         # (research/kotw/measure.py, the wemptalk parts; 24 Dec 2026).
         # Every recording it plays is measured for its level too (tools/loudness_survey.js). Once that's saved, the week
-        # is drafted for the air (Matt's go-ahead of 19 Dec 2026, "make WEMP's week build itself"): Leykis's station
+        # is drafted for the air (the owner's go-ahead of 19 Dec 2026, "make WEMP's week build itself"): Leykis's station
         # breaks found (research/wemp/leykis_find.py --cuts), the listening page's clips for the week's days where a
         # finder can't decide, the week into catalog/wemp.json from WEMP's first week on, checked as the Saturday chain
         # will draft it (tools/test_next_week.py), and saved to the branch the run is on.
-        # KOTW's week goes the same way beside it, from KOTW's first week on (Matt's pick of 25 Dec 2026: 11 January, with
+        # KOTW's week goes the same way beside it, from KOTW's first week on (the owner's pick of 25 Dec 2026: 11 January, with
         # WEMP): its recordings nobody has measured go through the kotwclocks parts (research/kotw/unmeasured.py), and it's
         # laid out on what they find (tools/kotw_points.py, tools/kotw_week.py), unless the catalog has it already, laid
         # out by a session that read its breaks (docs/weekly.md).
@@ -291,7 +291,7 @@ jobs:
       files: research/library/*.json.gz research/library/*.md research/wemp/clocks_sample.json research/wemp/talk_sample.json research/kotw/clocks_sample.json catalog/measurements.json
       message: 'Library survey results [skip ci]'
 
-  # The week drafted for the air, from what's just been saved: Leykis's station breaks found from Matt's calls (his
+  # The week drafted for the air, from what's just been saved: Leykis's station breaks found from the owner's calls (his
   # airchecks' breaks cut), the listening page's clips for the week's days where the finders can't decide (a day not
   # checked keeps WEMP's clock), and the week into catalog/wemp.json from WEMP's first week on (tools/wemp_week.py:
   # before then, or once the week has its snapshot, it says so and drafts nothing). The week is drafted and checked

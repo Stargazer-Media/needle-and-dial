@@ -3,7 +3,7 @@
 """What KOTW's candidate shows are: a few minutes of a few recordings of each, written down by a speech recognizer.
 
 Many of the small stations' shows are known only by a host's name or by letters (WJZM's GMC, TWT and CIR), and whether a
-show plays records, runs commercials or says whose town it's in decides if it suits KOTW. Matt can't hear them all (his
+show plays records, runs commercials or says whose town it's in decides if it suits KOTW. The owner can't hear them all (his
 word of 18 Dec 2026), so this reads the last round in research/kotw/listen.json, a list of [what it is, the Archive's
 item] (the rounds before it have been heard), takes the opening and two later stretches of each item's longest MP3, and
 writes down what is said there, with how much of each stretch is speech: a stretch of music mostly isn't. A round may ask
@@ -21,13 +21,13 @@ every word's place and how loud each fiftieth of a second is, counted from the e
 the last check before a week airs ("look" in place of "stop" or "return": where should this one go?); {"spelled": [[442.8,
 "stop"]]}, the same edges spelled out: the letters heard either side of each, whole and as it airs, by a recognizer that
 knows no words, since the others write a word they can tell must be coming even when its end, or all of it, is on the
-other side of the cut (Matt heard hosts cut off at stops the others had passed, 24 Dec 2026), with how loud it is; {"apart": [[442.8,
+other side of the cut (the owner heard hosts cut off at stops the others had passed, 24 Dec 2026), with how loud it is; {"apart": [[442.8,
 "stop"]]}, the voices and the music there taken apart, how loud each is and what each second sounds like, speech, singing or
-music: is the host's voice in front at a stop, or a song that hasn't ended (Matt heard five stops in the middle of one that
+music: is the host's voice in front at a stop, or a song that hasn't ended (the owner heard five stops in the middle of one that
 the others had passed, 24 Dec 2026)? {"around": [[424, 456]]}, stretches from and to in seconds with all of that at once, for a
 break nobody has looked at yet: every word's place, the letters of the voices alone, how loud the voices and all the rest are
 each 25th of a second, what it sounds like, and the voices and the rest drawn; {"pictures": [442.8]}, the sound for some seconds either side of each of those, drawn: where a
-song really ends, or a voice runs on, which the words don't say (Matt heard two songs stopped short that way, 24 Dec 2026);
+song really ends, or a voice runs on, which the words don't say (the owner heard two songs stopped short that way, 24 Dec 2026);
 and {"through": true}, the whole recording heard, and its outline written down, for the show's clock: the first words of
 each minute, the sentences that say where a show breaks, what time it is or what's coming, and the stretches with no
 words in them.

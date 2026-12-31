@@ -175,7 +175,7 @@ async function checkAll(files, opts = {}) {
   return Object.assign(s, { items, late: late.reduce((n, id) => n + byItem.get(id).length, 0), requests: o.requests, minutes: (o.now() - t0) / 60000, budget: o.budget });
 }
 
-// The check split across machines (audit P3; Matt's call of 6 Dec 2026, when 10,286 files outran one machine's 50
+// The check split across machines (audit P3; the owner's call of 6 Dec 2026, when 10,286 files outran one machine's 50
 // minutes by 737): part i of n takes its share of the Archive items, the biggest first, each to the part with the
 // fewest requests so far (an item's files and its metadata), so the parts take about as long, and every machine works
 // out the same split from the same catalog. Each part keeps the check's own pace, so n parts ask the Archive n times as

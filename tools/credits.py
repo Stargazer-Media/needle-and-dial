@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Who wrote what (Matt, 26 Dec 2026): how much of the project each Claude model has written, and how much people have,
+"""Who wrote what (the owner, 26 Dec 2026): how much of the project each Claude model has written, and how much people have,
 going by who last wrote each line. For his records, and for anyone curious how the site was made.
 
   python3 tools/credits.py     counts what's committed, and writes credits/share.csv, each writer's share at the end of
@@ -25,7 +25,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHARE, PARTS, THREADS = 'credits/share.csv', 'credits/parts.csv', 'credits/threads.csv'
-CENTRAL = ZoneInfo('America/Chicago')  # the days are Matt's, wherever this runs
+SWAPS = '.git-blame-ignore-revs'  # the commits that only swap one word for another everywhere, which GitHub's blame passes over too
+CENTRAL = ZoneInfo('America/Chicago')  # the days are the owner's, wherever this runs
 HUMAN = 'Human'
 
 # The part of the project a file belongs to: the first of these that fits its path. A file in None doesn't count: this
@@ -78,7 +79,9 @@ class History:
         for commit in log.decode('utf-8', 'replace').split('\x1e')[1:]:
             sha, parents, author, credit = commit.split('\x1f')
             self.commits[sha] = parents.split(' ')[0], author, credit
-        self.bots = [x for sha, (_, author, _) in self.commits.items() if author.endswith('[bot]') for x in ('--ignore-rev', sha)]
+        swaps = ROOT / SWAPS
+        swaps = set(re.findall(r'^[0-9a-f]{40}', swaps.read_text(encoding='utf-8'), re.M)) if swaps.exists() else set()
+        self.passed = [x for sha, (_, author, _) in self.commits.items() if author.endswith('[bot]') or sha in swaps for x in ('--ignore-rev', sha)]
         log = git('log', '-m', '--no-renames', '--name-only', '--format=%x1e%H', 'HEAD')
         self.changed = collections.defaultdict(set)  # by file: the commits it's different after than before
         for commit in log.decode('utf-8', 'replace').split('\x1e')[1:]:
@@ -119,8 +122,8 @@ class History:
     def blame(self, commit, path):
         """How many of a file's lines, as a commit left it, each commit wrote. A line that has only moved since, within
         its file or from another, or been set further in or out, is still by the one that wrote it, and so is one that a
-        bot has changed (a version number, by dependabot). A file that isn't text has none."""
-        blame = git('blame', '-w', '-M', '-C', '--porcelain', *self.bots, commit, '--', path)
+        bot has changed (a version number, by dependabot) or a commit in SWAPS. A file that isn't text has none."""
+        blame = git('blame', '-w', '-M', '-C', '--porcelain', *self.passed, commit, '--', path)
         return collections.Counter() if b'\0' in blame else collections.Counter(LINE.findall(blame))
 
 

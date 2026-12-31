@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """KOTW's hour, laid out: where each recording stops for the station's news, weather and commercials, and when it goes on.
 
-Matt's calls of 11 Dec 2026: every hour NND News Radio, at least a minute of commercials and a minute of weather, "then
+The owner's calls of 11 Dec 2026: every hour NND News Radio, at least a minute of commercials and a minute of weather, "then
 adding commercials and fillers as necessary so the programming fits within hour-long blocks". And his marks on KOTW's
 first clips (23 Dec 2026): a show is never stopped in the middle of a segment. So a show stops where its own breaks were
 (tools/kotw_points.py), and one of records between two songs too; a show with none of those plays through; and the breaks

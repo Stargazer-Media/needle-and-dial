@@ -459,7 +459,7 @@ up = c['v']['avemaria']
 gone = ndlib.sacred_crate({**glib, 's': [e for e in glines if ndlib._sacred_key(e) != up]}, k + 1, None, c['v'])
 later = [x for x in sorted(order_av, key=ndlib._hash) if x != up and ndlib._hash(x) > ndlib._hash(up)]
 check(gone['v']['avemaria'] == (later[0] if later else order_av[0] if order_av[0] != up else order_av[1]), 'a version gone since: the next one in its order plays')
-# Its sermons (Matt's call of 27 Dec): one opens every crate, in the order they're listed, the next once one has aired; in
+# Its sermons (the owner's call of 27 Dec): one opens every crate, in the order they're listed, the next once one has aired; in
 # a week that doesn't air it (a season with its own, a week without the hour) it stays up next; and the other records come
 # as they would without it. One gone since: the first.
 talks = [sline(f'se{n}', 'a.mp3', 200, f'Sermon {n}', g='sermon') for n in (2, 0, 1)]

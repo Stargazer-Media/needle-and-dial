@@ -1,9 +1,9 @@
 // src/page/19-popup.js, part of the page's own script (audit M9): the pop-up that says what's new, once: every new station and every major feature, from the moment it goes live.
 // SPDX-License-Identifier: MPL-2.0
-/* What's new, in a box over the radio (Matt, 27 Dec 2026). An update in src/updates.json that has one (popup; which have
+/* What's new, in a box over the radio (the owner, 27 Dec 2026). An update in src/updates.json that has one (popup; which have
    to is in docs/adding-a-station.md) shows it to whoever opens the page on its day, or has it open already as it goes
-   live, if they knew the site before (Matt, 28 Dec): not on a first visit (POP_FIRST), nor to anyone who first came once
-   its day had begun, to whom it was never new. A day is the most it shows for (Matt, 28 Dec; POP_DAYS, in
+   live, if they knew the site before (the owner, 28 Dec): not on a first visit (POP_FIRST), nor to anyone who first came once
+   its day had begun, to whom it was never new. A day is the most it shows for (the owner, 28 Dec; POP_DAYS, in
    tools/site_pages.py): one left up after that goes by itself. Once closed, it never comes back in that browser. The
    radio plays on under it.
    A station's waits until the station is on this page's dial, which it comes on by itself at its first minute: one whose

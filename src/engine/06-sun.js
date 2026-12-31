@@ -2,7 +2,7 @@
 // src/engine/06-sun.js, part of the schedule engine (src/engine.js): the sun over Ottumwa, Iowa, which decides who has
 // 840 on the dial.
 //
-// Matt's calls of 9 Dec 2026: 840 carries two stations, as it did for many a small town. By day it's KOTW, a full-service
+// The owner's calls of 9 Dec 2026: 840 carries two stations, as it did for many a small town. By day it's KOTW, a full-service
 // daytimer licensed to Ottumwa, Iowa (a Class D station on a clear channel, which may be on the air only from local
 // sunrise to local sunset); by night it's WEMP, a New York clear channel in news and talk, whose signal comes in once
 // the daytimer is off. Each day of programming is timed to Ottumwa's actual sunrise and sunset that day ("each day of
@@ -11,7 +11,7 @@
 // before sunset, as its license would have it; from then to the next sign-on, 840 is WEMP's.
 // The times are NOAA's solar calculator's (the equations of its spreadsheet, after Meeus): the moment the top of the
 // sun meets the horizon, 0.833° below it for refraction and the sun's semidiameter, at Ottumwa's coordinates.
-// tools/test_sun.js holds them to Matt's figures and to published tables, which differ among themselves by a minute or
+// tools/test_sun.js holds them to the owner's figures and to published tables, which differ among themselves by a minute or
 // two (each takes its own coordinates and refraction).
 const OTTUMWA = Object.freeze({ lat: 41.0161, lon: -92.4114 });
 const rad = (d) => (d * Math.PI) / 180, deg = (r) => (r * 180) / Math.PI;

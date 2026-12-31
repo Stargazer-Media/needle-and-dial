@@ -3,10 +3,10 @@
 """The count of who wrote what (tools/credits.py): python3 tools/test_credits.py
 
 Counted on small histories made here, each in a folder of its own: a line is by whoever wrote it last, not by whoever
-moved it or set it further in; a commit is the model's it names, a person's when it isn't Claude's, and nobody's when
-it's a bot's; every kind of file counts under its part, or not at all; each day is counted once, as it ended in
-Chicago; and the work of the threads stands under the lines. A clone without its history is refused, and so is a row of
-credits/threads.csv that can't be read, the repository's own among them.
+moved it, set it further in, or swapped a word in it; a commit is the model's it names, a person's when it isn't
+Claude's, and nobody's when it's a bot's; every kind of file counts under its part, or not at all; each day is counted
+once, as it ended in Chicago; and the work of the threads stands under the lines. A clone without its history is refused,
+and so is a row of credits/threads.csv that can't be read, the repository's own among them.
 """
 import collections
 import contextlib
@@ -98,10 +98,10 @@ with project():
     check(parts, [['Part', 'Counted in', 'Total', 'Opus 5.5 %', 'Opus 5.6 %', 'Human %'], ['Everything', 'lines', '10', '80.0', '20.0', '0.0'],
                   ['Page', 'lines', '10', '80.0', '20.0', '0.0']], 'a line that moved, or was set further in, is by whoever wrote it')
 
-# Whose a commit is. Claude's merges don't always name a model, and Matt merges on GitHub, where nothing does.
+# Whose a commit is. Claude's merges don't always name a model, and the owner merges on GitHub, where nothing does.
 with project():
     commit('Opus 5.5', MONDAY, {'tools/a.py': lines('Named', 1), '.github/workflows/ci.yml': ['      - uses: actions/checkout@v6 # the only line about it']})
-    commit('mattforney', MONDAY, {'tools/b.py': lines('By a person', 2)})
+    commit('a-person', MONDAY, {'tools/b.py': lines('By a person', 2)})
     commit('Opus 5.6', MONDAY, {'tools/c.py': lines('Named, and later', 3)})
     commit('dependabot[bot]', MONDAY, {'.github/workflows/ci.yml': ['      - uses: actions/checkout@v7 # the only line about it']})
     commit('github-actions[bot]', MONDAY, {'tools/made.txt': lines('Made by a program', 50)})
@@ -109,13 +109,23 @@ with project():
     git('checkout', '-q', '-b', 'side', 'HEAD~2')
     commit('Haiku 5.5', TUESDAY, {'tools/e.py': lines('On a branch', 10)})
     git('checkout', '-q', 'main')
-    git('merge', '-q', '--no-ff', '-m', 'Merge pull request #1', 'side', by='mattforney', when=TUESDAY)
+    git('merge', '-q', '--no-ff', '-m', 'Merge pull request #1', 'side', by='a-person', when=TUESDAY)
     merge = git('rev-parse', 'HEAD')[:7]
     share, parts, _ = count()
     check(parts[0][3:], ['Opus 5.5 %', 'Opus 5.6 %', 'Haiku 5.5 %', 'Human %'], 'a column for each model, in the order they came, and no bot')
     check(parts[2], ['Tools', 'lines', '20', '5.0', '35.0', '50.0', '10.0'], "a person's commit, one of Claude's without a model, a program's lines and a merge on GitHub")
     check(parts[3], ['Set-up', 'lines', '1', '100.0', '0.0', '0.0', '0.0'], "a version number that dependabot raised is still its writer's")
     check([row[:3] for row in share[1:]], [['2026-12-22', merge, '21'], ['2026-12-21', git('rev-parse', 'HEAD^')[:7], '11']], "a branch's work counts from the day it's merged")
+
+# A commit that only swaps one word for another everywhere, listed as one, makes no line its own; one that isn't listed does.
+for listed in (True, False):
+    with project():
+        commit('Opus 5.5', MONDAY, {'tools/a.py': lines('Said by the baker', 6)})
+        commit('Opus 5.6', TUESDAY, {'tools/a.py': lines('Said by the owner', 6)})
+        write({credits.SWAPS: ['# a word swapped', git('rev-parse', 'HEAD') if listed else '']})
+        _, parts, _ = count()
+        said = dict(zip(parts[0], parts[2], strict=False))
+        check(said.get('Opus 5.6 %', '0.0'), '0.0' if listed else '100.0', f"a word swapped by a commit that's {'' if listed else 'not '}listed")
 
 # Every kind of file counts under its part, or not at all.
 PARTS = {

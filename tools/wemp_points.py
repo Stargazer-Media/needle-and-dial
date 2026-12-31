@@ -3,14 +3,14 @@
 """A show on its own points: its recordings cut where its own breaks were, each piece due, in seconds after the start
 of its slot, where the show came back (src/engine/06-talk.js, "A show on its own points").
 
-Matt's call of 11 Dec 2026: real clocks can't be had for shows long off the air, so measure the recordings and make
-our own; the engine's change approved 12 Dec. Rush Limbaugh's first (Matt's notes of 12 Dec 2026). The Archive has his
+The owner's call of 11 Dec 2026: real clocks can't be had for shows long off the air, so measure the recordings and make
+our own; the engine's change approved 12 Dec. Rush Limbaugh's first (the owner's notes of 12 Dec 2026). The Archive has his
 show as his website's podcast, an hour a file, the breaks cut out, but his going-to-commercial sting is still in it
 under his voice. research/wemp/stings.py found it in every file of the beta's days (research/library/stings_<show>
 .json.gz, each file's best matches: the sting at r 0.55 to 0.86, nothing else above 0.25). An hour's file has it five
 times, at each of his four breaks and closing the hour at the file's end (2005's second hour of 23 Dec four times).
 Where a sting ends, his segment ended and a break began, so each stretch between two is a segment of his, played whole,
-and the breaks go between them, his hour on the air as Matt remembers it:
+and the breaks go between them, his hour on the air as the owner remembers it:
   - the top of the hour's break, the news and spots, to :06;
   - his first segment from :06, then a break that floated;
   - the segment that ends with the sting nearest 19 minutes into the hour's file ends at :29:30, before the hard
@@ -22,7 +22,7 @@ top of the hour, where the engine stops it for the legal ID and the liner and go
 
 A slot's hour with no file of its own plays the day's first hours again, from the top, on their points.
 
-Art Bell's Midnight in the Desert (Matt's call of 12 Dec 2026, Sunday 10 PM to 1 AM): its Archive recordings are the
+Art Bell's Midnight in the Desert (the owner's call of 12 Dec 2026, Sunday 10 PM to 1 AM): its Archive recordings are the
 three-hour show with the ads cut out, but his bumper music still in where each break was (research/wemp/clocks.py's
 low-energy rate a second, under MUSIC_LEF for MUSIC_MIN seconds or more: in the nine of late 2015, music about 45 and
 93 minutes in, where his hours turned, and between). night() makes its points: each hour of the show an hour of the
@@ -32,22 +32,22 @@ within MARK_NEAR; else the pause nearest it), laid
 out as an hour with no hard break: from :06, the last ending at :59, the two breaks between alike. A cut falls where
 the music starts, so the music opens the segment after the break, as bumper music did.
 
-Imus in the Morning (Matt's notes of 13 Dec 2026): its Archive recordings are KCAA's air, the station's news, traffic,
-weather and spots in among the show. kcaa_labels() learns from Matt's calls on two mornings which recurring stretches
+Imus in the Morning (the owner's notes of 13 Dec 2026): its Archive recordings are KCAA's air, the station's news, traffic,
+weather and spots in among the show. kcaa_labels() learns from the owner's calls on two mornings which recurring stretches
 are KCAA's and which Imus's, kcaa_cuts() cuts each morning's KCAA, and cut_pieces() plays what's left due where it was.
 
-Heather Wade's nights (Matt's notes of 13 and 16 Dec 2026): her breaks' commercials come in pods that recur from night to
-night; pods_model() takes the pods from Matt's calls, pods_cuts() cuts the breaks he heard as he called them and lays the
+Heather Wade's nights (the owner's notes of 13 and 16 Dec 2026): her breaks' commercials come in pods that recur from night to
+night; pods_model() takes the pods from the owner's calls, pods_cuts() cuts the breaks he heard as he called them and lays the
 pods over the others by loudness. Her Midnight in the Desert (his notes of 17 Dec 2026): the recording has her breaks cut
 out, each a join where her bumper music going out is cut to the music coming back; joined() puts it on its own points
 from the joins he heard, two segments an hour, laid out as night() lays an hour.
 
-RM World Travel (Matt's notes of 17 Dec 2026): an hour a file (45:36), its three breaks of commercials at the same
+RM World Travel (the owner's notes of 17 Dec 2026): an hour a file (45:36), its three breaks of commercials at the same
 seconds every week and a fourth cut out of the recording; pods_cuts() finds the commercials he cut in each Saturday's
 hours, hour_points() lays an hour out on its own points.
 
 Any show whose recordings have been listened through (24 Dec 2026): a show stops only where it takes a break itself, never
-in the middle of a sentence or a song (Matt's marks on KOTW's clips, 23 and 24 Dec 2026), and of 56 of WEMP's stops 22
+in the middle of a sentence or a song (the owner's marks on KOTW's clips, 23 and 24 Dec 2026), and of 56 of WEMP's stops 22
 did. research/wemp/breaks.json has each recording's own breaks, from its last word before one to its first sound after it,
 as checked with the voice and the music taken apart; on_breaks() lays a day out on them, whatever show it is.
 """
@@ -64,7 +64,7 @@ MIN_BREAK = 60
 HOUR = 3600
 AGAIN = ' (again, from the top)'  # what a piece's title says where the slot plays the show again
 # A show that starts over once each of its days has aired, and the fewest weeks between a day's two airings. Anyone may play
-# only 29 of Gordon Deal's weekday mornings, and the Archive has no other show for his hour (Matt's call of 25 Dec 2026).
+# only 29 of Gordon Deal's weekday mornings, and the Archive has no other show for his hour (the owner's call of 25 Dec 2026).
 OVER = {'deal': 4}
 FPS = 8000 / 256  # research/wemp/stings.py's frames a second
 
@@ -206,7 +206,7 @@ def night(item, f, secs, title, seams=None, pauses=(), hours=3, marks=()):
 
 
 def joined(item, f, secs, title, joins, hours, per_hour=2):
-    """A recording with the show's breaks cut out, on its own points from where Matt heard each break (joins, seconds
+    """A recording with the show's breaks cut out, on its own points from where the owner heard each break (joins, seconds
     into it): an hour of the show to an hour of the slot (hours, the slot's), its hours turning at every per_hour-th
     join, each segment ending at a join or the recording's end, laid out as hour_dues lays an hour with no hard break
     (from :06, the last ending at :59, the breaks between alike); a slot's hour past the show's plays its first again,
@@ -236,7 +236,7 @@ def joined(item, f, secs, title, joins, hours, per_hour=2):
 def hour_points(item, f, secs, title, cut, joins, h):
     """An hour of a show in a file of its own (RM World Travel's) on its own points in hour h of the slot: the stretches
     cut leaves, the first from :06 and each due where it was after it, but for the breaks cut out of the recording
-    (joins, seconds into it, where Matt heard them), which take what the hour lacks, alike, so its last stretch ends at
+    (joins, seconds into it, where the owner heard them), which take what the hour lacks, alike, so its last stretch ends at
     :59. A cut from the file's start trims it: the hour opens at :06 with what follows (29 Dec 1999's Hendrie, whose
     first three minutes are off the air). The catalog's pieces."""
     joins = sorted(float(j) for j in joins or [] if 0 < j < secs)
@@ -256,7 +256,7 @@ def hour_points(item, f, secs, title, cut, joins, h):
 
 TALK = 2620  # seconds of a night's show an hour of the slot holds, about, as Coast to Coast AM's own clock left it
 HALF, HALF_NEEDS = (1790, 1845), 200  # a break has the half hour's news if it's on before :31 and this long from :29:50 (src/engine/06-talk.js)
-ON_TIME, SHORT = 1800, 90  # the talk before it ends by the half hour (Matt's note of 25 Dec 2026, on one that ran 40 seconds past it) where that leaves no break under this
+ON_TIME, SHORT = 1800, 90  # the talk before it ends by the half hour (the owner's note of 25 Dec 2026, on one that ran 40 seconds past it) where that leaves no break under this
 LONGEST = 720  # seconds: no break is stretched past this for the half hour's news, or left longer in a recording of a station's own air
 
 
@@ -451,10 +451,10 @@ def pieces(item, files, stings, hours):
     return out
 
 
-# Imus in the Morning as KCAA carried it (Matt's notes of 13 Dec 2026). The Archive's recordings of Imus are KCAA's air,
+# Imus in the Morning as KCAA carried it (the owner's notes of 13 Dec 2026). The Archive's recordings of Imus are KCAA's air,
 # two of his four hours from the top of KCAA's hour: its news, traffic, weather and spots at the top of each hour, to
 # Imus's intro at about :06, and its breaks within the hour, its spots, traffic and two-minute news at the half hour.
-# Matt heard the recurring stretches of two mornings (research/wemp/listen.py) and called each one KCAA's, to cut, or
+# The owner heard the recurring stretches of two mornings (research/wemp/listen.py) and called each one KCAA's, to cut, or
 # Imus's, to keep (research/wemp/imus_heard.json); his clock is where Imus's intro and outro bumpers are, the show
 # between them, the breaks after his bumpers. The rest follows from where those are. A break begins where his bumper
 # ends: what's between it and KCAA's first spot (the network's spots, KCAA's that nothing else repeats) is no more Imus
@@ -474,7 +474,7 @@ KCAA_QUIET, KCAA_KEEP = 1.5, 0.3  # a cut's edge goes into a pause this near it,
 
 
 def heard_calls(path):
-    """Matt's calls on the recordings he heard (research/wemp/*_heard.json): {(item, file): [[from, to, call, what], ...]}.
+    """The owner's calls on the recordings he heard (research/wemp/*_heard.json): {(item, file): [[from, to, call, what], ...]}.
     A recording whose notes are held ("hold": why, until he's asked) isn't among them."""
     with open(path, encoding='utf-8') as f:
         d = json.load(f)
@@ -482,7 +482,7 @@ def heard_calls(path):
 
 
 def heard_through(path):
-    """The recordings Matt heard through, not only the stretches research/wemp/listen.py showed him ("through": true in
+    """The recordings the owner heard through, not only the stretches research/wemp/listen.py showed him ("through": true in
     research/wemp/*_heard.json): {(item, file)}. On them, what he called to cut is cut (kcaa_cuts)."""
     with open(path, encoding='utf-8') as f:
         d = json.load(f)
@@ -491,7 +491,7 @@ def heard_through(path):
 
 def kcaa_labels(clk, heard):
     """Which of the clocks survey's recurring stretches (research/wemp/clocks.py's clusters, in clk: its clocks_imus) are
-    Imus's and which KCAA's: {cluster: 'imus' | 'kcaa'}, and the clusters of Imus's intro. A cluster is as Matt called the
+    Imus's and which KCAA's: {cluster: 'imus' | 'kcaa'}, and the clusters of Imus's intro. A cluster is as the owner called the
     most of the stretches he heard it in (one he called both ways as often is no one's), else KCAA's where it sits in
     KCAA's breaks (KCAA_NEAR, KCAA_SPOT, KCAA_TOUCH), else no one's; a repeated morning's own show is no one's."""
     files = [x for x in clk['files'] if 'rec' in x]
@@ -546,9 +546,9 @@ def kcaa_cuts(x, lab, intro, heard=None, through=False):
     end); and KCAA's breaks, its spots within KCAA_JOIN of each other with nothing of Imus's between. Each from the end
     of Imus's last piece before KCAA's first spot, his outro bumper (with any tag on it), if within KCAA_BACK of the
     spot, to the start of his next piece, if within KCAA_SNAP after the last; each edge taking the pause beside it,
-    but KCAA_KEEP of it. Where no intro of the 2010 mornings' is found, the hour ends where Matt heard Imus begin, if he
+    but KCAA_KEEP of it. Where no intro of the 2010 mornings' is found, the hour ends where the owner heard Imus begin, if he
     did (heard: his calls on this morning, an intro kept), to the second: on 4 Jan 2013 KCAA's imaging was new and its
-    top of the hour ran over his first seconds (Matt, 14 Dec 2026). On a morning he heard through (through), what he
+    top of the hour ran over his first seconds (the owner, 14 Dec 2026). On a morning he heard through (through), what he
     called to cut is cut too, joined to what it touches: on 4 Jan 2013, KCAA's sweepers beside its breaks and the spots
     it ran past them (15 Dec 2026). None if an hour's intro or its top's spots can't be found: then its clock isn't
     measured."""
@@ -589,7 +589,7 @@ def kcaa_cuts(x, lab, intro, heard=None, through=False):
             runs[-1][1] = max(runs[-1][1], t)
         else:
             runs.append([s, t])
-    said = [[k[0], min(k[1], end)] for k in heard or () if k[2] == 'cut'] if through else []  # what Matt called to cut
+    said = [[k[0], min(k[1], end)] for k in heard or () if k[2] == 'cut'] if through else []  # what the owner called to cut
     out = []
     for w in sorted(tops + [[back(a), on(z)] for a, z in runs] + said):
         if out and w[0] - out[-1][1] < KCAA_FRAG:
@@ -610,7 +610,7 @@ def kcaa_cuts(x, lab, intro, heard=None, through=False):
 
 
 def kcaa_load(data_dir, heard_path):
-    """Each Imus morning's cuts, {(item, file): cuts or None}, from data_dir's clocks_imus.json.gz and Matt's calls; None
+    """Each Imus morning's cuts, {(item, file): cuts or None}, from data_dir's clocks_imus.json.gz and the owner's calls; None
     without the survey."""
     path = os.path.join(data_dir, 'clocks_imus.json.gz')
     if not os.path.exists(path):
@@ -651,13 +651,13 @@ def cut_pieces(item, f, secs, title, cut, hours):
     return out
 
 
-# Heather Wade's The Kingdom of Nye (Matt's notes of 13 and 16 Dec 2026): her recordings carry her breaks, twice an hour
+# Heather Wade's The Kingdom of Nye (the owner's notes of 13 and 16 Dec 2026): her recordings carry her breaks, twice an hour
 # at about :27:30 and :57:30, seven a night: her bumper music out, three and a half to four minutes of commercials, her
 # bumper music back. The commercials come in a few pods that recur from night to night, so the clocks survey finds
-# each break as a recurring stretch, her bumpers at its ends. Matt heard every break of one night and some of others
+# each break as a recurring stretch, her bumpers at its ends. The owner heard every break of one night and some of others
 # (research/wemp/wade_heard.json) and marked where each break's commercials begin and end: each stretch he cut is a pod.
 # A break he heard is cut as he called it. pods_cuts() lays over each of the others the pod heard that matches it best,
-# second by second, by the recording's loudness; placed, it's cut where Matt cut that pod. A break that no pod matches
+# second by second, by the recording's loudness; placed, it's cut where the owner cut that pod. A break that no pod matches
 # is cut from just after its stretch begins to just before it ends, by the tightest margins of the pods heard (POD_SAFE
 # less, to be sure of the commercials).
 POD_JOIN = 150  # a break's recurring stretches this near are one
@@ -669,7 +669,7 @@ POD_SNAP = 1.5  # a cut this near a break's recurring stretch at both ends is th
 
 
 def called_cuts(calls):
-    """What Matt's calls on a night cut: [[from, to], ...] in seconds, each stretch whole. A call names the seconds a thing
+    """What the owner's calls on a night cut: [[from, to], ...] in seconds, each stretch whole. A call names the seconds a thing
     is heard in, from the first to the last (1:27:00-1:30:39 then 1:30:40-1:30:59 is one stretch, to 1:31:00), and what he
     called to keep stays where a cut call takes it in too (2:57:51-3:01:57 cut but 3:01:55-3:01:57, her bumper music)."""
     cut = set()
@@ -689,13 +689,13 @@ def called_cuts(calls):
 
 
 def called_breaks(calls):
-    """Where Matt heard a show's breaks in a recording that has them cut out: [seconds into it, ...], each "break" call
+    """Where the owner heard a show's breaks in a recording that has them cut out: [seconds into it, ...], each "break" call
     naming the two seconds its join falls between ("24:11-24:12": at 24:12)."""
     return sorted(float(b) for a, b, call, _w in calls if call == 'break')
 
 
 def pods_model(clk, heard):
-    """What Matt heard of nights with recurring breaks, for pods_cuts(): the pods (each stretch he cut: its start, length
+    """What the owner heard of nights with recurring breaks, for pods_cuts(): the pods (each stretch he cut: its start, length
     and loudness, second by second), the clusters the breaks are (most of their seconds he heard in his cuts), and the
     tightest margins of a pod inside its break's stretch (lead, tail). None if no night of clk is heard."""
     nights = [(x, heard[(x['i'], x['f'])]) for x in clk['files'] if heard.get((x['i'], x['f'])) and 'rec' in x]
@@ -755,13 +755,13 @@ def pod_fit(lv, pod, s, t):
 
 
 def pods_cuts(x, model, calls=None, at=None):
-    """A night's cuts, [[from, to], ...] in seconds into its file (x: its clocks survey entry): each break Matt heard as he
+    """A night's cuts, [[from, to], ...] in seconds into its file (x: its clocks survey entry): each break the owner heard as he
     called it (calls: his on this night), each of the others the pod heard that fits it best of those that fit (POD_R,
     inside its stretch but for POD_IN, and at least half as long as it, as a break's commercials are: a shorter one's
     fit is loudness alike by chance), else where its break was cut in the hour he heard (at: those cuts, for a show
     whose breaks come at the same seconds every week, RM World Travel's), else the stretch but for the pods' tightest
     margins; a cut within POD_SNAP of a break's recurring stretch at both ends is that stretch (a spot, as the survey
-    measured it, Matt's notes going by the second); what he called to keep stays. None if no break is found: then its
+    measured it, the owner's notes going by the second); what he called to keep stays. None if no break is found: then its
     clock isn't measured."""
     blocks = pod_blocks(x, model['breaks'])
     if not blocks or 'lv' not in x:
@@ -792,7 +792,7 @@ def pods_cuts(x, model, calls=None, at=None):
 
 
 def pods_load(data_dir, key, heard_path):
-    """Each night's cuts, {(item, file): cuts or None}, from data_dir's clocks_KEY.json.gz and Matt's calls; None
+    """Each night's cuts, {(item, file): cuts or None}, from data_dir's clocks_KEY.json.gz and the owner's calls; None
     without the survey or a night heard."""
     path = os.path.join(data_dir, f'clocks_{key}.json.gz')
     if not os.path.exists(path):

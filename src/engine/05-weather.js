@@ -2,7 +2,7 @@
 // src/engine/05-weather.js, part of the schedule engine (src/engine.js): the stations' period weather: which report a
 // station gives, and where in its hours.
 //
-// Matt's calls of 27 Dec 2026 (docs/weather.md): a station gives the weather of its own city, on the same date in the year
+// The owner's calls of 27 Dec 2026 (docs/weather.md): a station gives the weather of its own city, on the same date in the year
 // one of its shows comes from, as WEMP's news and weather go by Art Bell's 1999; about once an hour where there's room, to
 // fill between shows, and on a station whose shows run an hour or more whenever it's convenient. A report is written for
 // its day, so a station repeats the day's, in its own announcer's voice, the day turning at midnight in its city (zone, in

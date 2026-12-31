@@ -1,6 +1,6 @@
 # Survey: a full-service daytimer
 
-Matt's calls of 9 Dec 2026: a small-town daytimer, full service: news, sports, music programs, talk and local programs (high school sports, a swap shop like Dial a Deal), with gospel on Sunday mornings as the Gramophone's sacred hour. What the Archive has for it, by kind. The government's transcriptions (Treasury, veterans, civil defense, recruiting, the Department of Agriculture) are public domain works of the US government, though their music and guests may not be; local programs that are gone would be made here, as the stations' own announcements are.
+The owner's calls of 9 Dec 2026: a small-town daytimer, full service: news, sports, music programs, talk and local programs (high school sports, a swap shop like Dial a Deal), with gospel on Sunday mornings as the Gramophone's sacred hour. What the Archive has for it, by kind. The government's transcriptions (Treasury, veterans, civil defense, recruiting, the Department of Agriculture) are public domain works of the US government, though their music and guests may not be; local programs that are gone would be made here, as the stations' own announcements are.
 
 | Group | Candidate | Items | Dated before 1976 | Hours in the 25 most downloaded | Stream-only of those | Licensed (CC or PD) of those | Years | Collections |
 |---|---|---|---|---|---|---|---|---|

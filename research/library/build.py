@@ -1,29 +1,29 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Library build: Matt's picks of 5 Dec 2026 (the doc "Bigger libraries for the original ten stations") made into
+"""Library build: the owner's picks of 5 Dec 2026 (the doc "Bigger libraries for the original ten stations") made into
 catalogs, from the survey's data beside this script.
 
     python3 research/library/build.py PART ... [--no-screen]
 
   christmas   The Christmas programming's additions: research/christmas/added.json, which details.py puts after
               picks.json's (curate.py's, from the Christmas survey), and catalog/holiday.json made again with them:
-              - Old-time radio: every Christmas and New Year's episode of the series Matt picked, by the Christmas
+              - Old-time radio: every Christmas and New Year's episode of the series the owner picked, by the Christmas
                 curation's rules (curate.py's kind_of: a Christmas word in the title, a word that only may be
                 Christmas or a winter word for a December broadcast; five minutes to an hour; a title that names a
                 story once a station, one that names only the season once a series; picks.json's counted first).
-                Ranger Bill's are among them: Matt reserved that series for Christmas or blocks of its own. Every
-                season of the Jack Benny Program (Matt, 5 Dec; those before 1945 from otrsets.json.gz). A title comes
+                Ranger Bill's are among them: the owner reserved that series for Christmas or blocks of its own. Every
+                season of the Jack Benny Program (the owner, 5 Dec; those before 1945 from otrsets.json.gz). A title comes
                 from the file where the survey's is empty, only the series' name or still dated.
               - Story Hour: the two Christmas collections the Christmas survey didn't have (LibriVox's of 2019 and
                 2025), by curate.py's rules (stories of 6 1/2 to 60 minutes, poems under 5), a story or poem the
                 programming has in another reading left out, unless its title names only the season.
-              - Rocket's two Christmas countdown serials (COUNTDOWN, Matt's call of 5 Dec): every chapter, with the
+              - Rocket's two Christmas countdown serials (COUNTDOWN, the owner's call of 5 Dec): every chapter, with the
                 hour it plays and its first day this season (src/engine.js plays a chapter a day to Christmas Eve).
 The Gramophone's, Free Form's and the Taper's Section's titles go through the private word list
 (~/screen/gramophone.txt, or ND_LIBRARY_SCREEN); what it holds stays out, recorded by identifier (the Gramophone's in
 research/gramophone/held.json, the others' in held.json here), and is listed blotted. CI, which has no list, runs
 those parts with --no-screen (tools/test_builders.py): the held lists alone keep titles out, and the output must come
-out as committed. The old-time radio stations and Story Hour have no word list (Matt, 5 Dec 2026): their parts
+out as committed. The old-time radio stations and Story Hour have no word list (the owner, 5 Dec 2026): their parts
 (christmas, otr) read no list and hold nothing.
 """
 import difflib
@@ -118,10 +118,10 @@ def load(name):
         return json.load(f)
 
 
-MORE = os.path.join(HERE, 'more.json')  # series Matt asked for more of (5 Dec), by station: the uploads of them to add
+MORE = os.path.join(HERE, 'more.json')  # series the owner asked for more of (5 Dec), by station: the uploads of them to add
 # Files a set holds that aren't its series': a Phil Harris show among the OTRR's 2000 Plus singles, and among Sam Spade's
 # the BBC's programs of decades later, a half hour about him and a Maltese Falcon in four parts that's on sale today
-# (Matt took all five off, 28 Dec 2026). And The Halls of Ivy's audition of June 1949, with other actors, which was on
+# (the owner took all five off, 28 Dec 2026). And The Halls of Ivy's audition of June 1949, with other actors, which was on
 # the air twice: the broadcasts began on 6 January 1950. And shows that another series here has on the air under its own
 # name: ten of Abbott and Costello's with their Sam Shovel, and Fred Allen's and Burns and Allen's jokes on Sam Spade,
 # all filed under him; a Suspense that he's only in the frame of; and the Jack Benny Program of 11 November 1934, whose
@@ -152,7 +152,7 @@ UUID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 
 def otr_data():
     """The radio survey's sets: the first pass's (otr.json.gz) and those named since (otrsets.json.gz, when it's here);
-    and the uploads of the series Matt asked for more of (more.json), from the survey of science fiction for Rocket
+    and the uploads of the series the owner asked for more of (more.json), from the survey of science fiction for Rocket
     (rocketsf.json.gz), each a set of its station's."""
     sets = dict(load('otr')['sets'])
     if os.path.exists(os.path.join(HERE, 'otrsets.json.gz')):
@@ -337,7 +337,7 @@ def episode_title(raw, fname, series):
 class Screen:
     """The word list (Flags), or, run with --no-screen as CI runs it, held.json alone: what the list held before stays
     out, by identifier (item or set, and file); a title new since goes unchecked. With the list, a newly held title
-    goes in held.json, by identifier only, and is listed blotted. A title Matt has heard and wants on the air goes under
+    goes in held.json, by identifier only, and is listed blotted. A title the owner has heard and wants on the air goes under
     "cleared", with his reason; then nothing holds it."""
 
     def __init__(self, use_list):
@@ -366,7 +366,7 @@ class Screen:
 
 
 HELD_NOTE = ('Titles the library build (build.py) holds off Free Form and the Taper\'s Section for what they say, found by the private word list '
-             "the Gramophone's screen uses: item or set, and file. A title Matt has heard and wants on the air goes under "
+             "the Gramophone's screen uses: item or set, and file. A title the owner has heard and wants on the air goes under "
              '"cleared", by the same identifier, with his reason; then nothing holds it.')
 
 
@@ -432,7 +432,7 @@ def christmas_readings(screen, picks):
     return out
 
 
-# Christmas countdown serials (Matt's call of 5 Dec 2026, on Rocket): a chapter a day, each on the month and day it
+# Christmas countdown serials (the owner's call of 5 Dec 2026, on Rocket): a chapter a day, each on the month and day it
 # first aired, to the last on Christmas Eve, each serial at its own hour, Eastern. They joined on 5 Dec, so this season
 # they start on 7 Dec, the first week a snapshot can carry them, and catch up two chapters a day (src/engine.js).
 COUNTDOWN = {'rocket': [('OTRR_Jump_Jump_Ice_Queen_Singles', 'Jump Jump and the Ice Queen', '16:00'),
@@ -455,7 +455,7 @@ def countdown():
 
 
 def christmas_poems(picks, readings_added):
-    """The year's poems kept for Christmas (POEMS_CHRISTMAS, Matt's calls of 6 Dec), as the Christmas programming's
+    """The year's poems kept for Christmas (POEMS_CHRISTMAS, the owner's calls of 6 Dec), as the Christmas programming's
     poems: each collection's an entry, each poem's line with its title and poet as the year's pool would give them
     (POEM_TITLES, POETS); one the programming reads already, by its title, left out."""
     from readings import title_key  # noqa: E402  (research/christmas)
@@ -476,9 +476,9 @@ def christmas_poems(picks, readings_added):
 def christmas(screen):
     picks = read('research', 'christmas', 'picks.json')
     readings_added = christmas_readings(screen, picks)
-    added = {'note': ("Matt's picks of 5 Dec added to the Christmas programming, from the library survey "
+    added = {'note': ("The owner's picks of 5 Dec added to the Christmas programming, from the library survey "
                       '(research/library/build.py christmas); details.py puts them after picks.json\'s. With them, the '
-                      "year's poems kept for Christmas (Matt's calls of 6 Dec)."),
+                      "year's poems kept for Christmas (the owner's calls of 6 Dec)."),
              'otr': christmas_episodes(screen, picks), 'storytime': readings_added + christmas_poems(picks, readings_added), 'countdown': countdown()}
     write(added, 'research', 'christmas', 'added.json')
     H = programs(read('catalog', 'holiday.json'), picks, added)
@@ -492,33 +492,33 @@ def christmas(screen):
 
 
 # ---- The Gramophone -------------------------------------------------------------------------------------------------
-# Matt's calls of 5 Dec on the eight records the word list flagged among the 1,064 (the doc's Gramophone table).
+# The owner's calls of 5 Dec on the eight records the word list flagged among the 1,064 (the doc's Gramophone table).
 GRAMOPHONE_CLEARED = {
     '78_the-minstrel-boy_john-mccormack-moore_gbia0033998b':
-        "Matt's call, 5 Dec: Thomas Moore's Irish ballad; nothing in it is offensive (the word list caught its title)",
+        "The owner's call, 5 Dec: Thomas Moore's Irish ballad; nothing in it is offensive (the word list caught its title)",
 }
-# The records held for Matt to hear (5 Dec), as he called them on 6 Dec after listening: eight cleared, seven held.
-HEARD_CLEARED = "Matt listened, 6 Dec: nothing offensive in the lyrics"
+# The records held for the owner to hear (5 Dec), as he called them on 6 Dec after listening: eight cleared, seven held.
+HEARD_CLEARED = "The owner listened, 6 Dec: nothing offensive in the lyrics"
 GRAMOPHONE_CLEARED.update({i: HEARD_CLEARED for i in (
     '78_ive-waited-honey_harry-macdonough_gbia0362647a', '78_honey-boy_gbia0014514a',
     '78_peaches-and-cream_miss-ada-jones-and-mr-len-spencer_gbia0298108b', '78_it-aint-gonna-rain-no-mo_wendell-hall_gbia0023333b',
     '78_go-long-mule_creamer-king-harry-raymond_gbia0000224b', '78_in-nineteen-ninety-nine_al-bernard_gbia0087579a',
     '78_it-aint-gonna-rain-no-mo_al-bernard-frank-ferera-wendell-hall-and-fred-forster_gbia0022440a',
     '78_down-ole-virginia_honey-duke-grant_gbia0160312b')})
-HEARD_HELD = "Matt listened, 6 Dec: held for offensive language"
+HEARD_HELD = "The owner listened, 6 Dec: held for offensive language"
 # The sacred survey's records held for him to hear (6 Dec), as he called them on 7 Dec after listening: two cleared for
 # the Sunday-morning hour; one for the year-round rotation instead, a song about going home that calls home heaven, not a
 # sacred song (GRAMOPHONE_ROTATION); and Sahi al-Jufun held, a love poem.
-GRAMOPHONE_CLEARED.update({i: "Matt listened, 7 Dec: nothing offensive" for i in (
+GRAMOPHONE_CLEARED.update({i: "The owner listened, 7 Dec: nothing offensive" for i in (
     '78_exhortation_creighton-thompson-lieut-jim-europes-singing-serenaders-will-m-cook_gbia0298579b',
     '78_oh-lawdy_reed-miller-strickland_gbia0079686b')})
 GRAMOPHONE_ROTATION = {'78_all-aboard-for-heaven_ernest-hare-rose-meyer_gbia0164664a':
-                       "Matt listened, 7 Dec: not offensive, and fine for the rotation; not a sacred song, so not the Sunday-morning hour"}
+                       "The owner listened, 7 Dec: not offensive, and fine for the rotation; not a sacred song, so not the Sunday-morning hour"}
 GRAMOPHONE_CLEARED.update(GRAMOPHONE_ROTATION)
-LOVE_POEM = "Matt listened, 7 Dec: a love poem, not a sacred record (the Archive tags it a hymn); held"
+LOVE_POEM = "The owner listened, 7 Dec: a love poem, not a sacred record (the Archive tags it a hymn); held"
 # A performer the file names wrongly: its first name after the title is the composer's.
 GRAMOPHONE_PERFORMER = {'78_go-long-mule_creamer-king-harry-raymond_gbia0000224b': 'Harry Raymond'}
-MATT_HELD = "Matt's call, 5 Dec: held for an offensive title, offensive lyrics or both"
+OWNER_HELD = "The owner's call, 5 Dec: held for an offensive title, offensive lyrics or both"
 # What the build holds besides, by hand on 5 Dec, by his principles (claude/screening-principles.md in the Project).
 LATER = 'Copyright: a later recording or issue than the Archive\'s date says'
 GRAMOPHONE_HOLDS = {
@@ -539,9 +539,9 @@ GRAMOPHONE_HOLDS = {
     '78_the-larboard-watch_gbia0061076': LATER + " (an item that mixes a 1909 side with a 1930s one, Lani McIntire's Aloha Islanders)",
     '78_if-you-see-sally_ted-lewis-and-his-band-ted-lewis-donaldson-kahn-egan_gbia0047279b': LATER + ' (most likely: the song is of 1927, public domain from 2028; dated 1926)',
     '78_dreaming-the-waltz-away-sonando-durante-todo-el-vals_ray-miller-and-his-orchestra_gbia0067088a': 'Copyright: its label is not legible, so its date cannot be checked (the first catalog left these out too)',
-    '78_bake-dat-chicken-pie_arthur-collins-and-byron-g-harlan_gbia0301231a': 'A dialect title (Matt\'s principle: a dialect title is held, as an offensive one is)',
+    '78_bake-dat-chicken-pie_arthur-collins-and-byron-g-harlan_gbia0301231a': 'A dialect title (the owner\'s principle: a dialect title is held, as an offensive one is)',
     '78_id-leave-my-happy-home-for-you_arthur-collins_gbia0362649a': HEARD_HELD,
-    '78_my-hannah-lady_arthur-collins_gbia0362646a': "Broken at the Archive: mostly silence after the needle's noise at the start (Matt listened, 6 Dec)",
+    '78_my-hannah-lady_arthur-collins_gbia0362646a': "Broken at the Archive: mostly silence after the needle's noise at the start (the owner listened, 6 Dec)",
     '78_you-told-me-you-had-money-in-the-bank_arthur-collins_gbia0362654a': HEARD_HELD,
     '78_ole-man-moon_j-w-meyers_gbia0045346a': HEARD_HELD,
     '78_a-little-bit-o-honey_evan-williams-w-g-wilson-carrie-jacobs-bond_gbia0017816a': HEARD_HELD,
@@ -551,7 +551,7 @@ GRAMOPHONE_HOLDS = {
     '78_sahil-guefoun-i_cheikh-youssef-el-menialawi-caire_gbia0299355a': LOVE_POEM,
     '78_sahil-guefoun-ii_cheikh-youssef-el-menialawi-caire_gbia0299355b': LOVE_POEM,
 }
-# Records dated 1926 at the Archive that wait for January 2028 with 1927's (Matt's call, 27 Dec 2026), each with how it's
+# Records dated 1926 at the Archive that wait for January 2028 with 1927's (the owner's call, 27 Dec 2026), each with how it's
 # known. The Archive's date is when a record was made; the Gramophone's cutoff goes by when it came out (tools/ndlib.py
 # gramophone_crate), and what was recorded late in 1926 often came out in 1927. Each of 1926's was looked up by its
 # catalog number, which the Archive gives, in three things to be read there: the trade paper's lists of new records (TMW,
@@ -584,8 +584,8 @@ GRAMOPHONE_1927 = {
     '78_schultz-is-back-again-with-his-boom-boom-boom_billy-jones-harry-pease-ed-g-nelson-s_gbia0527441b':
         'Edison 51884: out between 15 Dec 1926 and 15 Jan 1927 (TMW), and nothing says on which side of the new year',
 }
-SACRED = ("Sacred: plays only in the Gramophone's Sunday-morning sacred hour (catalog/gramophone.json's s, Matt's call of 6 Dec), "
-          "not the year-round catalog (Matt's principle: hymns play in season)")
+SACRED = ("Sacred: plays only in the Gramophone's Sunday-morning sacred hour (catalog/gramophone.json's s, the owner's call of 6 Dec), "
+          "not the year-round catalog (the owner's principle: hymns play in season)")
 GRAMOPHONE_RESERVED = {i: SACRED for i in (
     '78_safe-in-the-arms-of-jesus_paul-hardy-crosby-doane_gbia0436974b',
     '78_beautiful-isle-of-somewhere_evan-williams-mrs.-jossie-b.-pounds-j.-s.-fearis_gbia0006036a',
@@ -618,8 +618,8 @@ GRAMOPHONE_RESERVED = {i: SACRED for i in (
     '78_it-is-well-with-my-soul_louise-homer-h-g-spafford-p-p-bliss-mark-andrews_gbia0058457b',  # a hymn in the rotation, 6 Dec
 )}
 GRAMOPHONE_RESERVED['78_det-gamal-och-det-nya-aret-del-2_trosten-lennarston-stockholm_gbia0076240'] = (
-    "New Year's only: a Swedish New Year's record (Matt's principle: seasonal records play in season)")
-ONE_PART = 'One part of a record in parts, the rest not in the same item (Matt\'s principle: none of it plays without the others)'
+    "New Year's only: a Swedish New Year's record (the owner's principle: seasonal records play in season)")
+ONE_PART = 'One part of a record in parts, the rest not in the same item (the owner\'s principle: none of it plays without the others)'
 SMALL = set('a an and as at but by for from in into nor of on or the to vs with de la le du des del el y e o con per'.split())
 ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10}
 PART_WORD = re.compile(r"\b(?:part|parte|pt\.?|del|figures?|series(?:\s+no\.?)?|exercises?)\s*(\d+|[ivx]+)(?:[aoªº])?\b(?!\w)", re.I)  # Parte 1a too
@@ -705,7 +705,7 @@ def record_lines(rid, r, x):
     return [(f, secs, t, None) for f, secs, t in sides[:2]]
 
 
-# The Gramophone's Sunday-morning hour of sacred records (Matt's call of 6 Dec 2026; src/stations.json's
+# The Gramophone's Sunday-morning hour of sacred records (the owner's call of 6 Dec 2026; src/stations.json's
 # schedule.blocks.sacred, from the week of 4 Jan 2027): the 28 it holds as sacred, then every sacred record the survey
 # found (survey.py sacred) that these rules let in, by their subjects (sacred, religious, gospel, hymn, spiritual) or a
 # hymn's or sacred song's title; none of Christmas (the Christmas programming has its records) or of Easter (kept for
@@ -713,24 +713,24 @@ def record_lines(rid, r, x):
 # record of each title and performer (a performer named within the other's, the two within SAME_SECS of each other, is
 # the same record), the most downloaded copy; through the word list, as its other records are. Each is reserved
 # (SACRED): it plays only in the hour, and the rotation never has it. The catalog's s. Every version of a title is kept
-# (Matt's call of 7 Dec), and the versions of one (same_hymn) share a mark, an eighth field: the hour's rotation
+# (the owner's call of 7 Dec), and the versions of one (same_hymn) share a mark, an eighth field: the hour's rotation
 # (tools/ndlib.py sacred_crate) gives the title one turn and its versions take turns at it, so no two of them air in a
 # week.
 SAME_SECS = 15
-# Sermons, which these rules kept out, are back in the hour, one a week (Matt's calls of 27 Dec 2026). They share a mark
+# Sermons, which these rules kept out, are back in the hour, one a week (the owner's calls of 27 Dec 2026). They share a mark
 # as a title's versions do, and one of them airs every week. The survey never looked for any (a preacher's record is
 # seldom filed as sacred, or as a sermon), so they're picked by hand in sermons.json, each heard first (sermons.py):
 # air, those that take turns in the hour, in the order they take them; season, those kept for a holiday; songs, a
 # preacher's records that are sung right through, which join the hour's songs, unmarked; out, the rest, with why. One the
 # survey finds that isn't listed there comes in by the rules, with the mark.
 SERMON, SERMONS = 'sermon', re.compile(r'\bsermons?\b', re.I)
-SERMON_KEPT = '{} only: a sermon kept for its season, not the year-round hour (Matt\'s calls of 27 Dec: sermons on the holidays too, one a week)'
+SERMON_KEPT = '{} only: a sermon kept for its season, not the year-round hour (the owner\'s calls of 27 Dec: sermons on the holidays too, one a week)'
 # Out of the hour by hand, with what a record held as sacred is reserved as instead, if one is: none now (Santa
-# Genoveffa, a spoken Sicilian drama in four parts, cleared for the hour by Matt on 7 Dec; Sahi al-Jufun held).
+# Genoveffa, a spoken Sicilian drama in four parts, cleared for the hour by the owner on 7 Dec; Sahi al-Jufun held).
 SACRED_SKIP = {}
 SACRED_FIX = {'78_lead-kindly-love_geraldine-farrar-cardinal-j-h-newman-rev-j-b-dykes_gbia0051454a': 'Lead, Kindly Light'}  # the item's typo
 SACRED_COPY = ("Sacred: another copy of a record that plays in the Gramophone's Sunday-morning sacred hour, which plays one of each "
-               "(Matt's principle: of duplicate recordings, only one)")
+               "(the owner's principle: of duplicate recordings, only one)")
 SACRED_SUBJECTS = re.compile(r'\b(sacred|religious|gospel|hymns?|spirituals?|catholic hymn|sermons?)\b', re.I)
 SACRED_TITLE = re.compile(
     r"rock of ages|abide with me|nearer,? my god|lead,? kindly light|holy city|onward,? christian|lost chord|lord'?s prayer|lord is my shepherd|"
@@ -756,15 +756,15 @@ SACRED_CHRISTMAS = re.compile(r"christmas|silent night|holy night|adeste|\bnoel\
                               r"\bcarols?\b|midnight clear|realms of glory|bambino|infant", re.I)
 SACRED_EASTER = re.compile(r"\beaster\b|^the palms\b|\(the palms\)|les rameaux|palm sunday|resurrection|\bis ris(e|en)\b|crucifix|stri[fv]e is o.er|"
                            r"jesus lives|christ arose|wsta[łl] pan|jezus [źż]yje|st\.? luke 23|^hosanna\W*$", re.I)
-# Seasonal for another faith's holidays, as Christmas and Easter are: kept for their season (Matt's principle)
+# Seasonal for another faith's holidays, as Christmas and Easter are: kept for their season (the owner's principle)
 SACRED_SEASON = re.compile(r"yom kippur|rosh hashan|purim|chanuk|hanuk|passover|pesach", re.I)
-SEASON_ONLY = "A Jewish holiday's only: kept for its season, if there is programming for it (Matt's principle: seasonal records play in season)"
+SEASON_ONLY = "A Jewish holiday's only: kept for its season, if there is programming for it (the owner's principle: seasonal records play in season)"
 SACRED_THANKS = re.compile(r"thanksgiving|harvest home|thankful people", re.I)
-THANKS_ONLY = "Thanksgiving only: kept for its season, if there is programming for it (Matt's principle: seasonal records play in season)"
-# For Matt to hear before any plays (his screening principles: dialect and minstrel pieces held for a listen): a mock
+THANKS_ONLY = "Thanksgiving only: kept for its season, if there is programming for it (the owner's principle: seasonal records play in season)"
+# For the owner to hear before any plays (his screening principles: dialect and minstrel pieces held for a listen): a mock
 # sermon in dialect, a dialect title, a comedian's novelty
 SACRED_HEAR = re.compile(r"^exhortation\b|oh lawdy|all aboard for heaven", re.I)
-HEAR_SACRED = "Held for Matt to hear: possibly dialect or a novelty, before it plays in the Sunday-morning sacred hour"
+HEAR_SACRED = "Held for the owner to hear: possibly dialect or a novelty, before it plays in the Sunday-morning sacred hour"
 EASTER_ONLY = 'Easter only: kept for Easter programming, if there is some, not the year-round catalog'
 
 
@@ -894,15 +894,15 @@ def gramophone_sacred(screen, H, ids, why, newly):
 
 def gramophone(screen):
     cand, raw = load('candidates')['gramophone'], load('gramophone')['records']
-    sraw = load('sacred')['records']  # the sacred survey's records Matt put in the rotation (GRAMOPHONE_ROTATION)
+    sraw = load('sacred')['records']  # the sacred survey's records the owner put in the rotation (GRAMOPHONE_ROTATION)
     raw = {**raw, **{i: sraw[i] for i in GRAMOPHONE_ROTATION if i not in raw and i in sraw}}
     held_path = os.path.join(ROOT, 'research', 'gramophone', 'held.json')
     H = json.load(open(held_path, encoding='utf-8'))
     ids, why = set(H['ids']) - set(GRAMOPHONE_CLEARED), H['why']  # a record cleared after a listen leaves the held list
-    matt = {i for i, *_ in cand['held'] if i not in GRAMOPHONE_CLEARED}
-    for i in matt:
+    held_back = {i for i, *_ in cand['held'] if i not in GRAMOPHONE_CLEARED}
+    for i in held_back:
         ids.add(i)
-        why.setdefault(i, MATT_HELD)
+        why.setdefault(i, OWNER_HELD)
     for i, w in GRAMOPHONE_HOLDS.items():
         ids.add(i)
         why[i] = w
@@ -969,7 +969,7 @@ def gramophone(screen):
 
 
 # ---- Free Form, the Taper's Section, Nocturne -----------------------------------------------------------------------
-# Matt's picks of 5 Dec in the doc's Free Form table: every album but Frog Legs (kzz003), which waits for his listen.
+# The owner's picks of 5 Dec in the doc's Free Form table: every album but Frog Legs (kzz003), which waits for his listen.
 # Item, and the artist and album as the doc named them (the Archive's own names carry catalog numbers and labels).
 FREEFORM_PICKS = [
     ('DWK217', 'Boogie Belgique', 'Nightwalker, Vol. 1'),
@@ -1022,7 +1022,7 @@ FREEFORM_PICKS = [
     ('mmm018', 'Toys for Elliot', 'The National Tapes'),
     ('rb093', 'moji moji', 'N'),
 ]
-# The second round (Matt's picks of 5 Dec in the doc "More music for Nocturne and Free Form": every album), from the
+# The second round (the owner's picks of 5 Dec in the doc "More music for Nocturne and Free Form": every album), from the
 # survey of the netlabels past the first pass's 450 (freeformmore.json.gz), under the doc's names for artist and album.
 FREEFORM_MORE = [
     ('45rpm0392010NamelessDancers-RainCafe', 'Nameless Dancers', 'Rain Cafe'),
@@ -1169,7 +1169,7 @@ FREEFORM_MORE = [
     ('siro590Galati-WideOpenSpaces', 'Galati', 'Wide Open Spaces'),
     ('MFR010', 'Bike', 'Stroke Me Gently, Lady Luck'),
 ]
-# The Taper's Section: all 55 concerts of the doc's table, the five marked for explicit lyrics among them (Matt set
+# The Taper's Section: all 55 concerts of the doc's table, the five marked for explicit lyrics among them (the owner set
 # them to Add).
 TAPERS_PICKS = [
     '1999-04-16.paf.sbd.unknown.10169.sbeok.flacf', 'tlg2006-10-21.mk4v.flac16', 'pattersonh2006-01-07.184.flac16',
@@ -1301,7 +1301,7 @@ def nocturne(screen):
 
 
 # ---- The old-time radio stations: every episode of the picked series ----------------------------------------------
-# Matt's picks of 5 Dec: every series the doc listed, each station's and the Also found (Whodunit), all their
+# The owner's picks of 5 Dec: every series the doc listed, each station's and the Also found (Whodunit), all their
 # episodes. Ranger Bill is reserved for Christmas or a block of its own (his note), so it stays off the rotation.
 RESERVED_SERIES = {'OTRR_Ranger_Bill_Singles'}
 SERIAL_SETS = {'OTRR_Planet_Man_Ver2_Singles'}  # chapters of a quarter hour, as now
@@ -1389,7 +1389,7 @@ def _top(group, j):
 def best_copies(key, cat, data, meas):
     """For each series of the station's in more.json: every copy of each of its episodes in its sources (and any left on
     the air in cat), one episode however many names its copies give it (copy_keys), and the one to keep: the cleanest
-    by the measuring (cleanness), where every copy is measured (Matt's call of 5 Dec: of duplicate recordings, the
+    by the measuring (cleanness), where every copy is measured (the owner's call of 5 Dec: of duplicate recordings, the
     highest-quality one), or else one on the air, or else the first. Returns ({(set, file): kept} for every copy
     weighed, {(set, file): (title, date)} for each new copy kept: the title and date of the first source listed with a
     copy of it, or the date any copy has where that one has none). One that isn't an episode isn't weighed."""
@@ -1446,7 +1446,7 @@ def for_season(t, d):
 
 
 def picked(key):
-    """A station's series beyond the OTRR's sets (Matt's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording of
+    """A station's series beyond the OTRR's sets (the owner's yes, 27 Dec 2026): {series: its catalog's sets}, from the recording of
     each broadcast that research/comedies picked, in the order they aired (Laugh Line's comedypicks.json.gz, with
     research/comedies/series.json, and the other stations' classicpicks.json.gz, with research/classics/series.json, which
     says whose each series is), less those kept for a holiday; and why each that's left out is. The series with the most to
@@ -1484,7 +1484,7 @@ def picked(key):
 
 
 def older_picks():
-    """What research/comedies/pick.py found that the stations' older series lacked (Matt's yes, 29 Dec 2026): {series: {name:
+    """What research/comedies/pick.py found that the stations' older series lacked (the owner's yes, 29 Dec 2026): {series: {name:
     [[item, file, seconds, title, date], ...]}, now: the shows on the air that it found a clearer copy of, or their own
     recording, where another's was playing ({name: [[item, file, seconds, the other's three], ...]}), back and undone, the
     same of what an earlier run found and the last hasn't, and twice: those that come off ({name: [[item, file, seconds, title,
@@ -1722,13 +1722,13 @@ def otr(screen):
 
 # ---- Story Hour ----------------------------------------------------------------------------------------------------
 STORY_SKIP = {'Christmas'}  # candidates.py's families Story Hour's year doesn't take: the Christmas programming has those
-# Writers of stories in caricature dialect are held for Matt to hear one before any goes on (his screening principles,
+# Writers of stories in caricature dialect are held for the owner to hear one before any goes on (his screening principles,
 # candidates.py DIALECT). He heard Irvin S. Cobb's and Octavus Roy Cohen's and approved them (5 Dec 2026).
 DIALECT_HEARD = re.compile(r'irvin s\. cobb|octavus roy cohen', re.I)
 TRACK = re.compile(r'^\s*(\d{1,3})\b\s*[-–.:]?\s*(?=\D)')
 NUMBER = {w: n + 1 for n, w in enumerate('one two three four five six seven eight nine ten eleven twelve thirteen fourteen '
                                           'fifteen sixteen seventeen eighteen nineteen twenty'.split())}
-# A part by its number: "Part 2", "Chapter XIV", "Part Eleven", or a stave, as A Christmas Carol's are (Matt's report of
+# A part by its number: "Part 2", "Chapter XIV", "Part Eleven", or a stave, as A Christmas Carol's are (the owner's report of
 # 8 Dec 2026, of its parts on Christmas Eve: works in parts should play, and be named, whole in regular weeks too).
 PART = re.compile(r'\b(?:part|chapter|stave)\s+(\d+|' + '|'.join(NUMBER) + r'|[ivxl]+)\b', re.I)
 
@@ -1783,7 +1783,7 @@ def story_part(title):
 
 def story_name(rows):
     """A story read in parts by its own name, which the page gives the whole program, the part playing on the card
-    (Matt's report of 8 Dec 2026: A Christmas Carol showed as its first part through all of it): the title its parts give
+    (the owner's report of 8 Dec 2026: A Christmas Carol showed as its first part through all of it): the title its parts give
     without the part, the one most of them give or, of as many, the longest, so a typist's slip in one ("A Scap of
     Paper") gives way. What comes before the part loses its separators and a full stop ("It Could Be Anything. Part
     1"), not an initial's ("Portrait of W.H. Chapter 1"), and a quotation mark it leaves open."""
@@ -1809,7 +1809,7 @@ def same_story(a, b):
 LIFE = re.compile(r'\s*\\?[(\[]\s*(?:c\.\s*)?\d{4}\s*[-–]\s*(?:c\.\s*)?\d{4}\s*\\?[)\]]')
 
 
-# A file whose own tag names someone other than its story's writer, and the writer, as its title names them (Matt's
+# A file whose own tag names someone other than its story's writer, and the writer, as its title names them (the owner's
 # calls of 12 Dec 2026): "Stiffner and Jim (Thirdly, Bill) by Henry Lawson" (LibriVox's Fairytales, Tall Stories & Scams
 # 1908) was tagged "A Highland Seer"; "The Fiend by Alexander Afanasief" (Short Story Collection 81) "Raoul Lafagette";
 # "Nourishment of the Soul by Chuang Tzu" (Short Story Collection 85) "Jin Changzu", and two of Anna Cora Mowatt's
@@ -1820,7 +1820,7 @@ TAG_FIXES = {'cb021_15_various_64kb.mp3': 'Henry Lawson', 'ss081_06_various_64kb
 
 
 def credit_name(a):
-    """A writer as Story Hour credits them, without the life dates a tag carries (Matt's ask of 8 Dec 2026: the dial's
+    """A writer as Story Hour credits them, without the life dates a tag carries (the owner's ask of 8 Dec 2026: the dial's
     row gave "The Daisy By Hans Christian Andersen (Hans Christian Andersen (1805-1875))")."""
     return re.sub(r'\s+', ' ', LIFE.sub('', a or '')).strip()
 
@@ -1898,12 +1898,12 @@ def story_units(stories, found=None):
 
 
 def storytime(screen):
-    """Story Hour's library (Matt's picks of 5 Dec 2026: every category): the stories of the survey's collections by
+    """Story Hour's library (the owner's picks of 5 Dec 2026: every category): the stories of the survey's collections by
     candidates.py's families, the Christmas collections aside, as candidates.py takes them (5 to 55 minutes a file), with
-    no word list (Matt's call, 5 Dec) and none by a writer of dialect stories he hasn't heard; none with a holiday in its
+    no word list (the owner's call, 5 Dec) and none by a writer of dialect stories he hasn't heard; none with a holiday in its
     title nor one the Christmas programming reads (kept for the season, as the radio stations' are); a story read in
     parts whole, or not at all. Then one
-    reading of each story (its title and writer, keyed as readings.py keys the Christmas ones): Matt's call of 5 Dec, the
+    reading of each story (its title and writer, keyed as readings.py keys the Christmas ones): the owner's call of 5 Dec, the
     highest-quality one, which is the cleanest by the measuring (catalog/measurements.json: its voice less its floor,
     6 dB off for a true peak of 0 dBFS or more, a story in parts by the mean of its parts), once every reading of it is
     measured; until then, every reading. The collections stand in order of their Archive item, each story's files in
@@ -1932,8 +1932,8 @@ def storytime(screen):
             if out:
                 why[out] += len(rows)
                 continue
-            # Kept out, kept for Christmas, held for Matt to hear and one of a story's readings, by its title and writer as
-            # Story Hour credits them (bare_title; credit_name; the writer LibriVox gives one its file calls Various): Matt's
+            # Kept out, kept for Christmas, held for the owner to hear and one of a story's readings, by its title and writer as
+            # Story Hour credits them (bare_title; credit_name; the writer LibriVox gives one its file calls Various): the owner's
             # call of 8 Dec, from the week of 14 Dec, so two readings of a story are known as one whether or not a title
             # named its writer ("A Fable by Mark Twain", "A Fable"), and one by "Various" is known by its writer.
             t, a = story_part(rows[0][2])[0] if len(rows) > 1 else rows[0][2], rows[0][3]
@@ -1946,7 +1946,7 @@ def storytime(screen):
             elif (readings.title_key(t), readings.author_key(a)) in xmas:
                 why['in the Christmas programming'] += len(rows)
             elif DIALECT.search(a) and not DIALECT_HEARD.search(a):
-                why['held for Matt to hear: a writer of dialect stories'] += len(rows)
+                why['held for the owner to hear: a writer of dialect stories'] += len(rows)
                 held.append(f'{t} ({a}): https://archive.org/details/{i}/{rows[0][0]}')
             else:
                 units.append((i, rows, (readings.title_key(t), readings.author_key(a))))
@@ -2000,24 +2000,24 @@ def storytime(screen):
         print('  held:', h)
 
 
-# Story Hour's poems (Matt's call of 6 Dec 2026, "more poems"): they fill the minutes between its stories, some 29 hours
+# Story Hour's poems (the owner's call of 6 Dec 2026, "more poems"): they fill the minutes between its stories, some 29 hours
 # of its week, and it had 45, each played about 21 times a week. They come from LibriVox's Short Poetry Collections
 # (survey.py poems), the two it had first, then the most downloaded, a collection at a time, until the pool has POEMS
 # poems: about 945 plays a week over 600, each about one and a half times a week; then the children's poems those
-# collections don't have, from the rest (CHILDREN_POEMS, Matt's picks of 8 Dec). A poem is a file of 20 seconds to 5
+# collections don't have, from the rest (CHILDREN_POEMS, the owner's picks of 8 Dec). A poem is a file of 20 seconds to 5
 # minutes (under that a fragment or a note; over it, a poem too long for the minutes it fills), none with a holiday in its
 # title nor one the Christmas programming reads or keeps for it (POEMS_CHRISTMAS), none by a writer of dialect pieces
-# Matt hasn't heard, none held for his call (POEMS_HELD); one reading of each poem, the cleanest by the measuring as
+# the owner hasn't heard, none held for his call (POEMS_HELD); one reading of each poem, the cleanest by the measuring as
 # Story Hour's stories are chosen, once every reading of it is measured (until then every reading). The catalog's own
 # lines stand for the files it has: the Archive's tags cut some titles short ("A Child" for Robert Graves's "A Child's
 # Nightmare").
 POEMS = 600
 FIRST_POEMS = ('short_poetry_001_librivox', 'shortpoetry_002_librivox')  # the two collections Story Hour's 45 came from
-POEMS_HELD = {}  # (item, file): why, until Matt's call
-# Kept out of the year's pool for a holiday's own programming, if there is some (Matt's call of 6 Dec 2026): Spenser's
+POEMS_HELD = {}  # (item, file): why, until the owner's call
+# Kept out of the year's pool for a holiday's own programming, if there is some (the owner's call of 6 Dec 2026): Spenser's
 # "Easter", for Easter 2027, as the Gramophone's Easter Fantasia is kept (research/gramophone/held.json).
 POEMS_LATER = {('spc190_1904_librivox', 'spc190_easter_lcw_64kb.mp3'): 'Easter programming'}
-# Matt's calls of 6 Dec 2026 on what was held: Gunga Din cleared; the hymns, prayers and spirituals reserved for
+# The owner's calls of 6 Dec 2026 on what was held: Gunga Din cleared; the hymns, prayers and spirituals reserved for
 # Christmas, in this year's Christmas programming; and there too the Christmas poems the year's pool leaves out, those
 # whose titles say so (by holiday_title) and those whose don't. The Christmas programming takes each (christmas_poems)
 # unless it reads that poem already: Christmas Bells, The Oxen and 'Twas the Night Before Christmas it does.
@@ -2038,7 +2038,7 @@ POEMS_CHRISTMAS = {
     ('spc_187_1812_librivox', 'spc187_firstchristmasapart_lcw_64kb.mp3'),  # The First Christmas Apart (Elizabeth Stuart Phelps)
 }
 # Story Hour's children's hour (its nights of children's stories, from the week of 4 Jan 2027) plays only children's
-# poems between its stories (Matt, 7 Dec 2026). They are Matt's picks of 8 Dec from the children's poems among the
+# poems between its stories (the owner, 7 Dec 2026). They are the owner's picks of 8 Dec from the children's poems among the
 # survey's collections: poems from their poets' books for children, and some not strictly for children whose style or
 # subject still fits them (his call), by poet and title, each title as the poem's card shows it. A poem is one by its
 # title and its poet's surname, as the pool keys them (research/christmas/readings.py), so a title's spellings and
@@ -2158,7 +2158,7 @@ def poet(a):
 
 
 def story_poems(cur, meas, xmas):
-    """Story Hour's poems: [{'i', 'e'}] as the catalog keeps them, why the rest stay out, those held for Matt, and how
+    """Story Hour's poems: [{'i', 'e'}] as the catalog keeps them, why the rest stay out, those held for the owner, and how
     many poems wait for their readings to be measured. The children's poems (CHILDREN_POEMS) the collections taken don't
     have come from the rest of the survey's, every reading of each; one the taken collections have keeps its reading."""
     import readings  # noqa: E402
@@ -2195,10 +2195,10 @@ def story_poems(cur, meas, xmas):
         elif (i, f) in POEMS_CHRISTMAS:
             why['kept for Christmas'] += 1
         elif DIALECT.search(a) and not DIALECT_HEARD.search(a):
-            why['held for Matt to hear: a writer of dialect pieces'] += 1
+            why['held for the owner to hear: a writer of dialect pieces'] += 1
             held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
         elif (i, f) in POEMS_HELD:
-            why['held for Matt: ' + POEMS_HELD[(i, f)]] += 1
+            why['held for the owner: ' + POEMS_HELD[(i, f)]] += 1
             held.append(f'{t} ({a}): https://archive.org/details/{i}/{f}')
         else:
             units.append((i, f, sec, t, a, key))
@@ -2212,7 +2212,7 @@ def story_poems(cur, meas, xmas):
         for f, sec, t, a, key in poems(i):
             take(i, f, sec, t, a, key)
     pooled = set(seen)
-    for i in order:  # the children's poems the collections taken don't have (Matt's picks of 8 Dec 2026): every reading
+    for i in order:  # the children's poems the collections taken don't have (the owner's picks of 8 Dec 2026): every reading
         if i in cols and i not in taken:
             for f, sec, t, a, key in poems(i):
                 if key in kids and key not in pooled:

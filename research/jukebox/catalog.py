@@ -4,7 +4,7 @@
 copies of the Library of Congress's National Jukebox (items.json.gz) and their details (details.json.gz: the
 Archive file and its length, the Library's primary performer and the issue).
 
-Matt's calls (1 Dec 2026): it plays a year a week, 1900 to 1903 in one week and then a year at a time to 1924,
+The owner's calls (1 Dec 2026): it plays a year a week, 1900 to 1903 in one week and then a year at a time to 1924,
 with 1925 in 1924's week (the station's weekly records are tools/ndlib.jukebox_crate); since 5 Dec, 1904 shares a
 week with 1905 and 1906 with 1907, which alone were the four thinnest years, 20 to 24 hours each, and since 6 Dec
 1908 with 1909 and 1920 with 1921, the next four, 24 to 31 hours each. Records in other
@@ -16,7 +16,7 @@ are ordinary songs, but the records are minstrel shows.
 The titles are screened against a private term list (SCREEN, outside the repository: ~/screen/jukebox.txt, or
 ND_JUKEBOX_SCREEN), and any side it newly holds is added to held.json, by identifier only. Without the list the script
 stops, unless it is run with --no-screen, which builds from held.json alone; it says which it did. The list is the
-Gramophone's too (merged 2 Dec 2026), and it reads titles only: a group's own name is not a slur. A side Matt has
+Gramophone's too (merged 2 Dec 2026), and it reads titles only: a group's own name is not a slur. A side the owner has
 heard and wants on the air goes under "cleared" in held.json, and then neither the list, the genre nor TROUPE keeps it
 off; one he has heard and holds goes under "heard", with his reason, and stays off whatever the list says (5 Dec: four
 sides held for their lyrics, where the words that held their titles have left the list).
@@ -128,7 +128,7 @@ LOST = {
 
 
 # Sets the Library's titles don't number all through, found by their discs (the survey's issue numbers) and the
-# Discography of American Historical Recordings (DAHR), each side in playing order (Matt's call, 9 Dec 2026: add a
+# Discography of American Historical Recordings (DAHR), each side in playing order (the owner's call, 9 Dec 2026: add a
 # record's missing parts where the Archive has them, and play its parts together, in order). A set of two years' sides
 # plays in the later year's week, the year it was first whole (tools/ndlib.py jukebox_crate).
 SETS = [
@@ -148,7 +148,7 @@ SETS = [
     # (Spargi d'amaro pianto, B-26595)
     ('loc-jukebox-20110-il-dolce-suono', 'loc-jukebox-62842-mad-scene-part-2'),
 ]
-# Easter records wait for Easter programming, as the Gramophone's do (Matt's call, 9 Dec 2026): a title the Gramophone's
+# Easter records wait for Easter programming, as the Gramophone's do (the owner's call, 9 Dec 2026): a title the Gramophone's
 # rule calls Easter's (research/library/build.py SACRED_EASTER, copied here as it stands: test_builders checks they
 # agree), and Cavalleria rusticana's Easter hymn by its first words, and the Easter antiphon; and, since 27 Dec, three by
 # their words in other languages (a Portuguese hymn, an Italian and a Polish family's Easter). Not a patriotic song's
@@ -167,7 +167,7 @@ def easter(title):
 
 # A side the Library credits to the wrong performer: the Mad Scene's first part, to Clement Barone, the flute obbligato.
 CREDIT = {'loc-jukebox-20110-il-dolce-suono': 'Amelita Galli-Curci'}
-# Sides gone from the Archive, by the weekly check, with no other copy there to play instead (Matt's call of 15 Dec
+# Sides gone from the Archive, by the weekly check, with no other copy there to play instead (the owner's call of 15 Dec
 # 2026: replace a gone recording if the Archive has another copy, drop it if not). The check holds a gone file out of
 # every week it drafts; this leaves it out of the library.
 GONE = {
@@ -177,7 +177,7 @@ GONE = {
 }
 
 
-# A record in parts plays whole: its parts back to back, and none without the others (Matt's principle of 3 Dec 2026,
+# A record in parts plays whole: its parts back to back, and none without the others (the owner's principle of 3 Dec 2026,
 # from the Gramophone; joinParts in src/engine.js). Each Library of Congress side is its own item, so a set's sides are
 # found by their titles: the same work, numbered part 1 to part n with none missing or twice, by the same performer in
 # the same year. The work is the title's last comma-separated part once its number is off: "La gallina (Turkey-trot),
@@ -249,8 +249,8 @@ def main():
     hp = os.path.join(HERE, 'held.json')
     hj = json.load(open(hp))
     held = set(hj['ids'])
-    heard = set(hj.get('heard', {}))  # Matt's decisions, after listening, to hold a side, whatever the list says
-    cleared = hj.get('cleared', {})  # Matt's decisions, after listening, to air a side a rule or the screen held
+    heard = set(hj.get('heard', {}))  # The owner's decisions, after listening, to hold a side, whatever the list says
+    cleared = hj.get('cleared', {})  # The owner's decisions, after listening, to air a side a rule or the screen held
     if hate:  # the Archive's title and the Library's, as the first screen read them (1 Dec)
         new = sorted(x['identifier'] for x in items if x['identifier'] not in held | heard and x['identifier'] not in cleared
                      and hate.search(str(x.get('title') or '') + ' ' + str((rows.get(x['identifier']) or {}).get('loc_title') or '')))
@@ -332,13 +332,13 @@ def main():
     # no title the screen holds is written out.
     with open(os.path.join(HERE, 'left-out.json'), 'w', encoding='utf-8') as f:
         json.dump({'note': ('Sides the Jukebox build (catalog.py) leaves out, by reason, for the site\'s list of what doesn\'t air: '
-                            'caricature, the Library\'s "ethnic characterizations" genre; heard, held after Matt listened; title, a slur or a '
+                            'caricature, the Library\'s "ethnic characterizations" genre; heard, held after the owner listened; title, a slur or a '
                             'minstrel-show word in the title (held.json); troupe, minstrel troupes and blackface acts, by performer; the rest, '
                             'files that are missing, silent, cut off at the Archive, too short or long, of a year outside 1900 to 1925, or a '
                             'second take of a side that plays; Easter, kept for Easter programming, if there is some, as the Gramophone\'s Easter '
-                            "records are (Matt's call, 9 Dec 2026); part alone, one part of a record in parts whose other parts the library "
-                            "doesn't have (Matt's call, 9 Dec 2026: none of a record plays without the rest); gone, gone from the Archive with "
-                            "no other copy there (Matt's call, 15 Dec 2026)."),
+                            "records are (the owner's call, 9 Dec 2026); part alone, one part of a record in parts whose other parts the library "
+                            "doesn't have (the owner's call, 9 Dec 2026: none of a record plays without the rest); gone, gone from the Archive with "
+                            "no other copy there (the owner's call, 15 Dec 2026)."),
                    'sides': len(items), 'plays': len(lib['e']), 'left out': dict(why)}, f, ensure_ascii=False, indent=1)
         f.write('\n')
     by = {}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""AM and FM pirates: what the Internet Archive holds for a station of their own (the README's roadmap, item 10; Matt's
+"""AM and FM pirates: what the Internet Archive holds for a station of their own (the README's roadmap, item 10; the owner's
 go-ahead of 27 Dec 2026).
 
 6925 keeps to shortwave, and its survey (research/numbers) read one collection whole, Pirate Radio Airchecks. The pirates

@@ -1,6 +1,6 @@
 # Records the news (tools/news/record.py): each day's copy in news/, read by the anchors in their Kokoro voices, and adds
 # the recordings to the news-audio branch (tools/news/store.py), which holds only the days still to air and the last
-# few. catalog/news.json names the ones that air, once Matt has read them (tools/news/approve.py, docs/news.md). The
+# few. catalog/news.json names the ones that air, once the owner has read them (tools/news/approve.py, docs/news.md). The
 # recording holds a token that can only read, with its packages pinned by hash (requirements/voices.txt) and the model
 # at the commit tools/voices/model.py pins; the last job (save-results.yml) replaces the branch with the store as this
 # run leaves it.

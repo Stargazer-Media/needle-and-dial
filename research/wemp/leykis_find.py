@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Tom Leykis's station breaks found in the recordings Matt hasn't heard, from his calls on those he has.
+"""Tom Leykis's station breaks found in the recordings the owner hasn't heard, from his calls on those he has.
 
 Some of Leykis's recordings are KLSX airchecks, the station's breaks in them (commercials, traffic, news): 26 Dec
 2003's first three hours, 29 Dec 2003's first, a few stray seconds at the end of 2 Jan 2004's third. The rest were
@@ -284,8 +284,8 @@ def write_cuts(files, calls, whole, found):
         if cuts:
             by[x['i']][x['f']] = cuts
     d['_'] = ("Stretches of a recording that don't air, [from, to] in seconds, by item and file (tools/wemp_weekdays.py). Tom "
-              "Leykis's KLSX airchecks, the station's breaks in them (Matt's call of 12 Dec 2026: his Christmas best-of of 26 Dec "
-              "2003 keeps its show and loses its ads): each break as Matt called it, or as research/wemp/leykis_find.py found it "
+              "Leykis's KLSX airchecks, the station's breaks in them (the owner's call of 12 Dec 2026: his Christmas best-of of 26 Dec "
+              "2003 keeps its show and loses its ads): each break as the owner called it, or as research/wemp/leykis_find.py found it "
               "from his calls and he marked its start and end right (his notes and marks of 19 Dec 2026, "
               "research/wemp/leykis_heard.json); where his calls don't settle a break, as it finds it, its start and end clips on "
               "the listening page to mark.")

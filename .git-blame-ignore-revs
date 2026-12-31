@@ -1,0 +1,5 @@
+# The commits that only swap one word for another, in many files at once. GitHub's view of who wrote a line passes over
+# them by itself, and so does tools/credits.py; git blame does once it's told: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# 31 December 2026: "the owner" where the files named the repository's owner
+cd831585f1c6c5c2fc4c648cd04e8e035e6f5ea9

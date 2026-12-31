@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
 """KOTW's programs: what the Internet Archive holds for a small-town, full-service radio day (the library survey's eighth
-pass, Matt's go-ahead of 21 Dec 2026).
+pass, the owner's go-ahead of 21 Dec 2026).
 
 KOTW is 840's daytimer, licensed to Ottumwa, Iowa: news, sports, music, talk and local programs, sunrise to sunset
 (docs/schedule.md). The earlier passes (research/library/survey.py: fullservice, dayprograms, dayservice, smalltown,

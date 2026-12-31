@@ -86,7 +86,7 @@ def head_catalog(week=None, left_off=True):
     left = otr_left_off(k - 1) if left_off and crates else {}
     if 'gramophone' in out:
         out['gramophone'] = gramophone_crate(out['gramophone'], k)
-        # Its Sunday-morning hour of sacred records (Matt's call of 6 Dec 2026): a crate of them a week (sacred_crate),
+        # Its Sunday-morning hour of sacred records (the owner's call of 6 Dec 2026): a crate of them a week (sacred_crate),
         # and in a week of program blocks their hours (w), as blocks.py works them out.
         if out['gramophone'].get('s'):
             import blocks  # noqa: PLC0415 (tools/blocks.py reads this module)
@@ -142,7 +142,7 @@ def head_catalog(week=None, left_off=True):
     if 'holiday' in out and 'gramophone' in out['holiday']:
         out['holiday'] = dict(out['holiday'], gramophone=gramophone_crate(out['holiday']['gramophone'], k))
     if 'nocturne' in out and (out.get('holiday', {}).get('nocturne') or {}).get('w'):
-        # Nocturne's Christmas works play all year too (Matt's call of 5 Dec 2026), but in a week whose Christmas
+        # Nocturne's Christmas works play all year too (the owner's call of 5 Dec 2026), but in a week whose Christmas
         # schedule plays them they stay out of its regular list, which would bring one back within hours (audit A10,
         # 8 Dec 2026)
         def work(w, i):
@@ -163,7 +163,7 @@ def talk_week(lib, k):
     drafts after it), stand as that week's grid (sl); its shows and fill as they are. A station is on the air only in
     the weeks drafted for it: a week with no draft carries no slots, nor a daytimer's sign-on and sign-off (so, sf),
     which would put it on the air by themselves (src/engine/05-rotation.js onAir), nor the fill for its breaks (fl),
-    which nothing would play. So 840's two stay off the dial until their first weeks are drafted (Matt's call of
+    which nothing would play. So 840's two stay off the dial until their first weeks are drafted (the owner's call of
     19 Dec 2026: WEMP first, KOTW after it). A run of spots with days of its own (w, "MM-DD" to "MM-DD") is in the weeks
     it has a day in, and the engine keeps it to those days."""
     first = datetime.date.fromisoformat(week_date(k))
@@ -201,7 +201,7 @@ def news_week(lib, k):
     Eastern date they air on (d: 'YYYY-MM-DD' to the date the news is as of, src, and its pieces, p: 'file|seconds|length'
     under each piece's key: the file in audio/news/, the seconds where its voice ends, and the time the piece takes in its
     break, its open and close with it: tools/news/approve.py). A talk station's news is written a
-    week ahead, and each week's read by Matt before it airs (his call of 19 Dec 2026); a day not in the catalog airs
+    week ahead, and each week's read by the owner before it airs (his call of 19 Dec 2026); a day not in the catalog airs
     without news, its breaks filled as before."""
     first = datetime.date.fromisoformat(week_date(k))
     days = {(first + datetime.timedelta(days=i)).isoformat() for i in range(7)}
@@ -337,11 +337,11 @@ def jukebox_crate(lib, k):
     """The Jukebox's records for schedule week k: the year group the week falls on, a group a week from its first
     week (lib['start']), and none before that. A side recorded in year Y plays only from 1 January of Y+102: one
     first issued the year after it was recorded (late in 1925, say, for 1926) is in the US public domain from
-    the 1 January 101 years after it was issued. Its Christmas sides are kept for Christmas (Matt's call, 6 Dec 2026),
+    the 1 January 101 years after it was issued. Its Christmas sides are kept for Christmas (the owner's call, 6 Dec 2026),
     and none plays in its year's ordinary weeks: those its title marks (jukebox_christmas), which catalog/holiday.json
     plays on Christmas Eve and Christmas Day, and every other item that file holds: the carols whose titles don't say
     Christmas ("Silent night", "Adeste fideles", "The first Nowell"; audit A12, 8 Dec 2026), which the Gramophone played
-    at Christmas until Matt's calls of 8 Dec gave the Jukebox's sides back to the Jukebox, for its Christmas Eve and
+    at Christmas until the owner's calls of 8 Dec gave the Jukebox's sides back to the Jukebox, for its Christmas Eve and
     Christmas Day (research/christmas/details.py jukebox_sides_out). A record in parts (a line ending in its place in
     the set and the set's key, research/jukebox/catalog.py part_sets) plays whole in one week: its last side's year's,
     the year it was first whole (Galli-Curci's Mad Scene, 1917 and 1922, in 1922's), and not at all if a side can't."""
@@ -367,7 +367,7 @@ def gramophone_crate(lib, k):
     or later. A sound recording published in Y is in the US public domain from 1 January of Y+101 (17 U.S.C. sec. 1401:
     100 years after publication, for those of 1923 to 1946), and the Gramophone takes a record's year as the year it
     was published, as its rights line says. So 1926's join in the week of 4 Jan 2027, the first to start in 2027
-    (Matt's call, 4 Dec 2026); its Christmas and New Year's records go by the same rule."""
+    (the owner's call, 4 Dec 2026); its Christmas and New Year's records go by the same rule."""
     year = int(week_date(k)[:4])
     out = dict(lib, e=[e for e in lib['e'] if int(e.split('|')[3]) + 101 <= year])
     if 's' in lib:  # its sacred records, for the Sunday-morning hour, by the same rule
@@ -421,12 +421,12 @@ def sacred_crate(lib, k, left=None, prev=None, hours=1.0):
     last, to SACRED_CRATE hours of records for each hour of the block (hours): `left`, otr_left_off's {'crate',
     'aired'} for the Gramophone the week before, by item/file. The engine plays a crate in its order, so each entry
     plays once a pass, none skipped and none twice, and a week without the hour (a holiday week's) leaves the crate
-    as it was. A title with versions plays one a turn (Matt's call of 7 Dec 2026: every version kept, no two in a
+    as it was. A title with versions plays one a turn (the owner's call of 7 Dec 2026: every version kept, no two in a
     week): the one up next (prev: the week before's {mark: item/file}), and once it has played, the one after it in
     the title's order; a version gone since, the next one there. The catalog says so ('o': the week; 'v': each title's
     version up next). Without a week before from a crate, from the order's start, each title at its first version.
 
-    One sermon airs a week (Matt's call of 27 Dec 2026), so they have no turn in that order: every crate opens with the
+    One sermon airs a week (the owner's call of 27 Dec 2026), so they have no turn in that order: every crate opens with the
     one up next, as a title's version is, and the engine plays it halfway through the hour (buildWeek), or, in a week
     whose season has a sermon of its own (Easter's), not at all, and it stays up next."""
     ent = sacred_entries(lib.get('s', []))
@@ -673,7 +673,7 @@ def numbers_crate(lib, k):
     return {'k': 'numbers', 'p': [{'i': lib['p'][n]['i'], 'g': lib['p'][n]['g'], 'e': sorted(set(es), key=lib['p'][n]['e'].index)} for n, es in sorted(by.items())], 'f': lib['f']}
 
 
-# Story Hour's stories a week: since its library grew to every category (Matt's picks, 5 Dec 2026), some 2,000 hours,
+# Story Hour's stories a week: since its library grew to every category (the owner's picks, 5 Dec 2026), some 2,000 hours,
 # a week takes STORY_HOURS of them, more than it has room for. The number is in src/stations.json.
 STORY_HOURS = _SCHEDULE['storyCrate']['hours']
 
@@ -1027,7 +1027,7 @@ def logo(name):
 
 def follow():
     """Follow Needle & Dial, in the footer of the radio's page and of each page beside it: the site's RSS feed, on the left
-    (Matt, 29 Dec 2026), and its accounts on other networks (social, in src/site.json), each opening in a tab of its own, so
+    (the owner, 29 Dec 2026), and its accounts on other networks (social, in src/site.json), each opening in a tab of its own, so
     the radio plays on. Each is its logo, and the link gives its name to a screen reader. The pages' styles print all of them
     in white, the one colour the three networks each allow (DESIGN.md). The feed is the site's own, so its tab keeps hold of
     the radio's, and its way back goes there (tools/site_pages.py, page)."""

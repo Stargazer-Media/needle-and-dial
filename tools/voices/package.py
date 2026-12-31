@@ -28,7 +28,7 @@ LEAD, TAIL, BREATH = 0.05, 0.15, 0.45  # seconds of silence before the voice, af
 PAD = 0.15  # seconds of silence kept before and after each recording
 SPEED_MOST = 1.06  # the quickest a piece is read to fit its time (read_to_fit): a little quicker than the voice's own pace
 SCRIPTS = os.path.join(HERE, 'scripts.txt')
-# The newscasts (Matt's calls of 10 Dec 2026, in the 840 doc), each read by its anchor in a block "== news KEY voice": not
+# The newscasts (the owner's calls of 10 Dec 2026, in the 840 doc), each read by its anchor in a block "== news KEY voice": not
 # stations, so not in the station table. NND News Radio is the network both 840 stations carry; WEMP News and KOTW News are
 # the stations' own, each with its weather read by its anchor. 'signs' is what a weather's close names: WEMP's the anchor
 # and the station, KOTW's the station.

@@ -1,7 +1,7 @@
 # Who wrote Needle & Dial
 
-Matt makes this site with Claude, an AI that comes in several models, and more than one of them has worked on it. This
-folder keeps count of how much of the project each model has written, and how much people have: for Matt's own records,
+One person makes this site with Claude, an AI that comes in several models, and more than one of them has worked on it. This
+folder keeps count of how much of the project each model has written, and how much people have: for the owner's own records,
 and for anyone curious how the site was made.
 
 | File | What it says |
@@ -19,7 +19,9 @@ A line is by whoever wrote it last. Moving a line, or setting it further in, doe
 - Claude's commits have named the model that made them since the first, on 25 November 2026, and their lines are that
   model's. One that names none, as many of its merges don't, goes with the last one before it that does. A commit
   without Claude's name on it is a person's.
-- A line that a bot has changed, as Dependabot does when it raises a version number, is still by whoever wrote it.
+- A line that a bot has changed, as Dependabot does when it raises a version number, is still by whoever wrote it. So is
+  one changed by a commit that only swaps one word for another everywhere: those are listed in
+  [`.git-blame-ignore-revs`](../.git-blame-ignore-revs), and GitHub's own view of who wrote a line passes over them too.
 - What programs write is left out: the stations' catalogs, the weekly snapshots, the pictures `tools/icons.js` draws,
   the logs the tests read, the lists of exact package versions, the Impeccable plugin's copy of the design, and the
   research's data, with the reports its scripts make of it. A few of the research's tables are kept by hand. They're
@@ -49,7 +51,7 @@ These are the parts:
   has that work, and the last row of `parts.csv` adds it up. It's counted in tokens, the pieces of words in which a
   model writes. The project's main chat, which hands the work out to the threads, isn't in it: it writes less than a
   thousandth as much as they do.
-- **What Matt did.** The site is his, and he directs it: what it is, how it looks and works, what each station plays and
+- **What the owner did.** The site is his, and he directs it: what it is, how it looks and works, what each station plays and
   when, every voice and jingle, picked by ear, and what stays off the air. None of that is in a table. Where Claude
   typed in words of his, the line counts as Claude's.
 - **Who did the most.** A line that a later model touched is the later model's, however good the first one was. So the

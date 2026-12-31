@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 // The night station's week (type 'talk', src/engine/06-talk.js): each show in its slot of the grid, on its own program
-// clock (Matt's calls of 9 Dec 2026). A week built from a catalog made here, with recordings of known lengths and
+// clock (the owner's calls of 9 Dec 2026). A week built from a catalog made here, with recordings of known lengths and
 // pauses, held to the clock's rules:
 //   - the week is whole, each segment after the last, and the legal ID is at every top of the hour, at :00 exactly,
 //     once, and nowhere else;
@@ -32,7 +32,7 @@ const { parseCatalog, applyLevels, applyGap, withBreak, buildStation, fillerFor,
 let fail = 0;
 const bad = (m) => { fail++; console.log('FAIL', m); };
 const DAY = 86400;
-// Coast to Coast AM's clock (Premiere Networks, effective 12 Oct 2011, Matt's upload of 9 Dec 2026): the local break at
+// Coast to Coast AM's clock (Premiere Networks, effective 12 Oct 2011, the owner's upload of 9 Dec 2026): the local break at
 // :00 to :06, a network break of two minutes floating from :08, a fixed one at :29:50 (the 10-second liner and four
 // minutes), another floating from :38, and a fixed one at :57:50 to the top of the hour.
 const C2C = [[0, 360, 'top'], [480, 120, 'float'], [1790, 250, 'hard'], [2280, 120, 'float'], [3470, 130, 'hard']];
@@ -456,7 +456,7 @@ const newsDec = newsWeek(week, 'the news');
 if (!newsDec.some((g) => g.nw === 'nnd-top') || !newsDec.some((g) => g.nw === 'nnd-bottom')) bad('the news: no top or no half hour of the hour news in the week');
 // the week the clocks change (Sunday 14 March 2027, 2 AM Eastern): 167 hours, the hours after it an hour on
 newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
-// The daytimer's news (dayNews, Matt's calls for KOTW): a station whose line gives its newscast's times too (newsAt,
+// The daytimer's news (dayNews, the owner's calls for KOTW): a station whose line gives its newscast's times too (newsAt,
 // Central, Monday to Friday). At each top of the hour whose break holds it, right after the legal ID: the network's 2:00,
 // 30 to 66 seconds of commercials, the station's own 3:00 where the hour is one of its times, its weather 1:00. At each
 // of its other times a break holds, its own newscast, from the time to eight minutes past it, once; none on a weekend.
@@ -515,7 +515,7 @@ newsWeek(weekOf('2027-03-08'), 'the news, the week the clocks change');
   if (owns !== 5 * 6) bad(`the daytimer: ${owns} of its own newscasts in the week, not 30`);
   if (tops < 7 * 24 - 8) bad(`the daytimer: news at ${tops} tops of the hour`);
 }
-// A pirate (a station marked free: 87.9 and 558, Matt's calls of 27 Dec 2026): a slot is its station break and then its
+// A pirate (a station marked free: 87.9 and 558, the owner's calls of 27 Dec 2026): a slot is its station break and then its
 // recordings straight through, over any top of the hour, the first at its slot's start plus the break, one program to the
 // schedule's lists. The break introduces a recording of another station's, the pirate's own name first (fr, its fourth
 // part); before its own it's the ID on the hour and a sweeper off it. A recording longer than its slot stops at the last

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Puts the stations' weather on the air once Matt has OK'd it (docs/weather.md): lists each day's recordings in
+"""Puts the stations' weather on the air once the owner has OK'd it (docs/weather.md): lists each day's recordings in
 catalog/weather.json, which the weekend job's snapshot of a week takes in (tools/ndlib.py weather_week), and the build
 fetches the files it names from the weather-audio branch (tools/build.py).
 
@@ -18,7 +18,7 @@ import shelf  # noqa: E402
 
 NOTE = ("The stations' weather, by the day it airs in each station's own city: a report a station, 'file|seconds|date', its "
         "recording on the weather-audio branch, where its voice ends, and the date it's about. Put here by "
-        "tools/weather/approve.py once Matt has OK'd it (docs/weather.md).")
+        "tools/weather/approve.py once the owner has OK'd it (docs/weather.md).")
 
 
 def approve(days, keys, where, catalog=shelf.CATALOG):

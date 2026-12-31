@@ -7,7 +7,7 @@ quarters of the repository; everything else they held is now on `main`, beside t
 | Workflow | What it did | Its record on `main` |
 |---|---|---|
 | `remeasure.yml` | measured every catalog file again through the page's 20 Hz high-pass | `research/loudness/remeasure/`, and `catalog/measurements.json` took its loudness and true peak |
-| `trim-clips.yml` | rendered now-and-proposed clips of the trims Matt listened to on 27 Nov | `research/loudness/remeasure/clips/` and `TRIMS.md` |
+| `trim-clips.yml` | rendered now-and-proposed clips of the trims the owner listened to on 27 Nov | `research/loudness/remeasure/clips/` and `TRIMS.md` |
 | `limiter-clips.yml`, `limiter-check-2.yml` | rendered the limiter's listening clips, then checked the limiter again with the high-pass | `research/loudness/limiter/` and its `FINDINGS.md` |
 | `safari-cbs.yml` | tried to reproduce, in WebKit on Linux and macOS, Safari ending the CBS ad the moment it began | `research/safari-cbs/` |
 
