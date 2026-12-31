@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Promos (Matt's calls of 7 Dec 2026): python3 tools/test_promos.py
+"""Promos (the owner's calls of 7 Dec 2026): python3 tools/test_promos.py
 
 tools/promos.py works out when each station's lines may air, week by week, and the engine plays them in those windows
 (src/engine.js promoPass, checked in tools/test_engine.js). Here: the Christmas lines' windows in the holiday weeks, the
@@ -64,7 +64,7 @@ check(wins(w, 'storytime', 'carol') == [[0, at(k, '2026-12-24', '18:00'), 'carol
 check(wins(w, 'mission', 'apollo') == [[0, at(k, '2026-12-24', '19:11'), 'apollo', '', 0]], 'Apollo 8\'s line until 7:11 PM on Christmas Eve')
 check(wins(w, 'jukebox', 'season') == [[0, at(k, '2026-12-26'), 'season', '', 0]], 'the Jukebox\'s line through Christmas Day')
 check(wins(w, 'tapers', 'nye') == [[at(k, '2026-12-26'), at(k, '2026-12-28'), 'nye', '', 0]], 'the New Year\'s Eve concert\'s line from 26 Dec')
-# The greetings (Matt's calls of 9 Dec): every station's Christmas greeting on Christmas Eve and Day in all four zones,
+# The greetings (the owner's calls of 9 Dec): every station's Christmas greeting on Christmas Eve and Day in all four zones,
 # each station with a voice (one waiting for its announcer has none to air: promos.VOICED; nor have 840's two yet, or the
 # pirates' two, which start after the holidays)
 keys = [x['key'] for x in json.loads((ROOT / 'src' / 'stations.json').read_text(encoding='utf-8'))['stations'] if x['key'] in promos.VOICED and x['key'] not in promos.NO_GREETINGS]
@@ -209,7 +209,7 @@ said = {(b['station']['key'], L['id']): L['text'] for b in package.read_scripts(
 for x in json.loads((ROOT / 'audio' / 'announcements' / 'manifest.json').read_text(encoding='utf-8'))['stations']:
     for c in x['clips']:
         now = said.get((x['key'], c['id']), c['text'])
-        check(now == c['text'] or not c.get('approved'), f'{x["key"]} {c["id"]}: the take on the air says "{c["text"]}", and its line is "{now}" now: record it, and put it in once Matt has heard it')
+        check(now == c['text'] or not c.get('approved'), f'{x["key"]} {c["id"]}: the take on the air says "{c["text"]}", and its line is "{now}" now: record it, and put it in once the owner has heard it')
 
 # Every promo fits a station break (7 Dec 2026: the Gramophone's opener and its sacred-hour line ran 9.8 to 10 s, so
 # the line would never have aired). A break holds BREAK - GAP seconds for the take and its tail (src/engine.js

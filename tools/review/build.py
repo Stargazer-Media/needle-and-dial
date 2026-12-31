@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Builds the pages Matt reviews before a station's voice, takes or jingles go on the air (audit M1, 3 Dec 2026).
+"""Builds the pages the owner reviews before a station's voice, takes or jingles go on the air (audit M1, 3 Dec 2026).
 
 Each page is one HTML file with its data inline and its MP3s beside it, in OUT_DIR, which can be published as an
 artifact or opened from a local server. Nothing it writes belongs in the repository. See tools/review/README.md.
@@ -243,7 +243,7 @@ def mixed(parts, path):
 
 
 def news(a):
-    """A week's news as Matt reads and hears it before it airs (docs/news.md): each day's pieces, the copy and its sources,
+    """A week's news as the owner reads and hears it before it airs (docs/news.md): each day's pieces, the copy and its sources,
     and each piece between its open and close as the page joins them (src/page/06-sounds.js newsPick), at HOUR's takes,
     from the news-audio branch (tools/news/store.py get STORE_DIR). A page shows every newscast's pieces, or the ones its
     wording names ("newscasts"), each day with what it says of when they air ("airs")."""
@@ -315,7 +315,7 @@ def recorded(f):
 
 
 def weather(a):
-    """The stations' weather as Matt reads and hears it before it airs (docs/weather.md): the days asked for, each
+    """The stations' weather as the owner reads and hears it before it airs (docs/weather.md): the days asked for, each
     station's report as its announcer reads it, the date it's about and what NOAA recorded then, from the weather-audio
     branch (tools/weather/shelf.py get SHELF_DIR). In the site's own look, a ticket a report in its station's inks. A day's
     recordings go in one file, end to end, each report with its first byte and its length: an artifact holds 512 files at
@@ -360,7 +360,7 @@ def weather(a):
 
 
 def alerts(a):
-    """The emergency alerts as Matt hears them before they air (docs/alerts.md): each recording in audio/alerts/ of the
+    """The emergency alerts as the owner hears them before they air (docs/alerts.md): each recording in audio/alerts/ of the
     wording's stations, in the order they first air, with its words part by part, lit as they're heard, and the bulletin a
     warning is from."""
     sys.path.insert(0, str(ROOT / 'tools'))

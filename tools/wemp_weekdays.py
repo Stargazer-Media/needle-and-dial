@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """WEMP's weekday shows: each weekday on the air matched to a day of its show, a draft.
 
-Matt's calls of 10 Dec 2026 (night). WEMP's weekdays, in Eastern time:
+The owner's calls of 10 Dec 2026 (night). WEMP's weekdays, in Eastern time:
   5 to 6 AM        This Morning with Gordon Deal
   6 to 10 AM       Imus in the Morning
   3 to 6 PM        The Rush Limbaugh Show ("from sign-on until 6pm": WEMP has 840 from KOTW's sign-off, 5:38 to 9:51 PM)
@@ -12,9 +12,9 @@ Art Bell's Coast to Coast AM has 1 to 5 AM (tools/wemp_draft.py). From 10 AM to 
 then all year (its sign-on is between 6:33 and 8:47 AM Eastern, its sign-off between 5:38 and 9:51 PM).
 
 A day's recordings play whole but for what research/wemp/cuts.json takes out of them (Tom Leykis's KLSX airchecks lose the
-station's breaks: 26 Dec 2003's first hour as Matt called them, the rest as research/wemp/leykis_find.py finds them from
+station's breaks: 26 Dec 2003's first hour as the owner called them, the rest as research/wemp/leykis_find.py finds them from
 his calls; the hours counted are what airs), each file as long as the clocks survey measured
-it where it did (DATA/clocks_<show>.json.gz, each file decoded whole; Matt's call of 17 Dec 2026), not as long as the
+it where it did (DATA/clocks_<show>.json.gz, each file decoded whole; the owner's call of 17 Dec 2026), not as long as the
 Archive lists it: the Archive lists 1999's Hendrie hours 11 seconds short and his Rose Parade of 1998 30, three of
 Leykis's days 10 to 15 seconds an hour short, and Limbaugh's hours 4 seconds long. Which day plays, and each show's
 clock, go by the lengths listed, as for every day of a show the survey hasn't measured.
@@ -27,26 +27,26 @@ stream-only item, no private file). For a weekday on the air, the same rules for
   2. else the same weekday within three days of the date, in any year: an original before a day its files or title call
      a repeat ("best of"), then the year nearest to 1998 (of two as near, the later), then the nearest date;
   3. else the same weekday at the nearest time of year the show has, for a show the Archive has only a season of;
-  4. else, for a show that starts over (wemp_points.OVER: Gordon Deal's, Matt's call of 25 Dec 2026), the day of the same
+  4. else, for a show that starts over (wemp_points.OVER: Gordon Deal's, the owner's call of 25 Dec 2026), the day of the same
      weekday that aired longest ago, weeks enough before.
 A day counts if the Archive gives at least the show's FULL of it and no more than its slot's hours and a quarter (more
 is several days under one date, or a set misdated), no guest host is named for it, and, but for rule 4, it isn't drafted
 already.
 
-Each show keeps its own clock at full length (Matt's call of 9 Dec 2026). A show measured for its own points plays on
+Each show keeps its own clock at full length (the owner's call of 9 Dec 2026). A show measured for its own points plays on
 them (tools/wemp_points.py: Rush Limbaugh's, from the stings under his voice, DATA/stings_limbaugh.json.gz), each hour of
 its day an hour of the slot, its segments due where his breaks left them. Imus in the Morning's recordings are KCAA's air
-(Matt's notes of 13 Dec 2026): where KCAA's breaks are found in a morning (DATA/clocks_imus.json.gz, from Matt's calls on
+(the owner's notes of 13 Dec 2026): where KCAA's breaks are found in a morning (DATA/clocks_imus.json.gz, from the owner's calls on
 two mornings he heard, research/wemp/imus_heard.json), they're cut, KCAA's top of each hour and its breaks within it, and
 what's left of Imus plays due where it was in its hour, so WEMP's breaks fall where KCAA's did; KCAA carried two of his
-four hours, so they play again from the top from 8 AM. This Morning with Gordon Deal's recordings (Matt's notes of 17
+four hours, so they play again from the top from 8 AM. This Morning with Gordon Deal's recordings (the owner's notes of 17
 Dec 2026 on 14 Jun, 20 Jun and 12 Jul 2022's, research/wemp/deal_heard.json) carry commercials, the same 72-second ad
 and closing 14 seconds on every morning among them, and have two breaks cut out of them: every kind of stretch he cut is
 cut wherever it recurs (deal_points(): DATA/clocks_deal.json.gz), and a morning whose two breaks are found, after the ad
 and after the 8-second stretch that ended them on 14 June, plays on its own points from :06, each stretch due where it
 was, the two breaks taking what the hour lacks so its last stretch ends at :59 (tools/wemp_points.py hour_points()); a
 morning short of a break, or with an ad he hasn't heard, plays on the clock with its commercials cut. The Phil Hendrie Show's are an hour
-a file with its breaks cut out (Matt's notes of 17 and 18 Dec 2026 on 23 and 29 Dec 1999's three hours and 21, 22 and 23
+a file with its breaks cut out (the owner's notes of 17 and 18 Dec 2026 on 23 and 29 Dec 1999's three hours and 21, 22 and 23
 Dec 2009's, his marks on the listening page's clips of 28 and 29 Dec 2009's, and his notes of 19 Dec 2026 on the music it
 showed in 22 Dec 2000's and 4 Jan 2002's and his marks on its clips of their other breaks, research/wemp/hendrie_heard.json): in 1999, joins where his bumper music going out jumps to the music coming back; in
 2000 and 2002, where the music fades into a moment's silence and a new song starts; in 2009, where the music fades and a
@@ -88,18 +88,18 @@ SHOWS = [
 FIXED = [[0, 360, 'top'], [1790, 250, 'hard'], [3470, 130, 'hard']]  # WEMP's breaks around every show, as C2C's clock
 FLOATS = (720, 2520)  # the two floating breaks, from :12 and :42
 SPARE = 900  # the show again from the top runs this much past what the slot holds, so the engine ends it at a break
-# Stretches of a recording that don't air, by item and file (a best-of's ads: Matt's call of 12 Dec 2026)
+# Stretches of a recording that don't air, by item and file (a best-of's ads: the owner's call of 12 Dec 2026)
 with open(os.path.join(ROOT, 'research', 'wemp', 'cuts.json'), encoding='utf-8') as _f:
     CUTS = {k: v for k, v in json.load(_f).items() if k != '_'}
 # Days never picked, by show: their recordings aren't the show at all, or not that day's, or have lost too much of it
-NOT_THE_SHOW = {'imus': {'2010-01-01': "KCAA's own programming that New Year's Day, none of it Imus (Matt heard it, 13 Dec 2026)",
+NOT_THE_SHOW = {'imus': {'2010-01-01': "KCAA's own programming that New Year's Day, none of it Imus (the owner heard it, 13 Dec 2026)",
                          '2010-02-11': 'KCAA lost him for his first 17 minutes that morning, to dead air and then music, so 23 minutes of its first hour are his',
                          '2010-02-19': "KCAA left him for Tiger Woods's apology and its own talk that morning, so 23 minutes of its second hour are his"},
                 'hendrie': {'2010-01-13': 'its second hour is the third of the day before, the same recording second for second'},
                 'leykis': {'2003-01-28': 'two of its three files are the same hour, and one hour more is short of a day'}}
 MARK_SLACK = 3  # a break cut out of a recording is found again by the recurring stretch that ends at it, as long as it but for this
 JOIN_SNAP = 1.0  # a break cut out of a recording this near past the end of a cut is at it
-UNHEARD_AD = 10  # a recurring stretch this long, of a kind Matt hasn't heard, that other mornings have too: an ad not yet heard
+UNHEARD_AD = 10  # a recurring stretch this long, of a kind the owner hasn't heard, that other mornings have too: an ad not yet heard
 ERA = 1998  # the year a show's day is matched nearest to: WEMP leans on the 1990s and 2000s, and 1998 is 2026's
 # What an hour of a show holds is kept between 35 and 45 minutes, a talk hour's usual: a show whose recordings hold less of
 # a day than its slot (Imus's run about two of his four hours, as KCAA carried them) still gets an hour's usual breaks.
@@ -309,14 +309,14 @@ def markdown(cat, rows, said, monday, weeks):
         mine = [r for r in rows if r['show'] == key]
         if any(r.get('own') and r.get('kcaa') for r in mine):
             L += [f"On its own points (`tools/wemp_points.py`'s `kcaa_cuts()`) where KCAA's breaks were found in its recordings, "
-                  f"{sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} days: from Matt's calls on two "
+                  f"{sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} days: from the owner's calls on two "
                   "mornings he heard (`research/wemp/imus_heard.json`), KCAA's top of each hour cut, from its first spot after Imus's "
                   "bumper about :56 to his intro at about :06, and its breaks, its spots and the traffic or news between them; what's "
                   "left due where it was in its hour, so WEMP's breaks fall where KCAA's did; his two hours again from the top from "
                   "8 AM. A day not measured plays on its clock:", '']
         elif key == 'hendrie' and any(r.get('joins') for r in mine):
             L += [f"On its own points (`tools/wemp_weekdays.py`'s `heard_hours()`, `tools/wemp_points.py`'s `hour_points()`) where "
-                  f"Matt heard its breaks, {sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} days: an hour "
+                  f"the owner heard its breaks, {sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} days: an hour "
                   "a file, its breaks cut out of the recording (his calls on 23 and 29 Dec 1999's, 22 Dec 2000's, 4 Jan 2002's and 21, 22, 23, 28 "
                   "and 29 Dec 2009's three hours, `research/wemp/hendrie_heard.json`): in 1999 each a join where the bumper music going out "
                   "jumps to the music coming back, in 2000 and 2002 where the music fades into a moment's silence and a new song starts, in "
@@ -325,7 +325,7 @@ def markdown(cat, rows, said, monday, weeks):
                   "hasn't heard plays on its clock:", '']
         elif any(r.get('joins') for r in mine):
             L += [f"On its own points (`tools/wemp_weekdays.py`'s `deal_points()`, `tools/wemp_points.py`'s `hour_points()`) where "
-                  f"Matt's calls account for its breaks, {sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} "
+                  f"the owner's calls account for its breaks, {sum(1 for r in mine if r.get('own'))} of its {sum(1 for r in mine if r['date'])} "
                   "days: from his calls on three mornings (`research/wemp/deal_heard.json`), every kind of stretch he cut cut wherever "
                   "it recurs (the same 72-second ad and closing 14 seconds on every morning among them), the two breaks cut out of the "
                   "recording found after the ad and after the 8-second stretch that ended them on 14 June; from :06, each stretch due "
@@ -344,7 +344,7 @@ def markdown(cat, rows, said, monday, weeks):
             if not r['date']:
                 L.append(f'| {day:%a %d %b %Y} | none found | | | | |')
                 continue
-            cutby = "KCAA's breaks cut" if r.get('kcaa') else 'what Matt cut' if key == 'hendrie' else 'its ads cut'
+            cutby = "KCAA's breaks cut" if r.get('kcaa') else 'what the owner cut' if key == 'hendrie' else 'its ads cut'
             L.append(f"| {day:%a %d %b %Y} | {dt.date.fromisoformat(r['date']):%a %d %b %Y}{f' ({cutby}: ' + str(r['cut_min']) + ' min)' if r.get('cut_min') else ''} | {r['how']} | {r['hours']} | {r['files']} | "
                      f"{'from 8 AM (its own points: ' + str(r['own']) + ' stretches)' if r.get('own') and r.get('kcaa') else '— (its own points: ' + str(r['own']) + ' segments)' if r.get('own') else str(r['again_min']) + ' min' if r['again_min'] else '—'} |")
         L.append('')
@@ -389,7 +389,7 @@ def load_kcaa(data_dir):
 
 
 def deal_cuts(x, model, whole, calls=None):
-    """A morning's commercials, [[from, to], ...] in seconds into its file (x: its clocks survey entry): what Matt called
+    """A morning's commercials, [[from, to], ...] in seconds into its file (x: its clocks survey entry): what the owner called
     to cut in it (calls: his on this morning), each the recurring stretch within POD_SNAP of it at both ends if one is (as
     the survey measured it, his notes going by the second); each recurring stretch of a kind he cut whole (whole:
     {(cluster, length)}), as long but for POD_SNAP; and in a longer stretch of a commercial's kind (model: pods_model()'s;
@@ -421,7 +421,7 @@ def deal_cuts(x, model, whole, calls=None):
 
 
 def deal_points(data_dir, heard_path):
-    """Gordon Deal's mornings that Matt's calls account for (research/wemp/deal_heard.json): ({(item, file): (cuts,
+    """Gordon Deal's mornings that the owner's calls account for (research/wemp/deal_heard.json): ({(item, file): (cuts,
     joins)}, the mornings on their own points; {(item, file): cuts}, the others, which play on WEMP's clock with their
     commercials cut). Each morning's commercials are deal_cuts()'s: every kind of stretch he cut, wherever it recurs. Its
     breaks cut out of the recording are where he heard them, else where a morning he heard them in had them: at the end
@@ -487,7 +487,7 @@ def deal_points(data_dir, heard_path):
 
 
 def heard_hours(heard_path):
-    """A show's hours, a file each, that Matt heard ({(item, file): (cuts, joins)}): what his calls in heard_path cut, and
+    """A show's hours, a file each, that the owner heard ({(item, file): (cuts, joins)}): what his calls in heard_path cut, and
     where they put the breaks cut out of the recording, with the breaks found from what he called ("found"). Empty
     without his calls."""
     if not os.path.exists(heard_path):

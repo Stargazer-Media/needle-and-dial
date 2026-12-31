@@ -3,7 +3,7 @@
 """Laugh Line's missing comedies: every broadcast of a series on the Archive, with every copy of it.
 
 Laugh Line's first series came from the Old Time Radio Researchers' sets alone, so it lacked the comedies those sets
-don't have, some of radio's biggest among them (Matt's yes to adding them, 27 Dec 2026). Other people posted them, each
+don't have, some of radio's biggest among them (the owner's yes to adding them, 27 Dec 2026). Other people posted them, each
 in their own way: a set of a whole run (Fibber McGee and Molly's 1,255 files), a set of tape transfers (the Ron
 Bowser-John Dunning Project's), and a radio index's uploads, an item a broadcast under a cataloger's title. find.py
 reads what they hold; this puts the copies of each broadcast together, by the day it aired:
@@ -18,7 +18,7 @@ else's (Lux Radio Theatre's "Fibber McGee and Molly"), a podcast's copy with its
     python3 research/comedies/copies.py [SERIES]     lists a series' broadcasts with their copies, to look over
 
 The other old-time radio stations lacked as many (The Shadow, Sherlock Holmes, Superman, The Cisco Kid): each of these
-scripts, given --classics, works on those instead (research/classics/series.json; Matt's yes, 27 Dec 2026). And given
+scripts, given --classics, works on those instead (research/classics/series.json; the owner's yes, 27 Dec 2026). And given
 --older, on what the stations' first 110 series lack (research/older/series.json, lacking.py; his yes, 29 Dec 2026).
 """
 import datetime

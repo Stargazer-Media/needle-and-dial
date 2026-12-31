@@ -3,7 +3,7 @@
 """WEMP's shows measured for their clocks: where each show's own breaks fall in its recordings, and what in them isn't
 the show (a station's local breaks, its spots), from the beta's days of each show.
 
-Matt's calls of 11 Dec 2026: real clocks can't be had for shows no longer on the air, so measure the recordings and make
+The owner's calls of 11 Dec 2026: real clocks can't be had for shows no longer on the air, so measure the recordings and make
 our own; and Imus in the Morning's recordings are KCAA's air, its local news, traffic, weather and spots in them, so find
 those, for the show to stop and start around them and play only Imus.
 
@@ -16,7 +16,7 @@ in research/wemp/clocks_sample.json, downloaded once, decoded to 8 kHz mono and 
   chg   how much what's playing changes at each second, in whole percent: 1 less the correlation of the sound's make-up
         (its spectrum's shape, log energy in 24 bands from 100 to 3,900 Hz less their mean, so loudness doesn't count)
         over the 3 seconds before and the 3 from it; a song jumping to another changes it at once, a song going on or a
-        voice little (Matt's go-ahead of 18 Dec 2026: Hendrie's 1999 joins jump from song to song at one level, which
+        voice little (the owner's go-ahead of 18 Dec 2026: Hendrie's 1999 joins jump from song to song at one level, which
         lv and lef can't see). 0 where the seconds compared run off the file
   rec   what in it recurs, in another of the show's files or later in itself: [from, to, cluster]. Matched by audio
         fingerprint (Haitsma and Kalker's: 32 bits for each frame of 0.37 s, every 50 ms, from 33 bands between 300 and

@@ -129,7 +129,7 @@ try:
     check(groups == [2, 3, 4] and got == [['heard.mp3'], ['long.mp3'], ['a.mp3', 'b.mp3', 'c.mp3', 'd.mp3'], ['e.mp3']], f'the recordings to listen through, by show and day: {groups}, {got}')
     check(week_plan.talk(slots, heard) == [] and json.loads(week_plan.talk_dumps(heard)) == heard, 'nothing new to listen through the second time, and the list written as it is')
     # ... from WEMP's first week on: the one before it is measured, but it never airs. A recording whose breaks have been read
-    # needs none of it, nor clips for Matt to mark
+    # needs none of it, nor clips for the owner to mark
     first, (item, f_) = ndlib.STARTS['wemp'], next(iter(WP.load_breaks()))
     week = [slots[3], dict(slot(400000, 403600, 'maxa', 'd5'), p=[{'i': item, 'e': f_ + '|3600|x'}])]
     for monday, more in ((str(dt.date.fromisoformat(first) - dt.timedelta(7)), []), (first, ['wemptalk_1'])):

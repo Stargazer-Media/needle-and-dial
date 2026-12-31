@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Who wrote what (Matt, 26 Dec 2026): how much of the project each Claude model has written, and how much people have,
+"""Who wrote what (the owner, 26 Dec 2026): how much of the project each Claude model has written, and how much people have,
 going by who last wrote each line. For his records, and for anyone curious how the site was made.
 
   python3 tools/credits.py     counts what's committed, and writes credits/share.csv, each writer's share at the end of
@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHARE, PARTS, THREADS = 'credits/share.csv', 'credits/parts.csv', 'credits/threads.csv'
-CENTRAL = ZoneInfo('America/Chicago')  # the days are Matt's, wherever this runs
+CENTRAL = ZoneInfo('America/Chicago')  # the days are the owner's, wherever this runs
 HUMAN = 'Human'
 
 # The part of the project a file belongs to: the first of these that fits its path. A file in None doesn't count: this

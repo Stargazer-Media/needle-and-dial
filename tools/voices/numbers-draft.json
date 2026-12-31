@@ -1,5 +1,5 @@
 {
- "note": "6925's draft lines, for the voice audition (tools/voices/audition.py --lines). The station is named for its frequency and identifies itself the way pirates do (Matt, 1 Dec): no call letters or city of license, so its top-of-hour IDs (legal) give the name, which is the frequency. Once the voice and the lines are approved they move to scripts.txt.",
+ "note": "6925's draft lines, for the voice audition (tools/voices/audition.py --lines). The station is named for its frequency and identifies itself the way pirates do (the owner, 1 Dec): no call letters or city of license, so its top-of-hour IDs (legal) give the name, which is the frequency. Once the voice and the lines are approved they move to scripts.txt.",
  "station": {
   "key": "numbers",
   "band": "SW",

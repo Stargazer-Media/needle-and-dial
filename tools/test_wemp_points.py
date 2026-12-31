@@ -10,11 +10,11 @@
     with no file of its own plays the first again from the top; a file not measured leaves the day on its clock;
   - a night's show from one recording: an hour of it to an hour of the slot, from where its hours begin (else its
     thirds), three segments an hour cut at the pauses nearest their places, from :06 to :59;
-  - Imus as KCAA carried it: the recurring stretches as Matt called them, KCAA's spread to the spots in its breaks (not
+  - Imus as KCAA carried it: the recurring stretches as the owner called them, KCAA's spread to the spots in its breaks (not
     past Imus's bumper, not to a repeated morning's show); KCAA's top of each hour cut from its first spot after Imus's
     last to a second before his intro, its breaks with the news between their spots, edges at Imus's bumpers and in
-    pauses; what's left due where it was, then again from the top; and on Matt's two mornings as measured, his calls;
-  - Heather Wade's breaks: Matt's calls read from the first second named to the end of the last, what he kept kept; the
+    pauses; what's left due where it was, then again from the top; and on the owner's two mornings as measured, his calls;
+  - Heather Wade's breaks: the owner's calls read from the first second named to the end of the last, what he kept kept; the
     pods of commercials he heard, on every night he heard, their breaks (judged where he heard them) and margins; each
     night's breaks, a break he heard cut as he called it, the others a pod laid where it fits best by loudness (a fair
     likeness placed, a weak one or one past its break not: the margins); notes held aren't used; on his nights as
@@ -118,7 +118,7 @@ for lens in ([700, 500, 500, 460], [600, 500, 420, 300, 340], [500, 400, 400, 40
     top = H + due[0] - due[-1] - lens[-1]
     check(due[0] == 360 and top >= 419 and all(59 <= b - a <= max(481, top + 1) for a, b in gaps), f'{lens}: from :06, over by :59, its breaks one to eight minutes, or as long as the top of the hour\'s: {due}')
     check(any(a <= 1801 and b - max(a, 1790) >= 180 for a, b in gaps), f'{lens}: a break at the half hour that holds its news, the talk before it over by :30: {gaps}')
-# ... the breaks before it the shorter for it (the first hour here: Hendrie's that Matt heard run 40 seconds past the half hour on
+# ... the breaks before it the shorter for it (the first hour here: Hendrie's that the owner heard run 40 seconds past the half hour on
 # 25 Dec 2026), but none under a minute and a half, and nothing changed where there's no break before it to shorten
 for lens, want in (([696, 503, 810, 327], 1800), ([720, 560, 700, 300], 1800), ([720, 660, 480, 600], 1840), ([1470, 900], 1830)):
     due, gaps = breaks_of(lens)
@@ -180,7 +180,7 @@ easter = [{'a': 6 * 24 * H + 22 * H, 'e': 7 * 24 * H, 'sh': 'c2c', 'dt': 'd', 'p
 P.relaid(easter, known | clips)
 check([[x['e'].split('|')[3] for x in s['p']] for s in easter[:2]] == [['0', '1310', '2800', '4110'], ['5600', '7010']], f"a Sunday night of Coast to Coast AM, and its Monday hour: {[[(x['due'], x['e']) for x in s['p']] for s in easter[:2]]}")
 check([x.get('dt') for x in easter[2]['p']] == [None, None, 'd7'], f"a clip's own date: {easter[2]['p']}")
-# Imus as KCAA carried it: KCAA's breaks found from what Matt heard (research/wemp/imus_heard.json) and cut
+# Imus as KCAA carried it: KCAA's breaks found from what the owner heard (research/wemp/imus_heard.json) and cut
 
 
 def morning(i, dt, rec, sil=()):
@@ -212,7 +212,7 @@ mc = morning('c', '2010-01-06', [[1000, 2000, 10], [2001, 2061, 3]])
 md = morning('d', '2010-01-07', [[900, 1900, 10], [1901, 1961, 3]])
 lab, intro = P.kcaa_labels({'files': [ma, mb, mc, md]}, heard)
 check(lab.get(1) == 'imus' and intro == {1} and lab.get(2) == 'imus' and lab.get(3) == 'kcaa' and 9 not in lab,
-      f"as Matt called them, the intro his, and one he called both ways no one's: {lab}, {intro}")
+      f"as the owner called them, the intro his, and one he called both ways no one's: {lab}, {intro}")
 check(lab.get(4) == 'kcaa' and 5 not in lab and lab.get(6) == 'kcaa' and 7 not in lab and 8 not in lab and 10 not in lab,
       f"KCAA's spread to a spot beside its spot and a short piece touching one; not far off, not past his bumper, not a repeated show: {lab}")
 cut = P.kcaa_cuts(mb, lab, intro)
@@ -234,7 +234,7 @@ n = len(pk) // 2
 check(len(pk) == 2 * n and all(pk[n + k]['due'] == pk[k]['due'] + 2 * H and pk[n + k]['e'].split('|')[2] == 'Tuesday (again, from the top)' for k in range(n)),
       f"the two hours again from the top for the slot's last two: {[x['due'] for x in pk]}")
 check(P.cut_pieces('b', 'b.mp3', 7480, 'Tuesday', None, 4) is None, 'no cuts: no points')
-# Matt's two mornings as measured: the rule cuts what he cut and keeps what he kept
+# The owner's two mornings as measured: the rule cuts what he cut and keeps what he kept
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(root, 'tools', 'fixtures', 'kcaa-imus-two-mornings.json')) as f:
     two = json.load(f)
@@ -246,10 +246,10 @@ for x in two['files']:
     for a, b, call, what in heard2[(x['i'], x['f'])]:
         share = over(a, b, cs) / (b - a)
         check(share >= 0.85 if call == 'cut' else share <= 0.15, f"{x['dt']} {a}-{b} {call} ({what}): {share:.2f} of it cut")
-# With their intros found, Matt's own intro calls change nothing on those mornings
+# With their intros found, the owner's own intro calls change nothing on those mornings
 for x in two['files']:
     check(P.kcaa_cuts(x, lab2, intro2, heard2[(x['i'], x['f'])]) == P.kcaa_cuts(x, lab2, intro2), f"{x['dt']}: his intro calls moved a cut")
-# An hour whose intro isn't the 2010 mornings' (4 Jan 2013's, KCAA's imaging new that year): with none of Matt's calls
+# An hour whose intro isn't the 2010 mornings' (4 Jan 2013's, KCAA's imaging new that year): with none of the owner's calls
 # its clock isn't measured; with his, its top ends where he heard Imus begin, to the second, KCAA having run over his
 # first seconds (14 Dec 2026)
 e = {'i': 'e', 'f': 'e.mp3', 'dt': '2013-01-04', 'secs': 4000, 'sil': [],
@@ -271,9 +271,9 @@ with tempfile.TemporaryDirectory() as tmp:
     with open(hp, 'w') as f:
         json.dump({'_': '', 'm': {'m.mp3': {'heard': [], 'through': True}, 'n.mp3': {'heard': []}}}, f)
     check(P.heard_through(hp) == {('m', 'm.mp3')}, f'heard through as the notes mark it: {P.heard_through(hp)}')
-check(P.heard_through(os.path.join(root, 'research', 'wemp', 'imus_heard.json')) == {('kcaa-imus-20130104', '20130104.mp3')}, 'Matt heard 4 Jan 2013 through, and only that morning')
+check(P.heard_through(os.path.join(root, 'research', 'wemp', 'imus_heard.json')) == {('kcaa-imus-20130104', '20130104.mp3')}, 'The owner heard 4 Jan 2013 through, and only that morning')
 
-# Heather Wade's breaks: the pods of commercials Matt heard, laid over each night's breaks by their loudness
+# Heather Wade's breaks: the pods of commercials the owner heard, laid over each night's breaks by their loudness
 def noise(seed, n):  # a loudness, second by second, that nothing else repeats
     out, v = [], seed
     for _ in range(n):
@@ -305,7 +305,7 @@ model = P.pods_model({'files': [wh, wn]}, heard_w)
 check(model['breaks'] == {30} and model['lead'] == 10 and model['tail'] == 19 and [(a, n) for a, n, _ in model['pods']] == [(110, 271), (1915, 256)],
       f"the heard night's pods, its break clusters and their tightest margins: {model['breaks']}, {model['lead']}, {model['tail']}")
 check(P.pods_cuts(wh, model, heard_w[('h', 'h.mp3')]) == [[110.0, 381.0], [1915.0, 2171.0]],
-      f"the heard night cut as Matt cut it: {P.pods_cuts(wh, model, heard_w[('h', 'h.mp3')])}")
+      f"the heard night cut as the owner cut it: {P.pods_cuts(wh, model, heard_w[('h', 'h.mp3')])}")
 cn = P.pods_cuts(wn, model)
 check(cn[0] == [512.0, 783.0], f'a pod heard, laid where it fits in another night: {cn[:1]}')
 check(cn[1] == [3008, 3283], f"a break no pod fits (its two stretches one): the stretch but for the pods' margins, less {P.POD_SAFE}: {cn[1:2]}")
@@ -366,7 +366,7 @@ s3 = (3540 - 360 - (2479 - 177)) / 3
 check([x['e'].split('|', 3)[3] for x in h3] == ['177|831', '831|1238', '1238|2126', '2126|2479']
       and [x['due'] - 2 * H for x in h3] == [360, round(360 + 831 - 177 + s3), round(360 + 1238 - 177 + 2 * s3), round(360 + 2126 - 177 + 3 * s3)],
       f"a cut from the start trims the hour, which opens at :06 with what follows: {[(x['due'] - 2 * H, x['e']) for x in h3]}")
-# Matt's nights as measured cut as he cut them, and the breaks of 28 Dec 2018's he didn't hear placed from his pods
+# The owner's nights as measured cut as he cut them, and the breaks of 28 Dec 2018's he didn't hear placed from his pods
 with open(os.path.join(root, 'tools', 'fixtures', 'wade-two-nights.json')) as f:
     two_w = json.load(f)
 for x in two_w['files']:

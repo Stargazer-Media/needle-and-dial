@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // src/engine/04-holidays-blocks.js, part of the schedule engine (src/engine.js): Christmas and New Year's, the countdown serials, the program blocks and the nights (holTargets).
 
-// Christmas and New Year's (Matt's calls, 1 Dec 2026). From the holiday's first day to its last (holWin), a station
+// Christmas and New Year's (the owner's calls, 1 Dec 2026). From the holiday's first day to its last (holWin), a station
 // with holiday programs plays some each day, more in the days before Christmas, and on Christmas Eve from noon and
 // all Christmas Day as many as fit, each at most once a day; New Year's ones from 6 PM on New Year's Eve and through
 // New Year's Day. A day's row: its first and last date (MM-DD), the kind it plays, how many at most (0: as many as fit
@@ -27,7 +27,7 @@ function holDay(S, P, ymd) {
   const md = ymd.slice(5), row = (W.days ? (W.only || {})[S.key] || W.days : HOL_ONLY[S.key] || HOL_DAYS).find(([a, b]) => md >= a && md <= b);
   return row ? { k: row[2], n: row[3], h0: row[4], h1: row[5] } : null;
 }
-// One order for the season (Matt's call of 15 Dec 2026). A day drew its holiday programs afresh, so in the season's
+// One order for the season (the owner's call of 15 Dec 2026). A day drew its holiday programs afresh, so in the season's
 // first week a station played some two and three times while others waited (the Saturday check of 12 Dec: the
 // Whodunit Hour's fourteen Christmas plays were ten programs, WGHO's eight). From HOL_ONE_ORDER a station's programs
 // of a kind (xm, ny) play in one order, the season's: each day takes the next ones on from where the day before
@@ -37,7 +37,7 @@ function holDay(S, P, ymd) {
 // first: as catalog/holiday.json records them (aired, P.holAired), or else as the week's programs draw them.
 const HOL_ONE_ORDER = '2026-12-16';
 const holKey = (x) => (x.f ? x.id + '/' + x.f : x.items && x.items.length ? x.items[0].id + '/' + x.items[0].f : String((x.meta && (x.meta.id || x.meta.w)) || ''));
-// A few classics at set times (Matt's call of 15 Dec 2026). In the season's order the best known of Story Hour's
+// A few classics at set times (the owner's call of 15 Dec 2026). In the season's order the best known of Story Hour's
 // Christmas stories came round late or not at all (The Gift of the Magi 127th of 242, where the season deals about
 // 100), so these play at their own times, Eastern, to the minute: one at 8 PM each evening from the 21st, The Gift of
 // the Magi after A Christmas Carol on Christmas Eve and A Visit from St. Nicholas just before midnight, Christmas Every
@@ -110,7 +110,7 @@ function holLists(S, P, pool, upto) {
   }
   return out;
 }
-// Countdown serials (catalog/holiday.json c; Rocket's two, Matt's call of 5 Dec 2026): a chapter a day at the serial's
+// Countdown serials (catalog/holiday.json c; Rocket's two, the owner's call of 5 Dec 2026): a chapter a day at the serial's
 // own hour, Eastern, each on the month and day it first aired, the last on Christmas Eve. From its first day this
 // season (from), the chapters whose day has passed play CD_PER_DAY a day until it has caught up, in order.
 const CD_PER_DAY = 2;
@@ -137,7 +137,7 @@ function cdTargets(S, week, P) {
 // a concert), exact when it starts at that time to the minute. The day's choice and order are the same for every
 // listener: they come from the station, the date and the season's order (holLists). Its countdown serials' chapters too
 // (cdTargets).
-// A station's blocks (Matt's call of 5 Dec 2026: Rocket's nonfiction in an hour of its own every evening, the fiction
+// A station's blocks (the owner's call of 5 Dec 2026: Rocket's nonfiction in an hour of its own every evening, the fiction
 // around it): `blocks` on its line in src/stations.json, each {name, at: the hour it starts, hours}, every day of the
 // week, where the week's catalog has series marked with its name ('b', research/library/more.json). Those series play
 // there alone, and nothing else may start in a block's hours or run into them (startFor's wins).

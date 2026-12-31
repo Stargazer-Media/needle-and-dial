@@ -130,7 +130,7 @@ renderRadioLog();
 // A link to a place on this page lands once the wall and the log have filled in above it: the browser had aimed before that,
 // and with the page's glide (the style's landed) it stopped thousands of pixels short. A page loaded again goes back to where
 // it was. About has such a link to the app and every page one to the privacy note, and #dial is the wall, On the dial, not
-// the tuning dial, which is #tuneDial (Matt, 31 Dec 2026).
+// the tuning dial, which is #tuneDial (the owner, 31 Dec 2026).
 {
   const nav = performance.getEntriesByType('navigation')[0], at = location.hash.length > 1 && (!nav || nav.type === 'navigate') && document.getElementById(location.hash.slice(1));
   if (at) at.scrollIntoView();

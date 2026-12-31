@@ -1,7 +1,7 @@
 # Emergency alerts
 
 The American stations break into their programs for emergency alerts, each as a station of the year it keeps would have
-(Matt's idea and calls of 29 Dec 2026: KOTW and WEMP first, then the seven others that kept such a system). A
+(the owner's idea and calls of 29 Dec 2026: KOTW and WEMP first, then the seven others that kept such a system). A
 station's year is the one its weather goes by ([weather.md](weather.md)); 840's is 1999. The first alert is Free Form's, on
 Tuesday 5 January 2027, at 12:25 PM Central.
 
@@ -11,7 +11,7 @@ listener who misses one has missed nothing of the program but what the alert cov
 
 The pirates (558, 87.9 and 6925) have none, since no pirate carries the government's alerts, and neither will a station
 from outside the United States. Laugh Line, The Gramophone, Story Hour, Nocturne and The Jukebox keep years before there was
-any such system. How the system works is in the assessment Matt went by,
+any such system. How the system works is in the assessment the owner went by,
 [Emergency alerts on the American stations](https://claude.ai/artifact/L9iyAqVM7oKYq82eXuqPF8).
 
 ## What airs
@@ -70,9 +70,9 @@ could frighten somebody.
 
 ## A new station's alerts
 
-Every new American station but a pirate gets alerts like these, if they're appropriate to it. That's a standing order (Matt,
+Every new American station but a pirate gets alerts like these, if they're appropriate to it. That's a standing order (the owner,
 29 December 2026), so they're planned with the station, and nobody has to ask for them. Which ones goes by the year the
-station keeps, as in the first table above. If it isn't plain that they suit a station, Matt decides. Matt hears each one
+station keeps, as in the first table above. If it isn't plain that they suit a station, the owner decides. The owner hears each one
 before it airs.
 
 1. A line in `STATIONS`, in `tools/alerts.py`: the station as its announcer says it, its year and its time zone. The rest, the
@@ -140,7 +140,7 @@ tones, and heard against its copy by a speech recognizer. The recordings and the
 `audio/alerts/` on the same branch a few minutes later. The commit starts no checks of its own, so push once more, or run CI
 by hand, before merging. To record one again with its copy unchanged, run the workflow by hand with its name.
 
-Matt hears each new one before its pull request is merged, on a page that `tools/review/build.py alerts` makes. In the
+The owner hears each new one before its pull request is merged, on a page that `tools/review/build.py alerts` makes. In the
 manifest, `off` is what the recognizer heard otherwise than it's written, for a person to go through: most are spellings.
 
 ## On the page

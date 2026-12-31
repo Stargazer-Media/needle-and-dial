@@ -1,6 +1,6 @@
 # Library survey: The Gramophone
 
-The Great 78 Project’s 6000 most downloaded records dated 1926 or earlier; 1200 of them not in the catalog, the Christmas records or the holds, looked at; 1196 with a file of 100 to 330 seconds, 70 of them dated 1926 (public domain from 1 Jan 2027). The troupe rule would hold 1 for a listen; Matt has cleared 0 already. None is screened by the word list here.
+The Great 78 Project’s 6000 most downloaded records dated 1926 or earlier; 1200 of them not in the catalog, the Christmas records or the holds, looked at; 1196 with a file of 100 to 330 seconds, 70 of them dated 1926 (public domain from 1 Jan 2027). The troupe rule would hold 1 for a listen; the owner has cleared 0 already. None is screened by the word list here.
 
 Years: 1899 6 · 1900 7 · 1901 11 · 1902 11 · 1903 12 · 1904 11 · 1905 10 · 1906 17 · 1907 11 · 1908 16 · 1909 17 · 1910 15 · 1911 15 · 1912 13 · 1913 31 · 1914 36 · 1915 22 · 1916 30 · 1917 52 · 1918 38 · 1919 51 · 1920 101 · 1921 101 · 1922 149 · 1923 134 · 1924 123 · 1925 86 · 1926 70
 

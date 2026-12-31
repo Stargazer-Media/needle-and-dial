@@ -545,7 +545,7 @@ async function archiveOutage(browser) {
   return finish(t, 'the Archive out of reach: said so, then cleared', problems);
 }
 
-// Please stand by (Matt's call of 10 Dec 2026): once the Archive has been out of reach for a minute, the tuned station
+// Please stand by (the owner's call of 10 Dec 2026): once the Archive has been out of reach for a minute, the tuned station
 // says so in its own voice (its trouble take), the interval signal carries on between, and it's said again three
 // minutes on, not at every retry. The tuned station's own take (approved 11 Dec), else one of its legal IDs in its
 // place; the minute and the three minutes are moved back rather than waited out.
@@ -944,7 +944,7 @@ async function partsLate(browser) {
   return { name, ok: !problems.length, problems, log };
 }
 
-// A story read in parts plays as one program on Story Hour (Matt's report of 8 Dec 2026: A Christmas Carol showed as
+// A story read in parts plays as one program on Story Hour (the owner's report of 8 Dec 2026: A Christmas Carol showed as
 // "Preface and Stave 1" through its every stave; and his ask that the library's stories in parts be named the same
 // way): during its second part, the dial's row and the Radio Log name the story, not its first part, and the card
 // names the story with the part now playing. The first such second part in the page's weeks, a library story's if
@@ -1351,7 +1351,7 @@ async function reportLink(browser) {
   return finish(t, name, problems);
 }
 
-// The sleep timer (Matt's calls of 9 Dec 2026): at night, an hour after the last touch (counted from 10 PM at the
+// The sleep timer (the owner's calls of 9 Dec 2026): at night, an hour after the last touch (counted from 10 PM at the
 // earliest), the sound fades and the radio turns off, and the card says so; a touch while it fades keeps it playing;
 // in the day only Always turns it off, and Off never does; the setting is kept, and a bad stored one is Night only.
 // The page's clock is set with &at= (a local time) and the hour and the fade are shortened through window.SKY.
@@ -1711,7 +1711,7 @@ async function gapPlay(browser) {
   if (!/schedule: this week has a 2 s load gap/.test(log)) problems.push('no load gap line in the log');
   return finish(t, name, problems);
 }
-// A record in parts (Matt's call, 3 Dec: the two parts of Midsummer Night's Dream always back to back): when its first
+// A record in parts (the owner's call, 3 Dec: the two parts of Midsummer Night's Dream always back to back): when its first
 // part won't load, the second doesn't play on its own, and its slot gets the station's filler too. This week with
 // the Gramophone's latest catalog (it has a record in parts), every 78 cut to 30 s of sound from 3 s in, and the
 // parts to 80 s each, so the second part's slot has room for filler.
@@ -2364,7 +2364,7 @@ async function feedJump(browser) {
   return finish(t, name, problems);
 }
 
-// A stretch of a recording played by its bytes (src/page/08-bytes.js; Matt's notes on KOTW's clips, 23 Dec 2026: 840's
+// A stretch of a recording played by its bytes (src/page/08-bytes.js; the owner's notes on KOTW's clips, 23 Dec 2026: 840's
 // shows came back from a break in the middle of a sentence, or of a commercial). A made-up hour on the Gramophone's
 // place on the dial: a record, a stretch of a tape, a record for the break, the tape's next stretch, a record. The tape's
 // frames carry their numbers, so the check knows which it was given.

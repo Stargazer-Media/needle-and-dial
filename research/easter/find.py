@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Easter survey: what the Archive has for each station's Easter programming (Matt's go-ahead of 27 Dec 2026; Easter is
+"""Easter survey: what the Archive has for each station's Easter programming (the owner's go-ahead of 27 Dec 2026; Easter is
 Sunday 28 March 2027), beside what the library's own surveys already hold (research/library: the old-time radio series'
 own episodes, the sacred records, the Jukebox's sides, the poems, 6925's shows).
 

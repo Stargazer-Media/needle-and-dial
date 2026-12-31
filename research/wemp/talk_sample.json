@@ -1,4 +1,4 @@
-{"note": "WEMP's recordings listened through (research/kotw/measure.py, the library survey's wemptalk_<n> parts), for where each host goes to a break and comes back from one: Matt's rule of 23 Dec 2026, made for KOTW, is that a show stops only where it takes a break itself. Groups are numbered from 1 in the order they're here; research/wemp/week_plan.py --talk adds each week's.",
+{"note": "WEMP's recordings listened through (research/kotw/measure.py, the library survey's wemptalk_<n> parts), for where each host goes to a break and comes back from one: the owner's rule of 23 Dec 2026, made for KOTW, is that a show stops only where it takes a break itself. Groups are numbered from 1 in the order they're here; research/wemp/week_plan.py --talk adds each week's.",
 "groups": [{"name": "c2c, 1998-12-28", "hours": 2.5, "files": [
 {"sh": "c2c", "dt": "1998-12-28", "i": "ultimate-ultimate-art-bell-collection", "f": "1998-12-28 - Coast to Coast AM with Art Bell - Dr. Jonathan Reed & Robert Raith - Encounter with Alien.mp3", "d": 8826}]},
 {"name": "c2c, 1998-12-29", "hours": 2.9, "files": [

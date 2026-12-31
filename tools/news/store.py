@@ -95,7 +95,7 @@ def fetch_branch(branch=BRANCH):
 
 def as_named(name, body):
     """Whether a file is the recording its name was given for: record.py ends each name with the first ten digits of its
-    content's SHA-256. What Matt approved is a name, in catalog/news.json."""
+    content's SHA-256. What the owner approved is a name, in catalog/news.json."""
     m = re.fullmatch(r'[\w.-]+-([0-9a-f]{10})\.mp3', name)
     return bool(m) and hashlib.sha256(body).hexdigest().startswith(m.group(1))
 

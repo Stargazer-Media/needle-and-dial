@@ -2,7 +2,7 @@
 // src/engine/06-talk.js, part of the schedule engine (src/engine.js): the night station (type 'talk'): a news and talk
 // station's week, each show in its slot of the week's grid and on its own program clock.
 //
-// Matt's calls of 9 Dec 2026: at night, a New York clear channel in news and talk, its grid in Eastern time (the week
+// The owner's calls of 9 Dec 2026: at night, a New York clear channel in news and talk, its grid in Eastern time (the week
 // itself starts at Monday 00:00 Eastern), the same for every listener. Its shows keep their own clocks, at full length:
 // not every show takes the same breaks, and a show's clock changes over the years. A clock is the breaks a show takes
 // each hour, [at, len, kind], at seconds after the hour:
@@ -21,7 +21,7 @@
 // show has pi 0, the rest count on, and its breaks have pi -1, so the show is one program on the card and in the
 // schedule's lists. Its first piece carries the slot's start (at0): the lists give the show from there, the top of the
 // hour, its opening break with it, as a newspaper's radio column would (Coast to Coast AM at 1:00, not 1:06). Each piece loads its file again, its load gap (lead) before it.
-// A show on its own points (Matt's call of 11 Dec 2026: real clocks can't be had for shows no longer on the air, so
+// A show on its own points (the owner's call of 11 Dec 2026: real clocks can't be had for shows no longer on the air, so
 // measure the recordings and make our own; the engine change approved 12 Dec): where a slot's recordings carry due,
 // the seconds after the slot's start at which each one's sound is due, the show takes its breaks where its own were,
 // not on a clock. The drafter cuts a show's recordings at its own breaks (a station's recording, its spots and local
@@ -31,7 +31,7 @@
 // before it (within TALK_HARD), the legal ID airs at :00 and the liner, and the recording goes on; one late on its due
 // plays after the liner alone; a show not over at the slot's end stops at the pause nearest before it, and a recording due at the
 // slot's end or after it (a short week clips the slot) doesn't air: the rest of the slot is fill.
-// A pirate (S.free: 87.9 and 558, Matt's calls of 27 Dec 2026) keeps no clock and owes no legal ID, as the stations it
+// A pirate (S.free: 87.9 and 558, the owner's calls of 27 Dec 2026) keeps no clock and owes no legal ID, as the stations it
 // replays gave none: a slot is the station break and then its recordings straight through, over any top of the hour. The
 // break introduces a recording of another station's by where it's from and the year it aired, the pirate's own name first
 // (02-breaks.js introTake); before one of its own it's the station's ID, on the hour, or a sweeper. A recording longer than
@@ -47,7 +47,7 @@ const TALK_HARD = 60, TALK_FLOAT = 180, TALK_EDGE = 30, TALK_TOP = [0, 360, 'top
 const TALK_FREE = 120;
 // The longest stretch of fill before the interval signal takes the rest: a slot whose show ran short, an empty hour.
 const TALK_FILL_MAX = 360;
-// The news (Matt's calls of 10 Dec 2026, in the doc "840: WEMP and KOTW, imaging and a sample news day"; the engine's
+// The news (the owner's calls of 10 Dec 2026, in the doc "840: WEMP and KOTW, imaging and a sample news day"; the engine's
 // part of "voices and news", his go-ahead of 19 Dec). Each day's newscasts are written as of midnight Eastern and air in
 // every break that day they fit, from midnight to the 11:30 PM news (P.news, by the day's Eastern date: each piece's file,
 // where its voice ends and the time it takes). A station whose table line names its newscast (news: WEMP's "wempnews")
@@ -66,7 +66,7 @@ const TALK_FILL_MAX = 360;
 // the local news and the weather run to the weather, which ends where the show comes back, or NEWS_ADS after the
 // news where the break runs longer, the fill after it. A day without news, and a break it doesn't fit, keep the fill.
 const NEWS_TOP = 120, NEWS_BOTTOM = 60, NEWS_WX = 60, NEWS_ADS = 60, NEWS_HALF = [1790, 1860], NEWS_NET = 'NND News Radio';
-// The daytimer's news (Matt's calls of 10 and 11 Dec 2026 for KOTW, in the same doc). A station whose table line gives its
+// The daytimer's news (the owner's calls of 10 and 11 Dec 2026 for KOTW, in the same doc). A station whose table line gives its
 // newscast's times too (newsAt, "HH:MM" Central, Monday to Friday) keeps a small town's full-service order:
 //   top     after the legal ID at :00, every hour: NND News Radio 2:00, about a minute of commercials, its own news 3:00
 //           in an hour that is one of its times, its weather 1:00; then the fill to where the show comes back;

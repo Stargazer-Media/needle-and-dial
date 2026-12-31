@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
-// Ottumwa's sun (src/engine/06-sun.js): when KOTW signs on and off, and when 840 is WEMP's (Matt's calls of 9 Dec 2026).
-//   - Matt's figures: 21 June 2026, up about 5:37 AM and down about 8:45 PM; 21 December, up about 7:31 AM. (His 4:41 PM
+// Ottumwa's sun (src/engine/06-sun.js): when KOTW signs on and off, and when 840 is WEMP's (the owner's calls of 9 Dec 2026).
+//   - the owner's figures: 21 June 2026, up about 5:37 AM and down about 8:45 PM; 21 December, up about 7:31 AM. (His 4:41 PM
 //     for December's sunset is the year's earliest, about 8 December; the 21st's is 4:44.)
 //   - Published tables for Ottumwa, within two minutes, since they differ among themselves by that much (each takes its
 //     own coordinates and refraction): sunrisesunset.io's 27 July 2026 (6:01 AM, 8:32 PM) and shortest day (21 December,
@@ -23,9 +23,9 @@ const clock = (s) => `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 6
 const ymd = (D) => new Date(D * DAY * 1000).toISOString().slice(0, 10);
 // A moment within tol minutes of h:m local (a table's minute is rounded, so half a minute more).
 const near = (label, t, h, m, tol) => { const got = local(t), want = h * 3600 + m * 60; if (Math.abs(got - want) > tol * 60 + 30) bad(`${label}: ${clock(got)}, not within ${tol} min of ${h}:${String(m).padStart(2, '0')}`); };
-near('21 June 2026, sunrise (Matt)', sunAt(dayOf(2026, 6, 21), true), 5, 37, 1);
-near('21 June 2026, sunset (Matt)', sunAt(dayOf(2026, 6, 21), false), 20, 45, 1);
-near('21 December 2026, sunrise (Matt)', sunAt(dayOf(2026, 12, 21), true), 7, 31, 1);
+near('21 June 2026, sunrise (the owner)', sunAt(dayOf(2026, 6, 21), true), 5, 37, 1);
+near('21 June 2026, sunset (the owner)', sunAt(dayOf(2026, 6, 21), false), 20, 45, 1);
+near('21 December 2026, sunrise (the owner)', sunAt(dayOf(2026, 12, 21), true), 7, 31, 1);
 near('27 July 2026, sunrise (sunrisesunset.io)', sunAt(dayOf(2026, 7, 27), true), 6, 1, 2);
 near('27 July 2026, sunset (sunrisesunset.io)', sunAt(dayOf(2026, 7, 27), false), 20, 32, 2);
 {
@@ -45,7 +45,7 @@ near('27 July 2026, sunset (sunrisesunset.io)', sunAt(dayOf(2026, 7, 27), false)
   between('the latest sunset', ls, dayOf(2026, 6, 22), dayOf(2026, 6, 28));
   near('the latest sunset (sunrisesunset.io, time.now)', ls.st, 20, 46, 2);
   between('the earliest sunset', es, dayOf(2026, 12, 4), dayOf(2026, 12, 12));
-  near('the earliest sunset (Matt)', es.st, 16, 41, 1);
+  near('the earliest sunset (the owner)', es.st, 16, 41, 1);
   between('the latest sunrise of standard time', lr, dayOf(2027, 1, 1), dayOf(2027, 1, 10));
   between('the longest day', pick(y26, (x) => x.len, true), dayOf(2026, 6, 19), dayOf(2026, 6, 23));
   between('the shortest day', pick(y26, (x) => x.len, false), dayOf(2026, 12, 19), dayOf(2026, 12, 23));

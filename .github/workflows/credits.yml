@@ -1,4 +1,4 @@
-# Counts how much of the project each Claude model has written, and how much people have (credits/README.md; Matt,
+# Counts how much of the project each Claude model has written, and how much people have (credits/README.md; the owner,
 # 26 Dec 2026), and commits credits/share.csv and credits/parts.csv to main. It goes by the model that each commit
 # names, so it reads all of main's history, with a token that can only read; the commit is a job of its own
 # (save-results.yml). The site doesn't use either file, and a push made with this workflow's token starts no other run,

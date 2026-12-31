@@ -18,7 +18,7 @@
 
 The code is open source, so a pull request can come from anyone, with changes to the workflows themselves in it.
 
-- None of its runs starts until Matt approves it (Settings, Actions, General, "Require approval for all external
+- None of its runs starts until the owner approves it (Settings, Actions, General, "Require approval for all external
   contributors", since 24 Dec 2026). Look at what it changes in `.github/` and `tools/` before approving.
 - A run that starts has a token that can only read, and there are no stored secrets for it to find: the workflows use
   none.
@@ -49,7 +49,7 @@ reach the air.
 
 Every Tuesday Dependabot looks for newer releases of what the checks and the workflows use, and opens one pull request for
 each kind: the npm packages, the actions and the Python packages (`.github/dependabot.yml`). None merges itself: Monday's
-code audit lists those that are open and asks Matt.
+code audit lists those that are open and asks the owner.
 
 The Python one changes only a `requirements/*.in` file. Lock the Python packages then compiles the locks and commits them
 to its branch, and starts CI there by hand, because a commit made with a workflow's token starts none (audit D6).
@@ -72,7 +72,7 @@ Tuesday that GitHub skips loses nothing, because each run takes whatever of the 
 ## The machines that listening and measuring may hold
 
 GitHub runs 60 jobs at a time for the organization Stargazer Media, for all its repositories and their branches
-together, and at most five of those on Macs. (It ran 20 for Matt's own account, where this repository was until 29
+together, and at most five of those on Macs. (It ran 20 for the owner's own account, where this repository was until 29
 December 2026.) Listening to a library, or measuring it, can use as many machines as it's given, for hours. On the night
 of 27 December such runs held 16 or more of the 20 for ten hours, and merges, previews and publishes waited behind them,
 one preview for an hour and a half. So they have a limit, whatever branches they're on: 32 machines at once, which

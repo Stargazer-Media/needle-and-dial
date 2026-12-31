@@ -1,6 +1,6 @@
 # Survey, fifth pass: Paul Harvey and 60-Second Science for KOTW
 
-The fifth pass (Matt's calls of 10 Dec 2026, evening): WEMP's open hours (its mornings, 5 to 9 AM Eastern, and its weekends) and the features KOTW takes. Each kind's 400 most downloaded items are read whole and grouped into series by creator, or by title without its dates and numbers. Years come from the titles and file names. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked. A file of 125 seconds or less counts as a spot; the tables count them apart. The data keeps every file read, with its length, to sort Harvey into his three daily kinds.
+The fifth pass (the owner's calls of 10 Dec 2026, evening): WEMP's open hours (its mornings, 5 to 9 AM Eastern, and its weekends) and the features KOTW takes. Each kind's 400 most downloaded items are read whole and grouped into series by creator, or by title without its dates and numbers. Years come from the titles and file names. Licences are what the uploaders marked; nothing here is checked for rights, and nothing is picked. A file of 125 seconds or less counts as a spot; the tables count them apart. The data keeps every file read, with its length, to sort Harvey into his three daily kinds.
 
 | Group | Kind | Items found | Read | Series | Hours read | Years (titles and files) | Licensed of those read | Stream-only of those read | Spots (125 s or less) |
 |---|---|---|---|---|---|---|---|---|---|

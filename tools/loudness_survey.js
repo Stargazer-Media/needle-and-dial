@@ -120,7 +120,7 @@ function ends(db) {
   if (s) for (let i = s[0], run = 0; i <= s[1]; i++) { run = db[i] > SILENT ? 0 : run + 1; gap = Math.max(gap, run); }
   // Between its ends, the level of its voice (the 95th percentile of the blocks) and of its floor, the quiet between
   // phrases (the 10th): how far the one stands above the other is how clean a recording is, which chooses among
-  // readings of one story (research/library/build.py, Matt's call of 5 Dec).
+  // readings of one story (research/library/build.py, the owner's call of 5 Dec).
   const body = s ? db.slice(s[0], s[1] + 1).sort((a, b) => a - b) : [], at = (p) => body[Math.min(body.length - 1, Math.round(p * (body.length - 1)))];
   return {
     dur: r1(dur), prog: r1(prog), voice: body.length ? r1(at(0.95)) : null, floor: body.length ? r1(at(0.1)) : null,
@@ -248,7 +248,7 @@ function adoptSha1(out, checkPath) {
   return n;
 }
 // A record of measurements as the files keep them (catalog/measurements.json, a shard's part): the record's own
-// fields, then each file's on a line of its own (Matt's call, 5 Dec 2026). Pretty-printed, a field a line, it came to
+// fields, then each file's on a line of its own (the owner's call, 5 Dec 2026). Pretty-printed, a field a line, it came to
 // 23 MB against its 25 MB budget (tools/test_repo.py); so it's 17.6 MB, and a week's change is still a few lines,
 // which git keeps as a few KB, where a gzipped file would cost a whole new copy, 3.5 MB, every time it changed.
 function dumpRecord(out) {

@@ -15,7 +15,7 @@ checks the files themselves:
    Laugh Line's comedies took them to 192 MB, with the other old-time stations' series on their way). Each week's
    snapshot adds about 3 MB. A week's snapshot keeps the tail of the week before, so old ones can move to a branch of
    their own: tools/snapshot_archive.py, audit P7.
-4. catalog/measurements.json keeps a measured file a line (Matt's call, 5 Dec): 23 MB a field a line for 48,000
+4. catalog/measurements.json keeps a measured file a line (the owner's call, 5 Dec): 23 MB a field a line for 48,000
    files, 17.6 MB so, and a week's change still a few lines. Not gzipped: git can't diff a compressed file, so each
    change would store a whole new copy, 3.5 MB, where now it stores a few KB. tools/loudness_survey.js writes it so.
 5. catalog/levels.json has a budget of its own, 12 MB (audit P4, 8 Dec 2026: 4.2 MB, 83% of the 5 MB every file had,

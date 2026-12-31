@@ -1,5 +1,5 @@
 {
- "note": "Each day's news, by the Eastern date it airs: the date it's written as of (src), and its pieces (p), each 'file|seconds|length': its recording on the news-audio branch, where its voice ends, and the time it takes in its break. Put here by tools/news/approve.py once Matt has read the day (docs/news.md).",
+ "note": "Each day's news, by the Eastern date it airs: the date it's written as of (src), and its pieces (p), each 'file|seconds|length': its recording on the news-audio branch, where its voice ends, and the time it takes in its break. Put here by tools/news/approve.py once the owner has read the day (docs/news.md).",
  "d": {
   "2027-01-11": {
    "src": "1999-01-11",

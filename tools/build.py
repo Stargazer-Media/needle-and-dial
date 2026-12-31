@@ -360,7 +360,7 @@ def weeks_out(slim):
 
 
 # Each station's records go in a file of their own beside the page too, dist/parts/, named by its content (audit P5,
-# 8 Dec 2026, Matt's call): the week's file keeps what the stations share (the promo windows, the ads, Christmas and New
+# 8 Dec 2026, the owner's call): the week's file keeps what the stations share (the promo windows, the ads, Christmas and New
 # Year's, the Jukebox's stub) and names each station's part, so the page plays a station once its own file is in, not
 # after the whole week. A part unchanged from the week before is the same file, fetched once. Each part's levels are
 # packed against the part read alone, and the week's own against its shared lists (tools/pack_levels.js split,

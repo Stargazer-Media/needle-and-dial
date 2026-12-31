@@ -2,7 +2,7 @@
 // What a browser really plays of the page of clips (listen/kotw.html), recorded and set against the recordings
 // themselves. aired.js finds that each half comes, is as long as it should be and has sound in it; this finds which seconds
 // of the recording are heard, to a hundredth of a second: whether a clip stops on the second it was given, comes back on
-// its own, and has nothing missing in between (Matt's marks of 24 Dec 2026: half of 27 clips cut off "a second or two early").
+// its own, and has nothing missing in between (the owner's marks of 24 Dec 2026: half of 27 clips cut off "a second or two early").
 //
 //   node research/kotw/played.js chromium|firefox|webkit|msedge|chrome [https://needleanddial.com/preview/dial-840/] [--out DIR] [--clips wemp] [--radio [--ahead] | --others]
 //

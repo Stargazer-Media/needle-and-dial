@@ -7,7 +7,7 @@ name: Weekly Archive check
 # JSON), files the report, commits, starts CI, waits for it and reads the live page to see that next week is on it.
 
 on:
-  # Started by hand on Saturdays at about 2 PM Central, by a weekly task of Matt's (his call of 6 Dec 2026; 7:43 AM until
+  # Started by hand on Saturdays at about 2 PM Central, by a weekly task of the owner's (his call of 6 Dec 2026; 7:43 AM until
   # his call of 26 Dec): GitHub starts this repository's timed runs hours late or not at all (7½ to 17 hours late, every
   # one from 29 Nov to 6 Dec, and Sunday 6 Dec's not at all), while one started by hand starts at once. The timed runs
   # are backstops, for a Saturday the task doesn't run: each does only what is still undone, so nothing once next week is
@@ -66,7 +66,7 @@ jobs:
           echo "todo=$todo" >> "$GITHUB_OUTPUT"
           echo "This run: $todo"
 
-  # The check itself, split across two machines (audit P3; Matt's call of 6 Dec 2026, when 10,286 files outran one
+  # The check itself, split across two machines (audit P3; the owner's call of 6 Dec 2026, when 10,286 files outran one
   # machine's 50 minutes by 737): each takes about half the Archive items (tools/archive_check.js, partOf) at the
   # check's own pace, and check joins what they found. More files: another part, here and in check's --join.
   check-part:

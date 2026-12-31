@@ -1,6 +1,6 @@
 # The stations to come: what the Archive has
 
-The third pass of the survey (9 Dec 2026), for Matt's calls of that day:
+The third pass of the survey (9 Dec 2026), for the owner's calls of that day:
 - Night-time skywave stations: distant clear-channel stations in news and talk.
 - A daytimer: a small-town full-service station (news, sports, music programs, talk, local programs, gospel on Sunday mornings).
 
@@ -71,7 +71,7 @@ How to read the numbers:
 
 ## The fourth pass (10 Dec): Art Bell's nights, the night talk, spots, the daytimer's programs
 
-For Matt's calls of 9 Dec: WEMP, News/Talk 840, New York, at night; KOTW, Hometown Radio 840, Ottumwa, by day; both leaning on the 1990s and 2000s. The tables are in `artbell.md`, `nighthosts.md`, `spots.md`, `smalltown.md` and `dayshows.md`. Hours in sets overlap where uploaders' sets do.
+For the owner's calls of 9 Dec: WEMP, News/Talk 840, New York, at night; KOTW, Hometown Radio 840, Ottumwa, by day; both leaning on the 1990s and 2000s. The tables are in `artbell.md`, `nighthosts.md`, `spots.md`, `smalltown.md` and `dayshows.md`. Hours in sets overlap where uploaders' sets do.
 
 **Art Bell, every night.** 5,198 items, every one read.
 - 1,606 nights are Bell's: dated, and either named for him or before 2003 (when George Noory took the weeknights) and named for no one. Another 986 are other hosts', and 3,632 from 2003 on name no host.
@@ -106,7 +106,7 @@ For Matt's calls of 9 Dec: WEMP, News/Talk 840, New York, at night; KOTW, Hometo
 
 ## The fifth pass (10 Dec, evening)
 
-Matt's calls that evening set WEMP's weekdays (Eastern): Rush Limbaugh to 6 PM, Tom Leykis 6 to 10, Phil Hendrie 10 to 1,
+The owner's calls that evening set WEMP's weekdays (Eastern): Rush Limbaugh to 6 PM, Tom Leykis 6 to 10, Phil Hendrie 10 to 1,
 Art Bell 1 to 5. Weekends: Leo Laporte in the late afternoon, and Art Bell's weekend nights. The fifth pass looked for
 what fills the rest: WEMP's mornings (5 to 9 AM), weekend specialty hours, and the features KOTW takes (`mornings.md`,
 `weekends.md`, `features.md`). A stream-only item can't be played by the page, so it counts for nothing here.
@@ -125,7 +125,7 @@ what fills the rest: WEMP's mornings (5 to 9 AM), weekend specialty hours, and t
   Pit, Denver's Money Talk and the BBC's gardening shows are stream-only. Car Talk is deep but NPR's.
 - Late nights: Heather Wade, 1,764 h, 2018–24, licensed; Art Bell's Midnight in the Desert, 237 h, 2015–16; Bell's
   1990s Dreamland and Somewhere in Time are in the fourth pass's artbell part. Coast to Coast AM after Bell (3,219 h,
-  1999–2009, most of it George Noory's) stays off, by Matt's call of 9 Dec.
+  1999–2009, most of it George Noory's) stays off, by the owner's call of 9 Dec.
 
 **KOTW's features.**
 - Paul Harvey: The Rest of the Story runs to about 620 files of about four minutes, enough for one a day for more than a
@@ -135,12 +135,12 @@ what fills the rest: WEMP's mornings (5 to 9 AM), weekend specialty hours, and t
 - 60-Second Science: 2,579 spots in one item (Scientific American's), enough for one a day for about seven years.
 
 **A correction to the fourth pass.** KICK-FM's morning show isn't an American station's: its items are CKIC-FM's,
-Red River College's campus station in Winnipeg (Matt's note of 10 Dec). KOTW's local programs are KDTH's, KORN's,
+Red River College's campus station in Winnipeg (the owner's note of 10 Dec). KOTW's local programs are KDTH's, KORN's,
 WKAC's and KBND's.
 
 ## The sixth pass (11 Dec): WEMP's weekday shows, read whole
 
-Matt's calls of 10 Dec (night) set WEMP's weekday mornings: This Morning with Gordon Deal 5 to 6 AM Eastern, Imus in the
+The owner's calls of 10 Dec (night) set WEMP's weekday mornings: This Morning with Gordon Deal 5 to 6 AM Eastern, Imus in the
 Morning 6 to 10. With Rush Limbaugh to 6 PM, Tom Leykis 6 to 10 and Phil Hendrie 10 to 1, the sixth pass read every item
 each show's search finds and found each day's show by its date, as the fourth did Art Bell's nights (`deal.md`,
 `imus.md`, `limbaugh.md`, `leykis.md`, `hendrie.md`). It also asked whether the Archive gives a stream-only file to anyone

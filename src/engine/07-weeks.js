@@ -79,7 +79,7 @@ function applyGap(P, gap) {
 const withBreak = (P, brk) => (brk ? Object.defineProperty(P, 'brk', { value: brk, enumerable: false }) : P);
 // The page carries this week's snapshot whole; later ones list only the stations, and the items' levels, that change,
 // and null for a station's catalog the week before had and this one hasn't (tools/build.py changed_catalog).
-// A page's week in files (audit P5, 8 Dec 2026, Matt's call): the week's file holds what the stations share (the
+// A page's week in files (audit P5, 8 Dec 2026, the owner's call): the week's file holds what the stations share (the
 // promo windows, the ads, Christmas and New Year's, the Jukebox's stub) and each station's records come in a file of
 // their own beside it (PART_KEYS, tools/build.py parts_out), so a station plays once its own file is in, not after
 // all of them. parseCatalog reads every station's lists, so one whose file isn't in yet stands in empty (SKELETON;

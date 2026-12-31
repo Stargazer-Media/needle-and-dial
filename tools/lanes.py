@@ -3,7 +3,7 @@
 """How many of GitHub's machines the listening and measuring may hold at once, on every branch together (28 Dec 2026).
 
 GitHub runs 60 jobs at a time for the organization this repository is in, its other repositories' among them. (It ran 20
-for Matt's own account, where the repository was until 29 December.) A survey's parts, a measuring run's shares and the
+for the owner's own account, where the repository was until 29 December.) A survey's parts, a measuring run's shares and the
 weather's recordings take a machine each, some for hours, and several branches start them at once. On the night of 27
 December they held 16 or more of the 20 for ten hours, with merges, previews and publishes waiting behind them.
 

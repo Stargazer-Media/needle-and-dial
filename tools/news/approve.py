@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Puts a week's news on the air once Matt has read it (his call of 19 Dec 2026): lists each day's recorded pieces in
+"""Puts a week's news on the air once the owner has read it (his call of 19 Dec 2026): lists each day's recorded pieces in
 catalog/news.json, which the weekend job's snapshot of the week takes in (tools/ndlib.py news_week), and the build
 fetches the files it names from the news-audio branch (tools/news/store.py).
 
@@ -19,7 +19,7 @@ import store  # noqa: E402
 CATALOG = os.path.join(newscopy.ROOT, 'catalog', 'news.json')
 NOTE = ("Each day's news, by the Eastern date it airs: the date it's written as of (src), and its pieces (p), each "
         "'file|seconds|length': its recording on the news-audio branch, where its voice ends, and the time it takes in "
-        "its break. Put here by tools/news/approve.py once Matt has read the day (docs/news.md).")
+        "its break. Put here by tools/news/approve.py once the owner has read the day (docs/news.md).")
 
 
 def problems_of(day, rec, copy):
@@ -66,7 +66,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--days', required=True)
     ap.add_argument('--store', help='the news-audio branch, fetched (default: fetched now)')
-    ap.add_argument('--date', default=datetime.date.today().isoformat(), help='the day Matt OK\'d it')
+    ap.add_argument('--date', default=datetime.date.today().isoformat(), help='the day the owner OK\'d it')
     a = ap.parse_args()
     days = newscopy.days_of(a.days)
     with tempfile.TemporaryDirectory() as t:

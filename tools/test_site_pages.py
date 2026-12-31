@@ -288,7 +288,7 @@ for day, want in (('2027-05-03T04:00:59+00:00', 'Coming up: B, D, C | So far: (C
     got = ' | '.join(f'{head}: ' + ', '.join(t if sight else f'({t})' for h, sight, _, t, _ in posts_on(page_) if h == head) for head in re.findall('<h2>(.*?)</h2>', page_))
     check(got == want, f'updates.html on {day}: {got}, not {want}, those out of sight in brackets')
     check('<h3>B</h3><p>b &amp; b</p><p>see <a href="about.html">About</a></p>' in page_, f"updates.html on {day}: a post's paragraphs, or a link in one, are wrong")
-# A day's posts all go live at 12:01 AM by New York's clock, summer and winter and on the days it changes (Matt, 30 Dec 2026),
+# A day's posts all go live at 12:01 AM by New York's clock, summer and winter and on the days it changes (the owner, 30 Dec 2026),
 # each a second after the one under it, for the readers that sort the feed by time.
 for day, want in (('2027-01-04', '05:01'), ('2027-07-04', '04:01'), ('2027-03-14', '05:01'), ('2027-11-07', '04:01')):
     got = [f'{live_at(day, n):%Y-%m-%d %H:%M:%S}' for n in range(3)]

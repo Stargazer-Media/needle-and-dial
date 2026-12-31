@@ -1,6 +1,6 @@
 # Contributing
 
-Needle & Dial is a noncommercial hobby project that one person, Matt, runs, so an answer can take a while. Help with the
+Needle & Dial is a noncommercial hobby project that one person runs, so an answer can take a while. Help with the
 code is welcome.
 
 ## Something wrong on the air
@@ -20,7 +20,7 @@ Reporting it takes none of what follows.
 - Anything bigger, or a change to how the site looks or works: please
   [open an issue](https://github.com/Stargazer-Media/needle-and-dial/issues/new) first, so your work doesn't go to waste.
 
-What's on the air is Matt's to decide: the stations, what each plays and when, and what's kept off. So are the announcers,
+What's on the air is the owner's to decide: the stations, what each plays and when, and what's kept off. So are the announcers,
 the jingles and the news. Ideas for them are welcome, in an issue or at info@needleanddial.com, but please don't send
 recordings, or a pull request that changes `audio/`, `news/`, `catalog/` or `snapshots/`.
 
@@ -40,7 +40,7 @@ recordings, or a pull request that changes `audio/`, `news/`, `catalog/` or `sna
    [Say it's new](docs/adding-a-station.md#say-its-new) has how.
 5. Start any new source file with the license line, as the others do: `// SPDX-License-Identifier: MPL-2.0`, with `#` for
    `//` in Python. The lint looks for it.
-6. Open a pull request, one change in each, that says what it does and how you tried it. Its checks wait until Matt
+6. Open a pull request, one change in each, that says what it does and how you tried it. Its checks wait until the owner
    approves the run, so they won't start at once.
 
 ## The license
