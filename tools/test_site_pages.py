@@ -42,7 +42,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import alerts  # noqa: E402
 from ndlib import FEED, ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index, week_start  # noqa: E402
-from site_pages import ARCHIVE, FINE, IN_APP, MOVED, NAV, PAGES, POP_DAYS, about as about_page, directory as stations_page, flabel, live_at, name_of, marked, picture, posts as posts_of, prose, read_updates, ticket_office, unmarked, updates, uploads  # noqa: E402
+from site_pages import ARCHIVE, FINE, IN_APP, MOVED, NAV, PAGES, POP_DAYS, about as about_page, days_of, directory as stations_page, flabel, live_at, name_of, marked, picture, posts as posts_of, prose, read_updates, short, ticket_office, unmarked, updates, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -374,9 +374,16 @@ ads = json.loads((ROOT / 'catalog' / 'ads.json').read_text(encoding='utf-8'))
 missing = [i for i in uploads('ads', ads) if i.replace('&', '&amp;') not in linked]
 check(not missing, f"stations.html: {len(missing)} of the old-time stations' commercials' uploads not linked ({missing[:3]})")
 made = {'sh': {'gmc': {'n': 'Good Morning Clarksville', 'of': 'WJZM in Clarksville, Tennessee'}}, 'weeks': {'2026-12-21': [{'sh': 'gmc', 'dt': '2015-12-23', 'p': [{'i': 'GMC122315'}]}]}}
-check(uploads('kotw', made) == {'GMC122315': ['Good Morning Clarksville, WJZM in Clarksville, Tennessee: 23 December 2015']}, f'stations.html: a show from another town as {uploads("kotw", made)}')
+check(uploads('kotw', made) == {'GMC122315': ['Good Morning Clarksville, WJZM in Clarksville, Tennessee: December 23, 2015']}, f'stations.html: a show from another town as {uploads("kotw", made)}')
 made = {'sh': {'hendrie': {'n': 'The Phil Hendrie Show', 'a': 'Phil Hendrie'}}, 'weeks': {'2027-03-29': [{'sh': 'hendrie', 'dt': '1998-04-09', 'p': [{'i': 'phskfi1998'}, {'i': 'phskfi1998', 'dt': '1998-04-00'}]}]}}
-check(uploads('wemp', made) == {'phskfi1998': ['The Phil Hendrie Show: April 1998, 9 April 1998']}, f'stations.html: a recording with a date of its own as {uploads("wemp", made)}')
+check(uploads('wemp', made) == {'phskfi1998': ['The Phil Hendrie Show: April 1998 and April 9, 1998']}, f'stations.html: a recording with a date of its own as {uploads("wemp", made)}')
+# the month first in every date people read (the owner, 31 December 2026), and a list of dates told apart from their commas
+got = [days_of(x) for x in (['1974'], ['1998-04-09', '1998-04-00'], ['1984-05-24', '1984-07-01'], ['1984-02-16', '1984-05-23', '1984-06-02'], ['1986-05'], [''])]
+check(got == ['1974', 'April 1998 and April 9, 1998', 'May 24, 1984, and July 1, 1984', 'February 16, 1984, and 2 more', 'May 1986', ''], f"stations.html: a recording's days as {got}")
+got = [short(x) for x in (['A', 'B'], ['A', 'B', 'C'], ['A: May 1, 1984', 'B'], ['A: May 1, 1984', 'B', 'C'])]
+check(got == ['A, B', 'A, B and 1 more', 'A: May 1, 1984; B', 'A: May 1, 1984; B; and 1 more'], f'stations.html: a list as {got}')
+odd = [x for x in re.findall(r'<time[^>]*>([^<]*)</time>', (DIST / 'updates.html').read_text(encoding='utf-8')) if not re.fullmatch(r'[A-Z][a-z]+ [1-9]\d?, 20\d\d', x)]
+check(not odd, f'updates.html: dates without the month first: {odd}')
 check('https://archive.org/details/hessel-digital-library' in cred, 'stations.html: the Jukebox\'s collection not credited')
 for st in json.loads((ROOT / 'audio' / 'jingles' / 'manifest.json').read_text(encoding='utf-8'))['stations']:
     if st['key'] in on and any(c.get('approved') for c in st['clips']):
