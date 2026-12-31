@@ -1,12 +1,12 @@
 Part,Counted in,Total,Opus 5.5 %,Opus 5.6 %,Fable 5.2 %,Haiku 5.5 %,Human %
-Everything,lines,80820,55.4,44.6,0.0,0.0,0.0
+Everything,lines,80873,55.3,44.7,0.0,0.0,0.0
 Schedule,lines,2292,78.2,21.8,0.0,0.0,0.0
-Page,lines,3594,52.2,47.8,0.0,0.0,0.0
+Page,lines,3601,52.0,48.0,0.0,0.0,0.0
 Announcers,lines,1571,64.9,35.1,0.0,0.0,0.0
 News,lines,3403,50.0,50.0,0.0,0.0,0.0
-Tools,lines,21738,59.1,40.9,0.0,0.0,0.0
-Tests,lines,15553,60.8,39.2,0.0,0.0,0.0
+Tools,lines,21759,59.0,41.0,0.0,0.0,0.0
+Tests,lines,15572,60.6,39.4,0.0,0.0,0.0
 Research,lines,22411,52.2,47.8,0.0,0.0,0.0
-Notes,lines,6403,30.5,69.5,0.0,0.0,0.0
-Set-up,lines,3855,62.8,37.2,0.0,0.0,0.0
-Work in the threads,tokens,78836198,30.3,64.3,2.2,3.2,
+Notes,lines,6404,30.5,69.5,0.0,0.0,0.0
+Set-up,lines,3860,62.7,37.3,0.0,0.0,0.0
+Work in the threads,tokens,79084893,30.2,64.4,2.2,3.2,
