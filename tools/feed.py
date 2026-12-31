@@ -5,9 +5,9 @@ anything"): the Updates page's posts (src/updates.json), for an RSS reader. tool
 
   feed.xml   the posts that are out, newest first, each whole, with its picture and its place on Updates. Every page's head
              names it (ndlib.feed_link), and every page's footer and Updates itself link it
-  feed.css   how a browser shows it to someone who pressed the RSS logo: not the posts but what the address is for, on the
-             Updates page's poster. It's CSS because browsers are giving up XSLT, which used to dress a feed
-             (https://developer.chrome.com/docs/web-platform/deprecating-xslt)
+  feed.css   how a browser shows it to someone who pressed the RSS logo: as a page like the others beside the radio, with what
+             the address is for on the Updates page's poster, and the posts under it. It's CSS because browsers are giving up
+             XSLT, which used to dress a feed (https://developer.chrome.com/docs/web-platform/deprecating-xslt)
   favicon.ico  the icon of the tab that shows it: a feed can't name one, so the browser looks at the site's root
 
 The page shows a post by itself from its time on (site_pages.live_at), however long ago the site was built. The feed is a
@@ -29,22 +29,36 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from ndlib import FEED, ROOT, SITE, now, typeset
-from site_pages import CSS, PICTURE, esc, page_inks, posts, prose, read_updates, tickets, unmarked
+from ndlib import FEED, ROOT, SITE, now, poster_css, typeset
+from site_pages import CSS, PICTURE, article, esc, foot, page_inks, posts, prose, read_updates, sections, tickets, top, unmarked
 
 ATOM, XHTML = 'http://www.w3.org/2005/Atom', 'http://www.w3.org/1999/xhtml'
 AGENT = 'needle-and-dial feed check (github.com/Stargazer-Media/needle-and-dial)'
 
-# What a browser shows of it (feed.css, below, hides the rest): XHTML, which a reader passes over, as RSS lets a feed carry
-# what's in a namespace of its own. Its links are a page's: the way back finds the radio's own window (site_pages.page).
-SHOWN = """<xhtml:div xml:lang="en">
-<xhtml:meta name="viewport" content="width=device-width, initial-scale=1"/><xhtml:title>Follow by RSS · Needle &amp; Dial</xhtml:title>
-<xhtml:header class="top"><xhtml:a class="home" href="./#radio" target="radio">Needle &amp; Dial</xhtml:a></xhtml:header>
-<xhtml:main class="head"><xhtml:h1>Follow by RSS</xhtml:h1>
-<xhtml:p class="lede">An RSS reader is an app that collects new posts from the sites you follow. Add this address to yours, and each update to Needle &amp; Dial comes to you there, with nothing to sign up for.</xhtml:p>
-<xhtml:p class="at"><xhtml:a href="{feed}">{url}<xhtml:wbr/>{feed}</xhtml:a></xhtml:p>
-<xhtml:p><xhtml:a href="updates.html">Read the updates here</xhtml:a></xhtml:p><xhtml:i class="art"/></xhtml:main>
-</xhtml:div>"""
+# What a browser shows of it (feed.css, below, hides the rest): a page like the others beside the radio (site_pages.page), with
+# the posts as Updates has them (Matt, 31 Dec 2026, on a window as high as a big monitor, which was mostly empty). It's XHTML,
+# which a reader passes over, as RSS lets a feed carry what's in a namespace of its own.
+SHOWN = """<div xml:lang="en">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Follow by RSS · Needle &amp; Dial</title>
+{top}
+<main>
+<div class="head"><h1>Follow by RSS</h1>
+<p class="lede">An RSS reader is an app that collects new posts from the sites you follow. Add this address to yours, and each update to Needle &amp; Dial comes to you there, with nothing to sign up for.</p>
+<p class="at"><a href="{feed}">{url}<wbr>{feed}</a></p><i class="art"></i></div>
+<div class="text">
+{posts}
+</div>
+</main>
+{foot}
+</div>"""
+
+
+def shown(news):
+    """That page, with these posts. Its tags have XHTML's prefix, so that nothing takes its title or a link of its for the feed's
+    own, and each is closed, as XML has it. A logo says itself that it's SVG."""
+    page = SHOWN.format(top=top(FEED), foot=foot(), url=SITE['url'], feed=FEED, posts=sections('<h2>Updates so far</h2>' + ''.join(map(article, news))))
+    page = page.replace('href="./#', 'target="radio" href="./#')  # back in the radio's own window, as from a page
+    return re.sub(r'<(/?)(?!svg\b|path\b)([a-z][a-z0-9]*)([^<>]*)>', lambda m: f'<{m[1]}xhtml:{m[2]}{m[3]}{"/" if m[2] in ("img", "meta", "source", "wbr") else ""}>', page)
 
 
 def plain(text):
@@ -70,6 +84,7 @@ def out_by(t, entries):
 
 def feed(t, entries, listed):
     """feed.xml. A post's address is also its name (guid), by which a reader knows whether it has shown it."""
+    news = out_by(t, entries)
     items = ''.join(f"""<item>
 <title>{plain(p['title'])}</title>
 <link>{SITE['url']}updates.html#{p['at']}</link>
@@ -77,7 +92,7 @@ def feed(t, entries, listed):
 <pubDate>{email.utils.format_datetime(p['live'], usegmt=True)}</pubDate>
 <description>{esc(whole(p), quote=False)}</description>
 </item>
-""" for p in out_by(t, entries))
+""" for p in news)
     robots = '' if listed else '<xhtml:meta name="robots" content="noindex"/>\n'  # as on the pages, until the launch (src/site.json)
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <?xml-stylesheet type="text/css" href="feed.css"?>
@@ -88,22 +103,22 @@ def feed(t, entries, listed):
 <description>{plain("What's new on Needle & Dial.")}</description>
 <language>en</language>
 <atom:link href="{SITE['url']}{FEED}" rel="self" type="application/rss+xml"/>
-{robots}{items}{SHOWN.format(url=SITE['url'], feed=FEED)}
+{robots}{items}{shown(news)}
 </channel>
 </rss>
 """
 
 
 def style():
-    """feed.css: the pages' own style (site_pages.CSS), the feed's root in the place of html and what it shows in the place of
-    body, on a poster as high as the window."""
-    css = page_inks('updates') + CSS
+    """feed.css: the pages' own style (site_pages.CSS) and the stations' posters, for the tickets in the posts, with the feed's
+    root in the place of html and what it shows in the place of body."""
+    css = page_inks('updates') + poster_css() + '\n' + CSS
     for theirs, here in (('html', 'rss'), ('body', 'channel>div')):
         css, n = re.subn(rf'(?m)^{theirs}(?=[{{>])', here, css)
         assert n, f'the pages\' style has no {theirs} of its own'
     return css + """
 channel{display:block}channel>*{display:none}
-.head{flex:1}.head p{max-width:min(46ch,100% - var(--art) - 12px)}@media(max-width:599px){.head p{max-width:none}}.lede~p{margin:18px 0 0;font-size:17px}.lede~.at{font-weight:800;font-size:clamp(18px,1.7vw,21px);overflow-wrap:anywhere}
+.at{margin:18px 0 0;font-weight:800;font-size:clamp(18px,1.7vw,21px);overflow-wrap:anywhere}
 """
 
 

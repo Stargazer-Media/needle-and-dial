@@ -57,7 +57,7 @@ function drawNeedle() {
   const W = $('#dialSvg').clientWidth, b = R.band, f = R.f[b]; $('#needle').style.left = fx(b, f, W) + 'px';
   // The dial and the tuning knob are one control in two places: both give the frequency and the station there.
   const vt = dialText(b, f);
-  for (const el of [$('#dial'), $('#tuneKnob')]) { el.setAttribute('aria-valuemin', RANGE[b][0]); el.setAttribute('aria-valuemax', RANGE[b][1]); el.setAttribute('aria-valuenow', f.toFixed(b === 'FM' ? 1 : 0)); if (el.getAttribute('aria-valuetext') !== vt) el.setAttribute('aria-valuetext', vt); }
+  for (const el of [$('#tuneDial'), $('#tuneKnob')]) { el.setAttribute('aria-valuemin', RANGE[b][0]); el.setAttribute('aria-valuemax', RANGE[b][1]); el.setAttribute('aria-valuenow', f.toFixed(b === 'FM' ? 1 : 0)); if (el.getAttribute('aria-valuetext') !== vt) el.setAttribute('aria-valuetext', vt); }
   $('#tuneKnob .star').style.transform = `rotate(${posOf(b, f) * 1080}deg)`;
   const S = stationAt(b, f), say = `<b>${fqOf(b, f)}</b> ${b === 'SW' ? 'MHz' : b}${S ? ` <i>${esc(nameOf(S))}</i>` : ''}`; if (drawNeedle.said !== say) $('#num').innerHTML = drawNeedle.said = say; // on the poster, under its call letters
   pressGo();

@@ -5,8 +5,9 @@ src/stations.json), over its text on plain paper, and each is static: its conten
 that puts it over the radio in the app (IN_APP) and, on Updates, a few that show each post from its day on (SHOW).
 tools/build.py writes them into dist/ beside the radio's page.
 
-  about.html      what Needle & Dial is, its stations, how the schedule works, where the sound comes from, what is
-                  synthetic, what plays, and where the code is
+  about.html      what Needle & Dial is, how the schedule works, where the sound comes from, what is synthetic, what
+                  plays, and where the code is. The stations are listed on the radio's own page, and not here too (Matt,
+                  31 Dec 2026)
   updates.html    src/updates.json's posts, newest first, each from its day on, and the way to its RSS feed (tools/feed.py)
   credits.html    each station's sources: every Archive upload it plays, linked, with the credit and licence its
                   card shows (catalog/rights.json); the Jukebox's sides, too many to list, by their collection
@@ -34,7 +35,7 @@ import alerts
 from ndlib import FEED, ROOT, SITE, TABLE, date_week, feed_link, follow, head_catalog, icon_links, jukebox_christmas, lifted, logo, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
 
 esc = html.escape
-BANDS = [('AM', 'AM band'), ('FM', 'FM band'), ('SW', 'Shortwave')]
+BANDS = ['AM', 'FM', 'SW']
 PAGES = [('about.html', 'About'), ('updates.html', 'Updates'), ('credits.html', 'Credits'), ('left-off.html', "What doesn't air")]
 ARCHIVE = 'https://archive.org/details/'
 NUMBER = dict(enumerate(['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen']))
@@ -95,11 +96,8 @@ picture{display:block;max-width:54ch;margin:12px 0 16px}.pic{display:block;max-w
 @media(hover:hover){.tune:hover .tk{translate:0 -2px}}.tune:active .tk{translate:0 1px}@media(max-width:543px){.tune,.tune:has(.stub+.stub){max-width:none}}
 @media(max-width:459px){.tune:has(.stub+.stub) .tk{display:grid;grid-template-columns:minmax(0,1fr) var(--go);height:auto}.tune:has(.stub+.stub) .stub{height:92px}.tune:has(.stub+.stub) .go{grid-area:1/2/3}}
 summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:inset 0 0 0 2px var(--rim);font-weight:700;cursor:pointer}
-/* A station's row on About, with its preset's picture, and its part of Credits, with its poster */
+/* A station's part of Credits, with its poster */
 [data-key]{--fl:var(--g);--tx:var(--k);--cl:var(--l);--small:var(--sday);--big:var(--day)}
-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}th,td{padding:7px 18px 7px 0;border-top:1px solid var(--rule);text-align:left}thead th,tr:first-child>.band{border-top:0}
-thead th{font-weight:700;font-size:14px;color:var(--soft)}th.band{padding-top:24px;font-weight:800;font-stretch:112%;font-size:18px;letter-spacing:-.02em}
-.dial .call{position:relative;height:66px;padding-left:68px;white-space:nowrap}.dial .call::before{content:"";position:absolute;left:0;top:6px;width:54px;height:54px;background:var(--fl) var(--small) center/cover}.dial .nm{font-weight:700}.dial .nm,.dial .fmt{text-wrap:balance}
 h2[data-key]{display:grid}h2 .nm{display:block}h2[data-key]::before{content:"";grid-area:1/1;width:min(100%,200px);aspect-ratio:10/13;margin-bottom:14px;background:var(--grain),var(--fl) var(--big) center/cover}
 h2[data-key]::after{content:"";grid-area:1/1;width:176px;aspect-ratio:2.9;margin:13px 0 0 12px;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
 footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}
@@ -109,9 +107,8 @@ footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24
 @media(max-width:899px){.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:108px}h2,.text header{position:static}.rss{margin-bottom:10px}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
 @media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}nav ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}nav li:first-child{position:absolute;top:9px;right:var(--side)}
   .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}
-  .dial,.dial tbody,.dial tr,.dial td,.dial th{display:block}.dial thead{display:none}.dial tr{position:relative;min-height:70px;padding:7px 0 7px 68px;border-top:1px solid var(--rule)}.dial tr:has(.band){min-height:0;padding:20px 0 6px;border:0}
-  .dial td,.dial th,.dial .band{height:auto;padding:0;border:0}.dial .call{position:static;height:auto;padding:0}.dial .call::before{top:8px}.dial .fmt{font-size:15px;color:var(--soft)}ul.plain>.n{grid-template-columns:3.2em minmax(0,1fr);gap:0 12px}}
-@media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,.dial .call::before,h2[data-key]::before,h2[data-key]::after,.tk{forced-color-adjust:none}}"""
+  ul.plain>.n{grid-template-columns:3.2em minmax(0,1fr);gap:0 12px}}
+@media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,h2[data-key]::before,h2[data-key]::after,.tk{forced-color-adjust:none}}"""
 
 
 def page_inks(name):
@@ -134,11 +131,11 @@ def name_of(s):
 
 
 def stations(k):
-    """The stations the pages list in schedule week k, in dial order: AM, FM and shortwave, each by frequency. Those on
+    """The stations the pages tell of in schedule week k, in dial order: AM, FM and shortwave, each by frequency. Those on
     the dial by the start it goes by (ndlib.on_dial), and any whose first week is the next, with its date (since): a
     page built one week is read the next. Before (audit C9, 21 Dec 2026) the pages listed every station in the table,
     840's two weeks before their first."""
-    return sorted((s for s in TABLE['stations'] if on_dial(s, k + 1)), key=lambda s: ([b for b, _ in BANDS].index(s['band']), s['f']))
+    return sorted((s for s in TABLE['stations'] if on_dial(s, k + 1)), key=lambda s: (BANDS.index(s['band']), s['f']))
 
 
 def since(s, k):
@@ -193,15 +190,26 @@ def sections(body):
 IN_APP = "if(top===self&&matchMedia('(display-mode: standalone)').matches)location.replace('./#%s')"
 
 
+def top(name):
+    """The top of a page: the logo and the site's name, which lead to the radio, and the way to each of the pages. The radio's
+    own window is named radio (src/page/13-controls.js): with one open, playing, the links back go to it (page), by a place on
+    its page, so that it isn't loaded again and plays on; with none, they open it."""
+    links = ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(typeset(t))}</a></li>' for f, t in PAGES)
+    return f'<header class="top"><a class="home" href="./#radio">Needle &amp; Dial</a><nav aria-label="Pages"><ul><li><a href="./#radio">Radio</a></li>{links}</ul></nav></header>'
+
+
+def foot():
+    """The foot of a page: the fine print, and the ways to follow the site."""
+    return f"""<footer><div>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./#radio">Back to the radio</a> · <a href="https://archive.org/donate">Donate to the Internet Archive</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</div>
+{follow()}</footer>"""
+
+
 def page(name, title, desc, body, listed, inks=None):
     """One page: its poster, with its title and the first paragraph (.lede) on it, then its text. One that isn't among PAGES
     (404.html) takes another's inks, and is shown for an address at any depth, so its links start at the site's root."""
     key, lost = inks or name.split('.')[0], name not in dict(PAGES)
     posters = poster_css() + '\n' if ' data-key="' in body else ''  # the stations', where it shows them
     lede, _, text = body.partition('</p>')
-    # The radio's own window is named radio (src/page/13-controls.js): with one open, playing, the links back go to it, by a
-    # place on its page, so that it isn't loaded again and plays on; with none, they open it.
-    nav = '<ul><li><a href="./#radio">Radio</a></li>' + ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(typeset(t))}</a></li>' for f, t in PAGES) + '</ul>'
     robots = '' if listed else '<meta name="robots" content="noindex">\n'
     canonical = f'<link rel="canonical" href="{esc(SITE["url"] + name)}">\n'
     ground, _, _, ink = PRINT['pages'][key]
@@ -221,7 +229,7 @@ def page(name, title, desc, body, listed, inks=None):
 <style>{page_inks(key)}{posters}{CSS}</style>
 </head>
 <body>
-<header class="top"><a class="home" href="./#radio">Needle &amp; Dial</a><nav aria-label="Pages">{nav}</nav></header>
+{top(name)}
 <main>
 <div class="head"><h1>{esc(typeset(title))}</h1>
 {typeset(lede)}</p><i class="art"></i></div>
@@ -229,8 +237,7 @@ def page(name, title, desc, body, listed, inks=None):
 {sections(typeset(text))}
 </div>
 </main>
-<footer><div>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./#radio">Back to the radio</a> · <a href="https://archive.org/donate">Donate to the Internet Archive</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</div>
-{follow()}</footer>
+{foot()}
 </body>
 </html>
 """
@@ -241,14 +248,8 @@ def page(name, title, desc, body, listed, inks=None):
 
 
 # ---- About -----------------------------------------------------------------------------------------------------------
-def about(k, pd, last):
-    listed, rows = stations(k), []
-    news = ' and '.join(f"{esc(s['call'])}'s" for s in listed if s.get('news'))  # the stations whose newscasts are written for the site
-    for band, label in BANDS:
-        ss = [s for s in listed if s['band'] == band]
-        rows.append(f'<tr><th class="band" colspan="3" scope="colgroup">{esc(label)}</th></tr>')
-        rows += [f'<tr data-key="{s["key"]}"><td class="call">{esc(s["call"])} · {esc(flabel(s))}</td><td class="nm">{esc(name_of(s))}</td>'
-                 f'<td class="fmt">{esc(s["fmt"].replace("{last}", str(last)))}{f" (from {since(s, k)})" if since(s, k) else ""}</td></tr>' for s in ss]
+def about(k, pd):
+    news = ' and '.join(f"{esc(s['call'])}'s" for s in stations(k) if s.get('news'))  # the stations whose newscasts are written for the site
     written = (f" So are {news} newscasts: each day's are written as the news stood on the same date in 1999, from the reporting of the time, "
                "and the radio marks them as written for the site.") if news else ''
     wx = weather_by(k)
@@ -259,10 +260,6 @@ def about(k, pd, last):
               "notice of where to tune in an attack and, on a few days, a warning the National Weather Service gave on that date, which a computer's voice reads. "
               'None is for today, and the real alert tones are never played.</p>\n') if alerts_on(k) else ''
     return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.<span class="app-out"> It can be an app, too: <a href="./#apph">put it on your phone or computer</a>.</span></p>
-<h2>The stations</h2>
-<table class="dial"><thead><tr><th scope="col">Station</th><th scope="col">Name</th><th scope="col">Format</th></tr></thead><tbody>
-{chr(10).join(rows)}
-</tbody></table>
 <h2>One schedule for everyone</h2>
 <p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
 <h2>Where the sound comes from</h2>
@@ -370,6 +367,14 @@ def ticket_office(post):
     return f'<div class="tunes">{out}</div>' if out else ''
 
 
+def article(post, more='', way=ticket_office):
+    """A post as Updates has it, and what a browser shows of the feed (tools/feed.py): its day, its title, its picture, its words
+    and the way to its station (way)."""
+    day = datetime.date.fromisoformat(post['date']).strftime('%-d %B %Y')
+    return (f'<article{more}><p class="when"><time datetime="{post["date"]}">{day}</time></p>'
+            f'<h3>{marked(post["title"])}</h3>{picture(post)}{"".join(f"<p>{x}</p>" for x in prose(post["text"]))}{way(post)}</article>')
+
+
 def live_at(day, nth=0):
     """When a day's posts go live, in UTC: at 12:01 AM in New York (LIVE), but each a second after the one under it (nth, from the
     bottom), as an RSS reader puts them in order by their times."""
@@ -398,13 +403,11 @@ def updates(t, entries):
     up."""
     news = posts(entries)
     ahead = sorted((e for e in news if e['live'] > t and e.get('soon')), key=lambda e: e['date'])
-    fmt = lambda d: datetime.date.fromisoformat(d).strftime('%-d %B %Y')  # noqa: E731
+    live = lambda e: f' data-live="{e["live"].timestamp():.0f}"'  # noqa: E731
     head = lambda title: f'<header><h2>{title}</h2><p class="rss"><a href="{FEED}">{logo("RSS")}Follow by RSS</a></p></header>'  # noqa: E731
-    item = lambda e, more='', way=ticket_office: (f'<article data-live="{e["live"].timestamp():.0f}"{more}><p class="when"><time datetime="{e["date"]}">{fmt(e["date"])}</time></p>'  # noqa: E731
-                               f'<h3>{marked(e["title"])}</h3>{picture(e)}{"".join(f"<p>{x}</p>" for x in prose(e["text"]))}{way(e)}</article>')
     return ('<p class="lede">What\'s new on the dial, newest first.</p>'
-            + (head('Coming up') + '<div id="soon">' + ''.join(item(e, way=lambda e: '') for e in ahead) + '</div>' if ahead else '')
-            + head('So far') + '<div id="past">' + ''.join(item(e, f' id="{e["at"]}"' + (' hidden' if e['live'] > t else '')) for e in news) + f'</div><script>{SHOW}</script>')
+            + (head('Coming up') + '<div id="soon">' + ''.join(article(e, live(e), way=lambda e: '') for e in ahead) + '</div>' if ahead else '')
+            + head('So far') + '<div id="past">' + ''.join(article(e, live(e) + f' id="{e["at"]}"' + (' hidden' if e['live'] > t else '')) for e in news) + f'</div><script>{SHOW}</script>')
 
 
 # ---- Credits ---------------------------------------------------------------------------------------------------------
@@ -838,7 +841,7 @@ def write_pages(dist):
     pd, last = years(k)
     listed = SITE['listed']
     pages = {
-        'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd, last), listed),
+        'about.html': page('about.html', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd), listed),
         'updates.html': page('updates.html', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed),
         'credits.html': page('credits.html', 'Credits', 'Where every recording on Needle & Dial comes from, station by station.', credits(k, pd), listed),
         'left-off.html': page('left-off.html', "What doesn't air", 'What Needle & Dial keeps off the air, and why, station by station.', left_off(), listed),
