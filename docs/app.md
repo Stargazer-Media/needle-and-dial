@@ -25,8 +25,8 @@ Android Auto, widgets, reminders) is in the [README's roadmap](../README.md#road
   installed, the page says so in place of how to; and a tab with it that the browser moves into the app's window, as Chrome
   does on a computer, gives way to the radio there.
 
-In the app, How it works has a part called The app in place of that link (the style's `app-in` and `app-out`), a pull
-down at the top of the page doesn't load it again, which would turn the radio off, and the window's title leaves out
+In the app, How it works has a part called The app in place of that link (the style's `app-in` and `app-out`), the pages
+beside the radio leave the app's own page out of their top, a pull down at the top of the page doesn't load it again, which would turn the radio off, and the window's title leaves out
 the site's name, which the window has already. Pressing its icon while it's open brings it forward as it is, still
 playing (`launch_handler`); a link to a bank of presets, opened from elsewhere, is offered at its top as in a
 browser.
@@ -125,7 +125,7 @@ app), and:
 
 1. Play a station, lock the phone, and listen through a change of program and a station break.
 2. Tune from the lock screen's buttons, pause there, and play again.
-3. With a station playing, open About from the line under the presets, go on to Credits, and scroll. The sound should
+3. With a station playing, open About from the line under the presets, go on to Stations, and scroll. The sound should
    never stop. Then press Back, or swipe from the left edge on an iPhone: the radio should be there as it was.
 4. Switch the phone to airplane mode and open the app: it should open, and say that the device is offline.
 

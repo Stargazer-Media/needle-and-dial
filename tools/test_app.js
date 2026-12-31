@@ -193,12 +193,12 @@ async function pages() {
   check('the keyboard scrolls it, and leaves the dial alone', read[0] > 100 && read[1] === under.dial, [read, under]);
   await app.keyboard.press('Escape');
   const back = [await goes()];
-  await foot('credits'); await comes('Credits'); const from = (await radio()).y;
+  await foot('stations'); await comes('Stations'); const from = (await radio()).y;
   await app.click('#overShut'); back.push(await goes());
-  await foot('credits'); await comes('Credits'); await app.goBack(); back.push(await goes());
+  await foot('stations'); await comes('Stations'); await app.goBack(); back.push(await goes());
   check('Escape, Close and the phone\'s Back each go back to the radio as it was, and leave nothing behind', back.every((r) => r.plays && !r.left) && back[0].focus === 'about' && from > 1000 && Math.abs(back[1].y - from) < 3 && Math.abs(back[2].y - from) < 3, [from, back]);
 
-  await foot('credits'); const first = await comes('Credits');
+  await foot('stations'); const first = await comes('Stations');
   await frame().click('nav a[href="updates"]'); const next = await comes('Updates');
   await frame().click('nav a[href="./#radio"]'); const top = await goes();
   await foot('about'); await comes('About'); await frame().click('main a[href="./#dial"]'); const wall = await goes(), at = await app.evaluate(() => Math.round(document.getElementById('dial').getBoundingClientRect().top));
@@ -228,6 +228,10 @@ async function pages() {
   await frame().evaluate(() => { const a = document.querySelector('.tune'); a.closest('article').hidden = false; a.setAttribute('href', './#1240'); }); await frame().click('.tune');
   const there = await goes(); await until('the needle to get there', async () => (await radio()).dial === 1240, 5000).catch(() => {}); const tuned = await radio();
   check('a ticket on Updates goes back to the radio, on and at its station', !there.left && tuned.plays && tuned.dial === 1240 && tuned.y < 60 && ctx.pages().length === windows, [there, tuned]);
+  // So does Tune in on Stations. The pages leave the way to the app's own page out of their top here, where it's installed.
+  await foot('stations'); await comes('Stations'); const ways = await frame().evaluate(() => [...document.querySelectorAll('.top li')].filter((x) => x.checkVisibility()).map((x) => x.textContent).join(', '));
+  await frame().click('[data-key="whodunit"] .to'); const then = await goes(); await until('the needle to get there', async () => (await radio()).dial === 640, 5000).catch(() => {}); const at640 = await radio();
+  check('Tune in on Stations does too, and the pages\' top has no App', !then.left && at640.plays && at640.dial === 640 && at640.y < 60 && ctx.pages().length === windows && ways === 'Radio, About, Updates, Stations', [then, at640, ways]);
   await foot('about'); await comes('About');
 
   await app.evaluate(() => { window.SKY.SLEEP.touched -= 3600; window.SKY.A.held = true; window.SKY.A.el.pause(); });
@@ -237,7 +241,7 @@ async function pages() {
   let woke; const plays = async () => { woke = await app.evaluate(() => ({ since: Date.now() / 1000 - window.SKY.SLEEP.touched, held: window.SKY.A.held, paused: window.SKY.A.el.paused })); return !woke.held && !woke.paused; };
   await frame().click('h1'); await sleep(300); await until('the radio to play', plays, 3000).catch(() => {});
   check('a press on it counts as one on the radio, for the sleep timer and for a radio the phone paused', /Paused/.test(bar) && woke.since < 60 && !woke.held && !woke.paused, [bar, woke]);
-  site.down = true; await frame().click('nav a[href="credits"]');
+  site.down = true; await frame().click('nav a[href="stations"]');
   await until('it to say so', async () => /didn’t come/.test((await over(app)).page)).catch(() => {}); const lost = await over(app);
   site.down = false; await app.click('#overShut'); await goes();
   check("one that can't come says so, and the radio plays on", /didn’t come/.test(lost.page) && (await radio()).plays, lost);
@@ -319,7 +323,7 @@ self.addEventListener('message', (e) => { if (e.data) for (const t = Date.now();
   await ready(app);
   const cold = await opens(app);
   check('started with the site down, the app opens from its copy: its type, posters, stations and "please stand by"', whole(cold), cold);
-  for (const [link, title] of [['credits', 'Credits'], ['about.html', 'About']]) {
+  for (const [link, title] of [['stations', 'Stations'], ['about.html', 'About']]) {
     await app.goto(base + link); await ready(app);
     await until(title, async () => (await over(app)).page === title).catch(() => {});
     check(`and so do the site's other pages, over the radio, by ${link}`, (await over(app)).page === title && app.url() === base, [await over(app), app.url()]);

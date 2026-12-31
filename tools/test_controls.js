@@ -174,8 +174,25 @@ const CHECKS = [
     await apart.click('nav a[href="about"]'); await apart.waitForURL(/\/about$/); await apart.click('main a[href="./#dial"]');
     return !await until(async () => await still() && Math.abs((await boxOf(page, '#dial')).y) < 60, 4000) && `About's link to the stations left On the dial ${Math.round((await boxOf(page, '#dial')).y)} px off`;
   }],
+  ["on Stations, a station's poster and its Tune in each take the playing radio there", ['desk'], async ({ ctx, page }) => {
+    await page.evaluate(() => { window.__same = true; });
+    const [apart] = await Promise.all([ctx.waitForEvent('page'), page.click('footer .pages a[href="stations"]')]); await apart.waitForLoadState();
+    const went = [];
+    for (const [way, f] of [['[data-key="laugh"] .to', 1240], ['[data-key="nocturne"] .rp', 89.5]]) { await apart.click(way); went.push(await until(async () => await freq(page) === f && await page.evaluate(() => window.__same && window.SKY.R.on), 4000)); }
+    return !(went.every(Boolean) && ctx.pages().length === 2) && `it went ${went.map((x) => (x ? 'there' : 'elsewhere')).join(', then ')}, and is at ${await freq(page)} (${ctx.pages().length} tabs)`;
+  }],
+  // One listed before it's on the air (ON_AIR, in tools/site_pages.py): its day is made up here, so there's always one to try.
+  ["on Stations, a new station's day gives way to Tune in at its first moment", ['desk'], async ({ ctx, base }) => {
+    const at = Date.parse('2027-05-03T04:00Z'), built = fs.readFileSync(path.join(root, 'stations.html'), 'utf8'), seen = [];
+    const way = '<a class="to" target="radio" href="./#640"', made = built.replace(way + '>', `<p class="from" data-from="${at / 1000}">On the air from May 3, 2027</p>${way} hidden>`);
+    for (const ms of [at - 1000, at]) {
+      const p = await ctx.newPage(); await p.clock.setFixedTime(new Date(ms)); await p.route('**/stations', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: made })); await p.goto(base + 'stations');
+      seen.push(await p.evaluate(() => [...document.querySelectorAll('[data-key="whodunit"] :is(.from, .to)')].filter((x) => x.checkVisibility()).map((x) => x.className).join())); await p.close();
+    }
+    return seen.join() !== 'from,to' && `a second before it shows “${seen[0]}”, and at it “${seen[1]}”`;
+  }],
   ['with the radio off, a page opens in the same tab, and so does the way back', ['desk'], async ({ ctx, page }) => {
-    await page.evaluate(() => window.SKY.power(false)); await page.click('footer .pages a[href="credits"]'); await page.waitForURL(/\/credits$/);
+    await page.evaluate(() => window.SKY.power(false)); await page.click('footer .pages a[href="stations"]'); await page.waitForURL(/\/stations$/);
     await page.click('.home'); await page.waitForFunction(() => window.SKY);
     return ctx.pages().length > 1 && `${ctx.pages().length} tabs`;
   }],

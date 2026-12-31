@@ -759,7 +759,7 @@ def midnight(day, monday):
 
 
 def shows(slots, old=None):
-    """The catalog's shows (sh): each one's name and where it's from (of, for the Credits page), nn for a ball game, and
+    """The catalog's shows (sh): each one's name and where it's from (of, for the Stations page), nn for a ball game, and
     the lines that introduce one from another town (fr, its town's; af, what's said after its year)."""
     out = dict(old or {})
     for key in {s['sh'] for s in slots} | (out.keys() & KS.SHOWS.keys()):  # those of the weeks before too, as they are now
