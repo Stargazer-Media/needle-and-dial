@@ -1,6 +1,6 @@
 // src/page/02-pages.js, part of the page's own script (audit M9): the site's other pages, which in the app lie over the radio.
 // SPDX-License-Identifier: MPL-2.0
-/* About, Updates, Credits, the app's and the fine print. The app is one window, where a page that took the radio's place turned it
+/* About, Updates, Stations, the app's and the fine print. The app is one window, where a page that took the radio's place turned it
    off (the owner, 27 Dec 2026). There, each lies over the radio instead: in a frame, under a bar that says what's on and has the
    way back, with the radio playing on. Which page it is goes in the browser's history (over), as one entry however many are
    read, so that a phone's Back, or a swipe from its edge, closes it as Close and Escape do. A page the app is opened on, by

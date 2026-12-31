@@ -9,15 +9,15 @@
 2. Each page names the site's others at its top and the fine print in its foot, and marks its own; every link to a page of
    the site, or to a place on one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
    preview's radio, its listening page), and none takes a style, a script or a font from another site.
-3. Credits has a part for every station on the dial, and for one from the week before its first, with its date; its
-   newscasts are among what's synthetic on About from then too, and so are the stations' weather and the emergency alerts
-   from the week before their first. About links the code and its license, which the radio's page names at its top. Updates
+3. Stations has every station on the dial, with its frequency, its name, what it plays and the way to it, and one from the
+   week before its first, with its date in place of the way; its newscasts are among what's synthetic on About from then
+   too, and so are the stations' weather and the emergency alerts from the week before their first. About links the code and its license, which the radio's page names at its top. Updates
    has every post, once, newest first, those whose day hasn't come out of sight, and under Coming up those that say so
    (soon). A pop-up over the radio
    (popup, in src/updates.json), which can come with a post or by itself, has a name no other has, words a phone has
    room for, and six stations at most, all on the air by its day; the radio's page has those still to show, each from 00:00
    Eastern on its day, and version.json the ones whose stations this build's weeks put on the air.
-4. Credits links every upload those stations play (the Jukebox's by their collection) and every jingle's bed,
+4. Stations links every upload those stations play (the Jukebox's by their collection) and every jingle's bed,
    and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
    shows that has a host, by the host or by name; one without has where it's from in the station's list.
    Every station has an address of its own (640/), which sends on to the radio and names a picture of the station.
@@ -41,8 +41,8 @@ from zoneinfo import ZoneInfo
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import alerts  # noqa: E402
-from ndlib import FEED, ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
-from site_pages import ARCHIVE, FINE, IN_APP, MOVED, NAV, PAGES, POP_DAYS, about as about_page, credits as credits_page, live_at, marked, picture, posts as posts_of, prose, read_updates, ticket_office, unmarked, updates, uploads  # noqa: E402
+from ndlib import FEED, ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index, week_start  # noqa: E402
+from site_pages import ARCHIVE, FINE, IN_APP, MOVED, NAV, PAGES, POP_DAYS, about as about_page, directory as stations_page, flabel, live_at, name_of, marked, picture, posts as posts_of, prose, read_updates, ticket_office, unmarked, updates, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -119,12 +119,12 @@ for name in [*(f for f, _ in PAGES), LOST]:
         check(len(re.findall(r'<script', text)) == len(scripts), f'{name}: a script that isn\'t inline')
         want = ' '.join(sha(s) for s in scripts) if scripts else "'none'"
         check(rules.get('script-src') == want, f'{name}: script-src {rules.get("script-src")!r}, its scripts {want!r}')
-        check(scripts[:1] == ([] if name == LOST else [IN_APP % name]) and len(scripts) == {LOST: 0, 'updates': 2, 'app': 2}.get(name, 1), f'{name}: its scripts should be the line that puts it over the radio in the app, but on {LOST}, and one more on Updates and on the app\'s: {[s[:60] for s in scripts]}')
+        check(scripts[:1] == ([] if name == LOST else [IN_APP % name]) and len(scripts) == {LOST: 0, 'updates': 2, 'stations': 2, 'app': 2}.get(name, 1), f'{name}: its scripts should be the line that puts it over the radio in the app, but on {LOST}, and one more on Updates, on Stations and on the app\'s: {[s[:60] for s in scripts]}')
         check(rules.get('font-src') == "'self'" and rules.get('img-src') == "'self'", f'{name}: fonts or pictures from elsewhere')
         check(rules.get('manifest-src') == "'self'" and '<link rel="manifest" href="app.webmanifest">' in text, f'{name}: doesn\'t name the app\'s details, or may not load them')
     check(icon_links() in text and icon_links() in (DIST / 'index.html').read_text(encoding='utf-8'), f'{name}: its icons aren\'t the radio page\'s, each named by what\'s in it')
     said = unescape(re.sub(r'<(script|style)\b.*?</\1>|<[^>]*>', '', text, flags=re.S))
-    check(name == 'credits' or not re.search(r'["\']', said), f'{name}: a typewriter\'s quotation mark or apostrophe in {re.findall(r".{0,30}[" + chr(34) + chr(39) + r"].{0,30}", said)[:3]}')  # typeset() curls only a pair with no tag between; Credits has recordings' own
+    check(name == 'stations' or not re.search(r'["\']', said), f'{name}: a typewriter\'s quotation mark or apostrophe in {re.findall(r".{0,30}[" + chr(34) + chr(39) + r"].{0,30}", said)[:3]}')  # typeset() curls only a pair with no tag between; Stations has recordings' own
     # 2. Navigation and links
     check(p.current == ([name] if name in dict([*NAV, *FINE]) else []), f'{name}: marks {p.current} as the page it is')
     check(('target="radio"' in text) == (name != LOST), f'{name}: its links to the radio {"open a window of their own" if name == LOST else "don’t name the radio’s window"}')
@@ -214,36 +214,43 @@ for name, text in [('index.html', (DIST / 'index.html').read_text(encoding='utf-
     follow = re.findall(r'<a href="([^"]+)" target="_blank" rel="([^"]+)" aria-label="([^"]+)"><svg aria-hidden="true" [^>]+><path d="[^"]+"/></svg></a>', footer.group(0).partition('<nav class="follow"')[2]) if footer else []
     check(follow == [('feed.xml', 'opener', 'RSS'), *((s['url'], 'noopener', s['name']) for s in SITE['social'])], f'{name}: its footer links {follow}, not the feed and then the accounts in src/site.json')
 
-# 3. About and Updates, and which stations Credits has
-about, cred, week = texts.get('about', ''), texts.get('credits', ''), week_index(now())
+# 3. About and Updates, and what Stations has of each station
+about, cred, week = texts.get('about', ''), texts.get('stations', ''), week_index(now())
 on = {s['key'] for s in TABLE['stations'] if on_dial(s, week + 1)}
 for s in TABLE['stations']:
     part = f'<h2 id="{s["key"]}"' in cred
-    check(part == (s['key'] in on), f"credits.html: {'a' if part else 'no'} part for {s['call']}, {'on' if s['key'] in on else 'not on'} the dial by next week")
-# A station with a first week of its own (src/stations.json, start) comes into Credits the week before it, with its date
-# (audit C9), and its newscasts, if it has any, onto both pages.
+    check(part == (s['key'] in on), f"stations.html: {'a' if part else 'no'} part for {s['call']}, {'on' if s['key'] in on else 'not on'} the dial by next week")
+    if part:
+        own, way = re.search(rf'<header data-key="{s["key"]}">.*?</header>', cred, re.S), f'target="radio" href="./#{s["f"]:g}"'
+        said = unescape(re.sub(r'<[^>]*>', '', own[0])) if own else ''
+        lacks = [x for x in (flabel(s), name_of(s), re.sub(r'\{last\}.*', '', s['fmt'])) if typeset(x) not in said] + ([] if own and own[0].count(way) == (1 if on_dial(s, week) is False else 2) else [way])
+        check(not lacks, f"stations.html: {s['call']}'s entry doesn't have {lacks}")
+# A station with a first week of its own (src/stations.json, start) comes onto Stations the week before it, with its date
+# (audit C9), which gives way at its first moment, and its newscasts, if it has any, onto About too.
 for s in TABLE['stations']:
     for n in (2, 1, 0) if s.get('start') else ():  # weeks before its first
         k = date_week(s['start']) - n
-        a, c = about_page(k, 1926), credits_page(k, 1926)
-        own = re.search(rf'<h2 id="{s["key"]}".*?(?=<h2|$)', c, re.S)  # its part of the Credits: another station may start the week after
-        check(bool(own) == (n < 2), f"{s['call']}, {n} weeks before its first: on Credits too soon, or not in time")
-        check(bool(own and 'On the air from ' in own[0]) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
+        a, c = about_page(k, 1926), stations_page(k, 1926, 1926)
+        own = re.search(rf'<h2 id="{s["key"]}".*?(?=<h2|$)', c, re.S)  # its part of the page: another station may start the week after
+        check(bool(own) == (n < 2), f"{s['call']}, {n} weeks before its first: on Stations too soon, or not in time")
+        waits = own and re.search(r'data-from="(\d+)">On the air from .*?<a class="to" href="[^"]*"( hidden)?>', own[0])
+        check(int(waits[1]) == week_start(k + 1).timestamp() and waits[2] if waits else n != 1, f"{s['call']}, {n} weeks before its first: its date missing or not its first moment, or the way to it there too soon")
+        check(n == 1 or not own or ('data-from' not in own[0] and '<a class="to" href' in own[0] and 'hidden' not in own[0].split('</header>')[0]), f"{s['call']}, on the air: its date still there, or no way to it")
         if s.get('news'):
             told = [x in a for x in ('top-of-the-hour news', 'and news fill', 'sweepers, newscasts, ', 'Newscasts are generated')]
             check(all(told) == any(told) == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
 # The emergency alerts (tools/alerts.py): told of from the week before the first of a station on the dial.
 firsts = [week_index(t) for key, a, _ in alerts.every()[0] if (t := alerts.first(key, a)) and on_dial(next(s for s in TABLE['stations'] if s['key'] == key), week_index(t))]
 for n in (2, 1, 0) if firsts else ():
-    a, c = about_page(min(firsts) - n, 1926), credits_page(min(firsts) - n, 1926)
+    a, c = about_page(min(firsts) - n, 1926), stations_page(min(firsts) - n, 1926, 1926)
     told = [x in a for x in ('and emergency alerts', 'and alerts are', 'alert tones are never used')]
-    check(all(told) == any(told) == ('id="alerts"' in c) == (n < 2), f"{n} weeks before the first emergency alert: on About or Credits too soon, or not in time")
+    check(all(told) == any(told) == ('id="alerts"' in c) == (n < 2), f"{n} weeks before the first emergency alert: on About or Stations too soon, or not in time")
 # The stations' weather, once it's approved: told of from the week before its first report.
 wx = ROOT / 'catalog' / 'weather.json'
 for n in (2, 1, 0) if wx.exists() else ():
     k = date_week(min(json.loads(wx.read_text(encoding='utf-8'))['d'])) - n
     told = [x in about_page(k, 1926) for x in ('jingles, weather, and', ', weather, and alerts are', 'and weather reports are')]
-    check(all(told) == any(told) == ('id="weather"' in credits_page(k, 1926)) == (n < 2), f'the weather, {n} weeks before its first: on About or Credits too soon, or not in time')
+    check(all(told) == any(told) == ('id="weather"' in stations_page(k, 1926, 1926)) == (n < 2), f'the weather, {n} weeks before its first: on About or Stations too soon, or not in time')
 # Where the code is, and its license: linked from About, and named at the top of the radio's page, which carries the code.
 top = (DIST / 'index.html').read_text(encoding='utf-8').split('<title>')[0]
 for url in ('https://github.com/Stargazer-Media/needle-and-dial', 'https://mozilla.org/MPL/2.0/'):
@@ -346,7 +353,7 @@ check([x['id'] for x in shown] == [name for name in turn if name in {x['id'] for
 version = json.loads((DIST / 'version.json').read_text(encoding='utf-8'))
 check(f"const BUILD = '{version['build']}';" in radio and all(x in shown for x in version['popups']), "version.json: its build or its pop-ups aren't the page's")
 
-# 4. Credits
+# 4. The credits, on Stations
 linked = set(re.findall(r'href="' + re.escape(ARCHIVE) + r'([^"#?]+)"', cred))
 rights = json.loads((ROOT / 'catalog' / 'rights.json').read_text(encoding='utf-8'))
 for s in TABLE['stations']:
@@ -362,29 +369,29 @@ for s in TABLE['stations']:
     if s['key'] not in on:
         continue
     missing = [i for i in uploads(s['key'], lib) if i.replace('&', '&amp;') not in linked]
-    check(not missing, f'credits.html: {len(missing)} of {s["key"]}\'s uploads not linked ({missing[:3]})')
+    check(not missing, f'stations.html: {len(missing)} of {s["key"]}\'s uploads not linked ({missing[:3]})')
 ads = json.loads((ROOT / 'catalog' / 'ads.json').read_text(encoding='utf-8'))
 missing = [i for i in uploads('ads', ads) if i.replace('&', '&amp;') not in linked]
-check(not missing, f"credits.html: {len(missing)} of the old-time stations' commercials' uploads not linked ({missing[:3]})")
+check(not missing, f"stations.html: {len(missing)} of the old-time stations' commercials' uploads not linked ({missing[:3]})")
 made = {'sh': {'gmc': {'n': 'Good Morning Clarksville', 'of': 'WJZM in Clarksville, Tennessee'}}, 'weeks': {'2026-12-21': [{'sh': 'gmc', 'dt': '2015-12-23', 'p': [{'i': 'GMC122315'}]}]}}
-check(uploads('kotw', made) == {'GMC122315': ['Good Morning Clarksville, WJZM in Clarksville, Tennessee: 23 December 2015']}, f'credits.html: a show from another town as {uploads("kotw", made)}')
+check(uploads('kotw', made) == {'GMC122315': ['Good Morning Clarksville, WJZM in Clarksville, Tennessee: 23 December 2015']}, f'stations.html: a show from another town as {uploads("kotw", made)}')
 made = {'sh': {'hendrie': {'n': 'The Phil Hendrie Show', 'a': 'Phil Hendrie'}}, 'weeks': {'2027-03-29': [{'sh': 'hendrie', 'dt': '1998-04-09', 'p': [{'i': 'phskfi1998'}, {'i': 'phskfi1998', 'dt': '1998-04-00'}]}]}}
-check(uploads('wemp', made) == {'phskfi1998': ['The Phil Hendrie Show: April 1998, 9 April 1998']}, f'credits.html: a recording with a date of its own as {uploads("wemp", made)}')
-check('https://archive.org/details/hessel-digital-library' in cred, 'credits.html: the Jukebox\'s collection not credited')
+check(uploads('wemp', made) == {'phskfi1998': ['The Phil Hendrie Show: April 1998, 9 April 1998']}, f'stations.html: a recording with a date of its own as {uploads("wemp", made)}')
+check('https://archive.org/details/hessel-digital-library' in cred, 'stations.html: the Jukebox\'s collection not credited')
 for st in json.loads((ROOT / 'audio' / 'jingles' / 'manifest.json').read_text(encoding='utf-8'))['stations']:
     if st['key'] in on and any(c.get('approved') for c in st['clips']):
         b = st['bed']  # an Archive item, or a file's page on Wikimedia Commons (840's)
-        check(f'href="{b["page"]}"' in cred if b.get('page') else b['identifier'] in linked, f"credits.html: {st['call']}'s jingle bed not credited")
+        check(f'href="{b["page"]}"' in cred if b.get('page') else b['identifier'] in linked, f"stations.html: {st['call']}'s jingle bed not credited")
 sm = ROOT / 'audio' / 'sounders' / 'manifest.json'
 for st in json.loads(sm.read_text(encoding='utf-8'))['stations'] if sm.exists() else []:
     if any(x.get('news') and x['key'] in on for x in TABLE['stations']) and any(c.get('approved') for c in st['clips']):
-        check(f'href="{st["bed"]["page"]}"' in cred, f"credits.html: {st['name']}'s sounder not credited")
+        check(f'href="{st["bed"]["page"]}"' in cred, f"stations.html: {st['name']}'s sounder not credited")
 for li in re.findall(r'<li>(.*?)</li>', cred):
     m = re.match(r'<a href="' + re.escape(ARCHIVE) + r'([^"]+)"', li)
     r = m and rights['items'].get(m[1].replace('&amp;', '&'))
     if r:
         name, deed = rights['licences'][r[0]]
-        check(f'<a href="{deed}">{name}</a>' in li, f'credits.html: {m[1]} without its license, {name}')
+        check(f'<a href="{deed}">{name}</a>' in li, f'stations.html: {m[1]} without its license, {name}')
 
 # 5. What's kept off the air
 jl = json.loads((ROOT / 'research' / 'jukebox' / 'left-out.json').read_text(encoding='utf-8'))

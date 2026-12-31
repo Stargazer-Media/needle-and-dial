@@ -47,7 +47,7 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
   The page's text is the key ink, so it has to read at 4.5:1 on the ground and on the paper, by day and by night, and
   the ground has to be 10 or more in CIE Lab from every other station's. `lead` is the color its call letters are in:
   1, the first, unless it says 2, and 3:1 or more on the ground. `tools/test_page_data.py` measures them all.
-- [ ] Its call letters, in a typeface of their own under an open license, named in `face` for Credits to thank:
+- [ ] Its call letters, in a typeface of their own under an open license, named in `face` for the Stations page to thank:
   `python3 tools/posters.py --letters <key> face.ttf`.
 - [ ] Its picture: a building that is the station (the detectives' diner under a fedora, the space station's rocket on
   its pad), on a clear ground, 1,000 px or more, and its drawing: the same view in white lines on black, twice the
