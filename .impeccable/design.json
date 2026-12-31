@@ -348,6 +348,10 @@
     "value": "1050px tall or more, 6/7 or narrower, 600 to 1079px wide"
    },
    {
+    "name": "tall-window",
+    "value": "1400px tall or more, from 1080px wide, or from 600px wide at 61/100 or narrower"
+   },
+   {
     "name": "low-tablet",
     "value": "501 to 899px tall, 600 to 1079px wide"
    },
