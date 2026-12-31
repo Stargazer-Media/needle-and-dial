@@ -5,9 +5,9 @@
   python3 tools/test_site_pages.py      # after python3 tools/build.py
 
 1. Each page is there, with one content policy that lets in only its own style block, fonts and pictures from the site
-   and the app's details, and no script but Updates' own few lines, each by hash.
-2. Each page's navigation names the three pages and marks its own; every link to a page of the site, or to a place on
-   one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
+   and the app's details, and no script but a line that each has, and Updates' and the app's own few, each by hash.
+2. Each page names the site's others at its top and the fine print in its foot, and marks its own; every link to a page of
+   the site, or to a place on one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
    preview's radio, its listening page), and none takes a style, a script or a font from another site.
 3. Credits has a part for every station on the dial, and for one from the week before its first, with its date; its
    newscasts are among what's synthetic on About from then too, and so are the stations' weather and the emergency alerts
@@ -34,6 +34,7 @@ import pathlib
 import re
 import struct
 import sys
+from html import unescape
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
@@ -41,7 +42,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import alerts  # noqa: E402
 from ndlib import FEED, ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index  # noqa: E402
-from site_pages import ARCHIVE, IN_APP, MOVED, PAGES, POP_DAYS, about as about_page, credits as credits_page, live_at, marked, picture, posts as posts_of, prose, read_updates, ticket_office, unmarked, updates, uploads  # noqa: E402
+from site_pages import ARCHIVE, FINE, IN_APP, MOVED, NAV, PAGES, POP_DAYS, about as about_page, credits as credits_page, live_at, marked, picture, posts as posts_of, prose, read_updates, ticket_office, unmarked, updates, uploads  # noqa: E402
 
 DIST = ROOT / 'dist'
 problems = []
@@ -94,6 +95,7 @@ def sha(x):
 
 
 index = parse((DIST / 'index.html').read_text(encoding='utf-8'))
+places_on = {f: parse(at.read_text(encoding='utf-8')).ids for f, _ in PAGES if (at := DIST / f'{f}.html').exists()}  # the places a link can name on each
 texts = {}
 LOST = '404'  # what GitHub Pages shows for an address the site doesn't have
 for name in [*(f for f, _ in PAGES), LOST]:
@@ -117,15 +119,17 @@ for name in [*(f for f, _ in PAGES), LOST]:
         check(len(re.findall(r'<script', text)) == len(scripts), f'{name}: a script that isn\'t inline')
         want = ' '.join(sha(s) for s in scripts) if scripts else "'none'"
         check(rules.get('script-src') == want, f'{name}: script-src {rules.get("script-src")!r}, its scripts {want!r}')
-        check(scripts[:1] == ([] if name == LOST else [IN_APP % name]) and len(scripts) == {LOST: 0, 'updates': 2}.get(name, 1), f'{name}: its scripts should be the line that puts it over the radio in the app, but on {LOST}, and one more on Updates: {[s[:60] for s in scripts]}')
+        check(scripts[:1] == ([] if name == LOST else [IN_APP % name]) and len(scripts) == {LOST: 0, 'updates': 2, 'app': 2}.get(name, 1), f'{name}: its scripts should be the line that puts it over the radio in the app, but on {LOST}, and one more on Updates and on the app\'s: {[s[:60] for s in scripts]}')
         check(rules.get('font-src') == "'self'" and rules.get('img-src') == "'self'", f'{name}: fonts or pictures from elsewhere')
         check(rules.get('manifest-src') == "'self'" and '<link rel="manifest" href="app.webmanifest">' in text, f'{name}: doesn\'t name the app\'s details, or may not load them')
     check(icon_links() in text and icon_links() in (DIST / 'index.html').read_text(encoding='utf-8'), f'{name}: its icons aren\'t the radio page\'s, each named by what\'s in it')
+    said = unescape(re.sub(r'<(script|style)\b.*?</\1>|<[^>]*>', '', text, flags=re.S))
+    check(name == 'credits' or not re.search(r'["\']', said), f'{name}: a typewriter\'s quotation mark or apostrophe in {re.findall(r".{0,30}[" + chr(34) + chr(39) + r"].{0,30}", said)[:3]}')  # typeset() curls only a pair with no tag between; Credits has recordings' own
     # 2. Navigation and links
-    check(p.current == ([] if name == LOST else [name]), f'{name}: marks {p.current} as the page it is')
+    check(p.current == ([name] if name in dict([*NAV, *FINE]) else []), f'{name}: marks {p.current} as the page it is')
     check(('target="radio"' in text) == (name != LOST), f'{name}: its links to the radio {"open a window of their own" if name == LOST else "don’t name the radio’s window"}')
     check(('<base href="/">' in text) == (name == LOST), f'{name}: its links start from {"where it is" if name == LOST else "the root"}')
-    for f, _ in PAGES:
+    for f in (*dict(NAV), *dict(FINE), 'about#takedown'):
         check(f in p.links, f'{name}: no link to {f}')
     for href in p.links:
         if re.match(r'https?:', href):
@@ -139,6 +143,7 @@ for name in [*(f for f, _ in PAGES), LOST]:
             check(page_ in dict(PAGES) or (DIST / page_).is_file(), f'{name}: a link to {href}, which isn\'t built')
         if frag and target is not None:
             check(frag in target.ids or (target is index and re.fullmatch(r'\d+(\.\d)?', frag)), f'{name}: a link to {href}, which has no #{frag}')  # or a station's number, below
+        check(not frag or page_ not in places_on or frag in places_on[page_], f'{name}: a link to {href}, which has no #{frag}')
     robots = [m.get('content') for m in p.metas if m.get('name') == 'robots']
     check(robots == ([] if SITE['listed'] and name != LOST else ['noindex']), f'{name}: robots {robots}, listed {SITE["listed"]}')
 
@@ -189,11 +194,13 @@ for f in sorted(built & set(places), key=float):
     size = next(((int.from_bytes(m[2]), int.from_bytes(m[1])) for m in [re.search(rb'\xff[\xc0\xc2]..\x08(..)(..)', data, re.S)] if m), None)
     check(size == (1200, 630) and len(data) < 300_000, f'{name}: its picture, {pic.name}, is {size}, {len(data)} bytes (node tools/icons.js --links)')
 
-# The radio links the three pages, and its links down its own page have somewhere to go.
-for f, _ in PAGES:
+# The radio links every page: in the app, only one that it links opens over it (src/page/02-pages.js). And its links to a place,
+# on its own page or on another, have somewhere to go.
+for f in (*dict(PAGES), 'about#takedown'):
     check(f in index.links, f'index.html: no link to {f}')
 for href in index.links:
-    check(not href.startswith('#') or href[1:] in index.ids, f'index.html: a link to {href}, which it doesn\'t have')
+    page_, _, frag = href.partition('#')
+    check(not frag or frag in (places_on.get(page_, ()) if page_ else index.ids) or '/' in page_, f'index.html: a link to {href}, which has no #{frag}')
 
 # Every page asks for the Archive, in its footer: a link to its donate page. And it links the site's accounts on other
 # networks (social, in src/site.json), each on the network it names: the addresses are put in by hand. On their left is the
@@ -223,18 +230,20 @@ for s in TABLE['stations']:
         check(bool(own) == (n < 2), f"{s['call']}, {n} weeks before its first: on Credits too soon, or not in time")
         check(bool(own and 'On the air from ' in own[0]) == (n == 1), f"{s['call']}, {n} weeks before its first: its date missing, or still there")
         if s.get('news'):
-            named = bool(re.search(rf"{s['call']}'s (and [A-Z]+'s )?newscasts", a))
-            check(named == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
+            told = [x in a for x in ('top-of-the-hour news', 'and news fill', 'sweepers, newscasts, ', 'Newscasts are generated')]
+            check(all(told) == any(told) == ('id="sounders"' in c) == (n < 2), f"{s['call']}, {n} weeks before its first: its newscasts there too soon, or not in time")
 # The emergency alerts (tools/alerts.py): told of from the week before the first of a station on the dial.
 firsts = [week_index(t) for key, a, _ in alerts.every()[0] if (t := alerts.first(key, a)) and on_dial(next(s for s in TABLE['stations'] if s['key'] == key), week_index(t))]
 for n in (2, 1, 0) if firsts else ():
     a, c = about_page(min(firsts) - n, 1926), credits_page(min(firsts) - n, 1926)
-    check(('None is for today' in a) == ('id="alerts"' in c) == (n < 2), f"{n} weeks before the first emergency alert: on About or Credits too soon, or not in time")
+    told = [x in a for x in ('and emergency alerts', 'and alerts are', 'alert tones are never used')]
+    check(all(told) == any(told) == ('id="alerts"' in c) == (n < 2), f"{n} weeks before the first emergency alert: on About or Credits too soon, or not in time")
 # The stations' weather, once it's approved: told of from the week before its first report.
 wx = ROOT / 'catalog' / 'weather.json'
 for n in (2, 1, 0) if wx.exists() else ():
     k = date_week(min(json.loads(wx.read_text(encoding='utf-8'))['d'])) - n
-    check(('So is the weather' in about_page(k, 1926)) == ('id="weather"' in credits_page(k, 1926)) == (n < 2), f'the weather, {n} weeks before its first: on About or Credits too soon, or not in time')
+    told = [x in about_page(k, 1926) for x in ('jingles, weather, and', ', weather, and alerts are', 'and weather reports are')]
+    check(all(told) == any(told) == ('id="weather"' in credits_page(k, 1926)) == (n < 2), f'the weather, {n} weeks before its first: on About or Credits too soon, or not in time')
 # Where the code is, and its license: linked from About, and named at the top of the radio's page, which carries the code.
 top = (DIST / 'index.html').read_text(encoding='utf-8').split('<title>')[0]
 for url in ('https://github.com/Stargazer-Media/needle-and-dial', 'https://mozilla.org/MPL/2.0/'):

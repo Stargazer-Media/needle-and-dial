@@ -1,27 +1,12 @@
 // src/page/02-app.js, part of the page's own script (audit M9): the site as an app: its install button, and the copy the installed app keeps.
 // SPDX-License-Identifier: MPL-2.0
-/* Needle & Dial put on a phone or a computer as an app (docs/app.md). Under How it works, the page says how, for each
-   kind of device; the app itself shows something else there (the style's app-out and app-in). It comes ahead of the
-   page's weeks (next) so as not to miss a browser's offer to install, which it makes when it likes. */
+/* Needle & Dial put on a phone or a computer as an app (docs/app.md). How to is a page of its own (/app, in
+   tools/site_pages.py), which has the button; under How it works the app says something else of itself than the page does in
+   a browser (the style's app-out and app-in). */
 const APP = matchMedia('(display-mode: standalone)'); // whether this is the app: a window of its own, or one opened from a home screen
 const KEEP = __KEEP__; // whether the app keeps a copy of the site (offline, in src/site.json)
-// Only browsers built on Chromium make an offer (Chrome, Edge, Brave, Samsung's), and only where the app isn't there
-// already. It's kept for the button, which shows once there's one to press for; each offer is good for one press.
-let OFFER = null;
-const offered = (e) => { OFFER = e; $('#appGet').hidden = !e; };
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offered(e); });
-$('#appGet').addEventListener('click', async () => {
-  const e = OFFER;
-  if (!e) return;
-  OFFER = null;
-  try { await e.prompt(); dlog('installing the app: ' + (await e.userChoice).outcome); } catch (err) { dlog('installing the app: ' + err.message); }
-  if (!OFFER) offered(null); // turned down, the browser may have made another by now
-});
-addEventListener('appinstalled', () => {
-  dlog('installed as an app'); offered(null); keepSoon();
-  $('#appSay').textContent = 'Needle & Dial is installed, with your other apps. You can close this tab.'; $('#appSay').hidden = false; tell($('#appSay').textContent);
-  $('#appHow').hidden = true; // how to install it, done
-});
+addEventListener('beforeinstallprompt', (e) => e.preventDefault()); // a browser that offers to install it doesn't do so over the radio
+addEventListener('appinstalled', () => { dlog('installed as an app'); keepSoon(); });
 // The app keeps a copy of the site on the device, so that it opens with no connection: src/sw.js, which says why no one
 // else does. The first is asked for ten seconds on, since the radio's first program may still be loading; from then on
 // the browser itself looks for a new build's each time the app opens. One that didn't come whole is tried again the next

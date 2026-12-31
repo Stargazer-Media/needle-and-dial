@@ -124,23 +124,28 @@ async function installing() {
   check(`its ${m.icons.length} icons and ${m.screenshots.length} pictures are the sizes it says`, m.icons.length && off.every((x) => !x), off);
   const pages = ['index.html', ...copyOf(DIST).files.map(([f]) => f).filter((f) => /^[\w-]+$/.test(f)).map((f) => `${f}.html`)];
   const without = pages.filter((f) => { const h = fs.readFileSync(path.join(DIST, f), 'utf8'); return !h.includes('<link rel="manifest" href="app.webmanifest">') || !/Content-Security-Policy" content="[^"]*manifest-src 'self'/.test(h); });
-  check(`each of the site's ${pages.length} pages names it, and may load it`, pages.length === 4 && !without.length, without);
+  check(`each of the site's ${pages.length} pages names it, and may load it`, pages.length === 7 && !without.length, [pages, without]);
   await sleep(1200);
-  check('someone listening in a browser gets no worker and no copy, and is told how to install the app', !(await workers(tab)).length && !(await copies(tab)).length && await shown(tab) === '.app-out', [await workers(tab), await copies(tab), await shown(tab)]);
+  check('someone listening in a browser gets no worker and no copy, and is told of the app', !(await workers(tab)).length && !(await copies(tab)).length && await shown(tab) === '.app-out', [await workers(tab), await copies(tab), await shown(tab)]);
 
-  await until("the browser's offer to install it", () => tab.evaluate(() => !document.querySelector('#appGet').hidden));
+  // How to install it is a page of its own (the_app, in tools/site_pages.py), with a button where the browser offers to.
+  const page = () => tab.evaluate(() => ({ button: !document.querySelector('#get').hidden, says: document.querySelector('#say').textContent, steps: !document.querySelector('.text').hidden }));
+  await tab.click('.app-out a[href="app"]'); await tab.waitForURL(site.url + 'app');
+  await until("the browser's offer to install it", async () => (await page()).button);
   const press = await tab.evaluate(async () => {
     let asked = 0;
-    const e = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { asked++; }, userChoice: Promise.resolve({ outcome: 'dismissed' }) }), b = document.querySelector('#appGet');
+    const e = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { asked++; }, userChoice: Promise.resolve({ outcome: 'dismissed' }) }), b = document.querySelector('#get');
     dispatchEvent(e); b.click(); b.click(); await new Promise((r) => setTimeout(r, 50));
     return { asked, held: e.defaultPrevented, gone: b.hidden };
   });
   check('the install button comes with the offer, and a press takes it up, once', press.asked === 1 && press.held && press.gone, press);
+  await tab.evaluate(() => dispatchEvent(new Event('appinstalled'))); const done = await page();
+  check('once the app is installed, its page says so instead of how to', !done.button && !done.steps && /is installed/.test(done.says), done);
 
   await cdp.send('PWA.install', { manifestId: site.url, installUrlOrBundleUrl: site.url });
   await cdp.send('PWA.openCurrentPageInApp', { manifestId: site.url });
-  await until('the page to move into the app', async () => await shown(tab) === '.app-in').catch(() => {});
-  check('installed and moved into its window, the page says how the app works instead', await shown(tab) === '.app-in', await shown(tab));
+  await until('the page to move into the app', () => shown(tab).catch(() => '').then((s) => s === '.app-in')).catch(() => {}); // it's another page by then: the look can fall between the two
+  check("its page, moved into the app's window, gives way to the radio, which says how the app works", await shown(tab) === '.app-in' && tab.url() === site.url, [await shown(tab), tab.url()]);
   const launch = (url) => cdp.send('PWA.launch', { manifestId: site.url, ...(url ? { url } : {}) });
   await launch();
   const app = await until("the app's window", () => ctx.pages().find((p) => p !== tab && p.url() === site.url));
@@ -196,9 +201,17 @@ async function pages() {
   await foot('credits'); const first = await comes('Credits');
   await frame().click('nav a[href="updates"]'); const next = await comes('Updates');
   await frame().click('nav a[href="./#radio"]'); const top = await goes();
-  await foot('about'); await comes('About'); await frame().click('footer a[href="./#legal"]'); const note = await goes(), at = await app.evaluate(() => Math.round(document.getElementById('legal').getBoundingClientRect().top));
+  await foot('about'); await comes('About'); await frame().click('main a[href="./#dial"]'); const wall = await goes(), at = await app.evaluate(() => Math.round(document.getElementById('dial').getBoundingClientRect().top));
   check('its links to the other pages open in its place, as one step in the history', next.page === 'Updates' && next.steps === first.steps, [first, next]);
-  check('those to the radio, and to the privacy note under it, go there', top.plays && !top.left && top.y < 5 && note.plays && !note.left && Math.abs(at) < 5, [top, note, at]);
+  check('those to the radio, and to a place on its page, go there', top.plays && !top.left && top.y < 5 && wall.plays && !wall.left && Math.abs(at) < 5, [top, wall, at]);
+  // The fine print, linked in the radio's own foot: two pages, and a part of About.
+  const print = [];
+  for (const [href, title, id] of [['privacy', 'Privacy policy'], ['terms-of-use', 'Terms of use'], ['about#takedown', 'About', 'takedown']]) {
+    await app.click(`footer a[href="${href}"]`); const { page } = await comes(title); let y = 0;
+    if (id) await until('the place on it', async () => { y = await frame().evaluate((i) => (document.readyState === 'complete' ? Math.round(document.getElementById(i).getBoundingClientRect().top) : 1e9), id); return y >= 0 && y < 60; }).catch(() => {});
+    await app.click('#overShut'); const left = await goes(); print.push([page, y, left.plays && !left.left]);
+  }
+  check("the fine print in the radio's foot opens over it too, and Takedown requests at its place on About", print.map(([p]) => p).join() === 'Privacy policy,Terms of use,About' && print.every(([, y, ok]) => ok && y >= 0 && y < 60), print);
   await foot('about'); await comes('About');
   const [away] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), frame().click('footer a[href="https://archive.org/donate"]')]);
   check('and those off the site take a window of their own', away && (await over(app)).page === 'About' && (await radio()).plays, away && away.url());
@@ -246,15 +259,15 @@ async function pages() {
 // ---- A browser that can't be told what to leave alone; and a tab the app has just been installed from.
 async function tabs() {
   const site = await serve(DIST), ctx = await chrome('other'), tab = ctx.pages()[0];
-  const installed = () => tab.evaluate(() => { dispatchEvent(new Event('appinstalled')); return document.querySelector('#appSay').textContent; });
+  const installed = () => tab.evaluate(() => { dispatchEvent(new Event('appinstalled')); });
   site.put['/sw.js'] = Buffer.concat([Buffer.from('delete self.InstallEvent;\n'), fs.readFileSync(path.join(DIST, 'sw.js'))]);
   await go(tab, site.url);
-  const say = await installed();
+  await installed();
   await until('the log to say so', async () => /the app keeps no copy of the site here/.test(await log(tab))).catch(() => {});
   check('a browser with no static routes gets no worker and keeps no copy, and the log says so', /the app keeps no copy of the site here/.test(await log(tab)) && !(await workers(tab)).length && !(await copies(tab)).length, [await workers(tab), await copies(tab)]);
   delete site.put['/sw.js'];
   await go(tab, site.url); await installed(); await taken(tab, copyOf(DIST).name);
-  check('once the app is installed, the tab says so, and has the copy taken for it', /is installed/.test(say), say);
+  check('once the app is installed, a tab with the radio has the copy taken for it', /installed as an app/.test(await log(tab)));
   await ctx.close(); site.close();
 }
 

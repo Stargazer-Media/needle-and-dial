@@ -1,17 +1,23 @@
 # SPDX-License-Identifier: MPL-2.0
-"""The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates and Credits. Each opens on a poster of
+"""The site's pages beside the radio (6 Dec 2026, for the beta): About, Updates, Credits and the fine print. Each opens on a poster of
 its own, the logo's building in the page's inks (DESIGN.md; "print", in src/stations.json), over its text on plain paper,
-and each is static: its content policy lets nothing run but the line that puts it over the radio in the app (IN_APP) and,
-on Updates, a few that show each post from its day on (SHOW). tools/build.py writes them into dist/ beside the radio's page.
+and each is static: its content policy lets nothing run but the line that puts it over the radio in the app (IN_APP), a few
+on Updates that show each post from its day on (SHOW), and the app's own, for its button (INSTALL). tools/build.py writes
+them into dist/ beside the radio's page.
 A page's address is its file's name without .html (the owner, 31 Dec 2026), and GitHub Pages answers to either, so a link
 shared with it still leads there.
 
-  about.html      what Needle & Dial is, how the schedule works, where the sound comes from, what is synthetic, what
-                  plays, and where the code is. The stations are listed on the radio's own page, and not here too (the owner,
-                  31 Dec 2026)
+  about.html      the owner's own words since 31 Dec 2026: why there's a Needle & Dial, how it works, where the programs come
+                  from, whom to write to and for what, what AI made, where the code is, and a warning about what airs. The
+                  stations are listed on the radio's own page, and not here too
   updates.html    src/updates.json's posts, newest first, each from its day on, and the way to its RSS feed (tools/feed.py)
   credits.html    each station's sources: every Archive upload it plays, linked, with the credit and licence its
                   card shows (catalog/rights.json); the Jukebox's sides, too many to list, by their collection
+  app.html        how to put the site on a phone or a computer as an app (docs/app.md), with a button for it where the browser
+                  offers to. Until 31 Dec 2026 it stood under How it works, on the radio's page, which links it now
+  privacy.html, terms-of-use.html  the privacy policy and the terms of use, each a page of its own since 31 Dec 2026, linked
+                  in every page's foot with the part of About on taking a recording off the air (FOOT). Until then all three
+                  stood at the end of the radio's page
   404.html        what GitHub Pages shows for an address the site doesn't have
   left-off.html   sends whoever opens it on to About (MOVED)
 
@@ -36,7 +42,8 @@ from ndlib import FEED, ROOT, SITE, TABLE, date_week, feed_link, follow, head_ca
 
 esc = html.escape
 BANDS = ['AM', 'FM', 'SW']
-PAGES = [('about', 'About'), ('updates', 'Updates'), ('credits', 'Credits')]  # by address
+PAGES = [('about', 'About'), ('updates', 'Updates'), ('credits', 'Credits'), ('app', 'The app'), ('privacy', 'Privacy policy'), ('terms-of-use', 'Terms of use')]  # by address
+NAV, FINE = PAGES[:3], PAGES[4:]  # those linked across the top of each page, and in its foot: the fine print
 ARCHIVE = 'https://archive.org/details/'
 NUMBER = dict(enumerate(['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen']))
 
@@ -70,15 +77,16 @@ nav a{display:block;padding:11px 0;font-weight:700;font-size:16px;line-height:22
 .head .art{right:var(--side);bottom:0;z-index:0;width:var(--art);max-width:none;height:var(--art);background:var(--pic) center/contain no-repeat}
 .head::before{--r:1250px;right:calc(var(--side) + var(--art)*.5 - var(--r));bottom:calc(var(--art)*.714 - var(--r));width:calc(2*var(--r));height:calc(2*var(--r));rotate:22deg;background:radial-gradient(circle,var(--wave) 2px,#0000 2.5px) 0 0/7px 7px;--rings:repeating-radial-gradient(circle,#0000 0 16px,#000 21px 25px,#0000 30px 46px),radial-gradient(closest-side,#000 10%,#0000);-webkit-mask:var(--rings);-webkit-mask-composite:source-in;mask:var(--rings);mask-composite:intersect}
 h1{margin:0 0 18px;font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.04em;text-wrap:balance}
-.lede{margin:0;font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;text-wrap:pretty}
+.lede{max-width:34em;margin:0;font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.4;text-wrap:pretty}.asof{margin:14px 0 0;font-weight:700;font-size:15px}
+.getapp{justify-self:start;min-height:48px;margin:20px 0 0;padding:5px 18px;border:0;background:var(--key);color:var(--paper);font:800 17px/1.3 var(--sans);cursor:pointer;touch-action:manipulation}#say{margin:0;font-weight:800;font-size:18px}#say:not(:empty){margin-top:20px}
 /* Its text, on plain paper: each part's heading beside what it heads */
 .text{position:relative;background:var(--grain) var(--paper)}
 .text>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding:38px 0 34px}.text>section+section{border-top:1px solid var(--rule)}.text>section[hidden]{display:none}.text>section>div{grid-column:2}#past{scroll-margin-top:56px}
 h2,.text header{align-self:start;position:sticky;top:18px}h2{margin:0 0 12px;font-weight:900;font-stretch:118%;font-size:24px;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}@media(min-width:1200px){h2{font-size:30px}}
-h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}
-p{margin:0 0 14px;max-width:54ch}p,li{text-wrap:pretty}@media(display-mode:standalone){.app-out{display:none}}
+h3{margin:0 0 4px;font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;text-wrap:balance}p+h3{margin-top:28px}h2[id],h3[id]{scroll-margin-top:24px}
+p{margin:0 0 14px;max-width:54ch}p,li{text-wrap:pretty}
 ul.plain{list-style:none;margin:0 0 16px;padding:0}ul.plain>li{padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.42}
-.call{font-weight:800}a[href*="creativecommons.org/"]{white-space:nowrap}
+.call{font-weight:800}code{font:700 .94em var(--sans)}code,a[href*="creativecommons.org/"]{white-space:nowrap}
 .rss{margin:-6px 0 0}.rss a{display:inline-flex;align-items:center;gap:9px;min-height:48px;font-weight:700}.rss svg{flex:none;width:20px;height:20px;fill:currentColor}section:not([hidden])~section .rss{display:none} /* under the first heading in sight */
 article{scroll-margin-top:20px;padding:26px 0 14px;border-top:1px solid var(--rule)}article:first-child,[hidden]+article{padding-top:0;border-top:0}article h3{max-width:526px}article h3+p{margin-top:8px}.when{margin:0 0 2px;font-weight:700;font-size:15px;color:var(--soft)}
 picture{display:block;max-width:54ch;margin:12px 0 16px}.pic{display:block;max-width:54ch;margin:12px 0 16px}.pic picture{margin:0}@media(hover:hover){.pic:hover{translate:0 -2px}}picture img{display:block;width:100%;height:auto;outline:2px solid var(--rim);outline-offset:-2px}
@@ -99,12 +107,12 @@ summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;ba
 [data-key]{--fl:var(--g);--tx:var(--k);--cl:var(--l);--small:var(--sday);--big:var(--day)}
 h2[data-key]{display:grid}h2 .nm{display:block}h2[data-key]::before{content:"";grid-area:1/1;width:min(100%,200px);aspect-ratio:10/13;margin-bottom:14px;background:var(--grain),var(--fl) var(--big) center/cover}
 h2[data-key]::after{content:"";grid-area:1/1;width:176px;aspect-ratio:2.9;margin:13px 0 0 12px;background:var(--cl);-webkit-mask:var(--cal) center/contain no-repeat;mask:var(--cal) center/contain no-repeat}
-footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}
+footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}.ways{flex:1 1 560px;margin-block:-11px}.ways ul{gap:0;margin-left:-20px;clip-path:inset(-6px -6px -6px 14px)}.ways li{position:relative;padding-left:20px}.ways li::before{content:"·";position:absolute;left:8px;top:11px;line-height:22px} /* a dot between two links, and none at a line's start, where the clip has it */
 .follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 -8px}
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:32px;height:32px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
 @media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--tx:var(--n);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
 @media(max-width:899px){.text>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:108px}h2,.text header{position:static}.rss{margin-bottom:10px}h2[data-key]{grid-template-columns:92px minmax(0,1fr);gap:0 16px;align-items:center}h2[data-key]::before{width:auto;margin:0}h2[data-key]::after{align-self:start;width:80px;margin:6px 0 0 6px}}
-@media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}nav ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}nav li:first-child{position:absolute;top:9px;right:var(--side)}
+@media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}.top ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}.top li:first-child{position:absolute;top:9px;right:var(--side)}
   .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}}
 @media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,h2[data-key]::before,h2[data-key]::after,.tk{forced-color-adjust:none}}"""
 
@@ -193,22 +201,29 @@ def top(name):
     """The top of a page: the logo and the site's name, which lead to the radio, and the way to each of the pages. The radio's
     own window is named radio (src/page/13-controls.js): with one open, playing, the links back go to it (page), by a place on
     its page, so that it isn't loaded again and plays on; with none, they open it."""
-    links = ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(typeset(t))}</a></li>' for f, t in PAGES)
+    links = ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{esc(typeset(t))}</a></li>' for f, t in NAV)
     return f'<header class="top"><a class="home" href="./#radio">Needle &amp; Dial</a><nav aria-label="Pages"><ul><li><a href="./#radio">Radio</a></li>{links}</ul></nav></header>'
 
 
-def foot():
-    """The foot of a page: the fine print, and the ways to follow the site."""
-    return f"""<footer><div>Needle &amp; Dial is a prototype, not affiliated with the Internet Archive. Station call letters are fictional. <a href="./#radio">Back to the radio</a> · <a href="https://archive.org/donate">Donate to the Internet Archive</a> · <a href="./#legal">Privacy, terms and takedowns</a>.</div>
-{follow()}</footer>"""
+# What a page's foot has, in the owner's words (31 Dec 2026): the ways back to the radio, to a tip for the Archive or for the
+# site, and to the fine print, which is its two pages and what About has on taking a recording off the air. The radio's page
+# has the fine print's three in its own foot, after what it says there.
+FOOT = [('./#radio', 'Back to the radio'), ('https://archive.org/donate', 'Donate to the Internet Archive'), ('https://ko-fi.com/needleanddial', 'Tip Needle &amp; Dial'),
+        *FINE, ('about#takedown', 'Takedown requests')]
+
+
+def foot(name=''):
+    """The foot of a page (name, if it's one of those the foot links), and the ways to follow the site."""
+    links = ''.join(f'<li><a href="{f}"' + (' aria-current="page"' if f == name else '') + f'>{t}</a></li>' for f, t in FOOT)
+    return f'<footer><nav class="ways" aria-label="More of Needle &amp; Dial"><ul>{links}</ul></nav>\n{follow()}</footer>'
 
 
 def page(name, title, desc, body, listed):
-    """One page: its poster, with its title and the first paragraph (.lede) on it, then its text. One that isn't among PAGES
+    """One page: its poster, with its title and what comes before its first heading, then its text. One that isn't among PAGES
     (404) is shown for an address at any depth, so its links start at the site's root."""
     lost = name not in dict(PAGES)
     posters = poster_css() + '\n' if ' data-key="' in body else ''  # the stations', where it shows them
-    lede, _, text = body.partition('</p>')
+    lede, text = [*re.split(r'\s*(?=<header>|<h2\b)', body, maxsplit=1), ''][:2]
     robots = '' if listed else '<meta name="robots" content="noindex">\n'
     canonical = f'<link rel="canonical" href="{esc(SITE["url"] + name)}">\n'
     ground, _, _, ink = PRINT['pages'][name]
@@ -231,12 +246,12 @@ def page(name, title, desc, body, listed):
 {top(name)}
 <main>
 <div class="head"><h1>{esc(typeset(title))}</h1>
-{typeset(lede)}</p><i class="art"></i></div>
+{typeset(lede)}<i class="art"></i></div>
 <div class="text">
 {sections(typeset(text))}
 </div>
 </main>
-{foot()}
+{foot(name)}
 </body>
 </html>
 """
@@ -247,32 +262,116 @@ def page(name, title, desc, body, listed):
 
 
 # ---- About -----------------------------------------------------------------------------------------------------------
+def serial(xs, last='and'):
+    """'a, b, and c', as the owner writes a list; one that isn't on the air yet comes empty and is left out."""
+    xs = [x for x in xs if x]
+    return f"{', '.join(xs[:-1])}, {last} {xs[-1]}" if len(xs) > 2 else f' {last} '.join(xs)
+
+
 def about(k, pd):
-    news = ' and '.join(f"{esc(s['call'])}'s" for s in stations(k) if s.get('news'))  # the stations whose newscasts are written for the site
-    written = (f" So are {news} newscasts: each day's are written as the news stood on the same date in 1999, from the reporting of the time, "
-               "and the radio marks them as written for the site.") if news else ''
-    wx = weather_by(k)
-    if wx:
-        written += (" So is the weather most stations give between shows: their own city's, as NOAA's records have it for the same date in the year "
-                    "one of their shows comes from, and the radio marks that too.")
-    warned = ("<p>Some stations break into their programs for emergency alerts, as American stations did in the year each one keeps. They're made for the site too: tests, a "
-              "notice of where to tune in an attack and, on a few days, a warning the National Weather Service gave on that date, which a computer's voice reads. "
-              'None is for today, and the real alert tones are never played.</p>\n') if alerts_on(k) else ''
-    return f"""<p class="lede">Needle &amp; Dial is a radio for the sound the Internet Archive keeps. Each of its stations keeps a format, as a real station does, and you tune them on a dial by hand.<span class="app-out"> It can be an app, too: <a href="./#apph">put it on your phone or computer</a>.</span></p>
-<h2>One schedule for everyone</h2>
-<p>Every station runs on a fixed weekly schedule that each listener's browser works out from the same starting moment, so everyone tuned to a station hears the same program at the same second. Dramas start on the hour or the half hour, and station IDs, vintage commercials and short pieces fill the gaps between programs, with each station's legal ID near the top of every hour. A week's schedule is drawn up the Saturday before it starts, from what the Archive holds that day, and the Radio Log under the radio prints it.</p>
-<h2>Where the sound comes from</h2>
-<p>Every program and every record streams from its page on the Internet Archive, and the radio links each one to its page: the site itself serves only the stations' announcements, jingles{', newscasts, weather and alerts' if wx and warned else ', newscasts and weather' if wx else ' and newscasts'}. The Archive's contributors uploaded the recordings: the Old Time Radio Researchers, the Ron Bowser–John Dunning Project, the Suspense Project, the Whistler Project, the Joe Hehn Memorial Collection, LibriVox's volunteer readers, the Great 78 Project, the Library of Congress's National Jukebox, the Live Music Archive's tapers, musicians and labels who share their own recordings, NASA, and the listeners who taped pirate radio off the air. <a href="credits">Credits</a> names each station's sources. If you enjoy what you hear, <a href="https://archive.org/donate">give to the Archive</a>.</p>
-<h2>What plays</h2>
-<p>Recordings their uploaders shared, under the license each gives where there is one: the radio names it, with the credit it asks for. On the Jukebox and the Gramophone, records published in {pd} or earlier, which are out of copyright in the US. On Nocturne, works published in {pd + 5} or earlier, in recordings their performers put in the public domain or under Creative Commons.</p>
-<p>The recordings are of their time, and some carry its attitudes. Some are kept off the air, by rules a person set and by a person who has listened to them: <a href="https://github.com/Stargazer-Media/needle-and-dial/blob/main/docs/screens.md">the code says which, and why</a>, station by station. 558, 87.9 and 6925 play pirate radio as it went out, and <a href="./#warnh">the radio's page warns</a> that some of it is crude or offensive.</p>
-<h2>What's synthetic</h2>
-<p>The stations' announcements, their legal IDs and the lines between programs, are read by synthetic voices made with Kokoro, an open text-to-speech model, from scripts written for the site.{written}</p>
-{warned}<p>Most stations read their legal ID over a few seconds of a public-domain record, the station's jingle, which <a href="credits#jingles">Credits</a> names. The chimes, the interval signals, Mission Control's Quindar tones and 6925's Morse code are tones the radio plays itself. Nothing else is made for the site: every {'other ' if news else ''}program and every piece of music is a recording from the Archive.</p>
-<h2>When something's wrong</h2>
-<p>Press Report by email, under the program's title, while the recording plays: it writes an email to <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> in your mail app with what was playing filled in. Without a mail app, write to that address with the station, the title and when it aired. To have a recording you hold the rights to taken off the air, write to <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, or see <a href="./#takedownh">If a recording shouldn't be here</a>. Questions and suggestions go to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
+    """The owner's own words (31 Dec 2026), as schedule week k has the site: the news, the weather and the alerts are named
+    from the week before the first of each, as a station is listed (stations, weather_by, alerts_on)."""
+    news, wx, alarms = any(s.get('news') for s in stations(k)), weather_by(k), alerts_on(k)
+    back = serial(['commercials', 'jingles', news and 'top-of-the-hour news', alarms and 'emergency alerts'])
+    between = serial(['commercials', 'station IDs', 'jingles', wx and 'weather', news and 'news'])
+    ours = serial(['Station IDs', 'announcements', 'jingles', news and 'newscasts', wx and 'weather', alarms and 'alerts'])
+    voiced = serial(['Station announcements', 'sweepers', news and 'newscasts', wx and 'weather reports'])
+    sources = ((' Newscasts are generated from historical reporting, while weather reports are written from NOAA records.' if news and wx else '')
+               + (' Emergency alerts on some stations are generated with Kokoro or eSpeak NG using National Weather Service data. Real alert tones are never used.' if alarms else ''))
+    dms = serial([f'<a href="{s["url"]}">{s["name"]}</a>' for s in SITE['social']], 'or')
+    return f"""<p class="lede">Needle &amp; Dial is radio the way you remember it. <a href="./#dial">Its stations</a> broadcast classic dramas, 78s, pirate radio, and more 24/7 via the Internet Archive. Everyone tuned in hears the same thing at the same time, using a radio that works like the ones everyone used to own.</p>
+<h2>Why we made Needle &amp; Dial</h2>
+<p>Radio is the most influential, pervasive medium that humanity has ever created, more powerful than TV, more powerful than even the Internet. Since its invention, radio has brought news and entertainment to the most remote corners of the globe, places where TV and broadband aren't available. The radio is where generations of Americans and people across the world got informed and entertained. It's where they turn for guidance in emergencies, even to this day. When the power goes out after a natural disaster, you can't rely on cell service, Wi-Fi, or your local TV station. You <i>can</i> rely on radio.</p>
+<p>And we missed it. We think you did, too.</p>
+<p>Needle &amp; Dial brings the classic radio experience into the modern era: a dial and a world of stations for you to discover. From the Westerns and detective stories your grandparents grew up with to offbeat shortwave pirate broadcasts to classical music to the AM radio your mom listened to when she picked you up from school, we have it all. We even brought back the {back}.</p>
+<p>If you miss the experience of discovering something new on a college station, dialing into distant AM flamethrowers on a late-night road trip, or just relaxing to a ball game with your family, Needle &amp; Dial is for you.</p>
+<h2>How it works</h2>
+<p>Every station runs on a weekly schedule that your browser works out from the same starting moment, so everyone listening to a station hears the same thing at the same second. No rewinds, nothing on demand, just like actual radio. Between program segments, {between} fill the gaps.</p>
+<p>The radio works like a real one: you turn it on, twist the dial, and switch between AM, FM, and shortwave. It also has programmable presets and a program guide for every station.</p>
+<p><a href="app">We also have an app</a> for phones and computers, and we offer <a href="{FEED}">an RSS feed</a> for our Updates page.</p>
+<p>Needle &amp; Dial is 100 percent free. There are no ads (aside from the vintage ones that we include for authenticity), nothing to sign up for, and nothing to buy, just like the Internet was in the before times.</p>
+<h2>Where our programming comes from</h2>
+<p>Our programs, commercials, public service announcements, and records stream from the Internet Archive; none of them are hosted on this site. When one of them plays, the radio links to its page on the Archive, below its title. You can see the <a href="credits">full list of credits</a>. {ours} are the only things served by us. See the “<a href="#ai-disclosure">AI disclosure</a>” section below.</p>
+<p>We are not affiliated with or endorsed by the Internet Archive, but our site wouldn't be possible without the tireless work of its archivists and volunteers. If you like what you hear on our stations, <a href="https://archive.org/donate">please consider giving them a donation</a>.</p>
+<p>Needle &amp; Dial is curated and managed by one person who does it out of their passion for radio. If you'd like to chip in for server, maintenance, and development costs, you can <a href="https://ko-fi.com/needleanddial">tip Needle &amp; Dial</a>. The site will always remain free to all, but we greatly appreciate your support.</p>
+<h2>Contact us</h2>
+<h3>When something's wrong</h3>
+<p>Recordings are sometimes removed from the Archive. Needle &amp; Dial checks the catalog once a week and drops missing files from the schedule, but some slip through the cracks. If a recording is missing or not working properly, press "Report by email" to tell us, or email us directly at <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a>. You can also DM us on {dms}.</p>
+<h3 id="takedown">Takedown requests</h3>
+<p>If you hold the rights to a recording and want it taken off the air, email us at <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>. Include the station, the title, and when it aired, and we'll take it off the schedule. Please note that recordings are hosted on the Internet Archive, not on our servers, with the exception of content listed under "AI disclosure." To remove your content from the Archive, <a href="https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/">contact them</a>.</p>
+<h3>All other inquiries</h3>
+<p>If you have questions, suggestions, bug reports, or anything else, email us at <a href="mailto:info@needleanddial.com">info@needleanddial.com</a> or hit us up on {dms}.</p>
+<h2>Privacy and terms of use</h2>
+<p>Needle &amp; Dial has no signups, no advertising, and no cookies. Nothing you do on the site is sent to us. You can read our <a href="privacy">privacy policy</a> and <a href="terms-of-use">terms of use</a> in full.</p>
+<h2 id="ai-disclosure">AI disclosure</h2>
+<p>Needle &amp; Dial was built with Claude Code, Anthropic's AI coding tool. The code and design were created by Opus 5.5 and Opus 5.6. Fable 5.2 is used for code audits, while some Internet searches are conducted by Haiku 5.5. You can see <a href="https://github.com/Stargazer-Media/needle-and-dial/blob/main/credits/README.md">a full breakdown of what each model has contributed</a>.</p>
+<p>{voiced} are read by AI voices made with Kokoro from original scripts written by Claude.{sources}</p>
+<p>Most station IDs are read over public-domain recordings. Chimes, interval signals, Quindar tones on Mission Control 1200, and Morse code on 6925 are tones the radio plays itself.</p>
 <h2>The code</h2>
-<p>Needle &amp; Dial's code is open source, under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it or suggest a change <a href="https://github.com/Stargazer-Media/needle-and-dial">on GitHub</a>. The license doesn't cover the announcements, jingles, newscasts, weather reports and alerts, the site's name and logo, or the recordings, which belong to their owners.</p>"""
+<p>Needle &amp; Dial's code is open source and licensed under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it, or suggest a change on <a href="https://github.com/Stargazer-Media/needle-and-dial">GitHub</a>. The license doesn't cover the announcements, jingles, newscasts, weather reports, and alerts; the site's name and logo; or the recordings, which belong to their owners.</p>
+<h2>Content warning</h2>
+<p>Our stations air unfiltered and unexpurgated recordings from the Internet Archive. Programming reflects the era in which it was created and may be crude or offensive. Listen at your own discretion.</p>
+<p>There are two exceptions: we've left some recordings out of The Jukebox 1170 and The Gramophone 1340. You can read <a href="https://github.com/Stargazer-Media/needle-and-dial/blob/main/docs/screens.md">what's left out and why</a>.</p>"""
+
+
+# ---- The app ----------------------------------------------------------------------------------------------------------
+# Only browsers built on Chromium offer to install the site (Chrome, Edge, Brave, Samsung's), and only where the app isn't
+# there already. The offer is kept for the button, which shows once there's one to press for; each is good for one press, and
+# turned down, the browser may have made another by then. Where the browser takes the tab into the app's own window, that
+# window would have no radio in it, as with a page the app is opened on (IN_APP): it goes to the radio.
+INSTALL = """(() => { const get = document.getElementById('get'), app = matchMedia('(display-mode: standalone)'); let offer = null;
+  const offered = (e) => { offer = e; get.hidden = !e; };
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offered(e); });
+  get.addEventListener('click', async () => { const e = offer; if (!e) return; offer = null; try { await e.prompt(); await e.userChoice; } catch (err) { console.warn(err); } if (!offer) offered(null); });
+  addEventListener('appinstalled', () => { offered(null); document.querySelector('.text').hidden = true; document.getElementById('say').textContent = 'Needle & Dial is installed, with your other apps. You can close this tab.'; });
+  app.addEventListener('change', () => { if (app.matches && top === self) location.replace('./'); }); })();"""
+
+
+def the_app():
+    return f"""<p class="lede">Needle &amp; Dial can be an app on your home screen, dock or taskbar: the same radio, in a window of its own, without the browser's bars. It comes straight from this site, not from an app store.</p>
+<button type="button" class="getapp" id="get" hidden>Install the app</button><p id="say" role="status"></p>
+<h2>Android</h2>
+<p>Open the browser's menu and press Install app, or Add to home screen.</p>
+<h2>iPhone and iPad</h2>
+<p>In Safari, press Share, then View More, then Add to Home Screen. Where there's no Share button, it's in the menu beside the address.</p>
+<h2>Windows, or any computer with Chrome or Edge</h2>
+<p>Press the install button at the right end of the address bar.</p>
+<h2>Mac with Safari</h2>
+<p>In the File menu, choose Add to Dock.</p>
+<h2>Your presets</h2>
+<p>On an iPhone or iPad, and in Safari on a Mac, the app starts with the presets the radio came with, not the ones you've saved in the browser.</p><script>{INSTALL}</script>"""
+
+
+# ---- The fine print ---------------------------------------------------------------------------------------------------
+# Each has the day its words last changed, by hand: both say that they get a new one when they do.
+def privacy():
+    return """<p class="lede">There's nothing here to sign up for or sign in to. Needle &amp; Dial has no analytics, no advertising and no cookies, and it runs no server of its own. Nothing you do on the site is sent to us.</p><p class="asof">As of December 31, 2026</p>
+<h2>What stays on your device</h2>
+<p>Your browser keeps a few settings in its local storage, so the radio comes back as you left it: the band and frequency you were tuned to, the volume and tone, the sleep timer's setting, your presets, when you first came here (what's new is announced only to those who knew the site before), which of those announcements you've closed, and how long your last five tune-ins took to load (the radio uses that to land on the schedule). With the event log turned on (<code>?debug=1</code> in the address), it keeps the log too. If you've installed the site as an app, the app also keeps a copy of the site's pages, pictures and schedule, so that it opens without a connection. None of this leaves your device unless you share it yourself: the log, or your presets as a link (Share, under the presets), which carries their frequencies and nothing else, after a # that browsers don't send to the site. Clearing the site's data in your browser removes all of it.</p>
+<h2>Who sees your address</h2>
+<p>Like any website's host, two services see your IP address. GitHub serves the site, and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The Internet Archive serves every recording you hear, and the radio checks with it from time to time that it is reachable. If you are signed in to the Archive in the same browser, it may tie these requests to your account (<a href="https://archive.org/about/terms.php">the Archive's terms and privacy policy</a>).</p>
+<h2>Reports</h2>
+<p>The Report link on the radio writes an email to reports@needleanddial.com in your mail app, with what was playing filled in: the station, the recording and the time into it, when it aired, and the site's version. Nothing is sent until you send it, and it's treated like any mail to the site's addresses, below.</p>
+<h2>Email</h2>
+<p>Mail to the site's three addresses, <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>, <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> and <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, is forwarded to the person who runs the site. They see your address and what you write, use them only to answer you and to act on what you report, and don't share them.</p>
+<h2>Changes</h2>
+<p>If the site starts doing anything new with data (counting visits, say), this notice changes first, with a new date.</p>"""
+
+
+def terms():
+    return """<p class="lede">Needle &amp; Dial is a free, non-commercial radio site. It plays recordings from the Internet Archive on a fixed weekly schedule, charges nothing and carries no advertising.</p><p class="asof">As of December 31, 2026</p>
+<h2>The recordings belong to their owners</h2>
+<p>Needle &amp; Dial doesn't host them: each one streams from its page on the Internet Archive, and the radio's card links to that page. Where the Archive lists a license, the card names it, with the credit the license asks for. Listening here gives you no rights in a recording. To use one any other way, follow its license or ask whoever holds the rights.</p>
+<h2>What you'll hear</h2>
+<p>The recordings are of their time, and some carry its attitudes. The commercials among them are old ones, and nobody pays for them to play. The pirate stations (558, 87.9 and 6925) play pirate radio as it went out: some of it is crude or offensive, and Needle &amp; Dial endorses none of it. The newscasts and the weather are of a date gone by, which the card gives. An emergency alert is a test, or a notice or a warning from years ago, and says so. There's never one here for today: for that, go by your local stations and your phone. All of these, and the station announcements, are read by synthetic voices.</p>
+<h2>As is</h2>
+<p>The site comes as it is, with no promise that it will be up, that a recording will play, or that the schedule will stay the same. A recording can drop off the air when the Archive removes it or when we take it down.</p>
+<h2>Rights holders</h2>
+<p>If a recording here is yours and you want it off the air, see <a href="about#takedown">Takedown requests</a>.</p>
+<h2>Questions</h2>
+<p>Write to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
+<h2>Changes</h2>
+<p>These terms can change. The date above says when they last did.</p>"""
 
 
 # ---- Updates ---------------------------------------------------------------------------------------------------------
@@ -719,9 +818,12 @@ def write_pages(dist):
     pd, last = years(k)
     listed = SITE['listed']
     pages = {
-        'about': page('about', 'About Needle & Dial', 'What Needle & Dial is: radio stations of the Internet Archive\'s sound, on one schedule every listener shares.', about(k, pd), listed),
+        'about': page('about', 'About Needle & Dial', 'Needle & Dial is radio the way you remember it, broadcasting classic radio dramas, 78s, and more via the Internet Archive.', about(k, pd), listed),
         'updates': page('updates', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed),
         'credits': page('credits', 'Credits', 'Where every recording on Needle & Dial comes from, station by station.', credits(k, pd), listed),
+        'app': page('app', 'The app', 'How to put Needle & Dial on your phone or computer as an app.', the_app(), listed),
+        'privacy': page('privacy', 'Privacy policy', 'What Needle & Dial keeps on your device, and who sees your address: its privacy policy.', privacy(), listed),
+        'terms-of-use': page('terms-of-use', 'Terms of use', 'The terms of use of Needle & Dial, a free radio site that plays recordings from the Internet Archive.', terms(), listed),
         '404': page('404', 'Nothing on this frequency', 'A page that isn\'t here.',
                     '<p class="lede">There\'s no page at this address. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False),
     }

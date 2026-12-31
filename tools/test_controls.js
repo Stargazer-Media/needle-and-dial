@@ -171,20 +171,24 @@ const CHECKS = [
     // A ticket at the end of a new station's post (tools/site_pages.py), which waits for its day, is brought out here for Laugh Line
     await apart.evaluate(() => { const a = document.querySelector('.tune'); a.closest('article').hidden = false; a.setAttribute('href', './#1240'); }); await apart.click('.tune');
     if (!await until(async () => await still() && await freq(page) === 1240, 4000) || ctx.pages().length !== 2) return `a ticket on Updates left the one playing at ${await freq(page)} (${ctx.pages().length} tabs)`;
-    await apart.click('footer a[href="./#legal"]');
-    return !await until(async () => await still() && Math.abs((await boxOf(page, '#legal')).y) < 60, 4000) && `the privacy link left #legal ${Math.round((await boxOf(page, '#legal')).y)} px off`;
+    await apart.click('nav a[href="about"]'); await apart.waitForURL(/\/about$/); await apart.click('main a[href="./#dial"]');
+    return !await until(async () => await still() && Math.abs((await boxOf(page, '#dial')).y) < 60, 4000) && `About's link to the stations left On the dial ${Math.round((await boxOf(page, '#dial')).y)} px off`;
   }],
   ['with the radio off, a page opens in the same tab, and so does the way back', ['desk'], async ({ ctx, page }) => {
     await page.evaluate(() => window.SKY.power(false)); await page.click('footer .pages a[href="credits"]'); await page.waitForURL(/\/credits$/);
     await page.click('.home'); await page.waitForFunction(() => window.SKY);
     return ctx.pages().length > 1 && `${ctx.pages().length} tabs`;
   }],
-  ...[['phone', 'apph'], ['tablet', 'warnh'], ['desk', 'legal'], ['desk', 'dial']].map(([screen, id]) => [`a link to #${id} lands on it`, [screen], async ({ page, base }) => {
+  ...[['phone', 'apph'], ['tablet', 'warnh'], ['desk', 'how'], ['desk', 'dial']].map(([screen, id]) => [`a link to #${id} lands on it`, [screen], async ({ page, base }) => {
     await page.goto('about:blank'); await page.goto(base + '#' + id); await page.waitForFunction(() => window.SKY);
     const at = async () => (await boxOf(page, '#' + id)).y; let y0 = 1e9;
     for (let i = 0, y; i < 12 && (y = await at()) !== y0; i++) { y0 = y; await sleep(500); } // until the page has settled round it
     return (y0 < -5 || y0 > 60) && `${Math.round(y0)} px from the top`;
   }]),
+  ['an old link to the privacy policy, #legal, goes to its page', ['desk'], async ({ page, base }) => {
+    await page.goto('about:blank'); await page.goto(base + '#legal');
+    return !await until(() => page.url() === base + 'privacy', 5000) && page.url();
+  }],
   // A station's address, needleanddial.com/640, opens the radio with the needle there, and leaves nothing in the address
   // that would put it back there later (src/page/03-dial-memory.js).
   ["a station's address opens the radio on it, off, saying how to hear it, and the dial is the listener's from then on", ['phone', 'desk'], async ({ ctx, page, base }) => {

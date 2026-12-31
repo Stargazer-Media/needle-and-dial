@@ -319,11 +319,11 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     }
   }
 
-  // ---- The pages beside the radio (audit T11, 8 Dec 2026): About, Updates, Credits with its lists open, and
-  // the one for an address the site doesn't have, through the same axe-core rules on a desktop and a phone, light and
+  // ---- The pages beside the radio (audit T11, 8 Dec 2026): About, Updates, Credits with its lists open, the app's, the
+  // fine print's two, and the one for an address the site doesn't have, through the same axe-core rules on a desktop and a phone, light and
   // dark, with no sideways scroll, no script error and nothing below the footer. tools/test_site_pages.py checks their
   // links, policy and counts; this, that they stay usable.
-  for (const name of ['about', 'updates', 'credits', '404']) {
+  for (const name of ['about', 'updates', 'credits', 'app', 'privacy', 'terms-of-use', '404']) {
     for (const [w, h] of [[1440, 900], [360, 740]]) {
       for (const scheme of ['light', 'dark']) {
         const sctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, ...(w < 500 ? { isMobile: true, hasTouch: true } : {}) });

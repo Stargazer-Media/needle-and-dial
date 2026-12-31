@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import feed as rss  # noqa: E402
 from ndlib import FEED, ROOT, SITE, typeset  # noqa: E402
-from site_pages import posts, prose, read_updates, tickets, unmarked  # noqa: E402
+from site_pages import PAGES, posts, prose, read_updates, tickets, unmarked  # noqa: E402
 
 DIST, HOME = ROOT / 'dist', SITE['url']
 NS = {'atom': rss.ATOM, 'x': rss.XHTML}
@@ -67,7 +67,7 @@ check([i['link'] for i in got] == [f'{HOME}updates#{p["at"]}' for p in due], f"t
 check([i['guid'] for i in got] == [f'{HOME}updates.html#{p["at"]}' for p in due], f"the posts' names, by which a reader knows them, have changed: {[i['guid'] for i in got]}")
 
 # 2. Every page's head names the feed, for a reader that's given the site's address.
-for name in ('index.html', 'about.html', 'updates.html', 'credits.html', '404.html'):
+for name in ('index.html', *(f'{f}.html' for f, _ in PAGES), '404.html'):
     check((DIST / name).read_text(encoding='utf-8').split('</head>')[0].count(f'<link rel="alternate" type="application/rss+xml" title="Needle &amp; Dial" href="{FEED}">') == 1, f"{name}: its head doesn't name the feed")
 
 # 3. What a browser shows of it: a page like the site's others, with the posts that are out. Its links to the site's own pages go

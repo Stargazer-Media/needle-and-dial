@@ -18,24 +18,28 @@ Android Auto, widgets, reminders) is in the [README's roadmap](../README.md#road
 - **The install window's pictures**, `icons/app-*.webp`: two from a phone and one from a computer, of the page as
   built. When the look changes, take them again: `python3 tools/build.py && node tools/app_pictures.js`, and look at
   them.
-- **Its part of the page**, `src/page/02-app.js`, and "Put it on your phone or computer" under How it works, which says
-  how on each kind of device. Browsers built on Chrome's engine also offer to install a site they find to be an app; the
-  page keeps that offer for its Install button, which shows only while there's one.
+- **A page that says how**, `/app` (`the_app`, in `tools/site_pages.py`), for each kind of device. How it works, on the
+  radio's page, links it, and had the steps itself until 31 December 2026. Browsers built on Chrome's engine also offer to
+  install a site they find to be an app; the page keeps that offer for its Install button, which shows only while there's
+  one, and the radio's page turns it down (`src/page/02-app.js`), so that nothing comes over the radio. Once the app is
+  installed, the page says so in place of how to; and a tab with it that the browser moves into the app's window, as Chrome
+  does on a computer, gives way to the radio there.
 
-In the app, How it works has a part called The app in place of that one (the style's `app-in` and `app-out`), a pull
+In the app, How it works has a part called The app in place of that link (the style's `app-in` and `app-out`), a pull
 down at the top of the page doesn't load it again, which would turn the radio off, and the window's title leaves out
 the site's name, which the window has already. Pressing its icon while it's open brings it forward as it is, still
 playing (`launch_handler`); a link to a bank of presets, opened from elsewhere, is offered at its top as in a
 browser.
 
-**About, Updates and Credits lie over the radio** (the owner, 27 December 2026; `src/page/02-pages.js`).
+**The site's other pages lie over the radio**, any that the radio's own page links (the owner, 27 December 2026;
+`src/page/02-pages.js`).
 The app has one window, and a page that took the radio's place in it turned the radio off. Each opens in a frame over
 it instead, under a bar with the station, what's on and Close, and the radio plays on. In a browser they still take a
 tab of their own while it plays. The site's RSS feed, which a browser shows as a page (`tools/feed.py`), lies over the radio
 too.
 
 - **The way back** is Close, Escape, a phone's Back or a swipe from its edge, and it goes to where the radio's page was.
-  The page is one step in the browser's history however many of the four are read, so one Back is always the radio.
+  The page is one step in the browser's history however many of them are read, so one Back is always the radio.
 - **A page the app is opened on**, by a link from elsewhere, puts itself over the radio (`IN_APP` in
   `tools/site_pages.py`). With the app open already, the link's page opens over the radio that's playing.
 - **What's done on the page counts as done to the radio**: a press, a key or a scroll holds the sleep timer off, and a
@@ -44,7 +48,7 @@ too.
 
 ## Its copy of the site
 
-The installed app keeps a copy of the site on the device, about 150 files and 8 MB (5 MB to download), so that it opens
+The installed app keeps a copy of the site on the device, about 160 files and 9 MB (6 MB to download), so that it opens
 with no connection, or with one too slow to wait for. The programs always come over the internet: with none, each
 station plays its interval signal and, after a minute, asks listeners to stand by, as it does when the Archive is out of
 reach ([docs/playback.md](playback.md#when-a-recording-fails)). A service worker keeps the copy: `sw.js`, which is
@@ -62,7 +66,7 @@ the worker is installed it gives the browser a list of what to fetch without it
 | The weeks, the stations' and the Jukebox's records, each station's "please stand by" | The copy, handed over by the browser without waking the worker, or else the site. Each file is named by what's in it, so the copy's is always the right one |
 | The pages, the typeface, the posters | The worker asks the site, and takes the copy's when the site can't be reached, has none to give or takes more than 4 seconds: 15 on a reload, when the newest is what was asked for |
 
-- **Only the app asks for a worker** (and, for the first copy, the tab it was installed from). Someone who only listens
+- **Only the app asks for a worker** (and, for the first copy, a tab with the radio in it when the app is installed). Someone who only listens
   in a browser has none, and nothing of the site is kept for them. On Android, and in Chrome and Edge on a computer, the
   app and the browser share what they keep, so once the app is there the browser's own tabs of the site have the worker
   too.
@@ -110,8 +114,8 @@ copy: take it off the phone.
 
 ## Checking it
 
-`node tools/test_app.js` checks the built site in Chrome, in under a minute: that it can be installed, the install
-button, what's said in the app and out of it, the pages over the radio and every way back from them, that the copy is
+`node tools/test_app.js` checks the built site in Chrome, in under a minute: that it can be installed, the page that says
+how and its button, what's said in the app and out of it, the pages over the radio and every way back from them, that the copy is
 whole and only the app's, that nothing the radio plays or asks for while it plays goes through the worker or waits for
 one that's asleep, that the app opens with the site down, slow or failing, that a new build comes whole or not at all, a
 preview's app beside the site's, and the switch in `src/site.json`. CI runs it, and `ND_ONLY=pages` runs one part of it.
