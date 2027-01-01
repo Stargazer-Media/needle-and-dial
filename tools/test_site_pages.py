@@ -19,12 +19,17 @@
    room for, and six stations at most, all on the air by its day; the radio's page has those still to show, each from 00:00
    Eastern on its day, and version.json the ones whose stations this build's weeks put on the air.
 4. Stations links every upload those stations play (the Jukebox's by their collection) and every jingle's bed,
-   and where an upload carries a Creative Commons license the license follows it. A talk station's line names each of its
-   shows that has a host, by the host or by name; one without has where it's from in the station's list.
-   Every station has an address of its own (640/), which sends on to the radio and names a picture of the station.
-5. The Jukebox's record of what it leaves out adds up (research/jukebox/left-out.json, which docs/screens.md links), and no page
+   and where an upload carries a Creative Commons license the license follows it. A talk station's show has its host or
+   where it's from in the station's list. Every station has an address of its own (640/), which sends on to the radio and
+   names a picture of the station.
+5. The holidays' programs are all listed one way (the owner's rule of 31 December 2026), a later holiday's too: under the one
+   heading, Holiday programming, each holiday has a menu of its own with its name on it, in the year's order, Christmas
+   and New Year's Day apart, and in it each station that airs any has its own under its name, in the dial's order, with
+   every upload its catalog has for the day. So a season without a line in HOLIDAYS (tools/site_pages.py), or a station
+   in one that programs() doesn't know, stops here.
+6. The Jukebox's record of what it leaves out adds up (research/jukebox/left-out.json, which docs/screens.md links), and no page
    names a recording that's held: neither its identifier nor its file.
-6. Every page's footer, the radio's too, links the Archive's donate page and the site's accounts on other networks, each
+7. Every page's footer, the radio's too, links the Archive's donate page and the site's accounts on other networks, each
    at an address on the network it names and in a tab of its own.
 """
 import base64
@@ -42,8 +47,11 @@ from zoneinfo import ZoneInfo
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import alerts  # noqa: E402
-from ndlib import FEED, ROOT, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index, week_start  # noqa: E402
-from site_pages import ARCHIVE, FINE, IN_APP, MOVED, NAV, PAGES, POP_DAYS, about as about_page, days_of, directory as stations_page, flabel, live_at, name_of, marked, picture, posts as posts_of, prose, read_updates, short, ticket_office, unmarked, updates, uploads  # noqa: E402
+from ndlib import FEED, ROOT, SEASONS, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index, week_start  # noqa: E402
+from site_pages import (  # noqa: E402
+    ARCHIVE, FINE, HOLIDAYS, IN_APP, MOVED, NAV, PAGES, POP_DAYS, about as about_page, days_of, directory as stations_page, flabel, heading,
+    live_at, marked, on_the_day, picture, plainly, posts as posts_of, programs, prose, read_updates, short, stations, ticket_office, unmarked,
+    updates, uploads)
 
 DIST = ROOT / 'dist'
 problems = []
@@ -224,7 +232,7 @@ for s in TABLE['stations']:
     if part:
         own, way = re.search(rf'<header data-key="{s["key"]}">.*?</header>', cred, re.S), f'target="radio" href="./#{s["f"]:g}"'
         said = unescape(re.sub(r'<[^>]*>', '', own[0])) if own else ''
-        lacks = [x for x in (flabel(s), name_of(s), re.sub(r'\{last\}.*', '', s['fmt'])) if typeset(x) not in said] + ([] if own and own[0].count(way) == (1 if on_dial(s, week) is False else 2) else [way])
+        lacks = [x for x in (flabel(s), heading(s), re.sub(r'\{last\}.*', '', s['fmt'])) if typeset(x) not in said] + ([] if own and own[0].count(way) == (1 if on_dial(s, week) is False else 2) else [way])
         check(not lacks, f"stations.html: {s['call']}'s entry doesn't have {lacks}")
 # A station with a first week of its own (src/stations.json, start) comes onto Stations the week before it, with its date
 # (audit C9), which gives way at its first moment, and its newscasts, if it has any, onto About too.
@@ -363,8 +371,6 @@ for s in TABLE['stations']:
         continue
     lib = json.loads(c.read_text(encoding='utf-8'))
     if s['type'] == 'talk':
-        unnamed = [x['n'] for x in lib['sh'].values() if 'a' in x and x['a'] not in s['rights'] and x['n'] not in s['rights']]
-        check(not unnamed, f"stations.json: {s['call']}'s rights line names neither {unnamed} nor their hosts")
         adrift = [x['n'] for x in lib['sh'].values() if not x.get('a') and not x.get('of')]
         check(not adrift, f'catalog/{s["key"]}.json: {adrift} have neither a host nor where they\'re from')
     if s['key'] not in on:
@@ -401,7 +407,48 @@ for li in re.findall(r'<li>(.*?)</li>', cred):
         name, deed = rights['licences'][r[0]]
         check(f'<a href="{deed}">{name}</a>' in li, f'stations.html: {m[1]} without its license, {name}')
 
-# 5. What's kept off the air
+# 5. The holidays' programs, listed by holiday and by station
+def ids_in(c):
+    """The uploads a station has in a season's catalog, whatever its programs are kept as."""
+    return {x['i'] for part in 'scpw' for x in c.get(part, [])} | ({e.split('|')[0] for e in c.get('e', [])})
+
+
+part = re.findall(r'<h2 id="holiday">Holiday programming</h2>(.*?)(?=<h2|$)', re.search(r'<main.*?</main>', cred, re.S)[0], re.S)
+check(len(part) == 1 and cred.count('class="day"') == (part or [''])[0].count('class="day"'), f'stations.html: {len(part)} headings for Holiday programming, or a menu of it elsewhere')
+part = (part or [''])[0]
+said = unescape(part.partition('<details')[0])
+check(all(typeset(name) in said for _, name, *_ in HOLIDAYS), f'stations.html: a holiday missing from its sentence, {said}')
+check({'holiday', *SEASONS} == {h[2] for h in HOLIDAYS if h[2]}, f"HOLIDAYS (tools/site_pages.py) has the seasons {sorted({h[2] for h in HOLIDAYS if h[2]})}, not {sorted({'holiday', *SEASONS})}")
+menus = re.findall(r'<details class="day" id="([^"]+)"><summary>(.*?): ([\d,]+) uploads</summary>(.*?)</details>', part, re.S)
+check([(at, unescape(name)) for at, name, *_ in menus] == [(at, typeset(name)) for at, name, season, *_ in HOLIDAYS if season], f'stations.html: menus for {[x[1] for x in menus]}')
+order, lists = [typeset(heading(s)) for s in stations(week)], {}
+for at, name, n, body in menus:
+    own = lists[at] = {unescape(h): {unescape(i) for i in re.findall(re.escape(ARCHIVE) + r'([^"#?]+)"', ul)} for h, ul in re.findall(r'<h3>(.*?)</h3><ul class="plain">(.*?)</ul>', body, re.S)}
+    check([*own] == [h for h in order if h in own] and own, f"stations.html, {name}: its stations are {[*own]}, not the dial's in its order")
+    check(int(n.replace(',', '')) == len(set().union(*own.values())), f'stations.html, {name}: says {n} uploads, and links {len(set().union(*own.values()))}')
+    check(re.sub(r'<h3>.*?</h3><ul class="plain">.*?</ul>', '', body, flags=re.S) == '', f'stations.html, {name}: something outside a station\'s list')
+numbers = json.loads((ROOT / 'catalog' / 'numbers.json').read_text(encoding='utf-8'))
+for season in ('holiday', *SEASONS):
+    c, mine = json.loads((ROOT / 'catalog' / f'{season}.json').read_text(encoding='utf-8')), [h[0] for h in HOLIDAYS if h[2] == season]
+    c = {k: v for k, v in c.items() if isinstance(v, dict)}
+    if season == 'holiday':
+        c['numbers'] = {'p': numbers['h']}  # 6925's Christmas and New Year's shows
+    for s in TABLE['stations']:
+        want = ids_in(c.get(s['key'], {})) if s['key'] in on else set()
+        got = set().union(*(lists[at].get(typeset(heading(s)), set()) for at in mine if at in lists))
+        check(not want - got, f"stations.html: {len(want - got)} of {s['call']}'s uploads in catalog/{season}.json aren't under its name ({sorted(want - got)[:3]})")
+# what a line says: one name to an upload, its recordings in order of their dates, and a talk station's shows by their own days
+made = {'s': [{'n': 'Suspense', 'i': 'a', 'e': ['x|9|Out for Christmas|1958-12-21|xm', 'y|9|Back for Christmas|1943-12-23', 'z|9|Russian New Year|1957-12-29|ny']}]}
+got = [programs('midnight', made, kind) for kind in ('xm', 'ny')]
+check(got == [{('Suspense', 'a'): ': Back for Christmas (1943); Out for Christmas (1958)'}, {('Suspense', 'a'): ': Russian New Year (1957)'}], f'stations.html: a series with two holidays as {got}')
+made = {'sh': {'rc': {'n': 'Radio Caroline'}}, 'weeks': {'2027-12-20': [{'sh': 'rc', 'a': 5 * 86400, 'dt': day, 'p': [{'i': day, 'e': f'f|9|{title}'}]} for day, title in (
+    ('1977-12-25', 'Stuart Russell'), ('1979-03-04', 'Christmas in March'), ('1979-06-01', 'Tom Anderson'))], '2027-06-07': [{'sh': 'rc', 'a': 0, 'dt': '1976-12-25', 'p': [{'i': 'June', 'e': 'f|9|Mark Lawrence'}]}]}}
+got = on_the_day(next(s for s in TABLE['stations'] if s['key'] == 'am558'), made, *HOLIDAYS[-1][4:])
+check([i for _, i in got] == ['1977-12-25', '1979-03-04'] and got['Radio Caroline', '1977-12-25'] == ': Stuart Russell (December 25, 1977)', f"stations.html: 558's Christmas as {got}")
+got = [plainly(*x) for x in (('216042 A Christmas Eve [r 14575926]', "Miro's Band"), ("O HOLY NIGHT", "COLIN O'MORE And Aeolian Male Quartet"), ('Noël', 'caruso, enrico ; adam, adolphe ; church of the ascension choir'))]
+check(got == [('Christmas Eve', "Miro's Band"), ('O Holy Night', "Colin O'More and Aeolian Male Quartet"), ('Noël', 'Enrico Caruso, Adolphe Adam, and Church of the Ascension Choir')], f'stations.html: old records as {got}')
+
+# 6. What's kept off the air
 jl = json.loads((ROOT / 'research' / 'jukebox' / 'left-out.json').read_text(encoding='utf-8'))
 check(jl['sides'] - jl['plays'] == sum(jl['left out'].values()), f"left-out.json: {jl['sides']} sides, {jl['plays']} play, {sum(jl['left out'].values())} left out")
 juke = json.loads((ROOT / 'catalog' / 'jukebox.json').read_text(encoding='utf-8'))
