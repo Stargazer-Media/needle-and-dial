@@ -44,6 +44,9 @@
 14. 94.5's weeks (1 Jan 2027) air no tape that's out of its list, and seldom one that was on less than plan945.py's fewest weeks
    before. They go by London's clock (the owner's call), in the weeks when only one of London and New York has moved its
    clocks too: a tape with its hour is on at it on its own date, and each night from 1 to 5 AM there has its own sound.
+15. 1562's weeks (1 Jan 2027) air no tape that's out of its list, none twice in a week, and none that was on the week before,
+   but for the brief ones between programs. A tape with its hour is on at it, by Amsterdam's clock (the owner's call), no more
+   than six minutes are left between two, and a day a pirate is remembered for has that pirate's tapes of it.
 """
 import collections
 import gzip
@@ -515,6 +518,38 @@ check(len(soon) <= 20, f'94.5: {len(soon)} tapes are back in less than {plan945.
 apart = [w for w, _ in laid_out if len({plan945.clock(plan945.monday(plan945.datetime.date.fromisoformat(w)), at, plan945.LONDON).hour for at in (0, 6 * 86400)} | {5}) > 1]  # London isn't five hours ahead all week
 check(len(apart) >= 3 and all(c[True] >= 0.6 * sum(c.values()) for c in nights.values()), f"94.5: nights without their own sound: {[(w, dict(c)) for w, c in nights.items() if c[True] < 0.6 * sum(c.values())]}; weeks when only one place has moved its clocks: {apart}")
 print(f"94.5: {len(laid_out)} weeks by London's clock, {len(soon)} tapes back early; {len(apart)} weeks when only one place has moved its clocks")
+
+# And 1562's (15 above).
+sys.path.insert(0, str(ROOT / 'research' / 'dutch'))
+import plan as dutch  # noqa: E402
+dutch_tapes, laid_out, last, kept_days = {x['key']: x for x in dutch.sources()}, sorted(dutch.load().items()), {}, set()
+timed = 0
+for n, (week, rows) in enumerate(laid_out):
+    day, on = dutch.datetime.date.fromisoformat(week), set()
+    start = dutch.monday(day)
+    length = int((dutch.monday(day + dutch.datetime.timedelta(days=7)) - start).total_seconds())
+    gone = sorted({r[1] for r in rows} - set(dutch_tapes))
+    check(not gone, f'1562: the week of {week} airs {len(gone)} tapes that are out of its list, or copies of others: {gone[:3]}')
+    for (at, key, into, run), until in zip(rows, [r[0] for r in rows[1:]] + [length], strict=True):
+        x = dutch_tapes.get(key)
+        if not x:
+            continue
+        began = dutch.clock(start, at + dutch.BREAK + dutch.LEAD - into, dutch.AMSTERDAM)
+        check(key not in on, f'1562: {key} is on twice in the week of {week}')
+        check(x['brief'] or n - last.get(key, -99) >= dutch.SHORT, f'1562: {key} is back in the week of {week}, having been on the week before')
+        left = until - at - dutch.BREAK - dutch.LEAD - run
+        check(left <= 360, f'1562: {left / 60:.0f} minutes are left after {began:%a %d %b %H:%M}, in the week of {week}')
+        on.add(key)
+        if x['on'] is not None and not x['brief'] and not any(key in put for put in dutch.PUT.values()):
+            off = (began.hour * 3600 + began.minute * 60 + began.second - x['on'] + 43200) % 86400 - 43200
+            check(abs(off) <= dutch.TRIM, f"1562: a tape made at {x['on'] // 3600}:{x['on'] % 3600 // 60:02} is on as of {began:%a %d %b %H:%M}: {key}")
+            timed += run / 3600
+        if x['day'] in dutch.DAYS and (began.month, began.day) == (x['date'].month, x['date'].day):
+            kept_days.add(x['day'])
+    last.update(dict.fromkeys(on, n))
+missed = sorted({x['day'] for x in dutch_tapes.values() if x['day'] in dutch.DAYS and x['on'] is not None} - kept_days)
+check(not missed, f'1562: remembered days with nothing of their own on: {missed}')
+print(f"1562: {len(laid_out)} weeks by Amsterdam's clock, {timed:,.0f} hours of them at the hours they were made; {len(kept_days)} remembered days")
 
 # 10. The comedies' titles, as their files and the radio index have them, and as they air.
 sys.path.insert(0, str(ROOT / 'research' / 'comedies'))
