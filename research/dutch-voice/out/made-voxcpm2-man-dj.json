@@ -1,0 +1,23 @@
+{
+ "model": "openbmb/VoxCPM2",
+ "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+ "changed": "2026-11-09 08:14:29+00:00",
+ "license": "apache-2.0",
+ "voxcpm": "2.0.3",
+ "description": "A Dutch man in his late twenties, bright, energetic and friendly voice, lively pace, nineteen-seventies pop radio disc jockey, native Netherlands Dutch accent",
+ "first": "Goedenavond, dames en heren. Hier is de radio, met muziek uit de jaren zestig en zeventig, de hele nacht door.",
+ "runs": [
+  {
+   "voice": "vox-man-dj-1",
+   "seconds": 46.9,
+   "took": 229.6,
+   "rate": 48000
+  },
+  {
+   "voice": "vox-man-dj-2",
+   "seconds": 38.1,
+   "took": 191.7,
+   "rate": 48000
+  }
+ ]
+}

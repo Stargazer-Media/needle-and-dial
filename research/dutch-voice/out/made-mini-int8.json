@@ -40,32 +40,32 @@
  "runs": [
   {
    "voice": "mini-sanne",
-   "seconds": 52.7,
-   "took": 13.0,
+   "seconds": 52.5,
+   "took": 21.9,
    "rate": 24000
   },
   {
    "voice": "mini-fenna",
-   "seconds": 46.4,
-   "took": 10.1,
+   "seconds": 46.2,
+   "took": 17.2,
    "rate": 24000
   },
   {
    "voice": "mini-daan",
-   "seconds": 47.1,
-   "took": 12.6,
+   "seconds": 46.9,
+   "took": 17.4,
    "rate": 24000
   },
   {
    "voice": "mini-bram",
-   "seconds": 43.4,
-   "took": 15.8,
+   "seconds": 43.2,
+   "took": 16.2,
    "rate": 24000
   },
   {
    "voice": "mini-joris",
    "seconds": 51.1,
-   "took": 18.1,
+   "took": 20.3,
    "rate": 24000
   }
  ],
