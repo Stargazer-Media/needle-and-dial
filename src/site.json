@@ -7,6 +7,8 @@
   "offlineNote": "Whether the site put on a phone or computer as an app keeps a copy of itself there, to open with no connection (docs/app.md). false is the way to take that back everywhere: each app then drops its copy, and the worker that kept it, the next time it's opened.",
   "analytics": "ff0d539280f841b4a1c190748f1bb197",
   "analyticsNote": "The site's token at Cloudflare Web Analytics, which counts visits to the live site, without cookies (src/count.js; docs/runbook.md, \"Counting visits\"). It's no secret: every visitor's browser gets it, and Cloudflare takes a count for it only from the site's own address. An empty one stops the counting, and then the privacy policy, the terms of use and About have to stop speaking of it (tools/site_pages.py).",
+  "listeners": "wss://listeners.needleanddial.workers.dev/",
+  "listenersNote": "Where the radio hears how many are listening to its station: a small program of the site's own at Cloudflare, which keeps nothing (listeners/, docs/listeners.md). An empty one takes the count off the ticket, and then the privacy policy and the terms of use have to stop speaking of it (tools/site_pages.py).",
   "social": [
     {"name": "Facebook", "url": "https://www.facebook.com/needleanddial"},
     {"name": "Instagram", "url": "https://www.instagram.com/needleanddial/"},

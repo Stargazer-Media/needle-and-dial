@@ -231,6 +231,15 @@ function partsIn() {
   for (const S of STATIONS_ALL) { SCH.forget(S); if (OFF.has(S.key) && brought(S, weekAt(nowS()))) { OFF.delete(S.key); LATE.set(S.key, S); } }
   stationsBack(); renderLog(); renderRadioLog(); render();
 }
+// The wall is about to be drawn again (`draw`), maybe a row of posters longer: what's at the top of the window stays there.
+// The radio's page opened at #log landed there, the Jukebox's records came in a moment after, and the log went down by a
+// poster's height (1 Jan 2027). Browsers hold a page still by themselves, but not all of them, and not every time.
+function holdStill(draw) {
+  const top = [...document.querySelectorAll('main > section')].find((e) => e.getBoundingClientRect().bottom > 40), y = top ? top.getBoundingClientRect().top : 0;
+  draw();
+  const by = top ? Math.round(top.getBoundingClientRect().top - y) : 0;
+  if (by) scrollBy({ top: by, behavior: 'instant' });
+}
 // A station waiting (LATE) comes on the dial, in its place, once this week has it: its records in (the Jukebox's),
 // or a new week begun that carries it.
 function stationsBack() {
@@ -240,8 +249,10 @@ function stationsBack() {
   if (!back) return;
   STATIONS.splice(0, STATIONS.length, ...STATIONS_ALL.filter((S) => !OFF.has(S.key) && !LATE.has(S.key)));
   const box = $('#rows'), had = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.key : '';
-  box.innerHTML = ''; // the rows again, the station in its place among them, and focus back where it was
-  drawDial(); renderPresets(); renderLog(); renderRadioLog(); render();
+  holdStill(() => {
+    box.innerHTML = ''; // the rows again, the station in its place among them, and focus back where it was
+    drawDial(); renderPresets(); renderLog(); renderRadioLog(); render();
+  });
   if (had) { const el = box.querySelector(`.row[data-key="${had}"]`); if (el) el.focus(); }
 }
 // Whether week w0 or a later one on the page brings a station: its records are in, or in a file still to come.

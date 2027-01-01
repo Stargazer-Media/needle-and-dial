@@ -42,6 +42,7 @@ function tick(src) {
   if (src === 'media' && t - lastTick < 180) return;
   if (lastTick && t - lastTick > 3000) dlog('scheduler was asleep for ' + ((t - lastTick) / 1000).toFixed(1) + ' s');
   lastTick = t; TK[src === 'media' ? 'media' : 'timer']++;
+  company();
   if (DBG.on && t - DBG.hb > 30000) { DBG.hb = t; beat(); }
   const now = nowS(); if (sleepTick(now)) return;
   const { S, s } = strongest();

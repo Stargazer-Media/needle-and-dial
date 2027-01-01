@@ -1,0 +1,15 @@
+// The listener count's settings at Cloudflare (docs/listeners.md). .github/workflows/listeners.yml puts it there.
+{
+  "name": "listeners",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "observability": { "enabled": false },
+  // QUIET: seconds without a word from a radio, which sends one each minute, before it's taken for gone, since a phone that
+  // loses its signal says no goodbye. ROOM: connections at once; past that, a radio plays on without a count.
+  "vars": { "QUIET": 150, "ROOM": 5000 },
+  "durable_objects": { "bindings": [{ "name": "DIAL", "class_name": "Dial" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Dial"] }]
+}
