@@ -548,7 +548,8 @@ for n, (week, rows) in enumerate(laid_out):
             off = (began.hour * 3600 + began.minute * 60 + began.second - x['on'] + 43200) % 86400 - 43200
             check(abs(off) <= dutch.TRIM, f"1562: a tape made at {x['on'] // 3600}:{x['on'] % 3600 // 60:02} is on as of {began:%a %d %b %H:%M}: {key}")
             timed += run / 3600
-        check(not x['festive'] or not (1, 16) <= (began.month, began.day) < (12, 10), f'1562: {key} was made around Christmas, and is on as of {began:%a %d %b %H:%M}')
+        night = began - dutch.datetime.timedelta(hours=dutch.DAWN)  # the small hours are the night before's
+        check(not x['festive'] or not (1, 16) <= (night.month, night.day) < (12, 10), f'1562: {key} was made around Christmas, and is on as of {began:%a %d %b %H:%M}')
         if x['day'] in dutch.DAYS and (began.month, began.day) == (x['date'].month, x['date'].day):
             kept_days.add(x['day'])
     last.update(dict.fromkeys(on, n))

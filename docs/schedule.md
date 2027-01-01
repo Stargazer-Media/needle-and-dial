@@ -570,12 +570,14 @@ station or the other"): a tape in Dutch says so in its title (`nl` in `research/
   in as many ways as there are collectors. It leaves out the stations while they held a license or were on the web alone (Kiss
   from 1990, Rinse from June 2010, Kool from 2012), clubs, and second copies, found by their sound as 558's are. One collector
   says what each tape is at its start and its end, and those seconds aren't on (`LABEL` in `land.py`).
-- **1562: a tape is on at the hour it was made**, as on 558, by Amsterdam's clock. Nearly all the ships' tapes say their hours, and
-  some days are on tape almost whole: those are heard whole, from a day of one station to an evening of another (`GIVEN` and
-  `timed` in `research/dutch/plan.py`). The tapes of the pirates on land seldom say when they were made, and fill what the ships
-  leave: the dance stations of Amsterdam and the Gooi the nights, and the folk music pirates of the east the evenings. A tape of a
-  station's first or last day, or of a raid, waits for its own date (`DAYS`), as Christmas's do. One made between 15 December
-  and 6 January is on from 10 December to 15 January alone (`FESTIVE`), as 94.5's are.
+- **1562: a tape is on at the hour it was made**, as on 558, by Amsterdam's clock. Nearly all the ships' tapes say their hours,
+  and some days are on tape almost whole: those are heard whole, from a day of one station to an evening of another (`GIVEN`
+  and `timed` in `research/dutch/plan.py`). A show that's on several tapes is on from its first (`APART`), and two of
+  Veronica's marathons have days of their own: its day of the Rolling Stones on 22 January and 12 October, and its Top 1000
+  from 27 to 31 July. The tapes of the pirates on land seldom say when they were made, and fill what the ships leave: the dance
+  stations of Amsterdam and the Gooi the nights, and the folk music pirates of the east the evenings. A tape of a station's
+  first or last day, or of a raid, waits for its own date (`DAYS`), as Christmas's do. One made between 15 December and 6
+  January is on from 10 December to 15 January alone (`FESTIVE`), as 94.5's are.
 - **1562: the list is made from the collectors' names** for their recordings (`tapes.py`), with what was put right by hand
   (`fixes.json`). Second copies are out, found by their sound (`copies.py`), and so are the stations while they held a license
   (Veronica from 1975 on), a tribute of 2001 and the reunions.

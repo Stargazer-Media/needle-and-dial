@@ -147,7 +147,7 @@ python3 research/pirates/plan879.py 2028-01-03 2028-06-26
 python3 research/pirates/plan558.py 2028-01-03 2028-06-26     # about 20 seconds a week
 python3 research/pirates/plan945.py 2028-01-03 2028-06-26     # about 2 seconds a week
 python3 research/pirates/build.py
-python3 research/dutch/plan.py 2028-01-03 2028-06-26          # about 15 seconds a week
+python3 research/dutch/plan.py 2028-01-03 2028-06-26          # about half a second a week
 python3 research/dutch/build.py
 ```
 

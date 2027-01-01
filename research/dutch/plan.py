@@ -11,6 +11,7 @@ east have the air, and when it's evening in America.
 Each day is laid out in two steps. First the tapes with their hours: of all the ways to run them one after another, the one
 that scores best (worth), which favors tapes of this day of the week, so that Saturday has its Top 40 and Sunday its Sunday
 shows; of this date, where a station is remembered for it or not; of a day that's on already; and those not heard for longest.
+A show that's on several tapes is on from its first.
 Then the gaps, from the tapes without hours, each near the hours its kind of station kept (suits), and from brief ones where a
 few minutes are left. Nothing said on a tape counts for or against it. What airs doesn't come back for REST weeks, or for fewer where nothing else is left for an hour.
 
@@ -47,6 +48,7 @@ REST, SHORT = 5, 2  # the fewest weeks before a tape comes back, and where no ot
 SAME = 8 * 3600  # how long a station's same day runs on before it counts against it
 MOST = {'veronica': 10, 'amigo': 9, 'monique': 7}  # hours a day of one station, past which its tapes count for less: five for any other
 ONCE = 3 * 3600  # and the most of one station in a gap's run of tapes
+APART = 1.3  # what a minute of a show's later tapes loses where its first isn't on just before them
 MOST_LEFT = 360  # seconds the jingles between two tapes can fill: with more left, a gap is looked at again with tapes that have rested less
 GAP = 0.5  # what a minute of a gap is worth, to the choice between leaving one and a tape with its hour
 MORNING = 5 * 3600  # how far into a day its first tape with its hour may be for the night before to end on it
@@ -59,8 +61,12 @@ DAYS = {'1972-09-30', '1974-08-30', '1974-08-31', '1975-11-14', '1977-07-23', '1
 GIVEN = {
     '2027-01-11': ('veronica', '1974-05-28'),  # the station's first day: a day of Radio Veronica, from six in the morning
     '2027-01-16': ('veronica', '1974-07-20'),  # its first Saturday: one of Veronica's last, with the Top 40
+    '2027-01-22': ('veronica', '1973-10-12'),  # its second Friday: Veronica's day of the Rolling Stones, from noon until half past five
     '2027-03-27': ('819', '1989-03-25'),  # the Saturday before Easter, and the night's in PUT
     '2027-03-28': ('amigo', '1974-04-14'),  # and Easter Sunday, an evening's
+    # Veronica's Top 1000, from Tuesday noon to Saturday, when its number one makes way for the 500th Top 40
+    **{f'2027-07-{27 + n}': ('veronica', f'1974-07-{23 + n}') for n in range(5)},
+    '2027-10-12': ('veronica', '1973-10-12'),  # and the Rolling Stones on theirs
 }
 PUT = {  # and tapes put at an hour that isn't their own, each kept for that day
     '2027-01-11': {'227-18-06-1967-1902-1924-lex-harding-and-tom-collins-eerste-beatles-show/227-18-06-1967 - 1902 - 1924 - Lex Harding and Tom Collins - Eerste Beatles Show.mp3': '21:37'},  # two of Veronica's voices, before they were
@@ -103,6 +109,11 @@ def sources():
         x['brief'] = x['d'] < tapes.SHORTEST and not x['own']  # for a gap of some minutes, whatever its hour
         x['eve_dow'] = x['dow'] if x['dow'] is None or x['eve'] == x['date'] else (x['dow'] - 1) % 7
         x['near'] = 0 if made is None or made not in CHRISTMAS | YEARS_END else 1 if made in {(12, 31), (1, 1)} else 3  # and by how many days it may miss it
+        x['after'] = None  # the tape that a show's next one runs on from
+    hours = sorted((x for x in out if x['from'] and x['on'] is not None and not x['brief']), key=lambda x: (*x['from'], x['date'], x['on']))
+    for a, b in zip(hours, hours[1:]):
+        if a['from'] == b['from'] and a['t'] == b['t'] and -AGAIN <= (b['date'] - a['date']).days * DAY + b['on'] - a['on'] - a['d'] <= SAME_DAY:
+            b['after'] = a['key']
     return out
 
 
@@ -226,19 +237,20 @@ class Plan:
         def gap(secs):
             m = secs / 60
             return -0.2 * m if secs <= WAIT else GAP * m - max(0, 25 - m) * 1.2 - 4
-        best = []  # the best way to have each of the nodes on: score, node before, seconds into the tape, seconds of its station's day by then, the tape, when it's on and over, its worth
+        best = []  # the best way to have each of the nodes on: score, node before, seconds into the tape, seconds of its station's day by then, the tape, when it's on and over, its worth, whether its show is on without its first tape
         for at, x, w in nodes:
             w -= less.get(x['st'], 0)
             options = []  # the same, without the worth of the tape itself
+            late = x['after'] not in (None, before and before['key'])
             if at >= t0 - TRIM:
                 same = before is not None and before['from'] == x['from'] is not None
-                options.append((gap(max(0, at - t0)) + (x['d'] / 60 * 0.12 if same else 0), None, 0, x['d'], max(at, t0)))
+                options.append((gap(max(0, at - t0)) + x['d'] / 60 * ((0.12 if same else 0) - APART * late), None, 0, x['d'], max(at, t0), late))
             elif x['d'] - (t0 - at) >= LEFT:
-                options.append((0, None, t0 - at, x['d'] - t0 + at, t0))
+                options.append((-APART * late * (x['d'] - t0 + at) / 60, None, t0 - at, x['d'] - t0 + at, t0, late))
             for j, b in enumerate(best):
                 if b is None:
                     continue
-                score, _, _, ran, y, yat, yends, yw = b
+                score, _, _, ran, y, yat, yends, yw, late = b
                 over = yends - at
                 follows = x['from'] == y['from'] is not None
                 if yat >= at or yends >= at + x['long']:
@@ -256,10 +268,11 @@ class Plan:
                     v += (x['d'] - into) / 60 * (0.15 if on <= SAME or w > 2 else -0.3) + 8
                 elif x['st'] == y['st']:
                     v -= 0.1 * (x['d'] - into) / 60
-                options.append((v, j, into, on, at + into))
+                late = x['after'] is not None and (x['after'] != y['key'] or late)
+                options.append((v - APART * late * (x['d'] - into) / 60, j, into, on, at + into, late))
             if options:
-                v, j, into, on, since = max(((v + (x['d'] - into) / 60 * w - 8 - 0.12 * into / 60, j, into, on, since) for v, j, into, on, since in options), key=lambda o: o[0])
-                best.append((v, j, into, on, x, since, since + x['long'] - into, w))
+                v, j, into, on, since, late = max(((v + (x['d'] - into) / 60 * w - 8 - 0.12 * into / 60, j, into, *more) for v, j, into, *more in options), key=lambda o: o[0])
+                best.append((v, j, into, on, x, since, since + x['long'] - into, w, late))
             else:
                 best.append(None)
         last, out = (gap(end - t0), None), []
@@ -274,7 +287,7 @@ class Plan:
                 last = (v, j)
         j, stop = last[1], end if hard else math.inf
         while j is not None:
-            _, k, into, _, x, since, ends, _ = best[j]
+            _, k, into, _, x, since, ends, *_ = best[j]
             out.append((since, x, into, x['d'] - into - max(0, ends - stop)))
             j, stop = k, since if into == 0 else math.inf
         return out[::-1]
