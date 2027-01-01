@@ -1,4 +1,4 @@
-{"note":"94.5's tapes, a row each: item, file, seconds, station (land.py), the day it aired as far as it's known, the hour it started by London's clock where that's known, who's on it, and which part of a program it is where that came in several. twins: pairs that share a stretch. festive: tapes that wish a merry Christmas or a happy New Year, heard in January 2027, which wait for that time of the year. Made by hand from a search of the Archive, 1 January 2027.",
+{"note":"94.5's tapes, a row each: item, file, seconds, station (land.py), the day it aired as far as it's known, the hour it started by London's clock where that's known, who's on it, and which part of a program it is where that came in several. twins: pairs that share a stretch. festive: tapes heard to wish a merry Christmas or a happy New Year whose day alone doesn't keep them for it (CHRISTMAS in land.py). Made by hand from a search of the Archive, 1 January 2027.",
 "tapes":[
 ["FlashmanDaviesMyersAshton16November1974","Flashman,Davies,Myers,Ashton 16 November 1974.mp3",7369,"rfl","1974-11-16","","Flashman, Davies, Myers and Ashton"],
 ["MichaelMartinRadioFreeLondon67pm11Nov197992FM","Michael  Martin - Radio Free London 6-7pm 11 Nov 1979 92FM.mp3",3526,"rfl","1979-11-11","18:00","Michael Martin"],
@@ -1418,7 +1418,6 @@
 ["deejay-pl-latest/DEEJAY_PL_LATEST (1).mp3","deejay-pl-latest/DEEJAY_PL_LATEST.mp3"]
 ],
 "festive":[
-"DbrUkSkepticalFtMcFokus-RudeFm-29.12.2011/2011-12-29_-_DBR_UK_Skeptical_MC_Fokus_Rude_FM.mp3",
 "TonyRandall28December2000/The_Greaser 28 December 2000.mp3",
 "TonyRandall28December2000/Tony Randall 28 December 2000.mp3"
 ]}

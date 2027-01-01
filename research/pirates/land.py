@@ -20,6 +20,8 @@ import shows
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHORTEST, LONGEST = 480, 4 * 3600  # seconds: a shorter tape isn't a program, and a longer one is made two
 LABEL = 'oldschoolradiorips-', 9, 13  # one collector's uploads, each of which opens and closes with a spoken label of his own, and how many seconds that takes
+CHRISTMAS = '12-18', '01-06'  # a tape made between these days most likely wishes a merry Christmas or a happy New Year somewhere, so it's on around then alone
+BY_EAR = {'rfl'}  # but for Radio Free London's, which play more than they talk, and Ireland's last days: of those, just the ones heard to say it, on land.json's list
 
 # Each station: its name, where it was, and the kind of station it was, which says when its tapes are on (plan945.py). One that
 # changed has the kinds by the year they end in.
@@ -201,8 +203,8 @@ def lengths():
 def tapes():
     """Every tape, as plan945.py and build.py take them: its station and kind, its day and hour (seconds after midnight in
     London, None where nothing gives it), who's on it, the stretches of its recordings with something on them, how long they
-    last, the tapes that share a stretch with it, and whether it wishes anyone a merry Christmas or a happy New Year. A program
-    that came in several parts is one tape."""
+    last, the tapes that share a stretch with it, and whether it's one for Christmas and New Year's. A program that came in
+    several parts is one tape."""
     kept, dead, out, of = listed(), shows.quiet(), [], {}
     for ident, name, secs, st, day, at, title, *part in kept['tapes']:
         what = kind(st, day)
@@ -215,7 +217,8 @@ def tapes():
             last['part'] = part
         else:
             on = int(at[:2]) * 3600 + int(at[3:]) * 60 if at else None
-            out.append({'st': st, 'kind': what, 'day': day, 'on': on, 't': title, 'parts': parts, 'part': part, 'twins': set(), 'festive': False})
+            festive = len(day) == 10 and not CHRISTMAS[1] < day[5:] < CHRISTMAS[0] and what != 'ireland' and st not in BY_EAR
+            out.append({'st': st, 'kind': what, 'day': day, 'on': on, 't': title, 'parts': parts, 'part': part, 'twins': set(), 'festive': festive})
         of[f'{ident}/{name}'] = out[-1]
     for x in out:
         x['d'], x['key'] = shows.lasts(x['parts']), '/'.join(x['parts'][0][:2])
