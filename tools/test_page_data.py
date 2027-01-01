@@ -61,7 +61,7 @@ check(js == joined, 'tools/page_source.js joins the parts as ndlib.page_source d
 # that has run npm ci has that: Saturday's, which runs this on the week it drafted, doesn't. Here: tools/page_source.js
 # leaves out the same, the styles keep all but their comments, and the page keeps its first, which says whose the source is.
 served, engine = ndlib.lean(full), ndlib.engine_source()
-scripts = lambda h: re.findall(r'<script>(.*?)</script>', h, re.S)  # noqa: E731
+scripts = lambda h: [x for x in re.findall(r'<script>(.*?)</script>', h, re.S) if x.strip() != '__FAULTS__']  # noqa: E731, src/faults.js, which the build writes in whole
 BARE = "const { bare } = require('./tools/page_source.js'); process.stdout.write(JSON.stringify(JSON.parse(require('fs').readFileSync(0, 'utf8')).map(bare)))"
 theirs = json.loads(subprocess.run(['node', '-e', BARE], cwd=ndlib.ROOT, input=json.dumps([*scripts(full), engine]), capture_output=True, text=True, check=True).stdout)
 check(theirs == [*scripts(served), ndlib.bare(engine)] and len(theirs) == 3, 'tools/page_source.js bare and ndlib.bare leave out the same comments')
@@ -96,7 +96,7 @@ tpl = served  # its own script's parts joined in (audit M9)
 catalog = [{'from': '2026-11-30', 'catalog': {'gramophone': {'k': 'gramophone', 'e': [f'item{i}|f.mp3|180|1923|{x}|{x}' for i, x in enumerate(NASTY)]}}}]
 note, pops = {'note': ' '.join(NASTY)}, [{'id': f'x{i}', 'title': x, 'text': x} for i, x in enumerate(NASTY)]
 values = {'__HEAD__': ndlib.head_tags(False), '__POSTERS__': ndlib.poster_css(), '__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
-          '__RIGHTS__': ndlib.script_json({'licences': {}, 'items': {}}), '__ALERTS__': ndlib.script_json({'kotw': [{'t': x} for x in NASTY]}), '__POPUPS__': ndlib.script_json(pops), '__FOLLOW__': ndlib.follow(), '__BUILD__': 'abc1234 2026-12-03 20:00Z', '__DEBUG__': 'false', '__KEEP__': 'true', '__LISTENERS__': 'null', '__PREVIEW__': ndlib.script_json(note)}
+          '__RIGHTS__': ndlib.script_json({'licences': {}, 'items': {}}), '__ALERTS__': ndlib.script_json({'kotw': [{'t': x} for x in NASTY]}), '__POPUPS__': ndlib.script_json(pops), '__FOLLOW__': ndlib.follow(), '__BUILD__': 'abc1234 2026-12-03 20:00Z', '__DEBUG__': 'false', '__KEEP__': 'true', '__LISTENERS__': 'null', '__FAULTS__': ndlib.fault_script('abc1234 2026-12-03 20:00Z', True), '__PREVIEW__': ndlib.script_json(note)}
 page = ndlib.fill_page(tpl, values)
 opens = lambda h: len(re.findall(r'<script\b', h, re.I))  # noqa: E731
 check(opens(page) == opens(tpl), f'the filled page has {opens(page)} script elements; the template, {opens(tpl)}')

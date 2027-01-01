@@ -60,7 +60,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   for (const p of ['', 'about', 'updates', 'stations', 'app', 'privacy', 'terms-of-use', 'nothing/here']) one(`/${p} counts a visit, once it has loaded`, async (v) => { await v.page.goto(SITE + p); return await came(v) && right(v.visits[0], SITE + p); });
   one("a visit by a station's address counts once, with where it came from, and leaves no note behind", async (v) => {
     await v.page.goto(FROM); await v.page.click('a'); await v.page.waitForFunction(() => window.SKY);
-    return await came(v) && right(v.visits[0], v.page.url(), FROM) && await v.page.evaluate(() => !sessionStorage.length || !Object.keys(sessionStorage).some((k) => /from/.test(k)));
+    if (!await came(v)) return false;
+    const [visit] = v.visits; visit.at = visit.at.split('#')[0]; // the radio takes its station out of the address as it starts, which can be after the visit's counted
+    return right(visit, SITE, FROM) && await v.page.evaluate(() => !sessionStorage.length || !Object.keys(sessionStorage).some((k) => /from/.test(k)));
   });
   one('a page loaded again, as one left open does at a new build, counts nothing more', async (v) => { await v.page.goto(SITE); const first = await came(v); await v.page.reload(); await sleep(600); return first && v.asked === 1 && v.visits.length === 1; });
   one("neither does a copy of the site on this computer, or at somebody else's address", async (v) => { for (const at of [local, ELSEWHERE]) for (const p of ['', 'about']) { await v.page.goto(at + p); await sleep(300); } return !v.asked; });
