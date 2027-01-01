@@ -43,7 +43,7 @@ const { serve, launch, offline } = require('./lib');
   }
   await p.click('#bAM');
   for (let i = 0; i < 9; i++) { await p.click('#seekUp'); await p.waitForTimeout(1500); await step('seek AM ' + i); }
-  const days = await p.$$eval('#rlDays button', (bs) => bs.length);
+  await p.click('#rlOpen'); const days = await p.$$eval('#rlDays button', (bs) => bs.length);
   for (let d = 0; d < days; d++) { await (await p.$$('#rlDays button'))[d].click(); await p.waitForTimeout(500); await unfold(); await p.waitForTimeout(300); await step('Radio Log day ' + d); }
   for (const v of await p.$$eval('#rlStation option', (os) => os.map((o) => o.value))) {
     await p.selectOption('#rlStation', v); await p.waitForTimeout(500); await unfold(); await step('Radio Log station ' + (v || 'all'));

@@ -4,7 +4,7 @@
 // Keyboard: tabs through every stop from the top, checking that each shows a focus ring and that the ring stands
 // out from what is behind it (3:1, WCAG 1.4.11, measured on the pixels: the stop shot with and without focus);
 // then works the radio from the keyboard alone: power, presets, saving and undoing, the band, the dial, the knobs,
-// a station row, the Radio Log's day tabs, folds and tune buttons; and, in a time zone where it is morning, the fold
+// a station row, the Radio Log's own button, its day tabs, folds and tune buttons; and, in a time zone where it is morning, the fold
 // that keeps Today's Radio Log to about forty listings.
 // Screen reader: from Chrome's accessibility tree, every control's name, role, value and state; that a preset key's
 // or station row's name holds the label it shows; the landmarks and headings; nothing focusable hidden from assistive
@@ -96,9 +96,12 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
 
   // ---- Keyboard: every stop, its ring, and the ring's contrast with what is behind it.
   // The count depends on the hour (the Radio Log lists what is still to come today), so the walk goes until focus
-  // leaves the page or comes back to the first stop; the cap only stops a runaway.
+  // leaves the page or comes back to the first stop; the cap only stops a runaway. The log waits behind its button
+  // (src/page/17-radio-log.js), so it's opened first, by the script, which leaves the focus alone.
+  const openLog = (p) => p.evaluate(() => document.querySelector('#rlOpen').click());
   const stops = [], CAP = 600;
   let walked = false;
+  await openLog(page);
   await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); });
   for (let i = 0; i < CAP; i++) {
     await page.keyboard.press('Tab');
@@ -176,6 +179,9 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const rowKey = 'midnight', rowCall = await page.evaluate((k) => window.SKY.STATIONS.find((S) => S.key === k).call, rowKey);
   await page.focus(`#rows .row[data-key="${rowKey}"]`); await page.keyboard.press('Enter');
   check('Enter on a station row tunes it', (await until(async () => (await tuned()) === rowCall, 6000)), 'tuned to ' + (await tuned()));
+  await page.focus('#rlOpen');
+  const folded = []; for (let i = 0; i < 2; i++) { await page.keyboard.press('Enter'); await sleep(200); folded.push(await page.evaluate(() => { const b = document.querySelector('#rlOpen'); return [b.textContent, b.getAttribute('aria-expanded'), document.querySelector('#rlDays').getClientRects().length, document.activeElement === b].join(', '); })); }
+  check("Enter on the Radio Log's button hides it, then shows it again, and keeps focus on the button", folded.join('; ') === 'Show the Radio Log, false, 0, true; Hide the Radio Log, true, 1, true', folded.join('; '));
   await page.focus('#rlDays button[data-day="2"]'); await page.keyboard.press('Enter'); await sleep(300);
   check('Enter on a Radio Log day shows that day and keeps focus on it', await page.evaluate(() => document.activeElement.matches('#rlDays button[data-day="2"]') && document.activeElement.getAttribute('aria-pressed') === 'true'), await page.evaluate(() => document.activeElement.outerHTML.slice(0, 80)));
   // Another day opens at 7 PM with about forty listings, the hours before and after folded; one talk station's day,
@@ -238,7 +244,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
     await mctx.route(/archive\.org/, (r) => r.fulfill({ status: 200, body: '{}' }));
     const mp = await mctx.newPage(), merr = [];
     mp.on('pageerror', (e) => merr.push(String(e)));
-    await mp.goto(base); await mp.waitForFunction(() => window.SKY); await sleep(600);
+    await mp.goto(base); await mp.waitForFunction(() => window.SKY); await sleep(600); await openLog(mp);
     const log = () => mp.evaluate(() => { const b = document.querySelector('#rlBody .rl-later'), first = [...document.querySelectorAll('#rlBody .rl-hour')].find((e) => e.getClientRects().length);
       return { hour: new Date().getHours(), first: first ? first.querySelector('h3').textContent : '', btn: b ? b.textContent : '', open: b && b.getAttribute('aria-expanded'), focused: !!b && document.activeElement === b,
         shown: [...document.querySelectorAll('#rlBody li')].filter((li) => li.getClientRects().length).length, all: document.querySelectorAll('#rlBody li').length }; });
@@ -304,7 +310,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   }
 
   // ---- axe-core: its WCAG 2.2 A and AA rules and best practices, on a desktop and a phone, light and dark, with the
-  // radio off and then playing. Any violation fails; what axe can't decide by itself ("needs review") isn't counted.
+  // radio off and the Radio Log shut, then playing with it open. Any violation fails; what axe can't decide by itself ("needs review") isn't counted.
   for (const [w, h] of [[1440, 900], [360, 740]]) {
     for (const scheme of ['light', 'dark']) {
       const actx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, ...(w < 500 ? { isMobile: true, hasTouch: true } : {}) });
@@ -315,7 +321,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       await ap.goto(base); await ap.waitForFunction(() => window.SKY); await ap.evaluate(() => document.fonts.ready); await sleep(600);
       await ap.evaluate(flat); await ap.evaluate(AXE); // run as the test's own code: a script added to the page would be refused by its content policy
       for (const state of ['off', 'playing']) {
-        if (state === 'playing') { await ap.click('#power'); await sleep(500); await ap.click('#presets button[data-slot="1"]'); await sleep(2500); }
+        if (state === 'playing') { await ap.click('#power'); await sleep(500); await ap.click('#presets button[data-slot="1"]'); await openLog(ap); await sleep(2500); }
         const v = await ap.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] }))
           .violations.map((x) => `${x.id} (${x.impact}, ${x.nodes.length}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`));
         check(`axe-core finds nothing wrong at ${w} px, ${scheme}, radio ${state}`, !v.length && !aerr.length, v.concat(aerr).join('; '));

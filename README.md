@@ -4,7 +4,7 @@
 
 Radio stations built from the Internet Archive's audio. Turn a vintage-style dial across AM, FM and shortwave: old-time radio, 78s, live concerts, stories, pirate radio and more. Every station runs on a shared weekly schedule, so everyone tuned to a station hears the same moment.
 
-Prototype. Not affiliated with the Internet Archive. Station call letters are fictional.
+Not affiliated with the Internet Archive. Station call letters are fictional.
 
 ## Docs
 
