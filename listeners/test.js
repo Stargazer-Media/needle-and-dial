@@ -14,6 +14,9 @@ const url = await new Promise((ok, no) => {
 });
 let failed = 0;
 const check = (name, ok, detail) => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : `: ${JSON.stringify(detail)}`}`); };
+// Waits for what should come, for ten seconds at most. It takes about one, but a busy machine can hold the program up: on
+// 1 January 2027 something did for two seconds on GitHub's, most likely its disk, and a check that waited 1.4 failed.
+const until = async (so, most = 10) => { const end = Date.now() + most * 1000; for (;;) { if (await so()) return true; if (Date.now() > end) return false; await sleep(50); } };
 
 // A radio: what it's been told, newest last. quiet: it sends no word each while, as one whose phone has lost its signal.
 async function radio(on, { origin = SITE, quiet = false } = {}) {
@@ -46,35 +49,34 @@ const reports = (async () => {
   const NAME = 'whodunit 4 OTRR_Whistler_Singles/Whistler 42-05-16 (002) Retribution [“Letter” & more].mp3';
   const each = await Promise.all([{ kind: 'start' }, { kind: 'late', what: 'its schedule' }, { kind: 'late', what: '' }, { kind: 'file', what: 'station' }, { kind: 'sound', what: 'silence 4' }, { kind: 'sound', what: 'start NotSupportedError' }, { kind: 'recording', what: NAME }, { kind: 'archive', what: '' }, { kind: 'slow', what: '' }, { kind: 'locked', what: '' }].map((x) => tell({ ...ONE, ...x })));
   check('each kind of failure has its own, a recording by its name in the Archive', each.every((x) => x === 204) && (await told()).faults.filter((f) => f.n === 1).length >= 10 && (await told()).faults.some((f) => f.what === NAME), [each, await told()]);
-  await dawn();
+  await dawn(); const born = Date.now();
   const many = await Promise.all(Array.from({ length: REPORTS + 10 }, () => tell({ ...ONE, kind: 'slow', what: '' }))), full = (await told()).days[0];
   check('a day takes so many and no more', many.every((x) => x === 204) && full.n === REPORTS, full);
-  await sleep((KEPT * DAY + 1) * 1000);
-  const then = await told();
-  check('and once its time is up, a day is forgotten', !then.faults.length && !then.days.length, then);
+  await sleep(born + (KEPT * DAY - 3) * 1000 - Date.now());
+  const kept = await told(), gone = await until(async () => { const { days, faults } = await told(); return !days.length && !faults.length; });
+  check('and once its time is up, and no sooner, a day is forgotten', kept.days.some((d) => d.n === REPORTS) && gone, [kept.days, await told()]);
 })();
 
-const a = await radio('whodunit'); await sleep(1400);
-check('someone alone at a station is told one', last(a) === '1', a.told);
-const b = await radio('whodunit'), c = await radio('rocket'); await sleep(1400);
-check('two at a station are each told two, and someone at another is told one', last(a) === '2' && last(b) === '2' && last(c) === '1', [a.told, b.told, c.told]);
-c.tune('whodunit'); await sleep(1400);
-check('one who tunes in from another station makes three', [a, b, c].every((r) => last(r) === '3'), [a.told, b.told, c.told]);
-b.off(); await sleep(1400);
-check('one who turns the radio off is gone', last(a) === '2' && last(c) === '2', [a.told, c.told]);
-c.tune(''); await sleep(1400);
-check('so is one who tunes away', last(a) === '1', a.told);
-c.tune('whodunit'); c.tune('rocket'); c.tune('whodunit'); await sleep(1400);
+const a = await radio('whodunit');
+check('someone alone at a station is told one', await until(() => last(a) === '1'), a.told);
+const b = await radio('whodunit'), c = await radio('rocket');
+check('two at a station are each told two, and someone at another is told one', await until(() => last(a) === '2' && last(b) === '2' && last(c) === '1'), [a.told, b.told, c.told]);
+c.tune('whodunit');
+check('one who tunes in from another station makes three', await until(() => [a, b, c].every((r) => last(r) === '3')), [a.told, b.told, c.told]);
+b.off();
+check('one who turns the radio off is gone', await until(() => last(a) === '2' && last(c) === '2'), [a.told, c.told]);
+c.tune('');
+check('so is one who tunes away', await until(() => last(a) === '1'), a.told);
+c.tune('whodunit'); c.tune('rocket'); c.tune('whodunit'); await until(() => last(a) === '2'); await sleep(1400);
 check("a dial that's turned to and fro is counted once, where it stops", last(a) === '2' && a.told.length === 6, a.told);
 const n = a.told.length; c.tune('../etc'); c.tune('x'.repeat(40)); c.ws.send(new Uint8Array([1, 2])); await sleep(1400);
 check('what names no station changes nothing', a.told.length === n && last(a) === '2', a.told);
 const stranger = await radio('whodunit', { origin: 'https://somebody-else.test' }), nobody = await fetch(url.replace('ws', 'http'));
 check('another site is turned away, and so is a browser that opens the address', !stranger.open && nobody.status === 426, [stranger.open, nobody.status]);
-const gone = await radio('whodunit', { quiet: true }); await sleep(1400);
-const three = last(a); await sleep(QUIET * 2000 + 1500);
-check('one that goes quiet is let go of, and those that send a word each while are not', three === '3' && last(a) === '2' && gone.closed && !a.closed && !c.closed && a.pongs > 3, [three, a.told, gone.closed]);
-const crowd = await Promise.all(Array.from({ length: 12 }, () => radio('gramophone'))); await sleep(1400);
-check('with no room left, one more is turned away, and the rest are counted right', crowd.filter((r) => r.open).length === 10 && crowd.filter((r) => r.open).every((r) => last(r) === '10' && r.on === 'gramophone'), [crowd.filter((r) => r.open).length, crowd.map(last)]);
+const gone = await radio('whodunit', { quiet: true }), three = await until(() => last(a) === '3');
+check('one that goes quiet is let go of, and those that send a word each while are not', three && await until(() => last(a) === '2' && gone.closed, QUIET * 2 + 10) && !a.closed && !c.closed && a.pongs > 3, [three, a.told, gone.closed]);
+const crowd = await Promise.all(Array.from({ length: 12 }, () => radio('gramophone'))), within = crowd.filter((r) => r.open);
+check('with no room left, one more is turned away, and the rest are counted right', await until(() => within.length === 10 && within.every((r) => last(r) === '10' && r.on === 'gramophone')), [within.length, crowd.map(last)]);
 for (const r of [a, c, ...crowd]) if (r.open) r.off();
 
 await reports;
