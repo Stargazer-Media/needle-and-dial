@@ -361,6 +361,18 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
       for (const w of [600, 640, 768, 900, 1024]) { await sp.setViewportSize({ width: w, height: 800 }); const { words, under } = await sp.evaluate(poster); if (words < 3 || under.length) hid.push(`${name} at ${w} px: ${under.join(', ') || `${words} lines of words`}`); }
     }
     check("the words on each page's poster stay clear of its picture, from 600 px to 1024", !hid.length, hid.join('; '));
+    // The smallest phone's screen: a long word beside a picture can run off it, and nothing scrolls to show the rest.
+    const off = []; await sp.setViewportSize({ width: 320, height: 640 });
+    for (const name of BESIDE) {
+      await sp.goto(base + name); await sp.evaluate(() => document.fonts.ready);
+      const gone = await sp.evaluate(() => {
+        const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), r = document.createRange(), out = [];
+        for (let n; (n = words.nextNode());) { r.selectNodeContents(n); if (n.data.trim() && !n.parentElement.closest('.sr') && [...r.getClientRects()].some((b) => b.left < 0 || b.right > innerWidth)) out.push(`“${n.data.trim().slice(0, 40)}”`); }
+        return out;
+      });
+      if (gone.length) off.push(`${name}: ${gone.join(', ')}`);
+    }
+    check('no word on a page beside the radio runs off a screen of 320 px', !off.length, off.join('; '));
     await sctx.close();
   }
   // What a browser shows of the RSS feed (tools/feed.py) is a page like those, but axe-core can't read it, as its root isn't html.
