@@ -2168,6 +2168,46 @@
   "rni-23-08-1974-1800-0000-erik-post-don-allan-brian-mc-kenzie/RNI - 23-08-1974 - 1800-0000 - Erik Post-Don Allan-Brian McKenzie.mp3": {
    "dutch": 1,
    "why": "4 of its 18 voices are in Dutch (tongue.py)"
+  },
+  "caroline-13-06-1970-0530-0941-roger-day-andy-archer-starting-up-am-244-transmitter-244-with-jamming/Caroline-13-06-1970 - 0022-0335 - Andy Archer - Carl Mitchell - on 244 mtr.mp3": {
+   "to": 9315,
+   "why": "its last 35 minutes are a carrier with nothing on it"
+  },
+  "rni-84-arnold-layne-3.3.73-and-steve-king-8.3.73/RNI 84 ARNOLD LAYNE 3.3.73 AND STEVE KING 8.3.73.mp3": {
+   "to": 7097,
+   "why": "its last two minutes are silent"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 08 28 Caroline 28.08.77 Nigel Harris after a rough storm on the MV Mi Amigo!.mp3": {
+   "to": 2544,
+   "why": "silent from there but for its last 46 seconds"
+  },
+  "390-19670728-1530-1708-lgilbert-ecole-ggill-last-broadcasting/390-19670728-1530-1708-LGilbert-ECole-GGill-LastBroadcasting.mp3": {
+   "to": 5675,
+   "why": "its last two minutes are silent"
+  },
+  "1977-00-00-stuart-russell-caroline/1977 08 14 Caroline  2057-2200-RogerMathews-StuartRussell-HermandeGraaf-MarcJacobs-Flashback67.mp3": {
+   "to": 4147,
+   "why": "its last 12 minutes are a carrier with nothing on it"
+  },
+  "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 22  Caroline-19721222-1332-1545-JeremyBender-PaulDubois-TestEnZenderUitval.mp3": {
+   "to": 6377,
+   "why": "by its name the transmitter fails, and from there its sound is gone for 21 minutes"
+  },
+  "1989-08-18-fri-radio-819-then-caroline-558-819am-1151-1343-landward-neilgates-gh-839/1989_08_18_fri_radio819_then_caroline558_819am_1151-1343_landward_neilgates-gh839.mp3": {
+   "hours": [
+    711,
+    823
+   ],
+   "title": "Radio 819, then Neil Gates",
+   "why": "558 and 819 are its frequencies, not its hours, which are 1151-1343"
+  },
+  "caroline-1972-12-22-1332-1545-jeremy-bender-paul-dubois-test-en-zender-uitval/Caroline - 1972-12-22 - 1332-1545 - Jeremy Bender-Paul Dubois - Test En Zender Uitval.mp3": {
+   "to": 6365,
+   "why": "by its name the transmitter fails, and from there its sound is gone for 21 minutes"
+  },
+  "rni-26.07.70-top-30-show-with-andy-archer-superb-quality/RNI 25.06.70 Duncan Johnson.mp3": {
+   "to": 3273,
+   "why": "its last eight minutes are silent"
   }
  },
  "shows": {
