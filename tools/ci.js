@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 // Everything CI runs, in CI's order (audit T7), so a pass here is a pass there. npm run ci runs the whole list. CI runs
-// it in two jobs side by side (audit O20): npm test is the list without the six checks that need Chrome (the report
-// form, the app, the controls, the pop-ups, the playback checks and Gate C), and npm run test:chrome the build and
-// those six. Before any of them: npm ci, and Ruff (tools/lint.js says how).
+// it in two jobs side by side (audit O20): npm test is the list without the seven checks that need Chrome (the report
+// form, the visit counter, the app, the controls, the pop-ups, the playback checks and Gate C), and npm run test:chrome the
+// build and those seven. Before any of them: npm ci, and Ruff (tools/lint.js says how).
 //
 //   npm run ci                         (node tools/ci.js)
 //   npm test                           (node tools/ci.js --quick)
@@ -75,6 +75,7 @@ const CHECKS = [
   ['Levels rules', 'node tools/test_levels.js'],
   ['Lint: ESLint and Ruff', 'node tools/lint.js'],
   ['Report form', 'node tools/test_report_form.js', { chrome: true }],
+  ['The visit counter: once a visit, on the live site alone, and never in the radio\'s way', 'node tools/test_count.js', { chrome: true }],
   ['The site as an app: put on a device, opened offline, kept up to date', 'node tools/test_app.js', { chrome: true }],
   ['The radio in the hand: its controls, the ways around the site and the first screen\'s fit', 'node tools/test_controls.js', { chrome: true }],
   ["The pop-ups that say what's new: once each, on a page that's open too, and never again once closed", 'node tools/test_popups.js', { chrome: true }],
@@ -146,5 +147,5 @@ for (const [, name, secs] of done.filter(([, n]) => !(n in USUAL))) console.log(
 const failed = done.some(([s]) => s === 'FAIL'), warned = done.filter(([s]) => s === 'warn').length;
 console.log('\n' + done.map(([s, name, secs]) => `${s.padEnd(4)}  ${name}  (${secs} s${USUAL[name] ? `, usually ${USUAL[name]}` : ''})`).join('\n'));
 const left = list.length - done.length;
-console.log(failed ? `stopped at a failure${left ? `; ${left} not run` : ''}` : `all ${done.length} passed${warned ? `, ${warned} with a warning only` : ''}${quick ? ' (without the six that need Chrome: npm run test:chrome)' : chrome ? ' (the build and the six that need Chrome; npm test has the rest)' : ''}`);
+console.log(failed ? `stopped at a failure${left ? `; ${left} not run` : ''}` : `all ${done.length} passed${warned ? `, ${warned} with a warning only` : ''}${quick ? ' (without the seven that need Chrome: npm run test:chrome)' : chrome ? ' (the build and the seven that need Chrome; npm test has the rest)' : ''}`);
 process.exitCode = failed ? 1 : 0;

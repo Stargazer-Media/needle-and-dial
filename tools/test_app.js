@@ -292,6 +292,7 @@ self.addEventListener('message', (e) => { if (e.data) for (const t = Date.now();
   // of thing the page asks for as it plays, and a poster, which does wait for the worker. The Archive is stood in for only
   // here, as a route turns the browser's own cache off for the page.
   await ctx.route(/^https:\/\/archive\.org\//, (r) => (/\/download\//.test(r.request().url()) ? r.fulfill({ status: 200, contentType: 'audio/wav', body: SILENCE }) : r.fulfill({ status: 200, body: '{}' })));
+  await ctx.route('https://cloudflareinsights.com/**', (r) => r.fulfill({ status: 204 })); // where the live site's pages send a visit (src/count.js)
   await go(app, base);
   await app.evaluate(() => { window.SKY.power(true); });
   await sleep(2000);
@@ -300,7 +301,7 @@ self.addEventListener('message', (e) => { if (e.data) for (const t = Date.now();
     navigator.serviceWorker.controller.postMessage(6000);
     const S = window.SKY.STATIONS.find((x) => x.key === 'gramophone'), t0 = performance.now(), out = []; window.SKY.sweepTo(S.band, S.f, 1);
     const ask = async (url, opt) => { try { return (await fetch(url, opt)).status; } catch (e) { return 'failed'; } };
-    for (const [url, opt] of [['./?t=1', { method: 'HEAD' }], ['version.json?t=1', { cache: 'no-store' }], [takes[0]], [takes[1]], [part], ['icons/stations/whodunit.jpg'], ['https://archive.org/download/a/b.mp3', { mode: 'no-cors' }]]) out.push(await ask(url, opt));
+    for (const [url, opt] of [['./?t=1', { method: 'HEAD' }], ['version.json?t=1', { cache: 'no-store' }], [takes[0]], [takes[1]], [part], ['icons/stations/whodunit.jpg'], ['https://archive.org/download/a/b.mp3', { mode: 'no-cors' }], ['https://cloudflareinsights.com/cdn-cgi/rum', { method: 'POST', mode: 'no-cors' }]]) out.push(await ask(url, opt));
     while (records() === before && performance.now() - t0 < 5000) await new Promise((r) => setTimeout(r, 50));
     const asleep = { heard: records() - before, ms: Math.round(performance.now() - t0) };
     asleep.poster = await ask('posters/plain-plates.webp'); asleep.then = Math.round(performance.now() - t0);
@@ -308,7 +309,7 @@ self.addEventListener('message', (e) => { if (e.data) for (const t = Date.now();
     return { out, by, asleep };
   }, [[COPY.files.find(([f]) => /trouble/.test(f))[0], 'audio/announcements/whodunit/' + fs.readdirSync(path.join(DIST, 'audio', 'announcements', 'whodunit')).find((f) => /^legal/.test(f))], COPY.files.find(([f]) => /^parts/.test(f))[0]]);
   const came = (await seen(app)).map((x) => x.replace(base, '/')), odd = came.filter((x) => !/^GET \/($|app\.webmanifest$|(fonts|posters)\/)/.test(x));
-  check(`with the radio on, nothing it plays or asks for as it plays goes through the worker (${came.length} requests did, all pages, type and posters)`, came.length > 3 && !odd.length && how.out.join() === '200,200,200,200,200,200,0', [odd, how.out]);
+  check(`with the radio on, nothing it plays or asks for as it plays goes through the worker (${came.length} requests did, all pages, type and posters)`, came.length > 3 && !odd.length && how.out.join() === '200,200,200,200,200,200,0,0', [odd, how.out]);
   check('nor waits for a worker that is asleep: a station tuned in then plays', how.asleep.heard > 0 && how.asleep.ms < 4500 && how.asleep.then > 5500, how.asleep);
   check("the schedule comes from the copy", ['weeks', 'parts'].every((k) => how.by['/' + k].join() === 'cache'), how.by);
 
