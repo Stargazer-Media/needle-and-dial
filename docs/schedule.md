@@ -77,6 +77,19 @@ episodes would be the wrong ones, and in a time zone west of Eastern, Sunday's l
     or work comes round just before its day or just after.
   - `tools/test_easter.js` checks the times, the once, and the evenings around them. `python3 tools/build.py --preview`
     makes a page that plays every pick (`listen/easter.html`).
+- **A holiday's programs are listed on Stations**, every holiday's in the same way (the owner's rule of 31 Dec 2026, for
+  the ones still to come too). They're all under one heading, Holiday programming. Each holiday has a menu of its own there,
+  with its name on it, in the year's order, and Christmas and New Year's Day are apart though one catalog has both. In it,
+  each station that airs any has its own under its name, in the dial's order: every recording, linked to its upload. So a
+  listener can see which recording airs on which station.
+  - `HOLIDAYS` in `tools/site_pages.py` has a line for each holiday, Independence Day, Halloween and Thanksgiving among
+    them, and the page's sentence on them is written from it. When a holiday's programs are in a catalog, name that catalog
+    in its line: the menu, the lists and their counts follow by themselves. A kind of station that a season hasn't had before
+    (Mission Control, say) needs its lines written in `programs()` there.
+  - A talk station (558, 87.9, 840) has its holiday programs in its weeks with all its others, so its list is the shows
+    made on the holiday, or named for it, that play around it.
+  - `tools/test_site_pages.py` (5) stops a season that has no line, a list in another order, and a station whose
+    recordings aren't all under its name.
 - On the nights the clocks change, a program running through 2 AM plays all of it, once: the schedule runs on real
   time from the week's start, so the hour the clock skips cuts nothing off and the hour it repeats plays nothing
   again (`tools/test_engine.js` checks both weeks).

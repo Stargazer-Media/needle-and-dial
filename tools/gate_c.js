@@ -190,6 +190,11 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   await page.selectOption('#rlStation', 'whodunit'); await sleep(200);
   const d2s = await dayLog();
   check('one talk station\'s day prints whole', !d2s.folds && d2s.all > 20 && d2s.shown === d2s.all, JSON.stringify(d2s));
+  // 6925's recordings come with the day they were heard as the loggers wrote it, "1 Jan 2009"; the radio puts the month
+  // first, as its other dates have it (redate, src/page/03-dial-memory.js)
+  await page.selectOption('#rlStation', 'numbers'); await sleep(200);
+  const heard = await page.evaluate(() => [...document.querySelectorAll('#rlBody li, [id^="on-numbers"]')].map((e) => e.textContent.trim())), dayFirst = heard.filter((x) => /\b\d{1,2} [A-Z][a-z]{2} (19|20)\d\d\b/.test(x));
+  check('6925\'s dates have the month first, on its poster and in the Radio Log', heard.some((x) => /\b[A-Z][a-z]{2} \d{1,2}, (19|20)\d\d\b/.test(x)) && !dayFirst.length, `${heard.length} listings: ${dayFirst.concat(heard).slice(0, 3).join('; ')}`);
   await page.selectOption('#rlStation', ''); await sleep(200);
   const tune = await page.evaluate(() => { const b = [...document.querySelectorAll('#rlBody .rl-call')].find((e) => e.getClientRects().length); if (!b) return null; b.focus(); return { key: b.dataset.tune }; });
   if (tune) await page.keyboard.press('Enter');
