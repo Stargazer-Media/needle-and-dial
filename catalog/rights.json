@@ -3,9 +3,9 @@
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
   "cc0": 50,
-  "creative commons": 571,
-  "items": 12830,
-  "no licence stated": 9533,
+  "creative commons": 572,
+  "items": 12834,
+  "no licence stated": 9536,
   "public domain dedication": 328,
   "public domain mark": 2348
  },
@@ -2100,6 +2100,10 @@
   "s-11a-cherta-6433khz-13-nov-2013-1020-utc": [
    "by-sa/4.0",
    "Paul Teague"
+  ],
+  "scr-sheffield-community-radio": [
+   "by-nc-nd/4.0",
+   "Mikey T creative media"
   ],
   "sel02": [
    "by-nc-nd/2.5",

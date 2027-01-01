@@ -20,7 +20,7 @@ import shows
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHORTEST, LONGEST = 480, 4 * 3600  # seconds: a shorter tape isn't a program, and a longer one is made two
 LABEL = 'oldschoolradiorips-', 9, 13  # one collector's uploads, each of which opens and closes with a spoken label of his own, and how many seconds that takes
-CHRISTMAS = '12-18', '01-06'  # a tape made between these days most likely wishes a merry Christmas or a happy New Year somewhere, so it's on around then alone
+CHRISTMAS = '12-15', '01-06'  # a tape made between these days most likely wishes a merry Christmas or a happy New Year somewhere, so it's on around then alone
 BY_EAR = {'rfl'}  # but for Radio Free London's, which play more than they talk, and Ireland's last days: of those, just the ones heard to say it, on land.json's list
 
 # Each station: its name, where it was, and the kind of station it was, which says when its tapes are on (plan945.py). One that
