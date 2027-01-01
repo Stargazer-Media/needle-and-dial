@@ -121,7 +121,7 @@ jobs:
           later += [f'easterkotw_{n}' for n in range(1, 21)] + [f'easterwemp_{n}' for n in range(1, 21)]  # the programs chosen for 840's Easter, listened through for their breaks (the groups of research/easter/kotw_sample.json and wemp_sample.json)
           later += ['pirates_names', *(f'pirates_whole_{n}' for n in range(1, 21))]  # the AM and FM pirates: the searches, then a share each of the items worth a slot, read whole (research/pirates/amfm.py)
           later += [f'pirates_{x}_{n}' for x in ('heard', 'tongue') for n in range(1, 21)]  # a share each of their recordings heard before they air (research/pirates/listen.json), and of the ships' whose language their names may not say (tongue.py)
-          later += [f'dutch_heard_{n}' for n in range(1, 25)]  # the Dutch station's tapes, a share each of the files, heard before they air (research/dutch/hear.py)
+          later += [f'dutch_heard_{n}' for n in [*range(1, 25), 'rest']]  # the Dutch station's tapes, a share each of the files, heard before they air, and what the shares leave (research/dutch/hear.py)
           later += ['comedies'] + [f'comedyheard_{n}' for n in range(1, 21)]  # what the Archive has of the comedies Laugh Line lacked (research/comedies/find.py), and a share each of their copies, listened to for the best (research/comedies/hear.py)
           later += ['classics'] + [f'classicheard_{n}' for n in range(1, 21)]  # the same for the classics Whodunit, Midnight, Rocket and Prairie lacked (research/classics/series.json, by the same scripts)
           later += [f'damage_{n}' for n in range(1, 21)]  # a share each of the damaged recordings the old-time radio stations play, every copy of them read from end to end (research/comedies/damage.py)

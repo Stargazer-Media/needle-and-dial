@@ -17,6 +17,7 @@ once a tape is known. Telephone numbers are blotted even there. Numbers are writ
 819 and 538 read them a digit at a time ("twee-twee-zeven"), so the announcer does too.
 
     python3 research/dutch/hear.py 2 24        # the second of 24 shares of the files (library-survey.yml's dutch_heard_ parts)
+    python3 research/dutch/hear.py rest 24     # what the shares left: see rest() (its part dutch_heard_rest)
     python3 research/dutch/hear.py             # what the shares found goes into heard.json; what doesn't fit is listed
 
 Runs on GitHub's servers, which can reach the Archive and the recognizer's model: a share takes an hour or so. Each file is
@@ -51,6 +52,8 @@ AROUND, MEET = 150, 30  # seconds either side of where two programs meet that ar
 HOURS = 8  # the most whole hours of a file that are heard
 AHEAD = 2  # files fetched while another is heard
 LONGEST = 4.5 * 3600  # seconds a share goes on for: a job has five hours, and what it found is saved at its end
+MOST, WHOLE_DAY = 1500, 5400  # seconds a file may take to come, and one of half a day's broadcast
+VOICE, LOUDER = 0.05, 1000  # how loud a stretch taken for empty is made before it's heard (the root mean square of its usual second), and the most it's turned up
 FRAME, HUSH, PAUSE = 0.05, 0.4, 8  # seconds of sound measured at a time, the shortest pause worth cutting at, and how many dB quieter than usual it is
 
 # What a station calls itself, for each key of tapes.STATIONS whose name a recognizer can be expected to write; and two that
@@ -194,8 +197,21 @@ def stamp(t):
     return f'{int(t // 3600)}:{int(t // 60) % 60:02d}:{int(t % 60):02d}'
 
 
+def empty(listener, x, start):
+    """A stretch taken for empty, heard as loud as a voice would be: what's saved of it, and its line for the log."""
+    import numpy as np
+    usual = float(np.median(np.sqrt((x[:len(x) // SR * SR].reshape(-1, SR) ** 2).mean(axis=1))))
+    said, speech = listener.hear(np.clip(x * min(LOUDER, VOICE / max(usual, 1e-9)), -1, 1))
+    nl, en = counts(' '.join(s for _, s in said))
+    end, db = round(start + len(x) / SR), round(20 * np.log10(max(usual, 1e-9)))
+    words = ' / '.join(f'{stamp(start + t)} {ears.blot(PHONE.sub("[number]", s))}' for t, s in said)
+    return {'for': 'empty', 'at': start, 'to': end, 'db': int(db), 'speech': round(speech, 2), 'nl': nl, 'en': en}, [f'  empty {stamp(start)} to {stamp(end)}, {db:.0f} dB ({speech:.0%} speech): {words}']
+
+
 def hear(listener, rows, x, what, start):
     """One stretch of a file: what's saved of it, and its lines for the log."""
+    if what == 'empty':
+        return empty(listener, x, start)
     got, lines = {'for': what, 'at': start}, []
     if what == 'meet':
         met = start + AROUND if start > rows[0]['a'] else next(t['a'] for t in rows[1:] if t['a'] > start)
@@ -213,31 +229,39 @@ def hear(listener, rows, x, what, start):
     return got, lines
 
 
-def fetched(item, name, path):
+def fetched(item, name, path, most):
     """A whole file, kept at path while it's heard. One that all but stops coming is asked for again after a minute and a half."""
-    subprocess.run(['curl', '-sfL', '--retry', '4', '--retry-all-errors', '--retry-delay', '15', '--speed-limit', '20000', '--speed-time', '90', '--max-time', '1500', '-A', ears.UA, '-o', path, ears.archive.download_url(item, name)], check=True)
+    subprocess.run(['curl', '-sfL', '--retry', '4', '--retry-all-errors', '--retry-delay', '15', '--speed-limit', '20000', '--speed-time', '90', '--max-time', str(most), '-A', ears.UA, '-o', path, ears.archive.download_url(item, name)], check=True)
 
 
-def main(k, of):
-    todo = sorted(share(k, of).items())
+def rest():
+    """For one machine, once the shares are in: the stretches taken for empty (tapes.dead), as some have a voice far under the
+    music before it; and the files that didn't come in time, which are half a day long and are given longer."""
+    rows = files()
+    hushed = [(key, rows[key], [('empty', a, z - a) for a, z in found]) for key, found in sorted((tuple(k.split('/', 1)), v) for k, v in tapes.dead().items()) if key in rows]
+    return hushed + [(key, found, stretches(found)) for key, found in sorted(share(1, 1).items())]
+
+
+def main(todo, name, most):
+    """Hears the files of todo, [((item, file), its programs, its stretches)], and writes down what it found."""
     listener, got, t0, coming = Listener(), {}, time.time(), {}
     with tempfile.TemporaryDirectory() as folder, concurrent.futures.ThreadPoolExecutor(AHEAD) as pool:
-        for n, ((item, name), rows) in enumerate(todo):
+        for n, ((item, file), rows, wanted) in enumerate(todo):
             if time.time() - t0 > LONGEST:
                 print(f'{len(todo) - n} left for the next run', flush=True)
                 break
-            print(f"{n + 1}/{len(todo)} {time.time() - t0:.0f} s | {rows[0]['st']} {rows[0]['when']} | {item}/{name} | " + '; '.join(f"{stamp(t['a'])} {t['t']}" for t in rows), flush=True)
+            print(f"{n + 1}/{len(todo)} {time.time() - t0:.0f} s | {rows[0]['st']} {rows[0]['when']} | {item}/{file} | " + '; '.join(f"{stamp(t['a'])} {t['t']}" for t in rows), flush=True)
             for m in range(n, min(n + AHEAD, len(todo))):
                 if m not in coming:
-                    coming[m] = pool.submit(fetched, *todo[m][0], os.path.join(folder, f'{m}.mp3'))
+                    coming[m] = pool.submit(fetched, *todo[m][0], os.path.join(folder, f'{m}.mp3'), most)
             path = os.path.join(folder, f'{n}.mp3')
             try:
                 coming[n].result()
             except subprocess.CalledProcessError as e:  # a file that won't come: the next run asks again
                 print(f'  [curl {e.returncode}]', flush=True)
                 continue
-            found = got[f'{item}/{name}'] = []
-            for what, start, secs in stretches(rows):
+            found = got.setdefault(f'{item}/{file}', [])
+            for what, start, secs in wanted:
                 try:
                     one, lines = hear(listener, rows, ears.audio(item, path, start, secs), what, start)
                 except Exception as e:  # noqa: BLE001  (a stretch that won't play: the others will do)
@@ -247,7 +271,7 @@ def main(k, of):
             os.unlink(path)
         for job in coming.values():
             job.cancel()
-    library.write(f'dutch_heard_{k}', {'files': got}, [f'# The Dutch station’s tapes, heard, share {k} of {of}', '', f'{len(got):,} files.'])
+    library.write(f'dutch_heard_{name}', {'files': got}, [f'# The Dutch station’s tapes, heard: {name}', '', f'{len(got):,} files.'])
 
 
 def gather():
@@ -260,12 +284,13 @@ def gather():
         heard = {}
     for path in glob.glob(os.path.join(os.path.dirname(HERE), 'library', 'dutch_heard_*.json.gz')):
         with gzip.open(path, 'rt', encoding='utf-8') as f:
-            heard |= json.load(f)['files']
+            for key, found in json.load(f)['files'].items():  # what was heard of it before stands, but for stretches heard again
+                heard[key] = [s for s in heard.get(key, ()) if s['for'] not in {x['for'] for x in found}] + found
     with open(HEARD, 'w', encoding='utf-8') as f:
         f.write('{\n' + ',\n'.join(f' {json.dumps(key, ensure_ascii=False)}: {json.dumps(heard[key])}' for key in sorted(heard)) + '\n}\n')
     print(len(heard), 'files heard')
     for (item, name), rows in sorted(files().items(), key=lambda x: (x[1][0]['st'], x[1][0]['when'])):
-        found = [s for s in heard.get(f'{item}/{name}', ()) if 'failed' not in s]
+        found = [s for s in heard.get(f'{item}/{name}', ()) if 'failed' not in s and s['for'] != 'empty']
         if not found:
             continue
         st, names = rows[0]['st'], collections.Counter(x for s in found for x in s['names'])
@@ -284,6 +309,8 @@ def gather():
 if __name__ == '__main__':
     if len(sys.argv) == 1:
         sys.exit(gather())
+    if sys.argv[1] == 'rest':
+        sys.exit(main(rest(), 'rest', WHOLE_DAY))
     if len(sys.argv) != 3 or not all(a.isdigit() for a in sys.argv[1:]) or not 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
         sys.exit('which share, and of how many? hear.py 2 24')
-    main(int(sys.argv[1]), int(sys.argv[2]))
+    main([(key, rows, stretches(rows)) for key, rows in sorted(share(int(sys.argv[1]), int(sys.argv[2])).items())], sys.argv[1], MOST)

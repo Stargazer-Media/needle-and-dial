@@ -408,6 +408,8 @@ class Plan:
             until = stand[0] if stand else end
             while until - t > WAIT:
                 stop = min(until, ((t + WAIT) // DAY + 1) * DAY)
+                if stand and until - stop < MORNING:
+                    stop = until  # a tape of the night mustn't run over the one that stands in the morning
                 laid, at = self.stretch(start, t, stop, until, spent, before)
                 for a, x, into, run in laid:
                     rows.append([round(a), x['key'], round(into), round(run, 1)])
