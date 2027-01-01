@@ -171,5 +171,5 @@ these needs a new recording.
 `tools/test_alerts.py`: the copy's rules; that each station's year and city are its weather's; that each alert falls while its
 own station has its frequency, clear of the top of the hour and its legal ID; that the weekly tests are one a week, by day;
 that each has its recording, without the real tones; and what the build puts on the page. `tools/test_playback.js`: an alert
-over a record, through Web Audio and as an iPhone plays it, from its first word to its last, tuned in to partway, and with a
-recording that won't load.
+over a record, through Web Audio and as an iPhone plays it, from its first word to its last, tuned in to partway, with a
+recording that won't load, and with one that isn't through at its time, as when a phone's player began it late.
