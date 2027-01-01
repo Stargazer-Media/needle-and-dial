@@ -47,7 +47,8 @@
    made around Christmas and New Year's wait for that time of the year.
 15. 1562's weeks (1 Jan 2027) air no tape that's out of its list, none twice in a week, and none that was on the week before,
    but for the brief ones between programs. A tape with its hour is on at it, by Amsterdam's clock (the owner's call), no more
-   than six minutes are left between two, and a day a pirate is remembered for has that pirate's tapes of it.
+   than six minutes are left between two, and a day a pirate is remembered for has that pirate's tapes of it. Those made around
+   Christmas and New Year's wait for that time of the year.
 """
 import collections
 import gzip
@@ -547,6 +548,7 @@ for n, (week, rows) in enumerate(laid_out):
             off = (began.hour * 3600 + began.minute * 60 + began.second - x['on'] + 43200) % 86400 - 43200
             check(abs(off) <= dutch.TRIM, f"1562: a tape made at {x['on'] // 3600}:{x['on'] % 3600 // 60:02} is on as of {began:%a %d %b %H:%M}: {key}")
             timed += run / 3600
+        check(not x['festive'] or not (1, 16) <= (began.month, began.day) < (12, 10), f'1562: {key} was made around Christmas, and is on as of {began:%a %d %b %H:%M}')
         if x['day'] in dutch.DAYS and (began.month, began.day) == (x['date'].month, x['date'].day):
             kept_days.add(x['day'])
     last.update(dict.fromkeys(on, n))

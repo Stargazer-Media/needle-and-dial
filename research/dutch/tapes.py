@@ -311,7 +311,7 @@ def described(ident, path, secs, fix):
     called = fix.get('title') or title(name, hours) + (', never broadcast' if NEVER.search(spelled(name)) else '')
     when = day.isoformat() if day else fix.get('when', about(name))
     return {'st': key, 'i': ident, 'f': path, 'a': a, 'd': b - a, 'day': day.isoformat() if day else '', 'when': when, 'hours': hours, 'en': bool(english),
-            'hold': fix.get('hold', ''), 'dow': fix.get('weekday', day.weekday() if day else None), 'part': fix.get('part', ''), 't': called + (', in English' if english and 'English' not in called else '')}
+            'hold': fix.get('hold', ''), 'festive': fix.get('festive', False), 'dow': fix.get('weekday', day.weekday() if day else None), 'part': fix.get('part', ''), 't': called + (', in English' if english and 'English' not in called else '')}
 
 
 def divided(row, programs):

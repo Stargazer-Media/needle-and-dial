@@ -74,6 +74,9 @@ PUT = {  # and tapes put at an hour that isn't their own, each kept for that day
 }
 CHRISTMAS = {(12, d) for d in range(18, 27)}  # tapes of these days are full of it, and wait for the same days
 YEARS_END = {(12, 27), (12, 28), (12, 29), (12, 30), (12, 31), (1, 1)}
+# Those of the weeks around them wish a merry Christmas or a happy New Year, where a listener can't be sure to have heard it, as
+# 94.5's do: they're on from 10 December to 15 January alone, and so is another that was heard to (festive, in fixes.json)
+FESTIVE, ALONE = ((12, 15), (1, 6)), ((12, 10), (1, 15))
 # The kinds of station that say no hours: the dance stations of Amsterdam and the Gooi, which are the night's; the folk music
 # pirates, the etherpiraten, which are the evening's and the weekend's; and any other, which was on at all hours
 DANCE = {'hifreak', 'laser', 'counterpoint', 'starpoint', 'nova', 'decibel', 'exclusief', 'jam', 'stad', 'city'}
@@ -95,6 +98,7 @@ def sources():
         x['plain'] = 0.2 if PLAIN.search(x['t']) else 0
         made = (int(x['hold'][:2]), int(x['hold'][3:])) if x['hold'] else (x['date'].month, x['date'].day) if x['date'] else None
         x['own'] = datetime.date(2000, *made) if made and (x['hold'] or x['day'] in DAYS or made in CHRISTMAS | YEARS_END) else None  # the date it waits for
+        x['festive'] = not x['own'] and (x['festive'] or bool(made) and (made >= FESTIVE[0] or made <= FESTIVE[1]))
         x['brief'] = x['d'] < tapes.SHORTEST and not x['own']  # for a gap of some minutes, whatever its hour
         x['eve_dow'] = x['dow'] if x['dow'] is None or x['eve'] == x['date'] else (x['dow'] - 1) % 7
         x['near'] = 0 if made is None or made not in CHRISTMAS | YEARS_END else 1 if made in {(12, 31), (1, 1)} else 3  # and by how many days it may miss it
@@ -109,6 +113,8 @@ def may(x, day):
         return True
     if any((x['from'] and x['from'] == GIVEN.get(d) or x['key'] in PUT.get(d, ())) and 0 < (datetime.date.fromisoformat(d) - day).days < 7 * REST for d in {*GIVEN, *PUT}):
         return False  # it's kept for that day
+    if x['festive'] and ALONE[1] < (day.month, day.day) < ALONE[0]:
+        return False
     return not x['own'] or apart(x['eve'] or x['own'], day) <= x['near']
 
 
