@@ -47,6 +47,7 @@ REST, SHORT = 5, 2  # the fewest weeks before a tape comes back, and where no ot
 SAME = 8 * 3600  # how long a station's same day runs on before it counts against it
 MOST = {'veronica': 10, 'amigo': 9, 'monique': 7}  # hours a day of one station, past which its tapes count for less: five for any other
 ONCE = 3 * 3600  # and the most of one station in a gap's run of tapes
+MOST_LEFT = 360  # seconds the jingles between two tapes can fill: with more left, a gap is looked at again with tapes that have rested less
 GAP = 0.5  # what a minute of a gap is worth, to the choice between leaving one and a tape with its hour
 MORNING = 5 * 3600  # how far into a day its first tape with its hour may be for the night before to end on it
 LOOK, BEAM = 50, 40  # how many tapes are tried after each in a gap, and how many ways through it are kept
@@ -278,9 +279,9 @@ class Plan:
             j, stop = k, since if into == 0 else math.inf
         return out[::-1]
 
-    def fill(self, start, t, end, hard, rest, out_now, spent, before, after):
-        """Tapes without hours from t to end, and brief ones for what's too short for another, by a search that keeps the best
-        ways so far: rows, and when the last is over."""
+    def fill(self, start, t, end, hard, rest, room, out_now, spent, before, after):
+        """Tapes without hours from t to end, and brief ones for what's too short for another (room, in seconds), by a search that
+        keeps the best ways so far: rows, and when the last is over."""
         pool, brief = [], []
         day = (clock(start, t + 3600, AMSTERDAM) - datetime.timedelta(hours=DAWN)).date()
         for x in self.tapes:
@@ -304,7 +305,7 @@ class Plan:
                 if hour not in looked:
                     looked[hour] = sorted(((w + suits(x, hour), x) for w, x in pool), key=lambda p: -p[0])
                 last, tried = run[-1][1]['st'] if run else before, 0
-                for v, x in [*looked[hour], *(((w + 0.85, x) for w, x in brief) if left < 1500 else ())]:
+                for v, x in [*looked[hour], *(((w + 0.85, x) for w, x in brief) if left < room else ())]:
                     if tried == LOOK and not x['brief'] or any(x is r[1] for r in run):
                         continue
                     need, cut = x['long'], 0
@@ -354,9 +355,10 @@ class Plan:
             last, previous = not row, out[-1][1] if out else before
             if until - t0 > (SAME_DAY if row and previous and row[1]['from'] == previous['from'] is not None else WAIT):
                 found = None
-                for rest in range(REST, SHORT - 1, -1):
-                    found = self.fill(start, t0, until, hard or not last, rest, now, spent, out[-1][1]['st'] if out else before and before['st'], row and row[1]['st'])
-                    if found:
+                for rest, room in ((r, m) for r in range(REST, SHORT - 1, -1) for m in (1500, 2700)):
+                    way = self.fill(start, t0, until, hard or not last, rest, room, now, spent, out[-1][1]['st'] if out else before and before['st'], row and row[1]['st'])
+                    found = way if way and (not found or way[1] > found[1]) else found
+                    if found and until - found[1] <= MOST_LEFT:
                         break
                 if found:
                     for r in found[0]:
