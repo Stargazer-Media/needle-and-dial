@@ -59,7 +59,8 @@ A recording that turns out not to be what its name says (another day, another st
 `python3 research/pirates/build.py` makes the catalogs again.
 
 94.5's tapes are corrected in their own list, `research/pirates/land.json`: a tape's station, day, hour and who's on it, or its
-line taken out. One that wishes a merry Christmas or a happy New Year goes into the same file's `festive` list.
+line taken out. One made between 18 December and 6 January waits for Christmas by itself; any other that wishes a merry
+Christmas or a happy New Year goes into the same file's `festive` list.
 `python3 research/pirates/plan945.py <Monday> <last Monday>` lays out the weeks from that Monday on afresh (about two seconds a
 week), leaving the ones before it, which may have been heard or drafted. Then `build.py`, as above.
 

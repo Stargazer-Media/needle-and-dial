@@ -57,7 +57,7 @@ WEEK = (
 NIGHTS = 9.5  # weeks of its own nights that each kind's tapes are kept for
 BESIDE = {'dnb': 'jungle', 'jungle': 'rave', 'rave': 'jungle', 'ireland': 'free', 'free': 'ireland', 'soul': 'reggae', 'reggae': 'soul', 'grime': 'garage', 'garage': 'grime', 'now': 'dnb'}  # what fills in for each
 FEASTS = {(12, 24), (12, 25), (12, 26)}  # tapes of these days are about them, and are on within two days of their date alone
-FESTIVE = (1, 15), (12, 10)  # those of the days around that wish a merry Christmas or a happy New Year (land.json) are on until the one and from the other
+FESTIVE = (1, 15), (12, 10)  # those for Christmas and New Year's (land.py) are on until the one and from the other
 LASTS, A_WEEK = {'1988-12-30', '1988-12-31'}, 2  # the last days of Ireland's pirates, whose tapes come back together; and how many of them any other week has
 
 
@@ -108,9 +108,9 @@ def to_come(x, day):
 
 
 def may(x, day):
-    """Whether a tape can be on that day at all: one of Christmas around it, one of New Year's Eve's last hour on it, and one that
-    wishes a merry Christmas at that time of the year. One with an hour of its own isn't on in the weeks before its date, when
-    it's on at that hour (anchors)."""
+    """Whether a tape can be on that day at all: one of Christmas around it, one of New Year's Eve's last hour on it, and one
+    with Christmas's or New Year's wishes on it at that time of the year. One with an hour of its own isn't on in the weeks
+    before its date, when it's on at that hour (anchors)."""
     if x['festive'] and FESTIVE[0] < (day.month, day.day) < FESTIVE[1]:
         return False
     if not x['date']:
