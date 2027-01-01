@@ -156,8 +156,8 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
 }
 // The page's content policy (audit S4): ahead of everything it governs; scripts and style only by the hashes of the
 // page's own (an inline script the build didn't hash won't run), and the one script from elsewhere that the visit counter
-// loads, if the site has one (analytics, in src/site.json); no unsafe-inline, no eval, no data:, no wildcard but the
-// Archive's hosts; nothing by default.
+// loads, if the site has one (analytics, in src/site.json); a connection to where its listeners are counted, if they are
+// (listeners, in the same file); no unsafe-inline, no eval, no data:, no wildcard but the Archive's hosts; nothing by default.
 {
   const m = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(html);
   if (!m) bad('no content policy in the page');
@@ -167,9 +167,9 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter((x) => !/json/.test(x[1])).map((x) => sha(x[2]));
     const styles = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((x) => sha(x[1]));
     if ((pol['default-src'] || []).join(' ') !== "'none'") bad(`default-src is ${pol['default-src']}, not 'none'`);
-    const counts = JSON.parse(fs.readFileSync(__dirname + '/../src/site.json', 'utf8')).analytics ? ['https://static.cloudflareinsights.com/beacon.min.js', 'https://cloudflareinsights.com'] : [];
+    const site = JSON.parse(fs.readFileSync(__dirname + '/../src/site.json', 'utf8')), counts = site.analytics ? ['https://static.cloudflareinsights.com/beacon.min.js', 'https://cloudflareinsights.com'] : [];
     if ((pol['script-src'] || []).join(' ') !== [...scripts, ...counts.slice(0, 1)].join(' ')) bad("script-src isn't the hashes of the page's own scripts, and the visit counter's address (python3 tools/build.py)");
-    if ((pol['connect-src'] || []).join(' ') !== ["'self'", 'https://archive.org', 'https://*.archive.org', ...counts.slice(1)].join(' ')) bad(`connect-src is ${pol['connect-src']}: the site, the Archive and where the visit counter sends a visit, no more`);
+    if ((pol['connect-src'] || []).join(' ') !== ["'self'", 'https://archive.org', 'https://*.archive.org', ...counts.slice(1), ...(site.listeners ? [site.listeners.replace(/\/$/, '')] : [])].join(' ')) bad(`connect-src is ${pol['connect-src']}: the site, the Archive, where the visit counter sends a visit and where the listeners are counted, no more`);
     if ((pol['style-src'] || []).join(' ') !== styles.join(' ')) bad("style-src isn't the hash of the page's style");
     if (/unsafe-|data:|(^|\s)\*(\s|;|$)|\*\.(?!archive\.org)/.test(m[1])) bad('unsafe-inline, unsafe-eval, data: or a wildcard in the policy: ' + m[1]);
     for (const k of ['img-src', 'font-src', 'media-src', 'connect-src', 'base-uri', 'form-action']) if (!pol[k]) bad(`no ${k} in the policy`);
