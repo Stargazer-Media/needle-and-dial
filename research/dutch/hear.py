@@ -110,11 +110,12 @@ def named(text):
 
 
 def files():
-    """Each file's programs, in order: {(item, file): [row, ...]}."""
+    """Each file's programs, in order, each from the second it's said to begin at, not the pause it's cut at:
+    {(item, file): [row, ...]}."""
     out = collections.defaultdict(list)
     for t in tapes.every():
-        if not t.get('out'):
-            out[t['i'], t['f']].append(t)
+        said = int(t['key'].removeprefix(f"{t['i']}/{t['f']}").lstrip('#') or t['a'])
+        out[t['i'], t['f']].append({**t, 'a': said, 'd': t['d'] + t['a'] - said})
     return {k: sorted(v, key=lambda t: t['a']) for k, v in out.items()}
 
 
@@ -235,11 +236,18 @@ def fetched(item, name, path, most):
 
 
 def rest():
-    """For one machine, once the shares are in: the stretches taken for empty (tapes.dead), as some have a voice far under the
-    music before it; and the files that didn't come in time, which are half a day long and are given longer."""
-    rows = files()
-    hushed = [(key, rows[key], [('empty', a, z - a) for a, z in found]) for key, found in sorted((tuple(k.split('/', 1)), v) for k, v in tapes.dead().items()) if key in rows]
-    return hushed + [(key, found, stretches(found)) for key, found in sorted(share(1, 1).items())]
+    """For one machine, once the shares are in, what they left: the stretches taken for empty (tapes.dead), as some have a voice
+    far under the music before it; the places where two programs meet on a tape that was divided, or given other hours, since; and
+    the files that didn't come in time, which are half a day long and are given longer."""
+    known, silent, out = tapes.heard(), tapes.dead(), []
+    for key, rows in sorted(files().items()):
+        name = '/'.join(key)
+        wanted = [('empty', a, z - a) for a, z in silent.get(name, ())] + [s for s in stretches(rows) if name not in known or s[0] == 'meet']
+        had = {(s['for'], s['at']) for s in known.get(name, ())}
+        new = {what for what, at, _ in wanted if (what, at) not in had}  # a kind is heard again whole, as gather() keeps it
+        if new:
+            out.append((key, rows, [s for s in wanted if s[0] in new]))
+    return out
 
 
 def main(todo, name, most):
