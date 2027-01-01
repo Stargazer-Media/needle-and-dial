@@ -5,8 +5,8 @@
 Few of its tapes say what hour they were does: each night has a sound, and so has each stretch of the day, near where the pirates had it. Sunday morning is the free radio
 stations', which were on then because the Post Office's men weren't; Sunday evening is soul's and reggae's; the nights are
 jungle's, garage's, grime's and rave's in turn. So that no night runs out of its own, each kind keeps as many tapes for its
-nights as they take (NIGHTS), and the days go without those. Where a stretch's own kind has nothing rested, the kind beside it
-fills in.
+nights as they take (NIGHTS), and every other hour goes without those. Where a stretch's own kind has nothing rested, the kind
+beside it fills in.
 
 Of all the ways to run tapes one after another, each stretch gets the one that scores best (worth): tapes of its kind, made
 at this time of the year or on this day of the week, not heard for long or never, and from another station than the one before.
@@ -63,7 +63,7 @@ LASTS, A_WEEK = {'1988-12-30', '1988-12-31'}, 2  # the last days of Ireland's pi
 
 def sources():
     """The tapes, with what laying out a week needs, and which are kept for the nights: of each kind as many hours as its
-    nights take in NIGHTS weeks, the ones that say who's on before the others."""
+    nights take in NIGHTS weeks, the ones that say who's on before the others, and none that's on at one time of the year alone."""
     out = land.tapes()
     for x in out:
         x['date'] = datetime.date.fromisoformat(x['day']) if len(x['day']) == 10 else None
@@ -73,7 +73,7 @@ def sources():
         x['night'] = False
     for kind in BESIDE:
         left = sum(day[4:].count(kind) for day in WEEK) * 4 * 3600 * NIGHTS
-        for x in sorted((x for x in out if x['kind'] == kind), key=lambda x: (x['t'].startswith('On the air'), x['tie'])):
+        for x in sorted((x for x in out if x['kind'] == kind and not x['festive'] and tied(x) is None), key=lambda x: (x['t'].startswith('On the air'), x['tie'])):
             if left <= 0:
                 break
             x['night'] = True
@@ -95,16 +95,28 @@ def at_night(when):
 
 def suits(x, when):
     """What a tape's kind is worth at a moment in London: the most in its own stretch, something in the one it stands beside,
-    little elsewhere, and nothing for one that's kept for the nights, but on a night of its own."""
+    and little elsewhere. One that's kept for the nights is worth the most on a night of its own, and less than any other tape
+    the rest of the week."""
     own, second = stretch(when)
+    if x['night']:
+        return 1.1 if x['kind'] == own and at_night(when) else -1
     if at_night(when):
-        return (1.1 if x['night'] else 1) if x['kind'] == own else 0.3 if x['kind'] == second and not x['night'] else 0
-    return 0 if x['night'] else 1 if x['kind'] == own else 0.62 if x['kind'] == second else 0.1
+        return 1 if x['kind'] == own else 0.3 if x['kind'] == second else 0
+    return 1 if x['kind'] == own else 0.62 if x['kind'] == second else 0.1
 
 
 def to_come(x, day):
     """How many days it is from a day of the schedule to a tape's own date: 0 on it, and 365 on the day after."""
     return (x['date'].replace(year=2000) - day.replace(year=2000)).days % 366
+
+
+def tied(x):
+    """How many days from its date a tape may be on, where it's about that day: two for Christmas's, and one for New Year's
+    Day's and New Year's Eve's last hour. None for the others."""
+    made = x['date'] and (x['date'].month, x['date'].day)
+    if made in FEASTS:
+        return 2
+    return 1 if made == (1, 1) or made == (12, 31) and (x['on'] is None or x['on'] + x['d'] > 23 * 3600) else None
 
 
 def may(x, day):
@@ -117,12 +129,7 @@ def may(x, day):
         return True
     if x['on'] is not None and 0 < to_come(x, day) <= HOLD:
         return False
-    made = (x['date'].month, x['date'].day)
-    if made in FEASTS:
-        return apart(x['date'], day) <= 2
-    if made == (1, 1) or made == (12, 31) and (x['on'] is None or x['on'] + x['d'] > 23 * 3600):
-        return apart(x['date'], day) <= 1
-    return True
+    return tied(x) is None or apart(x['date'], day) <= tied(x)
 
 
 def season(x, day):

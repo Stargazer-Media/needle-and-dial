@@ -561,9 +561,9 @@ station or the other"): a tape in Dutch says so in its title (`nl` in `research/
   its own (`WEEK` in `plan945.py`), four hours at a time by London's clock. From 1 to 5 AM there, which is 8 PM to midnight
   Eastern, it's jungle on Mondays and Fridays, grime on Tuesdays, garage on Wednesdays, free radio's rock on Thursdays, rave on
   Saturdays and soul on Sundays. So that no night runs out of its own, each kind keeps as many tapes for its nights as they
-  take, and the days go without those (`NIGHTS`). By day it's mostly the drum and bass and the grime of the 2000s, with the
+  take, and no other hour has those (`NIGHTS`). By day it's mostly the drum and bass and the grime of the 2000s, with the
   Irish on Wednesdays and the free radio stations on Sunday mornings, when they were on. A tape with its hour is on at it on
-  its own date, and Ireland's last ones, of 30 and 31 December 1988, all come back on those days. One made between 18 December
+  its own date, and Ireland's last ones, of 30 and 31 December 1988, all come back on those days. One made between 15 December
   and 6 January most likely wishes a merry Christmas or a happy New Year somewhere, so it's on from 10 December to 15 January
   alone (`FESTIVE`). Radio Free London's, which play more than they talk, wait only where they were heard to.
 - **94.5: the list was made by hand** (`research/pirates/land.json`), from a search of the Archive, as the collectors name a tape
