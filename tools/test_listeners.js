@@ -87,7 +87,9 @@ async function until(ask, ms) { const t = Date.now(); for (;;) { const v = await
   one('on the smallest phone the tally goes where there is no room for it, and the number stays, on one line', async (r) => {
     await r.on(SITE, 'whodunit'); await r.called(); const [c] = r.calls; await until(() => c.said.length, 2000);
     const line = () => r.page.evaluate(() => { const k = document.querySelector('#card .kicker'), w = document.querySelector('#pWith'), b = (e) => e.getBoundingClientRect(); return { high: Math.round(b(k).height), in: b(w.lastElementChild || w).right <= b(document.querySelector('#card')).right && b(w.lastElementChild || w).left > b(k).left }; });
-    const was = await line(); c.say('whodunit 25'); await r.says('25 listening'); const many = await r.ticket(), now = await line(); c.say('whodunit 3'); await r.says('3 listening'); const few = await r.ticket();
+    const kick = (words) => r.page.evaluate((w) => { document.querySelector('#card .kicker').firstElementChild.textContent = w; }, words); // whatever's on the air, the line says this
+    await kick('A word from our sponsor'); const was = await line(); c.say('whodunit 25'); await r.says('25 listening'); await kick('A word from our sponsor'); const many = await r.ticket(), now = await line();
+    c.say('whodunit 3'); await r.says('3 listening'); await kick('Now playing'); const few = await r.ticket();
     return (many.strokes !== 25 || many.seen || !few.seen || now.high !== was.high || !now.in) && bad('320 px', { was, now, many, few });
   }, { size: [320, 640] });
 
