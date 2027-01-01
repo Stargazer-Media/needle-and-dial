@@ -62,6 +62,10 @@ tape of 558's only ends sooner than its file does (`to` there), `--mend <Monday>
 94.5's tapes are corrected in their own list, `research/pirates/land.json`: a tape's station, day, hour and who's on it, or its
 line taken out. One made between 15 December and 6 January waits for Christmas by itself; any other that wishes a merry
 Christmas or a happy New Year goes into the same file's `festive` list.
+A new tape goes in with the length the Archive gives, which for some recordings is a guess. So once its weeks are laid out,
+measure what's in them (Actions, Measure a library, `fm945`, on the branch), put the true lengths in the list with
+`python3 research/pirates/land.py`, and lay them out again. What follows the end of a show on its tape, static mostly, goes into
+`quiet.json` (`hum`), as a hole in the middle does.
 `python3 research/pirates/plan945.py <Monday> <last Monday>` lays out the weeks from that Monday on afresh (about two seconds a
 week), leaving the ones before it, which may have been heard or drafted. Then `build.py`, as above.
 
