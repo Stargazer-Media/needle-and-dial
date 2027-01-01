@@ -11,8 +11,11 @@ few that have it, its hour, and who's on it. Left out of it: stations while they
 by their sound found. Nothing is left out for what is said on it (the owner's call, 27 December 2026).
 
 Read by plan945.py, which lays out the weeks, and build.py, which makes the catalog.
+
+  python3 research/pirates/land.py     puts the true length of each tape that has been measured in the list
 """
 import json
+import math
 import os
 
 import shows
@@ -200,6 +203,13 @@ def lengths():
     return {f'{ident}/{name}': secs for ident, name, secs, *_ in listed()['tapes']}
 
 
+def measured():
+    """How long each recording really is, in seconds, and how much of that is silence at its end, by 'item/file', for those
+    that have been measured for loudness. The Archive guesses at the length of one that doesn't give its own."""
+    with open(os.path.join(HERE, '..', '..', 'catalog', 'measurements.json'), encoding='utf-8') as f:
+        return {f"{x['id']}/{x['f']}": (x['dur'], x['tail_silent']) for x in json.load(f)['files'] if x.get('pool') == 'talk_fm945' and x.get('dur')}
+
+
 def tapes():
     """Every tape, as plan945.py and build.py take them: its station and kind, its day and hour (seconds after midnight in
     London, None where nothing gives it), who's on it, the stretches of its recordings with something on them, how long they
@@ -228,3 +238,25 @@ def tapes():
     for a in kept['festive']:
         of[a]['festive'] = True
     return [x for x in out if x['d'] >= SHORTEST]
+
+
+def main():
+    """Ends each tape that's been measured where its sound does. Where a program is over sooner, quiet.json has what comes after it."""
+    path, real, changed = os.path.join(HERE, 'land.json'), measured(), 0
+    with open(path, encoding='utf-8') as f:
+        text = f.read()
+    for row in listed()['tapes']:
+        secs, silent = real.get('/'.join(row[:2]), (row[2], 0))
+        ends = math.ceil(secs - silent + .5) if silent > 1 and not row[0].startswith(LABEL[0]) else math.floor(secs)
+        if abs(ends - row[2]) > 2:
+            was, now = (json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in (row, [*row[:2], ends, *row[3:]]))
+            assert text.count(was) == 1, was
+            text, changed = text.replace(was, now), changed + 1
+            print(f'{row[2]:6} -> {ends:5}  {row[1]}')
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text)
+    print(changed, 'lengths put right')
+
+
+if __name__ == '__main__':
+    main()
