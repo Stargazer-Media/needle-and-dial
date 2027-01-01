@@ -205,11 +205,13 @@ function pick(all, dest) {
   console.log(`${files.length} files from ${Object.keys(pools).length} pools, ${Math.round(files.reduce((s, x) => s + (x.d || 0), 0) / 3600)} hours of audio → ${path.relative(ROOT, out)}`);
 }
 
-// ---- download, one at a time
-async function download(url, to) {
+// ---- download, one at a time. secs is the recording's length: a long one is given longer than five minutes, a fifth of
+// its length and an hour at most, as the Archive can be slow (1 Jan 2027: six of 1562's tapes, of up to half a day, timed out).
+async function download(url, to, secs = 0) {
+  const within = 1000 * Math.min(3600, Math.max(300, secs / 5));
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(300000) });
+      const res = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(within) });
       if (!res.ok) { const e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
       await pipeline(Readable.fromWeb(res.body), fs.createWriteStream(to));
       return fs.statSync(to).size;
@@ -292,7 +294,7 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
     if (n++ >= max) break;
     const file = path.join(tmp, 'a' + (path.extname(s.f).toLowerCase() || '.mp3')), rec = { pool: s.pool, id: s.id, f: s.f, d: s.d }, t0 = Date.now();
     try {
-      rec.bytes = await download(ia(s.id, s.f), file);
+      rec.bytes = await download(ia(s.id, s.f), file, s.d);
       rec.secs_download = r1((Date.now() - t0) / 1000);
       rec.sha1 = await sha1Of(file); // what was measured, for the weekly check to compare (audit S7)
       Object.assign(rec, await measure(file, { hp: s.hp, cm: s.cm }));
