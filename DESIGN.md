@@ -263,7 +263,7 @@ Thirteen sizes and no others: 12, 13, 14, 15, 16, 17 and 18px for reading and co
 - **Frequency** (900, 125%, 36px; 27px in a low window, 24px on phones), with the band and the station's name after it at 27px (21px, and 15px on phones): on the poster, under the call letters.
 - **Call** (900, 112%, 36px): on the ticket's stub.
 - **Title** (800, 24px, 1.08, balanced, two lines at most; 21px on phones): the program on the ticket.
-- **Subhead** (800, 108 to 112%, 21 or 24px): bands, the parts of How it works, and those of the pages beside the radio (30px there in a wide window).
+- **Subhead** (800, 108 to 112%, 21 or 24px): bands, the parts of How it works, and those of the pages beside the radio (30px there in a wide window). A station's name beside its poster on Stations is 21px on a screen under 344px wide, where Gramophone would run off the edge at 24.
 - **Foot** (800, 118%, 18px; 14px on phones): the frequency along the foot of a poster on the wall.
 - **Body** (400, 17px, 1.5, 68 characters at most, which is `54ch`: a `ch` is as wide as a nought, and Archivo's is a wide one), **listing** (16px, 1.3) and **ticket** (15px, 1.3; 14px on phones).
 - **Lede** (500, 18 to 21px, 1.4, `34em` at most, so its lines stay under 80 characters, and never as far as the picture): the words that open a page beside the radio, on its poster.
