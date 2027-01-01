@@ -17,6 +17,10 @@ DESIGNS = {
     'man-dj': 'A Dutch man in his late twenties, bright, energetic and friendly voice, lively pace, nineteen-seventies pop radio disc jockey, native Netherlands Dutch accent',
     'man-diep': 'A Dutch man in his fifties, deep resonant voice, calm and clear, classic radio announcer, native Netherlands Dutch accent',
 }
+# Names the sounds' guesser (espeak-ng) gets wrong in Dutch, put right in the model's own sounds, as scripts.txt's "pron:"
+# lines do for Kokoro: the ro of Veronica and the nique of Monique carry the stress, Amigo has a hard g, and so on.
+PRON = {'vərɔnˈikaː': 'veːrˈoːnikaː', 'aːmˈiɣoː': 'aːmˈiɡoː', 'mˈoːnik': 'moːnˈik', 'rˈɔss rˈeːvɛŋə': 'rˈɔs rivˈɛnʃ', 'rˈɔs rˈeːvɛŋə': 'rˈɔs rivˈɛnʃ',
+        'nˈɔrdərnˌeːi': 'nˌɔrdərnˈɛɪ'}
 # What a designed voice says first, for the rest of its lines to copy: a description gives a new voice each time.
 FIRST = 'Goedenavond, dames en heren. Hier is de radio, met muziek uit de jaren zestig en zeventig, de hele nacht door.'
 
@@ -59,9 +63,20 @@ def mini(out, weights='int8'):
     log(json.dumps({k: v for k, v in m.config.items() if k not in ('voices', 'languages', 'models')}, ensure_ascii=False)[:3000])
     made = {**commit(repo), 'kittenml': version('kittenml'), 'weights': weights, 'voices': m.voices('nl'), 'runs': []}
     made['phonemes'] = {l['id']: m.phonemize(l['nl'], 'nl') for l in LINES}
+    import numpy as np
+
+    def said(text, name):
+        """As the package's generate, but with PRON's names put right in the sounds it reads from."""
+        lang, key = m.resolve_voice(name, 'nl')
+        out = []
+        for i, ps in enumerate(m.phonemize(text, 'nl')):
+            for a, b in PRON.items():
+                ps = ps.replace(a, b)
+            out += [m._chunk(lang, key, ps, 1.0, keep_start=(i == 0)), np.zeros(int(0.15 * m.sample_rate), dtype=np.float32)]
+        return np.concatenate(out[:-1])
     for v in m.voices('nl'):
         tag = f"mini-{v['name'].lower()}" + ('' if weights == 'int8' else '-' + weights)
-        made['runs'].append(voice_lines(out, tag, lambda t, n=v['name']: m.generate(t, voice=n, language='nl'), m.sample_rate))
+        made['runs'].append(voice_lines(out, tag, lambda t, n=v['name']: said(t, n), m.sample_rate))
     return made
 
 
