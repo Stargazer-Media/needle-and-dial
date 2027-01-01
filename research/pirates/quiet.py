@@ -144,10 +144,12 @@ def main(items):
     aired = {(r[1], r[2]) for rows in weeks['am558'].values() for r in rows} | {(p[0], p[1]) for rows in weeks['fm879'].values() for r in rows for p in r[1]}
     with open(os.path.join(HERE, 'quiet.json'), encoding='utf-8') as f:
         kept = json.load(f)
+    with open(os.path.join(HERE, '..', '..', 'catalog', 'measurements.json'), encoding='utf-8') as f:
+        lasts = {(x['id'], x['f']): x['dur'] for x in json.load(f)['files'] if x.get('pool') == 'talk_fm945' and x.get('dur')}
     todo, want = [], {ident: [f[:2] for f in item['files'] if (ident in items if items else ident.startswith('pirate-cat-radio-') or (ident, f[0]) in aired)] for ident, item in whole.items()}
     for ident, name, secs, *_ in land.listed()['tapes']:
         if not items or ident in items:
-            want.setdefault(ident, []).append((name, secs))
+            want.setdefault(ident, []).append((name, lasts.get((ident, name), secs)))  # its pictures are of all of it, and land.json may end it sooner
     for ident, files in want.items():
         if files:
             sizes = {f['name']: int(f.get('size') or 0) for f in json.loads(fetch(f'metadata/{ident}'))['files']}
