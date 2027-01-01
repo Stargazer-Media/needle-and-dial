@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
-// The listener count, run here as Cloudflare runs it (wrangler's own runtime): npm ci && npm test, in listeners/
+// The listener count, and the radio's error reports, run here as Cloudflare runs them (wrangler's own runtime): npm ci &&
+// npm test, in listeners/
 import { spawn } from 'node:child_process';
 
 const SITE = 'https://needleanddial.com', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const QUIET = 4; // seconds, here, and room for 12
-const dev = spawn('node_modules/.bin/wrangler', ['dev', '--port', '0', '--var', `QUIET:${QUIET}`, '--var', 'ROOM:12', '--persist-to', '/tmp/nd-listeners', '--show-interactive-dev-session=false'], { cwd: import.meta.dirname, detached: true, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
+const DAY = 6, KEPT = 2, REPORTS = 20; // a day of six seconds, whose error reports are kept for two
+const dev = spawn('node_modules/.bin/wrangler', ['dev', '--port', '0', '--var', `QUIET:${QUIET}`, '--var', 'ROOM:12', '--var', `DAY:${DAY}`, '--var', `KEPT:${KEPT}`, '--var', `REPORTS:${REPORTS}`, '--persist-to', '/tmp/nd-listeners', '--show-interactive-dev-session=false'], { cwd: import.meta.dirname, detached: true, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
 let out = '';
 const url = await new Promise((ok, no) => {
   for (const s of [dev.stdout, dev.stderr]) s.on('data', (d) => { out += d; const m = /Ready on (http:\/\/[\w.:]+)/.exec(out); if (m) ok(m[1].replace('http', 'ws') + '/'); });
@@ -25,6 +27,32 @@ async function radio(on, { origin = SITE, quiet = false } = {}) {
   return r;
 }
 const last = (r) => r.told.at(-1);
+
+// The error reports (faults.js), from the start of a day, while the radios below are counted.
+const reports = (async () => {
+  const ONE = { build: '6fab0a1', kind: 'code', what: 'TypeError at 1834:52 in onAir', browser: 'Safari 26', system: 'iPhone' };
+  const tell = async (said, origin = SITE) => (await fetch(`${url.replace('ws', 'http')}faults`, { method: 'POST', headers: { origin }, body: typeof said === 'string' ? said : JSON.stringify(said) })).status;
+  const told = async () => (await (await fetch(`${url.replace('ws', 'http')}faults`)).json());
+  const lines = async () => (await told()).faults.map(({ day, ...f }) => JSON.stringify(f)).sort();
+  const dawn = () => sleep(DAY * 1000 - Date.now() % (DAY * 1000) + 100);
+  await dawn();
+  const taken = [await tell(ONE), await tell({ ...ONE, from: 'somebody', message: 'a word too many' }), await tell({ ...ONE, browser: 'another browser', system: 'Android app' })], two = await lines();
+  check('an error report is counted, by what failed and the browser it failed in, and nothing else it says is kept', taken.every((x) => x === 204) && two.join() === [JSON.stringify({ ...ONE, n: 2 }), JSON.stringify({ ...ONE, browser: 'another browser', system: 'Android app', n: 1 })].sort().join(), [taken, two]);
+  const bad = [[ONE, 'https://somebody-else.test'], ['not a report'], ['null'], ['[]'], [{ ...ONE, build: 'the newest' }], [{ ...ONE, browser: 'Mozilla/5.0 (iPhone)' }], [{ ...ONE, system: 'iPhone 17 in Ohio' }], [{ ...ONE, system: undefined }], [{ ...ONE, kind: 'toString' }], [{ ...ONE, kind: 'visit', what: '' }],
+    [{ ...ONE, what: "TypeError: Cannot read properties of undefined (reading 'd') at 1834:52" }], [{ ...ONE, what: ['TypeError at 1834:52'] }], [{ ...ONE, kind: 'archive', what: 'is down' }], [{ ...ONE, kind: 'recording', what: 'whodunit 4 an item/with\na line of its own.mp3' }], [{ ...ONE, kind: 'recording', what: `whodunit 4 item/${'x'.repeat(1000)}.mp3` }]];
+  const refused = await Promise.all(bad.map((x) => tell(...x))), still = await lines();
+  check("another site's isn't, nor what the radio wouldn't say", refused.every((x) => x === 403 || x === 400) && still.join() === two.join(), [refused, still]);
+  await dawn();
+  const NAME = 'whodunit 4 OTRR_Whistler_Singles/Whistler 42-05-16 (002) Retribution [“Letter” & more].mp3';
+  const each = await Promise.all([{ kind: 'start' }, { kind: 'late', what: 'its schedule' }, { kind: 'late', what: '' }, { kind: 'file', what: 'station' }, { kind: 'sound', what: 'silence 4' }, { kind: 'sound', what: 'start NotSupportedError' }, { kind: 'recording', what: NAME }, { kind: 'archive', what: '' }, { kind: 'slow', what: '' }, { kind: 'locked', what: '' }].map((x) => tell({ ...ONE, ...x })));
+  check('each kind of failure has its own, a recording by its name in the Archive', each.every((x) => x === 204) && (await told()).faults.filter((f) => f.n === 1).length >= 10 && (await told()).faults.some((f) => f.what === NAME), [each, await told()]);
+  await dawn();
+  const many = await Promise.all(Array.from({ length: REPORTS + 10 }, () => tell({ ...ONE, kind: 'slow', what: '' }))), full = (await told()).days[0];
+  check('a day takes so many and no more', many.every((x) => x === 204) && full.n === REPORTS, full);
+  await sleep((KEPT * DAY + 1) * 1000);
+  const then = await told();
+  check('and once its time is up, a day is forgotten', !then.faults.length && !then.days.length, then);
+})();
 
 const a = await radio('whodunit'); await sleep(1400);
 check('someone alone at a station is told one', last(a) === '1', a.told);
@@ -48,6 +76,9 @@ check('one that goes quiet is let go of, and those that send a word each while a
 const crowd = await Promise.all(Array.from({ length: 12 }, () => radio('gramophone'))); await sleep(1400);
 check('with no room left, one more is turned away, and the rest are counted right', crowd.filter((r) => r.open).length === 10 && crowd.filter((r) => r.open).every((r) => last(r) === '10' && r.on === 'gramophone'), [crowd.filter((r) => r.open).length, crowd.map(last)]);
 for (const r of [a, c, ...crowd]) if (r.open) r.off();
+
+await reports;
+
 process.kill(-dev.pid);
-console.log(failed ? `${failed} checks of the listener count failed` : 'all the checks of the listener count passed');
+console.log(failed ? `${failed} checks of the program failed` : 'all the checks of the listener count and the error reports passed');
 process.exit(failed ? 1 : 0);

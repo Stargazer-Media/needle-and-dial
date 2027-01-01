@@ -26,9 +26,11 @@ Worker with one Durable Object.
 
 It counts radios, not people: one person with the radio on in two places is two.
 
-**What it knows.** Which station each connection is on, for as long as that connection lasts. It writes nothing down, its logs
+**What it knows.** Which station each connection is on, for as long as that connection lasts. It writes none of it down, its logs
 are off (`observability`, in `listeners/wrangler.jsonc`), and it never looks at an address. So there's no history of who listened
 to what, nor of how many: that would be something new, and the privacy policy would have to say so first.
+
+The same program takes the radio's error reports, which it does count and keep for a month: [faults.md](faults.md).
 
 **Who can use it.** It answers only pages at the site's own address. That keeps other sites out, but not somebody who writes a
 program to pass for one, who could make a number look bigger than it is.

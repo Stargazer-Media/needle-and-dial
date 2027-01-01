@@ -2,14 +2,18 @@
 // How many are listening to each station right now (docs/listeners.md): a small program that runs at Cloudflare, as a Worker
 // and one Durable Object. A radio that's on holds a connection to it and says which station it's tuned to, and is told how
 // many are there, itself among them, each time that changes (src/page/10-company.js). That's all it's told and all it
-// knows, and it writes nothing down: a connection that ends takes what it said with it.
+// knows, and it writes nothing down: a connection that ends takes what it said with it. The radio's error reports come to
+// the same program, and are a matter of their own (faults.js).
 import { DurableObject } from 'cloudflare:workers';
+import { Faults, faults } from './faults.js';
+export { Faults };
 
 const SITE = 'https://needleanddial.com'; // url, in src/site.json
 const STATION = /^[a-z0-9]{1,16}$/; // a station's key, in src/stations.json
 
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname === '/faults') return faults(request, env);
     if (request.headers.get('Upgrade') !== 'websocket') return new Response('Needle & Dial counts its listeners here. https://needleanddial.com/\n', { status: 426 });
     if (request.headers.get('Origin') !== SITE) return new Response(null, { status: 403 });
     return env.DIAL.get(env.DIAL.idFromName('dial')).fetch(request);

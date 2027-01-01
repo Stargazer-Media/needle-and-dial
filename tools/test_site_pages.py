@@ -8,7 +8,7 @@
    and the app's details, and no script but a line that each has, Updates' and the app's own few, and the visit counter
    (src/count.js), each by hash, and the script the counter loads. A branch's preview has no counter, nor do the build's
    other copies of the radio; and while the site counts visits, the privacy policy, the terms and About say so, as the
-   first two do of its listeners.
+   first two do of its listeners and of the radio's error reports.
 2. Each page names the site's others at its top and the fine print in its foot, and marks its own; every link to a page of
    the site, or to a place on one, finds it; a page the site doesn't list asks not to be indexed, and so does a branch
    preview's copy. So does every other page the build writes (a preview's radio, its listening page), and none takes a
@@ -179,6 +179,10 @@ for name, says in (('about', 'We count visits'), ('privacy', 'Cloudflare Web Ana
     check((says in text) == bool(SITE['analytics']) and not (SITE['analytics'] and re.search(r'is sent to us|(?:no|any|without) (?:analytics|tracking)', text)), f'{name}: what it says of counting visits isn\'t what the site does (analytics, in src/site.json)')
 for name, says in (('privacy', 'Counting listeners'), ('terms-of-use', 'how many are listening')):
     check((says in texts.get(name, '')) == bool(SITE['listeners']), f'{name}: what it says of counting listeners isn\'t what the site does (listeners, in src/site.json)')
+for name, says in (('privacy', 'Error reports'), ('terms-of-use', 'errors the radio runs into')):
+    check((says in texts.get(name, '')) == bool(SITE['faults']), f'{name}: what it says of error reports isn\'t what the site does (faults, in src/site.json)')
+kept = re.search(r'"KEPT": (\d+)', (ROOT / 'listeners' / 'wrangler.jsonc').read_text(encoding='utf-8'))[1]
+check(not SITE['faults'] or f'deletes the count after {kept} days' in texts['privacy'], f'privacy: the error reports\' counts are kept for {kept} days (KEPT, in listeners/wrangler.jsonc), and it says otherwise')
 
 # Every page of the build, those only a preview publishes too (audit C10: its listening page asked for a font from
 # Google, and had no noindex).

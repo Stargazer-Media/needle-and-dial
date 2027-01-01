@@ -960,7 +960,7 @@ def lean(html):
     return re.sub(r'(?ms)^<!--(?! SPDX-License-Identifier).*?-->\n', '', html)
 
 
-PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__ALERTS__', '__POPUPS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__KEEP__', '__LISTENERS__', '__PREVIEW__')
+PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__ALERTS__', '__POPUPS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__KEEP__', '__LISTENERS__', '__FAULTS__', '__PREVIEW__')
 
 
 def lifted(ink):
@@ -1065,12 +1065,21 @@ def with_counter(html):
     return html.replace('</head>', f"<script>\n{src.replace('__COUNT__', script_json(told)).strip()}\n</script>\n</head>", 1)
 
 
+def fault_script(build, live):
+    """What tells the site of a failure on a listener's device (src/faults.js, docs/faults.md), for the head of the radio's
+    page, with what it needs written in: where to (faults, in src/site.json; a preview's own, apart from the site's), the site's
+    address and the build's commit; or with null, if the site takes no reports."""
+    src = bare((ROOT / 'src' / 'faults.js').read_text(encoding='utf-8'))
+    assert src.count('__TO__') == 1, 'nowhere to write where the reports go'
+    return src.replace('__TO__', script_json({'at': SITE['faults'] if live else SITE['faults'].replace('.', '-preview.', 1), 'site': SITE['url'].rstrip('/'), 'build': build.split()[0]} if SITE['faults'] else None)).strip()
+
+
 def content_policy(html):
     """The page's content policy (audit S4): its own inline scripts and style by their SHA-256 hashes, and nothing
     else that runs: no inline handler, no other inline script, no eval, and no script from anywhere but the visit
     counter's, on a page that has one (with_counter). Images and fonts from the site; media from the site, the page's own
     sounds and the Archive; connections to the site and the Archive, to where the counter sends a visit, and, on the
-    radio's page, to where the listeners are counted (src/page/10-company.js). The
+    radio's page, to where the listeners are counted (src/page/10-company.js) and where it reports a failure (fault_script). The
     app's details and its worker (tools/app.py), and the site's other pages, which lie over the radio in the app
     (src/page/02-pages.js), from the site. No <base>, no form posts. Each built page has its own,
     since each carries its own script."""
@@ -1080,6 +1089,8 @@ def content_policy(html):
     assert scripts and styles, 'a page with no script or no style'
     counts, company = BEACON in html, re.search(r'const COMPANY = \{"at": ?"(wss://[a-z0-9.-]+)/"', html)
     assert bool(company) == bool(SITE['listeners'] and 'const COMPANY = ' in html), 'listeners, in src/site.json, is not an address as the page needs it: wss://…/'
+    faults = re.search(r'const TO = \{"at": ?"(https://[a-z0-9.-]+/[a-z]+)"', html)
+    assert bool(faults) == bool(SITE['faults'] and 'const TO = ' in html), 'faults, in src/site.json, is not an address as the page needs it: https://…/faults'
     return '; '.join([
         "default-src 'none'",
         'script-src ' + ' '.join([*map(sha, scripts), *([BEACON] if counts else [])]),
@@ -1087,7 +1098,7 @@ def content_policy(html):
         "img-src 'self'",
         "font-src 'self'",
         f"media-src 'self' blob: {ARCHIVE}",
-        f"connect-src 'self' {ARCHIVE}" + (f' {COUNTS}' if counts else '') + (f' {company.group(1)}' if company else ''),
+        f"connect-src 'self' {ARCHIVE}" + (f' {COUNTS}' if counts else '') + (f' {company.group(1)}' if company else '') + (f' {faults.group(1)}' if faults else ''),
         "frame-src 'self'",
         "manifest-src 'self'",
         "worker-src 'self'",

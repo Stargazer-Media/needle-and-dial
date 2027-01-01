@@ -33,7 +33,7 @@ The code is open source, so a pull request can come from anyone, with changes to
 ## CI
 
 CI (`.github/workflows/ci.yml`) runs every check there is (`tools/ci.js`) on each push to `main` and each pull request.
-Since 29 December 2026 it does so in two jobs side by side (audit O20): `checks` has all but the eight that need Chrome, and
+Since 29 December 2026 it does so in two jobs side by side (audit O20): `checks` has all but the nine that need Chrome, and
 `chrome` has those. On `main` a third, `publish`, follows once both have passed. In one job a change took 25 minutes to
 reach the air.
 
