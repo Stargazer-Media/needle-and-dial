@@ -81,8 +81,16 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
     // Spacing across the week boundary (src/engine.js spacingBefore, tools/tails.js): the page's first week carries, by
     // Monday, what each program station started late in the week before each week it may build, as the committed
     // snapshots give it, so its schedules for those weeks are the snapshots' own, the same programs at the same times.
-    const dir = __dirname + '/../snapshots', weeks = require('./page_weeks.js').pageWeeks(__dirname + '/../dist/index.html', api).weeks;
+    const dir = __dirname + '/../snapshots', { weeks, raw, parts } = require('./page_weeks.js').pageWeeks(__dirname + '/../dist/index.html', api);
     const repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
+    // A station whose file is slow is off the air until it's in, whichever station it is: the page starts with the others, and
+    // one that counted as on the air with nothing to play stopped the page there (onAir, 1 January 2027).
+    raw.forEach((w, i) => {
+      for (const src of list[i].parts) {
+        const S = STATIONS.find((x) => x.key === parts[src].k), others = Object.assign({}, parts, { [src]: null });
+        if (S && onAir(S, loadSnapshots([api.assembleWeek(w, others)])[0].P)) bad(`${S.key} counts as on the air in the week of ${w.from} before its own file is in`);
+      }
+    });
     const mine = loadSnapshots(weeks), on = Object.keys(mine.before).map(Number), want = on.length ? spacingBefore(repo, Math.max(...on)) : {};
     // (A later week drafted brings its own too, kept in its snapshot: audit P7.)
     const k0 = mine[0].week, need = [k0, k0 + 1, k0 + 2].filter((w) => w >= api.FIRST.spacing);
