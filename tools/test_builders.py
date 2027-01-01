@@ -492,7 +492,7 @@ for n, (week, rows) in enumerate(laid_out):
     length = int((plan945.monday(day + plan945.datetime.timedelta(days=7)) - start).total_seconds())
     gone = sorted({f'{p[0]}/{p[1]}' for _, parts in rows for p in parts} - set(land_tapes))
     check(not gone, f'94.5: the week of {week} airs {len(gone)} recordings that are out of its list: {gone[:3]}')
-    for (at, parts), until in zip(rows, [r[0] for r in rows[1:]] + [length]):
+    for (at, parts), until in zip(rows, [*(r[0] for r in rows[1:]), length], strict=True):
         x = land_tapes.get(f'{parts[0][0]}/{parts[0][1]}')
         if not x:
             continue

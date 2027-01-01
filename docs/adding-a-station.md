@@ -170,7 +170,7 @@ To write a pop-up:
   `stations` are on the dial, so a launch that's hours late holds it back, but one that slips by a day or more needs the
   date moved, or nobody sees it.
 - Two or three of the same day share the box, in the file's order, as on Updates. With three in it every station is a stamp,
-  because posters would push the third's title out of sight, and closing the box closes all three.
+  so that a computer shows the three titles at once, since closing the box closes them all. A phone scrolls to the third.
 - Look it over with `?popup=840` after the page's address (`?popup=pirates,classics` for two), by day and by night, on
   a phone too. `tools/test_popups.js` opens each on nine screens, and those of a day together. It asks for a line to
   spare, since Safari may take one more for the same words than Chrome does.

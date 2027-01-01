@@ -19,6 +19,7 @@ import shows
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHORTEST, LONGEST = 480, 4 * 3600  # seconds: a shorter tape isn't a program, and a longer one is made two
+LABEL = 'oldschoolradiorips-', 9, 13  # one collector's uploads, each of which opens and closes with a spoken label of his own, and how many seconds that takes
 
 # Each station: its name, where it was, and the kind of station it was, which says when its tapes are on (plan945.py). One that
 # changed has the kinds by the year they end in.
@@ -200,23 +201,27 @@ def lengths():
 def tapes():
     """Every tape, as plan945.py and build.py take them: its station and kind, its day and hour (seconds after midnight in
     London, None where nothing gives it), who's on it, the stretches of its recordings with something on them, how long they
-    last, and the tapes that share a stretch with it. A program that came in several parts is one tape."""
+    last, the tapes that share a stretch with it, and whether it wishes anyone a merry Christmas or a happy New Year. A program
+    that came in several parts is one tape."""
     kept, dead, out, of = listed(), shows.quiet(), [], {}
     for ident, name, secs, st, day, at, title, *part in kept['tapes']:
         what = kind(st, day)
         if day.endswith('s'):  # only its decade is known
             day, title = '', f'{title} ({day})'
-        part, last, parts = part[0] if part else 0, out[-1] if out else {}, shows.sounding(ident, name, secs, dead)
+        head, tail = LABEL[1:] if ident.startswith(LABEL[0]) else (0, 0)
+        part, last, parts = part[0] if part else 0, out[-1] if out else {}, shows.sounding(ident, name, secs - tail, dead, head)
         if part > 1 and (last['part'], last['st'], last['day'], last['t']) == (part - 1, st, day, title) and shows.lasts(last['parts'] + parts) <= LONGEST:
             last['parts'] += parts
             last['part'] = part
         else:
             on = int(at[:2]) * 3600 + int(at[3:]) * 60 if at else None
-            out.append({'st': st, 'kind': what, 'day': day, 'on': on, 't': title, 'parts': parts, 'part': part, 'twins': set()})
+            out.append({'st': st, 'kind': what, 'day': day, 'on': on, 't': title, 'parts': parts, 'part': part, 'twins': set(), 'festive': False})
         of[f'{ident}/{name}'] = out[-1]
     for x in out:
         x['d'], x['key'] = shows.lasts(x['parts']), '/'.join(x['parts'][0][:2])
     for a, b in kept['twins']:
         of[a]['twins'].add(of[b]['key'])
         of[b]['twins'].add(of[a]['key'])
+    for a in kept['festive']:
+        of[a]['festive'] = True
     return [x for x in out if x['d'] >= SHORTEST]
