@@ -29,8 +29,8 @@ that branch, and commits what it made to it.
 
 - [ ] Its line in `src/stations.json`: `key`, `band`, `f`, `call`, `name`, `fmt`, `type` (`prog`, `music` or `feed`),
   `fill`, `say` (the line its voice audition reads), `motif` (its chime's three notes, after the voice in a break, and
-  alone until its announcer is recorded), `tune` (its interval signal), `rights` (its note in the About section),
-  `inks` and `face` (its poster's, step 4), and any rule of its own (`clock`, `longForm`, `songs`, `city`). A station
+  alone until its announcer is recorded), `tune` (its interval signal), `rights` (its credits on the
+  Stations page) and `note` (a line after them about what it plays, where that needs one), `inks` and `face` (its poster's, step 4), and any rule of its own (`clock`, `longForm`, `songs`, `city`). A station
   that should reach the page a week at a time from a given Monday takes `start`.
 - [ ] Its key in `ORDER` in `tools/ndlib.py`, so the build and the snapshots carry its catalog.
 - [ ] A catalog of a new shape needs reading in the engine (`parseCatalog` in `src/engine/03-catalog.js`, and `buildStation` for its kind),

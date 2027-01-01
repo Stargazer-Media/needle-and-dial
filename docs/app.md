@@ -18,14 +18,14 @@ Android Auto, widgets, reminders) is in the [README's roadmap](../README.md#road
 - **The install window's pictures**, `icons/app-*.webp`: two from a phone and one from a computer, of the page as
   built. When the look changes, take them again: `python3 tools/build.py && node tools/app_pictures.js`, and look at
   them.
-- **A page that says how**, `/app` (`the_app`, in `tools/site_pages.py`), for each kind of device. How it works, on the
-  radio's page, links it, and had the steps itself until 31 December 2026. Browsers built on Chrome's engine also offer to
+- **A page that says how**, `/app` (`the_app`, in `tools/site_pages.py`), for each kind of device. The line under the
+  radio links it; How it works had the steps itself until 31 December 2026. Browsers built on Chrome's engine also offer to
   install a site they find to be an app; the page keeps that offer for its Install button, which shows only while there's
   one, and the radio's page turns it down (`src/page/02-app.js`), so that nothing comes over the radio. Once the app is
   installed, the page says so in place of how to; and a tab with it that the browser moves into the app's window, as Chrome
   does on a computer, gives way to the radio there.
 
-In the app, How it works has a part called The app in place of that link (the style's `app-in` and `app-out`), the pages
+In the app, that link goes, and How it works has a part called The app instead (the style's `app-in` and `app-out`), the pages
 beside the radio leave the app's own page out of their top, a pull down at the top of the page doesn't load it again, which would turn the radio off, and the window's title leaves out
 the site's name, which the window has already. Pressing its icon while it's open brings it forward as it is, still
 playing (`launch_handler`); a link to a bank of presets, opened from elsewhere, is offered at its top as in a

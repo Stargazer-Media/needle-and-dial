@@ -65,9 +65,4 @@ function updateRadioLog() {
   const now = nowS();
   for (const li of $('#rlBody').querySelectorAll('li')) { const at = +li.dataset.at, end = +li.dataset.end; li.classList.toggle('now', at <= now && now < end); li.classList.toggle('past', end <= now); if (at <= now && now < end) li.setAttribute('aria-current', 'time'); else li.removeAttribute('aria-current'); }
 }
-function renderRights() { $('#rightsList').innerHTML = STATIONS.map(S => `<li><b>${S.call}${S.name === S.call ? '' : ' ' + esc(S.name)}:</b> ${esc(S.rights.replace('{pd}', () => pdYear(weekAt(nowS()))))}${S.note ? ' ' + esc(S.note) : ''}</li>`).join('') + '<li><b>Commercials:</b> from the Archive’s Old Time Radio Advertisements collection.</li>'; }
-renderRights();
-{ const beds = STATIONS.filter((S) => ANN[S.key] && ANN[S.key].bed); // the jingles' music, credited station by station
-  $('#jingleList').innerHTML = beds.map((S) => `<li><b>${S.call}:</b> ${esc(ANN[S.key].bed)}</li>`).join('');
-  $('#jinglesh').hidden = $('#jingleNote').hidden = !beds.length; }
 
