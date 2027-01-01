@@ -125,7 +125,7 @@ if (window.launchQueue) launchQueue.setConsumer(({ targetURL }) => {
   else if (to.pathname !== location.pathname && !LINK.test(short)) location.assign(to); else if (to.hash) { takeSharedBank(to.hash); if (LINKED.b) closePage(); }
 });
 setBand(R.band, true);
-setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === R.sleep); renderPresets(); drawDial(); drawEye(0); render(); renderLog();
+setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === R.sleep); renderPresets(); drawDial(); drawEye(0); showTime(); render(); renderLog();
 renderRadioLog();
 // A link to a place on this page lands once the wall and the log have filled in above it: the browser had aimed before that,
 // and with the page's glide (the style's landed) it stopped thousands of pixels short. A page loaded again goes back to where

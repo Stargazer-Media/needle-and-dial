@@ -160,6 +160,17 @@ const CHECKS = [
     return (!sought || await freq(page) !== 1700 || await scrolled(page) > 0) && `sought ${sought ? 'well' : 'elsewhere than ' + next}, then End went to ${await freq(page)}, scrolled ${await scrolled(page)} px`;
   }],
 
+  // The time at the top has seconds (the owner, 1 January 2027), and goes by the clock the programs go by: looked at in the
+  // middle of three seconds in a row.
+  ['the time at the top is right to the second', ['desk'], async ({ page }) => {
+    const seen = await page.evaluate(async () => {
+      const { clock } = window.SKY, out = [], now = () => Date.now() + clock.off + clock.shift;
+      for (let i = 0; i < 3; i++) { await new Promise((r) => setTimeout(r, 1500 - now() % 1000)); out.push([document.querySelector('#clock').textContent, new Date(now()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' })]); }
+      return out;
+    });
+    return seen.some(([says, is]) => says !== is) && seen.map(([says, is]) => `${says} at ${is}`).join('; ');
+  }],
+
   // The site's own pages leave the radio playing, and their way back leads to it.
   ['a page opened while the radio plays takes a tab of its own, and leads back to it', ['desk'], async ({ ctx, page }) => {
     await page.evaluate(() => { window.__same = true; });
@@ -176,7 +187,7 @@ const CHECKS = [
   }],
   ["on Stations, a station's poster and its Tune in each take the playing radio there", ['desk'], async ({ ctx, page }) => {
     await page.evaluate(() => { window.__same = true; });
-    const [apart] = await Promise.all([ctx.waitForEvent('page'), page.click('footer .pages a[href="stations"]')]); await apart.waitForLoadState();
+    const [apart] = await Promise.all([ctx.waitForEvent('page'), page.click('.parts a[href="stations"]')]); await apart.waitForLoadState();
     const went = [];
     for (const [way, f] of [['[data-key="laugh"] .to', 1240], ['[data-key="nocturne"] .rp', 89.5]]) { await apart.click(way); went.push(await until(async () => await freq(page) === f && await page.evaluate(() => window.__same && window.SKY.R.on), 4000)); }
     return !(went.every(Boolean) && ctx.pages().length === 2) && `it went ${went.map((x) => (x ? 'there' : 'elsewhere')).join(', then ')}, and is at ${await freq(page)} (${ctx.pages().length} tabs)`;
@@ -196,7 +207,7 @@ const CHECKS = [
     await page.click('.home'); await page.waitForFunction(() => window.SKY);
     return ctx.pages().length > 1 && `${ctx.pages().length} tabs`;
   }],
-  ...[['phone', 'apph'], ['tablet', 'warnh'], ['desk', 'how'], ['desk', 'dial']].map(([screen, id]) => [`a link to #${id} lands on it`, [screen], async ({ page, base }) => {
+  ...[['phone', 'sleeph'], ['tablet', 'log'], ['desk', 'how'], ['desk', 'dial']].map(([screen, id]) => [`a link to #${id} lands on it`, [screen], async ({ page, base }) => {
     await page.goto('about:blank'); await page.goto(base + '#' + id); await page.waitForFunction(() => window.SKY);
     const at = async () => (await boxOf(page, '#' + id)).y; let y0 = 1e9;
     for (let i = 0, y; i < 12 && (y = await at()) !== y0; i++) { y0 = y; await sleep(500); } // until the page has settled round it
