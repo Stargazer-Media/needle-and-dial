@@ -265,6 +265,8 @@ def week(tapes, monday_, on, given):
 
     fixed = [(r[0], r, None) for r in given] + [(at, row_of(at, x, 0), x) for at, x in anchors([x for x in tapes if id(x) not in aired], start, end, given, rests)]
     aired |= {id(x) for _, _, x in fixed if x}
+    lasts = {id(x) for x in tapes if x['day'] in LASTS}
+    able = {id(x) for x in tapes if id(x) in lasts and any(may(x, monday_ + datetime.timedelta(days=n)) for n in range(7))}
     fixed.sort(key=lambda f: f[0])
     rows, t, before, spent = [], 0, {'st': None, 'row': 0}, {}
 
@@ -280,9 +282,9 @@ def week(tapes, monday_, on, given):
             found = None
             for rest in range(REST, 1, -1):
                 pool = [y for y in tapes if id(y) not in aired and (rests(y) is None or rests(y) >= rest)]
-                last = sorted((y for y in pool if y['day'] in LASTS), key=lambda y: (rests(y) or 99, y['tie']), reverse=True)
-                kept = {id(y) for y in last[:max(0, min(1, A_WEEK - sum(y['day'] in LASTS for y in tapes if id(y) in aired)))]}
-                pool = [y for y in pool if y['day'] not in LASTS or id(y) in kept]
+                last = sorted((y for y in pool if id(y) in able), key=lambda y: (rests(y) or 99, y['tie']), reverse=True)
+                kept = {id(y) for y in last[:max(0, min(1, A_WEEK - len(lasts & aired)))]}  # one at a time, the longest rested
+                pool = [y for y in pool if id(y) not in lasts or id(y) in kept]
                 if (found := fill(pool, start, t, at if hard else t + SOFT, hard, before, spent, rests)) and found[1]:
                     break
             if not found or not found[1]:

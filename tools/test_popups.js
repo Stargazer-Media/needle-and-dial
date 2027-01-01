@@ -194,6 +194,14 @@ const CHECKS = [
     if (!await goes(page)) return 'still up after the press';
     return !await until(async () => { const r = await radio(page); return r.on && r.band === 'FM' && r.tuned === 'nocturne'; }) && `the radio is at ${JSON.stringify(await radio(page))}`;
   }],
+  // 840's, 94.5's and the weather's, of 11 January 2027, were the first three to share a box.
+  ["in a box of three every station is a stamp, two that share a frequency as well, and the third's title is in sight", async (v) => {
+    const page = await v.visit([pop('a', ['kotw', 'wemp'], 3600), pop('b', ['rocket'], 3000), pop('c', [], 2400)], { at: '?popup=a,b,c' }); await comes(page);
+    const off = differs(await box(page), { titles: ['The news of a', 'The news of b', 'The news of c'], posters: [], tunes: 3, stamps: ['Tune in to KOTW 840 AM Hometown Radio', 'Tune in to WEMP 840 AM News/Talk', 'Tune in to KRCT 900 AM Rocket'] });
+    if (off) return off;
+    const seen = await page.evaluate(() => ({ how: [...document.querySelectorAll('.pop-how')].map((x) => x.textContent), third: document.querySelector('#pop-h2').getBoundingClientRect().bottom < document.querySelector('.pop-foot').getBoundingClientRect().top }));
+    return differs(seen, { how: ['Press one to tune in.', 'Press it to tune in.'], third: true });
+  }],
   ["a feature's has a press that goes to it", async (v) => {
     const page = await v.visit([pop('a', [], -60, { link: ['See the Radio Log', '#log'] })]);
     await comes(page); await meant(page); await page.click('.pop-go'); await goes(page);
