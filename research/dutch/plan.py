@@ -48,7 +48,7 @@ SAME = 8 * 3600  # how long a station's same day runs on before it counts agains
 MOST = {'veronica': 10, 'amigo': 9, 'monique': 7}  # hours a day of one station, past which its tapes count for less: five for any other
 ONCE = 3 * 3600  # and the most of one station in a gap's run of tapes
 GAP = 0.5  # what a minute of a gap is worth, to the choice between leaving one and a tape with its hour
-PAST = 1.2  # and what one costs that a night's last tape runs into the morning, when the next day's have their hours
+MORNING = 5 * 3600  # how far into a day its first tape with its hour may be for the night before to end on it
 LOOK, BEAM = 50, 40  # how many tapes are tried after each in a gap, and how many ways through it are kept
 # Days that are their stations' own: Veronica's move from 192 meters to 538 (30 September 1972) and its last day (31 August
 # 1974), with Mi Amigo's of that day, the last before the law; the raid on Mi Amigo's tender (14 November 1975), its farewell to
@@ -291,11 +291,6 @@ class Plan:
             ahead = []
             for score, at, run in ways:
                 left = end - at
-                v = score - 0.03 * max(0, left) - PAST * max(0, -left) / 60
-                if (left <= WAIT or hard and left < 1500) and (best is None or v > best[0]):
-                    best = (v, run, at)
-                if left <= WAIT:
-                    continue
                 hour = clock(start, at + 1800, AMSTERDAM).hour
                 if hour not in looked:
                     looked[hour] = sorted(((w + suits(x, hour), x) for w, x in pool), key=lambda p: -p[0])
@@ -314,8 +309,14 @@ class Plan:
                     tried += 1
                     beside = x['st'] in (last, after if need >= left - WAIT else None)
                     v += 0.5 if x['brief'] and last == after == x['st'] else -0.2 if beside else 0
-                    gain = (need - cut) / 60 * v - 6 - cut / 60 * 0.3
-                    ahead.append((score + gain, at + need - cut, (*run, (at, x, 0, x['d'] - cut))))
+                    way = (score + (need - cut) / 60 * v - 6 - cut / 60 * 0.3, at + need - cut, (*run, (at, x, 0, x['d'] - cut)))
+                    over = end - way[1]
+                    if over <= WAIT or hard and over < 1500:  # this one's there: it takes no room from those on their way
+                        mark = way[0] - 0.03 * max(0, over) - 0.2 * max(0, over - 300)  # the jingles between two tapes last six minutes at most
+                        if best is None or mark > best[0]:
+                            best = (mark, way[2], way[1])
+                    if over > WAIT:
+                        ahead.append(way)
             if not ahead:
                 break
             ahead.sort(key=lambda w: -(w[0] - 1.1 * (w[1] - t) / 60))
@@ -325,12 +326,20 @@ class Plan:
                 if seen.get(k, 0) < 2 and len(ways) < BEAM:
                     seen[k] = seen.get(k, 0) + 1
                     ways.append(w)
-        return (list(best[1]), best[2]) if best and best[1] else None
+        return (list(best[1]), best[2]) if best else None
 
-    def stretch(self, start, t0, end, hard, spent, before):
-        """The rows from t0 to end: tapes with their hours, and others in the gaps."""
+    def stretch(self, start, t0, end, limit, spent, before):
+        """The rows from t0 to end: tapes with their hours, and others in the gaps. The night's last gap runs on to where the
+        next day's tapes with their hours begin, when that's in its first hours, unless the week ends first (limit)."""
+        hard = end == limit
         laid = self.timed(start, t0, end, hard, REST, before)
         out, now = [], {x['key'] for _, x, _, _ in laid}
+        over = laid[-1][0] + BREAK + LEAD + laid[-1][3] if laid else t0
+        if not hard and over < end - WAIT:
+            morning = self.timed(start, end, min(end + DAY, limit), end + DAY >= limit, REST, laid[-1][1] if laid else before)
+            if morning and morning[0][0] < end + MORNING:
+                end, hard = morning[0][0], True
+                now |= {x['key'] for _, x, _, _ in morning}
         for row in [*laid, None]:
             until = row[0] if row else end
             last, previous = not row, out[-1][1] if out else before
@@ -366,7 +375,7 @@ class Plan:
             until = stand[0] if stand else end
             while until - t > WAIT:
                 stop = min(until, ((t + WAIT) // DAY + 1) * DAY)
-                laid, at = self.stretch(start, t, stop, stop == until, spent, before)
+                laid, at = self.stretch(start, t, stop, until, spent, before)
                 for a, x, into, run in laid:
                     rows.append([round(a), x['key'], round(into), round(run, 1)])
                 self.note(first, rows[-len(laid):] if laid else [])
