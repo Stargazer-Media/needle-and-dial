@@ -128,7 +128,7 @@ if (SOFTID != null) dlog(`the soft legal ID ${SOFTID ? 'on' : 'off'} in every we
 const STATIONS_ALL = STATIONS.slice(), LATE = new Map(), OFF = new Set();
 const snapFor = (w) => SNAPS.reduce((p, s) => (s.week <= w ? s : p), SNAPS[0]);
 const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
-const andList = (a) => (a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+const andList = (a) => (a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1]);
 // The years in the station table's lines that move at New Year's: {last} in the Gramophone's format line, the year of
 // the latest records it plays in week w, and {pd} in a rights line, the latest year whose recordings are in the US
 // public domain that week, 101 before the year the week starts in (tools/ndlib.py gramophone_crate).
@@ -241,7 +241,7 @@ function stationsBack() {
   STATIONS.splice(0, STATIONS.length, ...STATIONS_ALL.filter((S) => !OFF.has(S.key) && !LATE.has(S.key)));
   const box = $('#rows'), had = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.key : '';
   box.innerHTML = ''; // the rows again, the station in its place among them, and focus back where it was
-  drawDial(); renderPresets(); renderLog(); renderRadioLog(); renderRights(); render();
+  drawDial(); renderPresets(); renderLog(); renderRadioLog(); render();
   if (had) { const el = box.querySelector(`.row[data-key="${had}"]`); if (el) el.focus(); }
 }
 // Whether week w0 or a later one on the page brings a station: its records are in, or in a file still to come.

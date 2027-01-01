@@ -9,8 +9,13 @@ function setTitle(where, what, wrong) {
   if (document.title !== full) document.title = full;
   for (const [id, say] of [['#overCall', wrong ? '' : where || 'Off'], ['#overSay', wrong || what || '']]) if ($(id).textContent !== say) $(id).textContent = say;
 }
+// The time at the top, to the second (the owner, 1 January 2027), by the schedule's clock: it changes as each second begins.
+function showTime() {
+  const ms = nowS() * 1000; $('#clock').textContent = new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+  setTimeout(showTime, 1000 - ms % 1000);
+}
 function render() {
-  const now = nowS(); $('#clock').textContent = new Date(now * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const now = nowS();
   if (markRow.k !== TUNED) { markRow(); markPresets(); } const card = $('#card');
   if (!R.on) { setTitle('', '', SLEEP.offAt ? `The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.` : ''); card.dataset.key = ''; card.dataset.state = 'off'; card.innerHTML = `<div class="st-line"><span class="call">Off</span><span class="st-fmt">${((n) => COUNT[n] || n)(STATIONS.filter((S) => holds(S, nowS())).length)} stations are on the air right now.</span></div>${SLEEP.offAt ? `<div class="ptitle">The sleep timer turned the radio off at ${fmtTime(SLEEP.offAt)}.</div><div class="pline">Press power to listen again. <a href="#sleeph">The sleep timer</a> is under How it works.</div>` : navigator.onLine === false ? '<div class="ptitle">This device is offline.</div><div class="pline">The programs come over the internet, so they’ll be back when it is.</div>' : ASKED && ASKED.band === R.band && Math.abs(ASKED.f - R.f[R.band]) < 0.01 ? `<div class="ptitle">Press power to hear ${esc(ASKED.fLabel)}.</div><div class="pline">The needle is there already. Static between stations is part of the experience.</div>` : '<div class="ptitle">Press power to warm up the tubes.</div><div class="pline">Then drag the dial or press a preset. Static between stations is part of the experience.</div>'}`; return; }
   const dialAt = fqOf(R.band, R.f[R.band]) + ' ' + (R.band === 'SW' ? 'MHz' : R.band); // as the poster has it
