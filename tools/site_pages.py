@@ -12,7 +12,8 @@ shared with it still leads there.
   updates.html    src/updates.json's posts, newest first, each from its day on, and the way to its RSS feed (tools/feed.py)
   stations.html   the stations in dial order, each with its poster, what it plays and a way to tune in, and beside that its
                   sources: every Archive upload it plays, linked, with the credit and licence its card shows
-                  (catalog/rights.json); the Jukebox's sides, too many to list, by their collection. Until 31 Dec 2026 it
+                  (catalog/rights.json); the Jukebox's sides, too many to list, by their collection. After them come the
+                  holidays' programs, by holiday and by station (HOLIDAYS), and the other credits. Until 31 Dec 2026 it
                   was Credits, with the sources alone (the owner: "The page will combine two functions: the station
                   directory and the credits")
   app.html        how to put the site on a phone or a computer as an app (docs/app.md), with a button for it where the browser
@@ -105,6 +106,8 @@ picture{display:block;max-width:54ch;margin:12px 0 16px}.pic{display:block;max-w
 @media(hover:hover){.tune:hover .tk{translate:0 -2px}}.tune:active .tk{translate:0 1px}@media(max-width:543px){.tune,.tune:has(.stub+.stub){max-width:none}}
 @media(max-width:459px){.tune:has(.stub+.stub) .tk{display:grid;grid-template-columns:minmax(0,1fr) var(--go);height:auto}.tune:has(.stub+.stub) .stub{height:92px}.tune:has(.stub+.stub) .go{grid-area:1/2/3}}
 summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:inset 0 0 0 2px var(--rim);font-weight:700;cursor:pointer}
+/* A holiday's list on Stations: each station's name stays in sight while its own programs go by under it */
+.day h3{position:sticky;top:0;margin:0;padding:12px 0 8px;background:var(--grain) var(--paper);box-shadow:0 1px var(--rule)}.day ul+h3{margin-top:18px}.day .plain>li{padding-right:max(0px,100% - 62ch)}.day h3+.plain>li:first-child{border-top:0}.day li a{scroll-margin-top:60px} /* an upload of many recordings in lines no longer than 80 letters, under a rule right across */
 /* A station on Stations: its poster, as On the dial has it, with its frequency along the foot, and beside that its name, what
    it plays and the way to it, on the ink of that foot. Its credits are beside them, or under them where there's no room */
 [data-key]{--fl:var(--g);--tx:var(--k);--cl:var(--l);--small:var(--sday);--big:var(--day)}
@@ -145,12 +148,20 @@ def name_of(s):
     return s.get('tag') or s['name'] if s['name'] == s['call'] else s['name']
 
 
+def heading(s):
+    """A station as Stations heads what it has of it: its name and its place on the dial (the owner, 31 December 2026), which is
+    all the name that a station named by its number has; and its call letters where two share one, as 840's do."""
+    if s['name'] == s['call']:
+        return s['call']
+    return f"{s['name']} {s['f']:g}" + (f" {s['call']}" if s.get('sun') else '')
+
+
 def stations(k):
-    """The stations the pages tell of in schedule week k, in dial order: AM, FM and shortwave, each by frequency. Those on
-    the dial by the start it goes by (ndlib.on_dial), and any whose first week is the next, with its date (since): a
+    """The stations the pages tell of in schedule week k, in dial order: AM, FM and shortwave, each by frequency, and 840's two
+    as the day has them, KOTW and then WEMP. Those on the dial by the start it goes by (ndlib.on_dial), and any whose first week is the next, with its date (since): a
     page built one week is read the next. Before (audit C9, 21 Dec 2026) the pages listed every station in the table,
     840's two weeks before their first."""
-    return sorted((s for s in TABLE['stations'] if on_dial(s, k + 1)), key=lambda s: (BANDS.index(s['band']), s['f']))
+    return sorted((s for s in TABLE['stations'] if on_dial(s, k + 1)), key=lambda s: (BANDS.index(s['band']), s['f'], s.get('sun') == 'night'))
 
 
 def since(s, k):
@@ -340,14 +351,14 @@ INSTALL = """(() => { const get = document.getElementById('get'), app = matchMed
 
 
 def the_app():
-    return f"""<p class="lede">Needle &amp; Dial can be an app on your home screen, dock or taskbar: the same radio, in a window of its own, without the browser's bars. It comes straight from this site, not from an app store.</p>
+    return f"""<p class="lede">Needle &amp; Dial can be an app on your home screen, dock, or taskbar: the same radio, in a window of its own, without the browser's bars. It installs straight from this site, no app store needed.</p>
 <button type="button" class="getapp" id="get" hidden>Install the app</button><p id="say" role="status"></p>
 <h2>Android</h2>
-<p>Open the browser's menu and press Install app, or Add to home screen.</p>
+<p>Open your browser's menu and press Install app or Add to home screen.</p>
 <h2>iPhone and iPad</h2>
-<p>In Safari, press Share, then View More, then Add to Home Screen. Where there's no Share button, it's in the menu beside the address.</p>
+<p>In Safari, press Share, then Add to Home Screen. You may have to scroll down or press View More to see it. Where there's no Share button, it's in the menu beside the address.</p>
 <h2>Windows, or any computer with Chrome or Edge</h2>
-<p>Press the install button at the right end of the address bar.</p>
+<p>Press the install button at the right end of the address bar, or look for Install in the browser's menu.</p>
 <h2>Mac with Safari</h2>
 <p>In the File menu, choose Add to Dock.</p>
 <h2>Your presets</h2>
@@ -357,25 +368,27 @@ def the_app():
 # ---- The fine print ---------------------------------------------------------------------------------------------------
 # Each has the day its words last changed, by hand: both say that they get a new one when they do.
 def privacy():
-    return """<p class="lede">There's nothing here to sign up for or sign in to. Needle &amp; Dial has no analytics, no advertising and no cookies, and it runs no server of its own. Nothing you do on the site is sent to us.</p><p class="asof">As of December 31, 2026</p>
+    return """<p class="lede">Needle &amp; Dial has nothing to sign up for or sign in to. It has no advertising and no cookies. Nothing you do on the site is sent to us.</p><p class="asof">As of December 31, 2026.</p>
 <h2>What stays on your device</h2>
-<p>Your browser keeps a few settings in its local storage, so the radio comes back as you left it: the band and frequency you were tuned to, the volume and tone, the sleep timer's setting, your presets, when you first came here (what's new is announced only to those who knew the site before), which of those announcements you've closed, and how long your last five tune-ins took to load (the radio uses that to land on the schedule). With the event log turned on (<code>?debug=1</code> in the address), it keeps the log too. If you've installed the site as an app, the app also keeps a copy of the site's pages, pictures and schedule, so that it opens without a connection. None of this leaves your device unless you share it yourself: the log, or your presets as a link (Share, under the presets), which carries their frequencies and nothing else, after a # that browsers don't send to the site. Clearing the site's data in your browser removes all of it.</p>
-<h2>Who sees your address</h2>
-<p>Like any website's host, two services see your IP address. GitHub serves the site, and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The Internet Archive serves every recording you hear, and the radio checks with it from time to time that it is reachable. If you are signed in to the Archive in the same browser, it may tie these requests to your account (<a href="https://archive.org/about/terms.php">the Archive's terms and privacy policy</a>).</p>
+<p>Your browser keeps a few settings in its local storage, such as the station you were tuned to, the volume, and your presets, so that the radio comes back as you left it. It also notes when you first came here and which announcements you've closed (so that you see only new ones), as well as how long your recent tune-ins took to load (so that the radio lands on the schedule).</p>
+<p>If you turn on the event log, your browser keeps that, too. If you install the app, the app keeps a copy of the site's pages, pictures, and schedule, so that it can open without a connection.</p>
+<p>None of this leaves your device unless you share it yourself, by sending us the event log or by sharing your presets as a link, which carries only their frequencies. To remove all of it, clear the site's data in your browser and delete the app, if you have it.</p>
+<h2>Who sees your IP address</h2>
+<p>As with any website, the services that host this one see your IP address. GitHub serves the site and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The Internet Archive serves the recordings you hear. If you're signed in to the Archive in the same browser, it may tie them to your account (<a href="https://archive.org/about/terms.php">the Archive's terms and privacy policy</a>).</p>
 <h2>Reports</h2>
-<p>The Report link on the radio writes an email to reports@needleanddial.com in your mail app, with what was playing filled in: the station, the recording and the time into it, when it aired, and the site's version. Nothing is sent until you send it, and it's treated like any mail to the site's addresses, below.</p>
+<p>"Report by email" on the radio writes an email to reports@needleanddial.com in your mail app, with details of what was playing filled in. Nothing is sent until you send it, and it's treated like any mail to the site's addresses, below.</p>
 <h2>Email</h2>
-<p>Mail to the site's three addresses, <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>, <a href="mailto:reports@needleanddial.com">reports@needleanddial.com</a> and <a href="mailto:takedown@needleanddial.com">takedown@needleanddial.com</a>, is forwarded to the person who runs the site. They see your address and what you write, use them only to answer you and to act on what you report, and don't share them.</p>
+<p>Mail to the site's addresses, such as <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>, is forwarded to the person who runs the site. They see your address and what you write, use them only to answer you and to act on what you report, and don't share them.</p>
 <h2>Changes</h2>
-<p>If the site starts doing anything new with data (counting visits, say), this notice changes first, with a new date.</p>"""
+<p>If the site starts doing anything new with data (counting visits, say), this policy changes first, with a new date.</p>"""
 
 
 def terms():
-    return """<p class="lede">Needle &amp; Dial is a free, non-commercial radio site. It plays recordings from the Internet Archive on a fixed weekly schedule, charges nothing and carries no advertising.</p><p class="asof">As of December 31, 2026</p>
+    return """<p class="lede">Needle &amp; Dial is a free, non-commercial radio site. It plays recordings from the Internet Archive on a weekly schedule, charges nothing, and carries no advertising.</p><p class="asof">As of December 31, 2026.</p>
 <h2>The recordings belong to their owners</h2>
 <p>Needle &amp; Dial doesn't host them: each one streams from its page on the Internet Archive, and the radio's card links to that page. Where the Archive lists a license, the card names it, with the credit the license asks for. Listening here gives you no rights in a recording. To use one any other way, follow its license or ask whoever holds the rights.</p>
 <h2>What you'll hear</h2>
-<p>The recordings are of their time, and some carry its attitudes. The commercials among them are old ones, and nobody pays for them to play. The pirate stations (558, 87.9 and 6925) play pirate radio as it went out: some of it is crude or offensive, and Needle &amp; Dial endorses none of it. The newscasts and the weather are of a date gone by, which the card gives. An emergency alert is a test, or a notice or a warning from years ago, and says so. There's never one here for today: for that, go by your local stations and your phone. All of these, and the station announcements, are read by synthetic voices.</p>
+<p>The recordings are of their time, and some carry its attitudes. The commercials among them are old ones, and nobody pays for them to play. The pirate stations play pirate radio as it went out: some of it is crude or offensive, and Needle &amp; Dial endorses none of it. The newscasts and the weather are of a date gone by, which the card gives. An emergency alert is a test, or a notice or a warning from years ago, and says so. There's never one here for today: for that, go by your local stations and your phone. The newscasts, weather, alerts, and station announcements are all read by AI-generated voices.</p>
 <h2>As is</h2>
 <p>The site comes as it is, with no promise that it will be up, that a recording will play, or that the schedule will stay the same. A recording can drop off the air when the Archive removes it or when we take it down.</p>
 <h2>Rights holders</h2>
@@ -576,6 +589,11 @@ def days_of(ds):
     return f'{ds[0]}, and {len(ds) - 1} more'
 
 
+def of_whom(show, free):
+    """What follows a talk station's show's name: whose it is, or where it's from."""
+    return ', ' + show['a'] if free else ', ' + show['of'] if 'a' not in show else '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
+
+
 def uploads(key, c):
     """{item: [what of it the station plays]} for a station's library, in the order it lists them. One entry may
     instead be the line's whole label, as (link text, what follows it)."""
@@ -587,9 +605,6 @@ def uploads(key, c):
             add(s['i'], f"{n}: {s['e'][0].split('|')[2]}" if len(s['e']) == 1 else n)
     elif key == 'storytime':
         for s in c['s'] + c.get('p', []):
-            if s.get('n'):  # a book or a collection by its name (the holiday programs')
-                add(s['i'], f"{s['n']} ({s['a']})" if s.get('a') else s['n'])
-                continue
             for e in s['e']:
                 p = e.split('|')
                 add(s['i'], f"{p[2]} ({p[3]})" if len(p) > 3 and p[3] else p[2])
@@ -617,16 +632,15 @@ def uploads(key, c):
             p = e.split('|')
             add(p[0], f"{p[4]}, {p[5]} ({p[3]})" if p[5] else f"{p[4]} ({p[3]})")
     elif key == 'numbers':
-        for x in c['p'] + c['f'] + c.get('h', []):
+        for x in c['p'] + c['f']:
             for e in x['e']:
                 add(x['i'], e.split('|')[2])
     elif 'weeks' in c:  # a talk station's (ndlib.talk_week): each show, by its name and its host or where it's from, and the days of it that air
         days, free = {}, any(s.get('free') for s in TABLE['stations'] if s['key'] == key)  # a pirate's shows (87.9, 558) are other pirates', each with where it was
         for slot in (x for _, w in sorted(c['weeks'].items()) for x in w):
             show = c['sh'][slot['sh']]
-            by = ', ' + show['a'] if free else ', ' + show['of'] if 'a' not in show else '' if show['a'].split()[-1] in show['n'] else ' with ' + show['a']
             for p in slot['p']:
-                days.setdefault((p['i'], show['n'] + by), set()).add(p.get('dt') or slot.get('dt') or '')  # a recording may have a date of its own
+                days.setdefault((p['i'], show['n'] + of_whom(show, free)), set()).add(p.get('dt') or slot.get('dt') or '')  # a recording may have a date of its own
         for (i, show), ds in days.items():
             on = days_of(ds)
             add(i, show + (': ' + on if on else ''))
@@ -669,15 +683,199 @@ def credit_line(i, whats, rights):
         label, by = whats[0]
     else:
         label, by = short(whats, 2) if len(whats) > 1 else whats[0], ''
-    out = f'<li><a href="{ARCHIVE}{esc(i)}">{esc(label)}</a>' + (f', by {esc(by)}' if by else '')
+    return f'<li><a href="{ARCHIVE}{esc(i)}">{esc(label)}</a>' + (f', by {esc(by)}' if by else '') + licensed(i, rights, by, label) + '</li>'
+
+
+def licensed(i, rights, *said):
+    """The end of an upload's line, if it carries a Creative Commons license: its creator, unless the line has said so, and the
+    license, linked to its deed."""
     r = rights['items'].get(i)
-    if r:
-        name, deed = rights['licences'][r[0]]
-        who = r[1] if len(r) > 1 else ''
-        if who and not same(who, by) and not same(who, label):
-            out += f' · {esc(who)}'
-        out += f' · <a href="{esc(deed)}">{esc(name)}</a>'
-    return out + '</li>'
+    if not r:
+        return ''
+    (name, deed), who = rights['licences'][r[0]], r[1] if len(r) > 1 else ''
+    return (f' · {esc(who)}' if who and not any(same(who, x) for x in said) else '') + f' · <a href="{esc(deed)}">{esc(name)}</a>'
+
+
+# ---- The holidays -----------------------------------------------------------------------------------------------------
+# What the stations add for the holidays, in one part of Stations: a menu a holiday, in the year's order, and in each menu a list a
+# station, in dial order, so that it says which recording airs where (the owner, 31 December 2026: "merge the Christmas, New
+# Year's, Easter, and other holiday programming into a single heading", "noting which recording airs on each station"). The
+# same goes for every holiday to come ("future holiday programming lists are organized in the same fashion as the existing
+# ones"): docs/schedule.md has the rule, and tools/test_site_pages.py holds the page to it.
+def easter(y):
+    """Easter Sunday of a year, by the Gregorian rule, as research/easter/find.py has it."""
+    a, b, c = y % 19, y // 100, y % 100
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    n = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    month, day = divmod(h + n - 7 * ((a + 11 * h + 22 * n) // 451) + 114, 31)
+    return datetime.date(y, month, day + 1)
+
+
+def each(*days):
+    return lambda y: {datetime.date(y, m, d) for m, d in days}
+
+
+# The holidays with programs of their own, in the year's order; the sentence over the menus names them all. One whose programs
+# have been chosen gets its menu and its lists by naming their catalog here (a season, as Easter's: ndlib.SEASONS).
+# Each: its place on the page; its name; its programs' catalog, or None until they're chosen, and their kind there, where one
+# catalog has two holidays'; its days, in any year; and the words that a talk station's show about it has in its name.
+HOLIDAYS = [
+    ('new-years', "New Year's Day", 'holiday', 'ny', each((12, 31), (1, 1)), r"New Year"),
+    ('easter', 'Easter', 'easter', None, lambda y: {easter(y) + datetime.timedelta(n) for n in range(-3, 2)}, r'Easter(?!n)|Good Friday|Crucifixion|Resurrection|Shroud of Turin|Jesus'),  # Holy Thursday to Easter Monday
+    ('independence-day', 'Independence Day', None, None, each((7, 4)), r'Independence Day|(Fourth of|4th of) July|July 4'),
+    ('halloween', 'Halloween', None, None, each((10, 31)), r"Hallow"),
+    ('thanksgiving', 'Thanksgiving', None, None, lambda y: {datetime.date(y, 11, 28 - datetime.date(y, 11, 3).weekday())}, r'Thanksgiving'),  # the fourth Thursday of November
+    ('christmas', 'Christmas', 'holiday', 'xm', each((12, 24), (12, 25)), r'Christmas|Xmas'),
+]
+OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
+MONTH = {m[:3]: m for m in ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')}
+
+
+def heard(x):
+    """When a pirate's show was heard, from its line on the radio's card, the frequency and the hour left out: "6925 kHz USB ·
+    31 Dec 2024, 00:42 UTC" is December 31, 2024."""
+    x = ', '.join(' '.join(p.split()) for p in re.sub(r', \d\d:\d\d UTC', '', x).split(' · ') if 'kHz' not in p).replace('Heard ', 'heard in ')
+    x = re.sub(r'\b(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})\b', lambda m: f'{MONTH[m[2]]} {m[1]}, {m[3]}', x)
+    return re.sub(r'\b([A-Z][a-z]{2}) (\d{4})\b', lambda m: f'{MONTH.get(m[1], m[1])} {m[2]}', x)
+
+
+def heard_on(x):
+    """The same as a year, a month and a day, to sort by: 9999 where it has no year."""
+    day = re.search(r'\b(\d{1,2}) ([A-Z][a-z]{2}) \d{4}\b', x)
+    return (re.findall(r'\b(?:19|20)\d\d\b', x) or ['9999'])[-1], [*MONTH].index(day[2]) if day and day[2] in MONTH else 0, int(day[1]) if day else 0
+
+
+def told(name, recs):
+    """What a line says after its name: its recordings, each with its year or its writer, which comes once and first where all
+    of several have the same, and not at all where the name has it. A lone recording with the name's own title isn't told twice."""
+    recs = list(dict.fromkeys(recs))
+    of = {w for _, w in recs}
+    if len(recs) == 1 and recs[0][0] in ('', name):
+        return f', {recs[0][1]}' if not recs[0][0] else f' ({recs[0][1]})' if recs[0][1] else ''
+    if len(of) == 1 and (len(recs) > 1 or next(iter(of)) in name):
+        w = of.pop()
+        return ('' if not w or w in name else f' ({w})') + ': ' + '; '.join(t for t, _ in recs)
+    return ': ' + '; '.join(f'{t} ({w})' if w and t else t or w for t, w in recs)
+
+
+def book(titles):
+    """The book that several titles are chapters or parts of ("The Story of a Candy Rabbit, chapter 2: The Rabbit's New Home"),
+    and each without it; or None and the titles."""
+    cut = [re.fullmatch(r'(.+?), ((?:chapter|part) \d.*)', t) for t in titles]
+    return (cut[0][1], [m[2] for m in cut]) if len(cut) > 1 and all(cut) and len({m[1] for m in cut}) == 1 else (None, titles)
+
+
+SMALL = {'a', 'an', 'and', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with'}
+
+
+def cased(t, every=False):
+    """A title or a name with its words in capitals, or every one in small letters, as the others are written: "COLIN O'MORE"
+    is Colin O'More, and "church of the ascension choir" Church of the Ascension Choir. Initials and Part II stay."""
+    def word(m):
+        w, low = m[0], m[0].lower()
+        if low in SMALL and re.search(r'[\w,;-] ?$', t[:m.start()]) and t[m.end():m.end() + 1] != '.':
+            return low
+        if not (w.isupper() or re.match('Mc[A-Z]', w) or every) or re.fullmatch('[IVXO]+', w):
+            return w
+        return re.sub(r"^(mc|[dlo]['’])?(\w)", lambda c: (c[1] or '').capitalize() + c[2].upper(), low)
+    return re.sub(r"[^\W\d_]+(?:['’][^\W\d_]+)*", word, t) if every or any(len(w) > 3 and w.isupper() for w in re.findall(r'[^\W\d_]+', t)) else t
+
+
+def plainly(title, by):
+    """An old record's title and artists as its list has them, where the Archive's record of it has a disc's number ("216042 A
+    Christmas Eve [r 14575926]"), capitals, or every name in small letters and the last one first ("porter, steve ; …")."""
+    title = re.sub(r'^\d+ [AB] (.+?) \[r \d+\]$', r'\1', title)
+    if by and by == by.lower() and re.search('[a-z]', by) and not re.search(r'\d', by):
+        who = [cased(' '.join(reversed(re.sub(r' \[.*?\]', '', x).split(', '))), True) for x in by.split(' ; ')]
+        by = ' and '.join(who) if len(who) < 3 else f"{', '.join(who[:-1])}, and {who[-1]}"
+    return cased(title), cased(by)
+
+
+def programs(key, c, kind=None):
+    """What a station adds for a holiday, from its part of the season's catalog: {(name, upload): what the line says after the
+    name}, each name a series, a book, a record, a work, a band or a pirate. kind is the holiday's in Christmas and New
+    Year's one catalog, where most are Christmas's unless they say, and every concert is New Year's Eve's."""
+    lines, recs = {}, {}
+    mine = lambda p, at=99: kind in (None, (p[at] if len(p) > at else '') or 'xm')  # noqa: E731
+    if key in OTR:
+        for s in c.get('s', []) + c.get('c', []):
+            for p in (e.split('|') for e in s['e']):
+                if mine(p, 4):
+                    recs.setdefault((s['n'], s['i']), []).append((p[2], p[3]))
+    elif key == 'storytime' and mine([]):
+        for s in c['s'] + c.get('p', []):
+            es = [e.split('|') for e in s['e']]
+            name, titles = book([re.sub(r' - Read by \w+$', '', p[2]) for p in es])
+            for p, title in zip(es, titles, strict=True):
+                name = s.get('n') or name
+                if name:
+                    recs.setdefault((name, s['i']), []).append((title, p[3]))
+                else:
+                    lines[p[2], s['i']] = f' ({p[3]})'
+    elif key in ('gramophone', 'jukebox'):
+        for p in (e.split('|') for e in c['e']):
+            if mine(p, 7 if key == 'gramophone' else 8):
+                title, by = plainly(p[4], p[5])
+                lines[title, p[0]] = (f', {by}' if by else '') + f' ({p[3]})'
+    elif key == 'nocturne' and mine([]):
+        for w in c['w']:
+            lines[f"{surname(w['c'])}: {w['n']}", w['i']] = f" ({w['p']})"
+    elif key == 'tapers' and kind != 'xm':
+        for s in c['s']:
+            lines[s['a'], s['i']] = ''.join(f', {x}' for x in (taped(s['d']), s.get('v')) if x)
+    elif key == 'numbers':
+        for x in c['p']:
+            for p in sorted((e.split('|') for e in x['e']), key=lambda p: heard_on(p[3])):
+                if kind in (None, x.get('k')):
+                    recs.setdefault((p[2], x['i']), []).append(('', heard(p[3])))
+    if key in OTR:  # a series' recordings in order of their dates, and their years
+        recs = {n: [(t, d[:4]) for t, d in sorted(rs, key=lambda r: r[1] or '9')] for n, rs in recs.items()}
+    return lines | {(name, i): told(name, rs) for (name, i), rs in recs.items()}
+
+
+def on_the_day(s, c, days, named):
+    """A talk station's programs for a holiday, which are in its weeks with all its others: the shows made on the holiday, or
+    named for it, that it plays within a week or so of it. In the form of programs()."""
+    recs, free = {}, s.get('free')
+    for week, slots in sorted(c['weeks'].items()):
+        for slot in slots:
+            on = datetime.date.fromisoformat(week) + datetime.timedelta(slot['a'] // 86400)
+            if not any(abs((on - d).days) <= 8 for y in (on.year, on.year + 1) for d in days(y)):
+                continue
+            show = c['sh'][slot['sh']]
+            for p in slot['p']:
+                made, title = p.get('dt') or slot.get('dt') or '', p['e'].split('|')[2]
+                if re.search(named, f"{show['n']} {title}") or re.fullmatch(r'\d{4}-(?!00)\d\d-(?!00)\d\d', made) and datetime.date.fromisoformat(made) in days(int(made[:4])):
+                    recs.setdefault((show['n'] + ('' if free else of_whom(show, free)), p['i']), []).append((title, taped(made)))
+    return {(name, i): told(name, rs) for (name, i), rs in recs.items()}
+
+
+def holidays(k, rights):
+    """Stations' part on the holidays: a sentence that names them, and a menu for each that has its programs."""
+    names = [x[1] for x in HOLIDAYS]
+    out = [f"""<h2 id="holiday">Holiday programming</h2><p>Beyond what's listed above, Needle &amp; Dial airs themed programming for these American holidays: {', '.join(names[:-1])}, and {names[-1]}. Each has its own list, sorted by station, once its programs are chosen.</p>"""]
+    for at, name, season, kind, days, named in HOLIDAYS:
+        added, lists, ups = season and catalog(season) or {}, [], set()
+        for s in stations(k) if added else []:
+            c, lines = catalog(s['key']) or {}, {}
+            if 'weeks' in c:
+                lines = on_the_day(s, c, days, named)
+            elif s['key'] == 'numbers' and 'numbers' not in added:  # its Christmas and New Year's shows are in its own catalog
+                lines = programs('numbers', {'p': c.get('h', [])}, kind)
+            elif s['key'] in added:
+                lines = programs(s['key'], added[s['key']], kind)
+            if lines:
+                ups |= {i for _, i in lines}
+                order = sorted(lines.items(), key=lambda x: (re.sub(r'^\W*(the |an? )?', '', x[0][0].casefold()), x[1], x[0][1]))
+                same = {}  # the uploads whose lines would say the same: each says which of them it is
+                for (n, i), rest in order:
+                    same.setdefault((n, rest), []).append(i)
+                lists.append(f'<h3>{esc(typeset(heading(s)))}</h3><ul class="plain">' + ''.join(
+                    f'<li><a href="{ARCHIVE}{esc(i)}">{esc(n)}</a>{esc(rest)}{f", {at + 1} of {len(ids)}" if len(ids) > 1 else ""}{licensed(i, rights, n)}</li>'
+                    for (n, rest), ids in same.items() for at, i in enumerate(ids)) + '</ul>')
+        if lists:
+            out.append(f'<details class="day" id="{at}"><summary>{esc(typeset(name))}: {len(ups):,} uploads</summary>' + ''.join(lists) + '</details>')
+    return ''.join(out)
 
 
 # A station listed before its first week says when it comes on the air, and ON_AIR puts the way to it there from that moment,
@@ -687,12 +885,12 @@ ON_AIR = "for (const day of document.querySelectorAll('[data-from]')) if (day.da
 
 def entry(s, k, last):
     """A station as the directory has it: its poster, with its frequency along the foot, as On the dial's are on the radio's
-    page; and beside that its name, what it plays, and the way to it or, before its first week, its day. The poster is the
+    page; and beside that its name and its number (heading), what it plays, and the way to it or, before its first week, its day. The poster is the
     way to it too, for a hand: a screen reader and the Tab key have the one link, and the heading says what's on the poster."""
-    at, day, name = f'./#{s["f"]:g}', since(s, k), esc(typeset(name_of(s)))
+    at, day, name = f'./#{s["f"]:g}', since(s, k), esc(typeset(heading(s)))
     poster = f'<b>{esc(s["call"])}</b><i>{esc(flabel(s))}</i>'
     poster = f'<div class="rp" aria-hidden="true">{poster}</div>' if day else f'<a class="rp" href="{at}" tabindex="-1" aria-hidden="true">{poster}</a>'
-    where = flabel(s) if s['name'] == s['call'] else f'{s["call"]}, {flabel(s)}'
+    where = flabel(s) if s['name'] == s['call'] else s['band'] if s.get('sun') else f'{s["call"]} {s["band"]}'
     wait = f'<p class="from" data-from="{int(week_start(date_week(s["start"])).timestamp())}">On the air from <span class="nb">{day}</span></p>' if day else ''
     return (f'<header data-key="{esc(s["key"])}">{poster}<h2 id="{esc(s["key"])}">{name}<span class="sr">, {esc(where)}</span></h2><p>{esc(typeset(s["fmt"].replace("{last}", str(last))))}</p>'
             f'{wait}<a class="to" href="{at}"{" hidden" if day else ""}>Tune in<span class="sr"> to {name}</span></a></header>')
@@ -702,7 +900,7 @@ def directory(k, pd, last):
     listed = stations(k)
     rights = json.loads((ROOT / 'catalog' / 'rights.json').read_text(encoding='utf-8'))
     out = ['<p class="lede">Here\'s every station on the dial, what it plays, and where its recordings come from. They stream from the <a href="https://archive.org/">Internet Archive</a>, '
-           'and each station lists the uploads it plays, with the credit and the license of any that has them. The <a href="#ads">other credits</a>, from commercials to jingles, come after the stations.</p>']
+           'and each station lists the uploads it plays, with the credit and the license of any that has them. The radio shows both as each one plays. <a href="#holiday">Holiday programming</a> and the <a href="#ads">other credits</a>, from commercials to jingles, come after the stations.</p>']
     for s in listed:
         c = catalog(s['key'])
         if not c:
@@ -721,7 +919,7 @@ def directory(k, pd, last):
     ads = catalog('ads')
     if ads:
         ups = uploads('ads', ads)
-        out.append('<h2 id="ads">Commercials</h2><p>Vintage commercials between the programs on the old-time radio stations, most of them from the 1940s to the 60s.</p>'
+        out.append('<h2 id="ads">Commercials</h2><p>Vintage commercials between the programs on the old-time radio stations, most of them from the 1940s to the ’60s.</p>'
                    f'<details><summary>{len(ups):,} uploads</summary><ul class="plain">' + ''.join(credit_line(i, w, rights) for i, w in ups.items()) + '</ul></details>')
     jm = ROOT / 'audio' / 'jingles' / 'manifest.json'
     beds = {st['key']: st['bed'] for st in (json.loads(jm.read_text(encoding='utf-8'))['stations'] if jm.exists() else [])
@@ -748,40 +946,14 @@ def directory(k, pd, last):
         out.append('<h2 id="alerts">The emergency alerts</h2><p>The warnings are the National Weather Service\'s own, in the public domain and shortened for the air, '
                    'from the bulletins kept by the <a href="https://mesonet.agron.iastate.edu/">Iowa Environmental Mesonet</a> at Iowa State University. '
                    'The tests use the words the FCC and Los Angeles County gave stations for theirs. '
-                   'The computer\'s voice of 1999 is made with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a>, and that of 2007 and 2010 with Kokoro.</p>')
-    seen = set()
-    for s in listed:
-        c = catalog(s['key'])
-        if c and s['key'] != 'jukebox':
-            seen.update(uploads(s['key'], c))
-    keys = {s['key'] for s in TABLE['stations']}
-    for name, head, lede in (('holiday', "Christmas and New Year's", "The holiday programs the stations add from December 14 to New Year's Day, beyond the uploads above."),
-                             ('easter', 'Easter', 'The programs, records and poems the stations add for Palm Sunday, Holy Week and Easter, beyond the uploads above.')):
-        extra = {}
-        for key, v in (catalog(name) or {}).items():
-            if key not in keys or key == 'jukebox':  # a season's own tables (its days, its set times); the Library of Congress's sides, credited as one
-                continue
-            if key == 'nocturne':
-                ups = uploads('nocturne', {'w': v['w'], 'i': '', 'fi': '', 'f': []})
-                ups.pop('', None)
-            elif key == 'numbers':
-                ups = uploads('numbers', {'p': v['p'], 'f': []})
-            elif key in ('gramophone', 'tapers', 'storytime'):
-                ups = uploads(key, v)
-            else:
-                ups = uploads('whodunit', {'s': v.get('s', []) + v.get('c', [])})
-            for i, w in ups.items():
-                if i not in seen:
-                    extra.setdefault(i, []).extend(w)
-        if extra:
-            out.append(f'<h2 id="{name}">{esc(typeset(head))}</h2><p>{esc(typeset(lede))}</p>'
-                       f'<details><summary>{len(extra):,} uploads</summary><ul class="plain">' + ''.join(credit_line(i, w, rights) for i, w in extra.items()) + '</ul></details>')
+                   'The computer\'s voices are made with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> and Kokoro.</p>')
+    out.append(holidays(k, rights))
     faces = [f'{esc(s["call"])}\'s are {esc(s["face"])}' for s in listed]
-    out.append('<h2>Voices and type</h2><p>The announcers are synthetic voices made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0).</p>'
+    out.append('<h2>Voices and type</h2><p>The announcers are AI-generated voices made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0).</p>'
                '<p>The site is set in Archivo. The call letters on each station\'s poster are drawn from a typeface of their own: ' + ', '.join(faces[:-1]) + f', and {faces[-1]}. '
                'All are under the SIL Open Font License but Special Elite, which is under the Apache License 2.0.</p>'
                f'<script>{ON_AIR}</script>')
-    return '\n'.join(out)
+    return re.sub(rf"\b({'|'.join(MONTH.values())}) (?=\d{{1,2}}, \d{{4}}\b)", '\\1\N{NO-BREAK SPACE}', '\n'.join(out))  # a line of a list never ends between a date's month and its day
 
 
 # ---- A station's address ---------------------------------------------------------------------------------------------
@@ -791,7 +963,7 @@ def addresses(k):
     on = {}
     for s in stations(k):
         on.setdefault(f"{s['f']:g}", []).append(s)
-    return {f: sorted(there, key=lambda s: s.get('sun') == 'night') for f, there in on.items()}
+    return on
 
 
 # In a folder, so that the address answers with a slash after it and without, and one with a point in it is no file's.
@@ -865,7 +1037,7 @@ def write_pages(dist):
         'updates': page('updates', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed),
         'stations': page('stations', 'Stations', 'The stations on Needle & Dial: what each one plays, how to tune in, and where its recordings come from.', directory(k, pd, last), listed),
         'app': page('app', 'The app', 'How to put Needle & Dial on your phone or computer as an app.', the_app(), listed),
-        'privacy': page('privacy', 'Privacy policy', 'What Needle & Dial keeps on your device, and who sees your address: its privacy policy.', privacy(), listed),
+        'privacy': page('privacy', 'Privacy policy', 'What Needle & Dial keeps on your device, and who sees your IP address: its privacy policy.', privacy(), listed),
         'terms-of-use': page('terms-of-use', 'Terms of use', 'The terms of use of Needle & Dial, a free radio site that plays recordings from the Internet Archive.', terms(), listed),
         '404': page('404', 'Nothing on this frequency', 'A page that isn\'t here.',
                     '<p class="lede">You\'ve been misled. There\'s nothing here. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False),
