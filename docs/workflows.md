@@ -20,8 +20,8 @@ The code is open source, so a pull request can come from anyone, with changes to
 
 - None of its runs starts until the owner approves it (Settings, Actions, General, "Require approval for all external
   contributors", since 24 Dec 2026). Look at what it changes in `.github/` and `tools/` before approving.
-- A run that starts has a token that can only read, and there are no stored secrets for it to find: the workflows use
-  none.
+- A run that starts has a token that can only read, and finds no stored secrets. The repository has one, the key that puts
+  the listener count's program at Cloudflare ([listeners.md](listeners.md)), and GitHub gives it to no fork's run.
 - It gets no preview and records no news or weather, and its runs share no group with this repository's, so they can't
   cancel a preview or a recording that's waiting (`preview.yml`, `news.yml`, `weather.yml`).
 - Keep it so in a new workflow: a job that writes, or a group that runs share, first checks that a pull request's branch is
@@ -33,7 +33,7 @@ The code is open source, so a pull request can come from anyone, with changes to
 ## CI
 
 CI (`.github/workflows/ci.yml`) runs every check there is (`tools/ci.js`) on each push to `main` and each pull request.
-Since 29 December 2026 it does so in two jobs side by side (audit O20): `checks` has all but the seven that need Chrome, and
+Since 29 December 2026 it does so in two jobs side by side (audit O20): `checks` has all but the eight that need Chrome, and
 `chrome` has those. On `main` a third, `publish`, follows once both have passed. In one job a change took 25 minutes to
 reach the air.
 

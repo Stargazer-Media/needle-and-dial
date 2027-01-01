@@ -6,9 +6,10 @@
 # setting, not this file: Settings > Advanced Security > Dependabot alerts and Dependabot security updates.
 version: 2
 updates:
-  # The packages the checks use (package.json and package-lock.json): ESLint, Playwright, axe-core and the rest.
+  # The packages the checks use (package.json and package-lock.json): ESLint, Playwright, axe-core and the rest. And the one
+  # in listeners/, which puts the listener count at Cloudflare: its own workflow tries a newer one on the pull request.
   - package-ecosystem: npm
-    directory: /
+    directories: [/, /listeners]
     schedule:
       interval: weekly
       day: tuesday

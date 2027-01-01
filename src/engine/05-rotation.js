@@ -9,9 +9,12 @@ STATIONS.forEach((S) => { S.fRest = S.fLabel.indexOf(S.call + ' ') === 0 ? S.fLa
 // A station named for its frequency (6925, 87.9, 558) has no call letters of its own to show beside it: where the page would
 // give call letters and a name, it gives the name and what kind of station it is (tag).
 const nameOf = (S) => (S.name === S.call ? S.tag : S.name);
-// Whether a week's catalog gives a station anything to play: Mission Control's tapes, a music station's records,
-// 6925's shows (pool); the old-time radio stations always have theirs.
-const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.type === 'talk' ? talkSlots(S, P).length || (S.sun === 'day' ? (P['signon_' + S.key] || []).length : 0) : S.songs ? (P[S.songs] || []).length : S.pool ? (P[S.pool] || []).length : 1) > 0;
+// Whether a week's catalog gives a station anything to play: Mission Control's tapes, a music station's records, 6925's
+// shows (pool), the series, shows, works or stories of the others. Each station's come in a file of their own, and one that's
+// slow isn't in yet as the page starts: until 1 January 2027 a program station counted as having its own all the same, and
+// the page stopped there, building a week out of nothing.
+const PROGRAMS = { tapers: 'shows', nocturne: 'works', storytime: 'stories' }; // the old-time radio stations' go by their own keys
+const onAir = (S, P) => (S.type === 'feed' ? (P.tapes || []).length : S.type === 'talk' ? talkSlots(S, P).length || (S.sun === 'day' ? (P['signon_' + S.key] || []).length : 0) : (P[S.songs || S.pool || PROGRAMS[S.key] || S.key] || []).length) > 0;
 
 // spaced (spaceWeek): each new round of a station's programs starts with half of them that weren't among the last
 // round's final half, so none comes back sooner than half a round on (an old-time radio series' episodes, within

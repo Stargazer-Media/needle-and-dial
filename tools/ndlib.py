@@ -960,7 +960,7 @@ def lean(html):
     return re.sub(r'(?ms)^<!--(?! SPDX-License-Identifier).*?-->\n', '', html)
 
 
-PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__ALERTS__', '__POPUPS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__KEEP__', '__PREVIEW__')
+PLACEHOLDERS = ('__HEAD__', '__POSTERS__', '__ENGINE__', '__CATALOG__', '__ANNOUNCE__', '__RIGHTS__', '__ALERTS__', '__POPUPS__', '__FOLLOW__', '__BUILD__', '__DEBUG__', '__KEEP__', '__LISTENERS__', '__PREVIEW__')
 
 
 def lifted(ink):
@@ -1069,7 +1069,8 @@ def content_policy(html):
     """The page's content policy (audit S4): its own inline scripts and style by their SHA-256 hashes, and nothing
     else that runs: no inline handler, no other inline script, no eval, and no script from anywhere but the visit
     counter's, on a page that has one (with_counter). Images and fonts from the site; media from the site, the page's own
-    sounds and the Archive; connections to the site and the Archive, and to where the counter sends a visit. The
+    sounds and the Archive; connections to the site and the Archive, to where the counter sends a visit, and, on the
+    radio's page, to where the listeners are counted (src/page/10-company.js). The
     app's details and its worker (tools/app.py), and the site's other pages, which lie over the radio in the app
     (src/page/02-pages.js), from the site. No <base>, no form posts. Each built page has its own,
     since each carries its own script."""
@@ -1077,7 +1078,8 @@ def content_policy(html):
     scripts = [m.group(2) for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', html, re.S) if 'json' not in m.group(1)]
     styles = re.findall(r'<style>(.*?)</style>', html, re.S)
     assert scripts and styles, 'a page with no script or no style'
-    counts = BEACON in html
+    counts, company = BEACON in html, re.search(r'const COMPANY = \{"at": ?"(wss://[a-z0-9.-]+)/"', html)
+    assert bool(company) == bool(SITE['listeners'] and 'const COMPANY = ' in html), 'listeners, in src/site.json, is not an address as the page needs it: wss://…/'
     return '; '.join([
         "default-src 'none'",
         'script-src ' + ' '.join([*map(sha, scripts), *([BEACON] if counts else [])]),
@@ -1085,7 +1087,7 @@ def content_policy(html):
         "img-src 'self'",
         "font-src 'self'",
         f"media-src 'self' blob: {ARCHIVE}",
-        f"connect-src 'self' {ARCHIVE}" + (f' {COUNTS}' if counts else ''),
+        f"connect-src 'self' {ARCHIVE}" + (f' {COUNTS}' if counts else '') + (f' {company.group(1)}' if company else ''),
         "frame-src 'self'",
         "manifest-src 'self'",
         "worker-src 'self'",
