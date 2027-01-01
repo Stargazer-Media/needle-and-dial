@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 # The checks are one list, tools/ci.js, which npm run ci runs whole anywhere else (audit T7). Here two jobs share it, side
-# by side, each with a machine of its own, and publish waits for both: the checks that need no browser, and the six that
+# by side, each with a machine of its own, and publish waits for both: the checks that need no browser, and the seven that
 # need Chrome (audit O20, 29 Dec 2026: in one job after another they had grown from 11 minutes to 20 in three weeks, and a
 # takedown waits as long as anything else). Each check is a group in its step's log, a failure an annotation, and its
 # seconds are printed beside its usual (tools/ci-seconds.json). The limits leave room for growth, and a hung browser still

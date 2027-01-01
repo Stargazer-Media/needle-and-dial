@@ -62,7 +62,7 @@ the worker is installed it gives the browser a list of what to fetch without it
 
 | What | Where it comes from |
 |---|---|
-| The recordings, the announcements, jingles and newscasts, `version.json`, the clock's look at the site's time, the lock screen's pictures | The network, as if there were no worker |
+| The recordings, the announcements, jingles and newscasts, `version.json`, the clock's look at the site's time, the lock screen's pictures, and what the visit counter asks and sends ([runbook.md](runbook.md#counting-visits)) | The network, as if there were no worker |
 | The weeks, the stations' and the Jukebox's records, each station's "please stand by" | The copy, handed over by the browser without waking the worker, or else the site. Each file is named by what's in it, so the copy's is always the right one |
 | The pages, the typeface, the posters | The worker asks the site, and takes the copy's when the site can't be reached, has none to give or takes more than 4 seconds: 15 on a reload, when the newest is what was asked for |
 
