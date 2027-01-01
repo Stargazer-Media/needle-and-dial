@@ -24,9 +24,9 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   kotw      the recordings of the weeks being drafted for KOTW (research/kotw/clocks_sample.json, tools/kotw_week.py's
             --sample), and those chosen for 840's Easter, WEMP's too (research/easter/kotw_sample.json, wemp_sample.json);
             a ball game's with its pauses, where the legal ID stops it on the hour
-  pirates   what 87.9 and 558 play from this week to AHEAD weeks from now (catalog/fm879.json and am558.json, from
-            research/pirates/build.py), as a week of theirs is more than the Archive check could measure on its Saturday:
-            a recording longer than its slot with its pauses, to stop at one; and their short pieces
+  pirates   what 87.9, 558 and 94.5 play from this week to AHEAD weeks from now (catalog/fm879.json, am558.json and
+            fm945.json, from research/pirates/build.py), as a week of theirs is more than the Archive check could measure on
+            its Saturday: a recording longer than its slot with its pauses, to stop at one; and their short pieces
 
 Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
 """
@@ -41,7 +41,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist', 'measure-list.json')
 LIBRARIES = ('catalog', 'numbers', 'jukebox', 'gramophone', 'holiday', 'easter', 'otr', 'storytime', 'more', 'spots', 'kotw', 'pirates')
 OTR = ('whodunit', 'midnight', 'rocket', 'saddle', 'laugh')
-AHEAD = 3  # weeks of 87.9's and 558's to have measured before they come
+AHEAD = 3  # weeks of the AM and FM pirates' to have measured before they come
 
 
 def run(*cmd):
@@ -129,7 +129,7 @@ def write(library):
     elif library == 'pirates':
         files, pools, today = {}, [], datetime.datetime.now(datetime.timezone.utc).date()
         near = {(today + datetime.timedelta(days=n)).isoformat() for n in range(-6, 7 * AHEAD + 1)}
-        for key in ('fm879', 'am558'):
+        for key in ('fm879', 'am558', 'fm945'):
             lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
             for pool, groups in ((f'talk_{key}', [s['p'] for w, slots in lib['weeks'].items() if w in near for s in slots]), (f'talkfill_{key}', [[{'i': g['i'], 'e': e} for e in g['e']] for g in lib['fl']])):
                 pools.append(pool)
