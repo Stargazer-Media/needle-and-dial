@@ -188,8 +188,7 @@ function holdersCheck() {
   if (!was) return;
   dlog(`840 changes hands: now ${k}`);
   const box = $('#rows'), el = document.activeElement, had = el && box.contains(el) ? STATIONS.find((S) => S.key === el.dataset.key) : null;
-  box.innerHTML = '';
-  drawDial(); renderPresets(); renderLog(); render();
+  holdStill(() => { box.innerHTML = ''; drawDial(); renderPresets(); renderLog(); render(); });
   if (had) { const S = had.sun ? STATIONS.find((x) => x.sun && x.f === had.f && x.band === had.band && holds(x, t)) : had, row = S && box.querySelector(`.row[data-key="${S.key}"]`); if (row) row.focus(); }
 }
 setInterval(holdersCheck, 2000);
