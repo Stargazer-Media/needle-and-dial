@@ -33,9 +33,6 @@ $('#presets').addEventListener('click', (e) => { const b = e.target.closest('but
 // A station pressed by its name or its poster, in the Radio Log, on the dial's wall or in a pop-up: the radio on, the
 // needle on its way there, and the radio in view.
 function tuneIn(S) { if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: CALM.matches ? 'auto' : 'smooth', block: 'start' }); }
-$('#rlOpen').addEventListener('click', () => openLog(!RL.open));
-document.addEventListener('click', (e) => { if (e.target.closest('a[href="#log"]')) openLog(true); }); // the link under the radio, or a pop-up's: open before the page goes there
-addEventListener('hashchange', () => { if (location.hash === '#log') { openLog(true); $('#log').scrollIntoView(); } }); // from another tab, say; with the log shut, a tall window's page is too short for the browser to have got there by itself
 $('#rlDays').addEventListener('click', (e) => { const b = e.target.closest('button[data-day]'); if (!b) return; RL.day = +b.dataset.day; RL.early = RL.later = false; renderRadioLog(); $(`#rlDays button[data-day="${RL.day}"]`).focus(); });
 $('#rlStation').addEventListener('change', (e) => { RL.key = e.target.value; renderRadioLog(); });
 $('#rlBody').addEventListener('click', (e) => { const f = e.target.closest('.rl-fold'); if (f) { const k = f.classList.contains('rl-later') ? 'later' : 'early'; RL[k] = !RL[k]; renderRadioLog(); $('#rlBody .rl-' + k).focus(); return; } const b = e.target.closest('.rl-call'); if (!b) return; tuneIn(STATIONS.find((x) => x.key === b.dataset.tune)); });
@@ -129,7 +126,7 @@ if (window.launchQueue) launchQueue.setConsumer(({ targetURL }) => {
 });
 setBand(R.band, true);
 setTone(R.tone === 'am' ? 'am' : 'hifi'); setVol(R.vol); for (const b of document.querySelectorAll('#sleepSet button')) b.setAttribute('aria-pressed', b.dataset.sleep === R.sleep); renderPresets(); drawDial(); drawEye(0); showTime(); render(); renderLog();
-if (location.hash === '#log' || (history.state && history.state.log)) openLog(true);
+renderRadioLog();
 // A link to a place on this page lands once the wall and the log have filled in above it: the browser had aimed before that,
 // and with the page's glide (the style's landed) it stopped thousands of pixels short. A page loaded again goes back to where
 // it was. About has such links. #dial is the wall, On the dial, not the tuning dial, which is #tuneDial (the owner, 31 Dec

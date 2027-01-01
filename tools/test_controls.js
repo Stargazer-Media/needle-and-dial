@@ -147,21 +147,8 @@ const CHECKS = [
     await page.keyboard.press('Shift+Digit3'); await sleep(200); got.push(await on());
     return got.join() !== '2,2' && `the focus went to ${got.join(', then ')}`;
   }],
-  // The Radio Log waits behind its button, and nothing of it is drawn until it's asked for (the owner, 1 January 2027).
-  ['the Radio Log is shut, and its button opens it; a page loaded again has it as it was left', ['phone', 'desk'], async ({ page }) => {
-    const log = () => page.evaluate(() => [document.querySelector('#rlOpen').textContent, document.querySelector('#rlIn').getClientRects().length, document.querySelectorAll('#rlBody li').length > 20 || 'empty'].join(', '));
-    const again = async () => { await page.reload(); await page.waitForFunction(() => window.SKY); return log(); }, SHUT = 'Show the Radio Log, 0, empty', OPEN = 'Hide the Radio Log, 1, true';
-    const seen = [await log()]; await page.click('#rlOpen'); seen.push(await log(), await again()); await page.click('#rlOpen'); seen.push(await again());
-    return seen.join('; ') !== [SHUT, OPEN, OPEN, SHUT].join('; ') && seen.join('; ');
-  }],
-  ...[['phone', "the link under the radio", (page) => page.click('.parts a[href="#log"]')], ['desk', "another tab's link", (page) => page.evaluate(() => { location.hash = '#log'; })]].map(([screen, way, go]) => [`${way} to the Radio Log opens it and goes to its top, in a tall window too`, [screen], async ({ page }) => {
-    if (screen === 'desk') await page.setViewportSize({ width: 1850, height: 1980 });
-    await go(page); let y0 = 1e9; for (let i = 0, y; i < 12 && (y = (await boxOf(page, '#log')).y) !== y0; i++) { y0 = y; await sleep(400); }
-    const shown = await page.evaluate(() => document.querySelectorAll('#rlBody li').length > 20 && !document.querySelector('#rlIn').hidden);
-    return (!shown || Math.abs(y0) > 5) && `the log ${shown ? 'open' : 'shut'}, ${Math.round(y0)} px from the top`;
-  }]),
   ["the Radio Log's list of stations keeps its own keys", ['desk'], async ({ page }) => {
-    const f0 = await freq(page); await page.click('#rlOpen'); await page.focus('#rlStation');
+    const f0 = await freq(page); await page.focus('#rlStation');
     await page.keyboard.press('Space'); await sleep(150); await page.keyboard.press('Escape'); await page.keyboard.press('6'); await sleep(900);
     const on = await page.evaluate(() => window.SKY.R.on), f1 = await freq(page);
     return (!on || f1 !== f0) && (on ? `6 took the dial from ${f0} to ${f1}` : 'Space turned the radio off');

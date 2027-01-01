@@ -1,7 +1,7 @@
 // src/page/17-radio-log.js, part of the page's own script (audit M9): the Radio Log: the week ahead, by day and hour.
 // SPDX-License-Identifier: MPL-2.0
 /* ---------- Radio Log: the week ahead, by day and hour, like a newspaper's radio column ---------- */
-const RL = { open: false, day: 0, key: '', today: 0, early: false, later: false, turn: Infinity };
+const RL = { day: 0, key: '', today: 0, early: false, later: false, turn: Infinity };
 // About this many listings show at once: Today's from the present hour, another day's from the evening. A day with no
 // more than LOG_WHOLE (one talk station's) prints whole.
 const LOG_SOON = 40, LOG_WHOLE = 60, LOG_EVENING = 19;
@@ -13,16 +13,7 @@ function logUntil(from, to) {
   for (let k = weekAt(from); k <= weekAt(to - 1); k++) if (k > on && !DRAFTED.has(k)) return weekStart(k) > from ? weekStart(k) : null;
   return to;
 }
-// It stays behind a button until somebody asks for it (the owner, 1 January 2027), and until then nothing of it is worked out
-// or drawn: a day is some 360 listings. A link to #log asks for it too. Open, it's open again when the page is loaded again,
-// as a newer build makes a page do by itself.
-function openLog(on) {
-  const was = RL.open; RL.open = on; $('#rlIn').hidden = !on; $('#rlOpen').setAttribute('aria-expanded', on); $('#rlOpen').textContent = (on ? 'Hide' : 'Show') + ' the Radio Log';
-  history.replaceState({ ...history.state, log: on }, '');
-  if (!was) renderRadioLog();
-}
 function renderRadioLog() {
-  if (!RL.open) return;
   RL.today = dayStart(0);
   const from = dayStart(RL.day), to = dayStart(RL.day + 1), sel = RL.key ? STATIONS.find((S) => S.key === RL.key) : null;
   // A redraw from elsewhere (a station's records arriving, 840 changing hands) keeps the keyboard where it was: on its
@@ -69,9 +60,8 @@ function renderRadioLog() {
 }
 // Marks what's over and what's on now, without redrawing (so keyboard focus stays put).
 function updateRadioLog() {
-  if (!RL.open) return;
   if (dayStart(0) !== RL.today) return renderRadioLog(); // past midnight: Today is a new day
-  if (nowS() >= RL.turn && !$('#rlIn').contains(document.activeElement)) return renderRadioLog(); // an hour is over
+  if (nowS() >= RL.turn && !document.querySelector('.radiolog').contains(document.activeElement)) return renderRadioLog(); // an hour is over
   const now = nowS();
   for (const li of $('#rlBody').querySelectorAll('li')) { const at = +li.dataset.at, end = +li.dataset.end; li.classList.toggle('now', at <= now && now < end); li.classList.toggle('past', end <= now); if (at <= now && now < end) li.setAttribute('aria-current', 'time'); else li.removeAttribute('aria-current'); }
 }

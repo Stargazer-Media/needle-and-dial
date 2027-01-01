@@ -209,7 +209,7 @@ h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:
 .rl-call{font-weight:800;border:0;background:none;color:inherit;padding:4px 0 0;margin:-4px 0;min-height:44px;align-self:stretch;display:flex;align-items:flex-start;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .rl-hour a{display:block;text-decoration:none;text-wrap:balance}@media(hover:hover){.rl-hour a:hover{text-decoration:underline}}
 .rl-t,.rl-len{display:block}.rl-len{font-size:14px}.rl-t{position:relative}.rl-t a::after{content:'';position:absolute;inset:-4px 0} /* a title's link is its whole row */
-.rl-fold{display:block;margin:0 0 20px}#rlOpen[aria-expanded="false"]{margin:0}.rl-hour li.past .rl-len::before{content:'Ended, '}.rl-hour li.now{background:var(--grain) var(--paper)}.rl-hour li.now .rl-len::before{content:'On now, '}
+.rl-fold{display:block;margin:0 0 20px}.rl-hour li.past .rl-len::before{content:'Ended, '}.rl-hour li.now{background:var(--grain) var(--paper)}.rl-hour li.now .rl-len::before{content:'On now, '}
 
 /* How it works, on plain paper, and the colophon in the key ink */
 .about{padding:72px max(var(--gut),(100% - 1240px)/2) 56px}.about h2{margin-bottom:22px}.how{columns:2 400px;column-gap:64px;orphans:3;widows:3}.how>div{break-inside:avoid}.how h3{text-wrap:balance}
@@ -410,16 +410,12 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 
 <section class="radiolog" id="log" aria-labelledby="rlh">
   <h2 id="rlh">Radio Log</h2>
-  <p class="note">Every program on every station for the week ahead, in your time zone.</p>
-  <button type="button" class="rl-fold" id="rlOpen" aria-expanded="false" aria-controls="rlIn">Show the Radio Log</button>
-  <div id="rlIn" hidden>
-    <p class="note">Press a station's call letters to tune in, or a title to open its page on the Internet Archive.</p>
-    <div class="rl-bar">
-      <div class="rl-days" id="rlDays" role="group" aria-label="Day"></div>
-      <label class="rl-pick">Station <span class="rl-sel"><select id="rlStation"></select></span></label>
-    </div>
-    <div id="rlBody"></div>
+  <p class="note">Every program on every station for the week ahead, in your time zone. Press a station's call letters to tune in, or a title to open its page on the Internet Archive.</p>
+  <div class="rl-bar">
+    <div class="rl-days" id="rlDays" role="group" aria-label="Day"></div>
+    <label class="rl-pick">Station <span class="rl-sel"><select id="rlStation"></select></span></label>
   </div>
+  <div id="rlBody"></div>
 </section>
 
 <section class="about" id="how" aria-labelledby="abouth">
@@ -447,7 +443,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 </section>
 </main>
 <div id="sr" class="sr" aria-live="polite"></div>
-<footer><div><nav class="pages" aria-label="Pages"><span><a href="about">About</a><a href="updates">Updates</a><a href="stations">Stations</a><a class="app-out" href="app">App</a></span><span><a href="https://archive.org/donate" target="_blank" rel="noopener">Donate to the Internet Archive</a><a href="https://ko-fi.com/needleanddial" target="_blank" rel="noopener">Tip Needle &amp; Dial</a></span></nav>Needle &amp; Dial is not affiliated with the Internet Archive. Station call letters are fictional. <a href="privacy">Privacy policy</a> · <a href="terms-of-use">Terms of use</a> · <a href="about#takedown">Takedown requests</a>.</div>
+<footer><div><nav class="pages" aria-label="Pages"><span><a href="about">About</a><a href="updates">Updates</a><a href="stations">Stations</a><a class="app-out" href="app">App</a></span><span><a href="https://archive.org/donate" target="_blank" rel="noopener">Donate to the Internet Archive</a><a href="https://ko-fi.com/needleanddial" target="_blank" rel="noopener">Tip Needle &amp; Dial</a></span></nav>Needle &amp; Dial is not affiliated with the Internet Archive. Station call letters are fictional. <a href="privacy">Privacy policy</a> · <a href="terms-of-use">Terms of use</a> · <a href="about#takedown">Takedown requests</a></div>
 __FOLLOW__</footer>
 </div>
 

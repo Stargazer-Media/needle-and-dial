@@ -56,7 +56,6 @@ function overPage(d) {
   });
 }
 function closePage(hash = '') {
-  if (hash === '#log') openLog(true);
   UNDER.at = document.getElementById(hash.slice(1));
   if (UNDER.at) { UNDER.at.scrollIntoView({ behavior: 'instant' }); UNDER.y = scrollY; }
   OVER.close();

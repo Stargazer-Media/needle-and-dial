@@ -800,7 +800,7 @@ async function weeksLater(browser) {
   if (!t.ok) problems.push('three days before the later week: the radio never started');
   else {
     if (t.later.length || (await has(t))) problems.push(`three days before the later week, the page asked for it as it started (${t.later.length} times)`);
-    await t.page.evaluate(() => { document.querySelector('#rlOpen').click(); document.querySelector('#rlDays button[data-day="3"]').click(); });
+    await t.page.evaluate(() => document.querySelector('#rlDays button[data-day="3"]').click());
     for (let i = 0; i < 50 && !(await has(t)); i++) await sleep(100);
     if (!(await has(t))) problems.push(`Monday in the Radio Log: the later week isn't in (asked for ${t.later.length} times)`);
     else if (t.later.length !== 1) problems.push(`Monday in the Radio Log: the later week asked for ${t.later.length} times, not once`);
@@ -872,7 +872,6 @@ async function radioLogUndrafted(browser) {
     return t;
   };
   const day = (t, k) => t.page.evaluate((k) => {
-    if (document.querySelector('#rlIn').hidden) document.querySelector('#rlOpen').click();
     document.querySelector(`#rlDays button[data-day="${k}"]`).click();
     const body = document.querySelector('#rlBody'), hour = [...body.querySelectorAll('.rl-hour')].find((e) => e.getClientRects().length); // every hour's listings, the folded ones hidden
     // Safari used to print the first hour's top a second time, over the line above the columns.
@@ -967,7 +966,7 @@ async function storyInParts(browser) {
   const t = await weeksPage(browser, {}, '&at=' + encodeURIComponent(new Date(found.at * 1000).toISOString())), { page } = t, problems = [];
   if (!(await started(page, 15000))) problems.push('the radio never started');
   else {
-    await page.evaluate(() => { document.querySelector('#rlOpen').click(); [...document.querySelectorAll('#rows .row')].find((el) => el.dataset.key === 'storytime').click(); });
+    await page.evaluate(() => [...document.querySelectorAll('#rows .row')].find((el) => el.dataset.key === 'storytime').click());
     await sleep(2500);
     const r = await page.evaluate(() => ({ row: document.querySelector('#rows .row[data-key="storytime"]').textContent.replace(/\s+/g, ' '),
       kick: (document.querySelector('#card .kicker') || {}).textContent || '', title: (document.querySelector('#card .ptitle') || {}).textContent || '',
