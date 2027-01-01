@@ -33,7 +33,7 @@ jobs:
       - name: Install the judges, on the CPU
         run: |
           python -m pip install -q uv
-          uv pip install -q --system --index https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match torch==2.9.1 torchaudio==2.9.1 transformers==4.57.3 speechbrain==1.0.3 "huggingface_hub<1" librosa soundfile numpy==2.2.6 requests
+          uv pip install -q --system --index https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match torch==2.8.0 torchaudio==2.8.0 transformers==4.57.3 speechbrain==1.0.3 "huggingface_hub<1" librosa soundfile numpy==2.2.6 requests
       - name: Score
         run: python research/dutch-voice/score.py "scores-${{ matrix.share }}.json" "${{ matrix.share }}/4"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
