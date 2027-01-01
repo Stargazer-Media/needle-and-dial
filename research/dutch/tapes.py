@@ -296,7 +296,8 @@ def minutes(span):
 
 def described(ident, path, secs, fix):
     """What a file is, by its name and what fixes.json has on it (fix): its row, or None for one that isn't this station's.
-    a and d: the second it starts at in the file, and how long it is. dow: the day of the week, where that's known."""
+    a and d: the second it starts at in the file, and how long it is. dow: the day of the week, where that's known; part: the part of
+    the day, where its voices say good evening and the like, but no hour."""
     name = path.split('/')[-1]
     key = fix.get('station') or station(ident, name)
     if not key:
@@ -310,7 +311,7 @@ def described(ident, path, secs, fix):
     called = fix.get('title') or title(name, hours) + (', never broadcast' if NEVER.search(spelled(name)) else '')
     when = day.isoformat() if day else fix.get('when', about(name))
     return {'st': key, 'i': ident, 'f': path, 'a': a, 'd': b - a, 'day': day.isoformat() if day else '', 'when': when, 'hours': hours, 'en': bool(english),
-            'hold': fix.get('hold', ''), 'dow': fix.get('weekday', day.weekday() if day else None), 't': called + (', in English' if english and 'English' not in called else '')}
+            'hold': fix.get('hold', ''), 'dow': fix.get('weekday', day.weekday() if day else None), 'part': fix.get('part', ''), 't': called + (', in English' if english and 'English' not in called else '')}
 
 
 def divided(row, programs):
@@ -324,7 +325,7 @@ def divided(row, programs):
 def cut(row):
     """A tape without its hours that's too long for one sitting, in equal parts."""
     n = -int(-row['d'] // LONGEST)
-    return [{**row, 'a': row['a'] + row['d'] * k // n, 'd': row['d'] * (k + 1) // n - row['d'] * k // n} for k in range(n)]
+    return [{**row, 'part': row['part'] if k == 0 else '', 'a': row['a'] + row['d'] * k // n, 'd': row['d'] * (k + 1) // n - row['d'] * k // n} for k in range(n)]
 
 
 def every():

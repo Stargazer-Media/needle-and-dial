@@ -63,9 +63,10 @@ line taken out. One that wishes a merry Christmas or a happy New Year goes into 
 `python3 research/pirates/plan945.py <Monday> <last Monday>` lays out the weeks from that Monday on afresh (about two seconds a
 week), leaving the ones before it, which may have been heard or drafted. Then `build.py`, as above.
 
-1562's are corrected in `research/dutch/fixes.json`, by a piece of the recording's name: its day, its hours, whose it is, or why
-it's out. `python3 research/dutch/plan.py --mend <Monday> <recording>` lays out the hours it had in a week, or `python3
-research/dutch/plan.py <Monday> <last Monday>` the weeks from that Monday on afresh. Then `python3 research/dutch/build.py`.
+1562's are corrected in `research/dutch/fixes.json`, by the recording's name: its day, its hours or the part of the day
+(`part`, where its voices wish a good evening but give no hour), whose it is, or why it's out. `python3 research/dutch/plan.py
+--mend <Monday> <recording>` lays out the hours it had in a week, or `python3 research/dutch/plan.py <Monday> <last Monday>`
+the weeks from that Monday on afresh. Then `python3 research/dutch/build.py`.
 
 ## What's made by hand, and how many weeks are left
 

@@ -139,7 +139,10 @@ def rested(weeks):
 
 
 def suits(x, hour):
-    """How well an hour suits a tape that doesn't give its own, by its show's name or its kind of station: about 1 at most."""
+    """How well an hour suits a tape that doesn't give its own, by what its voices wish (good evening), its show's name or its
+    kind of station: about 1 at most."""
+    if x['part']:
+        return 1.2 if hour // 6 == ('night', 'morning', 'afternoon', 'evening').index(x['part']) else 0.3
     if NIGHT.search(x['t']):
         return 1.1 if hour >= 23 or hour < 5 else 0.4
     if x['st'] in DANCE:
