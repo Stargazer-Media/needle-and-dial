@@ -6,11 +6,8 @@ A computer recorded Pirate Cat Radio's stream at its shows' hours, whether or no
 its recordings have next to nothing on them, and two hundred more start late, stop early or have a gap. The Archive draws two
 pictures of each recording, which show it without the sound being fetched. The waveform is as high as the recording is loud,
 its loudest at full height; the spectrogram's colors are loudness itself, in decibels under the loudest there is. Where the
-wave lies FLAT, or low beside the rest of it, or the spectrogram is a small file for having little on it, the spectrogram is
-read: a stretch with nothing over FLOOR from 300 Hz to 8 kHz is dead air, and so is one UNDER decibels below what's usual on
-its recording, a receiver's hiss with nobody on the air. No closer than that: 26 of 94.5's tapes with a stretch 14 to 26 under
-were listened to (1 January 2027), and one had hiss there. The rest had an interview, an advertisement or an MC turned down
-low. A recording without a spectrogram goes by its wave.
+wave lies FLAT, or the spectrogram is a small file for having little on it, the spectrogram is read: a stretch with nothing
+over FLOOR from 300 Hz to 8 kHz is dead air. A recording without a spectrogram goes by its wave.
 
   python3 research/pirates/quiet.py             the recordings in 87.9's and 558's weeks, and all of Pirate Cat's and 94.5's
   python3 research/pirates/quiet.py ITEM ...    those of these items
@@ -39,10 +36,8 @@ import ships  # noqa: E402
 
 LEAST = 45  # seconds
 FLAT, FLATTER = 10, 3  # the wave's height, of 200, that has the spectrogram read, and that is dead air where there's none
-LOW = .3  # and the share of its usual height that has it read
 SMALL = 215000  # bytes: a spectrogram with less has little on it
-FLOOR, UNDER = -78, 30  # dBFS: the recorder's own noise is near -100, and a quiet voice -60; and decibels
-USUAL = 60  # the percentile of a recording's columns that is its usual loudness: most have some quiet ones
+FLOOR = -78  # dBFS: the recorder's own noise is near -100, and a quiet voice -60
 PLOT, SIDE, PLOTS = 58, 86, ((32, 286), (290, 544))  # where the spectrogram's plots are: the columns left and right of them, and the rows of each channel's
 
 
@@ -101,11 +96,10 @@ def dead(ident, name, secs, small):
     stem = re.sub(r'(?i)\.mp3$', '', name)
     png = fetch(f'cors/{ident}/{stem}.png')
     wave = waves(png) if png else None
-    if small or wave is not None and runs(wave <= max(FLAT, np.percentile(wave, USUAL) * LOW), secs):
+    if small or wave is not None and runs(wave <= FLAT, secs):
         png = fetch(f'cors/{ident}/{stem}_spectrogram.png')
         if png:
-            loud = loudness(png)
-            return runs(loud < max(FLOOR, np.percentile(loud, USUAL) - UNDER), secs)
+            return runs(loudness(png) < FLOOR, secs)
         return runs(wave <= FLATTER, secs) if wave is not None else []
     return []
 
@@ -123,7 +117,7 @@ def main(items):
     todo, want = [], {ident: [f[:2] for f in item['files'] if (ident in items if items else ident.startswith('pirate-cat-radio-') or (ident, f[0]) in aired)] for ident, item in whole.items()}
     for ident, name, secs, *_ in land.listed()['tapes']:
         if not items or ident in items:
-            want.setdefault(ident, []).append((name, lasts.get((ident, name), secs)))  # its pictures are of all of it, past where land.json has its sound end
+            want.setdefault(ident, []).append((name, lasts.get((ident, name), secs)))  # its pictures are of all of it, and land.json may end it sooner
     for ident, files in want.items():
         if files:
             sizes = {f['name']: int(f.get('size') or 0) for f in json.loads(fetch(f'metadata/{ident}'))['files']}
