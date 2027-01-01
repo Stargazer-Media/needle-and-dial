@@ -126,6 +126,7 @@ footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24
 @media(max-width:899px){.text>section,.text:has(.rp)>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:108px}h2,.text header{position:static}.rss{margin-bottom:10px}header[data-key]{margin-bottom:18px}}
 @media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}.top ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}.top li:first-child{position:absolute;top:9px;right:var(--side)}
   .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}}
+@media(max-width:343px){header[data-key] h2{font-size:21px}} /* beside its poster, Gramophone is wider than what's left of the smallest phone's screen */
 @media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,.rp::before,.tk{forced-color-adjust:none}.rp b{aspect-ratio:auto;color:inherit;background:none;-webkit-mask:none;mask:none;text-align:center}}"""
 
 
