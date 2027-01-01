@@ -213,6 +213,22 @@ const CHECKS = [
     for (let i = 0, y; i < 12 && (y = await at()) !== y0; i++) { y0 = y; await sleep(500); } // until the page has settled round it
     return (y0 < -5 || y0 > 60) && `${Math.round(y0)} px from the top`;
   }]),
+  // On a slow line the radio starts with the stations whose records are in, and the others come on the wall above the log as
+  // theirs arrive (src/page/02-weeks.js, holdStill). Here all but four wait until the page has landed, in a browser that
+  // doesn't hold a page still by itself: Chrome does, most of the time.
+  ['a link to #log stays on it while stations come on the wall above', ['phone', 'tablet', 'desk'], async ({ ctx, page, base }) => {
+    let asked = 0, letIn; const landed = new Promise((ok) => { letIn = ok; });
+    await ctx.route(/\/(parts|jukebox)\//, async (r) => { if (asked++ >= 4) await landed; await r.continue(); });
+    await page.goto('about:blank'); await page.goto(base + '#log');
+    if (!await until(() => page.evaluate(() => !!window.SKY), 10000)) return "the radio doesn't start with four stations' records in";
+    const see = async () => [await page.evaluate(() => document.querySelectorAll('#rows .row').length), Math.round((await boxOf(page, '#log')).y)];
+    await page.evaluate(() => { for (const e of [document.documentElement, document.body]) e.style.overflowAnchor = 'none'; });
+    const [few, y0] = await see(); letIn();
+    await until(async () => (await see())[0] > few + 4, 6000); let seen = [];
+    for (let i = 0, now; i < 12 && String(now = await see()) !== String(seen); i++) { seen = now; await sleep(500); }
+    if (seen[0] <= few + 4) return `only ${seen[0]} stations on the wall, ${few} of them from the start`;
+    return (seen[1] < -5 || seen[1] > 60) && `${y0} px from the top with ${few} stations on the wall, ${seen[1]} px with ${seen[0]}`;
+  }],
   ['an old link to the privacy policy, #legal, goes to its page', ['desk'], async ({ page, base }) => {
     await page.goto('about:blank'); await page.goto(base + '#legal');
     return !await until(() => page.url() === base + 'privacy', 5000) && page.url();
