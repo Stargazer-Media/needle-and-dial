@@ -412,7 +412,15 @@ for (const S of STATIONS) {
 // determinism
 for (const S of STATIONS) { const a = JSON.stringify(build(S, 0, P)), b = JSON.stringify(all[S.key]); if (a !== b) bad(S.key + ' not deterministic'); }
 // week-to-week variety
-for (const S of STATIONS) { const w1 = build(S, 1, P); const same = w1.length === all[S.key].length && w1.every((g, i) => g.f === all[S.key][i].f); if (same) bad(S.key + ' week 1 identical to week 0'); }
+const laidOut = (S) => S.free && S.type === 'talk'; // 558, 87.9 and 94.5; 6925's programs go by turns
+for (const S of STATIONS) { if (laidOut(S)) continue; const w1 = build(S, 1, P); const same = w1.length === all[S.key].length && w1.every((g, i) => g.f === all[S.key][i].f); if (same) bad(S.key + ' week 1 identical to week 0'); }
+// Theirs is in the lineups themselves, of which this catalog has one each: played in both weeks above, it's the same tapes, and
+// where they leave nothing to fill, the same to the last piece (94.5's of 15 March 2027). So they're held to their whole year.
+for (const S of STATIONS.filter(laidOut)) {
+  const { weeks } = JSON.parse(fs.readFileSync(`${__dirname}/../catalog/${S.key}.json`, 'utf8')), airs = (w) => new Set(weeks[w].flatMap((sl) => sl.p.map((p) => p.i + '/' + p.e.split('|')[0])));
+  const mondays = Object.keys(weeks).sort(), again = mondays.slice(1).map((w, i) => { const was = airs(mondays[i]), on = [...airs(w)]; return [w, on.filter((x) => was.has(x)).length, on.length]; }).filter(([, n, of]) => n > of / 20);
+  if (mondays.length < 2 || again.length) bad(`${S.key}: ${mondays.length} weeks laid out, and these are on the week after too: ${again.map(([w, n, of]) => `${n} of the ${of} recordings in the week of ${w}`).join(', ')}`);
+}
 // scheduler API at a few instants
 const SCH = makeScheduler(P);
 const now = Date.UTC(2026, 10, 25, 5, 40) / 1000;
