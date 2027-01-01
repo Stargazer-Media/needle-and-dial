@@ -2187,7 +2187,7 @@
   },
   "1977-00-00-stuart-russell-caroline/1977 08 14 Caroline  2057-2200-RogerMathews-StuartRussell-HermandeGraaf-MarcJacobs-Flashback67.mp3": {
    "to": 4147,
-   "why": "its last 12 minutes are a carrier with nothing on it"
+   "why": "from there, past the hours in its name, there's a hum, and two minutes of talk too faint to follow"
   },
   "1969-03-02-sun-0000-0100-r-andorra-428m-daffy-don-allen-caroline-revival-hour/1972 12 22  Caroline-19721222-1332-1545-JeremyBender-PaulDubois-TestEnZenderUitval.mp3": {
    "to": 6377,
@@ -2208,6 +2208,34 @@
   "rni-26.07.70-top-30-show-with-andy-archer-superb-quality/RNI 25.06.70 Duncan Johnson.mp3": {
    "to": 3273,
    "why": "its last eight minutes are silent"
+  },
+  "1976-00-00-r-caroline-tony-allen-re-la-album-1-min/1976 03 28 Sun - R Caroline - Chris Elliott - Top 50 Album Show - 12th Birthday.mp3": {
+   "hours": [
+    1150,
+    1274
+   ],
+   "why": "he gives the time as 10 past 7, and says tonight, as it starts"
+  },
+  "caroline-05.11.90-final-neil-gates-show-superb-quality/Caroline 12.11.79 New Energy World Service with Mike Haggler SUPERB Quality!.mp3": {
+   "hours": [
+    840,
+    964
+   ],
+   "why": "he says 2 o'clock in Britain as it starts, and just after 4 at its end"
+  },
+  "1973-00-00-car-190-tony-allen-73-inc-child-in-time/1973 12 25  Nonstop Test 2.mp3": {
+   "hours": [
+    1140,
+    1200
+   ],
+   "why": "it starts by giving the time in Great Britain, 7 o'clock, and says later on this evening"
+  },
+  "laser-1987-02-03-0720-1400-various-djs/Laser disk 2/84.12.26  1930-1030  L558  Rick Harris & Holy Michaels.mp3": {
+   "hours": [
+    569,
+    631
+   ],
+   "why": "the 1930 in its name is 0930: he says good morning, and 10 o'clock in Britain 31 minutes in"
   }
  },
  "shows": {

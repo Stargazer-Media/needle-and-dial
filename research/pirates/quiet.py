@@ -8,8 +8,9 @@ pictures of each recording, which show it without the sound being fetched. The w
 its loudest at full height; the spectrogram's colors are loudness itself, in decibels under the loudest there is. Where the
 wave lies FLAT, or the spectrogram is a small file for having little on it, the spectrogram is read: a stretch with nothing
 over FLOOR from 300 Hz to 8 kHz is dead air. A recording without a spectrogram goes by its wave.
-The ships' tapes were made off the air, where a transmitter with nothing to say still hums, louder than FLOOR. Those
-stretches are in quiet.json apart ("hum"), each put there by hand once its pictures were looked at; --hum finds them.
+The ships' tapes were made off the air, where a transmitter with nothing to say still hums, louder than FLOOR. --hum lists
+the stretches that may be that. They go into quiet.json by hand ("hum"), once they've been heard (listen.json): on one, a
+panel talks quietly about the week's records, and another is the minute's silence Caroline kept for Radio London.
 
   python3 research/pirates/quiet.py             the recordings in the two stations' weeks, and all of Pirate Cat's
   python3 research/pirates/quiet.py ITEM ...    those of these items
@@ -108,7 +109,7 @@ def dead(ident, name, secs, small):
 
 
 def hums(ident, name, secs):
-    """The stretches of a ship's tape that may have nothing but its transmitter on them. Quiet music can look the same."""
+    """The stretches of a ship's tape that may have nothing but its transmitter on them. Quiet talk or music can look the same."""
     stem = re.sub(r'(?i)\.mp3$', '', name)
     png = fetch(f'cors/{ident}/{stem}.png')
     wave = waves(png) if png else np.zeros(1)
@@ -122,7 +123,7 @@ def hums(ident, name, secs):
 
 
 def listed():
-    """Prints the hums on 558's tapes that quiet.json hasn't yet, for somebody to look at and put in."""
+    """Prints the hums there may be on 558's tapes that quiet.json hasn't yet, to be listened to and put in."""
     whole, known = ships.whole(), shows.quiet()
     with open(os.path.join(HERE, 'weeks', 'am558.json'), encoding='utf-8') as f:
         aired = sorted({(r[1], r[2]) for rows in json.load(f).values() for r in rows})
