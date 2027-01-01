@@ -24,6 +24,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WHOLE = os.path.join(os.path.dirname(HERE), 'library', 'dutch_whole.json.gz')
 SHORTEST = 1200  # seconds: a shorter tape isn't a program
 LONGEST = 2.5 * 3600  # the most of a tape without its hours at a time
+AROUND = 150  # seconds either side of where two programs of a tape are said to meet that are searched for a pause (hear.py)
+EARLY, LATE = 60, 30  # and the most a program may begin before its hour by the tape's clock, and after, where no time signal says when that was
+PIP, SIGNAL = (0.7, 0.97), 7  # how long the pause between two pips of a time signal is, in seconds, and how long the signal
 
 ROSS, LAISSEZ = 'aboard the Ross Revenge', 'aboard the Laissez Faire'
 # Each station: its name, and where it broadcast from by the years it did (the last year of each). The announcer has a line for
@@ -329,6 +332,27 @@ def divided(row, programs):
     return [{**row, 'a': a, 'd': b - a, 'hours': [m, m + round((b - a) / 60)], 't': t, 'en': t.endswith('in English')} for (m, t), a, b in zip(starts, seconds, seconds[1:], strict=False)]
 
 
+def met(stretches, at, hours):
+    """Where a program is cut from the one before it, given the second at which they meet by its tape's clock. That's off by up to
+    two minutes, as tapes were changed: so it's where the hour's time signal begins, whose pips come a second apart, or else at
+    the quietest, longest and nearest of the pauses heard around there (hear.py), if there's one near enough not to lose how the
+    program opens. A tape without hours is parted at the best pause there is."""
+    around = [s['pauses'] for s in stretches if s['for'] == 'meet' and abs(s['at'] + AROUND - at) < AROUND]
+    pauses = sorted(around[0]) if around else []
+    pips = [p[0] for p in pauses if PIP[0] <= p[1] <= PIP[1]]
+    signal = max(([q for q in pips if 0 <= q - p <= SIGNAL and abs(q - p - round(q - p)) <= 0.15] for p in pips), key=len, default=[])
+    if hours and len(signal) > 1:
+        return round(signal[0], 1)
+    near = [p for p in pauses if not hours or -EARLY <= p[0] - at <= LATE]
+    return round(max(near, key=lambda p: p[2] + 4 * min(p[1], 3) - abs(p[0] - at) / (4 if hours else 15))[0], 1) if near else at
+
+
+def heard():
+    """What was heard of each tape (hear.py): {'item/file': [a stretch, ...]}."""
+    with open(os.path.join(HERE, 'heard.json'), encoding='utf-8') as f:
+        return json.load(f)
+
+
 def cut(row):
     """A tape without its hours that's too long for one sitting, in equal parts."""
     n = -int(-row['d'] // LONGEST)
@@ -336,9 +360,9 @@ def cut(row):
 
 
 def every():
-    """Every tape of a pirate's: a row for each, or for each of its programs or days where one file has several. lost: how many of
-    its seconds have nobody on them."""
-    fixed, silent = fixes(), dead()
+    """Every tape of a pirate's: a row for each, or for each of its programs or days where one file has several. Its key has the
+    second a program is said to begin at, and a the one it's cut at (met). lost: how many of its seconds have nobody on them."""
+    fixed, silent, listened = fixes(), dead(), heard()
     for ident, item in whole().items():
         for path, secs, _, private in item.get('files', ()):
             fix = fixed.get(f'{ident}/{path}', {})
@@ -348,10 +372,12 @@ def every():
                 own = {**fix, **part}
                 if not (row := described(ident, path, secs, own)):
                     continue
-                for x in divided(row, own['programs']) if 'programs' in own else [row] if row['hours'] else cut(row):
-                    lost = sum(max(0, min(z, x['a'] + x['d']) - max(a, x['a'])) for a, z in silent.get(f'{ident}/{path}', ()))
-                    if x['d'] - lost >= SHORTEST or fix.get('short'):
-                        yield {**x, 'lost': lost, 'key': f"{ident}/{path}" + (f"#{x['a']}" if x['a'] else '')}
+                rows = divided(row, own['programs']) if 'programs' in own else [row] if row['hours'] else cut(row)
+                cuts = [row['a'], *(met(listened.get(f'{ident}/{path}', ()), x['a'], row['hours']) for x in rows[1:]), row['a'] + row['d']]
+                for x, a, z in zip(rows, cuts, cuts[1:], strict=False):
+                    lost = sum(max(0, min(q, z) - max(p, a)) for p, q in silent.get(f'{ident}/{path}', ()))
+                    if z - a - lost >= SHORTEST or fix.get('short'):
+                        yield {**x, 'a': a, 'd': round(z - a, 1), 'lost': lost, 'key': f"{ident}/{path}" + (f"#{x['a']}" if x['a'] else '')}
 
 
 def place(key, day):

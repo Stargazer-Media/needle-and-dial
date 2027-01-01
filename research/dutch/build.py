@@ -34,6 +34,11 @@ def load(name):
         return json.load(f)
 
 
+def tenth(t):
+    """A second of a tape as the catalog has it: a whole one, or to a tenth where a program is cut at a pause (tapes.met)."""
+    return int(t) if t == int(t) else round(t, 1)
+
+
 def am1562():
     """The catalog: a tape a slot. A show is a station in one place, as Radio Mi Amigo on each of its ships."""
     known, sh, dead, weeks = {x['key']: x for x in tapes.every()}, {}, tapes.dead(), {}
@@ -48,7 +53,7 @@ def am1562():
             p, t = [], at + plan.BREAK
             for _, _, a, z in shows.sounding(x['i'], x['f'], x['a'] + x['d'], dead, x['a'] + into):
                 t += plan.LEAD + math.ceil(z - a)
-                p.append(pirates.entry(x['i'], x['f'], lasts[x['i'], x['f']], x['t'], a, z, t > until))
+                p.append(pirates.entry(x['i'], x['f'], lasts[x['i'], x['f']], x['t'], tenth(a), tenth(z), t > until))
             out.append({'a': at, 'e': until, 'sh': show, 'dt': x['when'], 'p': p})
         weeks[week] = out
     return {'k': 'am1562', 'sh': dict(sorted(sh.items())), 'fl': load('pieces.json')['pieces'], 'weeks': weeks}

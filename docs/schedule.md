@@ -579,6 +579,10 @@ station or the other"): a tape in Dutch says so in its title (`nl` in `research/
   first or last day, or of a raid, waits for its own date (`DAYS`), as Christmas's do: Veronica's last day, 31 August 1974, is
   on whole on that date. Roulette's last weekend as a pirate is on the weekend nearest its own. One made between 15 December
   and 6 January is on from 10 December to 15 January alone (`FESTIVE`), as 94.5's are.
+- **1562: one tape of half a day is several programs**, each in a slot of its own (`programs` in `fixes.json`). By the tape's
+  clock the next begins on the hour, but that's up to two minutes off, as tapes were changed. So each is cut from the one
+  before at the hour's own time signal, or else at a pause near it (`met` in `tapes.py`), from what a speech recognizer and its
+  pauses gave of every tape (`hear.py`, `heard.json`).
 - **1562: the list is made from the collectors' names** for their recordings (`tapes.py`), with what was put right by hand
   (`fixes.json`). Second copies are out, found by their sound (`copies.py`), and so are the stations while they held a license
   (Veronica from 1975 on), a tribute of 2001 and the reunions. So is what a tape has with nobody on it: a ship's empty carrier
