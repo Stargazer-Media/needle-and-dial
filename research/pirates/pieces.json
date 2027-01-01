@@ -1,5 +1,5 @@
 {
- "note": "The short pieces for what the weeks leave between recordings: the ships’ jingles, commercials and promotions for 558, Green Light Radio’s drops for 87.9. Each run: its item (i), its kind (k), and its files (e), \"file|seconds|title|year\", or \"file|seconds|title|year|from|to\" for a stretch of one.",
+ "note": "The short pieces for what the weeks leave between recordings: the ships’ jingles, commercials and promotions for 558, Green Light Radio’s drops for 87.9, a few of the land pirates’ own for 94.5. Each run: its item (i), its kind (k), and its files (e), \"file|seconds|title|year\", or \"file|seconds|title|year|from|to\" for a stretch of one.",
  "fm879": [
   {
    "i": "KGLRDrops",
@@ -116,6 +116,86 @@
     "Laser 1986/Laser 576 1986.12.02 0000-0002 - John Anthony - closedown.mp3|136|Laser Hot Hits: John Anthony closes down for the night|1986-12-02",
     "Laser disk 6/85.11.06  0000-0000  C576  Radio Caroline News Report.mp3|156|Radio Caroline: a news report|1985-11-06",
     "Laser disk 8/Laser 558 Eurosiege spoof promo - DTI Photo Studios (from laughingpoliceman-com, edited into prop.mp3|76|Laser 558: DTI Photo Studios, a Eurosiege spoof|1985"
+   ]
+  }
+ ],
+ "fm945": [
+  {
+   "i": "august-11-1971-radio-free-london",
+   "k": "ad",
+   "e": [
+    "August 11, 1971 Keep Right On To the end Of The Road.mp3|33|Radio Free London: Keep Right On to the End of the Road|1971-08-11",
+    "August 11, 1971 Radio Free London.mp3|60|Radio Free London, in 1971|1971-08-11"
+   ]
+  },
+  {
+   "i": "FTPRadio972Bristol",
+   "k": "ad",
+   "e": [
+    "FTPRadio-97.2-Bristol-AdvertisingPromo-1990.mp3|54|FTP Radio, Bristol: why to advertise on it|1990",
+    "FTPRadio-97.2-Bristol-ThemeTune-1990.mp3|232|FTP Radio, Bristol: its theme tune|1990",
+    "FTPRadio-97.2-Bristol-SoulfulD-Clip-1990.mp3|203|FTP Radio, Bristol: Soulful D|1990"
+   ]
+  },
+  {
+   "i": "kool-london",
+   "k": "ad",
+   "e": [
+    "1995-08_-_Coolhand_Flex,_Ron,_Five_O,_Moose,_Strings,_Gee_&_Navigator_@_Kool_London-320-3701833.mp3|90|Kool FM: Cool Hand Flex, Ron, Five-O, Moose and others|1995"
+   ]
+  },
+  {
+   "i": "70s-80s-radio-shows",
+   "k": "ad",
+   "e": [
+    "R Thameside xxxxxx Tony Vandyke.mp3|266|Thameside Radio: Tony Vandyke|",
+    "R Invicta 810616 #3 Tony Johns closedown.mp3|442|Radio Invicta: Tony Johns closes down for the night|1981-06-16",
+    "Radio Liberty - Peter St Crispian.mp3|457|Radio Liberty: Peter St Crispian|"
+   ]
+  },
+  {
+   "i": "scr-sheffield-community-radio",
+   "k": "ad",
+   "e": [
+    "SCR Special k shout.mp3|14|SCR, Sheffield: a shout from Special K|",
+    "SCR setting the pace.mp3|14|SCR, Sheffield: setting the pace|",
+    "SCR taste it.mp3|11|SCR, Sheffield: taste it|",
+    "SCR your listening to.mp3|19|SCR, Sheffield: you’re listening to SCR|"
+   ]
+  },
+  {
+   "i": "jj-shortwave-broadcast-19830728-0300-radio-dublin-international-ireland-f06a8a069430",
+   "k": "ad",
+   "e": [
+    "19830728_0300_Radio-Dublin-International_Ireland_6910.mp3|222|Radio Dublin, as shortwave carried it|1983-07-28"
+   ]
+  },
+  {
+   "i": "19860824-styc-963-am-88-fm-sk",
+   "k": "ad",
+   "e": [
+    "19840527_Radio_Sandymount_newspaper_review_John_Murray_Dave_Reddy_1150-1158_DR.mp3|428|Radio Sandymount, Dublin: John Murray and Dave Reddy on the newspapers|1984-05-27"
+   ]
+  },
+  {
+   "i": "radio4all-63170",
+   "k": "ad",
+   "e": [
+    "16-1-tales_of_the_raj_4a.mp3|316|Clockwork Wireless: a scene from Tales of the Raj|"
+   ]
+  },
+  {
+   "i": "RaveDownloads",
+   "k": "ad",
+   "e": [
+    "2003-07-27 - Rude 88.2 FM London - 320kbps - 16221114.mp3|405|Rude FM, on the air|2003-07-27"
+   ]
+  },
+  {
+   "i": "uk-raw-london-26_06_2017",
+   "k": "ad",
+   "e": [
+    "UK Raw London - 99.7 FM - Londres - 26.06.2017.mp3|380|UK Raw, London, on the air|2017-06-26"
    ]
   }
  ]

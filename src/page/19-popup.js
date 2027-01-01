@@ -29,14 +29,15 @@ function popsDue() {
 const popStamp = (S) => `<button type="button" data-tune="${S.key}" data-key="${S.key}"><span class="sr">Tune in to </span><b>${S.call}</b> <span class="kf1">${esc(S.fRest)}</span> <span class="kl">${esc(nameOf(S))}</span></button>`;
 const marked = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i>$1</i>'); // a show's title is written *so* there
 // One's words, and under or beside them its stations' posters, a press on which tunes in (840's two share a frequency, and
-// so a press), or its link to the feature on this page. More than two are a sheet of stamps, as the presets are.
-function popHTML(p, i) {
-  const at = new Map();
-  for (const S of p.newer ? [] : p.stations.map((k) => STATIONS_ALL.find((x) => x.key === k))) at.set(S.fLabel, [...(at.get(S.fLabel) || []), S]);
-  const many = at.size > 2, posters = [...at.values()].map((on) => (many ? popStamp(stationAt(on[0].band, on[0].f) || on[0]) : `<button type="button" class="pop-tune near" data-tune="${on[0].key}"><span class="pop-on">${on.map((S) => `<span class="rp" data-key="${S.key}"><b>${S.call}</b> <i>${esc(S.fLabel)}</i></span>`).join(' ')}</span> <span class="pop-go">Tune in</span></button>`));
+// so a press), or its link to the feature on this page. More than two are a sheet of stamps, as the presets are, and so are
+// any at all in a box of three: posters would push the third's title out of sight, and closing the box closes all three.
+function popHTML(p, i, all) {
+  const at = new Map(), full = all.length > 2;
+  for (const S of p.newer ? [] : p.stations.map((k) => STATIONS_ALL.find((x) => x.key === k))) at.set(full ? S.key : S.fLabel, [...(at.get(full ? S.key : S.fLabel) || []), S]);
+  const many = full || at.size > 2, posters = [...at.values()].map((on) => (many ? popStamp((!full && stationAt(on[0].band, on[0].f)) || on[0]) : `<button type="button" class="pop-tune near" data-tune="${on[0].key}"><span class="pop-on">${on.map((S) => `<span class="rp" data-key="${S.key}"><b>${S.call}</b> <i>${esc(S.fLabel)}</i></span>`).join(' ')}</span> <span class="pop-go">Tune in</span></button>`));
   const more = p.newer ? '<p>This comes with a new version of the site, which loads when you next turn the radio off. Loading it now turns the radio off.</p><button type="button" class="pop-go" data-load>Load it now</button>'
     : p.link ? `<a class="pop-go" href="${esc(p.link[1])}">${esc(p.link[0])}</a>` : '';
-  return `<section><div class="pop-say"><h2 id="pop-h${i}" tabindex="-1">${marked(p.title)}</h2><p id="pop-p${i}">${marked(p.text)}</p>${more}</div>${posters.length ? `<div class="pop-st${many ? ' presets' : ''}">${posters.join('')}${many ? '<p class="pop-how">Press one to tune in.</p>' : ''}</div>` : ''}</section>`;
+  return `<section><div class="pop-say"><h2 id="pop-h${i}" tabindex="-1">${marked(p.title)}</h2><p id="pop-p${i}">${marked(p.text)}</p>${more}</div>${posters.length ? `<div class="pop-st${many ? ' presets' : ''}">${posters.join('')}${many ? `<p class="pop-how">Press ${posters.length > 1 ? 'one' : 'it'} to tune in.</p>` : ''}</div>` : ''}</section>`;
 }
 function popLong() { // whether there's more than the window has room for, asked without the room at the end that being long gives it
   POP.classList.remove('long');
@@ -51,7 +52,7 @@ function popUp() {
   POPPED.up = due; POPPED.at = Infinity; // not drawn yet, which a slow phone can take longer over than POP_MEANT
   $('#popIn').innerHTML = due.map(popHTML).join('');
   POP.setAttribute('aria-labelledby', due.map((p, i) => 'pop-h' + i).join(' ')); POP.setAttribute('aria-describedby', due.map((p, i) => 'pop-p' + i).join(' '));
-  POP.classList.toggle('many', due.length > 1);
+  POP.classList.toggle('many', due.length > 1); POP.classList.toggle('full', due.length > 2);
   POP.showModal(); holdPage(); popLong(); $('#pop-h0').focus(); $('#popIn').scrollTop = 0; // on its title, not a button: a key meant for the radio presses nothing
   requestAnimationFrame(() => setTimeout(() => { POPPED.at = performance.now(); }));
   dlog(`the pop-up: ${due.map((p) => p.title + (p.newer ? ' (in a newer build)' : '')).join('; ')}`);

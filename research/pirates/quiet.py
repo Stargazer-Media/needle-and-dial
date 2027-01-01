@@ -12,11 +12,11 @@ The ships' tapes were made off the air, where a transmitter with nothing to say 
 the stretches that may be that. They go into quiet.json by hand ("hum"), once they've been heard (listen.json): on one, a
 panel talks quietly about the week's records, and another is the minute's silence Caroline kept for Radio London.
 
-  python3 research/pirates/quiet.py             the recordings in the two stations' weeks, and all of Pirate Cat's
+  python3 research/pirates/quiet.py             the recordings in 87.9's and 558's weeks, and all of Pirate Cat's and 94.5's
   python3 research/pirates/quiet.py ITEM ...    those of these items
 
-It writes quiet.json: shows.py lays 87.9's weeks out around the dead air, and build.py leaves it out of 558's. It reads
-archive.org alone, and needs numpy and Pillow.
+It writes quiet.json: shows.py lays 87.9's weeks out around the dead air, land.py 94.5's, and build.py leaves it out of
+558's. It reads archive.org alone, and needs numpy and Pillow.
 """
 import concurrent.futures
 import io
@@ -34,6 +34,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import land  # noqa: E402
 import ships  # noqa: E402
 import shows  # noqa: E402
 
@@ -143,12 +144,16 @@ def main(items):
     aired = {(r[1], r[2]) for rows in weeks['am558'].values() for r in rows} | {(p[0], p[1]) for rows in weeks['fm879'].values() for r in rows for p in r[1]}
     with open(os.path.join(HERE, 'quiet.json'), encoding='utf-8') as f:
         kept = json.load(f)
-    todo, sizes = [], {}
-    for ident, item in whole.items():
-        want = [f for f in item['files'] if (ident in items if items else ident.startswith('pirate-cat-radio-') or (ident, f[0]) in aired)]
-        if want:
-            sizes[ident] = {f['name']: int(f.get('size') or 0) for f in json.loads(fetch(f'metadata/{ident}'))['files']}
-            todo += [(ident, f[0], f[1], sizes[ident].get(re.sub(r'(?i)\.mp3$', '_spectrogram.png', f[0]), SMALL) < SMALL) for f in want]
+    with open(os.path.join(HERE, '..', '..', 'catalog', 'measurements.json'), encoding='utf-8') as f:
+        lasts = {(x['id'], x['f']): x['dur'] for x in json.load(f)['files'] if x.get('pool') == 'talk_fm945' and x.get('dur')}
+    todo, want = [], {ident: [f[:2] for f in item['files'] if (ident in items if items else ident.startswith('pirate-cat-radio-') or (ident, f[0]) in aired)] for ident, item in whole.items()}
+    for ident, name, secs, *_ in land.listed()['tapes']:
+        if not items or ident in items:
+            want.setdefault(ident, []).append((name, lasts.get((ident, name), secs)))  # its pictures are of all of it, and land.json may end it sooner
+    for ident, files in want.items():
+        if files:
+            sizes = {f['name']: int(f.get('size') or 0) for f in json.loads(fetch(f'metadata/{ident}'))['files']}
+            todo += [(ident, name, secs, sizes.get(re.sub(r'(?i)\.mp3$', '_spectrogram.png', name), SMALL) < SMALL) for name, secs in files]
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         for (ident, name, *_), found in zip(todo, pool.map(lambda x: dead(*x), todo), strict=True):
             kept['dead'].pop(f'{ident}/{name}', None)

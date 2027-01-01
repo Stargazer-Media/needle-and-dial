@@ -65,8 +65,8 @@ workflow and the alerts', it also runs on a branch that changes its script. A
 push to a branch named after one no longer starts it, so a stale branch can't set off a whole measuring run (audit
 O4).
 
-The measuring also starts by itself every Tuesday at 08:53 UTC, on `main`, for the recordings 87.9 and 558 play in the
-next three weeks: some 300 hours of sound a week, which is more than Saturday's Archive check has time to measure. A
+The measuring also starts by itself every Tuesday at 08:53 UTC, on `main`, for the recordings 87.9, 558 and 94.5 play in
+the next three weeks: some 450 hours of sound a week, which is more than Saturday's Archive check has time to measure. A
 Tuesday that GitHub skips loses nothing, because each run takes whatever of the three weeks is still to measure.
 
 ## The machines that listening and measuring may hold

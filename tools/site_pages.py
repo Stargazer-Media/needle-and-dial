@@ -965,9 +965,10 @@ def directory(k, pd, last):
                    'The computer\'s voices are made with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> and Kokoro.</p>')
     out.append(holidays(k, rights))
     faces = [f'{esc(s["call"])}\'s are {esc(s["face"])}' for s in listed]
+    apache = [f for f in ('Special Elite', 'Permanent Marker') if any(s['face'] == f for s in listed)]
     out.append('<h2>Voices and type</h2><p>The announcers are AI-generated voices made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0).</p>'
                '<p>The site is set in Archivo. The call letters on each station\'s poster are drawn from a typeface of their own: ' + ', '.join(faces[:-1]) + f', and {faces[-1]}. '
-               'All are under the SIL Open Font License but Special Elite, which is under the Apache License 2.0.</p>'
+               f'All are under the SIL Open Font License but {" and ".join(apache)}, which {"are" if apache[1:] else "is"} under the Apache License 2.0.</p>'
                f'<script>{ON_AIR}</script>')
     return re.sub(rf"\b({'|'.join(MONTH.values())}) (?=\d{{1,2}}, \d{{4}}\b)", '\\1\N{NO-BREAK SPACE}', '\n'.join(out))  # a line of a list never ends between a date's month and its day
 

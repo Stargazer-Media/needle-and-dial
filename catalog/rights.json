@@ -1,14 +1,13 @@
 {
- "made": "2026-12-30",
+ "made": "2027-01-01",
  "note": "Archive items under a Creative Commons licence (CC0 aside), with the licence and the credit their cards show (tools/rights.py). counts: every item the page can play, by what the Archive says of its licence; other licences: the licence links that are neither Creative Commons nor a public-domain mark, and how many items give each.",
  "counts": {
-  "cc0": 40,
-  "creative commons": 564,
-  "items": 12519,
-  "no licence stated": 9253,
-  "not found": 2,
-  "public domain dedication": 320,
-  "public domain mark": 2340
+  "cc0": 50,
+  "creative commons": 572,
+  "items": 12834,
+  "no licence stated": 9536,
+  "public domain dedication": 328,
+  "public domain mark": 2348
  },
  "other licences": {},
  "licences": {
@@ -257,6 +256,9 @@
   "14march1995radio-azteca": [
    "by-nd/4.0"
   ],
+  "1997-08-09-Clarky-EruptionFM": [
+   "by-nc/3.0"
+  ],
   "1bit_016": [
    "by-nc-sa/2.5",
    "1bit wonder"
@@ -414,6 +416,9 @@
    "by-nc-nd/2.5",
    "Mr. S D Rodrian"
   ],
+  "Bizzy_B_B2B_D_Lux-Live_on_Format_FM-1993": [
+   "by-nc/3.0"
+  ],
   "BlackKeyEtude": [
    "by-sa/2.0/uk",
    "Martha Goldstein"
@@ -551,6 +556,9 @@
   "DuffysTavern_896": [
    "by/3.0",
    "Ed Gardner, Abe Burrows"
+  ],
+  "Dylan-Rude_FM": [
+   "by-nc/3.0"
   ],
   "EAR010": [
    "by-nc-nd/2.5",
@@ -1594,6 +1602,9 @@
    "by-nc-sa/3.0/us",
    "Eric Pancer"
   ],
+  "dylan-rudefm-summer1997": [
+   "by-nc/3.0"
+  ],
   "e0720231": [
    "by-nc-sa/4.0",
    "Aaron C."
@@ -1677,6 +1688,10 @@
   "iatmp3002": [
    "by-nc-nd/2.0",
    "The Grand Opening"
+  ],
+  "kaliedoscope": [
+   "by-nd/4.0",
+   "Rob Chapman"
   ],
   "kirktrummelpiratearchivev1": [
    "by-nd/4.0"
@@ -2066,6 +2081,10 @@
    "by-nc-nd/3.0/us",
    "Eric Pancer"
   ],
+  "rlu-72": [
+   "by-nd/4.0",
+   "Rob Chapman"
+  ],
   "rni-raid-sunday-1": [
    "by-nd/4.0",
    "Rob Chapman/Buster Pearson"
@@ -2081,6 +2100,10 @@
   "s-11a-cherta-6433khz-13-nov-2013-1020-utc": [
    "by-sa/4.0",
    "Paul Teague"
+  ],
+  "scr-sheffield-community-radio": [
+   "by-nc-nd/4.0",
+   "Mikey T creative media"
   ],
   "sel02": [
    "by-nc-nd/2.5",
@@ -2159,6 +2182,10 @@
   "tA_A_pnov30": [
    "by-nc-nd/2.5",
    "photophob"
+  ],
+  "thameside-radio-tapes-1982": [
+   "by-nc-sa/4.0",
+   "iap2025"
   ],
   "the-captains-bags": [
    "by-nd/4.0",

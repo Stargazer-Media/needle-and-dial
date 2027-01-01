@@ -169,7 +169,8 @@ To write a pop-up:
 - It shows for a day from 12:01 AM Eastern on its date, and never again. A station's waits by itself until all its
   `stations` are on the dial, so a launch that's hours late holds it back, but one that slips by a day or more needs the
   date moved, or nobody sees it.
-- Two of the same day share the box, in the file's order, as on Updates.
+- Two or three of the same day share the box, in the file's order, as on Updates. With three in it every station is a stamp,
+  so that a computer shows the three titles at once, since closing the box closes them all. A phone scrolls to the third.
 - Look it over with `?popup=840` after the page's address (`?popup=pirates,classics` for two), by day and by night, on
   a phone too. `tools/test_popups.js` opens each on nine screens, and those of a day together. It asks for a line to
   spare, since Safari may take one more for the same words than Chrome does.
@@ -182,6 +183,6 @@ Before it goes on the site:
   day: "check each pop-up with Impeccable and make adjustments if necessary before they are pushed to the site"). Its
   scan and its measures run on the built page with the pop-up up, at 1280x800 and at 390x844: `impeccable detect
   --viewport 390x844 ADDRESS`, and `impeccable measure align --selector '#pop' --viewport 390x844 ADDRESS`. Its
-  `clarify` pass is for the words and its `polish` pass for the whole. A new layout, or two that share a box for the
-  first time, gets its `critique` too, whose reviewer comes to them fresh: the first one saw that on a phone held
+  `clarify` pass is for the words and its `polish` pass for the whole. A new layout, as the first two and the first
+  three to share a box were, gets its `critique` too, whose reviewer comes to them fresh: the first one saw that on a phone held
   sideways nothing showed there was a second announcement, which every check here had passed.

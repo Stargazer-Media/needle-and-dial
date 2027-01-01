@@ -1,0 +1,83 @@
+{
+ "note": "94.5's draft lines, for the voice audition (tools/voices/audition.py --lines). The station of British and Irish land pirates, named for its frequency as 558 and 87.9 are: no call letters or city of license, so its lines on the hour (legal) give the name. The last three show how a recording is introduced: the pirate's line, then the year's. Once the voice and the lines are approved they move to scripts.txt.",
+ "station": {
+  "key": "fm945",
+  "band": "FM",
+  "f": "94.5",
+  "call": "94.5",
+  "name": "94.5",
+  "fmt": "British and Irish pirate radio, 1971 to today",
+  "say": "Ninety-four five.",
+  "city": ""
+ },
+ "calls": [
+  "94.5"
+ ],
+ "lines": [
+  {
+   "id": "legal-1",
+   "kind": "legal",
+   "text": "Ninety-four five. Britain and Ireland's land pirates, from the top of a tower block."
+  },
+  {
+   "id": "legal-2",
+   "kind": "legal",
+   "text": "This is ninety-four five, broadcasting from the eighteenth floor. The lift's out again."
+  },
+  {
+   "id": "legal-3",
+   "kind": "legal",
+   "text": "You're listening to ninety-four five. If the man from the ministry asks, you heard nothing."
+  },
+  {
+   "id": "sweeper-1",
+   "kind": "sweeper",
+   "text": "No ship, no license, no planning permission. Ninety-four five."
+  },
+  {
+   "id": "sweeper-2",
+   "kind": "sweeper",
+   "text": "Rock, soul, reggae, rave, jungle and grime, and none of it approved. Ninety-four five."
+  },
+  {
+   "id": "sweeper-3",
+   "kind": "sweeper",
+   "text": "There's an aerial on the roof and a record box in the kitchen. Ninety-four five."
+  },
+  {
+   "id": "sweeper-4",
+   "kind": "sweeper",
+   "text": "London, Bristol, Manchester, Dublin, and anywhere else with a tall enough roof. Ninety-four five."
+  },
+  {
+   "id": "sweeper-5",
+   "kind": "sweeper",
+   "text": "They took the transmitter on Tuesday. We were back by Friday. Ninety-four five."
+  },
+  {
+   "id": "sweeper-6",
+   "kind": "sweeper",
+   "text": "Hold tight, everyone locked on. Ninety-four five."
+  },
+  {
+   "id": "trouble-1",
+   "kind": "trouble",
+   "text": "Ninety-four five. We're experiencing technical difficulties. Please stand by."
+  },
+  {
+   "id": "intro-1",
+   "kind": "intro",
+   "text": "From Kool F M in London, as it aired in nineteen ninety-four."
+  },
+  {
+   "id": "intro-2",
+   "kind": "intro",
+   "text": "From Radio Invicta in London, as it aired in nineteen seventy-eight."
+  },
+  {
+   "id": "intro-3",
+   "kind": "intro",
+   "text": "From Sunshine One-Oh-One in Dublin, as it aired in nineteen eighty-eight."
+  }
+ ]
+}

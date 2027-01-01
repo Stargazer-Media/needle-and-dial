@@ -41,6 +41,10 @@
 12. What counts as another copy of a show, and what makes one better than the one on the air (clearer.py, 29 Dec 2026).
 13. What an older series lacks, and that nothing is added that's on the air under another date or title (lacking.py and
    pick.py --older, 29 Dec 2026).
+14. 94.5's weeks (1 Jan 2027) air no tape that's out of its list, and seldom one that was on less than plan945.py's fewest weeks
+   before. They go by London's clock (the owner's call), in the weeks when only one of London and New York has moved its
+   clocks too: a tape with its hour is on at it on its own date, and each night from 1 to 5 AM there has its own sound. Those
+   made around Christmas and New Year's wait for that time of the year.
 """
 import collections
 import gzip
@@ -113,9 +117,9 @@ BUILDS = [
     ('research/spots/build.py', [], ['research/spots', 'research/library/spots.json.gz', 'tools/wemp_week.py', 'tools/wemp_days.py', 'tools/wemp_points.py', 'tools/mp3_marks.py', 'tools/ndlib.py',
                                      'src/stations.json', 'src/site.json', 'catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json'],
      ['catalog/wemp.json', 'catalog/kotw.json', 'catalog/ads.json']),
-    # And the AM and FM pirates' weeks (the owner's go of 27 Dec 2026), from what plan558.py and plan879.py laid out.
+    # And the AM and FM pirates' weeks (the owner's go of 27 Dec 2026), from what plan558.py, plan879.py and plan945.py laid out.
     ('research/pirates/build.py', [], ['research/pirates', *[f'research/library/{p.name}' for p in sorted((ROOT / 'research' / 'library').glob('pirates_whole_*.json.gz'))]],
-     ['catalog/fm879.json', 'catalog/am558.json']),
+     ['catalog/fm879.json', 'catalog/am558.json', 'catalog/fm945.json']),
     # And Easter's programs, on the dates of the year they stand for.
     ('research/easter/build.py', ['--year', json.loads((ROOT / 'catalog' / 'easter.json').read_text(encoding='utf-8'))['from'][:4]],
      ['research/easter', 'research/library', 'research/archive.py', 'research/scrub.py', 'research/jukebox/easter.json',
@@ -476,6 +480,41 @@ for n, (week, rows) in enumerate(sorted(laid_out.items())):
 timed_days = {x['day'][5:] for x in tapes.values() if x['day'] in plan558.DAYS and x['event'] and x['hours']}
 check(timed_days <= kept_days | EASTERS, f'558: remembered days with nothing of their own on: {sorted(timed_days - kept_days - EASTERS)}')
 print(f'558: {len(laid_out)} weeks, one tape of each show; {len(timed_days)} remembered days')
+
+# And 94.5's (14 above).
+import plan945  # noqa: E402
+land_tapes = {f'{p[0]}/{p[1]}': x for x in plan945.sources() for p in x['parts']}
+by_hand = json.loads((ROOT / 'research' / 'pirates' / 'opening.json').read_text(encoding='utf-8'))['fm945']
+laid_out = sorted(json.loads((ROOT / 'research' / 'pirates' / 'weeks' / 'fm945.json').read_text(encoding='utf-8')).items())
+last, soon, nights = {}, [], collections.defaultdict(collections.Counter)
+for n, (week, rows) in enumerate(laid_out):
+    day, hands = plan945.datetime.date.fromisoformat(week), {(p[0], p[1]) for r in by_hand.get(week, []) for p in r[1]}
+    start, on = plan945.monday(day), set()
+    length = int((plan945.monday(day + plan945.datetime.timedelta(days=7)) - start).total_seconds())
+    gone = sorted({f'{p[0]}/{p[1]}' for _, parts in rows for p in parts} - set(land_tapes))
+    check(not gone, f'94.5: the week of {week} airs {len(gone)} recordings that are out of its list: {gone[:3]}')
+    for (at, parts), until in zip(rows, [*(r[0] for r in rows[1:]), length], strict=True):
+        x = land_tapes.get(f'{parts[0][0]}/{parts[0][1]}')
+        if not x:
+            continue
+        check(x['key'] not in on, f"94.5: {x['key']} is on twice in the week of {week}")
+        on.add(x['key'])
+        if (parts[0][0], parts[0][1]) not in hands and n - last.get(x['key'], -99) < plan945.REST:
+            soon.append((week, x['key']))
+        for second in range(at, until, 600):
+            when = plan945.clock(start, second, plan945.LONDON)
+            if 1 <= when.hour < 5:
+                nights[week][x['kind'] == plan945.stretch(when)[0]] += 1
+        began = plan945.clock(start, at + plan945.BREAK + plan945.LEAD - parts[0][2], plan945.LONDON)
+        days = {began.date(), (began - plan945.datetime.timedelta(hours=5)).date()}  # by the calendar, and by the schedule, whose day starts at 5 AM
+        check((parts[0][0], parts[0][1]) in hands or any(plan945.may(x, d) for d in days), f"94.5: a tape of {x['day']} is on out of its season, on {began:%d %B}: {x['key']}")
+        if x['on'] is not None and x['date'] and (began.month, began.day) == (x['date'].month, x['date'].day) and (parts[0][0], parts[0][1]) not in hands:
+            check(abs(began.hour * 3600 + began.minute * 60 + began.second - x['on']) <= 60, f"94.5: a tape of {x['day']} is on from {began:%H:%M}, and was made at {x['on'] // 3600}:{x['on'] % 3600 // 60:02}: {x['key']}")
+    last.update(dict.fromkeys(on, n))
+check(len(soon) <= 20, f'94.5: {len(soon)} tapes are back in less than {plan945.REST} weeks: {soon[:5]}')
+apart = [w for w, _ in laid_out if len({plan945.clock(plan945.monday(plan945.datetime.date.fromisoformat(w)), at, plan945.LONDON).hour for at in (0, 6 * 86400)} | {5}) > 1]  # London isn't five hours ahead all week
+check(len(apart) >= 3 and all(c[True] >= 0.6 * sum(c.values()) for c in nights.values()), f"94.5: nights without their own sound: {[(w, dict(c)) for w, c in nights.items() if c[True] < 0.6 * sum(c.values())]}; weeks when only one place has moved its clocks: {apart}")
+print(f"94.5: {len(laid_out)} weeks by London's clock, {len(soon)} tapes back early; {len(apart)} weeks when only one place has moved its clocks")
 
 # 10. The comedies' titles, as their files and the radio index have them, and as they air.
 sys.path.insert(0, str(ROOT / 'research' / 'comedies'))

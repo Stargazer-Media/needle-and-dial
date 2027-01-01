@@ -15993,6 +15993,3923 @@
      "approved": "2026-12-27"
     }
    ]
+  },
+  {
+   "key": "fm945",
+   "call": "94.5",
+   "name": "94.5",
+   "band": "FM",
+   "f": "94.5",
+   "fmt": "British and Irish pirate radio, 1971 to today",
+   "voice": "bm_fable",
+   "freq": "ninety-four five",
+   "city": "",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "Ninety-four five. Britain and Ireland's land pirates, from the top of a tower block.",
+     "id": "legal-1",
+     "spoken": "Ninety-four five. Britain and Ireland's land pirates, from the top of a tower block.",
+     "file": "fm945/legal-1.mp3",
+     "seconds": 5.62,
+     "voice": [
+      0.4,
+      5.23
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "legal",
+     "text": "This is ninety-four five, broadcasting from the eighteenth floor. The lift's out again.",
+     "id": "legal-2",
+     "spoken": "This is ninety-four five, broadcasting from the eighteenth floor. The lift's out again.",
+     "file": "fm945/legal-2.mp3",
+     "seconds": 5.85,
+     "voice": [
+      0.4,
+      5.46
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "legal",
+     "text": "You're listening to ninety-four five. If the man from the ministry asks, you heard nothing.",
+     "id": "legal-3",
+     "spoken": "You're listening to ninety-four five. If the man from the ministry asks, you heard nothing.",
+     "file": "fm945/legal-3.mp3",
+     "seconds": 5.9,
+     "voice": [
+      0.4,
+      5.52
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "No ship, no license, no planning permission. Ninety-four five.",
+     "id": "sweeper-1",
+     "spoken": "No ship, no license, no planning permission. Ninety-four five.",
+     "file": "fm945/sweeper-1.mp3",
+     "seconds": 5.05,
+     "voice": [
+      0.4,
+      4.63
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Rock, soul, reggae, rave, jungle and grime, and none of it approved. Ninety-four five.",
+     "id": "sweeper-2",
+     "spoken": "Rock, soul, reggae, rave, jungle and grime, and none of it approved. Ninety-four five.",
+     "file": "fm945/sweeper-2.mp3",
+     "seconds": 6.1,
+     "voice": [
+      0.4,
+      5.71
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "There's an aerial on the roof and a record box in the kitchen. Ninety-four five.",
+     "id": "sweeper-3",
+     "spoken": "There's an aerial on the roof and a record box in the kitchen. Ninety-four five.",
+     "file": "fm945/sweeper-3.mp3",
+     "seconds": 5.5,
+     "voice": [
+      0.4,
+      5.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "London, Bristol, Manchester, Dublin, and anywhere else with a tall enough roof. Ninety-four five.",
+     "id": "sweeper-4",
+     "spoken": "London, Bristol, Manchester, Dublin, and anywhere else with a tall enough roof. Ninety-four five.",
+     "file": "fm945/sweeper-4.mp3",
+     "seconds": 6.65,
+     "voice": [
+      0.4,
+      6.25
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "They took the transmitter on Tuesday. We were back by Friday. Ninety-four five.",
+     "id": "sweeper-5",
+     "spoken": "They took the transmitter on Tuesday. We were back by Friday. Ninety-four five.",
+     "file": "fm945/sweeper-5.mp3",
+     "seconds": 5.65,
+     "voice": [
+      0.4,
+      5.25
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Hold tight, everyone locked on. Ninety-four five.",
+     "id": "sweeper-6",
+     "spoken": "Hold tight, everyone locked on. Ninety-four five.",
+     "file": "fm945/sweeper-6.mp3",
+     "seconds": 4.28,
+     "voice": [
+      0.4,
+      3.89
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Easter weekend, the pirates' own Easters, from nineteen seventy-three to twenty-eleven, each on its own day. Ninety-four five.",
+     "id": "promo-easter",
+     "spoken": "Easter weekend, the pirates' own Easters, from nineteen seventy-three to twenty-eleven, each on its own day. Ninety-four five.",
+     "file": "fm945/promo-easter.mp3",
+     "seconds": 8.12,
+     "voice": [
+      0.4,
+      7.73
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Happy Easter from ninety-four five. Mind the eggs on the way up, the lift's still out.",
+     "id": "promo-easter-greeting",
+     "spoken": "Happy Easter from ninety-four five. Mind the eggs on the way up, the lift's still out.",
+     "file": "fm945/promo-easter-greeting.mp3",
+     "seconds": 5.6,
+     "voice": [
+      0.4,
+      5.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "trouble",
+     "text": "Ninety-four five. We're experiencing technical difficulties. Please stand by.",
+     "id": "trouble",
+     "spoken": "Ninety-four five. We're experiencing technical difficulties. Please stand by.",
+     "file": "fm945/trouble.mp3",
+     "seconds": 5.78,
+     "voice": [
+      0.4,
+      5.37
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rfl",
+     "text": "From Radio Free London,",
+     "id": "from-rfl",
+     "spoken": "From Radio Free London,",
+     "file": "fm945/from-rfl.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.38,
+      2.5
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "thameside",
+     "text": "From Thameside Radio in London,",
+     "id": "from-thameside",
+     "spoken": "From [Thameside](/tˈɛmzsˌId/) Radio in London,",
+     "file": "fm945/from-thameside.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.84
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "jackie",
+     "text": "From Radio Jackie in London,",
+     "id": "from-jackie",
+     "spoken": "From Radio Jackie in London,",
+     "file": "fm945/from-jackie.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.38,
+      2.75
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "kaleidoscope",
+     "text": "From Radio Kaleidoscope in London,",
+     "id": "from-kaleidoscope",
+     "spoken": "From Radio Kaleidoscope in London,",
+     "file": "fm945/from-kaleidoscope.mp3",
+     "seconds": 3.5,
+     "voice": [
+      0.4,
+      3.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "clockwork",
+     "text": "From Clockwork Wireless in London,",
+     "id": "from-clockwork",
+     "spoken": "From Clockwork Wireless in London,",
+     "file": "fm945/from-clockwork.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.38,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "mono",
+     "text": "From London Mono Radio,",
+     "id": "from-mono",
+     "spoken": "From London Mono Radio,",
+     "file": "fm945/from-mono.mp3",
+     "seconds": 2.58,
+     "voice": [
+      0.37,
+      2.25
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "corina",
+     "text": "From Radio Corina in London,",
+     "id": "from-corina",
+     "spoken": "From Radio Corina in London,",
+     "file": "fm945/from-corina.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.38,
+      2.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "westessex",
+     "text": "From West Essex Radio,",
+     "id": "from-westessex",
+     "spoken": "From West Essex Radio,",
+     "file": "fm945/from-westessex.mp3",
+     "seconds": 2.52,
+     "voice": [
+      0.37,
+      2.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "acr",
+     "text": "From Alternative Community Radio,",
+     "id": "from-acr",
+     "spoken": "From Alternative Community Radio,",
+     "file": "fm945/from-acr.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.38,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "emr",
+     "text": "From E M R,",
+     "id": "from-emr",
+     "spoken": "From E M R,",
+     "file": "fm945/from-emr.mp3",
+     "seconds": 1.85,
+     "voice": [
+      0.36,
+      1.64
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "sun",
+     "text": "From Sun Radio in London,",
+     "id": "from-sun",
+     "spoken": "From Sun Radio in London,",
+     "file": "fm945/from-sun.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.38,
+      2.52
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "translondon",
+     "text": "From Translondon Radio,",
+     "id": "from-translondon",
+     "spoken": "From [Translondon](/tɹanzlˈʌndən/) Radio,",
+     "file": "fm945/from-translondon.mp3",
+     "seconds": 2.55,
+     "voice": [
+      0.37,
+      2.23
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rlu",
+     "text": "From Radio London Underground,",
+     "id": "from-rlu",
+     "spoken": "From Radio London Underground,",
+     "file": "fm945/from-rlu.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.38,
+      2.65
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "ses",
+     "text": "From South East Sound in London,",
+     "id": "from-ses",
+     "spoken": "From South East Sound in London,",
+     "file": "fm945/from-ses.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.38,
+      2.87
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "andromeda",
+     "text": "From Andromeda Radio in Manchester,",
+     "id": "from-andromeda",
+     "spoken": "From Andromeda Radio in Manchester,",
+     "file": "fm945/from-andromeda.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.38,
+      3.03
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "atlantis",
+     "text": "From Radio Atlantis on Merseyside,",
+     "id": "from-atlantis",
+     "spoken": "From Radio Atlantis on Merseyside,",
+     "file": "fm945/from-atlantis.mp3",
+     "seconds": 3.58,
+     "voice": [
+      0.38,
+      3.2
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "city",
+     "text": "From Radio City in London,",
+     "id": "from-city",
+     "spoken": "From Radio City in London,",
+     "file": "fm945/from-city.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.38,
+      2.64
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "enoch",
+     "text": "From Radio Enoch, in the English Midlands,",
+     "id": "from-enoch",
+     "spoken": "From Radio Enoch, in the English Midlands,",
+     "file": "fm945/from-enoch.mp3",
+     "seconds": 3.58,
+     "voice": [
+      0.38,
+      3.21
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "breakfast",
+     "text": "From Breakfast Pirate Radio in London,",
+     "id": "from-breakfast",
+     "spoken": "From Breakfast Pirate Radio in London,",
+     "file": "fm945/from-breakfast.mp3",
+     "seconds": 3.52,
+     "voice": [
+      0.38,
+      3.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "invicta",
+     "text": "From Radio Invicta in London,",
+     "id": "from-invicta",
+     "spoken": "From Radio Invicta in London,",
+     "file": "fm945/from-invicta.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.38,
+      2.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "jfm",
+     "text": "From J F M in London,",
+     "id": "from-jfm",
+     "spoken": "From J F M in London,",
+     "file": "fm945/from-jfm.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.4,
+      2.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "solar",
+     "text": "From Solar Radio in London,",
+     "id": "from-solar",
+     "spoken": "From Solar Radio in London,",
+     "file": "fm945/from-solar.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.38,
+      2.69
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "starpoint",
+     "text": "From Starpoint Radio in London,",
+     "id": "from-starpoint",
+     "spoken": "From Starpoint Radio in London,",
+     "file": "fm945/from-starpoint.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.38,
+      2.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "lwr",
+     "text": "From L W R in London,",
+     "id": "from-lwr",
+     "spoken": "From L W R in London,",
+     "file": "fm945/from-lwr.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.38,
+      2.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "kiss",
+     "text": "From Kiss F M in London,",
+     "id": "from-kiss",
+     "spoken": "From Kiss F M in London,",
+     "file": "fm945/from-kiss.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.38,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "powerjam",
+     "text": "From Powerjam Ninety-Two in London,",
+     "id": "from-powerjam",
+     "spoken": "From Powerjam Ninety-Two in London,",
+     "file": "fm945/from-powerjam.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.38,
+      2.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rawb",
+     "text": "From Raw Radio in Bristol,",
+     "id": "from-rawb",
+     "spoken": "From Raw Radio in Bristol,",
+     "file": "fm945/from-rawb.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.38,
+      2.62
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "ftp",
+     "text": "From F T P Radio in Bristol,",
+     "id": "from-ftp",
+     "spoken": "From F T P Radio in Bristol,",
+     "file": "fm945/from-ftp.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.38,
+      3.0
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "dbc",
+     "text": "From the Dread Broadcasting Corporation in London,",
+     "id": "from-dbc",
+     "spoken": "From the Dread Broadcasting Corporation in London,",
+     "file": "fm945/from-dbc.mp3",
+     "seconds": 3.95,
+     "voice": [
+      0.38,
+      3.57
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "jbc",
+     "text": "From J B C in London,",
+     "id": "from-jbc",
+     "spoken": "From J B C in London,",
+     "file": "fm945/from-jbc.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.38,
+      2.67
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "unityh",
+     "text": "From Unity F M in Huddersfield,",
+     "id": "from-unityh",
+     "spoken": "From Unity F M in Huddersfield,",
+     "file": "fm945/from-unityh.mp3",
+     "seconds": 3.52,
+     "voice": [
+      0.39,
+      3.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "station",
+     "text": "From Station F M in London,",
+     "id": "from-station",
+     "spoken": "From Station F M in London,",
+     "file": "fm945/from-station.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.38,
+      2.96
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "nova",
+     "text": "From Radio Nova in Dublin,",
+     "id": "from-nova",
+     "spoken": "From Radio Nova in Dublin,",
+     "file": "fm945/from-nova.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.84
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "sunshineam",
+     "text": "From Sunshine Radio in Dublin,",
+     "id": "from-sunshineam",
+     "spoken": "From Sunshine Radio in Dublin,",
+     "file": "fm945/from-sunshineam.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.84
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "sunshine",
+     "text": "From Sunshine One-Oh-One in Dublin,",
+     "id": "from-sunshine",
+     "spoken": "From Sunshine One-Oh-One in Dublin,",
+     "file": "fm945/from-sunshine.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.38,
+      2.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "q102",
+     "text": "From Q One-Oh-Two in Dublin,",
+     "id": "from-q102",
+     "spoken": "From Q One-Oh-Two in Dublin,",
+     "file": "fm945/from-q102.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.38,
+      2.59
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "southcoast",
+     "text": "From South Coast Radio in Cork,",
+     "id": "from-southcoast",
+     "spoken": "From South Coast Radio in Cork,",
+     "file": "fm945/from-southcoast.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.38,
+      2.98
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "eri",
+     "text": "From E R I in Cork,",
+     "id": "from-eri",
+     "spoken": "From E R I in Cork,",
+     "file": "fm945/from-eri.mp3",
+     "seconds": 2.62,
+     "voice": [
+      0.37,
+      2.3
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "laois",
+     "text": "From Radio Laois, in the Irish Midlands,",
+     "id": "from-laois",
+     "spoken": "From Radio Laois, in the Irish Midlands,",
+     "file": "fm945/from-laois.mp3",
+     "seconds": 3.58,
+     "voice": [
+      0.39,
+      3.2
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "metro",
+     "text": "From Metro Radio in Dublin,",
+     "id": "from-metro",
+     "spoken": "From Metro Radio in Dublin,",
+     "file": "fm945/from-metro.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.38,
+      2.72
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "valleri",
+     "text": "From Radio Valleri in Dublin,",
+     "id": "from-valleri",
+     "spoken": "From Radio Valleri in Dublin,",
+     "file": "fm945/from-valleri.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.38,
+      2.8
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "power",
+     "text": "From Power F M in Dublin,",
+     "id": "from-power",
+     "spoken": "From Power F M in Dublin,",
+     "file": "fm945/from-power.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.39,
+      2.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "styc",
+     "text": "From S T Y C in Dublin,",
+     "id": "from-styc",
+     "spoken": "From S T Y C in Dublin,",
+     "file": "fm945/from-styc.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.38,
+      2.8
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "cbc",
+     "text": "From the Community Broadcasting Cooperative in Dublin,",
+     "id": "from-cbc",
+     "spoken": "From the Community Broadcasting Cooperative in Dublin,",
+     "file": "fm945/from-cbc.mp3",
+     "seconds": 4.22,
+     "voice": [
+      0.38,
+      3.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "capitol",
+     "text": "From Capitol Radio in Dublin,",
+     "id": "from-capitol",
+     "spoken": "From Capitol Radio in Dublin,",
+     "file": "fm945/from-capitol.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "glasnevin",
+     "text": "From Glasnevin North Community Radio in Dublin,",
+     "id": "from-glasnevin",
+     "spoken": "From [Glasnevin](/ɡlasnˈɛvɪn/) North Community Radio in Dublin,",
+     "file": "fm945/from-glasnevin.mp3",
+     "seconds": 4.1,
+     "voice": [
+      0.39,
+      3.72
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "donnybrook",
+     "text": "From Radio Donnybrook in Dublin,",
+     "id": "from-donnybrook",
+     "spoken": "From Radio Donnybrook in Dublin,",
+     "file": "fm945/from-donnybrook.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.38,
+      2.87
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "ringsend",
+     "text": "From Radio Ringsend in Dublin,",
+     "id": "from-ringsend",
+     "spoken": "From Radio [Ringsend](/ɹˌɪŋzˈɛnd/) in Dublin,",
+     "file": "fm945/from-ringsend.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.4,
+      2.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "kissm",
+     "text": "From Kiss F M in Monaghan,",
+     "id": "from-kissm",
+     "spoken": "From Kiss F M in Monaghan,",
+     "file": "fm945/from-kissm.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.4,
+      2.89
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "kits",
+     "text": "From Kits F M in Monaghan,",
+     "id": "from-kits",
+     "spoken": "From Kits F M in Monaghan,",
+     "file": "fm945/from-kits.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.38,
+      2.87
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "heartbeat",
+     "text": "From Heartbeat F M in Dublin,",
+     "id": "from-heartbeat",
+     "spoken": "From Heartbeat F M in Dublin,",
+     "file": "fm945/from-heartbeat.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.39,
+      2.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "bigm",
+     "text": "From Big M Radio in Castleblayney,",
+     "id": "from-bigm",
+     "spoken": "From Big M Radio in [Castleblayney](/kˌasᵊlblˈAni/),",
+     "file": "fm945/from-bigm.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.38,
+      3.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "boyneside",
+     "text": "From Boyneside Radio North in Carrickcarnon,",
+     "id": "from-boyneside",
+     "spoken": "From [Boyneside](/bˈYnsˌId/) Radio North in [Carrickcarnon](/kˌaɹɪkkˈɑːnən/),",
+     "file": "fm945/from-boyneside.mp3",
+     "seconds": 4.15,
+     "voice": [
+      0.4,
+      3.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rainbow",
+     "text": "From Rainbow Radio in Carrickcarnon,",
+     "id": "from-rainbow",
+     "spoken": "From Rainbow Radio in [Carrickcarnon](/kˌaɹɪkkˈɑːnən/),",
+     "file": "fm945/from-rainbow.mp3",
+     "seconds": 3.75,
+     "voice": [
+      0.4,
+      3.38
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rnorth",
+     "text": "From Radio North in Carndonagh,",
+     "id": "from-rnorth",
+     "spoken": "From Radio North in [Carndonagh](/kɑːndˈʌnə/),",
+     "file": "fm945/from-rnorth.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.38,
+      2.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rwest",
+     "text": "From Radio West in Mullingar,",
+     "id": "from-rwest",
+     "spoken": "From Radio West in Mullingar,",
+     "file": "fm945/from-rwest.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.39,
+      2.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "wabc",
+     "text": "From W A B C in Donegal,",
+     "id": "from-wabc",
+     "spoken": "From W [A](/ˈA/) B C in Donegal,",
+     "file": "fm945/from-wabc.mp3",
+     "seconds": 3.42,
+     "voice": [
+      0.38,
+      3.05
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "wlr",
+     "text": "From W L R in Waterford,",
+     "id": "from-wlr",
+     "spoken": "From W L R in Waterford,",
+     "file": "fm945/from-wlr.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.38,
+      2.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "zee",
+     "text": "From Zee One-Oh-Three in Omeath,",
+     "id": "from-zee",
+     "spoken": "From Zee One-Oh-Three in [Omeath](/Qmˈiːð/),",
+     "file": "fm945/from-zee.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.38,
+      2.75
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "ireland",
+     "text": "From the pirates of Ireland,",
+     "id": "from-ireland",
+     "spoken": "From the pirates of Ireland,",
+     "file": "fm945/from-ireland.mp3",
+     "seconds": 2.67,
+     "voice": [
+      0.38,
+      2.32
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "centreforce",
+     "text": "From Centreforce F M in London,",
+     "id": "from-centreforce",
+     "spoken": "From [Centreforce](/sˈɛntəfˌɔːs/) F M in London,",
+     "file": "fm945/from-centreforce.mp3",
+     "seconds": 3.45,
+     "voice": [
+      0.4,
+      3.09
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "obsession",
+     "text": "From Obsession F M in London,",
+     "id": "from-obsession",
+     "spoken": "From Obsession F M in London,",
+     "file": "fm945/from-obsession.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.39,
+      3.02
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "sunrise",
+     "text": "From Sunrise F M in London,",
+     "id": "from-sunrise",
+     "spoken": "From Sunrise F M in London,",
+     "file": "fm945/from-sunrise.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.4,
+      3.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "fantasy",
+     "text": "From Fantasy F M in London,",
+     "id": "from-fantasy",
+     "spoken": "From Fantasy F M in London,",
+     "file": "fm945/from-fantasy.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.4,
+      3.04
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "friends",
+     "text": "From Friends F M in London,",
+     "id": "from-friends",
+     "spoken": "From Friends F M in London,",
+     "file": "fm945/from-friends.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.39,
+      2.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "dance",
+     "text": "From Dance F M in London,",
+     "id": "from-dance",
+     "spoken": "From Dance F M in London,",
+     "file": "fm945/from-dance.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.38,
+      2.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "lightning",
+     "text": "From Lightning F M in London,",
+     "id": "from-lightning",
+     "spoken": "From Lightning F M in London,",
+     "file": "fm945/from-lightning.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "hardcore",
+     "text": "From Hardcore F M,",
+     "id": "from-hardcore",
+     "spoken": "From Hardcore F M,",
+     "file": "fm945/from-hardcore.mp3",
+     "seconds": 2.58,
+     "voice": [
+      0.38,
+      2.25
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "greenapple",
+     "text": "From Green Apple in London,",
+     "id": "from-greenapple",
+     "spoken": "From Green Apple in London,",
+     "file": "fm945/from-greenapple.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.38,
+      2.4
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rave",
+     "text": "From Rave F M in London,",
+     "id": "from-rave",
+     "spoken": "From Rave F M in London,",
+     "file": "fm945/from-rave.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "ravenott",
+     "text": "From Rave F M in Nottingham,",
+     "id": "from-ravenott",
+     "spoken": "From Rave F M in Nottingham,",
+     "file": "fm945/from-ravenott.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.4,
+      2.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "loveenergy",
+     "text": "From Love Energy in Manchester,",
+     "id": "from-loveenergy",
+     "spoken": "From Love Energy in Manchester,",
+     "file": "fm945/from-loveenergy.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.38,
+      2.67
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "soulnation",
+     "text": "From Soul Nation in Manchester,",
+     "id": "from-soulnation",
+     "spoken": "From Soul Nation in Manchester,",
+     "file": "fm945/from-soulnation.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.38,
+      2.79
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "sting",
+     "text": "From Sting F M in Manchester,",
+     "id": "from-sting",
+     "spoken": "From Sting F M in Manchester,",
+     "file": "fm945/from-sting.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.4,
+      3.01
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "dreaml",
+     "text": "From Dream F M in Leeds,",
+     "id": "from-dreaml",
+     "spoken": "From Dream F M in Leeds,",
+     "file": "fm945/from-dreaml.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "dream107",
+     "text": "From Dream F M in Buckinghamshire,",
+     "id": "from-dream107",
+     "spoken": "From Dream F M in Buckinghamshire,",
+     "file": "fm945/from-dream107.mp3",
+     "seconds": 3.55,
+     "voice": [
+      0.39,
+      3.18
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "trance105",
+     "text": "From Trance F M,",
+     "id": "from-trance105",
+     "spoken": "From Trance F M,",
+     "file": "fm945/from-trance105.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.37,
+      2.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "energy",
+     "text": "From Energy F M in Weymouth,",
+     "id": "from-energy",
+     "spoken": "From Energy F M in Weymouth,",
+     "file": "fm945/from-energy.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.39,
+      2.97
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "kool",
+     "text": "From Kool F M in London,",
+     "id": "from-kool",
+     "spoken": "From Kool F M in London,",
+     "file": "fm945/from-kool.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.38,
+      2.8
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rinse",
+     "text": "From Rinse F M in London,",
+     "id": "from-rinse",
+     "spoken": "From Rinse F M in London,",
+     "file": "fm945/from-rinse.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.38,
+      2.72
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rush",
+     "text": "From Weekend Rush in London,",
+     "id": "from-rush",
+     "spoken": "From Weekend Rush in London,",
+     "file": "fm945/from-rush.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.38,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "don",
+     "text": "From Don F M in London,",
+     "id": "from-don",
+     "spoken": "From Don F M in London,",
+     "file": "fm945/from-don.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.38,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rude",
+     "text": "From Rude F M in London,",
+     "id": "from-rude",
+     "spoken": "From Rude F M in London,",
+     "file": "fm945/from-rude.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.38,
+      2.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "eruption",
+     "text": "From Eruption F M in London,",
+     "id": "from-eruption",
+     "spoken": "From Eruption F M in London,",
+     "file": "fm945/from-eruption.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.38,
+      2.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "cyndicut",
+     "text": "From Cyndicut F M in London,",
+     "id": "from-cyndicut",
+     "spoken": "From [Cyndicut](/sˈɪndɪkət/) F M in London,",
+     "file": "fm945/from-cyndicut.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.39,
+      3.0
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "format",
+     "text": "From Format F M in London,",
+     "id": "from-format",
+     "spoken": "From Format F M in London,",
+     "file": "fm945/from-format.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.39,
+      2.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "unity",
+     "text": "From Unity F M in Romford,",
+     "id": "from-unity",
+     "spoken": "From Unity F M in Romford,",
+     "file": "fm945/from-unity.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "pressure",
+     "text": "From Pressure F M in London,",
+     "id": "from-pressure",
+     "spoken": "From Pressure F M in London,",
+     "file": "fm945/from-pressure.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.38,
+      2.89
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "future",
+     "text": "From Future F M,",
+     "id": "from-future",
+     "spoken": "From Future F M,",
+     "file": "fm945/from-future.mp3",
+     "seconds": 2.48,
+     "voice": [
+      0.37,
+      2.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "kik",
+     "text": "From Kik F M,",
+     "id": "from-kik",
+     "spoken": "From Kik F M,",
+     "file": "fm945/from-kik.mp3",
+     "seconds": 2.3,
+     "voice": [
+      0.37,
+      1.99
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "addiction",
+     "text": "From Addiction F M,",
+     "id": "from-addiction",
+     "spoken": "From Addiction F M,",
+     "file": "fm945/from-addiction.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.37,
+      2.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "shadow",
+     "text": "From Shadow F M,",
+     "id": "from-shadow",
+     "spoken": "From Shadow F M,",
+     "file": "fm945/from-shadow.mp3",
+     "seconds": 2.55,
+     "voice": [
+      0.38,
+      2.23
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "vision",
+     "text": "From Vision F M in London,",
+     "id": "from-vision",
+     "spoken": "From Vision F M in London,",
+     "file": "fm945/from-vision.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "visiond",
+     "text": "From Vision F M in Dudley,",
+     "id": "from-visiond",
+     "spoken": "From Vision F M in Dudley,",
+     "file": "fm945/from-visiond.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.38,
+      2.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "chillin",
+     "text": "From Chillin' F M in London,",
+     "id": "from-chillin",
+     "spoken": "From Chillin' F M in London,",
+     "file": "fm945/from-chillin.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "flex",
+     "text": "From Flex F M in London,",
+     "id": "from-flex",
+     "spoken": "From Flex F M in London,",
+     "file": "fm945/from-flex.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "freshl",
+     "text": "From Fresh F M in Leicester,",
+     "id": "from-freshl",
+     "spoken": "From Fresh F M in Leicester,",
+     "file": "fm945/from-freshl.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.38,
+      2.6
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "pulse",
+     "text": "From Pulse F M in London,",
+     "id": "from-pulse",
+     "spoken": "From Pulse F M in London,",
+     "file": "fm945/from-pulse.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.84
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "ruud",
+     "text": "From Ruud Awakening in London,",
+     "id": "from-ruud",
+     "spoken": "From Ruud Awakening in London,",
+     "file": "fm945/from-ruud.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.38,
+      2.67
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "defection",
+     "text": "From Defection F M,",
+     "id": "from-defection",
+     "spoken": "From Defection F M,",
+     "file": "fm945/from-defection.mp3",
+     "seconds": 2.65,
+     "voice": [
+      0.37,
+      2.31
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "destiny",
+     "text": "From Destiny F M in Oxford,",
+     "id": "from-destiny",
+     "spoken": "From Destiny F M in Oxford,",
+     "file": "fm945/from-destiny.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.39,
+      3.02
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "dejavu",
+     "text": "From Déjà Vu F M in London,",
+     "id": "from-dejavu",
+     "spoken": "From [Déjà Vu](/dˌAʒɑː vˈuː/) F M in London,",
+     "file": "fm945/from-dejavu.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.38,
+      3.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "freek",
+     "text": "From Freek F M in London,",
+     "id": "from-freek",
+     "spoken": "From Freek F M in London,",
+     "file": "fm945/from-freek.mp3",
+     "seconds": 3.02,
+     "voice": [
+      0.38,
+      2.68
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "ice",
+     "text": "From Ice F M in London,",
+     "id": "from-ice",
+     "spoken": "From Ice F M in London,",
+     "file": "fm945/from-ice.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.39,
+      2.77
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "magic",
+     "text": "From Majik F M in London,",
+     "id": "from-magic",
+     "spoken": "From Majik F M in London,",
+     "file": "fm945/from-magic.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.38,
+      2.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "mission",
+     "text": "From Mission F M in London,",
+     "id": "from-mission",
+     "spoken": "From Mission F M in London,",
+     "file": "fm945/from-mission.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.38,
+      2.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "upfront",
+     "text": "From Upfront F M in London,",
+     "id": "from-upfront",
+     "spoken": "From Upfront F M in London,",
+     "file": "fm945/from-upfront.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.38,
+      2.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "passion",
+     "text": "From Passion F M in London,",
+     "id": "from-passion",
+     "spoken": "From Passion F M in London,",
+     "file": "fm945/from-passion.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.38,
+      2.87
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "force",
+     "text": "From Force F M in Essex,",
+     "id": "from-force",
+     "spoken": "From Force F M in Essex,",
+     "file": "fm945/from-force.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.39,
+      2.89
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "y2k",
+     "text": "From Y Two K F M in Essex,",
+     "id": "from-y2k",
+     "spoken": "From Y Two K F M in Essex,",
+     "file": "fm945/from-y2k.mp3",
+     "seconds": 3.58,
+     "voice": [
+      0.4,
+      3.2
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "shine",
+     "text": "From Shine F M,",
+     "id": "from-shine",
+     "spoken": "From Shine F M,",
+     "file": "fm945/from-shine.mp3",
+     "seconds": 2.4,
+     "voice": [
+      0.37,
+      2.07
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "taste",
+     "text": "From Taste F M,",
+     "id": "from-taste",
+     "spoken": "From Taste F M,",
+     "file": "fm945/from-taste.mp3",
+     "seconds": 2.55,
+     "voice": [
+      0.37,
+      2.22
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "trust",
+     "text": "From Trust F M in Essex,",
+     "id": "from-trust",
+     "spoken": "From Trust F M in Essex,",
+     "file": "fm945/from-trust.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.38,
+      2.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "vybe",
+     "text": "From Vybe F M in London,",
+     "id": "from-vybe",
+     "spoken": "From Vybe F M in London,",
+     "file": "fm945/from-vybe.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.39,
+      2.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "charge",
+     "text": "From Charge F M in Essex,",
+     "id": "from-charge",
+     "spoken": "From Charge F M in Essex,",
+     "file": "fm945/from-charge.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.4,
+      2.91
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "delight",
+     "text": "From Delight F M in London,",
+     "id": "from-delight",
+     "spoken": "From Delight F M in London,",
+     "file": "fm945/from-delight.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "flashback",
+     "text": "From Flashback F M in London,",
+     "id": "from-flashback",
+     "spoken": "From Flashback F M in London,",
+     "file": "fm945/from-flashback.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.4,
+      3.04
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "freedom",
+     "text": "From Freedom F M,",
+     "id": "from-freedom",
+     "spoken": "From Freedom F M,",
+     "file": "fm945/from-freedom.mp3",
+     "seconds": 2.58,
+     "voice": [
+      0.38,
+      2.25
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "pleasure",
+     "text": "From Pleasure F M,",
+     "id": "from-pleasure",
+     "spoken": "From Pleasure F M,",
+     "file": "fm945/from-pleasure.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.37,
+      2.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "remedy",
+     "text": "From Remedy F M,",
+     "id": "from-remedy",
+     "spoken": "From Remedy F M,",
+     "file": "fm945/from-remedy.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.38,
+      2.18
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "flava",
+     "text": "From Flava F M in London,",
+     "id": "from-flava",
+     "spoken": "From Flava F M in London,",
+     "file": "fm945/from-flava.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.38,
+      2.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "heat",
+     "text": "From Heat F M in London,",
+     "id": "from-heat",
+     "spoken": "From Heat F M in London,",
+     "file": "fm945/from-heat.mp3",
+     "seconds": 3.0,
+     "voice": [
+      0.38,
+      2.65
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rawblaze",
+     "text": "From Raw Blaze in London,",
+     "id": "from-rawblaze",
+     "spoken": "From Raw Blaze in London,",
+     "file": "fm945/from-rawblaze.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.38,
+      2.48
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rawuk",
+     "text": "From Raw U K in London,",
+     "id": "from-rawuk",
+     "spoken": "From Raw U K in London,",
+     "file": "fm945/from-rawuk.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.38,
+      2.58
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "freeze",
+     "text": "From Freeze F M in London,",
+     "id": "from-freeze",
+     "spoken": "From Freeze F M in London,",
+     "file": "fm945/from-freeze.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.39,
+      2.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "axe",
+     "text": "From Axe F M in London,",
+     "id": "from-axe",
+     "spoken": "From Axe F M in London,",
+     "file": "fm945/from-axe.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.38,
+      2.75
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "ontop",
+     "text": "From On Top F M in London,",
+     "id": "from-ontop",
+     "spoken": "From On Top F M in London,",
+     "file": "fm945/from-ontop.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.38,
+      2.8
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "manic",
+     "text": "From Manic F M,",
+     "id": "from-manic",
+     "spoken": "From Manic F M,",
+     "file": "fm945/from-manic.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.38,
+      2.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "major",
+     "text": "From Major F M,",
+     "id": "from-major",
+     "spoken": "From Major F M,",
+     "file": "fm945/from-major.mp3",
+     "seconds": 2.42,
+     "voice": [
+      0.38,
+      2.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "lush",
+     "text": "From Lush F M,",
+     "id": "from-lush",
+     "spoken": "From Lush F M,",
+     "file": "fm945/from-lush.mp3",
+     "seconds": 2.4,
+     "voice": [
+      0.37,
+      2.07
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "silkcity",
+     "text": "From Silk City in London,",
+     "id": "from-silkcity",
+     "spoken": "From Silk City in London,",
+     "file": "fm945/from-silkcity.mp3",
+     "seconds": 2.8,
+     "voice": [
+      0.37,
+      2.45
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "silk",
+     "text": "From Silk F M,",
+     "id": "from-silk",
+     "spoken": "From Silk F M,",
+     "file": "fm945/from-silk.mp3",
+     "seconds": 2.45,
+     "voice": [
+      0.37,
+      2.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "mystic",
+     "text": "From Mystic F M,",
+     "id": "from-mystic",
+     "spoken": "From Mystic F M,",
+     "file": "fm945/from-mystic.mp3",
+     "seconds": 2.45,
+     "voice": [
+      0.37,
+      2.13
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "utz",
+     "text": "From U T Zed F M,",
+     "id": "from-utz",
+     "spoken": "From U T Zed F M,",
+     "file": "fm945/from-utz.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.38,
+      2.63
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "blazin",
+     "text": "From Blazin' F M in London,",
+     "id": "from-blazin",
+     "spoken": "From [Blazin](/blˈAzɪn/)' F M in London,",
+     "file": "fm945/from-blazin.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "live",
+     "text": "From Live F M in London,",
+     "id": "from-live",
+     "spoken": "From Live F M in London,",
+     "file": "fm945/from-live.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.38,
+      2.8
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "pointblank",
+     "text": "From Point Blank F M in London,",
+     "id": "from-pointblank",
+     "spoken": "From Point Blank F M in London,",
+     "file": "fm945/from-pointblank.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.39,
+      3.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "select",
+     "text": "From Select U K in London,",
+     "id": "from-select",
+     "spoken": "From Select U K in London,",
+     "file": "fm945/from-select.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.38,
+      2.75
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "origin",
+     "text": "From Origin U K in London,",
+     "id": "from-origin",
+     "spoken": "From Origin U K in London,",
+     "file": "fm945/from-origin.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.38,
+      2.75
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "visionuk",
+     "text": "From Vision Radio U K in London,",
+     "id": "from-visionuk",
+     "spoken": "From Vision Radio U K in London,",
+     "file": "fm945/from-visionuk.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.38,
+      3.12
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "citylock",
+     "text": "From CityLock Radio in London,",
+     "id": "from-citylock",
+     "spoken": "From CityLock Radio in London,",
+     "file": "fm945/from-citylock.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.38,
+      2.82
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "digitalsoul",
+     "text": "From Digital Soul Radio in London,",
+     "id": "from-digitalsoul",
+     "spoken": "From Digital Soul Radio in London,",
+     "file": "fm945/from-digitalsoul.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.38,
+      2.98
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "londonswax",
+     "text": "From London's Wax,",
+     "id": "from-londonswax",
+     "spoken": "From London's Wax,",
+     "file": "fm945/from-londonswax.mp3",
+     "seconds": 2.2,
+     "voice": [
+      0.37,
+      1.89
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "sdance",
+     "text": "From S-Dance in London,",
+     "id": "from-sdance",
+     "spoken": "From S-Dance in London,",
+     "file": "fm945/from-sdance.mp3",
+     "seconds": 2.7,
+     "voice": [
+      0.38,
+      2.35
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "archive",
+     "text": "as a listener taped it.",
+     "id": "aired-archive",
+     "spoken": "as a listener taped it.",
+     "file": "fm945/aired-archive.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.37,
+      2.16
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1971",
+     "text": "as it aired in nineteen seventy-one.",
+     "id": "aired-1971",
+     "spoken": "as it aired in nineteen seventy-one.",
+     "file": "fm945/aired-1971.mp3",
+     "seconds": 3.55,
+     "voice": [
+      0.39,
+      3.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1972",
+     "text": "as it aired in nineteen seventy-two.",
+     "id": "aired-1972",
+     "spoken": "as it aired in nineteen seventy-two.",
+     "file": "fm945/aired-1972.mp3",
+     "seconds": 3.55,
+     "voice": [
+      0.38,
+      3.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1973",
+     "text": "as it aired in nineteen seventy-three.",
+     "id": "aired-1973",
+     "spoken": "as it aired in nineteen seventy-three.",
+     "file": "fm945/aired-1973.mp3",
+     "seconds": 3.58,
+     "voice": [
+      0.38,
+      3.19
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1974",
+     "text": "as it aired in nineteen seventy-four.",
+     "id": "aired-1974",
+     "spoken": "as it aired in nineteen seventy-four.",
+     "file": "fm945/aired-1974.mp3",
+     "seconds": 3.52,
+     "voice": [
+      0.39,
+      3.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1975",
+     "text": "as it aired in nineteen seventy-five.",
+     "id": "aired-1975",
+     "spoken": "as it aired in nineteen seventy-five.",
+     "file": "fm945/aired-1975.mp3",
+     "seconds": 3.55,
+     "voice": [
+      0.38,
+      3.17
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1976",
+     "text": "as it aired in nineteen seventy-six.",
+     "id": "aired-1976",
+     "spoken": "as it aired in nineteen seventy-six.",
+     "file": "fm945/aired-1976.mp3",
+     "seconds": 3.58,
+     "voice": [
+      0.38,
+      3.2
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1977",
+     "text": "as it aired in nineteen seventy-seven.",
+     "id": "aired-1977",
+     "spoken": "as it aired in nineteen seventy-seven.",
+     "file": "fm945/aired-1977.mp3",
+     "seconds": 3.67,
+     "voice": [
+      0.39,
+      3.3
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1978",
+     "text": "as it aired in nineteen seventy-eight.",
+     "id": "aired-1978",
+     "spoken": "as it aired in nineteen seventy-eight.",
+     "file": "fm945/aired-1978.mp3",
+     "seconds": 3.42,
+     "voice": [
+      0.38,
+      3.05
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1979",
+     "text": "as it aired in nineteen seventy-nine.",
+     "id": "aired-1979",
+     "spoken": "as it aired in nineteen seventy-nine.",
+     "file": "fm945/aired-1979.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.38,
+      3.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1980",
+     "text": "as it aired in nineteen eighty.",
+     "id": "aired-1980",
+     "spoken": "as it aired in nineteen eighty.",
+     "file": "fm945/aired-1980.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.38,
+      2.73
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1981",
+     "text": "as it aired in nineteen eighty-one.",
+     "id": "aired-1981",
+     "spoken": "as it aired in nineteen eighty-one.",
+     "file": "fm945/aired-1981.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.38,
+      2.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1982",
+     "text": "as it aired in nineteen eighty-two.",
+     "id": "aired-1982",
+     "spoken": "as it aired in nineteen eighty-two.",
+     "file": "fm945/aired-1982.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.38,
+      3.0
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1983",
+     "text": "as it aired in nineteen eighty-three.",
+     "id": "aired-1983",
+     "spoken": "as it aired in nineteen eighty-three.",
+     "file": "fm945/aired-1983.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.38,
+      2.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1984",
+     "text": "as it aired in nineteen eighty-four.",
+     "id": "aired-1984",
+     "spoken": "as it aired in nineteen eighty-four.",
+     "file": "fm945/aired-1984.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.38,
+      2.97
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1985",
+     "text": "as it aired in nineteen eighty-five.",
+     "id": "aired-1985",
+     "spoken": "as it aired in nineteen eighty-five.",
+     "file": "fm945/aired-1985.mp3",
+     "seconds": 3.42,
+     "voice": [
+      0.38,
+      3.05
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1986",
+     "text": "as it aired in nineteen eighty-six.",
+     "id": "aired-1986",
+     "spoken": "as it aired in nineteen eighty-six.",
+     "file": "fm945/aired-1986.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.39,
+      3.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1987",
+     "text": "as it aired in nineteen eighty-seven.",
+     "id": "aired-1987",
+     "spoken": "as it aired in nineteen eighty-seven.",
+     "file": "fm945/aired-1987.mp3",
+     "seconds": 3.52,
+     "voice": [
+      0.39,
+      3.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1988",
+     "text": "as it aired in nineteen eighty-eight.",
+     "id": "aired-1988",
+     "spoken": "as it aired in nineteen eighty-eight.",
+     "file": "fm945/aired-1988.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.38,
+      2.98
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1989",
+     "text": "as it aired in nineteen eighty-nine.",
+     "id": "aired-1989",
+     "spoken": "as it aired in nineteen eighty-nine.",
+     "file": "fm945/aired-1989.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.38,
+      2.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1990",
+     "text": "as it aired in nineteen ninety.",
+     "id": "aired-1990",
+     "spoken": "as it aired in nineteen ninety.",
+     "file": "fm945/aired-1990.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.38,
+      2.8
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1991",
+     "text": "as it aired in nineteen ninety-one.",
+     "id": "aired-1991",
+     "spoken": "as it aired in nineteen ninety-one.",
+     "file": "fm945/aired-1991.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.38,
+      2.97
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1992",
+     "text": "as it aired in nineteen ninety-two.",
+     "id": "aired-1992",
+     "spoken": "as it aired in nineteen ninety-two.",
+     "file": "fm945/aired-1992.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.38,
+      3.02
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1993",
+     "text": "as it aired in nineteen ninety-three.",
+     "id": "aired-1993",
+     "spoken": "as it aired in nineteen ninety-three.",
+     "file": "fm945/aired-1993.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.38,
+      2.97
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1994",
+     "text": "as it aired in nineteen ninety-four.",
+     "id": "aired-1994",
+     "spoken": "as it aired in nineteen ninety-four.",
+     "file": "fm945/aired-1994.mp3",
+     "seconds": 3.42,
+     "voice": [
+      0.38,
+      3.05
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1995",
+     "text": "as it aired in nineteen ninety-five.",
+     "id": "aired-1995",
+     "spoken": "as it aired in nineteen ninety-five.",
+     "file": "fm945/aired-1995.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.38,
+      3.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1996",
+     "text": "as it aired in nineteen ninety-six.",
+     "id": "aired-1996",
+     "spoken": "as it aired in nineteen ninety-six.",
+     "file": "fm945/aired-1996.mp3",
+     "seconds": 3.52,
+     "voice": [
+      0.39,
+      3.15
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1997",
+     "text": "as it aired in nineteen ninety-seven.",
+     "id": "aired-1997",
+     "spoken": "as it aired in nineteen ninety-seven.",
+     "file": "fm945/aired-1997.mp3",
+     "seconds": 3.48,
+     "voice": [
+      0.38,
+      3.1
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1998",
+     "text": "as it aired in nineteen ninety-eight.",
+     "id": "aired-1998",
+     "spoken": "as it aired in nineteen ninety-eight.",
+     "file": "fm945/aired-1998.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.94
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1999",
+     "text": "as it aired in nineteen ninety-nine.",
+     "id": "aired-1999",
+     "spoken": "as it aired in nineteen ninety-nine.",
+     "file": "fm945/aired-1999.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.38,
+      2.95
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2000",
+     "text": "as it aired in two thousand.",
+     "id": "aired-2000",
+     "spoken": "as it aired in two thousand.",
+     "file": "fm945/aired-2000.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.38,
+      2.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2001",
+     "text": "as it aired in two thousand and one.",
+     "id": "aired-2001",
+     "spoken": "as it aired in two thousand and one.",
+     "file": "fm945/aired-2001.mp3",
+     "seconds": 3.42,
+     "voice": [
+      0.38,
+      3.05
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2002",
+     "text": "as it aired in two thousand and two.",
+     "id": "aired-2002",
+     "spoken": "as it aired in two thousand and two.",
+     "file": "fm945/aired-2002.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.93
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2003",
+     "text": "as it aired in two thousand and three.",
+     "id": "aired-2003",
+     "spoken": "as it aired in two thousand and three.",
+     "file": "fm945/aired-2003.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.38,
+      3.0
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2004",
+     "text": "as it aired in two thousand and four.",
+     "id": "aired-2004",
+     "spoken": "as it aired in two thousand and four.",
+     "file": "fm945/aired-2004.mp3",
+     "seconds": 3.45,
+     "voice": [
+      0.38,
+      3.08
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2005",
+     "text": "as it aired in two thousand and five.",
+     "id": "aired-2005",
+     "spoken": "as it aired in two thousand and five.",
+     "file": "fm945/aired-2005.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.38,
+      3.03
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2006",
+     "text": "as it aired in two thousand and six.",
+     "id": "aired-2006",
+     "spoken": "as it aired in two thousand and six.",
+     "file": "fm945/aired-2006.mp3",
+     "seconds": 3.45,
+     "voice": [
+      0.38,
+      3.07
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2007",
+     "text": "as it aired in two thousand and seven.",
+     "id": "aired-2007",
+     "spoken": "as it aired in two thousand and seven.",
+     "file": "fm945/aired-2007.mp3",
+     "seconds": 3.5,
+     "voice": [
+      0.38,
+      3.13
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2008",
+     "text": "as it aired in two thousand and eight.",
+     "id": "aired-2008",
+     "spoken": "as it aired in two thousand and eight.",
+     "file": "fm945/aired-2008.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.38,
+      2.89
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2009",
+     "text": "as it aired in two thousand and nine.",
+     "id": "aired-2009",
+     "spoken": "as it aired in two thousand and nine.",
+     "file": "fm945/aired-2009.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2010",
+     "text": "as it aired in twenty-ten.",
+     "id": "aired-2010",
+     "spoken": "as it aired in twenty-ten.",
+     "file": "fm945/aired-2010.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.38,
+      2.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2011",
+     "text": "as it aired in twenty-eleven.",
+     "id": "aired-2011",
+     "spoken": "as it aired in twenty-eleven.",
+     "file": "fm945/aired-2011.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.38,
+      2.78
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2012",
+     "text": "as it aired in twenty-twelve.",
+     "id": "aired-2012",
+     "spoken": "as it aired in twenty-twelve.",
+     "file": "fm945/aired-2012.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.38,
+      2.7
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2013",
+     "text": "as it aired in twenty-thirteen.",
+     "id": "aired-2013",
+     "spoken": "as it aired in twenty-thirteen.",
+     "file": "fm945/aired-2013.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2015",
+     "text": "as it aired in twenty-fifteen.",
+     "id": "aired-2015",
+     "spoken": "as it aired in twenty-fifteen.",
+     "file": "fm945/aired-2015.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2018",
+     "text": "as it aired in twenty-eighteen.",
+     "id": "aired-2018",
+     "spoken": "as it aired in twenty-eighteen.",
+     "file": "fm945/aired-2018.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.38,
+      2.85
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2019",
+     "text": "as it aired in twenty-nineteen.",
+     "id": "aired-2019",
+     "spoken": "as it aired in twenty-nineteen.",
+     "file": "fm945/aired-2019.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.38,
+      2.9
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2023",
+     "text": "as it aired in twenty twenty-three.",
+     "id": "aired-2023",
+     "spoken": "as it aired in twenty twenty-three.",
+     "file": "fm945/aired-2023.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.38,
+      2.93
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2024",
+     "text": "as it aired in twenty twenty-four.",
+     "id": "aired-2024",
+     "spoken": "as it aired in twenty twenty-four.",
+     "file": "fm945/aired-2024.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.38,
+      2.92
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2026",
+     "text": "as it aired in twenty twenty-six.",
+     "id": "aired-2026",
+     "spoken": "as it aired in twenty twenty-six.",
+     "file": "fm945/aired-2026.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.38,
+      3.01
+     ],
+     "made": {
+      "model": "hexgrad/Kokoro-82M",
+      "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+      "kokoro": "0.9.4"
+     },
+     "approved": "2027-01-01"
+    }
+   ]
   }
  ]
 }

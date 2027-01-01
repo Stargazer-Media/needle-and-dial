@@ -9,7 +9,7 @@ An alert breaks into whatever is on. The program goes silent and runs on under i
 comes back where it has got to, as on a live station. So no week's schedule, break or pin knows of the alerts, and a
 listener who misses one has missed nothing of the program but what the alert covered.
 
-The pirates (558, 87.9 and 6925) have none, since no pirate carries the government's alerts, and neither will a station
+The pirates (558, 87.9, 94.5 and 6925) have none, since no pirate carries the government's alerts, and neither will a station
 from outside the United States. Laugh Line, The Gramophone, Story Hour, Nocturne and The Jukebox keep years before there was
 any such system. How the system works is in the assessment the owner went by,
 [Emergency alerts on the American stations](https://claude.ai/artifact/L9iyAqVM7oKYq82eXuqPF8).

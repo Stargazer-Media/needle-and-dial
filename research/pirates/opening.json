@@ -1,5 +1,5 @@
 {
-"note": "What is laid out by hand: a station's first hours on the air, and the days kept for something (plan558.py, plan879.py). Rows as in weeks/: [seconds into the week, item, file, from, to] on 558, [seconds into the week, [[item, file, from, to], ...]] on 87.9.",
+"note": "What is laid out by hand: a station's first hours on the air, and the days kept for something (plan558.py, plan879.py, plan945.py). Rows as in weeks/: [seconds into the week, item, file, from, to] on 558, [seconds into the week, [[item, file, from, to], ...]] on 87.9 and 94.5. 94.5's: its first hours and first evening are Kool FM's, whose frequency it is; the weekend of Easter has the tapes of other Easters, 1973 to 2011, each on its own day; 28 November is Kool's birthday.",
 "am558": {"2027-01-04": [
   [0, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.24  0500-0501  L558 - Ric Harris - Official Opening Announcement.mp3", 0, 60],
   [75, "laser-1987-02-03-0720-1400-various-djs", "Laser disk 1/84.05.23  0955-1041  L558  Continuous Music Test.mp3", 0, 1345],
@@ -69,5 +69,37 @@
 ],
 "2027-03-29": [
   [3600, [["anything_goes_04_24_11", "Anything Goes/anything_goes_04_24_11.mp3", 0, 11073]]]
+]},
+"fm945": {"2027-01-11": [
+  [0, [["kool-london", "1992-01_-_Brockie_&_Co-Gee_@_Kool_London-64-41751470.mp3", 0, 5218]]],
+  [69600, [["KoolLondon-1993-04-23-BROCKIEFABROKFIVE-OMOOSEDET", "23-04-93 BROCKIE, FABROK, FIVE-O, MOOSE & DET-KOOL LONDON.mp3", 0, 5526]]],
+  [75140, [["RaveDownloads", "Kool London - 20-11-94 PRESSURE X - 320kbps - 227366849.mp3", 0, 5684]]],
+  [80838, [["1996-05-29-footloose-feat.-shockin-b-skibadee-kool-94.5-fm-london", "1996-05-29 - Footloose feat. Shockin B & Skibadee @ Kool 94.5 FM London_192_136978490_Stereo_MPEG 1 Layer III.mp3", 0, 5698]]]
+],
+"2027-03-22": [
+  [381600, [["billy-scurry-kiss-power-fm-dublin-april-1-1994", "Billy Scurry - Kiss (Power) FM, Dublin (April 1, 1994).mp3", 0, 4493]]],
+  [403200, [["RaveDownloads", "Vision 101.8 FM Dudley - 2006-04-14 - Andy Hicks - 000 - 80kbps - 82802015.mp3", 0, 8269]]],
+  [464400, [["RaveDownloads", "Rinse 100.4 FM London - Plastician - 19th April 2003 - 000 - 320kbps - 145500857.mp3", 0, 3636]]],
+  [478800, [["live-fm-petchy-20.3.10_202611", "petchy and Depeo sat 23 april 2011.mp3", 0, 4497]]],
+  [493200, [["dbc-london", "DBC-103.8-London-Lepke_and_Meka-10-4-82.mp3", 0, 3717]]],
+  [496931, [["dbc-london", "DBC-103.8-London-E.D-21-4-84.mp3", 0, 2723]]],
+  [536400, [["70s-80s-radio-shows", "R Invicta 730422 Roger Tate etc.mp3", 0, 897]]],
+  [537311, [["70s-80s-radio-shows", "R Invicta 750330 Roger Tate.mp3", 0, 3681]]],
+  [541006, [["70s-80s-radio-shows", "Invicta 780326 Chris Hill guest programme Studio.mp3", 0, 3571]]],
+  [554400, [["RaveDownloads", "Unity 88.4 FM Romford - 1994-04-03 - Scoobie - 000 - 128kbps - 22851030.mp3", 0, 1415]]],
+  [555829, [["RaveDownloads", "Unity 88.4 FM Romford - 1994-04-03 - A-Sides - Part 1 - 000 - 128kbps - 30389360.mp3", 0, 1886], ["RaveDownloads", "Unity 88.4 FM Romford - 1994-04-03 - A-Sides - Part 2 - 000 - 128kbps - 89878327.mp3", 0, 5604], ["RaveDownloads", "Unity 88.4 FM Romford - 1994-04-03 - A-Sides - Part 3 - 000 - 128kbps - 44710731.mp3", 0, 2781]]],
+  [566118, [["RaveDownloads", "Kool London - 03-04-94 TRACE & RYME TYME - 320kbps - 145232635.mp3", 0, 3631]]],
+  [574200, [["mediatimeline", "1991-03-31_ Hardcore FM, UK - Einstein - 01 - 320kbps - 134632285.mp3", 0, 3366]]],
+  [577580, [["RaveDownloads", "Vision 101.8 FM Dudley - 2006-04-16 - Chris Knight & Richie Gold - 000 - 80kbps - 96524889.mp3", 0, 9642]]]
+],
+"2027-03-29": [
+  [25200, [["RaveDownloads", "Unity 88.4 FM Romford - 1994-04-04 - Big Byte - 000 - 128kbps - 45329713.mp3", 0, 2820]]],
+  [28034, [["RaveDownloads", "Vision 101.8 FM Dudley - 2006-04-17 - Andy Hicks - 000 - 80kbps - 75448079.mp3", 0, 7534]]],
+  [35582, [["90s-ukgarage-radio", "Y2K 9 Nikki T Essex BankHolidayMonday.mp3", 0, 5716]]]
+],
+"2027-11-22": [
+  [547200, [["kool-london", "1992-01_-_Brockie_&_Co-Gee_@_Kool_London-64-41751470.mp3", 0, 5218]]],
+  [552432, [["kool-london", "2002-01-01_-_Mampi_Swift_&_Ruffstuff_feat._Deman_Rocker,_Det,_Five_O,_Moose,_Shockin_B,_Funsta_&_Riddla_D_@_Kool_London_-_10_Years_On_Air,_The_Astoria,_London_-_Family_Allstars_Arena_Set-192-64816886.mp3", 0, 2695]]],
+  [555141, [["kool-london", "2010-11-28_-_Funky_Flirt,_Five_O,_Shockin_B,_Eastman,_Harry_Shotta,_Brockie,_Ruffstuff,_Det,_Profile,_Kane_&_Funsta_@_Kool_London_-_19th_Birthday_Studio_Bash-Part_1-256-174115855.mp3", 0, 5438]]]
 ]}
 }
