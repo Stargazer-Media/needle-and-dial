@@ -3,7 +3,8 @@
 its own, the logo's building in the page's inks (DESIGN.md; "print", in src/stations.json), over its text on plain paper,
 and each is static: its content policy lets nothing run but the line that puts it over the radio in the app (IN_APP), a few
 on Updates that show each post from its day on (SHOW), one on Stations that puts Tune in where a new station's day was
-(ON_AIR), and the app's own, for its button (INSTALL). tools/build.py writes them into dist/ beside the radio's page.
+(ON_AIR), the app's own, for its button (INSTALL), and the visit counter (src/count.js). tools/build.py writes them into
+dist/ beside the radio's page.
 A page's address is its file's name without .html (the owner, 31 Dec 2026), and GitHub Pages answers to either, so a link
 shared with it still leads there.
 
@@ -41,7 +42,7 @@ import shutil
 from zoneinfo import ZoneInfo
 
 import alerts
-from ndlib import FEED, ROOT, SITE, TABLE, date_week, feed_link, follow, head_catalog, icon_links, lifted, logo, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start
+from ndlib import BEACON, COUNTS, FEED, NOTE, ROOT, SITE, TABLE, date_week, feed_link, follow, head_catalog, icon_links, lifted, logo, now, on_dial, poster_css, typeset, versioned, weather_week, week_date, week_index, week_start, with_counter
 
 esc = html.escape
 BANDS = ['AM', 'FM', 'SW']
@@ -197,11 +198,13 @@ def years(k):
 
 def policy(page):
     """The page's content policy: its style block and any script by hash, fonts, pictures and the app's details
-    (tools/app.py) from the site, nothing else."""
+    (tools/app.py) from the site, and the visit counter's script, if the page has one (ndlib.with_counter), which may send
+    the visit where it does; nothing else."""
     sha = lambda tag: ["'sha256-%s'" % base64.b64encode(hashlib.sha256(x.encode('utf-8')).digest()).decode()  # noqa: E731
                        for x in re.findall(rf'<{tag}>(.*?)</{tag}>', page, re.S)]
-    scripts = sha('script')
-    return "; ".join(["default-src 'none'", 'style-src ' + ' '.join(sha('style')), 'script-src ' + (' '.join(scripts) if scripts else "'none'"),
+    counts = BEACON in page
+    scripts = sha('script') + ([BEACON] if counts else [])
+    return "; ".join(["default-src 'none'", 'style-src ' + ' '.join(sha('style')), 'script-src ' + (' '.join(scripts) if scripts else "'none'"), *([f'connect-src {COUNTS}'] if counts else []),
                       "img-src 'self'", "font-src 'self'", "manifest-src 'self'", "base-uri " + ("'self'" if '<base ' in page else "'none'"), "form-action 'none'"])
 
 
@@ -240,10 +243,11 @@ def foot(name=''):
     return f'<footer><nav class="ways" aria-label="More of Needle &amp; Dial"><ul>{links}</ul></nav>\n{follow()}</footer>'
 
 
-def page(name, title, desc, body, listed):
+def page(name, title, desc, body, listed, live):
     """One page: its poster, with its title and what comes before its first heading, then its text. One that isn't among PAGES
     (404) is shown for an address at any depth, so its links start at the site's root. Its inks go by "lost": a name that's
-    a number would come first in the page's station table (JSON.parse), wherever it stands in src/stations.json."""
+    a number would come first in the page's station table (JSON.parse), wherever it stands in src/stations.json. On the live
+    site (live, not a branch's preview) it counts its visits, as the radio's page does (ndlib.with_counter)."""
     lost = name not in dict(PAGES)
     key = 'lost' if lost else name
     posters = poster_css() + '\n' if ' data-key="' in body else ''  # the stations', where it shows them
@@ -281,6 +285,8 @@ def page(name, title, desc, body, listed):
 """
     if not lost:  # which no radio opened, so its links stay in its own window
         out = out.replace('href="./#', 'target="radio" href="./#')
+    if live:
+        out = with_counter(out)
     charset = '<meta charset="utf-8">\n'
     return out.replace(charset, charset + f'<meta http-equiv="Content-Security-Policy" content="{policy(out)}">\n', 1)
 
@@ -326,7 +332,7 @@ def about(k, pd):
 <h3>All other inquiries</h3>
 <p>If you have questions, suggestions, bug reports, or anything else, email us at <a href="mailto:info@needleanddial.com">info@needleanddial.com</a> or hit us up on {dms}.</p>
 <h2>Privacy and terms of use</h2>
-<p>Needle &amp; Dial has no signups, no advertising, and no cookies. Nothing you do on the site is sent to us. You can read our <a href="privacy">privacy policy</a> and <a href="terms-of-use">terms of use</a> in full.</p>
+<p>Needle &amp; Dial has no signups, no advertising, and no cookies. We count visits to the site, but we can't tell who you are. You can read our <a href="privacy">privacy policy</a> and <a href="terms-of-use">terms of use</a> in full.</p>
 <h2 id="ai-disclosure">AI disclosure</h2>
 <p>Needle &amp; Dial was built with Claude Code, Anthropic's AI coding tool. The code and design were created by Opus 5.5 and Opus 5.6. Fable 5.2 is used for code audits, while some Internet searches are conducted by Haiku 5.5. You can see <a href="https://github.com/Stargazer-Media/needle-and-dial/blob/main/credits/README.md">a full breakdown of what each model has contributed</a>.</p>
 <p>{voiced} are read by AI voices made with Kokoro from original scripts written by Claude.{sources}</p>
@@ -369,23 +375,26 @@ def the_app():
 # ---- The fine print ---------------------------------------------------------------------------------------------------
 # Each has the day its words last changed, by hand: both say that they get a new one when they do.
 def privacy():
-    return """<p class="lede">Needle &amp; Dial has nothing to sign up for or sign in to. It has no advertising and no cookies. Nothing you do on the site is sent to us.</p><p class="asof">As of December 31, 2026.</p>
+    return """<p class="lede">Needle &amp; Dial has nothing to sign up for or sign in to. It has no advertising and no cookies. We count visits to the site, but we can't tell who you are.</p><p class="asof">As of January 1, 2027.</p>
+<h2>Counting visits</h2>
+<p>We count visits with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, which sets no cookies and keeps nothing on your device. When you open a page, Cloudflare notes which page it was, the site that led you there, your country, your browser, operating system, and type of device, and how fast the page loaded. We see only totals: how many visits there were and where they came from, but not who made them or what they listened to.</p>
+<p>If your browser blocks the counter, the radio works just the same.</p>
 <h2>What stays on your device</h2>
 <p>Your browser keeps a few settings in its local storage, such as the station you were tuned to, the volume, and your presets, so that the radio comes back as you left it. It also notes when you first came here and which announcements you've closed (so that you see only new ones), as well as how long your recent tune-ins took to load (so that the radio lands on the schedule).</p>
 <p>If you turn on the event log, your browser keeps that, too. If you install the app, the app keeps a copy of the site's pages, pictures, and schedule, so that it can open without a connection.</p>
 <p>None of this leaves your device unless you share it yourself, by sending us the event log or by sharing your presets as a link, which carries only their frequencies. To remove all of it, clear the site's data in your browser and delete the app, if you have it.</p>
 <h2>Who sees your IP address</h2>
-<p>As with any website, the services that host this one see your IP address. GitHub serves the site and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The Internet Archive serves the recordings you hear. If you're signed in to the Archive in the same browser, it may tie them to your account (<a href="https://archive.org/about/terms.php">the Archive's terms and privacy policy</a>).</p>
+<p>As with any website, the services that host this one see your IP address. GitHub serves the site and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The Internet Archive serves the recordings you hear. If you're signed in to the Archive in the same browser, it may tie them to your account (<a href="https://archive.org/about/terms.php">the Archive's terms and privacy policy</a>). Cloudflare sees your IP address when it counts your visit, and says it discards it without storing it (<a href="https://developers.cloudflare.com/web-analytics/faq/">Cloudflare's questions and answers</a>).</p>
 <h2>Reports</h2>
 <p>"Report by email" on the radio writes an email to reports@needleanddial.com in your mail app, with details of what was playing filled in. Nothing is sent until you send it, and it's treated like any mail to the site's addresses, below.</p>
 <h2>Email</h2>
 <p>Mail to the site's addresses, such as <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>, is forwarded to the person who runs the site. They see your address and what you write, use them only to answer you and to act on what you report, and don't share them.</p>
 <h2>Changes</h2>
-<p>If the site starts doing anything new with data (counting visits, say), this policy changes first, with a new date.</p>"""
+<p>If the site starts doing anything new with data, this policy changes first, with a new date.</p>"""
 
 
 def terms():
-    return """<p class="lede">Needle &amp; Dial is a free, non-commercial radio site. It plays recordings from the Internet Archive on a weekly schedule, charges nothing, and carries no advertising.</p><p class="asof">As of December 31, 2026.</p>
+    return """<p class="lede">Needle &amp; Dial is a free, non-commercial radio site. It plays recordings from the Internet Archive on a weekly schedule, charges nothing, and carries no advertising.</p><p class="asof">As of January 1, 2027.</p>
 <h2>The recordings belong to their owners</h2>
 <p>Needle &amp; Dial doesn't host them: each one streams from its page on the Internet Archive, and the radio's card links to that page. Where the Archive lists a license, the card names it, with the credit the license asks for. Listening here gives you no rights in a recording. To use one any other way, follow its license or ask whoever holds the rights.</p>
 <h2>What you'll hear</h2>
@@ -394,6 +403,8 @@ def terms():
 <p>The site comes as it is, with no promise that it will be up, that a recording will play, or that the schedule will stay the same. A recording can drop off the air when the Archive removes it or when we take it down.</p>
 <h2>Rights holders</h2>
 <p>If a recording here is yours and you want it off the air, see <a href="about#takedown">Takedown requests</a>.</p>
+<h2>Privacy</h2>
+<p>We count visits to the site, without cookies. The <a href="privacy">privacy policy</a> says what's counted, what stays on your device, and who sees your IP address.</p>
 <h2>Questions</h2>
 <p>Write to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
 <h2>Changes</h2>
@@ -973,7 +984,7 @@ ADDRESS = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>location.replace('../#%(f)s')</script><title>%(title)s · Needle &amp; Dial</title>
+<script>%(go)s</script><title>%(title)s · Needle &amp; Dial</title>
 <meta name="description" content="%(desc)s">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="%(url)s%(f)s/">
@@ -998,9 +1009,10 @@ ADDRESS = """<!DOCTYPE html>
 """
 
 
-def address_page(f, there, last):
+def address_page(f, there, last, live):
     """The page at a station's address: nobody sees it for longer than it takes to open the radio, unless their browser runs
-    no scripts, and then it has a link there. In the station's inks, as the radio will be."""
+    no scripts, and then it has a link there. In the station's inks, as the radio will be. Where visits are counted, it leaves
+    the radio's page a note of where its visitor came from, which a browser would give as this page (src/count.js)."""
     s, more = there[0], len(there) > 1
     ground, _, _, key = s['inks']
     calls, at = ' and '.join(x['call'] for x in there), f'{f} shortwave' if s['band'] == 'SW' else flabel(s)
@@ -1008,7 +1020,8 @@ def address_page(f, there, last):
     says = [x['fmt'].replace('{last}', str(last)) for x in there]
     words = {'f': f, 'url': SITE['url'], 'pic': versioned(f'icons/links/{f}.jpg'), 'title': title, 'desc': '. '.join([*says, 'Tune in on Needle & Dial, radio from the Internet Archive.']),
              'alt': f"The station{'s’ posters' if more else '’s poster'}: {at if s.get('free') else f'{calls}, {at}'}, with the needle there on the dial."}
-    return ADDRESS % {**{k: esc(typeset(v)) for k, v in words.items()}, 'ground': ground, 'key': key, 'lit': lifted(ground)}
+    go = (f"try{{sessionStorage.setItem('{NOTE}',document.referrer)}}catch(e){{}}" if live and SITE['analytics'] else '') + f"location.replace('../#{f}')"
+    return ADDRESS % {**{k: esc(typeset(v)) for k, v in words.items()}, 'go': go, 'ground': ground, 'key': key, 'lit': lifted(ground)}
 
 
 # Two pages the site had until 31 Dec 2026, and where each sends whoever has its address: What doesn't air counted what's kept
@@ -1029,24 +1042,25 @@ SENDS = """<!DOCTYPE html>
 """
 
 
-def write_pages(dist):
+def write_pages(dist, live=True):
+    """Writes the pages into dist, and returns the bytes of each; live is False for a branch's preview, which counts no visits."""
     k = week_index(now())
     pd, last = years(k)
     listed = SITE['listed']
     pages = {
-        'about': page('about', 'About Needle & Dial', 'Needle & Dial is radio the way you remember it, broadcasting classic radio dramas, 78s, and more via the Internet Archive.', about(k, pd), listed),
-        'updates': page('updates', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed),
-        'stations': page('stations', 'Stations', 'The stations on Needle & Dial: what each one plays, how to tune in, and where its recordings come from.', directory(k, pd, last), listed),
-        'app': page('app', 'The app', 'How to put Needle & Dial on your phone or computer as an app.', the_app(), listed),
-        'privacy': page('privacy', 'Privacy policy', 'What Needle & Dial keeps on your device, and who sees your IP address: its privacy policy.', privacy(), listed),
-        'terms-of-use': page('terms-of-use', 'Terms of use', 'The terms of use of Needle & Dial, a free radio site that plays recordings from the Internet Archive.', terms(), listed),
+        'about': page('about', 'About Needle & Dial', 'Needle & Dial is radio the way you remember it, broadcasting classic radio dramas, 78s, and more via the Internet Archive.', about(k, pd), listed, live),
+        'updates': page('updates', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed, live),
+        'stations': page('stations', 'Stations', 'The stations on Needle & Dial: what each one plays, how to tune in, and where its recordings come from.', directory(k, pd, last), listed, live),
+        'app': page('app', 'The app', 'How to put Needle & Dial on your phone or computer as an app.', the_app(), listed, live),
+        'privacy': page('privacy', 'Privacy policy', 'What Needle & Dial counts, what it keeps on your device, and who sees your IP address: its privacy policy.', privacy(), listed, live),
+        'terms-of-use': page('terms-of-use', 'Terms of use', 'The terms of use of Needle & Dial, a free radio site that plays recordings from the Internet Archive.', terms(), listed, live),
         '404': page('404', 'Nothing on this frequency', 'A page that isn\'t here.',
-                    '<p class="lede">You\'ve been misled. There\'s nothing here. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False),
+                    '<p class="lede">You\'ve been misled. There\'s nothing here. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False, live),
     }
     for old in [d for d in dist.iterdir() if d.is_dir() and re.fullmatch(r'[\d.]+', d.name)]:
         shutil.rmtree(old)
     for f, there in addresses(k).items():
-        out = address_page(f, there, last)
+        out = address_page(f, there, last, live)
         (dist / f).mkdir()
         (dist / f / 'index.html').write_text(out.replace('<meta charset="utf-8">\n', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{policy(out)}">\n', 1), encoding='utf-8')
     for name, body in pages.items():

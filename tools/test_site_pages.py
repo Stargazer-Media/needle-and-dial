@@ -5,7 +5,9 @@
   python3 tools/test_site_pages.py      # after python3 tools/build.py
 
 1. Each page is there, with one content policy that lets in only its own style block, fonts and pictures from the site
-   and the app's details, and no script but a line that each has, and Updates' and the app's own few, each by hash.
+   and the app's details, and no script but a line that each has, Updates' and the app's own few, and the visit counter
+   (src/count.js), each by hash, and the script the counter loads. A branch's preview has no counter, nor do the build's
+   other copies of the radio; and while the site counts visits, the privacy policy, the terms and About say so.
 2. Each page names the site's others at its top and the fine print in its foot, and marks its own; every link to a page of
    the site, or to a place on one, finds it; a page the site doesn't list asks not to be indexed. So does every other page the build writes (a
    preview's radio, its listening page), and none takes a style, a script or a font from another site.
@@ -40,6 +42,7 @@ import pathlib
 import re
 import struct
 import sys
+import tempfile
 from html import unescape
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
@@ -47,11 +50,11 @@ from zoneinfo import ZoneInfo
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import alerts  # noqa: E402
-from ndlib import FEED, ROOT, SEASONS, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index, week_start  # noqa: E402
+from ndlib import BEACON, COUNTS, FEED, NOTE, ROOT, SEASONS, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index, week_start  # noqa: E402
 from site_pages import (  # noqa: E402
     ARCHIVE, FINE, HOLIDAYS, IN_APP, MOVED, NAV, PAGES, POP_DAYS, about as about_page, days_of, directory as stations_page, flabel, heading,
     live_at, marked, on_the_day, picture, plainly, posts as posts_of, programs, prose, read_updates, short, stations, ticket_office, unmarked,
-    updates, uploads)
+    updates, uploads, write_pages)
 
 DIST = ROOT / 'dist'
 problems = []
@@ -126,8 +129,12 @@ for name in [*(f for f, _ in PAGES), LOST]:
         check(len(styles) == 1 and rules.get('style-src') == sha(styles[0]), f'{name}: its style block and its policy disagree')
         scripts = re.findall(r'<script>(.*?)</script>', text, re.S)
         check(len(re.findall(r'<script', text)) == len(scripts), f'{name}: a script that isn\'t inline')
-        want = ' '.join(sha(s) for s in scripts) if scripts else "'none'"
+        want = ' '.join([*(sha(s) for s in scripts), *([BEACON] if SITE['analytics'] else [])]) or "'none'"
         check(rules.get('script-src') == want, f'{name}: script-src {rules.get("script-src")!r}, its scripts {want!r}')
+        check(rules.get('connect-src') == (COUNTS if SITE['analytics'] else None), f'{name}: connect-src {rules.get("connect-src")!r}')
+        counter = [s for s in scripts if BEACON in s]
+        check(len(counter) == (1 if SITE['analytics'] else 0) and all(f'"{SITE["analytics"]}"' in x and f'<script>{x}</script>\n</head>' in text for x in counter), f'{name}: {len(counter)} visit counters, or not with the site\'s token, or not at the end of its head')
+        scripts = [s for s in scripts if s not in counter]
         check(scripts[:1] == ([] if name == LOST else [IN_APP % name]) and len(scripts) == {LOST: 0, 'updates': 2, 'stations': 2, 'app': 2}.get(name, 1), f'{name}: its scripts should be the line that puts it over the radio in the app, but on {LOST}, and one more on Updates, on Stations and on the app\'s: {[s[:60] for s in scripts]}')
         check(rules.get('font-src') == "'self'" and rules.get('img-src') == "'self'", f'{name}: fonts or pictures from elsewhere')
         check(rules.get('manifest-src') == "'self'" and '<link rel="manifest" href="app.webmanifest">' in text, f'{name}: doesn\'t name the app\'s details, or may not load them')
@@ -155,6 +162,19 @@ for name in [*(f for f, _ in PAGES), LOST]:
         check(not frag or page_ not in places_on or frag in places_on[page_], f'{name}: a link to {href}, which has no #{frag}')
     robots = [m.get('content') for m in p.metas if m.get('name') == 'robots']
     check(robots == ([] if SITE['listed'] and name != LOST else ['noindex']), f'{name}: robots {robots}, listed {SITE["listed"]}')
+
+# Only the live site counts its visits: of the build's own pages, the radio's and those above do, and none of a branch's
+# preview. And while it does, its pages say so, and none says otherwise.
+for path in sorted(DIST.rglob('*.html')):
+    name = path.relative_to(DIST).as_posix()
+    check((BEACON in path.read_text(encoding='utf-8')) == (bool(SITE['analytics']) and name in {'index.html', *(f'{f}.html' for f in texts)}), f'{name}: {"counts its visits" if BEACON in path.read_text(encoding="utf-8") else "has no visit counter"}')
+with tempfile.TemporaryDirectory() as tmp:
+    write_pages(pathlib.Path(tmp), live=False)
+    counted = sorted(f.relative_to(tmp).as_posix() for f in pathlib.Path(tmp).rglob('*.html') if re.search(f'{re.escape(COUNTS)}|{re.escape(BEACON)}|{re.escape(NOTE)}', f.read_text(encoding='utf-8')))
+    check(not counted, f'a branch\'s preview would count visits: {counted}')
+for name, says in (('about', 'We count visits'), ('privacy', 'Cloudflare Web Analytics'), ('terms-of-use', 'We count visits')):
+    text = re.sub(r'<(script|style)\b.*?</\1>|<[^>]*>', '', texts.get(name, ''), flags=re.S)
+    check((says in text) == bool(SITE['analytics']) and not (SITE['analytics'] and re.search(r'is sent to us|(?:no|any|without) (?:analytics|tracking)', text)), f'{name}: what it says of counting visits isn\'t what the site does (analytics, in src/site.json)')
 
 # Every page of the build, those only a preview publishes too (audit C10: its listening page asked for a font from
 # Google, and had no noindex).
@@ -192,7 +212,8 @@ for f in sorted(built & set(places), key=float):
     p, name = parse(text), f'{f}/index.html'
     check(not p.bad and not p.stack and p.links == [f'../#{f}'], f"{name}: links {p.links}, or tags that don't close as they open")
     scripts, styles = (re.findall(rf'<{t}>(.*?)</{t}>', text, re.S) for t in ('script', 'style'))
-    check(scripts == [f"location.replace('../#{f}')"] and len(re.findall(r'<script', text)) == 1, f'{name}: its scripts are {scripts}')
+    note = f"try{{sessionStorage.setItem('{NOTE}',document.referrer)}}catch(e){{}}" if SITE['analytics'] else ''  # where its visitor came from, for the counter
+    check(scripts == [f"{note}location.replace('../#{f}')"] and len(re.findall(r'<script', text)) == 1, f'{name}: its scripts are {scripts}')
     csp = next((m['content'] for m in p.metas if m.get('http-equiv') == 'Content-Security-Policy'), '')
     check("default-src 'none'" in csp and 'unsafe' not in csp and all(sha(x) in csp for x in scripts + styles), f'{name}: its policy, {csp!r}')
     said = {m.get('property') or m.get('name'): m['content'] for m in p.metas if 'content' in m}

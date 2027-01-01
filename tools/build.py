@@ -45,7 +45,7 @@ import sys
 import alerts  # noqa: E402
 import page_weight  # noqa: E402
 import promos  # noqa: E402
-from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, bare, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, lean, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_policy
+from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, bare, catalog_levels, crate_levels, date_week, engine_source, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, lean, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_counter, with_policy
 from site_pages import popups, write_pages  # noqa: E402
 from feed import write_feed  # noqa: E402
 
@@ -243,14 +243,16 @@ def page_html(weeks, build, debug=False, preview=None):
     """The page: the template with the engine, its weeks (inline_for: each written in, or its file's name, which the
     head asks for as it is read), the announcements, the credits, the pop-ups, the footer's links to the site's accounts, the build's name, whether the debug log is on, whether
     the installed app keeps a copy of the site (offline, in src/site.json), and a preview's note (or none) written in. Search engines may list only the live page, and that only once src/site.json says so
-    (audit C5): a preview or a debug copy, never. Last, the page's content policy, with its own script's hash (audit
-    S4)."""
+    (audit C5): a preview or a debug copy, never; and only the live page counts its visits (with_counter). Last, the page's
+    content policy, with its own scripts' hashes (audit S4)."""
     assert re.fullmatch(r'[0-9A-Za-z+ :.-]+', build), build  # it goes in a quoted string as it is
-    listed = SITE['listed'] and preview is None and not debug
+    live = preview is None and not debug
+    listed = SITE['listed'] and live
     files = [w['src'] for w in weeks if 'src' in w]
     assert all(re.fullmatch(r'weeks/[0-9a-f]{16}\.json', f) for f in files), files  # the head asks for each as it is
-    return with_policy(fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css() + '\n' + page_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights, '__ALERTS__': ALERTS, '__POPUPS__': script_json(POPUPS), '__FOLLOW__': follow(),
-                                       '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__KEEP__': 'true' if SITE['offline'] else 'false', '__PREVIEW__': script_json(preview)}))
+    html = fill_page(tpl, {'__HEAD__': head_tags(listed), '__POSTERS__': poster_css() + '\n' + page_css(), '__ENGINE__': ENGINE, '__CATALOG__': script_json(weeks), '__ANNOUNCE__': ann, '__RIGHTS__': rights, '__ALERTS__': ALERTS, '__POPUPS__': script_json(POPUPS), '__FOLLOW__': follow(),
+                                       '__BUILD__': build, '__DEBUG__': 'true' if debug else 'false', '__KEEP__': 'true' if SITE['offline'] else 'false', '__PREVIEW__': script_json(preview)})
+    return with_policy(with_counter(html) if live else html)
 
 
 # Later snapshots go on the page as just the stations, and the items' levels, that differ from the one
@@ -432,7 +434,7 @@ if not HOST.endswith('.github.io'):
     (ROOT / 'dist' / 'CNAME').write_text(HOST + '\n', encoding='utf-8')
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 # Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Stations, the app's and the fine print.
-PAGE_BYTES = write_pages(ROOT / 'dist')
+PAGE_BYTES = write_pages(ROOT / 'dist', live=not BRANCH)
 # And its feed, the Updates page's posts for an RSS reader (tools/feed.py).
 FEED_POSTS = write_feed(ROOT / 'dist')
 # Last, what makes the site an app (tools/app.py), as it lists each file above that the installed app keeps.

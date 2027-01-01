@@ -32,10 +32,11 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
 }
 // What the build writes into the page's script elements (audit S5): its data blocks hold no '<' at all (each one is
 // written as \u003c), and no script element holds '<!--' or '<script', which would keep the browser from ending it at
-// its '</script>'. So the page has the script elements the template has, each ending where the template ends it.
+// its '</script>'. So the page has the script elements the template has, each ending where the template ends it, and the
+// visit counter's (src/count.js) where the site has one.
 {
-  const tpl = require('./page_source').template(), opens = (h) => (h.match(/<script\b/gi) || []).length;
-  if (opens(html) !== opens(tpl)) bad(`the page has ${opens(html)} script elements; the template, ${opens(tpl)}`);
+  const tpl = require('./page_source').template(), opens = (h) => (h.match(/<script\b/gi) || []).length, counter = JSON.parse(fs.readFileSync(__dirname + '/../src/site.json', 'utf8')).analytics ? 1 : 0;
+  if (opens(html) !== opens(tpl) + counter) bad(`the page has ${opens(html)} script elements; the template, ${opens(tpl)}, and ${counter} for the visit counter`);
   for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script/gi)) {
     const what = (/id="([^"]+)"/.exec(attrs) || [])[1] || 'the page script';
     if (/<!--|<script/i.test(body)) bad(`${what}: holds <!-- or <script`);
@@ -154,8 +155,9 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
   }
 }
 // The page's content policy (audit S4): ahead of everything it governs; scripts and style only by the hashes of the
-// page's own (an inline script the build didn't hash won't run, and none from anywhere else); no unsafe-inline, no
-// eval, no data:, no wildcard but the Archive's hosts; nothing by default.
+// page's own (an inline script the build didn't hash won't run), and the one script from elsewhere that the visit counter
+// loads, if the site has one (analytics, in src/site.json); no unsafe-inline, no eval, no data:, no wildcard but the
+// Archive's hosts; nothing by default.
 {
   const m = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(html);
   if (!m) bad('no content policy in the page');
@@ -165,7 +167,9 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter((x) => !/json/.test(x[1])).map((x) => sha(x[2]));
     const styles = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((x) => sha(x[1]));
     if ((pol['default-src'] || []).join(' ') !== "'none'") bad(`default-src is ${pol['default-src']}, not 'none'`);
-    if ((pol['script-src'] || []).join(' ') !== scripts.join(' ')) bad("script-src isn't the hashes of the page's own scripts (python3 tools/build.py)");
+    const counts = JSON.parse(fs.readFileSync(__dirname + '/../src/site.json', 'utf8')).analytics ? ['https://static.cloudflareinsights.com/beacon.min.js', 'https://cloudflareinsights.com'] : [];
+    if ((pol['script-src'] || []).join(' ') !== [...scripts, ...counts.slice(0, 1)].join(' ')) bad("script-src isn't the hashes of the page's own scripts, and the visit counter's address (python3 tools/build.py)");
+    if ((pol['connect-src'] || []).join(' ') !== ["'self'", 'https://archive.org', 'https://*.archive.org', ...counts.slice(1)].join(' ')) bad(`connect-src is ${pol['connect-src']}: the site, the Archive and where the visit counter sends a visit, no more`);
     if ((pol['style-src'] || []).join(' ') !== styles.join(' ')) bad("style-src isn't the hash of the page's style");
     if (/unsafe-|data:|(^|\s)\*(\s|;|$)|\*\.(?!archive\.org)/.test(m[1])) bad('unsafe-inline, unsafe-eval, data: or a wildcard in the policy: ' + m[1]);
     for (const k of ['img-src', 'font-src', 'media-src', 'connect-src', 'base-uri', 'form-action']) if (!pol[k]) bad(`no ${k} in the policy`);

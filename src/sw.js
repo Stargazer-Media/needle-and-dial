@@ -19,6 +19,7 @@ const site = (urlPattern) => ({ condition: { urlPattern }, source: 'network' });
 const copy = (path) => ({ condition: { urlPattern: at(path) }, source: { cacheName: COPY.name } }); // and from the site what the copy hasn't got
 const ROUTES = [ // the first that fits counts
   site(new URLPattern({ hostname: '{*.}?archive.org' })), // the recordings
+  site(new URLPattern({ hostname: '{*.}?cloudflareinsights.com' })), // the visit counter (src/count.js), whose last word comes as the app goes to the background
   { condition: { requestMethod: 'HEAD' }, source: 'network' }, // the clock's look at the site's time
   ...['weeks/*', 'parts/*', 'jukebox/*'].map(copy), // the schedule: each file is named by what's in it, so the copy's is the site's
   copy('audio/announcements/*/trouble.mp3'), // each station's "please stand by", for when nothing else will play

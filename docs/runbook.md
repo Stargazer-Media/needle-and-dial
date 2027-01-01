@@ -193,6 +193,30 @@ An old tornado warning shouldn't play on a day of real ones, nor a notice about 
 more of it once the site is published ([alerts.md](alerts.md#keeping-one-off-the-air)). A page already open loads the new build when the radio is next turned off, so somebody
 listening through may still hear it.
 
+## Counting visits
+
+Since 1 January 2027 the site counts its visits with Cloudflare Web Analytics, which is free, sets no cookies and keeps
+nothing on a visitor's device. The figures are in the owner's Cloudflare account, under
+[Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics): visits and page views, by page, by the site that
+led there, by country, browser and kind of device, and how fast the pages load, for the last six months.
+
+`src/count.js` does it, which the build writes into the head of each page of the live site with the site's token
+(`analytics`, in `src/site.json`). It asks for Cloudflare's script only once the page has loaded, so Cloudflare can't hold
+up the radio. Branch previews, tests and copies of the site at other addresses count nothing.
+
+What the figures leave out, and what they can't say:
+
+- **Some visitors.** Brave, and any browser with an ad blocker, mostly stops the counter.
+- **Anyone who stays.** A page counts once, as it's opened. One left open for days, or that loads a new build by itself, is
+  still one.
+- **What's listened to**, and for how long: the dial isn't a page. A visit by a station's address (needleanddial.com/640) is
+  one to the radio's page, with where it came from.
+
+**To stop it**, empty the token (`"analytics": ""`) and, in the same pull request, take the counting out of the privacy
+policy, the terms and About (`tools/site_pages.py`), with the day on the first two. `tools/test_site_pages.py` holds the
+pages to what the site does. The privacy policy promises to change before the site does anything new with data, so its new
+words go in with such a change, or ahead of it.
+
 ## Act on a takedown or a report
 
 Rights holders and listeners report through the Report link on the radio's card, or by mail to reports@ or

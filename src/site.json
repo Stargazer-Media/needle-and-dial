@@ -1,10 +1,12 @@
 {
-  "about": "The site's address, whether search engines may list it (audit C5), whether its app opens offline, and its accounts on other networks. tools/build.py writes the first two into the page's head: its canonical address, the address and picture a shared link shows, and the noindex tag. tools/site_check.py reads the address. Its own domain, needleanddial.com, from December 2026: tools/build.py also writes it into dist/CNAME, which GitHub Pages reads for the domain (CI replaces gh-pages whole on every publish, so the file comes with each build).",
+  "about": "The site's address, whether search engines may list it (audit C5), whether its app opens offline, its visit counter, and its accounts on other networks. tools/build.py writes the first two into the page's head: its canonical address, the address and picture a shared link shows, and the noindex tag. tools/site_check.py reads the address. Its own domain, needleanddial.com, from December 2026: tools/build.py also writes it into dist/CNAME, which GitHub Pages reads for the domain (CI replaces gh-pages whole on every publish, so the file comes with each build).",
   "url": "https://needleanddial.com/",
   "listed": false,
   "listedNote": "false until launch: every page carries a noindex tag, so search engines leave the site out, while a link shared by hand still shows its preview. Set it to true at launch. A robots.txt counts only at the root of a domain, so one waits for the site's own domain.",
   "offline": true,
   "offlineNote": "Whether the site put on a phone or computer as an app keeps a copy of itself there, to open with no connection (docs/app.md). false is the way to take that back everywhere: each app then drops its copy, and the worker that kept it, the next time it's opened.",
+  "analytics": "ff0d539280f841b4a1c190748f1bb197",
+  "analyticsNote": "The site's token at Cloudflare Web Analytics, which counts visits to the live site, without cookies (src/count.js; docs/runbook.md, \"Counting visits\"). It's no secret: every visitor's browser gets it, and Cloudflare takes a count for it only from the site's own address. An empty one stops the counting, and then the privacy policy, the terms of use and About have to stop speaking of it (tools/site_pages.py).",
   "social": [
     {"name": "Facebook", "url": "https://www.facebook.com/needleanddial"},
     {"name": "Instagram", "url": "https://www.instagram.com/needleanddial/"},

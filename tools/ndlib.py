@@ -1048,12 +1048,28 @@ def fill_page(tpl, values):
 # Where the page may load from (audit S4): the site itself, and the Archive, whose downloads redirect to its storage
 # hosts (ia800….us.archive.org). blob: is the page's own sounds (station IDs, chimes), made in the browser.
 ARCHIVE = 'https://archive.org https://*.archive.org'
+# And, on a page that counts its visits, the counter's script at Cloudflare, and where that sends each one.
+BEACON, COUNTS = 'https://static.cloudflareinsights.com/beacon.min.js', 'https://cloudflareinsights.com'
+NOTE = 'needle-dial.from'  # what the page at a station's address leaves the counter, for a moment (tools/site_pages.py, address_page)
+
+
+def with_counter(html):
+    """A page of the live site with the visit counter at the end of its head (src/count.js, with what it needs written in),
+    if the site has one (analytics, in src/site.json). Its content policy, written after this, goes by it."""
+    if not SITE['analytics']:
+        return html
+    assert re.fullmatch(r'[0-9a-f]{32}', SITE['analytics']), 'analytics, in src/site.json, is not a token as Cloudflare writes one'
+    src = bare((ROOT / 'src' / 'count.js').read_text(encoding='utf-8'))
+    assert src.count('__COUNT__') == 1 and '</head>' in html, 'nowhere to write the counter'
+    told = {'site': SITE['url'].rstrip('/'), 'token': SITE['analytics'], 'script': BEACON, 'note': NOTE}
+    return html.replace('</head>', f"<script>\n{src.replace('__COUNT__', script_json(told)).strip()}\n</script>\n</head>", 1)
 
 
 def content_policy(html):
     """The page's content policy (audit S4): its own inline scripts and style by their SHA-256 hashes, and nothing
-    else that runs: no inline handler, no other inline script, no eval, no script from anywhere. Images and fonts from
-    the site; media from the site, the page's own sounds and the Archive; connections to the site and the Archive. The
+    else that runs: no inline handler, no other inline script, no eval, and no script from anywhere but the visit
+    counter's, on a page that has one (with_counter). Images and fonts from the site; media from the site, the page's own
+    sounds and the Archive; connections to the site and the Archive, and to where the counter sends a visit. The
     app's details and its worker (tools/app.py), and the site's other pages, which lie over the radio in the app
     (src/page/02-pages.js), from the site. No <base>, no form posts. Each built page has its own,
     since each carries its own script."""
@@ -1061,14 +1077,15 @@ def content_policy(html):
     scripts = [m.group(2) for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', html, re.S) if 'json' not in m.group(1)]
     styles = re.findall(r'<style>(.*?)</style>', html, re.S)
     assert scripts and styles, 'a page with no script or no style'
+    counts = BEACON in html
     return '; '.join([
         "default-src 'none'",
-        'script-src ' + ' '.join(map(sha, scripts)),
+        'script-src ' + ' '.join([*map(sha, scripts), *([BEACON] if counts else [])]),
         'style-src ' + ' '.join(map(sha, styles)),
         "img-src 'self'",
         "font-src 'self'",
         f"media-src 'self' blob: {ARCHIVE}",
-        f"connect-src 'self' {ARCHIVE}",
+        f"connect-src 'self' {ARCHIVE}" + (f' {COUNTS}' if counts else ''),
         "frame-src 'self'",
         "manifest-src 'self'",
         "worker-src 'self'",
