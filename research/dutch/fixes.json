@@ -40,7 +40,7 @@
   "1977-00-00-stuart-russell-caroline/1977 12 01 Mi Amigo 01-12-1977 {Frequency Change 212 to 319}.mp3": {"title": "From 212 meters to 319", "hours": null},
   "1977-00-00-stuart-russell-caroline/1977 12 01 Thu 1200-1230 R Mi Amigo (319m) - New Frequency.mp3": {"title": "The first half hour on 319 meters"},
   "1977-00-00-stuart-russell-caroline/1977 12 25  MiAmigo25121977StephenBishop1140-1236PersonalTop20.mp3": {"out": true, "why": "558 has it, with that evening’s Caroline"},
-  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 04 15 MiAmigo-19780415-1900-1930-RobHudson-10ccSpecial.mp3": {"title": "Rob Hudson: a 10cc special"},
+  "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 04 15 MiAmigo-19780415-1900-1930-RobHudson-10ccSpecial.mp3": {"title": "Rob Hudson: a 10cc special", "to": 1953, "why": "measured: it ends four seconds sooner than the Archive says"},
   "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 07 30  Mi Amigo 30.07.78 Return after Generator Problems.mp3": {"title": "Back on the air after the generator broke down"},
   "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 08 14 Mon 1753-1800 R Mi Amigo (319m) - Ferry Maat.mp3": {"short": true},
   "1978-01-01-1827-2107-stuart-russel-roger-matthews/1978 12 22  Mi Amigo 22.12.78 Baken 16 with Steven Bishop Part 1.mp3": {"title": "Steven Bishop: Baken 16, never broadcast", "out": true, "why": "the same program as CAR 42’s and 43A’s"},
