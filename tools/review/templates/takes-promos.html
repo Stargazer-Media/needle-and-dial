@@ -37,6 +37,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .play svg{width:16px;height:16px}
 .kind{font:500 13px/1.4 Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .say{font:500 17px/1.4 Inter,sans-serif;margin:2px 0 0}
+.en{margin:2px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}
 .tog{min-height:44px;min-width:92px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;font:500 14px Oswald,sans-serif}
 .tog[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--onink)}
 .note{grid-column:2/4}
@@ -66,7 +67,7 @@ h3{font:500 18px/1.2 Oswald,sans-serif;margin:18px 0 8px;color:var(--brass)}
   <h2 id="ph">Your picks</h2>
   <div class="picks"><pre id="picks"></pre><button class="big" id="copy" type="button">Copy picks</button></div>
   <p class="small" id="copied" role="status"></p>
-  <p class="small">Your picks are remembered in this browser only. Recorded with Kokoro; the radio's tone settings, and Mission Control's Quindar tones, are not applied here.</p>
+  <p class="small">Your picks are remembered in this browser only. Recorded with __MODEL__; the radio's tone settings, and Mission Control's Quindar tones, are not applied here.</p>
 </section>
 <script>
 {
@@ -101,7 +102,7 @@ ALL.forEach((t) => { t.uid = t.st.key + '/' + t.id; });
 function row(t) {
   const r = !!S.redo[t.uid], long = t.end > 10.9;
   return `<li class="ln${r ? ' redo' : ''}"><button type="button" class="play" data-id="${esc(t.uid)}" aria-label="Play ${esc(label(t))}" aria-pressed="false">${ICON.play}</button>
-    <div><div class="kind">${esc(t.zone || t.g.label)} \u00b7 <span class="${long ? 'warn' : ''}">${t.end.toFixed(1)} s</span></div><p class="say">${esc(t.text)}</p></div>
+    <div><div class="kind">${esc(t.zone || t.g.label)} \u00b7 <span class="${long ? 'warn' : ''}">${t.end.toFixed(1)} s</span></div><p class="say"${t.en ? ' lang="nl"' : ''}>${esc(t.text)}</p>${t.en ? `<p class="en">${esc(t.en)}</p>` : ''}</div>
     <button type="button" class="tog" data-redo="${esc(t.uid)}" aria-pressed="${r}">${r ? 'Redo' : 'Approved'}</button>
     <div class="note" ${r ? '' : 'hidden'}><input type="text" data-note="${esc(t.uid)}" placeholder="What to change" aria-label="What to change in ${esc(label(t))}" value="${esc(S.note[t.uid] || '')}"></div></li>`;
 }

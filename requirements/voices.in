@@ -7,4 +7,5 @@ torch
 kokoro==0.9.4  # with the model's commit in tools/voices/model.py: the voices on the air (audit D2)
 soundfile
 huggingface_hub
+onnxruntime  # the Dutch station's voice (model.py's Kitten) runs on this, and takes its sounds from Kokoro's own packages
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
