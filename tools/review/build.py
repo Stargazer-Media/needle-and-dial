@@ -87,11 +87,22 @@ def fresh(out):
     return out
 
 
+def on_air():
+    """What each voice is on already, as tools/voices/scripts.txt has it cast: {'bm_daniel': ['Rocket 900'], ...}."""
+    names = {s['key']: s['name'] if s['name'] == str(s['f']) else f"{s['name']} {s['f']}" for s in json.loads((ROOT / 'src/stations.json').read_text(encoding='utf-8'))['stations']}
+    out = {}
+    for news, key, voice in re.findall(r'^== (news )?(\w+) (\w+)', (ROOT / 'tools/voices/scripts.txt').read_text(encoding='utf-8'), re.M):
+        out.setdefault(voice, []).append('840’s news' if news else names.get(key, key))
+    return out
+
+
 def audition(a):
-    """Every voice reading the station's draft lines, from a render of voices.yml (the voice-audition branch)."""
-    src, w = pathlib.Path(a.src), wording('audition', a.station, a.copy)
+    """Every voice reading the station's draft lines, from a render of voices.yml (the voice-audition branch). Each says what it's
+    on already: the owner asked for that, to choose by (1 Jan 2027)."""
+    src, w, taken = pathlib.Path(a.src), wording('audition', a.station, a.copy), on_air()
     m = json.loads((src / 'manifest.json').read_text(encoding='utf-8'))
     for v in m['voices']:
+        v['on'] = taken.get(v['id'], [])
         g = GRADES.get(v['id'], '')
         if v.get('grade') and g and v['grade'] != g:
             print(f"grade differs for {v['id']}: render {v['grade']}, Kokoro's list {g}")

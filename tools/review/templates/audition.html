@@ -74,6 +74,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .castlab{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;font:500 15px Oswald,sans-serif;cursor:pointer}
 .castlab input{width:20px;height:20px;accent-color:var(--brass)}
 .voice.cast{box-shadow:inset 0 0 0 2px var(--brass);background:var(--panel2)}
+.von{grid-column:1/4;font:500 15px/1.35 Oswald,sans-serif;color:var(--ink)}
+.von.new{color:var(--brass)}
 .script{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
 .ln{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
 .ln.change{box-shadow:inset 0 0 0 2px var(--on)}
@@ -120,7 +122,8 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ICON = { play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>', stop: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1" fill="currentColor"/></svg>' };
 const RANK = (g) => { const m = /^([A-F])([+-]?)$/.exec(g || ''); return m ? 'ABCDEF'.indexOf(m[1]) * 3 + (m[2] === '+' ? 0 : m[2] === '-' ? 2 : 1) : 99; };
-const voices = M.voices.slice().sort((a, b) => RANK(a.grade) - RANK(b.grade) || a.id.localeCompare(b.id));
+const NEW = (v) => !(v.on || []).length; // on no station yet: those come first
+const voices = M.voices.slice().sort((a, b) => NEW(b) - NEW(a) || RANK(a.grade) - RANK(b.grade) || a.id.localeCompare(b.id));
 const V = Object.fromEntries(voices.map((v) => [v.id, v]));
 const ST = M.stations[0];
 const lineIdx = Object.fromEntries(M.lines.map((L, i) => [L.id, i]));
@@ -161,15 +164,16 @@ A.addEventListener('timeupdate', () => {
 A.addEventListener('ended', stop);
 
 function renderFilters() {
-  const opts = [['all', 'All'], ['male', 'Male'], ['female', 'Female']];
+  const opts = [['all', 'All'], ['male', 'Male'], ['female', 'Female'], ...(voices.some(NEW) && !voices.every(NEW) ? [['new', 'Not on a station yet']] : [])];
   $('#filters').innerHTML = opts.map(([k, l]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${S.show === k}">${l}</button>`).join(' ');
 }
 function renderVoices() {
-  const f = S.show, list = voices.filter((v) => f === 'all' || v.gender === f || v.id === S.cast);
+  const f = S.show, list = voices.filter((v) => f === 'all' || v.gender === f || (f === 'new' && NEW(v)) || v.id === S.cast);
   const first = M.lines[0].id, all = M.lines.map((L) => L.id);
   $('#voices').innerHTML = list.map((v) => `<div class="voice${S.cast === v.id ? ' cast' : ''}">
     <span class="vname" style="grid-column:1/3">${esc(v.id)}</span>
     <span class="vmeta" style="grid-column:1/4">${meta(v)}</span>
+    <span class="von${NEW(v) ? ' new' : ''}">${NEW(v) ? 'Not on a station yet' : 'Already on ' + esc(v.on.join(' and '))}</span>
     <div class="vbtns">
       <button type="button" class="pill" data-k="id:${v.id}" data-v="${v.id}" data-ids="${first}" aria-label="Play ${esc(v.id)}'s __ID_LABEL__" aria-pressed="${active === 'id:' + v.id}"><span class="ic">${active === 'id:' + v.id ? ICON.stop : ICON.play}</span>ID</button>
       <button type="button" class="pill" data-k="all:${v.id}" data-v="${v.id}" data-ids="${all.join(',')}" aria-label="Play all of ${esc(v.id)}'s lines" aria-pressed="${active === 'all:' + v.id}"><span class="ic">${active === 'all:' + v.id ? ICON.stop : ICON.play}</span>All lines</button>
