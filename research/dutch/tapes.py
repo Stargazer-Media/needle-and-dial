@@ -46,7 +46,7 @@ STATIONS = {
     'benelux': ('Radio Benelux', [(9999, 'Hilversum')]),
     'freemusic': ('Free Music Radio', [(9999, 'Hilversum')]),
     'international': ('Radio International', [(9999, 'Hilversum')]),
-    'caribe': ('Radio Caribe', [(9999, 'Hilversum')]),
+    'caribe': ('Caribe Radio', [(9999, 'Hilversum')]),
     'vrb': ('VRB Radio', [(9999, 'Hilversum')]),
     '538': ('Radio 538', [(9999, 'Hilversum')]),
     'randstad': ('Radio Randstad', [(9999, 'Hilversum')]),
