@@ -57,11 +57,19 @@ DAYS = {'1972-09-30', '1974-08-30', '1974-08-31', '1975-11-14', '1977-07-23', '1
 GIVEN = {
     '2027-01-11': ('veronica', '1974-05-28'),  # the station's first day: a day of Radio Veronica, from six in the morning
     '2027-01-16': ('veronica', '1974-07-20'),  # its first Saturday: one of Veronica's last, with the Top 40
-    '2027-03-27': ('819', '1989-03-25'),  # the Saturday before Easter
-    '2027-03-28': ('amigo', '1974-04-14'),  # and Easter Sunday, the evening's
+    '2027-03-27': ('819', '1989-03-25'),  # the Saturday before Easter, and the night's in PUT
+    '2027-03-28': ('amigo', '1974-04-14'),  # and Easter Sunday, an evening's
 }
 PUT = {  # and tapes put at an hour that isn't their own, each kept for that day
     '2027-01-11': {'227-18-06-1967-1902-1924-lex-harding-and-tom-collins-eerste-beatles-show/227-18-06-1967 - 1902 - 1924 - Lex Harding and Tom Collins - Eerste Beatles Show.mp3': '21:37'},  # two of Veronica's voices, before they were
+    # Easter weekend, from tapes that don't say their hours: Good Friday and Easter Monday of 1984, and the Saturdays of 1977 and 1998
+    '2027-03-26': {'cityradio/Cityradio 93.8 FM Hilversum - onbekende presentator - 20-04-1984.mp3': '20:03'},
+    '2027-03-27': {'radio-capitol-94.2-fm-hilversum/Radio Capitol 94.2 FM Hilversum  09-04-1977.mp3': '10:03',
+                   'hifreak/HiFreakFM Amsterdam 11-04-1998 Johan Starreveld.mp3': '21:03',
+                   'hifreak/HiFreakFM Amsterdam 11-04-1998 Johan Starreveld.mp3#7251': '23:05',
+                   'hifreak/HiFreakFM Amsterdam 11-04-1998 Johan Starreveld.mp3#14502': '25:07',
+                   'hifreak/HiFreakFM Amsterdam 11-04-1998 Johan Starreveld.mp3#21753': '28:09'},  # past four: the clocks go forward that night
+    '2027-03-29': {'cityradio/Cityradio 93.8 FM Hilversum Rob vd Berg - Hans de Ruiter + klein stukje René van Dijk (Hans Schiffers) 23-04-1984.mp3': '20:03'},
 }
 CHRISTMAS = {(12, d) for d in range(18, 27)}  # tapes of these days are full of it, and wait for the same days
 YEARS_END = {(12, 27), (12, 28), (12, 29), (12, 30), (12, 31), (1, 1)}
