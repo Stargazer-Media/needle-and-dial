@@ -44,12 +44,13 @@ ONES = 'zero one two three four five six seven eight nine ten eleven twelve thir
 TENS = [None, None, 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
 
 
-def said_year(year):
-    """A year as an announcer says it: "nineteen seventy-seven", "two thousand five", "twenty-eleven", "twenty twenty-one"."""
+def said_year(year, british=False):
+    """A year as an announcer says it: "nineteen seventy-seven", "two thousand five" ("two thousand and five" in Britain),
+    "twenty-eleven", "twenty twenty-one"."""
     c, y = divmod(int(year), 100)
     two = ONES[y] if y < 20 else TENS[y // 10] + (f'-{ONES[y % 10]}' if y % 10 else '')
     if year[:3] == '200':
-        return 'two thousand' + (f' {two}' if y else '')
+        return 'two thousand' + (f"{' and' if british else ''} {two}" if y else '')
     return f'nineteen {two}' if c == 19 else f"twenty{' ' if '-' in two else '-'}{two}"
 
 
@@ -63,8 +64,9 @@ def intro_problems(b):
         out.append(f'{key}: introductions need their towns ("from KEY:") and a line for a show with no year ("aired archive:")')
     out += [f"{key} {L['id']}: a town's line ends with a comma, for its year to follow" for L in of['from'] if not L['text'].endswith(',')]
     out += [f"{key} {L['id']}: ends the sentence, with a period" for L in of['aired'] + of['after'] if not L['text'].endswith('.')]
-    out += [f"{key} {L['id']}: doesn't say its year, \"{said_year(L['name'])}\"" for L in of['aired']
-            if L['name'] != 'archive' and not (re.fullmatch(r'(?:19|20)\d\d', L['name']) and L['text'].endswith(f" {said_year(L['name'])}."))]
+    british = b['voice'].startswith('b')
+    out += [f"{key} {L['id']}: doesn't say its year, \"{said_year(L['name'], british)}\"" for L in of['aired']
+            if L['name'] != 'archive' and not (re.fullmatch(r'(?:19|20)\d\d', L['name']) and L['text'].endswith(f" {said_year(L['name'], british)}."))]
     return out
 
 

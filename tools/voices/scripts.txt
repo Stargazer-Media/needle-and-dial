@@ -934,6 +934,233 @@ aired 2017: as it aired in twenty-seventeen.
 aired 2018: as it aired in twenty-eighteen.
 aired 2019: as it aired in twenty-nineteen.
 
+# 94.5 FM, from 11 January 2027: the pirates of Britain's and Ireland's towns. Its voice was cast and every line of the audition kept
+# on 1 Jan 2027 (tools/voices/fm945-draft.json). Named for its frequency, as 558 and 87.9 are. The names of its stations and their
+# towns are said as people there say them: Carndonagh is karn-DUN-uh, Omeath oh-MEETH, with the th of "the".
+== fm945 bm_fable ninety-four five
+city:
+pron: Thameside /tˈɛmzsˌId/
+pron: Translondon /tɹænzlˈʌndən/ /tɹanzlˈʌndən/
+pron: Glasnevin /ɡlæsnˈɛvɪn/ /ɡlasnˈɛvɪn/
+pron: Ringsend /ɹˌɪŋzˈɛnd/
+pron: Castleblayney /kˌæsᵊlblˈAni/ /kˌasᵊlblˈAni/
+pron: Boyneside /bˈYnsˌId/
+pron: Carrickcarnon /kˌæɹɪkkˈɑɹnən/ /kˌaɹɪkkˈɑːnən/
+pron: Carndonagh /kɑɹndˈʌnə/ /kɑːndˈʌnə/
+pron: Omeath /Omˈið/ /Qmˈiːð/
+pron: Centreforce /sˈɛntəɹfˌɔɹs/ /sˈɛntəfˌɔːs/
+pron: Cyndicut /sˈɪndɪkət/
+pron: Déjà Vu /dˌAʒɑ vˈu/ /dˌAʒɑː vˈuː/
+pron: Blazin /blˈAzɪn/
+legal: Ninety-four five. Britain and Ireland's land pirates, from the top of a tower block.
+legal: This is ninety-four five, broadcasting from the eighteenth floor. The lift's out again.
+legal: You're listening to ninety-four five. If the man from the ministry asks, you heard nothing.
+sweeper: No ship, no license, no planning permission. Ninety-four five.
+sweeper: Rock, soul, reggae, rave, jungle and grime, and none of it approved. Ninety-four five.
+sweeper: There's an aerial on the roof and a record box in the kitchen. Ninety-four five.
+sweeper: London, Bristol, Manchester, Dublin, and anywhere else with a tall enough roof. Ninety-four five.
+sweeper: They took the transmitter on Tuesday. We were back by Friday. Ninety-four five.
+sweeper: Hold tight, everyone locked on. Ninety-four five.
+promo easter: Easter weekend, the pirates' own Easters, from nineteen seventy-three to twenty-eleven, each on its own day. Ninety-four five.
+promo easter-greeting: Happy Easter from ninety-four five. Mind the eggs on the way up, the lift's still out.
+trouble: Ninety-four five. We're experiencing technical difficulties. Please stand by.
+# Its introductions, as 558's: the pirate's line, then the year's, before every tape.
+# A tape with no year ends with the archive's line.
+from rfl: From Radio Free London,
+from thameside: From Thameside Radio in London,
+from jackie: From Radio Jackie in London,
+from kaleidoscope: From Radio Kaleidoscope in London,
+from clockwork: From Clockwork Wireless in London,
+from mono: From London Mono Radio,
+from corina: From Radio Corina in London,
+from westessex: From West Essex Radio,
+from acr: From Alternative Community Radio,
+from emr: From E M R,
+from sun: From Sun Radio in London,
+from translondon: From Translondon Radio,
+from rlu: From Radio London Underground,
+from ses: From South East Sound in London,
+from andromeda: From Andromeda Radio in Manchester,
+from atlantis: From Radio Atlantis on Merseyside,
+from city: From Radio City in London,
+from enoch: From Radio Enoch, in the English Midlands,
+from breakfast: From Breakfast Pirate Radio in London,
+from invicta: From Radio Invicta in London,
+from jfm: From J F M in London,
+from solar: From Solar Radio in London,
+from starpoint: From Starpoint Radio in London,
+from lwr: From L W R in London,
+from kiss: From Kiss F M in London,
+from powerjam: From Powerjam Ninety-Two in London,
+from rawb: From Raw Radio in Bristol,
+from ftp: From F T P Radio in Bristol,
+from dbc: From the Dread Broadcasting Corporation in London,
+from jbc: From J B C in London,
+from unityh: From Unity F M in Huddersfield,
+from station: From Station F M in London,
+from nova: From Radio Nova in Dublin,
+from sunshineam: From Sunshine Radio in Dublin,
+from sunshine: From Sunshine One-Oh-One in Dublin,
+from q102: From Q One-Oh-Two in Dublin,
+from southcoast: From South Coast Radio in Cork,
+from eri: From E R I in Cork,
+from laois: From Radio Laois, in the Irish Midlands,
+from metro: From Metro Radio in Dublin,
+from valleri: From Radio Valleri in Dublin,
+from power: From Power F M in Dublin,
+from styc: From S T Y C in Dublin,
+from cbc: From the Community Broadcasting Cooperative in Dublin,
+from capitol: From Capitol Radio in Dublin,
+from glasnevin: From Glasnevin North Community Radio in Dublin,
+from donnybrook: From Radio Donnybrook in Dublin,
+from ringsend: From Radio Ringsend in Dublin,
+from kissm: From Kiss F M in Monaghan,
+from kits: From Kits F M in Monaghan,
+from heartbeat: From Heartbeat F M in Dublin,
+from bigm: From Big M Radio in Castleblayney,
+from boyneside: From Boyneside Radio North in Carrickcarnon,
+from rainbow: From Rainbow Radio in Carrickcarnon,
+from rnorth: From Radio North in Carndonagh,
+from rwest: From Radio West in Mullingar,
+from wabc: From W A B C in Donegal,
+from wlr: From W L R in Waterford,
+from zee: From Zee One-Oh-Three in Omeath,
+from ireland: From the pirates of Ireland,
+from centreforce: From Centreforce F M in London,
+from obsession: From Obsession F M in London,
+from sunrise: From Sunrise F M in London,
+from fantasy: From Fantasy F M in London,
+from friends: From Friends F M in London,
+from dance: From Dance F M in London,
+from lightning: From Lightning F M in London,
+from hardcore: From Hardcore F M,
+from greenapple: From Green Apple in London,
+from rave: From Rave F M in London,
+from ravenott: From Rave F M in Nottingham,
+from loveenergy: From Love Energy in Manchester,
+from soulnation: From Soul Nation in Manchester,
+from sting: From Sting F M in Manchester,
+from dreaml: From Dream F M in Leeds,
+from dream107: From Dream F M in London,
+from trance105: From Trance F M,
+from energy: From Energy F M in Weymouth,
+from kool: From Kool F M in London,
+from rinse: From Rinse F M in London,
+from rush: From Weekend Rush in London,
+from don: From Don F M in London,
+from rude: From Rude F M in London,
+from eruption: From Eruption F M in London,
+from cyndicut: From Cyndicut F M in London,
+from format: From Format F M in London,
+from unity: From Unity F M in Romford,
+from pressure: From Pressure F M in London,
+from future: From Future F M,
+from kik: From Kik F M,
+from addiction: From Addiction F M,
+from shadow: From Shadow F M,
+from vision: From Vision F M in London,
+from visiond: From Vision F M in Dudley,
+from chillin: From Chillin' F M in London,
+from flex: From Flex F M in London,
+from freshl: From Fresh F M in Leicester,
+from pulse: From Pulse F M in London,
+from ruud: From Ruud Awakening in London,
+from defection: From Defection F M,
+from destiny: From Destiny F M in Oxford,
+from dejavu: From Déjà Vu F M in London,
+from freek: From Freek F M in London,
+from ice: From Ice F M in London,
+from magic: From Majik F M in London,
+from mission: From Mission F M in London,
+from upfront: From Upfront F M in London,
+from passion: From Passion F M in London,
+from force: From Force F M in Essex,
+from y2k: From Y Two K F M in Essex,
+from shine: From Shine F M,
+from taste: From Taste F M,
+from trust: From Trust F M in Essex,
+from vybe: From Vybe F M in London,
+from charge: From Charge F M in Essex,
+from delight: From Delight F M in London,
+from flashback: From Flashback F M in London,
+from freedom: From Freedom F M,
+from pleasure: From Pleasure F M,
+from remedy: From Remedy F M,
+from flava: From Flava F M in London,
+from heat: From Heat F M in London,
+from rawblaze: From Raw Blaze in London,
+from rawuk: From Raw U K in London,
+from freeze: From Freeze F M in London,
+from axe: From Axe F M in London,
+from ontop: From On Top F M in London,
+from manic: From Manic F M,
+from major: From Major F M,
+from lush: From Lush F M,
+from silkcity: From Silk City in London,
+from silk: From Silk F M,
+from mystic: From Mystic F M,
+from utz: From U T Zed F M,
+from blazin: From Blazin' F M in London,
+from live: From Live F M in London,
+from pointblank: From Point Blank F M in London,
+from select: From Select U K in London,
+from origin: From Origin U K in London,
+from visionuk: From Vision Radio U K in London,
+from citylock: From CityLock Radio in London,
+from digitalsoul: From Digital Soul Radio in London,
+from londonswax: From London's Wax,
+from sdance: From S-Dance in London,
+aired archive: as a listener taped it.
+aired 1971: as it aired in nineteen seventy-one.
+aired 1972: as it aired in nineteen seventy-two.
+aired 1973: as it aired in nineteen seventy-three.
+aired 1974: as it aired in nineteen seventy-four.
+aired 1975: as it aired in nineteen seventy-five.
+aired 1976: as it aired in nineteen seventy-six.
+aired 1977: as it aired in nineteen seventy-seven.
+aired 1978: as it aired in nineteen seventy-eight.
+aired 1979: as it aired in nineteen seventy-nine.
+aired 1980: as it aired in nineteen eighty.
+aired 1981: as it aired in nineteen eighty-one.
+aired 1982: as it aired in nineteen eighty-two.
+aired 1983: as it aired in nineteen eighty-three.
+aired 1984: as it aired in nineteen eighty-four.
+aired 1985: as it aired in nineteen eighty-five.
+aired 1986: as it aired in nineteen eighty-six.
+aired 1987: as it aired in nineteen eighty-seven.
+aired 1988: as it aired in nineteen eighty-eight.
+aired 1989: as it aired in nineteen eighty-nine.
+aired 1990: as it aired in nineteen ninety.
+aired 1991: as it aired in nineteen ninety-one.
+aired 1992: as it aired in nineteen ninety-two.
+aired 1993: as it aired in nineteen ninety-three.
+aired 1994: as it aired in nineteen ninety-four.
+aired 1995: as it aired in nineteen ninety-five.
+aired 1996: as it aired in nineteen ninety-six.
+aired 1997: as it aired in nineteen ninety-seven.
+aired 1998: as it aired in nineteen ninety-eight.
+aired 1999: as it aired in nineteen ninety-nine.
+aired 2000: as it aired in two thousand.
+aired 2001: as it aired in two thousand and one.
+aired 2002: as it aired in two thousand and two.
+aired 2003: as it aired in two thousand and three.
+aired 2004: as it aired in two thousand and four.
+aired 2005: as it aired in two thousand and five.
+aired 2006: as it aired in two thousand and six.
+aired 2007: as it aired in two thousand and seven.
+aired 2008: as it aired in two thousand and eight.
+aired 2009: as it aired in two thousand and nine.
+aired 2010: as it aired in twenty-ten.
+aired 2011: as it aired in twenty-eleven.
+aired 2012: as it aired in twenty-twelve.
+aired 2013: as it aired in twenty-thirteen.
+aired 2015: as it aired in twenty-fifteen.
+aired 2018: as it aired in twenty-eighteen.
+aired 2019: as it aired in twenty-nineteen.
+aired 2023: as it aired in twenty twenty-three.
+aired 2024: as it aired in twenty twenty-four.
+aired 2026: as it aired in twenty twenty-six.
+
 # 840's newscasts (the owner's calls of 10 Dec 2026, in the 840 doc), each read by its anchor, as cast that day: a block
 # "== news KEY voice", then the newscast's own lines, recorded once and reused every day, around the day's stories:
 #   open, close:      the newscast's opens and closes; a newscast that gives the time (WEMP News, Eastern) has one for
