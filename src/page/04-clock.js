@@ -40,7 +40,7 @@ function described(S, seg) {
       if (S.key === 'tapers') return { kick: 'Live · track ' + seg.n + ' of ' + seg.of, title: seg.t, line: seg.a + ' · ' + fmtDate(seg.y) + ' · ' + seg.x };
       if (S.key === 'nocturne') return { kick: seg.of > 1 ? 'Movement ' + seg.n + ' of ' + seg.of : 'Now playing', title: seg.w + (seg.t ? ' — ' + seg.t : ''), line: seg.a + ' · ' + seg.x };
       if (S.key === 'storytime') { const sp = storyParts(seg); return { kick: sp ? 'Story · ' + sp.part : 'Story', title: sp ? sp.name : seg.t, line: [creditOf(seg.a), 'read by a LibriVox volunteer'].filter(Boolean).join(' · ') }; }
-      if (S.key === 'numbers') return { kick: seg.g === 'u' ? 'Offshore radio, the 1960s' : seg.g === 's' ? 'Pirate radio · a studio tape' : seg.g === 'o' ? 'Pirate radio · the station’s own recording' : 'Pirate radio · heard off the air', title: seg.t, line: seg.x || '' };
+      if (S.key === 'numbers') return { kick: seg.g === 'u' ? 'Offshore radio, the 1960s' : seg.g === 's' ? 'Pirate radio · a studio tape' : seg.g === 'o' ? 'Pirate radio · the station’s own recording' : 'Pirate radio · heard off the air', title: seg.t, line: redate(seg.x) };
       if (seg.cd) return { kick: seg.a + ' · chapter ' + seg.n + ' of ' + seg.of, title: seg.t, line: 'First aired ' + fmtDate(seg.y) }; // a countdown serial's
       if (S.type === 'talk' && S.free) return { kick: [seg.x, seg.a].filter(Boolean).join(' · '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : 'Original air date unknown' }; // the pirate a recording is of, and where it was
       if (S.type === 'talk') return { kick: [seg.x, seg.a].filter((v, i, a) => v && a.indexOf(v) === i).join(' with '), title: seg.t, line: seg.y ? 'First aired ' + fmtDate(seg.y) : '' }; // the night station's shows
@@ -55,8 +55,8 @@ function described(S, seg) {
     case 'off': return { kick: 'Off the air', title: S.name, line: 'From sunset to sunrise' + nightStation(S) };
     case 'poem': return { kick: 'Poetry interlude', title: seg.t, line: creditOf(seg.a) };
     case 'clip': return { kick: 'From the NASA archive', title: seg.t, line: [seg.x, yearsOf(seg.y)].filter(Boolean).join(' · ') };
-    case 'num': return { kick: 'Numbers station', title: seg.t, line: seg.x || '' };
-    case 'odd': return { kick: 'Also on the band', title: seg.t, line: seg.x || '' };
+    case 'num': return { kick: 'Numbers station', title: seg.t, line: redate(seg.x) };
+    case 'odd': return { kick: 'Also on the band', title: seg.t, line: redate(seg.x) };
     case 'music':
       if (S.type === 'music' && S.key === 'freeform') return { kick: seg.cut ? 'Playing us into the top of the hour' : 'Now playing', title: seg.t, line: [seg.a, seg.al].filter(Boolean).join(' · ') }; // and its license, from describe
       if (S.type === 'music') return { kick: (seg.cut ? 'Playing us into the top of the hour' : 'Now spinning') + sideOf(seg, ' · side '), title: seg.t, line: [seg.a, seg.y].filter(Boolean).join(' · ') + ' · 78 rpm' };
