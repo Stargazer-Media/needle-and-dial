@@ -23,7 +23,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 WHOLE = os.path.join(os.path.dirname(HERE), 'library', 'dutch_whole.json.gz')
 SHORTEST = 1200  # seconds: a shorter tape isn't a program
-LONGEST, ALL_NIGHT = (2.5 * 3600, 4.2 * 3600), ('hifreak',)  # the most of a tape without its hours at a time, and whose DJs played the night through
+LONGEST = 2.5 * 3600  # the most of a tape without its hours at a time
 
 ROSS, LAISSEZ = 'aboard the Ross Revenge', 'aboard the Laissez Faire'
 # Each station: its name, and where it broadcast from by the years it did (the last year of each). The announcer has a line for
@@ -296,7 +296,7 @@ def minutes(span):
 
 def described(ident, path, secs, fix):
     """What a file is, by its name and what fixes.json has on it (fix): its row, or None for one that isn't this station's.
-    a and d: the second it starts at in the file, and how long it is."""
+    a and d: the second it starts at in the file, and how long it is. dow: the day of the week, where that's known."""
     name = path.split('/')[-1]
     key = fix.get('station') or station(ident, name)
     if not key:
@@ -310,7 +310,7 @@ def described(ident, path, secs, fix):
     called = fix.get('title') or title(name, hours) + (', never broadcast' if NEVER.search(spelled(name)) else '')
     when = day.isoformat() if day else fix.get('when', about(name))
     return {'st': key, 'i': ident, 'f': path, 'a': a, 'd': b - a, 'day': day.isoformat() if day else '', 'when': when, 'hours': hours, 'en': bool(english),
-            'hold': fix.get('hold', ''), 't': called + (', in English' if english and 'English' not in called else '')}
+            'hold': fix.get('hold', ''), 'dow': fix.get('weekday', day.weekday() if day else None), 't': called + (', in English' if english and 'English' not in called else '')}
 
 
 def divided(row, programs):
@@ -323,12 +323,12 @@ def divided(row, programs):
 
 def cut(row):
     """A tape without its hours that's too long for one sitting, in equal parts."""
-    n = -int(-row['d'] // LONGEST[row['st'] in ALL_NIGHT])
+    n = -int(-row['d'] // LONGEST)
     return [{**row, 'a': row['a'] + row['d'] * k // n, 'd': row['d'] * (k + 1) // n - row['d'] * k // n} for k in range(n)]
 
 
 def every():
-    """Every tape of a pirate's, its copies with it."""
+    """Every tape of a pirate's: a row for each, or for each of its programs or days where one file has several."""
     fixed = fixes()
     for ident, item in whole().items():
         for path, secs, _, private in item.get('files', ()):
