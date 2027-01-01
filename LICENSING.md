@@ -42,8 +42,8 @@ You're welcome to, with a name and a voice of its own:
    station, so they fail until you record your own (`tools/voices/`).
 2. Change the name and the pictures: `src/index.template.html`, `tools/site_pages.py`, `tools/app.py`,
    `src/stations.json`, `icons/` and `posters/`.
-3. Empty `analytics` in `src/site.json`, or put a Cloudflare token of your own there, and bring the pages that speak of
-   counting visits into line (`docs/runbook.md`, "Counting visits").
+3. Empty `analytics` and `listeners` in `src/site.json`, or put a Cloudflare token and a listener count of your own there,
+   and bring the pages that speak of counting into line (`docs/runbook.md`, "Counting visits"; `docs/listeners.md`).
 4. Change the addresses, so that your listeners' reports and takedown requests reach you: the site's, and its accounts'
    on other networks, in `src/site.json`, the mail addresses in `src/page/15-report.js`, `src/index.template.html`,
    `tools/site_pages.py` and `.github/SECURITY.md`, and the repository's wherever `Stargazer-Media/needle-and-dial`

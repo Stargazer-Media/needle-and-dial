@@ -96,7 +96,7 @@ tpl = served  # its own script's parts joined in (audit M9)
 catalog = [{'from': '2026-11-30', 'catalog': {'gramophone': {'k': 'gramophone', 'e': [f'item{i}|f.mp3|180|1923|{x}|{x}' for i, x in enumerate(NASTY)]}}}]
 note, pops = {'note': ' '.join(NASTY)}, [{'id': f'x{i}', 'title': x, 'text': x} for i, x in enumerate(NASTY)]
 values = {'__HEAD__': ndlib.head_tags(False), '__POSTERS__': ndlib.poster_css(), '__ENGINE__': '/* the engine */', '__CATALOG__': ndlib.script_json(catalog), '__ANNOUNCE__': ndlib.script_json({'gramophone': {'id': [{'text': x} for x in NASTY]}}),
-          '__RIGHTS__': ndlib.script_json({'licences': {}, 'items': {}}), '__ALERTS__': ndlib.script_json({'kotw': [{'t': x} for x in NASTY]}), '__POPUPS__': ndlib.script_json(pops), '__FOLLOW__': ndlib.follow(), '__BUILD__': 'abc1234 2026-12-03 20:00Z', '__DEBUG__': 'false', '__KEEP__': 'true', '__PREVIEW__': ndlib.script_json(note)}
+          '__RIGHTS__': ndlib.script_json({'licences': {}, 'items': {}}), '__ALERTS__': ndlib.script_json({'kotw': [{'t': x} for x in NASTY]}), '__POPUPS__': ndlib.script_json(pops), '__FOLLOW__': ndlib.follow(), '__BUILD__': 'abc1234 2026-12-03 20:00Z', '__DEBUG__': 'false', '__KEEP__': 'true', '__LISTENERS__': 'null', '__PREVIEW__': ndlib.script_json(note)}
 page = ndlib.fill_page(tpl, values)
 opens = lambda h: len(re.findall(r'<script\b', h, re.I))  # noqa: E731
 check(opens(page) == opens(tpl), f'the filled page has {opens(page)} script elements; the template, {opens(tpl)}')

@@ -76,6 +76,14 @@
     "In the evening, shows air on the nights they were originally broadcast. Tune in to Laugh Line 1240 on Tuesdays at 9 PM Eastern for *Amos 'n' Andy*, 9:30 for *Fibber McGee and Molly*, 10 for *Bob Hope*, and 10:30 for *Red Skelton*.",
     "Studio audience not included."],
    "popup": {"id": "classics", "title": "The big names of old-time radio", "stations": ["laugh", "whodunit", "midnight", "rocket", "saddle"], "text": "Over 100 classic shows join five stations. Laugh Line has *Fibber McGee and Molly*, *Bob Hope*, and *Burns and Allen*. Whodunit has *Sherlock Holmes*, Midnight has *The Shadow*, Rocket has *Superman*, and Prairie has *The Cisco Kid*. In the evening they air on the nights they had back then."}},
+  {"date": "2027-01-01", "title": "See how many are listening with you",
+   "picture": {"name": "listeners", "alt": "\"7 listening.\" The words stand under a tally of seven strokes, beside the building of WHAH, Laugh Line 1240: a funhouse with a clown's face."},
+   "text": [
+    "Everyone on a station hears the same thing at the same moment. Now the radio tells you how many of you there are.",
+    "When someone else is on your station, you'll see a tally at the top right of the card, with a stroke for each listener. If nothing's there, you have the station to yourself.",
+    "In 1942, A.C. Nielsen began rating radio shows with the [Audimeter](https://www.museum.tv/radio-encyclopedia/audimeter), a recorder hooked up to the radios in 800 homes. Ours only counts. It doesn't know who you are and keeps no record, as our [privacy policy](privacy) explains.",
+    "Stay tuned. We're counting on you."],
+   "popup": {"id": "listeners", "title": "You've got company", "text": "When someone else is on your station, the radio now says so. Look for a tally at the top right of the card, with a stroke for each listener and the number beside it. If nothing's there, you have the station to yourself."}},
   {"date": "2026-12-30", "title": "Follow Needle & Dial by RSS",
    "picture": {"name": "rss", "alt": "Follow by RSS: its logo, a dot with two waves going out from it.", "to": "feed.xml"},
    "text": [
