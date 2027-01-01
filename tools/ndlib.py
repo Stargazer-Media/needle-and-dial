@@ -928,10 +928,10 @@ def page_source():
 
 def typeset(html):
     """A page's own words with a printer's apostrophes and quotes, for the keyboard's: in the text between its tags, never
-    in a tag, a comment, a script or a style. One before a word is for a letter left out in 'n' alone (Amos 'n' Andy), and
-    one after a * is after a title (*Gunsmoke*'s, in src/updates.json). A recording's title keeps its own, since it comes
-    escaped (&#x27;)."""
-    curl = lambda x: re.sub(r'"([^"\n]+)"', r'“\1”', re.sub(r"(?<=[\w*])'|^'(?=s\b)|'(?=n\b)", '’', x))  # noqa: E731
+    in a tag, a comment, a script or a style. One before a word is for what's left out in 'n' (Amos 'n' Andy) and in a decade
+    (the '70s) alone, and one after a * or a ) is after a title or a link (*Gunsmoke*'s, [558](558)'s, in src/updates.json).
+    A recording's title keeps its own, since it comes escaped (&#x27;)."""
+    curl = lambda x: re.sub(r'"([^"\n]+)"', r'“\1”', re.sub(r"(?<=[\w*)])'|^'(?=s\b)|'(?=(?:n|\d0s)\b)", '’', x))  # noqa: E731
     return ''.join(x if x.startswith('<') else curl(x) for x in re.split(r'(<!--.*?-->|<(?:script|style)\b.*?</(?:script|style)>|<[^>]*>)', html, flags=re.S))
 
 

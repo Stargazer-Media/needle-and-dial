@@ -52,6 +52,9 @@ LEVELS = 96, 208, 255  # what a plate's alpha says is there: a line, a thin thin
 # The three screens of dots, at a printer's angles: the plate, its angle, its dots against the picture's own, and how
 # far it lies out of register with the drawing, in dots
 SCREENS = ((1, 75, 1, (.12, -.08)), (0, 15, 1, (-.14, .1)), (2, 45, .86, (0, 0)))
+# What a picture has beside its building, left out of its stamp: right of this share of it, down to that one. 94.5's
+# washing line ends at a lamp post, and a preset's strip, which covers a building's foot, left the lamp's hook on its own
+ASIDE = {'fm945': ((.682, .955), (.765, 1))}
 
 
 def rgb(h):
@@ -168,10 +171,13 @@ def wavelength(station):
 def print_small(station):
     key, inks = station['key'], station['inks']
     plates = Image.open(OUT / f'{key}-plates.webp').convert('RGBA')
+    small = plates.copy()
+    for x, y in ASIDE.get(key, ()):
+        small.paste((0, 0, 0, 0), (round(x * PLATES), 0, PLATES, round(y * PLATES)))
     for night in (False, True):
         end = '-night.webp' if night else '.webp'
         printed(plates, inks, WALL, (22, 176, 396), 5.2, night, wavelength(station)).save(OUT / (key + end), quality=78, method=6)
-        printed(plates, inks, (130, 130), (5, 10, 120), 3.5, night).save(OUT / (key + '-stamp' + end), quality=76, method=6)
+        printed(small, inks, (130, 130), (5, 10, 120), 3.5, night).save(OUT / (key + '-stamp' + end), quality=76, method=6)
     print(key, *(f'{f.name} {f.stat().st_size}' for f in sorted(OUT.glob(f'{key}[-.]*'))))
 
 
