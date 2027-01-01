@@ -356,7 +356,7 @@ def the_app():
 <h2>Android</h2>
 <p>Open your browser's menu and press Install app or Add to home screen.</p>
 <h2>iPhone and iPad</h2>
-<p>In Safari, press Share, then Add to Home Screen. You may have to scroll down or press View More to see it. Where there's no "Share" button, it's in the menu beside the address.</p>
+<p>In Safari, press Share, then Add to Home Screen. You may have to scroll down or press View More to see it. Where there's no Share button, it's in the menu beside the address.</p>
 <h2>Windows, or any computer with Chrome or Edge</h2>
 <p>Press the install button at the right end of the address bar, or look for Install in the browser's menu.</p>
 <h2>Mac with Safari</h2>
@@ -368,19 +368,19 @@ def the_app():
 # ---- The fine print ---------------------------------------------------------------------------------------------------
 # Each has the day its words last changed, by hand: both say that they get a new one when they do.
 def privacy():
-    return """<p class="lede">Needle &amp; Dial has nothing to sign up for or sign in to. Needle &amp; Dial has no advertising and no cookies. Nothing you do on the site is sent to us.</p><p class="asof">As of December 31, 2026.</p>
+    return """<p class="lede">Needle &amp; Dial has nothing to sign up for or sign in to. It has no advertising and no cookies. Nothing you do on the site is sent to us.</p><p class="asof">As of December 31, 2026.</p>
 <h2>What stays on your device</h2>
 <p>Your browser keeps a few settings in its local storage, such as the station you were tuned to, the volume, and your presets, so that the radio comes back as you left it. It also notes when you first came here and which announcements you've closed (so that you see only new ones), as well as how long your recent tune-ins took to load (so that the radio lands on the schedule).</p>
-<p>If you turn on the event log, your browser keeps that too. If you install the app, the app keeps a copy of the site's pages, pictures, and schedule, so that it can open without a connection.</p>
+<p>If you turn on the event log, your browser keeps that, too. If you install the app, the app keeps a copy of the site's pages, pictures, and schedule, so that it can open without a connection.</p>
 <p>None of this leaves your device unless you share it yourself, by sending us the event log or by sharing your presets as a link, which carries only their frequencies. To remove all of it, clear the site's data in your browser and delete the app, if you have it.</p>
-<h2>Who sees your address</h2>
-<p>As with any website, the services that host this one see your IP address. GitHub serves the site, and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The Internet Archive serves the recordings you hear. If you are signed in to the Archive in the same browser, it may tie these requests to your account (<a href="https://archive.org/about/terms.php">the Archive's terms and privacy policy</a>).</p>
+<h2>Who sees your IP address</h2>
+<p>As with any website, the services that host this one see your IP address. GitHub serves the site and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The Internet Archive serves the recordings you hear. If you're signed in to the Archive in the same browser, it may tie them to your account (<a href="https://archive.org/about/terms.php">the Archive's terms and privacy policy</a>).</p>
 <h2>Reports</h2>
 <p>"Report by email" on the radio writes an email to reports@needleanddial.com in your mail app, with details of what was playing filled in. Nothing is sent until you send it, and it's treated like any mail to the site's addresses, below.</p>
 <h2>Email</h2>
 <p>Mail to the site's addresses, such as <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>, is forwarded to the person who runs the site. They see your address and what you write, use them only to answer you and to act on what you report, and don't share them.</p>
 <h2>Changes</h2>
-<p>If the site starts doing anything new with data (counting visits, say), this notice changes first, with a new date.</p>"""
+<p>If the site starts doing anything new with data (counting visits, say), this policy changes first, with a new date.</p>"""
 
 
 def terms():
@@ -853,7 +853,7 @@ def on_the_day(s, c, days, named):
 def holidays(k, rights):
     """Stations' part on the holidays: a sentence that names them, and a menu for each that has its programs."""
     names = [x[1] for x in HOLIDAYS]
-    out = [f"""<h2 id="holiday">Holiday programming</h2><p>Needle &amp; Dial airs themed programming for the following American holidays beyond what is mentioned above: {', '.join(names[:-1])}, and {names[-1]}.</p>"""]
+    out = [f"""<h2 id="holiday">Holiday programming</h2><p>Beyond what's listed above, Needle &amp; Dial airs themed programming for these American holidays: {', '.join(names[:-1])}, and {names[-1]}. Each has its own list, sorted by station, once its programs are chosen.</p>"""]
     for at, name, season, kind, days, named in HOLIDAYS:
         added, lists, ups = season and catalog(season) or {}, [], set()
         for s in stations(k) if added else []:
@@ -900,7 +900,7 @@ def directory(k, pd, last):
     listed = stations(k)
     rights = json.loads((ROOT / 'catalog' / 'rights.json').read_text(encoding='utf-8'))
     out = ['<p class="lede">Here\'s every station on the dial, what it plays, and where its recordings come from. They stream from the <a href="https://archive.org/">Internet Archive</a>, '
-           'and each station lists the uploads it plays, with the credit and the license of any that has them. The radio shows both as each one plays. The <a href="#ads">other credits</a>, from commercials to jingles, come after the stations.</p>']
+           'and each station lists the uploads it plays, with the credit and the license of any that has them. The radio shows both as each one plays. <a href="#holiday">Holiday programming</a> and the <a href="#ads">other credits</a>, from commercials to jingles, come after the stations.</p>']
     for s in listed:
         c = catalog(s['key'])
         if not c:
@@ -919,7 +919,7 @@ def directory(k, pd, last):
     ads = catalog('ads')
     if ads:
         ups = uploads('ads', ads)
-        out.append('<h2 id="ads">Commercials</h2><p>Vintage commercials between the programs on the old-time radio stations, most of them from the 1940s to the 60s.</p>'
+        out.append('<h2 id="ads">Commercials</h2><p>Vintage commercials between the programs on the old-time radio stations, most of them from the 1940s to the ’60s.</p>'
                    f'<details><summary>{len(ups):,} uploads</summary><ul class="plain">' + ''.join(credit_line(i, w, rights) for i, w in ups.items()) + '</ul></details>')
     jm = ROOT / 'audio' / 'jingles' / 'manifest.json'
     beds = {st['key']: st['bed'] for st in (json.loads(jm.read_text(encoding='utf-8'))['stations'] if jm.exists() else [])
@@ -949,7 +949,7 @@ def directory(k, pd, last):
                    'The computer\'s voices are made with <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> and Kokoro.</p>')
     out.append(holidays(k, rights))
     faces = [f'{esc(s["call"])}\'s are {esc(s["face"])}' for s in listed]
-    out.append('<h2>Voices and type</h2><p>The announcers are synthetic voices made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0).</p>'
+    out.append('<h2>Voices and type</h2><p>The announcers are AI-generated voices made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0).</p>'
                '<p>The site is set in Archivo. The call letters on each station\'s poster are drawn from a typeface of their own: ' + ', '.join(faces[:-1]) + f', and {faces[-1]}. '
                'All are under the SIL Open Font License but Special Elite, which is under the Apache License 2.0.</p>'
                f'<script>{ON_AIR}</script>')
@@ -1037,7 +1037,7 @@ def write_pages(dist):
         'updates': page('updates', 'Updates', "What's new on Needle & Dial.", updates(now(), read_updates()), listed),
         'stations': page('stations', 'Stations', 'The stations on Needle & Dial: what each one plays, how to tune in, and where its recordings come from.', directory(k, pd, last), listed),
         'app': page('app', 'The app', 'How to put Needle & Dial on your phone or computer as an app.', the_app(), listed),
-        'privacy': page('privacy', 'Privacy policy', 'What Needle & Dial keeps on your device, and who sees your address: its privacy policy.', privacy(), listed),
+        'privacy': page('privacy', 'Privacy policy', 'What Needle & Dial keeps on your device, and who sees your IP address: its privacy policy.', privacy(), listed),
         'terms-of-use': page('terms-of-use', 'Terms of use', 'The terms of use of Needle & Dial, a free radio site that plays recordings from the Internet Archive.', terms(), listed),
         '404': page('404', 'Nothing on this frequency', 'A page that isn\'t here.',
                     '<p class="lede">You\'ve been misled. There\'s nothing here. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False),
