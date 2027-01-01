@@ -63,7 +63,7 @@ DAYS = {'1972-09-30', '1974-08-30', '1974-08-31', '1975-11-14', '1977-07-23', '1
 GIVEN = {
     '2027-01-11': ('veronica', '1974-05-28'),  # the station's first day: a day of Radio Veronica, from six in the morning
     '2027-01-16': ('veronica', '1974-07-20'),  # its first Saturday: one of Veronica's last, with the Top 40
-    '2027-01-22': ('veronica', '1973-10-12'),  # its second Friday: Veronica's day of the Rolling Stones, from noon until half past five
+    '2027-01-22': ('veronica', '1973-10-12'),  # its second Friday: Veronica's day of the Rolling Stones, from noon until three in the morning, and what came after it
     '2027-03-27': ('819', '1989-03-25'),  # the Saturday before Easter, and the night's in PUT
     '2027-03-28': ('amigo', '1974-04-14'),  # and Easter Sunday, an evening's
     # Veronica's Top 1000, from Tuesday noon to Saturday, when its number one makes way for the 500th Top 40
