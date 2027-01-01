@@ -8,6 +8,9 @@ pictures of each recording, which show it without the sound being fetched. The w
 its loudest at full height; the spectrogram's colors are loudness itself, in decibels under the loudest there is. Where the
 wave lies FLAT, or the spectrogram is a small file for having little on it, the spectrogram is read: a stretch with nothing
 over FLOOR from 300 Hz to 8 kHz is dead air. A recording without a spectrogram goes by its wave.
+The ships' tapes were made off the air, where a transmitter with nothing to say still hums, louder than FLOOR. --hum lists
+the stretches that may be that. They go into quiet.json by hand ("hum"), once they've been heard (listen.json): on one, a
+panel talks quietly about the week's records, and another is the minute's silence Caroline kept for Radio London.
 
   python3 research/pirates/quiet.py             the recordings in the two stations' weeks, and all of Pirate Cat's
   python3 research/pirates/quiet.py ITEM ...    those of these items
@@ -32,8 +35,10 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ships  # noqa: E402
+import shows  # noqa: E402
 
 LEAST = 45  # seconds
+LOW, UNDER = .2, 13  # a hum's wave against the tape's usual height (14 dB under), and its decibels under the usual from 300 Hz to 8 kHz
 FLAT, FLATTER = 10, 3  # the wave's height, of 200, that has the spectrogram read, and that is dead air where there's none
 SMALL = 215000  # bytes: a spectrogram with less has little on it
 FLOOR = -78  # dBFS: the recorder's own noise is near -100, and a quiet voice -60
@@ -103,6 +108,33 @@ def dead(ident, name, secs, small):
     return []
 
 
+def hums(ident, name, secs):
+    """The stretches of a ship's tape that may have nothing but its transmitter on them. Quiet talk or music can look the same."""
+    stem = re.sub(r'(?i)\.mp3$', '', name)
+    png = fetch(f'cors/{ident}/{stem}.png')
+    wave = waves(png) if png else np.zeros(1)
+    low = runs(wave < LOW * np.median(wave[wave > FLAT]), secs) if (wave > FLAT).any() else []
+    png = fetch(f'cors/{ident}/{stem}_spectrogram.png') if low else None
+    if png:
+        loud = loudness(png)
+        each, usual = secs / len(loud), np.median(loud[loud > FLOOR])
+        low = [[a, z] for a, z in low if np.median(loud[int(a / each):int(z / each) + 1]) < usual - UNDER]
+    return low
+
+
+def listed():
+    """Prints the hums there may be on 558's tapes that quiet.json hasn't yet, to be listened to and put in."""
+    whole, known = ships.whole(), shows.quiet()
+    with open(os.path.join(HERE, 'weeks', 'am558.json'), encoding='utf-8') as f:
+        aired = sorted({(r[1], r[2]) for rows in json.load(f).values() for r in rows})
+    lasts = {(ident, f[0]): f[1] for ident, item in whole.items() for f in item['files']}
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        for (ident, name), found in zip(aired, pool.map(lambda x: hums(*x, lasts[x]), aired), strict=True):
+            for a, z in found:
+                if not any(x < z and a < y for x, y in known.get(f'{ident}/{name}', [])):
+                    print(f'{z - a:5} s  {a}-{z}  {ident}/{name}', flush=True)
+
+
 def main(items):
     whole, weeks = ships.whole(), {}
     for key in ('am558', 'fm879'):
@@ -127,10 +159,13 @@ def main(items):
 
 
 def write(kept):
-    rows = ',\n'.join(f'{json.dumps(k, ensure_ascii=False)}: {json.dumps(v)}' for k, v in sorted(kept['dead'].items()))
+    hum, rows = (',\n'.join(f'{json.dumps(k, ensure_ascii=False)}: {json.dumps(v)}' for k, v in sorted(kept[x].items())) for x in ('hum', 'dead'))
     with open(os.path.join(HERE, 'quiet.json'), 'w', encoding='utf-8') as f:
-        f.write(f'{{\n"note": {json.dumps(kept["note"], ensure_ascii=False)},\n"dead": {{\n{rows}\n}}\n}}\n')
+        f.write(f'{{\n"note": {json.dumps(kept["note"], ensure_ascii=False)},\n"hum": {{\n{hum}\n}},\n"dead": {{\n{rows}\n}}\n}}\n')
 
 
 if __name__ == '__main__':
-    main(set(sys.argv[1:]))
+    if sys.argv[1:] == ['--hum']:
+        listed()
+    else:
+        main(set(sys.argv[1:]))
