@@ -214,8 +214,8 @@ def hear(listener, rows, x, what, start):
 
 
 def fetched(item, name, path):
-    """A whole file, kept at path while it's heard."""
-    subprocess.run(['curl', '-sfL', '--retry', '4', '--retry-all-errors', '--retry-delay', '15', '--max-time', '1500', '-A', ears.UA, '-o', path, ears.archive.download_url(item, name)], check=True)
+    """A whole file, kept at path while it's heard. One that all but stops coming is asked for again after a minute and a half."""
+    subprocess.run(['curl', '-sfL', '--retry', '4', '--retry-all-errors', '--retry-delay', '15', '--speed-limit', '20000', '--speed-time', '90', '--max-time', '1500', '-A', ears.UA, '-o', path, ears.archive.download_url(item, name)], check=True)
 
 
 def main(k, of):
