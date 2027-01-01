@@ -35,7 +35,7 @@ def main():
     torch.set_num_threads(os.cpu_count())
     i, n = (int(x) for x in sys.argv[2].split('/'))
     had = json.load(open(SAVED, encoding='utf-8')) if os.path.exists(SAVED) else {}
-    every = sorted([d for d in os.listdir(os.path.join(HERE, 'out')) if os.path.isdir(os.path.join(HERE, 'out', d))] + list(AIR))
+    every = sorted([d for d in os.listdir(os.path.join(HERE, 'out')) if len(takes(d)) >= 11] + list(AIR))   # a voice with lines missing waits
     voices = [v for v in every if had.get(v, {}).get('takes') != digest(v)][i::n]   # a voice whose takes haven't changed keeps its scores
     mos = torch.hub.load('tarepan/SpeechMOS:v1.2.0', 'utmos22_strong', trust_repo=True, skip_validation=True).eval()
     P = 'facebook/wav2vec2-lv-60-espeak-cv-ft'
