@@ -26,6 +26,7 @@ that it starts at, how many it runs]. build.py makes the catalog from it.
 """
 import datetime
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -111,7 +112,7 @@ def sources():
         x['near'] = 0 if made is None or made not in CHRISTMAS | YEARS_END else 1 if made in {(12, 31), (1, 1)} else 3  # and by how many days it may miss it
         x['after'] = None  # the tape that a show's next one runs on from
     hours = sorted((x for x in out if x['from'] and x['on'] is not None and not x['brief']), key=lambda x: (*x['from'], x['date'], x['on']))
-    for a, b in zip(hours, hours[1:]):
+    for a, b in itertools.pairwise(hours):
         if a['from'] == b['from'] and a['t'] == b['t'] and -AGAIN <= (b['date'] - a['date']).days * DAY + b['on'] - a['on'] - a['d'] <= SAME_DAY:
             b['after'] = a['key']
     return out
