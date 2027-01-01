@@ -14,7 +14,8 @@ where no other tape is left for an hour, for fewer. A tape of Christmas, Easter 
 day, or of the night a ship went down waits for its own date (KEPT, DAYS, FEASTS), and there it comes before any other.
 
   python3 research/pirates/plan558.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
-  python3 research/pirates/plan558.py --mend WEEK ITEM/FILE...   lay out only the stretches of a week that these tapes have
+  python3 research/pirates/plan558.py --mend WEEK ITEM/FILE...   lay out only the stretches of a week that these tapes have,
+                                                                 and what a tape leaves that ends sooner than it did
 
 It writes research/pirates/weeks/am558.json, the weeks before FIRST as they stand; build.py makes the catalog from it.
 What starts the station, and any hour laid out by hand, is in opening.json.
@@ -367,14 +368,24 @@ def save(path, weeks):
 
 
 def mend(first, bad):
-    """A week laid out again only where the tapes named are (one that isn't what it said, say), the rest as it stands, with
-    nothing from the weeks near it on either side."""
+    """A week laid out again only where the tapes named are (one that isn't what it said, say), and after a tape that ends
+    sooner than it did when the week was laid out (fixes.json's "to"). The rest is as it stands, with nothing from the weeks
+    near it on either side."""
     with open(WEEKS, encoding='utf-8') as f:
         weeks = json.load(f)
-    day = datetime.date.fromisoformat(first)
-    if (lost := set(bad) - {f'{r[1]}/{r[2]}' for r in weeks[first]}):
+    day, was, tapes = datetime.date.fromisoformat(first), weeks[first], Tapes()
+    if (lost := set(bad) - {f'{r[1]}/{r[2]}' for r in was}):
         sys.exit(f'plan558: not in the week of {first}: {sorted(lost)}')
-    weeks[first] = week(Tapes(), day, lately(weeks, day), [r for r in weeks[first] if f'{r[1]}/{r[2]}' not in bad])
+    ends, kept, opened = {x['key']: x['d'] for x in tapes.all}, [], []
+    for n, r in enumerate(was):
+        key = f'{r[1]}/{r[2]}'
+        to = r[3] if key in bad else min(r[4], ends.get(key, r[4]))
+        if to > r[3]:
+            kept.append([*r[:4], to])
+        if to < r[4]:
+            opened.append((over(kept[-1]) if to > r[3] else r[0], was[n + 1][0] if n + 1 < len(was) else 8 * DAY))
+    laid = week(tapes, day, lately(weeks, day), kept)
+    weeks[first] = [r for r in laid if r in kept or any(a <= r[0] < b for a, b in opened)]
     save(WEEKS, weeks)
 
 
@@ -394,7 +405,7 @@ def main(first, last):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['--mend'] and len(sys.argv) > 3:
+    if sys.argv[1:2] == ['--mend'] and len(sys.argv) > 2:
         mend(sys.argv[2], sys.argv[3:])
     elif len(sys.argv) == 3:
         main(*sys.argv[1:])

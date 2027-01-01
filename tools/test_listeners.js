@@ -67,7 +67,7 @@ async function until(ask, ms) { const t = Date.now(); for (;;) { const v = await
   one('one that leaves a station is gone from it at once, is counted at the next after ten seconds there, and is let go of by the power', async (r) => {
     await r.on(SITE, 'whodunit'); await r.called(); const [c] = r.calls; await until(() => c.said.length, 2000); c.say('whodunit 3'); if (!await r.says('3 listening')) return bad('three', await r.ticket());
     await r.tune('rocket'); await r.page.waitForFunction(() => window.SKY.TUNED && window.SKY.TUNED.key === 'rocket'); const t = Date.now();
-    if (!await until(() => c.said.length === 2, 1500) || c.said[1] !== '' || (await r.ticket()).says) return bad('left', [c.said, await r.ticket()]);
+    if (!await until(() => c.said.length === 2, 1500) || c.said[1] !== '' || !await r.says('')) return bad('left', [c.said, await r.ticket()]);
     c.say('whodunit 2'); await until(() => c.said.length === 3, 13000); if (c.said[2] !== 'rocket' || Date.now() - t < 9000 || r.calls.length > 1) return bad('the next', [c.said, Date.now() - t, r.calls.length]);
     if ((await r.ticket()).says) return bad("the last station's number", await r.ticket());
     await r.page.evaluate(() => window.SKY.power(false)); return !await until(() => !c.open, 2000) && 'still connected with the power off';

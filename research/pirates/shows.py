@@ -73,7 +73,8 @@ LIKELY = {'newmusicshowcase': (22, 6, 4)}
 def quiet():
     """The recordings with dead air on them, and from which second to which: {'item/file': [[from, to], ...]} (quiet.py)."""
     with open(QUIET, encoding='utf-8') as f:
-        return json.load(f)['dead']
+        kept = json.load(f)
+    return {k: sorted(kept['hum'].get(k, []) + kept['dead'].get(k, [])) for k in {**kept['hum'], **kept['dead']}}
 
 
 def sounding(ident, name, secs, dead, start=0):
