@@ -8,18 +8,20 @@ program inside it ends and the next begins. Of each stretch it takes down:
 
   - how much of it is speech, and how many of its words are Dutch and how many English (songs are mostly English);
   - the stations it names (NAMES);
-  - the times of day it gives ("het is kwart over drie"), to set beside the tape's own clock;
+  - the times of day it gives ("het is kwart over drie"), to set beside the tape's own clock, and the dates ("het nieuws van
+    zondag zes november");
   - where two programs meet, the pauses near there, for plan.py to cut at one of them.
 
 The words themselves go to the run's log, for reading, and nowhere else: they're the broadcasters', and nothing here needs them
-once a tape is known. Telephone numbers are blotted even there. Numbers are written out as they're said, since "819" wouldn't
-say how its announcers read it.
+once a tape is known. Telephone numbers are blotted even there. Numbers are written out as they're said: the tapes of 227, 558,
+819 and 538 read them a digit at a time ("twee-twee-zeven"), so the announcer does too.
 
-    python3 research/dutch/hear.py names       # how the pirates named for a number, and some others, say their names
     python3 research/dutch/hear.py 2 24        # the second of 24 shares of the files (library-survey.yml's dutch_heard_ parts)
     python3 research/dutch/hear.py             # what the shares found goes into heard.json; what doesn't fit is listed
 
-Runs on GitHub's servers, which can reach the Archive and the recognizer's model. Needs ffmpeg and requirements/listen.txt.
+Runs on GitHub's servers, which can reach the Archive and the recognizer's model: a share takes an hour or so. Each file is
+fetched whole, once: asked for a stretch in the middle of an MP3, ffmpeg reads it from the start. Needs ffmpeg, curl and
+requirements/listen.txt.
 """
 import collections
 import concurrent.futures
@@ -29,7 +31,9 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,12 +44,12 @@ import tapes  # noqa: E402
 
 SR, library = ears.SR, ears.library
 # Whisper large-v3-turbo (MIT licence), which knows 99 languages, as faster-whisper reads it
-MODEL, REVISION = 'mobiuslabsgmbh/faster-whisper-large-v3-turbo', None
+MODEL, REVISION = 'mobiuslabsgmbh/faster-whisper-large-v3-turbo', '0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf'
 HEARD = os.path.join(HERE, 'heard.json')
 OPENING, ENDING, BEFORE, AFTER = 45, 35, 20, 40  # seconds of a file's opening and its end, and either side of a whole hour
 AROUND, MEET = 150, 30  # seconds either side of where two programs meet that are searched for a pause, and that are heard
 HOURS = 8  # the most whole hours of a file that are heard
-AT_ONCE = 3  # stretches asked of the Archive at a time
+AHEAD = 2  # files fetched while another is heard
 LONGEST = 4.5 * 3600  # seconds a share goes on for: a job has five hours, and what it found is saved at its end
 FRAME, HUSH, PAUSE = 0.05, 0.4, 8  # seconds of sound measured at a time, the shortest pause worth cutting at, and how many dB quieter than usual it is
 
@@ -60,11 +64,14 @@ NAMES = {
 }
 ENGLISH = set('the you and your my me that with for love this what when baby never don know can want all just there where time night we they been be are was not but out now'.split())
 DUTCH = set('de het een en van is dat ik je niet op te zijn met voor maar die er aan ook nog naar zo we wat uur door bij om dan uw wij jullie hier muziek plaat deze heeft was ben'.split())
-ONES = 'een twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien zestien zeventien achttien negentien twintig eenentwintig tweeëntwintig drieëntwintig vierentwintig vijfentwintig'.split()
+ONES = 'een twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien zestien zeventien achttien negentien twintig eenentwintig tweeëntwintig drieëntwintig vierentwintig vijfentwintig zesentwintig zevenentwintig achtentwintig negenentwintig dertig eenendertig'.split()
 NUMBER = {w: n for n, w in enumerate(ONES, 1)} | {'één': 1, 'kwart': 15, 'tweeentwintig': 22, 'drieentwintig': 23}
 WORD = '(' + '|'.join(sorted(NUMBER, key=len, reverse=True)) + ')'
 TIME = re.compile(rf"\b(?:{WORD}(?: minuten| minuut)? (over|voor) (half )?{WORD}|half {WORD}|{WORD} uur)\b", re.I)
 NOW = re.compile(r"(?:het is|is het|'t is|is 't|tijd is|is de tijd|tijd|precies|exact)(?:\W+\w+){0,4}\W*$", re.I)  # what comes just before a time of day that is now, not a program's
+MONTHS = 'januari februari maart april mei juni juli augustus september oktober november december'.split()
+DATE = re.compile(rf"\b{WORD} ({'|'.join(MONTHS)})\b", re.I)
+TODAY = re.compile(r"(?:nieuws van|vandaag|het is|is het|'t is|is 't|deze)(?:\W+\w+){0,3}\W*$", re.I)  # and before a date that is today's
 DIGIT = r'(?:nul|een|één|twee|drie|vier|vijf|zes|zeven|acht|negen|\d)'
 PHONE = re.compile(rf'\b{DIGIT}(?:[-., ]+{DIGIT}){{5,}}\b|\d[\d .-]{{6,}}\d', re.I)
 
@@ -82,6 +89,11 @@ def times(text):
             at += NUMBER[some] * (1 if side == 'over' else -1)
         out.append(at % 720)
     return out
+
+
+def days(text):
+    """The dates a text gives as today's: [month, day]."""
+    return [[MONTHS.index(m.group(2).lower()) + 1, NUMBER[m.group(1).lower()]] for m in DATE.finditer(text) if TODAY.search(text[max(0, m.start() - 40):m.start()])]
 
 
 def counts(text):
@@ -174,7 +186,7 @@ class Listener:
         """What a stretch says, each of its sentences with the second it starts at, and the share of it that is speech."""
         from faster_whisper.vad import get_speech_timestamps
         speech = sum(s['end'] - s['start'] for s in get_speech_timestamps(x)) / max(1, len(x))
-        said, _ = self.model.transcribe(x, language=None, multilingual=True, beam_size=2, condition_on_previous_text=False, vad_filter=True, suppress_tokens=self.quiet)
+        said, _ = self.model.transcribe(x, language=None, multilingual=True, beam_size=2, temperature=(0.0, 0.4), condition_on_previous_text=False, vad_filter=True, suppress_tokens=self.quiet)
         return [(s.start, s.text.strip()) for s in said], speech
 
 
@@ -196,58 +208,46 @@ def hear(listener, rows, x, what, start):
     text = ' '.join(s for _, s in said)
     nl, en = counts(text)
     at = clock(rows, start)
-    got |= {'speech': round(speech, 2), 'nl': nl, 'en': en, 'names': named(text), 'times': times(text), **({} if at is None else {'clock': round(at)})}
+    got |= {'speech': round(speech, 2), 'nl': nl, 'en': en, 'names': named(text), 'times': times(text), 'days': days(text), **({} if at is None else {'clock': round(at)})}
     lines.append(f"  {what} {stamp(start)}{'' if at is None else f', {stamp(at % 86400)} by its clock'} ({speech:.0%} speech): " + ' / '.join(ears.blot(PHONE.sub('[number]', s)) for _, s in said))
     return got, lines
 
 
+def fetched(item, name, path):
+    """A whole file, kept at path while it's heard."""
+    subprocess.run(['curl', '-sfL', '--retry', '4', '--retry-all-errors', '--retry-delay', '15', '--max-time', '1500', '-A', ears.UA, '-o', path, ears.archive.download_url(item, name)], check=True)
+
+
 def main(k, of):
-    todo = share(k, of)
-    listener, got, t0 = Listener(), {}, time.time()
-    with concurrent.futures.ThreadPoolExecutor(AT_ONCE) as pool:
-        for n, ((item, name), rows) in enumerate(sorted(todo.items()), 1):
+    todo = sorted(share(k, of).items())
+    listener, got, t0, coming = Listener(), {}, time.time(), {}
+    with tempfile.TemporaryDirectory() as folder, concurrent.futures.ThreadPoolExecutor(AHEAD) as pool:
+        for n, ((item, name), rows) in enumerate(todo):
             if time.time() - t0 > LONGEST:
-                print(f'{len(todo) - n + 1} left for the next run', flush=True)
+                print(f'{len(todo) - n} left for the next run', flush=True)
                 break
-            print(f"{n}/{len(todo)} {time.time() - t0:.0f} s | {rows[0]['st']} {rows[0]['when']} | {item}/{name} | " + '; '.join(f"{stamp(t['a'])} {t['t']}" for t in rows), flush=True)
-            found = []
-            for what, start, took in [(w, a, pool.submit(ears.audio, item, name, a, s)) for w, a, s in stretches(rows)]:
+            print(f"{n + 1}/{len(todo)} {time.time() - t0:.0f} s | {rows[0]['st']} {rows[0]['when']} | {item}/{name} | " + '; '.join(f"{stamp(t['a'])} {t['t']}" for t in rows), flush=True)
+            for m in range(n, min(n + AHEAD, len(todo))):
+                if m not in coming:
+                    coming[m] = pool.submit(fetched, *todo[m][0], os.path.join(folder, f'{m}.mp3'))
+            path = os.path.join(folder, f'{n}.mp3')
+            try:
+                coming[n].result()
+            except subprocess.CalledProcessError as e:  # a file that won't come: the next run asks again
+                print(f'  [curl {e.returncode}]', flush=True)
+                continue
+            found = got[f'{item}/{name}'] = []
+            for what, start, secs in stretches(rows):
                 try:
-                    one, lines = hear(listener, rows, took.result(), what, start)
-                except Exception as e:  # noqa: BLE001  (a stretch that won't come: the others will do)
-                    print(f'  [{what} {stamp(start)}: {type(e).__name__} {str(e)[:200]}]', flush=True)
-                    found.append({'for': what, 'at': start, 'failed': type(e).__name__})
-                    continue
+                    one, lines = hear(listener, rows, ears.audio(item, path, start, secs), what, start)
+                except Exception as e:  # noqa: BLE001  (a stretch that won't play: the others will do)
+                    one, lines = {'for': what, 'at': start, 'failed': type(e).__name__}, [f'  [{what} {stamp(start)}: {type(e).__name__} {str(e)[:200]}]']
                 print('\n'.join(lines), flush=True)
                 found.append(one)
-            got[f'{item}/{name}'] = found
+            os.unlink(path)
+        for job in coming.values():
+            job.cancel()
     library.write(f'dutch_heard_{k}', {'files': got}, [f'# The Dutch station’s tapes, heard, share {k} of {of}', '', f'{len(got):,} files.'])
-
-
-def say_names():
-    """How the pirates whose names are numbers, and some whose sound a name alone doesn't give, say them: the opening of two
-    files of each and the minute and a half around their first hours, by two recognizers, with how long each took."""
-    from huggingface_hub import HfApi
-    wanted = '227 558 819 538 raff roulette city hifreak maeva delmare commodore counterpoint gemini escona goes'.split()
-    of = collections.defaultdict(list)
-    for key, rows in files().items():
-        of[rows[0]['st']].append((key, rows))
-    for name in (MODEL, 'Systran/faster-whisper-medium'):
-        print(name, HfApi().model_info(name).sha, flush=True)
-        listener, t0, heard = Listener(name, None), time.time(), 0
-        for st in wanted if name == MODEL else wanted[:6]:
-            for (item, file), rows in sorted(of[st], key=lambda x: -sum(t['d'] for t in x[1]))[:2]:
-                print(f"{st} | {rows[0]['when']} | {item}/{file}", flush=True)
-                for what, start, secs in [s for s in stretches(rows) if s[0] != 'meet'][:4]:
-                    try:
-                        x = ears.audio(item, file, max(0, start - 10), secs + 30)
-                        t1 = time.time()
-                        said, speech = listener.hear(x)
-                        heard += len(x) / SR
-                        print(f'  {what} {stamp(start)} ({speech:.0%} speech, {time.time() - t1:.0f} s): ' + ' / '.join(s for _, s in said), flush=True)
-                    except Exception as e:  # noqa: BLE001
-                        print(f'  [{what} {stamp(start)}: {type(e).__name__} {str(e)[:200]}]', flush=True)
-        print(f'{name}: {heard:.0f} s heard, {time.time() - t0:.0f} s with the fetching', flush=True)
 
 
 def gather():
@@ -274,6 +274,9 @@ def gather():
         said = [f"names {', '.join(k for k in names if k != st)}, not itself"] if names and st in NAMES and st not in names else []
         said += [f'{nl} Dutch words, {en} English'] if nl < 2 * en or nl < 8 else []
         said += [f"gives the time as {', '.join(f'{x:+d}' for x in off)} min from its clock"] if off and sorted(off, key=abs)[0] not in range(-6, 7) else []
+        gave = [d for s in found for d in s['days']]
+        made = [[int(x) for x in t['day'][5:].split('-')] for t in rows if t['day']]
+        said += [f"gives its date as {', '.join(f'{d}/{m}' for m, d in gave)}"] if gave and made and not any(d in made for d in gave) else []
         if said:
             print(f"{st} {rows[0]['when']} | {item}/{name} | " + '; '.join(said))
 
@@ -281,8 +284,6 @@ def gather():
 if __name__ == '__main__':
     if len(sys.argv) == 1:
         sys.exit(gather())
-    if sys.argv[1:] == ['names']:
-        sys.exit(say_names())
     if len(sys.argv) != 3 or not all(a.isdigit() for a in sys.argv[1:]) or not 1 <= int(sys.argv[1]) <= int(sys.argv[2]):
         sys.exit('which share, and of how many? hear.py 2 24')
     main(int(sys.argv[1]), int(sys.argv[2]))

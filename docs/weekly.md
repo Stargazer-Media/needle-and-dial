@@ -48,8 +48,8 @@ A tape's dead air is left out by itself, at its start and end and where a break 
 
 ## The AM and FM pirates' weeks
 
-87.9's, 558's and 94.5's weeks aren't made in the Sunday run. They're laid out some months ahead, by hand
-([schedule.md](schedule.md#879-558-and-945-the-pirates-on-fm-and-am)), and wait in the three stations' catalogs until Saturday's
+87.9's, 558's, 94.5's and 1562's weeks aren't made in the Sunday run. They're laid out some months ahead, by hand
+([schedule.md](schedule.md#879-558-945-and-1562-the-pirates-on-fm-and-am)), and wait in the four stations' catalogs until Saturday's
 draft takes each one. When the last of them is near, lay out more: [the runbook](runbook.md#when-a-talk-station-has-no-lineup)
 has the commands.
 
@@ -61,6 +61,10 @@ A recording that turns out not to be what its name says (another day, another st
 94.5's tapes are corrected in their own list, `research/pirates/land.json`: a tape's station, day, hour and who's on it, or its
 line taken out. `python3 research/pirates/plan945.py <Monday> <last Monday>` lays out the weeks from that Monday on afresh (about
 two seconds a week), leaving the ones before it, which may have been heard or drafted. Then `build.py`, as above.
+
+1562's are corrected in `research/dutch/fixes.json`, by a piece of the recording's name: its day, its hours, whose it is, or why
+it's out. `python3 research/dutch/plan.py --mend <Monday> <recording>` lays out the hours it had in a week, or `python3
+research/dutch/plan.py <Monday> <last Monday>` the weeks from that Monday on afresh. Then `python3 research/dutch/build.py`.
 
 ## What's made by hand, and how many weeks are left
 

@@ -187,6 +187,11 @@ def alerts_on(k):
     return any(t and week_index(t) <= k + 1 for t in firsts)
 
 
+def speaks_dutch(k):
+    """Whether 1562 is listed in schedule week k: its announcer is Kitten TTS's, where the other voices are Kokoro's."""
+    return any(s['key'] == 'am1562' for s in stations(k))
+
+
 def years(k):
     """{pd}: the latest year whose recordings are in the US public domain in week k (src/page/02-weeks.js pdYear);
     {last}: the Gramophone's latest record in its crate that week."""
@@ -308,6 +313,7 @@ def about(k, pd):
     voiced = serial(['Station announcements', 'sweepers', news and 'newscasts', wx and 'weather reports'])
     sources = ((' Newscasts are generated from historical reporting, while weather reports are written from NOAA records.' if news and wx else '')
                + (' Emergency alerts on some stations are generated with Kokoro or eSpeak NG using National Weather Service data. Real alert tones are never used.' if alarms else ''))
+    models = serial(['Kokoro', speaks_dutch(k) and 'Kitten TTS'])
     dms = serial([f'<a href="{s["url"]}">{s["name"]}</a>' for s in SITE['social']], 'or')
     return f"""<p class="lede">Needle &amp; Dial is radio the way you remember it. <a href="./#dial">Its stations</a> broadcast classic dramas, 78s, pirate radio, and more 24/7 via the Internet Archive. Everyone tuned in hears the same thing at the same time, using a radio that works like the ones everyone used to own.</p>
 <h2>Why we made Needle &amp; Dial</h2>
@@ -335,7 +341,7 @@ def about(k, pd):
 <p>Needle &amp; Dial has no signups, no advertising, and no cookies. We count visits to the site, but we can't tell who you are. You can read our <a href="privacy">privacy policy</a> and <a href="terms-of-use">terms of use</a> in full.</p>
 <h2 id="ai-disclosure">AI disclosure</h2>
 <p>Needle &amp; Dial was built with Claude Code, Anthropic's AI coding tool. The code and design were created by Opus 5.5 and Opus 5.6. Fable 5.2 is used for code audits, while some Internet searches are conducted by Haiku 5.5. You can see <a href="https://github.com/Stargazer-Media/needle-and-dial/blob/main/credits/README.md">a full breakdown of what each model has contributed</a>.</p>
-<p>{voiced} are read by AI voices made with Kokoro from original scripts written by Claude.{sources}</p>
+<p>{voiced} are read by AI voices made with {models} from original scripts written by Claude.{sources}</p>
 <p>Most station IDs are read over public-domain recordings. Chimes, interval signals, Quindar tones on Mission Control 1200, and Morse code on 6925 are tones the radio plays itself.</p>
 <h2>The code</h2>
 <p>Needle &amp; Dial's code is open source and licensed under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it, or suggest a change on <a href="https://github.com/Stargazer-Media/needle-and-dial">GitHub</a>. The license doesn't cover the announcements, jingles, newscasts, weather reports, and alerts; the site's name and logo; or the recordings, which belong to their owners.</p>
@@ -966,7 +972,8 @@ def directory(k, pd, last):
     out.append(holidays(k, rights))
     faces = [f'{esc(s["call"])}\'s are {esc(s["face"])}' for s in listed]
     apache = [f for f in ('Special Elite', 'Permanent Marker') if any(s['face'] == f for s in listed)]
-    out.append('<h2>Voices and type</h2><p>The announcers are AI-generated voices made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0).</p>'
+    out.append('<h2>Voices and type</h2><p>The announcers are AI-generated voices made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0)'
+               + (', and 1562\'s with <a href="https://huggingface.co/KittenML/kitten-tts-2-mini">Kitten TTS</a> (Apache 2.0)' if speaks_dutch(k) else '') + '.</p>'
                '<p>The site is set in Archivo. The call letters on each station\'s poster are drawn from a typeface of their own: ' + ', '.join(faces[:-1]) + f', and {faces[-1]}. '
                f'All are under the SIL Open Font License but {" and ".join(apache)}, which {"are" if apache[1:] else "is"} under the Apache License 2.0.</p>'
                f'<script>{ON_AIR}</script>')

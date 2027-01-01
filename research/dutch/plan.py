@@ -40,7 +40,7 @@ from plan558 import BREAK, DAY, LEAD, apart, clock, monday  # noqa: E402
 WEEKS = os.path.join(HERE, 'weeks.json')
 AMSTERDAM = ZoneInfo('Europe/Amsterdam')
 DAWN = 6  # the hour a day of the schedule starts at: the small hours are the night before's
-WAIT = 240  # the most seconds left before a tape with its hour: jingles fill them
+WAIT, SAME_DAY = 240, 380  # the most seconds left before a tape with its hour: jingles fill them; and between two tapes of one day, which another pirate's would break into
 TRIM, AGAIN = 180, 900  # how much of a tape's end may go for the next to start on its hour; and where the next has it too, being of the same day
 LEFT = 2100  # the least of a tape left when it's joined in progress
 REST, SHORT = 5, 2  # the fewest weeks before a tape comes back, and where no other is left
@@ -48,6 +48,7 @@ SAME = 8 * 3600  # how long a station's same day runs on before it counts agains
 MOST = {'veronica': 10, 'amigo': 9, 'monique': 7}  # hours a day of one station, past which its tapes count for less: five for any other
 ONCE = 3 * 3600  # and the most of one station in a gap's run of tapes
 GAP = 0.5  # what a minute of a gap is worth, to the choice between leaving one and a tape with its hour
+PAST = 1.2  # and what one costs that a night's last tape runs into the morning, when the next day's have their hours
 LOOK, BEAM = 50, 40  # how many tapes are tried after each in a gap, and how many ways through it are kept
 # Days that are their stations' own: Veronica's move from 192 meters to 538 (30 September 1972) and its last day (31 August
 # 1974), with Mi Amigo's of that day, the last before the law; the raid on Mi Amigo's tender (14 November 1975), its farewell to
@@ -106,7 +107,7 @@ def may(x, day):
         return True
     if x['key'] in PUT.get(day.isoformat(), ()):
         return True
-    if any((x['from'] == GIVEN.get(d) or x['key'] in PUT.get(d, ())) and 0 < (datetime.date.fromisoformat(d) - day).days < 7 * REST for d in {*GIVEN, *PUT}):
+    if any((x['from'] and x['from'] == GIVEN.get(d) or x['key'] in PUT.get(d, ())) and 0 < (datetime.date.fromisoformat(d) - day).days < 7 * REST for d in {*GIVEN, *PUT}):
         return False  # it's kept for that day
     return not x['own'] or apart(x['eve'] or x['own'], day) <= x['near']
 
@@ -191,7 +192,13 @@ class Plan:
         nodes.sort(key=lambda n: (n[0], n[1]['key']))
         less = {}
         for _ in range(8):
-            out = self.way(nodes, t0, end, hard, less, before)
+            out, seen = self.way(nodes, t0, end, hard, less, before), {}
+            for since, x, into, run in out:
+                seen.setdefault(x['key'], []).append((run, since - into))
+            twice = [(key, min(on)[1]) for key, on in seen.items() if len(on) > 1]  # the night's before and the night's to come
+            if twice:
+                nodes = [n for n in nodes if not any(n[1]['key'] == key and abs(n[0] - at) <= TRIM for key, at in twice)]
+                continue
             hours = {}
             for _, x, _, run in out:
                 if not x['own'] and GIVEN.get(day.isoformat()) != x['from']:
@@ -284,10 +291,10 @@ class Plan:
             ahead = []
             for score, at, run in ways:
                 left = end - at
-                v = score - 0.03 * max(0, left)
-                if (left <= (WAIT if hard else 0) or hard and left < 1500) and (best is None or v > best[0]):
+                v = score - 0.03 * max(0, left) - PAST * max(0, -left) / 60
+                if (left <= WAIT or hard and left < 1500) and (best is None or v > best[0]):
                     best = (v, run, at)
-                if left <= (WAIT if hard else 0):
+                if left <= WAIT:
                     continue
                 hour = clock(start, at + 1800, AMSTERDAM).hour
                 if hour not in looked:
@@ -305,7 +312,9 @@ class Plan:
                     if same > ONCE and same > x['d']:
                         continue
                     tried += 1
-                    gain = (need - cut) / 60 * (v - (0.2 if x['st'] in (last, after if need >= left - WAIT else None) else 0)) - 6 - cut / 60 * 0.3
+                    beside = x['st'] in (last, after if need >= left - WAIT else None)
+                    v += 0.5 if x['brief'] and last == after == x['st'] else -0.2 if beside else 0
+                    gain = (need - cut) / 60 * v - 6 - cut / 60 * 0.3
                     ahead.append((score + gain, at + need - cut, (*run, (at, x, 0, x['d'] - cut))))
             if not ahead:
                 break
@@ -324,8 +333,8 @@ class Plan:
         out, now = [], {x['key'] for _, x, _, _ in laid}
         for row in [*laid, None]:
             until = row[0] if row else end
-            last = not row
-            if until - t0 > WAIT:
+            last, previous = not row, out[-1][1] if out else before
+            if until - t0 > (SAME_DAY if row and previous and row[1]['from'] == previous['from'] is not None else WAIT):
                 found = None
                 for rest in range(REST, SHORT - 1, -1):
                     found = self.fill(start, t0, until, hard or not last, rest, now, spent, out[-1][1]['st'] if out else before and before['st'], row and row[1]['st'])

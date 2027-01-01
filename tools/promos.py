@@ -56,7 +56,7 @@ STATION_KEYS = [x['key'] for x in json.loads((ROOT / 'src' / 'stations.json').re
 # pirates, which start in January 2027, after the holidays.
 SCRIPTS = (ROOT / 'tools' / 'voices' / 'scripts.txt').read_text(encoding='utf-8')
 VOICED = set(re.findall(r'^== (?!news )(\w+) ', SCRIPTS, re.M))  # a station's block, not a newscast's
-NO_GREETINGS = {'wemp', 'kotw', 'am558', 'fm879', 'fm945'}
+NO_GREETINGS = {'wemp', 'kotw', 'am558', 'fm879', 'fm945', 'am1562'}
 SEASON = ('whodunit', 'midnight', 'saddle', 'laugh', 'storytime', 'gramophone', 'nocturne')
 # The line for an evening's earlier window, of its own series: children's, or the daily quarter hours of Laugh Line and
 # Whodunit; Midnight's has one series at a time, so a line for each: Chandu's here, The Shadow's below.
@@ -73,10 +73,10 @@ OPENED = {'whodunit': ['shows'], 'midnight': ['shows'], 'rocket': ['shows'], 'sa
           'storytime': ['kinds', 'children', 'scifi', 'ghosts']}
 APOLLO = (19, 11)  # Apollo 8's tape on Christmas Eve, Eastern (FEED_BREAKS)
 EASTER_NAMES = {'whodunit': 'Martyred Rat', 'saddle': 'Crisis At Easter Creek'}  # the program a station's Easter line runs until, by the title in its file's name, whichever copy airs
-# The pirates' Easter is in their own weeks (research/pirates), not the season's catalog. What each one's line runs until, in
+# The pirates' Easter is in their own weeks (research/pirates, research/dutch), not the season's catalog. What each one's line runs until, in
 # hours from Easter Sunday's midnight: 558's Top 500 starts on Good Friday at 5 AM, Boulder's Easter show on Sunday at 2 PM,
-# and the first of 94.5's tapes of other Easters on Good Friday at 10 AM.
-EASTER_PIRATES = {'am558': 5 - 48, 'fm879': 14, 'fm945': 10 - 48}
+# and the first tapes of other Easters on Good Friday, 94.5's at 10 AM and 1562's at 3 PM.
+EASTER_PIRATES = {'am558': 5 - 48, 'fm879': 14, 'fm945': 10 - 48, 'am1562': 15 - 48}
 # 840's Easter, and the hours from its midnight, Eastern, to the program each one's line names: KOTW's sign-on, the sunrise
 # service's (it's off the air from Saturday's sunset), and WEMP's Coast to Coast AM of Good Friday night, at 1 AM on Saturday
 EASTER_840 = {'kotw': (datetime.date(2027, 4, 4), 0), 'wemp': (datetime.date(2027, 4, 4), -23)}

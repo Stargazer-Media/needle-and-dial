@@ -12,8 +12,8 @@ there. So this counts, for each, the weeks after next week (which Saturday draft
                     aren't in the catalog ahead, so each is drafted here to see, in a scratch catalog, five seconds a week
   840's news        catalog/news.json, a week with all its seven days
   the weather       catalog/weather.json, the same
-  the pirates'      558's, 87.9's and 94.5's catalogs (catalog/am558.json, fm879.json and fm945.json): laid out months
-                    ahead (docs/weekly.md)
+  the pirates'      558's, 87.9's, 94.5's and 1562's catalogs (catalog/am558.json, fm879.json, fm945.json and am1562.json):
+                    laid out months ahead (docs/weekly.md)
   the alerts        alerts/*.md, whose monthly tests and notices air on dates that somebody wrote there (docs/alerts.md)
 
   python3 tools/weeks_left.py [--now ISO-TIME] [--report dist/weeks-left.md]
@@ -39,7 +39,7 @@ from ndlib import ROOT, STARTS, by_hand, date_week, now, week_date, week_index  
 
 LEAST = 3  # weeks left, of anything: with fewer the issue opens, three weeks before the last of them has aired
 MOST = 8  # of WEMP's weeks, drafted to be counted: no more than these
-PIRATES = {'am558': '558', 'fm879': '87.9', 'fm945': '94.5'}  # the stations whose weeks research/pirates lays out
+PIRATES = {'am558': '558', 'fm879': '87.9', 'fm945': '94.5', 'am1562': '1562'}  # the stations whose weeks research/pirates and research/dutch lay out
 CATALOG = ROOT / 'catalog'
 
 

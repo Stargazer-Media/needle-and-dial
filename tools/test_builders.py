@@ -119,6 +119,9 @@ BUILDS = [
     # And the AM and FM pirates' weeks (the owner's go of 27 Dec 2026), from what plan558.py, plan879.py and plan945.py laid out.
     ('research/pirates/build.py', [], ['research/pirates', *[f'research/library/{p.name}' for p in sorted((ROOT / 'research' / 'library').glob('pirates_whole_*.json.gz'))]],
      ['catalog/fm879.json', 'catalog/am558.json', 'catalog/fm945.json']),
+    # And the Dutch pirates', from what research/dutch/plan.py laid out.
+    ('research/dutch/build.py', [], ['research/dutch', 'research/pirates', 'research/library/dutch_whole.json.gz', *[f'research/library/{p.name}' for p in sorted((ROOT / 'research' / 'library').glob('pirates_whole_*.json.gz'))]],
+     ['catalog/am1562.json']),
     # And Easter's programs, on the dates of the year they stand for.
     ('research/easter/build.py', ['--year', json.loads((ROOT / 'catalog' / 'easter.json').read_text(encoding='utf-8'))['from'][:4]],
      ['research/easter', 'research/library', 'research/archive.py', 'research/scrub.py', 'research/jukebox/easter.json',

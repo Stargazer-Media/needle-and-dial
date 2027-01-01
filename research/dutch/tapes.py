@@ -318,7 +318,7 @@ def divided(row, programs):
     the next one's."""
     starts = [(minutes(f'{h}-{h}')[0], t) for h, t in programs]
     seconds = [row['a'] + (m - row['hours'][0]) * 60 for m, _ in starts] + [row['a'] + row['d']]
-    return [{**row, 'a': a, 'd': b - a, 'hours': [m, m + round((b - a) / 60)], 't': t, 'en': t.endswith('in English')} for (m, t), a, b in zip(starts, seconds, seconds[1:])]
+    return [{**row, 'a': a, 'd': b - a, 'hours': [m, m + round((b - a) / 60)], 't': t, 'en': t.endswith('in English')} for (m, t), a, b in zip(starts, seconds, seconds[1:], strict=False)]
 
 
 def cut(row):
