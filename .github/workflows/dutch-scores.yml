@@ -1,0 +1,74 @@
+# Scores for the Dutch voice audition, on this branch only and never to be merged (research/dutch-voice/score.py): its
+# three judges come from Hugging Face and GitHub, which a runner can reach.
+name: Dutch voice scores
+
+on:
+  push:
+    branches: [claude/project-thread-3ni18c]
+    paths: [research/dutch-voice/score.py, .github/workflows/dutch-scores.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dutch-scores
+  cancel-in-progress: true
+
+jobs:
+  score:
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the judges, on the CPU
+        run: |
+          python -m pip install -q uv
+          uv pip install -q --system --index https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match torch==2.9.1 torchaudio==2.9.1 transformers==4.57.3 speechbrain==1.0.3 "huggingface_hub<1" librosa soundfile numpy==2.2.6 requests
+      - name: Score
+        run: python research/dutch-voice/score.py "scores-${{ matrix.share }}.json" "${{ matrix.share }}/4"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scores-${{ matrix.share }}
+          path: scores-*.json
+
+  place:
+    needs: score
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: scores-*
+          path: shares
+          merge-multiple: true
+      - name: One file for every voice
+        run: |
+          mkdir -p research/dutch-voice
+          python3 -c "
+          import glob, json
+          d = {}
+          for f in glob.glob('shares/*.json'): d.update(json.load(open(f, encoding='utf-8')))
+          json.dump(dict(sorted(d.items())), open('research/dutch-voice/scores.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: judged
+          path: research*
+
+  save:
+    needs: place
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: judged
+      files: research/dutch-voice/scores.json
+      message: Dutch voice scores, run ${{ github.run_id }} [skip ci]
