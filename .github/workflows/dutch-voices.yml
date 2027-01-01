@@ -1,0 +1,88 @@
+# Dutch voice audition, on this branch only and never to be merged: free models that speak Dutch read
+# research/dutch-voice/lines.json (research/dutch-voice/render.py). Their weights come from Hugging Face, which a runner
+# can reach. The jobs that run the models hold a token that can only read; the last one (save-results.yml) commits the
+# recordings to this branch.
+name: Dutch voice audition
+
+on:
+  push:
+    branches: [claude/project-thread-3ni18c]
+    paths: [research/dutch-voice/render.py, research/dutch-voice/lines.json, .github/workflows/dutch-voices.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dutch-voices
+  cancel-in-progress: true
+
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {run: mini int8, packages: kittenml==0.9.9}
+          - {run: mini fp32, packages: kittenml==0.9.9}
+          - {run: kitten2, packages: kittenml==0.9.9}
+          - {run: voxcpm2 vrouw-warm, packages: voxcpm==2.0.3}
+          - {run: voxcpm2 vrouw-droog, packages: voxcpm==2.0.3}
+          - {run: voxcpm2 man-dj, packages: voxcpm==2.0.3}
+          - {run: voxcpm2 man-diep, packages: voxcpm==2.0.3}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the model's package, on the CPU
+        env:
+          PACKAGES: ${{ matrix.packages }}
+        run: |
+          python -m pip install -q uv
+          uv pip install -q --system --index https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match torch torchaudio torchcodec "soundfile>=0.13" $PACKAGES
+          python -m pip list 2>/dev/null | grep -i -E "^(torch|kitten|voxcpm|transformers|onnxruntime|soundfile|phonemizer|espeak)" || true
+      - name: Record
+        env:
+          RUN: ${{ matrix.run }}
+        run: python research/dutch-voice/render.py out $RUN
+      - name: A name for what it made
+        id: name
+        env:
+          RUN: ${{ matrix.run }}
+        run: echo "name=dutch-${RUN// /-}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ${{ steps.name.outputs.name || 'dutch-failed' }}
+          path: out/
+
+  place:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: dutch-*
+          path: research/dutch-voice/out
+          merge-multiple: true
+      - run: find research -type f | wc -l; du -sh research
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: audition
+          path: research*
+
+  save:
+    needs: place
+    if: always() && needs.place.result == 'success'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/save-results.yml
+    with:
+      artifact: audition
+      files: research/dutch-voice/out/*
+      message: Dutch voice audition, run ${{ github.run_id }} [skip ci]

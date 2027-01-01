@@ -1,0 +1,16 @@
+{
+ "note": "Sample lines for a Dutch announcer, in the manner of 558's (tools/voices/am558-draft.json). Each has its English. Not a station's script: the Dutch station has no name or frequency yet.",
+ "lines": [
+  {"id": "id-1", "nl": "U luistert naar de zeezenders, vanaf de Noordzee.", "en": "You're listening to the pirate ships, from the North Sea."},
+  {"id": "id-2", "nl": "Hier zijn de zeezenders, voor anker net buiten de territoriale wateren.", "en": "These are the pirate ships, anchored just outside territorial waters."},
+  {"id": "sweeper-1", "nl": "Drie mijl uit de kust, met duizend platen aan boord.", "en": "Three miles out, with a thousand records aboard."},
+  {"id": "sweeper-2", "nl": "Slaat de plaat over? Geef het weer maar de schuld.", "en": "If the record skips, blame the weather."},
+  {"id": "sweeper-3", "nl": "Geen vergunning, geen buren, en geen winkel in de buurt.", "en": "No license, no neighbors, and no shop nearby."},
+  {"id": "sweeper-4", "nl": "Goedemorgen, Nederland. Windkracht negen, en de muziek gaat gewoon door.", "en": "Good morning, Netherlands. Force nine gales, and the music just goes on."},
+  {"id": "intro-1", "nl": "Van Radio Veronica, aan boord van de Norderney, zoals uitgezonden in negentientweeënzeventig.", "en": "From Radio Veronica, aboard the Norderney, as broadcast in 1972."},
+  {"id": "intro-2", "nl": "Van Radio Mi Amigo, zoals uitgezonden in negentienzesenzeventig.", "en": "From Radio Mi Amigo, as broadcast in 1976."},
+  {"id": "intro-3", "nl": "Van Radio Noordzee, voor de kust van Scheveningen, zoals uitgezonden in negentienvierenzeventig.", "en": "From Radio Northsea, off the coast of Scheveningen, as broadcast in 1974."},
+  {"id": "intro-4", "nl": "Van Radio Monique, aan boord van de Ross Revenge, zoals uitgezonden in negentienvijfentachtig.", "en": "From Radio Monique, aboard the Ross Revenge, as broadcast in 1985."},
+  {"id": "trouble", "nl": "We hebben een technische storing. Een ogenblik geduld, alstublieft.", "en": "We're experiencing technical difficulties. Please stand by."}
+ ]
+}
