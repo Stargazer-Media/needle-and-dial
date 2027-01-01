@@ -332,7 +332,7 @@ def about(k, pd):
 <p>Most station IDs are read over public-domain recordings. Chimes, interval signals, Quindar tones on Mission Control 1200, and Morse code on 6925 are tones the radio plays itself.</p>
 <h2>The code</h2>
 <p>Needle &amp; Dial's code is open source and licensed under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>: anyone can read it, reuse it, or suggest a change on <a href="https://github.com/Stargazer-Media/needle-and-dial">GitHub</a>. The license doesn't cover the announcements, jingles, newscasts, weather reports, and alerts; the site's name and logo; or the recordings, which belong to their owners.</p>
-<h2>Content warning</h2>
+<h2 id="content-warning">Content warning</h2>
 <p>Our stations air unfiltered and unexpurgated recordings from the Internet Archive. Programming reflects the era in which it was created and may be crude or offensive. Listen at your own discretion.</p>
 <p>There are two exceptions: we've left some recordings out of The Jukebox 1170 and The Gramophone 1340. You can read <a href="https://github.com/Stargazer-Media/needle-and-dial/blob/main/docs/screens.md">what's left out and why</a>.</p>"""
 
@@ -905,7 +905,7 @@ def directory(k, pd, last):
         c = catalog(s['key'])
         if not c:
             continue
-        out.append(f'{entry(s, k, last)}<p>{esc(s["rights"].replace("{pd}", str(pd)))}</p>')
+        out.append(f'{entry(s, k, last)}<p>{esc(s["rights"].replace("{pd}", str(pd)))}{" " + esc(s["note"]) if s.get("note") else ""}</p>')
         if s['key'] == 'jukebox':
             out.append(f'<p>{len(c["e"]):,} sides, each its own upload: the copies of the Library of Congress\'s <a href="https://www.loc.gov/collections/national-jukebox/">National Jukebox</a> '
                        'that the <a href="https://archive.org/details/hessel-digital-library">Hessel Digital Library</a> put in the Archive\'s 78 rpm collection, with the Library\'s details of each record. '

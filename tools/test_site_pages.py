@@ -19,7 +19,8 @@
    Eastern on its day, and version.json the ones whose stations this build's weeks put on the air.
 4. Stations links every upload those stations play (the Jukebox's by their collection) and every jingle's bed,
    and where an upload carries a Creative Commons license the license follows it. A talk station's show has its host or
-   where it's from in the station's list. Every station has an address of its own (640/), which sends on to the radio and
+   where it's from in the station's list. A station's note on what its programs can hold (`note`, such as the pirates') is
+   here and on no other page. Every station has an address of its own (640/), which sends on to the radio and
    names a picture of the station.
 5. The holidays' programs are all listed one way (the owner's rule of 31 December 2026), a later holiday's too: under the one
    heading, Holiday programming, each holiday has a menu of its own with its name on it, in the year's order, Christmas
@@ -233,6 +234,8 @@ for s in TABLE['stations']:
         said = unescape(re.sub(r'<[^>]*>', '', own[0])) if own else ''
         lacks = [x for x in (flabel(s), heading(s), re.sub(r'\{last\}.*', '', s['fmt'])) if typeset(x) not in said] + ([] if own and own[0].count(way) == (1 if on_dial(s, week) is False else 2) else [way])
         check(not lacks, f"stations.html: {s['call']}'s entry doesn't have {lacks}")
+        rest = unescape(cred.split(f'<h2 id="{s["key"]}"', 1)[1].split('<h2 ', 1)[0])
+        check(typeset(s.get('note') or '') in rest, f"stations.html: {s['call']}'s note on what its programs can hold isn't there, and no other page has it")
 # A station with a first week of its own (src/stations.json, start) comes onto Stations the week before it, with its date
 # (audit C9), which gives way at its first moment, and its newscasts, if it has any, onto About too.
 for s in TABLE['stations']:
