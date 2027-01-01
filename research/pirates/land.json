@@ -1,4 +1,4 @@
-{"note":"94.5's tapes, a row each: item, file, seconds, station (land.py), the day it aired as far as it's known, the hour it started by London's clock where that's known, who's on it, and which part of a program it is where that came in several. twins: pairs that share a stretch. Made by hand from a search of the Archive, 1 January 2027.",
+{"note":"94.5's tapes, a row each: item, file, seconds, station (land.py), the day it aired as far as it's known, the hour it started by London's clock where that's known, who's on it, and which part of a program it is where that came in several. twins: pairs that share a stretch. festive: tapes that wish a merry Christmas or a happy New Year, heard in January 2027, which wait for that time of the year. Made by hand from a search of the Archive, 1 January 2027.",
 "tapes":[
 ["FlashmanDaviesMyersAshton16November1974","Flashman,Davies,Myers,Ashton 16 November 1974.mp3",7369,"rfl","1974-11-16","","Flashman, Davies, Myers and Ashton"],
 ["MichaelMartinRadioFreeLondon67pm11Nov197992FM","Michael  Martin - Radio Free London 6-7pm 11 Nov 1979 92FM.mp3",3526,"rfl","1979-11-11","18:00","Michael Martin"],
@@ -123,8 +123,6 @@
 ["TheHipHopShow-198504","Westwood - LWR - April 1985.mp3",1816,"lwr","1985-04","","Tim Westwood"],
 ["TheHipHopShow-19850917","Westwood - LWR - September 17, 1985.mp3",5076,"lwr","1985-09-17","","Tim Westwood"],
 ["kiss-london","1985_-_Colin_Faver_@_Kiss_94_FM_London-128-39639997.mp3",2460,"kiss","1985","","Colin Faver"],
-["kiss-london","1985-10-06_-_Tony_Humphries_@_Kiss_94_FM_London-Part_1-192-27375821.mp3",1137,"kiss","1985-10-06","","Tony Humphries",1],
-["kiss-london","1985-10-06_-_Tony_Humphries_@_Kiss_94_FM_London-Part_2-192-18754159.mp3",778,"kiss","1985-10-06","","Tony Humphries",2],
 ["GoodGrooveShow-19860525","Derek B - Good Groove Show Kiss 95.3 FM (25.05.86).mp3",1575,"kiss","1986-05-25","","Derek B: the Good Groove Show"],
 ["RichieRich-Kiss-19860525","Richie Rich - Kiss 95.3 FM (25.05.86).mp3",2077,"kiss","1986-05-25","","Richie Rich"],
 ["kiss-london","1988_-_Danny_Rampling_@_Kiss_94_FM_London-Part_1-96-33480827.mp3",2770,"kiss","1988","","Danny Rampling",1],
@@ -1299,7 +1297,7 @@
 ["oldschoolradiorips-grime_ukg","00 - oldschoolrips - Heartless Crew & The Bachelor Crew on Mission Fm 2000.mp3",2834,"mission","2000","","Heartless Crew and the Bachelor Crew"],
 ["90s-ukgarage-radio","Heartless Crew B2B Bachelor Crew Supa D b2b Fonti.mp3",4866,"mission","2000","","Heartless Crew and the Bachelor Crew with Supa D and Fonti"],
 ["90s-ukgarage-radio","00 - Raw Mission FM 90.0 (London) - 2002.mp3",4759,"mission","2002","","On the air"],
-["90s-ukgarage-radio","00 - Upfront FM 99.3 (London) - ~2000.mp3",2749,"upfront","2000","","On the air"],
+["90s-ukgarage-radio","00 - Upfront FM 99.3 (London) - ~2000.mp3",2749,"upfront","1999","","On the air"],
 ["90s-ukgarage-radio","00 - Upfront FM 99.3 (London) - 19122000.mp3",2938,"upfront","2000-07","","On the air"],
 ["90s-ukgarage-radio","Upfront fm - DJ Top Notch & Mc Melody - 25th April 2001.mp3",5031,"upfront","2001-04-25","","Top Notch and Melody"],
 ["90s-ukgarage-radio","Passion fm, DJ S & Mc B-Live, 29th April 1999.mp3",4910,"passion","1999-04-29","","DJ S and B-Live"],
@@ -1418,4 +1416,9 @@
 ["231104KarnageB2bMaximumFtWileyFlowDan/23-11-04_WileyFlowdan_KarnageB2BMaximum.mp3","WileyDemonSharkeyMajorJookieMundoArmourMaximumB2bDiesel/eastconastywiley.mp3"],
 ["DizzeeDoogsMaxwellSlimzee/Slimzee-Dizzee-DurrtyDoogz-MaxwellD.mp3","KarnageFtWileyTrimScratchyFlowdanBubblesTinchyStryder/KarnageRollDeep.mp3"],
 ["deejay-pl-latest/DEEJAY_PL_LATEST (1).mp3","deejay-pl-latest/DEEJAY_PL_LATEST.mp3"]
+],
+"festive":[
+"DbrUkSkepticalFtMcFokus-RudeFm-29.12.2011/2011-12-29_-_DBR_UK_Skeptical_MC_Fokus_Rude_FM.mp3",
+"TonyRandall28December2000/The_Greaser 28 December 2000.mp3",
+"TonyRandall28December2000/Tony Randall 28 December 2000.mp3"
 ]}

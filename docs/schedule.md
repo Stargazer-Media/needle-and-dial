@@ -563,10 +563,12 @@ station or the other"): a tape in Dutch says so in its title (`nl` in `research/
   Saturdays and soul on Sundays. So that no night runs out of its own, each kind keeps as many tapes for its nights as they
   take, and the days go without those (`NIGHTS`). By day it's mostly the drum and bass and the grime of the 2000s, with the
   Irish on Wednesdays and the free radio stations on Sunday mornings, when they were on. A tape with its hour is on at it on
-  its own date, and Ireland's last ones, of 30 and 31 December 1988, all come back on those days.
+  its own date, and Ireland's last ones, of 30 and 31 December 1988, all come back on those days. One that wishes a merry
+  Christmas or a happy New Year is on from 10 December to 15 January alone (`FESTIVE`).
 - **94.5: the list was made by hand** (`research/pirates/land.json`), from a search of the Archive, as the collectors name a tape
   in as many ways as there are collectors. It leaves out the stations while they held a license or were on the web alone (Kiss
-  from 1990, Rinse from June 2010, Kool from 2012), clubs, and second copies, found by their sound as 558's are.
+  from 1990, Rinse from June 2010, Kool from 2012), clubs, and second copies, found by their sound as 558's are. One collector
+  says what each tape is at its start and its end, and those seconds aren't on (`LABEL` in `land.py`).
 - **1562: a tape is on at the hour it was made**, as on 558, by Amsterdam's clock. Nearly all the ships' tapes say their hours, and
   some days are on tape almost whole: those are heard whole, from a day of one station to an evening of another (`GIVEN` and
   `timed` in `research/dutch/plan.py`). The tapes of the pirates on land seldom say when they were made, and fill what the ships
