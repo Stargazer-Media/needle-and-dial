@@ -1,0 +1,67 @@
+# The listener count's program (listeners/, docs/listeners.md), which runs at Cloudflare and not on the site: tests it on a
+# pull request that changes it, and puts it on the site's Cloudflare account once that's merged, or when it's started by
+# hand on main. A pull request labelled preview has it put there too, under a name of its own that only the previews use, so
+# that a branch's preview (preview.yml) can be tried with it.
+#
+# The account's key is the one secret this repository has, CLOUDFLARE_API_TOKEN. The owner made it, from Cloudflare's template
+# for programs like this one, and stored it here. Only the step that needs it is given it, and GitHub gives it to no pull
+# request from a fork.
+name: The listener count's program
+
+on:
+  push:
+    branches: [main]
+    paths: [listeners/**, .github/workflows/listeners.yml]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths: [listeners/**, .github/workflows/listeners.yml]
+  workflow_dispatch:
+
+# One at a time of each name, and none is stopped halfway.
+concurrency:
+  group: listeners-${{ github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository && github.run_id || 'preview') || 'main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: listeners
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Run it here as Cloudflare does, and try it (npm test)
+        run: npm test
+
+  deploy:
+    needs: test
+    if: >-
+      github.ref == 'refs/heads/main' ||
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'preview') &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: listeners
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Put it on Cloudflare, and try it there
+        run: node deploy.js ${{ github.event_name == 'pull_request' && '--preview' || '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

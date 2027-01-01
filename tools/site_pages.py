@@ -378,13 +378,15 @@ def privacy():
     return """<p class="lede">Needle &amp; Dial has nothing to sign up for or sign in to. It has no advertising and no cookies. We count visits to the site, but we can't tell who you are.</p><p class="asof">As of January 1, 2027.</p>
 <h2>Counting visits</h2>
 <p>We count visits with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, which sets no cookies and keeps nothing on your device. When you open a page, Cloudflare notes which page it was, the site that led you there, your country, your browser, operating system, and type of device, and how fast the page loaded. We see only totals: how many visits there were and where they came from, but not who made them or what they listened to.</p>
-<p>If your browser blocks the counter, the radio works just the same.</p>
+<h2>Counting listeners</h2>
+<p>While the radio is on, it tells a small program of ours which station it's tuned to, so that the card can say how many are listening there. The program runs at Cloudflare and writes nothing down: when you change the station or turn the radio off, it forgets what you were listening to.</p>
+<p>If your browser blocks either counter, the radio works just the same.</p>
 <h2>What stays on your device</h2>
 <p>Your browser keeps a few settings in its local storage, such as the station you were tuned to, the volume, and your presets, so that the radio comes back as you left it. It also notes when you first came here and which announcements you've closed (so that you see only new ones), as well as how long your recent tune-ins took to load (so that the radio lands on the schedule).</p>
 <p>If you turn on the event log, your browser keeps that, too. If you install the app, the app keeps a copy of the site's pages, pictures, and schedule, so that it can open without a connection.</p>
 <p>None of this leaves your device unless you share it yourself, by sending us the event log or by sharing your presets as a link, which carries only their frequencies. To remove all of it, clear the site's data in your browser and delete the app, if you have it.</p>
 <h2>Who sees your IP address</h2>
-<p>As with any website, the services that host this one see your IP address. GitHub serves the site and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The Internet Archive serves the recordings you hear. If you're signed in to the Archive in the same browser, it may tie them to your account (<a href="https://archive.org/about/terms.php">the Archive's terms and privacy policy</a>). Cloudflare sees your IP address when it counts your visit, and says it discards it without storing it (<a href="https://developers.cloudflare.com/web-analytics/faq/">Cloudflare's questions and answers</a>).</p>
+<p>As with any website, the services that host this one see your IP address. GitHub serves the site and logs visitors' IP addresses for security, whether or not they have a GitHub account (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). The Internet Archive serves the recordings you hear. If you're signed in to the Archive in the same browser, it may tie them to your account (<a href="https://archive.org/about/terms.php">the Archive's terms and privacy policy</a>). Cloudflare sees your IP address when it counts your visit, and says it discards it without storing it (<a href="https://developers.cloudflare.com/web-analytics/faq/">Cloudflare's questions and answers</a>). It also sees it while the radio is on, since that's where listeners are counted (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>). Our program there never looks at it.</p>
 <h2>Reports</h2>
 <p>"Report by email" on the radio writes an email to reports@needleanddial.com in your mail app, with details of what was playing filled in. Nothing is sent until you send it, and it's treated like any mail to the site's addresses, below.</p>
 <h2>Email</h2>
@@ -404,7 +406,7 @@ def terms():
 <h2>Rights holders</h2>
 <p>If a recording here is yours and you want it off the air, see <a href="about#takedown">Takedown requests</a>.</p>
 <h2>Privacy</h2>
-<p>We count visits to the site, without cookies. The <a href="privacy">privacy policy</a> says what's counted, what stays on your device, and who sees your IP address.</p>
+<p>We count visits to the site, and how many are listening to each station, without cookies. The <a href="privacy">privacy policy</a> says what's counted, what stays on your device, and who sees your IP address.</p>
 <h2>Questions</h2>
 <p>Write to <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
 <h2>Changes</h2>

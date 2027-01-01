@@ -81,8 +81,16 @@ try { new Function('"use strict";\n' + page); } catch (e) { bad('page script: ' 
     // Spacing across the week boundary (src/engine.js spacingBefore, tools/tails.js): the page's first week carries, by
     // Monday, what each program station started late in the week before each week it may build, as the committed
     // snapshots give it, so its schedules for those weeks are the snapshots' own, the same programs at the same times.
-    const dir = __dirname + '/../snapshots', weeks = require('./page_weeks.js').pageWeeks(__dirname + '/../dist/index.html', api).weeks;
+    const dir = __dirname + '/../snapshots', { weeks, raw, parts } = require('./page_weeks.js').pageWeeks(__dirname + '/../dist/index.html', api);
     const repo = loadSnapshots(fs.readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().map((n) => JSON.parse(fs.readFileSync(dir + '/' + n, 'utf8'))));
+    // A station whose file is slow is off the air until it's in, whichever station it is: the page starts with the others, and
+    // one that counted as on the air with nothing to play stopped the page there (onAir, 1 January 2027).
+    raw.forEach((w, i) => {
+      for (const src of list[i].parts) {
+        const S = STATIONS.find((x) => x.key === parts[src].k), others = Object.assign({}, parts, { [src]: null });
+        if (S && onAir(S, loadSnapshots([api.assembleWeek(w, others)])[0].P)) bad(`${S.key} counts as on the air in the week of ${w.from} before its own file is in`);
+      }
+    });
     const mine = loadSnapshots(weeks), on = Object.keys(mine.before).map(Number), want = on.length ? spacingBefore(repo, Math.max(...on)) : {};
     // (A later week drafted brings its own too, kept in its snapshot: audit P7.)
     const k0 = mine[0].week, need = [k0, k0 + 1, k0 + 2].filter((w) => w >= api.FIRST.spacing);
@@ -156,8 +164,8 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
 }
 // The page's content policy (audit S4): ahead of everything it governs; scripts and style only by the hashes of the
 // page's own (an inline script the build didn't hash won't run), and the one script from elsewhere that the visit counter
-// loads, if the site has one (analytics, in src/site.json); no unsafe-inline, no eval, no data:, no wildcard but the
-// Archive's hosts; nothing by default.
+// loads, if the site has one (analytics, in src/site.json); a connection to where its listeners are counted, if they are
+// (listeners, in the same file); no unsafe-inline, no eval, no data:, no wildcard but the Archive's hosts; nothing by default.
 {
   const m = /<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(html);
   if (!m) bad('no content policy in the page');
@@ -167,9 +175,9 @@ for (const [tag] of html.matchAll(/<[a-z]+\b[^>]*role="slider"[^>]*>/g)) {
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter((x) => !/json/.test(x[1])).map((x) => sha(x[2]));
     const styles = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((x) => sha(x[1]));
     if ((pol['default-src'] || []).join(' ') !== "'none'") bad(`default-src is ${pol['default-src']}, not 'none'`);
-    const counts = JSON.parse(fs.readFileSync(__dirname + '/../src/site.json', 'utf8')).analytics ? ['https://static.cloudflareinsights.com/beacon.min.js', 'https://cloudflareinsights.com'] : [];
+    const site = JSON.parse(fs.readFileSync(__dirname + '/../src/site.json', 'utf8')), counts = site.analytics ? ['https://static.cloudflareinsights.com/beacon.min.js', 'https://cloudflareinsights.com'] : [];
     if ((pol['script-src'] || []).join(' ') !== [...scripts, ...counts.slice(0, 1)].join(' ')) bad("script-src isn't the hashes of the page's own scripts, and the visit counter's address (python3 tools/build.py)");
-    if ((pol['connect-src'] || []).join(' ') !== ["'self'", 'https://archive.org', 'https://*.archive.org', ...counts.slice(1)].join(' ')) bad(`connect-src is ${pol['connect-src']}: the site, the Archive and where the visit counter sends a visit, no more`);
+    if ((pol['connect-src'] || []).join(' ') !== ["'self'", 'https://archive.org', 'https://*.archive.org', ...counts.slice(1), ...(site.listeners ? [site.listeners.replace(/\/$/, '')] : [])].join(' ')) bad(`connect-src is ${pol['connect-src']}: the site, the Archive, where the visit counter sends a visit and where the listeners are counted, no more`);
     if ((pol['style-src'] || []).join(' ') !== styles.join(' ')) bad("style-src isn't the hash of the page's style");
     if (/unsafe-|data:|(^|\s)\*(\s|;|$)|\*\.(?!archive\.org)/.test(m[1])) bad('unsafe-inline, unsafe-eval, data: or a wildcard in the policy: ' + m[1]);
     for (const k of ['img-src', 'font-src', 'media-src', 'connect-src', 'base-uri', 'form-action']) if (!pol[k]) bad(`no ${k} in the policy`);

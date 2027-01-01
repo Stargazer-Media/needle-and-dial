@@ -122,11 +122,13 @@ p{position:absolute;left:52px;top:306px;margin:0;font-weight:700;font-size:37px;
 // what it says beside it (mark, say): the site's own logo or RSS's, printed as a building is, or a station's building. By
 // night every one is another print, as everything on the site is.
 const POST = { w: 1200, h: 600, band: 86 };
+const TALLY = 'M3 1.5L3.6 13.5M7.9 1.5L7.7 13.5M11.7 1.5L12.5 13.5M17 1.5L16.1 13.5M1 11.5L20.2 3.5M25.6 1.5L26.2 13.5M30.5 1.5L30.3 13.5'; // seven, as the ticket has them (src/page/10-company.js)
 const POSTS = {
   rss: { mark: 'rss' },
   pirates: { on: [['am558', '', '558 AM'], ['fm879', '', '87.9 FM']] },
   classics: { on: ['laugh', 'whodunit', 'midnight', 'rocket', 'saddle'] },
   alerts: { mark: 'mission', say: '<h1 style="top:52px">This is<br>only a<br>test.</h1>' }, // the weekly test's own words, 1971's
+  listeners: { mark: 'laugh', say: `<svg style="position:absolute;left:50px;top:66px" width="403" height="190" viewBox="0 0 31.8 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${TALLY}"/></svg><h1 style="top:296px;font-size:94px">7 listening</h1>` },
   welcome: { all: true },
   840: { on: [['kotw', '', 'Sunrise to sunset'], ['wemp', '', 'Sunset to sunrise']], plate: '840 <i>AM</i>' },
   // The weather those stations give on the day itself, 11 January (weather/): the day's high, and what the air was full of
