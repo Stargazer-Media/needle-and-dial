@@ -81,9 +81,7 @@ PUT = {  # and tapes put at an hour that isn't their own, each kept for that day
     '2027-03-26': {'cityradio/Cityradio 93.8 FM Hilversum - onbekende presentator - 20-04-1984.mp3': '20:03'},
     '2027-03-27': {'radio-capitol-94.2-fm-hilversum/Radio Capitol 94.2 FM Hilversum  09-04-1977.mp3': '10:03',
                    'hifreak/HiFreakFM Amsterdam 11-04-1998 Johan Starreveld.mp3': '21:03',
-                   'hifreak/HiFreakFM Amsterdam 11-04-1998 Johan Starreveld.mp3#7251': '23:05',
-                   'hifreak/HiFreakFM Amsterdam 11-04-1998 Johan Starreveld.mp3#14502': '25:07',
-                   'hifreak/HiFreakFM Amsterdam 11-04-1998 Johan Starreveld.mp3#21753': '28:09'},  # past four: the clocks go forward that night
+                   'hifreak/HiFreakFM Amsterdam 11-04-1998 Johan Starreveld.mp3#7190': '23:05'},
     '2027-03-29': {'cityradio/Cityradio 93.8 FM Hilversum Rob vd Berg - Hans de Ruiter + klein stukje René van Dijk (Hans Schiffers) 23-04-1984.mp3': '20:03'},
 }
 CHRISTMAS = {(12, d) for d in range(18, 27)}  # tapes of these days are full of it, and wait for the same days
@@ -103,6 +101,7 @@ def sources():
     """The tapes, with what laying out a week needs."""
     out = list(tapes.every())
     for x in out:
+        x['d'] -= x['lost']  # build.py leaves its dead air out
         x['date'] = datetime.date.fromisoformat(x['day']) if x['day'] else None
         x['on'] = x['hours'][0] * 60 if x['hours'] else None  # seconds after midnight
         x['eve'] = x['date'] - datetime.timedelta(days=1) if x['date'] and x['on'] is not None and x['on'] < DAWN * 3600 else x['date']
@@ -320,7 +319,7 @@ class Plan:
                 fair = self.share[x['st']] / REST
                 pool.append((worth - 0.3 * min(1, max(0, spent.get(x['st'], 0) - 0.8 * fair) / (0.6 * fair + 1)), x))
         ways, best, looked = [(0.0, t, ())], None, {}
-        for _ in range(16):
+        for _ in range(16 + (end - t) // 3600):
             ahead = []
             for score, at, run in ways:
                 left = end - at

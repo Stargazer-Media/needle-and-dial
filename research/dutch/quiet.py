@@ -2,10 +2,13 @@
 # SPDX-License-Identifier: MPL-2.0
 """Dead air on the Dutch station's tapes: stretches of three quarters of a minute or more with nothing on them.
 
-Found as research/pirates/quiet.py finds 558's, from the two pictures the Archive draws of each recording, without the sound
-being fetched. build.py leaves what it finds out of what airs.
+Found as research/pirates/quiet.py finds 558's, from the pictures the Archive draws of each recording, without the sound being
+fetched, and by one rule more. A ship's transmitter stayed on when its studio fell silent, and a receiver goes on humming when a
+pirate has gone: so a stretch that lies UNDER decibels below what's usual on its tape is dead air too, however far it is from
+silence. build.py leaves them out of what airs. Where one is long, what comes after it is best made a tape of its own, with its own
+hour (parts, in fixes.json). That list also has what this can't tell, a channel's loud hiss or a far station's whistle (dead).
 
-  python3 research/dutch/quiet.py             every tape tapes.py lists, in a few minutes
+  python3 research/dutch/quiet.py             every tape tapes.py lists, in some minutes
   python3 research/dutch/quiet.py ITEM ...    those of these items
 
 It writes quiet.json: [from, to] in seconds, by item and file. It reads archive.org alone, and needs numpy and Pillow.
@@ -17,6 +20,8 @@ import os
 import re
 import sys
 
+import numpy as np
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PIRATES = os.path.join(os.path.dirname(HERE), 'pirates')
 sys.path[:0] = [HERE, PIRATES]
@@ -26,13 +31,27 @@ spec = importlib.util.spec_from_file_location('pirates_quiet', os.path.join(PIRA
 pirates = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pirates)
 
+UNDER = 14  # decibels: a voice by itself is some six or eight under a tape's music
+LONGEST = 86400  # seconds: a longer recording's picture is of its first day
+CRACKLE = 20  # seconds: what comes between two silences and is no more than a click or a word
+
 
 def look(job):
     """A file's dead air, or None where the Archive can't show its pictures now."""
+    ident, name, secs = job
     try:
-        return pirates.dead(*job)
+        png = pirates.fetch(f'cors/{ident}/' + re.sub(r'(?i)\.mp3$', '', name) + '_spectrogram.png')
+        if not png:
+            return pirates.dead(ident, name, secs, False)  # by its wave
     except OSError:
         return None
+    loud, out = pirates.loudness(png), []
+    for a, z in pirates.runs(loud < max(pirates.FLOOR, float(np.percentile(loud, 60)) - UNDER), min(secs, LONGEST)):
+        if out and a - out[-1][1] <= CRACKLE:
+            out[-1][1] = z
+        else:
+            out.append([a, z])
+    return out
 
 
 def main(items):
@@ -45,17 +64,10 @@ def main(items):
     for x in tapes.every():
         if not items or x['i'] in items:
             want.setdefault(x['i'], {})[x['f']] = next(f[1] for f in whole[x['i']]['files'] if f[0] == x['f'])
-
-    def sizes(ident):
-        try:
-            return {f['name']: int(f.get('size') or 0) for f in json.loads(pirates.fetch(f'metadata/{ident}'))['files']}
-        except OSError:
-            return {}
+    todo = [(i, name, secs) for i, files in want.items() for name, secs in files.items()]
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        small = dict(zip(want, pool.map(sizes, want), strict=True))
-        todo = [(i, name, secs, small[i].get(re.sub(r'(?i)\.mp3$', '_spectrogram.png', name), pirates.SMALL) < pirates.SMALL) for i, files in want.items() for name, secs in files.items()]
         found = list(pool.map(look, todo))
-    for (ident, name, *_), dead in zip(todo, found, strict=True):
+    for (ident, name, _), dead in zip(todo, found, strict=True):
         if dead is None:
             print('no pictures now:', ident, name)
             continue

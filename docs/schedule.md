@@ -581,7 +581,8 @@ station or the other"): a tape in Dutch says so in its title (`nl` in `research/
   and 6 January is on from 10 December to 15 January alone (`FESTIVE`), as 94.5's are.
 - **1562: the list is made from the collectors' names** for their recordings (`tapes.py`), with what was put right by hand
   (`fixes.json`). Second copies are out, found by their sound (`copies.py`), and so are the stations while they held a license
-  (Veronica from 1975 on), a tribute of 2001 and the reunions.
+  (Veronica from 1975 on), a tribute of 2001 and the reunions. So is what a tape has with nobody on it: a ship's empty carrier
+  or a receiver's hiss (`quiet.py`, and `dead` in `fixes.json`), or its own four hours over again (`to`).
 - **Easter** (the owner's ask of 27 Dec 2026; Easter Sunday is 28 March in 2027). 558 replays Radio Caroline's Top 500 of Easter
   1984 from Good Friday to Easter Monday, each part at its own hour, with Friday's and Monday's on again that night, as
   Caroline ran Friday's. On Easter Sunday every tape but a short one was made on an Easter Sunday, from 1964 to 1984.

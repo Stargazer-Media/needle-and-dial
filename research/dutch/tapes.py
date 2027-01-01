@@ -194,6 +194,13 @@ def fixes():
         return json.load(f)['tapes']
 
 
+def dead():
+    """The stretches of a tape with nobody on it: {'item/file': [[from, to], ...]}, in seconds. quiet.py finds those with next to
+    nothing on them, by the Archive's pictures; fixes.json has the others, a channel's loud hiss or a far station's whistle."""
+    with open(os.path.join(HERE, 'quiet.json'), encoding='utf-8') as f:
+        return json.load(f) | {k: x['dead'] for k, x in fixes().items() if 'dead' in x}
+
+
 def _day(y, m, d):
     try:
         x = datetime.date(y + (0 if y > 99 else 1900 if y >= 60 else 2000), m, d)
@@ -329,19 +336,22 @@ def cut(row):
 
 
 def every():
-    """Every tape of a pirate's: a row for each, or for each of its programs or days where one file has several."""
-    fixed = fixes()
+    """Every tape of a pirate's: a row for each, or for each of its programs or days where one file has several. lost: how many of
+    its seconds have nobody on them."""
+    fixed, silent = fixes(), dead()
     for ident, item in whole().items():
         for path, secs, _, private in item.get('files', ()):
             fix = fixed.get(f'{ident}/{path}', {})
             if private or fix.get('out'):
                 continue
             for part in fix.get('parts') or [{}]:
-                if not (row := described(ident, path, secs, {**fix, **part})):
+                own = {**fix, **part}
+                if not (row := described(ident, path, secs, own)):
                     continue
-                for x in divided(row, fix['programs']) if 'programs' in fix else [row] if row['hours'] else cut(row):
-                    if x['d'] >= SHORTEST or fix.get('short'):
-                        yield {**x, 'key': f"{ident}/{path}" + (f"#{x['a']}" if x['a'] else '')}
+                for x in divided(row, own['programs']) if 'programs' in own else [row] if row['hours'] else cut(row):
+                    lost = sum(max(0, min(z, x['a'] + x['d']) - max(a, x['a'])) for a, z in silent.get(f'{ident}/{path}', ()))
+                    if x['d'] - lost >= SHORTEST or fix.get('short'):
+                        yield {**x, 'lost': lost, 'key': f"{ident}/{path}" + (f"#{x['a']}" if x['a'] else '')}
 
 
 def place(key, day):

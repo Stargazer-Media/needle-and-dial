@@ -4,7 +4,7 @@
 
 plan.py says which tape is on when (weeks.json); this adds what the page and the announcer say of each: the station it's from
 and where that was, the show or the DJs, the day it aired. A slot runs to the next one's start, its recording as far into it as
-it goes (src/engine/06-talk.js freeSlot), without its dead air (quiet.json). The short pieces for what's left over are in
+it goes (src/engine/06-talk.js freeSlot), without its dead air (tapes.dead). The short pieces for what's left over are in
 pieces.json.
 
   python3 research/dutch/build.py                     write the catalog (tools/test_builders.py checks that it's what is committed)
@@ -36,7 +36,7 @@ def load(name):
 
 def am1562():
     """The catalog: a tape a slot. A show is a station in one place, as Radio Mi Amigo on each of its ships."""
-    known, sh, dead, weeks = {x['key']: x for x in tapes.every()}, {}, load('quiet.json'), {}
+    known, sh, dead, weeks = {x['key']: x for x in tapes.every()}, {}, tapes.dead(), {}
     lasts = {(i, f[0]): f[1] for i, item in tapes.whole().items() for f in item.get('files', ())}
     for week, rows in load('weeks.json').items():
         out = []
