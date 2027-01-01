@@ -576,8 +576,9 @@ station or the other"): a tape in Dutch says so in its title (`nl` in `research/
   Veronica's marathons have days of their own: its day of the Rolling Stones on 22 January and 12 October, and its Top 1000
   from 27 to 31 July. The tapes of the pirates on land seldom say when they were made, and fill what the ships leave: the dance
   stations of Amsterdam and the Gooi the nights, and the folk music pirates of the east the evenings. A tape of a station's
-  first or last day, or of a raid, waits for its own date (`DAYS`), as Christmas's do. One made between 15 December and 6
-  January is on from 10 December to 15 January alone (`FESTIVE`), as 94.5's are.
+  first or last day, or of a raid, waits for its own date (`DAYS`), as Christmas's do: Veronica's last day, 31 August 1974, is
+  on whole on that date. Roulette's last weekend as a pirate is on the weekend nearest its own. One made between 15 December
+  and 6 January is on from 10 December to 15 January alone (`FESTIVE`), as 94.5's are.
 - **1562: the list is made from the collectors' names** for their recordings (`tapes.py`), with what was put right by hand
   (`fixes.json`). Second copies are out, found by their sound (`copies.py`), and so are the stations while they held a license
   (Veronica from 1975 on), a tribute of 2001 and the reunions.

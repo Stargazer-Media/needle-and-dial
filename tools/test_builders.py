@@ -47,7 +47,7 @@
    made around Christmas and New Year's wait for that time of the year.
 15. 1562's weeks (1 Jan 2027) air no tape that's out of its list, none twice in a week, and none that was on the week before,
    but for the brief ones between programs. A tape with its hour is on at it, by Amsterdam's clock (the owner's call), no more
-   than six minutes are left between two, and a day a pirate is remembered for has that pirate's tapes of it. Those made around
+   than six minutes are left between two, and a day a pirate is remembered for has every tape of it. Those made around
    Christmas and New Year's wait for that time of the year.
 """
 import collections
@@ -550,12 +550,12 @@ for n, (week, rows) in enumerate(laid_out):
             timed += run / 3600
         night = began - dutch.datetime.timedelta(hours=dutch.DAWN)  # the small hours are the night before's
         check(not x['festive'] or not (1, 16) <= (night.month, night.day) < (12, 10), f'1562: {key} was made around Christmas, and is on as of {began:%a %d %b %H:%M}')
-        if x['day'] in dutch.DAYS and (began.month, began.day) == (x['date'].month, x['date'].day):
-            kept_days.add(x['day'])
+        if x['day'] in dutch.DAYS and (dutch.GIVEN.get(night.date().isoformat()) == x['from'] or (began.month, began.day) == (x['date'].month, x['date'].day)):
+            kept_days.add(key)
     last.update(dict.fromkeys(on, n))
-missed = sorted({x['day'] for x in dutch_tapes.values() if x['day'] in dutch.DAYS and x['on'] is not None} - kept_days)
-check(not missed, f'1562: remembered days with nothing of their own on: {missed}')
-print(f"1562: {len(laid_out)} weeks by Amsterdam's clock, {timed:,.0f} hours of them at the hours they were made; {len(kept_days)} remembered days")
+missed = sorted(key for key, x in dutch_tapes.items() if x['day'] in dutch.DAYS and x['on'] is not None and not x['plain'] and key not in kept_days)
+check(not missed, f"1562: tapes of the days its pirates are remembered for, which aren't on then: {missed}")
+print(f"1562: {len(laid_out)} weeks by Amsterdam's clock, {timed:,.0f} hours of them at the hours they were made; {len({dutch_tapes[key]['day'] for key in kept_days})} remembered days")
 
 # 10. The comedies' titles, as their files and the radio index have them, and as they air.
 sys.path.insert(0, str(ROOT / 'research' / 'comedies'))

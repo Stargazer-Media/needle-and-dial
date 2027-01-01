@@ -57,8 +57,9 @@ LOOK, BEAM = 50, 40  # how many tapes are tried after each in a gap, and how man
 # Days that are their stations' own: Veronica's move from 192 meters to 538 (30 September 1972) and its last day (31 August
 # 1974), with Mi Amigo's of that day, the last before the law; the raid on Mi Amigo's tender (14 November 1975), its farewell to
 # 192 meters (23 July 1977), the last day on its ship (20 October 1978) and its return on another (1 July 1979); Monique's tests
-# and its opening (15 and 16 December 1984); Radio 558 becoming Radio 819 (5 November 1988), and the raid on the Ross Revenge.
-DAYS = {'1972-09-30', '1974-08-30', '1974-08-31', '1975-11-14', '1977-07-23', '1978-10-20', '1979-07-01', '1984-12-15', '1984-12-16', '1988-11-05', '1989-08-19'}
+# and its opening (15 and 16 December 1984); Radio 558 becoming Radio 819 (5 November 1988), and the raid on the Ross Revenge; and
+# the last weekend of Roulette as a pirate (16 and 17 December 1989).
+DAYS = {'1972-09-30', '1974-08-30', '1974-08-31', '1975-11-14', '1977-07-23', '1978-10-20', '1979-07-01', '1984-12-15', '1984-12-16', '1988-11-05', '1989-08-19', '1989-12-16', '1989-12-17'}
 GIVEN = {
     '2027-01-11': ('veronica', '1974-05-28'),  # the station's first day: a day of Radio Veronica, from six in the morning
     '2027-01-16': ('veronica', '1974-07-20'),  # its first Saturday: one of Veronica's last, with the Top 40
@@ -67,7 +68,12 @@ GIVEN = {
     '2027-03-28': ('amigo', '1974-04-14'),  # and Easter Sunday, an evening's
     # Veronica's Top 1000, from Tuesday noon to Saturday, when its number one makes way for the 500th Top 40
     **{f'2027-07-{27 + n}': ('veronica', f'1974-07-{23 + n}') for n in range(5)},
-    '2027-10-12': ('veronica', '1973-10-12'),  # and the Rolling Stones on theirs
+    '2027-08-28': ('amigo', '1974-08-31'),  # the last Saturday of August: Radio Mi Amigo on the last day before the law
+    '2027-08-31': ('veronica', '1974-08-31'),  # and on its date Radio Veronica, until it went off the air at six
+    '2027-10-12': ('veronica', '1973-10-12'),  # the Rolling Stones on theirs
+    '2027-12-15': ('monique', '1984-12-15'),  # Radio Monique's tests, the day before it opened
+    '2027-12-18': ('roulette', '1989-12-16'),  # and Roulette's last weekend, on a weekend
+    '2027-12-19': ('roulette', '1989-12-17'),
 }
 PUT = {  # and tapes put at an hour that isn't their own, each kept for that day
     '2027-01-11': {'227-18-06-1967-1902-1924-lex-harding-and-tom-collins-eerste-beatles-show/227-18-06-1967 - 1902 - 1924 - Lex Harding and Tom Collins - Eerste Beatles Show.mp3': '21:37'},  # two of Veronica's voices, before they were
@@ -120,10 +126,11 @@ def sources():
 
 def may(x, day):
     """Whether a tape can be on that day at all."""
-    if x['from'] and GIVEN.get(day.isoformat()) == x['from']:
+    given = GIVEN.get(day.isoformat())
+    if x['from'] and given == x['from'] or x['key'] in PUT.get(day.isoformat(), ()):
         return True
-    if x['key'] in PUT.get(day.isoformat(), ()):
-        return True
+    if given and given[0] == x['st']:
+        return False  # a station's day isn't mixed with others of its days
     if any((x['from'] and x['from'] == GIVEN.get(d) or x['key'] in PUT.get(d, ())) and 0 < (datetime.date.fromisoformat(d) - day).days < 7 * REST for d in {*GIVEN, *PUT}):
         return False  # it's kept for that day
     if x['festive'] and ALONE[1] < (day.month, day.day) < ALONE[0]:
@@ -135,7 +142,9 @@ def season(x, day):
     """What its date adds on a day: the most on the date itself, a little for three weeks after; before it, it waits."""
     if not x['eve']:
         return 2 if x['own'] else 0
-    if GIVEN.get(day.isoformat()) == x['from'] or x['own']:
+    if GIVEN.get(day.isoformat()) == x['from'] or x['day'] in DAYS:
+        return 3
+    if x['own']:
         return 2
     ahead = (x['eve'].replace(year=2000) - day.replace(year=2000)).days % 366
     if ahead == 0:
@@ -260,7 +269,7 @@ class Plan:
                     v, into = score + gap(-over), 0
                 elif over <= (AGAIN if follows else TRIM) and at - yat >= 1200:
                     v, into = score - over / 60 * yw, 0
-                elif x['d'] - over >= LEFT:
+                elif x['d'] - over >= LEFT and (follows or x['day'] not in DAYS):  # those are heard from their start
                     v, into = score, over
                 else:
                     continue
