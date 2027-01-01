@@ -107,9 +107,9 @@ function thisWeek(extra) {
   for (const s of INLINE.slice(1)) { if (api.weekOf(s.from) > w) break; cat = s.partial ? Object.assign({}, cat, s.catalog) : s.catalog; ex = s.exclude || ex; }
   return [Object.assign({ from: new Date(weekStart(w) * 1000).toISOString().slice(0, 10), exclude: ex, catalog: JSON.parse(JSON.stringify(cat)) }, extra)];
 }
-// The FM presets as they come: 87.9 has the fourth key from the first week it's on the dial (4 January 2027); until then
-// that key holds no station.
-const FM_BANK = [CALL.nocturne, CALL.freeform, CALL.tapers, ((thisWeek()[0].catalog.fm879 || {}).sl || []).length ? CALL.fm879 : 4, 5, 6];
+// The FM presets as they come: 87.9 has the fourth key from the first week it's on the dial (4 January 2027), and 94.5 the
+// fifth (11 January); until then those keys hold no station.
+const FM_BANK = [CALL.nocturne, CALL.freeform, CALL.tapers, ...['fm879', 'fm945'].map((k, i) => (((thisWeek()[0].catalog[k] || {}).sl || []).length ? CALL[k] : 4 + i)), 6];
 // A check's own page: the built page with these weeks written in.
 const inlined = (snaps) => HTML.split('<script id="catalog" type="application/json">')[0] + '<script id="catalog" type="application/json">' + JSON.stringify(snaps).replace(/</g, '\\u003c') + '</script>' + HTML.split('<script id="catalog" type="application/json">')[1].split('</script>').slice(1).join('</script>');
 // The page's weeks, from beside it (dist/weeks/). The first `fails` requests for each file get that status (a 503,
@@ -474,14 +474,14 @@ async function bankTools(browser) {
   const shown = (sel) => page.evaluate((x) => { const e = document.querySelector(x); return !!e && !e.closest('[hidden]') && getComputedStyle(e).display !== 'none' && e.getClientRects().length > 0; }, sel);
   if (await shown('#presetReset')) problems.push('Reset shows while the AM bank is the one it came with');
   await page.click('#bFM'); await sleep(300); await page.click('#presets button[data-slot="1"]'); await sleep(1500);
-  await page.keyboard.press('Shift+Digit5'); await sleep(300); // a key that comes empty: a station saved over puts Undo where Reset and Share go, for 10 s
+  await page.keyboard.press('Shift+Digit6'); await sleep(300); // a key that comes empty: a station saved over puts Undo where Reset and Share go, for 10 s
   const custom = await bank();
-  if (custom !== [...FM_BANK.slice(0, 4), CALL.freeform, 6].join()) problems.push('Shift+5 saved the FM bank as ' + custom);
+  if (custom !== [...FM_BANK.slice(0, 5), CALL.freeform].join()) problems.push('Shift+6 saved the FM bank as ' + custom);
   if (!(await shown('#presetReset')) || !(await shown('#presetShare'))) problems.push('Reset and Share do not show once the FM bank is changed');
   const names = await page.evaluate(() => ['#presetReset', '#presetShare'].map((x) => document.querySelector(x).getAttribute('aria-label')));
   if (names.join() !== 'Reset the FM presets,Share the FM presets') problems.push('Reset and Share are named ' + names.join(' / '));
   const link = await page.evaluate(() => window.SKY.bankLink('FM')), fq = (k) => api.STATIONS.find((x) => x.key === k).f.toFixed(1);
-  if (!link.endsWith(`#FM=${fq('nocturne')},${fq('freeform')},${fq('tapers')},${FM_BANK[3] === CALL.fm879 ? fq('fm879') : ''},${fq('freeform')}`)) problems.push('the FM link is ' + link);
+  if (!link.endsWith(`#FM=${[...['nocturne', 'freeform', 'tapers', 'fm879', 'fm945'].map((k, i) => (FM_BANK[i] === CALL[k] ? fq(k) : '')), fq('freeform')]}`)) problems.push('the FM link is ' + link);
   await page.click('#presetShare'); await sleep(400);
   const heard = () => page.evaluate(() => document.querySelector('#sr').textContent);
   if (!/Link copied|address bar/.test(await heard())) problems.push('Share did not say where the link went');

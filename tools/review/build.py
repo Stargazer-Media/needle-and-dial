@@ -32,6 +32,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -430,9 +431,11 @@ def heard_once(pairs):
 
 
 def intros(a):
-    """A station's introductions to shows from other towns, joined as the page joins them (src/engine/02-breaks.js introTake),
-    from a recording of voice-package.yml (the voice-package branch): every town's line, every year's and every line said
-    after them at least once, each with one that some show of the station's has (tools/kotw_shows.py)."""
+    """A station's introductions to shows from other towns, or to other stations' tapes, joined as the page joins them
+    (src/engine/02-breaks.js introTake), from a recording of voice-package.yml (the voice-package branch): every town's
+    line, every year's and every line said after them at least once, each with one that some show of the station's has: KOTW's
+    by tools/kotw_shows.py, a pirate station's by the weeks in its catalog. Where the wording has a heading for them
+    ("line"), the station's other lines come first."""
     sys.path.insert(0, str(ROOT / 'tools'))
     import kotw_shows as shows  # noqa: PLC0415
     import ndlib  # noqa: PLC0415
@@ -442,7 +445,10 @@ def intros(a):
     engine = ndlib.engine_source()
     near, apart = (float(re.search(rf'\b{n} = ([\d.]+)', engine)[1]) for n in ('INTRO_JOIN', 'PROMO_JOIN'))
     pairs, asks, surveys = set(), {}, {}
-    for key in shows.SHOWS:
+    if a.preset != 'kotw':
+        cat = json.loads((ROOT / 'catalog' / f'{a.preset}.json').read_text(encoding='utf-8'))
+        pairs = {(cat['sh'][p['sh']]['fr'], (p.get('dt') or 'archive')[:4 if p.get('dt') else None]) for week in cat['weeks'].values() for p in week if 'fr' in cat['sh'][p['sh']]}
+    for key in shows.SHOWS if a.preset == 'kotw' else ():
         town, after = shows.town(key) or (None, None)
         for e in shows.episodes(key, surveys) if town else ():
             pairs.add((town, e['dt'][:4] if e['dt'] else 'archive'))
@@ -464,7 +470,14 @@ def intros(a):
         return {'id': '+'.join(c['id'] for _, c in parts), 'zone': f"{town.upper()} + {year}", 'text': ' '.join(c['text'] for _, c in parts), 'file': rel, 'end': round(at, 2)}
     order = [c['name'] for c in s['clips'] if c['kind'] == 'from']
     groups = [('town', sorted(towns, key=lambda x: order.index(x[0]))), ('year', years), ('ask', [(*asks[k], k) for k in sorted(asks)])]
-    gs = [{'key': k, 'label': w.pop(k), 'note': '', 'takes': [take(*x) for x in xs]} for k, xs in groups]
+    with ThreadPoolExecutor(os.cpu_count()) as pool:  # a pirate station has over a hundred, each of them two runs of ffmpeg or three
+        gs = [{'key': k, 'label': w.pop(k), 'note': '', 'takes': list(pool.map(lambda x: take(*x), xs))} for k, xs in groups if xs]
+    if 'line' in w:
+        own = [c for c in s['clips'] if c['kind'] not in ('from', 'aired', 'after')]
+        for c in own:
+            (out / a.preset).mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src / c['file'], out / a.preset)
+        gs.insert(0, {'key': 'line', 'label': w.pop('line'), 'note': '', 'takes': [{'id': c['id'], 'zone': c['id'], 'text': c['text'], 'file': f"{a.preset}/{os.path.basename(c['file'])}", 'end': c['seconds']} for c in own]})
     page = fill('takes-promos.html', w)
     assert page.count('/*TAKES*/null') == 1
     (out / 'index.html').write_text(page.replace('/*TAKES*/null', inline({'stations': [{'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'groups': gs}]})), encoding='utf-8')
