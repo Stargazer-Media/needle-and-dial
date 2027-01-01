@@ -1,4 +1,5 @@
-// The listener count's settings at Cloudflare (docs/listeners.md). .github/workflows/listeners.yml puts it there.
+// The settings at Cloudflare of the program that counts the listeners (docs/listeners.md) and takes the radio's error reports
+// (docs/faults.md). .github/workflows/listeners.yml puts it there.
 {
   "name": "listeners",
   "main": "worker.js",
@@ -9,7 +10,9 @@
   "observability": { "enabled": false },
   // QUIET: seconds without a word from a radio, which sends one each minute, before it's taken for gone, since a phone that
   // loses its signal says no goodbye. ROOM: connections at once; past that, a radio plays on without a count.
-  "vars": { "QUIET": 150, "ROOM": 5000 },
-  "durable_objects": { "bindings": [{ "name": "DIAL", "class_name": "Dial" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Dial"] }]
+  // REPORTS: the most error reports taken in a day. KEPT: how many days' counts are kept, which the privacy policy says.
+  // DAY: a day, in seconds, which the test makes shorter.
+  "vars": { "QUIET": 150, "ROOM": 5000, "REPORTS": 10000, "KEPT": 30, "DAY": 86400 },
+  "durable_objects": { "bindings": [{ "name": "DIAL", "class_name": "Dial" }, { "name": "FAULTS", "class_name": "Faults" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Dial"] }, { "tag": "v2", "new_sqlite_classes": ["Faults"] }]
 }

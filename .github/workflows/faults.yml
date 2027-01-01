@@ -1,0 +1,57 @@
+# What fails on listeners' devices (docs/faults.md). When the radio fails, its page tells a program of the site's own at
+# Cloudflare what failed, which counts it. Every three hours or so this reads the counts and writes them up (tools/faults.py) in
+# the run's summary, and while there's something to mend it keeps an issue labelled faults open, whose title changes, and so
+# sends an email, only as something new fails or something stops.
+name: Error reports from listeners' radios
+
+on:
+  schedule:
+    - cron: '47 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      status: ${{ steps.faults.outputs.status }}
+      title: ${{ steps.faults.outputs.title }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: What has failed in the last three days?
+        id: faults
+        run: python3 tools/faults.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: faults
+          path: dist/faults.md
+          retention-days: 7
+
+  # The one job that writes: the issue. Only what main reads.
+  tell:
+    needs: read
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: faults
+          path: dist
+      - name: Open an issue while there's something to mend, or close the one open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ needs.read.outputs.status }}
+          TITLE: ${{ needs.read.outputs.title }}
+        run: bash tools/watch_issue.sh faults "The radio fails on listeners' devices" dist/faults.md

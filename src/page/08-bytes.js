@@ -138,7 +138,7 @@ function playBytes() {
   const t = (performance.now() - L.first) / 1000, left = (L.buf.length - L.got) / Math.max(1, L.got) * t;
   if (till < seg.out && !(L.first && t > 0.4 && till - a > 3 + 1.5 * left) && !(till - a > 10 && performance.now() - L.since > 8000)) return wait();
   const piece = cutBytes(L, a - PRE, Math.min(seg.out, till));
-  if (!piece || piece.to < a) { BYTES.bad.add(L.key); BYTES.on = null; PLAY.key = ''; return dlog('no sound found in its bytes: the recording itself instead'); }
+  if (!piece || piece.to < a) { BYTES.bad.add(L.key); BYTES.on = null; PLAY.key = ''; fault('sound', 'bytes silent'); return dlog('no sound found in its bytes: the recording itself instead'); }
   Object.assign(piece, { key: L.key, at: a, last: L.done || piece.to > seg.out - 0.05 }); // by the frames that are here: till is a guess
   carry(ia(seg.id, seg.f), 'media', PLAY.start, 0, false, L.what, seg, L.cont, piece);
   if (!L.cont && L.upTo == null) A.seekAt = L.since; // for the log: how long tuning in took
@@ -148,7 +148,7 @@ function playBytes() {
 function pieceRefused() {
   const L = BYTES.on;
   if (L && L.key === A.piece.key && (L.refused = (L.refused || 0) + 1) <= 5) { dlog("its bytes wouldn't play: again"); return playBytes(); }
-  BYTES.bad.add(A.piece.key); BYTES.on = null; PLAY.key = ''; dlog("its bytes won't play: the recording itself instead");
+  BYTES.bad.add(A.piece.key); BYTES.on = null; PLAY.key = ''; fault('sound', 'bytes refused'); dlog("its bytes won't play: the recording itself instead");
 }
 // The piece playing has ended, or is well off the schedule (again): on from where it ended, or from where the schedule is.
 function moreBytes(again) { const L = BYTES.on; L.upTo = again ? null : A.piece.to; if (again) L.cont = false; L.since = performance.now(); playBytes(); }

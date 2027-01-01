@@ -217,6 +217,12 @@ policy, the terms and About (`tools/site_pages.py`), with the day on the first t
 pages to what the site does. The privacy policy promises to change before the site does anything new with data, so its new
 words go in with such a change, or ahead of it.
 
+## When the radio fails on listeners' devices
+
+The radio's page tells the site when something fails, without a word of whose device it was. You'll hear of it as an issue labelled
+`faults`, which names what failed, in which browsers, and how often. It stays open until nothing to mend has been reported for three
+days. [faults.md](faults.md) says what each kind means and how to find the line.
+
 ## Act on a takedown or a report
 
 Rights holders and listeners report through the Report link on the radio's card, or by mail to reports@ or
