@@ -412,14 +412,17 @@ for (const S of STATIONS) {
 // determinism
 for (const S of STATIONS) { const a = JSON.stringify(build(S, 0, P)), b = JSON.stringify(all[S.key]); if (a !== b) bad(S.key + ' not deterministic'); }
 // week-to-week variety
-const laidOut = (S) => S.free && S.type === 'talk'; // 558, 87.9 and 94.5; 6925's programs go by turns
+const laidOut = (S) => S.free && S.type === 'talk'; // 558, 87.9, 94.5 and 1562; 6925's programs go by turns
 for (const S of STATIONS) { if (laidOut(S)) continue; const w1 = build(S, 1, P); const same = w1.length === all[S.key].length && w1.every((g, i) => g.f === all[S.key][i].f); if (same) bad(S.key + ' week 1 identical to week 0'); }
 // Theirs is in the lineups themselves, of which this catalog has one each: played in both weeks above, it's the same tapes, and
-// where they leave nothing to fill, the same to the last piece (94.5's of 15 March 2027). So they're held to their whole year.
+// where they leave nothing to fill, the same to the last piece (94.5's of 15 March 2027). So they're held to their whole year, by
+// how much of each week's time the week before had too: one of 1562's tapes can be a day of programs, on in different weeks.
 for (const S of STATIONS.filter(laidOut)) {
-  const { weeks } = JSON.parse(fs.readFileSync(`${__dirname}/../catalog/${S.key}.json`, 'utf8')), airs = (w) => new Set(weeks[w].flatMap((sl) => sl.p.map((p) => p.i + '/' + p.e.split('|')[0])));
-  const mondays = Object.keys(weeks).sort(), again = mondays.slice(1).map((w, i) => { const was = airs(mondays[i]), on = [...airs(w)]; return [w, on.filter((x) => was.has(x)).length, on.length]; }).filter(([, n, of]) => n > of / 20);
-  if (mondays.length < 2 || again.length) bad(`${S.key}: ${mondays.length} weeks laid out, and these are on the week after too: ${again.map(([w, n, of]) => `${n} of the ${of} recordings in the week of ${w}`).join(', ')}`);
+  const { weeks } = JSON.parse(fs.readFileSync(`${__dirname}/../catalog/${S.key}.json`, 'utf8')), mondays = Object.keys(weeks).sort();
+  const airs = (w) => weeks[w].flatMap((sl) => sl.p.map((p) => { const [f, secs, , from, to] = p.e.split('|'); return { f: p.i + '/' + f, a: +(from || 0), z: +(to || secs) }; }));
+  const both = (was, x) => was.reduce((n, y) => n + (y.f === x.f ? Math.max(0, Math.min(x.z, y.z) - Math.max(x.a, y.a)) : 0), 0);
+  const again = mondays.slice(1).map((w, i) => { const was = airs(mondays[i]), on = airs(w); return [w, on.reduce((n, x) => n + both(was, x), 0) / on.reduce((n, x) => n + x.z - x.a, 0)]; }).filter(([, part]) => part > 1 / 20);
+  if (mondays.length < 2 || again.length) bad(`${S.key}: ${mondays.length} weeks laid out, and the week before had a part of these too: ${again.map(([w, part]) => `${Math.round(part * 100)}% of the week of ${w}`).join(', ')}`);
 }
 // scheduler API at a few instants
 const SCH = makeScheduler(P);
