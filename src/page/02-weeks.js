@@ -19,11 +19,13 @@ const WEEKS = await loadWeeks(window.EARLY_WEEKS.list || JSON.parse(document.get
 // stations' next episodes, chosen only when the week is drafted on Saturday, made most of those listings wrong.
 const DRAFTED = new Set((window.EARLY_WEEKS.list || JSON.parse(document.getElementById('catalog').textContent)).filter((w) => w && typeof w.from === 'string').map((w) => weekOf(w.from)));
 // A week's or a station's file not there: is a newer build out? Then this page is older than the site, and loads it,
-// once (sessionStorage remembers, so a copy that comes back the same isn't loaded again and again).
-async function newerBuild() {
+// once (sessionStorage remembers, so a copy that comes back the same isn't loaded again and again). If this is the newest,
+// the site's lacking a file of its own, and is told (fault).
+async function newerBuild(gone) {
   if (NEWER_ASKED) return; NEWER_ASKED = true;
   try {
     const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }), v = r.ok ? await r.json() : null;
+    if (v && v.build === BUILD) fault('file', gone);
     if (!v || typeof v.build !== 'string' || !v.build || v.build === BUILD || sessionStorage.getItem('needle-dial.stale') === BUILD) return;
     sessionStorage.setItem('needle-dial.stale', BUILD);
     dlog(`a newer build is out (${v.build}): loading it`); location.reload();
@@ -47,12 +49,11 @@ async function loadWeeks(list) {
   });
   document.addEventListener('visibilitychange', seen); addEventListener('online', wake);
   let asked = false;
-  const newer = newerBuild;
   const one = async (s) => {
     for (let k = 0; ; k++) {
       try {
         const r = await (!k && window.EARLY_WEEKS.asked[s.src] ? window.EARLY_WEEKS.asked[s.src] : fetch(s.src)); // the head's request first
-        if (r.status === 404 && !asked) { asked = true; newer(); }
+        if (r.status === 404 && !asked) { asked = true; newerBuild('week'); }
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const w = await r.json();
         if (!w || w.from !== s.from || !w.catalog) throw new Error('not that week’s schedule');
@@ -91,7 +92,7 @@ function fetchPart(src) {
     for (let k = 0; ; k++) {
       try {
         const r = await (!k && window.EARLY_WEEKS.asked[src] ? window.EARLY_WEEKS.asked[src] : fetch(src));
-        if (r.status === 404) { dlog(`a station's file (${src}) is gone: a newer build has replaced it`); if (!PARTS_LIVE) newerBuild(); return false; }
+        if (r.status === 404) { dlog(`a station's file (${src}) is gone: a newer build has replaced it`); if (!PARTS_LIVE) newerBuild('station'); return false; }
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const d = await r.json();
         if (!d || typeof d.k !== 'string' || !d.c) throw new Error('not a station’s records');
@@ -166,7 +167,7 @@ async function loadCrate(s) {
       dlog(`the Jukebox's records for the week of ${s.from}: ${mini.juke.length}, ${String(s.juke.y).replace('-', '–')}${k ? ` (try ${k + 1})` : ''}`);
       return true;
     } catch (e) {
-      if (k === CRATE_WAITS.length) dlog(`the Jukebox's records for the week of ${s.from} didn't load: ${e.message || e}; trying again every ${CRATE_EVERY / 60} minutes`);
+      if (k === CRATE_WAITS.length) { dlog(`the Jukebox's records for the week of ${s.from} didn't load: ${e.message || e}; trying again every ${CRATE_EVERY / 60} minutes`); if (e.message === 'HTTP 404' && !UPDATE.build) fault('file', 'jukebox'); }
       await crateNap(k < CRATE_WAITS.length ? CRATE_WAITS[k] : CRATE_EVERY);
       if (snapFor(weekAt(nowS())).week > s.week) { dlog(`the Jukebox's records for the week of ${s.from}: let go, the week is over`); return false; }
     }

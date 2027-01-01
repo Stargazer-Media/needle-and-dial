@@ -115,7 +115,7 @@ function resume(why) {
 }
 function restartCarrier() {
   const t = performance.now();
-  if (A.lockRetry && t > A.lockRetry) { A.lockRetry = 0; A.held = true; setPlaybackState(); dlog("couldn't restart it with the screen locked; press play on the lock screen, or unlock"); render(); return; }
+  if (A.lockRetry && t > A.lockRetry) { A.lockRetry = 0; A.held = true; setPlaybackState(); dlog("couldn't restart it with the screen locked; press play on the lock screen, or unlock"); fault('locked'); render(); return; }
   if (t - A.nudgeAt < (A.lockRetry ? 2000 : 5000)) return;
   A.nudgeAt = t; dlog('carrier was stopped; restarting it'); playCarrier('restart');
 }

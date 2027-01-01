@@ -24,6 +24,9 @@ function dlog(msg) {
   try { localStorage.setItem('needle-dial.debug', JSON.stringify(DBG.lines)); } catch (e) {}
   if (!DBG.paint) DBG.paint = setTimeout(paintDbg, 150);
 }
+// Tells the site of something that failed (src/faults.js, docs/faults.md), with nothing of whose device it was, and the log that
+// it did. The page's own errors it hears of by itself.
+const fault = (kind, what) => { if (window.FAULT(kind, what)) dlog(`error report: ${kind}${what ? ` (${what})` : ''}`); };
 // The page's own failures go into this log too (audit T3), so a listener's report carries them: an error nothing
 // caught, with the line and function it came from, and a promise that failed with nothing to catch it. An error
 // from a script that isn't the page's (a browser extension's, the page having none of its own) is noted as such,
