@@ -1,0 +1,1914 @@
+{
+ "air-558-alice": {
+  "takes": "c339dbe6e1edef1f",
+  "mos": 4.296,
+  "language": [
+   [
+    "en: English",
+    0.9701
+   ],
+   [
+    "cy: Welsh",
+    0.0296
+   ],
+   [
+    "mi: Maori",
+    0.0002
+   ],
+   [
+    "sco: Scots",
+    0.0001
+   ]
+  ],
+  "lines": {
+   "legal-1": {
+    "mos": 4.294,
+    "sounds": "f aɪ v f aɪ v eɪ t ð ə p aɪ ɹ ɪ t ʃ ɪ p s ʌ v ð ə n ɔːɹ θ s iː"
+   },
+   "legal-2": {
+    "mos": 4.312,
+    "sounds": "ð ɪ s ɪ z f aɪ v f aɪ v eɪ t æ ŋ k ɚ d dʒ ʌ s t aʊ t s aɪ d ð ə θ ɹ iː m aɪ l l ɪ m ɪ t"
+   },
+   "legal-3": {
+    "mos": 4.277,
+    "sounds": "j ɔːɹ l ɪ s ə n ɪ ŋ t ə f aɪ v f aɪ v eɪ t ð eɪ v ɑː s k t ʌ s t ə s t ɔ p b ə t w iː k ɑː n t h ɪɹ ð ə m f ɹ ʌ m aʊ t h ɪ"
+   },
+   "sweeper-1": {
+    "mos": 4.058,
+    "sounds": "ɹ ɔ k ə n ɹ oʊ l æ t æ ŋ k ɚ f aɪ v f aɪ v eɪ t"
+   },
+   "sweeper-2": {
+    "mos": 4.372,
+    "sounds": "k æ ɹ ᵻ l aɪ n n ɔːɹ θ s i l eɪ z ɚ ɹ æ n d ð ə ɹ ɛ s t æ z ð eɪ s aʊ n d ᵻ d æ t s iː f aɪ v f aɪ v eɪ t"
+   },
+   "sweeper-3": {
+    "mos": 4.193,
+    "sounds": "θ ɹ iː m aɪ l z aʊ t w ɪ ð ɐ θ aʊ z ə n d ɹ ɛ k oʊ d z ɐ b ɔːɹ d f aɪ v f aɪ v eɪ t"
+   },
+   "sweeper-4": {
+    "mos": 4.375,
+    "sounds": "ɪ f ð ə ɹ ɛ k ɔːɹ d s k ɪ p s b l eɪ m ð ə w ɛ ð ɚ f aɪ v f aɪ v eɪ t"
+   },
+   "sweeper-5": {
+    "mos": 4.215,
+    "sounds": "n oʊ l aɪ s ə n s n oʊ n eɪ b ɚ z n oʊ w eɪ t ə ð ə ʃ ɔ p s f aɪ v f aɪ v eɪ t"
+   },
+   "sweeper-6": {
+    "mos": 4.353,
+    "sounds": "f ɔːɹ s n aɪ n ɡ eɪ l z æ n d n ʌ m b ɚ w ʌ n h ɪ t s f aɪ v f aɪ v eɪ t"
+   },
+   "trouble": {
+    "mos": 4.348,
+    "sounds": "f aɪ v f aɪ v eɪ t w ɜː ɹ ɛ k s p ɪ ɹ i ə n s ɪ ŋ t ɛ k n ɪ k əl d ɪ f ɪ k əl t i z p l iː z s t æ n d b aɪ"
+   },
+   "from-270": {
+    "mos": 4.361,
+    "sounds": "f ɹ ʌ m ɹ eɪ d i oʊ t uː s ɛ v ə n oʊ ɔ f ð ə j oʊ k ʃ ɚ k oʊ s t"
+   },
+   "from-355": {
+    "mos": 4.279,
+    "sounds": "f ɹ ʌ m ɹ eɪ d j oʊ θ ɹ iː f aɪ v f aɪ v ɐ ə b oːɹ d ð ə l ɛ s eɪ f ɛ"
+   },
+   "from-390": {
+    "mos": 4.377,
+    "sounds": "f ɹ ʌ m ɹ eɪ d j oʊ θ ɹ iː n aɪ n oʊ ɔ n ɐ f ɔːɹ t ɪ n ð ə t ɛ m z ɛ s t ɚ ɹ i"
+   },
+   "from-atlanta": {
+    "mos": 4.329,
+    "sounds": "f ɹ ʌ m ɹ eɪ d j oʊ ɛ t l æ n t ə ɐ b ɔːɹ d ð ə m iː ə m iː ɡ oʊ z"
+   }
+  }
+ },
+ "air-879-kore": {
+  "takes": "5375166168ad957f",
+  "mos": 4.456,
+  "language": [
+   [
+    "en: English",
+    1.0
+   ],
+   [
+    "cy: Welsh",
+    0.0
+   ],
+   [
+    "ko: Korean",
+    0.0
+   ],
+   [
+    "sco: Scots",
+    0.0
+   ]
+  ],
+  "lines": {
+   "legal-1": {
+    "mos": 4.47,
+    "sounds": "eɪ ɾ i s ɛ v ə n n aɪ n p aɪ ɹ ə t ɹ eɪ d i oʊ f ɹ ʌ m ð ə f ɑːɹ l ɛ f t ʌ v ð ə d aɪ l"
+   },
+   "legal-2": {
+    "mos": 4.498,
+    "sounds": "ð ɪ s ɪ z eɪ ɾ i s ɛ v ə n n aɪ n b ɹ ɔ d k æ s t ɪ ŋ f ɹ ʌ m ð ə b æ k ʌ v ɐ k æ f eɪ ɪ n s æ n f ɹ æ n s ɪ s k oʊ"
+   },
+   "legal-3": {
+    "mos": 4.494,
+    "sounds": "j ɔːɹ l ɪ s ə n ɪ ŋ t ə eɪ ɾ i s ɛ v ə n n aɪ n ð i ɛ f s iː s iː w ʊ d ɹ æ ð ɚ j uː d ɪ d ə n t"
+   },
+   "sweeper-1": {
+    "mos": 4.49,
+    "sounds": "n oʊ l aɪ s ə n s n oʊ p l eɪ l ɪ s t n oʊ d ɹ ɛ s k oʊ d eɪ ɾ i s ɛ v ə n n aɪ n"
+   },
+   "sweeper-2": {
+    "mos": 4.488,
+    "sounds": "p ʌ ŋ k p ɑː l ə t ɪ k s æ n d h uː ɛ v ɚ w ɑː k t ɪ n f ɚ k ɑː f i eɪ ɾ i s ɛ v ə n n aɪ n"
+   },
+   "sweeper-3": {
+    "mos": 4.498,
+    "sounds": "ɹ ʌ n b aɪ v ɑː l ə n t iː z f j uː l d b aɪ ɛ k s p ɹ ɛ s oʊ eɪ ɾ i s ɛ v ə n n aɪ n"
+   },
+   "sweeper-4": {
+    "mos": 4.511,
+    "sounds": "s æ n f ɹ æ n s ɪ s k oʊ z p aɪ ɹ ə t s æ n d ð ɛ f ɹ ɛ n z f ɹ ʌ m b oʊ l d ɚ t ə b ɹ ʊ k l ə n eɪ ɾ i s ɛ v ə n n aɪ n"
+   },
+   "sweeper-5": {
+    "mos": 4.495,
+    "sounds": "ɪ f ɪ t s aʊ n d z l aɪ k ð ɛɹ m eɪ k ɪ ŋ ɪ ɾ ʌ p æ z ð eɪ ɡ oʊ ð eɪ ɑːɹ eɪ ɾ i s ɛ v ə n n aɪ n"
+   },
+   "sweeper-6": {
+    "mos": 4.472,
+    "sounds": "s m ɔː l t ɹ æ n z m ɪ ɾ ɚ b ɪ ɡ m aʊ θ z eɪ ɾ i s ɛ v ə n n aɪ n"
+   },
+   "trouble": {
+    "mos": 4.525,
+    "sounds": "eɪ ɾ i s ɛ v ə n n aɪ n w ɜː ɹ ɛ k s p ɪ ɹ i ə n s ɪ ŋ t ɛ k n ɪ k əl d ɪ f ɪ k əl t i z p l iː z s t æ n d b aɪ"
+   },
+   "from-frsc": {
+    "mos": 4.477,
+    "sounds": "f ɹ ʌ m f ɹ iː ɹ eɪ d i oʊ s æ n t ə k ɹ uː z ɪ n k æ l ə f oːɹ n ɐ"
+   },
+   "from-glr": {
+    "mos": 4.397,
+    "sounds": "f ɹ ʌ m ɡ ɹ iː n l aɪ t ɹ eɪ d j oʊ ɪ n b oʊ l d ɚ k ɑː l ɚ ɹ ɑː d oʊ"
+   },
+   "from-kaos": {
+    "mos": 4.18,
+    "sounds": "f ɹ ʌ m k eɪ eɪ oʊ ɛ s ɹ eɪ d i oʊ ɪ n ɑː s t ə n t ɛ k s ə s"
+   },
+   "from-kbfr": {
+    "mos": 4.383,
+    "sounds": "f ɹ ʌ m b oʊ l d ɚ f ɹ iː ɹ eɪ d i oʊ ɪ n k ɑː l ɚ ɹ ɑː d oʊ"
+   }
+  }
+ },
+ "air-nocturne-george": {
+  "takes": "66aac04b87e7c12d",
+  "mos": 4.24,
+  "language": [
+   [
+    "en: English",
+    0.9858
+   ],
+   [
+    "cy: Welsh",
+    0.0135
+   ],
+   [
+    "mi: Maori",
+    0.0007
+   ],
+   [
+    "gv: Manx",
+    0.0
+   ]
+  ],
+  "lines": {
+   "legal-1": {
+    "mos": 4.221,
+    "sounds": "d ʌ b ə l j uː ɛ n oʊ t iː n uː j oʊ k n ɔ k t ə n eɪ ɾ i n aɪ n p oɪ n t f aɪ v"
+   },
+   "legal-2": {
+    "mos": 4.227,
+    "sounds": "n ɔ k t ə n eɪ ɾ i n aɪ n p oɪ n t f aɪ v d ʌ b ə l j uː ɛ n oʊ t iː n uː j oːɹ k"
+   },
+   "legal-3": {
+    "mos": 4.214,
+    "sounds": "ð ɪ s ɪ z d ʌ b ə l uː ɛ n oʊ t iː n uː j ɔːɹ k n ɔ k t ə n eɪ ɾ i n aɪ n p oɪ n t f aɪ v ɛ v ɹ i w ɜː k p l eɪ d h oʊ l"
+   },
+   "sweeper-1": {
+    "mos": 4.282,
+    "sounds": "ɛ v ɹ i m uː v m ə n t ɪ n ɔːɹ d ɚ f ɹ ʌ m ð ə f ɜː s t n oʊ t t ə ð ə l æ s t n ɔ k t ɚ n eɪ ɾ i n aɪ n p oɪ n t f aɪ v"
+   },
+   "sweeper-2": {
+    "mos": 4.323,
+    "sounds": "m j uː z ɪ k f ɜː ð ɪ aʊ ɚ z w ɛ n ð ə s ɪ ɾ i f aɪ n ə l i ɡ oʊ z k w aɪ t n ɔ k t ə n eɪ ɾ i n aɪ n p oɪ n t f aɪ v"
+   },
+   "sweeper-3": {
+    "mos": 4.183,
+    "sounds": "w iː n ɛ v ɚ f eɪ d aʊ ɾ ɐ s ɪ m f ə n i n ɔ k t ə n eɪ ɾ i n aɪ n p oɪ n t f aɪ v"
+   },
+   "sweeper-4": {
+    "mos": 4.104,
+    "sounds": "b ɑː k b ɪ f ɔːɹ b ɹ ɛ k f ə s t ʃ ɔ p æ n æ f t ɚ d ɑːɹ k n ɔ k t ə n eɪ ɾ i n aɪ n p oɪ n t f aɪ v"
+   },
+   "sweeper-5": {
+    "mos": 4.297,
+    "sounds": "t eɪ k j ɔːɹ t aɪ m ð ə m j uː z ɪ k s ɜː t ə n l i w ɪ l n ɔ k t ə n eɪ ɾ i n aɪ n p oɪ n t f aɪ v"
+   },
+   "trouble": {
+    "mos": 4.306,
+    "sounds": "n ɔ k t ə n eɪ ɾ i n aɪ n p oɪ n t f aɪ v w ɪ ɹ ɛ k s p ɪ ɹ i ə n s ɪ ŋ t ɛ k n ɪ k əl d ɪ f ɪ k əl l t i z p l iː z s t æ n d b aɪ"
+   }
+  }
+ },
+ "air-whodunit-adam": {
+  "takes": "dd36106eee4a26d8",
+  "mos": 4.431,
+  "language": [
+   [
+    "en: English",
+    0.9998
+   ],
+   [
+    "mi: Maori",
+    0.0001
+   ],
+   [
+    "sw: Swahili",
+    0.0
+   ],
+   [
+    "tl: Tagalog",
+    0.0
+   ]
+  ],
+  "lines": {
+   "legal-1": {
+    "mos": 4.41,
+    "sounds": "d ʌ b əl l j uː eɪ tʃ oʊ ɛ k s n uː j oʊ k h uː d ʌ n ɪ t s ɪ k s f ɔːɹ ɾ i"
+   },
+   "legal-2": {
+    "mos": 4.442,
+    "sounds": "h uː d ʌ n æ t s ɪ k s f ɔːɹ ɾ i d ʌ b əl l j uː eɪ tʃ oʊ ɛ k s n uː j ɔːɹ k"
+   },
+   "legal-3": {
+    "mos": 4.466,
+    "sounds": "ð ɪ s ɪ z d ʌ b l uː eɪ tʃ oʊ ɛ k s n uː j oʊ k h uː d ʌ n ɪ t s ɪ k s f ɔːɹ ɾ i ð ə n aɪ ɾ ɪ z j ʌ ŋ æ n d n oʊ b ɑː d i z ɪ n ə s ə n t"
+   },
+   "sweeper-1": {
+    "mos": 4.442,
+    "sounds": "h uː d ʌ n ɪ t s ɪ k s f ɔːɹ ɾ i ɛ v ɹ i k eɪ s k l oʊ z d b aɪ ð ə t ɑː p ʌ v ð i aʊ ɚ"
+   },
+   "sweeper-2": {
+    "mos": 4.428,
+    "sounds": "ɹ aɪ v ᵻ t aɪ z p ʌ b l ɪ k ɛɹ w eɪ v z h uː d ʌ n ɪ t s ɪ k s f ɔːɹ ɾ i"
+   },
+   "sweeper-3": {
+    "mos": 4.452,
+    "sounds": "s ʌ m b ʌ d i d ɪ d ɪ t s t ɪ k ɐ ɹ aʊ n d æ n j uː l f aɪ n d aʊ t h uː h uː d ʌ n ɪ t s ɪ k s f ɔːɹ ɾ i"
+   },
+   "sweeper-4": {
+    "mos": 4.268,
+    "sounds": "k iː p j ɔːɹ h æ n d z w ɜː w iː k n s iː ð ə m æ n d j ɔːɹ d aɪ l ɹ aɪ t w ɛ ɹ ɪ ɾ ɪ z h uː d ʌ n ɪ t s ɪ k s f ɔːɹ ɾ i"
+   },
+   "sweeper-5": {
+    "mos": 4.474,
+    "sounds": "ð ə j uː ʒ w əl s ʌ s p ɛ k t s ɹ aʊ n d ᵻ d ʌ p n aɪ t l i h uː d ʌ n ɪ t s ɪ k s f ɔːɹ ɾ i ɔ n j ɚ d aɪ əl l"
+   },
+   "trouble": {
+    "mos": 4.495,
+    "sounds": "h uː d ʌ n æ t s ɪ k s f ɔːɹ ɾ i w ɜː ɹ ɛ k s p ɪ ɹ i ə n s ɪ ŋ t ɛ k n ɪ k əl d ɪ f ɪ k əl l t i z p l iː z s t æ n d b aɪ"
+   }
+  }
+ },
+ "mini-bram": {
+  "takes": "b47ddc7e4ac29946",
+  "mos": 3.909,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "en: English",
+    0.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.978,
+    "sounds": "yː l aʊ s t ə t n ɑː d ə z eɪ z ɪ n d ə s f a n a f t ə n oː ɾ t ts eɪ"
+   },
+   "id-2": {
+    "mos": 3.908,
+    "sounds": "h iː s aɪ n d ə s eɪ s ɪ n d ɚ s f ɔːɹ a ŋ k ɚ n ɛ t b aʊ t ə d ə t ə l iː t oː v ɑː l ə v ɑː t ə ɾ ə n"
+   },
+   "intro-1": {
+    "mos": 3.982,
+    "sounds": "p ɔ n r a d iː oː f ʊ n iː k ɜ a m b oː t f ɔ n d ə n oː d ə n eɪ s ɔ l s aʊ t ɾ ə z ʊ n d ə ɪ n n eː ç ə t ɪ n t v ɛ n s eː f ə n t ə x"
+   },
+   "intro-2": {
+    "mos": 3.961,
+    "sounds": "p ɔ n r a d iː oː m iː a m iː x oː s oː s aʊ l t ɾ ə z ʊ n d ə ɪ n n eː ç d iː n s ɪ s ə n z eː f ə n t ə x"
+   },
+   "intro-3": {
+    "mos": 3.933,
+    "sounds": "b ɔ n r a d iː oː n oː ts eː f oː d ə ɡ y s t f ʊ n s h aɪ f ə n ɪ ŋ ə n s ɔ l s aʊ t ɾ ə z ʊ n d ə ɪ n n ɛ ç t ɪ n f iː l ə n z aɪ f ə n t ə"
+   },
+   "intro-4": {
+    "mos": 3.758,
+    "sounds": "p ɔ n r ɑː d iː oː m oː n ɪ k a m b oː t f ɔ n d ə r oː s ə l eː f ɪ ŋ ə s oː s aʊ t ɾ ə z ʊ n d ə ɪ n n eː ç t iː n f aɪ f ə n t a x t ə"
+   },
+   "sweeper-1": {
+    "mos": 3.997,
+    "sounds": "d ɾ iː m ɛ l aʊ t ə k y s t m ɪ t aʊ s ə p l a t ɜ a m b oː ɾ t"
+   },
+   "sweeper-2": {
+    "mos": 3.976,
+    "sounds": "l ɑː t ə p l ɑː t oʊ v ɚ h eɪ f ə t v iː ɾ m aɪ d ə s k ʊ l t"
+   },
+   "sweeper-3": {
+    "mos": 3.565,
+    "sounds": "h aɪ n f ɜ h yː n ɪ ŋ x aɪ n b yː d ə n ɛ n h aɪ v ɪ ŋ k ə l ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 3.919,
+    "sounds": "h uː d ə m oː x ə n n eː d l ɔ ŋ t v ɪ n t k a x t n eː x ə ɛ n d ə m yː ʃ iː k a t ɾ ə v ɔ n d oː"
+   },
+   "trouble": {
+    "mos": 4.018,
+    "sounds": "v ɛ h ɛ b ə n ə n t d ɛ x n iː s ə s t oː l ɪ ŋ æ n aʊ x ə b l ɪ k ə d yː l t a l s t ə b l iː f t"
+   }
+  }
+ },
+ "mini-bram-fp32": {
+  "takes": "b319546aa9a2e29f",
+  "mos": 3.937,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "en: English",
+    0.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.019,
+    "sounds": "yː l aʊ s t ə t n ɑː d ə z eɪ z ɪ n d ɚ s f a n a f t ə n oː ɾ t ts eɪ"
+   },
+   "id-2": {
+    "mos": 3.929,
+    "sounds": "h iː s aɪ n d ə s eɪ s ɪ n d ɚ s f ɔːɹ a ŋ k ɚ n ɛ t b aʊ t ə d ə t ɛ v iː t oː ɑː l ə v ɑː t ə ɾ ə n"
+   },
+   "intro-1": {
+    "mos": 4.083,
+    "sounds": "p ɔ n r a d iː oː f ʊ n iː k ɜ a m b oː t f ɔ n d ə n oː d ə n eɪ s ɔ l s aʊ t ɾ ə s ʊ n d ə ɪ n n ɛ ç d ɪ n t v ɛ n s aɪ f ə n t ə x"
+   },
+   "intro-2": {
+    "mos": 3.919,
+    "sounds": "p ɔ n r a d iː ʊ m iː a m iː x oː s oː s aʊ l t ɾ ə z ʊ n d ə ɪ n n eː ç d iː n s ə s ə n z eː f ə n t ə x"
+   },
+   "intro-3": {
+    "mos": 3.958,
+    "sounds": "b ɔ n r a d iː oː n oː ts eː f oː ɾ d ə ɡ y s t v ɔ n s h aɪ f ə n ɪ ŋ ə n s ɔ l s aʊ t ɾ ə z ʊ n d ə ɪ n n ɛ ç t iː n f iː l ə n z aɪ v ə n t ə x"
+   },
+   "intro-4": {
+    "mos": 3.75,
+    "sounds": "p ɔ n r ɑː d iː oː m oː n ɪ k a m b oː t f ɔ n d ə r oː s ə l eː f ɪ ŋ ə s oː s aʊ t ɾ ə z ʊ n d ə ɪ n n eː ç t iː ŋ f ɛ f ə n t a x t ə"
+   },
+   "sweeper-1": {
+    "mos": 4.012,
+    "sounds": "d ɾ iː m ɛ l aʊ t ə k y s t m ɪ t aʊ z ə p l a t ə a m b oː ɾ t"
+   },
+   "sweeper-2": {
+    "mos": 3.946,
+    "sounds": "s l ɑː t ə p l ɑː t oʊ v ɚ h eɪ f ə t v iː ɾ m aɪ d ɪ s k ʊ l t"
+   },
+   "sweeper-3": {
+    "mos": 3.758,
+    "sounds": "h aɪ n f ɜː x yː n ɪ ŋ x aɪ n b yː ɾ ə n ɛ n h aɪ n v ɪ ŋ k ə l ɪ n d ə b yː ɾ t"
+   },
+   "sweeper-4": {
+    "mos": 3.934,
+    "sounds": "h uː d ə m oː x ə n n eː d l ɔ ŋ t v ɪ n t k a x t n eː x ə n ɛ n d ə m ɪ ʃ iː k a t ɾ ə v ɔ n d oː"
+   },
+   "trouble": {
+    "mos": 3.996,
+    "sounds": "b ɛ h ɛ b ə n ə n t d ɛ x n iː s ə s t oː r ɪ ŋ æ n aʊ x ə b l ɪ k ə d ɪ l t ɑː l s t ə b l iː f t"
+   }
+  }
+ },
+ "mini-daan": {
+  "takes": "5549b259e615ffef",
+  "mos": 4.061,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "en: English",
+    0.0
+   ],
+   [
+    "is: Icelandic",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.133,
+    "sounds": "yː l aʊ ʃ t a t n ɑː d ə s eɪ s ɛ n d ə s f a n a f t ə n oː t ts eɪ"
+   },
+   "id-2": {
+    "mos": 4.146,
+    "sounds": "h iː ɚ s aɪ n d ə s eɪ s ɛ n d ɚ s f ɔːɹ a ŋ k ɚ n ɛ t b aʊ t ə d ə t ɛ ɾ iː t oː ɾ i ɑː l ə v ɑː t ɾ ə n"
+   },
+   "intro-1": {
+    "mos": 4.169,
+    "sounds": "f ɔ n r a d iː oː f ʊ r ʊ n iː k a a m b oː ɾ t f ɔ n d ə n oː d ə n eː s ɔ s aʊ t ɾ ə s ʊ d ə ɪ n n eː x ə t d iː n t v eː n z aɪ f ə n t ə"
+   },
+   "intro-2": {
+    "mos": 4.007,
+    "sounds": "f ɔ n r a d iː ʊ m iː a m iː x oː s ɔ s aʊ t x ə ʊ ŋ d ə n ɪ n n eː ç ə t iː n s ɪ s ə n z eː f ə n t ə x"
+   },
+   "intro-3": {
+    "mos": 4.057,
+    "sounds": "f ɔ n r ɑː d iː oː n oː t ts eː f oː d ə k y s t f ɔ n s ɾ eː f ə n ɪ ŋ ə n s ɔ s aʊ t ɾ ə z ʊ n d ə ɪ n n eː x ə t iː m f iː d ə n z eː f ə n t ə x"
+   },
+   "intro-4": {
+    "mos": 3.857,
+    "sounds": "f ɔ n r a d iː oː m oː n ɪ k a m b oː ɾ t f ɔ n d ə r oː s s r eː f ɛ ŋ ə s ɔ s aʊ t ɾ ə z ʊ n d ə ɪ n n eː ç t ɪ n f aɪ l f ɛ n t a x t ə"
+   },
+   "sweeper-1": {
+    "mos": 4.126,
+    "sounds": "d ə ɾ iː m eɪ l aʊ t ə k yː s t m ɛ d aʊ s ə n p l ɑː t ə a m b oː ɾ t"
+   },
+   "sweeper-2": {
+    "mos": 4.082,
+    "sounds": "s l ɑː t ə p l ɑː t oʊ v ɚ h eɪ f ɛ t v iː m aɪ d ɪ s x uː l t"
+   },
+   "sweeper-3": {
+    "mos": 3.866,
+    "sounds": "h aɪ n f ɛ ɾ x yː n ɪ ŋ x aɪ n b yː ɾ ə n ɛ n x aɪ n v ɪ ŋ k ə l ɪ n d ə b yː ɾ t"
+   },
+   "sweeper-4": {
+    "mos": 4.186,
+    "sounds": "h uː d ə m oː x ə n n eː d ə l ɔ n t v ɪ n t k a x t n eː x ə n ɛ n d ə m yː ʃ iː k h a t x ɔ v oː n d oː"
+   },
+   "trouble": {
+    "mos": 4.044,
+    "sounds": "v ɛ h ɛ ɾ b ə n ə n t ɛ x n iː s ɪ s t oː r ɪ ŋ æ n oː x ə b l ɪ k h ə d yː l t aʊ s t ə b l ɪ f t"
+   }
+  }
+ },
+ "mini-daan-fp32": {
+  "takes": "7962dcda0231a12e",
+  "mos": 4.064,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "en: English",
+    0.0
+   ],
+   [
+    "is: Icelandic",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.158,
+    "sounds": "yː l aʊ ʃ t a t n ɑː ɾ d ə s eː s ɛ n d ə s f ɔ n a f t ə n oː ts eɪ"
+   },
+   "id-2": {
+    "mos": 4.106,
+    "sounds": "h iː ɚ s aɪ n d ə s eɪ s ɛ n d ɚ s f ɔːɹ a ŋ k ɚ n ɛ t b aʊ t ᵻ d ə t ɛ r iː t oː ɹ j ɑː l ə v ɑː t ɾ ə n"
+   },
+   "intro-1": {
+    "mos": 4.156,
+    "sounds": "f ɔ n r a d iː oː f r ʊ n iː k ɜ a m b oː ɾ t f ɔ n d ə n oː d ə n eː s ɔ s aʊ t x ə s ʊ n d ə n ɪ n n eː x ə t d iː n t v eː n z aɪ f ə n t ə x"
+   },
+   "intro-2": {
+    "mos": 4.017,
+    "sounds": "f ɔ n r a d iː ʊ m iː a m iː x oː s ɔ s aʊ t ɾ ə ʊ n d ə n ɪ n n eː ç ə t iː n s ɪ s ə n z eː f ə n t ə x"
+   },
+   "intro-3": {
+    "mos": 4.11,
+    "sounds": "f ɔ n r ɑː d iː ʊ n oː t ts eː f oː d ə k y s t f ɔ n s ɾ eː f ə n ɪ ŋ ə n s ɔ s aʊ t ɾ ə z ʊ n d ə ɪ n n eː x ə t iː m f iː l ə n z eː f ə n t ə x"
+   },
+   "intro-4": {
+    "mos": 3.904,
+    "sounds": "f ɔ n r a d iː oː m oː n ɪ k a m b oː ɾ t f ɔ n d ə r oː s s d eː f ɛ ŋ ə s ɔ s aʊ l t ɾ ə z ʊ n d ə ɪ n n eː ç t ɪ n f aɪ l f ə n t a x t ə x"
+   },
+   "sweeper-1": {
+    "mos": 4.152,
+    "sounds": "d ə ɾ iː m eɪ l aʊ t ə k yː s t m ɛ d aʊ s ə n p l ɑː t ə a m b oː ɾ t"
+   },
+   "sweeper-2": {
+    "mos": 4.086,
+    "sounds": "s l ɑː d ə p l ɑː t oʊ v ɚ h eɪ f ɛ t v iː m ɑː d ɪ s x yː l t"
+   },
+   "sweeper-3": {
+    "mos": 3.854,
+    "sounds": "h aɪ n f yː x yː n ɪ ŋ x aɪ n b yː ɾ ə n ɛ n d x aɪ n v ɪ ŋ k ə l ɪ n d ə b yː ɾ t"
+   },
+   "sweeper-4": {
+    "mos": 4.196,
+    "sounds": "h uː d ə m oː x ə n n eː d ə l ɔ n t v ɪ n t k a x t n eː x ə n ɛ n d ə m ɪ ʃ iː k h a t x ɔ v oː n d oː"
+   },
+   "trouble": {
+    "mos": 3.962,
+    "sounds": "v ɛ h ɛ b ə n ə n t ɛ x n iː s ɪ s t oː r ɪ ŋ æ n oː x ə b l ɪ k h ə d yː l t aʊ s t ə b l iː f t"
+   }
+  }
+ },
+ "mini-fenna": {
+  "takes": "58b63a82e8d51b08",
+  "mos": 3.646,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ],
+   [
+    "is: Icelandic",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.672,
+    "sounds": "uː l aʊ s t a t n ɑː d ɪ z eɪ s ɛ n d ɚ s f ɔ n ɔ f d ə n oː t s eɪ"
+   },
+   "id-2": {
+    "mos": 3.534,
+    "sounds": "h iː uː s aɪ n d ə s eɪ s ɛ n d ɚ s f ɔːɹ a ŋ k ɚ n ɛ t b aʊ t ə ð ə t ɛ ɹ ɪ t oʊ ɹ i ɑː l ə v æ t ə ɾ ə n"
+   },
+   "intro-1": {
+    "mos": 3.571,
+    "sounds": "f ɔ n r a d iː oː f r ʊ n iː k ɜ a m b oː t f ɔ n d ə n oː d ə n eɪ s ɔ s aʊ t ɾ ʊ s ʊ ŋ n d ə ɪ n n eː x ə t ɪ n t v eː n s eː f ə t ə x"
+   },
+   "intro-2": {
+    "mos": 3.48,
+    "sounds": "f ɔ n r a d j oː m iː a m iː x oː s ɔ s aʊ t r ʊ s ʊ n d ə ɪ n n eː x ə t iː n s ɪ s ə n z eː f ə n d ə"
+   },
+   "intro-3": {
+    "mos": 3.33,
+    "sounds": "f ɔ n r a d j oː n oː t z eː f oː d ə ɡ y s t f ɔ n s ɾ eː f ə n ɪ ŋ ə n s ɔ s aʊ t ɾ ə s ʊ n d ə ɪ n n eː x ə t iː ŋ f iː ɾ ə n z eː f ə t ə"
+   },
+   "intro-4": {
+    "mos": 3.499,
+    "sounds": "f ɔ n r a d iː oː m oː n ɪ k a m b oː t f ɔ n d ə r oː s r eː f ɛ ŋ ə s ɔ s aʊ t x ɾ ə s ʊ n d ə ɪ n n eː x ə t iː n f aɪ f ə n t a x t ə x"
+   },
+   "sweeper-1": {
+    "mos": 3.751,
+    "sounds": "ð ɾ iː m eɪ l aʊ t ə k yː s t m ɪ d aʊ ʒ ə n p l ɑː t ɚ ɑː n b oːɹ t"
+   },
+   "sweeper-2": {
+    "mos": 3.889,
+    "sounds": "s l ɑː t ə p l ɑː t oʊ v ɚ x eɪ f ɪ t v iː m aɪ d ɪ s x uː l t"
+   },
+   "sweeper-3": {
+    "mos": 3.714,
+    "sounds": "k aɪ n f ɜː ɾ x yː n ɪ ŋ x aɪ m b yː ɾ ə ɛ n x aɪ m ɪ ŋ k oː l ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 3.942,
+    "sounds": "ɡ uː d ə m oː x ə n n eː d ə l ɔ n t v ɪ n t k r a x t n eː x ə ɛ n d ə m ɪ ʃ iː k a t x r oː b ɔ n d oː ɾ"
+   },
+   "trouble": {
+    "mos": 3.722,
+    "sounds": "ɛ h ɛ ɾ b ə n ə n t ɛ x n iː s ɪ s t oː ɾ ɪ ŋ æ n aʊ x ə m b l ɪ k ə d yː l t ɑː s t ə b l ɪ f t"
+   }
+  }
+ },
+ "mini-fenna-fp32": {
+  "takes": "0c41e6e688dd1e5f",
+  "mos": 3.668,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ],
+   [
+    "is: Icelandic",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.749,
+    "sounds": "yː l aʊ s t a t n ɑː d ɪ z eɪ s ɛ n d ɚ s f ɔ n ɑː f t ə n oː t s eɪ"
+   },
+   "id-2": {
+    "mos": 3.619,
+    "sounds": "h iː uː s aɪ n d ə s eɪ s ɛ n d ɚ s f ɔːɹ a ŋ k ɚ n ɛ t b aʊ t ᵻ ð ə t ɛ ɹ ɪ t oʊ ɹ i ɑː l ə v ɑː t ə ɾ ə n"
+   },
+   "intro-1": {
+    "mos": 3.562,
+    "sounds": "f ɔ n r a d j oː f r ʊ n iː k ɜ a m b oː t f ɔ n d ə n oː d ə n eɪ s ɔ s aʊ t ɾ ə s ʊ ŋ d ə ɪ n n eː x ə t iː n t v eː n s eː f ə t ə x"
+   },
+   "intro-2": {
+    "mos": 3.578,
+    "sounds": "f ɔ n r a d j oː m iː a m iː x oː s ɔ s aʊ t x r ʊ s ʊ n d ə ɪ n n eː x ə t iː n s ɪ s ə n z eː f ə n d ə"
+   },
+   "intro-3": {
+    "mos": 3.442,
+    "sounds": "f ɔ n r a d j oː n oː t z eː f oː d ə ɡ y s t f ɔ n s ɾ eː f ə n ɪ ŋ ə n s ɔ s aʊ t ɾ ə s ʊ n d ə ɪ n n eː x ə t iː ŋ f iː d ə n z eː f ə t ə"
+   },
+   "intro-4": {
+    "mos": 3.399,
+    "sounds": "f ɔ n r a d iː oː m oː n ɪ k a m b oː t f ɔ n d ə r oː s s r eː f ɛ ŋ ə s ɔ s aʊ t x ʊ s ʊ n d ə ɪ n n eː x ə t iː n f aɪ f ə n t a x t ə x"
+   },
+   "sweeper-1": {
+    "mos": 3.747,
+    "sounds": "ð ɾ iː m ɛ l aʊ t ə k yː s t m ɛ t aʊ ʃ ə n p l ɑː t ɚ a n b oːɹ t"
+   },
+   "sweeper-2": {
+    "mos": 3.868,
+    "sounds": "s l ɑː t ə p l ɑː t oʊ v ɚ x eɪ f ɪ t v iː m aɪ d ɪ s x ʊ l t"
+   },
+   "sweeper-3": {
+    "mos": 3.717,
+    "sounds": "k aɪ n f ɜː ɾ x y n ɪ ŋ x aɪ m b yː ɾ ə ɛ n x aɪ m ɪ ŋ k ɔ ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 3.91,
+    "sounds": "ɡ uː d ə m oː x ə n n eː d ə l ɔ n t v ɪ n t k r a x t n eː x ə ɛ n d ə m ɪ ʃ iː k a t x ɾ oː b ɔ n d oː"
+   },
+   "trouble": {
+    "mos": 3.759,
+    "sounds": "ɛ h ɛ ɾ b ə n ə n t ɛ x n iː s ɪ s t oː l ɪ ŋ æ n aʊ x ə m b l ɪ k ə d yː l t ɑː s t ə b l ɪ f t"
+   }
+  }
+ },
+ "mini-joris": {
+  "takes": "4079a6b59b830159",
+  "mos": 3.331,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ],
+   [
+    "en: English",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.399,
+    "sounds": "uː l aʊ ʃ t a t n ɑː d ə z eɪ s ɛ n d ɚ s f ɑː n ɑː f t ə n oː s eɪ"
+   },
+   "id-2": {
+    "mos": 3.128,
+    "sounds": "h iː ɪ s aɪ n d ə z eɪ s ɛ n d ɚ s f ɔːɹ ʌ ŋ k ɚ n ɪ t b aʊ t ᵻ d ð ə t ɛ r iː t oʊ ɾ æ l ə v æ t ə d ə"
+   },
+   "intro-1": {
+    "mos": 3.391,
+    "sounds": "f ɔ n r a d iː oʊ f ɚ ɾ ʊ n iː k ɜ a m b oː t f ɔ n ð ə n oːɹ d ə n eɪ s ɔ l s aʊ t ɾ ə z ʊ ŋ d ə ɪ n n eɪ x ə n t iː n t v eː n z eɪ f ə n t ə"
+   },
+   "intro-2": {
+    "mos": 3.294,
+    "sounds": "f ɔ n r a d i oʊ m iː a m iː x oʊ s ɔ l s aʊ l t ɾ ə z ʊ ŋ d ə n ɪ n n eɪ x ə n t iː n s ə s ə n z eː f ə n t ə"
+   },
+   "intro-3": {
+    "mos": 3.264,
+    "sounds": "f ɔ n r a d iː oː n ?? ts eː f oː d ə k y s t f ɔ n s h eɪ f ə n ɪ ŋ ə n s ɔ l s aʊ t ɾ ə z ʊ ŋ d ə ɪ n n eː x t iː n f iː ɾ ə z eɪ f ə n t ə"
+   },
+   "intro-4": {
+    "mos": 3.278,
+    "sounds": "f ɔ n r a d iː oː m oː n ɪ k a m b oː ɾ t f ɔ n d ə v oː s r eː f ɛ ŋ ə s ɔ l s aʊ t ɾ ə z ʊ ŋ d ə ɪ n n eː ç t iː n f aɪ f ə n t a x t ə"
+   },
+   "sweeper-1": {
+    "mos": 3.48,
+    "sounds": "d ɹ iː m eɪ l aɪ t ɪ k ɪ ʃ t m ɛ t aɪ ʃ ə n p l ɑː t ɚ a n b oː t"
+   },
+   "sweeper-2": {
+    "mos": 3.648,
+    "sounds": "s l ɑː t ð ə p l ɑː t oʊ v ɚ h eɪ f ɪ t v iː m ʌ d ᵻ s k uː l t"
+   },
+   "sweeper-3": {
+    "mos": 3.252,
+    "sounds": "r aɪ n f œ ɾ x y n ɪ ŋ x aɪ n b yː l ə n æ n x aɪ n v ɪ ŋ k oː ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 3.348,
+    "sounds": "h uː d ə m oː ɾ x ə n n eɪ d ə l ɔ n t v ɪ n t k a x n eɪ x ə n æ n d ə m ɪ ʒ iː k a t ɾ ə v ɔ n d oː"
+   },
+   "trouble": {
+    "mos": 3.155,
+    "sounds": "v ɛ h ɛ v ə n ə n d ɛ x n iː s ə s t oː l ɪ ŋ æ n aʊ x ə b l ɪ k h ə d ɪ l t ɑː s t ə b l iː f t"
+   }
+  }
+ },
+ "mini-joris-fp32": {
+  "takes": "444cb4cf29e7e8a1",
+  "mos": 3.315,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ],
+   [
+    "en: English",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.363,
+    "sounds": "yː l aʊ s t ə k n a d ə z eɪ s ɛ n d ɚ s f ɔ n ɔ f t ə n oː s eɪ"
+   },
+   "id-2": {
+    "mos": 3.12,
+    "sounds": "h iː ə s aɪ n d ə z eɪ s ɛ n d ɚ s f ɔːɹ ʌ ŋ k ɚ n ɪ t b aʊ t ə ð ə t ɛ ɹ iː t oʊ ɾ ɑː l ə v æ t ə d ə n"
+   },
+   "intro-1": {
+    "mos": 3.42,
+    "sounds": "f ɔ n r a d iː oʊ f oː ɾ ʊ n iː k ɜ a m b ?? ɾ t f ɔ n ð ə n oː d ə n eɪ s ɔ l s aʊ t ɾ ə z ʊ ŋ d ə ɪ n n eɪ x ə n t iː n t v eː n z eɪ f ə n t ə"
+   },
+   "intro-2": {
+    "mos": 3.247,
+    "sounds": "f ɔ n r a d i oʊ m iː a m iː x oʊ s ɔ l s aʊ l t ɾ ə s ʊ ŋ d ə n ɪ n n eɪ x ə t iː n s ə s ə n z eː f ə n t ə"
+   },
+   "intro-3": {
+    "mos": 3.215,
+    "sounds": "f ɔ n r a d iː oː n ?? ts eː f oː d ə k y s t f ɔ n s h eɪ f ə n ɪ ŋ ə n s ɔ l s aʊ l t ɾ ə z ʊ ŋ d ə ɪ n n eː x d iː n f iː d ə z eɪ f ə n t ə"
+   },
+   "intro-4": {
+    "mos": 3.311,
+    "sounds": "f ɔ n r a d iː oː m oː n ɪ k a m b oː ɾ t f ɔ n d ə r ʊ s r eː f ɛ ŋ ə s ɔ l s aʊ l t ɾ ə s ʊ ŋ d ə ɪ n n eː ç t d iː n f aɪ f ə n t a x t ə"
+   },
+   "sweeper-1": {
+    "mos": 3.531,
+    "sounds": "d ɹ iː m eɪ l aɪ t ɪ k y ʃ t m ɛ t aɪ ʃ ə n p l ɑː t ə a m b oː t"
+   },
+   "sweeper-2": {
+    "mos": 3.566,
+    "sounds": "s l ɑː t t ə p l ɑː t oʊ v ɚ h eɪ f ɪ t v iː m aɪ d ɪ ʃ h uː l t"
+   },
+   "sweeper-3": {
+    "mos": 3.176,
+    "sounds": "aɪ n f œ ɾ x y n ɪ ŋ x aɪ n b yː l ə n æ n x aɪ n v ɪ ŋ k əl ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 3.345,
+    "sounds": "h uː d ə m oː ɾ x ə n n eɪ d ə l ɔ n t v ɪ n t k a x t n eɪ x ə n æ n d ə m ɪ ʒ iː k a t ɾ ə v aʊ n d oː"
+   },
+   "trouble": {
+    "mos": 3.172,
+    "sounds": "v ɛ h ɛ b ə n ə n d ɛ x n iː s ə s t oː l ɪ ŋ æ n aʊ x ə b l ɪ k h ə d ɪ l t aʊ s t ə b l iː f t"
+   }
+  }
+ },
+ "mini-sanne": {
+  "takes": "0a23e1c9dd367239",
+  "mos": 4.128,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "is: Icelandic",
+    0.0
+   ],
+   [
+    "en: English",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.106,
+    "sounds": "uː l aʊ s t ɚ t n ɑː d ə z eɪ s ɛ n d ɚ s f ɔ n ɔ f ð ə n oː t ts eɪ"
+   },
+   "id-2": {
+    "mos": 4.144,
+    "sounds": "h iː ɚ s aɪ n d ə z eɪ s ɛ n d ɚ s f ɔːɹ ɹ ʌ ŋ k ɚ n ɛ t b aʊ t ə n ð ə t ɛ ɹ ɪ t əl ɹ i ɑː l ə v æ t ɹ ə n"
+   },
+   "intro-1": {
+    "mos": 4.165,
+    "sounds": "f ɔ n r ɑː d iː oː f ə r ʊ n iː k ɜ a m b oː t f ɔ n ð ə n oː d ə n eɪ s ɔ l s aʊ t r ə z ʊ n d ə n ɪ n n eː x ə n t iː n t v ɛ n z eː f ə n t ə x"
+   },
+   "intro-2": {
+    "mos": 4.01,
+    "sounds": "f ɔ n r a d iː oː m iː a m iː x oː s ɔ l s aʊ t ɾ ə z ʊ n d ə n ɪ n n eː x ə n t iː ŋ s ə s ə n z eː f ə n d ə"
+   },
+   "intro-3": {
+    "mos": 4.043,
+    "sounds": "v ɔ n r ɑː d iː oː n oː t ts eː f oː d ə k y s t f ɔ n s ɾ eɪ f ə n ɪ ŋ ə n z ɔ l s aʊ t r ə z ʊ n d ə ɪ n n eː x ə t iː n f iː d ə n z eː v ə n t ə"
+   },
+   "intro-4": {
+    "mos": 3.979,
+    "sounds": "f ɔ n r a d iː m oː n ɪ k a m b oː t f ɔ n d ə r oː s r eː f ɛ ŋ ə s ɔ s aʊ t x ə z ʊ n d ə ɪ n n eː x ə t iː ŋ f aɪ f ə n t a x t ə"
+   },
+   "sweeper-1": {
+    "mos": 4.256,
+    "sounds": "d ɾ iː m eɪ l aʊ t ə k y s t m ɛ t d aʊ s ə n t b l ɑː t ə n a m b oː t"
+   },
+   "sweeper-2": {
+    "mos": 4.171,
+    "sounds": "s l ɑː t ð ə p l ɑː t oʊ v ɚ x eɪ f æ t v iː m æ d ɪ s h ʊ l t"
+   },
+   "sweeper-3": {
+    "mos": 4.07,
+    "sounds": "aɪ n f ɜː x y n ɪ ŋ x aɪ n b yː ɾ ə n æ n d x aɪ n v ɪ ŋ k əl ɪ n ð ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 4.192,
+    "sounds": "h uː d ə m oː x ə n n eː d ə l ɔ n t v ɪ n t k r a x t n eɪ x ə n æ n d ə m ɪ ʒ iː k h a t x ə v oː n d oː"
+   },
+   "trouble": {
+    "mos": 4.274,
+    "sounds": "v ɛ h ɛ b ə n ə n d ɛ x n iː s ə s t oː d ɪ ŋ æ n oː x ə m b l ɪ k ə d yː l t a s t yː b l ɪ f t"
+   }
+  }
+ },
+ "mini-sanne-fp32": {
+  "takes": "5c06f6bd4caac10b",
+  "mos": 4.154,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "is: Icelandic",
+    0.0
+   ],
+   [
+    "en: English",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.2,
+    "sounds": "uː l aʊ s t ɚ t n ɑː d ə z eɪ s ɛ n d ɚ s f ɔ n ɔ f ð ə n oː t s eɪ"
+   },
+   "id-2": {
+    "mos": 4.133,
+    "sounds": "h iː s aɪ n d ə z eɪ s ɛ n d ɚ s f ɔːɹ ɹ ʌ ŋ k ɚ n ɛ t b aʊ t ə n ð ə t ɛ ɹ ɪ t ɚ ɹ i ɑː l ə v æ t ɹ ə n"
+   },
+   "intro-1": {
+    "mos": 4.187,
+    "sounds": "f ɔ n r ɑː d iː oː f ə r ʊ n iː k ɜ a m b oː t f ɔ n ð ə n oː d ə n eɪ s ɔ l s aʊ t x r ə z ʊ n d ə n ɪ n n eː x ə n t iː n t v ɛ n z eː v ə n t ə x"
+   },
+   "intro-2": {
+    "mos": 4.038,
+    "sounds": "f ɔ n r a d iː oː m iː a m iː x oː s ɔ l s aʊ t ɾ ə z ʊ n d ə n ɪ n n eː x ə n t iː n s ɪ s ə n s eː f ə n d ə"
+   },
+   "intro-3": {
+    "mos": 4.035,
+    "sounds": "v ɔ n r ɑː d iː oː n oː t ts eː f oː d ə k y s t v ɔ n s ɾ eɪ f ə n ɪ ŋ ə n z ɔ s aʊ t ɾ ə z ʊ n d ə ɪ n n eː x ə t iː m f iː l ə n z eː v ə n t ɜ"
+   },
+   "intro-4": {
+    "mos": 4.02,
+    "sounds": "f ɔ n r a d iː oː m oː n ɪ k a m b oː t f ɔ n d ə r oː s r eː f ɛ ŋ ə s ɔ s aʊ t ɾ ə z ʊ n d ə ɪ n n eː x ə t iː n f aɪ f ə n t a x t ə x"
+   },
+   "sweeper-1": {
+    "mos": 4.294,
+    "sounds": "d ɾ iː m eɪ l aʊ t ə k y s t m ɛ t d aʊ s ə n t b l ɑː t ə n a m b oː ɾ t"
+   },
+   "sweeper-2": {
+    "mos": 4.173,
+    "sounds": "s l ɑː t ð ə p l ɑː t oʊ v ɚ h eɪ f æ t v iː m æ d ɪ s x ʊ l t"
+   },
+   "sweeper-3": {
+    "mos": 4.104,
+    "sounds": "aɪ n f ɜː x y n ɪ ŋ x aɪ n b yː ɾ ə n æ n d x aɪ n v ɪ ŋ k ʊ ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 4.251,
+    "sounds": "h uː d ə m oː x ə n n eː d ə l ɔ n t v ɪ n t k r a x t n eɪ x ə n æ n d ə m ɪ ʃ iː k h ɑː t x ə v oː n d oː"
+   },
+   "trouble": {
+    "mos": 4.257,
+    "sounds": "v ɛ h ɛ b ə n ə n d ɛ x n iː s ə s t oː r ɪ ŋ æ n aʊ x ə m b l ɪ k h ə d yː l t a s t yː b l ɪ f t"
+   }
+  }
+ },
+ "piper-nathalie": {
+  "takes": "2794951159997fff",
+  "mos": 3.707,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "de: German",
+    0.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.599,
+    "sounds": "yː l aʊ s t ɪ r t n a r d ə z eː z ɛ n d ə ʃ v ɔ n a f d ə n oː r ts eː"
+   },
+   "id-2": {
+    "mos": 3.69,
+    "sounds": "h iː r z ɛ n d ə z eː z ɪ n d ə s v oː r a n ŋ k ə r m ɪ t b aʊ t ə d ə t ɛ r iː t oː r a l v a t ə r ɪ"
+   },
+   "intro-1": {
+    "mos": 3.415,
+    "sounds": "v a n r a d j oː v r ʊ n iː ɡ a a m b oː r t f ɔ n d ə n oː r d ə n eː z ɔ l s aɪ l t iː z ʊ n d ə ɪ n eː ç ə d iː n t v eː z eː v ə d ɪ ç"
+   },
+   "intro-2": {
+    "mos": 3.977,
+    "sounds": "v a n r a d iː oː m iː a m iː ç oː z oː a l s aʊ l t iː ʊ n d ə ɪ n n eː ç ə n d iː n z ə z ə z eː v ə n t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 3.587,
+    "sounds": "v a n r a d j oː n oː r ts eː f oː r d ə ɡ y s t v a n s ç eː v ə n ɪ ŋ ə z ɔ l s aʊ t h iː z ʊ n d ə ɪ n eː ç ə d iː n v iː r ɪ z eː v ə d ɪ ç"
+   },
+   "intro-4": {
+    "mos": 3.577,
+    "sounds": "v a n r a d j oː m oː n ɪ k a m b oː r t f ɔ n d ə r oː s r eː v ɪ ŋ z oː a l s aʊ l t iː z ʊ n d ə ɪ n n eː ç ɪ d iː ŋ v aɪ f ɛ n t a x t ɪ ç"
+   },
+   "sweeper-1": {
+    "mos": 3.554,
+    "sounds": "d r iː m ɛ l aʊ t ə k y s t m ɛ d aɪ z ə n t b l a t a m b oː r t"
+   },
+   "sweeper-2": {
+    "mos": 3.501,
+    "sounds": "s l a t ə p l a t oː v ə r h eː f ə t v eː r m a r ð ə s j oː l t"
+   },
+   "sweeper-3": {
+    "mos": 3.875,
+    "sounds": "ç eː n f y r ç y n ɪ ŋ x eː n b yː r ɛ n h eː n v ɪ ŋ k ɔ l eː n d ə b yː r t"
+   },
+   "sweeper-4": {
+    "mos": 3.99,
+    "sounds": "h uː d ə m oː r ç ə n eː d ə l ɔ n ts v ɪ n t ɡ r a x t n eː ç ɪ ɛ n d ə m uː z iː k j a t j oː v oː n d oː r"
+   },
+   "trouble": {
+    "mos": 4.012,
+    "sounds": "v ɛ h ɛ b ə ɪ n t ɛ ç n iː s ɪ s t oː r ɪ ŋ ə n oː x y b l ɪ k ɪ d ʊ l t a l s t uː b l iː f t"
+   }
+  }
+ },
+ "piper-pim": {
+  "takes": "b4cb26797e690ba6",
+  "mos": 3.735,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ],
+   [
+    "en: English",
+    0.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.998,
+    "sounds": "yː l aʊ s t ɚ t m aɪ d ə s eː s ʌ n d ɚ s f ɔ n ɔ f ð ə n oːɹ t s eː"
+   },
+   "id-2": {
+    "mos": 3.703,
+    "sounds": "h iː ɚ s æ ŋ d ə s eː s ɛ n d ɚ s f ɔːɹ a m k ɚ n ɛ t b aʊ t ə n d ɛ t ɛ r i t oː r i a l ə v a t ə r ə n"
+   },
+   "intro-1": {
+    "mos": 3.41,
+    "sounds": "v a n r a d iː aʊ f oː r ʊ m iː ɡ a a n b oː t f ɔ n d ə n oː d ə n eː s oː aʊ l s aʊ t r ə z ʊ n d ə n ɪ n n eː x ə n d iː ŋ t v eː ə n z eː f ə n t ə x"
+   },
+   "intro-2": {
+    "mos": 3.785,
+    "sounds": "v a n r a d iː aʊ m iː a m iː x aʊ s ɔ s aʊ t r ə z ʊ n d ə n ɪ n n eː x ə n d iː n z ɪ s ə n z eː f ə n t ə x"
+   },
+   "intro-3": {
+    "mos": 3.823,
+    "sounds": "v a n r a d iː aʊ n oː t ts eː f oː d ə ɡ y s t f ɔ n s r eː f ə n ɪ ŋ ə n z ɔ a l s aʊ t r ə s ʊ n d ə n ɪ n n eː x ə n ts iː n v iː r ə n z eː v ə n d ə x"
+   },
+   "intro-4": {
+    "mos": 3.493,
+    "sounds": "v ɔ n r a d iː ɔ l m aʊ n ɪ k a n b oː t f ɔ n d ə r oː s r eː f ɪ ŋ z oː ɔ s aʊ t r ə z ʊ n d ə n ɪ n n eː x r ə n d iː n v aɪ f ɛ n d a x t ə x"
+   },
+   "sweeper-1": {
+    "mos": 4.085,
+    "sounds": "d r iː m aɪ l aʊ t d ə k y s t m ɛ t d aʊ z ə n t b l ɑː t ə n a n b oː ɾ t"
+   },
+   "sweeper-2": {
+    "mos": 3.64,
+    "sounds": "s l ɑː t ð ə p l ɑː t oʊ v ɚ x eɪ f ɛ t v iː m ɑː d ə s x ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 3.752,
+    "sounds": "aɪ n f ɜː x y n ɪ ŋ x eː ŋ b yː r ə n ɛ n x aɪ n v ɪ ŋ k ʊ l ɪ n d ə b yː d"
+   },
+   "sweeper-4": {
+    "mos": 3.688,
+    "sounds": "x uː d ə m oː x ə n n eː d ɜ l a n s v ɪ n t ɡ a x t ə n eː x ə n ɛ n d ə m uː z iː k x ɑː t x r ə v aʊ n d oː"
+   },
+   "trouble": {
+    "mos": 3.709,
+    "sounds": "v ɛ ɾ h ɛ b ə n ə n d ɛ x n iː s ə s t oː r ɪ ŋ ə n aʊ x ə n l ɪ k x ə d ɪ l t aʊ s t yː b l iː f t"
+   }
+  }
+ },
+ "piper-rdh": {
+  "takes": "f99861f0137ed428",
+  "mos": 3.053,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "de: German",
+    0.0
+   ],
+   [
+    "en: English",
+    0.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.006,
+    "sounds": "l aɪ s t ɪ t n aɪ d ə z ɛ z ɛ n d ɾ ɪ s f ɔ n a f d ə n oː x ts eː"
+   },
+   "id-2": {
+    "mos": 3.37,
+    "sounds": "iː z ɛ n d ə z ɛ z ɛ n d ɪ ç s f ɔ a ŋ k ə ɾ m ɛ n t b ɛ ɾ t ə d ə t ɛ r iː t oː ɾ iː j a l ə v a a t r ə"
+   },
+   "intro-1": {
+    "mos": 2.778,
+    "sounds": "v a n d ə ɾ a d iː oː v ə r ʊ n iː k a a m b ɔ x t f ɔ n d ə n ɔ x t r ɪ n eː s oː s aɪ t h ɪ s ʊ ŋ d ə ɛ n n eː ɡ ə d iː n t v eː ə n z ɛ l v ə t ɪ ç"
+   },
+   "intro-2": {
+    "mos": 2.974,
+    "sounds": "v a n r a d iː oː m iː a m m iː ç ɔ s ɔ s aɪ l t yː s oː d ə ɛ n n ɛ ɡ ə n d iː n s ə z ə n s eː v ə t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 2.842,
+    "sounds": "v a l r a d iː ɔ n oː x ç ts eː v ɾ ə d ə ɡ yː s t v a n s ç eː v ə n eː ŋ ɡ ə z ɔ s aɪ t ç ɪ z ʊ d ə ɪ n n ɛ ɡ ə d iː n v iː ə z eː v ə d ɪ ç"
+   },
+   "intro-4": {
+    "mos": 2.705,
+    "sounds": "v ɔ n r a ð iː ɔ m ʊ n iː k a n b oː s v a n d ə r oː s r eː v ɛ ŋ ə s oː s ɛ t h ɪ s ʊ n d ə ɛ n n eː ɡ ə d iː n v ɛ f ə n t a x t ɪ ç"
+   },
+   "sweeper-1": {
+    "mos": 3.445,
+    "sounds": "d r iː m ɛ n a t ə ɡ y s t m ɛ ɾ d aɪ z ə n t p b l a t a m b oː ç t ts"
+   },
+   "sweeper-2": {
+    "mos": 2.952,
+    "sounds": "s l a t b l a t oː v ə ç ç eː v ɪ t v eː ç m aɪ ɡ d ə s f ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 2.893,
+    "sounds": "j ɛ n v ɪ ɾ ç y n ɪ ŋ j eː n b yː r ə ɛ n ɛ n v ɪ n ɡ oː ɪ n d ə b yː ç t ts s"
+   },
+   "sweeper-4": {
+    "mos": 3.316,
+    "sounds": "x uː d ə m oː ɾ r ç ə n eː v ə r l a n ts b ɪ n t k ɾ k n eː ç ə ɛ n d ə m y z iː k a t oː ɔ n d oː f ç"
+   },
+   "trouble": {
+    "mos": 3.307,
+    "sounds": "v ə ɾ h ɛ v ə n ɪ n d ɛ ç n iː s ɪ s t oː r ɪ n ɪ n ɔ ɡ ə m v ɛ k ç ə d yː l t a s t yː b ɪ f t"
+   }
+  }
+ },
+ "piper-ronnie": {
+  "takes": "93de1370c9b8e22c",
+  "mos": 3.271,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ],
+   [
+    "de: German",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.959,
+    "sounds": "yː l aʊ ʃ t ɜ t n aɪ d ɪ ʃ eː ʃ ɛ n d ɜ s f ɔ n ɔ f d ɪ n oː dʒ eː"
+   },
+   "id-2": {
+    "mos": 3.35,
+    "sounds": "j iː ɾ ʃ aɪ ŋ n d ə ʒ ɛ ʃ ə n d ə ʃ f ɔ ɾ ɔ ŋ k ɜ n ɪ t b aʊ t ə n d ə t ə x ɾ iː t oː r iː a l ə v a t ə r ə n"
+   },
+   "intro-1": {
+    "mos": 3.189,
+    "sounds": "f ɔ n r ɑː d iː aʊ f ʊ r ʊ n iː k ɑː a n b oː t f ɔ n ð ə n oː d ə n aɪ ʃ ɔ ɾ ɔ s a t ɾ ə s ʊ ŋ d ə n ɪ n n aɪ x ə n d ɪ ŋ t v ɛ ɪ n ʒ aɪ f ə n t ɔ x"
+   },
+   "intro-2": {
+    "mos": 3.079,
+    "sounds": "f ɔ n r a d iː aʊ m iː a m iː x ɔ ʃ œ ɾ ɾ ɔ s aʊ t ɾ ə z ʊ ŋ d ə n ɪ n n aɪ x ə n t ɪ n s ə ʃ ə ʃ aɪ f ə n t ɔ x"
+   },
+   "intro-3": {
+    "mos": 3.181,
+    "sounds": "f ɔ n r a d iː aʊ n ɔ ɾ tʃ eː f oː d ə ɡ y s t f ɔ n s ɾ aɪ f ə n ɪ ŋ ɡ ə n ʃ oː ɔ s aʊ t ɾ ʊ s ʊ d ə n ɪ n n aɪ x ə n t ɪ ŋ f iː r ə n ʒ aɪ f ə n t ʊ x"
+   },
+   "intro-4": {
+    "mos": 3.317,
+    "sounds": "f ɔ n d r a d iː aʊ m oː n ɪ k a n b oː ɾ t f ɔ n d ə r ʊ s ə r eː f ə n ə ʃ ɔ ɾ ɔ s aʊ t r ə s ʊ ŋ d ə n ɪ n n eː x ə n t iː n f aɪ f ɛ n t ɔ x t ɔ x"
+   },
+   "sweeper-1": {
+    "mos": 3.479,
+    "sounds": "d r iː m aʊ aʊ t ə k y ʃ t m ɛ d aʊ ʃ ə n t b l a t ə n a n b oː ɾ t"
+   },
+   "sweeper-2": {
+    "mos": 3.478,
+    "sounds": "ʃ l a d ə p l a t oː f ɚ x eː f h ɛ t v eː m ɑː d ə ʃ ɾ ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 2.53,
+    "sounds": "x aɪ n f ɔ x ə n ɪ ŋ x aɪ n b yː r ə n ɛ n t r aɪ n v ɪ n ɡ oː ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 3.133,
+    "sounds": "x uː d ə m oː x ə n n ɛ ɡ ə l ɔ ŋ t v ɪ n t ɡ ɔ x n eː x ə n ɛ n d ə m uː ʒ iː k r a t x ə v ɔ n d oː"
+   },
+   "trouble": {
+    "mos": 3.286,
+    "sounds": "v ɛ ɾ h ɛ ɾ b ə n a n d ɛ x ə n ɪ ʃ ɪ ʃ t oː r ɪ n ə n aʊ x ə n b l ɛ k x ə d oː t aʊ s t yː b l ɪ f t"
+   }
+  }
+ },
+ "supertonic-0": {
+  "takes": "9fd583866c55ebc6",
+  "mos": 4.328,
+  "language": [
+   [
+    "nl: Dutch",
+    0.9992
+   ],
+   [
+    "en: English",
+    0.0008
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "de: German",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.365,
+    "sounds": "uː l aɪ s t ʊ t n ɑː d ɪ z eɪ z ɛ n d ɚ s f a n ɔ f d ə n oː ts eɪ"
+   },
+   "id-2": {
+    "mos": 4.163,
+    "sounds": "h iː r z aɪ n d ə z eɪ z ɛ n d ɚ z f oːɹ ʌ ŋ k ɚ n ɛ t b aʊ t ə d ə t ɛ ɹ i t oː r i a l ʊ v a t r ə"
+   },
+   "intro-1": {
+    "mos": 4.362,
+    "sounds": "v ɔ n d ɹ ɛ d oː v ə r oː n iː k a a m b uː t f ɔ n d ə n oː d ɚ n i z uː ɔ l s aʊ t k ə z ʊ n d ə ɪ n n eː ç ə n ts ɪ n t v eː ɛ n s ə v ɪ n t ɪ ç"
+   },
+   "intro-2": {
+    "mos": 4.407,
+    "sounds": "f ɔ n r a d iː oː m iː ɜ m iː ɡ oː z uː w ɛ l s aʊ t ɡ ə z ʊ n d ə n ɪ n n eː ç ɪ n s iː z ə n z ɪ v ə v ɛ n t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 4.374,
+    "sounds": "v ɔ n r a d j oː n oː ts eː f oː d ə ɡ y s t v ɔ n ʃ ç eː v ə n ɪ ŋ ə z uː ɔ l s aʊ t x ə z ʊ n d ə ɪ n n eː ç ə n ts iː n v iː r ə n ts ə v ɪ n t ɪ ç"
+   },
+   "intro-4": {
+    "mos": 4.304,
+    "sounds": "v ɔ n r a d oː m ʊ n iː k a m b uː t f ɔ n d ə r ɔ s r iː v ɛ ŋ ə s uː ɔ l s aʊ t ɡ ə z ʊ n d ə ɪ n n eː ç ə n ts iː n v ɛ f ə n t a x t ɪ ç"
+   },
+   "sweeper-1": {
+    "mos": 4.398,
+    "sounds": "d r iː m eː l aʊ t ə ɡ ʊ s t m ɛ d aʊ z ə n p l ɑː t ə a m b oː t"
+   },
+   "sweeper-2": {
+    "mos": 4.393,
+    "sounds": "s l æ t ə p l æ t oʊ v ɚ ç eɪ f ɪ t v iː ə m aɪ d ɪ s h ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 4.245,
+    "sounds": "h iː n f ɜː ɡ ʌ n ɪ ŋ h eɪ n b yː r ə n æ n d k eɪ n v ɪ ŋ k əl l ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 4.406,
+    "sounds": "h uː d ə m oː x ə n n eː d ə l ɔ n t v ɪ n t ɡ r a x t n eː ç ə æ n d ə m uː z iː k a t x ɔ v oː n d oː r"
+   },
+   "trouble": {
+    "mos": 4.193,
+    "sounds": "v ɛ ɾ h ɛ b ə n ə n t ɛ ç n iː s ɪ s t oː r ɪ ŋ ɛ n oː x ə m b l ɪ k r ə d y l t a l s t yː b l iː f t"
+   }
+  }
+ },
+ "supertonic-1": {
+  "takes": "9d150ed3952d6990",
+  "mos": 4.053,
+  "language": [
+   [
+    "nl: Dutch",
+    1.0
+   ],
+   [
+    "en: English",
+    0.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ],
+   [
+    "gv: Manx",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.04,
+    "sounds": "yː l aʊ s t ɜ t n æ d ə z eɪ z ɛ n d ɚ s f a n ɔ f d ə n oː t s eɪ"
+   },
+   "id-2": {
+    "mos": 4.045,
+    "sounds": "h iː ɪ z æ n d ᵻ z eɪ s ɛ n d ɚ z f ɔːɹ ʌ ŋ k ɚ n ɛ t b aʊ t ə ð ə t ɛ ɹ i t oʊ ɹ i æ l ə v æ t ɹ ə m"
+   },
+   "intro-1": {
+    "mos": 4.124,
+    "sounds": "f ɔ n r aɪ d j oː v ə r oː n ɪ k a a m b uː t f a n d ə n oː d ɚ n i s ɔ s aʊ t x ə z ʊ n d ə ɪ n n eː ç ə n t ɪ n t v n s ə v ɛ n t ɪ ç"
+   },
+   "intro-2": {
+    "mos": 3.987,
+    "sounds": "f a n r a d iː oː m iː a m iː ɡ oː z uː ɑː s aʊ t k ə z ʊ n d ə ɪ n n eː ç ə n ts ɪ n s ɪ z ə n s ə v ɛ n t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 4.181,
+    "sounds": "f ɔ n r a d j oː n oː ts eː f ?? d ə k y s t f ɔ n ʃ ɡ eː v ə n ɪ ŋ ə z oː ɔ s aʊ t k ə z ʊ n d ə ɪ n n eː ç ə n ts iː n v iː r ə n z ə v ɛ n t ə x"
+   },
+   "intro-4": {
+    "mos": 3.814,
+    "sounds": "f ɔ n r a d iː oː m ʊ n iː k a m b oː t f a n d ə r ɔ s r eː v ɛ ŋ ə s uː ɑː l s aʊ t x ə z ʊ n d ə ɪ n eː ɡ ə n t iː v ɛ f ə n d a x t ə x"
+   },
+   "sweeper-1": {
+    "mos": 4.219,
+    "sounds": "d iː m eː l aʊ t ə k ʊ s t m ɛ t d ɑː z ə n p l ɑː t ə a m b oː t"
+   },
+   "sweeper-2": {
+    "mos": 3.578,
+    "sounds": "s l ɑː t ð ə p l æ t oʊ v ɚ ç eɪ f ɪ t v ɪ m aɪ d ə ʃ h ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 4.246,
+    "sounds": "k eɪ n f ɜː k ʌ n ɪ ŋ k eɪ n b j uː ɹ ə n æ n d eɪ n v ɪ ŋ k əl l ɪ n ð ə b ɪɹ d"
+   },
+   "sweeper-4": {
+    "mos": 4.335,
+    "sounds": "x uː d ə m oː r ɪ ç ə n eː ð ə l a n t v ɪ n t ɡ a x t n eː ç ə æ n d ə m uː z iː k a t x ə v ɔ n d oː"
+   },
+   "trouble": {
+    "mos": 4.014,
+    "sounds": "v ɛ h ɛ b ə n ə n t ɛ k n iː s ə s t oː r ɪ ŋ ɪ n oː x ə m b l ɛ k x ə d y l t a s t yː b l iː f t"
+   }
+  }
+ },
+ "supertonic-2": {
+  "takes": "6ed269acbe28a11c",
+  "mos": 4.311,
+  "language": [
+   [
+    "nl: Dutch",
+    0.9885
+   ],
+   [
+    "en: English",
+    0.0115
+   ],
+   [
+    "de: German",
+    0.0
+   ],
+   [
+    "cy: Welsh",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.358,
+    "sounds": "yː l aɪ s t ɪ t n ɑː d ə z eː z ɛ n d ɜ s f a n a f d ə n oː ts eː"
+   },
+   "id-2": {
+    "mos": 4.309,
+    "sounds": "h iː ə z aɪ n d ɐ z eɪ z ɛ n d ɚ z f ɔːɹ ʌ ŋ k ɚ n ɛ t b aʊ t ə d ə t ɛ ɹ i t ɔːɹ ɹ i æ l ə b æ t ə r ə n"
+   },
+   "intro-1": {
+    "mos": 4.329,
+    "sounds": "v ɔ n r ɛ d iː oː v ə r ɔ n ɪ k a a m b uː t f ɔ n d ə n oː d ɜ n i z uː ɑː l s aʊ t k ə z ʊ m d ə ɪ n n eː ç ə n s ɪ n t v eː ə n s ə v ɛ n t ə x"
+   },
+   "intro-2": {
+    "mos": 4.259,
+    "sounds": "f ɔ n ɹ æ d iː oː m iː ɜ m iː ɡ oː z uː ɑː l s aɪ t ɡ ə z ʊ n d ə n ɪ n n eː ɡ ə n s iː n s eː z ɛ n ts ɪ v ɛ n t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 4.351,
+    "sounds": "v a n r ɑː d iː j oː n oː ɾ ts eː v oː d ə ɡ y s t f a n ʃ k eː v ə n ɪ ŋ ə z oː a l s aʊ t ɾ ə z ʊ n d ə ɪ n n eː ç ə n ts iː n v iː r ə n z ə v ɛ n t ɪ ç"
+   },
+   "intro-4": {
+    "mos": 4.297,
+    "sounds": "v ɔ n r a d iː j oː m ʊ n ɪ k a m b oː t f ɔ n d ə r ɔ s r eː v ɛ ŋ ə z oː a l s aʊ t ɾ ə z ʊ n d ə ɪ n n eː ç ə n ts iː n v ɛ f ə n d a x t ɪ ç"
+   },
+   "sweeper-1": {
+    "mos": 4.352,
+    "sounds": "d iː m eɪ l aʊ t ɪ k ʊ s t m ɛ d d aʊ z ə n p l ɑː t ɚ æ m b oː t"
+   },
+   "sweeper-2": {
+    "mos": 4.327,
+    "sounds": "s l ɑː t ə p l æ t oʊ v ɚ ç eː f ɪ t v iː m aɪ d ə ʃ k ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 4.334,
+    "sounds": "eː n f ɜː ɡ ʌ n ɪ ŋ k iː n b r ə n æ n d ç eɪ n v ɪ n k ʌ l ɪ n d ə b yː d"
+   },
+   "sweeper-4": {
+    "mos": 4.326,
+    "sounds": "h uː d ə m oː ɪ ç ə n n eː d ɚ l a n t v ɪ n t k a x t n eː ç ə æ n d ɐ m uː z iː k a t x ə v oː n d oː"
+   },
+   "trouble": {
+    "mos": 4.175,
+    "sounds": "v ɛ ɾ h ɛ ɾ b ə n ə n t t ɛ k n iː s ɪ s t oː r ɪ ŋ ɛ n oː x ə m b l ɪ k x ɪ d yː l t a s t yː b l iː f t"
+   }
+  }
+ },
+ "supertonic-3": {
+  "takes": "3db2082cd2989ecb",
+  "mos": 3.978,
+  "language": [
+   [
+    "nl: Dutch",
+    0.9651
+   ],
+   [
+    "en: English",
+    0.0349
+   ],
+   [
+    "cy: Welsh",
+    0.0
+   ],
+   [
+    "de: German",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.267,
+    "sounds": "uː l aʊ ʃ t ʊ t n ɑː d ə z eː z ɛ n d ɚ z f a n ɔ f d ə n oː t ts eɪ"
+   },
+   "id-2": {
+    "mos": 4.027,
+    "sounds": "h iː ɚ ʒ aɪ n d ə z eɪ z ɪ n d ɚ z f ɔːɹ ʌ ŋ k ɚ n ɛ t b aʊ t ə d ə t ɛ ɹ i t ɔːɹ ɹ i æ l ə b æ t ɹ ə"
+   },
+   "intro-1": {
+    "mos": 3.768,
+    "sounds": "f a n d r æ d i oː v ɛ r oː n ɪ k ɜ a m b ?? t f aʊ n d ə n oː d ɚ n i z ɑː l s aʊ t x ə z ʊ n d ə ɪ n n eː ç ə n t iː n t v eː ɪ n s ɪ v ɛ n t ɪ ç"
+   },
+   "intro-2": {
+    "mos": 3.746,
+    "sounds": "v a n ɹ æ d j oː m iː ɔ m iː ɡ oː z w ɑː l z aʊ t ɡ ə z ʊ n d ə n ɪ n n eː ç ə n ts iː n s eː z ə n z ə v ɛ n t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 3.903,
+    "sounds": "v a n r a d iː j oː n oː t ts eː f ɔø d ə k y s t v a n ʃ k eː v ə n ɪ ŋ ə z oː l s aʊ t ɾ ə z ʊ n d ə ɪ n n eː ç ə n ts iː n v iː r ə n ts ə v ɛ n t ə x"
+   },
+   "intro-4": {
+    "mos": 3.92,
+    "sounds": "v ɑː n ɡ r a d j oː m ʊ n iː k a m b oː t f ɔ n d ə r ɔ s r eː v ɛ ŋ ə z ɔ l s aʊ t x ɾ ə z ʊ n d ə ɪ n eː ɡ ə n ts iː v aɪ f ə n d a x t ə"
+   },
+   "sweeper-1": {
+    "mos": 4.223,
+    "sounds": "d iː m ɪ l aʊ d ɪ k ʊ s t m ɛ d aʊ z ə n p l a t ə a m b oː d"
+   },
+   "sweeper-2": {
+    "mos": 4.044,
+    "sounds": "s l ɑː t ə b l æ t oʊ v ɚ ç eɪ f ɪ t v eː ɾ m aɪ d ɪ ʃ h ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 3.826,
+    "sounds": "ɡ eɪ n f ɚ k ʌ n ɪ ŋ k eɪ m b j ɹ ə n æ n k eɪ n v ɪ ŋ k əl l ɪ d ə b yː ɚ t"
+   },
+   "sweeper-4": {
+    "mos": 4.231,
+    "sounds": "h uː d ə m oː k ə n eː d ə l ɔ n t v ɪ n t k ɾ a x t n eː ç ə æ n d ə m uː z iː k h æ t x ə v oː n d oːɹ"
+   },
+   "trouble": {
+    "mos": 3.798,
+    "sounds": "v ɛ ɾ h ɛ b ə n ə n t ɛ k n iː ʃ ɪ s t oː r ɪ ŋ ɛ n oː x ə m l ɪ k x ə d ɪ l t a l s t yː b l iː f t"
+   }
+  }
+ },
+ "supertonic-4": {
+  "takes": "6f901bb26ea28bad",
+  "mos": 4.09,
+  "language": [
+   [
+    "nl: Dutch",
+    0.9975
+   ],
+   [
+    "en: English",
+    0.0016
+   ],
+   [
+    "cy: Welsh",
+    0.0004
+   ],
+   [
+    "de: German",
+    0.0004
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.171,
+    "sounds": "yː l aɪ s t ʌ r n ɑː d ə z eː z ɛ n d ɛ r s f a n ɔ f d ə n oː r ts eː"
+   },
+   "id-2": {
+    "mos": 3.861,
+    "sounds": "h iː r z aɪ n d ə z eː s ɛ n d ə r s f oː r a ŋ k ə r n ɛ t b aʊ t ə d ə t ɛ r ɪ t oː r i a l ə v ɑː t r ə"
+   },
+   "intro-1": {
+    "mos": 4.014,
+    "sounds": "f ɔ n r aɪ d iː oː v ɛ r oː n ɪ k a a m b oː t f ɔ n d ə n oː d ə r n eː s oː aʊ l s aʊ t ɡ a z ʊ n d ə ɪ n n eː ç ə n t iː n t v eː ə n s ə v ɛ n t ɪ ç"
+   },
+   "intro-2": {
+    "mos": 4.175,
+    "sounds": "f a n r aɪ d iː oː m iː ɜ m iː ɡ oː z uː aʊ s aʊ t ɡ ə z ʊ n d ə n ɪ n n eː ç ə n ts iː n z ɪ n z ɪ n s ə v ɛ n t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 4.252,
+    "sounds": "v ɔ n r a d j oː n oː r ts eː f oː d ə ɡ y s t f ɔ n ʃ k eː v ə n ɪ ŋ ə z oː ɑː l s aʊ t k ə z ʊ n d ə ɪ n n eː ɡ ə n ts iː n v iː r ə n z ə v ɛ n t ɪ ç"
+   },
+   "intro-4": {
+    "mos": 3.948,
+    "sounds": "v ɔ n r ɑː d iː oː m ʊ n iː k a m b oː t f ɔ n d ə r ɔ s r eː v ɛ ŋ ə z oː a l s aʊ t k ə z ʊ m d ə ɪ n n eː ç ə n ts iː n v aɪ f ə n d a x t ɪ ç"
+   },
+   "sweeper-1": {
+    "mos": 4.194,
+    "sounds": "d r iː m l aʊ t ə k ʊ s t m ɛ d d aʊ z ə n t p l ɑː t ə n a m b oː r t"
+   },
+   "sweeper-2": {
+    "mos": 4.135,
+    "sounds": "s l ɑː t ə b l æ t oː v ə r ç eː f ə t v eː m aɪ d ə s x ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 4.214,
+    "sounds": "ɡ eɪ n d f ɜː k ʌ n ɪ ŋ k eɪ n b yː r æ n d eɪ n v ɪ n k ə l ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 3.978,
+    "sounds": "h uː d ə m oː r ə n aɪ d ə l ɔ n t v ɪ n t ɡ r a x t n eː ç ə ɛ n d ə m uː z iː k h a t x ə b oː n d oː r"
+   },
+   "trouble": {
+    "mos": 4.047,
+    "sounds": "v ɛ ɾ h ɛ b ə n ə n t ɛ ç n iː s ə s t oː r ɪ ŋ ɛ n oː x ə m b l ɪ k x ə d yː l t a s t yː b l iː f t"
+   }
+  }
+ },
+ "supertonic-5": {
+  "takes": "5fccb782f45669a9",
+  "mos": 4.206,
+  "language": [
+   [
+    "nl: Dutch",
+    0.9999
+   ],
+   [
+    "en: English",
+    0.0001
+   ],
+   [
+    "de: German",
+    0.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.326,
+    "sounds": "yː l aɪ s t ə t n a d ə z eː z ɛ n d ə s f a n a f d ə n oː ts eː"
+   },
+   "id-2": {
+    "mos": 4.063,
+    "sounds": "h iː ɾ z aɪ n d ə z eɪ z ɛ n d ə s f oː a ŋ k ə n ɛ t b aʊ t ə ð ə t ɛ r i t oː r i æ l ə v æ t r ə"
+   },
+   "intro-1": {
+    "mos": 4.264,
+    "sounds": "v ɔ n r ɛ d iː oː v ə r oː n ɪ k a a m b uː t v ɔ n d ə n oː d ə n eː z oː ɑː l s aʊ t x ə z ʊ n d ə n ɪ n n eː ç ə n ts iː n t v eː ɛ n s ə v ɪ n t ə x"
+   },
+   "intro-2": {
+    "mos": 4.305,
+    "sounds": "f a n r a d iː oː m iː ɜ m iː ɡ oː z uː a l s aʊ t ɡ ə z ʊ n d ə n ɪ n n eː ç ə n ts iː n z eː z ə n z ə v ɛ n t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 4.309,
+    "sounds": "v a n r ɑː d iː oː n oː ts eː f oː d ə ɡ y s t v a n ʃ k eː v ə n ɪ ŋ ə z oː ɑː l s aʊ t x ə z ʊ n d ə ɪ n n eː ç ə n ts iː n v iː r ə n z ə v ɛ n t ɪ ç"
+   },
+   "intro-4": {
+    "mos": 4.199,
+    "sounds": "v a n r a d j oː m ʊ n iː k a m b oː t f a n d ə r ɔ s r eː v ɛ ŋ ə z w ɔ l s aʊ t x ɾ ə z ʊ n d ə ɪ n n eː ç ə n ts iː n v aɪ f ə n t a x t ɪ ç"
+   },
+   "sweeper-1": {
+    "mos": 4.022,
+    "sounds": "d r iː m ɛ l aʊ t ə k y s t m ɛ t d aɪ z ə n p l a t ə n a m b oː t"
+   },
+   "sweeper-2": {
+    "mos": 4.097,
+    "sounds": "s l a t ə p l a t oː f ɚ r ç eː f ɪ t v eː m ɑː d ə s x ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 4.068,
+    "sounds": "j eː n f ɜː ɡ ʌ n ɪ ŋ j eː n b yː r ə n ɛ n h eː n v ɪ ŋ k ɔ l ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 4.364,
+    "sounds": "h uː d ə m oː ç ə n eː d ə l a n t v ɪ n t ɡ r a x t n eː ç ə ɛ n d ə m uː z iː k ç a t x v ɔ n d oː r"
+   },
+   "trouble": {
+    "mos": 4.247,
+    "sounds": "v ɛ ɾ h ɛ ɾ b ə n t ɛ x n iː s ə s t oː r ɪ ŋ ɪ n oː x ə m b l ɪ k x ə d ɪ l t a l s t yː b l iː f t"
+   }
+  }
+ },
+ "supertonic-6": {
+  "takes": "d13a95a6f8e5da1e",
+  "mos": 4.013,
+  "language": [
+   [
+    "nl: Dutch",
+    0.9998
+   ],
+   [
+    "en: English",
+    0.0002
+   ],
+   [
+    "de: German",
+    0.0
+   ],
+   [
+    "lb: Luxembourgish",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.007,
+    "sounds": "yː l aʊ s t ʊ t n ɑː ɾ d ə z eː z ɛ n d ə s f a n ɑː f d ə n oː ɾ ts eː"
+   },
+   "id-2": {
+    "mos": 3.924,
+    "sounds": "h iː r z æ n d ə z eɪ z ɛ n d ɚ s f oːɹ a n k ə n ɛ t b aʊ t ə d ə t ɛ r i t oː r i ɑː l ə v ɑː t r ə"
+   },
+   "intro-1": {
+    "mos": 3.904,
+    "sounds": "f ɔ n r aɪ d iː oː v ɛ r ɔ n ɪ k a a m b oː ɾ t v ɔ n d ə n oː d ə n ɪ z uː ɔ l s aʊ t x ə z ʊ m d ə ɪ n n eː ɡ ə n ts iː n t v eː ɛ n s ə v ɪ n t ə x ç"
+   },
+   "intro-2": {
+    "mos": 4.001,
+    "sounds": "v ɔ n r ɑː d iː oː m iː ɜ m iː ɡ oː z uː a l s aʊ t k ə z ʊ n d ə ɪ n l eː ɡ ə n ts iː n ts iː z ə n z ɪ v ɛ n t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 3.992,
+    "sounds": "v ɔ n r ɑː d iː j oː n oː ɾ ts eː f oː d ə ɡ y s t v ɔ n ʃ eː v ə n ɪ ŋ ə z oː ɔ l s aʊ t ɡ ə z oː m d ə ɪ n l eː ɡ ə n ts iː n v iː r ə n z ə v ɛ n t ɪ ç"
+   },
+   "intro-4": {
+    "mos": 3.831,
+    "sounds": "v ɔ n r a d iː oː m ʊ n iː k a m b oː ɾ t v ɔ n d ə r ɔ s r iː v ɛ ŋ ə z w a l s aʊ t ɡ ə z oː n d ə ɪ n n eː ç ɪ n ts iː n v ɛ f ə n t ɑː x t ɪ ç"
+   },
+   "sweeper-1": {
+    "mos": 4.223,
+    "sounds": "d iː m ɛ l ɑːɹ t ɪ k y s t m ɛ t d aʊ z ə n p l ɑː t ə n a m b oː t"
+   },
+   "sweeper-2": {
+    "mos": 4.091,
+    "sounds": "s l ɑː ð ə p l æ t oʊ v ɚ ɡ eː f ɪ t v eː m aɪ d ə s ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 3.864,
+    "sounds": "ɡ eː n f ɜː ɡ ʌ n ɪ ŋ ɡ eː n b yː r ə n æ n h eː n v ɪ ŋ k əl l ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 4.209,
+    "sounds": "h uː d ə m oː ɾ ɪ ç ə n eː d ə l ɔ n t v ɪ n t ɡ ɑː x t n eː ç ə ɛ n d ə m uː z iː k ɑː t k ɔ b ɔ n d oː r"
+   },
+   "trouble": {
+    "mos": 4.094,
+    "sounds": "v ɛ h ɛ ɾ b ə n ə n t ɛ ç n iː s ɪ s t oː r ɪ ŋ ɪ n oː k ə m b l ɪ k x ə d y l t ɑː l s t yː b l iː f t"
+   }
+  }
+ },
+ "supertonic-7": {
+  "takes": "43faa05ee74d9af8",
+  "mos": 3.976,
+  "language": [
+   [
+    "nl: Dutch",
+    0.5343
+   ],
+   [
+    "en: English",
+    0.4653
+   ],
+   [
+    "de: German",
+    0.0002
+   ],
+   [
+    "af: Afrikaans",
+    0.0001
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.879,
+    "sounds": "yː l aʊ s t ɪ t n aʊ d ə z eː z ɛ n d ə s f a n ɑː f d ə n oː t z eɪ"
+   },
+   "id-2": {
+    "mos": 4.074,
+    "sounds": "ɪ z æ n d ə z eɪ z ɛ n d ɚ z f ɔːɹ ɹ ʌ ŋ k ɚ n ɛ t b aʊ t ə d ə t ɛ ɹ ɪ t oʊ ɹ i ɑː l ʊ b æ t ɹ ə m"
+   },
+   "intro-1": {
+    "mos": 4.021,
+    "sounds": "f ɔ n r aɪ d j oː v ɛ r ɔ n ɪ k ɑː a m b oː t f ɔ n d ð ə n oː d ɚ n i s uː aʊ l s aʊ t k ə z ɔ n d ə n n eː ɡ ə n ts iː n t v eː ɛ n ts ə v ɛ n t ə x"
+   },
+   "intro-2": {
+    "mos": 3.912,
+    "sounds": "f a n r aɪ d iː oː m iː ɜ m iː ɡ oː z ɔ l s a t k ə z ɔ n d ə n ɪ n n eː ɡ ə n ts iː n z ɪ n s ɪ n z ə v ɛ n t ə x"
+   },
+   "intro-3": {
+    "mos": 3.905,
+    "sounds": "f ɔ n d r a d j oː n oː ts eː v ?? d ɡ y s f ɔ n ʃ k eː v ə n ɪ ŋ ə z oː s aʊ t k ə z ɔ n d ə ɪ n eː ç ə n ts iː n v iː r ə n z ə v ɛ n t ə x"
+   },
+   "intro-4": {
+    "mos": 3.856,
+    "sounds": "v ɔ n r a d iː j oː m ʊ n iː k a m b oː t v ɔ n d ə r ɔ s r iː v ɛ ŋ ə z ɔ s aʊ t x ə z oː n d ə ɪ n n eː ç ə n ts iː v ɛ f ə n d a x t ə x"
+   },
+   "sweeper-1": {
+    "mos": 4.018,
+    "sounds": "d ɹ iː m ɛ l aʊ t ɪ k ɪ s t m ɛ t d aʊ z ə n p l a t ə a m b oː t"
+   },
+   "sweeper-2": {
+    "mos": 4.065,
+    "sounds": "s l ɑː t ə p l æ t oʊ v ɚ ç eɪ f ɪ t v eː m aɪ d ə s k ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 3.877,
+    "sounds": "d n f ɜː ɡ ʌ n ɪ ŋ ɡ eɪ n b yː ɹ ə n æ n d k eɪ n v ɪ ŋ k əl l ɪ n ð ə b ɪ t"
+   },
+   "sweeper-4": {
+    "mos": 4.129,
+    "sounds": "h uː d ə m oː r k ə n n eː d ə l ɔ n t v ɪ n t ɡ a x t n eː ç ə æ n d ə m uː z iː k æ t h ʊ w ɔ n d oː"
+   },
+   "trouble": {
+    "mos": 3.999,
+    "sounds": "v ɛ ɾ h ɛ b ə ə n d ɛ k n iː s ə s t oː r ɪ ŋ æ n oː x ə m b l ɪ k ə d yː l t ɑː s t ə b l iː f t"
+   }
+  }
+ },
+ "supertonic-8": {
+  "takes": "fbc205042848a5fb",
+  "mos": 4.253,
+  "language": [
+   [
+    "nl: Dutch",
+    0.9936
+   ],
+   [
+    "en: English",
+    0.0064
+   ],
+   [
+    "de: German",
+    0.0
+   ],
+   [
+    "af: Afrikaans",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 4.32,
+    "sounds": "yː l aʊ s t ə t n ɑː d ə z eː z ɛ n d ɚ s f a n ɑː f d ə n oː ts eɪ"
+   },
+   "id-2": {
+    "mos": 4.241,
+    "sounds": "h iː ɪ z æ n d ə z eɪ z ɛ n d ɚ s f ɔːɹ ʌ ŋ k ɚ n ɛ t b aʊ t ᵻ d ə t ɛ ɹ i t oː ɹ i æ l ə b æ t ə ɹ ɪ m"
+   },
+   "intro-1": {
+    "mos": 4.257,
+    "sounds": "f ɔ n r aɪ d j oː v ɛ r ɔ n ɪ k a a m b oː t f ɔ n d ə n oː d ə n eː z w ɛ l s aʊ t ɾ ə z ʊ n d ə ɪ n n eː ç ə n ts iː n t v eː ɛ n s ə v ɛ n t ə ç"
+   },
+   "intro-2": {
+    "mos": 4.179,
+    "sounds": "v a n r æ d iː oː m iː a m iː ɡ oː z w ɑː s aʊ t ɡ ə z ɔ n d ə ɪ n l eɪ ɡ ə n ts ɪ n ts ɪ z ɪ n z ɪ v ɛ n t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 4.283,
+    "sounds": "v a n r ɑː d iː oː n oː ɾ ts eː f oː ɾ d ə ɡ y s t v a n ʃ k eː v ə n ɪ ŋ ə z ɔ l s aʊ t ɾ ə z ʊ n d ə ɪ n n eː n ts iː n v iː ɾ ə n z ə v ɛ n t ɪ ç"
+   },
+   "intro-4": {
+    "mos": 4.227,
+    "sounds": "v ɔ n r a d iː oː m ʊ n ɪ k a m b oː t f a n d ə r ɔ s r iː v ɛ ŋ ə z uː a l s aʊ t ɾ ə z ɔ n d ə ɪ n n eː ç ə n ts iː m v aɪ f ə n d a x t ɪ ç"
+   },
+   "sweeper-1": {
+    "mos": 4.324,
+    "sounds": "d ɹ iː m ɛ l aʊ t ɚ k y s t m ɛ t d aʊ z ə n p l ɑː t ɚ a n b ɔːɹ d"
+   },
+   "sweeper-2": {
+    "mos": 4.304,
+    "sounds": "s l ɑː t ə p l æ t oʊ v ɚ eː f ɪ t v eː m aɪ d ə s k ɪ l t"
+   },
+   "sweeper-3": {
+    "mos": 4.03,
+    "sounds": "ɡ eː n f ɜː ɡ ʌ n ɪ ŋ ɡ eɪ n b yː r ə n æ n h eɪ n v ɪ ŋ k əl l ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 4.29,
+    "sounds": "h uː d ə m ɔ ɹ ɪ k ə n n eɪ d ə l ɔ n t v ɪ n t ɡ ɑː x t n eɪ ç ə æ n d ə m uː z iː k ç ɑː t ɾ ə v ɔ n d oː"
+   },
+   "trouble": {
+    "mos": 4.325,
+    "sounds": "v ɛ h ɛ b ə n ə n t ɛ k n iː s ɪ s t oː r ɪ ŋ ɛ n oː x ə m b l ɪ k h ə d yː l t a l s t yː b l iː f t"
+   }
+  }
+ },
+ "supertonic-9": {
+  "takes": "5f6fc0c8c3ee04a9",
+  "mos": 3.923,
+  "language": [
+   [
+    "nl: Dutch",
+    0.9999
+   ],
+   [
+    "cy: Welsh",
+    0.0001
+   ],
+   [
+    "en: English",
+    0.0
+   ],
+   [
+    "de: German",
+    0.0
+   ]
+  ],
+  "lines": {
+   "id-1": {
+    "mos": 3.873,
+    "sounds": "yː l aɪ s t ʌ t n a d ə z eː z ɛ n d ə r s f a n ɔ f d ə n oː r ts eː"
+   },
+   "id-2": {
+    "mos": 3.857,
+    "sounds": "h iː r ɪ z aɪ n d ə z eɪ z ɛ n d ɚ s f oː r ʌ ŋ k ə r n ɛ t b aʊ t ə d ə t ɛ r ɪ t oː r a l ə v ɑː t r ə n"
+   },
+   "intro-1": {
+    "mos": 3.976,
+    "sounds": "f ɔ n r ɛ d j oː f ɛ r oː n ɪ k a a m b oː ɾ t f ɔ n d ə n oː d ɜ n eː s oː aʊ l s aʊ l t x ə z ʊ m d ə ɪ n n eː ç ə n s iː n t v eː n z ø v ɛ n t ə ç"
+   },
+   "intro-2": {
+    "mos": 4.186,
+    "sounds": "f ɔ n r ɑː d iː oː m iː ɜ m iː ɡ oː s uː aʊ t k ə z oː n d ə n ɪ n n eː ç ə n s iː n s ɪ s ə n z ɪ v ɛ n t ɪ ç"
+   },
+   "intro-3": {
+    "mos": 3.995,
+    "sounds": "f a n r a d iː oː n oː r t ts eː f oː d ə ɡ y s t f ɔ n ʃ k eː v ə n ɪ ŋ z oː ɑː s aʊ t k ə z ʊ n d ə ɪ n l eː ç ə n ts iː n v iː r ə n z ə v ɛ n t ə ç"
+   },
+   "intro-4": {
+    "mos": 3.769,
+    "sounds": "f ɔ n r a d iː ɔ m ʊ n iː k a n b oː ɾ t f ɔ n d ə r aɪ v ɛ ŋ ə s oː a l s aʊ t x ə z ʊ n d ə ɪ n n eː ɡ ə n ts iː n v ɛ f ə n d a x t ɪ x"
+   },
+   "sweeper-1": {
+    "mos": 4.212,
+    "sounds": "d r iː m ɛ l aʊ t ə ɡ ʊ s t m ɛ d d aɪ z ə n t p l a t ə n a m b oː r t"
+   },
+   "sweeper-2": {
+    "mos": 3.792,
+    "sounds": "s l ɑː t ə p l a t oː v ɚ r ç eː f ə t v eː r m a d ə s k yː l t"
+   },
+   "sweeper-3": {
+    "mos": 3.734,
+    "sounds": "dʒ eː n f ɜː k ʌ n ɪ ŋ ɡ eɪ n b yː r ə n æ n ɡ eɪ n v ɪ ŋ k l ɪ n d ə b yː t"
+   },
+   "sweeper-4": {
+    "mos": 3.647,
+    "sounds": "x uː d ə m oː r ə x ə n aɪ d ə l ɔ n t v ɪ n t k r a x t n aɪ x ə ɛ n d ə m uː z iː k x a t r ə v ɔ n d oː r"
+   },
+   "trouble": {
+    "mos": 4.116,
+    "sounds": "v ɛ ɾ h ɛ ɾ b ə n t ɛ ç n iː s ə s t oː r ɪ ŋ ɛ n oː k ə m b l ɪ k h ə d yː l t a l s t yː b l iː f t"
+   }
+  }
+ }
+}
