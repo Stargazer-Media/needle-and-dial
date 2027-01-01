@@ -17,11 +17,13 @@ import functools, re, sys
 
 MARK = re.compile(r'\[([^\]]+)\]\(/([^/]+)/\)')
 STRESS = '[ˈˌ]*'
+WRITTEN = {'ɵ': 'ø'}  # a sound the model was taught by another letter (kittenml's phonemize_v1.py folds more, none of them Dutch)
+EITHER = {c: f'[{pair}]' for pair in ('td', 'pb', 'sz', 'fv', 'kɡ', 'xɣ') for c in pair}  # what a word ends in, voiced or not by the word after it
 # The numbers to a hundred, each word with its sounds. The guess at a long one is poor (1974 as "negentienvierEN-zeventig"), so a
 # year's sounds are put together as its word is (years), and package.py marks every year in a Dutch line with them.
 ONES = dict(enumerate([('', ''), ('een', 'ˈeːn'), ('twee', 'tʋˈeː'), ('drie', 'drˈi'), ('vier', 'vˈir'), ('vijf', 'vˈɛɪf'), ('zes', 'zˈɛs'), ('zeven', 'zˈeːvən'), ('acht', 'ˈɑxt'), ('negen', 'nˈeːɣən'),
                        ('tien', 'tˈin'), ('elf', 'ˈɛlf'), ('twaalf', 'tʋˈaːlf'), ('dertien', 'dˈɛrtin'), ('veertien', 'vˈɪːrtin'), ('vijftien', 'vˈɛɪftin'), ('zestien', 'zˈɛstin'), ('zeventien', 'zˈeːvəntin'), ('achttien', 'ˈɑxtin'), ('negentien', 'nˈeːɣəntin')]))
-TENS = dict(enumerate([('twintig', 'tʋˈɪntəx'), ('dertig', 'dˈɛrtəx'), ('veertig', 'vˈɪːrtəx'), ('vijftig', 'vˈɛɪftəx'), ('zestig', 'sˈɛstəx'), ('zeventig', 'sˈeːvəntəx'), ('tachtig', 'tˈɑxtəx'), ('negentig', 'nˈeːɣəntəx')], 2))
+TENS = dict(enumerate([('twintig', 'tʋˈɪntəx'), ('dertig', 'dˈɛrtəx'), ('veertig', 'fˈɪːrtəx'), ('vijftig', 'fˈɛɪftəx'), ('zestig', 'sˈɛstəx'), ('zeventig', 'sˈeːvəntəx'), ('tachtig', 'tˈɑxtəx'), ('negentig', 'nˈeːɣəntəx')], 2))
 
 
 def run_on(a, b):
@@ -57,7 +59,7 @@ YEARS = {word: {'d': heard} for word, heard in sorted(map(said, range(1950, 2050
 def ear():
     from misaki.espeak import EspeakG2P
     guess = EspeakG2P(language='nl')
-    return lambda text: (guess(text)[0] or '').strip()
+    return lambda text: ''.join(WRITTEN.get(c, c) for c in (guess(text)[0] or '').strip())
 
 
 def sounds(text):
@@ -66,7 +68,7 @@ def sounds(text):
     said, at = ear()(MARK.sub(r'\1', text)), 0
     for word, right in MARK.findall(text):
         guess = re.sub('[ˈˌ]', '', ear()(word)).strip(' .,')
-        m = re.compile(r'(?<!\w)' + STRESS + STRESS.join(map(re.escape, guess)) + r'(?!\w)').search(said, at)
+        m = re.compile(r'(?<!\w)' + STRESS + STRESS.join([*map(re.escape, guess[:-1]), EITHER.get(guess[-1], re.escape(guess[-1]))]) + r'(?!\w)').search(said, at)
         if not m:
             raise ValueError(f'"{word}" ({guess}) is not in the sounds of the line: {said}')
         said, at = said[:m.start()] + right + said[m.end():], m.start() + len(right)
