@@ -207,11 +207,12 @@ function pick(all, dest) {
 
 // ---- download, one at a time. secs is the recording's length: a long one is given longer than five minutes, a fifth of
 // its length and an hour at most, as the Archive can be slow (1 Jan 2027: six of 1562's tapes, of up to half a day, timed out).
+// In whole milliseconds: a fraction of one, 1028400.0000000001, is refused, and the same day 16 of 94.5's tapes weren't measured.
+const within = (secs) => Math.min(3600000, Math.max(300000, Math.round(secs * 200)));
 async function download(url, to, secs = 0) {
-  const within = 1000 * Math.min(3600, Math.max(300, secs / 5));
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(within) });
+      const res = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(within(secs)) });
       if (!res.ok) { const e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
       await pipeline(Readable.fromWeb(res.body), fs.createWriteStream(to));
       return fs.statSync(to).size;
@@ -374,7 +375,7 @@ async function selftest() {
   process.exitCode = bad ? 1 : 0;
 }
 
-module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, plan, merge, download, adoptSha1, sha1Of, changedLength, dumpRecord, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
+module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, plan, merge, download, within, adoptSha1, sha1Of, changedLength, dumpRecord, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
 if (require.main !== module) return;
 const [cmd, ...args] = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
