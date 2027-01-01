@@ -2,10 +2,11 @@
 # SPDX-License-Identifier: MPL-2.0
 """94.5's weeks: which land pirate's tape is on when.
 
-Few of its tapes say what hour they were made at, so the station keeps a week of its own (WEEK), by London's clock, as 558
-does: each night has a sound, and so has each stretch of the day, near where the pirates had it. Sunday morning is the free radio
+Few of its tapes say what hour they were does: each night has a sound, and so has each stretch of the day, near where the pirates had it. Sunday morning is the free radio
 stations', which were on then because the Post Office's men weren't; Sunday evening is soul's and reggae's; the nights are
-jungle's, garage's, grime's and rave's in turn. Where a stretch's own kind has nothing rested, the kind beside it fills in.
+jungle's, garage's, grime's and rave's in turn. So that no night runs out of its own, each kind keeps as many tapes for its
+nights as they take (NIGHTS), and the days go without those. Where a stretch's own kind has nothing rested, the kind beside it
+fills in.
 
 Of all the ways to run tapes one after another, each stretch gets the one that scores best (worth): tapes of its kind, made
 at this time of the year or on this day of the week, not heard for long or never, and from another station than the one before.
@@ -38,33 +39,45 @@ SOFT = 6 * 3600  # how much of a day is laid out at a time
 REST = 7  # the fewest weeks before a tape comes back, where there is enough of its kind
 AGAIN = 16  # weeks by which it counts as well rested
 SAME = 3.5 * 3600  # the most of one station, tape after tape
-MOST = {'kool': 9 * 3600}  # and the most of one in a day, five hours but for Kool, whose frequency this is
+MOST = {'kool': 7 * 3600, 'rinse': 6 * 3600}  # and the most of one between 5 AM and 9 PM, or in a night: five hours but for the two with the most tapes, Kool, whose frequency this is, and Rinse
 NEAR, BEAM = 60, 40  # how many tapes are looked at after each, a third of them one station's at most, and how many ways are kept
 HOLD = 42  # days before a dated tape's own day that it waits for it
 # The week, by London's clock: what kind is on from 5 AM, 9 AM, 1 PM, 5 PM, 9 PM and 1 AM. The small hours are the night before's:
-# in America, where it's evening then, they're most listeners' evenings, so the nights have the best of each kind and the
-# mornings the drum and bass of 2007 to 2011, which there's most of.
+# in America, where it's evening then, they're most listeners' evenings, so the nights have a kind each and the days mostly the
+# drum and bass and the grime of the 2000s, which there's most of. A kind has as many hours as its tapes fill with REST weeks
+# between: 1,717 hours of them make ten weeks, and only 50 are soul (1 Jan 2027).
 WEEK = (
-    ('dnb', 'ireland', 'dnb', 'rave', 'jungle', 'jungle'),  # Monday
-    ('grime', 'jungle', 'soul', 'dnb', 'grime', 'grime'),
+    ('dnb', 'grime', 'dnb', 'rave', 'jungle', 'jungle'),  # Monday
+    ('grime', 'jungle', 'dnb', 'dnb', 'grime', 'grime'),
     ('dnb', 'grime', 'ireland', 'jungle', 'garage', 'garage'),
-    ('jungle', 'dnb', 'grime', 'rave', 'free', 'free'),
+    ('jungle', 'dnb', 'grime', 'dnb', 'free', 'free'),
     ('grime', 'dnb', 'jungle', 'grime', 'rave', 'jungle'),
     ('dnb', 'grime', 'now', 'jungle', 'rave', 'rave'),
-    ('rave', 'free', 'jungle', 'dnb', 'reggae', 'soul'),  # Sunday
+    ('rave', 'free', 'grime', 'dnb', 'reggae', 'soul'),  # Sunday
 )
+NIGHTS = 9.5  # weeks of its own nights that each kind's tapes are kept for
 BESIDE = {'dnb': 'jungle', 'jungle': 'rave', 'rave': 'jungle', 'ireland': 'free', 'free': 'ireland', 'soul': 'reggae', 'reggae': 'soul', 'grime': 'garage', 'garage': 'grime', 'now': 'dnb'}  # what fills in for each
 FEASTS = {(12, 24), (12, 25), (12, 26)}  # tapes of these days are about them, and are on within two days of their date alone
 LASTS, A_WEEK = {'1988-12-30', '1988-12-31'}, 2  # the last days of Ireland's pirates, whose tapes come back together; and how many of them any other week has
 
 
 def sources():
-    """The tapes, with what laying out a week needs."""
+    """The tapes, with what laying out a week needs, and which are kept for the nights: of each kind as many hours as its
+    nights take in NIGHTS weeks, the ones that say who's on before the others."""
     out = land.tapes()
     for x in out:
         x['date'] = datetime.date.fromisoformat(x['day']) if len(x['day']) == 10 else None
         x['long'] = BREAK + LEAD * len(x['parts']) + x['d']
+        x['quarter'] = datetime.timedelta(seconds=x['long'] // 4)
         x['tie'] = int(hashlib.sha1(x['key'].encode()).hexdigest()[:8], 16) / 2 ** 32  # settles equals, the same every time
+        x['night'] = False
+    for kind in BESIDE:
+        left = sum(day[4:].count(kind) for day in WEEK) * 4 * 3600 * NIGHTS
+        for x in sorted((x for x in out if x['kind'] == kind), key=lambda x: (x['t'].startswith('On the air'), x['tie'])):
+            if left <= 0:
+                break
+            x['night'] = True
+            left -= x['long']
     return out
 
 
@@ -75,10 +88,32 @@ def stretch(when):
     return own, BESIDE[own]
 
 
+def at_night(when):
+    """Whether it's between 9 PM and 5 AM in London."""
+    return (when - datetime.timedelta(hours=5)).hour >= 16
+
+
+def suits(x, when):
+    """What a tape's kind is worth at a moment in London: the most in its own stretch, something in the one it stands beside,
+    little elsewhere, and nothing for one that's kept for the nights, but on a night of its own."""
+    own, second = stretch(when)
+    if at_night(when):
+        return (1.1 if x['night'] else 1) if x['kind'] == own else 0.3 if x['kind'] == second and not x['night'] else 0
+    return 0 if x['night'] else 1 if x['kind'] == own else 0.62 if x['kind'] == second else 0.1
+
+
+def to_come(x, day):
+    """How many days it is from a day of the schedule to a tape's own date: 0 on it, and 365 on the day after."""
+    return (x['date'].replace(year=2000) - day.replace(year=2000)).days % 366
+
+
 def may(x, day):
-    """Whether a tape can be on that day at all: one of Christmas around it, one of New Year's Eve's last hour on it."""
+    """Whether a tape can be on that day at all: one of Christmas around it, one of New Year's Eve's last hour on it. One with
+    an hour of its own isn't on in the weeks before its date, when it's on at that hour (anchors)."""
     if not x['date']:
         return True
+    if x['on'] is not None and 0 < to_come(x, day) <= HOLD:
+        return False
     made = (x['date'].month, x['date'].day)
     if made in FEASTS:
         return apart(x['date'], day) <= 2
@@ -91,7 +126,7 @@ def season(x, day):
     """What its date adds on a day of the schedule: the most on its own, and less for three weeks after; before it, it waits."""
     if not x['date']:
         return 0
-    ahead = (x['date'].replace(year=2000) - day.replace(year=2000)).days % 366
+    ahead = to_come(x, day)
     if ahead == 0:
         return 0.8
     return -0.3 if ahead <= HOLD else 0.3 * max(0, 1 - (366 - ahead) / 21)
@@ -117,7 +152,7 @@ def lately(run, before):
 def fill(pool, start, t0, end, hard, before, spent, rests):
     """Tapes from t0 to end, by a search that keeps the best ways so far. hard: a tape has its own hour at the end (or the week
     is over), so the last one is done, or cut, by then; otherwise it runs over it."""
-    ways, best, looked, worths = [(0.0, t0, ())], None, {}, {}
+    ways, best, looked, worths, part = [(0.0, t0, ())], None, {}, {}, {}
     for _ in range(40):
         ahead = []
         for score, t, run in ways:
@@ -130,11 +165,12 @@ def fill(pool, start, t0, end, hard, before, spent, rests):
             slot = t // 1200
             if slot not in looked:
                 when = clock(start, slot * 1200 + 600, LONDON)
-                day, (own, second) = (when - datetime.timedelta(hours=5)).date(), stretch(when)
+                day = (when - datetime.timedelta(hours=5)).date()
+                part[slot] = day, at_night(when)
                 if day not in worths:
                     worths[day] = [(worth(x, day, rests(x)), x) for x in pool if may(x, day)]
                 looked[slot], count = [], {}
-                for v, x in sorted(((v + (1 if x['kind'] == own else 0.62 if x['kind'] == second else 0.1), x) for v, x in worths[day]), key=lambda p: -p[0]):
+                for v, x in sorted(((v + (suits(x, when + x['quarter']) + suits(x, when + 3 * x['quarter'])) / 2, x) for v, x in worths[day]), key=lambda p: -p[0]):
                     count[x['st']] = count.get(x['st'], 0) + 1
                     if count[x['st']] <= NEAR * (3 if hard else 1) // 3:
                         looked[slot].append((v, x))
@@ -147,7 +183,7 @@ def fill(pool, start, t0, end, hard, before, spent, rests):
                 need, same = x['long'], playing == x['st']
                 if same and row + x['d'] > SAME:
                     continue
-                if spent.get(x['st'], 0) + sum(y['d'] for _, y, _ in run if y['st'] == x['st']) + x['d'] > MOST.get(x['st'], 5 * 3600):
+                if spent.get((*part[slot], x['st']), 0) + sum(y['d'] for a, y, _ in run if y['st'] == x['st'] and part[a // 1200] == part[slot]) + x['d'] > MOST.get(x['st'], 5 * 3600):
                     continue
                 cut = max(0, need - left) if hard else 0
                 if cut > TAIL or cut and need - cut < 1200:
@@ -234,20 +270,20 @@ def week(tapes, monday_, on, given):
 
     def put(x, secs, at):
         nonlocal before
-        day = (clock(start, at, LONDON) - datetime.timedelta(hours=5)).date()
-        spent.setdefault(day, {})[x['st']] = spent.get(day, {}).get(x['st'], 0) + secs
+        when = clock(start, at, LONDON)
+        k = (when - datetime.timedelta(hours=5)).date(), at_night(when), x['st']
+        spent[k] = spent.get(k, 0) + secs
         before = {'st': x['st'], 'row': secs + (before['row'] if before['st'] == x['st'] else 0)}
     for at, row, x in [*fixed, (end, None, None)]:
         while at - t > WAIT:
             hard = at - t <= SOFT * 1.5
-            day = (clock(start, t + 60, LONDON) - datetime.timedelta(hours=5)).date()
             found = None
             for rest in range(REST, 1, -1):
                 pool = [y for y in tapes if id(y) not in aired and (rests(y) is None or rests(y) >= rest)]
                 last = sorted((y for y in pool if y['day'] in LASTS), key=lambda y: (rests(y) or 99, y['tie']), reverse=True)
                 kept = {id(y) for y in last[:max(0, min(1, A_WEEK - sum(y['day'] in LASTS for y in tapes if id(y) in aired)))]}
                 pool = [y for y in pool if y['day'] not in LASTS or id(y) in kept]
-                if (found := fill(pool, start, t, at if hard else t + SOFT, hard, before, spent.get(day, {}), rests)) and found[1]:
+                if (found := fill(pool, start, t, at if hard else t + SOFT, hard, before, spent, rests)) and found[1]:
                     break
             if not found or not found[1]:
                 print(f'plan945: nothing fits {clock(start, t, LONDON):%a %d %b %H:%M}, {(at - t) / 60:.0f} min', file=sys.stderr)

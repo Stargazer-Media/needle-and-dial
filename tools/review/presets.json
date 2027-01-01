@@ -185,6 +185,16 @@
    "year": "The other years",
    "ask": "The swap shop",
    "search": "A listening page for a small-town radio station's introductions to shows from other towns. Each row plays an announcer naming the station, the town and the year, with buttons to approve it or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes."
+  },
+  "fm945": {
+   "title": "94.5's lines: takes to approve",
+   "lede": "<p class=\"lede\">Every line 94.5 needs, recorded in the voice you cast for it (<b>bm_fable</b>). First come the lines you kept at the audition, with two new ones for Easter weekend (<b>promo-easter</b> and <b>promo-easter-greeting</b>). Then Fable's introductions: each says whose broadcast it is and the year, two recordings joined as the radio will play them just before the tape. Every pirate and every year is here at least once. Each is approved unless you mark it <b>Redo</b>, with a note on what to change.</p>",
+   "key": "nd-fm945-intros-v1",
+   "picks": "94.5's lines, recorded 1 Jan",
+   "line": "The station's own lines",
+   "town": "Every pirate",
+   "year": "The other years",
+   "search": "A listening page for a radio station of British and Irish land pirates. Each row plays its announcer, either a line of the station's own or an introduction naming a pirate station and a year, with buttons to approve it or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes."
   }
  },
  "sounders": {

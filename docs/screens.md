@@ -10,7 +10,7 @@ the recording and cleared it, and then it plays as it is. Station by station:
 | The Gramophone | Records with an offensive title or lyrics, or a title in dialect | [Each record held, and why](../research/gramophone/held.json) |
 | Free Form, the Taper's Section | Nothing so far. Every title goes through the Gramophone's screen | [The list, which is empty](../research/library/held.json) |
 | 6925 | Nothing. What its screen flags gets a listen and plays, under the warning on the radio's page | [What was cleared](../research/numbers/held.json) |
-| 558 and 87.9 | Nothing, under the same warning, and they have no screen | |
+| 558, 87.9 and 94.5 | Nothing, under the same warning, and they have no screen | |
 | Story Hour | A writer known for stories in dialect waits until one of them has been heard. It has no word screen | [The schedule](schedule.md#story-hour) |
 | Every other station | Nothing, and they have no word screen: Whodunit, Midnight, Rocket, Prairie, Laugh Line, Mission Control, Nocturne, and WEMP and KOTW on 840 | |
 
