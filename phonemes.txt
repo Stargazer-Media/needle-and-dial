@@ -1,0 +1,120 @@
+## fm945:legal-1
+bm_lewis	nˈIntifˌɔː fˈIv. bɹˈɪtᵊn and ˈIələndz lˈand pˈIɹəts, fɹɒm ðə tˈɒp ɒv ɐ tˈWə blˈɒk.
+bf_emma	nˈIntifˌɔː fˈIv. bɹˈɪtᵊn and ˈIələndz lˈand pˈIɹəts, fɹɒm ðə tˈɒp ɒv ɐ tˈWə blˈɒk.
+## fm945:legal-2
+bm_lewis	ðˌɪs ɪz nˈIntifˌɔː fˈIv, bɹˈɔːdkˌɑːstɪŋ fɹɒm ði ˌAtˈiːnθ flˈɔː. ðə lˈɪfts ˈWt əɡˈɛn.
+bf_emma	ðˌɪs ɪz nˈIntifˌɔː fˈIv, bɹˈɔːdkˌɑːstɪŋ fɹɒm ði ˌAtˈiːnθ flˈɔː. ðə lˈɪfts ˈWt əɡˈɛn.
+## fm945:legal-3
+bm_lewis	jˌɔː lˈɪsənɪŋ tə nˈIntifˌɔː fˈIv. ˌɪf ðə mˈan fɹɒm ðə mˈɪnɪstɹi ˈɑːsks, juː hˈɜːd nˈʌθɪŋ.
+bf_emma	jˌɔː lˈɪsənɪŋ tə nˈIntifˌɔː fˈIv. ˌɪf ðə mˈan fɹɒm ðə mˈɪnɪstɹi ˈɑːsks, juː hˈɜːd nˈʌθɪŋ.
+## fm945:sweeper-1
+bm_lewis	nˈQ ʃˈɪp, nˈQ lˈIsᵊns, nˈQ plˈanɪŋ pəmˈɪʃᵊn. nˈIntifˌɔː fˈIv.
+bf_emma	nˈQ ʃˈɪp, nˈQ lˈIsᵊns, nˈQ plˈanɪŋ pəmˈɪʃᵊn. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-2
+bm_lewis	ɹˈɒk, sˈQl, ɹˈɛɡA, ɹˈAv, ʤˈʌŋɡᵊl and ɡɹˈIm, and nˈʌn ɒv ɪt əpɹˈuːvd. nˈIntifˌɔː fˈIv.
+bf_emma	ɹˈɒk, sˈQl, ɹˈɛɡA, ɹˈAv, ʤˈʌŋɡᵊl and ɡɹˈIm, and nˈʌn ɒv ɪt əpɹˈuːvd. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-3
+bm_lewis	ðˌɛːz ɐn ˈɛːɹɪəl ˌɒn ðə ɹˈuːf and ɐ ɹˈɛkɔːd bˈɒks ɪn ðə kˈɪʧɪn. nˈIntifˌɔː fˈIv.
+bf_emma	ðˌɛːz ɐn ˈɛːɹɪəl ˌɒn ðə ɹˈuːf and ɐ ɹˈɛkɔːd bˈɒks ɪn ðə kˈɪʧɪn. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-4
+bm_lewis	lˈʌndən, bɹˈɪstᵊl, mˈanʧɪstə, dˈʌblɪn, and ˈɛnɪwɛː ˈɛls wɪð ɐ tˈɔːl ɪnˈʌf ɹˈuːf. nˈIntifˌɔː fˈIv.
+bf_emma	lˈʌndən, bɹˈɪstᵊl, mˈanʧɪstə, dˈʌblɪn, and ˈɛnɪwɛː ˈɛls wɪð ɐ tˈɔːl ɪnˈʌf ɹˈuːf. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-5
+bm_lewis	ðˌA tˈʊk ðə tɹɑːnzmˈɪtə ˌɒn tjˈuːzdA. wˌiː wɜː bˈak bI fɹˈIdA. nˈIntifˌɔː fˈIv.
+bf_emma	ðˌA tˈʊk ðə tɹɑːnzmˈɪtə ˌɒn tjˈuːzdA. wˌiː wɜː bˈak bI fɹˈIdA. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-6
+bm_lewis	hˈQld tˈIt, ˈɛvɹɪwʌn lˈɒkt ˌɒn. nˈIntifˌɔː fˈIv.
+bf_emma	hˈQld tˈIt, ˈɛvɹɪwʌn lˈɒkt ˌɒn. nˈIntifˌɔː fˈIv.
+## fm945:trouble-1
+bm_lewis	nˈIntifˌɔː fˈIv. wˌɪə ɛkspˈɪəɹɪənsɪŋ tˈɛknɪkᵊl dˈɪfɪkltiz. plˈiːz stˈand bˈI.
+bf_emma	nˈIntifˌɔː fˈIv. wˌɪə ɛkspˈɪəɹɪənsɪŋ tˈɛknɪkᵊl dˈɪfɪkltiz. plˈiːz stˈand bˈI.
+## fm945:legal-1
+bm_fable	nˈIntifˌɔː fˈIv. bɹˈɪtᵊn and ˈIələndz lˈand pˈIɹəts, fɹɒm ðə tˈɒp ɒv ɐ tˈWə blˈɒk.
+bf_isabella	nˈIntifˌɔː fˈIv. bɹˈɪtᵊn and ˈIələndz lˈand pˈIɹəts, fɹɒm ðə tˈɒp ɒv ɐ tˈWə blˈɒk.
+## fm945:legal-2
+bm_fable	ðˌɪs ɪz nˈIntifˌɔː fˈIv, bɹˈɔːdkˌɑːstɪŋ fɹɒm ði ˌAtˈiːnθ flˈɔː. ðə lˈɪfts ˈWt əɡˈɛn.
+bf_isabella	ðˌɪs ɪz nˈIntifˌɔː fˈIv, bɹˈɔːdkˌɑːstɪŋ fɹɒm ði ˌAtˈiːnθ flˈɔː. ðə lˈɪfts ˈWt əɡˈɛn.
+## fm945:legal-3
+bm_fable	jˌɔː lˈɪsənɪŋ tə nˈIntifˌɔː fˈIv. ˌɪf ðə mˈan fɹɒm ðə mˈɪnɪstɹi ˈɑːsks, juː hˈɜːd nˈʌθɪŋ.
+bf_isabella	jˌɔː lˈɪsənɪŋ tə nˈIntifˌɔː fˈIv. ˌɪf ðə mˈan fɹɒm ðə mˈɪnɪstɹi ˈɑːsks, juː hˈɜːd nˈʌθɪŋ.
+## fm945:sweeper-1
+bm_fable	nˈQ ʃˈɪp, nˈQ lˈIsᵊns, nˈQ plˈanɪŋ pəmˈɪʃᵊn. nˈIntifˌɔː fˈIv.
+bf_isabella	nˈQ ʃˈɪp, nˈQ lˈIsᵊns, nˈQ plˈanɪŋ pəmˈɪʃᵊn. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-2
+bm_fable	ɹˈɒk, sˈQl, ɹˈɛɡA, ɹˈAv, ʤˈʌŋɡᵊl and ɡɹˈIm, and nˈʌn ɒv ɪt əpɹˈuːvd. nˈIntifˌɔː fˈIv.
+bf_isabella	ɹˈɒk, sˈQl, ɹˈɛɡA, ɹˈAv, ʤˈʌŋɡᵊl and ɡɹˈIm, and nˈʌn ɒv ɪt əpɹˈuːvd. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-3
+bm_fable	ðˌɛːz ɐn ˈɛːɹɪəl ˌɒn ðə ɹˈuːf and ɐ ɹˈɛkɔːd bˈɒks ɪn ðə kˈɪʧɪn. nˈIntifˌɔː fˈIv.
+bf_isabella	ðˌɛːz ɐn ˈɛːɹɪəl ˌɒn ðə ɹˈuːf and ɐ ɹˈɛkɔːd bˈɒks ɪn ðə kˈɪʧɪn. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-4
+bm_fable	lˈʌndən, bɹˈɪstᵊl, mˈanʧɪstə, dˈʌblɪn, and ˈɛnɪwɛː ˈɛls wɪð ɐ tˈɔːl ɪnˈʌf ɹˈuːf. nˈIntifˌɔː fˈIv.
+bf_isabella	lˈʌndən, bɹˈɪstᵊl, mˈanʧɪstə, dˈʌblɪn, and ˈɛnɪwɛː ˈɛls wɪð ɐ tˈɔːl ɪnˈʌf ɹˈuːf. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-5
+bm_fable	ðˌA tˈʊk ðə tɹɑːnzmˈɪtə ˌɒn tjˈuːzdA. wˌiː wɜː bˈak bI fɹˈIdA. nˈIntifˌɔː fˈIv.
+bf_isabella	ðˌA tˈʊk ðə tɹɑːnzmˈɪtə ˌɒn tjˈuːzdA. wˌiː wɜː bˈak bI fɹˈIdA. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-6
+bm_fable	hˈQld tˈIt, ˈɛvɹɪwʌn lˈɒkt ˌɒn. nˈIntifˌɔː fˈIv.
+bf_isabella	hˈQld tˈIt, ˈɛvɹɪwʌn lˈɒkt ˌɒn. nˈIntifˌɔː fˈIv.
+## fm945:trouble-1
+bm_fable	nˈIntifˌɔː fˈIv. wˌɪə ɛkspˈɪəɹɪənsɪŋ tˈɛknɪkᵊl dˈɪfɪkltiz. plˈiːz stˈand bˈI.
+bf_isabella	nˈIntifˌɔː fˈIv. wˌɪə ɛkspˈɪəɹɪənsɪŋ tˈɛknɪkᵊl dˈɪfɪkltiz. plˈiːz stˈand bˈI.
+## fm945:legal-1
+bm_george	nˈIntifˌɔː fˈIv. bɹˈɪtᵊn and ˈIələndz lˈand pˈIɹəts, fɹɒm ðə tˈɒp ɒv ɐ tˈWə blˈɒk.
+bf_lily	nˈIntifˌɔː fˈIv. bɹˈɪtᵊn and ˈIələndz lˈand pˈIɹəts, fɹɒm ðə tˈɒp ɒv ɐ tˈWə blˈɒk.
+## fm945:legal-2
+bm_george	ðˌɪs ɪz nˈIntifˌɔː fˈIv, bɹˈɔːdkˌɑːstɪŋ fɹɒm ði ˌAtˈiːnθ flˈɔː. ðə lˈɪfts ˈWt əɡˈɛn.
+bf_lily	ðˌɪs ɪz nˈIntifˌɔː fˈIv, bɹˈɔːdkˌɑːstɪŋ fɹɒm ði ˌAtˈiːnθ flˈɔː. ðə lˈɪfts ˈWt əɡˈɛn.
+## fm945:legal-3
+bm_george	jˌɔː lˈɪsənɪŋ tə nˈIntifˌɔː fˈIv. ˌɪf ðə mˈan fɹɒm ðə mˈɪnɪstɹi ˈɑːsks, juː hˈɜːd nˈʌθɪŋ.
+bf_lily	jˌɔː lˈɪsənɪŋ tə nˈIntifˌɔː fˈIv. ˌɪf ðə mˈan fɹɒm ðə mˈɪnɪstɹi ˈɑːsks, juː hˈɜːd nˈʌθɪŋ.
+## fm945:sweeper-1
+bm_george	nˈQ ʃˈɪp, nˈQ lˈIsᵊns, nˈQ plˈanɪŋ pəmˈɪʃᵊn. nˈIntifˌɔː fˈIv.
+bf_lily	nˈQ ʃˈɪp, nˈQ lˈIsᵊns, nˈQ plˈanɪŋ pəmˈɪʃᵊn. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-2
+bm_george	ɹˈɒk, sˈQl, ɹˈɛɡA, ɹˈAv, ʤˈʌŋɡᵊl and ɡɹˈIm, and nˈʌn ɒv ɪt əpɹˈuːvd. nˈIntifˌɔː fˈIv.
+bf_lily	ɹˈɒk, sˈQl, ɹˈɛɡA, ɹˈAv, ʤˈʌŋɡᵊl and ɡɹˈIm, and nˈʌn ɒv ɪt əpɹˈuːvd. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-3
+bm_george	ðˌɛːz ɐn ˈɛːɹɪəl ˌɒn ðə ɹˈuːf and ɐ ɹˈɛkɔːd bˈɒks ɪn ðə kˈɪʧɪn. nˈIntifˌɔː fˈIv.
+bf_lily	ðˌɛːz ɐn ˈɛːɹɪəl ˌɒn ðə ɹˈuːf and ɐ ɹˈɛkɔːd bˈɒks ɪn ðə kˈɪʧɪn. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-4
+bm_george	lˈʌndən, bɹˈɪstᵊl, mˈanʧɪstə, dˈʌblɪn, and ˈɛnɪwɛː ˈɛls wɪð ɐ tˈɔːl ɪnˈʌf ɹˈuːf. nˈIntifˌɔː fˈIv.
+bf_lily	lˈʌndən, bɹˈɪstᵊl, mˈanʧɪstə, dˈʌblɪn, and ˈɛnɪwɛː ˈɛls wɪð ɐ tˈɔːl ɪnˈʌf ɹˈuːf. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-5
+bm_george	ðˌA tˈʊk ðə tɹɑːnzmˈɪtə ˌɒn tjˈuːzdA. wˌiː wɜː bˈak bI fɹˈIdA. nˈIntifˌɔː fˈIv.
+bf_lily	ðˌA tˈʊk ðə tɹɑːnzmˈɪtə ˌɒn tjˈuːzdA. wˌiː wɜː bˈak bI fɹˈIdA. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-6
+bm_george	hˈQld tˈIt, ˈɛvɹɪwʌn lˈɒkt ˌɒn. nˈIntifˌɔː fˈIv.
+bf_lily	hˈQld tˈIt, ˈɛvɹɪwʌn lˈɒkt ˌɒn. nˈIntifˌɔː fˈIv.
+## fm945:trouble-1
+bm_george	nˈIntifˌɔː fˈIv. wˌɪə ɛkspˈɪəɹɪənsɪŋ tˈɛknɪkᵊl dˈɪfɪkltiz. plˈiːz stˈand bˈI.
+bf_lily	nˈIntifˌɔː fˈIv. wˌɪə ɛkspˈɪəɹɪənsɪŋ tˈɛknɪkᵊl dˈɪfɪkltiz. plˈiːz stˈand bˈI.
+## fm945:legal-1
+bm_daniel	nˈIntifˌɔː fˈIv. bɹˈɪtᵊn and ˈIələndz lˈand pˈIɹəts, fɹɒm ðə tˈɒp ɒv ɐ tˈWə blˈɒk.
+bf_alice	nˈIntifˌɔː fˈIv. bɹˈɪtᵊn and ˈIələndz lˈand pˈIɹəts, fɹɒm ðə tˈɒp ɒv ɐ tˈWə blˈɒk.
+## fm945:legal-2
+bm_daniel	ðˌɪs ɪz nˈIntifˌɔː fˈIv, bɹˈɔːdkˌɑːstɪŋ fɹɒm ði ˌAtˈiːnθ flˈɔː. ðə lˈɪfts ˈWt əɡˈɛn.
+bf_alice	ðˌɪs ɪz nˈIntifˌɔː fˈIv, bɹˈɔːdkˌɑːstɪŋ fɹɒm ði ˌAtˈiːnθ flˈɔː. ðə lˈɪfts ˈWt əɡˈɛn.
+## fm945:legal-3
+bm_daniel	jˌɔː lˈɪsənɪŋ tə nˈIntifˌɔː fˈIv. ˌɪf ðə mˈan fɹɒm ðə mˈɪnɪstɹi ˈɑːsks, juː hˈɜːd nˈʌθɪŋ.
+bf_alice	jˌɔː lˈɪsənɪŋ tə nˈIntifˌɔː fˈIv. ˌɪf ðə mˈan fɹɒm ðə mˈɪnɪstɹi ˈɑːsks, juː hˈɜːd nˈʌθɪŋ.
+## fm945:sweeper-1
+bm_daniel	nˈQ ʃˈɪp, nˈQ lˈIsᵊns, nˈQ plˈanɪŋ pəmˈɪʃᵊn. nˈIntifˌɔː fˈIv.
+bf_alice	nˈQ ʃˈɪp, nˈQ lˈIsᵊns, nˈQ plˈanɪŋ pəmˈɪʃᵊn. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-2
+bm_daniel	ɹˈɒk, sˈQl, ɹˈɛɡA, ɹˈAv, ʤˈʌŋɡᵊl and ɡɹˈIm, and nˈʌn ɒv ɪt əpɹˈuːvd. nˈIntifˌɔː fˈIv.
+bf_alice	ɹˈɒk, sˈQl, ɹˈɛɡA, ɹˈAv, ʤˈʌŋɡᵊl and ɡɹˈIm, and nˈʌn ɒv ɪt əpɹˈuːvd. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-3
+bm_daniel	ðˌɛːz ɐn ˈɛːɹɪəl ˌɒn ðə ɹˈuːf and ɐ ɹˈɛkɔːd bˈɒks ɪn ðə kˈɪʧɪn. nˈIntifˌɔː fˈIv.
+bf_alice	ðˌɛːz ɐn ˈɛːɹɪəl ˌɒn ðə ɹˈuːf and ɐ ɹˈɛkɔːd bˈɒks ɪn ðə kˈɪʧɪn. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-4
+bm_daniel	lˈʌndən, bɹˈɪstᵊl, mˈanʧɪstə, dˈʌblɪn, and ˈɛnɪwɛː ˈɛls wɪð ɐ tˈɔːl ɪnˈʌf ɹˈuːf. nˈIntifˌɔː fˈIv.
+bf_alice	lˈʌndən, bɹˈɪstᵊl, mˈanʧɪstə, dˈʌblɪn, and ˈɛnɪwɛː ˈɛls wɪð ɐ tˈɔːl ɪnˈʌf ɹˈuːf. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-5
+bm_daniel	ðˌA tˈʊk ðə tɹɑːnzmˈɪtə ˌɒn tjˈuːzdA. wˌiː wɜː bˈak bI fɹˈIdA. nˈIntifˌɔː fˈIv.
+bf_alice	ðˌA tˈʊk ðə tɹɑːnzmˈɪtə ˌɒn tjˈuːzdA. wˌiː wɜː bˈak bI fɹˈIdA. nˈIntifˌɔː fˈIv.
+## fm945:sweeper-6
+bm_daniel	hˈQld tˈIt, ˈɛvɹɪwʌn lˈɒkt ˌɒn. nˈIntifˌɔː fˈIv.
+bf_alice	hˈQld tˈIt, ˈɛvɹɪwʌn lˈɒkt ˌɒn. nˈIntifˌɔː fˈIv.
+## fm945:trouble-1
+bm_daniel	nˈIntifˌɔː fˈIv. wˌɪə ɛkspˈɪəɹɪənsɪŋ tˈɛknɪkᵊl dˈɪfɪkltiz. plˈiːz stˈand bˈI.
+bf_alice	nˈIntifˌɔː fˈIv. wˌɪə ɛkspˈɪəɹɪənsɪŋ tˈɛknɪkᵊl dˈɪfɪkltiz. plˈiːz stˈand bˈI.

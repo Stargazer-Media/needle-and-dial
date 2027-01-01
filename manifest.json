@@ -1,0 +1,609 @@
+{
+ "stations": [
+  {
+   "key": "fm945",
+   "band": "FM",
+   "f": "94.5",
+   "call": "94.5",
+   "name": "94.5",
+   "fmt": "British and Irish pirate radio, 1971 to today",
+   "say": "Ninety-four five.",
+   "city": ""
+  }
+ ],
+ "lines": [
+  {
+   "id": "fm945:legal-1",
+   "station": "fm945",
+   "kind": "legal",
+   "text": "Ninety-four five. Britain and Ireland's land pirates, from the top of a tower block."
+  },
+  {
+   "id": "fm945:legal-2",
+   "station": "fm945",
+   "kind": "legal",
+   "text": "This is ninety-four five, broadcasting from the eighteenth floor. The lift's out again."
+  },
+  {
+   "id": "fm945:legal-3",
+   "station": "fm945",
+   "kind": "legal",
+   "text": "You're listening to ninety-four five. If the man from the ministry asks, you heard nothing."
+  },
+  {
+   "id": "fm945:sweeper-1",
+   "station": "fm945",
+   "kind": "sweeper",
+   "text": "No ship, no license, no planning permission. Ninety-four five."
+  },
+  {
+   "id": "fm945:sweeper-2",
+   "station": "fm945",
+   "kind": "sweeper",
+   "text": "Rock, soul, reggae, rave, jungle and grime, and none of it approved. Ninety-four five."
+  },
+  {
+   "id": "fm945:sweeper-3",
+   "station": "fm945",
+   "kind": "sweeper",
+   "text": "There's an aerial on the roof and a record box in the kitchen. Ninety-four five."
+  },
+  {
+   "id": "fm945:sweeper-4",
+   "station": "fm945",
+   "kind": "sweeper",
+   "text": "London, Bristol, Manchester, Dublin, and anywhere else with a tall enough roof. Ninety-four five."
+  },
+  {
+   "id": "fm945:sweeper-5",
+   "station": "fm945",
+   "kind": "sweeper",
+   "text": "They took the transmitter on Tuesday. We were back by Friday. Ninety-four five."
+  },
+  {
+   "id": "fm945:sweeper-6",
+   "station": "fm945",
+   "kind": "sweeper",
+   "text": "Hold tight, everyone locked on. Ninety-four five."
+  },
+  {
+   "id": "fm945:trouble-1",
+   "station": "fm945",
+   "kind": "trouble",
+   "text": "Ninety-four five. We're experiencing technical difficulties. Please stand by."
+  },
+  {
+   "id": "fm945:intro-1",
+   "station": "fm945",
+   "kind": "intro",
+   "text": "From Kool F M in London, as it aired in nineteen ninety-four."
+  },
+  {
+   "id": "fm945:intro-2",
+   "station": "fm945",
+   "kind": "intro",
+   "text": "From Radio Invicta in London, as it aired in nineteen seventy-eight."
+  },
+  {
+   "id": "fm945:intro-3",
+   "station": "fm945",
+   "kind": "intro",
+   "text": "From Sunshine One-Oh-One in Dublin, as it aired in nineteen eighty-eight."
+  }
+ ],
+ "voices": [
+  {
+   "id": "bf_alice",
+   "accent": "British",
+   "gender": "female",
+   "grade": "D",
+   "traits": "🚺",
+   "file": "bf_alice.mp3",
+   "segments": [
+    [
+     0.3,
+     4.74
+    ],
+    [
+     5.34,
+     10.03
+    ],
+    [
+     10.63,
+     15.365
+    ],
+    [
+     15.965,
+     19.565
+    ],
+    [
+     20.165,
+     25.03
+    ],
+    [
+     25.63,
+     30.13
+    ],
+    [
+     30.73,
+     36.21
+    ],
+    [
+     36.81,
+     41.215
+    ],
+    [
+     41.815,
+     44.75
+    ],
+    [
+     45.35,
+     49.995
+    ],
+    [
+     50.595,
+     54.445
+    ],
+    [
+     55.045,
+     59.125
+    ],
+    [
+     59.725,
+     63.765
+    ]
+   ],
+   "length": 64.36
+  },
+  {
+   "id": "bf_emma",
+   "accent": "British",
+   "gender": "female",
+   "grade": "B-",
+   "traits": "🚺",
+   "file": "bf_emma.mp3",
+   "segments": [
+    [
+     0.3,
+     4.44
+    ],
+    [
+     5.04,
+     9.69
+    ],
+    [
+     10.29,
+     14.81
+    ],
+    [
+     15.41,
+     18.95
+    ],
+    [
+     19.55,
+     24.27
+    ],
+    [
+     24.87,
+     29.21
+    ],
+    [
+     29.81,
+     35.06
+    ],
+    [
+     35.66,
+     40.02
+    ],
+    [
+     40.62,
+     43.485
+    ],
+    [
+     44.085,
+     48.575
+    ],
+    [
+     49.175,
+     52.875
+    ],
+    [
+     53.475,
+     57.425
+    ],
+    [
+     58.025,
+     61.82
+    ]
+   ],
+   "length": 62.42
+  },
+  {
+   "id": "bf_isabella",
+   "accent": "British",
+   "gender": "female",
+   "grade": "C",
+   "traits": "🚺",
+   "file": "bf_isabella.mp3",
+   "segments": [
+    [
+     0.3,
+     4.71
+    ],
+    [
+     5.31,
+     9.95
+    ],
+    [
+     10.55,
+     15.1
+    ],
+    [
+     15.7,
+     19.31
+    ],
+    [
+     19.91,
+     24.72
+    ],
+    [
+     25.32,
+     29.67
+    ],
+    [
+     30.27,
+     35.48
+    ],
+    [
+     36.08,
+     40.605
+    ],
+    [
+     41.205,
+     44.245
+    ],
+    [
+     44.845,
+     49.54
+    ],
+    [
+     50.14,
+     53.965
+    ],
+    [
+     54.565,
+     58.545
+    ],
+    [
+     59.145,
+     63.055
+    ]
+   ],
+   "length": 63.65
+  },
+  {
+   "id": "bf_lily",
+   "accent": "British",
+   "gender": "female",
+   "grade": "D",
+   "traits": "🚺",
+   "file": "bf_lily.mp3",
+   "segments": [
+    [
+     0.3,
+     4.61
+    ],
+    [
+     5.21,
+     9.845
+    ],
+    [
+     10.445,
+     15.085
+    ],
+    [
+     15.685,
+     19.135
+    ],
+    [
+     19.735,
+     24.38
+    ],
+    [
+     24.98,
+     29.425
+    ],
+    [
+     30.025,
+     35.205
+    ],
+    [
+     35.805,
+     40.19
+    ],
+    [
+     40.79,
+     43.665
+    ],
+    [
+     44.265,
+     48.705
+    ],
+    [
+     49.305,
+     53.035
+    ],
+    [
+     53.635,
+     57.74
+    ],
+    [
+     58.34,
+     62.35
+    ]
+   ],
+   "length": 62.95
+  },
+  {
+   "id": "bm_daniel",
+   "accent": "British",
+   "gender": "male",
+   "grade": "D",
+   "traits": "🚹",
+   "file": "bm_daniel.mp3",
+   "segments": [
+    [
+     0.3,
+     4.475
+    ],
+    [
+     5.075,
+     9.69
+    ],
+    [
+     10.29,
+     14.83
+    ],
+    [
+     15.43,
+     18.9
+    ],
+    [
+     19.5,
+     24.01
+    ],
+    [
+     24.61,
+     28.965
+    ],
+    [
+     29.565,
+     34.76
+    ],
+    [
+     35.36,
+     39.65
+    ],
+    [
+     40.25,
+     43.11
+    ],
+    [
+     43.71,
+     48.06
+    ],
+    [
+     48.66,
+     52.495
+    ],
+    [
+     53.095,
+     57.1
+    ],
+    [
+     57.7,
+     61.56
+    ]
+   ],
+   "length": 62.16
+  },
+  {
+   "id": "bm_fable",
+   "accent": "British",
+   "gender": "male",
+   "grade": "C",
+   "traits": "🚹",
+   "file": "bm_fable.mp3",
+   "segments": [
+    [
+     0.3,
+     5.12
+    ],
+    [
+     5.72,
+     10.765
+    ],
+    [
+     11.365,
+     16.44
+    ],
+    [
+     17.04,
+     21.265
+    ],
+    [
+     21.865,
+     27.16
+    ],
+    [
+     27.76,
+     32.48
+    ],
+    [
+     33.08,
+     38.905
+    ],
+    [
+     39.505,
+     44.33
+    ],
+    [
+     44.93,
+     48.4
+    ],
+    [
+     49.0,
+     53.965
+    ],
+    [
+     54.565,
+     58.655
+    ],
+    [
+     59.255,
+     63.63
+    ],
+    [
+     64.23,
+     68.505
+    ]
+   ],
+   "length": 69.1
+  },
+  {
+   "id": "bm_george",
+   "accent": "British",
+   "gender": "male",
+   "grade": "C",
+   "traits": "🚹",
+   "file": "bm_george.mp3",
+   "segments": [
+    [
+     0.3,
+     5.395
+    ],
+    [
+     5.995,
+     11.315
+    ],
+    [
+     11.915,
+     17.17
+    ],
+    [
+     17.77,
+     22.01
+    ],
+    [
+     22.61,
+     28.265
+    ],
+    [
+     28.865,
+     33.925
+    ],
+    [
+     34.525,
+     40.71
+    ],
+    [
+     41.31,
+     46.35
+    ],
+    [
+     46.95,
+     50.2
+    ],
+    [
+     50.8,
+     56.06
+    ],
+    [
+     56.66,
+     61.185
+    ],
+    [
+     61.785,
+     66.58
+    ],
+    [
+     67.18,
+     71.775
+    ]
+   ],
+   "length": 72.37
+  },
+  {
+   "id": "bm_lewis",
+   "accent": "British",
+   "gender": "male",
+   "grade": "D+",
+   "traits": "🚹",
+   "file": "bm_lewis.mp3",
+   "segments": [
+    [
+     0.3,
+     5.43
+    ],
+    [
+     6.03,
+     11.28
+    ],
+    [
+     11.88,
+     16.905
+    ],
+    [
+     17.505,
+     21.49
+    ],
+    [
+     22.09,
+     27.79
+    ],
+    [
+     28.39,
+     33.155
+    ],
+    [
+     33.755,
+     39.84
+    ],
+    [
+     40.44,
+     45.315
+    ],
+    [
+     45.915,
+     49.055
+    ],
+    [
+     49.655,
+     54.69
+    ],
+    [
+     55.29,
+     59.495
+    ],
+    [
+     60.095,
+     64.57
+    ],
+    [
+     65.17,
+     69.43
+    ]
+   ],
+   "length": 70.03
+  }
+ ],
+ "gap": 0.6,
+ "speed": 1.0,
+ "quindar": false,
+ "levelled": true,
+ "made": {
+  "model": "hexgrad/Kokoro-82M",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "kokoro": "0.9.4"
+ }
+}
