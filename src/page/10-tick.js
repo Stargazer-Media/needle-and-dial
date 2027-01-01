@@ -73,6 +73,7 @@ function stallCheck(t) {
   if (!sched && !fill) return; // the scheduled recording, or the filler standing in for it
   const key = fill ? PLAY.key + '|' + A.src : PLAY.key, n = A.stalls[key] = (A.stalls[key] || 0) + 1, waited = (t - A.waitAt) / 1000;
   A.waitAt = 0;
+  if (n === 3) fault('slow');
   if (n > 2) return;
   dlog(`retry ${n}: stalled ${waited.toFixed(1)} s, asking for the recording again`);
   if (fill) { const { it, at } = FILL.cur, src = A.src; A.src = ''; return carry(src, 'media', at, 0, false, `${PLAY.S.call} filler ${it.k}${it.t ? ' “' + it.t + '”' : ''} again`, it); }

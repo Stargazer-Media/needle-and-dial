@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
-# Keeps one GitHub issue, by its label, for a check that looks weeks ahead and runs again and again: the nightly
-# rehearsal (tools/rehearse.py; audit T17) and the count of the weeks left (tools/weeks_left.py; audit O21). The issue
-# opens when the check finds something, and always holds its latest report. A comment, which emails the repository's
-# watchers, is added only when the title changes, so finding again what the night before found sends nothing. Once the
-# check finds nothing, a comment says so and the issue closes.
+# Keeps one GitHub issue, by its label, for a check that runs again and again: the nightly rehearsal of the weeks ahead
+# (tools/rehearse.py; audit T17), the count of the weeks left (tools/weeks_left.py; audit O21) and the radio's error
+# reports (tools/faults.py). The issue opens when the check finds something, and always holds its latest report. A comment,
+# which emails the repository's watchers, is added only when the title changes, so finding again what the time before found
+# sends nothing. Once the check finds nothing, a comment says so and the issue closes.
 #
 #   STATUS=... TITLE=... bash tools/watch_issue.sh LABEL "what the label means" dist/REPORT.md
 #

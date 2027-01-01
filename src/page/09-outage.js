@@ -8,7 +8,7 @@
 const OUTAGE = { fails: [], since: 0, why: '', probing: false, said: 0 }; // said: when the station last asked listeners to stand by
 const archiveDown = () => OUTAGE.since > 0;
 const fromArchive = (src) => /^https:\/\/archive\.org\//.test(src || '');
-function outage(why) { if (OUTAGE.since) return; OUTAGE.since = nowS(); OUTAGE.why = why; dlog('the Archive looks out of reach: ' + why); render(); }
+function outage(why) { if (OUTAGE.since) return; OUTAGE.since = nowS(); OUTAGE.why = why; dlog('the Archive looks out of reach: ' + why); fault('archive'); render(); }
 function archiveFailed(src) {
   if (!fromArchive(src)) return;
   if (navigator.onLine === false) return outage('this device is offline');
@@ -72,6 +72,7 @@ function onError() {
   const err = A.el.error;
   if (!R.on || !err) return;
   dlog(`load error ${err.code}${err.message ? ': ' + err.message : ''} (${A.kind})`);
+  if (A.kind !== 'media') fault('sound', `${A.kind} ${err.code}`);
   if (A.kind === 'silence' || A.kind === 'loading') return;
   if (A.piece) return pieceRefused();
   if (A.kind === 'standby') return bridge();
@@ -85,6 +86,7 @@ function onError() {
     A.retryKey = PLAY.key; A.retryAt = n <= 2 ? nowS() + 8 : 0;
     if (n > 2) {
       TROUBLE = troubleFor(PLAY.S, PLAY.seg, PLAY.seg.t);
+      fault('recording', `${PLAY.S.key} ${err.code} ${PLAY.seg.id}/${PLAY.seg.f}`);
       BAD.add(A.src); return startFiller('it would not load');
     }
     TROUBLE = 'Technical difficulties: this recording would not load. Please stand by.';

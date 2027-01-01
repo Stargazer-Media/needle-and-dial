@@ -63,7 +63,7 @@ APP.addEventListener('change', () => pagesApart(R.on)); // a tab can move into t
 let warmT = 0;
 function power(on) {
   on = on === undefined ? !R.on : on;
-  if (on && !A.ctx) { try { initAudio(); } catch (e) { $('#card').innerHTML = '<div class="trouble">This browser could not start audio.</div>'; dlog('audio failed to start: ' + e); return; } }
+  if (on && !A.ctx) { try { initAudio(); } catch (e) { $('#card').innerHTML = '<div class="trouble">This browser could not start audio.</div>'; dlog('audio failed to start: ' + e); fault('sound', `start ${e && e.name}`); return; } }
   R.on = on; $('#radio').dataset.on = on; $('#power').setAttribute('aria-pressed', on);
   if (on) {
     ASKED = null; SLEEP.touched = nowS(); SLEEP.from = SLEEP.offAt = 0;

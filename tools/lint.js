@@ -44,8 +44,8 @@ function served() {
     const t = espree.tokenize(code, { ecmaVersion: 'latest', sourceType: 'script', ecmaFeatures: { globalReturn: true }, comment: true });
     return [t.map((x) => `${x.type} ${x.value}`), t.comments.length];
   };
-  const own = [...template().matchAll(/<script>([^]*?)<\/script>/g)].map((m) => m[1]), wrong = own.length === 2 ? [] : [`the template has ${own.length} scripts of its own, not two`];
-  for (const [name, code] of [["the head's script", own[0]], ["the page's script", own[1]], ['the engine', require('../src/engine').SOURCE]]) {
+  const own = [...template().matchAll(/<script>([^]*?)<\/script>/g)].map((m) => m[1]).filter((x) => x.trim() !== '__FAULTS__'), wrong = own.length === 2 ? [] : [`the template has ${own.length} scripts of its own, not two`];
+  for (const [name, code] of [["the head's script", own[0]], ["the page's script", own[1]], ['the engine', require('../src/engine').SOURCE], ...['src/faults.js', 'src/count.js'].map((f) => [f, fs.readFileSync(path.join(ROOT, f), 'utf8')])]) {
     const [was] = read(code);
     try {
       const [now, left] = read(bare(code)), n = was.findIndex((x, i) => x !== now[i]);
