@@ -57,7 +57,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const came = async (v, n = 1) => { for (const t = Date.now(); v.visits.length < n && Date.now() - t < 10000;) await sleep(50); await sleep(400); return v.visits.length === n; };
   const right = ({ token, spa, state, at, from }, where, by = '') => token === TOKEN && spa === false && state === 'complete' && at === where && from === by;
 
-  for (const p of ['', 'about', 'updates', 'stations', 'app', 'privacy', 'terms-of-use', 'nothing/here']) one(`/${p} counts a visit, once it has loaded`, async (v) => { await v.page.goto(SITE + p); return await came(v) && right(v.visits[0], SITE + p); });
+  for (const p of ['', 'about', 'updates', 'stations', 'app', 'privacy', 'terms-of-use', 'press', 'nothing/here']) one(`/${p} counts a visit, once it has loaded`, async (v) => { await v.page.goto(SITE + p); return await came(v) && right(v.visits[0], SITE + p); });
   one("a visit by a station's address counts once, with where it came from, and leaves no note behind", async (v) => {
     await v.page.goto(FROM); await v.page.click('a'); await v.page.waitForFunction(() => window.SKY);
     if (!await came(v)) return false;

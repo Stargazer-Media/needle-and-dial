@@ -49,6 +49,9 @@ async function drag(hand, [x0, y0], [x1, y1], steps = 24) {
 // The next program in the Radio Log that hasn't begun, whose time gets the id "tried": today's or, late in the day, the first
 // that tomorrow shows. What its calendar should be told comes from the schedule itself, not from the log's own words.
 const toCome = async (page) => {
+  // The Jukebox's records come in last, and the log is drawn again with them: on a busy machine a listing picked before that
+  // was gone by the time it was pressed (2 January 2027).
+  await page.waitForFunction(() => window.SKY.STATIONS.some((S) => S.key === 'jukebox'));
   const next = () => page.evaluate(() => {
     const b = [...document.querySelectorAll('.rl-at')].find((e) => e.getClientRects().length && e.parentNode.dataset.at > Date.now() / 1000 + 90); if (!b) return null;
     b.id = 'tried'; b.scrollIntoView({ block: 'center', behavior: 'instant' });
