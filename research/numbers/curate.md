@@ -12,7 +12,7 @@ Screened: every name and title was checked against the private screen list.
 
 - 6YVOS — Studio tape · Voice Of Smoke · 1994 (34 min) `shortwave-pirate-radio-studio-recordings`
 - Altered States Radio — Studio tape · Labor Day · 1995 (44 min) `shortwave-pirate-radio-studio-recordings`
-- Amiga Computer Generated Radio — Studio tape · 1st show 18 June · 1994 (38 min) `shortwave-pirate-radio-studio-recordings`
+- Amiga Computer Generated Radio — Studio tape · 1st show June 18 · 1994 (38 min) `shortwave-pirate-radio-studio-recordings`
 - Anarchy 1 — Studio tape · Hemp (26 min) `shortwave-pirate-radio-studio-recordings`
 - Anarchy 1 — Studio tape · Noam Chomsky (30 min) `shortwave-pirate-radio-studio-recordings`
 - Anarchy 1 — Studio tape · Rock & Roll (29 min) `shortwave-pirate-radio-studio-recordings`
@@ -90,7 +90,7 @@ Screened: every name and title was checked against the private screen list.
 - Radio Doomsday — Studio tape · 4 Years To Life (24 min) `shortwave-pirate-radio-studio-recordings`
 - Radio Doomsday — Studio tape · 4th show Ross Perot (45 min) `shortwave-pirate-radio-studio-recordings`
 - Radio Doomsday — Studio tape · 5th show AIDS Awareness (45 min) `shortwave-pirate-radio-studio-recordings`
-- Radio Doomsday — Studio tape · 6th show 19 March Short Program (16 min) `shortwave-pirate-radio-studio-recordings`
+- Radio Doomsday — Studio tape · 6th show March 19 Short Program (16 min) `shortwave-pirate-radio-studio-recordings`
 - Radio Doomsday — Studio tape · 7th show (45 min) `shortwave-pirate-radio-studio-recordings`
 - Radio Doomsday — Studio tape · 9th show Suicide (43 min) `shortwave-pirate-radio-studio-recordings`
 - Radio Doomsday — Studio tape · Pirate Radio Insanity Three Take A Walk One (25 min) `shortwave-pirate-radio-studio-recordings`
