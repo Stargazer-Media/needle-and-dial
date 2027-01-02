@@ -15,9 +15,9 @@ It keeps to three rules from that roadmap:
 GitHub Pages serves files and can't count, so a small program of the site's own does, at Cloudflare: `listeners/worker.js`, a
 Worker with one Durable Object.
 
-- A radio that has stayed ten seconds on a station opens a connection to it and sends the station's key, `whodunit`. It sends
-  the next one's ten seconds after the dial has moved there, and nothing (`''`) as soon as it leaves one. Power off ends the
-  connection (`src/page/10-company.js`).
+- A radio that has stayed ten seconds on a station opens a connection to it and sends the station's key, with a word for the
+  ratings book after it, `whodunit new`. It sends the next one's ten seconds after the dial has moved there, and nothing (`''`) as
+  soon as it leaves one. Power off ends the connection (`src/page/10-company.js`).
 - The program answers `whodunit 7` to each radio on that station, every time the number changes, once a second at most.
 - Each radio sends a word a minute. One that hasn't in two and a half is dropped: a phone that loses its signal, or that
   stops the page in a pocket, says no goodbye.
@@ -26,11 +26,12 @@ Worker with one Durable Object.
 
 It counts radios, not people: one person with the radio on in two places is two.
 
-**What it knows.** Which station each connection is on, for as long as that connection lasts. It writes none of it down, its logs
-are off (`observability`, in `listeners/wrangler.jsonc`), and it never looks at an address. So there's no history of who listened
-to what, nor of how many: that would be something new, and the privacy policy would have to say so first.
+**What it knows.** Which station each connection is on, for as long as that connection lasts. What it writes down is each station's
+totals for each hour, in the owner's ratings book: [ratings.md](ratings.md). Its logs are off (`observability`, in
+`listeners/wrangler.jsonc`), and it never looks at an address. So there's no history of who listened to what: that would be something
+new, and the privacy policy would have to say so first.
 
-The same program takes the radio's error reports, which it does count and keep for a month: [faults.md](faults.md).
+The same program takes the radio's error reports, which it counts and keeps for a month: [faults.md](faults.md).
 
 **Who can use it.** It answers only pages at the site's own address. That keeps other sites out, but not somebody who writes a
 program to pass for one, who could make a number look bigger than it is.
@@ -48,7 +49,7 @@ midnight UTC, and the count is gone from the ticket until then. `ROOM`, in `list
 tries the radio's side of it in Chrome.
 
 The workflow [The listener count's program](../.github/workflows/listeners.yml) puts it on Cloudflare once a change to
-`listeners/` is merged, and then has two radios there count each other. A pull request labelled `preview` gets a copy of its
+`listeners/` is merged, and then has two radios there count each other and tries the ratings book's lock. A pull request labelled `preview` gets a copy of its
 own, `listeners-preview`, which every branch's preview uses, so trying a preview never touches the site's numbers.
 
 The key it does that with is this repository's one secret, `CLOUDFLARE_API_TOKEN`: a token of the owner's Cloudflare account,

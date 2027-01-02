@@ -35,6 +35,9 @@
    names a recording that's held: neither its identifier nor its file.
 7. Every page's footer, the radio's too, links the Archive's donate page and the site's accounts on other networks, each
    at an address on the network it names and in a tab of its own.
+8. The owner's ratings book (tools/ratings.py) has a page with one content policy, which lets in its own style and script and
+   asks nobody but the book. It says that it's private; no page links it, the feed doesn't, and the app doesn't keep it. While
+   there's a book, the privacy policy says what's in it.
 """
 import base64
 import datetime
@@ -53,6 +56,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import alerts  # noqa: E402
 from ndlib import BEACON, COUNTS, FEED, NOTE, ROOT, SEASONS, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index, week_start  # noqa: E402
+from ratings import NAME as RATINGS, SHUT, book_at  # noqa: E402
 from site_pages import (  # noqa: E402
     ARCHIVE, FINE, HOLIDAYS, IN_APP, MOVED, NAV, PAGES, POP_DAYS, about as about_page, days_of, directory as stations_page, flabel, heading,
     live_at, marked, on_the_day, picture, plainly, posts as posts_of, programs, prose, read_updates, short, stations, ticket_office, unmarked,
@@ -183,6 +187,18 @@ for name, says in (('privacy', 'Error reports'), ('terms-of-use', 'errors the ra
     check((says in texts.get(name, '')) == bool(SITE['faults']), f'{name}: what it says of error reports isn\'t what the site does (faults, in src/site.json)')
 kept = re.search(r'"KEPT": (\d+)', (ROOT / 'listeners' / 'wrangler.jsonc').read_text(encoding='utf-8'))[1]
 check(not SITE['faults'] or f'deletes the count after {kept} days' in texts['privacy'], f'privacy: the error reports\' counts are kept for {kept} days (KEPT, in listeners/wrangler.jsonc), and it says otherwise')
+
+# The ratings book, which the listener count's program keeps: what the policy says of it, and its page, which is the owner's alone.
+check(('totals for each station, hour by hour' in texts['privacy'] and "they aren't deleted" in unescape(texts['privacy']).replace('\u2019', "'")) == bool(SITE['listeners']), "privacy: what it says of each station's totals isn't what the site does (listeners/book.js)")
+if SITE['listeners']:
+    text = (DIST / f'{RATINGS}.html').read_text(encoding='utf-8')
+    p, rules = parse(text), dict((r.split(' ', 1) + [''])[:2] for m in parse(text).metas if m.get('http-equiv') == 'Content-Security-Policy' for r in m['content'].split('; '))
+    (style,), (script,) = (re.findall(rf'<{t}>(.*?)</{t}>', text, re.S) for t in ('style', 'script'))
+    want = {'default-src': "'none'", 'style-src': sha(style), 'script-src': sha(script), 'connect-src': book_at(True), 'img-src': "'self'", 'font-src': "'self'", 'manifest-src': "'self'", 'base-uri': "'none'", 'form-action': "'none'"}
+    check(rules == want and text.count('<script') == text.count('<style') == 1 and not p.bad and not p.stack, f'{RATINGS}: its policy is {rules}, for {want}; or it has more than one script or style, or tags that don\'t close as they open')
+    check(f'id="now" role="status">{typeset(SHUT)}</p>' in text and '<div class="text" id="book" hidden>' in text, f'{RATINGS}: doesn\'t say that it\'s private, or shows its figures\' places before it opens')
+    linked = [x.relative_to(DIST).as_posix() for x in [*DIST.rglob('*.html'), DIST / FEED, DIST / 'sw.js', DIST / 'app.webmanifest'] if re.search(rf'["\'/]{RATINGS}(?:\.html)?["\'#?<]', x.read_text(encoding='utf-8'))]
+    check(not linked and not p.current, f'{RATINGS}: named in {linked}, where nothing should lead to it, or in its own header')
 
 # Every page of the build, those only a preview publishes too (audit C10: its listening page asked for a font from
 # Google, and had no noindex).

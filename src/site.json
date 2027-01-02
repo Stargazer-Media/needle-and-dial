@@ -8,7 +8,7 @@
   "analytics": "ff0d539280f841b4a1c190748f1bb197",
   "analyticsNote": "The site's token at Cloudflare Web Analytics, which counts visits to the live site, without cookies (src/count.js; docs/runbook.md, \"Counting visits\"). It's no secret: every visitor's browser gets it, and Cloudflare takes a count for it only from the site's own address. An empty one stops the counting, and then the privacy policy, the terms of use and About have to stop speaking of it (tools/site_pages.py).",
   "listeners": "wss://listeners.needleanddial.workers.dev/",
-  "listenersNote": "Where the radio hears how many are listening to its station: a small program of the site's own at Cloudflare, which keeps nothing (listeners/, docs/listeners.md). An empty one takes the count off the ticket, and then the privacy policy and the terms of use have to stop speaking of it (tools/site_pages.py).",
+  "listenersNote": "Where the radio hears how many are listening to its station: a small program of the site's own at Cloudflare (listeners/, docs/listeners.md), which keeps each station's totals for each hour in the owner's ratings book (docs/ratings.md) and nothing of anybody's. An empty one takes the count off the ticket and the book's page off the site, and then the privacy policy and the terms of use have to stop speaking of it (tools/site_pages.py).",
   "faults": "https://listeners.needleanddial.workers.dev/faults",
   "faultsNote": "Where the radio's page reports its own failures, without a word of whose device it was: the same program, which counts them (listeners/faults.js, docs/faults.md). An empty one stops the reports, and then the privacy policy and the terms of use have to stop speaking of them.",
   "social": [
