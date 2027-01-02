@@ -361,6 +361,10 @@ Hours in columns under heads in black Archivo, on the station's ground. A listin
 
 Today opens at the present hour, on what's on now, and another day at 7 PM. Some forty listings show, and the hours before and after them fold behind a block that names those hours. An hour runs on from one column into the next, and a listing never does.
 
+The **time** of a program still to come is underlined, as the call letters are, and has a leaf of a calendar under it, 13px square in the key ink (the owner, 2 January 2027; `src/page/17-reminders.js`). It's a button of its own, as tall as its listing and never under 44px, and it puts the program in the listener's calendar. The leaf stands in the line that gives the program's length, where the time's column was empty, so no listing is taller for it. Under the pointer the underline of either button is 2px. What's on now, and what's over, keeps a plain time: there's nothing left to be reminded of.
+
+Pressed, it asks which calendar, on a sheet like the pop-up's, 420px wide: **Add to your calendar** at 27px (24px on phones, where that's one line), the program's title in bold, its day, time, station and length, and then the ways, each a block of the key ink: **Google Calendar**, and **Apple, Outlook, or another**, a file. An iPhone and an iPad have **Apple Calendar** in its place, and first. In a low window the two stand side by side on a sheet of 640px, so neither needs scrolling to. A way closes the sheet as it goes, except for the file, whose block then says what's left to do: "Saved. Open it to add the program". Close, Escape and a press beside the sheet go back to the time that was pressed.
+
 ### The Bar
 A line across the top of the page, in the key ink, with its buttons in stock: a newer version of the site, the presets in a link somebody shared, a preview's name. It says one thing in a sentence or two, names stations by their call letters, and its buttons say what they do (Use them, Keep mine).
 
