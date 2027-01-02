@@ -13,7 +13,7 @@
 // before the first that needs Chrome. In GitHub Actions each check is a group in the log and
 // a failure is an annotation. On the weekly Archive check's run (workflow_dispatch) the catalog builders' check
 // only warns, as before: a file measured for the first time, or again, can change what the 6925 and Jukebox
-// builders make, and the publish shouldn't wait for that. Rebuild and commit. On those runs and on a push to main four
+// builders make, and the publish shouldn't wait for that. Rebuild and commit. On those runs and on a push to main five
 // others only warn too, each with why beside it. A run started by hand on another branch holds to everything, as a pull
 // request's does: Dependabot's gets one so (.github/workflows/pip-lock.yml).
 const { spawn, spawnSync } = require('child_process');
@@ -56,6 +56,8 @@ const CHECKS = [
   ["The RSS feed: the Updates page's posts, each from its day", 'python3 tools/test_feed.py'],
   ['Every new station and major feature has its post and its pop-up', 'python3 tools/test_updates.py',
     { warnOnly: ['push', 'workflow_dispatch'], why: 'a new station or a major feature has no post on Updates, or no pop-up (docs/adding-a-station.md, "Say it\'s new"); the site is whole without one, so the publish goes on' }],
+  ["Dates have the month first: the pages, every station's titles, and what the radio says of them", 'node tools/test_dates.js',
+    { warnOnly: ['push', 'workflow_dispatch'], why: 'a date somewhere has the day before its month, or breaks across two lines; the site is whole, so the publish goes on' }],
   ['The Archive requests the station scripts make', 'python3 tools/test_archive_lib.py'],
   ["What the build writes into the page's scripts", 'python3 tools/test_page_data.py'],
   ["The page's weight: what a listener downloads before anything plays", 'python3 tools/page_weight.py'],
