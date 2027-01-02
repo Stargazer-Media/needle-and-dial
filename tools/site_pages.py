@@ -530,11 +530,12 @@ def the_app():
 # ---- The fine print ---------------------------------------------------------------------------------------------------
 # Each has the day its words last changed, by hand: both say that they get a new one when they do.
 def privacy():
-    return """<p class="lede">Needle &amp; Dial has nothing to sign up for or sign in to. It has no advertising and no cookies. We count visits to the site, but we can't tell who you are.</p><p class="asof">As of January 1, 2027.</p>
+    return """<p class="lede">Needle &amp; Dial has nothing to sign up for or sign in to. It has no advertising and no cookies. We count visits to the site, but we can't tell who you are.</p><p class="asof">As of January 2, 2027.</p>
 <h2>Counting visits</h2>
 <p>We count visits with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, which sets no cookies and keeps nothing on your device. When you open a page, Cloudflare notes which page it was, the site that led you there, your country, your browser, operating system, and type of device, and how fast the page loaded. We see only totals: how many visits there were and where they came from, but not who made them or what they listened to.</p>
 <h2>Counting listeners</h2>
-<p>While the radio is on, it tells a small program of ours which station it's tuned to, so that the card can say how many are listening there. The program runs at Cloudflare and writes none of this down: when you change the station or turn the radio off, it forgets what you were listening to.</p>
+<p>While the radio is on, it tells a small program of ours which station it's tuned to, so that the card can say how many are listening there. The program runs at Cloudflare. When you change the station or turn the radio off, it forgets what you were listening to.</p>
+<p>The program does keep totals for each station, hour by hour: how long people listened, how many times they tuned in, and the most who were listening at once. We use these totals to see which stations people listen to and when. They don't say who you are, and they aren't deleted.</p>
 <h2>Error reports</h2>
 <p>When something fails, the radio tells the same program what it was, which version of the site you have, and your browser and operating system. If it's a recording that won't load, that includes its name and the station it was on. The program adds one to a count for the day, and deletes the count after 30 days. We use these counts only to fix what's broken. They don't say who you are, and they're public, like the site's code.</p>
 <p>If your browser blocks any of this, the radio works just the same.</p>

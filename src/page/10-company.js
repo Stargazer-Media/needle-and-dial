@@ -5,7 +5,12 @@
 // among them, each time that changes. The ticket says so when there's someone else (render): never a bare one, and never
 // more than there are. Nothing waits for it. Where it's blocked, full or gone, the radio plays on and says nothing of it.
 const COMPANY = __LISTENERS__; // the program's address, and the site's, which alone it answers (listeners, in src/site.json); or null for no count
-const WITH = { ws: null, at: '', since: 0, said: '', n: 0, beat: 0, heard: 0, next: 0, tries: 0 }; // times in seconds, by nowS: it goes on while a device sleeps
+const WITH = { ws: null, at: '', since: 0, said: '', n: 0, beat: 0, heard: 0, next: 0, tries: 0, told: 0 }; // times in seconds, by nowS: it goes on while a device sleeps
+// The program also keeps each station's totals for each hour, the ratings book (docs/ratings.md): how long it was listened to and
+// how many times somebody tuned it in. So a radio says whether it has just been tuned in, or says so again on a connection made
+// anew. The owner's own, which the book's page marks, says neither, and is left out of it.
+const OWN = 'needle-dial.own', owners = () => { try { return !!localStorage.getItem(OWN); } catch (e) { return false; } };
+addEventListener('storage', (e) => { if (e.key === OWN) WITH.said = ''; }); // marked while the radio's on: it says its station over
 // From every tick, and when the power goes off. A station is told of a radio that has stayed ten seconds, so a dial on its
 // way past counts nowhere, and that it has gone as soon as it has, or as the phone has paused it.
 function company() {
@@ -17,7 +22,10 @@ function company() {
   if (!ws) { if (say && t >= WITH.next) together(t); return; }
   if (t - WITH.heard > 150) { lost(t); ws.close(); return; } // not a word from it, not even back to the one a minute below: the connection's dead, or never came
   if (ws.readyState !== 1) return;
-  if (say !== WITH.said) { WITH.said = say; WITH.n = 0; ws.send(say); }
+  if (say !== WITH.said) {
+    WITH.said = say; WITH.n = 0; ws.send(say && !owners() ? `${say} ${WITH.told === WITH.since ? 'again' : 'new'}` : say);
+    if (say) WITH.told = WITH.since;
+  }
   if (t - WITH.beat >= 60) { WITH.beat = t; ws.send('here'); } // still here: it lets go of a radio it hasn't heard from in two and a half minutes
 }
 function apart() { WITH.ws = null; WITH.said = ''; WITH.n = 0; }

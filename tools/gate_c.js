@@ -334,10 +334,10 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   }
 
   // ---- The pages beside the radio (audit T11, 8 Dec 2026): About, Updates, Stations with its lists open, the app's, the
-  // fine print's two, Press, and the one for an address the site doesn't have, through the same axe-core rules on a desktop and a phone,
-  // light and dark, with no sideways scroll, no script error and nothing below the footer. tools/test_site_pages.py checks their
-  // links, policy and counts; this, that they stay usable.
-  const BESIDE = ['about', 'updates', 'stations', 'app', 'privacy', 'terms-of-use', 'press', '404'];
+  // fine print's two, Press, the one for an address the site doesn't have, and the ratings book's, shut (tools/test_ratings.js
+  // opens it), through the same axe-core rules on a desktop and a phone, light and dark, with no sideways scroll, no script
+  // error and nothing below the footer. tools/test_site_pages.py checks their links, policy and counts; this, that they stay usable.
+  const BESIDE = ['about', 'updates', 'stations', 'app', 'privacy', 'terms-of-use', 'press', '404', 'ratings'];
   for (const name of BESIDE) {
     for (const [w, h] of [[1440, 900], [360, 740]]) {
       for (const scheme of ['light', 'dark']) {
