@@ -96,6 +96,14 @@
     "In the evening, shows air on the nights they were originally broadcast. Tune in to Laugh Line 1240 on Tuesdays at 9 PM Eastern for *Amos 'n' Andy*, 9:30 for *Fibber McGee and Molly*, 10 for *Bob Hope*, and 10:30 for *Red Skelton*.",
     "Studio audience not included."],
    "popup": {"id": "classics", "title": "The big names of old-time radio", "stations": ["laugh", "whodunit", "midnight", "rocket", "saddle"], "text": "Over 100 classic shows join five stations. Laugh Line has *Fibber McGee and Molly*, *Bob Hope*, and *Burns and Allen*. Whodunit has *Sherlock Holmes*, Midnight has *The Shadow*, Rocket has *Superman*, and Prairie has *The Cisco Kid*. In the evening they air on the nights they had back then."}},
+  {"date": "2027-01-03", "title": "Put a program on your calendar",
+   "picture": {"name": "calendar", "alt": "\"Tonight at 8:00.\" The time is underlined and has a little calendar under it, as in the Radio Log. The words stand beside the building of WGHO, Midnight 760: a haunted house."},
+   "text": [
+    "Our programs start on time, whether or not you're there. Now your calendar can remind you.",
+    "In the [Radio Log](./#log), a program that hasn't started yet has a little calendar under its time. Press it to add the program to Google Calendar, Apple Calendar, Outlook, or just about any other. The entry has a link that opens the radio on the right station.",
+    "In the 1930s, listeners bought a weekly magazine, [*Radio Guide*](https://worldradiohistory.com/Radio_Guide_Master_Page.htm), to find out what was on and when. You can still read old issues online, and some of the shows in them are on our dial.",
+    "Mark your calendars."],
+   "popup": {"id": "calendar", "title": "Mark your calendar", "text": "Our programs start on time, whether or not you're there. In the Radio Log, press a time with a little calendar under it to add the program to your own calendar. The entry has a link that opens the radio on the right station.", "link": ["See the Radio Log", "#log"]}},
   {"date": "2027-01-02", "title": "See what just played",
    "picture": {"name": "played", "alt": "\"What was that song?\" The words stand beside the building of WJBX, The Jukebox 1170: a jukebox."},
    "text": [
