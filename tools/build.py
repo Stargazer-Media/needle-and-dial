@@ -14,6 +14,7 @@ dist/audio/news/  the newscasts and the stations' weather that the page's weeks 
 dist/fonts/       the page's fonts (fonts/), self-hosted
 dist/about.html, updates.html, stations.html, app.html, privacy.html, terms-of-use.html, 404.html  the site's pages beside the
                  radio (tools/site_pages.py)
+dist/ratings.html  the owner's ratings book, which opens with its key alone and which no page links (tools/ratings.py)
 dist/feed.xml, feed.css, favicon.ico  the Updates page's posts, for an RSS reader, and how a browser shows them (tools/feed.py)
 dist/app.webmanifest, sw.js  what makes the site an app a phone or computer can install (tools/app.py)
 
@@ -46,6 +47,7 @@ import alerts  # noqa: E402
 import page_weight  # noqa: E402
 import promos  # noqa: E402
 from ndlib import BREAK, EPOCH, GAP, ROOT, SITE, SNAPSHOTS, TABLE, bare, catalog_levels, crate_levels, date_week, engine_source, fault_script, fields_of, fill_page, follow, head_catalog, head_tags, in_effect, lean, load_snapshots, news_files, no_lineup, on_dial, page_css, page_template, poster_css, script_json, snapshot_hash, weather_files, talk_week, week_date, week_index, week_start, with_counter, with_policy
+from ratings import write_ratings  # noqa: E402
 from site_pages import popups, write_pages  # noqa: E402
 from feed import write_feed  # noqa: E402
 
@@ -436,6 +438,8 @@ if not HOST.endswith('.github.io'):
 (ROOT / 'dist' / 'index.html').write_text(html, encoding='utf-8')
 # Beside it, the site's pages (tools/site_pages.py, 6 Dec 2026): About, Updates, Stations, the app's and the fine print.
 PAGE_BYTES = write_pages(ROOT / 'dist', live=not BRANCH)
+# And the owner's, the ratings book (tools/ratings.py), which opens with its key alone.
+write_ratings(ROOT / 'dist', live=not BRANCH)
 # And its feed, the Updates page's posts for an RSS reader (tools/feed.py).
 FEED_POSTS = write_feed(ROOT / 'dist')
 # Last, what makes the site an app (tools/app.py), as it lists each file above that the installed app keeps.

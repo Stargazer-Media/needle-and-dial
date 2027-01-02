@@ -41,8 +41,8 @@ const put = spawnSync('node_modules/.bin/wrangler', ['deploy', '--name', name], 
 console.log(clean(put.stdout + put.stderr).trim());
 if (put.status !== 0) stop("Cloudflare didn't take the program: the lines above say why");
 
-// Two radios on a station that isn't one, and each is told of two; and the error reports' counts, for whoever asks. A new
-// address takes a few minutes to answer.
+// Two radios on a station that isn't one, and each is told of two; the error reports' counts, for whoever asks; and the ratings
+// book, which stays shut to whoever hasn't its key. A new address takes a few minutes to answer.
 const radio = () => new Promise((ok, no) => {
   const ws = new WebSocket(at, { headers: { origin: new URL(url).origin } }), t = setTimeout(() => { ws.close(); no(new Error('no answer')); }, 15000);
   ws.onopen = () => ws.send('test'); ws.onerror = () => { clearTimeout(t); no(new Error('no connection')); };
@@ -52,10 +52,14 @@ const counts = async () => {
   const r = await fetch(`${at.replace('wss', 'https')}faults`, { signal: AbortSignal.timeout(15000) });
   if (!r.ok || !Array.isArray((await r.json()).faults)) throw new Error(`no counts of the error reports: HTTP ${r.status}`);
 };
+const shut = async () => {
+  const r = await fetch(`${at.replace('wss', 'https')}book`, { method: 'POST', headers: { origin: new URL(url).origin }, body: '{"key":"none","from":0,"to":1}', signal: AbortSignal.timeout(15000) });
+  if (r.status !== 403) throw new Error(`the ratings book isn't shut to whoever hasn't its key: HTTP ${r.status}`);
+};
 for (let n = 1; ; n++) {
-  const wrong = (await Promise.allSettled([radio(), radio(), counts()])).find((x) => x.status !== 'fulfilled');
+  const wrong = (await Promise.allSettled([radio(), radio(), counts(), shut()])).find((x) => x.status !== 'fulfilled');
   if (!wrong) break;
   if (n === 20) stop(`it's there, but ${at} doesn't do as it should: ${wrong.reason.message}`);
   await sleep(15000);
 }
-console.log(`It counts: two radios at ${at} were each told of two, and it gives the counts of the error reports.`);
+console.log(`It counts: two radios at ${at} were each told of two, it gives the counts of the error reports, and the ratings book is shut to whoever hasn't its key.`);

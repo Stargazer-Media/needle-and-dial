@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 // Everything CI runs, in CI's order (audit T7), so a pass here is a pass there. npm run ci runs the whole list. CI runs
-// it in two jobs side by side (audit O20): npm test is the list without the nine checks that need Chrome (the report
-// form, the visit counter, the listener count, the error reports, the app, the controls, the pop-ups, the playback checks and
-// Gate C), and npm run test:chrome the build and those nine. Before any of them: npm ci, and Ruff (tools/lint.js says how).
+// it in two jobs side by side (audit O20): npm test is the list without the ten checks that need Chrome (the report
+// form, the visit counter, the listener count, the ratings book's page, the error reports, the app, the controls, the pop-ups,
+// the playback checks and Gate C), and npm run test:chrome the build and those ten. Before any of them: npm ci, and Ruff
+// (tools/lint.js says how).
 //
 //   npm run ci                         (node tools/ci.js)
 //   npm test                           (node tools/ci.js --quick)
@@ -80,6 +81,7 @@ const CHECKS = [
   ['Report form', 'node tools/test_report_form.js', { chrome: true }],
   ['The visit counter: once a visit, on the live site alone, and never in the radio\'s way', 'node tools/test_count.js', { chrome: true }],
   ['The listener count: what a radio tells it, what the ticket says, and the radio without it', 'node tools/test_listeners.js', { chrome: true }],
+  ["The ratings book's page: shut without its key, and its figures by day, by week and by station", 'node tools/test_ratings.js', { chrome: true }],
   ["The radio's error reports: what it tells of a failure, when, and nothing of whose it is", 'node tools/test_faults.js', { chrome: true }],
   ['The site as an app: put on a device, opened offline, kept up to date', 'node tools/test_app.js', { chrome: true }],
   ['The radio in the hand: its controls, the ways around the site and the first screen\'s fit', 'node tools/test_controls.js', { chrome: true }],
@@ -152,5 +154,5 @@ for (const [, name, secs] of done.filter(([, n]) => !(n in USUAL))) console.log(
 const failed = done.some(([s]) => s === 'FAIL'), warned = done.filter(([s]) => s === 'warn').length;
 console.log('\n' + done.map(([s, name, secs]) => `${s.padEnd(4)}  ${name}  (${secs} s${USUAL[name] ? `, usually ${USUAL[name]}` : ''})`).join('\n'));
 const left = list.length - done.length;
-console.log(failed ? `stopped at a failure${left ? `; ${left} not run` : ''}` : `all ${done.length} passed${warned ? `, ${warned} with a warning only` : ''}${quick ? ' (without the nine that need Chrome: npm run test:chrome)' : chrome ? ' (the build and the nine that need Chrome; npm test has the rest)' : ''}`);
+console.log(failed ? `stopped at a failure${left ? `; ${left} not run` : ''}` : `all ${done.length} passed${warned ? `, ${warned} with a warning only` : ''}${quick ? ' (without the ten that need Chrome: npm run test:chrome)' : chrome ? ' (the build and the ten that need Chrome; npm test has the rest)' : ''}`);
 process.exitCode = failed ? 1 : 0;

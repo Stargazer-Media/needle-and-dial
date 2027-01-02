@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "MPL-2.0",
-  "description": "The listener count, and the radio's error reports: a small program that runs at Cloudflare (docs/listeners.md, docs/faults.md).",
+  "description": "The listener count, the ratings book and the radio's error reports: a small program that runs at Cloudflare (docs/listeners.md, docs/ratings.md, docs/faults.md).",
   "type": "module",
   "scripts": {
     "test": "node test.js"
