@@ -6,9 +6,9 @@ Ed Foster, James Ross"), each collector in a way of their own. What the names ge
 fixes.json, by item and file. The hours are London's: names that go by Holland's clock are set to it (hollands, london).
 
 Read by build.py, from the items amfm.py read whole (research/library/pirates_whole_*.json.gz). Caroline, Northsea and
-Atlantis were in Dutch for part of the day; those programs stay with the rest of each ship's until they have a station of
-their own, and are marked (nl), so that they can be moved to it. The stations that were in Dutch alone, Veronica, Mi Amigo
-and Monique, wait for it. Nothing is left out for what is said on it (all three the owner's calls, 27 Dec 2026).
+Atlantis were in Dutch for part of the day; those programs stay with the rest of each ship's, and are marked (nl), which
+their titles say. The stations that were in Dutch alone, Veronica, Mi Amigo and Monique, are on 1562 (research/dutch). Nothing
+is left out for what is said on it (all three the owner's calls, 27 Dec 2026 and 1 Jan 2027).
 """
 import datetime
 import glob

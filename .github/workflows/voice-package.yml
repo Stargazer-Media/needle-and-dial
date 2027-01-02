@@ -1,7 +1,7 @@
-# Records each station's announcements (tools/voices/scripts.txt) in its chosen Kokoro voice, one MP3 per
-# line levelled to the programs' loudness, and puts them on the voice-package branch, which holds nothing
+# Records each station's announcements (tools/voices/scripts.txt) in its announcer's voice, Kokoro's or, for 1562, which
+# speaks Dutch, Kitten TTS's, one MP3 per line levelled to the programs' loudness, and puts them on the voice-package branch, which holds nothing
 # but the latest recording (each run replaces it), for the review page and, once approved, the site. The recording
-# holds a token that can only read, with its packages pinned by hash (requirements/voices.txt) and the model at the
+# holds a token that can only read, with its packages pinned by hash (requirements/voices.txt) and each model at the
 # commit tools/voices/model.py pins, which each new take records (audit D2); the last job
 # (save-results.yml) replaces the branch.
 name: Voice package
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Install Kokoro, on the CPU
+      - name: Install the voices, on the CPU
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
           pip install -q --require-hashes -r requirements/voices.txt

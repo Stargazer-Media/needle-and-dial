@@ -12,8 +12,8 @@
 # One workflow for every library (audit M4, 4 Dec 2026): it was four near-identical copies, one a station, and a fix
 # to one never reached the others. The Christmas picks' files are looked up first by christmas-details.yml.
 #
-# And every Tuesday, 87.9's and 558's coming weeks (the pirates library): some 300 hours a week, more than Saturday's
-# Archive check could measure in its hour. It looks three weeks ahead, so a run that GitHub skips loses nothing.
+# And every Tuesday, 87.9's, 558's, 94.5's and 1562's coming weeks (the pirates library): some 600 hours a week, more than
+# Saturday's Archive check could measure in its hour. It looks three weeks ahead, so a run that GitHub skips loses nothing.
 name: Measure a library
 
 on:
@@ -26,14 +26,15 @@ on:
         description: >-
           catalog: every file the stations play, from catalog/ as it stands; numbers: 6925's whole library; jukebox: the
           Jukebox's whole library; gramophone: the Gramophone's whole library, its Sunday hour's records and every
-          year's; holiday: the Christmas and New Year's programs; easter: Easter's; otr: the old-time radio stations'
+          year's; fm945: all that 94.5 has laid out; holiday: the Christmas and New Year's programs; easter: Easter's;
+          otr: the old-time radio stations'
           whole libraries, not only a week's crate; storytime: Story Hour's whole library; more: every copy of the series
           the owner asked for more of (research/library/more.json); spots: the commercials and announcements for WEMP's,
           KOTW's and the old-time radio stations' breaks; kotw: the recordings of the weeks being drafted for KOTW
-          (research/kotw/clocks_sample.json), and those chosen for 840's Easter; pirates: what 87.9 and 558 play in the next
-          three weeks
+          (research/kotw/clocks_sample.json), and those chosen for 840's Easter; pirates: what 87.9, 558, 94.5 and 1562 play in
+          the next three weeks
         type: choice
-        options: [catalog, numbers, jukebox, gramophone, holiday, easter, otr, storytime, more, spots, kotw, pirates]
+        options: [catalog, numbers, jukebox, gramophone, fm945, holiday, easter, otr, storytime, more, spots, kotw, pirates]
         default: catalog
 
 permissions:

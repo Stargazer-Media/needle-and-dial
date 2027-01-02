@@ -122,6 +122,9 @@ p{position:absolute;left:52px;top:306px;margin:0;font-weight:700;font-size:37px;
 // what it says beside it (mark, say): the site's own logo or RSS's, printed as a building is, or a station's building. By
 // night every one is another print, as everything on the site is.
 const POST = { w: 1200, h: 600, band: 86 };
+const ALL = { across: 7, h: 200 }; // the welcome's: seven posters across and three down, and the site's own in what the stations leave of the last row
+const allAt = (i) => ({ x: Math.round((i % ALL.across) * POST.w / ALL.across), y: Math.floor(i / ALL.across) * ALL.h });
+const allWide = (i) => (i < STATIONS.length ? allAt(i % ALL.across + 1).x || POST.w : POST.w) - allAt(i).x;
 const TALLY = 'M3 1.5L3.6 13.5M7.9 1.5L7.7 13.5M11.7 1.5L12.5 13.5M17 1.5L16.1 13.5M1 11.5L20.2 3.5M25.6 1.5L26.2 13.5M30.5 1.5L30.3 13.5'; // seven, as the ticket has them (src/page/10-company.js)
 const POSTS = {
   rss: { mark: 'rss' },
@@ -131,6 +134,8 @@ const POSTS = {
   listeners: { mark: 'laugh', say: `<svg style="position:absolute;left:50px;top:66px" width="403" height="190" viewBox="0 0 31.8 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${TALLY}"/></svg><h1 style="top:296px;font-size:94px">7 listening</h1>` },
   welcome: { all: true },
   840: { on: [['kotw', '', 'Sunrise to sunset'], ['wemp', '', 'Sunset to sunrise']], plate: '840 <i>AM</i>' },
+  land: { mark: 'fm945', say: '<h1 style="top:52px;font-size:170px">Hold<br>tight.</h1>' }, // what its DJs say to whoever is listening
+  dutch: { mark: 'am1562', say: '<h1 style="top:52px;font-size:124px">Uw radio<br>is niet<br>kapot.</h1>' }, // "your radio isn't broken", as its announcer says
   // The weather those stations give on the day itself, 11 January (weather/): the day's high, and what the air was full of
   weather: { on: [['whodunit', 'New York, 1954', '21°', 'snow'], ['storytime', 'New York, 1915', '36°'], ['mission', 'Houston, 1971', '77°', 'fog']] },
   launch: { mark: 'logo', say: '<h1>Needle<br>&amp; Dial</h1><p>Radio from the Internet Archive</p>' },
@@ -151,17 +156,17 @@ function postCard(name, night) {
   const inks = (S) => (night ? { ground: S.inks[3], call: lifted(S.inks[0]), key: lifted(S.inks[0]) } : { ground: S.inks[0], call: S.inks[S.lead || 1], key: S.inks[3] });
   const letters = (S) => `background:${inks(S).call};-webkit-mask-image:url(${data('image/svg+xml', ROOT, 'posters', S.key + '-call.svg')})`;
   const on = P.all ? [...STATIONS.map((S) => [S.key]), ['logo']] : (P.on || []).map((x) => (Array.isArray(x) ? x : [x, '', String(byKey(x).f)])).map(([key, say, ...x]) => [key, say || (P.on && P.on.length < 4 ? nameOf(byKey(key)) : ''), ...x]);
-  const w = P.all ? 200 : POST.w / on.length, few = on.length < 4;
+  const w = POST.w / on.length, few = on.length < 4, name1 = allWide(STATIONS.length) - 200; // the room beside the logo in the welcome's last tile
   const one = byKey(P.mark); // whose poster it is, where it's a station's
   const body = P.mark ? `<div class="mark" style="background:${pic(name)}${one ? `;color:${inks(one).key}` : ''}">${P.say || ''}${one ? `<i class="call" style="${letters(one)}"></i>` : ''}</div>`
-    : P.all ? on.map(([key], i) => `<div class="tile" style="left:${(i % 6) * w}px;top:${Math.floor(i / 6) * w}px;background:${pic(`${name}-${key}`)}">${key === 'logo' ? '' : `<i class="call" style="${letters(byKey(key))}"></i>`}</div>`).join('')
+    : P.all ? on.map(([key], i) => `<div class="tile" style="left:${allAt(i).x}px;top:${allAt(i).y}px;width:${allWide(i)}px;background:${pic(`${name}-${key}`)}">${key !== 'logo' ? `<i class="call" style="${letters(byKey(key))}"></i>` : name1 > 100 ? `<b style="font-size:${Math.round(name1 / 4.4)}px">Needle<br>&amp; Dial</b>` : ''}</div>`).join('')
       : on.map(([key, say, foot, kind], i) => { const S = byKey(key), I = inks(S); return `<div class="col" style="left:${i * w}px;color:${I.key};background:${pic(`${name}-${key}`)}">${kind === 'snow' ? snow(w, paper) : ''}<i class="call" style="${letters(S)}"></i><b>${say}</b><span style="background:${I.key};color:${I.ground}">${esc(foot)}</span></div>`; }).join('') + (P.plate ? `<div class="plate" style="background:${paper};color:${byKey(on[0][0]).inks[3]}">${P.plate}</div>` : '');
   return `<!doctype html><meta charset="utf-8"><style>${TYPE}
 body{width:${POST.w}px;height:${POST.h}px}.col,.tile{position:absolute;overflow:hidden}.call{position:absolute;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
 .col{top:0;width:${w}px;height:${POST.h}px}.col .call{left:${few ? 40 : 24}px;top:36px;width:${few ? Math.min(w - 80, 360) : w - 48}px;height:${few ? 92 : 58}px}
 .col b{position:absolute;left:40px;top:142px;font-weight:800;font-stretch:108%;font-size:40px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
 .col span{position:absolute;inset:auto 0 0;height:${POST.band}px;display:grid;place-items:center;font-weight:900;font-stretch:118%;font-size:50px;line-height:1;letter-spacing:-.04em}
-.tile{width:${w}px;height:${w}px}.tile .call{left:12px;top:12px;width:112px;height:30px}
+.tile{height:${ALL.h}px}.tile .call{left:12px;top:12px;width:112px;height:30px}.tile b{position:absolute;left:190px;top:50%;transform:translateY(-50%);font-weight:900;font-stretch:125%;line-height:.86;letter-spacing:-.055em;color:${night ? lifted(LOGO[0]) : LOGO[3]}}
 .plate{position:absolute;left:50%;top:${few ? 236 : 126}px;transform:translateX(-50%);padding:14px 26px 17px;font-weight:900;font-stretch:118%;font-size:96px;line-height:.9;letter-spacing:-.045em;white-space:nowrap}.plate i{font-style:normal;font-size:.5em}
 .mark{position:absolute;inset:0;color:${night ? lifted(LOGO[0]) : LOGO[3]}}.mark h1{position:absolute;left:44px;top:120px;margin:0;font-weight:900;font-stretch:125%;font-size:140px;line-height:.86;letter-spacing:-.055em}.mark .call{left:50px;bottom:44px;width:300px;height:64px;-webkit-mask-position:0 100%}.mark p{position:absolute;left:52px;top:380px;margin:0;font-weight:700;font-size:40px;line-height:1.2;letter-spacing:-.015em}
 </style>${body}`;
@@ -171,7 +176,7 @@ body{width:${POST.w}px;height:${POST.h}px}.col,.tile{position:absolute;overflow:
 function postPrints(name, night) {
   const P = POSTS[name], end = night ? '-night' : '', foot = POST.h - POST.band;
   if (P.mark) return [[name + end, P.mark, [POST.w, POST.h], P.mark === 'rss' ? [340, 40, 520] : [652, 34, 520], 8, night, false]];
-  if (P.all) return [...STATIONS.map((S) => S.key), 'logo'].map((key) => [`${name}-${key}${end}`, key, [200, 200], key === 'logo' ? [14, 14, 172] : [28, 42, 158], 4, night, false]);
+  if (P.all) return [...STATIONS.map((S) => S.key), 'logo'].map((key, i) => [`${name}-${key}${end}`, key, [allWide(i), ALL.h], key === 'logo' ? [14, 14, 172] : [7, 42, 158], 4, night, false]);
   const w = POST.w / P.on.length, side = Math.min(w - 8, 318); // under its two lines of lettering
   return P.on.map((x) => (Array.isArray(x) ? x : [x])).map(([key, , , sky]) => [`${name}-${key}${end}`, key, [w, POST.h], [(w - side) / 2, foot - side * .994, side], side > 300 ? 6 : 4.8, night, sky === 'fog']);
 }
