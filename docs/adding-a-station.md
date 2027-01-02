@@ -85,6 +85,8 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
   [workflows.md](workflows.md)).
 - [ ] Its update in `src/updates.json`, dated its first day: its post on Updates, which the owner reads first, and its
   pop-up. [Say it's new](#say-its-new), below, says how. CI fails without it.
+- [ ] The press page, brought up to date: its pictures of the radio, and a line on the station if a writer would want one
+  ([how](#on-the-press-page)).
 - [ ] Merge. Saturday's draft takes the catalog as it stands, so the station airs from the Monday after.
 - [ ] To bring it into a week already drafted: `python3 tools/snapshot.py --add <key> --week <Monday>`, which leaves
   every other station as drafted (see [runbook.md](runbook.md)).
@@ -102,6 +104,8 @@ for either:
 
 Both are written with the station or the feature and go in with it, in the same pull request, as one update in
 `src/updates.json`: a `date`, a `title`, its `text` (a paragraph, or a list of them), its `picture` and its `popup`.
+
+By a third order, it goes [on the press page](#on-the-press-page) too, where a writer would want to know of it.
 
 **The owner reads the post before the merge.** Paste its words in the thread, for him to copy and rewrite, with a picture of
 it on the page ("The posts should be drafted before going live/being scheduled so I can review them and modify if
@@ -188,3 +192,18 @@ Before it goes on the site:
   `clarify` pass is for the words and its `polish` pass for the whole. A new layout, as the first two and the first
   three to share a box were, gets its `critique` too, whose reviewer comes to them fresh: the first one saw that on a phone held
   sideways nothing showed there was a second announcement, which every check here had passed.
+
+### On the press page
+
+[needleanddial.com/press](https://needleanddial.com/press) is for whoever writes about the site (`press()` in
+`tools/site_pages.py`). It's kept up to date with the dial (the owner, 2 January 2027: "remember to update the press page when we
+add new features worth mentioning, or stations"), in the pull request that brings the station or the feature:
+
+- **A new station** is counted by the build, which has its picture there as well, from the week before its first. By
+  hand: the pictures of the radio, since it's on the dial in most of them and its poster is in one. Take them again with
+  `tools/app_pictures.js press`, which says how, look at each for what was on, and put in those that changed. If there's
+  something about it that a writer would pass on, it gets a line under Worth a mention.
+- **A feature** gets a line there too, if a writer would pass it on, and where it changes how the radio looks, the
+  pictures with it in them are taken again.
+
+The owner sees a new line before the merge, as he does a post.

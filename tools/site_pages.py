@@ -441,7 +441,8 @@ def to_save(file, show, alt, caption, name=''):
 
 def press(k):
     """For writers who find the site by themselves (the owner, 29 Dec 2026), in schedule week k's terms, as About is. What it
-    counts it counts itself, a thousand at a time, and a new station makes none of the rest untrue. What's only so once 840
+    counts it counts itself, a thousand at a time. A new station, or a feature a writer would tell of, is put in by hand, its
+    line and the pictures it's in (the owner, 2 Jan 2027; docs/adding-a-station.md, "Say it's new"). What's only so once 840
     and 1562 are on the dial is left out until they're listed (stations)."""
     there = stations(k)
     on, by, (many, hours, first) = {s['key'] for s in there}, collections.Counter(s['band'] for s in there), library(k)
@@ -469,6 +470,7 @@ def press(k):
         'The Jukebox 1170 plays the records of 1900 to 1925, a year a week.',
         'am1562' in on and '1562 AM is in Dutch, and its announcer speaks nothing else.',
         'Between two stations, the poster on the screen comes apart into static.',
+        'Programs start on time, whether or not you\'re there, so the Radio Log can put one on your own calendar.',
         'No server runs the schedule. Your browser works out from the clock what\'s on and how far in it is.',
     ]
     ours = lambda name, caption, alt, kind: to_save(f'icons/press/needle-and-dial-{name}.{kind}', f'icons/press/{name}.webp', alt, caption)  # noqa: E731
