@@ -101,14 +101,16 @@ async function copyText(txt) {
   ta.remove(); if (was && was.focus) was.focus();
   return ok;
 }
-async function shareBank() {
-  const b = R.band, url = bankLink(b), btn = $('#presetShare');
-  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Needle & Dial', text: `My ${bandName(b)} presets on Needle & Dial`, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-  let said = 'Link copied';
-  if (!(await copyText(url))) { try { history.replaceState(null, '', url); } catch (e) {} said = 'The link is in the address bar'; }
-  btn.textContent = said; tell(`${said}. It sets the ${bandName(b)} presets on another phone or a friend’s.`);
-  clearTimeout(shareBank.t); shareBank.t = setTimeout(() => { btn.textContent = 'Share'; }, 2500);
+// A link, shared: on a phone by its own share sheet, elsewhere copied, or left in the address bar where a page may not copy.
+// Share on the ticket is the other (src/page/15-played.js): there its button has little room, and `beside`, next to it, steps aside for the longer words.
+async function shareLink(btn, url, text, does, beside) {
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Needle & Dial', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const ok = await copyText(url), said = ok ? 'Link copied' : 'The link is in the address bar';
+  if (!ok) try { history.replaceState(null, '', url); } catch (e) {}
+  btn.textContent = !beside ? said : ok ? 'Copied' : 'In the address bar'; if (beside) beside.hidden = !ok; tell(`${said}. ${does}`);
+  clearTimeout(shareLink.t); shareLink.t = setTimeout(() => { btn.textContent = 'Share'; if (beside) beside.hidden = false; }, 2500);
 }
+const shareBank = () => { const b = bandName(R.band); return shareLink($('#presetShare'), bankLink(R.band), `My ${b} presets on Needle & Dial`, `It sets the ${b} presets on another phone or a friend’s.`); };
 // A bank from a link: the dial shows that band, and a line at the top asks whether to use the link's presets, with Use
 // them and Keep mine; nothing is saved until Use, which offers Undo as any change to the keys does (audit S8, 8 Dec
 // 2026: the link used to replace the listener's keys as the page loaded, with 30 s to undo it). A link that isn't six
