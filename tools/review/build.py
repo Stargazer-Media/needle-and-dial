@@ -32,6 +32,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -87,11 +88,22 @@ def fresh(out):
     return out
 
 
+def on_air():
+    """What each voice is on already, as tools/voices/scripts.txt has it cast: {'bm_daniel': ['Rocket 900'], ...}."""
+    names = {s['key']: s['name'] if s['name'] == str(s['f']) else f"{s['name']} {s['f']}" for s in json.loads((ROOT / 'src/stations.json').read_text(encoding='utf-8'))['stations']}
+    out = {}
+    for news, key, voice in re.findall(r'^== (news )?(\w+) (\w+)', (ROOT / 'tools/voices/scripts.txt').read_text(encoding='utf-8'), re.M):
+        out.setdefault(voice, []).append('840’s news' if news else names.get(key, key))
+    return out
+
+
 def audition(a):
-    """Every voice reading the station's draft lines, from a render of voices.yml (the voice-audition branch)."""
-    src, w = pathlib.Path(a.src), wording('audition', a.station, a.copy)
+    """Every voice reading the station's draft lines, from a render of voices.yml (the voice-audition branch). Each says what it's
+    on already: the owner asked for that, to choose by (1 Jan 2027)."""
+    src, w, taken = pathlib.Path(a.src), wording('audition', a.station, a.copy), on_air()
     m = json.loads((src / 'manifest.json').read_text(encoding='utf-8'))
     for v in m['voices']:
+        v['on'] = taken.get(v['id'], [])
         g = GRADES.get(v['id'], '')
         if v.get('grade') and g and v['grade'] != g:
             print(f"grade differs for {v['id']}: render {v['grade']}, Kokoro's list {g}")
@@ -395,6 +407,16 @@ def alerts(a):
     print('wrote', out / 'index.html', len(rows), 'alerts')
 
 
+def english(*clips):
+    """The English of a line in another language, which scripts.txt has beside it; nothing for one in English."""
+    return {'en': ' '.join(c['en'] for c in clips)} if all(c.get('en') for c in clips) else {}
+
+
+def read_by(*stations):
+    """The models that read a recording's lines, by name: "Kokoro", or the Dutch station's."""
+    return ' and '.join(sorted({'Kitten TTS 2 Mini' if s['voice'].startswith('d') else 'Kokoro' for s in stations}))
+
+
 def heard_once(pairs):
     """Introductions, (town, year) pairs that some show has, in which every town and every year is heard: a year of its own
     for each town, then a town for each year left over, the ones heard least."""
@@ -419,9 +441,11 @@ def heard_once(pairs):
 
 
 def intros(a):
-    """A station's introductions to shows from other towns, joined as the page joins them (src/engine/02-breaks.js introTake),
-    from a recording of voice-package.yml (the voice-package branch): every town's line, every year's and every line said
-    after them at least once, each with one that some show of the station's has (tools/kotw_shows.py)."""
+    """A station's introductions to shows from other towns, or to other stations' tapes, joined as the page joins them
+    (src/engine/02-breaks.js introTake), from a recording of voice-package.yml (the voice-package branch): every town's
+    line, every year's and every line said after them at least once, each with one that some show of the station's has: KOTW's
+    by tools/kotw_shows.py, a pirate station's by the weeks in its catalog. Where the wording has a heading for them
+    ("line"), the station's other lines come first."""
     sys.path.insert(0, str(ROOT / 'tools'))
     import kotw_shows as shows  # noqa: PLC0415
     import ndlib  # noqa: PLC0415
@@ -431,7 +455,10 @@ def intros(a):
     engine = ndlib.engine_source()
     near, apart = (float(re.search(rf'\b{n} = ([\d.]+)', engine)[1]) for n in ('INTRO_JOIN', 'PROMO_JOIN'))
     pairs, asks, surveys = set(), {}, {}
-    for key in shows.SHOWS:
+    if a.preset != 'kotw':
+        cat = json.loads((ROOT / 'catalog' / f'{a.preset}.json').read_text(encoding='utf-8'))
+        pairs = {(cat['sh'][p['sh']]['fr'], (p.get('dt') or 'archive')[:4 if p.get('dt') else None]) for week in cat['weeks'].values() for p in week if 'fr' in cat['sh'][p['sh']]}
+    for key in shows.SHOWS if a.preset == 'kotw' else ():
         town, after = shows.town(key) or (None, None)
         for e in shows.episodes(key, surveys) if town else ():
             pairs.add((town, e['dt'][:4] if e['dt'] else 'archive'))
@@ -450,11 +477,18 @@ def intros(a):
                 at = start + c['voice'][1]
         rel = f"{a.preset}/{'-'.join(filter(None, (town, year, after)))}.mp3"
         mixed([(t, src / c['file']) for t, c in parts], out / rel)
-        return {'id': '+'.join(c['id'] for _, c in parts), 'zone': f"{town.upper()} + {year}", 'text': ' '.join(c['text'] for _, c in parts), 'file': rel, 'end': round(at, 2)}
+        return {'id': '+'.join(c['id'] for _, c in parts), 'zone': f"{town.upper()} + {year}", 'text': ' '.join(c['text'] for _, c in parts), **english(*(c for _, c in parts)), 'file': rel, 'end': round(at, 2)}
     order = [c['name'] for c in s['clips'] if c['kind'] == 'from']
     groups = [('town', sorted(towns, key=lambda x: order.index(x[0]))), ('year', years), ('ask', [(*asks[k], k) for k in sorted(asks)])]
-    gs = [{'key': k, 'label': w.pop(k), 'note': '', 'takes': [take(*x) for x in xs]} for k, xs in groups]
-    page = fill('takes-promos.html', w)
+    with ThreadPoolExecutor(os.cpu_count()) as pool:  # a pirate station has over a hundred, each of them two runs of ffmpeg or three
+        gs = [{'key': k, 'label': w.pop(k), 'note': '', 'takes': list(pool.map(lambda x: take(*x), xs))} for k, xs in groups if xs]
+    if 'line' in w:
+        own = [c for c in s['clips'] if c['kind'] not in ('from', 'aired', 'after')]
+        for c in own:
+            (out / a.preset).mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src / c['file'], out / a.preset)
+        gs.insert(0, {'key': 'line', 'label': w.pop('line'), 'note': '', 'takes': [{'id': c['id'], 'zone': c['id'], 'text': c['text'], **english(c), 'file': f"{a.preset}/{os.path.basename(c['file'])}", 'end': c['seconds']} for c in own]})
+    page = fill('takes-promos.html', {**w, 'model': read_by(s)})
     assert page.count('/*TAKES*/null') == 1
     (out / 'index.html').write_text(page.replace('/*TAKES*/null', inline({'stations': [{'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'groups': gs}]})), encoding='utf-8')
     print(sum(len(g['takes']) for g in gs), 'introductions in', out)
@@ -501,7 +535,7 @@ def promos(a):
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src / c['file'], dst)
             g = c.get('promo') or c['kind']
-            groups.setdefault(g, []).append({'id': c['id'], 'zone': ZONES.get(c.get('zone'), '') or at_label(c.get('at')), 'text': c['text'], 'file': c['file'],
+            groups.setdefault(g, []).append({'id': c['id'], 'zone': ZONES.get(c.get('zone'), '') or at_label(c.get('at')), 'text': c['text'], **english(c), 'file': c['file'],
                                              'end': (c.get('voice') or [0, c['seconds']])[1]})
         longest = {g: max(t['end'] for t in ts) for g, ts in groups.items()}
         gs = []
@@ -514,7 +548,7 @@ def promos(a):
                 note = f"Before its longest line: up to {ts[0]['end'] + JOIN + max(after):.1f} s" if after else ''
             gs.append({'key': g, 'label': PROMOS.get(g) or NEWS.get(g, g), 'note': note, 'takes': ts})
         st.append({'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'groups': gs})
-    page = fill('takes-promos.html', {'search': PROMO_SEARCH, **w})
+    page = fill('takes-promos.html', {'search': PROMO_SEARCH, **w, 'model': read_by(*st)})
     assert page.count('/*TAKES*/null') == 1
     (out / 'index.html').write_text(page.replace('/*TAKES*/null', inline({'stations': st})), encoding='utf-8')
     print(sum(len(t['takes']) for s in st for t in s['groups']), 'takes for', len(st), 'stations in', out)

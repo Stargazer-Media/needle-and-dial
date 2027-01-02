@@ -1,0 +1,14 @@
+{
+ "note": "The short pieces for what 1562's weeks leave between recordings: the Dutch pirates' own jingles, commercials and sign-ons. Each run: its item (i), its kind (k), and its files (e), \"file|seconds|title|year\".",
+ "pieces": [
+  {"i": "radio-veronica-15-july-1969", "k": "ad", "e": ["25. Radio Veronica  Jingle 1973 (1).mp3|41|Radio Veronica: a jingle|1973", "26. Radio Veronica Jingle 1973 (2).mp3|39|Radio Veronica: a jingle|1973", "27. Radio Veronica  Jingle 1973 (3).mp3|27|Radio Veronica: a jingle|1973", "28. Radio Veronica Jingle 1973 (4).mp3|36|Radio Veronica: a jingle|1973", "29. Radio Veronica Jingle 1973 (5).mp3|29|Radio Veronica: a jingle|1973", "30. Radio Veronica Jingle 1973 (6).mp3|39|Radio Veronica: a jingle|1973", "31. Radio Veronica  Jingle 1973 (7).mp3|26|Radio Veronica: a jingle|1973", "14.Outro Radiospecial & Commercials Radio Veronica 192 m .mp3|232|Radio Veronica: the end of a Rolling Stones special, and commercials|1969-07-15", "15 - Intro Radiospecial.mp3|32|Radio Veronica: a Rolling Stones special is next|1969-07-15"]},
+  {"i": "antwerpen-1962-61min-fragmenten", "k": "ad", "e": ["Veronica - Antwerpen - 1962-10-14 - 198sec - Reklame Voor Start Radio Antwerpen - studio.mp3|198|Radio Veronica: a commercial for the new Radio Antwerpen|1962-10-14"]},
+  {"i": "noordzee-rem-1964-11-26-24min-unknown-spitsuur", "k": "ad", "e": ["Noordzee-REM - 1964-11-04 - 5min - Bob (Rob Out) - Tiener Parade.mp3|240|Radio Noordzee: Tienerparade|1964-11-04"]},
+  {"i": "2891978MiAmigoOchtendopeningFerryEden", "k": "ad", "e": ["28-9-1978 Mi Amigo ochtendopening Ferry Eden.mp3|144|Radio Mi Amigo: Ferry Eden opens the day|1978-09-28"]},
+  {"i": "1978-01-01-1827-2107-stuart-russel-roger-matthews", "k": "ad", "e": ["1978 05 28 Sun 1828-1830 R Mi Amigo (319m) - Closedown.mp3|156|Radio Mi Amigo: closing down for the evening|1978-05-28"]},
+  {"i": "cityradio", "k": "ad", "e": ["City Jingles.mp3|194|Cityradio: jingles|", "Paar City Radio Jingles (Patrick).mp3|228|Cityradio: more jingles|", "Cityradio Stationsong.mp3|43|Cityradio: the station’s song|", "Sponsor spots City.mp3|186|Cityradio: a word from the sponsors|"]},
+  {"i": "digitaal-hit-fm-baarn", "k": "ad", "e": ["Digitaal Hit FM vormgeving (korte versie).mp3|165|Digitaal Hit FM: jingles|"]},
+  {"i": "raff-102.5-fm-hilversum", "k": "ad", "e": ["Raff 102 Hilversum Jingleparade.mp3|202|Raff 102: a parade of jingles|"]},
+  {"i": "beneluxhilversum", "k": "ad", "e": ["Radio Benelux Hilversum 1977.mp3|153|Radio Benelux, in 1977|1977"]}
+ ]
+}

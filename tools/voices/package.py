@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Records each station's announcements (tools/voices/scripts.txt) in its chosen Kokoro voice.
+"""Records each station's announcements (tools/voices/scripts.txt) in its chosen voice: Kokoro's, or, for the station that speaks
+Dutch, Kitten's (tools/voices/model.py).
 
 One MP3 per line, levelled to the programs' loudness (-20 LUFS, peaks under -2 dBTP) so an ID sits at
 the same level as what's around it, and a manifest with each line's text, kind, file and length, and where
@@ -21,6 +22,7 @@ import argparse, json, math, os, re, shutil, subprocess, sys, time, zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 APPROVED = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'audio', 'announcements')
 sys.path.insert(0, HERE)
+import dutch  # noqa: E402
 from audition import SR, log, spoken, stations, trim  # noqa: E402
 
 LUFS, PEAK = -20.0, -2.0
@@ -44,12 +46,15 @@ ONES = 'zero one two three four five six seven eight nine ten eleven twelve thir
 TENS = [None, None, 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
 
 
-def said_year(year):
-    """A year as an announcer says it: "nineteen seventy-seven", "two thousand five", "twenty-eleven", "twenty twenty-one"."""
+def said_year(year, lang='a'):
+    """A year as an announcer says it: "nineteen seventy-seven", "two thousand five" ("two thousand and five" in Britain),
+    "twenty-eleven", "twenty twenty-one"; "negentienzevenenzeventig" on the Dutch station."""
+    if lang == 'd':
+        return dutch.year(year)
     c, y = divmod(int(year), 100)
     two = ONES[y] if y < 20 else TENS[y // 10] + (f'-{ONES[y % 10]}' if y % 10 else '')
     if year[:3] == '200':
-        return 'two thousand' + (f' {two}' if y else '')
+        return 'two thousand' + (f"{' and' if lang == 'b' else ''} {two}" if y else '')
     return f'nineteen {two}' if c == 19 else f"twenty{' ' if '-' in two else '-'}{two}"
 
 
@@ -63,8 +68,9 @@ def intro_problems(b):
         out.append(f'{key}: introductions need their towns ("from KEY:") and a line for a show with no year ("aired archive:")')
     out += [f"{key} {L['id']}: a town's line ends with a comma, for its year to follow" for L in of['from'] if not L['text'].endswith(',')]
     out += [f"{key} {L['id']}: ends the sentence, with a period" for L in of['aired'] + of['after'] if not L['text'].endswith('.')]
-    out += [f"{key} {L['id']}: doesn't say its year, \"{said_year(L['name'])}\"" for L in of['aired']
-            if L['name'] != 'archive' and not (re.fullmatch(r'(?:19|20)\d\d', L['name']) and L['text'].endswith(f" {said_year(L['name'])}."))]
+    lang = b['voice'][0]
+    out += [f"{key} {L['id']}: doesn't say its year, \"{said_year(L['name'], lang)}\"" for L in of['aired']
+            if L['name'] != 'archive' and not (re.fullmatch(r'(?:19|20)\d\d', L['name']) and L['text'].endswith(f" {said_year(L['name'], lang)}."))]
     return out
 
 
@@ -121,7 +127,7 @@ def read_scripts(path=SCRIPTS):
             # first station, for every station; in a station's block, for that station alone
             m = re.fullmatch(r"pron:\s*([\w'\u2019 -]+?)\s+/([^/]+)/(?:\s+/([^/]+)/)?", line)
             if m:
-                (cur.setdefault('pron', {}) if cur else pron)[m.group(1)] = {'a': m.group(2), 'b': m.group(3) or m.group(2)}
+                (cur.setdefault('pron', {}) if cur else pron)[m.group(1)] = {'d': m.group(2)} if cur and cur['voice'][0] == 'd' else {'a': m.group(2), 'b': m.group(3) or m.group(2)}
             else:
                 problems.append(f'line {n}: "{line}" should be "pron: Words /phonemes/" or "pron: Words /American/ /British/"')
         elif line.startswith('== news '):
@@ -139,7 +145,7 @@ def read_scripts(path=SCRIPTS):
             cur['lines'].append({'kind': p[0], **({'at': p[1]} if len(p) > 1 else {}), 'text': text})
         elif line.startswith('== '):
             parts = line[3:].split()
-            if len(parts) < 3 or parts[0] not in by_key or not re.fullmatch(r'[ab][fm]_\w+', parts[1]):
+            if len(parts) < 3 or parts[0] not in by_key or not re.fullmatch(r'[abd][fm]_\w+', parts[1]):
                 problems.append(f'line {n}: "{line}" should be "== station-key voice frequency"')
                 cur = None
                 continue
@@ -165,6 +171,10 @@ def read_scripts(path=SCRIPTS):
         problems.append('no "city:" line')
     for b in out:
         b.setdefault('city', city)
+        for L in b['lines'] if b['voice'][0] == 'd' else ():  # a line in Dutch has its English beside it, after a bar
+            L['text'], _, L['en'] = (x.strip() for x in L['text'].partition(' | '))
+            if not L['en']:
+                problems.append(f"{b['station']['key']}: \"{L['text']}\" needs its English after it: \"text | English\"")
         if b.get('news'):
             seen = set()
             for L in b['lines']:
@@ -219,10 +229,15 @@ def read_scripts(path=SCRIPTS):
     return city, out, problems
 
 
+def prons(b):
+    """The words with sounds of their own in a station's lines: every station's, then its own; on the Dutch one, the years."""
+    return {**(dutch.YEARS if b['voice'][0] == 'd' else read_scripts.pron), **b.get('pron', {})}
+
+
 def say(text, call, pron=None, lang='a', others=False):
     """The text as the voice should read it: words with a set pronunciation (the scripts' "pron:" lines,
-    in the voice's accent) in Kokoro's markup for one, and the call letters spelled out, as on the page's
-    own IDs; any station's (others) in a line that names one from another town."""
+    in the voice's accent) in Kokoro's markup for one, which the Dutch voice's sounds go by too (dutch.py), and the call
+    letters spelled out, as on the page's own IDs; any station's (others) in a line that names one from another town."""
     for words, ph in (pron or {}).items():
         text = re.sub(rf"(?<![\w\[])({re.escape(words)})(?![\w\]])", rf"[\1](/{ph[lang]}/)", text)
     return spoken(re.sub(r'\b[KW][A-Z]{2,3}\b' if others else rf'\b{call}\b', lambda m: ' '.join(m[0]), text))
@@ -243,6 +258,30 @@ def read_out(kokoro, text, voice, call, pron, speed=1.0):
     gap = np.zeros(int(BREATH * SR), dtype=np.float32)
     body = [x for p in parts for x in (p, gap)][:-1]
     return np.concatenate([np.zeros(int(LEAD * SR), dtype=np.float32), *body, np.zeros(int(TAIL * SR), dtype=np.float32)])
+
+
+class Readers:
+    """The models that read the stations' lines, each built once a line needs it."""
+
+    def __init__(self, speed):
+        self.speed, self.kokoro, self.kitten = speed, None, None
+
+    def read(self, L, voice):
+        """A line in a voice: its sound, its sounds as the model was given them, and what made it. The seed is from the voice
+        and the line's text, so recording it again gives the same take."""
+        import model
+        import numpy as np
+        seed = zlib.crc32(f"{voice}|{L['text']}".encode())
+        if voice[0] == 'd':
+            self.kitten = self.kitten or model.Kitten()
+            sounds = dutch.sounds(L['spoken'])
+            return self.kitten.read(sounds, voice, seed % 2 ** 31, self.speed), sounds, self.kitten.made
+        import torch
+        torch.manual_seed(seed)
+        self.kokoro = self.kokoro or model.Kokoro()
+        got = list(self.kokoro.pipeline(voice[0])(L['spoken'], voice=self.kokoro.voice(voice), speed=self.speed))
+        parts = [r.audio.detach().cpu().numpy() if hasattr(r.audio, 'detach') else np.asarray(r.audio) for r in got if r.audio is not None]
+        return np.concatenate(parts), ' '.join(r.phonemes for r in got), self.kokoro.made
 
 
 def read_to_fit(kokoro, text, voice, call, pron, mp3, rate, most):
@@ -305,8 +344,6 @@ def main():
         return
     import numpy as np
     import soundfile as sf
-    import torch
-    from model import Kokoro
     try:
         approved = json.load(open(os.path.join(APPROVED, 'manifest.json'), encoding='utf-8'))
         # only approved takes, and only while the line would still be read the same way: its text, and
@@ -315,7 +352,7 @@ def main():
     except FileNotFoundError:
         takes = {}
     only = set(filter(None, a.only.split(',')))
-    kokoro, manifest, t0 = None, {'city': city, 'lufs': LUFS, 'speed': a.speed, 'stations': []}, time.time()
+    readers, manifest, t0 = Readers(a.speed), {'city': city, 'lufs': LUFS, 'speed': a.speed, 'stations': []}, time.time()
     for b in blocks:
         S, v = b['station'], b['voice']
         if only and S['key'] not in only:
@@ -324,7 +361,7 @@ def main():
         os.makedirs(os.path.join(a.out, S['key']), exist_ok=True)
         clips = []
         for L in b['lines']:
-            L['spoken'] = say(L['text'], S['call'], {**read_scripts.pron, **b.get('pron', {})}, lang, L['kind'] == 'from')
+            L['spoken'] = say(L['text'], S['call'], prons(b), lang, L['kind'] == 'from')
             kept = takes.get((S['key'], v, L['id'], L['spoken']))
             if kept and a.speed == 1.0:
                 rel = f"{S['key']}/{L['id']}.mp3"
@@ -332,22 +369,15 @@ def main():
                 clips.append({**L, 'file': rel, 'seconds': kept['seconds'], 'voice': voiced(os.path.join(a.out, rel)), 'take': 'approved', **({'made': kept['made']} if kept.get('made') else {})})
                 log(f"  {S['call']} {L['id']}: the approved take")
                 continue
-            torch.manual_seed(zlib.crc32(f"{v}|{L['text']}".encode()))
-            if kokoro is None:  # the model, once a line needs recording (all approved: none needed)
-                kokoro = Kokoro()
-            parts, ps = [], []
-            for r in kokoro.pipeline(lang)(L['spoken'], voice=kokoro.voice(v), speed=a.speed):
-                if r.audio is not None:
-                    parts.append(r.audio.detach().cpu().numpy() if hasattr(r.audio, 'detach') else np.asarray(r.audio))
-                ps.append(r.phonemes)
+            heard, sounds, made = readers.read(L, v)
             pad = np.zeros(int(PAD * SR), dtype=np.float32)
-            audio = np.concatenate([pad, *parts, pad])
+            audio = np.concatenate([pad, heard, pad])
             wav, rel = os.path.join(a.out, S['key'], L['id'] + '.wav'), f"{S['key']}/{L['id']}.mp3"
             sf.write(wav, audio, SR)
             raw = level(wav, os.path.join(a.out, rel))
             os.remove(wav)
-            clips.append({**L, 'file': rel, 'seconds': round(len(audio) / SR, 2), 'voice': voiced(os.path.join(a.out, rel)), 'raw_lufs': round(raw, 1), 'phonemes': ' '.join(ps), 'take': 'new', 'made': kokoro.made})
-            log(f"  {S['call']} {L['id']}: {len(audio) / SR:.1f} s, {raw:.1f} LUFS before levelling · {' '.join(ps)}")
+            clips.append({**L, 'file': rel, 'seconds': round(len(audio) / SR, 2), 'voice': voiced(os.path.join(a.out, rel)), 'raw_lufs': round(raw, 1), 'phonemes': sounds, 'take': 'new', 'made': made})
+            log(f"  {S['call']} {L['id']}: {len(audio) / SR:.1f} s, {raw:.1f} LUFS before levelling · {sounds}")
         manifest['stations'].append({'key': S['key'], 'call': S['call'], 'name': S['name'], 'band': S['band'], 'f': S['f'], 'fmt': S['fmt'], 'voice': v, 'freq': b['freq'], 'city': b['city'], 'clips': clips})
     with open(os.path.join(a.out, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)

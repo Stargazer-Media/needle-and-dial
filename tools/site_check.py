@@ -14,7 +14,7 @@ missing:
   unreadable   the live page couldn't be loaded or read
   silent       next week is drafted and on the site, but a station on the air by then has no lineup in it: WEMP or KOTW,
                whose weeks are drafted one at a time (tools/wemp_week.py, tools/kotw_week.py; audit O15, 21 Dec 2026), or
-               87.9 or 558, whose weeks are laid out some ahead (research/pirates/)
+               87.9, 558, 94.5 or 1562, whose weeks are laid out some ahead (research/pirates/, research/dutch/)
   ok           next week is drafted and on the site
 
 It runs on Saturday evening, Central (.github/workflows/site-check.yml), and after the Archive check republishes, and

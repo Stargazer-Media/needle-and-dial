@@ -102,7 +102,7 @@ function softStop(why) {
 }
 function softTick(S, c, now) {
   if (SOFT.on && SOFT.on.S !== S) softStop('tuned away');
-  else if (SOFT.on && now > SOFT.on.end + 1) { if (SOFT.on.alert) softStop('past its time'); else SOFT.on = null; } // read
+  else if (SOFT.on && now > SOFT.on.end + 1) { const a = ALERTED; if (SOFT.on.alert) softStop('past its time'); else SOFT.on = null; ALERTED = a; } // read; that an alert is over is told below
   if (A.held || A.blocked) { if (SOFT.on) softStop('paused'); return; }
   if (alerting() !== ALERTED) { ALERTED = alerting(); alertTurn(S, ALERTED); }
   const x = alertNext(S, now) || softNext(S, c, now);

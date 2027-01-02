@@ -12,7 +12,8 @@ there. So this counts, for each, the weeks after next week (which Saturday draft
                     aren't in the catalog ahead, so each is drafted here to see, in a scratch catalog, five seconds a week
   840's news        catalog/news.json, a week with all its seven days
   the weather       catalog/weather.json, the same
-  558's and 87.9's  catalog/am558.json and catalog/fm879.json: laid out months ahead (docs/weekly.md)
+  the pirates'      558's, 87.9's, 94.5's and 1562's catalogs (catalog/am558.json, fm879.json, fm945.json and am1562.json):
+                    laid out months ahead (docs/weekly.md)
   the alerts        alerts/*.md, whose monthly tests and notices air on dates that somebody wrote there (docs/alerts.md)
 
   python3 tools/weeks_left.py [--now ISO-TIME] [--report dist/weeks-left.md]
@@ -38,6 +39,7 @@ from ndlib import ROOT, STARTS, by_hand, date_week, now, week_date, week_index  
 
 LEAST = 3  # weeks left, of anything: with fewer the issue opens, three weeks before the last of them has aired
 MOST = 8  # of WEMP's weeks, drafted to be counted: no more than these
+PIRATES = {'am558': '558', 'fm879': '87.9', 'fm945': '94.5', 'am1562': '1562'}  # the stations whose weeks research/pirates and research/dutch lay out
 CATALOG = ROOT / 'catalog'
 
 
@@ -96,14 +98,13 @@ def alerts_ready(found):
 def count(at, tmp):
     """[(what, where its steps are, weeks left, the last of them or None, whether there may be more), ...]"""
     k, start = week_index(at) + 2, lambda key: date_week(STARTS[key])
-    cat = {n: read(n) for n in ('kotw', 'news', 'weather', 'am558', 'fm879')}
+    cat = {n: read(n) for n in ('kotw', 'news', 'weather', *PIRATES)}
     talk = min(start('wemp'), start('kotw'))
     rows = [("KOTW's shows", 'docs/weekly.md, "KOTW\'s week"', talk_ready(cat['kotw'], KW.read_points()), start('kotw'), None),
             ("WEMP's shows", 'docs/weekly.md, "Where its shows stop"', wemp_ready(tmp), start('wemp'), MOST),
             ("840's news", 'docs/news.md', days_ready(cat['news']['d']), talk, None),
             ("the stations' weather", 'docs/weather.md, "The next batch"', days_ready(cat['weather']['d']), min(date_week(min(cat['weather']['d'])), k), None),
-            ("558's shows", 'docs/weekly.md, "87.9\'s and 558\'s weeks"', lambda w: bool(cat['am558']['weeks'].get(week_date(w))), start('am558'), None),
-            ("87.9's shows", 'docs/weekly.md, "87.9\'s and 558\'s weeks"', lambda w: bool(cat['fm879']['weeks'].get(week_date(w))), start('fm879'), None),
+            *[(f"{name}'s shows", 'docs/weekly.md, "The AM and FM pirates\' weeks"', lambda w, key=key: bool(cat[key]['weeks'].get(week_date(w))), start(key), None) for key, name in PIRATES.items()],
             ("the emergency alerts' dates", 'docs/alerts.md, "What airs"', alerts_ready(alerts.every()[0]), k, 52)]
     return [(what, where, *left(ready, k, first, most), most) for what, where, ready, first, most in rows]
 

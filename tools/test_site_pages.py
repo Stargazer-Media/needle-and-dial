@@ -380,8 +380,8 @@ for name, e in pops.items():
     check(re.fullmatch(r'[a-z0-9-]{1,30}', name) and set(p) <= {'id', 'title', 'text', 'stations', 'link'}, f'{says}: its name, or something else in it, is wrong')
     check(0 < len(unmarked(p['text'])) <= 280, f"{says}: {len(unmarked(p['text']))} letters, where a phone has room for 280")
     check(len(p.get('stations', [])) <= 6, f"{says}: {len(p.get('stations', []))} stations, where its sheet of stamps has room for six")
-    week = date_week((day - datetime.timedelta(days=day.weekday())).isoformat())
-    check(all(k in by and on_dial(by[k], week) for k in p.get('stations', [])), f"{says}: a station of {p.get('stations')} isn't on the air by {e['date']}")
+    that = date_week((day - datetime.timedelta(days=day.weekday())).isoformat())  # its own week, and not `week`, which is now's to the end
+    check(all(k in by and on_dial(by[k], that) for k in p.get('stations', [])), f"{says}: a station of {p.get('stations')} isn't on the air by {e['date']}")
     check('link' not in p or (len(p['link']) == 2 and p['link'][1].startswith('#') and f'id="{p["link"][1][1:]}"' in radio), f"{says}: its link goes to no place on the radio's page")
     at = datetime.datetime.combine(day, datetime.time(0, 1), ZoneInfo('America/New_York')).timestamp()  # 12:01 AM, with its post
     due = [x for x in shown if x['id'] == name]

@@ -117,5 +117,13 @@ eq(JSON.parse(fs.readFileSync(out, 'utf8')).files, [old[0], { id: 'a', f: '2.mp3
 }
 fs.rmSync(tmp, { recursive: true, force: true });
 
+// How long a download may take: whole milliseconds, whatever the recording's length, or it isn't tried at all.
+{
+  const { within } = require('./loudness_survey.js');
+  eq([0, 1200, 5142, 43200].map(within), [300000, 300000, 1028400, 3600000], 'a download has five minutes, or a fifth of the recording, and an hour at most');
+  const refused = Array.from({ length: 200001 }, (_, n) => n / 10).filter((secs) => !Number.isInteger(within(secs)));
+  eq(refused, [], 'a download\'s time is in whole milliseconds');
+}
+
 console.log(fail ? `${fail} LEVELS TEST FAILURES` : 'ALL LEVELS TESTS PASSED');
 process.exitCode = fail ? 1 : 0;

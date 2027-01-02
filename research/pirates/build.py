@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""The pirate stations' catalogs, from their weeks: catalog/fm879.json (87.9 FM) and catalog/am558.json (558 AM).
+"""The pirate stations' catalogs, from their weeks: catalog/fm879.json (87.9 FM), catalog/am558.json (558 AM) and
+catalog/fm945.json (94.5 FM).
 
-plan879.py and plan558.py say which recording is on when (weeks/), each a second in the week and stretches of files. This
+plan879.py, plan558.py and plan945.py say which recording is on when (weeks/), each a second in the week and stretches of files. This
 adds what the page and the announcer say of each: the station it's from and where that was, the show or the DJs, the day it
 aired. A slot runs to the next one's start, and its last recording as far into it as it goes (src/engine/06-talk.js freeSlot):
 a recording longer than its slot stops at its last pause there. The short pieces for what's left over are in pieces.json.
 
-  python3 research/pirates/build.py           write both catalogs (tools/test_builders.py checks that they're what is committed)
+  python3 research/pirates/build.py           write the catalogs (tools/test_builders.py checks that they're what is committed)
   python3 research/pirates/build.py --list 2027-01-04   print a week of each, by the clocks of its own place
 """
 import datetime
@@ -19,6 +20,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import land  # noqa: E402
 import plan558  # noqa: E402
 import plan879  # noqa: E402
 import ships  # noqa: E402
@@ -47,15 +49,22 @@ def entry(ident, path, secs, title, start, end, cut):
     return {'i': ident, 'e': f'{path}|{secs}|{title}' + (f'|{start}|{end}' if start or end < secs else ''), **({'cut': 1} if cut else {})}
 
 
-def slots(week, rows, of, goes):
+def lengths():
+    """How long a recording of the two stations read whole is, by its item and file, in seconds."""
+    whole = ships.whole()
+    return lambda ident, path: next(f[1] for f in whole[ident]['files'] if f[0] == path)
+
+
+def slots(week, rows, of, goes, lasts):
     """A week's slots, each to the next one's start. of(first item/file) says what it is: show key, title, day; goes(item, file,
-    start, seconds) says which stretches of a file are played, from a start in it: [[item, file, from, to], ...]."""
-    out, whole = [], ships.whole()
+    start, seconds) says which stretches of a file are played, from a start in it: [[item, file, from, to], ...]; lasts(item,
+    file) is how long the file is."""
+    out = []
     for n, (at, parts) in enumerate(rows):
         key, title, day = of(f'{parts[0][0]}/{parts[0][1]}')
         p, t, until = [], at + plan558.BREAK, rows[n + 1][0] if n + 1 < len(rows) else length(week)
         for ident, path, start, _ in parts:
-            secs = next(f[1] for f in whole[ident]['files'] if f[0] == path)
+            secs = lasts(ident, path)
             for _, _, a, z in goes(ident, path, round(start, 1) if start % 1 else int(start), secs):
                 t += plan558.LEAD + math.ceil(z - a)
                 p.append(entry(ident, path, secs, title, a, z, t > until))
@@ -76,7 +85,7 @@ def am558():
 
     def goes(ident, path, start, secs):
         return shows.sounding(ident, path, min(secs, fixed.get(f'{ident}/{path}', {}).get('to', secs)), dead, start)
-    weeks = {w: slots(w, [[r[0], [[r[1], r[2], r[3], r[4]]]] for r in rows], of, goes) for w, rows in load('weeks/am558.json').items()}
+    weeks = {w: slots(w, [[r[0], [[r[1], r[2], r[3], r[4]]]] for r in rows], of, goes, lengths()) for w, rows in load('weeks/am558.json').items()}
     return {'k': 'am558', 'sh': dict(sorted(sh.items())), 'fl': load('pieces.json')['am558'], 'weeks': weeks}
 
 
@@ -89,8 +98,21 @@ def fm879():
         n, a = shows.SOURCES[x['src']]
         sh[x['src']] = {'n': n, 'a': a, **({} if x['src'] == 'cat' else {'fr': x['src']})}
         return x['src'], x['t'], x['day']
-    weeks = {w: slots(w, rows, of, lambda *x: shows.sounding(x[0], x[1], x[3], dead, x[2])[:1]) for w, rows in load('weeks/fm879.json').items()}
+    weeks = {w: slots(w, rows, of, lambda *x: shows.sounding(x[0], x[1], x[3], dead, x[2])[:1], lengths()) for w, rows in load('weeks/fm879.json').items()}
     return {'k': 'fm879', 'sh': dict(sorted(sh.items())), 'fl': load('pieces.json')['fm879'], 'weeks': weeks}
+
+
+def fm945():
+    """94.5's: a land pirate's tape a slot, each stretch of it up to where its recording goes quiet or ends."""
+    known, secs, sh, dead = {x['key']: x for x in land.tapes()}, land.lengths(), {}, shows.quiet()
+
+    def of(name):
+        x = known[name]
+        n, a, _ = land.STATIONS[x['st']]
+        sh[x['st']] = {'n': n, 'a': a, 'fr': x['st']}
+        return x['st'], x['t'], x['day']
+    weeks = {w: slots(w, rows, of, lambda *x: shows.sounding(x[0], x[1], x[3], dead, x[2])[:1], lambda *x: secs['/'.join(x)]) for w, rows in load('weeks/fm945.json').items()}
+    return {'k': 'fm945', 'sh': dict(sorted(sh.items())), 'fl': load('pieces.json')['fm945'], 'weeks': weeks}
 
 
 def written(cat):
@@ -115,7 +137,7 @@ def listed(cat, week, zone):
 
 
 if __name__ == '__main__':
-    for make, zone in ((fm879, plan879.PACIFIC), (am558, plan558.LONDON)):
+    for make, zone in ((fm879, plan879.PACIFIC), (am558, plan558.LONDON), (fm945, plan558.LONDON)):
         catalog = make()
         if sys.argv[1:2] == ['--list']:
             listed(catalog, sys.argv[2], zone)
