@@ -162,7 +162,7 @@ check(br and br['dt'] == '1997-12-18' and br['p'][0]['e'] == '1997-12-18.mp3|900
 check(not any(s['a'] == (5 * 24 + 5) * H for s in cat['weeks']['2026-12-28']) and any(r['slot'] == 'bell replay' and r['week'] == '2026-12-28' and not r['date'] for r in rows),
       'no Friday night, no replay')
 mx = at.get(((5 * 24 + 19) * H, 'maxa'))
-check(mx and mx['dt'] == '2024-12-21' and [x['i'] for x in mx['p']] == ['maxa21a', 'maxa21b'] and mx['p'][1]['e'].endswith('Saturday 21 December 2024, part 2 of 2'),
+check(mx and mx['dt'] == '2024-12-21' and [x['i'] for x in mx['p']] == ['maxa21a', 'maxa21b'] and mx['p'][1]['e'].endswith('Saturday, December 21, 2024, part 2 of 2'),
       f'Saturday 7 PM: RM World Travel, each hour from its own item: {mx and mx["p"]}')
 # 26 Dec: 28 Dec 2024 hasn't both hours, so the nearest time of year left, 4 Jan 2025; then 2 Jan 2027 has none
 check([s['dt'] for s in cat['weeks']['2026-12-21'] if s['sh'] == 'maxa'] == ['2025-01-04'], "26 Dec: 4 Jan 2025's Saturday")
@@ -176,7 +176,7 @@ pts = {('maxa21a', 'x-rmaxa_sat_20241221a.mp3'): (ca, [2327.0]), ('maxa21b', 'x-
 catm, rowsm, _sm = W.draft(dec, 3, survey, nights, weekdays, artbell, laporte, None, None, None, pts)
 mo = next(s for s in catm['weeks']['2026-12-14'] if s['sh'] == 'maxa')
 check([x['due'] for x in mo['p']] == [360, 1019, 1727, 2326, 3131, H + 360, H + 1018, H + 1727, H + 2326, H + 3131]
-      and mo['p'][4]['e'].endswith('|2327|2736') and mo['p'][1]['e'].endswith('Saturday 21 December 2024, part 1 of 2|659|1308'),
+      and mo['p'][4]['e'].endswith('|2327|2736') and mo['p'][1]['e'].endswith('Saturday, December 21, 2024, part 1 of 2|659|1308'),
       f"Sat 19 Dec: each hour from :06, due where it was but the break cut out, its last stretch ending at :59: {[(x['due'], x['e']) for x in mo['p']]}")
 m4 = next(s for s in catm['weeks']['2026-12-21'] if s['sh'] == 'maxa')
 rm = [r for r in rowsm if r['slot'] == 'maxa' and r['date']]
@@ -264,7 +264,7 @@ lap = {r['day']: r['date'] for r in rows if r['slot'] == 'laporte'}
 check(lap.get('2026-12-19') == '2009-12-19' and lap.get('2026-12-20') == '2005-12-18' and not any(v == '2004-12-26' for v in lap.values()),
       f'The Tech Guy: {lap}')
 tgs = at.get(((5 * 24 + 16) * H, 'laporte'))
-check(tgs and tgs['e'] == (5 * 24 + 19) * H and [x['e'].split('|')[2] for x in tgs['p']][:3] == [f'Saturday 19 December 2009, part {n} of 3' for n in (1, 2, 3)]
+check(tgs and tgs['e'] == (5 * 24 + 19) * H and [x['e'].split('|')[2] for x in tgs['p']][:3] == [f'Saturday, December 19, 2009, part {n} of 3' for n in (1, 2, 3)]
       and any('again' in x['e'] for x in tgs['p']), f'Saturday 4 to 7 PM: The Tech Guy, its day in order, again from the top: {tgs and [x["e"] for x in tgs["p"]]}')
 check(cat['sh']['laporte']['n'] == 'The Tech Guy' and W.WD.holds(cat['sh']['laporte']['c']) == 2100, f"The Tech Guy's clock: {cat['sh']['laporte']}")
 # Limbaugh on his own points: Sunday's replay is the segments of Friday's three hours, due where they were

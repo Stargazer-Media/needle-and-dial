@@ -23,6 +23,8 @@ that branch, and commits what it made to it.
 - [ ] A builder in `research/<key>/` that writes `catalog/<key>.json` from the survey, with what it leaves out and
   why where the owner can review it (6925's writes `curate.md`). If the titles come from uploaders or old labels, give it a
   word screen that stops without its list (see [screens.md](screens.md)).
+- [ ] Dates in its titles have the month first, as everywhere a visitor reads one ("Monday, January 26, 2004"; the
+  owner, 31 December 2026), whichever way its uploaders wrote them. `tools/test_dates.js` holds a pull request to it.
 - [ ] Add the builder to `tools/test_builders.py`, which checks it makes what is committed.
 
 ## 3. Put it in the schedule

@@ -213,8 +213,9 @@ def stretches(item, fs, more=None):
 
 
 def title(day, i, n):
-    """A piece's title: the day the show aired, and which of its files."""
-    return f'{day:%A} {day.day} {day:%B %Y}' + (f', part {i + 1} of {n}' if n > 1 else '')
+    """A piece's title: the day the show aired, its month first as in every date on the site (the owner, 31 December 2026),
+    and which of its files."""
+    return f'{day:%A, %B} {day.day}, {day.year}' + (f', part {i + 1} of {n}' if n > 1 else '')
 
 
 def draft(monday, weeks, data, points=None, kcaa=None, hours=None, lengths=None, cuts=None, history=None):

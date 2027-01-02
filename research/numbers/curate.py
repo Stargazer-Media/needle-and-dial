@@ -404,6 +404,8 @@ def main(no_screen=False):
         y = re.search(r'\b(19[89]\d|20[0-2]\d)\b', base)
         show = re.sub(r'\b(19[89]\d|20[0-2]\d)\b', '', show).strip(' -,')
         sealord_studio.append((tidy_station(st) if st.isupper() and len(st) > 5 else st.strip(), f, show, y.group(1) if y else None))
+        # "1st show 18 June": on the line, the month first, as in every date on the site (the owner, 31 December 2026)
+        show = re.sub(rf'\b(\d{{1,2}}) ({"|".join(FULLMONTH)})\b', r'\2 \1', show, flags=re.I)
         add_prog('s', SEALORD_STUDIO, f, tidy_station(st) if st.isupper() and len(st) > 5 else st.strip(),
                  ' · '.join(x for x in ['Studio tape', show, y.group(1) if y else ''] if x), holiday_kind(base))
 
