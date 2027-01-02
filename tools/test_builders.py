@@ -49,10 +49,10 @@
    but for the brief ones between programs. A tape with its hour is on at it, by Amsterdam's clock (the owner's call), no more
    than six minutes are left between two, and a day a pirate is remembered for has every tape of it. Those made around
    Christmas and New Year's wait for that time of the year.
-16. 87.9's weeks (2 Jan 2027) air nothing that's out of its lists, no program twice in a week, and none back in less than
-   plan879.py's fewest weeks but one laid out by hand. A show made for a holiday waits for it, and every tape of the country's
-   other pirates (research/pirates/america.py), who came on 11 January 2027, has its turn in their first year. Of a tape
-   that holds several programs each is a program, and no two of them have a second of it in common.
+16. 87.9's weeks (2 Jan 2027) air nothing that's out of its lists. Around Pirate Cat's own year no program is on twice in a
+   week, or back in less than plan879.py's fewest weeks, but one laid out by hand. A show made for a holiday waits for it, and
+   every tape of the country's other pirates (research/pirates/america.py), who came on 11 January 2027, has its turn in
+   their first year. Of a tape that holds several programs, no two have a second of it in common.
 """
 import collections
 import gzip
@@ -534,6 +534,7 @@ cats, guests, bands = plan879.sources()
 known = {x['key']: x for some in (*cats.values(), guests, bands) for x in some}
 whose = {f'{p[0]}/{p[1]}' for x in known.values() for p in x['parts']}
 ours = {x['key'] for x in guests if x['src'] in america.STATIONS}
+own = {x['key'] for some in cats.values() for x in some}
 by_hand = json.loads((ROOT / 'research' / 'pirates' / 'opening.json').read_text(encoding='utf-8'))['fm879']
 laid_out = sorted(json.loads((ROOT / 'research' / 'pirates' / 'weeks' / 'fm879.json').read_text(encoding='utf-8')).items())
 last, turns = {}, collections.Counter()
@@ -547,13 +548,13 @@ for n, (week, rows) in enumerate(laid_out):
         if not x:
             check(bool(gone), f'87.9: the week of {week} has a stretch of a tape that none of its programs is: {key}')
             continue
-        check(key not in on, f'87.9: {key} is on twice in the week of {week}')
+        check(key not in on or key in own, f'87.9: {key} is on twice in the week of {week}')
         on.add(key)
-        if at in hands:
+        if at in hands or key in own:  # Pirate Cat's year is on by the calendar, the dead air out of it and cut where the week turns
             continue
         check(n - last.get(key, -99) > plan879.REST, f'87.9: {key} is back in the week of {week}, {n - last.get(key, -99)} weeks after it was on')
         day = plan879.clock(start, at, plan879.PACIFIC).date()
-        check(x['src'] == 'cat' or any(plan879.may(x, day + plan879.datetime.timedelta(days=d)) for d in (-1, 0, 1)), f'87.9: {key} is on out of its season, on {day:%d %B}')
+        check(any(plan879.may(x, day + plan879.datetime.timedelta(days=d)) for d in (-1, 0, 1)), f'87.9: {key} is on out of its season, on {day:%d %B}')
     last.update(dict.fromkeys(on, n))
     turns.update(on)
 if laid_out[-1][0] >= '2027-12-27':
