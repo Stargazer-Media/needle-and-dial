@@ -61,7 +61,9 @@ STATIONS = {
     'kc': ('100.5 FM', 'Kansas City, Kansas', EVENINGS),
     'derbycon': ('Radio Free Derbycon', 'Louisville, Kentucky', range(24)),
     # the West
+    'pvr': ('Poudre Valley Radio', 'Fort Collins, Colorado', EVENINGS),
     'frb': ('Free Radio Berkeley', 'California', EVENINGS),
+    'hilltop': ('Free Radio Hilltop', 'Berkeley, California', EVENINGS),
     'tree': ('Tree Radio Berkeley', 'California', EVENINGS),
     'blr': ('Berkeley Liberation Radio', 'California', EVENINGS),
     'sflr': ('San Francisco Liberation Radio', 'San Francisco', EVENINGS),
@@ -86,33 +88,40 @@ def lengths():
     return {f'{ident}/{name}': secs for ident, name, secs, *_ in listed()['tapes']}
 
 
+@functools.cache
+def cuts():
+    """The recordings that hold several programs, or more than the one: the seconds each runs from and to, by 'item/file'."""
+    out = {}
+    for ident, name, _, _, _, _, _, *more in listed()['tapes']:
+        if len(more) > 1:
+            out.setdefault(f'{ident}/{name}', []).append(tuple(more[1]))
+    return {k: sorted(v) for k, v in out.items()}
+
+
 def key(ident, name, at=0):
-    """What a program goes by, from a stretch of its recording: 'item/file', and on a tape that was made several programs the
-    second this one starts at."""
-    starts = [p[0] for p in listed()['programs'].get(f'{ident}/{name}', [])]
-    return f'{ident}/{name}' + (f'@{max(s for s in starts if s <= at)}' if starts else '')
+    """What a program goes by, from a second of its recording: 'item/file', and the second it starts at on a recording that's cut."""
+    found = [a for a, _ in cuts().get(f'{ident}/{name}', []) if a <= at]
+    return f'{ident}/{name}' + (f'@{found[-1]}' if found else '')
 
 
 def until(ident, name, at, secs):
-    """Where the program that has a second of a recording ends: at the next one's start, or with the recording."""
-    return min([p[0] for p in listed()['programs'].get(f'{ident}/{name}', []) if p[0] > at], default=secs)
+    """Where the program that has a second of a recording ends: where it's cut, or with the recording."""
+    return min([z for a, z in cuts().get(f'{ident}/{name}', []) if a <= at < z], default=secs)
 
 
 def tapes():
     """Every program, as shows.others() gives the other guests': its station and what it's called, the day it aired as far as
     it's known, the day of the week and the hours it was on, and the stretches of its recordings with something on them. One
-    that came in several parts is one program, and a tape of half a day is several ('programs', by the second each starts
-    at)."""
+    that came in several parts is one program, and a tape of half a day is several."""
     out, dead = [], shows.quiet()
-    for ident, name, secs, st, day, at, title, *part in listed()['tapes']:
-        part = part[0] if part else 0
-        for start, called in listed()['programs'].get(f'{ident}/{name}', [(0, title)]):
-            parts = shows.sounding(ident, name, until(ident, name, start, secs), dead, start)
-            if part > 1:
-                out[-1]['parts'] += parts
-                continue
-            hour = int(at[:2]) + start // 3600 if at else None
-            out.append({'src': st, 'show': shows.letters(called if st == 'valencia' else st), 't': called, 'day': day, 'hour': hour, 'parts': parts})
+    for ident, name, secs, st, day, at, title, *more in listed()['tapes']:
+        part, (start, end) = more[0] if more else 0, more[1] if len(more) > 1 else (0, secs)
+        parts = shows.sounding(ident, name, min(end, secs), dead, start)
+        if part > 1:
+            out[-1]['parts'] += parts
+            continue
+        hour = (int(at[:2]) * 60 + int(at[3:]) + 15) // 60 % 24 if at else None  # from a quarter to, it's the next hour's
+        out.append({'src': st, 'show': shows.letters(title if st == 'valencia' else st), 't': title, 'day': day, 'hour': hour, 'parts': parts})
     for x in out:
         made = shows.made(x)
         x['d'] = shows.lasts(x['parts'])

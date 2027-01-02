@@ -173,7 +173,7 @@ SAME = 90  # seconds: two files of one show and day this near in length are the 
 HOLIDAYS = [(re.compile(p, re.I), made, on) for p, made, on in (
     (r'hallow', ((10, 28), (10, 31)), ((10, 25), (11, 1))), (r'thanksgiv', ((11, 22), (11, 28)), ((11, 20), (11, 28))),
     (r'x-?mas|christmas|stockingful', ((12, 14), (12, 25)), ((12, 10), (12, 26))), (r'new.?year', ((12, 26), (1, 1)), ((12, 26), (1, 3))),
-    (r'(?:july|jul).?4(?:th)?(?!\d)|KAOS7409', ((7, 2), (7, 5)), ((7, 1), (7, 7))), (r'final show', None, ((10, 15), (10, 29))))]
+    (r'jul(?:y|)\D?4(?:th)?(?!\d)|fourth of july|KAOS7409', ((7, 2), (7, 5)), ((7, 1), (7, 7))), (r'final show', None, ((10, 15), (10, 29))))]
 
 
 EASTER = re.compile(r'easter(?!n)', re.I)  # and one named for Easter waits for it
@@ -204,9 +204,11 @@ def within(day, days):
 
 
 def waits(x):
-    """The days of the year a show is kept for, ((month, day), (month, day)), or None."""
-    words = ' '.join([x['t'], *(f'{p[0]} {p[1]}' for p in x['parts'][:3])])
-    day = (made(x).month, made(x).day) if made(x) else None
+    """The days of the year a show is kept for, ((month, day), (month, day)), or None. Of the country's other pirates
+    (america.py) only what is called after a holiday is: WSQT's news of 20 December isn't about Christmas."""
+    own = x['src'] in SOURCES
+    words = ' '.join([x['t'], *(f'{p[0]} {p[1]}' for p in x['parts'][:3] if own)])
+    day = (made(x).month, made(x).day) if own and made(x) else None
     return next((on for p, _, on in HOLIDAYS if p.search(words)), None) or next((on for _, days, on in HOLIDAYS if day and days and within(day, days)), None)
 
 
