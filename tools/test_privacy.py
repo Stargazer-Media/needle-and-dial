@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""No e-mail address in the repository (audit S2, 3 Dec 2026): python3 tools/test_privacy.py
+"""No e-mail address in the repository (audit S2, 3 Dec 2026), nor the key to the ratings book: python3 tools/test_privacy.py
 
 The repository is public, and the Archive's metadata names each item's uploader by e-mail address. The research
 scripts save a hash of it instead (research/scrub.py), and this check reads every committed file, compressed ones
 too, for an address that got through. A font's licence names its author, and GitHub Actions commits under its own
 address; those stay. A file that fails: python3 research/scrub.py FILE.
+
+The key to the owner's ratings book (docs/ratings.md) is known here by its SHA-256 alone, which is enough to tell that it's in no
+file. If it ever is, it has been read already: make another, as that page says.
 """
 import gzip
+import hashlib
 import pathlib
 import re
 import subprocess
@@ -18,11 +22,13 @@ EMAIL = re.compile(rb'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 ALLOWED = {b'github-actions@users.noreply.github.com',  # GitHub Actions' commits (.github/workflows)
            # the site's own addresses, forwarders the owner set up on 6 Dec 2026, published on purpose in the fine print
            b'info@needleanddial.com', b'reports@needleanddial.com', b'takedown@needleanddial.com'}
+KEY = re.search(rb'"KEY_SHA256": "([0-9a-f]{64})"', (ROOT / 'listeners' / 'wrangler.jsonc').read_bytes())[1].decode()
+LIKE_IT = re.compile(rb'(?<![\w-])[\w-]{24}(?![\w-])')  # a key, as docs/ratings.md makes one
 LICENCES = re.compile(r'^fonts/OFL[^/]*\.txt$')  # a font's licence names its author
 MEDIA = ('.mp3', '.wav', '.ogg', '.flac', '.m4a', '.woff', '.woff2', '.ttf', '.otf', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.pdf', '.xlsx', '.zip')
 
 files = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, check=True).stdout.decode().split('\0')
-found, read = [], 0
+found, keys, read = [], [], 0
 for name in files:
     if not name or name.lower().endswith(MEDIA) or LICENCES.match(name):
         continue
@@ -40,8 +46,12 @@ for name in files:
         if m.group(0) not in ALLOWED:
             found.append(f'{name}: {m.group(0)[:3].decode(errors="replace")}…@…')  # not the address itself: CI's log is public too
             break
+    if any(hashlib.sha256(x).hexdigest() == KEY for x in set(LIKE_IT.findall(data))):
+        keys.append(name)
 
 for f in found:
     print('FAIL an e-mail address in ' + f)
-print(f'{len(found)} FAILURES (python3 research/scrub.py FILE replaces them)' if found else f'ALL PRIVACY CHECKS PASSED: no e-mail address in {read} files')
-sys.exit(1 if found else 0)
+for f in keys:
+    print(f'FAIL the key to the ratings book is in {f}: make another (docs/ratings.md)')
+print(f'{len(found) + len(keys)} FAILURES (python3 research/scrub.py FILE replaces an address)' if found or keys else f'ALL PRIVACY CHECKS PASSED: no e-mail address in {read} files, nor the key to the ratings book')
+sys.exit(1 if found or keys else 0)

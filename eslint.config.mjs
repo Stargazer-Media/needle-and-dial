@@ -14,13 +14,16 @@ export default [
   { files: ['page.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, module: 'readonly' } }, rules },
   // the app's worker, with the list its build writes in (tools/app.py)
   { files: ['src/sw.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.serviceworker, __COPY__: 'readonly' } }, rules },
+  // the ratings book's page, with where its figures are and the stations, which its build writes in (tools/ratings.py)
+  { files: ['src/ratings.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, __BOOK__: 'readonly' } }, rules },
   // the visit counter, with what its build writes in (tools/ndlib.py)
   { files: ['src/count.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, __COUNT__: 'readonly' } }, rules },
   // what tells the site of a failure, which has to be read by browsers that can't read the page's own script, with what its
   // build writes in (tools/ndlib.py)
   { files: ['src/faults.js'], languageOptions: { ecmaVersion: 2017, sourceType: 'script', globals: { ...globals.browser, __TO__: 'readonly' } }, rules },
-  // the program at Cloudflare that counts the listeners and takes those reports, and the scripts that try it and put it there
+  // the program at Cloudflare that counts the listeners, keeps the ratings book and takes those reports, and the scripts that
+  // try it and put it there
   { files: ['listeners/*.js'], languageOptions: { ecmaVersion: 2025, sourceType: 'module', globals: { ...globals.node, ...globals.browser, WebSocketPair: 'readonly', WebSocketRequestResponsePair: 'readonly' } }, rules },
-  { files: ['**/*.js'], ignores: ['page.js', 'src/sw.js', 'src/count.js', 'src/faults.js', 'listeners/*.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'commonjs', globals: { ...globals.node, ...globals.browser } }, rules },
+  { files: ['**/*.js'], ignores: ['page.js', 'src/sw.js', 'src/ratings.js', 'src/count.js', 'src/faults.js', 'listeners/*.js'], languageOptions: { ecmaVersion: 2023, sourceType: 'commonjs', globals: { ...globals.node, ...globals.browser } }, rules },
   { files: ['**/*.mjs'], languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: { ...globals.node } }, rules },
 ];
