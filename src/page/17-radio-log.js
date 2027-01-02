@@ -38,9 +38,11 @@ function renderRadioLog() {
   const hours = new Map(), hourIn = (u) => { const h = new Date(u.at * 1000).getHours(); return today && u.end > now && (u.at < from || h < h0) ? h0 : h; };
   for (const u of shows) { const h = hourIn(u); if (!hours.has(h)) hours.set(h, []); hours.get(h).push(u); }
   const music = sel || until === null ? '' : `<p class="rl-music">${andList(STATIONS.filter((S) => S.type === 'music').map((S) => `<b>${S.call}</b>`))} play records around the clock. Choose one above for its playlist.</p>`;
-  const item = (u) => `<li data-at="${u.at}" data-end="${u.end}"><time datetime="${new Date(u.at * 1000).toISOString()}">${fmtTime(u.at).replace(/\s?[AP]M$/i, '')}</time><button type="button" class="rl-call" data-tune="${u.S.key}" aria-label="Tune to ${u.S.call} ${esc(u.S.fRest)}">${u.S.call}</button><span class="rl-t"><a href="${details(u.seg.id)}" target="_blank" rel="noopener">${titled(progLabel(u.S, u.seg))}</a><span class="rl-len">${Math.max(1, Math.round((u.end - u.at) / 60))} min</span></span></li>`;
+  // A program still to come has its time for a button, which puts it in the listener's calendar (src/page/17-reminders.js).
+  const timed = (u) => { const at = fmtTime(u.at).replace(/\s?[AP]M$/i, ''), time = `<time datetime="${new Date(u.at * 1000).toISOString()}">${at}</time>`; return u.at > now && CAL.showModal ? `<button type="button" class="rl-at" aria-label="${at}, add ${esc(progLabel(u.S, u.seg))} to your calendar">${time}</button>` : time; };
+  const item = (u) => `<li data-at="${u.at}" data-end="${u.end}">${timed(u)}<button type="button" class="rl-call" data-tune="${u.S.key}" aria-label="Tune to ${u.S.call} ${esc(u.S.fRest)}">${u.S.call}</button><span class="rl-t"><a href="${details(u.seg.id)}" target="_blank" rel="noopener">${titled(progLabel(u.S, u.seg))}</a><span class="rl-len">${Math.max(1, Math.round((u.end - u.at) / 60))} min</span></span></li>`;
   // Another day opens at 7 PM. About forty listings show, and the hours before and after fold behind a button each (a
-  // whole day is some 360 listings, two tab stops each).
+  // whole day is some 360 listings, three tab stops each).
   const groups = [...hours].sort((a, b) => a[0] - b[0]).map(([h, list]) => ({ h, list, early: false, later: false }));
   if (today || shows.length > LOG_WHOLE) {
     let i = groups.findIndex((g) => g.h >= (today ? h0 : LOG_EVENING)), shown = 0;
@@ -61,8 +63,13 @@ function renderRadioLog() {
 // Marks what's over and what's on now, without redrawing (so keyboard focus stays put).
 function updateRadioLog() {
   if (dayStart(0) !== RL.today) return renderRadioLog(); // past midnight: Today is a new day
+  if (CAL.open) return; // the keyboard goes back to the time that was pressed
   if (nowS() >= RL.turn && !document.querySelector('.radiolog').contains(document.activeElement)) return renderRadioLog(); // an hour is over
   const now = nowS();
-  for (const li of $('#rlBody').querySelectorAll('li')) { const at = +li.dataset.at, end = +li.dataset.end; li.classList.toggle('now', at <= now && now < end); li.classList.toggle('past', end <= now); if (at <= now && now < end) li.setAttribute('aria-current', 'time'); else li.removeAttribute('aria-current'); }
+  for (const li of $('#rlBody').querySelectorAll('li')) {
+    const at = +li.dataset.at, end = +li.dataset.end, b = at <= now && li.querySelector('.rl-at:not(:focus)');
+    li.classList.toggle('now', at <= now && now < end); li.classList.toggle('past', end <= now); if (at <= now && now < end) li.setAttribute('aria-current', 'time'); else li.removeAttribute('aria-current');
+    if (b) b.replaceWith(b.firstChild); // it has begun, so there's nothing left to be reminded of
+  }
 }
 
