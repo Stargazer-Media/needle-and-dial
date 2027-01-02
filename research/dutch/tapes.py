@@ -16,6 +16,7 @@ Read by plan.py and build.py, from the uploads survey.py read whole (research/li
 """
 import datetime
 import gzip
+import itertools
 import json
 import os
 import re
@@ -326,8 +327,8 @@ def described(ident, path, secs, fix):
 
 def divided(row, programs):
     """A tape of many hours as its programs, each from the hour it began ([["08:00", "Tom Collins: Ook Goeiemorgen"], ...]) to
-    the next one's."""
-    starts = [(minutes(f'{h}-{h}')[0], t) for h, t in programs]
+    the next one's. A third value is the second it's cut at, for every()."""
+    starts = [(minutes(f'{h}-{h}')[0], t) for h, t, *_ in programs]
     seconds = [row['a'] + (m - row['hours'][0]) * 60 for m, _ in starts] + [row['a'] + row['d']]
     return [{**row, 'a': a, 'd': b - a, 'hours': [m, m + round((b - a) / 60)], 't': t, 'en': t.endswith('in English')} for (m, t), a, b in zip(starts, seconds, seconds[1:], strict=False)]
 
@@ -373,7 +374,8 @@ def every():
                 if not (row := described(ident, path, secs, own)):
                     continue
                 rows = divided(row, own['programs']) if 'programs' in own else [row] if row['hours'] else cut(row)
-                cuts = [row['a'], *(met(listened.get(f'{ident}/{path}', ()), x['a'], row['hours']) for x in rows[1:]), row['a'] + row['d']]
+                known = [p[2:] for p in own.get('programs', ())[1:]]  # the second one is cut at, where what's said there shows it
+                cuts = [row['a'], *(at[0] if at else met(listened.get(f'{ident}/{path}', ()), x['a'], row['hours']) for x, at in itertools.zip_longest(rows[1:], known)), row['a'] + row['d']]
                 for x, a, z in zip(rows, cuts, cuts[1:], strict=False):
                     lost = sum(max(0, min(q, z) - max(p, a)) for p, q in silent.get(f'{ident}/{path}', ()))
                     if z - a - lost >= SHORTEST or fix.get('short'):
