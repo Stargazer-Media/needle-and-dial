@@ -343,6 +343,8 @@ What's on. The stub has the station (call letters, name, format); past the perfo
 
 When someone else is on the station, the first line ends in a **tally** and the number, "7 listening" (the owner's pick, 1 January 2027, over a sentence): a stroke for each listener in the key ink, 2px wide and leaning a little as a hand's do, every fifth across the four before it. It takes only the room that line has left, so a long title is never cut for it, and with too little the number stands alone, as it does past twenty-five. Alone on a station, there's nothing. A stroke is struck as someone tunes in, which is the one thing on the ticket that moves by itself but the progress.
 
+**Just played** and **Share** (the owner, 1 January 2027) stand at the foot of the stub, under the station they're about, in the links' own 13px. Where the ticket is too narrow for that (under 1080px, and on a phone, which has no stub) they end the row of links instead. Just played **turns the ticket over**: on its back are the last three things the station had on, never a commercial, a newscast or a station break, each in two lines, its title and then the time it began with what the ticket said of it. The whole row is the link to its page on the Archive, and its ring goes round both lines. On now takes Just played's place and turns it back; so does another station, the power, an emergency alert or anything going wrong. Both sides are one height, and nothing turns on the way, as nothing else on the ticket moves. Share sends the station's own address with the phone's own share sheet, and elsewhere copies it and says Copied for two and a half seconds.
+
 When the Archive is slow, down or has lost a recording, a line of trouble says so in plain words.
 
 ### The Switches

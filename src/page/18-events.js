@@ -38,6 +38,7 @@ $('#rlStation').addEventListener('change', (e) => { RL.key = e.target.value; ren
 $('#rlBody').addEventListener('click', (e) => { const f = e.target.closest('.rl-fold'); if (f) { const k = f.classList.contains('rl-later') ? 'later' : 'early'; RL[k] = !RL[k]; renderRadioLog(); $('#rlBody .rl-' + k).focus(); return; } const b = e.target.closest('.rl-call'); if (!b) return; tuneIn(STATIONS.find((x) => x.key === b.dataset.tune)); });
 // The Report link reports what's playing when it's pressed, not when the card was drawn.
 for (const ev of ['pointerdown', 'focusin', 'click']) $('#card').addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest('a.report'); if (a) a.href = reportURL(); }, true);
+$('#card').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && TUNED) (b.id === 'turn' ? turnTicket : shareStation)(); });
 $('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; tuneIn(STATIONS.find((x) => x.key === b.dataset.key)); });
 // The dial: a mouse or a pen tunes from the press, a finger once it moves sideways or where it taps (slide). A press on
 // what's written there goes to it: a station's call letters, which may stand to the side of its mark, or another band's

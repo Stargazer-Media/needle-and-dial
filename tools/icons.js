@@ -132,6 +132,7 @@ const POSTS = {
   classics: { on: ['laugh', 'whodunit', 'midnight', 'rocket', 'saddle'] },
   alerts: { mark: 'mission', say: '<h1 style="top:52px">This is<br>only a<br>test.</h1>' }, // the weekly test's own words, 1971's
   listeners: { mark: 'laugh', say: `<svg style="position:absolute;left:50px;top:66px" width="403" height="190" viewBox="0 0 31.8 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${TALLY}"/></svg><h1 style="top:296px;font-size:94px">7 listening</h1>` },
+  played: { mark: 'jukebox', say: '<h1 style="top:52px;font-size:118px">What<br>was that<br>song?</h1>' },
   welcome: { all: true },
   840: { on: [['kotw', '', 'Sunrise to sunset'], ['wemp', '', 'Sunset to sunrise']], plate: '840 <i>AM</i>' },
   land: { mark: 'fm945', say: '<h1 style="top:52px;font-size:170px">Hold<br>tight.</h1>' }, // what its DJs say to whoever is listening

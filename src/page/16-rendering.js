@@ -32,18 +32,22 @@ function render() {
   const buffering = !!((waiting || (el && (el.readyState < 3 || el.seeking))) && !warn && !al);
   if (buffering && A.stalls[PLAY.key] > 2) warn = 'The Internet Archive is slow to send this recording. It plays as soon as it comes.'; // asked for again twice, to no answer (stallCheck)
   setTitle(TUNED.call, d.title, warn);
-  const key = [TUNED.key, c.week, c.i, F ? 'filler ' + FILL.i : '', warn, buffering, nxt ? nxt.at : 0, al ? al.at : ''].join('|');
+  if (BACK && (BACK.S !== TUNED || !card.dataset.key || al || (BACK.wrong !== null && warn && warn !== BACK.wrong))) BACK = null; // the ticket's back (src/page/15-played.js) gives way to news
+  if (BACK && BACK.wrong === null) BACK.wrong = warn;
+  const key = (BACK ? ['back', TUNED.key, c.week, c.i] : [TUNED.key, c.week, c.i, F ? 'filler ' + FILL.i : '', warn, buffering, nxt ? nxt.at : 0, al ? al.at : '']).join('|');
   if (card.dataset.key !== key) {
     card.dataset.key = key; card.dataset.state = 'tuned';
+    const at = card.contains(document.activeElement) ? document.activeElement : null, held = at && (at.id || at.textContent); // the keyboard keeps its place
     const link = al ? (al.u ? `<a href="${esc(al.u)}" target="_blank" rel="noopener">The ${esc(al.d.slice(-4))} bulletin</a>` : '') : isMedia(seg) ? `<a href="${details(seg.id)}" target="_blank" rel="noopener">Archive item</a>` : '';
-    const report = `<a class="report" href="${esc(reportURL())}" title="Flag this for review: writes an email to ${REPORT_TO} in your mail app, with what’s playing filled in">Report by email</a>`;
-    card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name"><span>${esc(TUNED.fRest)}</span> <span>${esc(nameOf(TUNED))}</span></span><span class="st-fmt">${esc(fmtOf(TUNED, c.week))}</span></div>
-    <div class="kicker"><span>${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</span><span class="with" id="pWith"></span></div><div class="ptitle" title="${esc(d.title)}">${titled(d.title)}</div><div class="pline" title="${esc(d.line)}">${titled(d.line)}</div>${d.lic ? `<div class="prights">${d.credit ? `<span class="pcredit" title="${esc(d.credit)}"><span class="sr">Credit: </span>${esc(d.credit)}</span><span class="psep" aria-hidden="true">·</span>` : ''}${d.lic.url ? `<a class="plic" href="${esc(d.lic.url)}" target="_blank" rel="noopener license" title="The license this recording is shared under">${esc(d.lic.name)}</a>` : `<span class="plic">${esc(d.lic.name)}</span>`}</div>` : ''}
+    const report = `<a class="report" href="${esc(reportURL())}" title="Flag this for review: writes an email to ${REPORT_TO} in your mail app, with what’s playing filled in">Report<span class="by"> by email</span></a>`;
+    card.innerHTML = `<div class="st-line"><span class="call">${TUNED.call}</span><span class="st-name"><span>${esc(TUNED.fRest)}</span> <span>${esc(nameOf(TUNED))}</span></span><span class="st-fmt">${esc(fmtOf(TUNED, c.week))}</span></div>` + (BACK ? ticketBack(now) : `<div class="kicker"><span>${esc(d.kick || '')}${buffering ? ' · tuning in…' : ''}</span><span class="with" id="pWith"></span></div><div class="ptitle" title="${esc(d.title)}">${titled(d.title)}</div><div class="pline" title="${esc(d.line)}">${titled(d.line)}</div>${d.lic ? `<div class="prights">${d.credit ? `<span class="pcredit" title="${esc(d.credit)}"><span class="sr">Credit: </span>${esc(d.credit)}</span><span class="psep" aria-hidden="true">·</span>` : ''}${d.lic.url ? `<a class="plic" href="${esc(d.lic.url)}" target="_blank" rel="noopener license" title="The license this recording is shared under">${esc(d.lic.name)}</a>` : `<span class="plic">${esc(d.lic.name)}</span>`}</div>` : ''}
     ${warn ? `<div class="trouble">${esc(warn)}</div>` : ''}
     <div class="prog"><span id="pEl"></span><span class="bar"><i id="pBar"></i></span><span>${fmtDur(al ? al.end : seg.e0 != null ? seg.e0 - seg.s0 : seg.d - (seg.lead || 0))}</span></div>
-    <div class="links">${link}${report}${nxt ? `<span class="nextup" title="${esc(progLabel(TUNED, nxt.seg))}">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`;
+    <div class="links">${link}${report}${ticketKeys('Just played')}${nxt ? `<span class="nextup" title="${esc(progLabel(TUNED, nxt.seg))}">Next at ${fmtTime(nxt.at)}: ${esc(progLabel(TUNED, nxt.seg))}</span>` : ''}</div>`);
+    if (at) ([...card.querySelectorAll('a,button')].find((e) => (e.id || e.textContent) === held) || $('#turn')).focus({ preventScroll: true });
     fitCard();
   }
+  if (BACK) { drawEye(s); return; }
   // a piece of a recording the station stopped for a break (Mission Control's): where it is in the whole recording
   const pl = seg.lead || 0, po = Math.max(0, off - pl), into = al ? now - al.at : seg.e0 != null ? seg.skip - seg.s0 + po : po, len = al ? al.end : seg.e0 != null ? seg.e0 - seg.s0 : seg.d - pl;
   showCompany();

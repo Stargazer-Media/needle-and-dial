@@ -330,7 +330,7 @@ const CHECKS = [
     for (const key of await page.evaluate(() => window.SKY.STATIONS.filter((S) => window.SKY.holds(S, Date.now() / 1000)).map((S) => S.key))) {
       await page.evaluate((k) => { const S = window.SKY.STATIONS.find((x) => x.key === k); window.SKY.sweepTo(S.band, S.f, 1); }, key);
       if (!await until(() => page.evaluate((k) => window.SKY.TUNED && window.SKY.TUNED.key === k && document.querySelector('#card').dataset.state === 'tuned', key), 3000)) { wrong.push(`${key} didn't come in`); continue; }
-      const [height, cut] = await page.evaluate(() => {
+      const look = () => page.evaluate(() => {
         const card = document.querySelector('#card'), c = card.getBoundingClientRect(), bad = [];
         const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT), range = document.createRange();
         for (let t; (t = w.nextNode());) {
@@ -342,10 +342,59 @@ const CHECKS = [
         }
         return [Math.round(c.height), bad];
       });
-      tall.add(height); if (cut.length) wrong.push(`${key}: ${cut.join(', ')}`);
+      for (const side of ['', "'s back"]) { // and what just played, on its back
+        const [height, cut] = await look(); await page.evaluate(() => document.querySelector('#turn').click());
+        tall.add(height); if (cut.length) wrong.push(`${key}${side}: ${cut.join(', ')}`);
+      }
     }
     if (tall.size > 1) wrong.push(`the ticket was ${[...tall].join(', ')} px tall`);
     return wrong.join('; ');
+  }],
+  ['Just played turns the ticket over to the last things on the station, and On now turns it back', ['phone', 'desk'], async ({ page, hand }) => {
+    const look = () => page.evaluate(() => { const q = (s) => document.querySelector('#card ' + s), c = document.querySelector('#card'); return { h: Math.round(c.getBoundingClientRect().height), title: q('.ptitle') && q('.ptitle').textContent, turn: q('#turn') && q('#turn').textContent,
+      rows: [...c.querySelectorAll('.played a')].map((a) => ({ to: a.href, new: a.target, says: a.textContent, title: a.title })), held: document.activeElement.id, said: document.querySelector('#say') ? document.querySelector('#say').textContent : '' }; });
+    const turn = async () => { const b = await boxOf(page, '#turn'); await press(hand, b.cx, b.cy); await sleep(150); }, wrong = [], on = await look();
+    await turn(); const back = await look();
+    if (back.turn !== 'On now' || back.title || !back.rows.length || back.rows.length > 3 || back.h !== on.h) wrong.push(`turned, it has ${JSON.stringify(back)}`);
+    if (back.rows.some((r) => !r.to.startsWith('https://archive.org/details/') || r.new !== '_blank' || !r.says.startsWith(r.title) || !/\d:\d\d [AP]M/.test(r.says))) wrong.push(`its rows are ${JSON.stringify(back.rows)}`);
+    await turn(); const face = await look(); if (face.title !== on.title || face.rows.length || face.turn !== 'Just played') wrong.push(`turned back, it has ${JSON.stringify(face)}`);
+    // By the keyboard, which keeps its place as the words under it change; then another station's ticket, and the radio off and on, face up.
+    await page.focus('#turn'); await page.keyboard.press('Enter'); await sleep(150); if ((await look()).held !== 'turn' || !(await look()).rows.length) wrong.push(`by the keyboard: ${JSON.stringify(await look())}`);
+    const to = (key) => page.evaluate((k) => { const S = window.SKY.STATIONS.find((x) => x.key === k); window.SKY.sweepTo(S.band, S.f, 1); }, key), up = () => until(async () => { const l = await look(); return l.turn === 'Just played' && !l.rows.length; }, 5000);
+    await to('gramophone'); if (!await up()) wrong.push('another station came in on its back');
+    await page.click('#turn'); await page.evaluate(() => { window.SKY.power(false); window.SKY.power(true); }); if (!await up()) wrong.push('the radio came on with its ticket on its back');
+    return wrong.join('; ');
+  }],
+  // What it lists, against the whole week's list read from its start: a show that stops for breaks once, from when it began, and
+  // never what's on now, a commercial, a newscast or a station break.
+  ["what Just played lists is what the schedule had on, on every station", ['desk'], async ({ page }) => page.evaluate(() => {
+    const { SCH, STATIONS, holds, describe, justPlayed, clock } = window.SKY, { week, base } = SCH.at(STATIONS[0], (Date.now() + clock.off) / 1000), bad = [];
+    for (const T of STATIONS) {
+      const list = []; // everything heard at its place on the dial, each with its title, when it began, and its pieces, cut off where 840 changes hands
+      for (const [S, g] of STATIONS.filter((S) => S.band === T.band && S.f === T.f).flatMap((S) => SCH.forWeek(S, week).map((g) => [S, g]))) {
+        let a = base + g.s, b = a + g.d; const from = holds(S, a + 0.5), to = holds(S, b - 0.5); if (!g.f || ['ad', 'psa', 'news'].includes(g.k) || (!from && !to)) continue;
+        if (from !== to) { let lo = a, hi = b; while (hi - lo > 0.1) { const m = (lo + hi) / 2; if (holds(S, m) === to) hi = m; else lo = m; } if (to) a = Math.round(hi); else b = Math.round(hi); }
+        list.push({ title: describe(S, g).title, at: Math.max(a, base + g.s + (g.lead || 0)), goesOn: g.pi > 0, pieces: [[a, b]] });
+      }
+      list.sort((x, y) => x.pieces[0][0] - y.pieces[0][0]);
+      for (let i = list.length - 1; i > 0; i--) if (list[i].goesOn && list[i - 1].title === list[i].title) list[i - 1].pieces.push(...list.splice(i, 1)[0].pieces);
+      for (let i = 1; i < 60 && bad.length < 5; i++) {
+        const t = base + i * 9973; if (!holds(T, t)) continue;
+        const want = list.filter((x) => x.pieces[0][0] <= t && !x.pieces.some(([a, b]) => a <= t && t < b)).slice(-3).reverse().map((x) => `${Math.round(x.at - base)} ${x.title}`).join('; ');
+        const got = justPlayed(T, t, 3).map((x) => `${Math.round(x.at - base)} ${x.d.title}`).join('; ');
+        if (got !== want) bad.push(`${T.key} at ${Math.round(t - base)} s into the week: ${got}, not ${want}`);
+      }
+    }
+    return bad.join(' | ');
+  })],
+  ["Share on the ticket sends the station's own address, which opens the radio there", ['phone', 'desk'], async ({ ctx, page, base }) => {
+    await page.evaluate(() => { const sent = (window.SENT = []); navigator.share = async (x) => { sent.push(x.url, x.text); }; navigator.clipboard.writeText = async (x) => { sent.push(x); }; });
+    await page.click('#share'); await sleep(150);
+    const [[url, text], says] = await page.evaluate(() => [window.SENT, document.querySelector('#share').textContent]), phone = text !== undefined;
+    if (url !== `${base}900` || (phone ? text !== 'Rocket 900 on Needle & Dial' : says !== 'Copied')) return `it sent ${url}, ${text}, and says ${says}`;
+    if (!await until(() => page.evaluate(() => document.querySelector('#share').textContent === 'Share'), 4000)) return 'it never says Share again';
+    const friend = await ctx.newPage(); await friend.goto(url); await friend.waitForFunction(() => window.SKY); const at = await until(async () => await freq(friend) === 900, 4000);
+    return !at && `the friend's radio is at ${await freq(friend)}`;
   }],
   // An emergency alert's title says what it is and of what year, so all of it shows. The titles are the copy's, a year of them.
   ["no emergency alert's title is cut short on a computer's ticket", ['desk'], async ({ page }) => {
