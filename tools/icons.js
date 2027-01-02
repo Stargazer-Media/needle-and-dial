@@ -11,9 +11,14 @@
 //   links/NUMBER.jpg       1200 × 630: what a link to a station shows, its poster with its place on the dial
 //   posts/NAME.webp        1200 × 600, and NAME-night.webp: the picture of a post on Updates (POSTS, below; src/updates.json
 //                          says which post has it, and what's in it for who can't see it)
+//   press/needle-and-dial-NAME      the logo for writers to save, off the press page (LOGOS, in tools/site_pages.py): street.jpg,
+//                          share.jpg's picture twice as big; for-light.png and for-dark.png, the logo beside the site's name, on
+//                          nothing, lettered for either ground; logo.png, its building alone; and square.png, whole, on its
+//                          own ground. NAME.webp is a small copy of each for that page to show
 //
 //   node tools/icons.js      (again after changing icon.svg, the logo, a card or a station's poster; then python3 tools/build.py)
 //   node tools/icons.js --links             the links' alone
+//   node tools/icons.js --press             the press page's alone
 //   node tools/icons.js --posts [NAME …]    the posts' alone, or those
 //
 // tools/logo.py and tools/posters.py print the pictures under the lettering, so python3 has to have numpy, Pillow and scipy
@@ -28,10 +33,11 @@ try { pw = require('playwright-core'); } catch (e) { pw = require('playwright');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'icons'), SHEETS = fs.mkdtempSync(path.join(os.tmpdir(), 'sheets-'));
 const data = (type, ...f) => `data:${type};base64,${fs.readFileSync(path.join(...f)).toString('base64')}`;
 const { stations: STATIONS, print: { paper: PAPER, night: NIGHT, lift: LIFT, logo: LOGO } } = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'stations.json'), 'utf8'));
-const LINKS = process.argv.includes('--links'), POSTS_ONLY = process.argv.includes('--posts');
+const LINKS = process.argv.includes('--links'), POSTS_ONLY = process.argv.includes('--posts'), PRESS_ONLY = process.argv.includes('--press'), ALL_OF_THEM = !LINKS && !POSTS_ONLY && !PRESS_ONLY;
 const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'site.json'), 'utf8')).url;
 const KEY = '#2a191c', NEEDLE = '#b3301f'; // the plain key ink and the needle's red, as on the page (src/index.template.html)
-const TYPE = `@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;src:url(${data('font/woff2', ROOT, 'fonts', 'archivo-latin.woff2')}) format('woff2')}
+const FACE = `@font-face{font-family:Archivo;font-weight:400 900;font-stretch:75% 125%;src:url(${data('font/woff2', ROOT, 'fonts', 'archivo-latin.woff2')}) format('woff2')}`;
+const TYPE = `${FACE}
 *{box-sizing:border-box}html,body{margin:0;overflow:hidden}body{position:relative;font-family:Archivo}
 body::after{content:"";position:absolute;inset:0;background:url(${data('image/webp', ROOT, 'posters', 'grain.webp')})}`; // the stock's grain, over all of it
 // A station's call letters, in the ink that leads its poster, as a mask of their outline: where and how is the style's.
@@ -108,12 +114,34 @@ ${pair.map(half).join('')}
 ${strip(S, 1200, 630, 1.3)}`;
 }
 // The picture a shared link shows: the name and what the site is, over the street (tools/logo.py).
-const card = () => `<!doctype html><meta charset="utf-8"><style>${TYPE}
-body{width:1200px;height:630px;color:${KEY};background:url(${data('image/png', SHEETS, 'share.png')})}
+const card = (street) => `<!doctype html><meta charset="utf-8"><style>${TYPE}
+body{width:1200px;height:630px;color:${KEY};background:url(${data('image/png', SHEETS, street)}) 0 0/100%}
 h1{position:absolute;left:44px;top:34px;margin:0;font-weight:900;font-stretch:125%;font-size:150px;line-height:.86;letter-spacing:-.055em}
 p{position:absolute;left:52px;top:306px;margin:0;font-weight:700;font-size:37px;line-height:1.2;letter-spacing:-.015em}
 </style>
 <h1>Needle<br>&amp; Dial</h1><p>Radio from the Internet Archive</p>`;
+// The logo beside the site's name, set as at the top of every page (.home, in tools/site_pages.py), ten times as big and on nothing.
+const lockup = (end, ink) => `<!doctype html><meta charset="utf-8"><style>${FACE}
+body{margin:0;width:3200px;height:600px;display:flex;align-items:center;color:${ink};font:900 300px/1 Archivo;font-stretch:125%;letter-spacing:-.03em;white-space:nowrap}
+img{width:600px;height:600px;margin:0 125px 0 -45px}
+</style><img alt="" src="${data('image/png', SHEETS, `logo${end}.png`)}">Needle &amp; Dial`;
+// Each cut out down to what's on it, with a little room all round, and a small copy of every one.
+const PRESS_FILES = `import pathlib, sys
+from PIL import Image
+sheets, out = map(pathlib.Path, sys.argv[1:])
+for name, across in (("street", 1600), ("for-light", 800), ("for-dark", 800), ("logo", 400), ("square", 400)):
+    im = Image.open(sheets / f"{name}.png")
+    if name in ("for-light", "for-dark", "logo"):
+        box = im.getbbox()
+        cut = Image.new("RGBA", (box[2] - box[0] + 60, box[3] - box[1] + 60))
+        cut.paste(im.crop(box), (30, 30))
+        im = cut
+    else:
+        im = im.convert("RGB")
+    big = out / f"needle-and-dial-{name}.{'jpg' if name == 'street' else 'png'}"
+    im.save(big, **({"quality": 90, "subsampling": 0, "progressive": True} if name == "street" else {}), optimize=True)
+    im.resize((across, round(im.height * across / im.width)), Image.LANCZOS).save(out / f"{name}.webp", quality=80, method=6)
+    print(f"icons/press/{big.name}: {im.width} x {im.height}, {big.stat().st_size} bytes; {name}.webp: {(out / f'{name}.webp').stat().st_size} bytes")`;
 
 // ---- The posts' pictures
 // Each is what its post is about, in the inks it has on the site: the posters of its stations side by side, as they hang on
@@ -200,9 +228,10 @@ function ico(images) {
 
 (async () => {
   const python = (...a) => execFileSync(process.env.PYTHON || 'python3', a, { stdio: 'inherit' });
-  const named = process.argv.slice(process.argv.indexOf('--posts') + 1), posts = LINKS ? [] : Object.keys(POSTS).filter((n) => !POSTS_ONLY || !named.length || named.includes(n));
-  if (!POSTS_ONLY) python(path.join(__dirname, 'posters.py'), '--sheets', SHEETS);
-  if (!LINKS && !POSTS_ONLY) python(path.join(__dirname, 'logo.py'), '--share', path.join(SHEETS, 'share.png'));
+  const named = process.argv.slice(process.argv.indexOf('--posts') + 1), posts = LINKS || PRESS_ONLY ? [] : Object.keys(POSTS).filter((n) => !POSTS_ONLY || !named.length || named.includes(n));
+  if (ALL_OF_THEM || LINKS) python(path.join(__dirname, 'posters.py'), '--sheets', SHEETS);
+  if (ALL_OF_THEM) python(path.join(__dirname, 'logo.py'), '--share', path.join(SHEETS, 'share.png'));
+  if (ALL_OF_THEM || PRESS_ONLY) python(path.join(__dirname, 'logo.py'), '--press', SHEETS);
   if (posts.length) {
     fs.writeFileSync(path.join(SHEETS, 'prints.json'), JSON.stringify(posts.flatMap((n) => [false, true].flatMap((night) => postPrints(n, night)))));
     python(path.join(__dirname, 'posters.py'), '--prints', SHEETS);
@@ -223,11 +252,17 @@ function ico(images) {
     python('-c', 'import sys; from PIL import Image; Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2], quality=72, method=6)', png, path.join(OUT, f));
     made.push(f);
   }
-  if (!LINKS && !POSTS_ONLY) {
+  if (ALL_OF_THEM || PRESS_ONLY) {
+    fs.mkdirSync(path.join(OUT, 'press'), { recursive: true });
+    fs.writeFileSync(path.join(SHEETS, 'street.png'), await shot(card('street.png').replace('<style>', '<style>html{zoom:2}'), 2400, 1260));
+    for (const [name, end, ink] of [['for-light', '', KEY], ['for-dark', '-night', NIGHT]]) fs.writeFileSync(path.join(SHEETS, `${name}.png`), await shot(lockup(end, ink), 3200, 600, true));
+    python('-c', PRESS_FILES, SHEETS, path.join(OUT, 'press'));
+  }
+  if (ALL_OF_THEM) {
     const svg = fs.readFileSync(path.join(OUT, 'icon.svg'), 'utf8'), tabs = [];
     for (const px of [16, 32, 48]) tabs.push([await shot(`<!doctype html><style>html,body{margin:0;background:transparent}svg{display:block;width:${px}px;height:${px}px}</style>${svg}`, px, px, true), px]);
     write('favicon.ico', ico(tabs));
-    write('share.jpg', await shot(card(), 1200, 630, false, 88)); // under 300 KB: some apps show no picture over that
+    write('share.jpg', await shot(card('share.png'), 1200, 630, false, 88)); // under 300 KB: some apps show no picture over that
     for (const S of STATIONS) {
       const jpg = await shot(stationCard(S), 512, 512, false, 90);
       // the name has two lines beside the picture: a longer one than The Taper's Section would run into it
@@ -236,7 +271,7 @@ function ico(images) {
       write(`stations/${S.key}.jpg`, jpg);
     }
   }
-  if (!POSTS_ONLY) for (const f of new Set(STATIONS.map((S) => S.f))) {
+  if (ALL_OF_THEM || LINKS) for (const f of new Set(STATIONS.map((S) => S.f))) {
     const on = STATIONS.filter((S) => S.f === f).sort((a, b) => (a.sun === 'night') - (b.sun === 'night'));
     const jpg = await shot(on.length > 1 ? halvesCard(on) : wideCard(on[0]), 1200, 630, false, 86);
     const over = await page.evaluate(() => { const at = document.querySelector('.at'), say = document.querySelector('.say'); return at && say.getBoundingClientRect().bottom > at.getBoundingClientRect().top - 12; });
