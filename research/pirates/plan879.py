@@ -11,9 +11,10 @@ one that's likely for it.
 The hours nobody recorded at Pirate Cat go to the other shows (shows.py, OTHERS) and the rest of the country's pirates
 (america.py): of all the ways to run some of them between one Pirate Cat show and the next, the one that scores best (worth),
 which favors a show on its own day of the week, at an hour that suits it, near its date in the year, that has been on less
-than the others, and not the one that was on yesterday. A band's session from Austin fills what's left over, and where the
-others run short, a Pirate Cat show from another season (AGAIN), if it can be one that hasn't been on yet. Nothing said in a
-show counts for or against it. What a week airs doesn't come back for REST weeks.
+than the others, and not the one that was on yesterday. Radio Valencia's two shows have their own hours every week (WEEKLY).
+A band's session from Austin fills what's left over, and where the others run short, a Pirate Cat show from another season
+(AGAIN), if it can be one that hasn't been on yet. Nothing said in a show counts for or against it. What a week airs doesn't
+come back for REST weeks.
 
   python3 research/pirates/plan879.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
   python3 research/pirates/plan879.py --mend WEEK ITEM/FILE...   lay out only the stretches of a week that these recordings have
@@ -50,7 +51,11 @@ APART = 900  # seconds of dead air inside a show past which the rest of it waits
 TAIL = 150  # seconds of a show's end that can go without a loss: the next one's DJ is mostly heard there
 HOLD = 21  # days before its own date that a show is held back
 OFTEN = 0.1  # how much less a minute of a show is worth for each time it has been on already
+ONCE = 0.15  # and how much less again once it has been on at all: each has its first turn before others have their second
 BEAM, NEAR = 48, 110  # how many ways are kept at each step, and how many shows are looked at for a stretch
+# Radio Valencia's two shows are on every week at the hour they had there, before anything else is laid out: {show: (day of the
+# week, hour)}. One of them had been Pirate Cat's too.
+WEEKLY = {'baghdadbythebay': (3, 20), 'radiocoyote': (4, 14)}
 
 
 def back(day):
@@ -151,7 +156,7 @@ def worth(x, when, day, yesterday, before):
     """What a minute of a show is worth at an hour of a day."""
     on = [(when + datetime.timedelta(minutes=m)).hour for m in range(5, max(6, x['d'] // 60), 30)]
     fits = sum(h in x['suits'] for h in on) / len(on)
-    v = 1 + 0.4 * fits
+    v = 1 + (0.4 if x.get('hour') is None else 0.65) * fits  # the hour it was on counts for more than one that would suit it
     night = when.weekday() if when.hour >= 5 else (when.weekday() - 1) % 7
     if x['wd'] is not None:
         v += 0.1 + 0.25 * fits if x['wd'] in (when.weekday(), night) else -0.12
@@ -163,8 +168,8 @@ def worth(x, when, day, yesterday, before):
     if 'only' in x:
         v += 0.4 if fits else -0.5
     if 'again' in x:
-        v -= 0.2
-    v -= yesterday.get(x['show'], 0) + OFTEN * x['often']
+        v -= 0.35
+    v -= yesterday.get(x['show'], 0) + OFTEN * x['often'] + (ONCE if x['often'] else 0)
     if before and before['show'] == x['show'] and x['src'] != 'kaos':
         v -= 0.3
     elif before and before['src'] == x['src']:
@@ -197,7 +202,7 @@ def fill(pool, sessions, start, t0, end, before, aired, wide=1, wait=WAIT):
             for x in near + (short if not run or run[-1][1]['src'] != 'kaos' or left < 5400 else []):
                 if any(x['key'] == y['key'] or (x['show'] == y['show'] != 'kaossessions') for _, y, _ in run):
                     continue
-                need = x['d'] + BREAK + LEAD + 2 * (len(x['parts']) - 1)
+                need = lasting(x)
                 cut = max(0, need - left)
                 if cut > TAIL:
                     continue
@@ -218,6 +223,11 @@ def fill(pool, sessions, start, t0, end, before, aired, wide=1, wait=WAIT):
         if not ways:
             break
     return best[1] if best else ()
+
+
+def lasting(x):
+    """How long a show takes, with the break before it and the time a phone takes to load each of its recordings."""
+    return x['d'] + BREAK + LEAD + 2 * (len(x['parts']) - 1)
 
 
 def rows_of(run):
@@ -248,6 +258,16 @@ def week(monday_, lately, ever, given, cat, pool, sessions):
     more = pool + [x for x in spare if x['key'] in ever]  # for when nothing else is left
     for x in (*more, *sessions):
         x['often'] = ever[x['key']]
+    for show, (weekday, hour) in WEEKLY.items():
+        day = monday_ + datetime.timedelta(days=weekday)
+        a = at(start, day, hour)
+        room = min((r[0] for r in set_ if r[2] > a), default=end) - a  # none, where another is on
+        fit = [x for x in pool if x['show'] == show and x['key'] not in used and may(x, day) and lasting(x) <= room + TAIL]
+        if fit:
+            _, x = max(((worth(x, clock(start, a, PACIFIC), day, {}, None) + 0.2 * x['tie'], x) for x in fit), key=lambda w: w[0])
+            row = rows_of([(a, x, max(0, lasting(x) - room))])[0]
+            set_ = sorted([*set_, [*row, over(row)]], key=lambda r: r[0])
+            used.add(x['key'])
     out, t, aired, before = [], 0, [], None
     named = {x['key']: letters(x['t']) for L in (*cat.values(), pool, sessions) for x in L}
     for r in set_:  # what's on that day at its own hour counts too

@@ -123,7 +123,8 @@ def tapes():
             out[-1]['parts'] += parts
             continue
         hour = (int(at[:2]) * 60 + int(at[3:]) + 15) // 60 % 24 if at else None  # from a quarter to, it's the next hour's
-        out.append({'src': st, 'show': shows.letters(title if st == 'valencia' else st), 't': title, 'day': day, 'hour': hour, 'parts': parts})
+        show = title.split(':')[0] if st == 'valencia' else st  # Radio Valencia's are two shows, each with its guests' names
+        out.append({'src': st, 'show': shows.letters(show), 't': title, 'day': day, 'hour': hour, 'parts': parts})
     for x in out:
         made = shows.made(x)
         x['d'] = shows.lasts(x['parts'])
