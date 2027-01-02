@@ -211,7 +211,8 @@ const CHECKS = [
     await page.goto('about:blank'); await page.goto(base + '#' + id); await page.waitForFunction(() => window.SKY);
     const at = async () => (await boxOf(page, '#' + id)).y; let y0 = 1e9;
     for (let i = 0, y; i < 12 && (y = await at()) !== y0; i++) { y0 = y; await sleep(500); } // until the page has settled round it
-    return (y0 < -5 || y0 > 60) && `${Math.round(y0)} px from the top`;
+    const end = await page.evaluate(() => scrollY + innerHeight > document.documentElement.scrollHeight - 2); // How it works and the foot of the page are shorter than a computer's window, which can't go further down
+    return (y0 < -5 || y0 > (end ? 200 : 60)) && `${Math.round(y0)} px from the top`;
   }]),
   // On a slow line the radio starts with the stations whose records are in, and the others come on the wall above the log as
   // theirs arrive (src/page/02-weeks.js, holdStill). Here all but four wait until the page has landed, in a browser that
@@ -276,6 +277,27 @@ const CHECKS = [
     }
     return wrong.join('; ');
   }]),
+  // The sleep timer was at the foot of the page, "inconvenient to access" (the owner, 2 January 2027). It's the first thing
+  // under the radio, its switch as wide as the presets above it, and a window with a tall poster has room for it by that.
+  ...[['phone', [[390, 844], [360, 740], [320, 568], [844, 390]]], ['desk', [[1440, 900], [1239, 800], [1080, 740], [1079, 900], [960, 950], [600, 900], [1080, 1400], [1850, 1980], [600, 1400], [1065, 1800]]]].map(([screen, sizes]) => ['the sleep timer is right under the radio, whatever the window', [screen], async ({ page }) => {
+    const wrong = [];
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height }); await sleep(300);
+      const bad = await page.evaluate(() => {
+        scrollTo(0, 0); const box = (s) => document.querySelector(s).getBoundingClientRect(), timer = box('#sleep'), set = box('#sleepSet'), keys = box('#presets'), down = timer.top - box('.radio').bottom;
+        const cut = [...document.querySelectorAll('#sleepSet button')].filter((b) => { const g = document.createRange(); g.selectNodeContents(b); const t = g.getBoundingClientRect(), e = b.getBoundingClientRect(); return e.height < 44 || t.height > 24 || t.left < e.left || t.right > e.right; });
+        return [(down < 8 || down > 40) && `${Math.round(down)} px under the radio`, cut.length && `“${cut.map((b) => b.textContent).join('”, “')}” don't fit`,
+          innerWidth > 599 && innerHeight > 500 && Math.max(Math.abs(set.left - keys.left), Math.abs(set.right - keys.right)) > 1.5 && "its switch isn't under the presets", innerHeight > 1399 && timer.bottom > innerHeight && 'not on the first screen'].filter(Boolean).join(', ');
+      });
+      if (bad) wrong.push(`at ${width} by ${height}: ${bad}`);
+    }
+    return wrong.join('; ');
+  }]),
+  ['How it works leads to the sleep timer, and the next Tab is on its switch', ['phone', 'desk'], async ({ page }) => {
+    await page.click('#how a[href="#sleep"]');
+    const seen = await until(() => page.evaluate(() => { const r = document.querySelector('#sleepSet').getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; }), 3000); await page.keyboard.press('Tab');
+    return (!seen || !await page.evaluate(() => document.activeElement.dataset.sleep === 'night')) && `its switch ${seen ? 'in' : 'not in'} the window, and Tab went to ${await page.evaluate(() => document.activeElement.outerHTML.slice(0, 60))}`;
+  }],
   // On the poster the words, the call letters and the building each have a place of their own. In December 2026 a window
   // half a computer's screen wide had the frequency printed over the call letters, or the letters up against the line about
   // the site, and the building no bigger than a stamp's. (On a phone they share: the building stands behind the words.)
