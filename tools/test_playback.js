@@ -2278,14 +2278,15 @@ async function softPlay(browser, ua, late) {
 // silent under it and runs on, so that afterwards it's where it would have been; the card, the tab, the lock screen, a
 // screen reader and a report say what the alert is and the year it's from. Through Web Audio it's mixed in; on an iPhone
 // it plays from the second player, the record's muted. late: tuned in after it began, it's joined partway, and tuned away
-// from, it stops. gone: its recording won't load, and the record is never silenced. The alert is made up, on the
-// Gramophone, in the words of one of KOTW's takes, so the check runs in any week.
+// from, it stops. gone: its recording won't load, and the record is never silenced. long: its recording isn't through at
+// its time, as when its player began late, so the page stops it a second after, and that's told as any other end is. The
+// alert is made up, on the Gramophone, in the words of one of KOTW's takes, so the check runs in any week.
 async function alertPlay(browser, ua, how) {
-  const name = 'emergency alert over a record: ' + ({ late: 'tuned in partway, then away', gone: 'its recording won’t load' }[how] || 'from its first word to its last') + (ua ? ' · iPhone' : PARAMS ? '' : NOPARAMS);
+  const name = 'emergency alert over a record: ' + ({ late: 'tuned in partway, then away', gone: 'its recording won’t load', long: 'its recording isn’t through at its time' }[how] || 'from its first word to its last') + (ua ? ' · iPhone' : PARAMS ? '' : NOPARAMS);
   const take = ANN && ANN.kotw && ANN.kotw.legal[2];
   if (!take || !HTML.includes('<script id="alerts"')) return { name, ok: false, problems: ['the page has no alerts, or no take of KOTW’s to make one with'], log: '' };
   const { c } = find(tnow() + 60, (x) => media(x) && x.seg.d - (x.seg.lead || 0) > 60), T = Math.ceil(c.start + 30), rec = url(c.seg);
-  const file = how === 'gone' ? 'audio/alerts/none.mp3' : take.file, al = { at: T, end: take.end, f: file, t: 'Tornado warning of 1999, Some County, Iowa', d: 'April 8, 1999', s: 'Emergency Alert System', l: 'Not a warning for today. It’s from that day.', u: 'https://mesonet.agron.iastate.edu/wx/afos/' };
+  const file = how === 'gone' ? 'audio/alerts/none.mp3' : take.file, end = how === 'long' ? 4 : take.end, al = { at: T, end, f: file, t: 'Tornado warning of 1999, Some County, Iowa', d: 'April 8, 1999', s: 'Emergency Alert System', l: 'Not a warning for today. It’s from that day.', u: 'https://mesonet.agron.iastate.edu/wx/afos/' };
   const sc = { at: T, first: c, lead: 14, unmute: true, len: { [rec]: (c.seg.skip || 0) + c.seg.d + 5 } }; // unmuted: the check looks at what the page itself mutes
   wavFor(sc, rec);
   const t = await open(browser, sc, { strict: true, timers: 'slow', ua });
@@ -2327,7 +2328,7 @@ async function alertPlay(browser, ua, how) {
       if (!told(s1)) bad(`the card, the tab, the lock screen and the screen reader should say what it is and its year: ${JSON.stringify(s1)}`);
       if (!/Playing: April 8, 1999 · Emergency Alert System/.test(s1.mail) || !s1.mail.includes('http://nd.test/' + file)) bad('a report should name the alert and its recording: ' + s1.mail.slice(0, 300));
     }
-    await until(page, T + take.end + 2);
+    await until(page, T + end + 2);
     const s2 = await st();
     onTime(s2, 'after the alert');
     if (s2.on || !back(s2) || s2.voices.length || s2.title === al.t || /1999/.test(s2.lock) || /1999/.test(s2.sr)) bad(`after the alert the record should be heard again, and the card be its own: ${JSON.stringify(s2)}`);
@@ -2335,6 +2336,7 @@ async function alertPlay(browser, ua, how) {
   const log = await page.evaluate(() => window.SKY.log()), line = [...log.matchAll(/alert: \S+ “Tornado warning of 1999, Some County, Iowa”(.*, (?:from a player|the program).*)/g)].pop();
   if (how === 'gone' ? line || !/couldn't ready \S+ alert for its minute/.test(log) : !line || !(ua ? /, from a player of its own, the program muted$/ : /, the program silent under it$/).test(line[1]) || (how === 'late') !== /, joined \d+\.\d s in/.test(line[1])) bad('the alert’s line in the log: ' + (line ? line[0] : 'none'));
   if (how === 'late' && !/alert stopped: tuned away/.test(log)) bad('the log should say the alert stopped as the station was tuned away');
+  if (how === 'long' && !/alert stopped: past its time/.test(log)) bad('the log should say the alert stopped past its time');
   return finish(t, name, problems);
 }
 
@@ -2549,6 +2551,7 @@ async function clockSync(browser, skewMs, slowMs = 0) {
     ['emergency alert over a record: from its first word to its last', () => alertPlay(browser)], ['emergency alert over a record: from its first word to its last · iPhone', () => alertPlay(browser, IPHONE)],
     ['emergency alert over a record: tuned in partway, then away', () => alertPlay(browser, null, 'late')], ['emergency alert over a record: tuned in partway, then away · iPhone', () => alertPlay(browser, IPHONE, 'late')],
     ['emergency alert over a record: its recording won’t load', () => alertPlay(browser, null, 'gone')], ['emergency alert over a record: its recording won’t load · iPhone', () => alertPlay(browser, IPHONE, 'gone')],
+    ['emergency alert over a record: its recording isn’t through at its time', () => alertPlay(browser, null, 'long')], ['emergency alert over a record: its recording isn’t through at its time · iPhone', () => alertPlay(browser, IPHONE, 'long')],
     ['the Jukebox: its records arrive after the page, then WJBX plays from them', () => jukeboxPlay(browser)],
     ["the Jukebox: its week's records fail six times, past the four tries it used to give up after, then come", () => crateRetry(browser)],
     ['the Jukebox: back in view or back online, the page asks for its records again at once', () => crateWake(browser)],

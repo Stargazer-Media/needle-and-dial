@@ -1161,14 +1161,166 @@ aired 2023: as it aired in twenty twenty-three.
 aired 2024: as it aired in twenty twenty-four.
 aired 2026: as it aired in twenty twenty-six.
 
-# 840's newscasts (the owner's calls of 10 Dec 2026, in the 840 doc), each read by its anchor, as cast that day: a block
-# "== news KEY voice", then the newscast's own lines, recorded once and reused every day, around the day's stories:
-#   open, close:      the newscast's opens and closes; a newscast that gives the time (WEMP News, Eastern) has one for
-#                     each half hour, "open 702" read "seven oh two", on a twelve-hour clock, the same at 7 AM and 7 PM
-#   wxopen, wxclose:  its weather's, after it, read by its anchor; WEMP News's closes give the time too
-# Each newscast opens with its sounder (tools/jingles/jingles.json): NND News Radio's under Claire Whitmore's open, WEMP
-# News's before Joanna Sterling's, KOTW News's before Dale Ostrander's. The renderer checks each block: an open names the
-# service and its anchor, a weather close who signs it, a time is said in words, and every half hour has its lines.
+== am1562 df_fenna vijftien-tweeënzestig
+city:
+# The Dutch station. Its announcer speaks Dutch, so each line has its English after a bar, for whoever reads this; only what is
+# before the bar is recorded. The sounds are her model's (tools/voices/dutch.py), which puts the years' together by itself.
+pron: Vijftien-tweeënzestig /vˈɛɪftin tʋˌeːənsˈɛstəx/
+pron: vijftien-tweeënzestig /vˈɛɪftin tʋˌeːənsˈɛstəx/
+pron: Veronica /veːrˈoːnikaː/
+pron: Amigo /aːmˈiɡoː/
+pron: Monique /moːnˈik/
+pron: Norderney /nˌɔrdərnˈɛɪ/
+pron: Delmare /dɛlmˈaːrə/
+pron: Aegir /ˈeːɣɪr/
+pron: Uilenspiegel /ˈœylənspˌiɣəl/
+pron: Laissez Faire /lˌɛseː fˈɛːr/
+pron: Ross Revenge /rˈɔs rivˈɛnʃ/
+pron: Bandkraker /bˈɑntkraːkər/
+pron: HiFreak /hˈɑj frˈik/
+pron: Counterpoint /kˈʌʊntərpˌɔjnt/
+pron: Starpoint Dance /stˈɑrpɔjnt dˈɛns/
+pron: Benelux /bˈeːnəløks/
+pron: Atlantis /ɑtlˈɑntɪs/
+pron: Laser /lˈeːzər/
+pron: International /ˌɪntərnˈɛʃənəl/
+pron: VRB /vˌeːˌɛrbˈeː/
+pron: Maeva /maːˈeːvaː/
+pron: Alpha Centauri /ˈɑlfaː sɛntˈʌʊri/
+pron: Caribe /kaːrˈibə/
+pron: Randstad /rˈɑntstɑt/
+pron: Radio Stad /rˈaːdiˌoː stˈɑt/
+pron: Blacknoise /blˈɛknɔjs/
+pron: Nijmegen /nˈɛɪmˌeːɣən/
+pron: Free Music /frˈi mjˈuzɪk/
+pron: Gemini /ɣˈeːmini/
+pron: Mercurius /mɛrkˈyriøs/
+pron: Unique /ynˈik/
+pron: Jamradio /ʒˈɛmrˌaːdiˌoː/
+pron: Roulette /rulˈɛt/
+pron: dance /dˈɛns/
+pron: zendmast /zˈɛntmɑst/
+pron: het een waslijn /hət ən ʋˈɑslɛɪn/
+pron: Top veertig /tˈɔp fˈɪːrtəx/
+legal: Vijftien-tweeënzestig. De Nederlandse piraten, van de Noordzee tot de zolderkamer. | Fifteen sixty-two. The Dutch pirates, from the North Sea to the attic.
+legal: U luistert naar vijftien-tweeënzestig. De vergunning is aangevraagd. In negentienzestig. | You're listening to fifteen sixty-two. We've applied for the license. In nineteen sixty.
+legal: Hier is vijftien-tweeënzestig. Mocht de Radiocontroledienst bellen: wij zijn niet thuis. | This is fifteen sixty-two. Should the Radio Control Service ring the bell: we're not in.
+sweeper: Drie mijl uit de kust, of drie hoog achter. Vijftien-tweeënzestig. | Three miles off the coast, or three floors up at the back. Fifteen sixty-two.
+sweeper: Veronica, Mi Amigo, Monique, en de zender op zolder. Vijftien-tweeënzestig. | Veronica, Mi Amigo, Monique, and the transmitter in the attic. Fifteen sixty-two.
+sweeper: Top veertig, polka's, dance, en de groeten aan iedereen die meeluistert. Vijftien-tweeënzestig. | Top forty, polkas, dance, and hello to everyone who's listening in. Fifteen sixty-two.
+sweeper: Geen vergunning, wel een goede antenne. Vijftien-tweeënzestig. | No license, but a good antenna. Fifteen sixty-two.
+sweeper: De zendmast staat in de tuin. De buren denken dat het een waslijn is. Vijftien-tweeënzestig. | The mast is in the garden. The neighbors think it's a clothesline. Fifteen sixty-two.
+sweeper: Nee, uw radio is niet kapot. Dit is Nederlands. Vijftien-tweeënzestig. | No, your radio isn't broken. This is Dutch. Fifteen sixty-two.
+promo easter: Dit paasweekend hoort u de piraten zoals ze klonken met Pasen, van Goede Vrijdag tot en met tweede paasdag. Vijftien-tweeënzestig. | This Easter weekend, hear the pirates as they sounded at Easter, from Good Friday through Easter Monday. Fifteen sixty-two.
+promo easter-greeting: Vrolijk Pasen van vijftien-tweeënzestig. De eieren liggen in de platenkast. | Happy Easter from fifteen sixty-two. The eggs are in the record cabinet.
+trouble: Vijftien-tweeënzestig. We hebben een technische storing. Een ogenblik geduld, alstublieft. | Fifteen sixty-two. We're having technical difficulties. One moment, please.
+# Its introductions, as 558's: the pirate's line, then the year's, before every tape. A tape with no year ends with the archive's line.
+from veronica-riff: Van Radio Veronica, aan boord van de Borkum Riff, | From Radio Veronica, aboard the Borkum Riff,
+from veronica-norderney: Van Radio Veronica, aan boord van de Norderney, | From Radio Veronica, aboard the Norderney,
+from amigo-amigo: Van Radio Mi Amigo, aan boord van de Mi Amigo, | From Radio Mi Amigo, aboard the Mi Amigo,
+from amigo-magdalena: Van Radio Mi Amigo, aan boord van de Magdalena, | From Radio Mi Amigo, aboard the Magdalena,
+from amigo-sea: Van Radio Mi Amigo, op de Noordzee, | From Radio Mi Amigo, on the North Sea,
+from monique: Van Radio Monique, aan boord van de Ross Revenge, | From Radio Monique, aboard the Ross Revenge,
+from 558: Van Radio Vijf-vijf-acht, aan boord van de Ross Revenge, | From Radio Five-Five-Eight, aboard the Ross Revenge,
+from 819: Van Radio Acht-één-negen, aan boord van de Ross Revenge, | From Radio Eight-One-Nine, aboard the Ross Revenge,
+from delmare-aegir: Van Radio Delmare, aan boord van de Aegir, | From Radio Delmare, aboard the Aegir,
+from delmare-ii: Van Radio Delmare, aan boord van de Aegir Twee, | From Radio Delmare, aboard the Aegir Two,
+from dolfijn: Van Radio Dolfijn, aan boord van de Laissez Faire, | From Radio Dolfijn, aboard the Laissez Faire,
+from 227: Van Radio Twee-twee-zeven, aan boord van de Laissez Faire, | From Radio Two-Two-Seven, aboard the Laissez Faire,
+from noordzee: Van Radio Noordzee, vanaf het rem-eiland, | From Radio Noordzee, on the REM island,
+from antwerpen: Van Radio Antwerpen, aan boord van de Uilenspiegel, | From Radio Antwerpen, aboard the Uilenspiegel,
+from capitol: Van Radio Capitol in Hilversum, | From Radio Capitol in Hilversum,
+from reno: Van Radio Reno in Hilversum, | From Radio Reno in Hilversum,
+from benelux: Van Radio Benelux in Hilversum, | From Radio Benelux in Hilversum,
+from freemusic: Van Free Music Radio in Hilversum, | From Free Music Radio in Hilversum,
+from international: Van Radio International in Hilversum, | From Radio International in Hilversum,
+from caribe: Van Caribe Radio in Hilversum, | From Caribe Radio in Hilversum,
+from vrb: Van VRB Radio in Hilversum, | From VRB Radio in Hilversum,
+from 538: Van Radio Vijf-drie-acht in Hilversum, | From Radio Five-Three-Eight in Hilversum,
+from randstad: Van Radio Randstad in Hilversum, | From Radio Randstad in Hilversum,
+from blacknoise: Van Blacknoise Radio in Hilversum, | From Blacknoise Radio in Hilversum,
+from city: Van Cityradio in Hilversum, | From Cityradio in Hilversum,
+from escona: Van Radio Escona in Hilversum, | From Radio Escona in Hilversum,
+from centauri: Van Alpha Centauri in Hilversum, | From Alpha Centauri in Hilversum,
+from raff: Van Raff één-nul-twee in Hilversum, | From Raff One-Oh-Two in Hilversum,
+from jam: Van Jamradio in Hilversum, | From Jamradio in Hilversum,
+from starpoint: Van Starpoint Dance FM in Hilversum, | From Starpoint Dance FM in Hilversum,
+from roulette: Van Roulette één-nul-drie in Baarn, | From Roulette One-Oh-Three in Baarn,
+from commodore: Van Radio Commodore in Baarn, | From Radio Commodore in Baarn,
+from digitaal: Van Digitaal Hit FM in Baarn, | From Digitaal Hit FM in Baarn,
+from duikelaar: Van Radio Duikelaar in Baarn, | From Radio Duikelaar in Baarn,
+from zilvermeeuw: Van Radio Zilvermeeuw in Baarn, | From Radio Zilvermeeuw in Baarn,
+from keistad: Van Keistad FM in Amersfoort, | From Keistad FM in Amersfoort,
+from super: Van Superradio in Amersfoort, | From Superradio in Amersfoort,
+from hifreak: Van HiFreak FM in Amsterdam, | From HiFreak FM in Amsterdam,
+from counterpoint: Van Counterpoint in Amsterdam, | From Counterpoint in Amsterdam,
+from decibel: Van Radio Decibel in Amsterdam, | From Radio Decibel in Amsterdam,
+from laser: Van Laser FM in Amsterdam, | From Laser FM in Amsterdam,
+from nova: Van Radio Nova in Amsterdam, | From Radio Nova in Amsterdam,
+from mercurius: Van Radio Mercurius in Amsterdam, | From Radio Mercurius in Amsterdam,
+from exclusief: Van Radio Exclusief in Den Haag, | From Radio Exclusief in The Hague,
+from stad: Van Radio Stad in Den Haag, | From Radio Stad in The Hague,
+from hofstad: Van Hofstad Radio in Den Haag, | From Hofstad Radio in The Hague,
+from rotterdam: Van Radio Atlantis in Rotterdam, | From Radio Atlantis in Rotterdam,
+from delta: Van Delta Radio in Nijmegen, | From Delta Radio in Nijmegen,
+from hengst: Van Radio Witte Hengst in Epe, | From Radio Witte Hengst in Epe,
+from montecarlo: Van Montecarlo Radio in Twente, | From Montecarlo Radio in Twente,
+from goes: Van Radio Unique in Goes, | From Radio Unique in Goes,
+from maeva: Van Radio Maeva in België, | From Radio Maeva in Belgium,
+from gemini: Van Radio Gemini in België, | From Radio Gemini in Belgium,
+from bandkraker: Van de Bandkraker, | From the Bandkraker,
+from muziekfabriek: Van Radio Muziekfabriek, | From Radio Muziekfabriek,
+from bluffer: Van Billy de Bluffer, | From Billy de Bluffer,
+from soest: Van de Vrije Radio Soest, | From the Vrije Radio Soest,
+from vrijbaarn: Van Radio Vrij Baarn, | From Radio Vrij Baarn,
+aired archive: zoals een luisteraar het opnam. | as a listener taped it.
+aired 1961: zoals uitgezonden in negentieneenenzestig. | as it aired in nineteen sixty-one.
+aired 1962: zoals uitgezonden in negentientweeënzestig. | as it aired in nineteen sixty-two.
+aired 1964: zoals uitgezonden in negentienvierenzestig. | as it aired in nineteen sixty-four.
+aired 1965: zoals uitgezonden in negentienvijfenzestig. | as it aired in nineteen sixty-five.
+aired 1966: zoals uitgezonden in negentienzesenzestig. | as it aired in nineteen sixty-six.
+aired 1967: zoals uitgezonden in negentienzevenenzestig. | as it aired in nineteen sixty-seven.
+aired 1968: zoals uitgezonden in negentienachtenzestig. | as it aired in nineteen sixty-eight.
+aired 1969: zoals uitgezonden in negentiennegenenzestig. | as it aired in nineteen sixty-nine.
+aired 1970: zoals uitgezonden in negentienzeventig. | as it aired in nineteen seventy.
+aired 1971: zoals uitgezonden in negentieneenenzeventig. | as it aired in nineteen seventy-one.
+aired 1972: zoals uitgezonden in negentientweeënzeventig. | as it aired in nineteen seventy-two.
+aired 1973: zoals uitgezonden in negentiendrieënzeventig. | as it aired in nineteen seventy-three.
+aired 1974: zoals uitgezonden in negentienvierenzeventig. | as it aired in nineteen seventy-four.
+aired 1975: zoals uitgezonden in negentienvijfenzeventig. | as it aired in nineteen seventy-five.
+aired 1976: zoals uitgezonden in negentienzesenzeventig. | as it aired in nineteen seventy-six.
+aired 1977: zoals uitgezonden in negentienzevenenzeventig. | as it aired in nineteen seventy-seven.
+aired 1978: zoals uitgezonden in negentienachtenzeventig. | as it aired in nineteen seventy-eight.
+aired 1979: zoals uitgezonden in negentiennegenenzeventig. | as it aired in nineteen seventy-nine.
+aired 1980: zoals uitgezonden in negentientachtig. | as it aired in nineteen eighty.
+aired 1981: zoals uitgezonden in negentieneenentachtig. | as it aired in nineteen eighty-one.
+aired 1982: zoals uitgezonden in negentientweeëntachtig. | as it aired in nineteen eighty-two.
+aired 1983: zoals uitgezonden in negentiendrieëntachtig. | as it aired in nineteen eighty-three.
+aired 1984: zoals uitgezonden in negentienvierentachtig. | as it aired in nineteen eighty-four.
+aired 1985: zoals uitgezonden in negentienvijfentachtig. | as it aired in nineteen eighty-five.
+aired 1986: zoals uitgezonden in negentienzesentachtig. | as it aired in nineteen eighty-six.
+aired 1987: zoals uitgezonden in negentienzevenentachtig. | as it aired in nineteen eighty-seven.
+aired 1988: zoals uitgezonden in negentienachtentachtig. | as it aired in nineteen eighty-eight.
+aired 1989: zoals uitgezonden in negentiennegenentachtig. | as it aired in nineteen eighty-nine.
+aired 1991: zoals uitgezonden in negentieneenennegentig. | as it aired in nineteen ninety-one.
+aired 1993: zoals uitgezonden in negentiendrieënnegentig. | as it aired in nineteen ninety-three.
+aired 1994: zoals uitgezonden in negentienvierennegentig. | as it aired in nineteen ninety-four.
+aired 1996: zoals uitgezonden in negentienzesennegentig. | as it aired in nineteen ninety-six.
+aired 1997: zoals uitgezonden in negentienzevenennegentig. | as it aired in nineteen ninety-seven.
+aired 1998: zoals uitgezonden in negentienachtennegentig. | as it aired in nineteen ninety-eight.
+aired 2000: zoals uitgezonden in tweeduizend. | as it aired in two thousand.
+aired 2001: zoals uitgezonden in tweeduizend een. | as it aired in two thousand one.
+aired 2002: zoals uitgezonden in tweeduizend twee. | as it aired in two thousand two.
+aired 2003: zoals uitgezonden in tweeduizend drie. | as it aired in two thousand three.
+aired 2004: zoals uitgezonden in tweeduizend vier. | as it aired in two thousand four.
+aired 2006: zoals uitgezonden in tweeduizend zes. | as it aired in two thousand six.
+aired 2014: zoals uitgezonden in tweeduizend veertien. | as it aired in twenty-fourteen.
+aired 2015: zoals uitgezonden in tweeduizend vijftien. | as it aired in twenty-fifteen.
+aired 2020: zoals uitgezonden in tweeduizend twintig. | as it aired in twenty-twenty.
+aired 2021: zoals uitgezonden in tweeduizend eenentwintig. | as it aired in twenty twenty-one.
+aired 2022: zoals uitgezonden in tweeduizend tweeëntwintig. | as it aired in twenty twenty-two.
+aired 2026: zoals uitgezonden in tweeduizend zesentwintig. | as it aired in twenty twenty-six.
+
 == news nnd af_sarah
 open: NND News Radio, I'm Claire Whitmore.
 close: This is NND News Radio.

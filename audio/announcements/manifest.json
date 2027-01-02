@@ -19910,6 +19910,2232 @@
      "approved": "2027-01-01"
     }
    ]
+  },
+  {
+   "key": "am1562",
+   "call": "1562",
+   "name": "1562",
+   "band": "AM",
+   "f": "1562",
+   "fmt": "Dutch pirate radio, from ships to attics, 1961 to today",
+   "voice": "df_fenna",
+   "freq": "vijftien-tweeënzestig",
+   "city": "",
+   "clips": [
+    {
+     "kind": "legal",
+     "text": "Vijftien-tweeënzestig. De Nederlandse piraten, van de Noordzee tot de zolderkamer.",
+     "id": "legal-1",
+     "spoken": "[Vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/). De Nederlandse piraten, van de Noordzee tot de zolderkamer.",
+     "file": "am1562/legal-1.mp3",
+     "seconds": 5.05,
+     "voice": [
+      0.45,
+      4.7
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "legal",
+     "text": "U luistert naar vijftien-tweeënzestig. De vergunning is aangevraagd. In negentienzestig.",
+     "id": "legal-2",
+     "spoken": "U luistert naar [vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/). De vergunning is aangevraagd. In [negentienzestig](/nˌeːɣəntinsˈɛstəx/).",
+     "file": "am1562/legal-2.mp3",
+     "seconds": 5.0,
+     "voice": [
+      0.47,
+      4.66
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "legal",
+     "text": "Hier is vijftien-tweeënzestig. Mocht de Radiocontroledienst bellen: wij zijn niet thuis.",
+     "id": "legal-3",
+     "spoken": "Hier is [vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/). Mocht de Radiocontroledienst bellen: wij zijn niet thuis.",
+     "file": "am1562/legal-3.mp3",
+     "seconds": 5.05,
+     "voice": [
+      0.46,
+      4.72
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Drie mijl uit de kust, of drie hoog achter. Vijftien-tweeënzestig.",
+     "id": "sweeper-1",
+     "spoken": "Drie mijl uit de kust, of drie hoog achter. [Vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/).",
+     "file": "am1562/sweeper-1.mp3",
+     "seconds": 4.17,
+     "voice": [
+      0.46,
+      3.83
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Veronica, Mi Amigo, Monique, en de zender op zolder. Vijftien-tweeënzestig.",
+     "id": "sweeper-2",
+     "spoken": "[Veronica](/veːrˈoːnikaː/), Mi [Amigo](/aːmˈiɡoː/), [Monique](/moːnˈik/), en de zender op zolder. [Vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/).",
+     "file": "am1562/sweeper-2.mp3",
+     "seconds": 4.83,
+     "voice": [
+      0.45,
+      4.48
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Top veertig, polka's, dance, en de groeten aan iedereen die meeluistert. Vijftien-tweeënzestig.",
+     "id": "sweeper-3",
+     "spoken": "[Top veertig](/tˈɔp fˈɪːrtəx/), polka's, [dance](/dˈɛns/), en de groeten aan iedereen die meeluistert. [Vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/).",
+     "file": "am1562/sweeper-3.mp3",
+     "seconds": 5.42,
+     "voice": [
+      0.46,
+      5.1
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Geen vergunning, wel een goede antenne. Vijftien-tweeënzestig.",
+     "id": "sweeper-4",
+     "spoken": "Geen vergunning, wel een goede antenne. [Vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/).",
+     "file": "am1562/sweeper-4.mp3",
+     "seconds": 3.8,
+     "voice": [
+      0.46,
+      3.45
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "De zendmast staat in de tuin. De buren denken dat het een waslijn is. Vijftien-tweeënzestig.",
+     "id": "sweeper-5",
+     "spoken": "De [zendmast](/zˈɛntmɑst/) staat in de tuin. De buren denken dat [het een waslijn](/hət ən ʋˈɑslɛɪn/) is. [Vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/).",
+     "file": "am1562/sweeper-5.mp3",
+     "seconds": 5.05,
+     "voice": [
+      0.46,
+      4.72
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "sweeper",
+     "text": "Nee, uw radio is niet kapot. Dit is Nederlands. Vijftien-tweeënzestig.",
+     "id": "sweeper-6",
+     "spoken": "Nee, uw radio is niet kapot. Dit is Nederlands. [Vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/).",
+     "file": "am1562/sweeper-6.mp3",
+     "seconds": 4.65,
+     "voice": [
+      0.46,
+      4.3
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter",
+     "text": "Dit paasweekend hoort u de piraten zoals ze klonken met Pasen, van Goede Vrijdag tot en met tweede paasdag. Vijftien-tweeënzestig.",
+     "id": "promo-easter",
+     "spoken": "Dit paasweekend hoort u de piraten zoals ze klonken met Pasen, van Goede Vrijdag tot en met tweede paasdag. [Vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/).",
+     "file": "am1562/promo-easter.mp3",
+     "seconds": 7.03,
+     "voice": [
+      0.46,
+      6.7
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "promo",
+     "promo": "easter-greeting",
+     "text": "Vrolijk Pasen van vijftien-tweeënzestig. De eieren liggen in de platenkast.",
+     "id": "promo-easter-greeting",
+     "spoken": "Vrolijk Pasen van [vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/). De eieren liggen in de platenkast.",
+     "file": "am1562/promo-easter-greeting.mp3",
+     "seconds": 4.72,
+     "voice": [
+      0.44,
+      4.38
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "trouble",
+     "text": "Vijftien-tweeënzestig. We hebben een technische storing. Een ogenblik geduld, alstublieft.",
+     "id": "trouble",
+     "spoken": "[Vijftien-tweeënzestig](/vˈɛɪftin tʋˌeːənsˈɛstəx/). We hebben een technische storing. Een ogenblik geduld, alstublieft.",
+     "file": "am1562/trouble.mp3",
+     "seconds": 5.08,
+     "voice": [
+      0.46,
+      4.72
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "veronica-riff",
+     "text": "Van Radio Veronica, aan boord van de Borkum Riff,",
+     "id": "from-veronica-riff",
+     "spoken": "Van Radio [Veronica](/veːrˈoːnikaː/), aan boord van de Borkum Riff,",
+     "file": "am1562/from-veronica-riff.mp3",
+     "seconds": 3.8,
+     "voice": [
+      0.45,
+      3.45
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "veronica-norderney",
+     "text": "Van Radio Veronica, aan boord van de Norderney,",
+     "id": "from-veronica-norderney",
+     "spoken": "Van Radio [Veronica](/veːrˈoːnikaː/), aan boord van de [Norderney](/nˌɔrdərnˈɛɪ/),",
+     "file": "am1562/from-veronica-norderney.mp3",
+     "seconds": 3.73,
+     "voice": [
+      0.45,
+      3.4
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "amigo-amigo",
+     "text": "Van Radio Mi Amigo, aan boord van de Mi Amigo,",
+     "id": "from-amigo-amigo",
+     "spoken": "Van Radio Mi [Amigo](/aːmˈiɡoː/), aan boord van de Mi [Amigo](/aːmˈiɡoː/),",
+     "file": "am1562/from-amigo-amigo.mp3",
+     "seconds": 3.73,
+     "voice": [
+      0.45,
+      3.37
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "amigo-magdalena",
+     "text": "Van Radio Mi Amigo, aan boord van de Magdalena,",
+     "id": "from-amigo-magdalena",
+     "spoken": "Van Radio Mi [Amigo](/aːmˈiɡoː/), aan boord van de Magdalena,",
+     "file": "am1562/from-amigo-magdalena.mp3",
+     "seconds": 3.83,
+     "voice": [
+      0.45,
+      3.49
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "amigo-sea",
+     "text": "Van Radio Mi Amigo, op de Noordzee,",
+     "id": "from-amigo-sea",
+     "spoken": "Van Radio Mi [Amigo](/aːmˈiɡoː/), op de Noordzee,",
+     "file": "am1562/from-amigo-sea.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.43,
+      2.79
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "monique",
+     "text": "Van Radio Monique, aan boord van de Ross Revenge,",
+     "id": "from-monique",
+     "spoken": "Van Radio [Monique](/moːnˈik/), aan boord van de [Ross Revenge](/rˈɔs rivˈɛnʃ/),",
+     "file": "am1562/from-monique.mp3",
+     "seconds": 3.5,
+     "voice": [
+      0.45,
+      3.17
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "558",
+     "text": "Van Radio Vijf-vijf-acht, aan boord van de Ross Revenge,",
+     "id": "from-558",
+     "spoken": "Van Radio Vijf-vijf-acht, aan boord van de [Ross Revenge](/rˈɔs rivˈɛnʃ/),",
+     "file": "am1562/from-558.mp3",
+     "seconds": 3.8,
+     "voice": [
+      0.45,
+      3.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "819",
+     "text": "Van Radio Acht-één-negen, aan boord van de Ross Revenge,",
+     "id": "from-819",
+     "spoken": "Van Radio Acht-één-negen, aan boord van de [Ross Revenge](/rˈɔs rivˈɛnʃ/),",
+     "file": "am1562/from-819.mp3",
+     "seconds": 3.85,
+     "voice": [
+      0.45,
+      3.52
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "delmare-aegir",
+     "text": "Van Radio Delmare, aan boord van de Aegir,",
+     "id": "from-delmare-aegir",
+     "spoken": "Van Radio [Delmare](/dɛlmˈaːrə/), aan boord van de [Aegir](/ˈeːɣɪr/),",
+     "file": "am1562/from-delmare-aegir.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.44,
+      2.97
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "delmare-ii",
+     "text": "Van Radio Delmare, aan boord van de Aegir Twee,",
+     "id": "from-delmare-ii",
+     "spoken": "Van Radio [Delmare](/dɛlmˈaːrə/), aan boord van de [Aegir](/ˈeːɣɪr/) Twee,",
+     "file": "am1562/from-delmare-ii.mp3",
+     "seconds": 3.6,
+     "voice": [
+      0.45,
+      3.25
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "dolfijn",
+     "text": "Van Radio Dolfijn, aan boord van de Laissez Faire,",
+     "id": "from-dolfijn",
+     "spoken": "Van Radio Dolfijn, aan boord van de [Laissez Faire](/lˌɛseː fˈɛːr/),",
+     "file": "am1562/from-dolfijn.mp3",
+     "seconds": 3.55,
+     "voice": [
+      0.45,
+      3.2
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "227",
+     "text": "Van Radio Twee-twee-zeven, aan boord van de Laissez Faire,",
+     "id": "from-227",
+     "spoken": "Van Radio Twee-twee-zeven, aan boord van de [Laissez Faire](/lˌɛseː fˈɛːr/),",
+     "file": "am1562/from-227.mp3",
+     "seconds": 3.88,
+     "voice": [
+      0.45,
+      3.54
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "noordzee",
+     "text": "Van Radio Noordzee, vanaf het rem-eiland,",
+     "id": "from-noordzee",
+     "spoken": "Van Radio Noordzee, vanaf het rem-eiland,",
+     "file": "am1562/from-noordzee.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.43,
+      2.87
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "antwerpen",
+     "text": "Van Radio Antwerpen, aan boord van de Uilenspiegel,",
+     "id": "from-antwerpen",
+     "spoken": "Van Radio Antwerpen, aan boord van de [Uilenspiegel](/ˈœylənspˌiɣəl/),",
+     "file": "am1562/from-antwerpen.mp3",
+     "seconds": 3.8,
+     "voice": [
+      0.45,
+      3.44
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "capitol",
+     "text": "Van Radio Capitol in Hilversum,",
+     "id": "from-capitol",
+     "spoken": "Van Radio Capitol in Hilversum,",
+     "file": "am1562/from-capitol.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.43,
+      2.59
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "reno",
+     "text": "Van Radio Reno in Hilversum,",
+     "id": "from-reno",
+     "spoken": "Van Radio Reno in Hilversum,",
+     "file": "am1562/from-reno.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.41,
+      2.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "benelux",
+     "text": "Van Radio Benelux in Hilversum,",
+     "id": "from-benelux",
+     "spoken": "Van Radio [Benelux](/bˈeːnəløks/) in Hilversum,",
+     "file": "am1562/from-benelux.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.43,
+      2.5
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "freemusic",
+     "text": "Van Free Music Radio in Hilversum,",
+     "id": "from-freemusic",
+     "spoken": "Van [Free Music](/frˈi mjˈuzɪk/) Radio in Hilversum,",
+     "file": "am1562/from-freemusic.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.43,
+      2.62
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "international",
+     "text": "Van Radio International in Hilversum,",
+     "id": "from-international",
+     "spoken": "Van Radio [International](/ˌɪntərnˈɛʃənəl/) in Hilversum,",
+     "file": "am1562/from-international.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.43,
+      2.72
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "caribe",
+     "text": "Van Caribe Radio in Hilversum,",
+     "id": "from-caribe",
+     "spoken": "Van [Caribe](/kaːrˈibə/) Radio in Hilversum,",
+     "file": "am1562/from-caribe.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.43,
+      2.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "vrb",
+     "text": "Van VRB Radio in Hilversum,",
+     "id": "from-vrb",
+     "spoken": "Van [VRB](/vˌeːˌɛrbˈeː/) Radio in Hilversum,",
+     "file": "am1562/from-vrb.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.43,
+      2.5
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "538",
+     "text": "Van Radio Vijf-drie-acht in Hilversum,",
+     "id": "from-538",
+     "spoken": "Van Radio Vijf-drie-acht in Hilversum,",
+     "file": "am1562/from-538.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.43,
+      2.69
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "randstad",
+     "text": "Van Radio Randstad in Hilversum,",
+     "id": "from-randstad",
+     "spoken": "Van Radio [Randstad](/rˈɑntstɑt/) in Hilversum,",
+     "file": "am1562/from-randstad.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.43,
+      2.54
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "blacknoise",
+     "text": "Van Blacknoise Radio in Hilversum,",
+     "id": "from-blacknoise",
+     "spoken": "Van [Blacknoise](/blˈɛknɔjs/) Radio in Hilversum,",
+     "file": "am1562/from-blacknoise.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.43,
+      2.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "city",
+     "text": "Van Cityradio in Hilversum,",
+     "id": "from-city",
+     "spoken": "Van Cityradio in Hilversum,",
+     "file": "am1562/from-city.mp3",
+     "seconds": 2.6,
+     "voice": [
+      0.43,
+      2.25
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "escona",
+     "text": "Van Radio Escona in Hilversum,",
+     "id": "from-escona",
+     "spoken": "Van Radio Escona in Hilversum,",
+     "file": "am1562/from-escona.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.43,
+      2.59
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "centauri",
+     "text": "Van Alpha Centauri in Hilversum,",
+     "id": "from-centauri",
+     "spoken": "Van [Alpha Centauri](/ˈɑlfaː sɛntˈʌʊri/) in Hilversum,",
+     "file": "am1562/from-centauri.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.43,
+      2.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "raff",
+     "text": "Van Raff één-nul-twee in Hilversum,",
+     "id": "from-raff",
+     "spoken": "Van Raff één-nul-twee in Hilversum,",
+     "file": "am1562/from-raff.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.44,
+      2.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "jam",
+     "text": "Van Jamradio in Hilversum,",
+     "id": "from-jam",
+     "spoken": "Van [Jamradio](/ʒˈɛmrˌaːdiˌoː/) in Hilversum,",
+     "file": "am1562/from-jam.mp3",
+     "seconds": 2.7,
+     "voice": [
+      0.39,
+      2.32
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "starpoint",
+     "text": "Van Starpoint Dance FM in Hilversum,",
+     "id": "from-starpoint",
+     "spoken": "Van [Starpoint Dance](/stˈɑrpɔjnt dˈɛns/) FM in Hilversum,",
+     "file": "am1562/from-starpoint.mp3",
+     "seconds": 2.98,
+     "voice": [
+      0.43,
+      2.62
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "roulette",
+     "text": "Van Roulette één-nul-drie in Baarn,",
+     "id": "from-roulette",
+     "spoken": "Van [Roulette](/rulˈɛt/) één-nul-drie in Baarn,",
+     "file": "am1562/from-roulette.mp3",
+     "seconds": 2.6,
+     "voice": [
+      0.4,
+      2.25
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "commodore",
+     "text": "Van Radio Commodore in Baarn,",
+     "id": "from-commodore",
+     "spoken": "Van Radio Commodore in Baarn,",
+     "file": "am1562/from-commodore.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.41,
+      2.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "digitaal",
+     "text": "Van Digitaal Hit FM in Baarn,",
+     "id": "from-digitaal",
+     "spoken": "Van Digitaal Hit FM in Baarn,",
+     "file": "am1562/from-digitaal.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.41,
+      2.5
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "duikelaar",
+     "text": "Van Radio Duikelaar in Baarn,",
+     "id": "from-duikelaar",
+     "spoken": "Van Radio Duikelaar in Baarn,",
+     "file": "am1562/from-duikelaar.mp3",
+     "seconds": 2.8,
+     "voice": [
+      0.4,
+      2.44
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "zilvermeeuw",
+     "text": "Van Radio Zilvermeeuw in Baarn,",
+     "id": "from-zilvermeeuw",
+     "spoken": "Van Radio Zilvermeeuw in Baarn,",
+     "file": "am1562/from-zilvermeeuw.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.41,
+      2.51
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "keistad",
+     "text": "Van Keistad FM in Amersfoort,",
+     "id": "from-keistad",
+     "spoken": "Van Keistad FM in Amersfoort,",
+     "file": "am1562/from-keistad.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.43,
+      2.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "super",
+     "text": "Van Superradio in Amersfoort,",
+     "id": "from-super",
+     "spoken": "Van Superradio in Amersfoort,",
+     "file": "am1562/from-super.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.43,
+      2.46
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "hifreak",
+     "text": "Van HiFreak FM in Amsterdam,",
+     "id": "from-hifreak",
+     "spoken": "Van [HiFreak](/hˈɑj frˈik/) FM in Amsterdam,",
+     "file": "am1562/from-hifreak.mp3",
+     "seconds": 2.75,
+     "voice": [
+      0.41,
+      2.42
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "counterpoint",
+     "text": "Van Counterpoint in Amsterdam,",
+     "id": "from-counterpoint",
+     "spoken": "Van [Counterpoint](/kˈʌʊntərpˌɔjnt/) in Amsterdam,",
+     "file": "am1562/from-counterpoint.mp3",
+     "seconds": 2.7,
+     "voice": [
+      0.4,
+      2.34
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "decibel",
+     "text": "Van Radio Decibel in Amsterdam,",
+     "id": "from-decibel",
+     "spoken": "Van Radio Decibel in Amsterdam,",
+     "file": "am1562/from-decibel.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.43,
+      2.62
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "laser",
+     "text": "Van Laser FM in Amsterdam,",
+     "id": "from-laser",
+     "spoken": "Van [Laser](/lˈeːzər/) FM in Amsterdam,",
+     "file": "am1562/from-laser.mp3",
+     "seconds": 2.6,
+     "voice": [
+      0.4,
+      2.25
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "nova",
+     "text": "Van Radio Nova in Amsterdam,",
+     "id": "from-nova",
+     "spoken": "Van Radio Nova in Amsterdam,",
+     "file": "am1562/from-nova.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.41,
+      2.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "mercurius",
+     "text": "Van Radio Mercurius in Amsterdam,",
+     "id": "from-mercurius",
+     "spoken": "Van Radio [Mercurius](/mɛrkˈyriøs/) in Amsterdam,",
+     "file": "am1562/from-mercurius.mp3",
+     "seconds": 2.92,
+     "voice": [
+      0.43,
+      2.59
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "exclusief",
+     "text": "Van Radio Exclusief in Den Haag,",
+     "id": "from-exclusief",
+     "spoken": "Van Radio Exclusief in Den Haag,",
+     "file": "am1562/from-exclusief.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.43,
+      2.59
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "stad",
+     "text": "Van Radio Stad in Den Haag,",
+     "id": "from-stad",
+     "spoken": "Van [Radio Stad](/rˈaːdiˌoː stˈɑt/) in Den Haag,",
+     "file": "am1562/from-stad.mp3",
+     "seconds": 2.6,
+     "voice": [
+      0.4,
+      2.25
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "hofstad",
+     "text": "Van Hofstad Radio in Den Haag,",
+     "id": "from-hofstad",
+     "spoken": "Van Hofstad Radio in Den Haag,",
+     "file": "am1562/from-hofstad.mp3",
+     "seconds": 2.83,
+     "voice": [
+      0.41,
+      2.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "rotterdam",
+     "text": "Van Radio Atlantis in Rotterdam,",
+     "id": "from-rotterdam",
+     "spoken": "Van Radio [Atlantis](/ɑtlˈɑntɪs/) in Rotterdam,",
+     "file": "am1562/from-rotterdam.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.43,
+      2.5
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "delta",
+     "text": "Van Delta Radio in Nijmegen,",
+     "id": "from-delta",
+     "spoken": "Van Delta Radio in [Nijmegen](/nˈɛɪmˌeːɣən/),",
+     "file": "am1562/from-delta.mp3",
+     "seconds": 2.85,
+     "voice": [
+      0.41,
+      2.47
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "hengst",
+     "text": "Van Radio Witte Hengst in Epe,",
+     "id": "from-hengst",
+     "spoken": "Van Radio Witte Hengst in Epe,",
+     "file": "am1562/from-hengst.mp3",
+     "seconds": 2.8,
+     "voice": [
+      0.41,
+      2.44
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "montecarlo",
+     "text": "Van Montecarlo Radio in Twente,",
+     "id": "from-montecarlo",
+     "spoken": "Van Montecarlo Radio in Twente,",
+     "file": "am1562/from-montecarlo.mp3",
+     "seconds": 2.88,
+     "voice": [
+      0.43,
+      2.52
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "goes",
+     "text": "Van Radio Unique in Goes,",
+     "id": "from-goes",
+     "spoken": "Van Radio [Unique](/ynˈik/) in Goes,",
+     "file": "am1562/from-goes.mp3",
+     "seconds": 2.4,
+     "voice": [
+      0.4,
+      2.04
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "maeva",
+     "text": "Van Radio Maeva in België,",
+     "id": "from-maeva",
+     "spoken": "Van Radio [Maeva](/maːˈeːvaː/) in België,",
+     "file": "am1562/from-maeva.mp3",
+     "seconds": 2.67,
+     "voice": [
+      0.44,
+      2.32
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "gemini",
+     "text": "Van Radio Gemini in België,",
+     "id": "from-gemini",
+     "spoken": "Van Radio [Gemini](/ɣˈeːmini/) in België,",
+     "file": "am1562/from-gemini.mp3",
+     "seconds": 2.7,
+     "voice": [
+      0.4,
+      2.34
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "bandkraker",
+     "text": "Van de Bandkraker,",
+     "id": "from-bandkraker",
+     "spoken": "Van de [Bandkraker](/bˈɑntkraːkər/),",
+     "file": "am1562/from-bandkraker.mp3",
+     "seconds": 2.27,
+     "voice": [
+      0.46,
+      1.94
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "muziekfabriek",
+     "text": "Van Radio Muziekfabriek,",
+     "id": "from-muziekfabriek",
+     "spoken": "Van Radio Muziekfabriek,",
+     "file": "am1562/from-muziekfabriek.mp3",
+     "seconds": 2.5,
+     "voice": [
+      0.4,
+      2.13
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "bluffer",
+     "text": "Van Billy de Bluffer,",
+     "id": "from-bluffer",
+     "spoken": "Van Billy de Bluffer,",
+     "file": "am1562/from-bluffer.mp3",
+     "seconds": 2.38,
+     "voice": [
+      0.46,
+      2.04
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "soest",
+     "text": "Van de Vrije Radio Soest,",
+     "id": "from-soest",
+     "spoken": "Van de Vrije Radio Soest,",
+     "file": "am1562/from-soest.mp3",
+     "seconds": 2.52,
+     "voice": [
+      0.46,
+      2.16
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "from",
+     "name": "vrijbaarn",
+     "text": "Van Radio Vrij Baarn,",
+     "id": "from-vrijbaarn",
+     "spoken": "Van Radio Vrij Baarn,",
+     "file": "am1562/from-vrijbaarn.mp3",
+     "seconds": 2.48,
+     "voice": [
+      0.47,
+      2.14
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "archive",
+     "text": "zoals een luisteraar het opnam.",
+     "id": "aired-archive",
+     "spoken": "zoals een luisteraar het opnam.",
+     "file": "am1562/aired-archive.mp3",
+     "seconds": 2.62,
+     "voice": [
+      0.44,
+      2.27
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1961",
+     "text": "zoals uitgezonden in negentieneenenzestig.",
+     "id": "aired-1961",
+     "spoken": "zoals uitgezonden in [negentieneenenzestig](/nˌeːɣəntinˌeːnənsˈɛstəx/).",
+     "file": "am1562/aired-1961.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.44,
+      2.82
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1962",
+     "text": "zoals uitgezonden in negentientweeënzestig.",
+     "id": "aired-1962",
+     "spoken": "zoals uitgezonden in [negentientweeënzestig](/nˌeːɣəntintʋˌeːənsˈɛstəx/).",
+     "file": "am1562/aired-1962.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.45,
+      2.78
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1964",
+     "text": "zoals uitgezonden in negentienvierenzestig.",
+     "id": "aired-1964",
+     "spoken": "zoals uitgezonden in [negentienvierenzestig](/nˌeːɣəntinvˌirənsˈɛstəx/).",
+     "file": "am1562/aired-1964.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.44,
+      2.85
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1965",
+     "text": "zoals uitgezonden in negentienvijfenzestig.",
+     "id": "aired-1965",
+     "spoken": "zoals uitgezonden in [negentienvijfenzestig](/nˌeːɣəntinvˌɛɪfənsˈɛstəx/).",
+     "file": "am1562/aired-1965.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.44,
+      2.85
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1966",
+     "text": "zoals uitgezonden in negentienzesenzestig.",
+     "id": "aired-1966",
+     "spoken": "zoals uitgezonden in [negentienzesenzestig](/nˌeːɣəntinzˌɛsənsˈɛstəx/).",
+     "file": "am1562/aired-1966.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.44,
+      2.85
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1967",
+     "text": "zoals uitgezonden in negentienzevenenzestig.",
+     "id": "aired-1967",
+     "spoken": "zoals uitgezonden in [negentienzevenenzestig](/nˌeːɣəntinzˌeːvənənsˈɛstəx/).",
+     "file": "am1562/aired-1967.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.45,
+      2.83
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1968",
+     "text": "zoals uitgezonden in negentienachtenzestig.",
+     "id": "aired-1968",
+     "spoken": "zoals uitgezonden in [negentienachtenzestig](/nˌeːɣəntinˌɑxtənsˈɛstəx/).",
+     "file": "am1562/aired-1968.mp3",
+     "seconds": 3.15,
+     "voice": [
+      0.44,
+      2.77
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1969",
+     "text": "zoals uitgezonden in negentiennegenenzestig.",
+     "id": "aired-1969",
+     "spoken": "zoals uitgezonden in [negentiennegenenzestig](/nˌeːɣəntinˌeːɣənənsˈɛstəx/).",
+     "file": "am1562/aired-1969.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.45,
+      2.83
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1970",
+     "text": "zoals uitgezonden in negentienzeventig.",
+     "id": "aired-1970",
+     "spoken": "zoals uitgezonden in [negentienzeventig](/nˌeːɣəntinsˈeːvəntəx/).",
+     "file": "am1562/aired-1970.mp3",
+     "seconds": 3.08,
+     "voice": [
+      0.44,
+      2.67
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1971",
+     "text": "zoals uitgezonden in negentieneenenzeventig.",
+     "id": "aired-1971",
+     "spoken": "zoals uitgezonden in [negentieneenenzeventig](/nˌeːɣəntinˌeːnənsˈeːvəntəx/).",
+     "file": "am1562/aired-1971.mp3",
+     "seconds": 3.35,
+     "voice": [
+      0.45,
+      2.97
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1972",
+     "text": "zoals uitgezonden in negentientweeënzeventig.",
+     "id": "aired-1972",
+     "spoken": "zoals uitgezonden in [negentientweeënzeventig](/nˌeːɣəntintʋˌeːənsˈeːvəntəx/).",
+     "file": "am1562/aired-1972.mp3",
+     "seconds": 3.38,
+     "voice": [
+      0.45,
+      3.0
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1973",
+     "text": "zoals uitgezonden in negentiendrieënzeventig.",
+     "id": "aired-1973",
+     "spoken": "zoals uitgezonden in [negentiendrieënzeventig](/nˌeːɣəntindrˌiənsˈeːvəntəx/).",
+     "file": "am1562/aired-1973.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.45,
+      2.95
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1974",
+     "text": "zoals uitgezonden in negentienvierenzeventig.",
+     "id": "aired-1974",
+     "spoken": "zoals uitgezonden in [negentienvierenzeventig](/nˌeːɣəntinvˌirənsˈeːvəntəx/).",
+     "file": "am1562/aired-1974.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.44,
+      2.93
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1975",
+     "text": "zoals uitgezonden in negentienvijfenzeventig.",
+     "id": "aired-1975",
+     "spoken": "zoals uitgezonden in [negentienvijfenzeventig](/nˌeːɣəntinvˌɛɪfənsˈeːvəntəx/).",
+     "file": "am1562/aired-1975.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.45,
+      2.95
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1976",
+     "text": "zoals uitgezonden in negentienzesenzeventig.",
+     "id": "aired-1976",
+     "spoken": "zoals uitgezonden in [negentienzesenzeventig](/nˌeːɣəntinzˌɛsənsˈeːvəntəx/).",
+     "file": "am1562/aired-1976.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.45,
+      2.88
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1977",
+     "text": "zoals uitgezonden in negentienzevenenzeventig.",
+     "id": "aired-1977",
+     "spoken": "zoals uitgezonden in [negentienzevenenzeventig](/nˌeːɣəntinzˌeːvənənsˈeːvəntəx/).",
+     "file": "am1562/aired-1977.mp3",
+     "seconds": 3.4,
+     "voice": [
+      0.45,
+      3.02
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1978",
+     "text": "zoals uitgezonden in negentienachtenzeventig.",
+     "id": "aired-1978",
+     "spoken": "zoals uitgezonden in [negentienachtenzeventig](/nˌeːɣəntinˌɑxtənsˈeːvəntəx/).",
+     "file": "am1562/aired-1978.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.45,
+      2.88
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1979",
+     "text": "zoals uitgezonden in negentiennegenenzeventig.",
+     "id": "aired-1979",
+     "spoken": "zoals uitgezonden in [negentiennegenenzeventig](/nˌeːɣəntinˌeːɣənənsˈeːvəntəx/).",
+     "file": "am1562/aired-1979.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.45,
+      2.95
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1980",
+     "text": "zoals uitgezonden in negentientachtig.",
+     "id": "aired-1980",
+     "spoken": "zoals uitgezonden in [negentientachtig](/nˌeːɣəntintˈɑxtəx/).",
+     "file": "am1562/aired-1980.mp3",
+     "seconds": 2.95,
+     "voice": [
+      0.44,
+      2.57
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1981",
+     "text": "zoals uitgezonden in negentieneenentachtig.",
+     "id": "aired-1981",
+     "spoken": "zoals uitgezonden in [negentieneenentachtig](/nˌeːɣəntinˌeːnəntˈɑxtəx/).",
+     "file": "am1562/aired-1981.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.44,
+      2.8
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1982",
+     "text": "zoals uitgezonden in negentientweeëntachtig.",
+     "id": "aired-1982",
+     "spoken": "zoals uitgezonden in [negentientweeëntachtig](/nˌeːɣəntintʋˌeːəntˈɑxtəx/).",
+     "file": "am1562/aired-1982.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.45,
+      2.85
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1983",
+     "text": "zoals uitgezonden in negentiendrieëntachtig.",
+     "id": "aired-1983",
+     "spoken": "zoals uitgezonden in [negentiendrieëntachtig](/nˌeːɣəntindrˌiəntˈɑxtəx/).",
+     "file": "am1562/aired-1983.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.44,
+      2.85
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1984",
+     "text": "zoals uitgezonden in negentienvierentachtig.",
+     "id": "aired-1984",
+     "spoken": "zoals uitgezonden in [negentienvierentachtig](/nˌeːɣəntinvˌirəntˈɑxtəx/).",
+     "file": "am1562/aired-1984.mp3",
+     "seconds": 3.23,
+     "voice": [
+      0.44,
+      2.85
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1985",
+     "text": "zoals uitgezonden in negentienvijfentachtig.",
+     "id": "aired-1985",
+     "spoken": "zoals uitgezonden in [negentienvijfentachtig](/nˌeːɣəntinvˌɛɪfəntˈɑxtəx/).",
+     "file": "am1562/aired-1985.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.45,
+      2.87
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1986",
+     "text": "zoals uitgezonden in negentienzesentachtig.",
+     "id": "aired-1986",
+     "spoken": "zoals uitgezonden in [negentienzesentachtig](/nˌeːɣəntinzˌɛsəntˈɑxtəx/).",
+     "file": "am1562/aired-1986.mp3",
+     "seconds": 3.17,
+     "voice": [
+      0.44,
+      2.8
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1987",
+     "text": "zoals uitgezonden in negentienzevenentachtig.",
+     "id": "aired-1987",
+     "spoken": "zoals uitgezonden in [negentienzevenentachtig](/nˌeːɣəntinzˌeːvənəntˈɑxtəx/).",
+     "file": "am1562/aired-1987.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.45,
+      2.93
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1988",
+     "text": "zoals uitgezonden in negentienachtentachtig.",
+     "id": "aired-1988",
+     "spoken": "zoals uitgezonden in [negentienachtentachtig](/nˌeːɣəntinˌɑxtəntˈɑxtəx/).",
+     "file": "am1562/aired-1988.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.44,
+      2.87
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1989",
+     "text": "zoals uitgezonden in negentiennegenentachtig.",
+     "id": "aired-1989",
+     "spoken": "zoals uitgezonden in [negentiennegenentachtig](/nˌeːɣəntinˌeːɣənəntˈɑxtəx/).",
+     "file": "am1562/aired-1989.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.45,
+      2.9
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1991",
+     "text": "zoals uitgezonden in negentieneenennegentig.",
+     "id": "aired-1991",
+     "spoken": "zoals uitgezonden in [negentieneenennegentig](/nˌeːɣəntinˌeːnənˈeːɣəntəx/).",
+     "file": "am1562/aired-1991.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.44,
+      2.9
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1993",
+     "text": "zoals uitgezonden in negentiendrieënnegentig.",
+     "id": "aired-1993",
+     "spoken": "zoals uitgezonden in [negentiendrieënnegentig](/nˌeːɣəntindrˌiənˈeːɣəntəx/).",
+     "file": "am1562/aired-1993.mp3",
+     "seconds": 3.3,
+     "voice": [
+      0.44,
+      2.93
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1994",
+     "text": "zoals uitgezonden in negentienvierennegentig.",
+     "id": "aired-1994",
+     "spoken": "zoals uitgezonden in [negentienvierennegentig](/nˌeːɣəntinvˌirənˈeːɣəntəx/).",
+     "file": "am1562/aired-1994.mp3",
+     "seconds": 3.25,
+     "voice": [
+      0.44,
+      2.88
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1996",
+     "text": "zoals uitgezonden in negentienzesennegentig.",
+     "id": "aired-1996",
+     "spoken": "zoals uitgezonden in [negentienzesennegentig](/nˌeːɣəntinzˌɛsənˈeːɣəntəx/).",
+     "file": "am1562/aired-1996.mp3",
+     "seconds": 3.2,
+     "voice": [
+      0.44,
+      2.83
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1997",
+     "text": "zoals uitgezonden in negentienzevenennegentig.",
+     "id": "aired-1997",
+     "spoken": "zoals uitgezonden in [negentienzevenennegentig](/nˌeːɣəntinzˌeːvənənˈeːɣəntəx/).",
+     "file": "am1562/aired-1997.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.45,
+      2.9
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "1998",
+     "text": "zoals uitgezonden in negentienachtennegentig.",
+     "id": "aired-1998",
+     "spoken": "zoals uitgezonden in [negentienachtennegentig](/nˌeːɣəntinˌɑxtənˈeːɣəntəx/).",
+     "file": "am1562/aired-1998.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.45,
+      2.9
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2000",
+     "text": "zoals uitgezonden in tweeduizend.",
+     "id": "aired-2000",
+     "spoken": "zoals uitgezonden in [tweeduizend](/tʋˈeːdœyzənt/).",
+     "file": "am1562/aired-2000.mp3",
+     "seconds": 2.9,
+     "voice": [
+      0.44,
+      2.54
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2001",
+     "text": "zoals uitgezonden in tweeduizend een.",
+     "id": "aired-2001",
+     "spoken": "zoals uitgezonden in [tweeduizend een](/tʋˈeːdœyzənt ˈeːn/).",
+     "file": "am1562/aired-2001.mp3",
+     "seconds": 3.05,
+     "voice": [
+      0.44,
+      2.69
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2002",
+     "text": "zoals uitgezonden in tweeduizend twee.",
+     "id": "aired-2002",
+     "spoken": "zoals uitgezonden in [tweeduizend twee](/tʋˈeːdœyzənt tʋˈeː/).",
+     "file": "am1562/aired-2002.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.44,
+      2.77
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2003",
+     "text": "zoals uitgezonden in tweeduizend drie.",
+     "id": "aired-2003",
+     "spoken": "zoals uitgezonden in [tweeduizend drie](/tʋˈeːdœyzənt drˈi/).",
+     "file": "am1562/aired-2003.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.44,
+      2.74
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2004",
+     "text": "zoals uitgezonden in tweeduizend vier.",
+     "id": "aired-2004",
+     "spoken": "zoals uitgezonden in [tweeduizend vier](/tʋˈeːdœyzənt vˈir/).",
+     "file": "am1562/aired-2004.mp3",
+     "seconds": 3.12,
+     "voice": [
+      0.44,
+      2.77
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2006",
+     "text": "zoals uitgezonden in tweeduizend zes.",
+     "id": "aired-2006",
+     "spoken": "zoals uitgezonden in [tweeduizend zes](/tʋˈeːdœyzənt zˈɛs/).",
+     "file": "am1562/aired-2006.mp3",
+     "seconds": 3.1,
+     "voice": [
+      0.44,
+      2.74
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2014",
+     "text": "zoals uitgezonden in tweeduizend veertien.",
+     "id": "aired-2014",
+     "spoken": "zoals uitgezonden in [tweeduizend veertien](/tʋˈeːdœyzənt vˈɪːrtin/).",
+     "file": "am1562/aired-2014.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.43,
+      2.92
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2015",
+     "text": "zoals uitgezonden in tweeduizend vijftien.",
+     "id": "aired-2015",
+     "spoken": "zoals uitgezonden in [tweeduizend vijftien](/tʋˈeːdœyzənt vˈɛɪftin/).",
+     "file": "am1562/aired-2015.mp3",
+     "seconds": 3.27,
+     "voice": [
+      0.42,
+      2.92
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2020",
+     "text": "zoals uitgezonden in tweeduizend twintig.",
+     "id": "aired-2020",
+     "spoken": "zoals uitgezonden in [tweeduizend twintig](/tʋˈeːdœyzənt tʋˈɪntəx/).",
+     "file": "am1562/aired-2020.mp3",
+     "seconds": 3.33,
+     "voice": [
+      0.44,
+      2.95
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2021",
+     "text": "zoals uitgezonden in tweeduizend eenentwintig.",
+     "id": "aired-2021",
+     "spoken": "zoals uitgezonden in [tweeduizend eenentwintig](/tʋˈeːdœyzənt ˌeːnəntʋˈɪntəx/).",
+     "file": "am1562/aired-2021.mp3",
+     "seconds": 3.5,
+     "voice": [
+      0.45,
+      3.15
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2022",
+     "text": "zoals uitgezonden in tweeduizend tweeëntwintig.",
+     "id": "aired-2022",
+     "spoken": "zoals uitgezonden in [tweeduizend tweeëntwintig](/tʋˈeːdœyzənt tʋˌeːəntʋˈɪntəx/).",
+     "file": "am1562/aired-2022.mp3",
+     "seconds": 3.45,
+     "voice": [
+      0.45,
+      3.1
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    },
+    {
+     "kind": "aired",
+     "name": "2026",
+     "text": "zoals uitgezonden in tweeduizend zesentwintig.",
+     "id": "aired-2026",
+     "spoken": "zoals uitgezonden in [tweeduizend zesentwintig](/tʋˈeːdœyzənt zˌɛsəntʋˈɪntəx/).",
+     "file": "am1562/aired-2026.mp3",
+     "seconds": 3.5,
+     "voice": [
+      0.45,
+      3.12
+     ],
+     "made": {
+      "model": "KittenML/kitten-tts-2-mini",
+      "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+      "onnxruntime": "1.32.0"
+     },
+     "approved": "2027-01-01"
+    }
+   ]
   }
  ]
 }

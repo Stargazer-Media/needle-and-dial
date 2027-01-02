@@ -9,7 +9,7 @@ An alert breaks into whatever is on. The program goes silent and runs on under i
 comes back where it has got to, as on a live station. So no week's schedule, break or pin knows of the alerts, and a
 listener who misses one has missed nothing of the program but what the alert covered.
 
-The pirates (558, 87.9, 94.5 and 6925) have none, since no pirate carries the government's alerts, and neither will a station
+The pirates (558, 87.9, 94.5, 1562 and 6925) have none, since no pirate carries the government's alerts, and neither will a station
 from outside the United States. Laugh Line, The Gramophone, Story Hour, Nocturne and The Jukebox keep years before there was
 any such system. How the system works is in the assessment the owner went by,
 [Emergency alerts on the American stations](https://claude.ai/artifact/L9iyAqVM7oKYq82eXuqPF8).
@@ -171,5 +171,5 @@ these needs a new recording.
 `tools/test_alerts.py`: the copy's rules; that each station's year and city are its weather's; that each alert falls while its
 own station has its frequency, clear of the top of the hour and its legal ID; that the weekly tests are one a week, by day;
 that each has its recording, without the real tones; and what the build puts on the page. `tools/test_playback.js`: an alert
-over a record, through Web Audio and as an iPhone plays it, from its first word to its last, tuned in to partway, and with a
-recording that won't load.
+over a record, through Web Audio and as an iPhone plays it, from its first word to its last, tuned in to partway, with a
+recording that won't load, and with one that isn't through at its time, as when a phone's player began it late.

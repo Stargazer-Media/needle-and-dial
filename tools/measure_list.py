@@ -26,9 +26,10 @@ Writes dist/measure-list.json, in the form tools/loudness_survey.js measures fro
   kotw      the recordings of the weeks being drafted for KOTW (research/kotw/clocks_sample.json, tools/kotw_week.py's
             --sample), and those chosen for 840's Easter, WEMP's too (research/easter/kotw_sample.json, wemp_sample.json);
             a ball game's with its pauses, where the legal ID stops it on the hour
-  pirates   what 87.9, 558 and 94.5 play from this week to AHEAD weeks from now (catalog/fm879.json, am558.json and
-            fm945.json, from research/pirates/build.py), as a week of theirs is more than the Archive check could measure on
-            its Saturday: a recording longer than its slot with its pauses, to stop at one; and their short pieces
+  pirates   what 87.9, 558, 94.5 and 1562 play from this week to AHEAD weeks from now (catalog/fm879.json, am558.json and
+            fm945.json, from research/pirates/build.py, and am1562.json, from research/dutch/build.py), as a week of theirs
+            is more than the Archive check could measure on its Saturday: a recording longer than its slot with its pauses, to
+            stop at one; and their short pieces
 
 Each library's list was made a different way in each of four copies of the measuring workflow; this is the one place.
 """
@@ -131,7 +132,7 @@ def write(library):
     elif library in ('pirates', 'fm945'):
         files, pools, today = {}, [], datetime.datetime.now(datetime.timezone.utc).date()
         near = {(today + datetime.timedelta(days=n)).isoformat() for n in range(-6, 7 * AHEAD + 1)}
-        for key in ('fm879', 'am558', 'fm945'):
+        for key in ('fm879', 'am558', 'fm945', 'am1562'):
             lib = json.load(open(os.path.join(ROOT, 'catalog', f'{key}.json'), encoding='utf-8'))
             if library not in ('pirates', key):
                 continue  # one station's whole list, and no other's

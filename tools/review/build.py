@@ -407,6 +407,16 @@ def alerts(a):
     print('wrote', out / 'index.html', len(rows), 'alerts')
 
 
+def english(*clips):
+    """The English of a line in another language, which scripts.txt has beside it; nothing for one in English."""
+    return {'en': ' '.join(c['en'] for c in clips)} if all(c.get('en') for c in clips) else {}
+
+
+def read_by(*stations):
+    """The models that read a recording's lines, by name: "Kokoro", or the Dutch station's."""
+    return ' and '.join(sorted({'Kitten TTS 2 Mini' if s['voice'].startswith('d') else 'Kokoro' for s in stations}))
+
+
 def heard_once(pairs):
     """Introductions, (town, year) pairs that some show has, in which every town and every year is heard: a year of its own
     for each town, then a town for each year left over, the ones heard least."""
@@ -467,7 +477,7 @@ def intros(a):
                 at = start + c['voice'][1]
         rel = f"{a.preset}/{'-'.join(filter(None, (town, year, after)))}.mp3"
         mixed([(t, src / c['file']) for t, c in parts], out / rel)
-        return {'id': '+'.join(c['id'] for _, c in parts), 'zone': f"{town.upper()} + {year}", 'text': ' '.join(c['text'] for _, c in parts), 'file': rel, 'end': round(at, 2)}
+        return {'id': '+'.join(c['id'] for _, c in parts), 'zone': f"{town.upper()} + {year}", 'text': ' '.join(c['text'] for _, c in parts), **english(*(c for _, c in parts)), 'file': rel, 'end': round(at, 2)}
     order = [c['name'] for c in s['clips'] if c['kind'] == 'from']
     groups = [('town', sorted(towns, key=lambda x: order.index(x[0]))), ('year', years), ('ask', [(*asks[k], k) for k in sorted(asks)])]
     with ThreadPoolExecutor(os.cpu_count()) as pool:  # a pirate station has over a hundred, each of them two runs of ffmpeg or three
@@ -477,8 +487,8 @@ def intros(a):
         for c in own:
             (out / a.preset).mkdir(parents=True, exist_ok=True)
             shutil.copy2(src / c['file'], out / a.preset)
-        gs.insert(0, {'key': 'line', 'label': w.pop('line'), 'note': '', 'takes': [{'id': c['id'], 'zone': c['id'], 'text': c['text'], 'file': f"{a.preset}/{os.path.basename(c['file'])}", 'end': c['seconds']} for c in own]})
-    page = fill('takes-promos.html', w)
+        gs.insert(0, {'key': 'line', 'label': w.pop('line'), 'note': '', 'takes': [{'id': c['id'], 'zone': c['id'], 'text': c['text'], **english(c), 'file': f"{a.preset}/{os.path.basename(c['file'])}", 'end': c['seconds']} for c in own]})
+    page = fill('takes-promos.html', {**w, 'model': read_by(s)})
     assert page.count('/*TAKES*/null') == 1
     (out / 'index.html').write_text(page.replace('/*TAKES*/null', inline({'stations': [{'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'groups': gs}]})), encoding='utf-8')
     print(sum(len(g['takes']) for g in gs), 'introductions in', out)
@@ -525,7 +535,7 @@ def promos(a):
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src / c['file'], dst)
             g = c.get('promo') or c['kind']
-            groups.setdefault(g, []).append({'id': c['id'], 'zone': ZONES.get(c.get('zone'), '') or at_label(c.get('at')), 'text': c['text'], 'file': c['file'],
+            groups.setdefault(g, []).append({'id': c['id'], 'zone': ZONES.get(c.get('zone'), '') or at_label(c.get('at')), 'text': c['text'], **english(c), 'file': c['file'],
                                              'end': (c.get('voice') or [0, c['seconds']])[1]})
         longest = {g: max(t['end'] for t in ts) for g, ts in groups.items()}
         gs = []
@@ -538,7 +548,7 @@ def promos(a):
                 note = f"Before its longest line: up to {ts[0]['end'] + JOIN + max(after):.1f} s" if after else ''
             gs.append({'key': g, 'label': PROMOS.get(g) or NEWS.get(g, g), 'note': note, 'takes': ts})
         st.append({'key': s['key'], 'call': s['call'], 'name': s['name'], 'voice': s['voice'], 'groups': gs})
-    page = fill('takes-promos.html', {'search': PROMO_SEARCH, **w})
+    page = fill('takes-promos.html', {'search': PROMO_SEARCH, **w, 'model': read_by(*st)})
     assert page.count('/*TAKES*/null') == 1
     (out / 'index.html').write_text(page.replace('/*TAKES*/null', inline({'stations': st})), encoding='utf-8')
     print(sum(len(t['takes']) for s in st for t in s['groups']), 'takes for', len(st), 'stations in', out)

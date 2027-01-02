@@ -195,6 +195,16 @@
    "town": "Every pirate",
    "year": "The other years",
    "search": "A listening page for a radio station of British and Irish land pirates. Each row plays its announcer, either a line of the station's own or an introduction naming a pirate station and a year, with buttons to approve it or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes."
+  },
+  "am1562": {
+    "title": "1562's lines: takes to approve",
+    "lede": "<p class=\"lede\">Every line 1562 needs, read in Dutch by the announcer you picked, <b>Fenna</b>, with its English underneath. First come the station's own lines, two of them for Easter weekend. Then her introductions: each says whose broadcast it is and the year, two recordings joined as the radio will play them just before the tape. Every pirate and every year is here at least once. Claude wrote the Dutch, and no one who speaks it has read it or heard her yet. Each is approved unless you mark it <b>Redo</b>, with a note on what to change.</p>",
+    "key": "nd-am1562-intros-v1",
+    "picks": "1562's lines, recorded 1 Jan",
+    "line": "The station's own lines",
+    "town": "Every pirate",
+    "year": "The other years",
+    "search": "A listening page for a radio station of Dutch pirates. Each row plays its announcer, who speaks Dutch, in either a line of the station's own or an introduction naming a pirate station and a year, with the line in English underneath, buttons to approve it or mark it for a redo with a note, and a summary to copy. A review sheet for voice-over takes."
   }
  },
  "sounders": {
