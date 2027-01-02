@@ -899,7 +899,6 @@ aired 1990: as it aired in nineteen ninety.
 
 == fm879 af_kore eighty-seven nine
 city:
-pron: KAW /kˌAˌAdˈʌbᵊlju/
 pron: Derbycon /dˈɜɹbikˌɑn/
 pron: Pillsbury /pˈɪlzbˌɛɹi/
 pron: Poudre /pˈudəɹ/
@@ -952,7 +951,7 @@ from rfd: From Radio Free Detroit,
 from flint: From Radio Free Flint in Michigan,
 from mpls: From the pirates of Minneapolis,
 from pillsbury: From Pillsbury House in Minneapolis,
-from kaw: From KAW in Lawrence, Kansas,
+from kaw: From K.A.W. in Lawrence, Kansas,
 from kc: From one hundred point five in Kansas City, Kansas,
 from derbycon: From Radio Free Derbycon in Louisville, Kentucky,
 from pvr: From Poudre Valley Radio in Fort Collins, Colorado,
