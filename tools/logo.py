@@ -10,6 +10,9 @@ icons/logo-plates.webp, 1080 px: how much of the needle's red, of slate and of t
                                  that none of the building is lost
     posters/mark.webp, mark-night.webp     the building alone, cut out, small, beside the site's name on every page
   python3 tools/logo.py --share FILE.png   the picture under the lettering of a shared link's, for tools/icons.js
+  python3 tools/logo.py --press FOLDER     what the press page's files of it are made of, likewise: that picture twice as big
+                                 (street.png), the logo whole on its ground (square.png), and its building alone by day and
+                                 by night, cut out (logo.png, logo-night.png)
 
 Where it's drawn from the same plates in other inks, big, on the pages beside the radio: tools/posters.py. In a browser's
 tab it's icons/icon.svg, drawn again for 16 px, where these dots would be mud. Needs numpy, Pillow and scipy; nothing in
@@ -102,25 +105,38 @@ def logo(k=1):
     return S.finished()
 
 
-def share():
+def share(k=1):
     """The street of five stations' buildings, in the order they have on the dial, with the logo's standing over it, 1200 x
-    630 px: the name goes above the street."""
-    S, far, tall = Sheet(1200, 630), 500, 512
-    left, top = 940 - tall / 2, far + 22 - FOOT * tall
-    S.print_ground(far, (940, top + RING * tall), 74, 10, 1250, .5)
+    630 px, or k times that: the name goes above the street."""
+    S, far, tall = Sheet(1200 * k, 630 * k), 500 * k, 512 * k
+    left, top = 940 * k - tall / 2, far + 22 * k - FOOT * tall
+    S.print_ground(far, (940 * k, top + RING * tall), 74 * k, 10 * k, 1250 * k, .5)
     for i, key in enumerate(FIVE):
-        S.lay(bolder(plates(f'posters/{key}'), 1.6), 40 + i * 128, far + 6 - 128 * .994, 128, 5.2)
-    S.lay(plates(), left, top, tall, 10)
+        S.lay(bolder(plates(f'posters/{key}'), 1.6), (40 + i * 128) * k, far + (6 - 128 * .994) * k, 128 * k, 5.2 * k)
+    S.lay(plates(), left, top, tall, 10 * k)
     S.print_buildings(.93)
     return S.finished()
+
+
+def press(folder):
+    """The logo as the press page's files have it (tools/icons.js letters them): the street again, big; the logo whole, as the
+    site's accounts have it; and its building alone, 1200 px, on nothing at all. By day that goes on a light ground or a dark
+    one, which its outline is lost in; by night it has a night print's paper, to go with the name lettered for a dark ground."""
+    share(2).save(folder / 'street.png')
+    logo().save(folder / 'square.png')
+    for end, night in (('', False), ('-night', True)):
+        P.printed(plates(), INKS, (1200, 1200), (0, 0, 1200), 12, night, cut_out=True, solid=.97).save(folder / f'logo{end}.png')
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--share', type=Path, metavar='FILE.png')
+    ap.add_argument('--press', type=Path, metavar='FOLDER')
     a = ap.parse_args()
     if a.share:
         return share().save(a.share)
+    if a.press:
+        return press(a.press)
     made, icons = [], P.ROOT / 'icons'
 
     def save(im, f, **how):

@@ -17,7 +17,7 @@ Android Auto, widgets, a reminder that tunes in) is in the [README's roadmap](..
   reviewed it ([how](https://developer.chrome.com/blog/improvements-to-web-app-updates)).
 - **The install window's pictures**, `icons/app-*.webp`: two from a phone and one from a computer, of the page as
   built. When the look changes, take them again: `python3 tools/build.py && node tools/app_pictures.js`, and look at
-  them.
+  them. That takes the press page's too, in `icons/press/`; `app` or `press` after it takes the one set.
 - **A page that says how**, `/app` (`the_app`, in `tools/site_pages.py`), for each kind of device. The line under the
   radio links it; How it works had the steps itself until 31 December 2026. Browsers built on Chrome's engine also offer to
   install a site they find to be an app; the page keeps that offer for its Install button, which shows only while there's

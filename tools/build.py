@@ -12,8 +12,8 @@ dist/audio/alerts/  the emergency alerts' recordings (audio/alerts, from tools/a
 dist/audio/news/  the newscasts and the stations' weather that the page's weeks air (named in catalog/news.json and
                  catalog/weather.json, from the news-audio and weather-audio branches): see news_audio
 dist/fonts/       the page's fonts (fonts/), self-hosted
-dist/about.html, updates.html, stations.html, app.html, privacy.html, terms-of-use.html, 404.html  the site's pages beside the
-                 radio (tools/site_pages.py)
+dist/about.html, updates.html, stations.html, app.html, privacy.html, terms-of-use.html, press.html, 404.html  the site's pages
+                 beside the radio (tools/site_pages.py)
 dist/ratings.html  the owner's ratings book, which opens with its key alone and which no page links (tools/ratings.py)
 dist/feed.xml, feed.css, favicon.ico  the Updates page's posts, for an RSS reader, and how a browser shows them (tools/feed.py)
 dist/app.webmanifest, sw.js  what makes the site an app a phone or computer can install (tools/app.py)

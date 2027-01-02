@@ -35,11 +35,15 @@
    names a recording that's held: neither its identifier nor its file.
 7. Every page's footer, the radio's too, links the Archive's donate page and the site's accounts on other networks, each
    at an address on the network it names and in a tab of its own.
-8. The owner's ratings book (tools/ratings.py) has a page with one content policy, which lets in its own style and script and
+8. What Press offers to save is there, as large as it says, under a name that says whose it is, and icons/press/ has nothing
+   else. It counts the stations on the dial and all that they have to play, so a catalog of a new kind, whose recordings
+   recordings() doesn't find, stops here; and what it says of 840 and 1562 comes the week before their first, as Stations has them.
+9. The owner's ratings book (tools/ratings.py) has a page with one content policy, which lets in its own style and script and
    asks nobody but the book. It says that it's private; no page links it, the feed doesn't, and the app doesn't keep it. While
    there's a book, the privacy policy says what's in it.
 """
 import base64
+import collections
 import datetime
 import hashlib
 import json
@@ -58,9 +62,9 @@ import alerts  # noqa: E402
 from ndlib import BEACON, COUNTS, FEED, NOTE, ROOT, SEASONS, SITE, TABLE, date_week, icon_links, now, on_dial, typeset, week_index, week_start  # noqa: E402
 from ratings import NAME as RATINGS, SHUT, book_at  # noqa: E402
 from site_pages import (  # noqa: E402
-    ARCHIVE, FINE, HOLIDAYS, IN_APP, MOVED, NAV, PAGES, POP_DAYS, about as about_page, days_of, directory as stations_page, flabel, heading,
-    live_at, marked, on_the_day, picture, plainly, posts as posts_of, programs, prose, read_updates, short, stations, ticket_office, unmarked,
-    updates, uploads, write_pages)
+    ARCHIVE, FINE, HOLIDAYS, IN_APP, LOGOS, MOVED, NAV, PAGES, PICTURES, POP_DAYS, about as about_page, days_of, directory as stations_page, flabel,
+    heading, library, live_at, marked, on_the_day, picture, plainly, posts as posts_of, press as press_page, programs, prose, read_updates, recordings,
+    short, stations, ticket_office, unmarked, updates, uploads, write_pages)
 
 DIST = ROOT / 'dist'
 problems = []
@@ -341,7 +345,10 @@ check('](' not in up and not any('*' in x[3] + x[4] for x in past), "updates.htm
 # are in pairs; and its picture is there by day and by night, as big as the page says (1200 by 600), described in words, and
 # light enough for a phone (icons/posts/, printed by tools/icons.js). No picture is left there that no post has.
 def webp(f):
+    """A WebP's width, height and size in bytes, or noughts if it isn't one. A cut-out one (VP8X) has the first two elsewhere."""
     b = f.read_bytes() if f.is_file() else b''
+    if b[:4] == b'RIFF' and b[8:16] == b'WEBPVP8X':
+        return 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little'), len(b)
     return (*(n & 0x3fff for n in struct.unpack('<HH', b[26:30])), len(b)) if b[:4] == b'RIFF' and b[8:16] == b'WEBPVP8 ' else (0, 0, 0)
 
 
@@ -509,6 +516,28 @@ for name, text in texts.items():
     named = sorted(i for i in held if i and i in text)
     check(not named, f'{name}: names held recordings ({named[:3]})')
     check(not any(f in text for f in held_files), f'{name}: names a file held by hand')
+
+# 8. Press: what there is to save, and what it counts
+text, by = texts.get('press', ''), collections.Counter(s['band'] for s in TABLE['stations'] if s['key'] in on)
+saves = re.findall(r'<figure class="save"><img src="([^"]+)" width="(\d+)" height="(\d+)" [^>]*><figcaption><a href="([^"]+)" download(?:="([^"]+)")?>', text)
+check(len(saves) == text.count('<figure') == len(PICTURES) + len(LOGOS) + len(places), f'press.html: {len(saves)} things to save, not its pictures, its logos and one for each place on the dial')
+for show, w, h, file, name in saves:
+    b = (DIST / file).read_bytes() if (DIST / file).is_file() else b''
+    size = struct.unpack('>II', b[16:24]) if b[:4] == b'\x89PNG' else next(((int.from_bytes(m[2]), int.from_bytes(m[1])) for m in [re.search(rb'\xff[\xc0\xc2]..\x08(..)(..)', b, re.S)] if m), (0, 1))
+    check(size == (int(w), int(h)) and (name or file.rsplit('/', 1)[1]).startswith('needle-and-dial-'), f'press.html: {file} is {size}, not {w} by {h}, or its name doesn\'t say whose it is')
+    small = webp(DIST / show)
+    check(show == file or (abs(small[0] / max(small[1], 1) - size[0] / size[1]) < .01 and small[2] < 300_000), f'press.html: {show}, which shows {file}, is {small[:2]} in {small[2]} bytes: another shape, or too heavy')
+left = {f.name for f in (DIST / 'icons' / 'press').iterdir()} - {x.rsplit('/', 1)[1] for show, _, _, file, _ in saves for x in (show, file)}
+check(not left, f'icons/press/: {sorted(left)}, which the page doesn\'t have')
+none = [s['call'] for s in TABLE['stations'] if on_dial(s, week) and not recordings(s['key'])]
+check(not none, f'press.html: nothing of what {none} have is counted (recordings, in tools/site_pages.py)')
+(many, hours, first), got = library(week), re.search(r'More than ([\d,]+), the oldest from (\d{4})\. Played end to end, they’d last more than (\w+) years', text)
+check(got and 0 <= many - int(got[1].replace(',', '')) < 1000 and int(got[2]) == first and got[3] == ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][int(hours // 8766)],
+      f'press.html: {many:,} recordings of {hours:,.0f} hours from {first} on, as {got and got[0]!r}')
+check(f'{sum(by.values())} in all, with {by["AM"]} on AM, {by["FM"]} on FM, and {by["SW"]} on shortwave' in text, f'press.html: doesn\'t count the stations as the dial has them, {dict(by)}')
+for key, says in (('wemp', 'share 840 AM'), ('am1562', '1562 AM is in Dutch')):
+    k = date_week(next(s['start'] for s in TABLE['stations'] if s['key'] == key))
+    check([says in press_page(k - n) for n in (2, 1, 0)] == [False, True, True], f'press.html: “{says}” there too soon, or not in time')
 
 # A branch preview's pages ask not to be indexed even once the site is listed (tools/build.py passes listed=False).
 import tempfile  # noqa: E402

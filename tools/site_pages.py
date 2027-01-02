@@ -22,6 +22,9 @@ shared with it still leads there.
   privacy.html, terms-of-use.html  the privacy policy and the terms of use, each a page of its own since 31 Dec 2026, linked
                   in every page's foot with the part of About on taking a recording off the air (FOOT). Until then all three
                   stood at the end of the radio's page
+  press.html      for whoever writes about the site (the owner, 1 Jan 2027): what it is in a line, in a few sentences and at
+                  length, a few facts, which the build counts, and the pictures and the logo to save (PICTURES, LOGOS). In
+                  the foot, after the fine print
   404.html        what GitHub Pages shows for an address the site doesn't have
   left-off.html, credits.html  send whoever opens them on to About and to Stations (MOVED)
 
@@ -39,6 +42,7 @@ import html
 import json
 import re
 import shutil
+import struct
 from zoneinfo import ZoneInfo
 
 import alerts
@@ -46,8 +50,8 @@ from ndlib import BEACON, COUNTS, FEED, NOTE, ROOT, SITE, TABLE, date_week, feed
 
 esc = html.escape
 BANDS = ['AM', 'FM', 'SW']
-PAGES = [('about', 'About'), ('updates', 'Updates'), ('stations', 'Stations'), ('app', 'The app'), ('privacy', 'Privacy policy'), ('terms-of-use', 'Terms of use')]  # by address
-NAV, FINE = [*PAGES[:3], ('app', 'App')], PAGES[4:]  # those linked across the top of each page, and in its foot: the fine print
+PAGES = [('about', 'About'), ('updates', 'Updates'), ('stations', 'Stations'), ('app', 'The app'), ('privacy', 'Privacy policy'), ('terms-of-use', 'Terms of use'), ('press', 'Press')]  # by address
+NAV, FINE = [*PAGES[:3], ('app', 'App')], PAGES[4:]  # those linked across the top of each page, and in its foot: the fine print, and Press
 ARCHIVE = 'https://archive.org/details/'
 NUMBER = dict(enumerate(['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen']))
 
@@ -109,6 +113,17 @@ picture{display:block;max-width:54ch;margin:12px 0 16px}.pic{display:block;max-w
 summary{width:fit-content;min-height:48px;margin-bottom:8px;padding:11px 16px;background:var(--grain) var(--tint);box-shadow:inset 0 0 0 2px var(--rim);font-weight:700;cursor:pointer}
 /* A holiday's list on Stations: each station's name stays in sight while its own programs go by under it */
 .day h3{position:sticky;top:0;margin:0;padding:12px 0 8px;background:var(--grain) var(--paper);box-shadow:0 1px var(--rule)}.day ul+h3{margin-top:18px}.day .plain>li{padding-right:max(0px,100% - 62ch)}.day h3+.plain>li:first-child{border-top:0}.day li a{scroll-margin-top:60px} /* an upload of many recordings in lines no longer than 80 letters, under a rule right across */
+/* On Press: what it is in a line, as large as the words on the poster; the facts, each beside its name, or under it on a
+   phone; and what there is to save, right across the sheet: the radio on a computer beside it on a phone, which come out as
+   tall as each other, and two and two after that; the logo in three pictures as tall as each other over the name on each of
+   two grounds, the page's own and the other. The link that saves one covers all of it */
+.short{font-size:21px;font-weight:500;line-height:1.4}.short+h3{margin-top:28px}
+.facts{margin:0 0 6px}.facts>div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 20px;padding:10px 0;border-top:1px solid var(--rule)}.facts>div:first-child,.plain.odd>li:first-child{padding-top:0;border:0}.facts dt{font-weight:800}.facts dd{margin:0;max-width:54ch;text-wrap:pretty}.plain.odd>li{padding-right:max(0px,100% - 60ch);font:inherit}
+.text>section:has(.shots,.logos)>h2{position:static}.shots,.logos,.each{display:grid;gap:28px 24px;margin:22px 0 6px calc(-50% - 48px)}.each{margin:14px 0 6px}
+.shots,.each{grid-template-columns:repeat(4,minmax(0,1fr))}.shots>*{grid-column:span 2}.shots>:first-child{grid-column:span 3}.shots>:nth-child(2){grid-column:auto}.shots>details{grid-column:1/-1}
+.logos{grid-template-columns:40fr 21fr 21fr}.logos>:last-child{grid-column:span 2}.logos>:nth-child(2) img{aspect-ratio:1;padding:5%;object-fit:contain}.logos>:nth-child(n+4) img{height:150px;padding:24px;object-fit:contain}.logos>:last-child img{background:var(--key)}
+.save{position:relative;margin:0}.save img{display:block;width:100%;height:auto;outline:1px solid var(--rule);outline-offset:-1px}.save figcaption{margin-top:9px;font-size:16px;line-height:1.35;text-wrap:pretty}.save a{font-weight:700}.save a::after{content:"";position:absolute;inset:0}.save span{display:block;margin-top:2px;font-size:15px;color:var(--soft)}
+.save a:focus-visible{outline:0}.save a:focus-visible::after{outline:3px solid var(--key);outline-offset:3px}@media(hover:hover){.save:hover img{translate:0 -2px}.save:hover a{text-decoration-thickness:2px}}
 /* A station on Stations: its poster, as On the dial has it, with its frequency along the foot, and beside that its name, what
    it plays and the way to it, on the ink of that foot. Its credits are beside them, or under them where there's no room */
 [data-key]{--fl:var(--g);--tx:var(--k);--cl:var(--l);--small:var(--sday);--big:var(--day)}
@@ -119,13 +134,14 @@ header[data-key]{--w:clamp(112px,14vw,184px);display:grid;grid-template-columns:
 .rp i{padding:.5em 2px .44em;background:var(--grain) var(--tx);color:var(--fl);text-align:center;font-style:normal;font-weight:800;font-stretch:118%;font-size:max(14px,var(--w)*.098);white-space:nowrap}
 .to{justify-self:start;display:grid;align-content:center;min-height:48px;padding:5px 18px;background:var(--grain) var(--tx);box-shadow:inset 0 0 0 2px var(--rim);color:var(--fl);font-weight:800;font-size:17px;line-height:1.3;text-decoration:none}.to[hidden]{display:none}.from{font-weight:800}
 @media(hover:hover){a.rp:hover,.to:hover{translate:0 -2px}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nb{white-space:nowrap}
-footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}.ways{flex:1 1 560px;margin-block:-11px}.ways ul{gap:0;margin-left:-20px;clip-path:inset(-6px -6px -6px 14px)}.ways li{position:relative;padding-left:20px}.ways li::before{content:"·";position:absolute;left:8px;top:11px;line-height:22px} /* a dot between two links, and none at a line's start, where the clip has it */
+footer{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;padding:34px var(--side) 52px;background:var(--grain) var(--key);color:var(--paper);font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}.ways{flex:1 1 560px;margin-block:-11px}.ways ul{gap:0;max-width:620px;margin-left:-20px;clip-path:inset(-6px -6px -6px 14px)}.ways li{position:relative;padding-left:20px}.ways li::before{content:"·";position:absolute;left:8px;top:11px;line-height:22px} /* a dot between two links, and none at a line's start, where the clip has it. Seven are too many for one line beside the accounts, so they're in two: three, and then the fine print and Press */
 .follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 -8px}
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:32px;height:32px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
-@media(prefers-color-scheme:dark){:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--tx:var(--n);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
+@media(prefers-color-scheme:dark){.logos>:nth-child(4) img{background:var(--key)}.logos>:last-child img{background:none}:root{--soft:color-mix(in srgb,var(--key) 82%,var(--paper))}[data-key]{--fl:var(--k);--tx:var(--n);--cl:var(--n);--small:var(--snight);--big:var(--night)}footer{background:var(--grain) var(--flood);color:var(--key)}footer :focus-visible{outline-color:var(--key)}}
 @media(display-mode:standalone){.app-out{display:none}}
-@media(max-width:899px){.text>section,.text:has(.rp)>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:108px}h2,.text header{position:static}.rss{margin-bottom:10px}header[data-key]{margin-bottom:18px}}
-@media(max-width:599px){.top{padding-top:8px}.home{--m:46px;font-size:21px}.top ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}.top li:first-child{position:absolute;top:9px;right:var(--side)}
+@media(max-width:899px){.text>section,.text:has(.rp)>section{grid-template-columns:minmax(0,1fr);padding:30px 0 24px}.text>section>div{grid-column:1}#past{scroll-margin-top:108px}h2,.text header{position:static}.rss{margin-bottom:10px}header[data-key]{margin-bottom:18px}.shots,.logos{margin-left:0}}
+@media(max-width:599px){.facts>div{display:block}.shots,.logos,.each{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.shots>*,.shots>:first-child,.shots>:nth-child(2),.logos>:first-child,.logos>:nth-child(4){grid-column:1/-1}.shots>:nth-child(2) img{width:min(240px,100%)}
+  .top{padding-top:8px}.home{--m:46px;font-size:21px}.top ul{gap:0 min(18px,3.9vw)}nav a{font-size:15px}.top li:first-child{position:absolute;top:9px;right:var(--side)}
   .head{--art:66vw;min-height:0;padding:26px var(--side) calc(var(--art) + 4px)}.head>*{max-width:none}.head::before{--r:700px}}
 @media(max-width:343px){header[data-key] h2{font-size:21px}} /* beside its poster, Gramophone is wider than what's left of the smallest phone's screen */
 @media(forced-colors:active){.follow svg{fill:CanvasText}.head::before,.head::after{display:none}.head .art,.rp::before,.tk{forced-color-adjust:none}.rp b{aspect-ratio:auto;color:inherit;background:none;-webkit-mask:none;mask:none;text-align:center}}"""
@@ -236,10 +252,10 @@ def top(name):
 
 
 # What a page's foot has, in the owner's words (31 Dec 2026): the ways back to the radio, to a tip for the Archive or for the
-# site, and to the fine print, which is its two pages and what About has on taking a recording off the air. The radio's page
-# has the fine print's three in its own foot, after what it says there.
+# site, and to the fine print, which is its two pages and what About has on taking a recording off the air; and after them
+# Press, for the few who look for one (1 Jan 2027). The radio's page has those four in its own foot, after what it says there.
 FOOT = [('./#radio', 'Back to the radio'), ('https://archive.org/donate', 'Donate to the Internet Archive'), ('https://ko-fi.com/needleanddial', 'Tip Needle &amp; Dial'),
-        *FINE, ('about#takedown', 'Takedown requests')]
+        *FINE[:2], ('about#takedown', 'Takedown requests'), *FINE[2:]]
 
 
 def foot(name=''):
@@ -348,6 +364,139 @@ def about(k, pd):
 <h2 id="content-warning">Content warning</h2>
 <p>Our stations air unfiltered and unexpurgated recordings from the Internet Archive. Programming reflects the era in which it was created and may be crude or offensive. Listen at your own discretion.</p>
 <p>There are two exceptions: we've left some recordings out of The Jukebox 1170 and The Gramophone 1340. You can read <a href="https://github.com/Stargazer-Media/needle-and-dial/blob/main/docs/screens.md">what's left out and why</a>.</p>"""
+
+
+# ---- Press ------------------------------------------------------------------------------------------------------------
+# What a writer can save (icons/press/), each with its name there, its caption, and what's in it, for who can't see it, but for
+# what was on, which is another program each time they're taken. needle-and-dial-NAME is the file, and NAME.webp the small copy
+# that the page shows. tools/app_pictures.js takes those of the radio, and tools/icons.js prints those of the logo.
+PICTURES = [
+    ('computer', 'Rocket 900, the science fiction station, on a computer',
+     'Needle & Dial on a computer. KRCT in slanted letters with speed lines, 900 AM, Rocket, beside a drawing of a rocket on its launch pad, on orange. Under them are the dial with its red needle, a card that says what’s on, six presets that look like postage stamps, and the tuning knob.'),
+    ('phone', 'Laugh Line 1240 on a phone',
+     'Needle & Dial on a phone. WHAH in fat red letters, 1240 AM, Laugh Line, over a drawing of a fun house with a grinning face, on yellow. Under them are the dial, a card that says what’s on, the switches, the tuning knob, and six presets.'),
+    ('night', 'Midnight 760 in dark mode',
+     'Needle & Dial in its night colors. WGHO in pale dripping letters, 760 AM, Midnight, beside a drawing of a crooked haunted house, on a purple so dark that it’s nearly black.'),
+    ('static', 'Between two stations, where there’s only static',
+     'Needle & Dial at 1464 AM, where there’s no station. The poster for Story Hour 1500 has come apart into red, green, and black dots, and the card says that there’s nothing on this frequency.'),
+    ('stations', 'Each station has a poster and a building of its own',
+     'The AM stations’ posters in two rows, with what’s on under them: a ship that’s a radio, a diner under a fedora, a haunted house, a skyscraper, a rocket, a cowboy boot, a jukebox, a dish antenna, a fun house, a gramophone, a house with an open book for a roof, and a windmill.'),
+    ('log', 'The Radio Log, the week’s listings for every station',
+     'The Radio Log on blue: a button for each of the next seven days, and three columns of programs, each with its time and its station’s call letters.'),
+]
+LOGOS = [
+    ('street', 'The name and the logo, with five of the stations',
+     'Needle & Dial: Radio from the Internet Archive. The name in big dark letters on green, over a street of five small buildings, a diner under a fedora, a haunted house, a rocket, a jukebox, and a fun house, and beside it the logo, a red tower with a ring on top, standing through a long, low house.'),
+    ('logo', 'The logo alone, for any background', 'The logo: a red tower with a ring on top, standing through a long, low house whose windows are the marks of a dial.'),
+    ('square', 'A square, for an icon', 'The logo on green, with a radio’s waves going out from the ring.'),
+    ('for-light', 'With the name, for a light background', 'The logo beside the name Needle & Dial in dark letters.'),
+    ('for-dark', 'With the name, for a dark background', 'The logo beside the name Needle & Dial in cream letters.'),
+]
+
+
+def pixels(path):
+    """A picture's width and height, as its own file has them: a PNG's, or a JPEG's."""
+    b = (ROOT / path).read_bytes()
+    if b.startswith(b'\x89PNG'):
+        return struct.unpack('>II', b[16:24])
+    at = 2
+    while b[at + 1] not in (0xC0, 0xC2):  # past the parts that come before the one with its size
+        at += 2 + int.from_bytes(b[at + 2:at + 4], 'big')
+    return struct.unpack('>HH', b[at + 5:at + 9])[::-1]
+
+
+def recordings(key):
+    """What a station has to play, without the commercials in its breaks: each recording, by its upload and its file, and its
+    seconds. Its catalog has one as a line, its file and its seconds first, under its upload; or, for the records, each of them
+    an upload, as a line with that before the two."""
+    c = catalog(key) or {}
+    if key in ('gramophone', 'jukebox'):
+        lines = [e.split('|', 1) for e in c['e'] + c.get('s', [])]
+    else:
+        lots = [x for part in 'wmspfh' for x in c.get(part, []) if isinstance(x, dict)]
+        lines = [(x.get('i', c.get('i')), e) for x in lots for e in x.get('e', []) + x.get('t', [])]
+        lines += [(c['fi'], e) for e in c['f']] if 'fi' in c else []  # a concert's tracks; or Nocturne's between works, which are one upload's
+        lines += [(p['i'], p['e']) for week in c.get('weeks', {}).values() for slot in week for p in slot['p']]
+    return {(item, line.split('|')[0]): float(line.split('|')[1]) for item, line in lines}
+
+
+def library(k):
+    """How many recordings the stations listed in schedule week k have between them, how many hours they'd last end to end, and
+    the year of the oldest, which is one of the Gramophone's."""
+    every = {}
+    for s in stations(k):
+        every |= recordings(s['key'])
+    return len(every), sum(every.values()) / 3600, min(int(e.split('|')[3]) for e in catalog('gramophone')['e'])
+
+
+def to_save(file, show, alt, caption, name=''):
+    """A picture, as the page shows it (show), over its caption, which is the link that saves the file: a press on any of it
+    does (.save a::after). Under that, what the file is and how large, or nothing where the words before it say that and the
+    file is saved by another name than its own (name)."""
+    w, h = pixels(file)
+    what = '' if name else f'<span>{file.rsplit(".", 1)[1].upper()}, {w} × {h}</span>'
+    return (f'<figure class="save"><img src="{show}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">'
+            f'<figcaption><a href="{file}" download{f'="{name}"' if name else ""}>{esc(caption)}</a>{what}</figcaption></figure>')
+
+
+def press(k):
+    """For writers who find the site by themselves (the owner, 29 Dec 2026), in schedule week k's terms, as About is. What it
+    counts it counts itself, a thousand at a time. A new station, or a feature a writer would tell of, is put in by hand, its
+    line and the pictures it's in (the owner, 2 Jan 2027; docs/adding-a-station.md, "Say it's new"). What's only so once 840
+    and 1562 are on the dial is left out until they're listed (stations)."""
+    there = stations(k)
+    on, by, (many, hours, first) = {s['key'] for s in there}, collections.Counter(s['band'] for s in there), library(k)
+    news, wx = any(s.get('news') for s in there), weather_by(k)
+    between = serial(['commercials', 'station IDs', 'jingles', wx and 'weather', news and 'news'])
+    voiced = serial(['station announcements', news and 'newscasts', wx and 'weather reports'])
+    facts = [
+        ('Name', 'Needle &amp; Dial, with an ampersand. A station goes by its name and its number, with no comma: Whodunit 640.'),
+        ('Address', 'needleanddial.com. Add a station\'s number to go straight to it: needleanddial.com/640.'),
+        ('Dates', 'Public beta: January&nbsp;11, 2027. Official launch: February&nbsp;1, 2027.'),
+        ('Stations', f'{len(there)} in all, with {by["AM"]} on AM, {by["FM"]} on FM, and {by["SW"]} on shortwave. Their call letters are fictional.'),
+        ('Recordings', f'More than {many // 1000},000, the oldest from {first}. Played end to end, they\'d last more than {NUMBER[int(hours // 8766)].lower()} years.'),
+        ('Source', 'The Internet Archive, which isn\'t affiliated with Needle &amp; Dial.'),
+        ('Price', 'Free, with nothing to sign up for. The only ads are vintage.'),
+        ('Works on', 'Phones, tablets, and computers, in a browser or <a href="app">as an app</a>.'),
+        ('Made by', 'One person, who curates and manages it out of a passion for radio.'),
+        ('AI', f'Needle &amp; Dial was built with Claude Code, Anthropic\'s AI coding tool, which also made the artwork, in Blender and not with an image generator. The {voiced} are read by AI voices. The programs, records, and commercials are real recordings. There\'s more in our <a href="about#ai-disclosure">AI disclosure</a>.'),
+        ('Code', 'Open source, under the Mozilla Public License 2.0, <a href="https://github.com/Stargazer-Media/needle-and-dial">on GitHub</a>.'),
+    ]
+    odd = [
+        {'kotw', 'wemp'} <= on and 'Two stations share 840 AM, and the sun decides which one you hear. KOTW in Ottumwa, Iowa, signs off at sunset, and WEMP in New York comes in.',
+        news and wx and 'The newscasts on 840 cover the same date in 1999. Story Hour 1500 gives New York\'s weather from 1915, when P.&nbsp;G.&nbsp;Wodehouse was writing there.',
+        f'Mission Control 1200 plays NASA\'s tapes of {NUMBER[len(catalog("mission")["m"])].lower()} Apollo missions, all six Moon landings among them.',
+        any('speech-at-gettysburg' in e for e in catalog('gramophone')['e']) and 'One of the oldest records on The Gramophone 1340 is the Gettysburg Address, read aloud in 1898.',
+        'The Jukebox 1170 plays the records of 1900 to 1925, a year a week.',
+        'am1562' in on and '1562 AM is in Dutch, and its announcer speaks nothing else.',
+        'Between two stations, the poster on the screen comes apart into static.',
+        'Programs start on time, whether or not you\'re there, so the Radio Log can put one on your own calendar.',
+        'No server runs the schedule. Your browser works out from the clock what\'s on and how far in it is.',
+    ]
+    ours = lambda name, caption, alt, kind: to_save(f'icons/press/needle-and-dial-{name}.{kind}', f'icons/press/{name}.webp', alt, caption)  # noqa: E731
+    each = [to_save(f'icons/links/{f}.jpg', f'icons/links/{f}.jpg', f'{" and ".join(s["call"] for s in at)}, {flabel(at[0])}: its poster, lettered for a link to it.', ' and '.join(heading(s) for s in at), f'needle-and-dial-{f}.jpg')
+            for f, at in addresses(k).items()]
+    return f"""<p class="lede">If you're writing about Needle &amp; Dial, this page is for you: what it is, a few facts, and pictures and a logo to go with your words. Use whatever you like. If something's missing, email us at <a href="mailto:info@needleanddial.com">info@needleanddial.com</a>.</p>
+<h2>What it is</h2>
+<h3>In a line</h3>
+<p class="short">Needle &amp; Dial is radio the way you remember it: a free website with a dial you turn yourself and stations that are always on.</p>
+<h3>In a few sentences</h3>
+<p>Needle &amp; Dial is a website that works like the radios everyone used to own. Its stations broadcast classic shows, old records, whole concerts, and more from the Internet Archive 24/7. You turn a dial to find them, with static in between, and you get whatever's on, already in progress. It's free, with no ads (aside from the vintage ones) and nothing to sign up for.</p>
+<h3>At length</h3>
+<p>Needle &amp; Dial brings the classic radio experience into the modern era: a dial and a world of stations to discover, from the Westerns and detective stories your grandparents grew up with to pirate radio, classical music, and the Apollo missions. The radio works like a real one. You turn it on, twist the dial, and switch between AM, FM, and shortwave.</p>
+<p>Every station runs on a weekly schedule, and it doesn't wait for you. Tune in at 8:10, and you've missed the first ten minutes. You can't rewind, skip ahead, or pick an episode. Between programs, {between} fill the gaps.</p>
+<p>The programs, records, and commercials stream from the Internet Archive. Needle &amp; Dial is curated and managed by one person who does it out of their passion for radio.</p>
+<h2>Facts</h2>
+<dl class="facts">{''.join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for t, d in facts)}</dl>
+<h2>Worth a mention</h2>
+<ul class="plain odd">{''.join(f'<li>{x}</li>' for x in odd if x)}</ul>
+<h2>Pictures</h2>
+<p>Press a picture to save it. You can use these in anything about Needle &amp; Dial without asking. If you need a credit, use “Needle &amp; Dial.”</p>
+<div class="shots">{''.join(ours(*x, 'jpg') for x in PICTURES)}
+<details><summary>A picture of each station</summary><p>Each is a JPG, 1200 × 630.</p><div class="each">{''.join(each)}</div></details></div>
+<h2>Logo</h2>
+<p>The logo is a needle and a dial, drawn as a building. The needle is a red tower, and it stands through the dial, a long, low house whose windows are its marks. You can use it the same way as the pictures, but please don't redraw it, recolor it, or crop it.</p>
+<div class="logos">{''.join(ours(*x, 'jpg' if x[0] == 'street' else 'png') for x in LOGOS)}</div>"""
 
 
 # ---- The app ----------------------------------------------------------------------------------------------------------
@@ -1069,6 +1218,7 @@ def write_pages(dist, live=True, listed=None):
         'app': page('app', 'The app', 'How to put Needle & Dial on your phone or computer as an app.', the_app(), listed, live),
         'privacy': page('privacy', 'Privacy policy', 'What Needle & Dial counts, what it keeps on your device, and who sees your IP address: its privacy policy.', privacy(), listed, live),
         'terms-of-use': page('terms-of-use', 'Terms of use', 'The terms of use of Needle & Dial, a free radio site that plays recordings from the Internet Archive.', terms(), listed, live),
+        'press': page('press', 'Press', 'For anyone writing about Needle & Dial: what it is, a few facts, and pictures and a logo to use.', press(k), listed, live),
         '404': page('404', 'Nothing on this frequency', 'A page that isn\'t here.',
                     '<p class="lede">You\'ve been misled. There\'s nothing here. <a href="./#radio">Turn back to the radio</a>, or try one of the pages above.</p>', False, live),
     }
