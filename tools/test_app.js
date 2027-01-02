@@ -124,7 +124,7 @@ async function installing() {
   check(`its ${m.icons.length} icons and ${m.screenshots.length} pictures are the sizes it says`, m.icons.length && off.every((x) => !x), off);
   const pages = ['index.html', ...copyOf(DIST).files.map(([f]) => f).filter((f) => /^[\w-]+$/.test(f)).map((f) => `${f}.html`)];
   const without = pages.filter((f) => { const h = fs.readFileSync(path.join(DIST, f), 'utf8'); return !h.includes('<link rel="manifest" href="app.webmanifest">') || !/Content-Security-Policy" content="[^"]*manifest-src 'self'/.test(h); });
-  check(`each of the site's ${pages.length} pages names it, and may load it`, pages.length === 7 && !without.length, [pages, without]);
+  check(`each of the site's ${pages.length} pages names it, and may load it`, pages.length === 8 && !without.length, [pages, without]);
   await sleep(1200);
   check('someone listening in a browser gets no worker and no copy, and is told of the app', !(await workers(tab)).length && !(await copies(tab)).length && await shown(tab) === '.app-out', [await workers(tab), await copies(tab), await shown(tab)]);
 
@@ -204,15 +204,19 @@ async function pages() {
   await foot('about'); await comes('About'); await frame().click('main a[href="./#dial"]'); const wall = await goes(), at = await app.evaluate(() => Math.round(document.getElementById('dial').getBoundingClientRect().top));
   check('its links to the other pages open in its place, as one step in the history', next.page === 'Updates' && next.steps === first.steps, [first, next]);
   check('those to the radio, and to a place on its page, go there', top.plays && !top.left && top.y < 5 && wall.plays && !wall.left && Math.abs(at) < 5, [top, wall, at]);
-  // The fine print, linked in the radio's own foot: two pages, and a part of About.
+  // The fine print, linked in the radio's own foot: two pages, and a part of About. And Press, after it.
   const print = [];
-  for (const [href, title, id] of [['privacy', 'Privacy policy'], ['terms-of-use', 'Terms of use'], ['about#takedown', 'About', 'takedown']]) {
+  for (const [href, title, id] of [['privacy', 'Privacy policy'], ['terms-of-use', 'Terms of use'], ['about#takedown', 'About', 'takedown'], ['press', 'Press']]) {
     await app.click(`footer a[href="${href}"]`); const { page } = await comes(title); let y = 0;
     if (id) await until('the place on it', async () => { y = await frame().evaluate((i) => (document.readyState === 'complete' ? Math.round(document.getElementById(i).getBoundingClientRect().top) : 1e9), id); return y >= 0 && y < 60; }).catch(() => {});
     await app.click('#overShut'); const left = await goes(); print.push([page, y, left.plays && !left.left]);
   }
-  check("the fine print in the radio's foot opens over it too, and Takedown requests at its place on About", print.map(([p]) => p).join() === 'Privacy policy,Terms of use,About' && print.every(([, y, ok]) => ok && y >= 0 && y < 60), print);
-  await foot('about'); await comes('About');
+  check("the fine print and Press in the radio's foot open over it too, and Takedown requests at its place on About", print.map(([p]) => p).join() === 'Privacy policy,Terms of use,About,Press' && print.every(([, y, ok]) => ok && y >= 0 && y < 60), print);
+  // What Press gives a writer to save is a file, not a page: it comes down by its own name, and the radio plays on under the page.
+  const open = ctx.pages().length; await app.click('footer a[href="press"]'); await comes('Press');
+  const [file] = await Promise.all([app.waitForEvent('download', { timeout: 8000 }).catch(() => null), frame().click('.shots .save')]);
+  check('a picture on Press is saved by its own name, with the page and the radio left as they are', file && file.suggestedFilename() === 'needle-and-dial-computer.jpg' && (await over(app)).page === 'Press' && (await radio()).plays && ctx.pages().length === open, file && file.suggestedFilename());
+  await app.click('#overShut'); await goes(); await foot('about'); await comes('About');
   const [away] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), frame().click('footer a[href="https://archive.org/donate"]')]);
   check('and those off the site take a window of their own', away && (await over(app)).page === 'About' && (await radio()).plays, away && away.url());
   // The RSS feed, which a browser shows as a page (tools/feed.py), from the radio's own footer and from a page over it.

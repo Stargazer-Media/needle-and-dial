@@ -59,7 +59,7 @@ stamp, its row and its lock-screen picture from it. `tools/posters.py` needs num
   `python3 tools/posters.py <key>` give it a transmitter hut and its mast.
 - [ ] `node tools/icons.js` draws its picture for the lock screen, and the wide one that a link to it shows (`--links`
   draws those alone). The link is its number on the dial, `needleanddial.com/640`, and the build gives it one from the
-  week before its first (`tools/site_pages.py`).
+  week before its first (`tools/site_pages.py`), when the press page has that picture of it as well.
 
 ## 5. Its sound
 
