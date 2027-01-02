@@ -2,7 +2,7 @@
 
 <img src="icons/app-512.png" width="180" alt="The logo: a red tower shaped like a radio dial's needle, standing through a long low house whose windows are the dial's marks">
 
-Radio stations built from the Internet Archive's audio. Turn a vintage-style dial across AM, FM and shortwave: old-time radio, 78s, live concerts, stories, pirate radio and more. Every station runs on a shared weekly schedule, so everyone tuned to a station hears the same moment.
+Radio stations built from the Internet Archive's audio. Turn a vintage-style dial across AM, FM and shortwave: old-time radio, 78s, live concerts, stories, pirate radio and more. Every station runs on a weekly schedule that each browser works out for itself, so radios on the same station stay in step, though no server runs the schedule.
 
 Not affiliated with the Internet Archive. Station call letters are fictional.
 
