@@ -120,7 +120,7 @@ for s in ley:
     check(all('hour' in x['e'] for x in s['p']) and [x['e'].split('|')[0] for x in own] == sorted(x['e'].split('|')[0] for x in own), f"{s['dt']}: its files out of order")
 fri = next(s for s in ley if s['dt'] == '2005-12-16')
 check(len([x for x in fri['p'] if 'again' not in x['e']]) == 4, 'Friday: all four of its files')
-check(next(s for s in ley if s['dt'] == '2004-12-13')['p'][0]['e'].endswith('|Monday 13 December 2004, part 1 of 4'), 'a piece titled by its day and part')
+check(next(s for s in ley if s['dt'] == '2004-12-13')['p'][0]['e'].endswith('|Monday, December 13, 2004, part 1 of 4'), 'a piece titled by its day and part')
 # Limbaugh on his own points where his stings were measured: Monday's day measured, Tuesday's not
 rush = {'2009-12-14': day(1.85, files=3, item='r14'), '2009-12-15': day(1.85, files=3, item='r15')}
 hour = 1.85 * 3600 / 3
@@ -129,8 +129,8 @@ cat3, rows3, _said3 = W.draft(dt.date(2026, 12, 14), 1, {'limbaugh': rush}, {'li
 mon, tue = (next(s for s in cat3['weeks']['2026-12-14'] if s['dt'] == d) for d in ('2009-12-14', '2009-12-15'))
 check(len(mon['p']) == 15 and all('due' in x for x in mon['p']) and not any('again' in x['e'] for x in mon['p']), f"Monday on his own points, no again: {len(mon['p'])}")
 check([x['due'] // 3600 for x in mon['p']] == [0] * 5 + [1] * 5 + [2] * 5 and mon['p'][0]['due'] == 360, f"each hour's segments in its hour: {[x['due'] for x in mon['p']]}")
-check(mon['p'][0]['e'] == 'hour1.mp3|2220|Monday 14 December 2009, part 1 of 3|0|704.3', f"a segment's line: {mon['p'][0]['e']}")
-check(not any('due' in x for x in tue['p']) and [x['e'] for x in tue['p']][:1] == ['hour1.mp3|2220|Tuesday 15 December 2009, part 1 of 3'], "Tuesday's not measured: on the clock")
+check(mon['p'][0]['e'] == 'hour1.mp3|2220|Monday, December 14, 2009, part 1 of 3|0|704.3', f"a segment's line: {mon['p'][0]['e']}")
+check(not any('due' in x for x in tue['p']) and [x['e'] for x in tue['p']][:1] == ['hour1.mp3|2220|Tuesday, December 15, 2009, part 1 of 3'], "Tuesday's not measured: on the clock")
 check([r.get('own', 0) for r in rows3 if r['date']] == [15, 0], f"the rows: {[r.get('own') for r in rows3]}")
 check('On its own points' in W.markdown(cat3, rows3, _said3, dt.date(2026, 12, 14), 1), 'the summary says so')
 # A best-of with its ads cut (research/wemp/cuts.json): the stretches around them air, and again from the top the same
@@ -179,7 +179,7 @@ check([x['due'] for x in tu8['p']] == [360, 360 + 563, 360 + 1148 + (3540 - 360 
       f"Tuesday from :06, due where it was but the two breaks cut out, its last stretch ending at :59; Monday on the clock: {[(x['due'], x['e']) for x in tu8['p']]}")
 cat8c, rows8c, _said8c = W.draft(dt.date(2026, 12, 14), 1, {'deal': dm}, None, None, {'deal': hp}, None, {'deal': {('d13', 'hour1.mp3'): [[600.0, 630.0]]}})
 mo8c = next(s for s in cat8c['weeks']['2026-12-14'] if s['dt'] == '2022-06-13')
-check(mo8c['p'][0]['e'] == 'hour1.mp3|1980|Monday 13 June 2022|0|600' and mo8c['p'][1]['e'].startswith('hour1.mp3|1980|Monday 13 June 2022|630|')
+check(mo8c['p'][0]['e'] == 'hour1.mp3|1980|Monday, June 13, 2022|0|600' and mo8c['p'][1]['e'].startswith('hour1.mp3|1980|Monday, June 13, 2022|630|')
       and not any('due' in x for x in mo8c['p']),
       f"Monday on the clock, its commercial cut: {[x['e'] for x in mo8c['p']]}")
 md8 = W.markdown(cat8, rows8, said8, dt.date(2026, 12, 14), 1)
@@ -236,10 +236,10 @@ th9, we9 = (next(s for s in cat9['weeks']['2026-12-14'] if s['dt'] == d) for d i
 s1, s2, s3 = (3540 - 360 - 2326.4) / 3, 3540 - 360 - 2304, 3540 - 360 - 2321.4
 check([x['due'] for x in th9['p']] == [360, round(360 + 648 + s1), round(360 + 1075 + 2 * s1), round(360 + 1915 + 3 * s1),
                                        3600 + 360, round(3600 + 360 + 665 + s2), 7200 + 360, 7200 + 360 + 130, round(7200 + 360 + 606 + s3)]
-      and th9['p'][3]['e'] == 'hour1.mp3|2326|Thursday 16 December 1999, part 1 of 3|1915|2326.4' and th9['p'][5]['e'].endswith('|2304|Thursday 16 December 1999, part 2 of 3|665|2304')
+      and th9['p'][3]['e'] == 'hour1.mp3|2326|Thursday, December 16, 1999, part 1 of 3|1915|2326.4' and th9['p'][5]['e'].endswith('|2304|Thursday, December 16, 1999, part 2 of 3|665|2304')
       and not any('due' in x for x in we9['p']),
       f"Thursday's hours from :06, due where they were but their breaks, each as long as it measured; Wednesday on the clock: {[(x['due'], x['e']) for x in th9['p']]}")
-check([x['e'] for x in we9['p']] == [f'hour{n}.mp3|{s}|Wednesday 15 December 1999, part {n} of 3' for n, s in ((1, 2315), (2, 2304), (3, 2315))],
+check([x['e'] for x in we9['p']] == [f'hour{n}.mp3|{s}|Wednesday, December 15, 1999, part {n} of 3' for n, s in ((1, 2315), (2, 2304), (3, 2315))],
       f"Wednesday on the clock, each hour whole, as long as it measured where it was: {[x['e'] for x in we9['p']]}")
 r9 = next(r for r in rows9 if r['date'] == '1999-12-16')
 check(r9['own'] == 9 and r9['joins'] == [[648.0, 1075.0, 1915.0], [665.0], [606.0]], f"Thursday's row: {r9}")

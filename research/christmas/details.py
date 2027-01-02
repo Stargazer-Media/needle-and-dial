@@ -210,8 +210,10 @@ def main():
 
 # A reading whose title on the Archive is its file's name, where the book's name won't do: the 2007 collection's
 # Gift of the Magi, which as "the_gift_of_the_magi_henry_pb.mp3" got past the comparison of readings and played beside
-# the one it kept (the Saturday check of 12 Dec 2026; the owner's call of 15 Dec: one of them goes).
-TITLE_FIXES = {('christmas_short_works_2007_0712_librivox', 'gift_of_the_magi_henry_pb.mp3_64kb.mp3'): 'The Gift of the Magi'}
+# the one it kept (the Saturday check of 12 Dec 2026; the owner's call of 15 Dec: one of them goes). And one whose title has a
+# day in it: the month goes first, as in every date on the site (the owner, 31 December 2026).
+TITLE_FIXES = {('christmas_short_works_2007_0712_librivox', 'gift_of_the_magi_henry_pb.mp3_64kb.mp3'): 'The Gift of the Magi',
+               ('christmas_short_works_collection_2021_2112_librivox', 'cswc2021_christmassermon_latimer_itd_64kb.mp3'): 'A Sermon made on Christmas Day at Bexterly, December 25, 1552'}
 
 
 def tidy_titles(st):

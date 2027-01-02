@@ -145,6 +145,7 @@ python3 tools/weeks_left.py       # how many weeks are left of what's made by ha
 python3 tools/test_pages.py       # branch previews: their folders' names, and which a publish keeps
 python3 tools/test_updates.py     # what's new says so: every new station and every major feature has its post on Updates and its pop-up, on its first day
 python3 tools/test_feed.py        # the RSS feed: each post from its time on, whole, with a name that never changes; and which the live feed lacks
+node tools/test_dates.js          # dates have the month first: the pages' words, every title in the catalogs, and what the radio says of each station's week
 python3 tools/test_lanes.py       # the machines that listening and measuring may hold: how a run's jobs are dealt to the lanes, and that every workflow takes them
 python3 tools/test_credits.py     # the count of who wrote what: its rules, on small histories made for it, and the threads' table
 python3 tools/site_check.py       # is next week's schedule on the live site?

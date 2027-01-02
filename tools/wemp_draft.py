@@ -64,9 +64,30 @@ def twin(year):
     return min(same, key=lambda y: abs(y - 1998))
 
 
+# Nights whose file's name gives no title by topic()'s rules: its words run together, or the date and the uploader's notes
+# are all through it.
+NAMED = {'puqbxv5x9qnyq05-1994-08-07-Cattle-Mutilations-Linda-Moulton-Howe.mp3': 'Cattle Mutilations - Linda Moulton Howe',
+         '1996-07-12-RobertMorningSky-KnightsTemplar.mp3': 'Robert Morning Sky - Knights Templar',
+         'c2c1997-01-14.1-1.AB.PhilipHoag-NoSuchThingAsDoomsday.mp3': 'Philip Hoag - No Such Thing As Doomsday',
+         '1997-03-24-RobertMorningSky-Hale-Bopp-HopiProphecy.mp3': 'Robert Morning Sky - Hale-Bopp, Hopi Prophecy',
+         '1997-09-23SomewhereInTimeWithArtBellReverseSpeech-DavidJohnOates.mp3': 'Reverse Speech - David John Oates',
+         'TerenceMckennaWithArtBell99-04-01-AprilFoolsY2k.mp3': 'Terence McKenna - April Fools, Y2K',
+         'Art-Bell_Somehwere-Time_2000-04-05_John-Titor.mp3': 'John Titor',
+         '_Art_Bell_Dark_Matter_10_29_13_John McAfee, Paul Gunter.mp3': 'Dark Matter with Art Bell - John McAfee, Paul Gunter',
+         '_Art_Bell_Dark_Matter_10_30_13_Michael and Nicole Sebastian.mp3': 'Dark Matter with Art Bell - Michael and Nicole Sebastian',
+         '2015-07-19-Art Bell, Midnight In The Desert, REC TEST Boadcast via WBCQ 7490kHz off-air, 7-19-2015, EDITED.mp3': 'Test Broadcast, Heard on WBCQ, 7490 kHz',
+         "Art-Bell-2015-07-21_01'43'27_10'34'41_5085000.mp3": 'Midnight in the Desert'}
+
+
 def topic(fname):
     """The night's guests or subject, from its file name: what follows the date, the host and the show's name."""
+    if os.path.basename(fname) in NAMED:
+        return NAMED[os.path.basename(fname)]
     base = re.sub(r'\.(mp3|ogg|m4a)$', '', os.path.basename(fname), flags=re.I).replace('_', ' ')
+    # the date after the show: "C2CAM 2004-04-18- Fossils on Mars- Art Bell- Whole Show", "C2CAM2005-03-05-Debunking911Myths-ArtBell-"
+    m = re.match(r'(?:c2cam|.* with art bell -)\s*(?:\d{4}-\d\d-\d\d|\d\d-\d\d-\d{4})\s*-\s*(.+?)(?:\s*-\s*art ?bell\s*-\s*(?:whole show)?)?$', base, re.I)
+    if m:
+        return m[1] if ' ' in m[1] else re.sub(r"(?<=[a-z])(?=[A-Z\d])|(?<=\d)(?=[A-Z])", ' ', m[1].replace('&', ' & ').replace(',', ', '))
     if ' ' not in base:  # words joined with hyphens: Art-Bell-SIT-Michio-Kaku-...
         base = base.replace('-', ' ')
     base = re.sub(r'^\d{4}[-. ]\d{2}[-. ]\d{2}\s*-*\s*', '', base)

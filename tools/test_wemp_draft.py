@@ -79,7 +79,12 @@ check(W.twin(2026) == 1998 and W.twin(2027) == 1999 and W.twin(2028) == 2000, 't
 # Names from file names.
 for f, want in [('1992-12-12 - Coast to Coast AM with Art Bell - Area 51 - John Lear - Bob Lazar.mp3', 'Area 51 - John Lear - Bob Lazar'),
                 ('Art-Bell-SIT-Michio-Kaku-Advanced-ET-Civilizations.mp3', 'Michio Kaku Advanced ET Civilizations'),
-                ('1998-12-14 art bell-peter gersten attorney for ufologists.mp3', 'Peter Gersten Attorney For Ufologists')]:
+                ('1998-12-14 art bell-peter gersten attorney for ufologists.mp3', 'Peter Gersten Attorney For Ufologists'),
+                # the date after the show's name, and words run together
+                ('C2CAM 2004-04-18- Fossils on Mars- Art Bell- Whole Show.mp3', 'Fossils on Mars'), ('C2CAM2005-03-05-Debunking911Myths-ArtBell-.mp3', 'Debunking 911 Myths'),
+                ("C2CAM2005-04-09-EVP's,ET's&OurComingDoom-ArtBell-.mp3", "EVP's, ET's & Our Coming Doom"), ('C2CAM2005-01-30-Nephilim&theApocalypse-ArtBell-.mp3', 'Nephilim & the Apocalypse'),
+                ('1997-09-24 - Coast to Coast AM with Art Bell - 09-24-1997 - Prof. Michio Kaku - Explorations in Science.mp3', 'Prof. Michio Kaku - Explorations in Science'),
+                ('a/b/c2c1997-01-14.1-1.AB.PhilipHoag-NoSuchThingAsDoomsday.mp3', 'Philip Hoag - No Such Thing As Doomsday')]:
     check(W.topic(f) == want, f'{f!r} -> {W.topic(f)!r}, not {want!r}')
 
 # Art Bell's own breaks: a measured night cut where its seven breaks were, each hour's first part due at :06, its second

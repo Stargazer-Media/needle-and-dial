@@ -1813,10 +1813,12 @@ LIFE = re.compile(r'\s*\\?[(\[]\s*(?:c\.\s*)?\d{4}\s*[-–]\s*(?:c\.\s*)?\d{4}\s
 # calls of 12 Dec 2026): "Stiffner and Jim (Thirdly, Bill) by Henry Lawson" (LibriVox's Fairytales, Tall Stories & Scams
 # 1908) was tagged "A Highland Seer"; "The Fiend by Alexander Afanasief" (Short Story Collection 81) "Raoul Lafagette";
 # "Nourishment of the Soul by Chuang Tzu" (Short Story Collection 85) "Jin Changzu", and two of Anna Cora Mowatt's
-# there "Unknown".
+# there "Unknown". And a newspaper's story, tagged with its issue, whose date has the month first, as every date on the site
+# has (the owner, 31 December 2026).
 TAG_FIXES = {'cb021_15_various_64kb.mp3': 'Henry Lawson', 'ss081_06_various_64kb.mp3': 'Alexander Afanasief',
              'ss085_14_various_64kb.mp3': 'Chuang Tzu', 'ss085_01_various_64kb.mp3': 'Anna Cora Mowatt',
-             'ss085_04_various_64kb.mp3': 'Anna Cora Mowatt'}
+             'ss085_04_various_64kb.mp3': 'Anna Cora Mowatt',
+             'shortstory049_02_myfriendsparling_fc_64kb.mp3': 'Tuapeka Times, Volume XXII, Issue 163, February 16, 1889'}
 
 
 def credit_name(a):
