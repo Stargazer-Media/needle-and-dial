@@ -35,7 +35,7 @@ $('#presets').addEventListener('click', (e) => { const b = e.target.closest('but
 function tuneIn(S) { if (!R.on) power(true); sweepTo(S.band, S.f, S.band === R.band ? 700 : 1); $('#radio').scrollIntoView({ behavior: CALM.matches ? 'auto' : 'smooth', block: 'start' }); }
 $('#rlDays').addEventListener('click', (e) => { const b = e.target.closest('button[data-day]'); if (!b) return; RL.day = +b.dataset.day; RL.early = RL.later = false; renderRadioLog(); $(`#rlDays button[data-day="${RL.day}"]`).focus(); });
 $('#rlStation').addEventListener('change', (e) => { RL.key = e.target.value; renderRadioLog(); });
-$('#rlBody').addEventListener('click', (e) => { const f = e.target.closest('.rl-fold'); if (f) { const k = f.classList.contains('rl-later') ? 'later' : 'early'; RL[k] = !RL[k]; renderRadioLog(); $('#rlBody .rl-' + k).focus(); return; } const b = e.target.closest('.rl-call'); if (!b) return; tuneIn(STATIONS.find((x) => x.key === b.dataset.tune)); });
+$('#rlBody').addEventListener('click', (e) => { const f = e.target.closest('.rl-fold'); if (f) { const k = f.classList.contains('rl-later') ? 'later' : 'early'; RL[k] = !RL[k]; renderRadioLog(); $('#rlBody .rl-' + k).focus(); return; } const b = e.target.closest('.rl-call,.rl-at'); if (!b) return; if (b.className === 'rl-at') remind(b.parentNode); else tuneIn(STATIONS.find((x) => x.key === b.dataset.tune)); });
 // The Report link reports what's playing when it's pressed, not when the card was drawn.
 for (const ev of ['pointerdown', 'focusin', 'click']) $('#card').addEventListener(ev, (e) => { const a = e.target.closest && e.target.closest('a.report'); if (a) a.href = reportURL(); }, true);
 $('#card').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && TUNED) (b.id === 'turn' ? turnTicket : shareStation)(); });
@@ -78,7 +78,7 @@ for (const el of [$('#tuneDial'), $('#tuneKnob')]) el.addEventListener('keydown'
   });
 }
 document.addEventListener('keydown', e => {
-  if (OVER.open || POP.open) return; // a page lies over the radio, in the app, or a pop-up
+  if ($('dialog[open]')) return; // a page lies over the radio, in the app, or a pop-up, or a reminder's sheet
   if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'z' && UNDO.k >= 0 && !e.target.closest('input,textarea,select')) { undoPreset(); e.preventDefault(); return; }
   if (e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
   const onCtl = e.target.closest('.knob,#tuneDial');
@@ -169,10 +169,10 @@ if (DBG.on) {
 // those it would keep scheduling from the last it has, missing every fix since it loaded. So every ten minutes, and when it
 // comes back to the foreground, it asks for version.json, written beside it by tools/build.py. With a newer build
 // out, a radio that's off loads it at once; one that's playing says so in a line at the top, and loads it when
-// it's turned off; and one with a pop-up up, or in the app a page over it, waits till that's closed. The file has the
-// newer build's pop-ups too, for a page that's playing to show (src/page/19-popup.js). A preview page, or one opened from
-// a file, doesn't ask.
-function freshen() { if (UPDATE.build && !R.on && !OVER.open && !POP.open) { dlog(`loading the newer build (${UPDATE.build})`); location.reload(); } }
+// it's turned off; and one with a pop-up up, or in the app a page over it, waits till that's closed (with a reminder's
+// sheet up, till it next asks). The file has the newer build's pop-ups too, for a page that's playing to show
+// (src/page/19-popup.js). A preview page, or one opened from a file, doesn't ask.
+function freshen() { if (UPDATE.build && !R.on && !$('dialog[open]')) { dlog(`loading the newer build (${UPDATE.build})`); location.reload(); } }
 async function checkBuild() {
   if (PREVIEW || !/^https?:$/.test(location.protocol)) return;
   let v;

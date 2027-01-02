@@ -43,6 +43,37 @@
   seconds, and the address drops it; a link that isn't six frequencies or fewer, each where its band's dial reaches,
   is left alone.
 
+## A program in the listener's calendar
+
+In the Radio Log, the time of a program still to come is a button (the owner, 2 January 2027;
+`src/page/17-reminders.js`). It asks which calendar to put the program in, and the radio plays on.
+
+- **Nothing goes through the site.** Google's calendar opens in a tab of its own with the program filled in, by a link
+  that holds it. Every other calendar takes it from a file, which the page writes there and then
+  ([RFC 5545](https://www.rfc-editor.org/rfc/rfc5545)). So the site never hears who wants to be reminded of what, and
+  there's nothing to run.
+- **What goes in:** the program and its station, the start and the end as the Radio Log has them (to the minute), and
+  the station's own address, which opens the radio on it. The file asks for a notice 10 minutes before; Google's
+  calendar gives the one the listener has set there, because a link can't ask for another. The listener's own time
+  stays free, so nobody looks busy at work for an evening of Gunsmoke.
+- **A program that moves** stays in a calendar as it was. That's rare: a week is drafted on Saturday and frozen, and
+  changed only on purpose ([weekly.md](weekly.md)).
+- **On an iPhone or iPad**, the file is a link that the page follows in its own place, with no `download` on it: that's
+  what opens it in Apple's calendar, with the page left as it was. Asked for as a download, it's saved to the Files app
+  without a word. No check here has an iPhone, so a real one has the last word.
+- **Anywhere else** the file is saved as downloads are, and opening it adds the program.
+
+`tools/test_controls.js` checks the button, the sheet, both ways out of it and the file, and `tools/gate_c.js` the
+keyboard's way through and what a screen reader meets.
+
+To try it on a real phone, press the time of a program later today:
+
+1. On an iPhone or iPad, choose Apple Calendar. Apple's own sheet should offer to add the program, and behind it the radio
+   should play on. Try it from the home screen's app too.
+2. On an Android phone, choose Google Calendar. The Calendar app, or its page, should open on a new event with the
+   program, its time and the station's address filled in.
+3. Open the event and press the address: the radio should open on that station.
+
 ## The carrier
 
 - One audio element, the carrier, plays everything: programs, station IDs, interval signals and silence. It changes

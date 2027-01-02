@@ -46,6 +46,20 @@ async function drag(hand, [x0, y0], [x1, y1], steps = 24) {
   for (let i = 1; i <= steps; i++) { await hand.move(x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps); await sleep(12); }
 }
 
+// The next program in the Radio Log that hasn't begun, whose time gets the id "tried": today's or, late in the day, the first
+// that tomorrow shows. What its calendar should be told comes from the schedule itself, not from the log's own words.
+const toCome = async (page) => {
+  const next = () => page.evaluate(() => {
+    const b = [...document.querySelectorAll('.rl-at')].find((e) => e.getClientRects().length && e.parentNode.dataset.at > Date.now() / 1000 + 90); if (!b) return null;
+    b.id = 'tried'; b.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const { STATIONS, SCH } = window.SKY, li = b.parentNode, { at, end } = li.dataset, S = STATIONS.find((x) => x.key === li.querySelector('.rl-call').dataset.tune), { seg } = SCH.at(S, +at + 1), mins = Math.max(1, Math.round((end - at) / 60)), from = Math.floor(at / 60) * 60;
+    const utc = (t) => new Date(t * 1000).toISOString().slice(0, 19).replace(/[-:]/g, '') + 'Z', figure = S.band === 'FM' ? S.f.toFixed(1) : String(S.f);
+    return { title: li.querySelector('a').textContent, piece: seg.t, at, mins, from: utc(from), to: utc(from + mins * 60), time: new Date(at * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), f: figure.replace(/\.0$/, ''), on: S.name === S.call ? (S.band === 'SW' ? `${figure} kHz shortwave` : `${figure} ${S.band}`) : `${S.name} ${figure}` };
+  });
+  const today = await next(); if (today) return today;
+  await page.click('#rlDays button[data-day="1"]'); return next();
+};
+
 // ---- The checks: a name, the screens each runs on, and what it does on a radio of its own. It returns what's wrong, or nothing.
 const CHECKS = [
   ['a finger or a mouse drags the dial with the needle under it', ['phone', 'tablet', 'desk'], async ({ page, hand, wide }) => {
@@ -152,6 +166,56 @@ const CHECKS = [
     await page.keyboard.press('Space'); await sleep(150); await page.keyboard.press('Escape'); await page.keyboard.press('6'); await sleep(900);
     const on = await page.evaluate(() => window.SKY.R.on), f1 = await freq(page);
     return (!on || f1 !== f0) && (on ? `6 took the dial from ${f0} to ${f1}` : 'Space turned the radio off');
+  }],
+
+  // A program reminder (src/page/17-reminders.js): in the Radio Log the time of a program still to come asks which calendar
+  // to put it in, and what Google's is sent and what the file holds are both the listing's own.
+  ["a program still to come has its time for a button, which puts it in the listener's calendar", ['phone', 'desk'], async ({ ctx, page, hand, base }) => {
+    const odd = await page.evaluate(() => { const t = Date.now() / 1000; return [...document.querySelectorAll('#rlBody li')].filter((li) => Math.abs(li.dataset.at - t) > 40 && !!li.querySelector('.rl-at') !== li.dataset.at > t).map((li) => li.textContent); });
+    if (odd.length) return `${odd.length} listings have a button that shouldn't, or none that should: ${odd[0]}`;
+    const show = await toCome(page), b = await boxOf(page, '#tried'), f0 = await freq(page), wrong = [], sheet = () => page.evaluate(() => { const q = (s) => document.querySelector(s), g = new URL(q('#calGoogle').href); return { open: q('#cal').open, held: document.activeElement.id, text: q('#cal').innerText, google: g.origin + g.pathname, asks: Object.fromEntries(g.searchParams), new: q('#calGoogle').target, file: q('#calFile').textContent }; });
+    if (b.w < 44 || b.h < 44) wrong.push(`the button is ${Math.round(b.w)} by ${Math.round(b.h)} px`);
+    await press(hand, b.x + b.w / 2, b.y + b.h / 2); await sleep(700); const up = await sheet();
+    if (!up.open || up.held !== 'calh' || ![show.title, show.on, show.time, `${show.mins} min`].every((x) => up.text.includes(x))) wrong.push(`for ${JSON.stringify(show)} the sheet is ${JSON.stringify(up)}`);
+    const name = `${show.title} on ${show.on}`, says = `Tune in to ${show.on}: ${base}${show.f}`;
+    if (up.google !== 'https://calendar.google.com/calendar/render' || up.new !== '_blank' || up.asks.action !== 'TEMPLATE' || up.asks.text !== name || up.asks.dates !== `${show.from}/${show.to}` || up.asks.details !== says) wrong.push(`Google's is asked for ${JSON.stringify(up.asks)}`);
+    const spot = await boxOf(page, '#calFile'), [saved] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }), press(hand, spot.cx, spot.cy)]), text = fs.readFileSync(await saved.path(), 'utf8');
+    const lines = text.replace(/\r\n /g, '').split('\r\n'), has = (x) => lines.includes(x), plain = (x) => x.replace(/[\\;,]/g, '\\$&');
+    for (const x of [`DTSTART:${show.from}`, `DTEND:${show.to}`, `SUMMARY:${plain(name)}`, `DESCRIPTION:${plain(says)}`, `URL:${base}${show.f}`, 'TRIGGER:-PT10M']) if (!has(x)) wrong.push(`the file has no ${x}: ${text}`);
+    if (!/\.ics$/.test(saved.suggestedFilename())) wrong.push(`the file is ${saved.suggestedFilename()}`);
+    const after = await sheet(); if (!after.open || !/^Saved/.test(after.file)) wrong.push(`once the file is saved, the sheet is ${JSON.stringify(after)}`);
+    // The keys work the sheet, not the radio under it, and Escape goes back to the time.
+    await page.keyboard.press('ArrowRight'); await page.keyboard.press('3'); await page.evaluate(() => document.querySelector('#calh').focus()); await page.keyboard.press('Space'); await page.keyboard.press('Escape'); await sleep(200);
+    if (!await page.evaluate(() => !document.querySelector('#cal').open && document.activeElement.id === 'tried' && window.SKY.R.on) || await freq(page) !== f0) wrong.push(`Escape left the sheet ${(await sheet()).open ? 'up' : 'closed'}, the focus on ${await page.evaluate(() => document.activeElement.outerHTML.slice(0, 60))} and the radio on ${await freq(page)}, from ${f0}`);
+    // Two presses in a row open it once; one beside it closes it; and Google's own closes it too, in a tab of its own.
+    const twice = async () => { const t = await boxOf(page, '#tried'); await press(hand, t.cx, t.cy); await sleep(120); await press(hand, t.cx, t.cy); await sleep(700); return (await sheet()).open; };
+    if (!await twice()) wrong.push('two presses in a row opened the sheet and closed it');
+    await press(hand, 6, 6); await sleep(200); if ((await sheet()).open) wrong.push("a press beside the sheet didn't close it");
+    await ctx.route(/calendar\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'Google Calendar' }));
+    await page.click('#tried'); await sleep(700); await page.focus('#calGoogle'); const [tab] = await Promise.all([ctx.waitForEvent('page'), page.keyboard.press('Enter')]); await tab.waitForLoadState(); await sleep(200);
+    if (!tab.url().startsWith('https://calendar.google.com/') || (await sheet()).open || !await page.evaluate(() => window.SKY.R.on)) wrong.push(`Google's opened ${tab.url().slice(0, 60)}, with the sheet ${(await sheet()).open ? 'still up' : 'closed'}`);
+    return wrong.join('; ');
+  }],
+  // Safari opens a calendar file in the phone's own calendar only if it's followed as a link, and the page mustn't go with it.
+  ["on an iPhone its own calendar comes first, by a link and not a download, and the page stays", ['phone'], async ({ ctx, base }) => {
+    const own = await ctx.newPage(); await own.addInitScript(() => Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1' }));
+    await own.goto(base); await own.waitForFunction(() => window.SKY && document.querySelector('#rlBody li')); await toCome(own); await own.click('#tried'); await sleep(700);
+    const ways = await own.evaluate(() => { window.__same = true; return [...document.querySelectorAll('.cal-to a')].map((a) => [a.textContent, a.hasAttribute('download'), a.target, a.href.split(':')[0]].join()); });
+    if (ways.join(' ') !== 'Apple Calendar,false,,blob Google Calendar,false,_blank,https') return `it has ${ways.join(' and ')}`;
+    await own.click('#calFile'); await sleep(600); const [same, open] = await own.evaluate(() => [window.__same, document.querySelector('#cal').open]);
+    return (!same || open) && `after Apple's, the page is ${same ? 'there' : 'gone'} and the sheet ${open ? 'still up' : 'closed'}`;
+  }],
+  ["a program's time stops being a button once it begins, unless the keyboard is on it", ['desk'], async ({ ctx, base }) => {
+    const own = await ctx.newPage(); await own.clock.install(); await own.goto(base); await own.waitForFunction(() => window.SKY && document.querySelector('#rlBody li'));
+    const at = Number((await toCome(own)).at), look = () => own.evaluate((t) => { const li = [...document.querySelectorAll('#rlBody li')].filter((x) => +x.dataset.at === t); return [li.length, li.filter((x) => x.querySelector('.rl-at')).length, document.activeElement.id].join(); }, at), was = await look();
+    await own.focus('#tried'); await own.clock.fastForward((at + 2) * 1000 - await own.evaluate(() => Date.now())); await own.clock.runFor(31000); const held = await look();
+    await own.evaluate(() => document.activeElement.blur()); await own.clock.runFor(31000); const now = await look(), n = was.split(',')[0];
+    return (was !== `${n},${n},` || !held.endsWith(',1,tried') || now.split(',')[1] !== '0') && `listings at its time, with a button, and the focus: ${was} before; ${held} as it began; ${now} after`;
+  }],
+  ["a calendar file's lines are no longer than the standard allows, with no letter cut in two", ['desk'], async ({ page }) => {
+    const name = 'Čapek; “R.U.R.”, in C\\D: ' + 'Dvořák’s Rusalka 人形 🎃 '.repeat(8) + 'on 87.9 FM', text = await page.evaluate((x) => window.SKY.calendarFile({ id: 'a@b', name: x, says: x, url: 'https://needleanddial.com/87.9', from: 1799000000, to: 1799001800 }), name);
+    const lines = text.split('\r\n'), long = lines.filter((l) => Buffer.byteLength(l) > 75), whole = text.replace(/\r\n /g, '').split('\r\n').find((l) => l.startsWith('SUMMARY:')).slice(8).replace(/\\(.)/g, '$1');
+    return (long.length || /[\uD800-\uDBFF]$/m.test(text) || /[\r\n]/.test(lines.join('')) || lines.pop() !== '' || whole !== name) && `${long.length} lines are too long, and the name came back as ${whole}`;
   }],
   ['Shift and an arrow seek from the dial, and End is the end of the scale', ['desk'], async ({ page }) => {
     const next = await page.evaluate(() => { const { STATIONS, R } = window.SKY; return Math.min(...STATIONS.filter((S) => S.band === R.band && S.f > R.f[R.band]).map((S) => S.f)); });
