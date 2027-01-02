@@ -19,7 +19,7 @@
   const during = (h) => `${(h + 1) % 12 ? h % 12 || 12 : oclock(h)} to ${oclock(h + 1)}`; // 8 to 9 PM, and 11 AM to 12 PM
   const date = (d, how) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', ...how });
   const weekday = (d) => d.toLocaleDateString('en-US', { weekday: 'long' }), dated = (d) => date(d, { weekday: 'long', ...(d.getFullYear() !== today().getFullYear() && { year: 'numeric' }) });
-  const plain = (v) => (v >= 9.95 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1).replace('.0', '')), many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`;
+  const plain = (v) => (v >= 9.95 ? Math.round(v).toLocaleString('en-US') : v > 0 && v < .05 ? '<0.1' : v.toFixed(1).replace('.0', '')), many = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`;
   const listed = (x, last) => (x.length < 3 ? x.join(` ${last} `) : `${x.slice(0, -1).join(', ')}, ${last} ${x.at(-1)}`); // one, two, and three
 
   // ---- What's on the page: the day, or its week; the station whose week is at the foot, or '' for all of them; and the book,
@@ -94,7 +94,7 @@
       ['Hours listened', plain(t.ms / HOUR), ''],
       ['Listeners on average', plain(t.past ? t.ms / t.past : 0), ''],
       ['Most at once', t.most.toLocaleString('en-US'), t.most ? (AT.week ? `${weekday(new Date(t.when * HOUR))}, ` : '') + during(onClock(t.when)) : ''],
-      ['Times tuned in', t.came.toLocaleString('en-US'), t.came ? `${many(Math.round(t.ms / t.came / 60000), 'minute')} each` : ''],
+      ['Times tuned in', t.came.toLocaleString('en-US'), t.came ? `${t.ms / t.came < 30000 ? 'under a minute' : many(Math.round(t.ms / t.came / 60000), 'minute')} each` : ''],
     ].map(([what, n, more]) => el('div', {}, el('dt', { textContent: what }), el('dd', { textContent: n }), ...(more ? [el('dd', { className: 'more', textContent: more })] : []))));
 
     const heard = [...NAMED.values()].map((s) => ({ s, t: sum(hours, s.k) })).filter((x) => x.t.ms).sort((a, b) => b.t.ms - a.t.ms), quiet = [...NAMED.values()].filter((s) => !heard.some((x) => x.s === s));
@@ -113,14 +113,14 @@
     if (focus && find(focus)) find(focus).focus({ preventScroll: true });
   }
 
-  // The days to pick from, in weeks: a bar each, as high as it was listened to
+  // The days to pick from, in weeks: a bar each, as high as it was listened to, to one scale, which is an hour's at least
   function drawDays(from, to) {
-    const [first] = shown(), since = start(), weeks = Array.from({ length: page() }, (_, i) => days(monday(first, i), 7)), ms = (d) => sum(hoursIn(d, midnight(d, 1)), '').ms, top = Math.max(1, ...weeks.flat().map(ms));
+    const [first] = shown(), since = start(), weeks = Array.from({ length: page() }, (_, i) => days(monday(first, i), 7)), ms = (d) => sum(hoursIn(d, midnight(d, 1)), '').ms, longest = Math.max(...weeks.flat().map(ms)), top = Math.max(HOUR, longest);
     let marked = false;
     $('days').replaceChildren(...weeks.map((week) => el('div', {}, el('span', { textContent: date(week[0]) }), ...week.map((d) => {
-      const n = ms(d), bar = el('i', { className: n ? 'bar' : '' }), b = at(el('button', { type: 'button', disabled: d < since || d > new Date(), ariaPressed: d >= from && d < to, ariaLabel: `${dated(d)}: ${many(+plain(n / HOUR).replace(',', ''), 'hour')} listened`, onclick: () => turn({ day: d }) }), `day ${+d}`);
+      const n = ms(d), bar = el('i', { className: n ? 'bar' : '' }), b = at(el('button', { type: 'button', disabled: d < since || d > new Date(), ariaPressed: d >= from && d < to, ariaLabel: `${dated(d)}: ${plain(n / HOUR).replace('<', 'under ')} ${plain(n / HOUR) === '1' ? 'hour' : 'hours'} listened`, onclick: () => turn({ day: d }) }), `day ${+d}`);
       bar.style.setProperty('--v', n / top);
-      if (n === top && n > 1 && !marked) { marked = true; bar.dataset.most = `${plain(n / HOUR)} h`; } // the longest says how long
+      if (n && n === longest && !marked) { marked = true; bar.dataset.most = `${plain(n / HOUR)} h`; } // the longest says how long
       b.append(bar, el('span', { textContent: weekday(d)[0] })); return b;
     }))));
   }
@@ -138,7 +138,7 @@
         ...l.by.map((x, h) => {
           const v = x.past ? x.ms / x.past : 0, td = at(el('td', { className: x.past ? 'hour' : 'hour not', tabIndex: -1 }), `${t.id} ${l.id} ${h}`), bar = el('i');
           if (v) { bar.style.setProperty('--v', v / top); td.append(el('span', { textContent: v < .05 ? '·' : plain(v) }), ...(l.total ? [] : [bar])); }
-          td.says = [x.past ? `${plain(v) === '0' && v ? 'Less than 0.1' : plain(v)} on average` : '', `${l.who}, ${during(h)}`, v ? `${x.most} at most, ${x.came ? `tuned in ${x.came === 1 ? 'once' : x.came === 2 ? 'twice' : `${x.came} times`}, ` : ''}${many(Math.max(1, Math.round(x.ms / 60000)), 'minute')} in all` : ''];
+          td.says = [x.past ? `${plain(v).replace('<', 'Under ')} on average` : '', `${l.who}, ${during(h)}`, v ? `${x.most} at most, ${x.came ? `tuned in ${x.came === 1 ? 'once' : x.came === 2 ? 'twice' : `${x.came} times`}, ` : ''}${many(Math.max(1, Math.round(x.ms / 60000)), 'minute')} in all` : ''];
           return td;
         })))));
     ((stop && find(stop.dataset.at)) || t.querySelector('td.hour')).tabIndex = 0; // one stop for the keyboard, which the arrows move
@@ -177,7 +177,7 @@
   // Every hour there is, in a file for a spreadsheet
   $('save').onclick = async () => {
     const got = await ask(book.first || 0, Math.floor(Date.now() / HOUR) + 1), two = (n) => String(n).padStart(2, '0'); if (!got) { lost(got); return; }
-    const lines = Object.entries(got.hours).flatMap(([n, hour]) => { const d = new Date(n * HOUR), at = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:00`; return [...NAMED.values()].filter((s) => hour[s.k]).map((s) => [at, s.both, (hour[s.k][0] / HOUR).toFixed(2), Math.round(hour[s.k][0] / 60000), hour[s.k][1], hour[s.k][2]].join()); });
+    const lines = Object.entries(got.hours).flatMap(([n, hour]) => { const d = new Date(n * HOUR), at = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:00`; return [...NAMED.values()].filter((s) => hour[s.k]).map((s) => [at, s.both, (hour[s.k][0] / HOUR).toFixed(3), (hour[s.k][0] / 60000).toFixed(1), hour[s.k][1], hour[s.k][2]].join()); });
     const a = el('a', { href: URL.createObjectURL(new Blob([['Hour,Station,Listeners on average,Minutes listened,Times tuned in,Most at once', ...lines].join('\n') + '\n'], { type: 'text/csv' })), download: 'needle-and-dial-ratings.csv' });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   };

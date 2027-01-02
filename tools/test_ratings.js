@@ -110,7 +110,8 @@ const NOW = '2027-02-17T20:30:00-06:00', WEEKS = made([
     await day('Monday, January 18: 0 hours listened').click(); if (r.asked.length !== 1 || !await r.says('quiet', 'Nobody was listening.')) return bad('a day it has', [r.asked.length, await r.say('quiet')]);
     await r.press('The day before'); if (!await r.says('when', 'Sunday, January 17') || r.asked.length !== 2 || r.asked[1].from !== hour('2026-12-14T00:00-06:00') || r.asked[1].to !== hour('2027-01-18T00:00-06:00')) return bad('the weeks before', [await r.say('when'), r.asked[1]]);
     await day('Tuesday, January 5: 2 hours listened').click(); await r.press('The day before'); const lines = await r.lines('each');
-    if (!await off('The day before') || !same(lines, ['All stations | 0 | 100% | 1 | 1 | 14: ·', 'WHAH Laugh Line | 0 | 100% | 1 | 1 | 14: ·'])) return bad('the first day', lines);
+    if (!await off('The day before') || !same(lines, ['All stations | <0.1 | 100% | 1 | 1 | 14: ·', 'WHAH Laugh Line | <0.1 | 100% | 1 | 1 | 14: ·'])) return bad('the first day', lines); // one minute of one radio's
+    if (!await day('Monday, January 4: under 0.1 hours listened').isEnabled()) return 'the first day without its name';
     await r.press('Week'); if (!await off('The week before') || await r.say('when') !== 'The week of January 4') return bad('the first week', await r.say('when'));
     await r.press('The week after'); await r.press('The week after'); return (!await r.says('when', 'The week of January 18') || r.asked.length !== 3 || r.asked[2].from < hour('2027-01-17T00:00-06:00')) && bad('back to the weeks it has', r.asked.slice(2)) || r;
   });
@@ -145,7 +146,7 @@ const NOW = '2027-02-17T20:30:00-06:00', WEEKS = made([
   });
   one('it saves every hour there is, in a file for a spreadsheet', async () => {
     const r = await open(OPENS); await r.says('now', ON); const [file] = await Promise.all([r.page.waitForEvent('download'), r.press('Save every hour as a spreadsheet')]), lines = fs.readFileSync(await file.path(), 'utf8').split('\n');
-    const want = ['Hour,Station,Listeners on average,Minutes listened,Times tuned in,Most at once', '2027-01-04 14:00,Laugh Line 1240,0.02,1,1,1', '2027-01-05 22:00,Midnight 760,2.00,120,2,2', '2027-02-06 15:00,The Jukebox 1170,10.00,600,12,14', '2027-02-15 09:00,Nocturne 89.5,1.00,60,1,1', '2027-02-15 19:00,Whodunit 640,3.00,180,3,4', '2027-02-17 19:00,558,0.50,30,1,1', '2027-02-17 19:00,Whodunit 640,1.50,90,2,2', '2027-02-17 20:00,Whodunit 640,0.50,30,0,1', ''];
+    const want = ['Hour,Station,Listeners on average,Minutes listened,Times tuned in,Most at once', '2027-01-04 14:00,Laugh Line 1240,0.017,1.0,1,1', '2027-01-05 22:00,Midnight 760,2.000,120.0,2,2', '2027-02-06 15:00,The Jukebox 1170,10.000,600.0,12,14', '2027-02-15 09:00,Nocturne 89.5,1.000,60.0,1,1', '2027-02-15 19:00,Whodunit 640,3.000,180.0,3,4', '2027-02-17 19:00,558,0.500,30.0,1,1', '2027-02-17 19:00,Whodunit 640,1.500,90.0,2,2', '2027-02-17 20:00,Whodunit 640,0.500,30.0,0,1', ''];
     return (file.suggestedFilename() !== 'needle-and-dial-ratings.csv' || !same(lines, want)) && bad(file.suggestedFilename(), lines) || r;
   });
   one("with the program gone it says so, keeps what it has, and opens by itself once it's back", async () => {
