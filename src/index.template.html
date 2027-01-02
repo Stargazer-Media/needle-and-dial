@@ -111,7 +111,7 @@ __POSTERS__
 #dialSvg .c,#dialSvg g:not(.act) .bn{cursor:pointer}@media(hover:hover){#dialSvg .c:hover,#dialSvg g:not(.act) .bn:hover{text-decoration:underline}}
 
 /* Under it, on the poster's ground: power and volume, the ticket, the switches and presets, the tuning knob */
-.deck{position:relative;display:grid;grid-template-columns:104px minmax(0,1.62fr) minmax(330px,1fr) 124px;grid-template-rows:48px minmax(0,1fr) auto;gap:10px 20px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto;padding-top:14px}
+.deck,.sleep{display:grid;grid-template-columns:104px minmax(0,1.62fr) minmax(330px,1fr) 124px;gap:10px 20px;width:min(1240px,100% - 2*var(--gut));margin-inline:auto}.deck{position:relative;grid-template-rows:48px minmax(0,1fr) auto;padding-top:14px}
 
 /* The ticket: the station on its stub, what's on beside it. One height, whatever it says */
 .card{--stub:182px;--perf:calc(var(--stub) + 12px);grid-column:2;grid-row:1/3;position:relative;height:186px;display:grid;grid-template-columns:var(--stub) minmax(0,1fr);grid-template-rows:repeat(5,min-content) minmax(0,1fr) min-content minmax(22px,min-content);column-gap:24px;padding:8px 20px 6px 0;background:var(--grain) var(--paper);font-size:15px;line-height:1.3;
@@ -156,10 +156,10 @@ __POSTERS__
 
 /* The switches, blocks of ink on a strip of paper */
 .signs{grid-column:3;grid-row:1;display:flex;gap:10px}.sw,.signs .fine{display:flex;flex:3;background:var(--grain) var(--paper);outline:3px solid var(--rim);outline-offset:-3px}.signs .fine{flex:2.1}.sw:last-child{flex:3.7}
-.signs button{flex:1 1 auto;border:0;background:none;padding:0 4px;min-height:48px;font-weight:700;font-size:15px;cursor:pointer;touch-action:manipulation}
-.signs button[aria-pressed="true"]{background:var(--key);color:var(--paper)}
+.signs button,.sleepset button{flex:1 1 auto;border:0;background:none;padding:0 4px;min-height:48px;font-weight:700;font-size:15px;cursor:pointer;touch-action:manipulation}
+.signs button[aria-pressed="true"],.sleepset button[aria-pressed="true"]{background:var(--key);color:var(--paper)}
 .signs .fine svg{display:block;width:22px;margin:auto;fill:currentColor}
-@media(hover:hover){.signs button:not([aria-pressed="true"]):hover{background:color-mix(in srgb,var(--key) 14%,var(--paper))}}.signs button:active{translate:0 1px}.signs :focus-visible{outline-offset:2px;z-index:1}
+@media(hover:hover){:is(.signs,.sleepset) button:not([aria-pressed="true"]):hover{background:color-mix(in srgb,var(--key) 14%,#0000)}}:is(.signs,.sleepset) button:active{translate:0 1px}:is(.signs,.sleepset) :focus-visible{outline-offset:2px;z-index:1}
 
 /* The presets, a sheet of six stamps: each its station's poster, its call letters and frequency, and its name on the strip */
 .presets{grid-column:3;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;align-content:end;min-height:128px} /* its room kept while the schedule's on its way */
@@ -177,6 +177,9 @@ __POSTERS__
 /* The rest of the page, from the first screen: under the ticket, or on the edge of the paper below */
 .parts{grid-column:1/3;grid-row:3;display:flex;flex-wrap:wrap;gap:0 26px}.parts a{padding:7px 0 17px;margin:-7px 0 -17px;font-weight:700;font-size:15px;line-height:20px}
 .hint{display:flex;flex-wrap:wrap;gap:8px 44px;margin-top:30px;margin-bottom:0;font-size:16px;text-wrap:pretty}.hint>*{flex:1 1 300px}.hint .keys{flex-grow:1.6}
+/* The sleep timer, on the paper right under the radio and in its columns: its name under Power, what it does under the ticket, its switch under the presets */
+.sleep{align-items:center;margin-top:26px;scroll-margin-top:50vh}.sleep b{font-weight:800;font-stretch:108%;font-size:17px;line-height:1.25;letter-spacing:-.01em}.sleep p{grid-column:2;grid-row:1;margin:0;font-size:16px;line-height:1.4}.sleep span{display:inline-block} /* the three choices on a line of their own, as the switch has them */
+.sleepset{grid-column:3;display:flex;background:var(--grain) color-mix(in srgb,var(--key) 12%,var(--paper));outline:3px solid var(--rim);outline-offset:-3px}
 kbd{font:700 13px var(--sans);padding:2px 7px;background:var(--key);color:var(--paper)}kbd svg{display:inline-block;width:12px;height:10px;vertical-align:-1px;fill:currentColor}
 
 /* On the dial: a wall of every station's poster */
@@ -200,10 +203,10 @@ h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:
 .radiolog{background:var(--grain) var(--flood);padding:72px max(var(--gut),(100% - 1240px)/2) 60px}
 .rl-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
 .rl-days{display:flex;flex-wrap:wrap;gap:6px}
-.rl-days button,.rl-fold,.sleepset button{min-height:48px;padding:5px 15px;border:0;background:var(--grain) var(--paper);box-shadow:inset 0 0 0 2px var(--rim);text-align:left;line-height:1.15;font-weight:700;cursor:pointer;touch-action:manipulation}
+.rl-days button,.rl-fold{min-height:48px;padding:5px 15px;border:0;background:var(--grain) var(--paper);box-shadow:inset 0 0 0 2px var(--rim);text-align:left;line-height:1.15;font-weight:700;cursor:pointer;touch-action:manipulation}
 .rl-days small,.rl-fold small{display:block;font-size:13px;font-weight:500}.rl-fold small::first-letter{text-transform:uppercase}.rl-days .sm{display:none}
 @media(hover:hover){.rl-days button:not([aria-pressed="true"]):hover,.rl-fold:hover{background:color-mix(in srgb,var(--key) 12%,var(--paper))}}
-.rl-days button[aria-pressed="true"],.sleepset button[aria-pressed="true"]{background:var(--key);color:var(--paper)}
+.rl-days button[aria-pressed="true"]{background:var(--key);color:var(--paper)}
 .rl-pick{display:flex;gap:10px;align-items:center;font-weight:700}.rl-pick select{appearance:none;font:inherit;min-height:48px;padding:4px 44px 4px 15px;border:0;border-radius:0;background:var(--grain) var(--paper);box-shadow:inset 0 0 0 2px var(--rim);color:var(--key);width:100%;text-overflow:ellipsis;cursor:pointer}
 .rl-sel{position:relative;min-width:0}.rl-sel::after{content:'';position:absolute;right:16px;top:calc(50% - 4px);width:14px;height:8px;background:var(--key);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none} /* its arrow, in the ink */
 .rl-hours{column-width:310px;column-gap:44px} /* the hours alone: Safari prints the first of them twice when anything in the columns spans them */
@@ -221,7 +224,6 @@ h2{font-weight:900;font-stretch:125%;font-size:clamp(40px,7vw,92px);line-height:
 .about{padding:72px max(var(--gut),(100% - 1240px)/2) 56px}.about h2{margin-bottom:22px}.how{columns:2 400px;column-gap:64px;orphans:3;widows:3}.how>div{break-inside:avoid}.how h3{text-wrap:balance}
 .about h3{font-weight:800;font-stretch:108%;font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:28px 0 6px}
 .about p{margin:0 0 14px;text-wrap:pretty;max-width:54ch}.about .fine{display:block;margin-bottom:6px}
-.sleepset{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}.sleepset button{background:color-mix(in srgb,var(--key) 12%,var(--paper))}
 footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background:var(--grain) var(--key);color:var(--paper);padding:34px max(var(--gut),(100% - 1240px)/2) 52px;font-size:15px;text-wrap:pretty}footer :focus-visible{outline-color:var(--paper)}footer>div{flex:1 1 560px}footer .pages,footer .pages span{display:flex;flex-wrap:wrap;gap:0 26px}footer .pages{margin-bottom:10px}footer .pages a{padding:10px 0;font-weight:800;font-size:18px}
 .follow p{margin:0 0 12px;font-weight:800;font-size:18px}.follow div{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 -8px} /* the site's accounts on other networks, by their logos, spread as wide as the line over them: beside the rest, or under it where there's no room. White is the one colour all three networks allow */
 .follow a{display:grid;place-items:center;width:48px;height:48px;padding:0}.follow svg{width:32px;height:32px;fill:#fff}@media(hover:hover){.follow a:hover{background:color-mix(in srgb,#fff 18%,#0000)}}
@@ -283,13 +285,13 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 }
 
 /* A narrower window: everything beside the ticket drawn in, to leave its words room */
-@media(min-width:1080px) and (max-width:1239px){.deck{grid-template-columns:96px minmax(0,1.62fr) minmax(342px,1fr) 108px;column-gap:16px}.power{width:96px;height:96px}.strip{width:96px}.disc{width:108px;height:108px}.card{--stub:150px;column-gap:20px;padding-right:14px}.card .st-line{padding-left:14px}.card:not([data-state="tuned"]) .call{font-size:27px}}
+@media(min-width:1080px) and (max-width:1239px){.deck,.sleep{grid-template-columns:96px minmax(0,1.62fr) minmax(342px,1fr) 108px;column-gap:16px}.power{width:96px;height:96px}.strip{width:96px}.disc{width:108px;height:108px}.card{--stub:150px;column-gap:20px;padding-right:14px}.card .st-line{padding-left:14px}.card:not([data-state="tuned"]) .call{font-size:27px}}
 /* A tablet: the ticket over the controls */
 @media(max-width:1079px){
   .poster{height:max(250px,100svh - 549px)}
-  .deck{grid-template-columns:116px minmax(0,1fr) 140px;grid-template-rows:auto 48px auto auto}
+  .deck,.sleep{grid-template-columns:116px minmax(0,1fr) 140px}.deck{grid-template-rows:auto 48px auto auto}
   .card{grid-column:1/-1;grid-row:1;height:168px}.c-pow{grid-row:2/4}.signs{grid-column:2;grid-row:2}.presets{grid-column:2;grid-row:3}.c-tune{grid-column:3;grid-row:2/4}.engrave{grid-column:2/-1}
-  .parts{grid-column:1/-1;grid-row:auto;margin:0 calc(50% - 50vw) -16px;padding:0 var(--gut);background:var(--grain) var(--paper)}.parts a{margin:0;padding:12px 0}.hint{margin-top:14px}
+  .parts{grid-column:1/-1;grid-row:auto;margin:0 calc(50% - 50vw) -16px;padding:0 var(--gut);background:var(--grain) var(--paper)}.parts a{margin:0;padding:12px 0}.sleep{margin-top:14px}.sleepset{grid-column:2}.sleep p{grid-column:2/-1;grid-row:2}
   .rows{grid-template-columns:repeat(3,minmax(0,1fr))}.band[data-band]{--n:3}
 }
 /* Between a phone and a computer, as half of a computer's screen is: the poster's parts side by side, as on a computer, with the station's name under its frequency. The call letters have the room the words leave them, so neither is printed over the other */
@@ -301,13 +303,13 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
 @media(min-width:760px) and (max-width:1079px) and (min-height:501px) and (max-height:899px){.num{min-height:0}.num i{display:inline;margin:0 0 0 .7em}}
 /* A tablet held upright: the call letters across the sheet and the picture under them, where there's height for both */
 @media(min-width:600px) and (max-width:1079px) and (min-height:1050px) and (max-aspect-ratio:6/7){header.top{width:min(84%,520px)}.poster{grid-template:clamp(140px,23vw,200px) minmax(0,1fr)/100%;padding:128px 0 26px}.num{align-self:end}.art{width:min(62%,100% - 285px);top:auto;height:calc(100% - 136px - clamp(140px,23vw,200px))}}
-/* A tall window, on a 4K monitor or one held upright: a poster as tall as it, the call letters right across it and the building under them, as large as it goes. A window between that and a usual one has the usual poster at its largest (740px), and the stations come up under the radio */
+/* A tall window, on a 4K monitor or one held upright: a poster as tall as the controls and the sleep timer under them (100px) leave it, the call letters right across it and the building under them, as large as it goes. A window between that and a usual one has the usual poster at its largest (740px), and the stations come up under the radio */
 @media(min-width:1080px) and (min-height:1400px),(min-width:600px) and (min-height:1400px) and (max-aspect-ratio:61/100){
-  .poster{--h:min(100svh - 333px,1700px);--rh:min(var(--h)*.2,318px);display:block;height:var(--h);padding:0}.room,.num{position:absolute}.room{right:0;top:142px;bottom:auto;height:var(--rh)}
+  .poster{--h:min(100svh - 433px,1700px);--rh:min(var(--h)*.2,318px);display:block;height:var(--h);padding:0}.room,.num{position:absolute}.room{right:0;top:142px;bottom:auto;height:var(--rh)}
   .num{top:calc(166px + var(--rh));bottom:auto;min-height:0;font-size:clamp(27px,3.8vw,40px)}.num b{font-size:1.4em}.num i{display:inline;margin:0 0 0 .7em}.art{top:calc(238px + var(--rh));bottom:0;width:100%;height:auto}
 }
-@media(min-width:600px) and (max-width:1079px) and (min-height:1400px) and (max-aspect-ratio:61/100){.poster{--h:min(100svh - 549px,125vw + 240px)}}
-@media(min-width:600px) and (max-width:759px){.deck{grid-template-columns:96px minmax(0,1fr) 104px;column-gap:12px}.power{width:96px;height:96px}.strip{width:96px}.disc{width:104px;height:104px}}
+@media(min-width:600px) and (max-width:1079px) and (min-height:1400px) and (max-aspect-ratio:61/100){.poster{--h:min(100svh - 672px,125vw + 240px)}}
+@media(min-width:600px) and (max-width:759px){.deck,.sleep{grid-template-columns:96px minmax(0,1fr) 104px;column-gap:12px}.power{width:96px;height:96px}.strip{width:96px}.disc{width:104px;height:104px}}
 /* A low window on a computer: a low poster, with the rule and the ticket under it */
 @media(min-width:1080px) and (max-height:500px){header.top .sub,header.top .clock{display:none}.poster{height:max(150px,100svh - 245px)}.mark{--m:36px;top:7px;padding-top:6px;font-size:24px}.room{top:48px;bottom:60px}.num{bottom:17px;font-size:21px}.num b{font-size:27px}.needle::before{width:19px;height:19px;margin:0 0 -8px -9.5px;border-width:3px}}
 /* A phone on its side: a strip of a poster, the rule, and the ticket between Power and the knob, all on its first screen */
@@ -315,7 +317,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
   header.top .sub,header.top .clock{display:none}.poster{height:max(92px,100svh - 253px)}.mark{--m:30px;top:6px;padding-top:5px;font-size:21px}
   .room{top:39px;bottom:15px;right:auto;width:31%}.num{left:calc(31% + 16px);bottom:19px;font-size:17px;line-height:1.05}.num b{font-size:27px}.num i{display:block;margin:0}.art{top:4px}
   .needle::before{width:19px;height:19px;margin:0 0 -8px -9.5px;border-width:3px}
-  .deck{grid-template-columns:96px minmax(0,1fr) 108px;grid-template-rows:146px 48px auto auto;gap:10px 14px;padding-top:10px}.card{grid-column:2;grid-row:1}
+  .deck,.sleep{grid-template-columns:96px minmax(0,1fr) 108px;gap:10px 14px}.deck{grid-template-rows:146px 48px auto auto;padding-top:10px}.card{grid-column:2;grid-row:1}
   .c-pow,.c-tune{grid-row:1;height:146px}.power{width:86px;height:86px;margin:0;font-size:15px}.strip{width:96px;height:44px}.disc{width:108px;height:108px}
   .signs{grid-column:1/-1;grid-row:2}.presets{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(6,minmax(0,1fr));min-height:60px}.engrave{grid-column:1/-1}
 }
@@ -341,7 +343,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
   .c-tune{grid-column:3;grid-row:2/4;height:auto}.disc{width:var(--disc);height:var(--disc)}
   .presets{grid-column:1/-1;grid-row:4;gap:6px 7px;min-height:114px}.presets button{height:54px;padding:8px 8px 0}.presets b{line-height:15px}.presets .kf1{font-size:12px;line-height:12px}.presets button::after{bottom:19px}.presets .kl{height:14px;padding:0 3px;line-height:14px;letter-spacing:-.01em}
   .over .pv{font-size:14px}#upd{flex-wrap:nowrap;gap:12px;font-size:14px}#upd b,.link-box b{display:none}#upd .pv-note{flex:1 1 0}.engrave:has(#bankTools:not([hidden])) .press{display:none} /* one line, with Reset and Share on it */
-  .engrave{grid-column:1/-1;font-size:14px}.parts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 8px;margin-bottom:-10px}.parts a{font-size:14px}.hint{margin-top:10px}
+  .engrave{grid-column:1/-1;font-size:14px}.parts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 8px;margin-bottom:-10px}.parts a{font-size:14px}.sleep{grid-template-columns:calc(50% - 54px) minmax(0,1fr);gap:8px 14px;margin-top:10px}.sleep p{grid-column:1/-1;text-wrap:balance}.sleep span{display:inline}.sleepset button{min-height:44px;font-size:14px}.hint{margin-top:22px} /* the switch starts where the links' second column does */
   .log{padding:48px 0 44px}.radiolog,.about{padding-block:48px 40px}
   .rl-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%}.rl-days button{padding:5px 0;text-align:center;font-size:14px}
   .rl-days .lg{display:none}.rl-days .sm{display:inline}.rl-pick,.rl-sel{width:100%}
@@ -406,6 +408,11 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
     <nav class="parts" aria-label="Around the site"><a href="#dial">On the dial</a><a href="#log">Radio Log</a><a href="#how">How it works</a><a href="about">About</a><a href="updates">Updates</a><a href="stations">Stations</a></nav>
   </div>
 </section>
+<div class="sleep" id="sleep" role="group" aria-labelledby="sleepl" aria-describedby="sleepSay">
+  <b id="sleepl">Sleep timer</b>
+  <div class="sleepset" id="sleepSet"><button type="button" data-sleep="night" aria-pressed="true">Night only</button><button type="button" data-sleep="always" aria-pressed="false">Always</button><button type="button" data-sleep="off" aria-pressed="false">Off</button></div>
+  <p id="sleepSay">The radio turns itself off once nobody has touched it for an hour: <span>from 10&nbsp;PM to 6&nbsp;AM, at any time of day, or never.</span></p>
+</div>
 <p class="hint"><span>Drag the dial or the poster, or turn the tuning knob, to move between stations.</span> <span class="keys">On a keyboard: <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Left arrow"><path d="M5.5 0v3.4H12v3.2H5.5V10L0 5z"/></svg></kbd> <kbd><svg viewBox="0 0 12 10" role="img" aria-label="Right arrow"><path d="M6.5 0v3.4H0v3.2h6.5V10L12 5z"/></svg></kbd> to tune (<kbd>Shift</kbd> seeks), <kbd>1</kbd>&thinsp;–&thinsp;<kbd>6</kbd> for presets (<kbd>Shift</kbd> with one saves the dial’s frequency there), <kbd>B</kbd> to switch bands, <kbd>Space</kbd> for power.</span> <span class="app-out">The radio can be an app, too: <a href="app">put it on your phone or computer</a>.</span></p>
 
 <section class="log" id="dial" aria-labelledby="logh">
@@ -438,8 +445,7 @@ footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:24px 72px;background
     </div>
     <div>
       <h3 id="sleeph">Sleep timer</h3>
-      <p>At night, from 10 PM to 6 AM by your device's clock, the radio turns itself off once nobody has touched it for an hour. The sound fades for half a minute (an iPhone just stops it), then the power goes off. Press power, or play on your lock screen, to bring it back. A press, a key, or a scroll anywhere on the page counts as a touch, and so does a media key. Always turns the radio off after an untouched hour at any time of day; Off never does.</p>
-      <div class="sleepset" id="sleepSet" role="group" aria-labelledby="sleeph"><button type="button" data-sleep="night" aria-pressed="true">Night only</button><button type="button" data-sleep="always" aria-pressed="false">Always</button><button type="button" data-sleep="off" aria-pressed="false">Off</button></div>
+      <p>At night, from 10 PM to 6 AM by your device's clock, the radio turns itself off once nobody has touched it for an hour. The sound fades for half a minute (an iPhone just stops it), then the power goes off. Press power, or play on your lock screen, to bring it back. A press, a key, or a scroll anywhere on the page counts as a touch, and so does a media key. Always turns the radio off after an untouched hour at any time of day; Off never does. The switch is <a href="#sleep">right under the radio</a>.</p>
     </div>
     <div>
       <h3 id="warnh">Content warning</h3>
