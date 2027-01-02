@@ -54,7 +54,7 @@ async function until(ask, ms) { const t = Date.now(); for (;;) { const v = await
   one('a radio is counted after ten seconds on a station, and the ticket says how many are there, if anyone else is', async (r) => {
     const t = await r.on(SITE, 'whodunit'); await r.called(); const waited = Date.now() - t, [c] = r.calls;
     if (!c || c.to !== AT || waited < 9000) return bad('called', [r.calls.map((x) => x.to), waited]);
-    if (!await until(() => c.said.length, 2000) || c.said.join() !== 'whodunit') return bad('said', c.said);
+    if (!await until(() => c.said.length, 2000) || c.said.join() !== 'whodunit new') return bad('said', c.said);
     c.say('whodunit 1'); await sleep(900); if ((await r.ticket()).says) return bad('alone', await r.ticket());
     const high = await r.page.evaluate(() => document.querySelector('#card .ptitle').getBoundingClientRect().top);
     c.say('whodunit 2'); await r.says('2 listening'); let k = await r.ticket(); if (k.says !== '2 listening' || k.strokes !== 2 || !k.seen || !/^You and one other /.test(k.more)) return bad('two', k);
@@ -68,15 +68,21 @@ async function until(ask, ms) { const t = Date.now(); for (;;) { const v = await
     await r.on(SITE, 'whodunit'); await r.called(); const [c] = r.calls; await until(() => c.said.length, 2000); c.say('whodunit 3'); if (!await r.says('3 listening')) return bad('three', await r.ticket());
     await r.tune('rocket'); await r.page.waitForFunction(() => window.SKY.TUNED && window.SKY.TUNED.key === 'rocket'); const t = Date.now();
     if (!await until(() => c.said.length === 2, 1500) || c.said[1] !== '' || !await r.says('')) return bad('left', [c.said, await r.ticket()]);
-    c.say('whodunit 2'); await until(() => c.said.length === 3, 13000); if (c.said[2] !== 'rocket' || Date.now() - t < 9000 || r.calls.length > 1) return bad('the next', [c.said, Date.now() - t, r.calls.length]);
+    c.say('whodunit 2'); await until(() => c.said.length === 3, 13000); if (c.said[2] !== 'rocket new' || Date.now() - t < 9000 || r.calls.length > 1) return bad('the next', [c.said, Date.now() - t, r.calls.length]);
     if ((await r.ticket()).says) return bad("the last station's number", await r.ticket());
     await r.page.evaluate(() => window.SKY.power(false)); return !await until(() => !c.open, 2000) && 'still connected with the power off';
   });
-  one("when the connection's lost the ticket says nothing, and the radio asks again", async (r) => {
+  one("when the connection's lost the ticket says nothing, and the radio asks again, as the same listener", async (r) => {
     await r.on(SITE, 'whodunit'); await r.called(); const [c] = r.calls; await until(() => c.said.length, 2000); c.say('whodunit 4'); if (!await r.says('4 listening')) return bad('four', await r.ticket());
     const t = Date.now(); c.end(); if (!await r.says('')) return bad('lost', await r.ticket());
     await r.called(2, 9000); const d = r.calls[1]; if (!d || Date.now() - t < 4500) return bad('again', [r.calls.length, Date.now() - t]);
-    await until(() => d.said.length, 2000); d.say('whodunit 3'); return !await r.says('3 listening') && bad('back', [d.said, await r.ticket()]);
+    await until(() => d.said.length, 2000); d.say('whodunit 3'); return (!await r.says('3 listening') || d.said.join() !== 'whodunit again') && bad('back', [d.said, await r.ticket()]);
+  });
+  one("the owner's own radio, marked by the ratings book's page, is on the ticket and not in the book, from the moment it's marked", async (r) => {
+    await r.on(SITE, 'whodunit'); await r.called(); const [c] = r.calls; await until(() => c.said.length, 2000);
+    const book = await r.ctx.newPage(), mark = (as) => book.evaluate((x) => { if (x) localStorage.setItem('needle-dial.own', x); else localStorage.removeItem('needle-dial.own'); }, as);
+    await book.goto(`${SITE}about`); await mark('1'); await until(() => c.said.length === 2, 2000); c.say('whodunit 2'); if (c.said[1] !== 'whodunit' || !await r.says('2 listening')) return bad('marked', [c.said, await r.ticket()]);
+    await mark(''); await until(() => c.said.length === 3, 2000); return (c.said[2] !== 'whodunit again' || r.calls.length > 1) && bad('not marked any more', c.said);
   });
   one("with the program gone, or blocked, the radio's as ever, and the page's policy isn't why", async (r) => {
     await r.on(SITE, 'rocket'); await r.called(2, 22000); const k = await r.ticket(), on = await r.page.evaluate(() => window.SKY.TUNED && window.SKY.TUNED.key);
