@@ -5,9 +5,10 @@ shows.py reads Pirate Cat Radio's last year, and the station's first guests, fro
 follow none: WSQT's news from Washington, Milwaukee's Pirate Station, Radio Valencia, which took 87.9 up in San Francisco
 after Pirate Cat, the teenagers of Yonkers who were on it in 1971, and two dozen more with a tape or a few each. So the list
 was made by hand (2 January 2027), from a search of the Archive, and a computer heard the tapes for their dates, hours and
-DJs. Left out of it: the shortwave pirates, which are 6925's; stations that were on the web alone; licensed stations'
-programs about pirates; and second copies, found by their sound (copies.py). Nothing is left out for what is said on it (the
-owner, 27 December 2026).
+DJs. Some of Yonkers' oldest are stretches of The Pirate's Cove, the show on which one of its pirates played them years
+later. Left out of it: the shortwave pirates, which are 6925's; stations that were on the web alone; licensed stations'
+programs about pirates; hours with nothing on them; and second copies, found by their sound (copies.py). Nothing is left out
+for what is said on it (the owner, 27 December 2026).
 
 Read by plan879.py, which lays out the weeks, and build.py, which makes the catalog.
 
@@ -32,6 +33,7 @@ STATIONS = {
     'wkov': ('WKOV', 'Yonkers, New York', EVENINGS),
     'wsex': ('WSEX', 'Yonkers, New York', EVENINGS),
     'wxmn': ('WXMN', 'Yonkers, New York', EVENINGS),
+    'kprc': ('KPRC', 'Monticello, Maine', EVENINGS),  # Yonkers' too: its studio was there, its transmitter in Maine
     'kpf': ('KPF-941', 'Yonkers, New York', EVENINGS),
     'nine': ('Stereo 9 FM', 'New York', EVENINGS),
     'whot': ('WHOT', 'Brooklyn', EVENINGS),
