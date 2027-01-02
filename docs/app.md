@@ -3,7 +3,7 @@
 Needle & Dial can be put on a phone or a computer as an app, straight from its page: a progressive web app, with no
 store in between. It's the same page, in a window of its own and opened from an icon of its own, so there's one radio
 to keep up, and a new build reaches the app as it reaches a browser. What only a store's app can do (CarPlay and
-Android Auto, widgets, reminders) is in the [README's roadmap](../README.md#roadmap).
+Android Auto, widgets, a reminder that tunes in) is in the [README's roadmap](../README.md#roadmap).
 
 ## What makes it one
 

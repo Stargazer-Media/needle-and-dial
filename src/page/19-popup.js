@@ -45,7 +45,7 @@ function popLong() { // whether there's more than the window has room for, asked
 }
 function popUp() {
   if (POP.open && !POP_TRY.length && POPPED.up.every((p) => p.until <= nowS()) && performance.now() - Math.max(POPPED.at, POPPED.touched) > POP_READ) { dlog('the pop-up: its day is over'); POP.close(); return; }
-  if (POP.open || OVER.open || document.hidden || !POP.showModal || performance.now() - POPPED.touched < POP_QUIET || document.documentElement.matches(':active')) return;
+  if ($('dialog[open]') || document.hidden || !POP.showModal || performance.now() - POPPED.touched < POP_QUIET || document.documentElement.matches(':active')) return;
   if (LATE.size) stationsBack(); // a station whose first minute it is comes on the dial first, so its pop-up and the day's others are one box, not two in turn (audit A19, 29 Dec 2026)
   const due = popsDue();
   if (!due.length) return;
@@ -63,7 +63,7 @@ function keepClosed() {
   closedPops(); for (const p of POPPED.up) CLOSED.add(p.id);
   try { popStore().setItem(POP_KEY, JSON.stringify([...CLOSED])); } catch (e) {} // a browser that keeps nothing: closed until the page is next loaded
 }
-const besidePop = (e) => { const r = POP.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+const besidePop = (e, box = POP) => { const r = box.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
 POP.addEventListener('pointerdown', (e) => { POPPED.beside = besidePop(e); });
 POP.addEventListener('click', (e) => {
   if (performance.now() - POPPED.at < POP_MEANT) { e.preventDefault(); return; }
