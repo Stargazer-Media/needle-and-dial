@@ -8,11 +8,12 @@ from 8 March each is on on its own date; January and February take the same week
 left of 17 February to 6 March, and those weeks replay November's (TURNS). Its Easter weekend is on at Easter (EASTER). A show whose hour isn't known is on on its day, at
 one that's likely for it.
 
-The hours nobody recorded at Pirate Cat go to the other shows (shows.py, OTHERS): of all the ways to run some of them between
-one Pirate Cat show and the next, the one that scores best (worth), which favors a show on its own day of the week, at an hour
-that suits it, near its date in the year, and not the one that was on yesterday. A band's session from Austin fills what's
-left over, and where the others run short, a Pirate Cat show from another season (AGAIN), if it can be one that hasn't been on
-yet. Nothing said in a show counts for or against it. What a week airs doesn't come back for REST weeks.
+The hours nobody recorded at Pirate Cat go to the other shows (shows.py, OTHERS) and the rest of the country's pirates
+(america.py): of all the ways to run some of them between one Pirate Cat show and the next, the one that scores best (worth),
+which favors a show on its own day of the week, at an hour that suits it, near its date in the year, that has been on less
+than the others, and not the one that was on yesterday. A band's session from Austin fills what's left over, and where the
+others run short, a Pirate Cat show from another season (AGAIN), if it can be one that hasn't been on yet. Nothing said in a
+show counts for or against it. What a week airs doesn't come back for REST weeks.
 
   python3 research/pirates/plan879.py FIRST LAST        lay out the weeks of these Mondays, and all between, afresh
   python3 research/pirates/plan879.py --mend WEEK ITEM/FILE...   lay out only the stretches of a week that these recordings have
@@ -20,17 +21,19 @@ yet. Nothing said in a show counts for or against it. What a week airs doesn't c
 It writes research/pirates/weeks/fm879.json, the weeks before FIRST as they stand: {monday: [[seconds into the week, [[item,
 file, from, to], ...]], ...]}. build.py makes the catalog from it. Hours laid out by hand are in opening.json.
 """
+import collections
 import datetime
 import hashlib
 import itertools
 import json
 import os
-import re
 import sys
 from zoneinfo import ZoneInfo
 
+import america
 import shows
 from plan558 import BREAK, LEAD, REST, UTC, apart, clock, monday, save
+from shows import letters
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEEKS = os.path.join(HERE, 'weeks', 'fm879.json')
@@ -46,6 +49,7 @@ STOPS = 420  # the most seconds a show's own recording can stop before its hours
 APART = 900  # seconds of dead air inside a show past which the rest of it waits for its own time
 TAIL = 150  # seconds of a show's end that can go without a loss: the next one's DJ is mostly heard there
 HOLD = 21  # days before its own date that a show is held back
+OFTEN = 0.1  # how much less a minute of a show is worth for each time it has been on already
 BEAM, NEAR = 48, 110  # how many ways are kept at each step, and how many shows are looked at for a stretch
 
 
@@ -112,10 +116,6 @@ def later(parts, secs):
     return out
 
 
-def letters(title):
-    return re.sub(r'\W', '', title.lower())
-
-
 def cats(start, end, cat):
     """Pirate Cat's rows of a week: each broadcast from its hour to its next hour's start, cut where the week turns. Dead air
     at its start or for longer than APART is time for other shows, so that what's left is on when it was; shorter, it's
@@ -155,8 +155,7 @@ def worth(x, when, day, yesterday, before):
     night = when.weekday() if when.hour >= 5 else (when.weekday() - 1) % 7
     if x['wd'] is not None:
         v += 0.1 + 0.25 * fits if x['wd'] in (when.weekday(), night) else -0.12
-    if x['day']:
-        made = datetime.date.fromisoformat(x['day'])
+    if (made := shows.made(x)):
         v += 0.25 * max(0, 1 - apart(made, day) / 45)
         ahead = (made.replace(year=2000) - day.replace(year=2000)).days % 366 if (made.month, made.day) != (2, 29) else 0
         if 0 < ahead <= HOLD:
@@ -165,7 +164,7 @@ def worth(x, when, day, yesterday, before):
         v += 0.4 if fits else -0.5
     if 'again' in x:
         v -= 0.2
-    v -= yesterday.get(x['show'], 0)
+    v -= yesterday.get(x['show'], 0) + OFTEN * x['often']
     if before and before['show'] == x['show'] and x['src'] != 'kaos':
         v -= 0.3
     elif before and before['src'] == x['src']:
@@ -238,19 +237,21 @@ def rows_of(run):
 
 def week(monday_, lately, ever, given, cat, pool, sessions):
     """A week's rows, around Pirate Cat's shows and those laid out by hand. lately: the rows of the REST weeks before it; ever:
-    the recordings of every week before it."""
+    how often each program was on in all the weeks before it."""
     start = monday(monday_)
     end = int((monday(monday_ + datetime.timedelta(days=7)) - start).total_seconds())
-    used = {f'{p[0]}/{p[1]}' for r in lately + given for p in r[1]}
+    used = {america.key(*p[:3]) for r in lately + given for p in r[1]}
     hand = [[r[0], r[1], over(r)] for r in given]
     set_ = sorted(hand + [r for r in cats(start, end, cat) if not any(r[0] < h[2] and h[0] < r[2] for h in hand)], key=lambda r: r[0])
     spare = again(monday_, cat)
     pool = pool + guests(start, cat) + [x for x in spare if x['key'] not in ever]
     more = pool + [x for x in spare if x['key'] in ever]  # for when nothing else is left
+    for x in (*more, *sessions):
+        x['often'] = ever[x['key']]
     out, t, aired, before = [], 0, [], None
-    named = {f"{x['parts'][0][0]}/{x['parts'][0][1]}": letters(x['t']) for L in (*cat.values(), pool, sessions) for x in L}
+    named = {x['key']: letters(x['t']) for L in (*cat.values(), pool, sessions) for x in L}
     for r in set_:  # what's on that day at its own hour counts too
-        aired.append((r[0], named.get(f'{r[1][0][0]}/{r[1][0][1]}', '')))
+        aired.append((r[0], named.get(america.key(*r[1][0][:3]), '')))
     for fixed in set_ + [[end, None, end]]:
         while fixed[0] - t > WAIT:  # a long stretch in parts, each to the hour
             stop = fixed[0] if fixed[0] - t <= 10 * 3600 else (t // 3600 + 8) * 3600
@@ -267,7 +268,7 @@ def week(monday_, lately, ever, given, cat, pool, sessions):
             t = stop
         if fixed[1]:
             out.append([fixed[0], fixed[1]])
-            before = {'show': named.get(f'{fixed[1][0][0]}/{fixed[1][0][1]}', ''), 'src': 'cat'}
+            before = {'show': named.get(america.key(*fixed[1][0][:3]), ''), 'src': 'cat'}
         t = fixed[2]
     return out
 
@@ -278,18 +279,19 @@ def over(row):
 
 
 def sources():
-    """What there is to air: Pirate Cat's shows by the day they were made, the other shows, and Austin's sessions."""
-    cat, pool, sessions = {}, shows.others(), shows.sessions()
+    """What there is to air: Pirate Cat's shows by the day they were made, the other pirates', and Austin's sessions."""
+    cat, pool, sessions = {}, shows.others() + america.tapes(), shows.sessions()
     for x in shows.cat():
         cat.setdefault(x['day'], []).append(x)
     for x in (*pool, *sessions, *(x for rows in cat.values() for x in rows)):
-        x['key'] = f"{x['parts'][0][0]}/{x['parts'][0][1]}"
+        x['key'] = america.key(*x['parts'][0][:3])
         x['tie'] = int(hashlib.sha1(x['key'].encode()).hexdigest()[:8], 16) / 2 ** 32
     return cat, pool, sessions
 
 
 def aired_in(weeks):
-    return {f'{p[0]}/{p[1]}' for rows in weeks.values() for r in rows for p in r[1]}
+    """How often each program was on in some weeks."""
+    return collections.Counter(k for rows in weeks.values() for r in rows for k in {america.key(*p[:3]) for p in r[1]})
 
 
 def mend(first, bad):
@@ -298,9 +300,9 @@ def mend(first, bad):
     with open(WEEKS, encoding='utf-8') as f:
         weeks = json.load(f)
     day = datetime.date.fromisoformat(first)
-    if (lost := set(bad) - aired_in({first: weeks[first]})):
-        sys.exit(f'plan879: not in the week of {first}: {sorted(lost)}')
     kept = [r for r in weeks[first] if not {f'{p[0]}/{p[1]}' for p in r[1]} & set(bad)]
+    if (lost := set(bad) - {f'{p[0]}/{p[1]}' for r in weeks[first] for p in r[1]}):
+        sys.exit(f'plan879: not in the week of {first}: {sorted(lost)}')
     near = [r for w, rows in weeks.items() if w != first and abs((day - datetime.date.fromisoformat(w)).days) <= 7 * REST for r in rows]
     weeks[first] = week(day, near, aired_in(weeks), kept, *sources())
     save(WEEKS, weeks)

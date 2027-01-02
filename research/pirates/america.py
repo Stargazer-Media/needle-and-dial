@@ -1,0 +1,125 @@
+# SPDX-License-Identifier: MPL-2.0
+"""87.9's other Americans, tape by tape, from the list in america.json.
+
+shows.py reads Pirate Cat Radio's last year, and the station's first guests, from uploads whose names follow a pattern. These
+follow none: WSQT's news from Washington, Milwaukee's Pirate Station, Radio Valencia, which took 87.9 up in San Francisco
+after Pirate Cat, the teenagers of Yonkers who were on it in 1971, and two dozen more with a tape or a few each. So the list
+was made by hand (2 January 2027), from a search of the Archive, and a computer heard the tapes for their dates, hours and
+DJs. Left out of it: the shortwave pirates, which are 6925's; stations that were on the web alone; licensed stations'
+programs about pirates; and second copies, found by their sound (copies.py). Nothing is left out for what is said on it (the
+owner, 27 December 2026).
+
+Read by plan879.py, which lays out the weeks, and build.py, which makes the catalog.
+
+  python3 research/pirates/america.py     puts the true length of each tape that has been measured in the list
+"""
+import functools
+import json
+import os
+
+import land
+import shows
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LIST = os.path.join(HERE, 'america.json')
+EVENINGS = (*shows.EVENING, 0, 1)
+
+# Each station: its name, where it was, and the hours that suit a tape of its that doesn't say when it was made
+STATIONS = {
+    # the capital, 2010 to 2013
+    'wsqt': ('WSQT', 'Washington, D.C.', (17, 18)),
+    # New York, from 1970
+    'wkov': ('WKOV', 'Yonkers, New York', EVENINGS),
+    'wsex': ('WSEX', 'Yonkers, New York', EVENINGS),
+    'wxmn': ('WXMN', 'Yonkers, New York', EVENINGS),
+    'kpf': ('KPF-941', 'Yonkers, New York', EVENINGS),
+    'nine': ('Stereo 9 FM', 'New York', EVENINGS),
+    'whot': ('WHOT', 'Brooklyn', EVENINGS),
+    'wrbz': ('WRBZ', 'Brooklyn', EVENINGS),
+    'free': ('Free 103.9', 'Brooklyn', EVENINGS),
+    'ny': ('Pirates of New York', 'New York', EVENINGS),
+    # at sea: a minesweeper off New Jersey for a day in 1973, and a freighter off Long Island for five in 1987
+    'rfa': ('Radio Free America', 'off Cape May, New Jersey', range(12, 22)),
+    'rni': ('Radio Newyork International', 'off Long Island', EVENINGS),
+    # New England and Pennsylvania
+    'sbn': ('Stenson Broadcasting Network', 'Worcester, Massachusetts', EVENINGS),
+    'bigcity': ('Big City Radio', 'Boston', EVENINGS),
+    'rfb': ('Radio Free Brattleboro', 'Vermont', EVENINGS),
+    'mix95': ('Mix 95', 'Philadelphia', EVENINGS),
+    'pitt': ('97.9 FM', 'Pittsburgh', EVENINGS),
+    # the Middle West
+    'wtps': ('WTPS, the Pirate Station', 'Milwaukee', EVENINGS),
+    'btr': ('BTR', 'Milwaukee', EVENINGS),
+    'wicked': ('Wicked Radio', 'Wisconsin', EVENINGS),
+    'redline': ('Redline Radio', 'Chicago', range(12, 20)),
+    'hrr': ('Human Rights Radio', 'Springfield, Illinois', range(8, 20)),
+    'rfd': ('Radio Free Detroit', 'Detroit', EVENINGS),
+    'flint': ('Radio Free Flint', 'Michigan', EVENINGS),
+    'mpls': ('Pirates of Minneapolis', 'Minneapolis', range(12, 24)),
+    'pillsbury': ('Pillsbury House Radio', 'Minneapolis', range(9, 18)),
+    'kaw': ('KAW', 'Lawrence, Kansas', EVENINGS),
+    'kc': ('100.5 FM', 'Kansas City, Kansas', EVENINGS),
+    'derbycon': ('Radio Free Derbycon', 'Louisville, Kentucky', range(24)),
+    # the West
+    'frb': ('Free Radio Berkeley', 'California', EVENINGS),
+    'tree': ('Tree Radio Berkeley', 'California', EVENINGS),
+    'blr': ('Berkeley Liberation Radio', 'California', EVENINGS),
+    'sflr': ('San Francisco Liberation Radio', 'San Francisco', EVENINGS),
+    'valencia': ('Radio Valencia', 'San Francisco', EVENINGS),
+    'kblt': ('KBLT', 'Los Angeles', EVENINGS),
+    'mountain': ('The Mountain Radio Project', 'Los Angeles', EVENINGS),
+    'rasd': ('radioActive San Diego', 'San Diego', EVENINGS),
+    'vine': ('The Vine-Ripened Empire', 'Seattle', EVENINGS),
+    'kbutt': ('KBUTT', 'Oregon', range(12, 20)),
+}
+
+
+@functools.cache
+def listed():
+    """The list as it's kept (america.json)."""
+    with open(LIST, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def lengths():
+    """How long each recording is, in seconds, by 'item/file'."""
+    return {f'{ident}/{name}': secs for ident, name, secs, *_ in listed()['tapes']}
+
+
+def key(ident, name, at=0):
+    """What a program goes by, from a stretch of its recording: 'item/file', and on a tape that was made several programs the
+    second this one starts at."""
+    starts = [p[0] for p in listed()['programs'].get(f'{ident}/{name}', [])]
+    return f'{ident}/{name}' + (f'@{max(s for s in starts if s <= at)}' if starts else '')
+
+
+def until(ident, name, at, secs):
+    """Where the program that has a second of a recording ends: at the next one's start, or with the recording."""
+    return min([p[0] for p in listed()['programs'].get(f'{ident}/{name}', []) if p[0] > at], default=secs)
+
+
+def tapes():
+    """Every program, as shows.others() gives the other guests': its station and what it's called, the day it aired as far as
+    it's known, the day of the week and the hours it was on, and the stretches of its recordings with something on them. One
+    that came in several parts is one program, and a tape of half a day is several ('programs', by the second each starts
+    at)."""
+    out, dead = [], shows.quiet()
+    for ident, name, secs, st, day, at, title, *part in listed()['tapes']:
+        part = part[0] if part else 0
+        for start, called in listed()['programs'].get(f'{ident}/{name}', [(0, title)]):
+            parts = shows.sounding(ident, name, until(ident, name, start, secs), dead, start)
+            if part > 1:
+                out[-1]['parts'] += parts
+                continue
+            hour = int(at[:2]) + start // 3600 if at else None
+            out.append({'src': st, 'show': shows.letters(called if st == 'valencia' else st), 't': called, 'day': day, 'hour': hour, 'parts': parts})
+    for x in out:
+        made = shows.made(x)
+        x['d'] = shows.lasts(x['parts'])
+        x['wd'] = made.weekday() if made else None
+        x['suits'] = STATIONS[x['src']][2] if x['hour'] is None else tuple((x['hour'] + n) % 24 for n in range(-(-x['d'] // 3600)))
+    return out
+
+
+if __name__ == '__main__':
+    land.true(LIST, 'talk_fm879')
