@@ -96,6 +96,14 @@
     "In the evening, shows air on the nights they were originally broadcast. Tune in to Laugh Line 1240 on Tuesdays at 9 PM Eastern for *Amos 'n' Andy*, 9:30 for *Fibber McGee and Molly*, 10 for *Bob Hope*, and 10:30 for *Red Skelton*.",
     "Studio audience not included."],
    "popup": {"id": "classics", "title": "The big names of old-time radio", "stations": ["laugh", "whodunit", "midnight", "rocket", "saddle"], "text": "Over 100 classic shows join five stations. Laugh Line has *Fibber McGee and Molly*, *Bob Hope*, and *Burns and Allen*. Whodunit has *Sherlock Holmes*, Midnight has *The Shadow*, Rocket has *Superman*, and Prairie has *The Cisco Kid*. In the evening they air on the nights they had back then."}},
+  {"date": "2027-01-02", "title": "See what just played",
+   "picture": {"name": "played", "alt": "\"What was that song?\" The words stand beside the building of WJBX, The Jukebox 1170: a jukebox."},
+   "text": [
+    "Ever turn on the radio just in time to miss the name of a great song? So have we.",
+    "Press Just played on the card, and it turns over to show the last three songs or shows on your station. Each one links to its page on the [Internet Archive](https://archive.org/), where you can hear it again. On now turns the card back.",
+    "Next to it is Share, which gives you a link to the station you're on. Send it to a friend, and the radio opens for them right there on the dial.",
+    "Sorry, we don't take requests."],
+   "popup": {"id": "played", "title": "What was that song?", "text": "Press Just played on the card to see the last three songs or shows on your station, each with a link to its page on the Internet Archive. Next to it, Share gives you a link to the station you're on, to send to a friend."}},
   {"date": "2027-01-01", "title": "See how many are listening with you",
    "picture": {"name": "listeners", "alt": "\"7 listening.\" The words stand under a tally of seven strokes, beside the building of WHAH, Laugh Line 1240: a funhouse with a clown's face."},
    "text": [
