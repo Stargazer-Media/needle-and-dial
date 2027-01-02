@@ -1,17 +1,27 @@
 // SPDX-License-Identifier: MPL-2.0
-// The listener count, and the radio's error reports, run here as Cloudflare runs them (wrangler's own runtime): npm ci &&
-// npm test, in listeners/
+// The listener count, the ratings book and the radio's error reports, run here as Cloudflare runs them (wrangler's own
+// runtime): npm ci && npm test, in listeners/
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { rmSync } from 'node:fs';
 
 const SITE = 'https://needleanddial.com', sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const QUIET = 4; // seconds, here, and room for 12
+const QUIET = 4; // seconds, here, and room for 13
 const DAY = 6, KEPT = 2, REPORTS = 20; // a day of six seconds, whose error reports are kept for two
-const dev = spawn('node_modules/.bin/wrangler', ['dev', '--port', '0', '--var', `QUIET:${QUIET}`, '--var', 'ROOM:12', '--var', `DAY:${DAY}`, '--var', `KEPT:${KEPT}`, '--var', `REPORTS:${REPORTS}`, '--persist-to', '/tmp/nd-listeners', '--show-interactive-dev-session=false'], { cwd: import.meta.dirname, detached: true, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
-let out = '';
-const url = await new Promise((ok, no) => {
-  for (const s of [dev.stdout, dev.stderr]) s.on('data', (d) => { out += d; const m = /Ready on (http:\/\/[\w.:]+)/.exec(out); if (m) ok(m[1].replace('http', 'ws') + '/'); });
-  dev.on('exit', () => no(new Error(`wrangler dev stopped: ${out}`))); setTimeout(() => no(new Error(`wrangler dev didn't start: ${out}`)), 30000);
-});
+const HOUR = 5, KEY = 'a key for this test', STORE = '/tmp/nd-listeners'; // an hour of five, for the ratings book
+const VARS = { QUIET, ROOM: 13, HOUR, DAY, KEPT, REPORTS, KEY_SHA256: createHash('sha256').update(KEY).digest('hex') };
+let dev, url;
+async function start() {
+  dev = spawn('node_modules/.bin/wrangler', ['dev', '--port', '0', ...Object.entries(VARS).flatMap(([k, v]) => ['--var', `${k}:${v}`]), '--persist-to', STORE, '--show-interactive-dev-session=false'], { cwd: import.meta.dirname, detached: true, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
+  let out = '';
+  url = await new Promise((ok, no) => {
+    for (const s of [dev.stdout, dev.stderr]) s.on('data', (d) => { out += d; const m = /Ready on (http:\/\/[\w.:]+)/.exec(out); if (m) ok(m[1].replace('http', 'ws') + '/'); });
+    dev.on('exit', () => no(new Error(`wrangler dev stopped: ${out}`))); setTimeout(() => no(new Error(`wrangler dev didn't start: ${out}`)), 30000);
+  });
+}
+const stop = () => new Promise((ok) => { dev.removeAllListeners('exit').on('exit', ok); process.kill(-dev.pid); });
+rmSync(STORE, { recursive: true, force: true }); // what the last run left there
+await start();
 let failed = 0;
 const check = (name, ok, detail) => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : `: ${JSON.stringify(detail)}`}`); };
 // Waits for what should come, for ten seconds at most. It takes about one, but a busy machine can hold the program up: on
@@ -57,6 +67,7 @@ const reports = (async () => {
   check('and once its time is up, and no sooner, a day is forgotten', kept.days.some((d) => d.n === REPORTS) && gone, [kept.days, await told()]);
 })();
 
+const g = await radio('mission new'); // for the ratings book, below, all the while
 const a = await radio('whodunit');
 check('someone alone at a station is told one', await until(() => last(a) === '1'), a.told);
 const b = await radio('whodunit'), c = await radio('rocket');
@@ -79,8 +90,35 @@ const crowd = await Promise.all(Array.from({ length: 12 }, () => radio('gramopho
 check('with no room left, one more is turned away, and the rest are counted right', await until(() => within.length === 10 && within.every((r) => last(r) === '10' && r.on === 'gramophone')), [within.length, crowd.map(last)]);
 for (const r of [a, c, ...crowd]) if (r.open) r.off();
 
-await reports;
+// The ratings book (book.js). It's the owner's: nobody reads it without the key, from the site's own page.
+const ask = (said, { origin = SITE, method = 'POST' } = {}) => fetch(`${url.replace('ws', 'http')}book`, { method, headers: { origin }, ...(method === 'POST' && { body: typeof said === 'string' ? said : JSON.stringify(said) }) });
+const read = async (from = 0, to = 1e9) => (await ask({ key: KEY, from, to })).json();
+const total = ({ hours }, station) => Object.values(hours).reduce(([ms, came, most], h) => { const [x, y, z] = h[station] || [0, 0, 0]; return [ms + x, came + y, Math.max(most, z)]; }, [0, 0, 0]);
+const near = (ms, s, much = .7) => Math.abs(ms / 1000 - s) < much;
+const shut = await Promise.all([ask({ key: 'another', from: 0, to: 1 }), ask({ from: 0, to: 1 }), ask('what'), ask('null'), ask({ key: KEY, from: 0, to: 1 }, { origin: 'https://somebody-else.test' }), ask('', { method: 'GET' }), ask({ key: KEY, from: 0, to: 1, more: 'x'.repeat(400) })]), said = await Promise.all(shut.map((r) => r.text()));
+check('the ratings book opens to nobody without its key', shut.every((r) => r.status === 403) && said.every((x) => x === ''), [shut.map((r) => r.status), said]);
+const odd = await Promise.all([{}, { from: 1 }, { from: '0', to: '9' }, { from: -1, to: 1 }, { from: .5, to: 1 }].map((x) => ask({ key: KEY, ...x }))), right = await ask({ key: KEY, from: 0, to: 1 });
+check('and to its key, on the hours it is asked for', odd.every((r) => r.status === 400) && right.status === 200 && right.headers.get('access-control-allow-origin') === SITE, [odd.map((r) => r.status), right.status]);
+const before = await read(), named = new Set(Object.values(before.hours).flatMap(Object.keys));
+check("a radio that doesn't ask to be in it isn't, though the ticket counts it", [...named].sort().join() === ',mission' && before.first > 0 && before.now.mission === 1 && before.now[''] === 1, before);
+const own = await radio('midnight'), d = await radio('midnight new'), e = await radio('midnight new'), f = await radio('laugh new', { quiet: true });
+await sleep(1000); f.ws.send('here'); await sleep(1000); f.ws.send('here'); const now = await read();
+check('one that does is there while it listens: on which station, and how many', ['midnight', 'laugh', 'mission', ''].map((s) => now.now[s]).join() === '2,1,1,4' && Object.keys(now.now).length === 4 && last(own) === '3', [now, own.told]);
+d.tune(''); await sleep(1000); e.off(); await sleep(300); let all = await read();
+check("how long each listened is added to its station's, with how many times it was tuned in and the most at once", near(total(all, 'midnight')[0], 5) && total(all, 'midnight').slice(1).join() === '2,2' && total(all, '')[2] === 4, [total(all, 'midnight'), total(all, '')]);
+d.tune('rocket new'); await sleep(1500); d.off(); const d2 = await radio('rocket again'); await sleep(1500); d2.tune('laugh new'); await sleep(200); all = await read();
+check("a connection made anew goes on with the same listener, and the next station is a tuning in of its own", near(total(all, 'rocket')[0], 3) && total(all, 'rocket').slice(1).join() === '1,1' && total(all, 'laugh')[1] === 2, [total(all, 'rocket'), total(all, 'laugh')]);
+d2.off(); own.off(); const lost = await until(() => f.closed, QUIET * 2 + 10); await sleep(1000); all = await read();
+check('a phone that loses its signal has listened up to its last word and no longer', lost && near(total(all, 'laugh')[0], 2.2), [lost, total(all, 'laugh')]);
+const whole = Object.entries(all.hours).filter(([h]) => +h > all.first + 1 && +h < Math.floor(Date.now() / (HOUR * 1000)) - 1).map(([, h]) => h.mission);
+check('one that listens through an hour, and the next, is in each of them, for all of it', whole.length > 1 && whole.every((h) => h && h[0] === HOUR * 1000 && h[1] === 0 && h[2] === 1) && total(all, 'mission')[1] === 1, [whole, all]);
+const [h0] = Object.keys(all.hours), some = await read(+h0, +h0 + 1), none = await read(+h0, +h0);
+check('only the hours asked for are told, if any, and the first there is', Object.keys(some.hours).join() === h0 && some.first === +h0 && !Object.keys(none.hours).length && none.first === +h0, [some, none]);
+// What's new in it is written down ten seconds later, and is there for good: the program is stopped here, and started again.
+g.off(); await Promise.all([reports, sleep(11500)]);
+await stop(); await start(); const again = await read();
+check('the book is kept, whatever becomes of the program', JSON.stringify(Object.keys(again.hours)) === JSON.stringify([...new Set([...Object.keys(all.hours), ...Object.keys(again.hours)])]) && total(again, 'midnight').join() === total(all, 'midnight').join() && total(again, 'mission')[0] > total(all, 'mission')[0] && !Object.keys(again.now).length, [total(again, 'mission'), total(all, 'mission'), again.now]);
 
-process.kill(-dev.pid);
-console.log(failed ? `${failed} checks of the program failed` : 'all the checks of the listener count and the error reports passed');
+await stop();
+console.log(failed ? `${failed} checks of the program failed` : 'all the checks of the listener count, the ratings book and the error reports passed');
 process.exit(failed ? 1 : 0);

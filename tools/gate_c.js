@@ -4,8 +4,8 @@
 // Keyboard: tabs through every stop from the top, checking that each shows a focus ring and that the ring stands
 // out from what is behind it (3:1, WCAG 1.4.11, measured on the pixels: the stop shot with and without focus);
 // then works the radio from the keyboard alone: power, presets, saving and undoing, the band, the dial, the knobs,
-// a station row, the Radio Log's day tabs, folds and tune buttons; and, in a time zone where it is morning, the fold
-// that keeps Today's Radio Log to about forty listings.
+// a station row, the Radio Log's day tabs, folds and tune buttons, and the time that puts a program in a calendar; and, in
+// a time zone where it is morning, the fold that keeps Today's Radio Log to about forty listings.
 // Screen reader: from Chrome's accessibility tree, every control's name, role, value and state; that a preset key's
 // or station row's name holds the label it shows; the landmarks and headings; nothing focusable hidden from assistive
 // technology; and what the page announces as it is used.
@@ -196,6 +196,11 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   const heard = await page.evaluate(() => [...document.querySelectorAll('#rlBody li, [id^="on-numbers"]')].map((e) => e.textContent.trim())), dayFirst = heard.filter((x) => /\b\d{1,2} [A-Z][a-z]{2} (19|20)\d\d\b/.test(x));
   check('6925\'s dates have the month first, on its poster and in the Radio Log', heard.some((x) => /\b[A-Z][a-z]{2} \d{1,2}, (19|20)\d\d\b/.test(x)) && !dayFirst.length, `${heard.length} listings: ${dayFirst.concat(heard).slice(0, 3).join('; ')}`);
   await page.selectOption('#rlStation', ''); await sleep(200);
+  // A program's time asks which calendar to put it in, on a sheet whose title has the keyboard first, then each way in turn
+  const on = () => page.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.time || e.textContent; }), been = [];
+  await page.evaluate(() => { const b = [...document.querySelectorAll('#rlBody .rl-at')].find((e) => e.getClientRects().length); b.dataset.time = 'the time'; b.focus(); });
+  for (const key of ['Enter', 'Tab', 'Tab', 'Tab', 'Escape']) { await page.keyboard.press(key); await sleep(150); been.push(await on()); }
+  check('Enter on a program\'s time asks which calendar to put it in, Tab goes through the ways, and Escape goes back to the time', been.join() === 'calh,calGoogle,calFile,Close,the time' && await page.evaluate(() => !document.querySelector('#cal').open), been.join(', '));
   const tune = await page.evaluate(() => { const b = [...document.querySelectorAll('#rlBody .rl-call')].find((e) => e.getClientRects().length); if (!b) return null; b.focus(); return { key: b.dataset.tune }; });
   if (tune) await page.keyboard.press('Enter');
   // 840 is two stations' place on the dial, each on the air in its own hours: KOTW's call letters, pressed after its
@@ -230,7 +235,7 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
   check('the content policy refused nothing along the way', !refused.length, refused.join(' | '));
 
   // ---- Morning: Today's Radio Log shows about forty listings, then folds the rest of the day behind one button,
-  // so a keyboard doesn't face some 700 stops. It opens at the present hour, on what's on now. Run in a time zone where
+  // so a keyboard doesn't face a thousand stops. It opens at the present hour, on what's on now. Run in a time zone where
   // it is 7 AM now, whatever the hour here.
   {
     const off = ((7 - new Date().getUTCHours()) % 24 + 24) % 24, z = off > 12 ? off - 24 : off;
@@ -320,15 +325,19 @@ const SILENCE = (() => { const sr = 8000, n = sr, b = Buffer.alloc(44 + n * 2); 
           .violations.map((x) => `${x.id} (${x.impact}, ${x.nodes.length}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')})`));
         check(`axe-core finds nothing wrong at ${w} px, ${scheme}, radio ${state}`, !v.length && !aerr.length, v.concat(aerr).join('; '));
       }
+      // The sheet that asks which calendar a program goes in, from the log's next that hasn't begun: late in the day, tomorrow's
+      await ap.evaluate(() => { const next = () => [...document.querySelectorAll('.rl-at')].find((e) => e.getClientRects().length); if (!next()) document.querySelector('#rlDays button[data-day="1"]').click(); next().click(); });
+      const asks = await ap.evaluate(async () => [document.querySelector('#cal').open, ...(await window.axe.run('#cal', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, resultTypes: ['violations'] })).violations.map((x) => `${x.id} (${x.impact}): ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')}`)]);
+      check(`axe-core finds nothing wrong with the calendar's sheet at ${w} px, ${scheme}`, asks.length === 1 && asks[0] && !aerr.length, asks.concat(aerr).join('; '));
       await actx.close();
     }
   }
 
   // ---- The pages beside the radio (audit T11, 8 Dec 2026): About, Updates, Stations with its lists open, the app's, the
-  // fine print's two, and the one for an address the site doesn't have, through the same axe-core rules on a desktop and a phone, light and
-  // dark, with no sideways scroll, no script error and nothing below the footer. tools/test_site_pages.py checks their
-  // links, policy and counts; this, that they stay usable.
-  const BESIDE = ['about', 'updates', 'stations', 'app', 'privacy', 'terms-of-use', '404'];
+  // fine print's two, the one for an address the site doesn't have, and the ratings book's, shut (tools/test_ratings.js opens it),
+  // through the same axe-core rules on a desktop and a phone, light and dark, with no sideways scroll, no script error and
+  // nothing below the footer. tools/test_site_pages.py checks their links, policy and counts; this, that they stay usable.
+  const BESIDE = ['about', 'updates', 'stations', 'app', 'privacy', 'terms-of-use', '404', 'ratings'];
   for (const name of BESIDE) {
     for (const [w, h] of [[1440, 900], [360, 740]]) {
       for (const scheme of ['light', 'dark']) {
