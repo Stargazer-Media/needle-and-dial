@@ -205,11 +205,14 @@ function pick(all, dest) {
   console.log(`${files.length} files from ${Object.keys(pools).length} pools, ${Math.round(files.reduce((s, x) => s + (x.d || 0), 0) / 3600)} hours of audio → ${path.relative(ROOT, out)}`);
 }
 
-// ---- download, one at a time
-async function download(url, to) {
+// ---- download, one at a time. secs is the recording's length: a long one is given longer than five minutes, a fifth of
+// its length and an hour at most, as the Archive can be slow (1 Jan 2027: six of 1562's tapes, of up to half a day, timed out).
+// In whole milliseconds: a fraction of one, 1028400.0000000001, is refused, and the same day 16 of 94.5's tapes weren't measured.
+const within = (secs) => Math.min(3600000, Math.max(300000, Math.round(secs * 200)));
+async function download(url, to, secs = 0) {
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(300000) });
+      const res = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(within(secs)) });
       if (!res.ok) { const e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
       await pipeline(Readable.fromWeb(res.body), fs.createWriteStream(to));
       return fs.statSync(to).size;
@@ -292,7 +295,7 @@ async function survey(samplePath, outPath, { max = Infinity, retryErrors = false
     if (n++ >= max) break;
     const file = path.join(tmp, 'a' + (path.extname(s.f).toLowerCase() || '.mp3')), rec = { pool: s.pool, id: s.id, f: s.f, d: s.d }, t0 = Date.now();
     try {
-      rec.bytes = await download(ia(s.id, s.f), file);
+      rec.bytes = await download(ia(s.id, s.f), file, s.d);
       rec.secs_download = r1((Date.now() - t0) / 1000);
       rec.sha1 = await sha1Of(file); // what was measured, for the weekly check to compare (audit S7)
       Object.assign(rec, await measure(file, { hp: s.hp, cm: s.cm }));
@@ -372,7 +375,7 @@ async function selftest() {
   process.exitCode = bad ? 1 : 0;
 }
 
-module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, plan, merge, download, adoptSha1, sha1Of, changedLength, dumpRecord, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
+module.exports = { measure, ends, pauses, gaps, shutOf, ia, prune, plan, merge, download, within, adoptSha1, sha1Of, changedLength, dumpRecord, CLOSE_MIN, CLOSE_KEEP, CLOSE_RUN, TAPE_V };
 if (require.main !== module) return;
 const [cmd, ...args] = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };

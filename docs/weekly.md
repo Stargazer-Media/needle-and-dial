@@ -46,10 +46,10 @@ A week the catalog already has is left as it is, because the best weeks are read
 
 A tape's dead air is left out by itself, at its start and end and where a break was wiped, but not a hole in the middle of a song: there, take out the song, from the end of the one before it to the first of the host's words that don't look back on it. And where a tape cuts its own host off at its end, end it at the last finished sentence: a last pair in `set`, from the quiet after that to the tape's length. `--kotw look --all` shows how each tape's last words were heard.
 
-## 87.9's and 558's weeks
+## The AM and FM pirates' weeks
 
-The AM and FM pirates' weeks aren't made in the Sunday run. They're laid out some months ahead, by hand
-([schedule.md](schedule.md#879-and-558-the-pirates-on-fm-and-am)), and wait in the two stations' catalogs until Saturday's
+87.9's, 558's, 94.5's and 1562's weeks aren't made in the Sunday run. They're laid out some months ahead, by hand
+([schedule.md](schedule.md#879-558-945-and-1562-the-pirates-on-fm-and-am)), and wait in the four stations' catalogs until Saturday's
 draft takes each one. When the last of them is near, lay out more: [the runbook](runbook.md#when-a-talk-station-has-no-lineup)
 has the commands.
 
@@ -59,13 +59,30 @@ A recording that turns out not to be what its name says (another day, another st
 tape of 558's only ends sooner than its file does (`to` there), `--mend <Monday>` by itself fills what it leaves. Then
 `python3 research/pirates/build.py` makes the catalogs again.
 
+94.5's tapes are corrected in their own list, `research/pirates/land.json`: a tape's station, day, hour and who's on it, or its
+line taken out. One made between 15 December and 6 January waits for Christmas by itself; any other that wishes a merry
+Christmas or a happy New Year goes into the same file's `festive` list.
+A new tape goes in with the length the Archive gives, which for some recordings is a guess. So once its weeks are laid out,
+measure what's in them (Actions, Measure a library, `fm945`, on the branch), put the true lengths in the list with
+`python3 research/pirates/land.py`, and lay them out again. What follows the end of a show on its tape, static mostly, goes into
+`quiet.json` (`hum`), as a hole in the middle does.
+`python3 research/pirates/plan945.py <Monday> <last Monday>` lays out the weeks from that Monday on afresh (about two seconds a
+week), leaving the ones before it, which may have been heard or drafted. Then `build.py`, as above.
+
+1562's are corrected in `research/dutch/fixes.json`, by the recording's name: its day, its hours or the part of the day
+(`part`, where its voices wish a good evening but give no hour), whose it is, the seconds of it with nobody on (`dead`), or
+why it's out. One that's full of Christmas though it wasn't made around it is marked `festive` there.
+`python3 research/dutch/plan.py --mend <Monday> <recording>` lays out the hours it had in a week, or
+`python3 research/dutch/plan.py <Monday> <last Monday>` the weeks from that Monday on afresh. Then
+`python3 research/dutch/build.py`.
+
 ## What's made by hand, and how many weeks are left
 
 Some of what airs is made weeks ahead, by someone, and when it runs out nothing fails: KOTW's week is drafted from the
 catalog all the same, and about half of it is the interval signal; a show of WEMP's that nobody has read stops by the clock;
 and the news and the weather just aren't there. So `tools/weeks_left.py` counts how many weeks after next week are ready
-(audit O21, 29 December 2026): KOTW's and WEMP's shows with their breaks read, 840's news, the stations' weather, 558's and
-87.9's weeks, and the dates of the monthly emergency tests and notices. That day there were seven of the first four, through
+(audit O21, 29 December 2026): KOTW's and WEMP's shows with their breaks read, 840's news, the stations' weather, the AM and
+FM pirates' weeks, and the dates of the monthly emergency tests and notices. That day there were seven of the first four, through
 Sunday 28 February 2027.
 
 The count is at the end of Saturday's report. The Live site check that evening opens an issue labelled `weeks-left` once
